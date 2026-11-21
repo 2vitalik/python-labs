@@ -5,15 +5,15 @@
 field:
   grid: [grid-square]
   view: [view-top-down, view-side]
-  time: [time-turn, time-realtime]
+  time: [time-turn, time-realtime, time-static]
   control: [control-direct, control-click-cell]
 entities:
-  roles: [role-object, role-piece, role-player, role-static, role-pickup, role-terrain, role-enemy, role-hazard, role-mark, role-gate]
+  roles: [role-object, role-piece, role-player, role-static, role-pickup, role-terrain, role-enemy, role-hazard, role-mark, role-gate, role-zone]
   params: [stat-hp, stat-lives, stat-speed, stat-value, stat-count]
-  move: [chase-greedy, move-4dir, random-walk]
+  move: [move-4dir, random-walk]
   legality: [impassable-cells]
   interact: [item-pickup]
-  death: [touch-death, respawn]
+  death: [touch-death]
 game-logic:
   win: [collect-all, reach-exit]
   lose: [player-death]
@@ -22,9 +22,8 @@ game-logic:
   difficulty: [game-pause]
 levels:
   format: [level-from-txt]
-  progression: [sequential-levels, extra-level]
+  progression: [sequential-levels]
 interface:
-  render: [console-render, gui-render]
   hud: [status-panel, goal-counter]
   menus: [main-menu, pause-menu, level-select, end-screen, game-screen, help-window, custom-window]
   results: [profile-stats]
