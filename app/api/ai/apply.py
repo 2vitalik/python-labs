@@ -29,13 +29,21 @@ def chosen(draft: Draft, keys: list[str]) -> list[dict]:
     return [it for it in draft.items if it["key"] in picked]
 
 
+def said(cards: list, quote: str) -> list[dict]:
+    """The cards with the student's words they came from: pour() keeps them as the line why of a card outside the core."""
+    return [({"slug": c} if isinstance(c, str) else c) | {"why": quote} for c in cards]
+
+
 def piece(items: list[dict]) -> dict:
     out = {}
     for it in items:
+        d, q = it["data"], it["quote"]
         if it["group"] == "field":
-            out["field"] = it["data"]
+            out["field"] = d
+        elif it["group"] == "claim":
+            out.setdefault("claims", []).extend(said([d], q))
         else:
-            out.setdefault(SECTION[it["group"]], []).append(it["data"])
+            out.setdefault(SECTION[it["group"]], []).append(d | {"claims": said(d["claims"], q)} if d.get("claims") else d)
     return out
 
 

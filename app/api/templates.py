@@ -7,7 +7,7 @@ from fastapi import HTTPException
 
 import auto_claims
 import options
-from claims_clean import clean_params
+from claims_clean import clean_params, clean_why
 from core.models.history import record_new
 from core.models.user import User
 from models.game import Claim, Game, Part
@@ -47,8 +47,8 @@ async def apply(game: Game, user: User, slug: str) -> dict:
     return await pour(game, user, t)
 
 
-def card(x) -> tuple[str, dict]:  # 'slug' or {slug: …, params: {…}}
-    return (x, {}) if isinstance(x, str) else (x.get("slug", ""), x.get("params") or {})
+def card(x) -> tuple[str, dict, str]:  # 'slug' or {slug: …, params: {…}, why: '…'} — `why` from «Описати словами»
+    return (x, {}, "") if isinstance(x, str) else (x.get("slug", ""), x.get("params") or {}, str(x.get("why") or ""))
 
 
 async def pour(game: Game, user: User, t: dict) -> dict:
@@ -76,7 +76,7 @@ async def pour(game: Game, user: User, t: dict) -> dict:
         return part
 
     async def claim(x, part: Part | None = None, rule: str = "", where: str = ""):
-        slug, params = card(x)
+        slug, params, said = card(x)
         task = await Task.find_one(Task.slug == slug)
         if not task or task.status == "archived":
             skipped.append(f"картка «{slug}»")
@@ -92,7 +92,9 @@ async def pour(game: Game, user: User, t: dict) -> dict:
         except HTTPException as e:
             skipped.append(f"«{slug}»: {e.detail}")
             return
-        c = Claim(game=game.id, task=slug, part=pid, rule=rule, params=values)
+        # a card outside the core keeps the words the description found it in: the teacher reads why it is in the game (T386);
+        # the automatic kinds never get here — misplaced() turned them away above
+        c = Claim(game=game.id, task=slug, part=pid, rule=rule, params=values, why="" if task.core else clean_why(task, said, free=True))
         await c.insert()
         await record_new(c, actor=user.email)
         claimed.add((slug, pid, rule))

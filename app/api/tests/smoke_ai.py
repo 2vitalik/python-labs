@@ -1,6 +1,7 @@
 """Smoke: «Описати словами» (T291 §14, AI-CONTRACT) — the switch, the key, admin vs student, the limits, one at a time, the
 budget and its alerts, the proposals (bad words and cards, a mentioned entity, «exists»), apply with needs, apply again, the
-states, the history, the schema and the stable prompt — on a scratch DB, the model replaced by a fake that answers
+states, the history, the schema and the stable prompt, a card outside the core with the words it came from (T386) — on a
+scratch DB, the model replaced by a fake that answers
 examples.json. Run from app/api: DB_NAME=python_labs_ai_smoke UPLOADS_DIR=... uv run python tests/smoke_ai.py"""
 import copy
 import inspect
@@ -176,6 +177,11 @@ with TestClient(main.app) as c:
     coll = {"p": "game_parts", "r": "rules", "c": "claims"}
     check("every made leads to a doc of this game", all(mongo[DB][coll[it["made"][0]]].find_one({"_id": ObjectId(it["made"][2:]), "game": ObjectId(gid)})
                                                         for k, it in items.items() if k != "u1"))
+    core = {t["slug"]: t["core"] for t in mongo[DB].tasks.find({"slug": {"$in": ["key-and-door", "reach-exit", "goal-counter"]}})}
+    said = {x["task"]: x["why"] for x in mongo[DB].claims.find({"game": ObjectId(gid), "auto": False})}
+    check("T386: a card outside the core keeps the proposal's words as its line why, a core one has none",
+          core == {"key-and-door": False, "reach-exit": True, "goal-counter": True} and said["key-and-door"] == items["r3"]["quote"]
+          and said["reach-exit"] == said["goal-counter"] == "", (core, said))
     parts = {(p["kind"], p["title"]) for p in mongo[DB].game_parts.find({"game": ObjectId(gid)})}
     check("the game: field, entities, windows, the menu, the level", {("field", "Поле"), ("entity", "Стіна"), ("window", "Перемога"),
                                                                      ("menu", "Меню «Головне меню»"), ("level", "Лабіринт")} <= parts, parts)
@@ -222,6 +228,10 @@ with TestClient(main.app) as c:
     check("game-level cards: a field one waits for the proposed field, a rule one goes with the reason",
           [(x["data"], x["needs"]) for x in group(d3, "claim")] == [({"slug": "fog-of-war"}, ["f"])]
           and any(u["data"]["candidates"] == ["move-4dir"] for u in group(d3, "unknown")), group(d3, "claim"))
+    a = c.post(f"{AI}/{d3['id']}/apply", json={"keys": [group(d3, "claim")[0]["key"]]}).json()
+    fog = mongo[DB].claims.find_one({"task": "fog-of-war"})
+    check("T386: a game-level card outside the core — its words too, the field came along", fog and fog["why"] == "туман"
+          and a["added"]["field"] == 1 and a["skipped"] == [], (fog, a.get("added"), a.get("skipped")))
 
     # limits: a day, a semester, one at a time, a failure not counted
     settings.ai_per_day = 1
