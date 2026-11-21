@@ -398,4 +398,4 @@
 | tasks | [T388](tasks/.t/T388-P--extra-tasks.md) | 💡 | extra-tasks | Додаткові таски: як студент замовляє, як ми перевіряємо й відкриваємо — план | 🟢 🟩 |
 | tasks | [T389](tasks/.t/T389-Q--base-audit-choices.md) | ❓ | base-audit-choices | База гри після аудиту — вибори | 🔴 ⬜ |
 | platform | [T390](platform/.t/T390--stands-to-main/plan.md) | ⚙️ | stands-to-main | Стенди: що це, дедлайни — на основний сайт, перевірка решти стендів — план | 🟢 ⬜ |
-| platform | [T391](platform/.t/T391-Q--stands-choices.md) | ❓ | stands-choices | Стенди — вибори: зупинити старі, види «Зводу» ods, телефон, текст правила | 🟢 ⬜ |
+| platform | [T391](platform/.t/T391-Q--stands-choices.md) | ❓ | stands-choices | Стенди — вибори: зупинити старі, види «Зводу» ods, телефон, текст правила | 🔴 ⬜ |
