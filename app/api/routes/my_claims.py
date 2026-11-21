@@ -114,6 +114,8 @@ async def update_claim(id: PydanticObjectId, data: ClaimIn, tasks: BackgroundTas
     patch = {"note": data.note.strip(), "link": data.link.strip()}
     if data.why is not None:
         patch["why"] = clean_why(task, data.why, claim.auto or free(user))
+        if claim.status == "returned" and task and not task.core and patch["why"] != claim.why:
+            patch["status"] = "claimed"  # a returned request rewritten — back among the teacher's «Запити»; the verdict stays
     if claim.auto:  # its anchor and value are the part's: only the note, the link and the line why are the student's
         if data.part not in (None, claim.part) or data.rule not in (None, claim.rule) or data.params not in (None, claim.params):
             raise HTTPException(422, HELD)

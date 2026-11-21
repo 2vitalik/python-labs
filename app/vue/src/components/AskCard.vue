@@ -12,9 +12,10 @@ import CoinBadge from './CoinBadge.vue'
 
 // a card on «Запити» (T319): what it is, how many games ask for it and «Відкрити для всіх» — the card goes into the core,
 // its requests become ordinary claims (an edit of the card: the history keeps it); a line in its place then offers it
-// back. Under it — the requests with their sentences; those without one (a type, a parameter) — a quiet count of who
+// back. Under it — the requests with their sentences; those without one (a type, a parameter) — a quiet count of who.
+// `changed` — the list is to be asked anew; `status` — the card or a request changed whether it waits: the page recounts
 const props = defineProps({ ask: Object })
-const emit = defineEmits(['changed'])
+const emit = defineEmits(['changed', 'status'])
 const t = computed(() => props.ask.task)
 const card = computed(() => taskIndex.value[t.value.slug])
 const home = computed(() => [zoneOf(t.value).title, subzoneTitle(t.value), vocab.value.kinds[t.value.kind]].filter(Boolean).join(' · '))
@@ -34,6 +35,7 @@ async function open(on) {
   try {
     await saveTask(card.value, { core: on })
     opened.value = on
+    emit('status')
   } catch (e) {
     error.value = e.message
   } finally {
@@ -62,7 +64,7 @@ async function open(on) {
     </div>
     <div class="sub">{{ home }} · просять: {{ asking }}</div>
     <div v-if="error" class="text-danger small px-2">{{ error }}</div>
-    <AskRow v-for="c in said" :key="c.id" :claim="c" :task="t" @changed="emit('changed')" />
+    <AskRow v-for="c in said" :key="c.id" :claim="c" :task="t" @changed="emit('changed')" @status="emit('status')" />
     <div v-if="auto.length" class="auto">
       без пояснення: {{ auto.length }} — {{ (vocab.kinds[t.kind] || 'картка').toLowerCase() }} у:
       <template v-for="(c, i) in auto" :key="c.id">{{ i ? ', ' : '' }}<RouterLink :to="`/students/${c.nick}#${c.anchor}`">{{ c.name }}</RouterLink></template>

@@ -23,6 +23,16 @@ def target(name: str) -> tuple[str, str]:
     return url.rstrip("/"), token
 
 
+def said(e: HTTPError) -> str:
+    """The API's own line when it gave one (`detail`), else the start of the answer as it came."""
+    body = e.read().decode()
+    try:
+        detail = json.loads(body).get("detail")
+    except (ValueError, AttributeError):
+        detail = None
+    return detail if isinstance(detail, str) else body[:300]
+
+
 def call(to: str, method: str, path: str, data: dict | None = None):
     url, token = target(to)
     request = Request(f"{url}/api{path}", method=method, data=json.dumps(data).encode() if data else None,
@@ -31,7 +41,7 @@ def call(to: str, method: str, path: str, data: dict | None = None):
         with urlopen(request) as response:
             return json.load(response)
     except HTTPError as e:
-        sys.exit(f"{method} {path}: {e.code} · {e.read().decode()[:300]}")
+        sys.exit(f"{method} {path}: {e.code} · {said(e)}")
     except URLError as e:
         sys.exit(f"{url} не відповідає · {e.reason}")
 
@@ -49,7 +59,7 @@ def send(to: str, path: str, what: Path, fields: dict | None = None) -> dict:
         with urlopen(request) as response:
             return json.load(response)
     except HTTPError as e:
-        sys.exit(f"POST {path}: {e.code} · {e.read().decode()[:300]}")
+        sys.exit(f"POST {path}: {e.code} · {said(e)}")
 
 
 def file(to: str, kind: str, slug: str) -> Path:

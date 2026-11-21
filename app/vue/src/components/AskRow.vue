@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import { putAsk } from '../api.js'
@@ -8,19 +8,24 @@ import AskMove from './AskMove.vue'
 
 // one request on «Запити» (T319): who, which game, where in it, and the student's sentence — the main thing, whole. The
 // teacher answers with a line, returns it with one, counts it for this student alone («зарахувати»: for the rest the card
-// stays «за запитом») or moves it to another card of the same kind — then the list is asked anew
+// stays «за запитом») or moves it to another card of the same kind — then the list is asked anew (`changed`); a new
+// status may change how many cards wait (`status`)
 const props = defineProps({ claim: Object, task: Object })
-const emit = defineEmits(['changed'])
+const emit = defineEmits(['changed', 'status'])
 const c = ref(props.claim)  // the row as the last answer brought it, or the list when asked anew
 watch(() => props.claim, (v) => (c.value = v))
 const form = ref('')  // 'reply' | 'return' — the line's field is open
 const text = ref('')
+const input = ref(null)
 const busy = ref(false)
 const error = ref('')
+// no empty line: a return with no word leaves the student guessing what to fix
+const missing = computed(() => (text.value.trim() ? '' : form.value === 'return' ? 'напиши студентові, що виправити' : 'напиши відповідь студентові'))
 function start(kind) {
   form.value = kind
   text.value = c.value.verdict || ''
   error.value = ''
+  nextTick(() => input.value?.focus())  // what is typed right after the click goes into the field
 }
 async function send(data, moved = false) {
   busy.value = true
@@ -29,13 +34,17 @@ async function send(data, moved = false) {
     c.value = await putAsk(c.value.id, data)
     form.value = ''
     if (moved) emit('changed')
+    else if (data.status) emit('status')
   } catch (e) {
     error.value = e.message
   } finally {
     busy.value = false
   }
 }
-const submit = () => send(form.value === 'return' ? { status: 'returned', verdict: text.value.trim() } : { verdict: text.value.trim() })
+function submit() {
+  if (busy.value || missing.value) return
+  send(form.value === 'return' ? { status: 'returned', verdict: text.value.trim() } : { verdict: text.value.trim() })
+}
 </script>
 
 <template>
@@ -54,10 +63,12 @@ const submit = () => send(form.value === 'return' ? { status: 'returned', verdic
     <div v-if="c.note" class="note">{{ c.note }}</div>
     <div v-if="c.verdict && !form" class="verdict" :class="c.status">Ти: {{ c.verdict }}</div>
     <div v-if="form" class="d-flex flex-wrap gap-2 mt-1">
-      <input v-model="text" class="form-control form-control-sm w-auto flex-grow-1" @keydown.enter="submit" @keydown.esc="form = ''"
-             :placeholder="form === 'return' ? 'Що доробити — за бажанням' : 'Відповідь студентові'">
-      <button v-if="form === 'return'" type="button" class="btn btn-sm btn-danger" :disabled="busy" @click="submit"><Icon name="back" /> Повернути</button>
-      <button v-else type="button" class="btn btn-sm btn-success" :disabled="busy || !text.trim()" @click="submit"><Icon name="check" /> Зберегти</button>
+      <input ref="input" v-model="text" class="form-control form-control-sm w-auto flex-grow-1" @keydown.enter="submit" @keydown.esc="form = ''"
+             :placeholder="form === 'return' ? 'Що виправити — студент побачить цей рядок' : 'Відповідь студентові'">
+      <button v-if="form === 'return'" type="button" class="btn btn-sm btn-danger" :disabled="busy || !!missing" :title="missing" @click="submit">
+        <Icon name="back" /> Повернути</button>
+      <button v-else type="button" class="btn btn-sm btn-success" :disabled="busy || !!missing" :title="missing" @click="submit">
+        <Icon name="check" /> Зберегти</button>
       <button type="button" class="btn btn-sm btn-outline-secondary" @click="form = ''">Скасувати</button>
     </div>
     <div v-else class="acts">

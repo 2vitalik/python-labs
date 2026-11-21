@@ -1,6 +1,7 @@
 """The requests for bin/catalog (T319): cards outside the core that students put in their games with a line why —
 read them, open cards for everyone, answer one."""
 import json
+import re
 import sys
 
 from siteapi import call, pull
@@ -46,6 +47,8 @@ def open_cards(to: str, slugs: list[str], text) -> bool:
 def reply(to: str, names: list[str], line: str | None, back: bool, card: str | None):
     if len(names) != 1:
         sys.exit("reply <id запиту> -m «…» [--return] [--to <slug>]")
+    if not re.fullmatch(r"[0-9a-f]{24}", names[0]):
+        sys.exit(f"«{names[0]}» — не id запиту: id — 24 знаки 0-9 a-f, перший стовпчик у bin/catalog asks")
     data = {k: v for k, v in (("verdict", line), ("status", "returned" if back else None), ("task", card)) if v is not None}
     if not data:
         sys.exit("reply: що зробити? -m «відповідь», --return чи --to <slug>")

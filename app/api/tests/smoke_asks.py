@@ -183,12 +183,38 @@ with TestClient(main.app) as c:
     r = c.put(f"{ASKS}/{row['id']}", json={"task": "online-multiplayer"})
     check("PUT asks: moved to a card of the same kind", r.status_code == 200 and r.json()["task"] == "online-multiplayer"
           and db.claims.find_one({"_id": ObjectId(row["id"])})["task"] == "online-multiplayer", r.text)
+    hot_title, local_title = card("hot-seat")["title"], card("local-two-players")["title"]
+    check("…the student's line says where from, the earlier word after it",
+          r.json()["verdict"] == f"перенесено з «{hot_title}» · Це вже є: «Двоє за одним»", r.json()["verdict"])
+    local = by["local-two-players"]["claims"][0]["id"]
+    r = c.put(f"{ASKS}/{local}", json={"task": "hot-seat"})
+    check("…no word at all — where from alone", r.status_code == 200 and r.json()["verdict"] == f"перенесено з «{local_title}»", r.text)
+    r = c.put(f"{ASKS}/{local}", json={"task": "local-two-players", "verdict": "  Ось вона, ця картка  "})
+    check("…a line with the move — after where from", r.json()["verdict"] == f"перенесено з «{hot_title}» · Ось вона, ця картка", r.text)
+    r = c.put(f"{ASKS}/{row['id']}", json={"task": "no-such-card"})
+    check("PUT asks: to a card that is not there → 422 naming it", r.status_code == 422
+          and r.json()["detail"] == "Нема картки «no-such-card» серед активних.", r.text)
     auto = by["role-ally"]["claims"][0]["id"]
     check("PUT asks: a role's claim is not moved", c.put(f"{ASKS}/{auto}", json={"task": "role-boss"}).status_code == 422)
     check("PUT asks: a bad status → 422", c.put(f"{ASKS}/{beam['id']}", json={"status": "nope"}).status_code == 422)
     pause = next(x for x in c.get("/api/students/stud/game").json()["claims"] if x["task"] == "game-pause")
     check("PUT asks: a core card's claim → 404", c.put(f"{ASKS}/{pause['id']}", json={"verdict": "x"}).status_code == 404)
     check("PUT asks: an agent answers", c.put(f"{ASKS}/{beam['id']}", json={"verdict": "Добре"}, headers=AGENT).json()["verdict"] == "Добре")
+
+    back = "Покажи, де промінь зупиняється"
+    c.put(f"{ASKS}/{beam['id']}", json={"status": "returned", "verdict": back})
+    c.put(f"/api/students/stud/claims/{pause['id']}", json={"status": "returned", "verdict": "Пауза ще не працює"})
+    login(c, "stud2@nure.ua", "student")
+    r = c.put(f"{CLAIMS}/{beam['id']}", json={"note": "н", "why": "Привид стріляє променем до першої стіни"})
+    check("a returned request, the why as it was → still returned", r.json()["status"] == "returned", r.text)
+    r = c.put(f"{CLAIMS}/{beam['id']}", json={"why": "Привид стріляє променем, і той гасне на першій стіні"})
+    check("…a new why → claimed again, the teacher's line kept", (r.json()["status"], r.json()["verdict"]) == ("claimed", back), r.text)
+    login(c, "stud@nure.ua", "student")
+    r = c.put(f"{CLAIMS}/{pause['id']}", json={"why": "Пауза на пробілі, меню поверх поля"})
+    check("…a core card's returned claim stays returned", r.json()["status"] == "returned", r.text)
+    login(c, "admin@nure.ua", "admin")
+    check("…the rewritten request waits on «Запити» again",
+          next(x for g in c.get(ASKS).json() for x in g["claims"] if x["id"] == beam["id"])["status"] == "claimed")
 
     r = c.put("/api/features", json={"closed": ["nope"]})
     check("PUT features: an unknown one → 422", r.status_code == 422, r.text)

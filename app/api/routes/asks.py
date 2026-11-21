@@ -64,16 +64,20 @@ async def asks(user: User = Depends(editor_user)):
     return sorted(out, key=lambda g: (-g["games"], g["task"]["title"]))
 
 
-async def moved(claim: Claim, card: Task, game: Game, slug: str) -> dict:
-    """To another active card of the same kind: what the student asked for may be in the catalog already."""
+async def moved(claim: Claim, card: Task, game: Game, slug: str, line: str) -> dict:
+    """To another active card of the same kind: what the student asked for may be in the catalog already. The teacher's
+    `line` goes on after a word of where from — else the student's request turns into another card with no trace."""
     if claim.auto:
         raise HTTPException(422, "Цю заявку тримає сам опис (тип, параметр, властивість) — її не перенести.")
     new = await Task.find_one(Task.slug == slug, Task.status == "active")
-    if not new or kind_of(new) != kind_of(card):
-        raise HTTPException(422, f"Перенести можна лише на активну картку того самого типу — {KINDS[kind_of(card)]}.")
+    if not new:
+        raise HTTPException(422, f"Нема картки «{slug}» серед активних.")
+    if kind_of(new) != kind_of(card):
+        raise HTTPException(422, f"Перенести можна лише на картку того самого типу — {KINDS[kind_of(card)]}.")
     await check_unique(game, slug, claim.part, claim.rule, new, me=claim)
     keys = {s["key"] for s in new.slots}
-    return {"task": slug, "params": clean_params(new, {k: v for k, v in claim.params.items() if k in keys}, loose=True)}
+    return {"task": slug, "params": clean_params(new, {k: v for k, v in claim.params.items() if k in keys}, loose=True),
+            "verdict": " · ".join(filter(None, (f"перенесено з «{card.title}»", line)))}
 
 
 @router.put("/{id}")
@@ -88,6 +92,6 @@ async def answer(id: PydanticObjectId, data: AskIn, tasks: BackgroundTasks, user
     if data.verdict is not None:
         patch["verdict"] = data.verdict.strip()
     if data.task not in (None, claim.task):
-        patch |= await moved(claim, card, game, data.task)
+        patch |= await moved(claim, card, game, data.task, patch.get("verdict", claim.verdict))
     await judge(claim, owner, patch, user.email, tasks)
     return (await rows([claim]))[0]
