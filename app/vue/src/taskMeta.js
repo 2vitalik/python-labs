@@ -1,7 +1,7 @@
 import { computed } from 'vue'
 
 import { kindOf, ruShown, vocab, zones } from './catalog.js'
-import { homeOf } from './features.js'
+import { FEATURE, homeOf } from './features.js'
 import { user } from '@core/user.js'
 
 // what /tasks says about a card beyond its fields: what «＋ у гру» does with its kind (T274 §3), where the plus is at all,
@@ -33,8 +33,12 @@ export const addsTo = (task) => {
 
 export const OPT_HINT = { role: 'ключ типу: enemy', stat: 'ключ параметра: hp', fieldopt: 'властивість:значення — control:click-cell' }
 
-// a card whose place is a feature the teacher closed waits for it (T319): its plus is grey, «ще готується»
+// a card whose place is a feature the teacher closed waits for it (T319): its plus is grey and names what is being prepared
 export const closedHome = (task) => !vocab.value.features.free && vocab.value.features.closed.includes(homeOf(task))
+export const closedWhy = (task) => {
+  const f = FEATURE[homeOf(task)]
+  return f ? `${f.section ? 'секція' : 'можливість'} «${f.title}» ще готується` : 'ще готується'
+}
 // a card that names an object by `opt` without one has nothing to add
 export const addable = (task) => !closedHome(task) && (!OPT_HINT[kindOf(task)] || !!task.opt)
 

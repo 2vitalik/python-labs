@@ -4,6 +4,8 @@ import { computed } from 'vue'
 import InlinePop from '@core/components/InlinePop.vue'
 import InlineText from '@core/components/InlineText.vue'
 import { vPeek } from '@core/peek.js'
+import { useEd } from '../ed.js'
+import AskedTag from './AskedTag.vue'
 import OptionCards from './OptionCards.vue'
 
 // properties to read (T270 §8): «Сітка: 🔲 квадратна» in two columns, only the filled ones; `specs` — rows of vocab.field /
@@ -11,9 +13,11 @@ import OptionCards from './OptionCards.vue'
 // card under the mouse (T291 §6). With `can` the owner changes a property where it reads (T306): a choice — in a floating
 // panel of its tiles, saved on a click (several in a row where the property takes several); a text or words — in place.
 // `all` (the card's tools, T310) — the unset ones stand there too, as a quiet word to click: «не вказано», or, `inherit`
-// (a level's), «як у поля». `save(key, value)` is awaited
+// (a level's), «як у поля». `save(key, value)` is awaited. A chosen option «за запитом» wears its quiet word (AskedTag)
 const p = defineProps({ props: { type: Object, default: () => ({}) }, specs: { type: Array, default: () => [] }, can: Boolean, save: Function,
   all: Boolean, inherit: Boolean })
+const ed = useEd()
+const claimOf = (slug) => ed?.claims.find((c) => c.auto && c.task === slug)
 // `none` — how v2 stored «no gravity»: now an unset property says the same
 const empty = (v) => v == null || v === '' || v === false || v === 'none' || (Array.isArray(v) && !v.length)
 // an option the vocab no longer knows is shown as it is stored
@@ -48,7 +52,7 @@ const split = (line) => line.split(',').map((x) => x.trim()).filter(Boolean)
           <template #default="{ open }">
             <span v-if="!r.set" class="inl-none">{{ r.none }}</span>
             <template v-for="(o, i) in r.values" :key="i">{{ i ? ' · ' : '' }}<span v-peek="open || !o.slug ? null : { kind: 'task', id: o.slug }"
-              :title="o.slug ? null : o.desc">{{ o.text }}</span></template>
+              :title="o.slug ? null : o.desc">{{ o.text }}</span><AskedTag v-if="can && o.slug" :slug="o.slug" :claim="claimOf(o.slug)" /></template>
           </template>
           <template #panel="{ choose }">
             <div class="cap">{{ r.full }}</div>

@@ -9,7 +9,8 @@ import { gradeOf, woodOf } from '../grade.js'
 // a game in numbers (T284 §4): what is described — a tile each, the number over its word — and the wallet: a line per
 // kind of coin, claimed and accepted, their sum in 🌱 under them; the slot under the tiles is the editor's controls.
 // The grade the accepted coins would give shows only to whom the API hands the scale (the teacher, while it is a draft).
-// A tile per section that is shown (T319); the coins of cards asked for wait apart, under the sums — they are in none
+// A tile per section that is shown (T319); the coins of cards asked for wait apart, under the sums — they are in none,
+// so their line says its unit and what it waits for (T386)
 const props = defineProps({ counts: Object, coins: Object })
 const ed = useEd()
 defineEmits(['go'])  // a tile is the way to its section; «картки» — to everything claimed as a tree
@@ -45,7 +46,9 @@ const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
         <tr v-if="grade.claimed !== null" class="grade" :title="vocab.grade.draft ? 'чернетка шкали: бачить лише викладач, поки шкалу не затверджено' : 'за шкалою курсу'">
           <td>оцінка<span v-if="vocab.grade.draft" class="draft"> · чернетка шкали</span></td><td>≈ {{ grade.claimed }}</td><td class="ok">≈ {{ grade.accepted }}</td>
         </tr>
-        <tr v-if="sum.asked" class="asked" title="картки за запитом: зарахуються, коли викладач відкриє картку"><td>за запитом</td><td>{{ fmt(sum.asked) }}</td><td /></tr>
+        <tr v-if="sum.asked" class="asked" title="Монетки за картки поза основою: у суму ввійдуть, коли викладач відкриє картку або зарахує запит">
+          <td colspan="3">за запитом · {{ fmt(sum.asked) }} 🌱 — чекає викладача</td>
+        </tr>
       </tfoot>
     </table>
     </div>

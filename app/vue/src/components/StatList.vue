@@ -5,6 +5,7 @@ import Icon from '@core/components/Icon.vue'
 import InlineText from '@core/components/InlineText.vue'
 import { vPeek } from '@core/peek.js'
 import { statOf } from '../catalog.js'
+import AskedTag from './AskedTag.vue'
 import JudgeMark from './JudgeMark.vue'
 
 // stats where they read: the name on the left, the value and the unit on the right — or, `pills`, in a row of pills (a
@@ -37,7 +38,7 @@ async function add(value) {
 <template>
   <div class="stats" :class="{ pills }">
     <div v-for="s in stats" :key="s.key" v-peek="peek(s)" class="stat" :title="card(s) || free ? null : 'свій параметр'">
-      <span class="name">{{ sign(s) }}<template v-if="card(s)">{{ s.label || s.key }}</template>
+      <span class="name">{{ sign(s) }}<template v-if="card(s)">{{ s.label || s.key }}<AskedTag v-if="can" :slug="card(s).slug" :claim="claimOf(s)" /></template>
         <InlineText v-else :value="s.label || s.key" :can required placeholder="назва" :save="(label) => set(s.key, { key: label, label })" /></span>
       <span class="val"><InlineText :value="String(s.value)" :can required class="v" :save="(value) => set(s.key, { value })"
                                     @update:open="(o) => (writing = o ? s.key : '')" /><span v-if="card(s)?.unit" class="unit">{{ s.unit }}</span>

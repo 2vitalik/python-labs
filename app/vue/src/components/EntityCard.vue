@@ -15,6 +15,7 @@ import { target } from '@core/jump.js'
 import { isShut, toggleCard } from '../looks.js'
 import { mentions } from '../rules.js'
 import { toolsOn } from '../tools.js'
+import AskedTag from './AskedTag.vue'
 import CardFold from './CardFold.vue'
 import CardPicker from './CardPicker.vue'
 import CardShut from './CardShut.vue'
@@ -74,7 +75,7 @@ async function remove() {
         <InlinePick :can="ed.editable" :items="roleItems" :current="part.role" placeholder="пошук типу…" tip="Клік — інший тип" :propose="PROPOSE"
                     :save="(r) => save({ role: r })">
           <template #default="{ open }">
-            <span v-peek="open || !role.slug ? null : { kind: 'task', id: role.slug }" class="type" :title="role.slug ? null : role.desc">{{ (role.label || '').toLowerCase() }}<JudgeMark :claim="roleClaim" /></span>
+            <span v-peek="open || !role.slug ? null : { kind: 'task', id: role.slug }" class="type" :title="role.slug ? null : role.desc">{{ (role.label || '').toLowerCase() }}<JudgeMark :claim="roleClaim" /><AskedTag :slug="role.slug" :claim="roleClaim" /></span>
           </template>
         </InlinePick>
       </div>

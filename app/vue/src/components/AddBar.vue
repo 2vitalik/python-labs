@@ -5,47 +5,47 @@ import Icon from '@core/components/Icon.vue'
 import { aiShown, loadAi, setTab, tab } from '../ai.js'
 import { postClaim } from '../api.js'
 import { needsWhy } from '../asked.js'
-import { kindOf, vocab } from '../catalog.js'
+import { kindOf } from '../catalog.js'
 import { useEd } from '../ed.js'
-import { homeOf } from '../features.js'
-import { cardItems, roleItems, statItems, windowTypeItems } from '../items.js'
+import { plusOf } from '../gameAdd.js'
+import { addItems } from '../items.js'
 import { jump } from '@core/jump.js'
 import AddStep from './AddStep.vue'
 import AiPanel from './AiPanel.vue'
 import Picker from '@core/components/Picker.vue'
+import TaskAddSwap from './TaskAddSwap.vue'
 
 // one «＋ Додати» over the whole description (T270 §11): type what the game has — a type of entity, a type of window,
 // a parameter, a card — and it lands where its kind says. The «＋» of each section does the same within the section.
 // Everything this reader may be offered is here (T319): a thing of a feature not shown yet makes it appear, a closed
-// feature's things are not offered; a card «за запитом» asks its sentence in the second step (AddStep).
+// feature's things are not offered; a card «за запитом» asks its sentence in the second step (AddStep). A field's option
+// (T386) is set on the field as the plus on «Таски» sets it: the field is made if there is none, its section comes with it.
 // Beside it — «✨ Описати словами» (T291 §14): the switch shows only while the server offers the helper, and only on the
 // student's own game (not the sample's sandbox, not the teacher's edit of someone's game). Its caption names it (T301 §3):
 // one field that adds anything — and finds where it goes
 const emit = defineEmits(['open'])  // open(block, prefill): the form of a new entity | window | level | rule
 const ed = useEd()
 const step = ref(null)
+const swap = ref(null)  // a field's option that would replace the property's value: asked first
 const error = ref('')
 const own = computed(() => !ed.teacher && !ed.sandbox)
 const words = computed(() => own.value && aiShown.value && tab.value === 'words')
 onMounted(() => own.value && loadAi())
 
-const FORMS = [
-  { key: 'form:rule', title: 'Правило', icon: '⚡', desc: 'КОЛИ подія — ЯКЩО умова — ТО ефект', words: ['коли', 'якщо', 'взаємодія', 'подія', 'rule'], open: 'rule' },
-  { key: 'form:level', title: 'Рівень', icon: '🪜', desc: 'звідки береться, розмір, параметри, скриншот', words: ['мапа', 'карта', 'level'], open: 'level', feature: 'levels' },
-  { key: 'form:field', title: 'Поле', icon: '🗺️', desc: 'сітка, вид, час, керування', words: ['сітка', 'grid', 'field'], go: 'field', feature: 'field' },
-]
-const tag = (list, group, more = () => ({})) => list.map((it) => ({ ...it, key: `${group}:${it.key}`, group, ...more(it) }))
-const kindName = (t) => vocab.value.kinds[kindOf(t)] || 'картка'
-const offered = (feature) => !feature || ed.offers(feature)
-const items = computed(() => [
-  ...tag(roleItems(), 'Нова сутність — обери тип', (it) => ({ open: 'entity', prefill: { role: it.key } })),
-  ...tag(windowTypeItems(), 'Нове вікно — обери тип', (it) => ({ open: 'window', prefill: { task: it.key } })),
-  ...tag(FORMS.filter((f) => offered(f.feature)), 'Розділи опису'),
-  ...(offered('stats') ? tag(statItems(), 'Параметр сутності') : []),
-  ...cardItems(['mechanic', 'rule', 'element', 'field', 'level', 'game'], null, (t) => offered(homeOf(t)))
-    .map((it) => ({ ...it, hint: kindName(it.task), group: `${kindName(it.task)} · ${it.group}` })),
-])
+const items = computed(() => addItems((f) => !f || ed.offers(f), new Set(ed.claims.filter((c) => c.auto).map((c) => c.task))))
 const asks = (t) => needsWhy(t, !own.value)
+
+async function setOpt(plus, sure = false) {
+  if (plus.ask && !sure) return (swap.value = plus)
+  swap.value = null
+  try {
+    const field = await plus.run()
+    await ed.changed()
+    jump(`p-${field.id}`)
+  } catch (e) {
+    error.value = e.message
+  }
+}
 
 async function pick(it) {
   error.value = ''
@@ -57,6 +57,7 @@ async function pick(it) {
   if (it.go) return jump(it.go)
   if (it.stat) return (step.value = { stat: it.stat, part: ed.entities.length === 1 ? ed.entities[0].id : '', value: '' })
   const kind = kindOf(it.task)
+  if (kind === 'fieldopt') return setOpt(plusOf(it.task, { parts: ed.parts }))
   const why = asks(it.task)
   if (kind === 'rule' && !why) return emit('open', 'rule', { ...it.task.rule, card: it.task.slug })  // the card's template starts the rule
   if (why || kind === 'mechanic' || kind === 'element') {
@@ -84,11 +85,12 @@ async function pick(it) {
     </div>
     <AiPanel v-if="words" />
     <AddStep v-else-if="step" :step @done="step = null" />
+    <div v-else-if="swap" class="border rounded p-2 bg-body-tertiary"><TaskAddSwap :opt="swap.opt" @send="setOpt(swap, true)" @cancel="swap = null" /></div>
     <template v-else>
       <Picker :items placeholder="＋ Додати: що є в грі — «ворог», «життя», «пауза», «телепорт», «правило»…" @pick="pick" />
       <div class="form-text">
-        Швидке додавання: напиши своїми словами, що є в грі, — знайде тип сутності, тип вікна, параметр чи картку каталогу
-        і покладе на місце. Те саме роблять «＋» у секціях нижче.
+        Швидке додавання: напиши своїми словами, що є в грі, — знайде тип сутності чи вікна, параметр, властивість поля
+        чи картку каталогу і покладе на місце. Те саме роблять «＋» у секціях нижче.
       </div>
     </template>
     <div v-if="error" class="text-danger small">{{ error }}</div>

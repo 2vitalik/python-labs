@@ -39,11 +39,13 @@ const SCOPES = {
   windows: { only: (t) => ['window', 'element'].includes(kindOf(t)), zone: 'interface', sub: 'menus' },
   ...Object.fromEntries(ZONES.map((z) => [z.id, { only: inZones(z), zone: z.zones.length === 1 ? z.zones[0] : '' }])),
 }
+// «Таски» keep render and input under «Інтерфейс», the game keeps them on the field: the window says where they went (T386)
+const NOTES = { 'zone-interface': 'картки про рендер і ввід — у секції «🗺️ Поле»' }
 export function catalogOf(id) {
   const s = SCOPES[id], h = HEADS[id]
   if (!s) return null
   const query = { zone: h.zone, ...(s.sub ? { sub: s.sub } : {}) }
-  return { title: `Каталог · ${h.icon} ${h.title}`, only: s.only, zone: s.zone || '', to: { path: '/tasks', query } }
+  return { title: `Каталог · ${h.icon} ${h.title}`, only: s.only, zone: s.zone || '', note: NOTES[id], to: { path: '/tasks', query } }
 }
 
 const OF_PART = { entity: 'entities', window: 'windows', menu: 'windows', level: 'levels', field: 'field' }

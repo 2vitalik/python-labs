@@ -7,12 +7,13 @@ import { postClaim } from '../api.js'
 import { asked } from '../asked.js'
 import { addPart, addsMore, addStat, plusOf } from '../gameAdd.js'
 import { useGameCtx } from '../gameCtx.js'
-import { addable, addsTo, closedHome, drawn } from '../taskMeta.js'
+import { addable, addsTo, closedHome, closedWhy, drawn } from '../taskMeta.js'
 import { factorOf, factorText, roomFor } from '../tiers.js'
 import { user } from '@core/user.js'
 import TaskAddParams from './TaskAddParams.vue'
 import TaskAddPart from './TaskAddPart.vue'
 import TaskAddStat from './TaskAddStat.vue'
+import TaskAddSwap from './TaskAddSwap.vue'
 
 // the round mark in a card's header for a student with a game: the violet plus «у мою гру», the green tick once the card is
 // in (an entity type keeps a small plus beside it — «ще одну»; so does a card with repeats while one more still counts,
@@ -69,7 +70,7 @@ async function write(run) {
 
 <template>
   <span v-if="shown" class="marks" @click.stop>
-    <span v-if="closed" class="d-flex" title="ще готується"><button type="button" class="iact round add" disabled><Icon name="plus" /></button></span>
+    <span v-if="closed" class="d-flex" :title="closedWhy(task)"><button type="button" class="iact round add" disabled><Icon name="plus" /></button></span>
     <Pop v-else-if="canAdd" v-model="open" width="20rem">
       <template #trigger>
         <button type="button" class="iact round add" :class="{ more: inGame, ask: isAsked && !inGame }" :disabled="busy" @click="add"
@@ -82,13 +83,7 @@ async function write(run) {
                    @cancel="open = false" />
       <TaskAddParams v-else-if="plus.ask === 'params'" :task :busy :why="plus.why"
                      @send="(params, why) => write(() => postClaim({ task: task.slug, ...ctx.anchor, params, why }))" @cancel="open = false" />
-      <template v-else-if="plus.ask === 'replace'">
-        <div class="small mb-2">Зараз: «{{ plus.opt.now }}». Замінити на «{{ plus.opt.name }}»?</div>
-        <div class="d-flex gap-2">
-          <button type="button" class="btn btn-sm btn-success" :disabled="busy" @click="write(plus.run)"><Icon name="check" /> Замінити</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" @click="open = false">Скасувати</button>
-        </div>
-      </template>
+      <TaskAddSwap v-else-if="plus.ask === 'replace'" :opt="plus.opt" :busy @send="write(plus.run)" @cancel="open = false" />
       <div v-if="error" class="text-danger small" :class="{ 'mt-2': plus.ask }">{{ error }}</div>
     </Pop>
     <!-- the tick leads to the card's place in the game; a card that sits in several — to a list of them -->

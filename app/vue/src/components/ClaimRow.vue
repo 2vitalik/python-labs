@@ -20,7 +20,8 @@ import CoinBadge from './CoinBadge.vue'
 // coin at the end, as on «Таски»; what does not fit ends in «…» — the card under the mouse has it all (T284 §2) and says
 // what a click opens. The owner's trash stands at the very end of every row, as on a card's head (T301 §2): quieter until
 // the mouse is over the row, never an empty gap. `where` — name the anchor too, a click on it jumps there.
-// A claim of a card «за запитом» (T319) says «запит» by its coin, which waits; its sentence is in the panel
+// A claim of a card «за запитом» (T319) says «запит» by its coin, which waits; its sentence stands by it, cut to the room
+// left — whole under the mouse and in the panel (T386). The teacher's word shows under the line whatever the status
 const props = defineProps({ claim: Object, where: Boolean })
 const ed = useEd()
 const open = ref(false)
@@ -51,6 +52,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
             <span v-if="claim.auto" class="auto" title="тримається сама — з типу, параметра, властивості чи намальованого">авто</span>
             <span v-if="claim.shots?.length" class="text-secondary" :title="`є доказ: ${claim.shots.length}`"><Icon name="image" /></span>
             <a v-if="claim.link" :href="claim.link" target="_blank" rel="noopener" class="lnk" title="код" @click.stop><Icon name="link" /></a>
+            <span v-if="ask && claim.why" class="why" :title="claim.why">{{ claim.why }}</span>
             <span class="end">
               <span v-if="where && place" class="where" role="button" title="показати" @click.stop="jump(place.id)">{{ place.text }}</span>
               <span v-if="claim.status === 'accepted'" class="text-success" title="зараховано"><Icon name="done" /></span>
@@ -59,7 +61,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
               <CoinBadge :coin="info?.coin" :amount="info?.amount" :factor :class="{ waits: ask }" />
             </span>
           </div>
-          <div v-if="claim.status === 'returned' && claim.verdict" class="verdict">{{ claim.verdict }}</div>
+          <div v-if="claim.verdict" class="verdict" :class="claim.status">Викладач: {{ claim.verdict }}</div>
         </div>
       </template>
       <ClaimPop :claim @close="open = false" />
@@ -102,5 +104,10 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
 .end { display: inline-flex; align-items: baseline; gap: .4rem; margin-left: auto; }
 .where { max-width: 14rem; overflow: hidden; font-size: .74rem; text-overflow: ellipsis; white-space: nowrap; }
 .where:hover { text-decoration: underline; }
-.verdict { font-size: .75rem; color: var(--bs-danger-text-emphasis); }
+.verdict { font-size: .75rem; color: var(--bs-secondary-color); }
+.verdict.returned { color: var(--bs-danger-text-emphasis); }
+/* the student's sentence of a request stands by «запит»: the free space goes before it, and it gives way first */
+.why { flex-shrink: 5; min-width: 2.5rem; max-width: 18rem; margin-left: auto; overflow: hidden; font-style: italic; color: var(--bs-secondary-color);
+       text-overflow: ellipsis; }
+.why + .end { margin-left: 0; }
 </style>

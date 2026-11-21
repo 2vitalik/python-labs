@@ -18,6 +18,7 @@ import { toolsOn } from '../tools.js'
 import { useJumps } from '../windowJumps.js'
 import '../partCard.css'
 import '../windowTone.css'
+import AskedTag from './AskedTag.vue'
 import CardFold from './CardFold.vue'
 import CardPicker from './CardPicker.vue'
 import CardShut from './CardShut.vue'
@@ -44,6 +45,7 @@ const error = ref('')
 const type = computed(() => ed.info(props.part.task))
 const menu = computed(() => ed.menus.find((m) => m.window === props.part.id))
 const claims = computed(() => ed.claimsOf(props.part.id).filter((c) => !c.auto))
+const typeClaim = computed(() => ed.claimsOf(props.part.id).find((c) => c.auto && c.task === props.part.task))
 const tone = computed(() => toneOf(props.part))
 const jumps = useJumps()
 const shut = computed(() => !tools.value && isShut(props.part.id, 'windows'))
@@ -78,6 +80,7 @@ async function remove() {
           <template #default="{ open }">
             <span v-peek="open || !type ? null : { kind: 'task', id: part.task }" class="badge border fw-normal text-secondary wtype">
               <CardSign v-if="type" :task="type" /><span class="t">{{ type?.title || part.task }}</span><CoinBadge :coin="type?.coin" :amount="type?.amount" /></span>
+            <AskedTag :slug="part.task" :claim="typeClaim" />
           </template>
         </InlinePick>
       </div>

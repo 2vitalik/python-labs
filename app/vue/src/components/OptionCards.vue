@@ -4,14 +4,21 @@ import { computed } from 'vue'
 import Icon from '@core/components/Icon.vue'
 import { vPeek } from '@core/peek.js'
 import { COINS } from '../catalog.js'
+import { useEd } from '../ed.js'
+import AskedTag, { ownAsked } from './AskedTag.vue'
 import OptionInfo from './OptionInfo.vue'
 
 // the options of one property as tiles, all in sight (T270 §8: no dropdowns); `multi` — the model is a list; `compact` —
-// small tiles, as many in a row as fit, a word and its icon only: the description and the coin come under the mouse (T294 §23)
+// small tiles, as many in a row as fit, a word and its icon only: the description and the coin come under the mouse (T294 §23).
+// Compact, on the owner's editor, the options «за запитом» (T386) make a row of their own after the core ones: dashed,
+// behind their quiet word — the coin of such a choice waits for the teacher
 const model = defineModel({ type: [String, Array], default: '' })
 const p = defineProps({ options: { type: Object, default: () => ({}) }, multi: Boolean, compact: Boolean })
+const ed = useEd()
 // vocab.field options are cards { label, icon, desc, coin, slug }, vocab.level ones are plain labels
 const tiles = computed(() => Object.entries(p.options).map(([v, o]) => ({ v, ...(typeof o === 'string' ? { label: o } : o) })))
+const asks = (t) => !!t.slug && ownAsked(ed, t.slug)
+const rows = computed(() => [tiles.value.filter((t) => !asks(t)), tiles.value.filter(asks)].filter((r) => r.length))
 const list = () => [].concat(model.value || [])
 const on = (v) => (p.multi ? list().includes(v) : model.value === v)
 function click(v) {
@@ -21,11 +28,14 @@ function click(v) {
 </script>
 
 <template>
-  <div v-if="compact" class="d-flex flex-wrap gap-1">
-    <button v-for="t in tiles" :key="t.v" v-peek="t.slug ? { kind: 'task', id: t.slug } : null" type="button" class="opt small-opt"
-            :class="{ on: on(t.v) }" :aria-pressed="on(t.v)" :title="t.slug ? null : t.desc || null" @click="click(t.v)">
-      <span class="head"><span v-if="t.icon">{{ t.icon }}</span>{{ t.label }}</span>
-    </button>
+  <div v-if="compact" class="vstack gap-1">
+    <div v-for="row in rows" :key="row[0].v" class="d-flex flex-wrap align-items-center gap-1">
+      <AskedTag v-if="asks(row[0])" :slug="row[0].slug" class="ms-0" />
+      <button v-for="t in row" :key="t.v" v-peek="t.slug ? { kind: 'task', id: t.slug } : null" type="button" class="opt small-opt"
+              :class="{ on: on(t.v), ask: asks(t) }" :aria-pressed="on(t.v)" :title="t.slug ? null : t.desc || null" @click="click(t.v)">
+        <span class="head"><span v-if="t.icon">{{ t.icon }}</span>{{ t.label }}</span>
+      </button>
+    </div>
   </div>
   <div v-else class="d-flex flex-wrap gap-1">
     <!-- «ⓘ» is the tile's neighbour laid over its corner, not its child: no button inside a button, and its click selects nothing -->
@@ -65,4 +75,7 @@ function click(v) {
 /* compact: the tile is as wide as its word; chosen — the same green */
 .small-opt { flex: 0 0 auto; padding: .15rem .5rem; }
 .small-opt .head { font-weight: 500; }
+/* «за запитом»: dashed and pale, as such a card on «Таски» */
+.small-opt.ask { border-style: dashed; }
+.small-opt.ask:not(.on) .head { opacity: .72; }
 </style>

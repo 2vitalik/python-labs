@@ -18,7 +18,8 @@ import CoinBadge from './CoinBadge.vue'
 // panel, as ClaimRow does, and the owner's trash ends the row — always there, quieter until the mouse is over it (T301 §2).
 // The owner writes the link and the note right in their cells (T306): a click beside the link — its address in place, a
 // click on the link itself still leads there. Its columns are the table's (`--cols`, SubzoneRows); on a phone the card
-// takes a line of its own. A card «за запитом» (T319) says «запит», as ClaimRow does
+// takes a line of its own. A card «за запитом» (T319) says «запит» and the student's sentence, the teacher's word shows
+// under the row whatever the status — as ClaimRow does (T386)
 const props = defineProps({ claim: Object })
 const ed = useEd()
 const open = ref(false)
@@ -49,7 +50,8 @@ const tip = computed(() => {
               {{ info?.title || claim.task }}
               <span v-if="ptext" class="muted">{{ ptext }}</span>
               <span v-if="missing" class="need" title="картка чекає обовʼязкових параметрів">параметри?</span>
-              <span v-if="ask" class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span>
+              <span v-if="ask" class="askline"><span class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span><span
+                v-if="claim.why" class="why" :title="claim.why">{{ claim.why }}</span></span>
               <span v-if="noWhy" class="miss" title="картка за запитом чекає речення: що саме у грі це робить — клік по рядку">бракує пояснення</span>
             </span>
           </span>
@@ -73,7 +75,7 @@ const tip = computed(() => {
               <DelButton :what="`заявку «${info?.title || claim.task}»`" title="Видалити заявку" @yes="remove" />
             </span>
           </span>
-          <div v-if="claim.status === 'returned' && claim.verdict" class="verdict">{{ claim.verdict }}</div>
+          <div v-if="claim.verdict" class="verdict" :class="claim.status">Викладач: {{ claim.verdict }}</div>
         </div>
       </template>
       <ClaimPop :claim :link-first="!claim.link" @close="open = false" />
@@ -101,6 +103,9 @@ const tip = computed(() => {
 .need { padding: 0 .3rem; border-radius: .25rem; background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); font-size: .72rem; }
 .miss { color: var(--act-miss); font-size: .72rem; white-space: nowrap; }
 .ask { padding: 0 .25rem; border: 1px dashed var(--bs-border-color); border-radius: .25rem; color: var(--bs-secondary-color); font-size: .68rem; }
+/* «запит» and the student's sentence go together: on the title's line if they fit, else on the next, the sentence cut to it */
+.askline { display: inline-flex; align-items: baseline; gap: .35rem; max-width: 100%; }
+.why { min-width: 0; overflow: hidden; font-style: italic; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }
 .waits { opacity: .5; }  /* the coin of a request is not counted yet */
 .note { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-style: italic; color: var(--bs-secondary-color); }
 .note.open { display: block; overflow: visible; }  /* the field in place shows the whole note */
@@ -111,7 +116,8 @@ const tip = computed(() => {
 /* the trash of every list (ClaimRow): full size, its height given back so the row keeps the text's */
 .del-slot :deep(.trash) { margin-block: -.25rem; font-size: 1rem; opacity: .5; }
 .tr:hover .del-slot :deep(.trash), .del-slot:focus-within :deep(.trash) { opacity: 1; }
-.verdict { grid-column: 1 / -1; font-size: .75rem; color: var(--bs-danger-text-emphasis); }
+.verdict { grid-column: 1 / -1; font-size: .75rem; color: var(--bs-secondary-color); }
+.verdict.returned { color: var(--bs-danger-text-emphasis); }
 @media (max-width: 575px) {
   .tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; row-gap: .1rem; }
   .card-cell { grid-column: 1 / -1; }
