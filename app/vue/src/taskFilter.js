@@ -3,7 +3,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { asked } from './asked.js'
 import { aliasesOf, kidsOf, tasks, zones } from './catalog.js'
-import { isMore, stateOf } from './coreMode.js'
+import { askedKids, isMore, stateOf, withAsked } from './coreMode.js'
 import { norm } from '@core/search.js'
 
 // the filter of a catalog not on /tasks (T318, CatalogWindow): its state lives in an object, not in the address —
@@ -16,12 +16,12 @@ export function useTaskQuery() {
   const route = useRoute()
   return computed(() => (local ? local.q : route.query.q) || '')
 }
-// «Основа · Усі» (coreMode.js): its state — the window's own or the page's — and whether the cards «за запитом» wait
-// behind their rows now: a search by words finds among all of them
+// «Основа · За запитом · Усі» (coreMode.js): its state — the window's own or the page's; whether the cards «за запитом» wait
+// behind their rows now (a search by words finds among all of them) or are all there is
 export function useCardsMode() {
   const s = stateOf(inject(KEY, null))
   const q = useTaskQuery()
-  return { s, coreOnly: computed(() => !s.all && !q.value) }
+  return { s, coreOnly: computed(() => s.show === 'core' && !q.value), askedOnly: computed(() => s.show === 'asked') }
 }
 
 export function useTaskFilter(fixedGame = '') {
@@ -29,7 +29,7 @@ export function useTaskFilter(fixedGame = '') {
   const router = useRouter()
   const local = inject(KEY, null)
   const src = computed(() => local || route.query)
-  const { s: mode, coreOnly } = useCardsMode()
+  const { s: mode, coreOnly, askedOnly } = useCardsMode()
   const hidden = (t) => coreOnly.value && asked(t)
 
   const f = computed(() => ({
@@ -50,13 +50,14 @@ export function useTaskFilter(fixedGame = '') {
   // a family is in when one of its cards is
   const inScope = (t) => !local?.only || local.only(t) || (kidsOf.value[t.slug] || []).some(local.only)
 
+  // under «За запитом» a family is searched by its variants «за запитом» only: the others are not on the page
   function matches(t) {
-    if (!inScope(t)) return false
+    if (!inScope(t) || (askedOnly.value && !withAsked(t))) return false
     if (f.value.game === 'universal') { if (t.games.length) return false }
     else if (f.value.game && !t.games.includes(f.value.game)) return false
     if (f.value.algo && !t.tags.includes('algo')) return false
     if (!f.value.q) return true
-    const kids = kidsOf.value[t.slug] || []
+    const kids = askedOnly.value ? askedKids(t) : kidsOf.value[t.slug] || []
     const hay = norm([t.title, t.slug, t.description, ...t.tags, ...aliasesOf(t),
                       ...kids.map((k) => `${k.title} ${k.description} ${aliasesOf(k).join(' ')}`)].join(' '))
     return hay.includes(norm(f.value.q))

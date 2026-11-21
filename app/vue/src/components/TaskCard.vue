@@ -23,16 +23,17 @@ import TierBadge from './TierBadge.vue'
 // a card of the catalog: a click on the header unfolds it. Unfolded, the teacher changes the title and the price where they
 // read (T306) — elsewhere on the header a click folds it back; the pencil turns it into its form in place and back.
 // A card «за запитом» (T319) is pale in a dashed frame; in a family that is partly in the core its variants «за запитом»
-// wait behind a row under «Основа», as a subcategory's do
+// wait behind a row under «Основа», as a subcategory's do, and are all the family shows under «За запитом» (T386)
 const props = defineProps({ task: Object })
 const ctx = useGameCtx()
 const admin = computed(() => user.value?.status === 'admin')
 const q = useTaskQuery()
 const kids = computed(() => kidsOf.value[props.task.slug] || [])
 const isAsked = computed(() => asked(props.task))
-const { s: mode, coreOnly } = useCardsMode()
+const { s: mode, coreOnly, askedOnly } = useCardsMode()
 const kidsMore = computed(() => (coreOnly.value && !isAsked.value ? kids.value.filter(asked).length : 0))
-const kidsShown = computed(() => (kidsMore.value && !isMore(mode, props.task.slug) ? kids.value.filter((k) => !asked(k)) : kids.value))
+const kidsShown = computed(() => (askedOnly.value ? kids.value.filter(asked)
+  : kidsMore.value && !isMore(mode, props.task.slug) ? kids.value.filter((k) => !asked(k)) : kids.value))
 const scope = computed(() => `${props.task.zone}/${props.task.subzone}`)
 const open = ref(isUnfolded(scope.value))
 const editing = ref(false)

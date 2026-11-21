@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 
 import Sheet from '@core/components/Sheet.vue'
 import { placesOf } from '../claimPlace.js'
-import { allRemembered } from '../coreMode.js'
+import { showRemembered } from '../coreMode.js'
 import { useEd } from '../ed.js'
 import { provideGameCtx } from '../gameCtx.js'
 import { jump } from '@core/jump.js'
@@ -20,9 +20,9 @@ const open = defineModel({ type: Boolean, default: false })
 const props = defineProps({ scope: Object })
 const ed = useEd()
 const router = useRouter()
-// `all`, `more` — «Основа · Усі» of its own (coreMode.js), starting from the reader's choice on «Таски»
-const filter = reactive({ q: '', game: '', algo: '', zone: '', sub: '', only: null, all: false, more: {} })
-watch(() => open.value && props.scope, (s) => s && Object.assign(filter, { q: '', game: '', algo: '', zone: s.zone || '', sub: '', only: s.only, all: allRemembered(), more: {} }))
+// `show`, `more` — «Основа · За запитом · Усі» of its own (coreMode.js), starting from the reader's choice on «Таски»
+const filter = reactive({ q: '', game: '', algo: '', zone: '', sub: '', only: null, show: 'core', more: {} })
+watch(() => open.value && props.scope, (s) => s && Object.assign(filter, { q: '', game: '', algo: '', zone: s.zone || '', sub: '', only: s.only, show: showRemembered(), more: {} }))
 provideTaskFilter(filter)
 
 const anchor = computed(() => props.scope?.anchor)
