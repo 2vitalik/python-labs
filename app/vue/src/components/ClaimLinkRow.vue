@@ -102,7 +102,8 @@ const tip = computed(() => {
 .add:hover { text-decoration: underline; }
 .need { padding: 0 .3rem; border-radius: .25rem; background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); font-size: .72rem; }
 .miss { color: var(--act-miss); font-size: .72rem; white-space: nowrap; }
-.ask { padding: 0 .25rem; border: 1px dashed var(--bs-border-color); border-radius: .25rem; color: var(--bs-secondary-color); font-size: .68rem; }
+.ask { padding: 0 .25rem; border: 1px dashed var(--bs-border-color); border-radius: .25rem; color: var(--bs-secondary-color); font-size: .68rem;
+       flex-shrink: 0; white-space: nowrap; }  /* beside a long sentence the word keeps its width */
 /* «запит» and the student's sentence go together: on the title's line if they fit, else on the next, the sentence cut to it */
 .askline { display: inline-flex; align-items: baseline; gap: .35rem; max-width: 100%; }
 .why { min-width: 0; overflow: hidden; font-style: italic; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }

@@ -95,7 +95,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
 .params, .lnk, .where { color: var(--bs-secondary-color); }
 .need { padding: 0 .3rem; border-radius: .25rem; background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); font-size: .72rem; }
 .miss { color: var(--act-miss); font-size: .72rem; }
-.ask { padding: 0 .25rem; border: 1px dashed var(--bs-border-color); border-radius: .25rem; color: var(--bs-secondary-color); font-size: .68rem; }
+.ask { padding: 0 .25rem; border: 1px dashed var(--bs-border-color); border-radius: .25rem; color: var(--bs-secondary-color); font-size: .68rem; white-space: nowrap; }
 .waits { opacity: .5; }  /* the coin of a request is not counted yet */
 .note { min-width: 3rem; overflow: hidden; padding: 0 .25rem; border-radius: .25rem; background: color-mix(in srgb, var(--bs-warning) 16%, var(--bs-body-bg));
         font-style: italic; text-overflow: ellipsis; white-space: nowrap; }

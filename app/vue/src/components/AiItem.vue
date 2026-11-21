@@ -87,6 +87,7 @@ const body = computed(() => ({ data: props.item.data, ...(props.item.group === '
 .acts { display: flex; align-items: center; gap: .15rem; flex-shrink: 0; }
 /* an action with its word: the quiet icon button, as wide as the word needs */
 .acts .iact { width: auto; gap: .2rem; padding: 0 .4rem; font-size: .78rem; }
+.acts .iact:disabled { opacity: .4; pointer-events: none; }  /* stopped: it neither looks nor answers as a live one */
 .state { font-size: .78rem; white-space: nowrap; }
 .link { padding: 0; border: 0; background: none; color: var(--bs-link-color); font-size: inherit; }
 .link:hover { text-decoration: underline; }
