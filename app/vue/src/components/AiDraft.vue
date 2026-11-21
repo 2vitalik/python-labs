@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import Icon from '@core/components/Icon.vue'
 import { plural } from '@core/plural.js'
 import { addable, apply, GROUPS, mark, tally } from '../ai.js'
+import { shutOf } from '../aiFeatures.js'
 import { useEd } from '../ed.js'
 import AiGroup from './AiGroup.vue'
 
@@ -19,7 +20,9 @@ const words = ref(false)  // the student's text shown
 const busy = ref(false)
 const error = ref('')
 const groups = computed(() => GROUPS.map((g) => ({ ...g, items: props.draft.items.filter((it) => it.group === g.key) })).filter((g) => g.items.length))
-const ready = computed(() => props.draft.items.filter((it) => addable(props.draft, it)).map((it) => it.key))
+// a proposal that opens a feature the teacher closed waits (T386)
+const can = (it) => it && addable(props.draft, it) && !shutOf(ed, props.draft, it)
+const ready = computed(() => props.draft.items.filter(can).map((it) => it.key))
 const when = computed(() => new Date(props.draft.at).toLocaleString('uk-UA', { dateStyle: 'medium', timeStyle: 'short' }))
 const summary = computed(() => {
   const n = props.draft.items.length, c = t.value
@@ -39,7 +42,9 @@ async function run(job) {
     busy.value = false
   }
 }
-const add = (keys) => run(async () => {
+const add = (all) => run(async () => {
+  const keys = all.filter((k) => can(props.draft.items.find((x) => x.key === k)))  // a group's «додати всі» names them all
+  if (!keys.length) return
   const r = await apply(props.draft, keys)
   await ed.changed()
   if (r.skipped?.length) error.value = `Не додано: ${r.skipped.slice(0, 5).join('; ')}`

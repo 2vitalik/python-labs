@@ -3,14 +3,17 @@ import { computed } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import { addable } from '../ai.js'
+import { shutOf } from '../aiFeatures.js'
 import { zones } from '../catalog.js'
+import { useEd } from '../ed.js'
 import AiItem from './AiItem.vue'
 
 // one group of a draft's proposals under the heading of its section in the description — its icon, its category's colour
 // (T278 §9), how many — and «додати всі» for the open ones. `group` — {key, icon, title, zone, items}
 const props = defineProps({ group: Object, draft: Object, busy: Boolean })
 const emit = defineEmits(['add', 'mark'])
-const ready = computed(() => props.group.items.filter((it) => addable(props.draft, it)).map((it) => it.key))
+const ed = useEd()
+const ready = computed(() => props.group.items.filter((it) => addable(props.draft, it) && !shutOf(ed, props.draft, it)).map((it) => it.key))
 const color = computed(() => zones.value[props.group.zone]?.color || (props.group.key === 'unknown' ? 'var(--bs-warning)' : 'var(--bs-secondary-color)'))
 </script>
 

@@ -1,12 +1,14 @@
 // «?ai=mock» in a dev build (ai.js): the panel of «Описати словами» without the backend and the key. One draft is the maze
-// of app/api/ai/examples.json laid out by hand in the contract's Item form, another an older round already sorted out;
+// of app/api/ai/examples.json laid out by hand in the contract's Item form (plus a stone and a stopwatch: cards «за запитом»,
+// T386), another an older round already sorted out;
 // «Розібрати» answers the maze again (a text with «помилка» — the error of a spent limit), apply and state change it here
 const item = (key, group, data, quote, more = {}) => ({ key, group, data, quote, hint: '', needs: [], state: 'open', made: '', ...more })
 const rule = (when, then, more = {}) => ({ when, then, ...more })
 const TEXT = 'Гра — лабіринт. Гравець ходить стрілками на одну клітинку за раз. Є стіни, через них не пройти. По лабіринту лежать ключі: '
   + 'наступив на ключ — він зникає, і відчиняються двері. Коли зібрав усі ключі, відкривається вихід; зайшов у вихід — перемога, '
   + 'показується вікно «Перемога». На старті головне меню: «Грати» і «Вийти». Поле 17 на 7, лабіринт один, малював сам. '
-  + 'Збоку показую, скільки ключів зібрано. Потім ще хочу зробити туман війни і, може, збереження.'
+  + 'Збоку показую, скільки ключів зібрано. Гравець може кинути камінь — той летить на 5 клітинок по прямій. '
+  + 'Згори йде секундомір: скільки часу минуло. Потім ще хочу зробити туман війни і, може, збереження.'
 
 const maze = (id, text = TEXT) => ({ id, at: new Date().toISOString(), text, model: 'mock', cost: 0.012, error: '', items: [
   item('f', 'field', { control: ['direct'], size: '17×7' }, 'Поле 17 на 7'),
@@ -15,6 +17,9 @@ const maze = (id, text = TEXT) => ({ id, at: new Date().toISOString(), text, mod
   item('e3', 'entity', { title: 'Ключ', role: 'pickup', description: 'Зникає, коли на нього наступити; відчиняє двері' }, 'По лабіринту лежать ключі'),
   item('e4', 'entity', { title: 'Двері', role: 'gate', description: 'Відчиняються, коли зібрано ключ', states: ['зачинені', 'відчинені'] }, 'він зникає, і відчиняються двері'),
   item('e5', 'entity', { title: 'Вихід', role: 'gate', description: 'Відкривається, коли зібрано всі ключі', states: ['зачинений', 'відчинений'] }, 'Коли зібрав усі ключі, відкривається вихід'),
+  // a type and a stat «за запитом» (T386): the form claims them, the coin waits for the teacher
+  item('e6', 'entity', { title: 'Камінь', role: 'projectile', description: 'Летить по прямій', stats: [{ key: 'range', value: '5' }] },
+    'Гравець може кинути камінь — той летить на 5 клітинок по прямій'),
   item('r1', 'rule', rule({ kind: 'input', action: '↑', a: 'Гравець' }, [{ kind: 'move', a: '@a', dir: 'up' }], { note: 'так само ↓ ← →', claims: ['move-4dir'] }),
     'Гравець ходить стрілками на одну клітинку за раз', { needs: ['e1'] }),
   item('r2', 'rule', rule({ kind: 'contact', a: 'Гравець', b: 'Стіна' }, [{ kind: 'block' }], { claims: ['impassable-cells'] }), 'Є стіни, через них не пройти', { needs: ['e1'] }),
@@ -27,6 +32,7 @@ const maze = (id, text = TEXT) => ({ id, at: new Date().toISOString(), text, mod
   item('w2', 'window', { title: 'Гра', task: 'game-screen', description: 'Лабіринт; збоку — скільки ключів зібрано', claims: ['goal-counter'] }, 'Збоку показую, скільки ключів зібрано'),
   item('w3', 'window', { title: 'Перемога', task: 'end-screen' }, 'показується вікно «Перемога»'),
   item('l1', 'level', { title: 'Лабіринт', description: 'Один лабіринт, намальований вручну', mode: 'hand', count: '1', size: '17×7' }, 'лабіринт один, малював сам'),
+  item('c1', 'claim', { slug: 'elapsed-timer' }, 'Згори йде секундомір: скільки часу минуло'),
   item('u1', 'unknown', { why: 'це план, а не те, що вже є в грі, — додай, коли зробиш', candidates: ['fog-of-war', 'save-game'] },
     'Потім ще хочу зробити туман війни і, може, збереження'),
 ] })
