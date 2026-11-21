@@ -1,0 +1,480 @@
+<title>Стенди #390 рев’ю</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column; maps, flows, cards and phones stack on narrow screens. Same look as the #126, #134, #352 and #354 review pages. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6;
+  --accent: #c94f18; --accent-soft: #fbe8dd; --brown: #b85a18;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --shot-bg: #ffffff; --scrim: rgba(20, 22, 25, 0.88); --scrim-ink: #e8e6e3;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+    --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+  --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 56px 0 10px; display: flex; gap: 12px; align-items: baseline; }
+h3 { font-size: 1.12rem; margin: 28px 0 8px; }
+h4 { font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-family: var(--font-mono); font-size: 0.9rem; color: var(--surface); background: var(--brown); border-radius: 6px; padding: 2px 9px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.lead { color: var(--muted); max-width: 78ch; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--ok); background: var(--surface); border-radius: 10px; padding: 16px 20px; }
+.verdict ul { margin: 6px 0 0; padding-left: 20px; }
+.verdict li { margin: 4px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 16px 0 0; }
+.tile { background: var(--ok-soft); border-radius: 10px; padding: 10px 14px; }
+.tile b { display: block; font: 800 1.9rem/1.1 var(--font-head); color: var(--ok); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.88rem; }
+.wait { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+.wait > b { font-family: var(--font-head); font-size: 0.85rem; margin-right: 4px; }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.chip { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.big { font-size: 0.85rem; padding: 3px 12px; white-space: normal; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; margin: 14px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.box.now { border-color: var(--ok); }
+.box.miss { border-color: var(--warn); }
+.box h4 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box ul { margin: 6px 0 0; padding-left: 18px; }
+.box li { margin: 3px 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); }
+table.grid th, table.grid td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.grid th { background: var(--code); font-family: var(--font-head); font-size: 0.82rem; }
+table.grid td.c { white-space: nowrap; }
+table.grid tr.first td { background: var(--warn-soft); }
+/* site map: a column per section, a node per address; new nodes green, gone ones struck */
+.maps { display: grid; gap: 14px; margin: 14px 0; }
+.map { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.map > header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.map > header h4 { margin: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { min-width: 0; }
+.col h5 { font: 700 0.82rem var(--font-head); margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.node { border: 1px solid var(--line); background: var(--code); border-radius: 8px; padding: 5px 9px; margin: 0 0 6px; font-size: 0.84rem; line-height: 1.35; }
+.node code { background: none; padding: 0; font-size: 0.8rem; }
+.node small { display: block; color: var(--muted); font-size: 0.76rem; }
+.node.new { border-color: var(--ok); background: var(--ok-soft); }
+.node.gone { color: var(--muted); border-style: dashed; }
+.node.gone code { text-decoration: line-through; }
+.node.lock { border-color: var(--warn); background: var(--warn-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: var(--code); }
+.legend .l-new::before { border-color: var(--ok); background: var(--ok-soft); }
+.legend .l-lock::before { border-color: var(--warn); background: var(--warn-soft); }
+.legend .l-gone::before { border-style: dashed; }
+/* flow: a row per path, its steps as a chain of arrows */
+.flow { display: grid; grid-template-columns: 9rem 1fr; gap: 12px 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.flow > * { min-width: 0; }
+.flow .who { font-family: var(--font-head); font-weight: 700; font-size: 0.92rem; }
+.flow .who small { display: block; font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+.flow hr { grid-column: 1 / -1; border: 0; border-top: 1px dashed var(--line); margin: 2px 0; width: 100%; }
+ol.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; align-items: stretch; }
+ol.chain li { display: flex; align-items: center; }
+ol.chain li:not(:last-child)::after { content: "→"; color: var(--muted); font-weight: 600; padding: 0 8px; }
+.step { border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 8px; padding: 5px 10px; font-size: 0.88rem; line-height: 1.3; }
+.step b { display: block; font-weight: 600; }
+.step small { color: var(--muted); font-size: 0.76rem; }
+.step.gate { border-color: var(--warn); background: var(--warn-soft); }
+.was .step { border-color: var(--line); background: var(--code); }
+/* screenshots: one per card, stacked; a click opens the full picture */
+.shots { display: grid; gap: 22px; margin: 14px 0; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 18px; min-width: 0; }
+.shot header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.shot h4 { margin: 0; font-size: 1.02rem; }
+.shot dl { margin: 0 0 10px; display: grid; grid-template-columns: 6.5rem 1fr; gap: 3px 12px; font-size: 0.9rem; }
+.shot dt { color: var(--muted); font-weight: 600; font-size: 0.82rem; padding-top: 1px; }
+.shot dd { margin: 0; min-width: 0; }
+a.zoom { display: block; cursor: zoom-in; border-radius: 8px; }
+a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.zoom img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--shot-bg); }
+a.zoom.tall img { max-height: 760px; object-fit: cover; object-position: top; }
+a.zoom.mid { max-width: 760px; }
+a.zoom.phone { max-width: 300px; }
+a.zoom.tiny { max-width: 240px; display: inline-block; vertical-align: middle; }
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.phones figure { margin: 0; min-width: 0; }
+.phones figcaption { font-size: 0.82rem; color: var(--muted); margin: 0 0 6px; }
+.phones a.zoom.phone img { max-height: 620px; object-fit: cover; object-position: top; }
+.cut { color: var(--muted); font-size: 0.8rem; margin: 6px 0 0; }
+.zoombox { position: fixed; inset: 0; z-index: 50; background: var(--scrim); overflow: auto; cursor: zoom-out; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.zoombox img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--shot-bg); border-radius: 6px; }
+.zoombox p { color: var(--scrim-ink); text-align: center; font-size: 0.82rem; margin: 0 0 8px; }
+.honest { border-left: 5px solid var(--warn); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.cards > * { min-width: 0; }
+.rough { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.rough header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.rough h4 { margin: 0; }
+.rough p { font-size: 0.88rem; margin: 0 0 6px; }
+.rough .do { color: var(--muted); font-size: 0.84rem; margin: 0; }
+ol.next { padding-left: 22px; } ol.next li { margin: 6px 0; }
+@media (max-width: 700px) {
+  .flow { grid-template-columns: 1fr; }
+  .shot dl { grid-template-columns: 1fr; } .shot dt { margin-top: 4px; }
+}
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+/* T367: the night as a timeline — one row per session, one scale for all rows (25 h from 00:00 of 19.11) */
+.tl { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.tl-row { display: grid; grid-template-columns: 12.5rem 1fr; gap: 2px 14px; align-items: center; padding: 6px 0; }
+.tl-row > * { min-width: 0; }
+.tl-row + .tl-row { border-top: 1px dashed var(--line); }
+.tl-name { font: 700 0.88rem/1.3 var(--font-head); }
+.tl-name small { display: block; font: 400 0.76rem/1.35 var(--font-body); color: var(--muted); }
+.tl-track { position: relative; height: 22px; background: var(--code); border-radius: 5px; }
+.tl-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: var(--ok); min-width: 4px; }
+.tl-seg.cut { background: var(--bad); }
+.tl-seg.wake { background: var(--warn); }
+.tl-seg.aid { background: var(--info); }
+.tl-axis { position: relative; height: 18px; font: 0.72rem var(--font-mono); color: var(--muted); }
+.tl-axis span { position: absolute; transform: translateX(-50%); }
+.tl-axis span:first-child { transform: none; }
+.legend .l-ok::before { border-color: var(--ok); background: var(--ok); }
+.legend .l-cut::before { border-color: var(--bad); background: var(--bad); }
+.legend .l-wake::before { border-color: var(--warn); background: var(--warn); }
+.legend .l-aid::before { border-color: var(--info); background: var(--info); }
+/* a session as a card: the same five rows in the same order on each */
+.sess { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 16px; min-width: 0; }
+.sess header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 2px; }
+.sess h4 { margin: 0; font-size: 1.02rem; }
+.sess .when { color: var(--muted); font-size: 0.82rem; margin: 0 0 8px; }
+.sess dl { margin: 0; display: grid; grid-template-columns: 6.6rem 1fr; gap: 5px 12px; font-size: 0.9rem; }
+.sess dt { color: var(--muted); font-weight: 600; font-size: 0.8rem; padding-top: 2px; }
+.sess dd { margin: 0; min-width: 0; }
+.sess .links { margin: 10px 0 0; font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin: 14px 0; }
+/* steps of the night: a status, what to do, the command */
+ol.steps { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; counter-reset: st; }
+ol.steps > li { counter-increment: st; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 10px 46px; position: relative; min-width: 0; }
+ol.steps > li::before { content: counter(st); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--code); color: var(--muted); font: 600 0.8rem/24px var(--font-mono); text-align: center; }
+ol.steps > li.done { border-color: var(--ok); }
+ol.steps > li.done::before { content: "✓"; background: var(--ok-soft); color: var(--ok); }
+ol.steps > li.ask { border-color: var(--warn); }
+ol.steps > li b { font-family: var(--font-head); }
+ol.steps > li p { margin: 2px 0 0; font-size: 0.9rem; }
+ol.steps > li .src { color: var(--muted); font-size: 0.78rem; }
+pre.cmd { font: 0.82rem/1.5 var(--font-mono); background: var(--code); border-radius: 6px; padding: 8px 10px; margin: 6px 0 0; overflow-x: auto; white-space: pre; }
+/* words to say: the text itself and a copy button */
+.say { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+.say header { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.say h4 { margin: 0; }
+.say pre { font: 0.95rem/1.6 var(--font-body); white-space: pre-wrap; margin: 0; background: var(--code); border-radius: 8px; padding: 12px 14px; }
+button.copy { font: 600 0.8rem var(--font-head); color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* what a wake-up cost: bars on one scale, the number at the end */
+.bars { display: grid; grid-template-columns: 12.5rem 1fr 4.2rem; gap: 7px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; font-size: 0.88rem; }
+.bars > * { min-width: 0; }
+.bars i { display: block; height: 14px; border-radius: 4px; background: var(--warn); }
+.bars .n { font: 600 0.86rem var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.bars .sum { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 8px; color: var(--muted); }
+details.more { margin: 14px 0; }
+details.more > summary { cursor: pointer; font: 700 0.95rem var(--font-head); color: var(--accent); }
+.diff { font: 0.82rem/1.55 var(--font-mono); background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; margin: 8px 0 0; }
+.diff .del { color: var(--bad); } .diff .add { color: var(--ok); }
+a.zoom.strip img { aspect-ratio: 1200 / 60; object-fit: cover; object-position: top; }
+@media (max-width: 700px) {
+  .tl-row { grid-template-columns: 1fr; }
+  .sess dl { grid-template-columns: 1fr; } .sess dt { margin-top: 4px; }
+  .bars { grid-template-columns: 1fr 4.2rem; } .bars .who { grid-column: 1 / -1; margin-bottom: -4px; }
+}
+/* T375: a change — its two boxes, then its pictures; a phone shot beside a short text */
+.change { margin: 26px 0 34px; }
+.change > h3 { margin-top: 0; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+blockquote.old { margin: 8px 0 0; padding: 4px 12px; border-left: 3px solid var(--line); color: var(--muted); font-style: italic; font-size: 0.9rem; }
+.side { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 12px 18px; align-items: start; margin: 14px 0 0; }
+.side > * { min-width: 0; }
+.side p { font-size: 0.9rem; color: var(--muted); }
+.shot figure { margin: 12px 0 0; min-width: 0; }
+.shot figcaption { font-size: 0.82rem; color: var(--muted); margin: 0 0 6px; }
+/* the labs' colours */
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.sw { display: flex; gap: 10px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; min-width: 0; }
+.sw i { flex: none; width: 34px; height: 34px; border-radius: 8px; color: #fff; font: 700 0.95rem/34px var(--font-head); font-style: normal; text-align: center; }
+.sw b { display: block; font-family: var(--font-head); }
+.sw code { font-size: 0.78rem; }
+/* the questions: one line each */
+ul.qs { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 6px; }
+ul.qs li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px; font-size: 0.92rem; }
+ul.qs li.now { border-color: var(--warn); }
+ul.qs li > b:first-child { font-family: var(--font-mono); color: var(--brown); margin-right: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+@media (max-width: 560px) { .side { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page">
+<header>
+  <p class="kicker">python-labs · T390 · стенди й основний сайт</p>
+  <h1>Стенди #390 рев’ю</h1>
+  <p class="sub">гілка <code>ods</code> · 21.11.2026, ніч · імен студентів на сторінці нема</p>
+
+  <div class="verdict">
+    <p><b>Дедлайни тепер на основному сайті — <code>127.0.0.1:5030</code>.</b> Стенд — це друга копія сайту, яку агент піднімає собі для перевірки. Дивитись на неї тобі не треба було.</p>
+    <ul>
+      <li><b>Код на стенді не «живе».</b> Він у репозиторії, і основний сайт бачить його одразу.</li>
+      <li><b>Відрізнялись дані.</b> Свіжі подовження, опитування, репозиторії і звіти агента лежали лише в базі стенда. Тепер вони в основній базі; нічого не видалено, запасна копія є.</li>
+      <li><b>На решті стендів нема нічого справжнього, чого бракує основному сайту.</b> Там вигадані дані або копії основної бази.</li>
+      <li><b>Правило записано в <code>CLAUDE.md</code>:</b> результат показувати на основному сайті, стенд наприкінці сесії зупиняти.</li>
+    </ul>
+    <div class="tiles">
+      <div class="tile"><b>108</b><span>студентів: вердикти на <code>5030</code> і на стенді збіглись</span></div>
+      <div class="tile"><b>1</b><span>клітинка відрізняється — твоя стара позначка в деві</span></div>
+      <div class="tile"><b>0</b><span>справжнього, що є лише на стендах</span></div>
+      <div class="tile"><b>6</b><span>старих стендів досі працюють, плюс телефонний проксі</span></div>
+      <div class="tile"><b>14</b><span>комітів ще не на сервері, усі від 21.11</span></div>
+    </div>
+    <div class="wait"><b>Чекає тебе</b><span class="chip big warn">зупинити стенди (Q1–Q3)</span><span class="chip big warn">види «Зводу» ods (Q4)</span><span class="chip big warn">текст правила (Q5)</span></div>
+  </div>
+
+  <nav class="toc" aria-label="Зміст">
+    <a href="#what">Що таке стенд</a>
+    <a href="#due">Дедлайни: було / стало</a>
+    <a href="#rest">Решта стендів</a>
+    <a href="#lag">Де відстає основна база</a>
+    <a href="#rule">Правило</a>
+    <a href="#proof">Як перевірено</a>
+    <a href="#next">Що далі</a>
+  </nav>
+</header>
+
+<h2 id="what"><span class="num">1</span>Що таке стенд</h2>
+<p class="lead">Кілька сесій працюють в одному репозиторії одночасно. Щоб клацати сценарії, сіяти вигаданих студентів і нічого не зламати в тебе, агент піднімає собі окрему копію сайту. Відрізняється вона не лише портом.</p>
+<div class="pair">
+  <div class="box now"><h4>Основний дев-сайт <span class="chip ok">дивишся сюди</span></h4>
+    <ul>
+      <li><b>Адреса:</b> python <code>5030</code>, ods <code>5035</code></li>
+      <li><b>Код:</b> робоче дерево репозиторію, оновлюється сам</li>
+      <li><b>База:</b> <code>python_labs</code>, <code>ods</code></li>
+      <li><b>Вхід:</b> Google, твій обліковий запис</li>
+      <li><b>Telegram:</b> справжній бот, алерти йдуть</li>
+    </ul></div>
+  <div class="box"><h4>Стенд <span class="chip off">риштування агента</span></h4>
+    <ul>
+      <li><b>Адреса:</b> інший порт — <code>5031</code>…<code>5039</code>, <code>5237</code></li>
+      <li><b>Код:</b> те саме дерево або застигла копія коміту в тимчасовій теці</li>
+      <li><b>База:</b> своя — <code>python_labs_t340_stand</code>, <code>ods_t375_stand</code>…</li>
+      <li><b>Вхід:</b> без пароля, вигаданий адмін, своя cookie</li>
+      <li><b>Telegram:</b> токен порожній — нічого не шле</li>
+    </ul></div>
+</div>
+<p><b>Де зберігається стенд:</b> скрипти запуску — <code>.dev/.drafts/T&lt;NN&gt;/stand/</code> (поза git); копія коду — <code>/private/tmp/…</code>, зникає після перезавантаження; база — та сама локальна Mongo, інша назва.</p>
+
+<h3>Де щось може «бути зробленим» — три шари</h3>
+<div class="flow">
+  <div class="who">Код<small>одна правда — репозиторій</small></div>
+  <ol class="chain">
+    <li><div class="step"><b>правка агента</b><small>робоче дерево</small></div></li>
+    <li><div class="step"><b>основний дев-сайт</b><small>бачить одразу</small></div></li>
+    <li><div class="step gate"><b>сервер</b><small>після push і деплою</small></div></li>
+  </ol>
+  <hr>
+  <div class="who">Дані, було<small>у кожної копії своя база</small></div>
+  <ol class="chain was">
+    <li><div class="step"><b>сервер і репозиторії студентів</b><small>знімок, pull, звіти агента</small></div></li>
+    <li><div class="step"><b>база стенда</b><small><code>5039</code></small></div></li>
+    <li><div class="step"><b>основна база стара</b><small><code>5030</code> — знімок кінця жовтня</small></div></li>
+  </ol>
+  <hr>
+  <div class="who">Дані, стало<small>після цієї ночі</small></div>
+  <ol class="chain">
+    <li><div class="step"><b>сервер і репозиторії студентів</b><small>знімок, pull, звіти агента</small></div></li>
+    <li><div class="step"><b>основна база</b><small><code>5030</code> — дивишся тут</small></div></li>
+  </ol>
+</div>
+
+<h2 id="due"><span class="num">2</span>Дедлайни: було / стало</h2>
+<p class="lead">Дев-база виявилась старим знімком сервера з тими самими 108 студентами. Тому дані стенда долито поверх: додано й оновлено за поштою студента, нічого не стерто.</p>
+<div class="scroll"><table class="grid">
+  <tr><th>Що</th><th>Було на <code>5030</code></th><th>Долито зі стенда</th><th>Стало</th></tr>
+  <tr><td>Дедлайни</td><td class="c">1</td><td>дедлайн 2 — 13.11, 23:59</td><td class="c">2</td></tr>
+  <tr><td>Подовження і слово викладача</td><td class="c">1</td><td>43 нові</td><td class="c">44</td></tr>
+  <tr><td>Опитування</td><td class="c">3</td><td>8 нових, 3 оновлено</td><td class="c">11</td></tr>
+  <tr><td>Голоси</td><td class="c">175</td><td>683 — останній голос кожного в кожному опитуванні</td><td class="c">858</td></tr>
+  <tr><td>Репозиторії студентів</td><td class="c">51</td><td>35 нових, 51 оновлено</td><td class="c">86</td></tr>
+  <tr><td>Звіти агента</td><td class="c">10</td><td>158 нових, 10 оновлено</td><td class="c">168</td></tr>
+  <tr><td>Профілі студентів</td><td class="c">108</td><td>посилання GitHub у 40, перший вхід у 98, привʼязка бота в 94</td><td class="c">108</td></tr>
+</table></div>
+<p class="cut">Не чіпано: ігри, таски, запити, правила, пари, ігротека, тестові студенти, твій обліковий запис.</p>
+
+<div class="shots">
+  <article class="shot"><header><h4>«Звід» → «Дедлайн 1» на <code>5030</code></h4><span class="chip ok">64 · 24 · 20</span></header>
+    <dl><dt>Що видно</dt><dd>Підсумок той самий, що був на стенді: 64 так, 24 ні, 20 пограничних. Знімок обрізано над списком студентів.</dd></dl>
+    <a class="zoom" href="img/due1-5030.png"><img src="img/due1-5030.png" alt="Верх сторінки «Дедлайн 1» на основному сайті: 64 так, 24 ні, 20 пограничних"></a></article>
+  <article class="shot"><header><h4>«Звід» → «Дедлайн 2» на <code>5030</code></h4><span class="chip ok">49 · 35 · 24</span></header>
+    <dl><dt>Що видно</dt><dd>49 так, 35 ні, 24 пограничних; розкладка за випадками збігається зі звітом T384.</dd></dl>
+    <a class="zoom" href="img/due2-5030.png"><img src="img/due2-5030.png" alt="Верх сторінки «Дедлайн 2» на основному сайті: 49 так, 35 ні, 24 пограничних"></a></article>
+</div>
+
+<h3>Що варто знати</h3>
+<div class="cards">
+  <article class="rough"><header><h4>Запасна копія</h4><span class="chip ok">є шлях назад</span></header>
+    <p>Уся дев-база до змін лежить у <code>.dev/.drafts/T390/backup/</code>, 12 МБ.</p>
+    <p class="do">Повернути: <code>mongorestore --gzip --drop --nsInclude 'python_labs.*' .dev/.drafts/T390/backup/</code></p></article>
+  <article class="rough"><header><h4>Десять вигаданих номерів Telegram</h4><span class="chip warn">знай</span></header>
+    <p>Десятеро привʼязали бота на сервері вже після старого знімка. Їхніх справжніх номерів сервер не віддає, а голоси сайт чіпляє за номером.</p>
+    <p class="do">Поставив номери від 9 000 000 000 000 000: таких у Telegram нема, бот нікому за ними не напише.</p></article>
+  <article class="rough"><header><h4>Одна клітинка інакша</h4><span class="chip info">твоє</span></header>
+    <p>Позначка «питав» від 27.10 в одного студента є лише в деві; на сервері її нема.</p>
+    <p class="do">Не чіпав.</p></article>
+</div>
+
+<h2 id="rest"><span class="num">3</span>Решта стендів</h2>
+<p class="lead">Перевірено кожен: чи є код поза репозиторієм і чи є справжні дані, яких бракує основній базі. Відповідь всюди «ні».</p>
+<div class="sgrid">
+  <article class="sess"><header><h4>Дедлайни · T340, T384</h4><span class="chip warn">працює</span></header>
+    <p class="when"><code>5039</code>, Chrome <code>9341</code>, телефонний проксі <code>5037</code> · з 17.11</p>
+    <dl><dt>Код</dt><dd>копія коміту від 17.11, усе є в репозиторії</dd>
+      <dt>Дані</dt><dd>справжні — <b>тепер усі в основній базі</b></dd>
+      <dt>Висновок</dt><dd>для компʼютера не потрібен; працює лише заради входу з телефона — Q3</dd></dl></article>
+  <article class="sess"><header><h4>Лаби 1–3 ods · T375</h4><span class="chip warn">працює</span></header>
+    <p class="when"><code>5031</code> · з 20.11</p>
+    <dl><dt>Код</dt><dd>спільне дерево</dd>
+      <dt>Дані</dt><dd>копія основної бази з вигаданими людьми; сторінки лаб ті самі</dd>
+      <dt>Висновок</dt><dd>зупинити, якщо не показувати на парі — Q2</dd></dl></article>
+  <article class="sess"><header><h4>Здача лаб ods · T354</h4><span class="chip warn">працює</span></header>
+    <p class="when"><code>5032</code> · з 19.11</p>
+    <dl><dt>Код</dt><dd>спільне дерево</dd>
+      <dt>Дані</dt><dd>вигадані: 15 людей, 28 карток, сторінка-заглушка</dd>
+      <dt>Висновок</dt><dd>зупинити — Q1</dd></dl></article>
+  <article class="sess"><header><h4>Сайт ods цілком · T357</h4><span class="chip warn">працює</span></header>
+    <p class="when"><code>5033</code>, Chrome <code>9335</code> · з 19.11</p>
+    <dl><dt>Код</dt><dd>копія коміту від 19.11 і два власні файли — обидва закомічено</dd>
+      <dt>Дані</dt><dd>зміст той самий або старіший, ніж в основній базі</dd>
+      <dt>Висновок</dt><dd>зупинити — Q1</dd></dl></article>
+  <article class="sess"><header><h4>Гейти й перенос із Telegram · T368</h4><span class="chip warn">працює</span></header>
+    <p class="when"><code>5034</code> · з 20.11</p>
+    <dl><dt>Код</dt><dd>копія коміту <code>8d02260</code></dd>
+      <dt>Дані</dt><dd>усе вигадане</dd>
+      <dt>Висновок</dt><dd>зупинити — Q1</dd></dl></article>
+  <article class="sess"><header><h4>Лекції ods · T359</h4><span class="chip warn">працює</span></header>
+    <p class="when">сайт <code>5038</code>, переглядач <code>5036</code> · з 19.11</p>
+    <dl><dt>Код</dt><dd>копія коміту від 19.11; переглядач читає лекції з диска</dd>
+      <dt>Дані</dt><dd>47 з 47 сторінок і 460 з 460 файлів — як в основній базі</dd>
+      <dt>Висновок</dt><dd>зупинити обидва: <code>5035</code> показує те саме — Q1</dd></dl></article>
+  <article class="sess"><header><h4>База гри · T386</h4><span class="chip info">жива сесія</span></header>
+    <p class="when"><code>5237</code> · з 21.11</p>
+    <dl><dt>Код</dt><dd>копія поточного коміту; сесія комітить сама</dd>
+      <dt>Дані</dt><dd>стенд для QA, вигадані</dd>
+      <dt>Висновок</dt><dd>не чіпаю; сесія зупинить після QA</dd></dl></article>
+  <article class="sess"><header><h4>Захист, лекції · T326, T374, T381</h4><span class="chip off">зупинено</span></header>
+    <p class="when">бази <code>python_labs_stand5</code>, <code>ods_t374_stand</code>, <code>ods_t381_stand</code></p>
+    <dl><dt>Код</dt><dd>у репозиторії</dd>
+      <dt>Дані</dt><dd>демо на тестових студентах; старіші копії лекцій, які вже є в <code>ods</code></dd>
+      <dt>Висновок</dt><dd>бази можна стерти — Q1 «b»</dd></dl></article>
+  <article class="sess"><header><h4>Бази без стендів</h4><span class="chip off">лише дані</span></header>
+    <p class="when"><code>python_labs_stand</code>, <code>ods_seed</code>, <code>ods_labs</code></p>
+    <dl><dt>Що це</dt><dd>старий спільний стенд; невдала заготовка для сервера; копія для <code>vv db push</code></dd>
+      <dt>Висновок</dt><dd>перші дві можна стерти</dd>
+      <dt>Обережно</dt><dd><code>ods_labs</code> лишити; перед новим push оновити з <code>ods</code>, інакше лекції на сервері заміняться старими</dd></dl></article>
+</div>
+<p class="cut">Ще в Mongo лежать 53 бази смоуків цих задач і десятки старіших — тестові залишки.</p>
+
+<h2 id="lag"><span class="num">4</span>Де відстає основна база</h2>
+<p class="lead">Три місця, де основний сайт показує старіше, ніж мав би. Зі стендів сюди переносити нічого не треба.</p>
+<div class="cards">
+  <article class="rough"><header><h4>Види «Зводу» на ods</h4><span class="chip warn">Q4</span></header>
+    <p>У базі <code>ods</code> 12 видів, створених до того, як ods отримав свої: з колонками GitHub і п’ятьма «Дедлайн N». Код дає 7 видів ods.</p>
+    <p class="do">Ніхто їх не правив. Виправлення — прибрати й дати сайту створити наново; це стирання, тому за словом.</p></article>
+  <article class="rough"><header><h4>Дедлайни ods</h4><span class="chip info">твоє рішення</span></header>
+    <p>У базі <code>ods</code> дедлайнів нема зовсім. На стенді T375 три дати вставив сід як заготовку.</p>
+    <p class="do">Дати ставиш ти — T380 Q2.</p></article>
+  <article class="rough"><header><h4>Один таск python</h4><span class="chip off">дрібне</span></header>
+    <p>Опис таска <code>moment-frames</code> у дев-базі старіший за файл каталогу в git.</p>
+    <p class="do">Лікується імпортом каталогу; ділянка сесії «База гри», не чіпав.</p></article>
+</div>
+
+<h2 id="rule"><span class="num">5</span>Правило, щоб не повторювалось</h2>
+<div class="flow">
+  <div class="who">Було<small>двічі: T374, T384</small></div>
+  <ol class="chain was">
+    <li><div class="step"><b>робота на стенді</b></div></li>
+    <li><div class="step"><b>у звіті — адреса стенда</b></div></li>
+    <li><div class="step"><b>«куди лити?» — питання наприкінці</b></div></li>
+    <li><div class="step"><b>ти дивишся <code>5030</code> і не бачиш</b></div></li>
+  </ol>
+  <hr>
+  <div class="who">Стало<small><code>CLAUDE.md</code> проєкту</small></div>
+  <ol class="chain">
+    <li><div class="step"><b>стенд — лише агентові</b></div></li>
+    <li><div class="step"><b>дані — в дев-базу тієї ж сесії</b><small>копія → додати й оновити → звірити</small></div></li>
+    <li><div class="step"><b>у звіті — адреса основного сайту</b></div></li>
+    <li><div class="step"><b>стенд зупинено</b></div></li>
+  </ol>
+</div>
+<p>Питати наперед агент має лише тоді, коли доведеться замінити твої дані. Вигадане для показу — на тестових студентах дев-бази, не в окремій базі. Це моє формулювання твоїх слів; поправити — Q5.</p>
+
+<h2 id="proof"><span class="num">6</span>Як перевірено і чого не перевірено</h2>
+<div class="pair">
+  <div class="box now"><h4>Перевірено</h4>
+    <ul>
+      <li>Другий прогін доливки: змін нема, усе вже на місці.</li>
+      <li>Таблиця студентів <code>5030</code> проти стенда: 108 рядків з обох боків, вердикти обох лаб однакові, інакша одна клітинка.</li>
+      <li>Сторінки «Строки», «Дедлайн 1», «Дедлайн 2» на <code>5030</code> під викладачем в окремому браузері: цифри ті самі, консоль чиста.</li>
+      <li>Аудит решти стендів робив агент; я сам перевірив види й дедлайни <code>ods</code>, незапушені коміти і 48 сторінок, що на стендах мають пізнішу дату, — зміст у всіх той самий.</li>
+    </ul></div>
+  <div class="box miss"><h4>Не перевірено</h4>
+    <ul>
+      <li>Твій Chrome: розширення не було підключене.</li>
+      <li>Сервер: там досі старий код дедлайнів, це окремий крок.</li>
+      <li>Оновлення дев-бази командами <code>bin/repos -t dev …</code> не запускав, лише прочитав код маршрутів.</li>
+      <li>Код у памʼяті стендів, що працюють, — лише файли на диску.</li>
+    </ul></div>
+</div>
+
+<h2 id="next"><span class="num">7</span>Що далі</h2>
+<p class="lead">Усе нижче щось зупиняє або стирає, тому тут мовчання означає «не чіпаю». Відповісти можна в чаті одним рядком або в тікеті T391.</p>
+<ul class="qs">
+  <li class="now"><b>Q1</b>Чотири стенди без нічого свого (<code>5032</code>, <code>5033</code>, <code>5034</code>, <code>5036</code> і <code>5038</code>): зупинити · зупинити й стерти бази · не чіпати</li>
+  <li class="now"><b>Q2</b>Стенд <code>5031</code> з вигаданими студентами ods: зупинити · лишити до пари</li>
+  <li class="now"><b>Q3</b>Стенд дедлайнів <code>5039</code> і телефонний проксі: зупинити обидва · лишити, поки дивишся з телефона</li>
+  <li class="now"><b>Q4</b>Види «Зводу» ods: оновити (з копією про запас) · зробиш сам</li>
+  <li><b>Q5</b>Текст правила в <code>CLAUDE.md</code>: так · інакше</li>
+</ul>
+<p>Далі я, за словом: зупинити стенди й прибрати їх із реєстру; оновлення дев-бази з сервера однією командою замість двох кроків.</p>
+
+<footer>T390 · python-labs, гілка <code>ods</code> · знімки — основний дев-сайт <code>5030</code>, верх сторінок без списку студентів</footer>
+</div>
+
+<div id="zoombox" class="zoombox" hidden tabindex="-1" role="dialog" aria-label="Знімок на весь екран"><p>клік або Esc — закрити</p><img id="zoomimg" alt=""></div>
+<script>
+const zoombox = document.getElementById("zoombox"), zoomimg = document.getElementById("zoomimg");
+document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const img = a.querySelector("img");
+  zoomimg.src = img.src; zoomimg.alt = img.alt;
+  zoombox.hidden = false; zoombox.scrollTop = 0; zoombox.focus();
+}));
+zoombox.addEventListener("click", () => { zoombox.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoombox.hidden = true; });
+</script>

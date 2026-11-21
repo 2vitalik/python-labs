@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T391** · тікетів: 390 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T392** · тікетів: 391 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -398,3 +398,4 @@
 | tasks | [T388](tasks/.t/T388-P--extra-tasks.md) | 💡 | extra-tasks | Додаткові таски: як студент замовляє, як ми перевіряємо й відкриваємо — план | 🟢 🟩 |
 | tasks | [T389](tasks/.t/T389-Q--base-audit-choices.md) | ❓ | base-audit-choices | База гри після аудиту — вибори | 🔴 ⬜ |
 | platform | [T390](platform/.t/T390--stands-to-main/plan.md) | ⚙️ | stands-to-main | Стенди: що це, дедлайни — на основний сайт, перевірка решти стендів — план | 🟢 ⬜ |
+| platform | [T391](platform/.t/T391-Q--stands-choices.md) | ❓ | stands-choices | Стенди — вибори: зупинити старі, види «Зводу» ods, телефон, текст правила | 🟢 ⬜ |
