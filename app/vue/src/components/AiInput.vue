@@ -46,9 +46,11 @@ async function send(mode) {
     <GrowArea v-model="text" class="form-control words" placeholder="У мене танчики. Є танк гравця, він їздить у 4 боки і стріляє…"
               @keydown.enter="(e) => (e.metaKey || e.ctrlKey) && send('outline')" />
     <div class="meta small text-secondary">
-      <span :class="{ 'text-danger': over }">{{ len }} / {{ ai.max_chars }} знаків</span>
-      <span v-if="left">{{ left }}</span>
-      <span>{{ busy ? 'це може тривати до пари хвилин' : 'текст піде на розбір в API Anthropic' }}</span>
+      <span class="info">
+        <span :class="{ 'text-danger': over }">{{ len }} / {{ ai.max_chars }} знаків</span>
+        <span v-if="left">{{ left }}</span>
+        <span>{{ busy ? 'це може тривати до пари хвилин' : 'текст піде в API Anthropic' }}</span>
+      </span>
       <span class="go">
         <span v-hint="direct || 'Без конспекту — одразу пропозиції: для короткого тексту'" :tabindex="direct ? 0 : null">
           <button type="button" class="more-field" :disabled="!!direct" @click="send('cards')">одразу на картки</button></span>
@@ -65,7 +67,9 @@ async function send(mode) {
 <style scoped>
 /* four lines to start with, then it grows with the text */
 .words { min-height: 6.6rem; }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+/* the quiet lines wrap in their own column, the actions keep the first row on the right; a phone — the actions under them */
+.meta { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .25rem 1rem; }
+.info { display: flex; flex-wrap: wrap; flex: 1 1 18rem; gap: .1rem 1rem; padding-top: .3rem; }
 .go { display: inline-flex; align-items: center; gap: 1rem; margin-left: auto; }
 /* greyed, never gone: its reason comes from the frame around it, under the mouse or a tap */
 .more-field:disabled { opacity: .5; pointer-events: none; }

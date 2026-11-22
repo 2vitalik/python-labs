@@ -23,19 +23,21 @@ export const needsOf = (d, it) => (it.needs || []).map((k) => d.items.find((x) =
 export const blocked = (d, it) => needsOf(d, it).some((x) => x.state === 'rejected')
 export const addable = (d, it) => it.state === 'open' && it.group !== 'unknown' && !blocked(d, it)
 
-// a draft before T392 has no stage: its proposals are made
-export const stageOf = (d) => d.stage || 'done'
+// a draft before T392 has no stage: its proposals are made; one whose first call failed has nothing to read but its error
+export const stageOf = (d) => (d.error ? 'failed' : d.stage || 'done')
+// what is no proposal (a change, a plan, a phrase not laid) is put away, not rejected: it counts as neither
 export function tally(d) {
   const n = (f) => (d.items || []).filter(f).length
   const left = (g) => (x) => x.state === 'open' && groupOf(x) === g
   return {
-    added: n((x) => x.state === 'added'), rejected: n((x) => x.state === 'rejected'), exists: n((x) => x.state === 'exists'),
+    added: n((x) => x.state === 'added'), rejected: n((x) => x.state === 'rejected' && x.group !== 'unknown'), exists: n((x) => x.state === 'exists'),
     open: n((x) => x.state === 'open' && x.group !== 'unknown'), unknown: n(left('unknown')), change: n(left('change')), plan: n(left('plan')),
   }
 }
 // the folded draft's line
 export function summaryOf(d) {
   const stage = stageOf(d), q = d.questions?.length || 0
+  if (stage === 'failed') return 'не вдалося розібрати — запит не зараховано'
   if (stage === 'dropped') return 'конспект закрито без карток'
   if (stage === 'outline') return `конспект чекає на тебе${q ? ` · питань ${q}` : ''}`
   const n = d.items.length, c = tally(d)

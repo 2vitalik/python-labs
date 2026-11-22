@@ -9,7 +9,8 @@ import { forget, toDescription } from '../aiOutline.js'
 import { myGame } from '../myGame.js'
 
 // what to do with the outline (T392): «Розкласти на картки» — the second step, the answers given; an error stays under it
-// and nothing is lost. «Зберегти як опис гри» — the outline into the game's description, after the description there is,
+// and nothing is lost — the server's word on the last failed try too (`cards_error`: its answer may have been lost), till
+// a new try. «Зберегти як опис гри» — the outline into the game's description, after the description there is,
 // never over it. «закрити» — the outline closed without proposals, asked once in place. `why` — what stops the second step
 const props = defineProps({ draft: Object, outline: String, answers: Object, why: String, waiting: Boolean })
 const busy = defineModel('busy', { type: Boolean, default: false })
@@ -17,6 +18,8 @@ const error = ref('')
 const saving = ref(false)
 const saved = ref(false)
 const closing = ref(false)
+const last = ref(props.draft.cards_error || '')
+watch(() => props.draft.cards_error, (v) => (last.value = v || ''))
 const has = computed(() => !!myGame.value?.description?.trim())
 watch(() => props.outline, () => (saved.value = false))
 
@@ -33,6 +36,7 @@ async function run(flag, job) {
 }
 const said = () => Object.fromEntries(Object.entries(props.answers).map(([k, v]) => [k, (v || '').trim()]).filter(([, v]) => v))
 const go = () => run(busy, async () => {
+  last.value = ''
   await cards(props.draft, props.outline, said())
   forget(props.draft.id)
 })
@@ -65,7 +69,7 @@ const close = () => run(saving, async () => {
         <button v-else type="button" class="more-field" :disabled="waiting" @click="closing = true">закрити</button>
       </span>
     </div>
-    <div v-if="error" class="text-danger small">{{ error }}</div>
+    <div v-if="error || last" class="text-danger small">{{ error || `Минулого разу не вийшло: ${last}` }}</div>
     <div class="small text-secondary">{{ waiting ? 'це може тривати до пари хвилин' : 'Конспект і картки — один запит із ліміту.' }}</div>
   </div>
 </template>

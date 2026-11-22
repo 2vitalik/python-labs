@@ -5,7 +5,8 @@ import { approved, OUTLINE, QUESTIONS, round2, SKIPPED } from './aiMockRound.js'
 // sessionStorage, so a reload keeps it. «Розібрати» answers with the maze's outline, «Розкласти на картки» and «одразу на
 // картки» with its proposals (aiMockRound.js); apply and state change them here. A text with «помилка» — the error of a
 // spent limit; with «обрив» (in the text or an answer) the browser loses the answer while the «server» goes on: `busy`
-// for 8 s, a reload in between included, then the draft is there
+// for 8 s, a reload in between included, then the draft is there. An answer with «збій» fails step 2 the server's way:
+// a 502 whose words http.js drops, the outline waiting with its `cards_error`
 const KEY = 'ai-mock'
 let db, timer = 0  // timer — of the lost answer
 const keep = () => sessionStorage.setItem(KEY, JSON.stringify(db))
@@ -19,15 +20,16 @@ const JOBS = {
   ask(text, mode) {
     const id = `m${++db.n}`
     db.drafts.unshift(mode === 'outline' ? { ...round2(id, text), items: [], mode, stage: 'outline', outline: OUTLINE, questions: copy(QUESTIONS),
-      skipped: SKIPPED, approved: '' } : { ...round2(id, text), mode: 'cards', stage: 'done' })
+      skipped: SKIPPED, approved: '', cards_error: '' } : { ...round2(id, text), mode: 'cards', stage: 'done', cards_error: '' })
     db.left_today--
     db.left_total--
     return draft(id)
   },
   cards(id, outline, answers) {
     const d = draft(id)
+    if (Object.values(answers).some((a) => /збій/i.test(a))) return void (d.cards_error = 'ШІ-помічник тимчасово недоступний — викладач уже знає')
     for (const q of d.questions) q.answer = answers[q.key] || ''
-    return Object.assign(d, { stage: 'done', items: round2(id, d.text).items, approved: approved(outline, d.questions, answers) })
+    return Object.assign(d, { stage: 'done', cards_error: '', items: round2(id, d.text).items, approved: approved(outline, d.questions, answers) })
   },
 }
 function finish() {
@@ -55,6 +57,7 @@ async function call(job, args, ms, lost) {
   db.busy = false
   const d = JOBS[job](...args)
   keep()
+  if (!d) throw fail('Щось пішло не так на сервері. Викладач уже знає — спробуй ще раз трохи згодом.', 502)
   return copy(d)
 }
 

@@ -57,7 +57,7 @@ let timer = 0
 const done = []
 function settle() {
   wait.on = false
-  if (wait.what === 'ask' && text.value.trim() && ai.drafts.some((d) => d.text === text.value.trim())) text.value = ''
+  if (wait.what === 'ask' && text.value.trim() && ai.drafts.some((d) => d.text === text.value.trim() && !d.error)) text.value = ''
   waitFor('')
   done.splice(0).forEach((r) => r())
 }
@@ -84,7 +84,8 @@ export function watchBusy() {
 }
 export const stopBusy = () => { wait.on = false; clearTimeout(timer) }
 
-// `job` is the call; `found` — what of the list re-read answers it once the server is done
+// `job` is the call; `found` — what of the list re-read answers it once the server is done (null — nothing did: the call's
+// error stands). A 5xx comes with its words lost (http.js), so the reason is read from the draft: `error`, `cards_error`
 async function waited(what, job, found) {
   waitFor(what)
   try {
@@ -102,12 +103,19 @@ async function waited(what, job, found) {
 }
 export async function ask(words, mode = 'outline') {
   const had = new Set(ai.drafts.map((d) => d.id))
-  const d = await waited('ask', () => api.ask(words, mode), () => ai.drafts.find((x) => !had.has(x.id)))
+  const d = await waited('ask', () => api.ask(words, mode), () => {
+    const x = ai.drafts.find((y) => !had.has(y.id))
+    if (x?.error) throw new Error(x.error)  // kept with its error: the text stays for another try
+    return x
+  })
   if (text.value.trim() === words) text.value = ''  // the unsent text stays in the field till its draft is here
   return d
 }
-export const cards = (draft, outline, answers) => waited(`cards:${draft.id}`, () => api.cards(draft.id, outline, answers),
-  () => ai.drafts.find((x) => x.id === draft.id && x.stage === 'done'))
+export const cards = (draft, outline, answers) => waited(`cards:${draft.id}`, () => api.cards(draft.id, outline, answers), () => {
+  const x = ai.drafts.find((y) => y.id === draft.id)
+  if (x?.stage !== 'done' && x?.cards_error) throw new Error(x.cards_error)
+  return x?.stage === 'done' ? x : null
+})
 export const drop = (draft) => api.drop(draft.id).then(put)
 export async function apply(draft, keys) {
   const r = await api.apply(draft.id, keys)

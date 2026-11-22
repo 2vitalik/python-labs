@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import { notesOf, shutOf } from '../aiFeatures.js'
-import { itemName, needsOf } from '../aiItems.js'
+import { groupOf, itemName, needsOf } from '../aiItems.js'
 import { useEd } from '../ed.js'
 import { jump } from '@core/jump.js'
 import AiClaim from './AiClaim.vue'
@@ -20,7 +20,8 @@ import AiWindow from './AiWindow.vue'
 // A proposal that needs one rejected (T289 §4) greys and says which. While open, the lines of what adding opens on the page
 // and which cards are «за запитом» (T386); a feature the teacher closed stops it. Against what the game has (T392): one
 // that looks like a thing there wears the frame of a question till decided; where the game says otherwise — a line each,
-// to change by hand; one without the student's words says so. Emits add(keys) · mark(keys, state)
+// to change by hand; one without the student's words says so. What is no proposal is put away, not rejected: a change
+// made by hand — «зроблено», a plan or a phrase not laid — «прибрати». Emits add(keys) · mark(keys, state)
 const props = defineProps({ item: Object, draft: Object, busy: Boolean })
 const emit = defineEmits(['add', 'mark'])
 const BODY = { field: AiField, entity: AiEntity, rule: AiRule, window: AiWindow, level: AiLevel, claim: AiClaim, unknown: AiUnknown }
@@ -38,6 +39,9 @@ const look = computed(() => ({ open: open.value && (props.item.group === 'unknow
 const hint = computed(() => (open.value || props.item.state === 'exists' ? props.item.hint : ''))
 const differs = computed(() => (props.item.state === 'rejected' ? [] : props.item.differs || []))
 const names = (list) => list.map(itemName).join(', ')
+const AWAY = { act: 'прибрати', icon: 'archive', tip: 'Прибрати з тих, що чекають', state: 'прибрано' }
+const OFF = { change: { act: 'зроблено', icon: 'check', tip: 'Зробив сам — прибрати з тих, що чекають', state: 'зроблено' }, plan: AWAY, unknown: AWAY }
+const off = computed(() => OFF[groupOf(props.item)] || { act: 'відхилити', icon: 'x', tip: 'Відхилити: у гру не піде, рядок лишиться', state: 'відхилено' })
 // a rule looks up the titles proposed beside it, an unknown shows the words it came from
 const body = computed(() => ({ data: props.item.data, ...(props.item.group === 'rule' && { draft: props.draft }), ...(props.item.group === 'unknown' && { item: props.item }) }))
 </script>
@@ -63,12 +67,12 @@ const body = computed(() => ({ data: props.item.data, ...(props.item.group === '
       <template v-if="open">
         <button v-if="item.group !== 'unknown'" type="button" class="iact add" :disabled="busy || stopped.length > 0 || shut" @click="emit('add', [item.key])">
           <Icon name="plus" /> Додати</button>
-        <button type="button" class="iact" :disabled="busy" title="Відхилити: у гру не піде, рядок лишиться" @click="emit('mark', [item.key], 'rejected')">
-          <Icon name="x" /> відхилити</button>
+        <button type="button" class="iact" :disabled="busy" :title="off.tip" @click="emit('mark', [item.key], 'rejected')">
+          <Icon :name="off.icon" /> {{ off.act }}</button>
       </template>
       <span v-else-if="item.state === 'added'" class="state text-success"><Icon name="done" /> додано
         <button v-if="item.made" type="button" class="link" @click="jump(item.made)">показати <Icon name="arrow" /></button></span>
-      <span v-else-if="item.state === 'rejected'" class="state">відхилено ·
+      <span v-else-if="item.state === 'rejected'" class="state">{{ off.state }} ·
         <button type="button" class="link" :disabled="busy" @click="emit('mark', [item.key], 'open')">повернути</button></span>
       <span v-else class="state">уже є в грі<button v-if="item.made" type="button" class="link ms-1" @click="jump(item.made)">показати <Icon name="arrow" /></button></span>
     </div>

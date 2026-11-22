@@ -31,9 +31,10 @@ export function sectionsOf(md) {
   }).filter((s) => s.title || s.html)
 }
 
-// the outline as it is, without what was not said — and without the headings that leaves empty
-export const asDescription = (md) => md.split(/^(?=##\s)/m).map((s) => s.split('\n').filter((l) => !UNSAID.test(l)).join('\n').trim())
-  .filter((s) => s && !/^##[^\n]*$/.test(s)).join('\n\n')
+// the outline as it is, without what was not said and without «Зміни наявного» (a to-do list that goes stale), and
+// without the headings that leaves empty
+export const asDescription = (md) => md.split(/^(?=##\s)/m).filter((s) => !/^##\s+Зміни наявного/i.test(s))
+  .map((s) => s.split('\n').filter((l) => !UNSAID.test(l)).join('\n').trim()).filter((s) => s && !/^##[^\n]*$/.test(s)).join('\n\n')
 
 // into the game's description the way «Про гру» saves it; a description already there is never overwritten — added after
 export async function toDescription(md) {
