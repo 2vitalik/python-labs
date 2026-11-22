@@ -2,8 +2,8 @@
 import { computed } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
-import { itemName, needsOf } from '../ai.js'
 import { notesOf, shutOf } from '../aiFeatures.js'
+import { itemName, needsOf } from '../aiItems.js'
 import { useEd } from '../ed.js'
 import { jump } from '@core/jump.js'
 import AiClaim from './AiClaim.vue'
@@ -18,7 +18,9 @@ import AiWindow from './AiWindow.vue'
 // the game; the student's words under it. Its state changes in place — the row neither goes nor moves: added — a solid
 // frame, the tick and «показати →»; rejected — struck through, «повернути»; already in the game — grey «уже є».
 // A proposal that needs one rejected (T289 §4) greys and says which. While open, the lines of what adding opens on the page
-// and which cards are «за запитом» (T386); a feature the teacher closed stops it. Emits add(keys) · mark(keys, state)
+// and which cards are «за запитом» (T386); a feature the teacher closed stops it. Against what the game has (T392): one
+// that looks like a thing there wears the frame of a question till decided; where the game says otherwise — a line each,
+// to change by hand; one without the student's words says so. Emits add(keys) · mark(keys, state)
 const props = defineProps({ item: Object, draft: Object, busy: Boolean })
 const emit = defineEmits(['add', 'mark'])
 const BODY = { field: AiField, entity: AiEntity, rule: AiRule, window: AiWindow, level: AiLevel, claim: AiClaim, unknown: AiUnknown }
@@ -29,7 +31,12 @@ const stopped = computed(() => needs.value.filter((x) => x.state === 'rejected')
 const open = computed(() => props.item.state === 'open')
 const notes = computed(() => (open.value ? notesOf(ed, props.draft, props.item) : []))
 const shut = computed(() => shutOf(ed, props.draft, props.item))
-const look = computed(() => ({ open: open.value && props.item.group === 'unknown' ? 'ask' : 'new', added: 'added', rejected: 'no', exists: 'has' }[props.item.state]))
+const look = computed(() => ({ open: open.value && (props.item.group === 'unknown' || props.item.like) ? 'ask' : 'new', added: 'added', rejected: 'no',
+  exists: 'has' }[props.item.state]))
+// the server's word on a thing the game has («додасться лише нове») speaks of adding: gone once it is added or rejected;
+// what the game says otherwise stays true after adding — only the student changes it
+const hint = computed(() => (open.value || props.item.state === 'exists' ? props.item.hint : ''))
+const differs = computed(() => (props.item.state === 'rejected' ? [] : props.item.differs || []))
 const names = (list) => list.map(itemName).join(', ')
 // a rule looks up the titles proposed beside it, an unknown shows the words it came from
 const body = computed(() => ({ data: props.item.data, ...(props.item.group === 'rule' && { draft: props.draft }), ...(props.item.group === 'unknown' && { item: props.item }) }))
@@ -39,11 +46,17 @@ const body = computed(() => ({ data: props.item.data, ...(props.item.group === '
   <div class="ai-item" :class="[look, { dim: open && stopped.length }]">
     <div class="body">
       <component :is="BODY[item.group]" v-bind="body" />
-      <div v-if="item.hint" class="ai-sub">{{ item.hint }}</div>
+      <div v-if="hint" class="ai-sub">{{ hint }}</div>
       <div v-if="open && stopped.length" class="ai-sub need">потрібне відхилене: {{ names(stopped) }} — поверни, щоб додати</div>
       <div v-else-if="open && waiting.length" class="ai-sub need">разом додасться: {{ names(waiting) }}</div>
       <div v-else-if="item.state === 'added' && needs.length" class="ai-sub">разом з нею: {{ names(needs) }}</div>
       <div v-for="n in notes" :key="n.text" class="ai-sub" :class="{ need: n.warn }" :title="n.title">{{ n.text }}</div>
+      <div v-if="open && item.like" class="ai-sub need">схоже на те, що вже є: «{{ item.like.title }}»
+        <button type="button" class="link" @click="jump(item.like.ref)">показати <Icon name="arrow" /></button>
+        — якщо це воно, відхили; якщо заміна — старе прибери сам</div>
+      <div v-for="(d, i) in differs" :key="d" class="ai-sub">у грі інакше — {{ d }}<template v-if="i === differs.length - 1"> · зміни сам<template
+        v-if="open && item.made">: <button type="button" class="link" @click="jump(item.made)">показати <Icon name="arrow" /></button></template></template></div>
+      <div v-if="open && item.loose" class="ai-sub">ШІ не навів твоїх слів для цього — перевір уважно</div>
       <div v-if="item.quote && item.group !== 'unknown'" class="ai-q small">«{{ item.quote }}»</div>
     </div>
     <div class="acts">

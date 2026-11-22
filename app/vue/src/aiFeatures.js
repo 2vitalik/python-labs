@@ -1,4 +1,4 @@
-import { needsOf } from './ai.js'
+import { needsOf } from './aiItems.js'
 import { asked, needsWhy } from './asked.js'
 import { roleOf, statOf, taskIndex, vocab } from './catalog.js'
 import { FEATURE, homeOf } from './features.js'
@@ -8,9 +8,11 @@ import { FEATURE, homeOf } from './features.js'
 export const infoOf = (ed) => (slug) => ed?.info(slug) || taskIndex.value[slug]
 const slugOf = (c) => (typeof c === 'string' ? c : c?.slug)
 const same = (a, b) => String(a || '').toLowerCase() === String(b || '').toLowerCase()
-// a thing the game has already takes only the proposal's cards (templates.pour): its stats, type and props stay its own
-const own = (item, parts = []) => (parts.some((p) => p.kind === item.group && same(p.title, item.data?.title))
-  ? { ...item, data: { claims: item.data.claims } } : item)
+// what adding really brings to the game. One that extends a thing of the game (`on`, T392) carries only what is new — its
+// stats, states, menu items, cards count — but the type stays the game's. A thing the game has by another way (an older
+// draft, or added since) takes only the proposal's cards (templates.pour)
+const own = (item, parts = []) => (item.on ? { ...item, data: { ...item.data, role: undefined, task: undefined } }
+  : parts.some((p) => p.kind === item.group && same(p.title, item.data?.title)) ? { ...item, data: { claims: item.data.claims } } : item)
 
 export function opensOf(item, info, parts) {
   const { group: g, data: d = {} } = own(item, parts)

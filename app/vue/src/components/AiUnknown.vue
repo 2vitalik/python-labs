@@ -48,7 +48,7 @@ async function add(c) {
         <button v-else-if="c.run" type="button" class="iact add" :disabled="busy" title="Додати картку в гру" @click="add(c)"><Icon name="plus" /></button>
         <RouterLink v-else :to="`/tasks?q=${c.slug}`" class="iact" title="Відкрити в каталозі"><Icon name="open" /></RouterLink>
       </span>
-      <IdeaPop v-slot="{ toggle }" kind="idea" :note="`«${item.quote}» — ${data.why}`">
+      <IdeaPop v-if="data.kind !== 'change'" v-slot="{ toggle }" kind="idea" :note="`«${item.quote}» — ${data.why}`">
         <button type="button" class="cand idea" @click="toggle">💡 нема такої — запропонувати</button>
       </IdeaPop>
     </div>

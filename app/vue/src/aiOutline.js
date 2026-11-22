@@ -1,0 +1,65 @@
+import { marked } from 'marked'
+
+import { putMyGame } from './api.js'
+import { load, save } from '@core/local.js'
+import { myGame } from './myGame.js'
+import { HEADS } from './sections.js'
+
+// the outline of «Описати словами» (T392): its `##` sections in the colours of the page's own (HEADS), the lines the helper
+// is not sure of lit, what «Зберегти як опис гри» writes; the student's answers and edits wait in this browser per draft
+const OF = { 'поле': 'field', 'сутності': 'entities', 'правила': 'rules', 'вікна': 'windows', 'рівні': 'levels' }
+const NOTES = { 'зміни наявного': 'це зробиш сам — помічник нічого не змінює й не видаляє', 'плани': 'у гру не піде — додаси, коли зробиш' }
+const DOUBT = /\(\?\)|не сказано/
+const UNSAID = /—\s*не сказано/
+
+// a line's own words, without the list nested in it
+const own = (el) => [...el.childNodes].filter((n) => !/^(UL|OL)$/.test(n.nodeName)).map((n) => n.textContent).join('')
+function lit(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html')
+  for (const el of doc.body.querySelectorAll('li, p')) if (!(el.tagName === 'P' && el.closest('li')) && DOUBT.test(own(el))) el.classList.add('doubt')
+  return doc.body.innerHTML
+}
+
+// [{title, head — HEADS entry or undefined, note, html}]; what stands before the first heading — a section without a title
+export function sectionsOf(md) {
+  return (md || '').split(/^(?=##\s)/m).map((part) => {
+    const [first, ...rest] = part.split('\n')
+    const title = /^##\s/.test(first) ? first.replace(/^##\s+|\s*#*\s*$/g, '') : ''
+    const name = title.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim()
+    const body = (title ? rest : [first, ...rest]).join('\n')
+    return { title, head: HEADS[Object.entries(OF).find(([k]) => name.startsWith(k))?.[1]], note: NOTES[name] || '', html: body.trim() ? lit(marked.parse(body)) : '' }
+  }).filter((s) => s.title || s.html)
+}
+
+// the outline as it is, without what was not said — and without the headings that leaves empty
+export const asDescription = (md) => md.split(/^(?=##\s)/m).map((s) => s.split('\n').filter((l) => !UNSAID.test(l)).join('\n').trim())
+  .filter((s) => s && !/^##[^\n]*$/.test(s)).join('\n\n')
+
+// into the game's description the way «Про гру» saves it; a description already there is never overwritten — added after
+export async function toDescription(md) {
+  const g = myGame.value, add = asDescription(md), cur = (g.description || '').trimEnd()
+  myGame.value = await putMyGame({ title: g.title, base_game: g.base_game, base_custom: g.base_custom, description: cur ? `${cur}\n\n${add}` : add, phases: g.phases })
+}
+
+// what the second step's ceiling (`outline_chars`) counts: the outline and the answers
+export const sizeOf = (md, answers) => md.length + Object.values(answers).reduce((n, a) => n + (a || '').trim().length, 0)
+
+// {answers, outline — the student's saved version, buf — the source still open}, till the step is done or closed
+const KEY = (id) => `ai-outline:${id}`
+export function kept(id) {
+  try { return JSON.parse(load(KEY(id)) || '{}') } catch { return {} }
+}
+export const keep = (id, v) => save(KEY(id), JSON.stringify(v))
+export const forget = (id) => { try { localStorage.removeItem(KEY(id)) } catch { /* nothing kept */ } }
+
+// where in the source a click on the rendered text was: the words around it, found in the source (MdField's way)
+export function caretAt(e, src) {
+  const pos = document.caretPositionFromPoint?.(e.clientX, e.clientY)
+  const r = !pos && document.caretRangeFromPoint?.(e.clientX, e.clientY)
+  const node = pos ? pos.offsetNode : r?.startContainer, off = pos ? pos.offset : r?.startOffset
+  if (node?.nodeType !== Node.TEXT_NODE) return src.length
+  const before = node.data.slice(Math.max(0, off - 12), off), after = node.data.slice(off, off + 12)
+  if (before.length > 2 && src.includes(before)) return src.indexOf(before) + before.length
+  if (after.length > 2 && src.includes(after)) return src.indexOf(after)
+  return src.length
+}

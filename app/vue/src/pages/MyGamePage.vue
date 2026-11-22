@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 
 import { postMyGame, putMyGame } from '../api.js'
 import Crumbs from '@core/components/Crumbs.vue'
@@ -36,6 +36,10 @@ async function rename(title) {
   myGame.value = await putMyGame({ title, base_game: g.base_game, base_custom: g.base_custom, description: g.description, phases: g.phases })
   fill({ title: myGame.value.title })
 }
+
+// the description written from elsewhere (an outline of «Описати словами» saved into it, T392) comes into the form — else
+// the card shows the old text and its next save writes it back over the new one; a text being typed here stays
+watch(() => myGame.value?.description, (d) => d !== undefined && !changed.value.includes('description') && fill({ description: d }))
 
 onMounted(async () => {
   await Promise.all([loadCatalog(), loadMyGame(true)])
