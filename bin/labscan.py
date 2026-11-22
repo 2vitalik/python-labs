@@ -79,8 +79,9 @@ def one(home: Path, repo: str, dues: list[str]) -> dict:
 
 
 def doubt(f: dict) -> dict:
-    """A card whose rule may find what the card does not mean: the student's own line until a model confirms it (§6а)."""
-    return f | {"doubt": True, "ask": DOUBT[f["task"]]} if f["task"] in DOUBT else f
+    """A card whose rule may find what the card does not mean: the student's own line until a model confirms it (§6а).
+    Only a whole one: a partial card is not added in one click anyway."""
+    return f | {"doubt": True, "ask": DOUBT[f["task"]]} if f["task"] in DOUBT and f["state"] == "full" else f
 
 
 def passed(labs: dict) -> dict[str, list[str]]:
