@@ -81,10 +81,11 @@ async def apply_items(id: PydanticObjectId, data: KeysIn, game: Game = Depends(m
 
 @router.post("/{id}/state")
 async def set_state(id: PydanticObjectId, data: StateIn, game: Game = Depends(my_game)):
-    """Reject or bring back: what is added or in the game already stays as it is."""
+    """Reject or bring back: what is added or in the game already stays as it is. A phrase that became no proposal — a
+    plan, a change to make by hand, a thing not laid — is put away the same way: read, done, off the list of the waiting."""
     draft = await get_draft(id, game)
     for it in draft.items:
-        if it["key"] in data.keys and it["state"] in ("open", "rejected") and it["group"] != "unknown":
+        if it["key"] in data.keys and it["state"] in ("open", "rejected"):
             it["state"] = data.state
     await draft.save()
     return draft.api()

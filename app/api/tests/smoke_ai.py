@@ -166,6 +166,9 @@ with TestClient(main.app) as c:
     check("state: e2 rejected, an added one stays", st["e2"] == "rejected" and st["e1"] == "added")
     st = {it["key"]: it["state"] for it in c.post(f"{AI}/{d['id']}/state", json={"keys": ["e2"], "state": "open"}).json()["items"]}
     check("state: back to open", st["e2"] == "open")
+    st = {it["key"]: it["state"] for it in c.post(f"{AI}/{d['id']}/state", json={"keys": ["u1"], "state": "rejected"}).json()["items"]}
+    check("state: a phrase that became no proposal is put away too", st["u1"] == "rejected")
+    c.post(f"{AI}/{d['id']}/state", json={"keys": ["u1"], "state": "open"})
     c.post(f"{AI}/{d['id']}/state", json={"keys": ["e2"], "state": "rejected"})
     check("apply named a rejected one → not added", c.post(f"{AI}/{d['id']}/apply", json={"keys": ["e2"]}).json()["added"]["entities"] == 0)
 

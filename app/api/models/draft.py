@@ -32,6 +32,9 @@ class Draft(Document):
         name = "game_drafts"
 
     def api(self) -> dict:
+        # a step 2 that failed while the outline still waits: its line for the student — the panel may have lost the response
+        last = self.calls[-1] if self.calls and self.stage == "outline" else {}
         return {"id": str(self.id), "at": stamp(self.created_at), "text": self.text, "model": self.model,
                 "cost": self.cost, "items": self.items, "error": self.error, "mode": self.mode, "stage": self.stage,
-                "outline": self.outline, "questions": self.questions, "skipped": self.skipped, "approved": self.approved}
+                "outline": self.outline, "questions": self.questions, "skipped": self.skipped, "approved": self.approved,
+                "cards_error": last.get("error", "") if last.get("step") == "cards" else ""}
