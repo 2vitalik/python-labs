@@ -1,12 +1,17 @@
-"""One call to the model as a row of its draft (T392): `calls` keeps each — its step, price and error — the draft's usage
-and cost are their sum, and every call is alerted with the budget's steps it crossed."""
+"""One call to the model as a row of its draft (T392): `calls` keeps each — its step, price, error and how much of the answer
+was fitted to the shape — the draft's usage and cost are their sum, and every call is alerted with the budget's steps it
+crossed."""
+import logging
+
 from fastapi import BackgroundTasks
 
-from ai import client, cost, counts
+from ai import client, cost, counts, schema
 from bot import ai_alerts
 from core.config import settings
 from core.models.user import User
 from models.draft import Draft
+
+logger = logging.getLogger(__name__)
 
 
 def summed(calls: list[dict]) -> tuple[dict, float]:
@@ -19,15 +24,20 @@ def summed(calls: list[dict]) -> tuple[dict, float]:
     return usage, round(sum(c["cost"] for c in calls), 6)
 
 
-async def ask(draft: Draft, step: str, system: str, message: str, schema: dict) -> dict | None:
-    """The answer, or None — the call failed, its student's line is the call's `error`; paid or not, it is counted."""
-    model, answer, error, reason = settings.ai_model, None, "", ""
+async def ask(draft: Draft, step: str, system: str, message: str, shape: dict, strict: bool = True) -> dict | None:
+    """The answer, or None — the call failed, its student's line is the call's `error`; paid or not, it is counted.
+    `strict` — the API's grammar holds the answer to `shape`; else it is fitted here, and the repairs show a drifting model."""
+    model, answer, error, reason, repaired = settings.ai_model, None, "", "", []
     try:
-        answer, usage = await client.ask(model, system, message, schema)
+        answer, usage = await client.ask(model, system, message, shape if strict else None)
     except client.AskError as e:
         usage, error, reason = e.usage, e.message, e.reason
+    if answer is not None and not strict:
+        answer, repaired = schema.fit(answer, shape)
+        if repaired:
+            logger.warning("ai %s: виправлено за формою %d: %s", step, len(repaired), "; ".join(repaired[:5]))
     draft.calls.append({"step": step, "model": model, "usage": usage, "cost": cost.of(usage, model), "error": error}
-                       | ({"reason": reason} if reason else {}))
+                       | ({"reason": reason} if reason else {}) | ({"repaired": len(repaired)} if repaired else {}))
     draft.usage, draft.cost = summed(draft.calls)
     return answer
 

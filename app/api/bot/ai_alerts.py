@@ -32,6 +32,7 @@ async def asked(user: User, draft: Draft, month: float) -> None:
     call = draft.calls[-1]
     text = draft.text if len(draft.text) <= CUT else draft.text[:CUT].rstrip() + "…"
     rows = [f"✨ Опис словами · {who(user)}", f"<blockquote>{html.quote(text)}</blockquote>", *result(draft, call),
+            *([f"🩹 виправлено за формою: {call['repaired']}"] if call.get("repaired") else []),
             f"💵 {money(call['cost'])} · за місяць {money(month)} з ${settings.ai_budget_usd:g}"]
     await notify.send("ai", "\n".join(rows), user.email)
 

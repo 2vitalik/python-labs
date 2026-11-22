@@ -1,8 +1,9 @@
-"""The one call to the Claude API (T291 §14): the stable start cached, the answer as JSON by the schema, no streaming.
-A failure comes back as AskError with a line for the student and the cause for the teacher (T392); its `usage` is kept —
-a refusal is paid for too."""
+"""The one call to the Claude API (T291 §14): the stable start cached, the answer as JSON, no streaming — held to a schema by
+the API's grammar, or, for a schema too big to compile (the proposals', T392), parsed from the text leniently. A failure
+comes back as AskError with a line for the student and the cause for the teacher; its `usage` is kept — it is paid for."""
 import json
 import logging
+import re
 from functools import cache
 
 import anthropic
@@ -12,6 +13,7 @@ from core.config import settings
 FALLBACK = ("claude-sonnet-5-5", "claude-opus-5-5")  # the server retries a classifier's refusal on another model; Haiku has none
 TOKENS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 DOWN = "ШІ-помічник тимчасово недоступний — викладач уже знає"
+FENCE = re.compile(r"```(?:json)?(.*?)```", re.DOTALL)
 logger = logging.getLogger(__name__)
 
 
@@ -26,11 +28,11 @@ def client(key: str) -> anthropic.AsyncAnthropic:
     return anthropic.AsyncAnthropic(api_key=key, timeout=180, max_retries=1)
 
 
-def request(model: str, system: str, user: str, schema: dict) -> dict:
-    """The named arguments of messages.create — the smoke checks the SDK takes each of them."""
+def request(model: str, system: str, user: str, schema: dict | None) -> dict:
+    """The named arguments of messages.create — the smoke checks the SDK takes each of them. No schema — no grammar."""
+    out = {"effort": settings.ai_effort} | ({"format": {"type": "json_schema", "schema": schema}} if schema else {})
     kw = {"model": model, "max_tokens": 16000, "messages": [{"role": "user", "content": user}],
-          "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
-          "output_config": {"effort": settings.ai_effort, "format": {"type": "json_schema", "schema": schema}}}
+          "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}], "output_config": out}
     return kw | ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"} if model in FALLBACK else {})
 
 
@@ -62,8 +64,20 @@ def failed(e: anthropic.APIError) -> AskError:
     return AskError(line, reason=why)
 
 
-async def ask(model: str, system: str, user: str, schema: dict) -> tuple[dict, dict]:
-    """(the answer, usage with the model that answered)."""
+def parsed(text: str) -> dict | None:
+    """The answer's object: inside a ```json fence if there is one, from the first { to the last }; None — no object."""
+    m = FENCE.search(text)
+    body = m[1] if m else text
+    i, j = body.find("{"), body.rfind("}")
+    try:
+        v = json.loads(body[i:j + 1]) if 0 <= i < j else None
+    except json.JSONDecodeError:
+        return None
+    return v if isinstance(v, dict) else None
+
+
+async def ask(model: str, system: str, user: str, schema: dict | None = None) -> tuple[dict, dict]:
+    """(the answer, usage with the model that answered). No schema — the caller fits the answer to its shape (schema.fit)."""
     kw, api = request(model, system, user, schema), client(settings.anthropic_api_key)
     try:
         r = await (api.beta.messages.create(**kw) if "betas" in kw else api.messages.create(**kw))
@@ -74,7 +88,7 @@ async def ask(model: str, system: str, user: str, schema: dict) -> tuple[dict, d
         raise AskError("Модель відмовилась розбирати цей текст — спробуй сформулювати інакше", usage)
     if r.stop_reason == "max_tokens":
         raise AskError("Текст завеликий для одного розбору — розбий на частини", usage)
-    try:
-        return json.loads(next(b.text for b in r.content if b.type == "text")), usage
-    except (StopIteration, json.JSONDecodeError):
+    answer = parsed("".join(b.text for b in r.content if b.type == "text"))
+    if answer is None:
         raise AskError("Модель відповіла не за формою — спробуй ще раз", usage)
+    return answer, usage

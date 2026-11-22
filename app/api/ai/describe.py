@@ -1,7 +1,8 @@
 """A request of «Описати словами» (T291 §14, T392): the text → proposals at once (describe), or in two steps — the text → an
 outline with questions (outline), the outline the student approved → proposals (cards). One draft in the base, one row in
 the game's history, alerts. A draft whose first call failed keeps the error and its price and is not counted in the limits;
-a failed step 2 leaves the outline to be tried again."""
+a failed step 2 leaves the outline to be tried again. The proposals' schema is too big for the API's grammar: their answer
+is fitted to it here (strict=False), the outline's is held by the API."""
 from fastapi import BackgroundTasks, HTTPException
 
 import options
@@ -33,7 +34,8 @@ async def born(draft: Draft, game: Game, user: User, before: float, tasks: Backg
 async def describe(game: Game, user: User, text: str, tasks: BackgroundTasks) -> dict:
     src, ctx = await source.load(), await context.of_game(game, options.is_admin(user))
     before, draft = await counts.spent(), Draft(game=game.id, owner=user.email, text=text, model=settings.ai_model)
-    answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), text), schema.build(src))
+    answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), text), schema.build(src),
+                            strict=False)
     if answer is None:
         await failed(draft, user, before)
     draft.items = normalize.items(answer, ctx, text)
@@ -62,7 +64,7 @@ async def cards(draft: Draft, game: Game, user: User, text: str, answers: dict[s
     src, ctx = await source.load(), await context.of_game(game, options.is_admin(user))
     before = await counts.spent()
     answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), approved, "outline"),
-                            schema.build(src))
+                            schema.build(src), strict=False)
     if answer is None:  # not draft.error: the request is counted already, the outline waits to be tried again
         await draft.save()
         await call.tell(user, draft, before)

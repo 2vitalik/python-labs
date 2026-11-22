@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from ai import schema
 from ai.source import CLAIMED, Source
 from models.vocab import CONDITIONS, EFFECTS, FIELD, LEVEL, OPTIONS, TRIGGERS
 from zones import ZONES, kind_of
@@ -124,5 +125,6 @@ def examples() -> str:
 
 
 def stable(src: Source) -> str:
-    text = (DIR / "prompt.md").read_text()
+    """{{shape}} — the answer's form: the proposals' schema is too big for the API's grammar, the model reads it here (T392)."""
+    text = (DIR / "prompt.md").read_text().replace("{{shape}}", schema.shape(schema.build(src)))
     return text.replace("{{vocab}}", vocab(src)).replace("{{catalog}}", catalog(src)).replace("{{examples}}", examples())

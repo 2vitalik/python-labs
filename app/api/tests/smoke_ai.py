@@ -25,7 +25,7 @@ import anthropic  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from ai import client, cost, counts, limits, prompt, schema, source  # noqa: E402
+from ai import client, cost, counts, limits, outline, prompt, schema, source  # noqa: E402
 from core.config import settings  # noqa: E402
 
 AI = "/api/my/game/ai"
@@ -92,13 +92,18 @@ with TestClient(main.app) as c:
     check("examples.json: the answer fits the schema", schema.mismatch(EXAMPLE["answer"], sch) == [], schema.mismatch(EXAMPLE["answer"], sch)[:3])
     check("the schema's checker: an extra field, a word off the list, a missing one", len(schema.mismatch(
         answer(extra=1, rules=[EXAMPLE["answer"]["rules"][0] | {"when": {"kind": "nope", "args": []}}], unknown=None) | {"levels": "x"}, sch)) >= 3)
-    check("STABLE: the same bytes twice", prompt.stable(src) == prompt.stable(c.portal.call(source.load)))
+    stable = prompt.stable(src)
+    check("STABLE: the same bytes twice, the answer's shape in it", stable == prompt.stable(c.portal.call(source.load))
+          and schema.shape(sch) in stable and "{{" not in stable and schema.HINT not in stable)
+    check("examples.json: fit() leaves a right answer as it is, no repairs", schema.fit(EXAMPLE["answer"], sch) == (EXAMPLE["answer"], []))
     for model in ("claude-sonnet-5-5", "claude-haiku-5-5"):
-        kw = client.request(model, "s", "u", sch)
-        api = anthropic.AsyncAnthropic(api_key="x")
-        fn = api.beta.messages.create if "betas" in kw else api.messages.create
-        check(f"SDK takes our arguments ({model})", set(kw) <= set(inspect.signature(fn).parameters)
-              and {"output_config", "system", "betas", "fallbacks"} <= set(inspect.signature(api.beta.messages.create).parameters))
+        for step, shape in (("cards — no grammar", None), ("outline — the grammar", outline.SCHEMA)):
+            kw = client.request(model, "s", "u", shape)
+            api = anthropic.AsyncAnthropic(api_key="x")
+            fn = api.beta.messages.create if "betas" in kw else api.messages.create
+            check(f"SDK takes our arguments ({model}, {step})", set(kw) <= set(inspect.signature(fn).parameters)
+                  and {"output_config", "system", "betas", "fallbacks"} <= set(inspect.signature(api.beta.messages.create).parameters)
+                  and kw["output_config"]["effort"] == settings.ai_effort and ("format" in kw["output_config"]) == bool(shape), kw["output_config"])
     check("cost from usage", abs(cost.of({"model": "claude-sonnet-5-5"} | USAGE, "x") - PRICE) < 1e-9
           and cost.of({"model": "claude-haiku-5-5", "cache_read_input_tokens": 1_000_000}, "x") == 0.01 and cost.of({}, "x") == 0)
 
@@ -236,6 +241,28 @@ with TestClient(main.app) as c:
     fog = mongo[DB].claims.find_one({"task": "fog-of-war"})
     check("T386: a game-level card outside the core — its words too, the field came along", fog and fog["why"] == "туман"
           and a["added"]["field"] == 1 and a["skipped"] == [], (fog, a.get("added"), a.get("skipped")))
+
+    # no grammar for the proposals (T392): a damaged answer is fitted, the checks say the rest, nothing raises
+    login(c, "stud3@nure.ua", "student")
+    c.post("/api/my/game", json={"title": "Третя", "base_custom": "своя"})
+    dam = answer(notes="зайве", field="велике", levels={"title": "Рівень"}, claims=[5, {"slug": "fog-of-war", "params": [{"name": "x", "value": 1}], "quote": None}])
+    dam["entities"][0] |= {"role": "гравець", "stats": [{"key": "lives", "value": 3, "unit": None}], "states": "звичайний"}
+    dam["rules"][0]["when"] = "contact"
+    dam["rules"][1]["cond"] = [{"kind": "chance", "not": "так", "args": [{"name": "p", "value": 50}]}, "умова"]
+    dam["windows"][0]["items"] = "Грати"
+    dam["unknown"][0]["kind"] = "maybe"
+    del dam["rules"][2]["note"]
+    r = post(c, answer=dam)
+    d4 = r.json()
+    row = mongo[DB].game_drafts.find_one({"_id": ObjectId(d4["id"])}) if r.status_code == 200 else {}
+    why = [u["data"]["why"] for u in group(d4, "unknown")] if r.status_code == 200 else []
+    check("a damaged answer → 200, the proposals that stand, the rest «не розпізнано» in words", r.status_code == 200 and group(d4, "entity")
+          and "Сутність «Гравець»: Тип сутності — зі списку типів." in why, (r.text[:300], why))
+    check("…its repairs counted in the call and alerted", row and row["calls"][-1].get("repaired", 0) >= 10
+          and events(f"🩹 виправлено за формою: {row['calls'][-1]['repaired']}"), (row and row["calls"], events("🩹")))
+    r = post(c, answer=["не", "обʼєкт"])
+    check("garbage → the empty shape, no proposals, no error", r.status_code == 200 and r.json()["items"] == [] and r.json()["error"] == "", r.text[:300])
+    login(c, "stud2@nure.ua", "student")
 
     # limits: a day, a semester, one at a time, a failure not counted
     settings.ai_per_day = 1

@@ -29,7 +29,7 @@ import httpx2  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from ai import client, counts, limits, outline, prompt, schema, source  # noqa: E402
+from ai import client, counts, limits, outline, prompt, source  # noqa: E402
 from core.config import settings  # noqa: E402
 
 AI = "/api/my/game/ai"
@@ -184,8 +184,8 @@ with TestClient(main.app) as c:
           and d["approved"].endswith("## Уточнення\n- Привид забирає життя чи одразу програш? — одразу програш"), d["approved"])
     check("the answers stored on the questions", [x["answer"] for x in d["questions"]] == ["одразу програш", "", "", ""], d["questions"])
     call2 = fake["calls"][-1]
-    check("step 2 asks with the stable prompt, the cards' schema, the approved outline in <outline>", call2["system"] == prompt.stable(src)
-          and call2["schema"] == schema.build(src) and "<outline>" in call2["user"] and d["approved"] in call2["user"])
+    check("step 2 asks with the stable prompt, no grammar (the shape is in the prompt), the approved outline in <outline>",
+          call2["system"] == prompt.stable(src) and call2["schema"] is None and "<outline>" in call2["user"] and d["approved"] in call2["user"])
     x1 = doc(d1)
     check("three calls, their sum", [k["step"] for k in x1["calls"]] == ["outline", "cards", "cards"] and abs(x1["cost"] - 3 * PRICE) < 1e-9
           and x1["usage"]["output_tokens"] == 15000, x1["calls"])
