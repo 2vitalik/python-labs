@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T406** · тікетів: 405 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T407** · тікетів: 406 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -408,8 +408,9 @@
 | grading | [T398](grading/.t/T398--coin-balance/plan.md) | ⚙️ | coin-balance | Баланс монеток — ціни каталогу, темп із третього дедлайну, оцінка студентам, порядок у картках за запитом — план | 🟢 🟩 |
 | grading | [T399](grading/.t/T399-Q--coin-balance-choices.md) | ❓ | coin-balance-choices | Баланс монеток: що вирішити — запити в оцінці, ціни тем лаб, золото, стеля захисту, «Бали» | 🔴 ⬜ |
 | games | [T400](games/.t/T400--ai-edits/plan.md) | ⚙️ | ai-edits | ШІ-помічник: зміни й видалення, час, питання кнопками, картки; «назад» і підказки | 🟢 ⬜ |
-| github | [T401](github/.t/T401--code-claims/plan.md) | ⚙️ | code-claims | Заявки з коду — сайт сам знаходить теми лаб у репозиторії студента — план | 🟢 ⬜ |
+| github | [T401](github/.t/T401--code-claims/plan.md) | ⚙️ | code-claims | Заявки з коду — сайт сам знаходить теми лаб у репозиторії студента | 🟢 ⬜ |
 | github | [T402](github/.t/T402-P--code-claims-design.md) | 💡 | code-claims-design | Заявки з коду — як сайт читає код, кому зараховує сам, що лишає студентові | 🟢 ⬜ |
 | github | [T403](github/.t/T403-C--repo-access-server.md) | 🔆 | repo-access-server | Доступ сервера до репозиторіїв студентів — бот-акаунт, GitHub App чи ключі | 🟢 ⬜ |
 | github | [T404](github/.t/T404-Q--code-claims-choices.md) | ❓ | code-claims-choices | Заявки з коду — вибори | 🟢 ⬜ |
 | platform | [T405](platform/.t/T405-C--agent-limits.md) | 🔆 | agent-limits | Ліміти моделей — як агент рахує бюджет сесії й що каже, коли його бракує | 🟢 ⬜ |
+| games | [T406](games/.t/T406-Q--ai-edits-choices.md) | ❓ | ai-edits-choices | ШІ-помічник: зміни й видалення, час, питання — вибори | 🟢 ⬜ |
