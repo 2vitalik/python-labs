@@ -1,9 +1,14 @@
-"""The proposals being made of one answer (AI-CONTRACT §3): keys, states, what points at what. A proposal names the others
-it needs by (kind, title) while the answer is read; finish() turns those into keys once every proposal has one."""
+"""The proposals being made of one answer (AI-CONTRACT §3, T392): keys, states, what points at what, what adds to a thing the
+game has. A proposal names the others it needs by (kind, title) while the answer is read; finish() turns those into keys once
+every proposal has one."""
+import re
+
 from ai.check import card
 from ai.context import Ctx
 
 PREFIX = {"field": "f", "entity": "e", "rule": "r", "window": "w", "level": "l", "claim": "c", "unknown": "u"}
+ONTO = "уже є в грі — додасться лише нове"
+KINDS = ("entity", "window", "level")
 
 
 def quote(x: dict) -> str:
@@ -27,15 +32,26 @@ class Out:
         self.keys: dict[tuple, str] = {}  # (kind, title.lower()) → the proposal's key
         self.failed: set[tuple] = set()  # proposals that did not pass: a rule naming one does not either
 
-    def add(self, group: str, data: dict, quote: str, hint: str = "", needs=(), state: str = "open") -> str:
+    def add(self, group: str, data: dict, quote: str, hint: str = "", needs=(), state: str = "open",
+            on: str = "", made: str = "", differs=(), like: dict | None = None) -> str:
         n = len(self.items[group]) + 1
         key = "f" if group == "field" else f"{PREFIX[group]}{n}"
         self.items[group].append({"key": key, "group": group, "data": data, "quote": quote, "hint": hint,
-                                  "needs": [] if state == "exists" else list(needs), "state": state, "made": ""})
+                                  "needs": [] if state == "exists" else list(needs), "state": state, "made": made,
+                                  "on": on, "differs": list(differs), "like": like, "loose": False})
         return key
 
-    def unknown(self, quote: str, why: str, candidates=()) -> None:
-        self.add("unknown", {"why": why, "candidates": [c for c in dict.fromkeys(candidates) if c in self.ctx.cards]}, quote)
+    def onto(self, group: str, ref: str, data: dict, quote: str, more: bool, differs=(), needs=()) -> str:
+        """A thing the game has: open with only what it lacks (`more`), else «exists»; either way it points at the thing."""
+        made = f"{'r' if group == 'rule' else 'p'}-{ref}"
+        if more:
+            return self.add(group, data, quote, ONTO, needs, on=ref, made=made, differs=differs)
+        return self.add(group, data, quote, state="exists", made=made, differs=differs)
+
+    def unknown(self, quote: str, why: str, candidates=(), kind: str = "") -> None:
+        """`kind` — the model's own: plan · change; "" — anything else, the server's reasons too."""
+        cards = [c for c in dict.fromkeys(candidates) if c in self.ctx.cards]
+        self.add("unknown", {"why": why, "candidates": cards, "kind": kind}, quote)
 
     def name(self, kind: str, title: str) -> tuple:
         """A proposal the rules and menus may point at; its key comes with add()."""
@@ -43,9 +59,21 @@ class Out:
         self.names[ref] = (f"new:{kind}:{title.lower()}", title)
         return ref
 
-    def claims(self, x: dict, where: str, label: str, anchor: tuple | None) -> tuple[list, bool]:
-        """The good cards of a proposal; a bad one goes to «не розпізнано» with the proposal's quote. Second: every card is
-        claimed on `anchor` (part, rule) already — None when the proposal is new to the game."""
+    def like(self, x: dict, kind: str, own: str = "") -> dict | None:
+        """`same` of the answer, if it names a thing of the game: a rule by its label («П3»), else a part by title."""
+        same = text(x, "same")
+        if not same or same.lower() == own.lower():
+            return None
+        if rid := self.ctx.labels.get(re.sub(r"[\s.]", "", same).upper()):
+            return {"ref": f"r-{rid}", "title": self.ctx.said(rid)}
+        for k in sorted(KINDS, key=lambda k: k != kind):
+            if have := self.ctx.part(k, same):
+                return {"ref": f"p-{have[0]}", "title": have[1]}
+        return None
+
+    def claims(self, x: dict, where: str, label: str, anchor: tuple | None) -> tuple[list, list]:
+        """The good cards of a proposal; a bad one goes to «не розпізнано» with the proposal's quote. Second: those not yet
+        claimed on `anchor` (part, rule) — every one when the proposal is new to the game (None)."""
         good = []
         for c in x.get("claims") or []:
             data, why = card(self.ctx, c, where, False)
@@ -53,8 +81,7 @@ class Out:
                 self.unknown(quote(x), f"{label}: {why}", [str(c.get("slug", ""))])
             elif data not in good:
                 good.append(data)
-        old = anchor is not None and all((c["slug"], *anchor) in self.ctx.claimed for c in good)
-        return good, old
+        return good, [c for c in good if anchor is None or (c["slug"], *anchor) not in self.ctx.claimed]
 
     def finish(self) -> list[dict]:
         out = [it for g in PREFIX for it in self.items[g]]

@@ -25,7 +25,7 @@ import anthropic  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from ai import client, cost, limits, prompt, schema, source  # noqa: E402
+from ai import client, cost, counts, limits, prompt, schema, source  # noqa: E402
 from core.config import settings  # noqa: E402
 
 AI = "/api/my/game/ai"
@@ -82,7 +82,7 @@ def events(text=""):
     return [e["text"] for e in mongo[DB].events.find({"kind": "ai"}) if text in e["text"]]
 
 
-def counts(gid):
+def sizes(gid):
     return [mongo[DB][k].count_documents({"game": ObjectId(gid)}) for k in ("game_parts", "rules", "claims")]
 
 
@@ -116,7 +116,8 @@ with TestClient(main.app) as c:
     settings.anthropic_api_key = "test"
     g = c.get(AI).json()
     check("admin: on, no limits (null), the numbers for the panel", g["mode"] == "on" and g["left_today"] is None and g["left_total"] is None
-          and (g["per_day"], g["total"], g["max_chars"]) == (10, 60, 4000) and g["drafts"] == [], g)
+          and (g["per_day"], g["total"], g["max_chars"], g["direct_chars"], g["outline_chars"]) == (10, 60, 4000, 600, 6000)
+          and g["drafts"] == [] and g["busy"] is False, g)
 
     settings.ai_describe = "students"
     login(c, "stud@nure.ua", "student")
@@ -188,9 +189,9 @@ with TestClient(main.app) as c:
     menu = mongo[DB].game_parts.find_one({"game": ObjectId(gid), "kind": "menu"})
     game_win = mongo[DB].game_parts.find_one({"game": ObjectId(gid), "title": "Гра"})
     check("the menu's item points at the window", menu["items"][0]["window"] == str(game_win["_id"]))
-    before = counts(gid)
+    before = sizes(gid)
     a = c.post(f"{AI}/{d['id']}/apply", json={"keys": keys}).json()
-    check("apply again → nothing doubled", counts(gid) == before and sum(a["added"].values()) == 0, (before, counts(gid)))
+    check("apply again → nothing doubled", sizes(gid) == before and sum(a["added"].values()) == 0, (before, sizes(gid)))
 
     # the same text again: the game has it all
     d2 = post(c, EXAMPLE["text"]).json()
@@ -244,7 +245,9 @@ with TestClient(main.app) as c:
     limits.busy.add("stud2@nure.ua")
     r = post(c)
     check("one at a time → 409", r.status_code == 409 and r.json()["detail"] == "Попередній текст ще розбирається")
+    check("…and GET says busy: a reloaded page waits for its draft", c.get(AI).json()["busy"] is True)
     limits.busy.clear()
+    check("busy is off once answered", c.get(AI).json()["busy"] is False)
     fake["fail"] = "Модель відмовилась розбирати цей текст — спробуй сформулювати інакше"
     r = post(c)
     fake["fail"] = None
@@ -254,14 +257,14 @@ with TestClient(main.app) as c:
     check("…and its alert", any("⚠️ Модель відмовилась" in e for e in events()))
 
     # the month's budget: the steps once each, then closed for everybody
-    spent = c.portal.call(limits.spent)
+    spent = c.portal.call(counts.spent)
     settings.ai_budget_usd = round((spent + PRICE / 2) / 0.5, 6)  # the next request steps over 50 %
     post(c)
     check("50 % → one alert", len(events("витрачено 50 %")) == 1 and not events("80 %"), events("💸"))
     settings.ai_budget_usd = round((spent + PRICE * 1.5) / 0.8, 6)  # the next one over 80 %, not 100 %
     post(c)
     check("80 % → one, 50 % not again", len(events("витрачено 50 %")) == 1 and len(events("витрачено 80 %")) == 1 and not events("100 %"), events("💸"))
-    settings.ai_budget_usd = c.portal.call(limits.spent)
+    settings.ai_budget_usd = c.portal.call(counts.spent)
     g = c.get(AI).json()
     r = post(c)
     check("the ceiling: «budget», POST → 503", g["why"] == "budget" and r.status_code == 503 and "бюджет" in r.json()["detail"], (g["why"], r.text))

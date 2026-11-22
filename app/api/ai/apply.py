@@ -1,8 +1,10 @@
 """The student's click on proposals (AI-CONTRACT §4): they and what they need become a piece of a template, templates.pour()
-puts it into the game; each proposal that is there now is «added», with the place it went to for jump()."""
+puts it into the game, extend.py adds to the things the game had what they lacked (T392); each proposal that is there now is
+«added», with the place it went to for jump()."""
 from fastapi import HTTPException
 
 import templates
+from ai import extend
 from core.models.user import User
 from models.draft import Draft
 from models.game import Claim, Game, Part
@@ -38,6 +40,8 @@ def piece(items: list[dict]) -> dict:
     out = {}
     for it in items:
         d, q = it["data"], it["quote"]
+        if it.get("on") and it["group"] == "window":  # pour() would make a second menu beside one titled otherwise: extend.py
+            d = {k: v for k, v in d.items() if k != "items"}
         if it["group"] == "field":
             out["field"] = d
         elif it["group"] == "claim":
@@ -85,9 +89,10 @@ async def places(game: Game, items: list[dict]) -> dict[str, str]:
 async def apply(draft: Draft, game: Game, user: User, keys: list[str]) -> dict:
     items = chosen(draft, keys)
     res = await templates.pour(game, user, piece(items))
+    grew, failed = await extend.extend(game, user, items)
     made = await places(game, items)
     for it in items:
-        if it["key"] in made:
-            it["state"], it["made"] = "added", made[it["key"]]
+        if (where := made.get(it["key"]) or it.get("made")) and it["key"] not in failed:
+            it["state"], it["made"] = "added", where
     await draft.save()
-    return {"draft": draft.api(), "added": res["added"], "skipped": res["skipped"]}
+    return {"draft": draft.api(), "added": res["added"] | {"extended": grew}, "skipped": res["skipped"] + list(failed.values())}

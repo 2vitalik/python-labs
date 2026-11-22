@@ -1,40 +1,15 @@
-"""Who may ask and how much (T289 §7, T291 §14): the switch, the key, a student's requests per day and per semester, one
-request at a time, the month's budget for everyone. Days, months and semesters are Kyiv's."""
+"""Who may ask and how much (T289 §7, T291 §14): the switch, the key, the month's budget, a student's requests per day and
+per semester (ai/counts.py), one request at a time; step 2 of a draft is the same request (T392)."""
 from contextlib import asynccontextmanager
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
 
 import options
+from ai.counts import spent, used
 from core.config import settings
 from core.models.user import Status, User
-from models.draft import Draft
 
-TZ = ZoneInfo("Europe/Kyiv")
-STEPS = (50, 80, 100)  # % of the month's budget: an alert once each
 busy: set[str] = set()  # who waits for an answer now — one process serves the API
-
-
-def since(span: str, now: datetime | None = None) -> datetime:
-    """The start of this day, month or semester (autumn from September, spring from February)."""
-    now = (now or datetime.now(TZ)).astimezone(TZ)
-    day = now.replace(hour=0, minute=0, second=0, microsecond=0)
-    if span == "day":
-        return day
-    if span == "month":
-        return day.replace(day=1)
-    autumn = now.month >= 9 or now.month == 1
-    return day.replace(year=now.year - (now.month == 1), month=9 if autumn else 2, day=1)
-
-
-async def used(email: str, span: str) -> int:
-    """Requests that got an answer: a failed one is not counted."""
-    return await Draft.find(Draft.owner == email, Draft.error == "", Draft.created_at >= since(span)).count()
-
-
-async def spent() -> float:
-    return await Draft.find(Draft.created_at >= since("month")).sum(Draft.cost) or 0
 
 
 def allowed(user: User) -> bool:
@@ -56,17 +31,24 @@ async def state(user: User) -> dict:
 
     async def left(n: int, span: str) -> int | None:
         return None if user.status == Status.admin else max(0, n - await used(user.email, span))
+    # busy — a request of theirs is being answered: a page reloaded meanwhile waits for its draft instead of losing it
     return {"mode": "off" if off else "on", "why": off, "left_today": await left(settings.ai_per_day, "day"),
             "left_total": await left(settings.ai_total, "semester"), "per_day": settings.ai_per_day, "total": settings.ai_total,
-            "max_chars": settings.ai_max_chars}
+            "max_chars": settings.ai_max_chars, "direct_chars": settings.ai_direct_chars, "outline_chars": settings.ai_outline_chars,
+            "busy": user.email in busy}
 
 
-async def check(user: User, text: str) -> None:
+async def gate(user: User) -> None:
+    """The switch, the key, the month's budget — before either step."""
     off = await why(user)
     if off == "off":
         raise HTTPException(403, "ШІ-помічник поки вимкнено.")
     if off:
         raise HTTPException(503, "ШІ-помічник ще не підключено" if off == "nokey" else "На цей місяць бюджет ШІ-помічника вичерпано")
+
+
+async def check(user: User, text: str) -> None:
+    await gate(user)
     if not text:
         raise HTTPException(422, "Напиши, що є в твоїй грі.")
     if len(text) > settings.ai_max_chars:
@@ -78,6 +60,15 @@ async def check(user: User, text: str) -> None:
             raise HTTPException(429, f"На {word} запити вичерпано — лишилось 0 з {n}")
 
 
+async def check_cards(user: User, text: str) -> None:
+    """Step 2: counted with step 1, so no day's or semester's limit here; `text` — the approved outline with the answers."""
+    await gate(user)
+    if not text:
+        raise HTTPException(422, "Конспект порожній — нема чого розкладати.")
+    if len(text) > settings.ai_outline_chars:
+        raise HTTPException(422, f"Задовго: {len(text)} знаків з відповідями, можна до {settings.ai_outline_chars} — скороти конспект.")
+
+
 @asynccontextmanager
 async def alone(email: str):
     if email in busy:
@@ -87,9 +78,3 @@ async def alone(email: str):
         yield
     finally:
         busy.discard(email)
-
-
-def crossed(before: float, after: float) -> list[int]:
-    """The budget's steps this request stepped over."""
-    budget = settings.ai_budget_usd
-    return [p for p in STEPS if budget and before < budget * p / 100 <= after]

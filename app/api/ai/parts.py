@@ -1,12 +1,11 @@
-"""Entities, windows and levels of the answer → proposals: checked as the parts' forms check them (parts_clean.kind_fields),
-«exists» when the game has the thing with every card, a menu's links checked against the windows."""
+"""Entities and levels of the answer → proposals: checked as the parts' forms check them (parts_clean.kind_fields). A thing the
+game has under the same title carries only what it lacks (delta.py) and says where the game differs; with nothing new it is
+«exists». Windows — windows.py."""
 from fastapi import HTTPException
 
+from ai import delta
 from ai.out import Out, quote, text, title
-from parts_clean import kind_fields
-from zones import kind_of
-
-HAS_CARDS = "уже є в грі — додадуться лише картки"
+from parts_clean import clean_states, clean_stats, kind_fields
 
 
 def checked(out: Out, kind: str, d: dict, x: dict, label: str) -> bool:
@@ -31,14 +30,31 @@ def named(out: Out, label: str, x: dict, taken: set) -> str:
     return t
 
 
-def part(out: Out, kind: str, label: str, x: dict, d: dict, needs=()) -> None:
+def part(out: Out, kind: str, label: str, x: dict, d: dict, needs=(), more=None) -> None:
+    """A new thing as it came; one the game has — `more(doc)` → (its title and type, only the new, «у грі інакше», needs)."""
     have = out.ctx.part(kind, d["title"])
-    claims, old = out.claims(x, kind, f"{label} «{d['title']}»", (have[0], "") if have else None)
-    if claims:
-        d["claims"] = claims
-    key = out.add(kind, d, quote(x), HAS_CARDS if have and not old else "", needs, "exists" if have and old else "open")
+    claims, new = out.claims(x, kind, f"{label} «{d['title']}»", (have[0], "") if have else None)
     if not have:
+        key = out.add(kind, d | ({"claims": claims} if claims else {}), quote(x), needs=needs, like=out.like(x, kind, d["title"]))
         out.keys[(kind, d["title"].lower())] = key
+        return
+    base, add, differs, needs = more(out.ctx.docs[have[0]]) if more else ({"title": have[1]}, {}, [], [])
+    add |= {"claims": new} if new else {}
+    out.onto(kind, have[0], base | add, quote(x), bool(add), differs, needs)
+
+
+def grown(out: Out, d: dict):
+    """An entity the game has: its role stays, a description only where there is none. The stats and states it gets must
+    pass the form's checks together with its own — the click writes them so (extend.py)."""
+    def more(doc):
+        stats, differs = delta.stats(doc.stats, d.get("stats", []), out.ctx.cat)
+        add = {"stats": stats, "states": delta.states(doc.states, d.get("states", [])),
+               "description": "" if doc.description.strip() else d.get("description", "")}
+        if add["stats"] or add["states"]:
+            clean_stats(doc.stats + add["stats"], out.ctx.cat)
+            clean_states(doc.states + add["states"])
+        return {"title": doc.title, "role": doc.role or d["role"]}, {k: v for k, v in add.items() if v}, differs, []
+    return more
 
 
 def entity(out: Out, x: dict, taken: set) -> None:
@@ -53,47 +69,10 @@ def entity(out: Out, x: dict, taken: set) -> None:
         return out.failed.add(("entity", t.lower()))
     if not out.ctx.part("entity", t):
         out.name("entity", t)
-    part(out, "entity", "Сутність", x, d)
-
-
-def menu(out: Out, x: dict, host: str) -> tuple[list, list]:
-    """A window's menu items: a link to a window nobody has, or to a card the catalog lacks, is dropped with a word."""
-    items, needs = [], []
-    for it in x.get("items") or []:
-        row = {k: text(it, k) for k in ("title", "window", "task", "note")}
-        if not row["title"]:
-            continue
-        ref = ("window", row["window"].lower())
-        if row["window"] and ref not in out.names:
-            out.unknown(quote(x), f"Вікно «{host}»: пункт «{row['title']}» веде на вікно «{row['window']}», якого нема")
-            row["window"] = ""
-        elif row["window"]:
-            row["window"] = out.names[ref][1]
-            needs.append(ref)
-        if row["task"] and row["task"] not in out.ctx.cards:
-            out.unknown(quote(x), f"Вікно «{host}»: пункт «{row['title']}» веде на картку «{row['task']}», якої нема")
-            row["task"] = ""
-        items.append({k: v for k, v in row.items() if v})
-    return items, needs
-
-
-def windows(out: Out, xs: list[dict]) -> None:
-    """First every window that may be — the menus point at each other — then each with its menu."""
-    ok, taken = [], set()
-    for x in xs:
-        if not (t := named(out, "Вікно", x, taken)):
-            continue
-        task = out.ctx.cards.get(str(x.get("task", "")))
-        if not task or kind_of(task) != "window":
-            out.failed.add(("window", t.lower()))
-            out.unknown(quote(x), f"Вікно «{t}»: «{x.get('task')}» — не тип вікна")
-            continue
-        if not out.ctx.part("window", t):
-            out.name("window", t)
-        ok.append((x, {"title": t, "task": task.slug} | ({"description": d} if (d := text(x, "description")) else {})))
-    for x, d in ok:
-        items, needs = menu(out, x, d["title"])
-        part(out, "window", "Вікно", x, d | ({"items": items} if items else {}), needs)
+    try:
+        part(out, "entity", "Сутність", x, d, more=grown(out, d))
+    except HTTPException as e:
+        out.unknown(quote(x), f"Сутність «{t}»: {e.detail}")
 
 
 def level(out: Out, x: dict, taken: set) -> None:

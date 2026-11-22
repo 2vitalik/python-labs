@@ -1,12 +1,12 @@
-"""«Описати словами» in «Моя гра» (T289, T291 §14, AI-CONTRACT §4): the student's text → proposals; adding and rejecting them."""
+"""«Описати словами» in «Моя гра» (T289, T291 §14, AI-CONTRACT §4, T392): the student's text → proposals at once, or an
+outline first and the proposals from it; adding and rejecting them."""
 from typing import Literal
 
 from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
-from ai import apply, limits
-from ai.describe import describe
+from ai import apply, describe, limits
 from core.models.user import User
 from models.draft import Draft
 from models.game import Game
@@ -17,6 +17,12 @@ router = APIRouter(prefix="/api/my/game/ai")
 
 class TextIn(BaseModel):
     text: str = ""
+    mode: Literal["cards", "outline"] = "cards"
+
+
+class CardsIn(BaseModel):
+    outline: str = ""  # as the student left it; "" — as the model wrote it
+    answers: dict[str, str] = {}  # question key → answer
 
 
 class KeysIn(BaseModel):
@@ -43,10 +49,29 @@ async def get_ai(game: Game = Depends(my_game), user: User = Depends(author)):
 
 @router.post("")
 async def post_text(data: TextIn, tasks: BackgroundTasks, game: Game = Depends(my_game), user: User = Depends(author)):
+    """A new draft: `cards` — the proposals at once; `outline` — step 1, the outline with «Уточни» waits for the student."""
     text = data.text.strip()
     await limits.check(user, text)
     async with limits.alone(user.email):
-        return await describe(game, user, text, tasks)
+        return await (describe.outline if data.mode == "outline" else describe.describe)(game, user, text, tasks)
+
+
+@router.post("/{id}/cards")
+async def post_cards(id: PydanticObjectId, data: CardsIn, tasks: BackgroundTasks, game: Game = Depends(my_game),
+                     user: User = Depends(author)):
+    """Step 2: the outline and the answers → the proposals; the same request in the limits, a failed one may be retried."""
+    async with limits.alone(user.email):
+        return await describe.cards(await get_draft(id, game), game, user, data.outline.strip(), data.answers, tasks)
+
+
+@router.post("/{id}/drop")
+async def drop(id: PydanticObjectId, game: Game = Depends(my_game)):
+    """The student closes an outline without the proposals; a draft past it stays as it is."""
+    draft = await get_draft(id, game)
+    if draft.stage == "outline":
+        draft.stage = "dropped"
+        await draft.save()
+    return draft.api()
 
 
 @router.post("/{id}/apply")

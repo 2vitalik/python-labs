@@ -1,16 +1,22 @@
 """The model's answer → proposals (AI-CONTRACT §2, §3): each thing in the form of a template's node, checked against the base
 by the rules of templates/validate.py. What fails goes to «не розпізнано» with the reason; a bad card alone leaves its thing
-standing; what the game has already is «exists». Entities, windows, levels — parts.py; rules — rules.py."""
+standing; a thing the game has carries only what it lacks, «exists» when nothing (T392); a quote not in the student's words is
+«loose». Entities, levels — parts.py; windows — windows.py; rules — rules.py."""
 from fastapi import HTTPException
 
+from ai import delta
 from ai.check import card
 from ai.context import Ctx
 from ai.out import Out, quote, text
-from ai.parts import entity, level, windows
+from ai.parts import entity, level
+from ai.quote import found
 from ai.rules import rule
+from ai.windows import windows
 from models.vocab import FIELD
 from parts_clean import kind_fields
 from zones import kind_of
+
+KINDS = ("plan", "change")  # the model's unknowns that are no proposals on purpose; the panel shows them apart
 
 
 def field(out: Out, x: dict) -> None:
@@ -19,10 +25,13 @@ def field(out: Out, x: dict) -> None:
         props = kind_fields("field", {"props": raw}, out.ctx.cat)["props"]
     except HTTPException as e:
         return out.unknown(quote(x), f"Поле: {e.detail}")
-    if props and out.ctx.field:
-        out.add("field", props, quote(x), "поле вже є — зміни його у формі поля", state="exists")
-    elif props:
+    if not props:
+        return
+    if not out.ctx.field:
         out.keys[("field", "")] = out.add("field", props, quote(x))
+        return
+    add, differs = delta.props(out.ctx.docs[out.ctx.field].props, props, out.ctx.cat)
+    out.onto("field", out.ctx.field, add, quote(x), bool(add), differs)
 
 
 def claim(out: Out, x: dict, seen: set) -> None:
@@ -56,5 +65,9 @@ def items(answer: dict, ctx: Ctx, said: str = "") -> list[dict]:
         claim(out, x, seen)
     for x in answer.get("unknown") or []:
         if quote(x) or x.get("why"):
-            out.unknown(quote(x), text(x, "why"), [str(c) for c in x.get("candidates") or []])
-    return out.finish()
+            kind = text(x, "kind")
+            out.unknown(quote(x), text(x, "why"), [str(c) for c in x.get("candidates") or []], kind if kind in KINDS else "")
+    done = out.finish()
+    for it in done if said else []:
+        it["loose"] = it["group"] != "unknown" and not found(it["quote"], said)
+    return done

@@ -26,6 +26,8 @@ def proposals(n: int) -> str:
 
 def title(names: Names, coll: str, snap: dict) -> str:
     if coll == "game_drafts":  # the AI's proposals (T291 §14): the text is the row's field, their states live in the draft
+        if snap.get("stage") in ("outline", "dropped"):  # stopped at the outline (T392)
+            return f"конспект · питань {len(snap.get('questions') or [])}" + (" · закрито" if snap["stage"] == "dropped" else "")
         items = snap.get("items") or []
         unknown = sum(1 for it in items if it.get("group") == "unknown")
         return proposals(len(items) - unknown) + (f" · не розпізнано {unknown}" if unknown else "")

@@ -1,5 +1,6 @@
 """A rule of the answer → a proposal (T289 §4): its words checked like the student's own (my_rules.clean_item), the names
-pointing at the game's entities and windows or at the proposals; an entity only mentioned gets a proposal of its own."""
+pointing at the game's entities and windows or at the proposals; an entity only mentioned gets a proposal of its own. The same
+sentence as one the game has adds only its cards; one the model thinks overlaps a rule («П3») warns with `like` (T392)."""
 from fastapi import HTTPException
 
 from ai.check import word
@@ -65,9 +66,8 @@ def rule(out: Out, x: dict) -> None:
     if note := " ".join(str(x.get("note", "")).split()):
         data["note"] = note
     rid = out.ctx.rules.get(sentence_key(when, cond, then))  # names of proposals never match: a new rule
-    claims, old = out.claims(x, "rule", "Правило", ("", rid) if rid else None)
-    if claims:
-        data["claims"] = claims
-    needs = [ref for ref, (tok, _) in out.names.items() if tok in used]
-    out.add("rule", data, q, "правило вже є — додадуться лише картки" if rid and not old else "", needs,
-            "exists" if rid and old else "open")
+    claims, new = out.claims(x, "rule", "Правило", ("", rid) if rid else None)
+    if not rid:
+        needs = [ref for ref, (tok, _) in out.names.items() if tok in used]
+        return out.add("rule", data | ({"claims": claims} if claims else {}), q, needs=needs, like=out.like(x, "rule"))
+    out.onto("rule", rid, data | ({"claims": new} if new else {}), q, bool(new))  # the game's rule: only the cards it lacks

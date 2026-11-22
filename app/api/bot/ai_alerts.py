@@ -1,5 +1,5 @@
-"""Alerts of «Описати словами» (kind `ai`, T291 §14): every request — who, the text, what came of it, its price and the
-month's sum; and once per step — when the month's spending reaches 50, 80, 100 % of the ceiling."""
+"""Alerts of «Описати словами» (kind `ai`, T291 §14): every call to the model — who, the text, which step and what came of
+it (T392), its price and the month's sum; and once per step — when the month's spending reaches 50, 80, 100 % of the ceiling."""
 from aiogram import html
 
 from core.bot import notify
@@ -9,19 +9,30 @@ from core.models.user import User
 from models.draft import Draft
 
 CUT = 700  # the text's quote: a long one is cut here
+STEP = {"outline": "конспект", "cards": "картки з конспекту"}  # the two steps' names; the direct path goes unnamed
 
 
 def money(x: float) -> str:
     return f"${x:.3f}" if x < 0.1 else f"${x:.2f}"
 
 
-async def asked(user: User, draft: Draft, month: float) -> None:
-    """`month` — the month's spending with this request."""
-    text = draft.text if len(draft.text) <= CUT else draft.text[:CUT].rstrip() + "…"
+def result(draft: Draft, call: dict) -> list[str]:
+    """What the draft's last call came to."""
+    if call["error"]:
+        step = f"{STEP[call['step']]}: " if draft.mode == "outline" else ""
+        return [f"⚠️ {step}{html.quote(call['error'])}"] + ([f"🔧 {html.quote(call['reason'])}"] if call.get("reason") else [])
+    if call["step"] == "outline":
+        return [f"📝 конспект · питань {len(draft.questions)}" + (f" · пропущено не про гру: {len(draft.skipped)}" if draft.skipped else "")]
     unknown = sum(1 for it in draft.items if it["group"] == "unknown")
-    rows = [f"✨ Опис словами · {who(user)}", f"<blockquote>{html.quote(text)}</blockquote>",
-            f"⚠️ {html.quote(draft.error)}" if draft.error else f"🧩 пропозицій {len(draft.items) - unknown} · не розпізнано {unknown}",
-            f"💵 {money(draft.cost)} · за місяць {money(month)} з ${settings.ai_budget_usd:g}"]
+    return [f"🧩 пропозицій {len(draft.items) - unknown} · не розпізнано {unknown}" + (" · крок 2, з конспекту" if draft.mode == "outline" else "")]
+
+
+async def asked(user: User, draft: Draft, month: float) -> None:
+    """`month` — the month's spending with this call."""
+    call = draft.calls[-1]
+    text = draft.text if len(draft.text) <= CUT else draft.text[:CUT].rstrip() + "…"
+    rows = [f"✨ Опис словами · {who(user)}", f"<blockquote>{html.quote(text)}</blockquote>", *result(draft, call),
+            f"💵 {money(call['cost'])} · за місяць {money(month)} з ${settings.ai_budget_usd:g}"]
     await notify.send("ai", "\n".join(rows), user.email)
 
 
