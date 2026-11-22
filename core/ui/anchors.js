@@ -1,8 +1,9 @@
+import { remember } from './back.js'
 import { iconHtml } from './iconHtml.js'
 
 // hash targets inside guide text: scroll, open enclosing <details>, flash the section for a moment
 const HEADING = /^H[1-6]$/
-const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
+export const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 let timer
 
 // the band of the window nothing sticks over: under the menu (--nav-h, px) and a page's stuck heading (--stick-h, rem)
@@ -29,20 +30,34 @@ export function flash(id, { near = false } = {}) {
   for (let d = el.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true
   const block = el.closest('li') || el.closest('h1, h2, h3, h4, p, tr') || el
   const targets = [block]
-  if (HEADING.test(block.tagName)) {  // a heading lights up with its section: up to the next heading of the same or higher level
+  const heading = HEADING.test(block.tagName)
+  if (heading) {  // a heading lights up with its section: up to the next heading of the same or higher level
     for (let n = block.nextElementSibling; n && !(HEADING.test(n.tagName) && n.tagName <= block.tagName); n = n.nextElementSibling) targets.push(n)
   }
-  // a target screens away is reached at once: a smooth ride over a long text takes seconds
-  const far = Math.abs(block.getBoundingClientRect().top) > 2 * innerHeight
+  // a line or two is easy to miss at the top edge (T400): it comes to the middle of the free band, where the eye already is
+  const small = !heading && block.offsetHeight < 80
   if (near) reveal(block)
-  else block.scrollIntoView({ block: 'start', behavior: far ? 'instant' : reduced() ? 'auto' : 'smooth' })  // 'auto' obeys Bootstrap's smooth
+  else go(block, small)
   if (el.closest('.noflash')) return true  // catalog zones, the /method contents box: scroll only, the colour would cover a whole block
-  clearTimeout(timer)
-  document.querySelectorAll('.flash').forEach((t) => t.classList.remove('flash'))
-  void block.offsetWidth  // restart the animation when the same target is hit twice
-  targets.forEach((t) => t.classList.add('flash'))
-  timer = setTimeout(() => targets.forEach((t) => t.classList.remove('flash')), 2500)
+  light(targets, small)
   return true
+}
+function go(block, small) {
+  const r = block.getBoundingClientRect(), top = band()
+  const to = Math.min(document.documentElement.scrollHeight - innerHeight, Math.max(0, scrollY + r.top - (small ? (top + innerHeight - r.height) / 2 : top)))
+  if (Math.abs(to - scrollY) > innerHeight / 2) remember()  // «↩ Назад»: the reader leaves a place they may want back
+  // a target screens away is reached at once: a smooth ride over a long text takes seconds
+  const far = Math.abs(r.top) > 2 * innerHeight
+  block.scrollIntoView({ block: small ? 'center' : 'start', behavior: far ? 'instant' : reduced() ? 'auto' : 'smooth' })  // 'auto' obeys Bootstrap's smooth
+}
+// the yellow ground for a moment; `small` — longer, with a ring that pulses (style.css)
+export function light(targets, small = false) {
+  const names = small ? ['flash', 'flash-small'] : ['flash']
+  clearTimeout(timer)
+  document.querySelectorAll('.flash').forEach((t) => t.classList.remove('flash', 'flash-small'))
+  void targets[0].offsetWidth  // restart the animation when the same target is hit twice
+  targets.forEach((t) => t.classList.add(...names))
+  timer = setTimeout(() => targets.forEach((t) => t.classList.remove(...names)), small ? 3500 : 2500)
 }
 
 export const toTop = () => window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' })

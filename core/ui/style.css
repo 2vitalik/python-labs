@@ -153,10 +153,22 @@ mark { padding: 0; background: var(--bs-warning-bg-subtle); color: inherit; font
   0%, 45% { box-shadow: var(--btn-ring); }
   100% { box-shadow: none; }
 }
+/* a target a line or two high is easy to miss (T400): the yellow stays longer and a ring pulses out of it twice */
+.flash.flash-small { --flash-ring: color-mix(in srgb, var(--bs-warning) 75%, transparent); animation: small-flash 3.5s ease-out; }
+@keyframes small-flash {
+  0% { background-color: var(--bs-warning-bg-subtle); box-shadow: 0 0 0 0 var(--flash-ring); }
+  20% { box-shadow: 0 0 0 .8rem transparent; }
+  21% { box-shadow: 0 0 0 0 var(--flash-ring); }
+  41% { box-shadow: 0 0 0 .8rem transparent; }
+  42% { box-shadow: 0 0 0 0 transparent; }
+  50%, 70% { background-color: var(--bs-warning-bg-subtle); box-shadow: 0 0 0 .2rem var(--flash-ring); }
+  100% { background-color: transparent; box-shadow: 0 0 0 .2rem transparent; }
+}
 @media (prefers-reduced-motion: reduce) {
   .flash { animation: none; background-color: var(--bs-warning-bg-subtle); }
-  .card.flash { background-color: var(--flash-bg); border-color: var(--bs-warning-border-subtle); }
-  .card.flash .btn { box-shadow: var(--btn-ring); }
+  .card.flash { animation: none; background-color: var(--flash-bg); border-color: var(--bs-warning-border-subtle); }
+  .card.flash .btn { animation: none; box-shadow: var(--btn-ring); }
+  .flash.flash-small { animation: none; box-shadow: 0 0 0 .2rem var(--flash-ring); }
 }
 
 /* «Мій тиждень» (T177): a slot's three kinds — soft tones over the page's own background, so they follow the theme */

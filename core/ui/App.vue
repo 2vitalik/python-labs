@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { flash } from './anchors.js'
 import { postView } from './api.js'
 import DownBar from './components/DownBar.vue'
+import JumpBack from './components/JumpBack.vue'
 import NavBar from './components/NavBar.vue'
 import Oops from './components/Oops.vue'
 import PageJump from './components/PageJump.vue'
@@ -55,4 +56,5 @@ onBeforeUnmount(() => sized.disconnect())
     </template>
   </main>
   <PageJump :wide />
+  <JumpBack />
 </template>
