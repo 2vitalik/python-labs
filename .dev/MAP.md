@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T397** · тікетів: 396 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T398** · тікетів: 397 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -404,3 +404,4 @@
 | grading | [T394](grading/.t/T394--grade-pace/plan.md) | ⚙️ | grade-pace | Оцінка і темп: оголошена шкала в коді, темп по дедлайнах — план | 🟢 ⬜ |
 | grading | [T395](grading/.t/T395-C--announced-scale.md) | 🔆 | announced-scale | Оголошена шкала: бал = одна монетка свого діапазону | 🟢 ⬜ |
 | grading | [T396](grading/.t/T396-Q--grade-pace-choices.md) | ❓ | grade-pace-choices | Вибори: шкала, темп, тексти сторінки «Бали» | 🟢 ⬜ |
+| games | [T397](games/.t/T397-Q--ai-two-steps-choices.md) | ❓ | ai-two-steps-choices | ШІ у два кроки й доповненнями — вибори | 🟢 ⬜ |
