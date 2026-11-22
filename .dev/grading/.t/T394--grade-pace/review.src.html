@@ -1,0 +1,535 @@
+<title>Оцінка і темп #394 рев’ю</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column; pairs, cards and the calculator stack on narrow screens. Same look as the #352, #354 and #390 review pages. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6;
+  --accent: #c94f18; --accent-soft: #fbe8dd; --brown: #b85a18;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --shot-bg: #ffffff; --scrim: rgba(20, 22, 25, 0.88); --scrim-ink: #e8e6e3;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+    --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+  --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 56px 0 10px; display: flex; gap: 12px; align-items: baseline; }
+h3 { font-size: 1.12rem; margin: 28px 0 8px; }
+h4 { font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-family: var(--font-mono); font-size: 0.9rem; color: var(--surface); background: var(--brown); border-radius: 6px; padding: 2px 9px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.lead { color: var(--muted); max-width: 78ch; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--ok); background: var(--surface); border-radius: 10px; padding: 16px 20px; }
+.verdict ul { margin: 6px 0 0; padding-left: 20px; }
+.verdict li { margin: 4px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 16px 0 0; }
+.tile { background: var(--ok-soft); border-radius: 10px; padding: 10px 14px; }
+.tile b { display: block; font: 800 1.9rem/1.1 var(--font-head); color: var(--ok); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.88rem; }
+.wait { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+.wait > b { font-family: var(--font-head); font-size: 0.85rem; margin-right: 4px; }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.chip { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.big { font-size: 0.85rem; padding: 3px 12px; white-space: normal; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; margin: 14px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.box.now { border-color: var(--ok); }
+.box.miss { border-color: var(--warn); }
+.box h4 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box ul { margin: 6px 0 0; padding-left: 18px; }
+.box li { margin: 3px 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); font-variant-numeric: tabular-nums; }
+table.grid th, table.grid td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.grid th { background: var(--code); font-family: var(--font-head); font-size: 0.82rem; }
+table.grid td.n, table.grid th.n { text-align: right; white-space: nowrap; }
+table.grid tr.first td { background: var(--warn-soft); }
+table.grid tr.pick td { background: var(--ok-soft); }
+ol.chain { list-style: none; margin: 14px 0; padding: 14px 18px; display: flex; flex-wrap: wrap; gap: 8px 0; align-items: stretch; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+ol.chain li { display: flex; align-items: center; }
+ol.chain li:not(:last-child)::after { content: "→"; color: var(--muted); font-weight: 600; padding: 0 8px; }
+.step { border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 8px; padding: 5px 10px; font-size: 0.88rem; line-height: 1.3; }
+.step b { display: block; font-weight: 600; }
+.step small { color: var(--muted); font-size: 0.76rem; }
+.step.gate { border-color: var(--warn); background: var(--warn-soft); }
+.step.plain { border-color: var(--line); background: var(--code); }
+.shots { display: grid; gap: 22px; margin: 14px 0; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 18px; min-width: 0; }
+.shot header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.shot h4 { margin: 0; font-size: 1.02rem; }
+.shot dl { margin: 0; display: grid; grid-template-columns: 6.5rem 1fr; gap: 3px 12px; font-size: 0.9rem; }
+.shot dt { color: var(--muted); font-weight: 600; font-size: 0.82rem; padding-top: 1px; }
+.shot dd { margin: 0; min-width: 0; }
+.side { display: grid; grid-template-columns: minmax(0, 341px) 1fr; gap: 12px 22px; align-items: start; }
+.side > * { min-width: 0; }
+a.zoom { display: block; cursor: zoom-in; border-radius: 8px; }
+a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.zoom img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--shot-bg); }
+a.zoom.tall img { max-height: 620px; object-fit: cover; object-position: top; }
+a.zoom.phone { max-width: 300px; }
+.zoombox { position: fixed; inset: 0; z-index: 50; background: var(--scrim); overflow: auto; cursor: zoom-out; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.zoombox img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--shot-bg); border-radius: 6px; }
+.zoombox p { color: var(--scrim-ink); text-align: center; font-size: 0.82rem; margin: 0 0 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.cards > * { min-width: 0; }
+.rough { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.rough header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.rough h4 { margin: 0; }
+.rough p { font-size: 0.88rem; margin: 0 0 6px; }
+.rough .do { color: var(--muted); font-size: 0.84rem; margin: 0; }
+ul.qs { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 6px; }
+ul.qs li { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 7px 14px; font-size: 0.92rem; }
+ul.qs li.now { border-color: var(--warn); }
+ul.qs li > b:first-child { font-family: var(--font-mono); color: var(--brown); margin-right: 6px; }
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+/* the scale as a chart: 🌱 along, the grade up; the announced line over the old draft */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px 8px; margin: 14px 0; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart .axis { stroke: var(--line); stroke-width: 1; fill: none; }
+.chart .tick { fill: var(--muted); font: 11px var(--font-mono); }
+.chart .new { stroke: var(--ok); stroke-width: 2.5; fill: none; }
+.chart .old { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; fill: none; }
+.chart .dot { fill: var(--ok); }
+.chart .lab { fill: var(--ink); font: 600 11px var(--font-body); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.legend i { display: inline-block; width: 22px; height: 0; border-top: 2.5px solid var(--ok); margin-right: 6px; vertical-align: 3px; }
+.legend i.old { border-top: 1.5px dashed var(--muted); }
+/* the calculator: three numbers in, the site's table and the other ways of counting out */
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.calc .ins { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 22px; }
+.calc label { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font-size: 0.86rem; align-items: baseline; }
+.calc label output { font: 600 0.95rem var(--font-mono); font-variant-numeric: tabular-nums; }
+.calc input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.calc .presets { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; align-items: center; font-size: 0.84rem; color: var(--muted); }
+button.preset { font: 600 0.8rem var(--font-head); color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+button.preset:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.calc .outs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 16px 0 0; }
+.calc .outs > * { min-width: 0; }
+.calc h4 { margin: 0 0 6px; }
+.calc .say { font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; }
+.calc .big { font: 800 1.5rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+.calc .ways { display: grid; gap: 8px; }
+.calc .way { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+.calc .way.pick { border-color: var(--ok); background: var(--ok-soft); }
+.calc .way small { display: block; color: var(--muted); font-size: 0.8rem; }
+pre.md { font: 0.8rem/1.5 var(--font-mono); background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; margin: 8px 0 0; }
+details.more { margin: 14px 0; }
+details.more > summary { cursor: pointer; font: 700 0.95rem var(--font-head); color: var(--accent); }
+@media (max-width: 700px) { .shot dl { grid-template-columns: 1fr; } .shot dt { margin-top: 4px; } }
+@media (max-width: 620px) { .side { grid-template-columns: 1fr; } }
+</style>
+
+<div class="page">
+<header>
+  <p class="kicker">python-labs · T394 · оцінка, монетки, темп</p>
+  <h1>Оцінка і темп #394 рев’ю</h1>
+  <p class="sub">гілка <code>ods</code> · 22.11.2026, ніч · студенти на знімках вигадані (демо дев-бази)</p>
+
+  <div class="verdict">
+    <p><b>Ідею зрозумів так: шкала одна на весь семестр, а на кожен дедлайн студент бачить темп, а не окрему оцінку за лабу.</b> Так і зроблено.</p>
+    <ul>
+      <li><b>Оголошена шкала тепер у коді.</b> Твої «дві монетки рівнем нижче за бал» — це «один бал = одна монетка свого діапазону». Стара чернетка шкали знята.</li>
+      <li><b>Поруч із гаманцем — оцінка і табличка темпу.</b> Скільки було заявлено на кожен дедлайн, до якої оцінки веде такий темп, чого бракує до наступного.</li>
+      <li><b>Монетки між лабами не діляться.</b> На дедлайн лаби 2 орієнтир — половина монеток семестру, на дедлайн лаби 3 — три чверті.</li>
+      <li><b>Бачиш це лише ти.</b> Для студентів і на сервері нічого не змінилось; сторінку «Бали» я не чіпав.</li>
+      <li><b>Шкала лягає на каталог.</b> Обовʼязкове з тем лаб — 62, базова гра «як є» — близько 70. Три місця варті твого слова: вони нижче.</li>
+    </ul>
+    <div class="tiles">
+      <div class="tile"><b>80 🌱</b><span>це 75: двадцять бронзових</span></div>
+      <div class="tile"><b>424 🌱</b><span>це 100: більше, ніж демо «усе на максимум»</span></div>
+      <div class="tile"><b>62</b><span>дають обовʼязкові завдання тем чотирьох лаб</span></div>
+      <div class="tile"><b>82</b><span>базова гра з усіма темами лаб, медіана</span></div>
+      <div class="tile"><b>1 зі 113</b><span>студентів на сервері має заявки карток</span></div>
+    </div>
+    <div class="wait"><b>Чекає тебе</b><span class="chip big warn">коли показати студентам (Q1)</span><span class="chip big warn">текст «Балів» (Q3)</span><span class="chip big warn">сотня (Q5)</span><span class="chip big warn">«базова гра + теми лаб» = 82 (Q6)</span></div>
+    <p style="margin:14px 0 0">Подивитись у себе: <code>http://127.0.0.1:5030/students/demo.tanks</code>, так само <code>demo.chess</code> і <code>demo.rogue</code>.</p>
+  </div>
+
+  <nav class="toc" aria-label="Зміст">
+    <a href="#scale">Шкала</a>
+    <a href="#pace">Темп</a>
+    <a href="#try">Спробуй сам</a>
+    <a href="#why">Чому так</a>
+    <a href="#catalog">Звірка з каталогом</a>
+    <a href="#text">Текст для студентів</a>
+    <a href="#proof">Як перевірено</a>
+    <a href="#next">Що далі</a>
+  </nav>
+</header>
+
+<h2 id="scale"><span class="num">1</span>Шкала: було і стало</h2>
+<p class="lead">У кожному діапазоні бал коштує одну монетку цього діапазону. Монетки подвоюються, тому кожен наступний діапазон удвічі дорожчий за бал.</p>
+
+<div class="scroll">
+<table class="grid">
+  <thead><tr><th>оцінка</th><th>1 бал коштує</th><th class="n">на весь діапазон</th><th>твоя колонка на сторінці</th><th class="n">разом від початку</th></tr></thead>
+  <tbody>
+    <tr><td>50 → 60</td><td>1 📎 = 2 🌱</td><td class="n">10 📎 = 20 🌱</td><td><code>10 x 1 = 10 📎</code></td><td class="n">20 🌱 = 5 🥉</td></tr>
+    <tr><td>60 → 75</td><td>1 🥉 = 2 📎</td><td class="n">15 🥉 = 60 🌱</td><td><code>15 x 1 = 15 🥉</code></td><td class="n">80 🌱 = 20 🥉</td></tr>
+    <tr><td>75 → 90</td><td>1 🥈 = 2 🥉</td><td class="n">15 🥈 = 120 🌱</td><td><code>15 x 2 = 30 🥉</code></td><td class="n">200 🌱 = 50 🥉</td></tr>
+    <tr><td>90 → 96</td><td>1 🥇 = 2 🥈</td><td class="n">6 🥇 = 96 🌱</td><td><code>6 x 4 = 24 🥉</code></td><td class="n">296 🌱 = 74 🥉</td></tr>
+    <tr><td>96 → 100</td><td>1 👑 = 2 🥇</td><td class="n">4 👑 = 128 🌱</td><td><code>4 x 8 = 32 🥉</code></td><td class="n">424 🌱 = 106 🥉</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="chart">
+  <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Графік: монетки в деревʼяних по горизонталі, оцінка по вертикалі; оголошена шкала вища за стару чернетку на всій довжині"></svg>
+  <div class="legend"><span><i></i>оголошена шкала, тепер у коді</span><span><i class="old"></i>чернетка «Б», що стояла в коді до сьогодні</span></div>
+</div>
+
+<div class="pair">
+  <div class="box"><h4>Було <span class="chip off">чернетка</span></h4>
+    <ul>
+      <li>У коді стояла шкала-чернетка: 60 — це 30 🌱, 70 — 110, 80 — 190, 90 — 300, 100 — 480.</li>
+      <li>З оголошеним на сторінці «Бали» вона не збігалась.</li>
+      <li>Біля гаманця — лише рядок «оцінка ≈ N».</li>
+    </ul></div>
+  <div class="box now"><h4>Стало <span class="chip ok">як оголошено</span></h4>
+    <ul>
+      <li>Шкала виводиться з діапазонів: 60 — це 20 🌱, 75 — 80, 90 — 200, 96 — 296, 100 — 424.</li>
+      <li>Працює правило золота зі сторінки: частина понад 85 рахується за кількістю золотих карток.</li>
+      <li>Нижче 60 сайт пише «&lt; 60», без числа.</li>
+      <li>Під оцінкою — що ще треба, і темп по дедлайнах.</li>
+    </ul></div>
+</div>
+
+<h2 id="pace"><span class="num">2</span>Темп по дедлайнах</h2>
+<p class="lead">Якщо показати лише оцінку «на сьогодні», у жовтні в усіх буде «&lt; 60». Тому поруч стоїть темп: якщо на дедлайн лаби k зроблено k чвертей потрібного, студент іде рівно на цю оцінку.</p>
+
+<ol class="chain">
+  <li><div class="step plain"><b>було на дедлайн 2</b><small>36 🌱 заявлено</small></div></li>
+  <li><div class="step plain"><b>це половина семестру</b><small>множимо на 4 / 2</small></div></li>
+  <li><div class="step plain"><b>72 🌱 наприкінці</b><small>якщо далі так само</small></div></li>
+  <li><div class="step"><b>темп на 73</b><small>72 🌱 за шкалою</small></div></li>
+</ol>
+
+<div class="shots">
+  <article class="shot"><header><h4>Повільний початок, потім ривок</h4><span class="chip info">demo.tanks</span></header>
+    <div class="side">
+      <a class="zoom" href="img/tanks.png"><img src="img/tanks.png" alt="Гаманець демо-студента: оцінка 79 заявлено і 72 зараховано; темп на дедлайн 1 — на 70, на дедлайн 2 — на 73, до дедлайну 3 на 90 бракує 34 деревʼяних"></a>
+      <dl>
+        <dt>Оцінка</dt><dd>79 за заявленим, 72 за зарахованим. Це справжня оцінка за шкалою, вона лише росте.</dd>
+        <dt>Що далі</dt><dd>«до 90 ще 84 🌱» — до наступної сходинки шкали. «70+ — з асинхронним захистом» — нагадування про стелю.</dd>
+        <dt>Минулі дедлайни</dt><dd>На перший було 15 🌱, це темп на 70. На другий — 36 🌱, темп на 73. Ці рядки — історія, вони вже не міняються.</dd>
+        <dt>Наступний</dt><dd>Жирний рядок: зараз 116 🌱, і щоб на третій дедлайн іти на 90, бракує 34 🌱. На 75 уже вистачає.</dd>
+      </dl>
+    </div></article>
+  <article class="shot"><header><h4>Швидкий початок, потім спад</h4><span class="chip info">demo.rogue</span></header>
+    <div class="side">
+      <a class="zoom" href="img/rogue.png"><img src="img/rogue.png" alt="Гаманець демо-студента: темп на дедлайн 1 — на 96, на дедлайн 2 — на 87, до дедлайну 3 на 90 бракує 39 деревʼяних"></a>
+      <dl>
+        <dt>Що видно</dt><dd>На перший дедлайн було 80 🌱 — темп на 96. Далі майже нічого: на другий 90 🌱, темп упав до 87. Зараз до 90 бракує 39 🌱.</dd>
+        <dt>Навіщо</dt><dd>Число оцінки таке саме, як у танків (78 проти 79), а історії протилежні. Темп це показує, сама оцінка — ні.</dd>
+      </dl>
+    </div></article>
+  <article class="shot"><header><h4>Ще не 60</h4><span class="chip info">demo.sketch</span></header>
+    <div class="side">
+      <a class="zoom" href="img/sketch.png"><img src="img/sketch.png" alt="Гаманець демо-студента з 11 деревʼяними: оцінка менше 60, до 60 бракує 9; до дедлайну 3 на 60 бракує 4"></a>
+      <dl>
+        <dt>Що видно</dt><dd>11 🌱 — це «&lt; 60», і до 60 бракує 9 🌱. Але на третій дедлайн для темпу на 60 досить 15 🌱, тож бракує лише 4.</dd>
+        <dt>Навіщо</dt><dd>Студент бачить близьку ціль, а не лише далеку.</dd>
+      </dl>
+    </div></article>
+</div>
+
+<h3>Орієнтири на кожен дедлайн</h3>
+<div class="scroll">
+<table class="grid">
+  <thead><tr><th>іти на оцінку</th><th class="n">дедлайн 1 · ¼</th><th class="n">дедлайн 2 · ½</th><th class="n">дедлайн 3 · ¾</th><th class="n">дедлайн 4 · усе</th></tr></thead>
+  <tbody>
+    <tr><td>60</td><td class="n">5 🌱</td><td class="n">10 🌱</td><td class="n">15 🌱</td><td class="n">20 🌱</td></tr>
+    <tr><td>75</td><td class="n">20 🌱</td><td class="n">40 🌱</td><td class="n">60 🌱</td><td class="n">80 🌱</td></tr>
+    <tr><td>90</td><td class="n">50 🌱</td><td class="n">100 🌱</td><td class="n">150 🌱</td><td class="n">200 🌱</td></tr>
+    <tr><td>96</td><td class="n">74 🌱</td><td class="n">148 🌱</td><td class="n">222 🌱</td><td class="n">296 🌱</td></tr>
+    <tr><td>100</td><td class="n">106 🌱</td><td class="n">212 🌱</td><td class="n">318 🌱</td><td class="n">424 🌱</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="lead" style="margin-top:10px">Дедлайн — власний у студента: груповий, а якщо ти його подовжив — подовжений. Пʼята лаба бонусна, у темп не входить.</p>
+
+<h2 id="try"><span class="num">3</span>Спробуй сам</h2>
+<p class="lead">Три числа — скільки було на перший дедлайн, на другий і скільки зараз, перед третім. Праворуч — те саме трьома способами рахунку, щоб було видно різницю.</p>
+
+<div class="calc">
+  <div class="presets"><span>Приклади:</span>
+    <button class="preset" type="button" data-set="40,80,120,0">рівно на 75</button>
+    <button class="preset" type="button" data-set="15,36,116,1">повільний початок</button>
+    <button class="preset" type="button" data-set="80,90,111,2">швидкий початок</button>
+    <button class="preset" type="button" data-set="0,0,150,0">усе перед третім дедлайном</button>
+    <button class="preset" type="button" data-set="50,110,170,4">іду на 90</button>
+  </div>
+  <div class="ins">
+    <label for="w1">було на дедлайн 1 <output id="o1"></output><input id="w1" type="range" min="0" max="450" step="1" value="15"></label>
+    <label for="w2">було на дедлайн 2 <output id="o2"></output><input id="w2" type="range" min="0" max="450" step="1" value="36"></label>
+    <label for="w3">зараз, перед дедлайном 3 <output id="o3"></output><input id="w3" type="range" min="0" max="450" step="1" value="116"></label>
+    <label for="gd">золотих карток зараз <output id="og"></output><input id="gd" type="range" min="0" max="6" step="1" value="1"></label>
+  </div>
+  <div class="outs">
+    <div>
+      <h4>Як на сайті</h4>
+      <div class="scroll"><table class="grid" id="site"></table></div>
+      <p class="say" id="say"></p>
+    </div>
+    <div>
+      <h4>Три способи сказати «як справи»</h4>
+      <div class="ways" id="ways"></div>
+    </div>
+  </div>
+</div>
+
+<h2 id="why"><span class="num">4</span>Чому так, а не інакше</h2>
+<div class="cards">
+  <div class="rough"><header><h4>Темп накопичено</h4><span class="chip ok">обрано</span></header>
+    <p>На дедлайн лаби k орієнтир — k/4 потрібного на семестр. Рахується все заявлене разом.</p>
+    <p class="do">Нічого не треба ділити між лабами. Відстав — наздоженеш. Правило «оцінка — за всі монетки» не міняється.</p></div>
+  <div class="rough"><header><h4>Окрема оцінка за кожну лабу</h4><span class="chip bad">ні</span></header>
+    <p>Кожна монетка мала б належати якійсь лабі, а гра одна: ігрові фічі до лаб не привʼязані.</p>
+    <p class="do">Шкала нелінійна, тому середнє чотирьох оцінок не дорівнює оцінці за суму: нерівна робота каралась би. Це вже інше правило, ніж оголошене.</p></div>
+  <div class="rough"><header><h4>Лише оцінка «на сьогодні»</h4><span class="chip off">є, але не сама</span></header>
+    <p>Чесна, тільки росте. Але до грудня низька в усіх і не каже, чи студент встигає.</p>
+    <p class="do">Лишилась рядком «оцінка» в гаманці. Темп стоїть під нею.</p></div>
+  <div class="rough"><header><h4>Темп за календарем, щодня</h4><span class="chip bad">ні</span></header>
+    <p>Орієнтир ріс би щодня, і число темпу сповзало б униз, навіть коли студент нічого не робив не так.</p>
+    <p class="do">На сайті рядок минулого дедлайну застиглий, а міняється лише рядок наступного — і лише від дій студента.</p></div>
+  <div class="rough"><header><h4>Після дедлайну показувати лише наступну лабу</h4><span class="chip off">частково</span></header>
+    <p>Наступний дедлайн виділено жирним — це і є «що робити зараз».</p>
+    <p class="do">Минулі рядки лишив сірими: це історія, і тобі вона показує, хто як ішов.</p></div>
+</div>
+<p class="lead">Твоє питання «те, що нараховано за два дедлайни, ділиться між двома лабами?» — ні. На другий дедлайн дивимось на всю суму і порівнюємо з половиною потрібного.</p>
+
+<h2 id="catalog"><span class="num">5</span>Звірка з каталогом</h2>
+<p class="lead">Чи дають ціни карток ті оцінки, що задумано. Рахував на дев-базі: ігри повністю, разом із картками «за запитом». На сервері звіряти нема з чим — заявок карток там ще нема.</p>
+<div class="scroll">
+<table class="grid">
+  <thead><tr><th>що зроблено</th><th class="n">🌱</th><th class="n">оцінка</th><th>задум зі сторінки «Бали»</th></tr></thead>
+  <tbody>
+    <tr><td>обовʼязкові завдання тем лаб 1–4, двадцять карток</td><td class="n">≈ 28</td><td class="n">62</td><td>«на 60 достатньо мінімальних завдань з тем лаб» <span class="chip ok">збігається</span></td></tr>
+    <tr><td>усі картки тем лаб 1–4, обовʼязкові й додаткові</td><td class="n">78</td><td class="n">74,5</td><td>60–75</td></tr>
+    <tr><td>базова гра «як є»: еталони одинадцяти ігор</td><td class="n">28…84</td><td class="n">62…75</td><td>60–75, «ігрові фічі й варіації» <span class="chip ok">збігається</span></td></tr>
+    <tr class="first"><td>базова гра + усі картки тем лаб</td><td class="n">106…162</td><td class="n">78…85</td><td>75–90; медіана 82 <span class="chip warn">Q6</span></td></tr>
+    <tr><td>демо «Рослини проти зомбі»</td><td class="n">137</td><td class="n">82</td><td>75–90, «вагомі механіки» <span class="chip ok">збігається</span></td></tr>
+    <tr><td>демо «Судоку» і «Шахи», 4–5 золотих карток</td><td class="n">198 · 212</td><td class="n">89,8 · 90,8</td><td>90 — межа золота <span class="chip ok">збігається</span></td></tr>
+    <tr><td>демо «Рогалик», 3 золоті</td><td class="n">283</td><td class="n">95,2 → 92,6</td><td>90–96; правило золота знімає 2,6</td></tr>
+    <tr><td>демо «Танки», усе на максимум, 3 золоті</td><td class="n">339</td><td class="n">97,3 → 94,3</td><td>96–100</td></tr>
+    <tr class="first"><td>«Танки» + усі картки тем лаб і бонусна пʼята</td><td class="n">≈ 419</td><td class="n">99,8</td><td>100 — це 424 🌱 <span class="chip warn">Q5</span></td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="cards">
+  <div class="rough"><header><h4>Підпис 📎 проти каталогу</h4><span class="chip warn">Q4</span></header>
+    <p>Сторінка каже «📎 — обовʼязкове з тем лаб». У каталозі обовʼязкові завдання лаб — переважно 🌱 (16 з 20), а 📎 — додаткові.</p>
+    <p class="do">На суму не впливає. Пропоную поправити слова.</p></div>
+  <div class="rough"><header><h4>Базова гра з темами лаб — 82</h4><span class="chip warn">Q6</span></header>
+    <p>Склонована базова гра з усім синтаксисом лаб дає 80+. Далі її тримає лише онлайн-захист.</p>
+    <p class="do">Якщо так і задумано — нічого не робимо.</p></div>
+  <div class="rough"><header><h4>Сотня майже недосяжна</h4><span class="chip warn">Q5</span></header>
+    <p>424 🌱 — більше, ніж найбільше демо з усіма картками лаб.</p>
+    <p class="do">Якщо 100 — лише винятковим, так і є. Інакше — здешевити верх до 360 🌱.</p></div>
+  <div class="rough"><header><h4>«За запитом» у суму не входить</h4><span class="chip info">знати</span></header>
+    <p>У «Танків» у «заявлено» 116 🌱, і ще 223 🌱 чекають тебе «за запитом».</p>
+    <p class="do">Оцінка й темп рахуються від «заявлено», тож у великих ігор вони нижчі, доки запити не розглянуто.</p></div>
+  <div class="rough"><header><h4>Мінус 3 за дедлайн</h4><span class="chip info">знати</span></header>
+    <p>У серпні ми записали «бали лише ростуть». Сторінка каже «мінус 3 підсумкові бали за пропущений строк».</p>
+    <p class="do">Вважаю чинним оголошене студентам. У блоці оцінки це ще не рахується (Q7).</p></div>
+</div>
+
+<h2 id="text"><span class="num">6</span>Текст для студентів</h2>
+<p class="lead">Пропозиція для сторінки «Бали». На сервер нічого не записано: це вирішуєш ти (Q3).</p>
+<div class="pair">
+  <div class="box"><h4>Зараз</h4>
+    <p>Остання колонка таблиці монеток: <code>15 x 2 = 30 🥉</code>.</p>
+    <ul><li>Правильно, але треба розшифровувати: що множиться на що.</li><li>Не відповідає на питання «скільки мені треба на 75».</li></ul></div>
+  <div class="box now"><h4>Пропоную</h4>
+    <p><b>Один бал = одна монетка свого діапазону.</b></p>
+    <ul><li>Стовпчик «разом від початку»: на 75 — 20 🥉, на 90 — 50 🥉.</li><li>Окремий короткий розділ «Темп» з орієнтирами на кожен дедлайн.</li></ul></div>
+</div>
+<div class="scroll">
+<table class="grid">
+  <thead><tr><th>оцінка</th><th>1 бал коштує</th><th>що це за завдання</th><th class="n">разом від початку</th></tr></thead>
+  <tbody>
+    <tr><td>50 → 60</td><td>📎 <b>оловʼяна</b></td><td>з тем лаб</td><td class="n">10 📎 = 5 🥉</td></tr>
+    <tr><td>60 → 75</td><td>🥉 <b>бронзова</b></td><td>ігрові фічі й варіації</td><td class="n">20 🥉</td></tr>
+    <tr><td>75 → 90</td><td>🥈 <b>срібна</b></td><td>вагомі механіки</td><td class="n">50 🥉</td></tr>
+    <tr><td>90 → 96</td><td>🥇 <b>золота</b></td><td>⭐ алгоритмічні й складні</td><td class="n">74 🥉</td></tr>
+    <tr><td>96 → 100</td><td>👑 <b>корона</b></td><td>✨ виняткові завдання</td><td class="n">106 🥉</td></tr>
+  </tbody>
+</table>
+</div>
+<details class="more"><summary>Markdown обох розділів — «Монетки» і «Темп»</summary>
+<pre class="md" id="md">## 💰 Монетки {#coins}
+
+Кожне завдання з [тем лаб](/labs) та [каталогу тасків](/tasks) коштує монетки, з яких складається оцінка
+
+Кожна наступна монетка вдвічі дорожча: 🌱 → 📎 → 🥉 → 🥈 → 🥇 → 👑
+
+**Один бал = одна монетка свого діапазону:**
+
+| оцінка | 1 бал коштує | що це за завдання | разом від початку |
+|---|---|---|---|
+| 50 → 60 | 📎 **оловʼяна** | з тем лаб | 10 📎 = 5 🥉 |
+| 60 → 75 | 🥉 **бронзова** | ігрові фічі й варіації | 20 🥉 |
+| 75 → 90 | 🥈 **срібна** | вагомі механіки | 50 🥉 |
+| 90 → 96 | 🥇 **золота** | ⭐ алгоритмічні й складні | 74 🥉 |
+| 96 → 100 | 👑 **корона** | ✨ виняткові завдання | 106 🥉 |
+
+- монетки міняються: дві дешевші = одна дорожча
+   - 🥈 у діапазоні 60–75 — це два бали, а 🌱 — чверть бала
+- 📈 що вища оцінка, то дорожчий кожен бал
+
+## 🏃 Темп {#pace}
+
+Оцінка — за всі монетки разом наприкінці семестру. Орієнтир на кожен дедлайн — чверть потрібного:
+
+| на оцінку | дедлайн 1 | дедлайн 2 | дедлайн 3 | дедлайн 4 |
+|---|---|---|---|---|
+| 60 | 5 🌱 | 10 🌱 | 15 🌱 | 20 🌱 |
+| 75 | 20 🌱 | 40 🌱 | 60 🌱 | 80 🌱 |
+| 90 | 50 🌱 | 100 🌱 | 150 🌱 | 200 🌱 |
+| 96 | 74 🌱 | 148 🌱 | 222 🌱 | 296 🌱 |
+| 100 | 106 🌱 | 212 🌱 | 318 🌱 | 424 🌱 |
+
+- це орієнтир, а не оцінка за лабу: відстав на одному дедлайні — наздоженеш на наступному
+- у «[Моїй грі](/my/game)» видно, скільки було на кожен дедлайн і куди веде такий темп</pre>
+</details>
+
+<h2 id="proof"><span class="num">7</span>Як перевірено і чого ні</h2>
+<div class="pair">
+  <div class="box now"><h4>Перевірено</h4>
+    <ul>
+      <li>Сторінку «Бали» прочитано із сервера (rev 82): збігається зі знімком у git.</li>
+      <li>Смоук <code>smoke_grading.py</code> — 18 з 18: точки шкали, правило золота, темп на минулі дедлайни, подовжений дедлайн, дедлайн своєї групи, хто що бачить.</li>
+      <li>Фронт збирається. Блок переглянуто на основному дев-сайті <code>127.0.0.1:5030</code> під викладачем на чотирьох демо-студентах, консоль чиста.</li>
+      <li>Ширина телефона 390 px: блок вміщується.</li>
+    </ul>
+    <a class="zoom phone tall" href="img/phone.png"><img src="img/phone.png" alt="Сторінка гри демо-студента на ширині телефона: гаманець з оцінкою і таблицею темпу вміщується"></a></div>
+  <div class="box miss"><h4>Не перевірено і не зроблено</h4>
+    <ul>
+      <li>Очима студента блок не дивився: студентам його не відкрито.</li>
+      <li>Справжніх даних нема: на сервері заявки карток має один студент зі 113.</li>
+      <li>Стеля захисту і мінус 3 за дедлайн у числі оцінки не рахуються — лише нагадування про захист.</li>
+      <li>Дедлайнів лаб 3 і 4 у дев-базі нема, тому в рядках 3 і 4 немає дат.</li>
+      <li>Минулі дедлайни рахуються за сьогоднішніми цінами карток.</li>
+      <li>Для показу я розсунув у часі дати заявок трьох демо-студентів (танки, шахи, рогалик): були всі одного дня. Старі дати збережено, повернути — одна команда.</li>
+    </ul></div>
+</div>
+
+<h2 id="next"><span class="num">8</span>Що далі</h2>
+<p class="lead">Питання лежать у тікеті T396 зі слотами для відповіді. Мовчання — варіант «a»: нічого не міняється.</p>
+<ul class="qs">
+  <li class="now"><b>Q1</b>Коли показати оцінку й темп студентам. Зараз — лише тобі.</li>
+  <li><b>Q2</b>Частки темпу: рівні чверті чи мʼякший початок (15 · 40 · 70 · 100 %).</li>
+  <li class="now"><b>Q3</b>Текст «Монеток» і новий розділ «Темп» на сторінці «Бали»: записати на сервер, записати чернеткою чи правиш сам.</li>
+  <li><b>Q4</b>Підпис «📎 — обовʼязкове з тем лаб»: поправити слова чи підняти ціни.</li>
+  <li class="now"><b>Q5</b>Сотня: 424 🌱 чи здешевити верх до 360.</li>
+  <li class="now"><b>Q6</b>«Базова гра + усі теми лаб» ≈ 82: так задумано?</li>
+  <li><b>Q7</b>Додати в блок стелю захисту й мінус 3 за дедлайн.</li>
+  <li><b>Q8</b>Колонки «🌱», «оцінка», «темп» у «Зводі» для всього потоку.</li>
+</ul>
+
+<footer>
+  Записи: <code>.dev/grading/.t/T395-C--announced-scale.md</code> — що оголошено і звірка · <code>T396-Q--grade-pace-choices.md</code> — питання · <code>T394--grade-pace/report.md</code> — звіт. Код: <code>app/api/grading.py</code>, <code>app/api/pace.py</code>, <code>app/vue/src/components/GradePace.vue</code>, <code>GradeNext.vue</code>. Закомічено, без push.
+</footer>
+</div>
+
+<div id="zoombox" class="zoombox" hidden tabindex="-1" role="dialog" aria-label="Знімок на весь екран"><p>клік або Esc — закрити</p><img id="zoomimg" alt=""></div>
+
+<script>
+const SCALE = [[0, 50], [20, 60], [80, 75], [200, 90], [296, 96], [424, 100]], OLD = [[25, 50], [30, 60], [110, 70], [190, 80], [300, 90], [480, 100]];
+const STEPS = [60, 75, 90, 96, 100], LABS = 4;
+function grade(w, gold = 4) {
+  let g = 100;
+  for (let i = 1; i < SCALE.length; i++) if (w < SCALE[i][0]) { const [w0, g0] = SCALE[i - 1], [w1, g1] = SCALE[i]; g = g0 + (g1 - g0) * (w - w0) / (w1 - w0); break; }
+  return g <= 85 ? g : 85 + (g - 85) * Math.min(gold, 4) / 4;
+}
+function need(g) {
+  for (let i = 1; i < SCALE.length; i++) if (g <= SCALE[i][1]) { const [w0, g0] = SCALE[i - 1], [w1, g1] = SCALE[i]; return w0 + (w1 - w0) * (g - g0) / (g1 - g0); }
+  return SCALE.at(-1)[0];
+}
+const text = (g) => g < 60 ? "< 60" : String(Math.floor(g + 1e-9));
+const one = (g) => g < 60 ? "< 60" : String(Math.round(g * 10) / 10).replace(".", ",");
+
+// the chart: one scale for marks, ticks and labels
+(function chart() {
+  const svg = document.getElementById("chart"), L = 46, R = 16, T = 16, B = 34, W = 640 - L - R, H = 300 - T - B, MAX = 480;
+  const x = (w) => L + w / MAX * W, y = (g) => T + (100 - g) / 50 * H;
+  const line = (pts, cls) => `<polyline class="${cls}" points="${pts.map(([w, g]) => `${x(w).toFixed(1)},${y(g).toFixed(1)}`).join(" ")}"/>`;
+  let s = `<path class="axis" d="M${L},${T}V${T + H}H${L + W}"/>`;
+  for (const g of [50, 60, 75, 90, 96, 100]) s += `<path class="axis" d="M${L},${y(g)}H${L + W}" opacity=".6"/><text class="tick" x="${L - 6}" y="${y(g) + 4}" text-anchor="end">${g}</text>`;
+  for (const [w] of SCALE) s += `<text class="tick" x="${x(w)}" y="${T + H + 16}" text-anchor="middle">${w}</text>`;
+  s += `<text class="tick" x="${L + W}" y="${T + H + 30}" text-anchor="end">монетки, у 🌱</text>`;
+  s += line(OLD, "old") + line([...SCALE, [MAX, 100]], "new");
+  for (const [w, g] of SCALE.slice(1)) s += `<circle class="dot" cx="${x(w)}" cy="${y(g)}" r="3.5"/>`;
+  svg.innerHTML = s;
+})();
+
+// the calculator
+const $ = (id) => document.getElementById(id), ins = ["w1", "w2", "w3", "gd"];
+function draw() {
+  let [a, b, c, gold] = ins.map((id) => +$(id).value);
+  if (b < a) { b = a; $("w2").value = b; }
+  if (c < b) { c = b; $("w3").value = c; }
+  $("o1").textContent = a + " 🌱"; $("o2").textContent = b + " 🌱"; $("o3").textContent = c + " 🌱"; $("og").textContent = gold;
+  const pace = (w, k) => grade(w * LABS / k, gold * LABS / k), part = 3 / LABS;
+  const step = STEPS.find((g) => need(g) * part > c), nextStep = STEPS.find((g) => need(g) > c);
+  $("site").innerHTML = `<thead><tr><th>дедлайн</th><th class="n">частка</th><th class="n">було 🌱</th><th class="n">темп</th></tr></thead><tbody>
+    <tr><td>1</td><td class="n">¼</td><td class="n">${a}</td><td class="n">на ${text(pace(a, 1))}</td></tr>
+    <tr><td>2</td><td class="n">½</td><td class="n">${b}</td><td class="n">на ${text(pace(b, 2))}</td></tr>
+    <tr class="pick"><td><b>3</b></td><td class="n"><b>¾</b></td><td class="n"><b>${c}</b></td><td class="n"><b>${step ? `на ${step} ще ${Math.ceil(need(step) * part - c)} 🌱` : "на 100 ✓"}</b></td></tr>
+    <tr><td>4</td><td class="n">усе</td><td class="n"></td><td class="n"></td></tr></tbody>`;
+  const now = grade(c, gold), cut = grade(c) > 85 && gold < 4;
+  $("say").textContent = `Оцінка зараз — ${text(now)}` + (nextStep ? `; до ${nextStep} ще ${Math.ceil(need(nextStep) - c)} 🌱.` : ".")
+    + (now >= 80 ? " 80+ — з онлайн-захистом." : now >= 70 ? " 70+ — з асинхронним захистом." : "")
+    + (cut ? ` Понад 85 рахує золото: карток ${gold} з 4.` : "");
+  const labs = [a, b - a, c - b].map((d) => grade(d * LABS, gold * LABS / 3)), avg = labs.reduce((s, g) => s + g, 0) / 3;
+  $("ways").innerHTML = `
+    <div class="way"><span class="big">${text(now)}</span><small>оцінка «на сьогодні»: усі монетки за шкалою, без поправки на те, що семестр не скінчився</small></div>
+    <div class="way pick"><span class="big">на ${text(pace(c, 3))}</span><small>темп накопичено (обрано): ${c} 🌱 — це три чверті, наприкінці було б ${Math.round(c * 4 / 3)} 🌱</small></div>
+    <div class="way"><span class="big">${one(avg)}</span><small>якби за кожну лабу була своя оцінка: ${labs.map(one).join(" · ")}, середнє. Нерівна робота тут програє</small></div>`;
+}
+ins.forEach((id) => $(id).addEventListener("input", draw));
+document.querySelectorAll("button.preset").forEach((b) => b.addEventListener("click", () => { b.dataset.set.split(",").forEach((v, i) => { $(ins[i]).value = v; }); draw(); }));
+draw();
+
+const zoombox = $("zoombox"), zoomimg = $("zoomimg");
+document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const img = a.querySelector("img");
+  zoomimg.src = img.src; zoomimg.alt = img.alt;
+  zoombox.hidden = false; zoombox.scrollTop = 0; zoombox.focus();
+}));
+zoombox.addEventListener("click", () => { zoombox.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoombox.hidden = true; });
+</script>
