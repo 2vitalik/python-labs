@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T399** · тікетів: 398 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T400** · тікетів: 399 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -405,4 +405,5 @@
 | grading | [T395](grading/.t/T395-C--announced-scale.md) | 🔆 | announced-scale | Оголошена шкала: бал = одна монетка свого діапазону | 🟢 🟩 |
 | grading | [T396](grading/.t/T396-Q--grade-pace-choices.md) | ❓ | grade-pace-choices | Вибори: шкала, темп, тексти сторінки «Бали» | 🔴 ⬜ |
 | games | [T397](games/.t/T397-Q--ai-two-steps-choices.md) | ❓ | ai-two-steps-choices | ШІ у два кроки й доповненнями — вибори | 🔴 ⬜ |
-| grading | [T398](grading/.t/T398--coin-balance/plan.md) | ⚙️ | coin-balance | Баланс монеток — ціни каталогу, темп із третього дедлайну, оцінка студентам, порядок у картках за запитом — план | 🟢 ⬜ |
+| grading | [T398](grading/.t/T398--coin-balance/plan.md) | ⚙️ | coin-balance | Баланс монеток — ціни каталогу, темп із третього дедлайну, оцінка студентам, порядок у картках за запитом — план | 🟢 🟩 |
+| grading | [T399](grading/.t/T399-Q--coin-balance-choices.md) | ❓ | coin-balance-choices | Баланс монеток: що вирішити — запити в оцінці, ціни тем лаб, золото, стеля захисту, «Бали» | 🔴 ⬜ |
