@@ -41,7 +41,9 @@ def build(src: Source) -> dict:
                  items=arr(obj(title=S, window=S, task=S, note=S)), same=S, quote=S)
     level = obj(title=S, description=S, mode=enum(["", *LEVEL[0]["options"]]), count=S, size=S, claims=arr(claim), same=S, quote=S)
     return obj(field=field, entities=arr(entity), rules=arr(rule), windows=arr(window), levels=arr(level),
-               claims=arr(obj(slug=S, params=arr(arg), quote=S)), unknown=arr(obj(quote=S, why=S, candidates=arr(S))))
+               claims=arr(obj(slug=S, params=arr(arg), quote=S)),
+               # `kind` (T392): plan — not in the game yet · change — of what the game has, the student's to make · "" — not laid
+               unknown=arr(obj(quote=S, why=S, kind=enum(["", "plan", "change"]), candidates=arr(S))))
 
 
 def mismatch(v, s: dict, at: str = "$") -> list[str]:
