@@ -66,12 +66,12 @@ const at = (title, section) => {
 }
 const op = (key, data, quote, more = {}) => item(key, 'op', { part: '', key: '', label: '', was: '', now: '', gone: [], lost: {}, back: false, ...data }, quote,
   { on: '', differs: [], like: null, loose: false, ...more })
-// contract 2 of T400, one of each act — and one whose words «інакше» make aiMock.js find the game changed
+// contract 2 of T400, one of each act; words with «інакше» make aiMock.js find the game changed, with «запізно» — refuse the way back
 const ops = (pl, portal, menu, wall) => [
   op('x1', { act: 'set', what: 'entity', ref: pl.id, title: 'Гравець', part: 'stat', key: 'lives', label: 'життя', was: '5', now: '3' },
     'Гравець — життя: у грі 5, тепер 3 (інакше)', { made: pl.ref }),
   op('x2', { act: 'rename', what: 'window', ref: menu.id, title: 'Головне меню', part: 'item', key: 'Вийти', label: 'пункт меню', was: 'Вийти', now: 'Вихід' },
-    'Головне меню — пункт «Вийти» тепер зветься «Вихід»', { made: menu.ref }),
+    'Головне меню — пункт «Вийти» тепер зветься «Вихід» (запізно)', { made: menu.ref }),
   op('x3', { act: 'replace', what: 'rule', ref: '', title: 'П2', was: 'КОЛИ Гравець стає на Ключ → ТО зникає Ключ · ключів +1',
     now: 'КОЛИ Гравець стає на Ключ → ТО зникає Ключ · ключів +1 · очки +10',
     rule: rule({ kind: 'enter', a: 'Гравець', b: 'Ключ' }, [{ kind: 'disappear', a: '@b' }, { kind: 'counter', name: 'ключів', n: 1 }, { kind: 'score', n: 10 }]) },
