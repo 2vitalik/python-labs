@@ -27,6 +27,9 @@ def of(ctx: Ctx, what: str, ref: str) -> tuple[list[dict], dict]:
         items = sum(it.get("window") == ref for p in ctx.docs.values() if p.kind == "menu" for it in p.items)
     told = [c for c in claims if not c.auto or c.status == "accepted"]
     gone = [{"ref": f"r-{rid}", "text": f"{ctx.label(rid)}: {ctx.said(rid)}"} for rid in rules] + [card(ctx, c) for c in told]
+    if what != "rule":  # the menu items that lead to this window stay, leading nowhere: named, so the student can check
+        gone += [{"ref": f"p-{p.window}", "text": f"пункт «{it.get('title') or 'без назви'}» у «{ctx.title(p.window)}» — лишиться без цілі"}
+                 for p in ctx.docs.values() if p.kind == "menu" for it in p.items if it.get("window") == ref]
     lost = {"rules": len(rules), "claims": len(told), "accepted": sum(c.status == "accepted" for c in told),
             "shots": shots + sum(len(c.shots) for c in claims), "items": items}
     return gone, {k: v for k, v in lost.items() if v}

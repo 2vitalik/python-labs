@@ -107,6 +107,8 @@ def have_text(have: dict) -> str:
             out += [f"- {word}:", *(f"  - {r}" for r in rows)]
         elif key != "rules" or "rules" in have:
             out.append(f"- {word}: —")
+    if have.get("cards"):
+        out.append("- картки гри: " + ", ".join(have["cards"]))
     return "\n".join(out)
 
 

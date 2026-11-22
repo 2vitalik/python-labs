@@ -225,7 +225,9 @@ with TestClient(main.app) as c:
         {"ref": f"c-{roles}", "text": "картка «Ворог»", "accepted": True}, {"ref": f"c-{chase}", "text": "картка «Погоня за гравцем»", "accepted": False},
         {"ref": f"c-{death}", "text": "картка «Поразка: скінчились життя»", "accepted": True}],
          lost={"rules": 2, "claims": 3, "accepted": 2, "shots": 3})
-    card("W1", what="window", ref=pause_w, gone=[{"ref": f"r-{p4}", "text": "П4: КОЛИ ввід «Esc» → ТО відкривається вікно Пауза"}],
+    card("W1", what="window", ref=pause_w, gone=[{"ref": f"r-{p4}", "text": "П4: КОЛИ ввід «Esc» → ТО відкривається вікно Пауза"},
+                                                 {"ref": f"p-{menu_w}", "text": "пункт «Пауза» у «Головне меню» — лишиться без цілі"},
+                                                 {"ref": f"p-{game_w}", "text": "пункт «На паузу» у «Гра» — лишиться без цілі"}],
          lost={"rules": 1, "items": 2})
     card("W2", was="Гра", now="Ігровий екран", made=f"p-{game_w}")
     card("W3", part="item", key="Вийти", label="пункт меню", was="Вийти", now="", made=f"p-{menu_w}")

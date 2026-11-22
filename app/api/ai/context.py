@@ -102,7 +102,10 @@ async def have(game: Game, ctx: Ctx) -> dict:
            "entities": [entity(ctx, p) for p in parts if p.kind == "entity"],
            "rules": [{"n": n, "text": ctx.said(rid)} for n, rid in ctx.labels.items()],
            "windows": [window(ctx, p) for p in parts if p.kind == "window"],
-           "levels": [p.title for p in parts if p.kind == "level"]}
+           "levels": [p.title for p in parts if p.kind == "level"],
+           # T400: what is claimed by hand on the game at large or on the field — a student may say such a thing is gone
+           "cards": list(dict.fromkeys(ctx.cards[c.task].title for c in ctx.claims
+                                       if not c.auto and not c.rule and c.part in ("", ctx.field) and c.task in ctx.cards))}
     effects = {e.get("kind") for r in rules for e in r.then}
     return out | {"empty": not (ctx.field or out["entities"] or out["rules"] or out["windows"] or out["levels"]),
                   "has": {"win": "win" in effects, "lose": "lose" in effects,
