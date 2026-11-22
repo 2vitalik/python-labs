@@ -38,7 +38,8 @@ def claim(out: Out, x: dict, seen: set) -> None:
     out.add("claim", data, quote(x), needs=[("field", "")] if on_field else [], state="exists" if old else "open")
 
 
-def items(answer: dict, ctx: Ctx) -> list[dict]:
+def items(answer: dict, ctx: Ctx, said: str = "") -> list[dict]:
+    """`said` — the words the quotes must come from: the student's text or the outline they approved; "" — not checked."""
     out = Out(ctx)
     field(out, answer.get("field") or {})
     taken = set()
