@@ -1,89 +1,71 @@
 <script setup>
-import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref, watch } from 'vue'
 
-import GrowArea from '@core/components/GrowArea.vue'
 import Icon from '@core/components/Icon.vue'
+import Tip from '@core/components/Tip.vue'
 import { ai, wait } from '../ai.js'
-import { caretAt, keep, kept, sizeOf } from '../aiOutline.js'
+import { keep, kept, sizeOf } from '../aiOutline.js'
 import AiOutlineActs from './AiOutlineActs.vue'
-import AiOutlineText from './AiOutlineText.vue'
+import AiOutlineEdit from './AiOutlineEdit.vue'
 import AiQuestion from './AiQuestion.vue'
+import AiQuestionSkip from './AiQuestionSkip.vue'
 
-// step 1 of «Описати словами» (T392): the outline waits for the student — what to do in a line, «Уточни» above it (each
-// answer optional), the outline as it reads; a click turns it into its Markdown in place, the caret by the words clicked,
-// «Зберегти / Скасувати» under the field once it is changed and the count against the second step's ceiling. The answers
-// and the edit wait in this browser (aiOutline.js kept) till the proposals are made or the outline is closed
+// step 1 of «Описати словами» (T392, T400): the outline waits for the student — what this step is, in a tip that can be put
+// away; «Уточни» above the outline, numbered like the lines they are about, each answer optional — a ready one by a click,
+// words of one's own, or the question put away with a reason; the outline as it reads, edited in place (AiOutlineEdit).
+// Sent: the outline as it is now, the answers of the questions not put away, the reasons of the ones that are. All of it
+// waits in this browser (aiOutline.js kept) till the proposals are made or the outline is closed
 const props = defineProps({ draft: Object })
 const was = kept(props.draft.id)
 const answers = reactive({ ...was.answers })
-const edited = ref(was.outline ?? null)  // the student's version, saved
-const buf = ref(was.buf ?? null)  // the source while it is open
+const skips = reactive({ ...was.skips })
+const edited = ref(was.outline ?? null)  // the student's version
+const mine = ref(was.mine ?? null)  // the student's version put aside by «повернути»
 const sending = ref(false)  // AiOutlineActs: the proposals are on the way
-const area = ref()
+const lit = ref('')  // the question under the mouse, or the one whose line is
+const qs = computed(() => props.draft.questions || [])
 const outline = computed(() => edited.value ?? props.draft.outline)
-const dirty = computed(() => buf.value !== null && buf.value !== outline.value)
-const size = computed(() => sizeOf(buf.value ?? outline.value, answers))
+const put = computed(() => Object.fromEntries(Object.entries(skips).filter(([, v]) => v)))
+const said = computed(() => Object.fromEntries(Object.entries(answers).map(([k, v]) => [k, (v || '').trim()]).filter(([k, v]) => v && !put.value[k])))
+const marks = computed(() => qs.value.map((q, i) => ({ key: q.key, n: i + 1, line: q.line, answer: said.value[q.key] || '' })))
+const size = computed(() => sizeOf(outline.value, said.value))
 const busy = computed(() => sending.value || (wait.on && wait.what === `cards:${props.draft.id}`))
-const why = computed(() => (dirty.value ? 'Спершу збережи або скасуй правку конспекту'
-  : size.value > ai.outline_chars ? `Конспект із відповідями довший за ${ai.outline_chars} знаків — скороти` : outline.value.trim() ? '' : 'Конспект порожній'))
-watch([answers, edited, buf], () => keep(props.draft.id, { answers, outline: edited.value, buf: buf.value }), { deep: true })
-
-async function write(e) {
-  if (busy.value || e.target.closest('a')) return
-  const at = e.clientX ? caretAt(e, outline.value) : outline.value.length
-  buf.value = outline.value
-  await nextTick()
-  area.value.$el.focus()
-  area.value.$el.setSelectionRange(at, at)
-}
-function save() {
-  const v = buf.value.trim()
-  edited.value = v === props.draft.outline.trim() ? null : v
-  buf.value = null
-}
-const leave = () => !dirty.value && (buf.value = null)
-function key(e) {
-  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) save()
-  else if (e.key === 'Escape' && !dirty.value) e.target.blur()
-}
+const why = computed(() => (size.value > ai.outline_chars ? `Конспект із відповідями довший за ${ai.outline_chars} знаків — скороти`
+  : outline.value.trim() ? '' : 'Конспект порожній'))
+watch([answers, skips, edited, mine], () => keep(props.draft.id, { answers, skips, outline: edited.value, mine: mine.value }), { deep: true })
+const light = (k) => (lit.value = k)
 </script>
 
 <template>
   <div class="vstack gap-3">
-    <div class="lead-line">Перечитай: чи так я тебе зрозумів? Що не так — виправ просто в конспекті. На питання відповідай, якщо хочеш: вони необовʼязкові.</div>
-    <div v-if="draft.questions?.length" class="vstack gap-2">
-      <div class="group-cap">Уточни</div>
-      <AiQuestion v-for="q in draft.questions" :key="q.key" v-model="answers[q.key]" :q :readonly="busy" />
+    <Tip id="ai-step1">Крок 1 із 2 — конспект; у гру ще нічого не додано
+      <ul>
+        <li><Icon name="eye" /> Перечитай: чи правильно помічник тебе зрозумів</li>
+        <li>Не так — клікни на конспект і виправ просто в ньому</li>
+        <li>Жовте — де помічник не певен; питання вгорі — саме про ці місця</li>
+        <li><Icon name="spark" /> Далі — «Розкласти на картки»: на кроці 2 помічник запропонує картки, і кожну додаси сам</li>
+      </ul>
+    </Tip>
+    <div v-if="qs.length" class="vstack gap-2">
+      <div class="how">
+        <div class="group-cap">Уточни</div>
+        <div>Відповіді підуть на крок 2 разом із конспектом — дописувати їх у конспект не треба.</div>
+        <div>Пропущене чи порожнє помічник не вгадуватиме. Відповідь і конспект кажуть різне — важить відповідь.</div>
+      </div>
+      <template v-for="(q, i) in qs" :key="q.key">
+        <AiQuestionSkip v-if="skips[q.key]" v-model="skips[q.key]" :q :n="i + 1" :lit="lit === q.key" :readonly="busy" @lit="light" />
+        <AiQuestion v-else v-model="answers[q.key]" v-model:skip="skips[q.key]" :q :n="i + 1" :lit="lit === q.key" :readonly="busy" @lit="light" />
+      </template>
     </div>
     <div class="vstack gap-1">
       <div class="group-cap">Конспект</div>
-      <div class="obox" :class="{ editing: buf !== null }">
-        <GrowArea v-if="buf !== null" ref="area" v-model="buf" class="src" :readonly="busy" spellcheck="false" @blur="leave" @keydown="key" />
-        <div v-else class="shown" :class="{ busy }" role="button" tabindex="0" title="Клік — виправити" @click="write" @keydown.enter.self.prevent="write">
-          <AiOutlineText :text="outline" />
-        </div>
-      </div>
-      <div v-if="buf !== null" class="foot">
-        <template v-if="dirty">
-          <button type="button" class="btn btn-sm btn-success" @click="save"><Icon name="check" /> Зберегти</button>
-          <button type="button" class="btn btn-sm btn-outline-secondary" @click="buf = null">Скасувати</button>
-        </template>
-        <span class="ms-auto small" :class="size > ai.outline_chars ? 'text-danger' : 'text-secondary'">{{ size }} / {{ ai.outline_chars }} знаків</span>
-      </div>
+      <AiOutlineEdit v-model="edited" v-model:mine="mine" :base="draft.outline" :marks :lit :size :busy @lit="light" />
     </div>
     <div v-if="draft.skipped?.length" class="small text-secondary">Не про гру, пропущено: {{ draft.skipped.map((s) => `«${s}»`).join(' · ') }}</div>
-    <AiOutlineActs v-model:busy="sending" :draft :outline :answers :why :waiting="busy" />
+    <AiOutlineActs v-model:busy="sending" :draft :outline :answers="said" :skips="put" :why :waiting="busy" />
   </div>
 </template>
 
 <style scoped>
-.lead-line { font-size: .86rem; }
-/* the frame is there at rest, unseen: the text does not move when it turns into the field */
-.obox { padding: .35rem .5rem; border: 1px solid var(--bs-border-color-translucent); border-radius: .4rem; }
-.shown { cursor: text; }
-.shown.busy { cursor: default; opacity: .7; }
-.obox:not(.editing):hover { border-color: var(--bs-border-color); }
-.src { display: block; width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font-family: var(--bs-font-monospace);
-       font-size: .8rem; line-height: 1.45; }
-.foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; min-height: 1.9rem; }
+.how { color: var(--bs-secondary-color); font-size: .78rem; line-height: 1.4; }
 </style>

@@ -5,15 +5,17 @@ import Icon from '@core/components/Icon.vue'
 import { vHint } from '@core/hint.js'
 import { jump } from '@core/jump.js'
 import { cards, drop } from '../ai.js'
-import { described, forget, setDescribed, toDescription } from '../aiOutline.js'
+import { expect } from '../aiEta.js'
+import { described, forget, setDescribed, sizeOf, toDescription } from '../aiOutline.js'
 import { myGame } from '../myGame.js'
+import AiWait from './AiWait.vue'
 
-// what to do with the outline (T392): «Розкласти на картки» — the second step, the answers given; an error stays under it
-// and nothing is lost — the server's word on the last failed try too (`cards_error`: its answer may have been lost), till
-// a new try. «Зберегти як опис гри» — the outline into the game's description, after the description there is,
-// never over it, and once per outline: a second press after an edit would write the whole of it again.
-// «закрити» — the outline closed without proposals, asked once in place. `why` — what stops the second step
-const props = defineProps({ draft: Object, outline: String, answers: Object, why: String, waiting: Boolean })
+// what to do with the outline (T392): «Розкласти на картки» — step 2 with `answers` and `skips` (key → why, T400); the usual
+// time before it, the clock while it runs; an error stays under it, the server's word on a failed try too (`cards_error`)
+// till a new try. «Зберегти як опис гри» — after the description there is, never over it, once per outline: a second press
+// after an edit would write the whole of it again. «закрити» — closed without proposals, asked once in place. `why` — what
+// stops step 2
+const props = defineProps({ draft: Object, outline: String, answers: Object, skips: Object, why: String, waiting: Boolean })
 const busy = defineModel('busy', { type: Boolean, default: false })
 const error = ref('')
 const saving = ref(false)
@@ -22,6 +24,7 @@ const closing = ref(false)
 const last = ref(props.draft.cards_error || '')
 watch(() => props.draft.cards_error, (v) => (last.value = v || ''))
 const has = computed(() => !!myGame.value?.description?.trim())
+const soon = computed(() => expect('cards', sizeOf(props.outline, props.answers)))
 
 async function run(flag, job) {
   error.value = ''
@@ -34,10 +37,9 @@ async function run(flag, job) {
     flag.value = false
   }
 }
-const said = () => Object.fromEntries(Object.entries(props.answers).map(([k, v]) => [k, (v || '').trim()]).filter(([, v]) => v))
 const go = () => run(busy, async () => {
   last.value = ''
-  await cards(props.draft, props.outline, said())
+  await cards(props.draft, props.outline, props.answers, props.skips)
   forget(props.draft.id)
 })
 const describe = () => run(saving, async () => {
@@ -71,12 +73,14 @@ const close = () => run(saving, async () => {
       </span>
     </div>
     <div v-if="error || last" class="text-danger small">{{ error || `Минулого разу не вийшло: ${last}` }}</div>
-    <div class="small text-secondary">{{ waiting ? 'це може тривати до пари хвилин' : 'Конспект і картки — один запит із ліміту.' }}</div>
+    <AiWait v-if="waiting" />
+    <div v-else class="note small text-secondary"><span v-if="soon">{{ soon }}</span><span>конспект і картки — один запит із ліміту</span></div>
   </div>
 </template>
 
 <style scoped>
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; }
+.note { display: flex; flex-wrap: wrap; gap: .1rem 1rem; }
 .btn-add:disabled { pointer-events: none; }  /* its reason comes from the frame around it */
 .more-field:disabled { opacity: .5; }
 .link { padding: 0; border: 0; background: none; color: var(--bs-link-color); font-size: inherit; }

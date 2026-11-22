@@ -6,27 +6,42 @@ import { myGame } from './myGame.js'
 import { HEADS } from './sections.js'
 
 // the outline of «Описати словами» (T392): its `##` sections in the colours of the page's own (HEADS), the lines the helper
-// is not sure of lit, what «Зберегти як опис гри» writes; the student's answers and edits wait in this browser per draft
+// is not sure of lit, what «Зберегти як опис гри» writes; the student's answers, skips and edits wait in this browser per draft
 const OF = { 'поле': 'field', 'сутності': 'entities', 'правила': 'rules', 'вікна': 'windows', 'рівні': 'levels' }
-const NOTES = { 'зміни наявного': 'це зробиш сам — помічник нічого не змінює й не видаляє', 'плани': 'у гру не піде — додаси, коли зробиш' }
+const NOTES = { 'зміни наявного': 'помічник запропонує це окремими картками — кожну зміну й видалення підтвердиш сам',
+  'плани': 'у гру не піде — додаси, коли зробиш' }
 const DOUBT = /\(\?\)|не сказано/
 
 // a line's own words, without the list nested in it
 const own = (el) => [...el.childNodes].filter((n) => !/^(UL|OL)$/.test(n.nodeName)).map((n) => n.textContent).join('')
-function lit(html) {
+// a line as words alone: a question's `line` is the Markdown source, the page's — the text it became
+const flat = (s) => s.replace(/^\s*(?:[-*+]|\d+\.)\s+/, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()
+const tag = (doc, cls, text) => Object.assign(doc.createElement('span'), { className: cls, textContent: text })
+// marks — [{key, n, line, answer}] of «Уточни» (T400): the doubtful line a question is about wears its number; answered — it
+// is settled, the answer under it
+function lit(html, marks) {
   const doc = new DOMParser().parseFromString(html, 'text/html')
-  for (const el of doc.body.querySelectorAll('li, p')) if (!(el.tagName === 'P' && el.closest('li')) && DOUBT.test(own(el))) el.classList.add('doubt')
+  for (const el of doc.body.querySelectorAll('li, p')) {
+    if ((el.tagName === 'P' && el.closest('li')) || !DOUBT.test(own(el))) continue
+    const m = marks.find((x) => x.line && flat(x.line) === flat(own(el)))
+    el.classList.add(m?.answer ? 'settled' : 'doubt')
+    if (!m) continue
+    el.dataset.q = m.key
+    el.prepend(tag(doc, 'ai-qnum', m.n))
+    if (m.answer) el.insertBefore(tag(doc, 'qsaid', `уточнено: ${m.answer}`), el.querySelector(':scope > ul, :scope > ol'))
+  }
   return doc.body.innerHTML
 }
 
 // [{title, head — HEADS entry or undefined, note, html}]; what stands before the first heading — a section without a title
-export function sectionsOf(md) {
+export function sectionsOf(md, marks = []) {
   return (md || '').split(/^(?=##\s)/m).map((part) => {
     const [first, ...rest] = part.split('\n')
     const title = /^##\s/.test(first) ? first.replace(/^##\s+|\s*#*\s*$/g, '') : ''
     const name = title.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim()
     const body = (title ? rest : [first, ...rest]).join('\n')
-    return { title, head: HEADS[Object.entries(OF).find(([k]) => name.startsWith(k))?.[1]], note: NOTES[name] || '', html: body.trim() ? lit(marked.parse(body)) : '' }
+    return { title, head: HEADS[Object.entries(OF).find(([k]) => name.startsWith(k))?.[1]], note: NOTES[name] || '',
+      html: body.trim() ? lit(marked.parse(body), marks) : '' }
   }).filter((s) => s.title || s.html)
 }
 
@@ -46,7 +61,8 @@ export async function toDescription(md) {
 // what the second step's ceiling (`outline_chars`) counts: the outline and the answers
 export const sizeOf = (md, answers) => md.length + Object.values(answers).reduce((n, a) => n + (a || '').trim().length, 0)
 
-// {answers, outline — the student's saved version, buf — the source still open}, till the step is done or closed
+// {answers, skips — question key → skip · later · odd, outline — the student's version, mine — the student's version put
+// aside by «повернути»}, till the step is done or closed
 const KEY = (id) => `ai-outline:${id}`
 export function kept(id) {
   try { return JSON.parse(load(KEY(id)) || '{}') } catch { return {} }

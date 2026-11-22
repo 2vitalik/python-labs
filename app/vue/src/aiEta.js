@@ -4,6 +4,7 @@ import { ai } from './ai.js'
 // and how long it did think — a draft's `took`
 const round5 = (s) => Math.max(5, Math.round(s / 5) * 5)
 export const secs = (s) => (s < 60 ? `${Math.round(s)} с` : `${Math.floor(s / 60)} хв ${String(Math.round(s % 60)).padStart(2, '0')} с`)
+export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 // {lo, hi} seconds for a step (outline · cards · direct) of `size` characters; null — nothing to tell it by
 export function etaOf(step, size) {
@@ -13,6 +14,12 @@ export function etaOf(step, size) {
   return { lo, hi: Math.max(round5(t * e.hi), lo + 5) }
 }
 export const span = (e) => (e.hi < 60 ? `${e.lo}–${e.hi} с` : `${secs(e.lo)} – ${secs(e.hi)}`)
+// before a step is asked: what to expect for the text as it is now; '' — nothing to tell it by
+export const expect = (step, size) => { const e = etaOf(step, size); return e ? `помічник думатиме ≈ ${span(e)}` : '' }
+
+// the bar under the clock: straight to 80 % at four fifths of the usual upper bound, then slower and slower — never full,
+// for the answer may come later than usual
+export const fillOf = (s, hi) => (s < 0.8 * hi ? s / hi : 0.97 - 0.17 * Math.exp(-(s - 0.8 * hi) / (0.4 * hi)))
 
 // «конспект 18 с · картки 42 с»; '' — a draft made before the time was measured
 export const tookLine = (d) => [['outline', 'конспект'], ['cards', 'картки']].filter(([k]) => d.took?.[k])

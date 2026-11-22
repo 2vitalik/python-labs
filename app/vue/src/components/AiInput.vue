@@ -6,11 +6,14 @@ import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { vHint } from '@core/hint.js'
 import { ai, ask, text, wait } from '../ai.js'
+import { expect } from '../aiEta.js'
+import AiWait from './AiWait.vue'
 
-// the student's words (T289 §1, contract §8, T392): a field that grows, how to write, how many asks are left and where the
-// text goes. «Розібрати» — the outline first; «одразу на картки» — the proposals at once, for a short text: a long one greys
-// it with the reason. While the server reads, the button waits with a spinner — after a reload too, while the server says
-// it is still busy; an error stays under the field, and so does the text — it is cleared only once its draft is here
+// the student's words (T289 §1, contract §8, T392): a field that grows, how to write, how many asks are left, how long the
+// helper will think about a text this size (T400) and where the text goes. «Розібрати» — the outline first; «одразу на
+// картки» — the proposals at once, for a short text: a long one greys it with the reason. While the server reads, the
+// button waits with a spinner and the clock runs under it — after a reload too, while the server says it is still busy;
+// an error stays under the field, and so does the text — it is cleared only once its draft is here
 const sending = ref(false)
 const error = ref('')
 const len = computed(() => text.value.length)
@@ -25,6 +28,7 @@ const direct = computed(() => (busy.value ? 'Помічник ще читає п
 // «з 10» — when the server tells the day's limit (`per_day`); an admin has no limit and no line
 const left = computed(() => (ai.left_today == null ? '' : `лишилось ${ai.left_today}${ai.per_day ? ` з ${ai.per_day}` : ''} на сьогодні`
   + (ai.left_total == null ? '' : ` · ${ai.left_total} на семестр`)))
+const soon = computed(() => (busy.value ? '' : expect('outline', text.value.trim().length)))
 
 async function send(mode) {
   if (!ready.value || (mode === 'cards' && direct.value)) return
@@ -42,16 +46,23 @@ async function send(mode) {
 
 <template>
   <div class="vstack gap-2">
-    <Tip id="ai-how">Пиши, як розповів би другові: хто є на полі, що відбувається, які вікна. Спершу помічник складе конспект — перечитаєш,
-      чи правильно він зрозумів, поправиш і відповіси на пару питань; потім розкладе на пропозиції, а додаєш їх ти. Описувати можна знову
-      й знову, як гра росте: помічник бачить, що вже описано, і пропонує лише нове. На телефоні зручно диктувати: мікрофон на клавіатурі.</Tip>
+    <Tip id="ai-how">Пиши, як розповів би другові: хто є на полі, що відбувається, які вікна
+      <ul>
+        <li><Icon name="note" /> Спершу помічник складе конспект — перечитаєш і виправиш, що не так</li>
+        <li><Icon name="card" /> Потім розкладе його на пропозиції-картки, а додаєш їх ти</li>
+        <li>Гра росте — описуй знову: помічник бачить, що вже є, і пропонує лише нове</li>
+        <li>Може запропонувати й змінити чи прибрати наявне — кожну таку картку підтвердиш сам</li>
+        <li>На телефоні зручно диктувати: мікрофон на клавіатурі</li>
+      </ul>
+    </Tip>
     <GrowArea v-model="text" class="form-control words" placeholder="У мене танчики. Є танк гравця, він їздить у 4 боки і стріляє…"
               @keydown.enter="(e) => (e.metaKey || e.ctrlKey) && send('outline')" />
     <div class="meta small text-secondary">
       <span class="info">
         <span :class="{ 'text-danger': over }">{{ len }} / {{ ai.max_chars }} знаків</span>
         <span v-if="left">{{ left }}</span>
-        <span>{{ busy ? 'це може тривати до пари хвилин' : 'текст піде в API Anthropic' }}</span>
+        <span v-if="soon">{{ soon }}</span>
+        <span>текст піде в API Anthropic</span>
       </span>
       <span class="go">
         <span v-hint="direct || 'Без конспекту — одразу пропозиції: для короткого тексту'" :tabindex="direct ? 0 : null">
@@ -62,6 +73,7 @@ async function send(mode) {
         </button>
       </span>
     </div>
+    <AiWait v-if="busy" />
     <div v-if="error" class="text-danger small">{{ error }}</div>
   </div>
 </template>
