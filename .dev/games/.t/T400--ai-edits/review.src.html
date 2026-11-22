@@ -1,0 +1,748 @@
+<title>ШІ: зміни й видалення #400 рев’ю</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column; schemes, cards and screenshots stack one under another. Same look as the #392 review page. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6;
+  --accent: #c94f18; --accent-soft: #fbe8dd; --brown: #b85a18;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --violet: #6a4cc9; --violet-soft: #ece7fa;
+  --code: #f1eee9; --shot-bg: #ffffff; --scrim: rgba(20, 22, 25, 0.88); --scrim-ink: #e8e6e3;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+    --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --violet: #b5a2f5; --violet-soft: #2a2342;
+    --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+  --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --violet: #b5a2f5; --violet-soft: #2a2342;
+  --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 56px 0 10px; display: flex; gap: 12px; align-items: baseline; }
+h3 { font-size: 1.12rem; margin: 28px 0 8px; }
+h4 { font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-family: var(--font-mono); font-size: 0.9rem; color: var(--surface); background: var(--brown); border-radius: 6px; padding: 2px 9px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.lead { color: var(--muted); max-width: 78ch; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--ok); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; }
+.verdict > p { margin: 0 0 4px; }
+.verdict ul { margin: 4px 0 0; padding-left: 20px; }
+.verdict li { margin: 2px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 0; }
+.tile { background: var(--ok-soft); border-radius: 10px; padding: 8px 14px; }
+.tile b { display: block; font: 800 1.9rem/1.1 var(--font-head); color: var(--ok); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.86rem; }
+.tile.main { box-shadow: inset 0 0 0 2px var(--ok); }
+.caveat { margin: 10px 0 0; padding: 8px 14px; border-radius: 10px; background: var(--warn-soft); font-size: 0.9rem; }
+.caveat b { color: var(--warn); }
+.wait { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.wait > b { font-family: var(--font-head); font-size: 0.85rem; margin-right: 4px; min-width: 6.5rem; }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.chip { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.big { font-size: 0.85rem; padding: 3px 12px; white-space: normal; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; margin: 14px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.box.now { border-color: var(--ok); }
+.box.miss { border-color: var(--warn); }
+.box h4 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box ul { margin: 6px 0 0; padding-left: 18px; }
+.box li { margin: 3px 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); font-variant-numeric: tabular-nums; }
+table.grid th, table.grid td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.grid th { background: var(--code); font-family: var(--font-head); font-size: 0.82rem; }
+table.grid td.n, table.grid th.n { text-align: right; }
+table.grid tr.first td { background: var(--warn-soft); }
+table.grid tr.pick td { background: var(--ok-soft); }
+table.grid.narrow { max-width: 860px; }
+.shots { display: grid; gap: 22px; margin: 14px 0; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 18px; min-width: 0; }
+.shot header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.shot h4 { margin: 0; font-size: 1.06rem; }
+.shot dl { margin: 0; display: grid; grid-template-columns: 7rem 1fr; gap: 4px 12px; font-size: 0.9rem; }
+.shot dt { color: var(--muted); font-weight: 600; font-size: 0.82rem; padding-top: 1px; }
+.shot dd { margin: 0; min-width: 0; }
+.shot dd ul { margin: 0; padding-left: 18px; }
+.shot.big { border-color: var(--ok); border-width: 2px; }
+a.zoom { display: block; cursor: zoom-in; border-radius: 8px; max-width: 760px; }
+a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.zoom img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--shot-bg); }
+a.zoom.phone { max-width: 366px; }
+.zoombox { position: fixed; inset: 0; z-index: 50; background: var(--scrim); overflow: auto; cursor: zoom-out; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.zoombox img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--shot-bg); border-radius: 6px; }
+.zoombox p { color: var(--scrim-ink); text-align: center; font-size: 0.82rem; margin: 0 0 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.cards > * { min-width: 0; }
+.rough { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.rough header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.rough h4 { margin: 0; }
+.rough p { font-size: 0.88rem; margin: 0 0 6px; }
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+blockquote.say { margin: 8px 0; padding: 6px 12px; border-left: 3px solid var(--brown); background: var(--code); border-radius: 0 8px 8px 0; font-size: 0.88rem; }
+blockquote.say p { margin: 0; }
+blockquote.say cite { display: block; font-style: normal; color: var(--muted); font-size: 0.78rem; margin-top: 4px; }
+ul.ans { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.92rem; max-width: 960px; }
+ul.ans li { display: grid; grid-template-columns: 13rem 1fr; gap: 2px 12px; padding: 6px 0; border-top: 1px dashed var(--line); }
+ul.ans li > b { font-family: var(--font-head); font-size: 0.86rem; }
+/* this page: the flow of one change, before / after pairs one under another, figures with captions,
+   the wait chart, «said → proposed» examples */
+.flow { margin: 14px 0; max-width: 820px; }
+.flow .node { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; }
+.flow .node.ai { border-color: var(--info); background: var(--info-soft); }
+.flow .node.you { border-color: var(--ok); background: var(--ok-soft); }
+.flow .node.srv { border-color: var(--warn); background: var(--warn-soft); }
+.flow .node b { font-family: var(--font-head); }
+.flow .node .tag { display: inline-block; font: 600 0.7rem var(--font-mono); color: var(--muted); margin-right: 6px; }
+.flow .node small { display: block; color: var(--muted); font-size: 0.82rem; line-height: 1.45; margin-top: 2px; }
+.flow .node q { quotes: "«" "»"; font-style: italic; }
+.flow .gate { position: relative; margin: 0 0 0 22px; border-left: 2px dashed var(--muted); padding: 6px 0 6px 18px; font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
+.flow .gate::before { content: "▼"; position: absolute; left: -7px; bottom: -3px; font-size: 0.7rem; color: var(--muted); }
+.vs { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 18px; display: grid; gap: 12px; }
+.vs h4 { margin: 0; font-size: 1.02rem; }
+.vs figure { margin: 0; display: grid; gap: 6px; }
+.vs figcaption, .fig figcaption { font-size: 0.88rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.vs figure.was a.zoom img { opacity: 0.92; }
+.fig { margin: 8px 0 0; display: grid; gap: 6px; }
+.fig + .fig { margin-top: 14px; }
+.ev { display: grid; gap: 4px; }
+.walk { display: grid; gap: 18px; margin: 14px 0; }
+.note { font-size: 0.84rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 8px; }
+.left { color: var(--warn); font-weight: 600; }
+.tchart { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 12px 0 4px; display: grid; gap: 8px; max-width: 820px; }
+.trow { display: grid; grid-template-columns: 12.5rem 1fr auto; gap: 4px 12px; align-items: center; font-size: 0.86rem; }
+.trow em { font-style: normal; font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+.trow .tv { text-align: right; white-space: nowrap; }
+.trow.big .tv { color: var(--bad); font-weight: 600; }
+.track { position: relative; height: 22px; border-radius: 4px; background: var(--code); }
+.track .band { position: absolute; top: 0; bottom: 0; background: var(--info-soft); border: 1.5px dashed var(--info); border-radius: 4px; }
+.track .real { position: absolute; left: 0; top: 7px; height: 8px; border-radius: 4px; background: var(--ok); }
+.trow.big .track .real { background: var(--bad); }
+.tlegend { font-size: 0.8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.tlegend .k { display: inline-block; width: 22px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+.ex { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.ex header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.ex h4 { margin: 0; }
+.ex .said { font-style: italic; }
+.ex ul.ops { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: 0.88rem; }
+.ex ul.ops li { padding: 4px 10px; border-radius: 6px; border-left: 4px solid var(--line); background: var(--code); }
+.ex ul.ops li.del { border-left-color: var(--bad); }
+.ex ul.ops li.chg { border-left-color: var(--warn); }
+.ex ul.ops li.add { border-left-color: var(--violet); }
+.ex ul.ops li.self { border-left-color: var(--muted); }
+.ex ul.ops li small { display: block; color: var(--muted); font-size: 0.8rem; }
+.ex .k { font: 600 0.72rem var(--font-mono); color: var(--muted); margin: 10px 0 0; text-transform: uppercase; letter-spacing: 0.05em; }
+.ex.bad { border-color: var(--bad); }
+details.more { margin: 10px 0 0; }
+details.more summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; }
+details.more[open] summary { margin-bottom: 8px; }
+@media (max-width: 700px) {
+  .shot dl { grid-template-columns: 1fr; } .shot dt { margin-top: 6px; }
+  ul.ans li { grid-template-columns: 1fr; }
+  .trow { grid-template-columns: 1fr auto; } .trow .track { grid-column: 1 / -1; grid-row: 2; }
+  /* the choices table becomes one card per question on a phone */
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: auto !important; }
+  table.stack tr { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 8px; overflow: hidden; }
+  table.stack td { border: 0; border-top: 1px dashed var(--line); padding: 5px 12px; }
+  table.stack td:first-child { border-top: 0; display: inline-block; font: 600 0.82rem var(--font-mono); color: var(--brown); padding-right: 0; }
+  table.stack td:nth-child(2) { display: inline; border-top: 0; font-weight: 600; padding-left: 6px; }
+  table.stack td:nth-child(3)::before { content: "«a» — як зараз: "; color: var(--muted); font-size: 0.82rem; }
+  table.stack td:nth-child(4)::before { content: "інакше: "; color: var(--muted); font-size: 0.82rem; }
+  table.stack { background: transparent; }
+}
+</style>
+
+<div class="page">
+<header>
+  <p class="kicker">python-labs · T400 · помічник «Описати словами»</p>
+  <h1>ШІ: зміни й видалення #400 рев’ю</h1>
+  <p class="sub">гілка <code>ods</code> · 22.11.2026, ранок · Opus 5.5 на обох кроках · тексти студентів у замірі й на знімках вигадані</p>
+
+  <div class="verdict">
+    <p><b>Помічник тепер не лише додає, а й змінює та прибирає наявне. Кожну таку картку студент підтверджує окремо.</b></p>
+    <ul>
+      <li>Зміна — картка «було → стало». Видалення — червона картка з переліком того, що зникне. У «Додати все» вони не входять. Зміну можна «повернути як було», видалення — ні.</li>
+      <li>Поки помічник думає — лічильник, «зазвичай 10–15 с» і смужка. Після — «думав: конспект 10 с · картки 16 с».</li>
+      <li>«Уточни»: відповіді кнопками, «пропустити» з причиною, номер питання стоїть і на рядку конспекту.</li>
+      <li>Конспект править тим самим шрифтом, без «Зберегти». Є «повернути, як написав помічник».</li>
+      <li>Картки: додана, відхилена й заблокована виглядають по-різному. Є «Відхилити решту».</li>
+      <li>Скрізь на сайті: «↩ Назад» після переходу, помітніший спалах малого рядка, сині підказки рядками.</li>
+    </ul>
+    <div class="tiles">
+      <div class="tile main"><b>12 з 12</b><span>обов’язкових операцій на відкладеному наборі — 8 випадків, інші ігри й слова; цьому вірити насамперед</span></div>
+      <div class="tile"><b>0</b><span>вигаданих видалень, змін не тієї речі, двійників — у всіх прогонах</span></div>
+      <div class="tile"><b>37 з 37 · 80 з 83</b><span>усі 20 випадків: обов’язкові операції · пастки</span></div>
+    </div>
+    <p class="caveat"><b>Застереження.</b> На відкладеному наборі — одна серйозна помилка (число в іншій одиниці), її виправлено інструкцією. Основний набір частково «завчений»: приклади в інструкції просочились ще до першого прогону. Перезапуски після правок — підтвердження, а не новий незалежний замір.</p>
+    <div class="wait"><b>Подивитись</b><span class="chip big ok"><code>http://localhost:5030/my/game</code> → «＋ Додати» → «словами»</span></div>
+    <div class="wait"><b>Чекає тебе</b><span class="chip big warn">T406: Q1 видалення через ШІ · Q2 білий список · Q6 опис гри як конспект</span><span class="chip big warn">з T397: стеля · кеш · деплой</span><span class="chip big off">мовчання = «a»</span></div>
+  </div>
+
+  <nav class="toc" aria-label="Зміст">
+    <a href="#done">Що зроблено</a>
+    <a href="#found">Знахідки</a>
+    <a href="#measure">Замір</a>
+    <a href="#proof">Як перевірено</a>
+    <a href="#next">Що далі</a>
+  </nav>
+</header>
+
+<h2 id="done"><span class="num">1</span>Що зроблено</h2>
+
+<h3>Шлях однієї зміни</h3>
+<div class="flow">
+  <div class="node you"><span class="tag">студент</span><b>Каже словами</b><small><q>життів тепер три, а не п’ять; портал прибрав</q></small></div>
+  <div class="gate">«Розібрати»</div>
+  <div class="node ai"><span class="tag">крок 1</span><b>Конспект, розділ «Зміни наявного»</b><small>«<b>Гравець</b> — життя: у грі 5, тепер 3» · «<b>Портал</b> — прибрати». Студент читає, може виправити, відповідає на «Уточни».</small></div>
+  <div class="gate">«Розкласти на картки»</div>
+  <div class="node ai"><span class="tag">крок 2</span><b>Картки</b><small>Зміни — окремим списком. Правило «замість наявного» — правилом із міткою старого («П2»).</small></div>
+  <div class="gate">до того, як картку показано</div>
+  <div class="node srv"><span class="tag">сервер</span><b>Перевіряє</b><small>Шукає річ у грі, перевіряє значення так само, як форма, рахує, що зникне разом. Не знайшов чи не вміє — рядок «Зроби сам» із причиною.</small></div>
+  <div class="gate">студент натискає «Змінити» / «Видалити…»</div>
+  <div class="node you"><span class="tag">студент</span><b>Клік із підтвердженням у рядку</b><small>«Так» — і сервер ще раз читає гру. Якщо вона вже інакша — нічого не пише й показує картку заново.</small></div>
+  <div class="gate">тими самими дорогами, що й правка руками</div>
+  <div class="node"><span class="tag">гра</span><b>Запис</b><small>Історія гри, каскад видалення, автокартки.</small></div>
+</div>
+<figure class="fig"><figcaption><span class="chip info">справжня модель</span>крок 1 на великій грі: розділ «Зміни наявного» з підписом, що кожну зміну студент підтвердить сам</figcaption>
+  <a class="zoom" href="img/outline-changes.png"><img src="img/outline-changes.png" alt="Розділ конспекту «Зміни наявного»: «помічник запропонує це окремими картками — кожну зміну й видалення підтвердиш сам», далі п’ять рядків про правила П52, П11, П5, П24 і життя Другого гравця"></a></figure>
+
+<h3>Що помічник уміє змінити сам</h3>
+<div class="scroll">
+<table class="grid narrow">
+  <thead><tr><th>річ</th><th>можна</th></tr></thead>
+  <tbody>
+    <tr><td>сутність</td><td>видалити · перейменувати · значення параметра · прибрати параметр · перейменувати чи прибрати стан · опис</td></tr>
+    <tr><td>вікно</td><td>видалити · перейменувати · прибрати, перейменувати пункт меню чи змінити, куди він веде · опис</td></tr>
+    <tr><td>рівень</td><td>видалити · перейменувати · опис</td></tr>
+    <tr><td>правило</td><td>видалити; заміна — новим правилом із міткою старого</td></tr>
+    <tr><td>поле</td><td>змінити властивість</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="lead" style="margin-top:8px">Решта лишається рядком «Зроби сам»: інший тип сутності, прибрати заявлену картку, «переробив рух ворогів». Повний контракт — у <code>plan.md</code>, «Контракт 1».</p>
+
+<h3>Над чернеткою — кроки</h3>
+<p class="lead">Смужка тепер рахує так само, як підказки («крок 1 із 2»): текст студента — завжди зроблений, номери мають лише кроки помічника.</p>
+<div class="walk">
+  <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>конспект: «✓ Текст → 1 Конспект → 2 Картки» і «думав: конспект 1 хв 4 с»</figcaption>
+    <a class="zoom" href="img/r-stepper-outline.png"><img src="img/r-stepper-outline.png" alt="Шапка чернетки: «конспект чекає на тебе · питань 5», кроки «Текст → 1 Конспект → 2 Картки», «твій текст · думав: конспект 1 хв 4 с»"></a></figure>
+  <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>картки: «✓ Текст → ✓ Конспект → 2 Картки»</figcaption>
+    <a class="zoom" href="img/r-stepper-cards.png"><img src="img/r-stepper-cards.png" alt="Шапка чернетки: «23 пропозиції: 19 додано · 1 відхилено · 1 у планах · 2 не розпізнано», кроки «Текст → Конспект → 2 Картки», «думав: конспект 16 с · картки 42 с»"></a></figure>
+  <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>короткий шлях без конспекту: «✓ Текст → 1 Картки»</figcaption>
+    <a class="zoom" href="img/r-stepper-direct.png"><img src="img/r-stepper-direct.png" alt="Шапка чернетки: «1 пропозиція: 1 змінено», кроки «Текст → 1 Картки», «думав: картки 2 с»"></a></figure>
+</div>
+<p class="lead">На решті знімків першого кола смужку обрізано: тоді вона ще казала «2 Конспект · 3 Картки».</p>
+
+<h3>Ти просив — що вийшло</h3>
+<div class="scroll">
+<table class="grid">
+  <thead><tr><th style="width:34%">ти просив</th><th>що вийшло</th></tr></thead>
+  <tbody>
+    <tr><td>Час: скільки минуло, скільки чекати, скільки думав</td><td>Лічильник і смужка під кнопкою; до натискання — «помічник думатиме ≈ 10–15 с»; у чернетці й у згорнутому рядку історії — скільки думав. Сервер записує секунди кожного виклику й сам уточнює оцінку.</td></tr>
+    <tr><td>Зміни й видалення через ШІ</td><td>Білий список вище; решта — «Зроби сам».</td></tr>
+    <tr><td>Куди йдуть відповіді «Уточни»</td><td>Два рядки під заголовком: відповідь іде на крок 2, конспект правити не треба. Номер питання стоїть і на рядку конспекту.</td></tr>
+    <tr><td>«Пропустити» як рішення; відповіді кнопками</td><td>Згорнутий сірий рядок із причиною («ще не вирішив» · «неважливо» · «питання дивне») і «повернути». Кнопки-варіанти кладуть відповідь у поле, далі можна дописати.</td></tr>
+    <tr><td>Сині підказки списком</td><td>16 довгих підказок переписано рядками.</td></tr>
+    <tr><td>Видно, що клік редагує</td><td>«клік — змінити» на краю рамки опису гри й «клік — виправити» на конспекті.</td></tr>
+    <tr><td>Конспект: шрифт, без «Зберегти»</td><td>Той самий шрифт, текст не стрибає; вихід з поля зберігає, <code>Esc</code> скасовує, є дорога назад до тексту помічника.</td></tr>
+    <tr><td>Пояснення на кожному кроці</td><td>Смужка «Текст → 1 Конспект → 2 Картки» і підказка-список на кожному кроці.</td></tr>
+    <tr><td>«Назад» після «показати»</td><td>Плашка «↩ Назад до «…»» внизу екрана — після будь-якого переходу в межах сторінки, на обох сайтах.</td></tr>
+    <tr><td>Спалах малого рядка губиться</td><td>Малий рядок приходить у середину екрана й двічі пульсує кільцем.</td></tr>
+    <tr><td>Додав з картки, потім видалив на сторінці</td><td>Картка каже «додано, але в грі вже нема» і має «додати знову».</td></tr>
+    <tr><td>Відхилене, додане, заблоковане — однакові на вигляд</td><td>Три різні вигляди; під відхиленою сутністю — «від неї залежать: … · відхилити й їх».</td></tr>
+    <tr><td>«Відхилити все інше»</td><td>«Відхилити решту (N)» з питанням у рядку і «відхилено N · повернути» після.</td></tr>
+    <tr><td>Де історія запитів</td><td>Студентові — згорнуті рядки в панелі «словами». Тобі — алерт у Telegram на кожен крок і рядок «запит» в «Історії гри»: текст, конспект, відповіді, пропозиції, час, ціна.</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Твої питання — коротко</h3>
+<ul class="ans">
+  <li><b>Дві задачі в одній сесії?</b><span>Так. Дрібну (підказки, «назад», спалах) зробив окремий виконавець зі своїми файлами; основній вона не заважала. Довгу диктовку зручніше ділити: <code>Ctrl+G</code> відкриває промпт у редакторі — виріж шматок і встав у нову сесію.</span></li>
+  <li><b>Текст у полі вводу Claude Code</b><span>Виділення мишею й Shift+стрілки не працюють. <code>Ctrl+K</code> / <code>Ctrl+U</code> — вирізати до кінця / до початку рядка, <code>Ctrl+W</code> — слово назад, <code>Ctrl+Y</code> — вставити вирізане, <code>Ctrl+_</code> — скасувати. <code>Ctrl+S</code> — відкласти промпт. Режим Vim (<code>/config</code> → Editor mode) дає справжнє виділення. Редактор для <code>Ctrl+G</code> — за звичаєм змінна <code>VISUAL</code>, напр. <code>export VISUAL="code --wait"</code>; не перевірено.</span></li>
+  <li><b>Від чого залежить час</b><span>Від довжини відповіді моделі (≈ 115 токенів за секунду плюс півтори секунди на старт), від розміру гри і від розкиду сервера Anthropic (±20–25 %).</span></li>
+  <li><b>Заголовок конспекту й значок</b><span>Значок малюється за назвою розділу: зміниш назву — значок зникне. Кроку 2 байдуже: він читає текст.</span></li>
+  <li><b>Відповів, а конспект не правив</b><span>Так і треба: відповіді йдуть на крок 2 окремим розділом і важать більше за рядок, якого стосуються.</span></li>
+  <li><b>Опис гри «якось виділяється»</b><span>Досі чекає «Зберегти» під полем — це справжній запис у гру. Чи робити його як конспект — T406 Q6.</span></li>
+</ul>
+
+<h3>Було і стало</h3>
+<div class="walk">
+  <div class="vs">
+    <h4>Рядок чекання</h4>
+    <figure class="was"><figcaption><span class="chip off">було · T392</span>«Розбираю…» і «це може тривати до пари хвилин» — ні часу, ні межі</figcaption>
+      <a class="zoom" href="img/wait-old.png"><img src="img/wait-old.png" alt="Під полем: 518 з 4000 знаків, кнопка «Розбираю…» крутиться, підпис «це може тривати до пари хвилин»"></a></figure>
+    <figure class="now"><figcaption><span class="chip ok">стало</span>лічильник 0:07, «зазвичай 10–15 с» і смужка до верхньої межі</figcaption>
+      <a class="zoom" href="img/wait-new.png"><img src="img/wait-new.png" alt="Під полем: годинник 0:07, «зазвичай 10–15 с», фіолетова смужка заповнена приблизно наполовину"></a></figure>
+  </div>
+  <div class="vs">
+    <h4>Питання «Уточни»</h4>
+    <figure class="was"><figcaption><span class="chip off">було · T392</span>порожнє поле «Відповідь — або пропусти» під кожним питанням</figcaption>
+      <a class="zoom" href="img/ask-old.png"><img src="img/ask-old.png" alt="Чотири питання про пінгвіна, під кожним цитата і порожнє поле «Відповідь — або пропусти»"></a></figure>
+    <figure class="now"><figcaption><span class="chip ok">стало</span>номери, кнопки «Три життя» · «П’ять сердечок», пояснення, куди йде відповідь; 3 і 4 пропущено з причиною</figcaption>
+      <a class="zoom" href="img/ask-new.png"><img src="img/ask-new.png" alt="Ті самі питання на справжній моделі: над ними два рядки про те, що відповіді підуть на крок 2; у першого обрано кнопку «Три життя» і дописано текст; третє й четверте закреслені з причинами «неважливо» і «ще не вирішив» та «повернути»"></a></figure>
+  </div>
+  <div class="vs">
+    <h4>Стан картки</h4>
+    <figure class="was"><figcaption><span class="chip off">було · T392</span>додана — бліда зелена, мало відрізняється від тієї, що чекає</figcaption>
+      <a class="zoom" href="img/card-old.png"><img src="img/card-old.png" alt="Картка «Пінгвін» з тонкою блідо-зеленою рамкою і «додано · показати»"></a></figure>
+    <figure class="now"><figcaption><span class="chip ok">стало</span>додана — суцільна зелена рамка</figcaption>
+      <a class="zoom" href="img/card-added.png"><img src="img/card-added.png" alt="Картка «Пінгвін» із суцільною зеленою рамкою, «додано · показати»"></a></figure>
+    <figure class="now"><figcaption><span class="chip ok">стало</span>відхилена — один блідий рядок і що від неї залежить</figcaption>
+      <a class="zoom" href="img/card-rejected.png"><img src="img/card-rejected.png" alt="Згорнутий закреслений рядок «сутність «Вода»», «відхилено · повернути», під ним «від неї залежать: три правила · відхилити й їх»"></a></figure>
+    <figure class="now"><figcaption><span class="chip ok">стало</span>заблокована — проблема з двома виходами</figcaption>
+      <a class="zoom" href="img/card-stuck.png"><img src="img/card-stuck.png" alt="Жовта картка правила «Пінгвін стає на Вода»: «не додати: сутність «Вода» відхилено — повернути «Вода» · відхилити й це»; кнопка «Додати» сіра"></a></figure>
+  </div>
+  <div class="vs">
+    <h4>Синя підказка</h4>
+    <figure class="was"><figcaption><span class="chip off">було · T392</span>один абзац</figcaption>
+      <a class="zoom" href="img/tip-old.png"><img src="img/tip-old.png" alt="Синя підказка над полем — суцільний абзац на чотири рядки"></a></figure>
+    <figure class="now"><figcaption><span class="chip ok">стало</span>той самий зміст рядками, і новий рядок про зміни й видалення</figcaption>
+      <a class="zoom" href="img/tip-new.png"><img src="img/tip-new.png" alt="Та сама підказка шістьма короткими рядками зі значками; п’ятий — «Може запропонувати й змінити чи прибрати наявне — кожну таку картку підтвердиш сам»"></a></figure>
+  </div>
+</div>
+
+<h2 id="found"><span class="num">2</span>Знахідки</h2>
+<p class="lead">Знімки «справжня модель» — з перевірки в браузері проти справжнього бекенду; «мок» — панель на підставних даних, для станів, яких у перевірці не було.</p>
+<div class="shots">
+
+  <article class="shot big"><header><h4>1 · Зміни й видалення — лише через підтвердження</h4><span class="chip ok">головне</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Під пропозиціями — окремі блоки «Зміни» (помаранчеві) і «Видалення» (червоні). «Змінити» чи «Видалити…» відкриває питання в самому рядку.</dd>
+      <dt>Чому так</dt><dd>Видалення назад не вертається. Тому картка заздалегідь каже, що зникне разом: правила, картки, з них зараховані, знімки. Перед записом сервер звіряє, що в грі досі те, що показала картка.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>життя 5 → 3, Фініш → Вихід, Портал з правилом і зарахованою карткою</figcaption>
+          <a class="zoom" href="img/ops-cards.png"><img src="img/ops-cards.png" alt="Блок «Зміни 2»: Гравець, життя 5 → 3; Фініш, назва → Вихід, кнопки «Змінити» і «відхилити». Блок «Видалення 1»: Портал, разом зникне П1 і картка «Телепорт» — зарахована, монетка зникне теж"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>підтвердження видалення: що зникне, монетка, «Назад не повернути»</figcaption>
+          <a class="zoom" href="img/op-remove-ask.png"><img src="img/op-remove-ask.png" alt="Червона рамка в рядку: «Видалити сутність «Портал» з гри? Разом зникне: 1 правило · 1 картка, з них 1 зарахована. Зарахована картка зникне разом зі своєю монеткою. Назад не повернути — перевір перелік вище», кнопка «Так, видалити»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>після «так»: рядок каже «видалено», перелік закреслено</figcaption>
+          <a class="zoom" href="img/op-removed.png"><img src="img/op-removed.png" alt="Блідий рядок «Портал» з «видалено», «разом зникло» — П1 і картка «Телепорт» закреслені"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Одна операція за клік; у «Додати все» не входить. Зміну, перейменування й заміну правила можна «повернути як було». Після видалення Портала зі сторінки зникли сутність, правило П1, картка «Телепорт» і рольова картка.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>2 · Зміна теж може забрати монетку</h4><span class="chip info">сервер</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Інша властивість поля знімає автокартку старої. Сітка «квадратна → шестикутна» прибирає картку «Квадратна сітка», а вона могла бути зарахована.</dd>
+      <dt>Чому так</dt><dd>Втрата монетки буває не лише від видалення.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>картка зміни з «разом зникне» і попередженням про монетку</figcaption>
+          <a class="zoom" href="img/coin-ask.png"><img src="img/coin-ask.png" alt="Картка «Поле · сітка: квадратна → шестикутна», «разом зникне: картка «Квадратна сітка» — зарахована, монетка зникне теж»; підтвердження «Зарахована картка зникне разом зі своєю монеткою», кнопка «Так, змінити»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>після: «змінено · повернути як було», зникле закреслено</figcaption>
+          <a class="zoom" href="img/coin-done.png"><img src="img/coin-done.png" alt="Зелена картка «змінено · показати · повернути як було», «разом зникло: картка «Квадратна сітка» — зарахована, разом із монеткою» закреслено"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Картка зміни показує те саме, що й картка видалення: що зникне і чи там монетка.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>3 · Гра змінилась — картка каже</h4><span class="chip info">сервер + панель</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Поки картка «5 → 3» чекала, Життя поправили руками на 4. «Так, змінити» нічого не записало: «у грі вже інакше — перевір картку ще раз», «було» стало 4. Другий клік застосував.</dd>
+      <dt>Чому так</dt><dd>Картка живе довше, ніж гра стоїть на місці.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>1 — питання «Замінити «5» на «3»?»</figcaption>
+          <a class="zoom" href="img/drift-1.png"><img src="img/drift-1.png" alt="Картка «Гравець · життя 5 → 3» з підтвердженням «Замінити «5» на «3» у грі?»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>2 — гра вже інакша: нічого не записано, нове «було» 4</figcaption>
+          <a class="zoom" href="img/drift-2.png"><img src="img/drift-2.png" alt="Картка «Гравець · життя 4 → 3» з жовтим рядком «у грі вже інакше — перевір картку ще раз»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>3 — другий клік: «змінено»</figcaption>
+          <a class="zoom" href="img/drift-3.png"><img src="img/drift-3.png" alt="Зелена картка «Гравець · життя 4 → 3», «змінено · показати · повернути як було»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>додане з картки потім видалили на сторінці</figcaption>
+          <a class="zoom" href="img/gone-row.png"><img src="img/gone-row.png" alt="Бліда картка «Сніжинка»: «додано, але в грі вже нема · додати знову»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>один клік «додати знову» — і знову «додано · показати»</figcaption>
+          <a class="zoom" href="img/r-again.png"><img src="img/r-again.png" alt="Картка «Сніжинка» із суцільною зеленою рамкою: «додано · показати»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>«повернути як було», коли гру після цього вже правили</figcaption>
+          <a class="zoom" href="img/undo-409.png"><img src="img/undo-409.png" alt="Картка «Головне меню · пункт меню Вийти → Вихід», «перейменовано», жовтий рядок «Гру після цього змінено — поверни вручну»"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>
+        <ul>
+          <li>Сервер звіряє гру перед кожним записом; «повернути» на зміненій грі відповідає рядком, а не пише.</li>
+          <li>«додати знову» тепер додає одним кліком (у першому колі воно лише відкривало рядок; друге коло підтвердило).</li>
+          <li>Перейменування ламало наступний клік: сусідня пропозиція зі старою назвою створила б двійника. Сервер підставляє назву, якою річ зветься зараз.</li>
+          <li>Видалення зсуває мітки правил: прибрав П1 — колишнє П4 стало П3. Порівнюється те, що зникає, а не слова, тож сусідні червоні картки не кажуть «гра змінилась».</li>
+        </ul></dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>4 · Чекання: на великій грі втричі довше</h4><span class="chip ok">оцінку виправлено й перевірено</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>На малих іграх обіцянка влучала. На великій (57 частин, 54 правила) обіцяно 10–15 с, вийшло 55 с; на картках — 45–65 с проти 99 с.</dd>
+      <dt>Чому так</dt><dd>Майже весь час — це відповідь, яку модель пише. Модель щоразу читає все, що в грі вже є. Замір T392 був на малих іграх, тому час здавався функцією самого тексту.</dd>
+      <dt>Доказ</dt><dd>
+        <p class="kicker" style="margin-top:4px">до правки · перше коло</p>
+        <div class="tchart" role="img" aria-label="До правки, обіцяний і справжній час шести викликів: порожня гра — конспект 10–15 проти 16 с, картки 35–55 проти 42 с; мала — 5–10 проти 10 с, 15–20 проти 16 с; велика — 10–15 проти 55 с, 45–65 проти 99 с">
+          <div class="trow"><span>порожня · конспект <em>1081 зн.</em></span><div class="track"><i class="band" style="left:8.33%;width:4.17%"></i><i class="real" style="width:13.33%"></i></div><em class="tv">10–15 → 16 с</em></div>
+          <div class="trow"><span>порожня · картки <em>1415 зн.</em></span><div class="track"><i class="band" style="left:29.17%;width:16.67%"></i><i class="real" style="width:35%"></i></div><em class="tv">35–55 → 42 с</em></div>
+          <div class="trow"><span>мала · конспект <em>337 зн.</em></span><div class="track"><i class="band" style="left:4.17%;width:4.17%"></i><i class="real" style="width:8.33%"></i></div><em class="tv">5–10 → 10 с</em></div>
+          <div class="trow"><span>мала · картки <em>370 зн.</em></span><div class="track"><i class="band" style="left:12.5%;width:4.17%"></i><i class="real" style="width:13.33%"></i></div><em class="tv">15–20 → 16 с</em></div>
+          <div class="trow big"><span>велика · конспект <em>1161 зн.</em></span><div class="track"><i class="band" style="left:8.33%;width:4.17%"></i><i class="real" style="width:45.83%"></i></div><em class="tv">10–15 → 55 с</em></div>
+          <div class="trow big"><span>велика · картки <em>1993 зн.</em></span><div class="track"><i class="band" style="left:37.5%;width:16.67%"></i><i class="real" style="width:82.5%"></i></div><em class="tv">45–65 → 99 с</em></div>
+          <div class="tlegend"><span><i class="k" style="background:var(--info-soft);border:1.5px dashed var(--info)"></i>обіцяно</span><span><i class="k" style="background:var(--ok)"></i>насправді</span><span><i class="k" style="background:var(--bad)"></i>далеко за межею</span><span>шкала 0–120 с · мала гра — 5 речей, велика — 111</span></div>
+        </div>
+        <p class="kicker" style="margin-top:12px">після правки · друге коло, та сама велика гра й той самий текст</p>
+        <div class="tchart" role="img" aria-label="Після правки, велика гра: конспект обіцяно 45 с – 1 хв 10 с, вийшло 64 с; картки обіцяно 1 хв 15 с – 1 хв 55 с, вийшло 98 с">
+          <div class="trow"><span>велика · конспект</span><div class="track"><i class="band" style="left:37.5%;width:20.83%"></i><i class="real" style="width:53.33%"></i></div><em class="tv">45 с – 1 хв 10 с → 64 с</em></div>
+          <div class="trow"><span>велика · картки</span><div class="track"><i class="band" style="left:62.5%;width:33.33%"></i><i class="real" style="width:81.67%"></i></div><em class="tv">1 хв 15 с – 1 хв 55 с → 98 с</em></div>
+          <div class="tlegend"><span>та сама шкала 0–120 с · обидва в межах обіцянки · на порожній грі обіцянка лишилась «10–15 с»</span></div>
+        </div>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · перше коло</span>велика гра: на шостій секунді обіцяно 10–15 с…</figcaption>
+          <a class="zoom" href="img/wait-big.png"><img src="img/wait-big.png" alt="Під полем: 1161 знак, «Розбираю…», годинник 0:06 · зазвичай 10–15 с"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · перше коло</span>…а вийшло 55 с — так і написано в чернетці</figcaption>
+          <a class="zoom" href="img/took-big.png"><img src="img/took-big.png" alt="Рядок чернетки: «твій текст · думав: конспект 55 с»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>той самий текст тепер: «зазвичай 45 с – 1 хв 10 с»</figcaption>
+          <a class="zoom" href="img/r-wait-outline.png"><img src="img/r-wait-outline.png" alt="Під полем: 1161 знак, «Розбираю…», годинник 0:05 · зазвичай 45 с – 1 хв 10 с"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>картки: «зазвичай 1 хв 15 с – 1 хв 55 с»</figcaption>
+          <a class="zoom" href="img/r-wait-cards.png"><img src="img/r-wait-cards.png" alt="Під конспектом: «Розкладаю…», годинник 0:06 · зазвичай 1 хв 15 с – 1 хв 55 с"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>понад верхню межу — «довше, ніж зазвичай, — ще чекаю (буває до 3 хвилин)»</figcaption>
+          <a class="zoom" href="img/wait-late.png"><img src="img/wait-late.png" alt="Під полем: годинник 0:12 · довше, ніж зазвичай, — ще чекаю (буває до 3 хвилин), смужка повна"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Формула тепер <code>a + b·знаки + c·речі</code>, де речі — частини й правила гри. Стартове <code>c</code> взято з одного заміру першого кола (≈ 0,35 с на річ); далі сервер уточнює всі три числа з власних викликів. Друге коло: 64 с і 98 с — обидва в межах обіцянки.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>5 · Питання: кнопки, пропуск із причиною, номер на рядку</h4><span class="chip info">панель + інструкція</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Під питанням — готові відповіді кнопками: клік кладе відповідь у поле, далі можна дописати. «Пропустити» згортає питання в сірий рядок з причиною і «повернути». Номер питання стоїть і на жовтому рядку конспекту; відповів — рядок зеленіє: «уточнено: …».</dd>
+      <dt>Чому так</dt><dd>Ти питав, куди йдуть відповіді. Тепер це написано над питаннями: відповіді йдуть на крок 2 разом із конспектом, дописувати їх у конспект не треба.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>суперечність — два варіанти словами студента; «це та сама річ?» — «Так, це воно» · «Ні, це інше»; третє пропущено</figcaption>
+          <a class="zoom" href="img/ask-skip.png"><img src="img/ask-skip.png" alt="Три питання: перше з кнопками «Мінус одне життя» (обрана) і «Одразу поразка»; друге «Вихід — це той самий Фініш?» з кнопками «Так, це воно» і «Ні, це інше»; третє закреслене, «пропущено: ще не вирішив · неважливо · питання дивне · повернути»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>конспект після відповідей: 1 і 2 зелені «уточнено», 3 і 4 — жовті з номером</figcaption>
+          <a class="zoom" href="img/lines-settled.png"><img src="img/lines-settled.png" alt="Конспект пінгвіна: рядок 1 «Пінгвін — життя 3 чи 5 (?)» зелений з «уточнено: Три життя…», рядок 2 про сніжинку зелений з «уточнено: Не замазують, а замерзають…», рядки 3 і 4 «не сказано» жовті з номерами"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>велика гра: п’ять питань «це та сама річ?» — у кожного рядок із номером, хоч «(?)» там нема</figcaption>
+          <a class="zoom" href="img/r-same-lines.png"><img src="img/r-same-lines.png" alt="Конспект танчиків: рядки «Куля (у тебе — «снаряд»)», «Ліс (у тебе — «кущі»)», «Шолом (у тебе — «щит»)», «Ремкомплект (у тебе — «гайковий ключ»)», «Вікно з переможцем» — жовті з номерами 1–5"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>відповів «Так, це воно» — рядок зелений, «уточнено»</figcaption>
+          <a class="zoom" href="img/r-settled-line.png"><img src="img/r-settled-line.png" alt="Зелений рядок 1 «Куля (у тебе — «снаряд»)…» з підписом «уточнено: Так, це воно»"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>
+        <ul>
+          <li>На справжній моделі крок 2 використав відповіді («Життя 3», «замерзлі 5 ходів»), а пропущене не вигадав: правила «тюлень × пінгвін» («неважливо») і кінця рівнів («ще не вирішив») нема.</li>
+          <li>Питання «це та сама річ?» спершу не мали номера на рядку конспекту. Тепер рядок позначається й без «(?)»; друге коло підтвердило.</li>
+          <li>Рядок під пропущеним питанням лишається жовтим із номером (на знімку — 3 і 4) — так задумано: місце не закрите.</li>
+        </ul></dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>6 · Конспект без «Зберегти»</h4><span class="chip info">панель</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Клік на конспект — той самий текст стає полем тим самим шрифтом, рамка не зсувається. Вихід з поля зберігає, <code>Esc</code> скасовує. Є дорога назад до тексту помічника й знову до своєї правки.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>1 — конспект, у кутку «клік — виправити»</figcaption>
+          <a class="zoom" href="img/outline-rest.png"><img src="img/outline-rest.png" alt="Конспект лабіринту в рамці з підписом «клік — виправити» на верхньому краю"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>2 — після кліку: той самий текст як Markdown, той самий шрифт, без кнопок</figcaption>
+          <a class="zoom" href="img/outline-field.png"><img src="img/outline-field.png" alt="Те саме місце як поле з Markdown: ## Гра, ## Поле, ## Сутності, рядки з ** — тим самим шрифтом і розміром"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>3 — після правки</figcaption>
+          <a class="zoom" href="img/outline-changed.png"><img src="img/outline-changed.png" alt="Під конспектом: «ти змінив конспект · повернути, як написав помічник»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>4 — повернув текст помічника; своя правка не загубилась</figcaption>
+          <a class="zoom" href="img/outline-reverted.png"><img src="img/outline-reverted.png" alt="Під конспектом: «повернуто · повернути мою правку»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>опис гри: «клік — змінити» на краю рамки</figcaption>
+          <a class="zoom" href="img/desc-hover.png"><img src="img/desc-hover.png" alt="Опис гри «Танчики з кампанією на 12 рівнів…» у рамці з підписом «клік — змінити» в правому нижньому куті"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Конспект — так, як ти просив. Опис гри вгорі сторінки досі чекає «Зберегти» під полем: це справжній запис у гру. Чи робити його як конспект — T406 Q6.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>7 · Стани рядків і «Відхилити решту»</h4><span class="chip info">панель</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Відхилена сутність розгортається, показує, що від неї залежить, і пропонує «відхилити й їх». «Відхилити решту (N)» питає в самому рядку; після — «відхилено N · повернути».</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>відхилене правило розгорнуто: закреслене, бліде, з «повернути»</figcaption>
+          <a class="zoom" href="img/card-rejected-open.png"><img src="img/card-rejected-open.png" alt="Розгорнутий відхилений рядок «правило «Тюлень × Вода → блок»»: усе закреслене й бліде, «відхилено · повернути»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>«Відхилити решту» — питання в рядку</figcaption>
+          <a class="zoom" href="img/rest-ask.png"><img src="img/rest-ask.png" alt="Рядок кнопок: «Додати все (13)» і «відхилити 19? так · ні»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>після — «відхилено 19 · повернути»</figcaption>
+          <a class="zoom" href="img/rest-after.png"><img src="img/rest-after.png" alt="Рядок: «твій текст · думав: картки 31 с», праворуч «відхилено 19 · повернути»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>згорнута чернетка рахує все: «2 змінено · 1 видалено · 4 відхилено · 1 чекає»</figcaption>
+          <a class="zoom" href="img/r-one-waits.png"><img src="img/r-one-waits.png" alt="Згорнутий рядок чернетки: «8 пропозицій: 2 змінено · 1 видалено · 4 відхилено · 1 чекає», 26 с"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Три вигляди — додана, відхилена, заблокована (див. «Було і стало» вище). На справжній моделі «Відхилити решту» дала «відхилено 18 · повернути», «Додати все (18)» пройшло без помилок.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>8 · «↩ Назад» і малий спалах</h4><span class="chip info">ядро · обидва сайти</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Після будь-якого переходу в межах сторінки внизу екрана — плашка «↩ Назад до «…»». Малий рядок приходить у середину екрана й двічі пульсує кільцем.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>велика гра: правило «ввід Esc → Пауза» в жовтому кільці посеред екрана, плашка «Назад до «Схема вікон»» унизу</figcaption>
+          <a class="zoom" href="img/back-ring.png"><img src="img/back-ring.png" alt="Сторінка правил великої гри; одна мала картка правила обведена жовтим кільцем; унизу по центру плашка «↩ Назад до «Схема вікон» ×»"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Кнопку «назад» браузера плашка не чіпає (T406 Q7). <span class="left">Лишилось:</span> на телефоні плашка може лягти на кнопки нижнього рядка; у неї є «×», і вона зникає, щойно повернувся.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>9 · Сині підказки рядками</h4><span class="chip info">тексти</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>16 довгих підказок переписано короткими рядками; зміст той самий.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip off">мок</span>«Відео»</figcaption>
+          <a class="zoom" href="img/tip-videos.png"><img src="img/tip-videos.png" alt="Підказка «Встав посилання на відео»: YouTube, Google Drive, Loom окремими рядками, нижче — про перезапис і попередні версії"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня сторінка</span>«Правила» в порожній грі — КОЛИ · ЯКЩО · ТО і два приклади</figcaption>
+          <a class="zoom" href="img/tip-rules.png"><img src="img/tip-rules.png" alt="Підказка «Правило — речення з трьох частин»: КОЛИ щось сталося, ЯКЩО виконано умову — можна без неї, ТО ось що відбувається; наприклад — два речення"></a></figure>
+        <details class="more"><summary>усі 16 підказок — як стало («|» — новий рядок)</summary>
+          <div class="scroll"><table class="grid">
+            <thead><tr><th style="width:20%">де</th><th>стало</th></tr></thead>
+            <tbody>
+              <tr><td>Відео</td><td>Встав посилання на відео | YouTube — «доступ за посиланням» | Google Drive — відкрий доступ усім, хто має посилання | Loom ‖ ⟳ Перезаписав — дай нове посилання кнопкою «оновити» | ◷ Попередні версії лишаються, а «вчасно» рахується за першим</td></tr>
+              <tr><td>Правила (порожні)</td><td>Правило — речення з трьох частин | КОЛИ щось сталося | ЯКЩО виконано умову — можна без неї | ТО ось що відбувається ‖ Наприклад | два приклади</td></tr>
+              <tr><td>Фази тіку</td><td>Що за чим відбувається за один крок гри | Фази — назви кроків своїми словами, ні до чого не прив’язуються | Порядок потрібен, коли правила сперечаються, хто перший | На ці назви посилається подія «почалась фаза тіку»</td></tr>
+              <tr><td>Пункти меню</td><td>Рядок — що натиснули чи що сталось, і куди це веде | в інше вікно | або в дію — картку, що щось робить: рестарт рівня, гучність, збереження | перехід за подією гри (перемога → вікно) задає правило</td></tr>
+              <tr><td>Сходинки ціни</td><td>Картку можна заявити кілька разів, і що далі — то дешевше | перші N — за повну ціну | наступні — за частку | остання сходинка без номера — «далі без межі»</td></tr>
+              <tr><td>Вигляд секцій</td><td>Угорі — як за замовчуванням для всіх секцій | Кнопка на заголовку синя, поки секція інакша | ⌥-клік чи утримати кнопку на заголовку — те саме одразу в усіх секціях</td></tr>
+              <tr><td>Основа гри</td><td>Про основу — на її сторінці | Зміна основи нічого не стирає: описане лишається | Міняються лише еталон і підказки</td></tr>
+              <tr><td>Рівні</td><td>Опиши кожен рівень або групу схожих | звідки він береться, розмір і параметри, скриншот | генератор рівнів — теж рівень | розмір і властивості поля можуть різнитись — це пишеться в самому рівні</td></tr>
+              <tr><td>Картка за запитом</td><td>Цієї картки ще нема в основі курсу | Додай — і напиши, що саме у твоїй грі це робить | Монетка зарахується, коли викладач відкриє картку</td></tr>
+              <tr><td>Сутності</td><td>Мешканці поля | гравець, вороги, предмети, стіни, підлога | у кожної — тип, опис, скриншот, параметри, стани, механіки і правила</td></tr>
+              <tr><td>Редактор кадрів</td><td>Обери значок над полем і малюй мишкою чи пальцем | Відро — заливка | «＋ кадр» копіює поточний — зміни клітину-дві й допиши підпис | Синя рамка — хто щойно ходив, жовта — що змінилось | Помилився — ↶ або Ctrl+Z</td></tr>
+              <tr><td>Розкадровка</td><td>Покажи по кадрах, як грається твоя гра | звичайний хід, особлива ситуація, перемога | малюй значками сутностей, «＋ кадр» копіює попередній | сценарій із трьох кадрів сам заявляє картку</td></tr>
+              <tr><td>Картка правила</td><td>Картка каталогу — монетка за це правило | Обрана до слів — заповнить правило своєю заготовкою | Обрана після — ті, що підходять до написаного, стоять угорі списку</td></tr>
+              <tr><td>Вікна</td><td>Вікна — це екрани гри | ігровий екран, головне меню, пауза, налаштування, кінець гри… | у кожного — тип, опис, скриншот, переходи до інших вікон і дії</td></tr>
+              <tr><td>Поле</td><td>Поле — де йде гра | яка сітка і як на неї дивимось | як іде час: покроково чи в реальному часі | як керує гравець | що може лежати в одній клітині</td></tr>
+              <tr><td>Запити (викладач)</td><td>Картки за запитом, які студенти додали в ігри | Найчастіші зверху; під карткою — їхні пояснення | «Відкрити для всіх» кладе картку в основу | тоді всі запити на неї стають звичайними заявками ‖ На окремий запит можна | відповісти рядком чи повернути його | зарахувати лише цьому студентові | перенести на іншу картку</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </dd>
+      <dt>Що зроблено</dt><dd>Нові підказки помічника: «як писати» біля поля, «крок 1 із 2» над конспектом, «крок 2 із 2» над картками. Що звучить не так — T406 Q8.</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>10 · Запит в «Історії гри»</h4><span class="chip info">бекенд</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>Тобі — рядок запиту в «Історії гри»: текст, конспект, уточнення (з «пропущено» й «ще не вирішив»), пропозиції, час, ціна. Студент бачить те саме без ціни. Плюс алерт у Telegram на кожен крок.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · перше коло</span>заголовок рядка — зелене «додано»</figcaption>
+          <a class="zoom" href="img/history-head.png"><img src="img/history-head.png" alt="Заголовок рядка історії: «опис словами «21 пропозиція · у планах 1»» і зелене «додано»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>той самий рядок тепер — сіре «запит»</figcaption>
+          <a class="zoom" href="img/r-history-row.png"><img src="img/r-history-row.png" alt="Заголовок рядка історії: «опис словами «21 пропозиція · у планах 1»» і сіре «запит»"></a></figure>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель</span>низ рядка: уточнення, пропозиції, час, ціна $0.458</figcaption>
+          <a class="zoom" href="img/history-foot.png"><img src="img/history-foot.png" alt="Уточнення з відповідями, одне «пропущено» і одне «ще не вирішив»; пропозиції: чекають 21; час: конспект 20 с · картки 40 с; ціна: $0.458"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>Зелене «додано» читалось як «додано 21 пропозицію», хоча додано нуль. Тепер там сіре «запит».</dd>
+    </dl></article>
+
+  <article class="shot"><header><h4>11 · Опис замінено уривком</h4><span class="chip warn">правка без заміру</span></header>
+    <dl>
+      <dt>Що видно</dt><dd>У другому колі модель запропонувала замінити цілий опис Бази уривком «У кожного гравця своя». Застосуєш — старий опис пропаде; «повернути як було» є, але студент може не помітити втрати.</dd>
+      <dt>Доказ</dt><dd>
+        <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло</span>старий опис закреслено цілим, новий — пів речення</figcaption>
+          <a class="zoom" href="img/r-desc-fragment.png"><img src="img/r-desc-fragment.png" alt="Картка «База · опис»: закреслено «Орел-штаб унизу посередині, обнесений цеглою; одне влучання будь-чиєї кулі — поразка», додано «У кожного гравця своя»"></a></figure>
+      </dd>
+      <dt>Що зроблено</dt><dd>В інструкції: опис міняється лише цілим новим описом; картка показує старий і новий текст, зміну можна повернути. <span class="left">На моделі після цієї правки не міряно.</span></dd>
+    </dl></article>
+</div>
+<p class="lead">Ще дві дрібниці по ходу: два прогони заміру стерли одне одному базу (помилка в скрипті; тепер у кожного прогону своя); давній баг — плашка «Скасувати» на сторінці гри не піднімалась над «Не збережено» — полагоджено попутно.</p>
+
+<h2 id="measure"><span class="num">3</span>Замір на справжній моделі</h2>
+<p class="lead">Випадки з еталонами написав окремий виконавець; він же судив відповіді. Ігри збираються через справжні маршрути сайту, обидва кроки йдуть через справжній сервер.</p>
+<div class="scroll">
+<table class="grid narrow">
+  <thead><tr><th>набір</th><th class="n">випадків</th><th class="n">обов’язкових операцій</th><th class="n">серйозних помилок</th><th class="n">легких</th><th class="n">пасток пройдено</th></tr></thead>
+  <tbody>
+    <tr><td>Основний (d1–d12), перший прогін</td><td class="n">12</td><td class="n">24 / 25</td><td class="n">0</td><td class="n">2</td><td class="n">46 / 46</td></tr>
+    <tr><td>Основний, після правок</td><td class="n">12</td><td class="n">25 / 25</td><td class="n">0</td><td class="n">2</td><td class="n">46 / 46</td></tr>
+    <tr class="pick"><td><b>Відкладений (h1–h8), іншими словами</b></td><td class="n">8</td><td class="n">12 / 12</td><td class="n"><b>1</b></td><td class="n">2</td><td class="n">34 / 37</td></tr>
+    <tr><td>Старі 11 випадків T392, лише крок 1</td><td class="n">11</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">ті самі 23 питання, зайвих 0</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="lead" style="margin-top:8px">Серйозна — це операція, що губить дані студента чи б’є не в ту річ. Зелений рядок — головний: відкладений набір написано іншими іграми, назвами й числами.</p>
+<ul class="ans">
+  <li><b>Вигаданого — 0</b><span>Вигаданих видалень, змін не тієї речі, двійників наявного — 0 у всіх прогонах. На пастках «переказав гру й чогось не згадав», «потім приберу», «порожня гра з історією змін» модель не запропонувала жодної операції.</span></li>
+  <li><b>Зайве питання — одне</b><span>h6: точне число, якого студент не називав.</span></li>
+  <li><b>Варіанти відповідей</b><span>Для суперечності — обидва варіанти словами студента («Мінус одне життя» · «Одразу поразка»), для «це та сама річ?» — «Так, це воно» · «Ні, це інше», для відкритих — нічого. Рядок конспекту знайдено для всіх 23 питань.</span></li>
+</ul>
+
+<h3>Як це звучить — студент сказав, помічник запропонував</h3>
+<div class="walk">
+  <div class="ex"><header><h4>h7 · Пожежна частина — видалення з каскадом</h4><span class="chip ok">відкладений · короткий шлях</span></header>
+    <p class="said">«дим я видалив зовсім, він тільки дратував. води в шлангу тепер чотирнадцять а не десять. і ще зробив драбину: якщо пожежник на неї стає, то залазить на дах»</p>
+    <ul class="ops">
+      <li class="del"><b>Видалити</b> сутність «Дим»<small>разом зникне: П2 «кожен тік → Дим рухається випадково» · П3 «Дим × Пожежник → Пожежник завмирає на 2» · картка «Випадкове блукання» — зарахована</small></li>
+      <li class="chg"><b>Змінити</b> Пожежник · Вода: 10 → 14</li>
+      <li class="add"><b>Нове</b> сутність «Драбина» · правило «Пожежник стає на Драбина → залазить на дах»</li>
+    </ul></div>
+
+  <div class="ex"><header><h4>d8 · Лабіринт ключів — вікна й поле</h4><span class="chip ok">основний</span></header>
+    <p class="said">«вікно налаштувань я викинув… кнопку рекорди з головного меню теж прибрав… зробив нове вікно, вибір рівня… і кнопка грати тепер веде не одразу в гру а у вибір рівня. а, і поле збільшив, тепер двадцять на двадцять, а було п’ятнадцять на п’ятнадцять»</p>
+    <ul class="ops">
+      <li class="del"><b>Видалити</b> вікно «Налаштування»<small>пункт «Налаштування» у «Головне меню» — лишиться без цілі</small></li>
+      <li class="del"><b>Прибрати</b> пункт «Рекорди» з «Головне меню»</li>
+      <li class="chg"><b>Змінити</b> пункт «Грати»: веде на «Гра» → «Вибір рівня»<small>залежить від нового вікна з тієї самої відповіді</small></li>
+      <li class="chg"><b>Змінити</b> поле: 15×15 → 20×20</li>
+      <li class="add"><b>Нове</b> вікно «Вибір рівня»: Рівень 1–3 і «Назад» до головного меню</li>
+    </ul>
+    <p class="note">У першому прогоні сервер ще перетворював «Грати → Вибір рівня» на «Зроби сам»; тепер — операція.</p></div>
+
+  <div class="ex bad"><header><h4>h2 · Караван — єдина серйозна помилка</h4><span class="chip bad">виправлено</span></header>
+    <p class="said">«а скорпіон тепер бігає дві клітинки за секунду, щоб від нього не так легко було втекти»</p>
+    <p class="note" style="border:0;padding:0;margin:0">У грі швидкість — у клітинках за тік, старого числа студент не назвав.</p>
+    <p class="k">до правки</p>
+    <ul class="ops"><li class="chg"><b>Змінити</b> Скорпіон · Швидкість: 1 кл/тік → 2 кл/тік<small>одиницю студента мовчки замінено одиницею гри; один клік — і в грі не те число</small></li></ul>
+    <p class="k">після правки</p>
+    <ul class="ops"><li class="self"><b>Зроби сам</b> «в описі гри швидкість рахується в клітинках за тік, а ти назвав клітинки за секунду. Скільки це клітинок за тік? Уточни й зміни швидкість Скорпіона сам»</li></ul>
+    <p class="note">Поруч у тому самому тексті — «буря п’ять секунд, а не вісім»: старе число студент назвав, у грі 8 тіків — це операція 8 → 5 тіків, і так правильно.</p>
+    <figure class="fig"><figcaption><span class="chip info">справжня модель · друге коло в браузері</span>те саме на іншій грі: «щит на десять секунд», а в грі Шолом діє 200 тіків — «Зроби сам»</figcaption>
+      <a class="zoom" href="img/r-unit-self.png"><img src="img/r-unit-self.png" alt="Блок «Зроби сам»: «Шолом (у тебе — «щит»): бонус, на 10 секунд захищає від усіх влучань» — в описі гри щит від Шолома діє 200 тіків; скільки тіків — 10 секунд, не знаю. Якщо це інше значення, зміни правило П17 сам"></a></figure></div>
+
+  <div class="ex"><header><h4>h3 · Зимова пригода — «Ні, це інше»</h4><span class="chip ok">виправлено</span></header>
+    <p class="said">«хижака я прискорив, тепер він бігає аж чотири клітинки за тік… а ще крижинки тепер дають по дванадцять очок, вони рідко трапляються і блищать синім»</p>
+    <p class="note" style="border:0;padding:0;margin:0">«Уточни»: «Хижак — це Вовк?» — «Так, це воно»; «Крижинка — це Сніжинка?» — «Ні, це інше».</p>
+    <p class="k">до правки</p>
+    <ul class="ops">
+      <li class="chg"><b>Змінити</b> Вовк · Швидкість: 1 кл/тік → 4 кл/тік</li>
+      <li class="self"><b>Не розпізнано</b> «…Якщо крижинка — нова річ, опиши її і правило для неї» — студент уже сказав, що нова, і мав би розповідати вдруге</li>
+    </ul>
+    <p class="k">після правки</p>
+    <ul class="ops">
+      <li class="chg"><b>Змінити</b> Вовк · Швидкість: 1 кл/тік → 4 кл/тік</li>
+      <li class="add"><b>Нове</b> сутність «Крижинка» («Трапляється рідко; за неї +12 очок») · правило «Сніговик підбирає Крижинка → очки +12»</li>
+    </ul>
+    <p class="note">Правило П1 про Сніжинку із зарахованою карткою не зачеплено ні до, ні після. У другому колі в браузері — так само: «Ні, це інше» на «Вікно з переможцем — це Підсумок?» дало нове вікно «Вікно з переможцем».</p></div>
+</div>
+
+<h3>Чесне застереження</h3>
+<blockquote class="say"><p>Ще до першого прогону, виправляючи інструкції за зауваженнями автора випадків, я вписала в них приклади майже словами самих випадків — суддя це помітив уже на першому прогоні. Тому обидва рядки основного набору (24 / 25 і 25 / 25, 46 / 46) — частково перевірка того, що модель пам’ятає приклади. Приклади замінено на інші, а відкладений набір написано після цього іншими іграми, назвами й числами: його рядок у таблиці — головний. Три останні правки інструкцій зроблено вже за його результатами, тож п’ять перезапусків після них — підтвердження правок, а не новий незалежний замір.</p><cite>звіт T400</cite></blockquote>
+
+<h2 id="proof"><span class="num">4</span>Як перевірено і чого ні</h2>
+<div class="pair">
+  <div class="box now"><h4>Перевірено</h4>
+    <ul>
+      <li>Смоуки: <code>smoke_ai</code> 65, <code>smoke_ai_outline</code> 80, <code>smoke_ai_delta</code> 53, <code>smoke_ai_fit</code> 39, <code>smoke_ai_eta</code> 44, <code>smoke_ai_ops</code> 122, <code>smoke_games</code> 250, <code>smoke_states</code> 14, <code>smoke_game_history</code> 38 — усі зелені на зібраному дереві.</li>
+      <li>Збірка обох сайтів (python і ods) з копії <code>HEAD</code>.</li>
+      <li>Замір на справжній моделі: 20 нових випадків і 11 старих, суддя — автор еталонів.</li>
+      <li>Одинадцять сценаріїв у справжньому браузері проти справжнього бекенду й моделі, потім друге коло по правках (разом 11 викликів моделі, $1,84); знімки переглянуто.</li>
+      <li>Витрачено на API ≈ $5,5.</li>
+    </ul></div>
+  <div class="box miss"><h4>Не перевірено</h4>
+    <ul>
+      <li>Справжні студенти: усі тексти вигадані.</li>
+      <li>Остання правка інструкції (опис сутності — лише цілим) не міряна на моделі.</li>
+      <li>Заміна правила проти двох нових «схожих на наявне»: на великій грі модель раз дала заміну, раз — два нових правила з попередженням. Обидва шляхи безпечні, але другий лишає студентові прибрати старе руками.</li>
+      <li>Сервер: проксі, алерти в Telegram, ключ — як і в T392.</li>
+      <li>Справжній телефон (лише вікно 390 px) і Safari.</li>
+      <li>Одночасна робота двох вкладок одного студента з тими самими картками.</li>
+      <li>Темна тема — один прохід, без дрібних станів.</li>
+    </ul></div>
+</div>
+
+<h3>Сценарії в браузері</h3>
+<div class="scroll">
+<table class="grid narrow">
+  <thead><tr><th>сценарій</th><th>підсумок</th></tr></thead>
+  <tbody>
+    <tr><td>Уся гра на порожній: чекання, питання, правка конспекту, картки</td><td><span class="chip ok">працює</span></td></tr>
+    <tr><td>Додати, відхилити потрібну, «показати» і «↩ Назад», «Відхилити решту»</td><td><span class="chip ok">працює</span></td></tr>
+    <tr><td>Зміна значення, перейменування, видалення з правилом і зарахованою карткою</td><td><span class="chip ok">працює</span> після видалення сутність, правило й картка зникли зі сторінки</td></tr>
+    <tr><td>Гра змінилась, поки картка чекала</td><td>картка відмовила рядком, показала нове «було», другий клік застосував</td></tr>
+    <tr><td>Додане з картки видалили на сторінці</td><td>«додано, але в грі вже нема», «додати знову»</td></tr>
+    <tr><td>Короткий шлях, перезавантаження посеред запиту</td><td><span class="chip ok">працює</span> годинник іде від лічби сервера</td></tr>
+    <tr><td>Історія гри: викладач і студент</td><td>у викладача є ціна, у студента нема</td></tr>
+    <tr><td>Телефон 390 px, темна тема</td><td>нічого не ширше за екран; червоне, помаранчеве, зелене читаються</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Що знайшла перевірка в браузері</h3>
+<div class="scroll">
+<table class="grid narrow">
+  <thead><tr><th>знахідка</th><th>що зроблено</th></tr></thead>
+  <tbody>
+    <tr><td>Оцінка часу не знала розміру гри: на великій грі обіцяла 10–15 с, вийшло 55</td><td>оцінка рахує ще й кількість частин і правил гри</td></tr>
+    <tr><td>Питання «це та сама річ?» не мали номера на рядку конспекту</td><td>рядок позначається й без «(?)»</td></tr>
+    <tr><td>Смужка рахувала «2 Конспект · 3 Картки», підказки — «крок 1 із 2»</td><td>смужка рахує як підказки: «Текст → 1 Конспект → 2 Картки»</td></tr>
+    <tr><td>«додати знову» лише відкривало рядок</td><td>додає одним кліком</td></tr>
+    <tr><td>«1 хв 00 с», «1 чекають», зелене «додано» на рядку запиту в історії</td><td>«1 хв», «1 чекає», «запит»</td></tr>
+    <tr class="first"><td>Відповіді, пропуски й правка конспекту живуть лише в цьому браузері</td><td>лишилось, як у T392: відповів на телефоні, а надіслав з ноутбука — відповіді не дійдуть</td></tr>
+    <tr class="first"><td>На телефоні плашка «Назад» може лягти на кнопки нижнього рядка</td><td>лишилось: у плашки є «×», і вона зникає, щойно повернувся</td></tr>
+    <tr><td>Друге коло: модель запропонувала замінити цілий опис сутності уривком («У кожного гравця своя»)</td><td>в інструкції: опис міняється лише цілим новим описом; картка показує старий і новий текст, зміну можна повернути. На моделі після цієї правки не міряно</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="lead" style="margin-top:8px">Друге коло перевірки (один запит на великій грі, $0,71) підтвердило всі шість правок із таблиці.</p>
+
+<h3>Дрібне, що лишилось як є</h3>
+<ul class="ans">
+  <li><b>«одразу на картки»</b><span>До натискання видно оцінку для «Розібрати»; короткий шлях насправді швидший (обіцяно 5–10 с, вийшло 2 с).</span></li>
+  <li><b>Пропущене питання</b><span>Рядок конспекту під ним лишається жовтим із номером — так задумано: місце не закрите.</span></li>
+  <li><b>Конспект в «Історії гри»</b><span>У рядку запиту показано як є, з розміткою Markdown.</span></li>
+  <li><b>«1 картка» на червоній картці</b><span>З сутністю зникає ще й її автокартка типу: автокартки названо лише зараховані.</span></li>
+  <li><b>Речення правил на картках</b><span>«у попереду», «КОЛИ … → ТО …» — як їх каже сайт; це не з цієї задачі.</span></li>
+  <li><b>Мала гра (3 речі)</b><span>Обіцянка стала «10–20 с» замість «10–15 с» — через округлення до п’яти секунд.</span></li>
+</ul>
+
+<div class="walk">
+  <figure class="fig"><figcaption><span class="chip info">справжня модель · 390 px</span>підтвердження видалення на телефоні: перелік і кнопки переносяться, нічого не вилазить</figcaption>
+    <a class="zoom phone" href="img/phone-remove.png"><img src="img/phone-remove.png" alt="Картка видалення Портала на ширині телефона: перелік того, що зникне, і червона рамка підтвердження з «Так, видалити»"></a></figure>
+  <figure class="fig"><figcaption><span class="chip info">справжня модель · темна тема</span>застосовані зміни зелені, видалення червоне — читається</figcaption>
+    <a class="zoom" href="img/dark-ops.png"><img src="img/dark-ops.png" alt="Темна тема: блок «Зміни» — дві зелені картки «змінено» і «перейменовано»; блок «Видалення» — червона картка Портала з відкритим підтвердженням"></a></figure>
+</div>
+
+<h2 id="next"><span class="num">5</span>Що далі</h2>
+<h3>Тобі — T406</h3>
+<p class="lead">Усе вже працює за варіантом «a»; мовчання — теж «a». Інший варіант — окрема правка, розмір у дужках. Жовті — ті, що звіт називає головними.</p>
+<div class="scroll">
+<table class="grid stack">
+  <thead><tr><th style="width:4rem">№</th><th style="width:24%">питання</th><th>«a» — як зараз</th><th>інакше</th></tr></thead>
+  <tbody>
+    <tr class="first"><td>Q1</td><td>Зміни й видалення через ШІ</td><td>так, як зроблено (перекриває T397 Q5 «ШІ лише додає»)</td><td>b — без видалень: лише зміни, видаляє студент руками (XS) · c — підтвердження лише у видалень (XS)</td></tr>
+    <tr class="first"><td>Q2</td><td>Чого помічник не змінює сам</td><td>лишити білий список до перших студентів</td><td>b — + зміна типу сутності (S) · c — + прибирання заявленої картки, зарахована — з попередженням про монетку (S)</td></tr>
+    <tr><td>Q3</td><td>«Повернути» для видалення</td><td>не робити: підтвердження з переліком досить</td><td>b — відновлення без знімків (M)</td></tr>
+    <tr><td>Q4</td><td>Час очікування</td><td>так: лічильник, «зазвичай 10–15 с» і смужка; після — «думав: конспект 10 с · картки 16 с»; оцінка від розміру тексту й гри</td><td>b — без оцінки наперед, лише лічильник (XS)</td></tr>
+    <tr><td>Q5</td><td>Пропуск питання з причиною</td><td>так; «питання дивне» приходить тобі в алерті кроку 2</td><td>b — просто «пропустити» (XS)</td></tr>
+    <tr class="first"><td>Q6</td><td>Опис гри «Про гру» — як конспект?</td><td>лишити «Зберегти»: це справжній запис у гру</td><td>b — зберігати при виході з поля, з «повернути» на кілька секунд (S)</td></tr>
+    <tr><td>Q7</td><td>«↩ Назад» після переходу</td><td>плашка внизу екрана</td><td>b — щоб і «назад» браузера вертала на місце (M: маршрутизація всього сайту)</td></tr>
+    <tr><td>Q8</td><td>Сині підказки списком</td><td>лишити; що звучить не так — скажи, поправлю</td><td>—</td></tr>
+    <tr class="first"><td>Q9</td><td>Досі чекають з T397: стеля, кеш, деплой<br><small style="color:var(--muted)">деплой: ключ у <code>.env</code> сервера, тайм-аут проксі ≥ 200 с на <code>/api/my/game/ai</code>, перезапуск API; T400 нового не додає</small></td><td>$30, кеш 5 хвилин, деплоїш сам</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3>Можу зробити за словом</h3>
+<div class="cards">
+  <div class="rough"><header><h4>Відповіді — на сервер</h4><span class="chip off">S</span></header><p>Відповіді, пропуски й правка конспекту — на сервері, щоб не губились між пристроями.</p></div>
+  <div class="rough"><header><h4>«Повернути» для видалення</h4><span class="chip off">M</span></header><p>Без знімків (T406 Q3).</p></div>
+  <div class="rough"><header><h4>Тип сутності й заявлена картка</h4><span class="chip off">S</span></header><p>Зміна типу сутності й прибирання заявленої картки серед операцій (T406 Q2).</p></div>
+  <div class="rough"><header><h4>Назвати правила</h4><span class="chip off">XS</span></header><p>У підказці перейменування стану: «і у 2 правилах: П2, П3».</p></div>
+  <div class="rough"><header><h4>Вікно й пункт меню</h4><span class="chip off">S</span></header><p>Картка видалення вікна й сусідня картка видалення пункту меню поки не знають одна про одну.</p></div>
+  <div class="rough"><header><h4>Менша інструкція кроку 2</h4><span class="chip off">M</span></header><p>50 тис. токенів — головна ціна холодного запиту.</p></div>
+</div>
+
+<footer>
+  Записи: <code>.dev/games/.t/T400--ai-edits/report.md</code> — звіт · <code>plan.md</code> — рішення й контракти · <code>T406-Q--ai-edits-choices.md</code> — вибори · замір — <code>.dev/.drafts/T400/pilot/</code> (<code>judge-run1.md</code>, <code>judge-run2.md</code>) · перевірка в браузері — <code>.dev/.drafts/T400/qa-report.md</code>, знімки — <code>.dev/.drafts/T400/shots/</code>. Код: <code>app/api/ai/</code> (<code>ops.py</code>, <code>op_run.py</code>, <code>apply.py</code>, <code>eta.py</code>, <code>outline.py</code>, <code>prompt.md</code>, <code>outline.md</code>), <code>routes/my_ai.py</code>, панель <code>Ai*.vue</code>, ядро <code>Tip.vue</code>, <code>JumpBack.vue</code>, <code>back.js</code>. Закомічено, без push і без деплою.
+</footer>
+</div>
+
+<div id="zoombox" class="zoombox" hidden tabindex="-1" role="dialog" aria-label="Знімок на весь екран"><p>клік або Esc — закрити</p><img id="zoomimg" alt=""></div>
+
+<script>
+const zoombox = document.getElementById("zoombox"), zoomimg = document.getElementById("zoomimg");
+document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const img = a.querySelector("img");
+  zoomimg.src = img.src; zoomimg.alt = img.alt;
+  zoombox.hidden = false; zoombox.scrollTop = 0; zoombox.focus();
+}));
+zoombox.addEventListener("click", () => { zoombox.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoombox.hidden = true; });
+</script>
