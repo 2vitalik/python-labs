@@ -16,8 +16,9 @@ const error = ref('')
 const len = computed(() => text.value.length)
 const over = computed(() => len.value > ai.max_chars)
 const busy = computed(() => sending.value || (wait.on && wait.what === 'ask'))
-const ready = computed(() => !!text.value.trim() && !over.value && !busy.value)
-const direct = computed(() => (busy.value ? 'Помічник ще читає попередній текст'
+const laying = computed(() => wait.on && !busy.value)  // another outline is becoming proposals: the server takes one at a time
+const ready = computed(() => !!text.value.trim() && !over.value && !busy.value && !laying.value)
+const direct = computed(() => (busy.value ? 'Помічник ще читає попередній текст' : laying.value ? 'Помічник ще розкладає попередній конспект'
   : !text.value.trim() ? 'Спершу напиши, що є в грі'
     : len.value > ai.direct_chars ? `Довгий текст (понад ${ai.direct_chars} знаків) спершу перечитай у конспекті` : ''))
 // «з 10» — when the server tells the day's limit (`per_day`); an admin has no limit and no line

@@ -10,7 +10,6 @@ import { HEADS } from './sections.js'
 const OF = { 'поле': 'field', 'сутності': 'entities', 'правила': 'rules', 'вікна': 'windows', 'рівні': 'levels' }
 const NOTES = { 'зміни наявного': 'це зробиш сам — помічник нічого не змінює й не видаляє', 'плани': 'у гру не піде — додаси, коли зробиш' }
 const DOUBT = /\(\?\)|не сказано/
-const UNSAID = /—\s*не сказано/
 
 // a line's own words, without the list nested in it
 const own = (el) => [...el.childNodes].filter((n) => !/^(UL|OL)$/.test(n.nodeName)).map((n) => n.textContent).join('')
@@ -31,10 +30,10 @@ export function sectionsOf(md) {
   }).filter((s) => s.title || s.html)
 }
 
-// the outline as it is, without what was not said and without «Зміни наявного» (a to-do list that goes stale), and
-// without the headings that leaves empty
+// the outline as it is, without the lines the helper is not sure of — a doubt «(?)», a thing not said, however the model
+// worded it — without «Зміни наявного» (a to-do list that goes stale) and without the headings that leaves empty
 export const asDescription = (md) => md.split(/^(?=##\s)/m).filter((s) => !/^##\s+Зміни наявного/i.test(s))
-  .map((s) => s.split('\n').filter((l) => !UNSAID.test(l)).join('\n').trim()).filter((s) => s && !/^##[^\n]*$/.test(s)).join('\n\n')
+  .map((s) => s.split('\n').filter((l) => !DOUBT.test(l)).join('\n').trim()).filter((s) => s && !/^##[^\n]*$/.test(s)).join('\n\n')
 
 // into the game's description the way «Про гру» saves it; a description already there is never overwritten — added after
 export async function toDescription(md) {

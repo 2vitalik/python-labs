@@ -77,7 +77,8 @@ const setState = (keys, state) => run(() => mark(props.draft, keys, state))
       <AiOutline v-if="stage === 'outline'" :draft />
       <template v-else>
         <AiGroup v-for="g in groups" :key="g.key" :group="g" :draft :busy @add="add" @mark="setState" />
-        <div v-if="!groups.length && !draft.error" class="small text-secondary">Пропозицій нема — спробуй описати інакше.</div>
+        <div v-if="!groups.length && !draft.error" class="small text-secondary">{{ ed.parts.length
+          ? 'Нового не знайшов — схоже, все це вже є в грі. Якщо щось пропустив, опиши це окремо.' : 'Пропозицій нема — спробуй описати інакше.' }}</div>
         <div v-if="groups.length" class="small text-secondary">Нічого не додається само. Твій текст і пропозиції лишаються тут: нерозібрані чекають, доки не вирішиш.</div>
       </template>
     </div>

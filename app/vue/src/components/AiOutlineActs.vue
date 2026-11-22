@@ -5,23 +5,23 @@ import Icon from '@core/components/Icon.vue'
 import { vHint } from '@core/hint.js'
 import { jump } from '@core/jump.js'
 import { cards, drop } from '../ai.js'
-import { forget, toDescription } from '../aiOutline.js'
+import { forget, keep, kept, toDescription } from '../aiOutline.js'
 import { myGame } from '../myGame.js'
 
 // what to do with the outline (T392): «Розкласти на картки» — the second step, the answers given; an error stays under it
 // and nothing is lost — the server's word on the last failed try too (`cards_error`: its answer may have been lost), till
 // a new try. «Зберегти як опис гри» — the outline into the game's description, after the description there is,
-// never over it. «закрити» — the outline closed without proposals, asked once in place. `why` — what stops the second step
+// never over it, and once per outline: a second press after an edit would write the whole of it again.
+// «закрити» — the outline closed without proposals, asked once in place. `why` — what stops the second step
 const props = defineProps({ draft: Object, outline: String, answers: Object, why: String, waiting: Boolean })
 const busy = defineModel('busy', { type: Boolean, default: false })
 const error = ref('')
 const saving = ref(false)
-const saved = ref(false)
+const saved = ref(!!kept(props.draft.id).described)
 const closing = ref(false)
 const last = ref(props.draft.cards_error || '')
 watch(() => props.draft.cards_error, (v) => (last.value = v || ''))
 const has = computed(() => !!myGame.value?.description?.trim())
-watch(() => props.outline, () => (saved.value = false))
 
 async function run(flag, job) {
   error.value = ''
@@ -43,6 +43,7 @@ const go = () => run(busy, async () => {
 const describe = () => run(saving, async () => {
   await toDescription(props.outline)
   saved.value = true
+  keep(props.draft.id, { ...kept(props.draft.id), described: true })
 })
 const close = () => run(saving, async () => {
   await drop(props.draft)
