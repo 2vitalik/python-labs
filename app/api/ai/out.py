@@ -1,12 +1,10 @@
 """The proposals being made of one answer (AI-CONTRACT §3, T392): keys, states, what points at what, what adds to a thing the
 game has. A proposal names the others it needs by (kind, title) while the answer is read; finish() turns those into keys once
-every proposal has one."""
-import re
-
+every proposal has one. Operations on what the game has (T400) are a group of their own: ops.py."""
 from ai.check import card
 from ai.context import Ctx
 
-PREFIX = {"field": "f", "entity": "e", "rule": "r", "window": "w", "level": "l", "claim": "c", "unknown": "u"}
+PREFIX = {"field": "f", "entity": "e", "rule": "r", "window": "w", "level": "l", "claim": "c", "op": "x", "unknown": "u"}
 ONTO = "уже є в грі — додасться лише нове"
 KINDS = ("entity", "window", "level")
 
@@ -33,12 +31,13 @@ class Out:
         self.failed: set[tuple] = set()  # proposals that did not pass: a rule naming one does not either
 
     def add(self, group: str, data: dict, quote: str, hint: str = "", needs=(), state: str = "open",
-            on: str = "", made: str = "", differs=(), like: dict | None = None) -> str:
+            on: str = "", made: str = "", differs=(), like: dict | None = None, **more) -> str:
+        """`more` — what the panel does not show: an operation's `raw` (ops.py)."""
         n = len(self.items[group]) + 1
         key = "f" if group == "field" else f"{PREFIX[group]}{n}"
         self.items[group].append({"key": key, "group": group, "data": data, "quote": quote, "hint": hint,
                                   "needs": [] if state == "exists" else list(needs), "state": state, "made": made,
-                                  "on": on, "differs": list(differs), "like": like, "loose": False})
+                                  "on": on, "differs": list(differs), "like": like, "loose": False} | more)
         return key
 
     def onto(self, group: str, ref: str, data: dict, quote: str, more: bool, differs=(), needs=()) -> str:
@@ -64,7 +63,7 @@ class Out:
         same = text(x, "same")
         if not same or same.lower() == own.lower():
             return None
-        if rid := self.ctx.labels.get(re.sub(r"[\s.]", "", same).upper()):
+        if rid := self.ctx.rule(same):
             return {"ref": f"r-{rid}", "title": self.ctx.said(rid)}
         for k in sorted(KINDS, key=lambda k: k != kind):
             if have := self.ctx.part(k, same):

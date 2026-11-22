@@ -121,17 +121,15 @@ async def update_part(id: PydanticObjectId, data: PartIn, game: Game = Depends(m
     return part.api()
 
 
-@router.delete("/{id}")
-async def delete_part(id: PydanticObjectId, tasks: BackgroundTasks, game: Game = Depends(my_game),
-                      user: User = Depends(author)):
-    part = await get_part(id, game)
+async def drop_part(game: Game, part: Part, actor: str) -> None:
+    """The part goes with its claims, the rules that name it and its screenshots (the route's and ai/op_run.py's)."""
     pid = str(part.id)
     for claim in await Claim.find(Claim.game == game.id, Claim.part == pid).to_list():
         uploads.drop_shots(claim)
-        await record_delete(claim, actor=user.email)
+        await record_delete(claim, actor=actor)
     for rule in await Rule.find(Rule.game == game.id).to_list():  # a sentence loses its subject
         if rule.uses(pid):
-            await drop_rule(rule, user.email)
+            await drop_rule(rule, actor)
     for name in part.screenshots:
         uploads.drop_shot(str(game.id), name)
     if part.kind == "window":  # strip dangling references from menus
@@ -141,9 +139,16 @@ async def delete_part(id: PydanticObjectId, tasks: BackgroundTasks, game: Game =
             if items != menu.items:
                 patch["items"] = items
             if patch:
-                await record(menu, patch, actor=user.email)
-    await record_delete(part, actor=user.email)
-    await auto_claims.sync(game, user.email)
+                await record(menu, patch, actor=actor)
+    await record_delete(part, actor=actor)
+    await auto_claims.sync(game, actor)
+
+
+@router.delete("/{id}")
+async def delete_part(id: PydanticObjectId, tasks: BackgroundTasks, game: Game = Depends(my_game),
+                      user: User = Depends(author)):
+    part = await get_part(id, game)
+    await drop_part(game, part, user.email)
     tasks.add_task(game_alerts.part, user, part, 2)
     return {"ok": True}
 

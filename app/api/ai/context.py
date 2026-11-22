@@ -1,6 +1,7 @@
 """What the model's answer is checked against (T291 §14): the cards a claim may name, the catalog's options, and what the
 game already has — to say «уже є», to add to a thing only what it lacks (T392) and to point rules at its entities and windows."""
 import dataclasses
+import re
 from dataclasses import dataclass
 
 from beanie import PydanticObjectId
@@ -26,9 +27,17 @@ class Ctx:
     docs: dict[str, Part] = dataclasses.field(default_factory=dict)  # id → the game's part: by its order, then as made
     labels: dict[str, str] = dataclasses.field(default_factory=dict)  # «П1» → rule id: the rules in the order they were made
     laws: dict[str, Rule] = dataclasses.field(default_factory=dict)  # rule id → the rule
+    claims: list[Claim] = dataclasses.field(default_factory=list)  # the game's claims: what a removal takes with it (T400)
 
     def part(self, kind: str, title: str) -> tuple | None:
         return self.parts.get((kind, title.strip().lower()))
+
+    def rule(self, label: str) -> str:
+        """A rule's id by its label: «П3», «п3.», «П 3»; "" — none."""
+        return self.labels.get(re.sub(r"[\s.]", "", label).upper(), "")
+
+    def label(self, rid: str) -> str:
+        return next((n for n, r in self.labels.items() if r == rid), "")
 
     def menu(self, window: str) -> Part | None:
         return next((p for p in self.docs.values() if p.kind == "menu" and p.window == window), None)
@@ -48,11 +57,11 @@ async def cards(admin: bool) -> dict[str, Task]:
 async def of_game(game: Game, admin: bool) -> Ctx:
     parts = sorted(await Part.find(Part.game == game.id).to_list(), key=lambda p: (p.order, p.created_at, p.id))
     rules = sorted(await Rule.find(Rule.game == game.id).to_list(), key=lambda r: (r.created_at, r.id))
+    claims = await Claim.find(Claim.game == game.id).to_list()
     return Ctx(await cards(admin), await options.catalog(admin), {(p.kind, p.title.lower()): (str(p.id), p.title) for p in parts},
                next((str(p.id) for p in parts if p.kind == "field"), ""),
-               {sentence_key(r.when, r.cond, r.then): str(r.id) for r in rules},
-               {(c.task, c.part, c.rule) for c in await Claim.find(Claim.game == game.id).to_list()},
-               {str(p.id): p for p in parts}, {f"П{i}": str(r.id) for i, r in enumerate(rules, 1)}, {str(r.id): r for r in rules})
+               {sentence_key(r.when, r.cond, r.then): str(r.id) for r in rules}, {(c.task, c.part, c.rule) for c in claims},
+               {str(p.id): p for p in parts}, {f"П{i}": str(r.id) for i, r in enumerate(rules, 1)}, {str(r.id): r for r in rules}, claims)
 
 
 async def of_names(names: list[str]) -> Ctx:

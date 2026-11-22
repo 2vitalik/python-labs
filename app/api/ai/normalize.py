@@ -1,12 +1,13 @@
 """The model's answer → proposals (AI-CONTRACT §2, §3): each thing in the form of a template's node, checked against the base
 by the rules of templates/validate.py. What fails goes to «не розпізнано» with the reason; a bad card alone leaves its thing
 standing; a thing the game has carries only what it lacks, «exists» when nothing (T392); a quote not in the student's words is
-«loose». Entities, levels — parts.py; windows — windows.py; rules — rules.py."""
+«loose». Entities, levels — parts.py; windows — windows.py; rules — rules.py; what to change or remove of the game — ops.py (T400)."""
 from fastapi import HTTPException
 
 from ai import delta
 from ai.check import card
 from ai.context import Ctx
+from ai.ops import ops
 from ai.out import Out, quote, text
 from ai.parts import entity, level
 from ai.quote import found
@@ -63,8 +64,7 @@ def items(answer: dict, ctx: Ctx, said: str = "") -> list[dict]:
     seen = set()
     for x in answer.get("claims") or []:
         claim(out, x, seen)
-    for x in answer.get("changes") or []:  # T400: till ai/ops.py makes operations of them — the student's to make by hand
-        out.unknown(quote(x), f"зміна наявного ({text(x, 'name') or 'поле'}) — зроби сам", kind="change")
+    ops(out, answer.get("changes") or [])
     for x in answer.get("unknown") or []:
         if quote(x) or x.get("why"):
             kind = text(x, "kind")

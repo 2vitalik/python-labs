@@ -36,23 +36,32 @@ def renamed(rule: Rule, pid: str, old: str, new: str, lone: bool) -> dict:
     return {k: v for k, v in patch.items() if v != getattr(rule, k)}
 
 
-@router.post("/{id}/states/rename")
-async def rename_state(id: PydanticObjectId, data: RenameIn, game: Game = Depends(my_game), user: User = Depends(author)):
-    part = await get_part(id, game)
-    new = " ".join(data.new.split())
-    if part.kind != "entity" or data.old not in part.states:
+def patches(part: Part, parts: list[Part], rules: list[Rule], old: str, new: str) -> list[tuple[Rule, dict]]:
+    """The rules that name the entity's state, each with its patch; `parts` — the game's (its other entities say `lone`)."""
+    lone = not any(old in p.states for p in parts if p.kind == "entity" and p.id != part.id)
+    return [(r, patch) for r in rules if (patch := renamed(r, str(part.id), old, new, lone))]
+
+
+async def rename(game: Game, part: Part, old: str, new: str, actor: str) -> int:
+    """The state renamed on the card and in the rules (the route's and ai/op_run.py's); how many rules changed."""
+    new = " ".join(new.split())
+    if part.kind != "entity" or old not in part.states:
         raise HTTPException(404, "Такого стану в цієї сутності вже нема — онови сторінку.")
     if not new:
         raise HTTPException(422, "Назва стану — не порожня.")
-    states = [new if s == data.old else s for s in part.states]
+    states = [new if s == old else s for s in part.states]
     if len(clean_states(states)) != len(states):
         raise HTTPException(422, f"Стан «{new}» у цієї сутності вже є.")
-    others = [p for p in await Part.find(Part.game == game.id, Part.kind == "entity").to_list() if p.id != part.id]
-    lone = not any(data.old in p.states for p in others)
-    rules = 0
-    for rule in await Rule.find(Rule.game == game.id).to_list():
-        if patch := renamed(rule, str(part.id), data.old, new, lone):
-            await record(rule, patch, actor=user.email)
-            rules += 1
-    await record(part, {"states": states}, actor=user.email)
+    parts, rules = await Part.find(Part.game == game.id).to_list(), await Rule.find(Rule.game == game.id).to_list()
+    todo = patches(part, parts, rules, old, new)
+    for rule, patch in todo:
+        await record(rule, patch, actor=actor)
+    await record(part, {"states": states}, actor=actor)
+    return len(todo)
+
+
+@router.post("/{id}/states/rename")
+async def rename_state(id: PydanticObjectId, data: RenameIn, game: Game = Depends(my_game), user: User = Depends(author)):
+    part = await get_part(id, game)
+    rules = await rename(game, part, data.old, data.new, user.email)
     return {"part": part.api(), "rules": rules}

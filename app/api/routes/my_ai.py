@@ -1,12 +1,13 @@
 """«Описати словами» in «Моя гра» (T289, T291 §14, AI-CONTRACT §4, T392): the student's text → proposals at once, or an
-outline first and the proposals from it; adding and rejecting them."""
+outline first and the proposals from it; adding and rejecting them; an operation on what the game has applied alone and
+brought back (T400)."""
 from typing import Literal
 
 from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
-from ai import apply, describe, limits
+from ai import apply, describe, limits, op_run
 from core.models.user import User
 from models.draft import Draft
 from models.game import Game
@@ -80,13 +81,27 @@ async def apply_items(id: PydanticObjectId, data: KeysIn, game: Game = Depends(m
     return await apply.apply(await get_draft(id, game), game, user, data.keys)
 
 
+@router.post("/{id}/undo")
+async def undo(id: PydanticObjectId, data: KeysIn, game: Game = Depends(my_game), user: User = Depends(author)):
+    """An applied change brought back (T400): a value, a name, a replaced rule — never a removal."""
+    return await op_run.undo(await get_draft(id, game), game, user, data.keys)
+
+
 @router.post("/{id}/state")
 async def set_state(id: PydanticObjectId, data: StateIn, game: Game = Depends(my_game)):
-    """Reject or bring back: what is added or in the game already stays as it is. A phrase that became no proposal — a
-    plan, a change to make by hand, a thing not laid — is put away the same way: read, done, off the list of the waiting."""
+    """Reject or bring back: what is added or in the game already stays as it is — unless the student has deleted it on the
+    page since, then it may be added again (T400). A phrase that became no proposal — a plan, a change to make by hand, a
+    thing not laid — is put away the same way: read, done, off the list of the waiting."""
     draft = await get_draft(id, game)
-    for it in draft.items:
-        if it["key"] in data.keys and it["state"] in ("open", "rejected"):
+    gone = []
+    for it in (it for it in draft.items if it["key"] in data.keys):
+        if it["state"] in ("open", "rejected"):
             it["state"] = data.state
+        elif data.state == "open" and it["state"] == "added" and it["group"] not in ("op", "unknown") and not it.get("on"):
+            gone.append(it)
+    there = await apply.places(game, gone) if gone else {}
+    for it in gone:
+        if it["key"] not in there:
+            it["state"], it["made"] = "open", ""
     await draft.save()
     return draft.api()

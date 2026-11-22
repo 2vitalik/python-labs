@@ -1,7 +1,8 @@
 """Smoke: «Описати словами» adding to a game already described (T392) — what the model is told the game has, the proposals
 about things it has carrying only what they lack, «у грі інакше», «схоже на наявне», «loose», the click adding the new bits
-to the parts and nothing twice. A game built through the API as the second example of examples.json has it; the model replaced
-by a fake. Run from app/api: DB_NAME=python_labs_t392_delta_smoke UPLOADS_DIR=... uv run python tests/smoke_ai_delta.py"""
+to the parts and nothing twice; the example's changes as operations, left out of «add all» (T400, the rest — smoke_ai_ops.py).
+A game built through the API as the second example of examples.json has it; the model replaced by a fake.
+Run from app/api: DB_NAME=python_labs_t392_delta_smoke UPLOADS_DIR=... uv run python tests/smoke_ai_delta.py"""
 import copy
 import json
 import os
@@ -144,10 +145,20 @@ with TestClient(main.app) as c:
     keys = [it["key"] for it in d["items"]]
     check("every item: on, differs, like, loose, made", all({"on", "differs", "like", "loose", "made"} <= set(it) for it in d["items"]))
     unknown = [it for it in d["items"] if it["group"] == "unknown"]
-    # T400: till ai/ops.py makes operations of `changes`, each is a «зроби сам» line
-    check("only the example's own «не розпізнано», and a line per change", [(u["quote"], u["data"]["kind"]) for u in unknown if u["data"]["kind"] != "change"]
-          == [(x["quote"], x["kind"]) for x in EX["answer"]["unknown"]]
-          and [u["quote"] for u in unknown if u["data"]["kind"] == "change"] == [x["quote"] for x in EX["answer"]["changes"]], [u["data"] for u in unknown])
+    check("only the example's own «не розпізнано»: every change is an operation", [(u["quote"], u["data"]["kind"]) for u in unknown]
+          == [(x["quote"], x["kind"]) for x in EX["answer"]["unknown"]], [u["data"] for u in unknown])
+    ops = {f"{it['data']['act']}:{it['data']['part']}": it for it in d["items"] if it["group"] == "op"}
+    check("T400: four operations — П2 replaced, a removal, a stat's value, a menu item renamed", sorted(ops) == ["remove:", "rename:item", "replace:", "set:stat"]
+          and all(it["state"] == "open" and it["needs"] == [] for it in ops.values()), list(ops))
+    rp, rm, st, mi = ops["replace:"]["data"], ops["remove:"]["data"], ops["set:stat"]["data"], ops["rename:item"]["data"]
+    check("…П2: was → now in the site's words, the new sentence by titles", (rp["ref"], rp["title"], rp["was"], rp["now"]) == (
+        rules[1], "П2", "КОЛИ Гравець стає на Монета → ТО зникає Монета · очки +1", "КОЛИ Гравець стає на Монета → ТО зникає Монета · очки +5")
+          and rp["rule"]["then"][1] == {"kind": "score", "n": 5} and ops["replace:"]["made"] == f"r-{rules[1]}", rp)
+    check("…Двері: nothing goes with them but their role", (rm["what"], rm["ref"], rm["title"], rm["gone"], rm["lost"]) == ("entity", door, "Двері", [], {})
+          and ops["remove:"]["made"] == f"p-{door}", rm)
+    check("…Гравець's speed 1 → 2 with its unit", (st["key"], st["label"], st["was"], st["now"]) == ("speed", "Швидкість", "1 кл/тік", "2 кл/тік"), st)
+    check("…«Вийти» → «Вихід» on «Головне меню»", (mi["ref"], mi["key"], mi["label"], mi["was"], mi["now"]) == (menu_win, "Вийти", "пункт меню", "Вийти", "Вихід")
+          and ops["rename:item"]["made"] == f"p-{menu_win}", mi)
     ghost, gold, pl = item(d, "entity", "Привид"), item(d, "entity", "Золото"), item(d, "entity", "Гравець")
     check("Привид: open, new", ghost["state"] == "open" and ghost["on"] == "" and ghost["like"] is None and ghost["made"] == "", ghost)
     check("Золото: open, like → Монета", gold["state"] == "open" and gold["like"] == {"ref": f"p-{coin}", "title": "Монета"}, gold)
@@ -155,7 +166,7 @@ with TestClient(main.app) as c:
           and pl["data"] == {"title": "Гравець", "role": "player", "stats": [{"key": "lives", "value": "3"}]}
           and pl["hint"] == "уже є в грі — додасться лише нове" and pl["differs"] == [] and pl["like"] is None, pl)
     rs = [it for it in d["items"] if it["group"] == "rule"]
-    check("four rules, open, names resolved, new — the fourth stands instead of П2", [r["state"] for r in rs] == ["open"] * 4 and all(r["on"] == "" for r in rs)
+    check("three rules, open, names resolved, new — the fourth replaces П2", [r["state"] for r in rs] == ["open"] * 3 and all(r["on"] == "" for r in rs)
           and rs[0]["data"]["then"][0]["a"] == "Привид" and rs[1]["data"]["when"] == {"kind": "contact", "a": "Привид", "b": "Гравець"}
           and rs[2]["data"]["then"][1] == {"kind": "window", "window": "Поразка"}, [r["data"] for r in rs])
     lose = item(d, "window", "Поразка")
@@ -166,8 +177,8 @@ with TestClient(main.app) as c:
     before = counts(gid)
     a = apply(c, d, keys)
     states = {it["key"]: it["state"] for it in a["draft"]["items"]}
-    check("apply all → added, extended 1, nothing skipped", all(s == "added" for k, s in states.items() if not k.startswith("u"))
-          and a["added"]["extended"] == 1 and a["skipped"] == [], (states, a["added"], a["skipped"]))
+    check("apply all → added, the operations left open, extended 1, nothing skipped", all(s == "added" for k, s in states.items() if k[0] not in "ux")
+          and all(s == "open" for k, s in states.items() if k[0] == "x") and a["added"]["extended"] == 1 and a["skipped"] == [], (states, a["added"], a["skipped"]))
     check("the player has lives 3 and nothing else changed", doc(player)["stats"] == [{"key": "speed", "label": "Швидкість", "value": "1", "unit": "кл/тік"}, {"key": "lives", "label": "Життя", "value": "3", "unit": ""}]
           and doc(player)["role"] == "player", doc(player))
     titles = [(p["kind"], p["title"]) for p in mongo[DB].game_parts.find({"game": ObjectId(gid)})]
@@ -179,7 +190,7 @@ with TestClient(main.app) as c:
     after = counts(gid)
     a = apply(c, d, keys)
     check("apply again → nothing changes", counts(gid) == after and sum(a["added"].values()) == 0 and after != before, (after, counts(gid)))
-    check("…and the proposals still say where they went", all(it["state"] == "added" and it["made"] for it in a["draft"]["items"] if it["group"] != "unknown"))
+    check("…and the proposals still say where they went", all(it["state"] == "added" and it["made"] for it in a["draft"]["items"] if it["group"] not in ("unknown", "op")))
 
     d = ask_cards(c)
     pl = item(d, "entity", "Гравець")

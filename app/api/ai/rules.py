@@ -1,10 +1,12 @@
 """A rule of the answer → a proposal (T289 §4): its words checked like the student's own (my_rules.clean_item), the names
 pointing at the game's entities and windows or at the proposals; an entity only mentioned gets a proposal of its own. The same
-sentence as one the game has adds only its cards; one the model thinks overlaps a rule («П3») warns with `like` (T392)."""
+sentence as one the game has adds only its cards; one the model thinks overlaps a rule («П3») warns with `like` (T392); one
+that stands instead of a rule of the game (`replaces`) is an operation on it (T400, op_rule.py)."""
 from fastapi import HTTPException
 
+from ai import op_rule
 from ai.check import word
-from ai.out import Out, quote
+from ai.out import Out, quote, text
 from models.vocab import CONDITIONS, EFFECTS, SIDES, TRIGGERS
 from routes.my_rules import clean_item
 from template_rules import sentence_key
@@ -66,8 +68,10 @@ def rule(out: Out, x: dict) -> None:
     if note := " ".join(str(x.get("note", "")).split()):
         data["note"] = note
     rid = out.ctx.rules.get(sentence_key(when, cond, then))  # names of proposals never match: a new rule
+    needs = [ref for ref, (tok, _) in out.names.items() if tok in used]
+    if (old := out.ctx.rule(text(x, "replaces"))) and old != rid:
+        return op_rule.plan(out, q, old, rid, data, needs)
     claims, new = out.claims(x, "rule", "Правило", ("", rid) if rid else None)
     if not rid:
-        needs = [ref for ref, (tok, _) in out.names.items() if tok in used]
         return out.add("rule", data | ({"claims": claims} if claims else {}), q, needs=needs, like=out.like(x, "rule"))
     out.onto("rule", rid, data | ({"claims": new} if new else {}), q, bool(new))  # the game's rule: only the cards it lacks

@@ -1,10 +1,10 @@
 """The student's click on proposals (AI-CONTRACT §4): they and what they need become a piece of a template, templates.pour()
 puts it into the game, extend.py adds to the things the game had what they lacked (T392); each proposal that is there now is
-«added», with the place it went to for jump()."""
+«added», with the place it went to for jump(). An operation on what the game has (T400) goes alone: op_run.py."""
 from fastapi import HTTPException
 
 import templates
-from ai import extend
+from ai import extend, op_run
 from core.models.user import User
 from models.draft import Draft
 from models.game import Claim, Game, Part
@@ -19,13 +19,14 @@ SECTION = {"entity": "entities", "window": "windows", "level": "levels", "rule":
 
 
 def chosen(draft: Draft, keys: list[str]) -> list[dict]:
-    """The open ones named, and every proposal they need — a rejected one too: the rule cannot stand without it."""
+    """The open ones named, and every proposal they need — a rejected one too: the rule cannot stand without it. Never an
+    operation: it is applied only when clicked alone."""
     by_key = {it["key"]: it for it in draft.items}
     todo = [k for k in keys if by_key.get(k, {}).get("state") == "open"]
     picked = set()
     while todo:
         it = by_key.get(todo.pop())
-        if it and it["key"] not in picked and it["group"] != "unknown" and it["state"] in ("open", "rejected"):
+        if it and it["key"] not in picked and it["group"] not in ("unknown", "op") and it["state"] in ("open", "rejected"):
             picked.add(it["key"])
             todo += it["needs"]
     return [it for it in draft.items if it["key"] in picked]
@@ -87,6 +88,8 @@ async def places(game: Game, items: list[dict]) -> dict[str, str]:
 
 
 async def apply(draft: Draft, game: Game, user: User, keys: list[str]) -> dict:
+    if one := next((it for it in draft.items if [it["key"]] == keys and it["group"] == "op"), None):
+        return await op_run.run(draft, game, user, one)
     items = chosen(draft, keys)
     res = await templates.pour(game, user, piece(items))
     grew, failed = await extend.extend(game, user, items)
