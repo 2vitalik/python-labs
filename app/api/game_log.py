@@ -80,7 +80,8 @@ async def names(snaps: dict, found: list[Change]) -> Names:
 BY = {"student": lambda owner: {"actor": owner}, "staff": lambda owner: {"actor": {"$ne": owner}}}  # the owner's hand or the rest
 
 
-async def rows(game: Game, before: datetime | None, limit: int, who: str = "") -> list[dict]:
+async def rows(game: Game, before: datetime | None, limit: int, who: str = "", teacher: bool = False) -> list[dict]:
+    """`teacher` — who reads it; a request's draft is among the snapshots already (T400): it costs no query of its own."""
     snaps, ids = await snapshots(game)
     query = {"$or": [{"coll": "student_games", "doc_id": game.id}, {"coll": {"$in": COLLS}, "doc_id": {"$in": list(ids)}}]}
     by = BY[who](game.owner) if who else {}
@@ -91,5 +92,5 @@ async def rows(game: Game, before: datetime | None, limit: int, who: str = "") -
         own = {k: v.get("new") if v.get("new") is not None else v.get("old") for k, v in c.changes.items()}
         snap = own | snaps.get(c.doc_id, ("", {}))[1]  # today's name for the object; its own values if nothing else is known
         out.append({"id": str(c.id), "at": stamp(c.at), "actor": who[c.actor], "coll": c.coll, "what": what(c.coll, snap),
-                    "title": title(nm, c.coll, snap), "action": action(c.coll, c.changes), "fields": fields(nm, c.coll, c.changes, snap)})
+                    "title": title(nm, c.coll, snap), "action": action(c.coll, c.changes), "fields": fields(nm, c.coll, c.changes, snap, teacher)})
     return out

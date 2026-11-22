@@ -11,7 +11,7 @@ from ai import outline as step1
 from core.config import settings
 from core.models.history import Change
 from core.models.user import User
-from models.draft import Draft
+from models.draft import SKIPS, Draft
 from models.game import Game
 
 
@@ -35,7 +35,7 @@ async def describe(game: Game, user: User, text: str, tasks: BackgroundTasks) ->
     src, ctx = await source.load(), await context.of_game(game, options.is_admin(user))
     before, draft = await counts.spent(), Draft(game=game.id, owner=user.email, text=text, model=settings.ai_model)
     answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), text), schema.build(src),
-                            strict=False)
+                            strict=False, size=len(text))
     if answer is None:
         await failed(draft, user, before)
     draft.items = normalize.items(answer, ctx, text)
@@ -46,7 +46,7 @@ async def outline(game: Game, user: User, text: str, tasks: BackgroundTasks) -> 
     have = await context.have(game, await context.of_game(game, options.is_admin(user)))
     before = await counts.spent()
     draft = Draft(game=game.id, owner=user.email, text=text, model=settings.ai_model, mode="outline", stage="outline")
-    answer = await call.ask(draft, "outline", step1.system(), prompt.message(have, text), step1.SCHEMA)
+    answer = await call.ask(draft, "outline", step1.system(), prompt.message(have, text), step1.SCHEMA, size=len(text))
     if answer is None:
         await failed(draft, user, before)
     draft.outline, draft.questions, draft.skipped = step1.tidy(answer, text, have)
@@ -56,17 +56,19 @@ async def outline(game: Game, user: User, text: str, tasks: BackgroundTasks) -> 
 async def cards(draft: Draft, game: Game, user: User, text: str, answers: dict[str, str], tasks: BackgroundTasks,
                 skips: dict[str, str] | None = None) -> dict:
     """`text` — the outline as the student left it ("" — as the model wrote it); `answers` — question key → answer;
-    `skips` — question key → skip · later · odd."""
+    `skips` — question key → skip · later · odd; an answer given wins over it."""
     if draft.stage != "outline":
         raise HTTPException(409, "Цей конспект закрито" if draft.stage == "dropped" else "Картки з цього конспекту вже зроблено")
-    approved = step1.approved(draft, text or draft.outline, answers)
+    skips = {k: s for k, s in (skips or {}).items() if s in SKIPS}
+    approved = step1.approved(draft, text or draft.outline, answers, skips)
     await limits.check_cards(user, approved)
     for q in draft.questions:
         q["answer"] = str(answers.get(q["key"]) or "").strip()[:step1.ANSWER]
+        q["skip"] = "" if q["answer"] else skips.get(q["key"], "")
     src, ctx = await source.load(), await context.of_game(game, options.is_admin(user))
     before = await counts.spent()
     answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), approved, "outline"),
-                            schema.build(src), strict=False)
+                            schema.build(src), strict=False, size=len(approved))
     if answer is None:  # not draft.error: the request is counted already, the outline waits to be tried again
         await draft.save()
         await call.tell(user, draft, before)

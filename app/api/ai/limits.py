@@ -1,12 +1,13 @@
 """Who may ask and how much (T289 §7, T291 §14): the switch, the key, the month's budget, a student's requests per day and
 per semester (ai/counts.py), one request at a time; step 2 of a draft is the same request (T392). How long the request
-on the way has been running — for the panel's clock (T400)."""
+on the way has been running and how long one usually takes (ai/eta.py) — for the panel's clock (T400)."""
 import time
 from contextlib import asynccontextmanager
 
 from fastapi import HTTPException
 
 import options
+from ai import eta
 from ai.counts import spent, used
 from core.config import settings
 from core.models.user import Status, User
@@ -38,7 +39,7 @@ async def state(user: User) -> dict:
     return {"mode": "off" if off else "on", "why": off, "left_today": await left(settings.ai_per_day, "day"),
             "left_total": await left(settings.ai_total, "semester"), "per_day": settings.ai_per_day, "total": settings.ai_total,
             "max_chars": settings.ai_max_chars, "direct_chars": settings.ai_direct_chars, "outline_chars": settings.ai_outline_chars,
-            "busy": user.email in busy} | running(user.email)
+            "busy": user.email in busy, "eta": await eta.state()} | running(user.email)
 
 
 def running(email: str) -> dict:

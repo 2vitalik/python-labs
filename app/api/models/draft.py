@@ -8,14 +8,30 @@ from pydantic import Field
 from core.models.history import stamp
 
 
-NO_PROPOSAL = (("", "не розпізнано"), ("change", "зробить сам"), ("plan", "у планах"))  # an unknown's kind → its word
+# counted apart from the proposals of new things, in this order: an operation on what the game has (T400); a phrase that
+# became no proposal, by its kind — a change to make by hand and a plan are not «не розпізнано»
+APART = ((("op", "change"), "змін"), (("op", "remove"), "видалень"), (("unknown", ""), "не розпізнано"),
+         (("unknown", "change"), "зробить сам"), (("unknown", "plan"), "у планах"))
+SKIPS = {"skip": "пропущено", "later": "ще не вирішив", "odd": "питання дивне"}  # a question put away on purpose (T400) → its word
 
 
-def left_out(items: list[dict]) -> str:
-    """The phrases that became no proposal, by kind, for a line of an alert or the history: « · не розпізнано 1 · зробить
-    сам 2»; "" — none. A change to make by hand and a plan are not «не розпізнано»."""
-    n = Counter((it.get("data") or {}).get("kind") or "" for it in items if it.get("group") == "unknown")
-    return "".join(f" · {word} {n[kind]}" for kind, word in NO_PROPOSAL if n[kind])
+def apart(it: dict) -> tuple[str, str]:
+    """("", "") — a proposal of a new thing; ("op", change · remove); ("unknown", its kind)."""
+    data = it.get("data") or {}
+    if it.get("group") == "op":
+        return "op", "remove" if data.get("act") == "remove" else "change"
+    return ("unknown", data.get("kind") or "") if it.get("group") == "unknown" else ("", "")
+
+
+def counted(items: list[dict]) -> tuple[int, str]:
+    """For a line of an alert or the history: (the proposals of new things, « · змін 2 · видалень 1 · не розпізнано 1»)."""
+    n = Counter(map(apart, items))
+    return n[("", "")], "".join(f" · {word} {n[k]}" for k, word in APART if n[k])
+
+
+def took(calls: list[dict]) -> dict:
+    """Seconds of each step's last successful call: outline · cards (the direct path's too)."""
+    return {c["step"]: c["seconds"] for c in calls if not c.get("error") and "seconds" in c}
 
 
 class Draft(Document):
@@ -28,11 +44,11 @@ class Draft(Document):
     mode: str = "cards"  # outline — two steps · cards — the proposals at once
     stage: str = "done"  # outline — the outline waits for the student · done — the proposals are made · dropped — closed unread
     outline: str = ""  # step 1: the model's outline, markdown
-    questions: list[dict] = []  # step 1, «Уточни»: {key, kind, text, quote, answer} — ai/outline.py
+    questions: list[dict] = []  # step 1, «Уточни»: {key, kind, topic, text, quote, options, line, answer, skip} — ai/outline.py
     skipped: list[str] = []  # step 1: phrases that are not about the game
     approved: str = ""  # what went to the proposals: the outline as the student left it, with the answers
     model: str = ""
-    calls: list[dict] = []  # every call to the model: {step, model, usage, cost, error}
+    calls: list[dict] = []  # every call to the model: {step, model, usage, cost, error, seconds, size} — ai/call.py
     usage: dict = {}  # the API's tokens, the calls summed; an error with a paid answer (a refusal) keeps them too
     cost: float = 0  # USD, ai/cost.py — the calls summed
     items: list[dict] = []  # proposals: ai/normalize.py
@@ -48,4 +64,4 @@ class Draft(Document):
         return {"id": str(self.id), "at": stamp(self.created_at), "text": self.text, "model": self.model,
                 "cost": self.cost, "items": self.items, "error": self.error, "mode": self.mode, "stage": self.stage,
                 "outline": self.outline, "questions": self.questions, "skipped": self.skipped, "approved": self.approved,
-                "cards_error": last.get("error", "") if last.get("step") == "cards" else ""}
+                "cards_error": last.get("error", "") if last.get("step") == "cards" else "", "took": took(self.calls)}

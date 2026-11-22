@@ -1,8 +1,9 @@
 """How a change of a student's game reads in its history (T278 §12): what the object is, what was done, its fields in
-Ukrainian with values in words (game_log_names.py)."""
+Ukrainian with values in words (game_log_names.py); a request of «Описати словами» — the whole of it (game_log_draft.py)."""
 import videos
+from game_log_draft import request
 from game_log_names import PARTS, Names
-from models.draft import left_out
+from models.draft import counted
 
 WHAT = {"student_games": "гра", "rules": "правило", "claims": "заявка", "game_drafts": "✨ опис словами", "videos": "відео"}
 LABELS = {
@@ -29,9 +30,8 @@ def title(names: Names, coll: str, snap: dict) -> str:
     if coll == "game_drafts":  # the AI's proposals (T291 §14): the text is the row's field, their states live in the draft
         if snap.get("stage") in ("outline", "dropped"):  # stopped at the outline (T392)
             return f"конспект · питань {len(snap.get('questions') or [])}" + (" · закрито" if snap["stage"] == "dropped" else "")
-        items = snap.get("items") or []
-        unknown = sum(1 for it in items if it.get("group") == "unknown")
-        return proposals(len(items) - unknown) + left_out(items)
+        n, rest = counted(snap.get("items") or [])
+        return proposals(n) + rest
     if coll == "rules":
         return names.sentence(snap)
     if coll == "videos":
@@ -50,7 +50,8 @@ def action(coll: str, changes: dict) -> str:
     return changes["status"]["new"] if coll in ("claims", "videos") and "status" in changes else "changed"
 
 
-def fields(names: Names, coll: str, changes: dict, snap: dict) -> list[dict]:
+def fields(names: Names, coll: str, changes: dict, snap: dict, teacher: bool = False) -> list[dict]:
+    """`teacher` — the one who reads it: a request's price is theirs alone."""
     out = []
     for key, c in changes.items():
         if key in HIDDEN:
@@ -63,4 +64,4 @@ def fields(names: Names, coll: str, changes: dict, snap: dict) -> list[dict]:
         if old != new:
             label = OWN.get((coll, key)) or LABELS.get(key, key)
             out.append({"key": key, "label": label, "old": old, "new": new})
-    return out
+    return out + (request(snap, teacher) if coll == "game_drafts" else [])

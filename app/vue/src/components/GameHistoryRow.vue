@@ -49,5 +49,7 @@ const markdown = (f) => f.key === 'description'  // a line diff reads better tha
 .sentence { min-width: 0; max-width: 100%; }
 .field + .field { margin-top: .25rem; }
 .field > span:first-child { margin-right: .35rem; }
+/* a request's outline and answers come in lines (T400) */
+.field > span:not(:first-child) { white-space: pre-line; }
 .was { text-decoration: line-through; color: var(--bs-secondary-color); }
 </style>

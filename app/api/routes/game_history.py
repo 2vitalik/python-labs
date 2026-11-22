@@ -22,4 +22,4 @@ async def game_history(nick: str, before: datetime | None = None, limit: int = Q
     if owner.email != user.email and user.status != Status.admin:
         raise HTTPException(403, "Історію гри бачать її автор і викладач.")
     game = await Game.find_one(Game.owner == owner.email)
-    return await game_log.rows(game, before, limit, who) if game else []
+    return await game_log.rows(game, before, limit, who, teacher=user.status == Status.admin) if game else []

@@ -151,8 +151,11 @@ with TestClient(main.app) as c:
     check("GET: the draft, 9 left today", len(g["drafts"]) == 1 and g["left_today"] == 9 and g["left_total"] == 59)
     hist = c.get("/api/students/stud/game/history").json()
     row = next((x for x in hist if x["coll"] == "game_drafts"), None)
-    check("history: «✨ опис словами» with the text", row and row["what"] == "✨ опис словами" and row["title"] == "15 пропозицій · у планах 1"
-          and row["fields"] == [{"key": "text", "label": "текст", "old": None, "new": EXAMPLE["text"]}], row)
+    check("history: «✨ опис словами» with the text, the proposals waiting, the time, no price for the student", row
+          and row["what"] == "✨ опис словами" and row["title"] == "15 пропозицій · у планах 1"
+          and row["fields"][0] == {"key": "text", "label": "текст", "old": None, "new": EXAMPLE["text"]}
+          and [f["key"] for f in row["fields"]] == ["text", "items", "took"] and row["fields"][1]["new"] == "чекають: 15"
+          and row["fields"][2]["new"].startswith("картки "), row)
 
     # apply one rule: its entities come along
     r = c.post(f"{AI}/{d['id']}/apply", json={"keys": ["r3"]})
