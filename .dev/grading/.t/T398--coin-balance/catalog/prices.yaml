@@ -1,0 +1,48 @@
+# T398 · центральні рішення про ціни — до аудиту рецензентів. Застосовує apply.py; кожну зміну відкочує «↩» на /tasks/history.
+# Закон: ціна = час першокурсника (T284 §8). Два свідомі нахили (слова Vitalik 2026-11-22):
+#   • картки з тем лаб 1–4 — на сходинку дешевші за свій час: це програма курсу, а не вибір; самі теми не мають тягти на 75;
+#   • ігрова фішка в сумнівному випадку округлюється вгору.
+coins:
+  # теми лаб: «показати конструкцію в коді» — 🌱 (було 📎)
+  lab1-loops: wood
+  lab1-function-params: wood
+  lab1-scope: wood
+  lab2-slices-comprehensions: wood
+  lab2-unpacking: wood
+  lab2-sets: wood
+  lab2-dict-tricks: wood
+  lab2-binary-save: wood
+  lab3-underscores: wood
+  lab3-eq-hash: wood
+  lab3-container-methods: wood
+  lab3-property: wood
+  lab3-classmethods: wood
+  lab4-closures: wood
+  lab4-decorator: wood
+  generators-iterators: wood
+  # теми лаб: вечір роботи — 📎 (було 🥉)
+  logic-render-split: tin
+  unit-tests: tin
+  fixture-level-tests: tin
+  typing-mypy: tin
+  # теми лаб: година-півтори обовʼязкової перебудови — 📎 (було 🌱)
+  lab3-classes: tin
+  lab3-base-class: tin
+  lab4-package: tin
+  # золото — лише алгоритм на 10+ годин (T286 Q3, варіант b)
+  checkmate: tin
+  check-stalemate: tin
+  no-move-into-check: silver
+  multi-cell-size: bronze
+  orientation-state: silver
+  reachability-check: bronze
+  infinite-field: silver
+  property-tests: silver
+  unique-puzzle-generation: gold
+  # тип вікна, а не сам редактор (його платить «Редактор у грі» 🥈)
+  editor-window: tin
+  # повтор без межі: запис однієї можливості — дрібниця
+  feature-demo: wood
+tiers:  # спадна ціна повторів: [[до якої заявки, множник], …], 0 — «далі без межі»
+  feature-demo: [[5, 1], [15, 0.5], [0, 0.25]]
+  extra-level: [[5, 1], [10, 0.5], [0, 0.25]]

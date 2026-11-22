@@ -69,8 +69,10 @@ check("price: no steps — max_count as before", (worth(card_of(), 3), worth(car
 check("price: no claims — 0", worth(card_of(STEPS), 0) == 0)
 
 with TestClient(main.app) as c:
-    check("the repo's catalog has steps on the two drawn cards only",
-          not mongo[DB].tasks.find_one({"tiers": {"$ne": []}, "slug": {"$nin": ["moment-frames", "level-map-drawn"]}}))
+    STEPPED = ["moment-frames", "level-map-drawn", "extra-level", "feature-demo"]  # the last two — grading T398
+    check("the repo's catalog has steps on the four repeatable cards only",
+          not mongo[DB].tasks.find_one({"tiers": {"$ne": []}, "slug": {"$nin": STEPPED}}))
+    mongo[DB].tasks.update_one({"slug": "extra-level"}, {"$set": {"tiers": [], "max_count": 5}})  # the smoke's card with a cap and no steps
     login(c, "admin@nure.ua", "admin")
     for bad in ([[3, 1], [2, 0.5]], [[0, 1], [5, 0.5]], [[3, 1], [10, 1.5]], [[3, 0.5], [10, 1]], [[3, 0]], [[3.5, 1]],
                 [[3, "x"]], [[3]], [3, 1], [[-1, 1]], [[True, 1]]):
@@ -143,7 +145,8 @@ with TestClient(main.app) as c:
         out = io(tmp, "export")
         text = (tmp / "tasks.yaml").read_text()
         check("export: tiers on one line, a card without them has none", out.returncode == 0
-              and "tiers: [[3, 1], [10, 0.5], [0, 0.25]]\n" in text and text.count("tiers:") == 5, out.stderr[-300:])
+              and "tiers: [[3, 1], [10, 0.5], [0, 0.25]]\n" in text and text.count("tiers:") == mongo[DB].tasks.count_documents({"tiers": {"$ne": []}}),
+              out.stderr[-300:])
         again = io(tmp, "import")
         check("export → import: nothing changes", again.returncode == 0 and "оновлено 0" in again.stdout, again.stdout + again.stderr[-300:])
         (tmp / "tasks.yaml").write_text(text.replace("tiers: [[3, 1], [10, 0.5], [0, 0.25]]", "tiers: [[5, 1], [8, 0.5]]"))
@@ -157,7 +160,7 @@ with TestClient(main.app) as c:
         out = io(tmp, "import")
         check("import: bad steps stop it in words", out.returncode != 0 and "save-game" in out.stderr and "Сходинки ціни" in out.stderr
               and card("save-game")["tiers"] == STEPS, out.stderr[-300:])  # the file before it put the steps back
-    check("the repo's tasks.yaml untouched", (catalog_io.CATALOG / "tasks.yaml").read_text().count("tiers:") == 2)
+    check("the repo's tasks.yaml untouched", (catalog_io.CATALOG / "tasks.yaml").read_text().count("tiers:") == len(STEPPED))
 
 ok = sum(results)
 print(f"\n{ok}/{len(results)} PASS")
