@@ -19,6 +19,7 @@ const rows = computed(() => {
   return props.coins.trail.map((r) => {
     const part = r.lab / labs, row = { ...r, part: PARTS[labs]?.[r.lab - 1] || `${r.lab}/${labs}` }
     const share = row.part === 'усе' ? 'весь семестр' : `${row.part} семестру`
+    if (r.past && !r.wood) return { ...row, had: '—', none: 'монеток ще не було' }  // the cards came to the site late — not a pace of nothing
     if (r.past) return { ...row, had: fmt(r.wood), pace: gradeText(paceOf(r.wood, r.gold, r.lab)), hint: `${fmt(r.wood)} 🌱 на ${share}` }
     if (r.lab !== ahead) return row
     const next = nextMark(now, part)
@@ -42,7 +43,7 @@ const rows = computed(() => {
           <td>{{ r.lab }}<span v-if="r.due" class="when"> · {{ fmtWhen(r.due, true) }}</span></td>
           <td>{{ r.part }}</td>
           <td><span v-if="r.ahead" class="now">зараз </span>{{ r.had }}</td>
-          <td><span v-if="r.pace" v-hint="r.hint" class="more" tabindex="0">на {{ r.pace }}</span></td>
+          <td><span v-if="r.pace" v-hint="r.hint" class="more" tabindex="0">на {{ r.pace }}</span><span v-else-if="r.none" class="none">{{ r.none }}</span></td>
         </tr>
       </tbody>
     </table>
@@ -57,7 +58,8 @@ th { padding: 0 0 .15rem .9rem; font-size: .68rem; font-weight: 600; letter-spac
 td { padding: .05rem 0 .05rem .9rem; text-align: end; white-space: nowrap; }
 th:first-child, td:first-child { padding-left: 0; text-align: start; }
 tbody tr + tr td { border-top: 1px dotted var(--bs-border-color); }
-.when, .now, .later td { color: var(--bs-secondary-color); }
+.when, .now, .none, .later td { color: var(--bs-secondary-color); }
+.none { font-size: .72rem; }
 .ahead td { font-weight: 600; }
 .ahead .when, .now { font-weight: 400; }
 .more { cursor: help; border-bottom: 1px dotted var(--bs-secondary-color); }
