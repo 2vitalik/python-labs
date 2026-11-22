@@ -5,13 +5,17 @@ import { vocab } from './catalog.js'
 
 const rules = () => vocab.value.grade || {}
 const scale = () => rules().scale || []
+const STEP = 5  // the marks a wallet is shown climbing: 60, 65 … 100 (T398)
 
 // {coin: amount} → the sum in 🌱
 export const woodOf = (coins) => Object.entries(coins || {}).reduce((s, [c, n]) => s + n * (rules().wood?.[c] || 0), 0)
 // → how many gold cards: what opens the part of a grade over 85
 export const goldOf = (coins) => Math.floor((coins?.gold || 0) + (coins?.crown || 0))
-// the grades the scale turns at — 60, 75, 90, 96, 100: the steps a wallet climbs
-export const steps = () => scale().slice(1).map(([, g]) => g)
+// everything a game claims, the cards asked for too (T398): what the grade and the pace are counted from
+export const allOf = (coins) => Object.fromEntries([...new Set([...Object.keys(coins?.claimed || {}), ...Object.keys(coins?.asked || {})])]
+  .map((c) => [c, (coins.claimed?.[c] || 0) + (coins.asked?.[c] || 0)]))
+// where grades begin and end on the scale: 60 and 100
+const first = () => scale()[1]?.[1], top = () => scale().at(-1)?.[1]
 
 // 🌱 and gold cards → the grade, or null when the viewer is not shown the scale; the part over 85 counts by the gold
 export function gradeOf(wood, gold = Infinity) {
@@ -32,5 +36,21 @@ export function woodFor(grade) {
 // where a pace leads: by the deadline of lab k a wallet holds k of the term's `labs` parts — the rest comes the same way
 export const paceOf = (wood, gold, lab) => gradeOf((wood * rules().labs) / lab, (gold * rules().labs) / lab)
 
-// a grade as the pages write it: whole, and under the first step not a grade yet
-export const gradeText = (g) => (g < steps()[0] ? `< ${steps()[0]}` : String(Math.floor(g + 1e-9)))
+// the next mark over what the coins alone give — {mark, lack 🌱}; `part` — the share of the term a deadline stands for
+// (the 🌱 are then what the wallet lacks by that deadline). null at the top
+export function nextMark(wood, part = 1) {
+  const g = gradeOf(wood / part)
+  if (g === null || g >= top()) return null
+  const mark = Math.max(first(), (Math.floor((g + 1e-9) / STEP) + 1) * STEP)
+  return { mark, lack: Math.max(1, Math.ceil(woodFor(mark) * part - wood - 1e-9)) }
+}
+// …in words; over 85 coins lift a grade only by the gold cards, so the words say how many are there
+export function nextWords(wood, gold, part = 1) {
+  const next = nextMark(wood, part), { over, cards } = rules().gold || {}
+  if (!next) return ''
+  const short = next.mark > over && gold / part < cards ? ` · понад ${over} рахує золото: карток ${gold} з ${cards}` : ''
+  return `до ${next.mark} ще ${String(next.lack).replace('.', ',')} 🌱${short}`
+}
+
+// a grade as the pages write it: whole, and under the first mark not a grade yet
+export const gradeText = (g) => (g < first() ? `< ${first()}` : String(Math.floor(g + 1e-9)))
