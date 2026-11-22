@@ -1,6 +1,6 @@
 """What a rule says about one card: its parts, each with the lines that prove it."""
+from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
-from typing import Callable
 
 FULL, PART, NONE = "full", "part", "none"
 RULES: dict[str, tuple[Callable, str]] = {}  # slug → (rule, how)

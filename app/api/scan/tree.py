@@ -22,7 +22,16 @@ class Tree:
     files: list[File] = field(default_factory=list)  # every .py that parses
     broken: list[str] = field(default_factory=list)  # «path:line» of those that do not
     names: list[str] = field(default_factory=list)  # every file of the repo, .py or not
-    git: dict = field(default_factory=dict)  # {commits: [{sha, at, msg}], tags: [...], merges: n}; empty when the caller has no log
+    junk: list[str] = field(default_factory=list)  # folders of SKIP that are committed: «.venv», «game/__pycache__»
+    git: dict = field(default_factory=dict)  # {commits: [{sha, at, msg, web}], tags: [{name, sha}], merges: n}; empty when the caller has no log
+    root: Path = Path(".")
+
+    def text(self, name: str) -> str:
+        """A file that is not Python — README, requirements, a template — as text; "" when it is not there."""
+        if name not in self.names or not (p := self.root / name).is_file():
+            return ""
+        raw = p.read_bytes()[:400_000]  # PowerShell's `pip freeze >` writes UTF-16
+        return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", errors="replace")
 
     def walk(self, *types, tests: bool = False):
         """(file, node) for every node of these ast types; test files only on request."""
@@ -44,10 +53,15 @@ def is_test(path: Path) -> bool:
 
 
 def load(root: Path, git: dict | None = None) -> Tree:
-    tree = Tree(git=git or {})
+    tree = Tree(git=git or {}, root=root)
     for p in sorted(root.rglob("*")):
         rel = p.relative_to(root)
-        if SKIP & set(rel.parts) or not p.is_file():
+        if not p.is_file():
+            continue
+        if hit := [i for i, part in enumerate(rel.parts) if part in SKIP]:
+            folder = "/".join(rel.parts[:hit[0] + 1])
+            if rel.parts[hit[0]] != ".git" and folder not in tree.junk:
+                tree.junk.append(folder)
             continue
         tree.names.append(rel.as_posix())
         if p.suffix != ".py":

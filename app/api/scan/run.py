@@ -1,7 +1,7 @@
 """Every rule over one tree."""
 from pathlib import Path
 
-import scan.rules  # noqa: F401 — the modules register their rules on import
+import scan.rules
 from scan.tree import load
 from scan.types import PART, RULES, Finding
 
