@@ -3,7 +3,7 @@ import { computed, onMounted, provide, reactive, ref } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import { claimFromScan, getMyScan, getStudentScan } from '../api.js'
-import { layout } from '../codeScan.js'
+import { layout, rankOf } from '../codeScan.js'
 import { useEd } from '../ed.js'
 import CodeScanFold from './CodeScanFold.vue'
 import CodeScanHead from './CodeScanHead.vue'
@@ -17,10 +17,11 @@ import CodeScanSum from './CodeScanSum.vue'
 // the game (`ed.changed`), the new claims come into the table below and the rows turn with them
 const ed = useEd()
 const data = ref(null)
-const view = computed(() => layout(data.value, ed.claims))
+const rank = ref(null)
+const view = computed(() => layout(data.value, ed.claims, rank.value))
 const mine = computed(() => ed.editable && !ed.teacher)
 const s = reactive({
-  quick: computed(() => !!data.value?.quick), why: computed(() => data.value?.why || 'map'), can: computed(() => ed.editable),
+  quick: computed(() => !!data.value?.quick), why: computed(() => data.value?.why || 'map'), can: computed(() => ed.editable), teacher: computed(() => ed.teacher),
   cant: 'додати за студента — «Редагувати» вгорі сторінки', busy: false, open: '', error: '',
   setOpen: (task) => { s.open = task; s.error = '' }, add,
 })
@@ -29,6 +30,7 @@ provide('code-scan', s)
 onMounted(async () => {
   const get = ed.sandbox ? null : ed.editable ? getMyScan : ed.judge && ed.nick ? () => getStudentScan(ed.nick) : null
   data.value = await get?.().catch(() => null)
+  rank.value = rankOf(view.value)
 })
 
 async function add(tasks, notes = {}) {

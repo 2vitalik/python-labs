@@ -51,7 +51,7 @@ const tip = computed(() => {
             <span class="what">
               {{ info?.title || claim.task }}
               <span v-if="ptext" class="muted">{{ ptext }}</span>
-              <span v-if="claim.code" v-hint="codeHint(claim.code)" class="code" title="">з коду</span>
+              <span v-if="claim.code?.sha" v-hint="codeHint(claim.code)" class="code" title="">з коду</span>
               <span v-if="missing" class="need" title="картка чекає обовʼязкових параметрів">параметри?</span>
               <span v-if="ask" class="askline"><span class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span><span
                 v-if="claim.why" class="why" :title="claim.why">{{ claim.why }}</span></span>

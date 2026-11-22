@@ -13,9 +13,9 @@ import CoinBadge from './CoinBadge.vue'
 // a card on the panel «У твоєму коді» (T401), one line: what the code shows · coin · name (its card under the mouse) ·
 // the parts (a missing one is its dashed pill) · what can be done: «＋» for a card found whole and not in the game — with
 // `quick: false`, or on a card the site is not sure of (`doubt`, plan.md §6а), it opens the student's line under the
-// row; «у грі» for a claimed one, a click shows it in the table. A card the site cannot see says why in place of the
-// parts — the student's line (manual), or, where syntax alone does not tell (llm), so in a word and the sentence the
-// model would check under the mouse
+// row — the teacher adds even that one in one click, as the server lets him; «у грі» for a claimed one, a click shows it
+// in the table. A card the site cannot see says why in place of the parts — the student's line (manual), or, where
+// syntax alone does not tell (llm), so in a word and the sentence the model would check under the mouse
 const props = defineProps({ row: Object })
 const llm = computed(() => props.row.blind === 'llm')
 const s = inject('code-scan')
@@ -25,9 +25,9 @@ const SAID = { claimed: ['check', 'у грі', ''], accepted: ['done', 'зара
 const said = computed(() => props.row.claim && (SAID[props.row.claim.status] || SAID.claimed))
 const returned = computed(() => props.row.claim?.status === 'returned')
 const open = computed(() => s.open === props.row.task)
-const quick = computed(() => s.quick && !props.row.doubt)
+const quick = computed(() => s.quick && (!props.row.doubt || s.teacher))
 const hint = computed(() => (!s.can ? s.cant : quick.value ? 'додати в гру' : 'додати в гру — з рядком своїми словами'))
-const DOUBT = 'сайт не певен, що це саме те, що просить картка: допиши рядок своїми словами'
+const DOUBT = computed(() => `сайт не певен, що це саме те, що просить картка: ${s.teacher || !s.can ? 'глянь на рядки коду' : 'допиши рядок своїми словами'}`)
 function plus() {
   if (!s.can || s.busy) return
   if (quick.value) s.add([props.row.task])
@@ -40,7 +40,7 @@ function plus() {
     <div class="srow" :class="[row.kind, { open }]">
       <span v-hint="state[1]" class="st" :class="row.kind === 'blind' ? 'none' : row.state"><Icon :name="state[0]" /></span>
       <CoinBadge :coin="row.coin" :amount="row.amount ?? 1" class="coin" />
-      <span class="ttl"><span v-peek="{ kind: 'task', id: row.task }">{{ row.title }}</span><span v-if="row.doubt" v-hint="DOUBT" class="doubt"><Icon name="help" /></span></span>
+      <span class="ttl"><span v-peek="{ kind: 'task', id: row.task }">{{ row.title }}</span><span v-if="row.doubt" v-hint="DOUBT" class="doubt">&#8288;<Icon name="help" /></span></span>
       <CodeScanParts v-if="row.parts" :parts="row.parts" class="body" />
       <span v-else-if="llm" v-hint="`що має бути в коді: ${row.why}`" class="body why">синтаксису мало — тут треба прочитати код</span>
       <span v-else v-hint="row.why" class="body why">{{ row.why }}</span>
@@ -74,7 +74,7 @@ function plus() {
 .plus.off { color: var(--bs-secondary-color); opacity: .45; cursor: default; }
 .plus.off:hover { background: none; }
 .open .plus { background: color-mix(in srgb, var(--act-add) 12%, transparent); }
-.doubt { margin-left: .3rem; color: var(--bs-secondary-color); font-size: .78rem; opacity: .7; }
+.doubt { margin-left: .3rem; color: var(--bs-secondary-color); font-size: .78rem; opacity: .7; white-space: nowrap; }  /* the word joiner keeps it by the last word */
 /* a phone: the name and the action on the first line, the parts under the name */
 @media (max-width: 575px) {
   .srow { grid-template-columns: 1rem 1.9rem minmax(0, 1fr) auto; row-gap: .15rem; }
