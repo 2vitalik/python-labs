@@ -5,9 +5,11 @@ import DelButton from '@core/components/DelButton.vue'
 import Icon from '@core/components/Icon.vue'
 import InlineText from '@core/components/InlineText.vue'
 import Pop from '@core/components/Pop.vue'
+import { vHint } from '@core/hint.js'
 import { deleteClaim } from '../api.js'
 import { asked, needsWhy } from '../asked.js'
 import { missingParams, paramsText } from '../catalog.js'
+import { codeHint } from '../codeScan.js'
 import { useEd } from '../ed.js'
 import { shortLink } from '@core/shortLink.js'
 import { factorsOf, repeatable } from '../tiers.js'
@@ -49,6 +51,7 @@ const tip = computed(() => {
             <span class="what">
               {{ info?.title || claim.task }}
               <span v-if="ptext" class="muted">{{ ptext }}</span>
+              <span v-if="claim.code" v-hint="codeHint(claim.code)" class="code" title="">з коду</span>
               <span v-if="missing" class="need" title="картка чекає обовʼязкових параметрів">параметри?</span>
               <span v-if="ask" class="askline"><span class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span><span
                 v-if="claim.why" class="why" :title="claim.why">{{ claim.why }}</span></span>
@@ -108,6 +111,8 @@ const tip = computed(() => {
 .askline { display: inline-flex; align-items: baseline; gap: .35rem; max-width: 100%; }
 .why { min-width: 0; overflow: hidden; font-style: italic; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }
 .waits { opacity: .5; }  /* the coin of a request is not counted yet */
+/* a claim the site made from the repository (T401): its proofs under the mouse */
+.code { padding: 0 .3rem; border: 1px solid var(--bs-success-border-subtle); border-radius: .25rem; color: var(--bs-success-text-emphasis); font-size: .68rem; white-space: nowrap; }
 .note { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-style: italic; color: var(--bs-secondary-color); }
 .note.open { display: block; overflow: visible; }  /* the field in place shows the whole note */
 /* an empty note's way in: pale at rest, clear under the mouse — as in the videos' table (T344, T350) */

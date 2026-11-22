@@ -7,6 +7,7 @@ import { kindOf } from '../catalog.js'
 import { useEd } from '../ed.js'
 import { isFolded, isShort, setShort } from '@core/fold.js'
 import CardPicker from './CardPicker.vue'
+import CodeScan from './CodeScan.vue'
 import SectionHead from './SectionHead.vue'
 import SubzoneRows from './SubzoneRows.vue'
 import VideoSlots from './VideoSlots.vue'
@@ -34,6 +35,7 @@ const cards = computed(() => !p.z.zones.includes('support') || ed.has('support')
       <div class="vstack gap-3 align-items-start">
         <VideoSlots v-if="videos" class="align-self-stretch" />
         <template v-if="cards">
+          <CodeScan v-if="z.id === 'zone-code'" class="align-self-stretch" />
           <SubzoneRows v-if="claims.length" class="align-self-stretch" :claims :table="z.table" cols :scope="z.id" />
           <Tip v-else>{{ z.hint }}</Tip>
         </template>
