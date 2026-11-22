@@ -8,16 +8,24 @@ from core.models.history import stamp
 
 
 class Draft(Document):
-    """One «Описати словами» request (T289, T291 §14): the student's text and what the AI proposed of it — each proposal with
-    its state, until the student adds or rejects it. Also what the limits and the month's budget count."""
+    """One «Описати словами» request (T289, T291 §14, T392): the student's text and what the AI made of it — in two steps, the
+    outline the student reads and then the proposals, or the proposals at once. Each proposal keeps its state until the student
+    adds or rejects it. Also what the limits and the month's budget count: one draft is one request, however many calls."""
     game: Annotated[PydanticObjectId, Indexed()]
     owner: Annotated[str, Indexed()]  # who asked (the author: the teacher in a student's game)
     text: str
+    mode: str = "cards"  # outline — two steps · cards — the proposals at once
+    stage: str = "done"  # outline — the outline waits for the student · done — the proposals are made · dropped — closed unread
+    outline: str = ""  # step 1: the model's outline, markdown
+    questions: list[dict] = []  # step 1, «Уточни»: {key, kind, text, quote, answer} — ai/outline.py
+    skipped: list[str] = []  # step 1: phrases that are not about the game
+    approved: str = ""  # what went to the proposals: the outline as the student left it, with the answers
     model: str = ""
-    usage: dict = {}  # the API's tokens; an error with a paid answer (a refusal) keeps them too
-    cost: float = 0  # USD, ai/cost.py
+    calls: list[dict] = []  # every call to the model: {step, model, usage, cost, error}
+    usage: dict = {}  # the API's tokens, the calls summed; an error with a paid answer (a refusal) keeps them too
+    cost: float = 0  # USD, ai/cost.py — the calls summed
     items: list[dict] = []  # proposals: ai/normalize.py
-    error: str = ""  # the API failed: the student's line; such a request is not counted in the limits
+    error: str = ""  # the first call failed: the student's line; such a request is not counted in the limits
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     class Settings:
@@ -25,4 +33,5 @@ class Draft(Document):
 
     def api(self) -> dict:
         return {"id": str(self.id), "at": stamp(self.created_at), "text": self.text, "model": self.model,
-                "cost": self.cost, "items": self.items, "error": self.error}
+                "cost": self.cost, "items": self.items, "error": self.error, "mode": self.mode, "stage": self.stage,
+                "outline": self.outline, "questions": self.questions, "skipped": self.skipped, "approved": self.approved}

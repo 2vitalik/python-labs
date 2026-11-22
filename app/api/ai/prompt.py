@@ -81,19 +81,44 @@ def catalog(src: Source) -> str:
     return "\n".join(out).strip()
 
 
-def message(have: dict, text: str) -> str:
-    """The changing part of a request: what the game has (not to be proposed again) and the student's text."""
-    names = lambda key: ", ".join(have.get(key) or []) or "—"  # noqa: E731
-    return "\n".join([
-        "Уже є в грі:", f"- основа: {have.get('base') or '—'}", f"- поле: {'є' if have.get('field') else 'нема'}",
-        f"- сутності: {names('entities')}", f"- вікна: {names('windows')}", f"- рівні: {names('levels')}", "",
-        "<text>", text.replace("</text>", "</ text>"), "</text>"])
+def row(x) -> str:
+    """One thing of the game: a bare name (the old look of examples.json), or what context.have() tells of it."""
+    if isinstance(x, str):
+        return x
+    if "n" in x:  # a rule under its label
+        return f"{x['n']}. {x['text']}"
+    more = [*(x.get("stats") or []), "стани: " + ", ".join(x["states"]) if x.get("states") else ""]
+    items = ": " + " · ".join(x["items"]) if x.get("items") else ""
+    kind = x.get("role") or x.get("type")
+    return " · ".join(s for s in [x["title"] + (f" ({kind})" if kind else "") + items, *more] if s)
+
+
+def have_text(have: dict) -> str:
+    """«Уже є в грі» — the block both steps read (T392): not to be proposed again, to be named as it is named."""
+    field = have.get("field")
+    out = ["Уже є в грі:", f"- основа: {have.get('base') or '—'}",
+           "- поле: " + ("; ".join(field) if isinstance(field, list) and field else "є" if field else "нема")]
+    for key, word in (("entities", "сутності"), ("rules", "правила"), ("windows", "вікна"), ("levels", "рівні")):
+        rows = [row(x) for x in have.get(key) or []]
+        if rows and all(isinstance(x, str) for x in have[key]):
+            out.append(f"- {word}: {', '.join(rows)}")
+        elif rows:
+            out += [f"- {word}:", *(f"  - {r}" for r in rows)]
+        elif key != "rules" or "rules" in have:
+            out.append(f"- {word}: —")
+    return "\n".join(out)
+
+
+def message(have: dict, text: str, tag: str = "text") -> str:
+    """The changing part of a request: what the game has and the student's words — as they are (`text`) or as the outline
+    they approved (`outline`)."""
+    return "\n".join([have_text(have), "", f"<{tag}>", text.replace(f"</{tag}>", f"</ {tag}>"), f"</{tag}>"])
 
 
 def examples() -> str:
     out = []
     for i, x in enumerate(json.loads((DIR / "examples.json").read_text()), 1):
-        out += [f"## Приклад {i}", "", "Повідомлення:", "", message(x["have"], x["text"]), "", "Відповідь:", "",
+        out += [f"## Приклад {i}", "", "Повідомлення:", "", message(x["have"], x["text"], x.get("tag", "text")), "", "Відповідь:", "",
                 "```json", json.dumps(x["answer"], ensure_ascii=False, indent=1), "```", ""]
     return "\n".join(out).strip()
 

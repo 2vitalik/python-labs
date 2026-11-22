@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     ai_per_day: int = 10  # requests of one student; the admin has no such limits
     ai_total: int = 60  # …per semester
     ai_max_chars: int = 4000
+    ai_direct_chars: int = 600  # a text up to this may skip the outline and go to the proposals at once (T392)
+    ai_outline_chars: int = 6000  # the outline the student approved, with the answers
     ai_budget_usd: float = 30  # a calendar month, everybody together — the admin too
     anthropic_api_key: str = ""  # .env; empty = «ще не підключено»
     remark_coins: str = "off"  # a reward on a defense's remark (T329): off · draft — the teacher sees it · open — students too

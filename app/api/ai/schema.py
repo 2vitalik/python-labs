@@ -31,14 +31,15 @@ def build(src: Source) -> dict:
     arg = obj(name=S, value=S)
     claim = obj(slug=S, params=arr(arg))
     field = obj(**{f["key"]: prop(f, src) for f in FIELD if f["key"] != "layers"}, quote=S)
+    # `same` (T392) — the thing of the game this one may repeat under another name: its title, or a rule's label «П3»; "" — none
     entity = obj(title=S, role=enum(src.opts("role")), icon=S, description=S, stats=arr(obj(key=S, value=S, unit=S)),
-                 states=arr(S), claims=arr(claim), quote=S)
+                 states=arr(S), claims=arr(claim), same=S, quote=S)
     rule = obj(when=obj(kind=enum(TRIGGERS), args=arr(arg)),
                cond=arr(obj(kind=enum(CONDITIONS), **{"not": {"type": "boolean"}}, args=arr(arg))),
-               then=arr(obj(kind=enum(EFFECTS), args=arr(arg))), note=S, claims=arr(claim), quote=S)
+               then=arr(obj(kind=enum(EFFECTS), args=arr(arg))), note=S, claims=arr(claim), same=S, quote=S)
     window = obj(title=S, task=enum(t.slug for t in src.of("window")), description=S, claims=arr(claim),
-                 items=arr(obj(title=S, window=S, task=S, note=S)), quote=S)
-    level = obj(title=S, description=S, mode=enum(["", *LEVEL[0]["options"]]), count=S, size=S, claims=arr(claim), quote=S)
+                 items=arr(obj(title=S, window=S, task=S, note=S)), same=S, quote=S)
+    level = obj(title=S, description=S, mode=enum(["", *LEVEL[0]["options"]]), count=S, size=S, claims=arr(claim), same=S, quote=S)
     return obj(field=field, entities=arr(entity), rules=arr(rule), windows=arr(window), levels=arr(level),
                claims=arr(obj(slug=S, params=arr(arg), quote=S)), unknown=arr(obj(quote=S, why=S, candidates=arr(S))))
 
