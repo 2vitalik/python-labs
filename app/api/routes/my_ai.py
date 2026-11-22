@@ -10,7 +10,8 @@ from pydantic import BaseModel
 from ai import apply, describe, limits, op_run
 from core.models.user import User
 from models.draft import Draft
-from models.game import Game
+from models.game import Game, Part
+from models.rule import Rule
 from routes.my_game import author, my_game
 
 router = APIRouter(prefix="/api/my/game/ai")
@@ -44,9 +45,11 @@ async def get_draft(id: PydanticObjectId, game: Game) -> Draft:
 
 @router.get("")
 async def get_ai(game: Game = Depends(my_game), user: User = Depends(author)):
-    """The switch and the limits; the game's drafts, newest first."""
+    """The switch and the limits; the game's drafts, newest first; `things` — its parts and rules, what the estimate of
+    the wait counts besides the text (ai/eta.py): two counts, the panel asks this while a request runs."""
     drafts = await Draft.find(Draft.game == game.id).sort("-created_at").to_list()
-    return await limits.state(user) | {"drafts": [d.api() for d in drafts]}
+    things = await Part.find(Part.game == game.id).count() + await Rule.find(Rule.game == game.id).count()
+    return await limits.state(user) | {"drafts": [d.api() for d in drafts], "things": things}
 
 
 @router.post("")

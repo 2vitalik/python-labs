@@ -31,11 +31,16 @@ async def born(draft: Draft, game: Game, user: User, before: float, tasks: Backg
     return draft.api()
 
 
+def things(ctx: context.Ctx) -> int:
+    """The game's parts and rules: the model reads them all, the time grows with them (ai/eta.py)."""
+    return len(ctx.docs) + len(ctx.laws)
+
+
 async def describe(game: Game, user: User, text: str, tasks: BackgroundTasks) -> dict:
     src, ctx = await source.load(), await context.of_game(game, options.is_admin(user))
     before, draft = await counts.spent(), Draft(game=game.id, owner=user.email, text=text, model=settings.ai_model)
     answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), text), schema.build(src),
-                            strict=False, size=len(text))
+                            strict=False, size=len(text), things=things(ctx))
     if answer is None:
         await failed(draft, user, before)
     draft.items = normalize.items(answer, ctx, text)
@@ -43,10 +48,11 @@ async def describe(game: Game, user: User, text: str, tasks: BackgroundTasks) ->
 
 
 async def outline(game: Game, user: User, text: str, tasks: BackgroundTasks) -> dict:
-    have = await context.have(game, await context.of_game(game, options.is_admin(user)))
-    before = await counts.spent()
+    ctx = await context.of_game(game, options.is_admin(user))
+    have, before = await context.have(game, ctx), await counts.spent()
     draft = Draft(game=game.id, owner=user.email, text=text, model=settings.ai_model, mode="outline", stage="outline")
-    answer = await call.ask(draft, "outline", step1.system(), prompt.message(have, text), step1.SCHEMA, size=len(text))
+    answer = await call.ask(draft, "outline", step1.system(), prompt.message(have, text), step1.SCHEMA,
+                            size=len(text), things=things(ctx))
     if answer is None:
         await failed(draft, user, before)
     draft.outline, draft.questions, draft.skipped = step1.tidy(answer, text, have)
@@ -68,7 +74,7 @@ async def cards(draft: Draft, game: Game, user: User, text: str, answers: dict[s
     src, ctx = await source.load(), await context.of_game(game, options.is_admin(user))
     before = await counts.spent()
     answer = await call.ask(draft, "cards", prompt.stable(src), prompt.message(await context.have(game, ctx), approved, "outline"),
-                            schema.build(src), strict=False, size=len(approved))
+                            schema.build(src), strict=False, size=len(approved), things=things(ctx))
     if answer is None:  # not draft.error: the request is counted already, the outline waits to be tried again
         await draft.save()
         await call.tell(user, draft, before)

@@ -1,7 +1,8 @@
-"""Smoke: how long the helper thinks and what a request was (T400) — eta.fit() alone: the seeds under 8 calls, a straight
-line, b ≥ 0, a ≥ 1, sizes that do not spread keep the seed's slope, the band and its clamps; eta.state() on the base: the
-seeds with no data, the drafts' own calls fitted by kind (a failed, a sizeless, an old one left out; the newest 300), the
-ten minutes' cache; the API: seconds and size on each call's row, a failed one's too, `took`, `eta` in GET; the alerts' «⏱»
+"""Smoke: how long the helper thinks and what a request was (T400) — eta_fit.fit() alone: the seeds under 8 calls, a plane
+a + b·size + c·things recovered, b, c ≥ 0, a ≥ 1, a feature that does not spread keeps the seed's slope, a singular or wild
+solve falls back to the seeds, the band and its clamps; eta.state() on the base: the seeds with no data, the drafts' own
+calls fitted by kind (a failed, a sizeless, an old one without `things` left out; the newest 300), the ten minutes' cache;
+the API: seconds, size and things on each call's row, a failed one's too, `took`, `eta` and `things` in GET; the alerts' «⏱»
 and «❓» lines, the operations counted apart; the game history's row of a request for the student and for the teacher.
 On a scratch DB, the model and the clock faked. Run from app/api:
 DB_NAME=python_labs_t400_eta_smoke UPLOADS_DIR=... SESSION_SECRET=x uv run python tests/smoke_ai_eta.py"""
@@ -29,6 +30,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
 from ai import call, client, eta, outline  # noqa: E402
+from ai.eta_fit import fit  # noqa: E402
 from bot import ai_alerts  # noqa: E402
 from core.config import settings  # noqa: E402
 from models.draft import counted  # noqa: E402
@@ -82,26 +84,42 @@ def later(seconds=601):
     fake["now"] += seconds
 
 
-# fit() alone
-SEED, XS = eta.SEED["outline"], list(range(400, 4000, 300))  # 12 sizes, spread well
+# fit() alone: (size, things, seconds)
+SEED = eta.SEED["outline"]
+XS = list(range(400, 4000, 300))  # 12 sizes, spread well
+TS = [0, 3, 57, 10, 111, 25, 0, 80, 5, 40, 2, 60]  # the games' parts and rules: small ones and big ones, not in step with the sizes
+SEEDS = {"a": 5.1, "b": 0.0072, "c": 0.38, "lo": 0.8, "hi": 1.25}
 
 
-def line(a, b, ratios=(1,)):
-    return [(x, (a + b * x) * ratios[i % len(ratios)]) for i, x in enumerate(XS)]
+def plane(a, b, c, ratios=(1,), ts=TS):
+    return [(x, t, (a + b * x + c * t) * ratios[i % len(ratios)]) for i, (x, t) in enumerate(zip(XS, ts))]
 
 
-check("fit: under 8 calls — the seeds, n as it is", eta.fit(line(3, 0.01)[:7], SEED) == {"a": 5.1, "b": 0.0072, "lo": 0.8, "hi": 1.25, "n": 7})
-check("fit: a straight line — its a and b, the band shut to 1", eta.fit(line(3, 0.01), SEED) == {"a": 3.0, "b": 0.01, "lo": 1.0, "hi": 1.0, "n": 12})
-fall = line(40, -0.005)
-check("fit: seconds falling with size — b 0, a their mean", (eta.fit(fall, SEED)["b"], eta.fit(fall, SEED)["a"]) == (0, round(fmean(y for _, y in fall), 2)))
-check("fit: a line under 1 s at zero — a held at 1", eta.fit(line(-5, 0.01), SEED)["a"] == 1.0)
-flat = [(1000, 5.0)] * 8 + [(1000, 60.0)] * 4
-f = eta.fit(flat, SEED)
-check("fit: sizes that do not spread — the seed's b, a fitted to them", (f["b"], f["a"]) == (0.0072, round(fmean(y for _, y in flat) - 0.0072 * 1000, 2)), f)
+ZERO = [0] * 12  # empty games
+check("fit: under 8 calls — the seeds, n as it is", fit(plane(3, 0.01, 0.4)[:7], SEED) == SEEDS | {"n": 7})
+check("fit: calls on a plane — its a, b and c, the band shut to 1", fit(plane(3, 0.01, 0.4), SEED) == {"a": 3.0, "b": 0.01, "c": 0.4, "lo": 1.0, "hi": 1.0, "n": 12},
+      fit(plane(3, 0.01, 0.4), SEED))
+check("fit: every game empty — the seed's c kept, a and b fitted", fit(plane(3, 0.01, 0, ts=ZERO), SEED) == {"a": 3.0, "b": 0.01, "c": 0.38, "lo": 1.0, "hi": 1.0, "n": 12})
+f = fit(plane(3, 0.01, 0.4, ts=[20] * 12), SEED)
+check("fit: one game's size all along — the seed's c taken off first, a takes the rest", (f["a"], f["b"], f["c"]) == (3.4, 0.01, 0.38), f)
+f = fit([(1000, t, 20 + 0.3 * t) for t in TS], SEED)
+check("fit: one text's size all along — the seed's b, c fitted", (f["a"], f["b"], f["c"]) == (12.8, 0.0072, 0.3), f)
+f = fit(plane(3, 0.01, -0.05), SEED)
+check("fit: seconds falling with the things — c 0, b fitted alone", f["c"] == 0 and 0.005 < f["b"] < 0.015, f)
+f = fit(plane(3, 0.01, 0.4, ts=[x // 100 for x in XS]), SEED)
+check("fit: things in step with the sizes — the seeds' b and c, a fitted", (f["b"], f["c"]) == (0.0072, 0.38) and f["a"] >= 1, f)
+f = fit(plane(3, 0.01, 9), SEED)
+check("fit: a wild slope (over 10× its seed) — the seeds' b and c", (f["b"], f["c"]) == (0.0072, 0.38), f)
+fall = plane(40, -0.005, 0, ts=ZERO)
+check("fit: seconds falling with size — b 0, a their mean", (fit(fall, SEED)["b"], fit(fall, SEED)["a"]) == (0, round(fmean(y for *_, y in fall), 2)))
+check("fit: a plane under 1 s at zero — a held at 1", fit(plane(-5, 0.01, 0.4), SEED)["a"] == 1.0)
+flat = [(1000, 0, 5.0)] * 8 + [(1000, 0, 60.0)] * 4
+f = fit(flat, SEED)
+check("fit: nothing spreads — the seeds' b and c, a fitted to them", (f["b"], f["c"], f["a"]) == (0.0072, 0.38, round(fmean(y for *_, y in flat) - 7.2, 2)), f)
 check("…and the band clamped: lo not under 0.5, hi not over 2.5", (f["lo"], f["hi"]) == (0.5, 2.5), f)
-f = eta.fit(line(3, 0.01, (0.9, 1.1)), SEED)
+f = fit(plane(3, 0.01, 0.4, (0.9, 1.1)), SEED)
 check("fit: the band — the calls' own 15th and 85th percentile of actual ÷ expected", 0.85 <= f["lo"] <= 0.95 and 1.05 <= f["hi"] <= 1.15, f)
-f = eta.fit(line(3, 0.01, (0.98, 1.02)), SEED)
+f = fit(plane(3, 0.01, 0.4, (0.98, 1.02)), SEED)
 check("fit: a narrow band stays around 1 — lo ≤ 1 ≤ hi", f["lo"] <= 1 <= f["hi"] and f["hi"] - f["lo"] < 0.1, f)
 
 # counted(): the operations and what became no proposal apart
@@ -120,32 +138,44 @@ def drafts(mode, calls, ago):
                                       "calls": calls, "created_at": NOW - timedelta(minutes=ago)})
 
 
-def row(step, size, seconds, error=""):
-    return {"step": step, "model": "m", "usage": {}, "cost": 0, "error": error, "seconds": seconds, "size": size}
+def row(step, size, things, seconds, error=""):
+    return {"step": step, "model": "m", "usage": {}, "cost": 0, "error": error, "seconds": seconds, "size": size, "things": things}
+
+
+def rows(step, pts):
+    return [row(step, *p) for p in pts]
+
+
+def old(step, pts):
+    """Rows written before `things` was kept."""
+    return [{k: v for k, v in row(step, *p).items() if k != "things"} for p in pts]
 
 
 with TestClient(main.app) as c:
     state = lambda: c.portal.call(eta.state)  # noqa: E731
-    check("state: no calls — the seeds, n 0", state() == {"outline": {"a": 5.1, "b": 0.0072, "lo": 0.8, "hi": 1.25, "n": 0},
-                                                         "cards": {"a": 7.9, "b": 0.0265, "lo": 0.8, "hi": 1.25, "n": 0},
-                                                         "direct": {"a": 7.9, "b": 0.0265, "lo": 0.8, "hi": 1.25, "n": 0}}, state())
-    drafts("outline", [row("outline", x, y) for x, y in line(3, 0.01)[:7]], 60)
+    nodata = state()
+    check("state: no calls — the seeds with c, n 0", nodata == {"outline": SEEDS | {"n": 0},
+                                                               "cards": {"a": 7.9, "b": 0.0265, "c": 0.35, "lo": 0.8, "hi": 1.25, "n": 0},
+                                                               "direct": {"a": 7.9, "b": 0.0265, "c": 0.35, "lo": 0.8, "hi": 1.25, "n": 0}}, nodata)
+    drafts("outline", rows("outline", plane(3, 0.01, 0.4)[:7]), 60)
+    drafts("outline", old("outline", plane(90, 0.1, 0)), 55)  # a draft of old rows only
     later()
-    check("state: 7 own calls — still the seeds, n 7", state()["outline"] == {"a": 5.1, "b": 0.0072, "lo": 0.8, "hi": 1.25, "n": 7}, state())
-    drafts("outline", [row("outline", x, y) for x, y in line(3, 0.01)[7:]] + [row("outline", 900, 99, "впало"), row("outline", 0, 99),
-                                                                              {"step": "outline", "error": "", "cost": 0}]
-           + [row("cards", x, y) for x, y in line(10, 0.02)], 50)
-    drafts("cards", [row("cards", x, y) for x, y in line(4, 0.03)[:3]], 40)
+    check("state: 7 own calls — still the seeds, n 7", state()["outline"] == SEEDS | {"n": 7}, state())
+    drafts("outline", rows("outline", plane(3, 0.01, 0.4)[7:]) + [row("outline", 900, 5, 99, "впало"), row("outline", 0, 5, 99)]
+           + old("outline", [(900, 0, 99)]) + rows("cards", plane(10, 0.02, 0.3)), 50)
+    drafts("cards", rows("cards", plane(4, 0.03, 0.2)[:3]), 40)
     check("state: the cache holds for ten minutes", state()["outline"]["n"] == 7)
     later()
     s = state()
-    check("state: 12 outline calls fitted; a failed, a sizeless and an old one left out", s["outline"] == {"a": 3.0, "b": 0.01, "lo": 1.0, "hi": 1.0, "n": 12}, s)
-    check("state: step 2's calls are the cards' kind, the direct path apart", s["cards"] == {"a": 10.0, "b": 0.02, "lo": 1.0, "hi": 1.0, "n": 12}
-          and s["direct"] == {"a": 7.9, "b": 0.0265, "lo": 0.8, "hi": 1.25, "n": 3}, s)
-    drafts("outline", [row("outline", x, y) for x, y in line(50, 0.05)] * 5, 600)  # older: past the newest 300
-    drafts("outline", [row("outline", x, y) for x, y in line(3, 0.01)] * 25, 0)
+    check("state: 12 outline calls fitted; a failed, a sizeless and the old ones (no `things`) left out",
+          s["outline"] == {"a": 3.0, "b": 0.01, "c": 0.4, "lo": 1.0, "hi": 1.0, "n": 12}, s)
+    check("state: step 2's calls are the cards' kind, the direct path apart", s["cards"] == {"a": 10.0, "b": 0.02, "c": 0.3, "lo": 1.0, "hi": 1.0, "n": 12}
+          and s["direct"] == {"a": 7.9, "b": 0.0265, "c": 0.35, "lo": 0.8, "hi": 1.25, "n": 3}, s)
+    fitted = s
+    drafts("outline", rows("outline", plane(50, 0.05, 1)) * 5, 600)  # older: past the newest 300
+    drafts("outline", rows("outline", plane(3, 0.01, 0.4)) * 25, 0)
     later()
-    check("state: the newest 300 calls only", state()["outline"] == {"a": 3.0, "b": 0.01, "lo": 1.0, "hi": 1.0, "n": 300}, state())
+    check("state: the newest 300 calls only", state()["outline"] == {"a": 3.0, "b": 0.01, "c": 0.4, "lo": 1.0, "hi": 1.0, "n": 300}, state())
     mongo[DB].game_drafts.delete_many({"game": GHOST})
     later()
 
@@ -153,11 +183,15 @@ with TestClient(main.app) as c:
     c.post("/api/my/game", json={"title": "Лабіринт", "base_custom": "своя"})
     g = c.get(AI).json()
     check("GET: eta of the three kinds, the seeds; busy_step, busy_for as they were", set(g["eta"]) == {"outline", "cards", "direct"}
-          and g["eta"]["cards"] == {"a": 7.9, "b": 0.0265, "lo": 0.8, "hi": 1.25, "n": 0} and (g["busy_step"], g["busy_for"]) == ("", None), g)
+          and g["eta"]["cards"] == {"a": 7.9, "b": 0.0265, "c": 0.35, "lo": 0.8, "hi": 1.25, "n": 0} and (g["busy_step"], g["busy_for"]) == ("", None), g)
+    gid = ObjectId(c.get("/api/my/game").json()["id"])
+    things = lambda: mongo[DB].game_parts.count_documents({"game": gid}) + mongo[DB].rules.count_documents({"game": gid})  # noqa: E731
+    check("GET: things — the game's parts and rules", g["things"] == things(), (g["things"], things()))
 
     d1 = c.post(AI, json={"text": TEXT, "mode": "outline"}).json()
     x1 = doc(d1)
-    check("step 1: the call's seconds and size — the text's length", (x1["calls"][0]["seconds"], x1["calls"][0]["size"]) == (18.2, len(TEXT)), x1["calls"])
+    check("step 1: the call's seconds, size — the text's length, things — the game's", (x1["calls"][0]["seconds"], x1["calls"][0]["size"],
+                                                                                          x1["calls"][0]["things"]) == (18.2, len(TEXT), things()), x1["calls"])
     check("…took: the outline's", d1["took"] == {"outline": 18.2}, d1["took"])
     check("…the alert's money line with the seconds", events("⏱ 18 с · 💵 $0.15 · за місяць $0.15 з $30"), events())
     check("…a question as the draft keeps it", d1["questions"][1] == {
@@ -175,16 +209,22 @@ with TestClient(main.app) as c:
     fake["took"] = 42.0
     d = c.post(f"{AI}/{d1['id']}/cards", json={"answers": {"q1": "Одразу програш"}, "skips": {"q2": "odd"}}).json()
     x1 = doc(d1)
-    check("step 2: its size — the approved outline with the answers", (x1["calls"][-1]["seconds"], x1["calls"][-1]["size"]) == (42.0, len(d["approved"]))
-          and len(d["approved"]) > len(OUTLINE), (x1["calls"][-1], len(d["approved"])))
+    check("step 2: its size — the approved outline with the answers, its things", (x1["calls"][-1]["seconds"], x1["calls"][-1]["size"],
+          x1["calls"][-1]["things"]) == (42.0, len(d["approved"]), things()) and len(d["approved"]) > len(OUTLINE), (x1["calls"][-1], len(d["approved"])))
     check("…took: both steps", d["took"] == {"outline": 18.2, "cards": 42.0}, d["took"])
     step2 = events("· крок 2, з конспекту")
     check("…its alert: the questions and the seconds", step2 and "❓ відповів 1 · «питання дивне» 1" in step2[0] and "⏱ 42 с · 💵" in step2[0], step2)
 
+    before = things()
+    c.post("/api/my/game/parts", json={"kind": "entity", "title": "Герой", "role": "player"})
+    c.post("/api/my/game/parts", json={"kind": "entity", "title": "Скриня", "role": "object"})
+    c.post("/api/my/game/rules", json={"when": {"kind": "timer", "every": 5}, "then": [{"kind": "win"}]})
+    check("GET: things grow with the game", things() == before + 3 and c.get(AI).json()["things"] == before + 3, (before, things()))
     fake["took"] = 25.0
     d3 = c.post(AI, json={"text": TEXT, "mode": "cards"}).json()
     x3 = doc(d3)
-    check("the direct path: its size — the text, took — the cards'", (x3["calls"][0]["size"], d3["took"]) == (len(TEXT), {"cards": 25.0}), (x3["calls"], d3["took"]))
+    check("the direct path: its size — the text, things — the game as it is now, took — the cards'",
+          (x3["calls"][0]["size"], x3["calls"][0]["things"], d3["took"]) == (len(TEXT), before + 3, {"cards": 25.0}), (x3["calls"], d3["took"]))
     later()
     e = c.get(AI).json()["eta"]
     check("GET: eta counts the site's own successful calls by kind", [e[k]["n"] for k in ("outline", "cards", "direct")] == [1, 1, 1], e)
@@ -218,7 +258,7 @@ with TestClient(main.app) as c:
           and teacher[direct["id"]]["fields"][-1]["new"] == "$0.152", teacher[two["id"]]["fields"][-1])
     check("history: a draft gone — just its text, as before", mongo[DB].game_drafts.delete_one({"_id": x3["_id"]}).deleted_count == 1
           and [f["key"] for f in {x["id"]: x for x in c.get(H).json()}[direct["id"]]["fields"]] == ["text"])
-    print("\nexamples:", json.dumps({"call": doc(d1)["calls"][-1], "took": d["took"], "eta": e, "question": d["questions"][1],
+    print("\nexamples:", json.dumps({"call": doc(d1)["calls"][-1], "took": d["took"], "eta": e, "nodata": nodata, "fitted": fitted, "question": d["questions"][1],
                                      "alerts": [events("📝")[0], step2[0]], "teacher": teacher[two["id"]]["fields"]}, ensure_ascii=False, indent=1))
 
 ok = sum(results)
