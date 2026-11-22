@@ -394,14 +394,14 @@
 | github | [T384](github/.t/T384--due-fresh/plan.md) | ⚙️ | due-fresh | Дедлайни: свіжий стан — pull, перевірки, знімок сторінки, вхід з телефона — план | 🟢 🟩 |
 | github | [T385](github/.t/T385-Q--due-fresh-choices.md) | ❓ | due-fresh-choices | Дедлайни після свіжого стану — вибори: де дивитись, дедлайн 3, «доробив коли», телефон | 🔴 ⬜ |
 | tasks | [T386](tasks/.t/T386--base-audit/plan.md) | ⚙️ | base-audit | База гри: кістяк тасків і відкриті можливості — аудит, фільтр, запити, ШІ у два кроки — план | 🟢 🟩 |
-| games | [T387](games/.t/T387-P--ai-outline.md) | 💡 | ai-outline | «Описати словами» у два кроки: спершу конспект і «Уточни», потім картки — рішення і паперовий пілот | 🟢 ⬜ |
+| games | [T387](games/.t/T387-P--ai-outline.md) | 💡 | ai-outline | «Описати словами» у два кроки: спершу конспект і «Уточни», потім картки — рішення і паперовий пілот | 🟢 🟩 |
 | tasks | [T388](tasks/.t/T388-P--extra-tasks.md) | 💡 | extra-tasks | Додаткові таски: як студент замовляє, як ми перевіряємо й відкриваємо — план | 🟢 🟩 |
 | tasks | [T389](tasks/.t/T389-Q--base-audit-choices.md) | ❓ | base-audit-choices | База гри після аудиту — вибори | 🔴 ⬜ |
 | platform | [T390](platform/.t/T390--stands-to-main/plan.md) | ⚙️ | stands-to-main | Стенди: що це, дедлайни — на основний сайт, перевірка решти стендів — план | 🟢 ⬜ |
 | platform | [T391](platform/.t/T391-Q--stands-choices.md) | ❓ | stands-choices | Стенди — вибори: зупинити старі, види «Зводу» ods, телефон, текст правила | 🔴 ⬜ |
-| games | [T392](games/.t/T392--ai-two-steps/plan.md) | ⚙️ | ai-two-steps | «Описати словами» у два кроки й доповненнями: конспект з «Уточни», картки, дописування до наявного, схоже на наявне — план | 🟢 ⬜ |
+| games | [T392](games/.t/T392--ai-two-steps/plan.md) | ⚙️ | ai-two-steps | «Описати словами» у два кроки й доповненнями: конспект з «Уточни», картки, дописування до наявного, схоже на наявне — план | 🟢 🟩 |
 | platform | [T393](platform/.t/T393-C--anthropic-api-keys.md) | 🔆 | anthropic-api-keys | Ключі API Anthropic — тип, scope, де ліміти, скільки ключів і куди їх класти | 🟢 ⬜ |
 | grading | [T394](grading/.t/T394--grade-pace/plan.md) | ⚙️ | grade-pace | Оцінка і темп: оголошена шкала в коді, темп по дедлайнах — план | 🟢 🟩 |
 | grading | [T395](grading/.t/T395-C--announced-scale.md) | 🔆 | announced-scale | Оголошена шкала: бал = одна монетка свого діапазону | 🟢 🟩 |
 | grading | [T396](grading/.t/T396-Q--grade-pace-choices.md) | ❓ | grade-pace-choices | Вибори: шкала, темп, тексти сторінки «Бали» | 🔴 ⬜ |
-| games | [T397](games/.t/T397-Q--ai-two-steps-choices.md) | ❓ | ai-two-steps-choices | ШІ у два кроки й доповненнями — вибори | 🟢 ⬜ |
+| games | [T397](games/.t/T397-Q--ai-two-steps-choices.md) | ❓ | ai-two-steps-choices | ШІ у два кроки й доповненнями — вибори | 🔴 ⬜ |
