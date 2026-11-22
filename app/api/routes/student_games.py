@@ -2,8 +2,11 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
+import options
+import pace
 import videos
 from bot import game_alerts
+from core.config import settings
 from core.deps import active_user, admin_user
 from core.models.history import record
 from core.models.user import User
@@ -63,6 +66,8 @@ async def student_game(nick: str, user: User = Depends(active_user)):
     if not game:
         return {"student": owner.person(), "game": None}  # the student is there, the game is yet to come
     p = await passport(game)
+    if options.is_admin(user) or (game.owner == user.email and settings.grade_scale == "open"):  # who sees the grade sees its pace
+        p["coins"]["trail"] = await pace.trail(game, owner)
     return p | {"student": owner.person(), "mine": game.owner == user.email, "videos": await videos.rows(game, owner, p["claims"], p["tasks"])}
 
 

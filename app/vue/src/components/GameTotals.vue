@@ -4,11 +4,14 @@ import { computed } from 'vue'
 import { plural } from '@core/plural.js'
 import { COIN_NAMES, COIN_ORDER, COINS, vocab } from '../catalog.js'
 import { useEd } from '../ed.js'
-import { gradeOf, woodOf } from '../grade.js'
+import { goldOf, gradeOf, gradeText, woodOf } from '../grade.js'
+import GradeNext from './GradeNext.vue'
+import GradePace from './GradePace.vue'
 
 // a game in numbers (T284 §4): what is described — a tile each, the number over its word — and the wallet: a line per
 // kind of coin, claimed and accepted, their sum in 🌱 under them; the slot under the tiles is the editor's controls.
-// The grade the accepted coins would give shows only to whom the API hands the scale (the teacher, while it is a draft).
+// The grade the coins give, its small print and the pace by deadlines (grading T394) show only to whom the API hands the
+// scale — the teacher, until it is opened to students.
 // A tile per section that is shown (T319); the coins of cards asked for wait apart, under the sums — they are in none,
 // so their line says its unit and what it waits for (T386)
 const props = defineProps({ counts: Object, coins: Object })
@@ -23,7 +26,7 @@ const tiles = computed(() => Object.keys(WORDS).filter((k) => !FEATURES.includes
   .map((k) => ({ k, n: props.counts[k] || 0, word: plural(props.counts[k] || 0, ...WORDS[k]) })))
 const rows = computed(() => COIN_ORDER.filter((c) => props.coins?.claimed?.[c] || props.coins?.accepted?.[c]))
 const sum = computed(() => ({ claimed: woodOf(props.coins?.claimed), accepted: woodOf(props.coins?.accepted), asked: woodOf(props.coins?.asked) }))
-const grade = computed(() => ({ claimed: gradeOf(sum.value.claimed), accepted: gradeOf(sum.value.accepted) }))
+const grade = computed(() => ({ claimed: gradeOf(sum.value.claimed, goldOf(props.coins?.claimed)), accepted: gradeOf(sum.value.accepted, goldOf(props.coins?.accepted)) }))
 const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
 </script>
 
@@ -43,14 +46,18 @@ const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
       </tbody>
       <tfoot>
         <tr title="кожна наступна монетка вдвічі дорожча: 📎 = 2 🌱, 🥉 = 4, 🥈 = 8, 🥇 = 16, 👑 = 32"><td>разом у 🌱</td><td>{{ fmt(sum.claimed) }}</td><td class="ok">{{ fmt(sum.accepted) }}</td></tr>
-        <tr v-if="grade.claimed !== null" class="grade" :title="vocab.grade.draft ? 'чернетка шкали: бачить лише викладач, поки шкалу не затверджено' : 'за шкалою курсу'">
-          <td>оцінка<span v-if="vocab.grade.draft" class="draft"> · чернетка шкали</span></td><td>≈ {{ grade.claimed }}</td><td class="ok">≈ {{ grade.accepted }}</td>
+        <tr v-if="grade.claimed !== null" class="grade" :title="vocab.grade.draft ? 'за шкалою зі сторінки «Бали»; студентам оцінку ще не відкрито — бачить лише викладач' : 'за шкалою зі сторінки «Бали»'">
+          <td>оцінка<span v-if="vocab.grade.draft" class="draft"> · бачиш лише ти</span></td><td>{{ gradeText(grade.claimed) }}</td><td class="ok">{{ gradeText(grade.accepted) }}</td>
         </tr>
         <tr v-if="sum.asked" class="asked" title="Монетки за картки поза основою: у суму ввійдуть, коли викладач відкриє картку або зарахує запит">
           <td colspan="3">за запитом · {{ fmt(sum.asked) }} 🌱 — чекає викладача</td>
         </tr>
       </tfoot>
     </table>
+    <template v-if="grade.claimed !== null">
+      <GradeNext :coins />
+      <GradePace v-if="coins.trail?.length" :coins />
+    </template>
     </div>
   </div>
 </template>

@@ -1,0 +1,31 @@
+"""A wallet by the labs' deadlines (grading T394): what the game had claimed when each deadline passed — the trail next
+to the grade in «Моя гра». History and a pace, not a grade: the grade is all the coins together at the end of the term.
+A deadline is the student's own — the group's, moved by the teacher's word (core/labs.py)."""
+from datetime import datetime, timezone
+
+from core.labs import due_for, effective, utc
+from core.models.deadline import Deadline, LabMark
+from core.models.history import when
+from core.models.user import User
+from grading import LABS, gold, wood
+from models.game import Claim, Game
+from models.task import Task
+from passport import coins_of
+
+
+async def trail(game: Game, owner: User) -> list[dict]:
+    """A row per lab that counts: its deadline, has it passed, and what was claimed by then — 🌱 and gold cards, at today's prices."""
+    claims = await Claim.find(Claim.game == game.id).to_list()
+    tasks = await Task.find({"slug": {"$in": list({c.task for c in claims})}}).to_list()
+    deadlines = await Deadline.find_all().to_list()
+    marks = {m.lab: m for m in await LabMark.find(LabMark.user == owner.email).to_list()}
+    now, out = datetime.now(timezone.utc), []
+    for n in range(1, LABS + 1):
+        mark = marks.get(n)
+        due = None if mark and mark.open else effective(mark, due_for(deadlines, n, owner.group))  # moved with no date — not passed
+        row = {"lab": n, "due": when(due), "past": bool(due and due <= now)}
+        if row["past"]:
+            had = coins_of([c for c in claims if utc(c.created_at) <= due], tasks)["claimed"]
+            row |= {"wood": wood(had), "gold": gold(had)}
+        out.append(row)
+    return out

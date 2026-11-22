@@ -21,5 +21,6 @@ async def get_vocab(user: User | None = Depends(viewer)):
     seen = settings.grade_scale == "open" or admin
     return vocab() | await options.described(cat) | {
         "kinds": KINDS, "features": {"all": list(features.EXTRAS), "closed": await features.closed(), "free": admin},
-        "grade": {"wood": grading.WOOD, "scale": grading.SCALE if seen else [], "draft": settings.grade_scale != "open"},
+        "grade": {"wood": grading.WOOD, "scale": grading.SCALE if seen else [], "draft": settings.grade_scale != "open",
+                  "gold": grading.GOLD, "labs": grading.LABS},
     }
