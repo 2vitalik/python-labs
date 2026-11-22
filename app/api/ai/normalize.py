@@ -63,6 +63,8 @@ def items(answer: dict, ctx: Ctx, said: str = "") -> list[dict]:
     seen = set()
     for x in answer.get("claims") or []:
         claim(out, x, seen)
+    for x in answer.get("changes") or []:  # T400: till ai/ops.py makes operations of them — the student's to make by hand
+        out.unknown(quote(x), f"зміна наявного ({text(x, 'name') or 'поле'}) — зроби сам", kind="change")
     for x in answer.get("unknown") or []:
         if quote(x) or x.get("why"):
             kind = text(x, "kind")

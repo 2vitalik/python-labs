@@ -12,6 +12,9 @@ HINT = "x-hint"  # a big enum's name for the prompt — shape() reads it; not JS
 FEW = 10  # an enum this small is listed in the shape, a bigger one is named by its hint
 WIDE = 100  # an object shorter than this stays on one line of the shape
 YES = {"true", "так", "yes", "1", "on"}
+CHANGED = ("entity", "window", "level", "rule", "field")  # `changes[].what`: whose
+ACTS = ("set", "rename", "remove")  # `changes[].act`
+PARTS = ("stat", "state", "item", "description", "prop")  # `changes[].part`: which bit of it; "" — the thing whole
 
 
 def obj(**props) -> dict:
@@ -43,12 +46,15 @@ def build(src: Source) -> dict:
                  states=arr(S), claims=arr(claim), same=S, quote=S)
     rule = obj(when=obj(kind=enum(TRIGGERS, "слово зі словника (КОЛИ)"), args=arr(arg)),
                cond=arr(obj(kind=enum(CONDITIONS, "слово зі словника (ЯКЩО)"), **{"not": {"type": "boolean"}}, args=arr(arg))),
-               then=arr(obj(kind=enum(EFFECTS, "слово зі словника (ТО)"), args=arr(arg))), note=S, claims=arr(claim), same=S, quote=S)
+               then=arr(obj(kind=enum(EFFECTS, "слово зі словника (ТО)"), args=arr(arg))), note=S, claims=arr(claim), same=S,
+               replaces=S, quote=S)  # `replaces` (T400) — «П3»: the game's rule this one stands instead of; "" — a new rule
     window = obj(title=S, task=enum((t.slug for t in src.of("window")), "тип вікна зі словника"), description=S, claims=arr(claim),
                  items=arr(obj(title=S, window=S, task=S, note=S)), same=S, quote=S)
     level = obj(title=S, description=S, mode=enum(["", *LEVEL[0]["options"]]), count=S, size=S, claims=arr(claim), same=S, quote=S)
     return obj(field=field, entities=arr(entity), rules=arr(rule), windows=arr(window), levels=arr(level),
                claims=arr(obj(slug=S, params=arr(arg), quote=S)),
+               # T400: what the student says to change or remove of what the game has — ai/ops.py tells which of these it can do
+               changes=arr(obj(what=enum(CHANGED), name=S, act=enum(ACTS), part=enum(["", *PARTS]), key=S, value=S, quote=S)),
                # `kind` (T392): plan — not in the game yet · change — of what the game has, the student's to make · "" — not laid
                unknown=arr(obj(quote=S, why=S, kind=enum(["", "plan", "change"]), candidates=arr(S))))
 

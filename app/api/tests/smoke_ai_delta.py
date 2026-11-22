@@ -112,7 +112,7 @@ with TestClient(main.app) as c:
 
     # the game of the second example, through the forms' routes
     new(c, "field", props={"control": ["direct"]})
-    player, wall, coin = new(c, "entity", "Гравець", role="player"), new(c, "entity", "Стіна", role="static"), new(c, "entity", "Монета", role="pickup", description="Лежить на полі")
+    player, wall, coin = new(c, "entity", "Гравець", role="player", stats=[{"key": "speed", "value": "1"}]), new(c, "entity", "Стіна", role="static"), new(c, "entity", "Монета", role="pickup", description="Лежить на полі")
     door = new(c, "entity", "Двері", role="gate", states=["зачинені", "відчинені"])
     menu_win, game_win = new(c, "window", "Головне меню", task="main-menu"), new(c, "window", "Гра", task="game-screen")
     main_menu = new(c, "menu", "Меню «Головне меню»", window=menu_win, items=[{"title": "Грати", "window": game_win}, {"title": "Вийти"}])
@@ -144,8 +144,10 @@ with TestClient(main.app) as c:
     keys = [it["key"] for it in d["items"]]
     check("every item: on, differs, like, loose, made", all({"on", "differs", "like", "loose", "made"} <= set(it) for it in d["items"]))
     unknown = [it for it in d["items"] if it["group"] == "unknown"]
-    check("only the example's own two «не розпізнано», kinds «» and «change»", [(u["quote"], u["data"]["kind"]) for u in unknown]
-          == [(x["quote"], x["kind"]) for x in EX["answer"]["unknown"]], [u["data"] for u in unknown])
+    # T400: till ai/ops.py makes operations of `changes`, each is a «зроби сам» line
+    check("only the example's own «не розпізнано», and a line per change", [(u["quote"], u["data"]["kind"]) for u in unknown if u["data"]["kind"] != "change"]
+          == [(x["quote"], x["kind"]) for x in EX["answer"]["unknown"]]
+          and [u["quote"] for u in unknown if u["data"]["kind"] == "change"] == [x["quote"] for x in EX["answer"]["changes"]], [u["data"] for u in unknown])
     ghost, gold, pl = item(d, "entity", "Привид"), item(d, "entity", "Золото"), item(d, "entity", "Гравець")
     check("Привид: open, new", ghost["state"] == "open" and ghost["on"] == "" and ghost["like"] is None and ghost["made"] == "", ghost)
     check("Золото: open, like → Монета", gold["state"] == "open" and gold["like"] == {"ref": f"p-{coin}", "title": "Монета"}, gold)
@@ -153,7 +155,7 @@ with TestClient(main.app) as c:
           and pl["data"] == {"title": "Гравець", "role": "player", "stats": [{"key": "lives", "value": "3"}]}
           and pl["hint"] == "уже є в грі — додасться лише нове" and pl["differs"] == [] and pl["like"] is None, pl)
     rs = [it for it in d["items"] if it["group"] == "rule"]
-    check("three rules, open, names resolved, new", [r["state"] for r in rs] == ["open"] * 3 and all(r["on"] == "" for r in rs)
+    check("four rules, open, names resolved, new — the fourth stands instead of П2", [r["state"] for r in rs] == ["open"] * 4 and all(r["on"] == "" for r in rs)
           and rs[0]["data"]["then"][0]["a"] == "Привид" and rs[1]["data"]["when"] == {"kind": "contact", "a": "Привид", "b": "Гравець"}
           and rs[2]["data"]["then"][1] == {"kind": "window", "window": "Поразка"}, [r["data"] for r in rs])
     lose = item(d, "window", "Поразка")
@@ -166,13 +168,13 @@ with TestClient(main.app) as c:
     states = {it["key"]: it["state"] for it in a["draft"]["items"]}
     check("apply all → added, extended 1, nothing skipped", all(s == "added" for k, s in states.items() if not k.startswith("u"))
           and a["added"]["extended"] == 1 and a["skipped"] == [], (states, a["added"], a["skipped"]))
-    check("the player has lives 3 and nothing else changed", doc(player)["stats"] == [{"key": "lives", "label": "Життя", "value": "3", "unit": ""}]
+    check("the player has lives 3 and nothing else changed", doc(player)["stats"] == [{"key": "speed", "label": "Швидкість", "value": "1", "unit": "кл/тік"}, {"key": "lives", "label": "Життя", "value": "3", "unit": ""}]
           and doc(player)["role"] == "player", doc(player))
     titles = [(p["kind"], p["title"]) for p in mongo[DB].game_parts.find({"game": ObjectId(gid)})]
     check("nothing doubled: one of each, the new ones and a menu for «Поразка»", len(titles) == len(set(titles)) == 12
           and ("menu", "Меню «Поразка»") in titles, titles)
     rows = list(mongo[DB].history.find({"coll": "game_parts", "doc_id": ObjectId(player)}))
-    check("history: the player's stats as a change", any("stats" in r["changes"] and r["changes"]["stats"]["old"] == [] for r in rows), rows)
+    check("history: the player's stats as a change", any("stats" in r["changes"] and r["changes"]["stats"]["old"] == [{"key": "speed", "label": "Швидкість", "value": "1", "unit": "кл/тік"}] for r in rows), rows)
     check("the lives' auto-card on the player", mongo[DB].claims.find_one({"game": ObjectId(gid), "part": player, "task": "stat-lives", "auto": True}))
     after = counts(gid)
     a = apply(c, d, keys)
@@ -196,7 +198,7 @@ with TestClient(main.app) as c:
     check("a description where there is none", wl["state"] == "open" and wl["data"].get("description") == "Через неї не пройти", wl)
     check("…not over one there is", "description" not in cn["data"] and cn["data"]["states"] == ["зникла"], cn)
     a = apply(c, d, [pl["key"], dr["key"], wl["key"], cn["key"]])
-    check("applied: lives untouched, states merged, descriptions", doc(player)["stats"][0]["value"] == "3" and doc(player)["states"] == ["невразливий"]
+    check("applied: lives untouched, states merged, descriptions", doc(player)["stats"][1]["value"] == "3" and doc(player)["states"] == ["невразливий"]
           and doc(door)["states"] == ["зачинені", "відчинені", "замкнені"] and doc(wall)["description"] == "Через неї не пройти"
           and doc(coin)["description"] == "Лежить на полі" and a["added"]["extended"] == 4, (a["added"], doc(door)["states"]))
     d = ask_cards(c, answer(entities=[ent("Гравець", "player", stats=[{"key": "lives", "value": "5", "unit": ""}])]))

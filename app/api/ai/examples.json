@@ -5,124 +5,63 @@
     "answer": {
       "field": {"topology": "", "view": "", "time": [], "control": ["direct"], "gravity": "", "wrap": "", "size": "17×7", "quote": "Поле 17 на 7"},
       "entities": [
-        {"title": "Гравець", "role": "player", "icon": "", "description": "Ходить стрілками на одну клітинку за раз", "stats": [], "states": [], "claims": [], "same": "",
-         "quote": "Гравець ходить стрілками на одну клітинку за раз"},
-        {"title": "Стіна", "role": "static", "icon": "", "description": "Через неї не пройти", "stats": [], "states": [], "claims": [], "same": "",
-         "quote": "Є стіни, через них не пройти"},
-        {"title": "Ключ", "role": "pickup", "icon": "", "description": "Зникає, коли на нього наступити; відчиняє двері", "stats": [], "states": [], "claims": [], "same": "",
-         "quote": "По лабіринту лежать ключі"},
-        {"title": "Двері", "role": "gate", "icon": "", "description": "Відчиняються, коли зібрано ключ", "stats": [], "states": ["зачинені", "відчинені"], "claims": [], "same": "",
-         "quote": "він зникає, і відчиняються двері"},
-        {"title": "Вихід", "role": "gate", "icon": "", "description": "Відкривається, коли зібрано всі ключі", "stats": [], "states": ["зачинений", "відчинений"], "claims": [], "same": "",
-         "quote": "Коли зібрав усі ключі, відкривається вихід"}
+        {"title": "Гравець", "role": "player", "icon": "", "description": "Ходить стрілками на одну клітинку за раз", "stats": [], "states": [], "claims": [], "same": "", "quote": "Гравець ходить стрілками на одну клітинку за раз"},
+        {"title": "Стіна", "role": "static", "icon": "", "description": "Через неї не пройти", "stats": [], "states": [], "claims": [], "same": "", "quote": "Є стіни, через них не пройти"},
+        {"title": "Ключ", "role": "pickup", "icon": "", "description": "Зникає, коли на нього наступити; відчиняє двері", "stats": [], "states": [], "claims": [], "same": "", "quote": "По лабіринту лежать ключі"},
+        {"title": "Двері", "role": "gate", "icon": "", "description": "Відчиняються, коли зібрано ключ", "stats": [], "states": ["зачинені", "відчинені"], "claims": [], "same": "", "quote": "він зникає, і відчиняються двері"},
+        {"title": "Вихід", "role": "gate", "icon": "", "description": "Відкривається, коли зібрано всі ключі", "stats": [], "states": ["зачинений", "відчинений"], "claims": [], "same": "", "quote": "Коли зібрав усі ключі, відкривається вихід"}
       ],
       "rules": [
-        {"when": {"kind": "input", "args": [{"name": "action", "value": "↑"}, {"name": "a", "value": "Гравець"}]}, "cond": [],
-         "then": [{"kind": "move", "args": [{"name": "a", "value": "@a"}, {"name": "dir", "value": "up"}]}],
-         "note": "так само ↓ ← →", "claims": [{"slug": "move-4dir", "params": []}], "same": "",
-         "quote": "Гравець ходить стрілками на одну клітинку за раз"},
-        {"when": {"kind": "contact", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Стіна"}]}, "cond": [],
-         "then": [{"kind": "block", "args": []}],
-         "note": "", "claims": [{"slug": "impassable-cells", "params": []}], "same": "",
-         "quote": "Є стіни, через них не пройти"},
-        {"when": {"kind": "enter", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Ключ"}]}, "cond": [],
-         "then": [{"kind": "disappear", "args": [{"name": "a", "value": "@b"}]},
-                  {"kind": "counter", "args": [{"name": "name", "value": "ключів"}, {"name": "n", "value": "1"}]},
-                  {"kind": "set_state", "args": [{"name": "a", "value": "Двері"}, {"name": "s", "value": "відчинені"}]}],
-         "note": "", "claims": [{"slug": "key-and-door", "params": []}], "same": "",
-         "quote": "наступив на ключ — він зникає, і відчиняються двері"},
-        {"when": {"kind": "all_gone", "args": [{"name": "a", "value": "Ключ"}]}, "cond": [],
-         "then": [{"kind": "set_state", "args": [{"name": "a", "value": "Вихід"}, {"name": "s", "value": "відчинений"}]}],
-         "note": "", "claims": [], "same": "",
-         "quote": "Коли зібрав усі ключі, відкривається вихід"},
-        {"when": {"kind": "enter", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Вихід"}]},
-         "cond": [{"kind": "state", "not": false, "args": [{"name": "a", "value": "@b"}, {"name": "s", "value": "відчинений"}]}],
-         "then": [{"kind": "win", "args": []}, {"kind": "window", "args": [{"name": "window", "value": "Перемога"}]}],
-         "note": "", "claims": [{"slug": "reach-exit", "params": []}], "same": "",
-         "quote": "зайшов у вихід — перемога, показується вікно «Перемога»"}
+        {"when": {"kind": "input", "args": [{"name": "action", "value": "↑"}, {"name": "a", "value": "Гравець"}]}, "cond": [], "then": [{"kind": "move", "args": [{"name": "a", "value": "@a"}, {"name": "dir", "value": "up"}]}], "note": "так само ↓ ← →", "claims": [{"slug": "move-4dir", "params": []}], "same": "", "replaces": "", "quote": "Гравець ходить стрілками на одну клітинку за раз"},
+        {"when": {"kind": "contact", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Стіна"}]}, "cond": [], "then": [{"kind": "block", "args": []}], "note": "", "claims": [{"slug": "impassable-cells", "params": []}], "same": "", "replaces": "", "quote": "Є стіни, через них не пройти"},
+        {"when": {"kind": "enter", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Ключ"}]}, "cond": [], "then": [{"kind": "disappear", "args": [{"name": "a", "value": "@b"}]}, {"kind": "counter", "args": [{"name": "name", "value": "ключів"}, {"name": "n", "value": "1"}]}, {"kind": "set_state", "args": [{"name": "a", "value": "Двері"}, {"name": "s", "value": "відчинені"}]}], "note": "", "claims": [{"slug": "key-and-door", "params": []}], "same": "", "replaces": "", "quote": "наступив на ключ — він зникає, і відчиняються двері"},
+        {"when": {"kind": "all_gone", "args": [{"name": "a", "value": "Ключ"}]}, "cond": [], "then": [{"kind": "set_state", "args": [{"name": "a", "value": "Вихід"}, {"name": "s", "value": "відчинений"}]}], "note": "", "claims": [], "same": "", "replaces": "", "quote": "Коли зібрав усі ключі, відкривається вихід"},
+        {"when": {"kind": "enter", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Вихід"}]}, "cond": [{"kind": "state", "not": false, "args": [{"name": "a", "value": "@b"}, {"name": "s", "value": "відчинений"}]}], "then": [{"kind": "win", "args": []}, {"kind": "window", "args": [{"name": "window", "value": "Перемога"}]}], "note": "", "claims": [{"slug": "reach-exit", "params": []}], "same": "", "replaces": "", "quote": "зайшов у вихід — перемога, показується вікно «Перемога»"}
       ],
       "windows": [
-        {"title": "Головне меню", "task": "main-menu", "description": "", "claims": [],
-         "items": [{"title": "Грати", "window": "Гра", "task": "", "note": ""}, {"title": "Вийти", "window": "", "task": "", "note": ""}], "same": "",
-         "quote": "На старті головне меню: «Грати» і «Вийти»"},
-        {"title": "Гра", "task": "game-screen", "description": "Лабіринт; збоку — скільки ключів зібрано", "claims": [{"slug": "goal-counter", "params": []}], "items": [], "same": "",
-         "quote": "Збоку показую, скільки ключів зібрано"},
-        {"title": "Перемога", "task": "end-screen", "description": "", "claims": [], "items": [], "same": "",
-         "quote": "показується вікно «Перемога»"}
+        {"title": "Головне меню", "task": "main-menu", "description": "", "claims": [], "items": [{"title": "Грати", "window": "Гра", "task": "", "note": ""}, {"title": "Вийти", "window": "", "task": "", "note": ""}], "same": "", "quote": "На старті головне меню: «Грати» і «Вийти»"},
+        {"title": "Гра", "task": "game-screen", "description": "Лабіринт; збоку — скільки ключів зібрано", "claims": [{"slug": "goal-counter", "params": []}], "items": [], "same": "", "quote": "Збоку показую, скільки ключів зібрано"},
+        {"title": "Перемога", "task": "end-screen", "description": "", "claims": [], "items": [], "same": "", "quote": "показується вікно «Перемога»"}
       ],
       "levels": [
-        {"title": "Лабіринт", "description": "Один лабіринт, намальований вручну", "mode": "hand", "count": "1", "size": "17×7", "claims": [], "same": "",
-         "quote": "лабіринт один, малював сам"}
+        {"title": "Лабіринт", "description": "Один лабіринт, намальований вручну", "mode": "hand", "count": "1", "size": "17×7", "claims": [], "same": "", "quote": "лабіринт один, малював сам"}
       ],
       "claims": [],
+      "changes": [],
       "unknown": [
-        {"quote": "Потім ще хочу зробити туман війни і, може, збереження",
-         "why": "це план, а не те, що вже є в грі, — додай, коли зробиш", "kind": "plan",
-         "candidates": ["fog-of-war", "save-game"]}
+        {"quote": "Потім ще хочу зробити туман війни і, може, збереження", "why": "це план, а не те, що вже є в грі, — додай, коли зробиш", "kind": "plan", "candidates": ["fog-of-war", "save-game"]}
       ]
     }
   },
   {
-    "have": {
-      "base": "своя", "empty": false,
-      "field": ["керування: клавіші = рух аватара"],
-      "entities": [
-        {"title": "Гравець", "role": "гравець", "stats": [], "states": []},
-        {"title": "Стіна", "role": "стіна / статика", "stats": [], "states": []},
-        {"title": "Монета", "role": "предмет / бонус", "stats": [], "states": []},
-        {"title": "Двері", "role": "двері / барʼєр", "stats": [], "states": ["зачинені", "відчинені"]}
-      ],
-      "rules": [
-        {"n": "П1", "text": "КОЛИ Гравець × Стіна → ТО блок"},
-        {"n": "П2", "text": "КОЛИ Гравець стає на Монета → ТО зникає Монета · очки +1"}
-      ],
-      "windows": [
-        {"title": "Головне меню", "type": "головне меню", "items": ["Грати → Гра", "Вийти"]},
-        {"title": "Гра", "type": "ігровий екран", "items": []}
-      ],
-      "levels": [],
-      "has": {"win": false, "lose": false, "controls": true}
-    },
+    "have": {"base": "своя", "empty": false, "field": ["керування: клавіші = рух аватара"], "entities": [{"title": "Гравець", "role": "гравець", "stats": ["Швидкість 1 кл/тік"], "states": []}, {"title": "Стіна", "role": "стіна / статика", "stats": [], "states": []}, {"title": "Монета", "role": "предмет / бонус", "stats": [], "states": []}, {"title": "Двері", "role": "двері / барʼєр", "stats": [], "states": ["зачинені", "відчинені"]}], "rules": [{"n": "П1", "text": "КОЛИ Гравець × Стіна → ТО блок"}, {"n": "П2", "text": "КОЛИ Гравець стає на Монета → ТО зникає Монета · очки +1"}], "windows": [{"title": "Головне меню", "type": "головне меню", "items": ["Грати → Гра", "Вийти"]}, {"title": "Гра", "type": "ігровий екран", "items": []}], "levels": [], "has": {"win": false, "lose": false, "controls": true}},
     "tag": "outline",
-    "text": "## Сутності\n- **Привид** — ворог, ганяється за Гравцем.\n- **Золото** — лежить на полі, його можна підібрати.\n- У Гравця 3 життя.\n\n## Правила\n- Коли Привид ловить Гравця, то мінус одне життя.\n- Коли життя скінчились, то поразка й показується вікно «Поразка».\n- Коли Гравець підбирає Золото, то плюс 10 очок (?)\n\n## Вікна й переходи\n- **Поразка** — напис «Гру закінчено» і кнопка «В головне меню».\n\n## Зміни наявного\n- Двері: у грі є, тепер прибрано.",
+    "text": "## Сутності\n- **Привид** — ворог, ганяється за Гравцем.\n- **Золото** — лежить на полі, його можна підібрати.\n- У Гравця 3 життя.\n\n## Правила\n- Коли Привид ловить Гравця, то мінус одне життя.\n- Коли життя скінчились, то поразка й показується вікно «Поразка».\n- Коли Гравець підбирає Золото, то плюс 10 очок (?)\n\n## Вікна й переходи\n- **Поразка** — напис «Гру закінчено» і кнопка «В головне меню».\n\n## Зміни наявного\n- **Двері** — прибрати: у грі є, тепер їх нема.\n- **Гравець** — швидкість: у грі 1, тепер 2.\n- Правило П2 — за Монету тепер +5 очок, а не +1.\n- **Головне меню** — пункт «Вийти» тепер зветься «Вихід».",
     "answer": {
       "field": {"topology": "", "view": "", "time": [], "control": [], "gravity": "", "wrap": "", "size": "", "quote": ""},
       "entities": [
-        {"title": "Привид", "role": "enemy", "icon": "", "description": "Ганяється за Гравцем", "stats": [], "states": [], "claims": [], "same": "",
-         "quote": "Привид — ворог, ганяється за Гравцем"},
-        {"title": "Золото", "role": "pickup", "icon": "", "description": "Лежить на полі, його можна підібрати", "stats": [], "states": [], "claims": [], "same": "Монета",
-         "quote": "Золото — лежить на полі, його можна підібрати"},
-        {"title": "Гравець", "role": "player", "icon": "", "description": "", "stats": [{"key": "lives", "value": "3", "unit": ""}], "states": [], "claims": [], "same": "",
-         "quote": "У Гравця 3 життя"}
+        {"title": "Привид", "role": "enemy", "icon": "", "description": "Ганяється за Гравцем", "stats": [], "states": [], "claims": [], "same": "", "quote": "Привид — ворог, ганяється за Гравцем"},
+        {"title": "Золото", "role": "pickup", "icon": "", "description": "Лежить на полі, його можна підібрати", "stats": [], "states": [], "claims": [], "same": "Монета", "quote": "Золото — лежить на полі, його можна підібрати"},
+        {"title": "Гравець", "role": "player", "icon": "", "description": "", "stats": [{"key": "lives", "value": "3", "unit": ""}], "states": [], "claims": [], "same": "", "quote": "У Гравця 3 життя"}
       ],
       "rules": [
-        {"when": {"kind": "tick", "args": []}, "cond": [],
-         "then": [{"kind": "move", "args": [{"name": "a", "value": "Привид"}, {"name": "dir", "value": "toward"}]}],
-         "note": "", "claims": [{"slug": "chase-player", "params": []}], "same": "",
-         "quote": "Привид — ворог, ганяється за Гравцем"},
-        {"when": {"kind": "contact", "args": [{"name": "a", "value": "Привид"}, {"name": "b", "value": "Гравець"}]}, "cond": [],
-         "then": [{"kind": "lives", "args": [{"name": "n", "value": "-1"}]}],
-         "note": "", "claims": [], "same": "",
-         "quote": "Коли Привид ловить Гравця, то мінус одне життя"},
-        {"when": {"kind": "counter", "args": [{"name": "name", "value": "життя"}, {"name": "op", "value": "<="}, {"name": "n", "value": "0"}]}, "cond": [],
-         "then": [{"kind": "lose", "args": []}, {"kind": "window", "args": [{"name": "window", "value": "Поразка"}]}],
-         "note": "", "claims": [{"slug": "player-death", "params": []}], "same": "",
-         "quote": "Коли життя скінчились, то поразка й показується вікно «Поразка»"}
+        {"when": {"kind": "tick", "args": []}, "cond": [], "then": [{"kind": "move", "args": [{"name": "a", "value": "Привид"}, {"name": "dir", "value": "toward"}]}], "note": "", "claims": [{"slug": "chase-player", "params": []}], "same": "", "replaces": "", "quote": "Привид — ворог, ганяється за Гравцем"},
+        {"when": {"kind": "contact", "args": [{"name": "a", "value": "Привид"}, {"name": "b", "value": "Гравець"}]}, "cond": [], "then": [{"kind": "lives", "args": [{"name": "n", "value": "-1"}]}], "note": "", "claims": [], "same": "", "replaces": "", "quote": "Коли Привид ловить Гравця, то мінус одне життя"},
+        {"when": {"kind": "counter", "args": [{"name": "name", "value": "життя"}, {"name": "op", "value": "<="}, {"name": "n", "value": "0"}]}, "cond": [], "then": [{"kind": "lose", "args": []}, {"kind": "window", "args": [{"name": "window", "value": "Поразка"}]}], "note": "", "claims": [{"slug": "player-death", "params": []}], "same": "", "replaces": "", "quote": "Коли життя скінчились, то поразка й показується вікно «Поразка»"},
+        {"when": {"kind": "enter", "args": [{"name": "a", "value": "Гравець"}, {"name": "b", "value": "Монета"}]}, "cond": [], "then": [{"kind": "disappear", "args": [{"name": "a", "value": "@b"}]}, {"kind": "score", "args": [{"name": "n", "value": "5"}]}], "note": "", "claims": [], "same": "", "replaces": "П2", "quote": "Правило П2 — за Монету тепер +5 очок, а не +1"}
       ],
       "windows": [
-        {"title": "Поразка", "task": "end-screen", "description": "Напис «Гру закінчено»", "claims": [],
-         "items": [{"title": "В головне меню", "window": "Головне меню", "task": "", "note": ""}], "same": "",
-         "quote": "Поразка — напис «Гру закінчено» і кнопка «В головне меню»"}
+        {"title": "Поразка", "task": "end-screen", "description": "Напис «Гру закінчено»", "claims": [], "items": [{"title": "В головне меню", "window": "Головне меню", "task": "", "note": ""}], "same": "", "quote": "Поразка — напис «Гру закінчено» і кнопка «В головне меню»"}
       ],
       "levels": [],
       "claims": [],
+      "changes": [
+        {"what": "entity", "name": "Двері", "act": "remove", "part": "", "key": "", "value": "", "quote": "Двері — прибрати: у грі є, тепер їх нема"},
+        {"what": "entity", "name": "Гравець", "act": "set", "part": "stat", "key": "speed", "value": "2", "quote": "Гравець — швидкість: у грі 1, тепер 2"},
+        {"what": "window", "name": "Головне меню", "act": "rename", "part": "item", "key": "Вийти", "value": "Вихід", "quote": "Головне меню — пункт «Вийти» тепер зветься «Вихід»"}
+      ],
       "unknown": [
-        {"quote": "Коли Гравець підбирає Золото, то плюс 10 очок (?)",
-         "why": "число під сумнівом і не уточнене — додай це правило сам, коли знатимеш точно", "kind": "",
-         "candidates": []},
-        {"quote": "Двері: у грі є, тепер прибрано",
-         "why": "помічник нічого не видаляє — прибери «Двері» сам у «Сутностях»", "kind": "change",
-         "candidates": []}
+        {"quote": "Коли Гравець підбирає Золото, то плюс 10 очок (?)", "why": "число під сумнівом і не уточнене — додай це правило сам, коли знатимеш точно", "kind": "", "candidates": []}
       ]
     }
   }
