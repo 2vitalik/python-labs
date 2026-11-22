@@ -73,7 +73,7 @@ export function summaryOf(d) {
   const n = d.items.length, c = tally(d)
   if (!n) return 'нового не знайшов'  // a repeat of what the game has: the folded line must say it, nobody opens «0 пропозицій»
   const parts = [[c.added, 'додано'], [c.changed, 'змінено'], [c.removed, 'видалено'], [c.rejected, 'відхилено'], [c.exists, 'уже є'],
-    [c.change, 'зробиш сам'], [c.plan, 'у планах'], [c.unknown, 'не розпізнано'], [c.away, 'прибрано'], [c.open, 'чекають']]
+    [c.change, 'зробиш сам'], [c.plan, 'у планах'], [c.unknown, 'не розпізнано'], [c.away, 'прибрано'], [c.open, plural(c.open, 'чекає', 'чекають', 'чекають')]]
   const said = parts.filter(([k]) => k).map(([k, w]) => `${k} ${w}`).join(' · ')
   return `${n} ${plural(n, 'пропозиція', 'пропозиції', 'пропозицій')}${said ? `: ${said}` : ''}`
 }

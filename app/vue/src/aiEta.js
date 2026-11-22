@@ -1,16 +1,19 @@
 import { ai } from './ai.js'
 
-// how long the helper usually thinks (T400): the server's line a + b·size with its band (`ai.eta`), said in round words,
-// and how long it did think — a draft's `took`
+// how long the helper usually thinks (T400): the server's line a + b·size + c·things with its band (`ai.eta`; things — how
+// many parts and rules the game has: the model reads them all), said in round words, and how long it did think — a draft's `took`
 const round5 = (s) => Math.max(5, Math.round(s / 5) * 5)
-export const secs = (s) => (s < 60 ? `${Math.round(s)} с` : `${Math.floor(s / 60)} хв ${String(Math.round(s % 60)).padStart(2, '0')} с`)
+export function secs(s) {
+  const t = Math.round(s), m = Math.floor(t / 60), r = t % 60
+  return m ? `${m} хв${r ? ` ${r} с` : ''}` : `${t} с`
+}
 export const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 
 // {lo, hi} seconds for a step (outline · cards · direct) of `size` characters; null — nothing to tell it by
 export function etaOf(step, size) {
   const e = ai.eta?.[step]
   if (!e || !size) return null
-  const t = e.a + e.b * size, lo = round5(t * e.lo)
+  const t = e.a + e.b * size + (e.c || 0) * (ai.things || 0), lo = round5(t * e.lo)
   return { lo, hi: Math.max(round5(t * e.hi), lo + 5) }
 }
 export const span = (e) => (e.hi < 60 ? `${e.lo}–${e.hi} с` : `${secs(e.lo)} – ${secs(e.hi)}`)

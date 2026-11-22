@@ -24,10 +24,11 @@ const real = {
 const mocked = () => import.meta.env.DEV && new URLSearchParams(location.search).get('ai') === 'mock'
 const api = Object.fromEntries(Object.keys(real).map((k) => [k, (...a) => (mocked() ? mockApi : real)[k](...a)]))
 
-// eta — how long a step usually takes: {outline, cards, direct}, each {a, b, lo, hi, n} (aiEta.js); busy_for — seconds the
+// eta — how long a step usually takes: {outline, cards, direct}, each {a, b, c, lo, hi, n}, things — the game's parts and
+// rules, counted (aiEta.js); busy_for — seconds the
 // request on the way has been running, as the server counts them
 export const ai = reactive({ mode: 'off', why: 'off', busy: false, busy_for: null, busy_step: '', left_today: null, left_total: null, max_chars: 4000,
-  direct_chars: 600, outline_chars: 6000, eta: null, drafts: [] })
+  direct_chars: 600, outline_chars: 6000, eta: null, things: 0, drafts: [] })
 export const aiShown = computed(() => ai.why !== 'off')
 
 // no answer, a 404 before the backend is there, an error — the same as «off»: no switch, nothing red. Nothing on the way

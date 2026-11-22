@@ -38,6 +38,13 @@ export function provideRound(props, ed) {
       if (r.skipped?.length) round.error = `Не додано: ${r.skipped.slice(0, 5).join('; ')}`
     }),
     mark: (keys, state) => run(keys, () => mark(d(), keys, state)),
+    // a thing added from here and then deleted on the page: one click reopens the row and adds it again
+    again: (key) => run([key], async () => {
+      await mark(d(), [key], 'open')
+      const r = await apply(d(), [key])
+      await ed.changed()
+      if (r.skipped?.length) round.error = `Не додано: ${r.skipped.slice(0, 5).join('; ')}`
+    }),
     sweep: (keys) => run(keys, async () => { await mark(d(), keys, 'rejected'); round.swept = keys }),
     // an operation goes alone (contract 3); the game changed since the card was made — nothing written, its line on the row
     change: (key) => run([key], async () => {

@@ -17,13 +17,14 @@ const own = (el) => [...el.childNodes].filter((n) => !/^(UL|OL)$/.test(n.nodeNam
 // a line as words alone: a question's `line` is the Markdown source, the page's — the text it became
 const flat = (s) => s.replace(/^\s*(?:[-*+]|\d+\.)\s+/, '').replace(/[*_`]/g, '').replace(/\s+/g, ' ').trim()
 const tag = (doc, cls, text) => Object.assign(doc.createElement('span'), { className: cls, textContent: text })
-// marks — [{key, n, line, answer}] of «Уточни» (T400): the doubtful line a question is about wears its number; answered — it
-// is settled, the answer under it
+// marks — [{key, n, line, answer}] of «Уточни» (T400): the line a question is about wears its number — a doubtful one, or
+// one about a thing named otherwise («Скелет (у тебе — «мертвяк»)», no «(?)» in it); answered — it is settled, the answer under it
 function lit(html, marks) {
   const doc = new DOMParser().parseFromString(html, 'text/html')
   for (const el of doc.body.querySelectorAll('li, p')) {
-    if ((el.tagName === 'P' && el.closest('li')) || !DOUBT.test(own(el))) continue
+    if (el.tagName === 'P' && el.closest('li')) continue
     const m = marks.find((x) => x.line && flat(x.line) === flat(own(el)))
+    if (!m && !DOUBT.test(own(el))) continue
     el.classList.add(m?.answer ? 'settled' : 'doubt')
     if (!m) continue
     el.dataset.q = m.key

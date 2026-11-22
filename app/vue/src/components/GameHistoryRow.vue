@@ -9,7 +9,8 @@ import IconChevron from '@core/components/IconChevron.vue'
 // one change of a game: when · who · what · done · which fields; a click unfolds «було → стало», a field a line
 const props = defineProps({ row: { type: Object, required: true } })
 const open = ref(false)
-const act = computed(() => ACTIONS[props.row.action] || ACTIONS.changed)
+// a request to the helper (T400) is no thing added: its row tells the text, the outline, what became of the proposals
+const act = computed(() => (props.row.coll === 'game_drafts' ? { word: 'запит', cls: 'text-secondary' } : ACTIONS[props.row.action] || ACTIONS.changed))
 const role = computed(() => ROLES[props.row.actor.role] || ROLES.system)
 const exact = computed(() => new Date(props.row.at).toLocaleString('uk-UA', { dateStyle: 'long', timeStyle: 'short' }))
 const both = computed(() => !['added', 'deleted'].includes(props.row.action))  // a new or a gone object has one side only

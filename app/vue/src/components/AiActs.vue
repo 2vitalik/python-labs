@@ -38,7 +38,7 @@ const ask = () => (round.asking = asking.value ? '' : props.item.key)
         <Icon :name="off.icon" /> {{ off.act }}</button>
     </template>
     <span v-else-if="look === 'gone'" class="state">додано, але в грі вже нема ·
-      <button type="button" class="ai-link" :disabled="round.busy" @click="round.mark([item.key], 'open')">додати знову</button></span>
+      <button type="button" class="ai-link" :disabled="round.busy" @click="round.again(item.key)">додати знову</button></span>
     <span v-else-if="look === 'removed'" class="state"><Icon name="trash" /> видалено</span>
     <span v-else-if="item.state === 'added'" class="state done"><Icon name="done" /> {{ op ? DONE[item.data.act] : 'додано' }}
       <button v-if="item.made" type="button" class="ai-link" @click="jump(item.made)">показати <Icon name="arrow" /></button>

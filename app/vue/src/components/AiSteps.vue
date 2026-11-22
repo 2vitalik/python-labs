@@ -6,13 +6,14 @@ import { wait } from '../ai.js'
 
 // where a round of «Описати словами» stands (T400): текст → конспект → картки, a short text — текст → картки. The steps
 // behind are ticked, the one the student is at is marked; the step a failed ask stopped at is crossed, the cards of an
-// outline closed without them are struck. Quiet, no clicks
+// outline closed without them are struck. The numbers are the helper's steps, as the tips count them («крок 1 із 2»): the
+// text is the student's own, always done. Quiet, no clicks
 const props = defineProps({ draft: Object })
 const steps = computed(() => {
   const d = props.draft, names = d.mode === 'outline' ? ['Текст', 'Конспект', 'Картки'] : ['Текст', 'Картки']
   const at = d.error || (d.stage === 'outline' && wait.what !== `cards:${d.id}`) ? 1 : names.length - 1
   const now = d.error ? 'failed' : d.stage === 'dropped' ? 'off' : 'now'
-  return names.map((name, i) => ({ name, n: i + 1, state: i < at ? 'done' : i === at ? now : 'next' }))
+  return names.map((name, i) => ({ name, n: i, state: i < at ? 'done' : i === at ? now : 'next' }))
 })
 </script>
 

@@ -17,7 +17,8 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const draft = (id) => open().drafts.find((d) => d.id === id)
 const fail = (message, status) => Object.assign(new Error(message), { status })
 const SECTION = { field: 'field', entity: 'entities', rule: 'rules', window: 'windows', level: 'levels', claim: 'zone-game-logic' }  // «показати →» without real ids
-const ETA = { outline: { a: 5.1, b: 0.0072, lo: 0.8, hi: 1.25, n: 0 }, cards: { a: 7.9, b: 0.0265, lo: 0.8, hi: 1.25, n: 0 }, direct: { a: 7.9, b: 0.0265, lo: 0.8, hi: 1.25, n: 0 } }
+const ETA = { outline: { a: 5.1, b: 0.0072, c: 0.38, lo: 0.8, hi: 1.25, n: 0 }, cards: { a: 7.9, b: 0.0265, c: 0.35, lo: 0.8, hi: 1.25, n: 0 },
+  direct: { a: 7.9, b: 0.0265, c: 0.35, lo: 0.8, hi: 1.25, n: 0 } }
 
 const JOBS = {
   ask(text, mode) {
@@ -44,7 +45,7 @@ function finish() {
 }
 function open() {
   db ??= JSON.parse(sessionStorage.getItem(KEY) || 'null') || { mode: 'on', why: '', busy: false, left_today: 8, left_total: 52, per_day: 10,
-    max_chars: 4000, direct_chars: 600, outline_chars: 6000, eta: ETA, drafts: [maze('m1'), older()], n: 1, late: null, since: 0, step: '' }
+    max_chars: 4000, direct_chars: 600, outline_chars: 6000, eta: ETA, things: 5, drafts: [maze('m1'), older()], n: 1, late: null, since: 0, step: '' }
   if (db.late && !timer) timer = setTimeout(finish, Math.max(0, db.late.until - Date.now()))
   return db
 }
