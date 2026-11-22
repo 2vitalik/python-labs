@@ -17,6 +17,9 @@ export const allOf = (coins) => Object.fromEntries([...new Set([...Object.keys(c
 // where grades begin and end on the scale: 60 and 100
 const first = () => scale()[1]?.[1], top = () => scale().at(-1)?.[1]
 
+// a grade as the pages write it: whole, and under the first mark not a grade yet
+export const gradeText = (g) => (g < first() ? `< ${first()}` : String(Math.floor(g + 1e-9)))
+
 // 🌱 and gold cards → the grade, or null when the viewer is not shown the scale; the part over 85 counts by the gold
 export function gradeOf(wood, gold = Infinity) {
   const s = scale(), { over, cards } = rules().gold || {}
@@ -44,13 +47,13 @@ export function nextMark(wood, part = 1) {
   const mark = Math.max(first(), (Math.floor((g + 1e-9) / STEP) + 1) * STEP)
   return { mark, lack: Math.max(1, Math.ceil(woodFor(mark) * part - wood - 1e-9)) }
 }
-// …in words; over 85 coins lift a grade only by the gold cards, so the words say how many are there
-export function nextWords(wood, gold, part = 1) {
-  const next = nextMark(wood, part), { over, cards } = rules().gold || {}
+// …in words: the 🌱 the next mark lacks, or — once the coins alone are over 85 and the gold cards are short — that it is
+// the gold that holds the grade, not the coins (T398). `pace` — the words of a deadline's row
+export function nextWords(wood, gold, part = 1, pace = false) {
+  const { over, cards } = rules().gold || {}, coins = gradeOf(wood / part), short = gold / part < cards
+  if (coins === null) return ''
+  if (coins > over && short) return `монетки ${pace ? 'ведуть на' : 'вже дають'} ${gradeText(coins)}, але понад ${over} рахує золото: карток ${gold} з ${cards}`
+  const next = nextMark(wood, part)
   if (!next) return ''
-  const short = next.mark > over && gold / part < cards ? ` · понад ${over} рахує золото: карток ${gold} з ${cards}` : ''
-  return `до ${next.mark} ще ${String(next.lack).replace('.', ',')} 🌱${short}`
+  return `до ${pace ? 'темпу на ' : ''}${next.mark} ще ${next.lack} 🌱` + (next.mark > over && short ? ` · понад ${over} рахуватиме золото: карток ${gold} з ${cards}` : '')
 }
-
-// a grade as the pages write it: whole, and under the first mark not a grade yet
-export const gradeText = (g) => (g < first() ? `< ${first()}` : String(Math.floor(g + 1e-9)))

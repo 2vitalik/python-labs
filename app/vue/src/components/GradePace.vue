@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { vHint } from '@core/hint.js'
 import { fmtWhen } from '@core/labs.js'
 import { vocab } from '../catalog.js'
-import { allOf, goldOf, gradeText, nextMark, paceOf, woodOf } from '../grade.js'
+import { allOf, goldOf, gradeText, nextWords, paceOf, woodOf } from '../grade.js'
 
 // a wallet by the labs' deadlines (grading T394, T398): what was claimed when each one passed and the grade that pace
 // leads to — by the deadline of lab k a wallet in pace for a grade holds k/4 of its coins. The row of the deadline ahead
@@ -22,9 +22,9 @@ const rows = computed(() => {
     if (r.past && !r.wood) return { ...row, had: '—', none: 'монеток ще не було' }  // the cards came to the site late — not a pace of nothing
     if (r.past) return { ...row, had: fmt(r.wood), pace: gradeText(paceOf(r.wood, r.gold, r.lab)), hint: `${fmt(r.wood)} 🌱 на ${share}` }
     if (r.lab !== ahead) return row
-    const next = nextMark(now, part)
+    const next = nextWords(now, gold, part, true)
     return { ...row, ahead: true, had: fmt(now), pace: gradeText(paceOf(now, gold, r.lab)),
-             hint: `${fmt(now)} 🌱 на ${share}` + (next ? `\nдо темпу на ${next.mark} ще ${next.lack} 🌱` : '') }
+             hint: `${fmt(now)} 🌱 на ${share}` + (next ? `\n${next}` : '') }
   })
 })
 </script>
