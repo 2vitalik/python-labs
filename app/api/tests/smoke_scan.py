@@ -20,6 +20,7 @@ from core.config import settings
 from fastapi.testclient import TestClient
 
 import main
+import scan
 from scan import rules
 
 settings.agent_tokens = "claude:tok-claude"
@@ -65,7 +66,7 @@ with TestClient(main.app) as c:
     c.cookies.clear()
     check("PUT with no token, no session → 401", c.put("/api/students/stud/scan", json={}).status_code == 401)
     login(c, "stud@nure.ua", "student")
-    body = {"repo": REPO, "head": {"sha": HEAD, "at": LATE}, "engine": "1", "stats": {"files": 4, "lines": 812, "broken": []},
+    body = {"repo": REPO, "head": {"sha": HEAD, "at": LATE}, "engine": scan.ENGINE, "stats": {"files": 4, "lines": 812, "broken": []},
             "findings": [finding("commit-history", sha=""), finding("unit-tests", line=7, end=9), finding("no-such-card"),
                          finding("custom-exceptions", state="part"), finding("lab1-loops"), finding(asked, file="game/rules.py", line=3)]}
     check("PUT by a student → 403", c.put("/api/students/stud/scan", json=body).status_code == 403)
