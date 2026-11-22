@@ -35,9 +35,11 @@ export function sectionsOf(md) {
 export const asDescription = (md) => md.split(/^(?=##\s)/m).filter((s) => !/^##\s+Зміни наявного/i.test(s))
   .map((s) => s.split('\n').filter((l) => !DOUBT.test(l)).join('\n').trim()).filter((s) => s && !/^##[^\n]*$/.test(s)).join('\n\n')
 
-// into the game's description the way «Про гру» saves it; a description already there is never overwritten — added after
+// into the game's description the way «Про гру» saves it; a description already there is never overwritten — added after,
+// and not at all when these very lines are in it already
 export async function toDescription(md) {
   const g = myGame.value, add = asDescription(md), cur = (g.description || '').trimEnd()
+  if (!add || cur.includes(add)) return
   myGame.value = await putMyGame({ title: g.title, base_game: g.base_game, base_custom: g.base_custom, description: cur ? `${cur}\n\n${add}` : add, phases: g.phases })
 }
 
@@ -50,7 +52,11 @@ export function kept(id) {
   try { return JSON.parse(load(KEY(id)) || '{}') } catch { return {} }
 }
 export const keep = (id, v) => save(KEY(id), JSON.stringify(v))
-export const forget = (id) => { try { localStorage.removeItem(KEY(id)) } catch { /* nothing kept */ } }
+// the outline went into the game's description: a key of its own — the answers and edits above are rewritten whole
+const DONE = (id) => `ai-described:${id}`
+export const described = (id) => !!load(DONE(id))
+export const setDescribed = (id) => save(DONE(id), '1')
+export const forget = (id) => { try { [KEY(id), DONE(id)].forEach((k) => localStorage.removeItem(k)) } catch { /* nothing kept */ } }
 
 // where in the source a click on the rendered text was: the words around it, found in the source (MdField's way)
 export function caretAt(e, src) {

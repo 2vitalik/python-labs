@@ -16,7 +16,8 @@ const error = ref('')
 const len = computed(() => text.value.length)
 const over = computed(() => len.value > ai.max_chars)
 const busy = computed(() => sending.value || (wait.on && wait.what === 'ask'))
-const laying = computed(() => wait.on && !busy.value)  // another outline is becoming proposals: the server takes one at a time
+// another outline is becoming proposals — in this very call or one the panel waits out: the server takes one at a time
+const laying = computed(() => !busy.value && (wait.on || wait.what.startsWith('cards:')))
 const ready = computed(() => !!text.value.trim() && !over.value && !busy.value && !laying.value)
 const direct = computed(() => (busy.value ? 'Помічник ще читає попередній текст' : laying.value ? 'Помічник ще розкладає попередній конспект'
   : !text.value.trim() ? 'Спершу напиши, що є в грі'

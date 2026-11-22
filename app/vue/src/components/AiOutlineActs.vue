@@ -5,7 +5,7 @@ import Icon from '@core/components/Icon.vue'
 import { vHint } from '@core/hint.js'
 import { jump } from '@core/jump.js'
 import { cards, drop } from '../ai.js'
-import { forget, keep, kept, toDescription } from '../aiOutline.js'
+import { described, forget, setDescribed, toDescription } from '../aiOutline.js'
 import { myGame } from '../myGame.js'
 
 // what to do with the outline (T392): «Розкласти на картки» — the second step, the answers given; an error stays under it
@@ -17,7 +17,7 @@ const props = defineProps({ draft: Object, outline: String, answers: Object, why
 const busy = defineModel('busy', { type: Boolean, default: false })
 const error = ref('')
 const saving = ref(false)
-const saved = ref(!!kept(props.draft.id).described)
+const saved = ref(described(props.draft.id))
 const closing = ref(false)
 const last = ref(props.draft.cards_error || '')
 watch(() => props.draft.cards_error, (v) => (last.value = v || ''))
@@ -43,7 +43,7 @@ const go = () => run(busy, async () => {
 const describe = () => run(saving, async () => {
   await toDescription(props.outline)
   saved.value = true
-  keep(props.draft.id, { ...kept(props.draft.id), described: true })
+  setDescribed(props.draft.id)
 })
 const close = () => run(saving, async () => {
   await drop(props.draft)

@@ -42,6 +42,7 @@ export function summaryOf(d) {
   if (stage === 'dropped') return 'конспект закрито без карток'
   if (stage === 'outline') return `конспект чекає на тебе${q ? ` · питань ${q}` : ''}`
   const n = d.items.length, c = tally(d)
+  if (!n) return 'нового не знайшов'  // a repeat of what the game has: the folded line must say it, nobody opens «0 пропозицій»
   const parts = [[c.added, 'додано'], [c.rejected, 'відхилено'], [c.exists, 'уже є'], [c.change, 'зробиш сам'], [c.plan, 'у планах'],
     [c.unknown, 'не розпізнано'], [c.away, 'прибрано'], [c.open, 'чекають']]
   const said = parts.filter(([k]) => k).map(([k, w]) => `${k} ${w}`).join(' · ')
