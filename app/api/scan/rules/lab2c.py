@@ -2,7 +2,7 @@
 import ast
 
 from scan.rules.lab12flow import Flow
-from scan.rules.lab12util import method, name_of, own, scopes, sorted_refs
+from scan.rules.lab12util import called, method, name_of, own, scopes, sorted_refs
 from scan.tree import Tree
 from scan.types import Part, rule
 
@@ -28,12 +28,19 @@ def directions(v: ast.AST | None, named: set[str]) -> bool:
     return sum(is_dir(e, named) for e in items) >= 2
 
 
+def keyed(n: ast.AST, named: set[str]) -> bool:
+    """The card's key → direction table: {'w': (0, -1), …}, {'w': lambda: (0, -1), …}, dict(zip("wasd", [(0, -1), …]))."""
+    if isinstance(n, ast.Dict):
+        return sum(is_dir(v.body if isinstance(v, ast.Lambda) else v, named) for v in n.values) >= 2
+    return called(n, "dict") and bool(n.args) and called(n.args[0], "zip") and any(directions(a, named) for a in n.args[0].args)
+
+
 @rule("lab2-direction-tuples")
 def direction_tuples(tree: Tree) -> list[Part]:
     named = {t.id for f in tree.files if not f.test for n in f.ast.body if isinstance(n, ast.Assign) and is_dir(n.value, set())
              for t in n.targets if isinstance(t, ast.Name)}  # UP = (0, -1) beside {'w': UP, …}
     found = [(f, n) for f, n in tree.walk(ast.Dict, ast.List, ast.Tuple, ast.Set) if directions(n, named)]
-    holders = {name_of(t) for _, n in tree.walk(ast.Assign, ast.AnnAssign) if directions(n.value, named)
+    holders = {name_of(t) for _, n in tree.walk(ast.Assign, ast.AnnAssign) if directions(n.value, named) or n.value and keyed(n.value, named)
                for t in (n.targets if isinstance(n, ast.Assign) else [n.target])} - {""}
     flow = Flow(tree)
 
@@ -50,7 +57,10 @@ def direction_tuples(tree: Tree) -> list[Part]:
     moved = [(f, n) for f, scope in scopes(tree) for n in own(scope) if shifts(n, flow, id(scope))]
     dirs = sorted(sorted_refs(found), key=lambda r: "{" not in r.text)
     home = {r.file for r in dirs if "{" in r.text}  # the key → direction dict's file moves the player; a sparkle's offsets elsewhere do not
-    return [Part("напрямки (dx, dy)", dirs), Part("зсув на (dx, dy)", sorted(sorted_refs(moved), key=lambda r: r.file not in home))]
+    # neighbour offsets of a BFS beside an if-chain of keys are no key → direction table (audit T401)
+    table = sorted_refs([(f, n) for f, n in tree.walk(ast.Dict, ast.Call) if keyed(n, named)])
+    return [Part("словник клавіша → (dx, dy)", table or dirs, ok=bool(table)),
+            Part("зсув на (dx, dy)", sorted(sorted_refs(moved), key=lambda r: r.file not in home))]
 
 
 def shifts(n: ast.AST, flow: Flow, sid: int) -> bool:

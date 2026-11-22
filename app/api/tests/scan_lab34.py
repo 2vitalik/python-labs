@@ -322,6 +322,19 @@ CASES = [  # slug, the state it must be, {file: code}, what the case is about
             return inside(3)
         print(check(5))
         """}, "вкладена функція читає змінну, але не повертається (R14)"),
+    ("lab4-closures", "part", {"g.py": """
+        def make_counter(start=0):
+            n = start
+            def add(k):
+                nonlocal n
+                n += k
+            def get():
+                return n
+            return add, get
+        add_score, get_score = make_counter()
+        is_wall = lambda ch: ch == "#"
+        print(is_wall("#"))
+        """}, "аудит: створені add/get не кличуться; виклик lambda поруч — не виклик створеної функції"),
     ("lab4-decorator", "full", {"g.py": """
         import functools
         def log_move(func):

@@ -5,6 +5,9 @@ from scan.rules.lab3 import DEFS, index, name_of, own_scope, subject, uniq
 from scan.tree import File, Tree, ref
 from scan.types import Part, Ref, rule
 
+DOUBT = {"lab4-decorator": "Декоратор має внутрішню функцію-обгортку (wrapper), яка викликає обгорнуту функцію;"
+                            " реєстратор, що лише записує функцію й повертає її, картці не відповідає."}
+
 
 def _params(fn) -> set[str]:
     a = fn.args
@@ -80,7 +83,8 @@ def _call_site(ix, f: File, c: ast.Call) -> Ref | None:
     names = set()
     if isinstance(p, (ast.Assign, ast.AnnAssign)):
         targets = p.targets if isinstance(p, ast.Assign) else [p.target]
-        names = {subject(t, True) for t in targets} | {subject(e) for t in targets if isinstance(t, ast.Tuple) for e in t.elts}
+        names = ({subject(t, True) for t in targets} | {subject(e) for t in targets if isinstance(t, ast.Tuple) for e in t.elts}) - {""}
+        # "" of a tuple target must not match a lambda's "" here: is_wall = lambda … is no handler (audit T401)
         names |= {subject(t) for g, a in ix.walk(ast.Assign) if g is f and _source(a.value) in names for t in a.targets}  # h = handlers.get(k)
     names -= {""}
     word = key.value if isinstance(key, ast.Constant) else None

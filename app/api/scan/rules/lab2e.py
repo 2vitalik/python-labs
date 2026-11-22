@@ -5,9 +5,6 @@ from scan.rules.lab12util import called, method, name_of, sorted_refs
 from scan.tree import Tree, ref
 from scan.types import Part, rule
 
-DOUBT = {"lab2-cell-dict": "Словник справді описує властивості клітинок (прохідність, бали, назва), і рух чи перевірка клітинки"
-                           " бере їх зі словника за символом, а не з ланцюжка if."}
-
 
 @rule("lab2-cell-dict")
 def cell_dict(tree: Tree) -> list[Part]:

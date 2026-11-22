@@ -6,7 +6,8 @@ from scan.rules.pyast import FUNCS, calls, dotted, imports, qual, used
 from scan.tree import Tree, ref
 from scan.types import Part, Ref, rule
 
-DOUBT = {"docstrings": "Докстрінги пояснюють, що функція чи клас робить, що приймає й повертає, а не переказують імʼя чи пункт лаби."}
+DOUBT = {"docstrings": "Докстрінги пояснюють, що функція чи клас робить, що приймає й повертає, а не переказують імʼя чи пункт лаби.",
+         "abc-protocol": "Абстрактний клас чи Protocol описує базову сутність гри (клітинку, фігуру, двіжок), а не службову чи мережеву річ."}
 
 ENUMS = {"enum.Enum", "enum.IntEnum", "enum.StrEnum", "enum.Flag", "enum.IntFlag"}
 DOC_SHARE = 0.7

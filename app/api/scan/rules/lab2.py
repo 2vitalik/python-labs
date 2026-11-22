@@ -25,13 +25,21 @@ def string_methods(tree: Tree) -> list[Part]:
     for f, n in tree.walk(ast.Call, ast.JoinedStr):
         if isinstance(n, ast.JoinedStr):
             got["f"] += [ref(f, n)] if any(isinstance(v, ast.FormattedValue) for v in n.values) else []
-        elif isinstance(n.func, ast.Attribute) and root(n.func.value) not in mods:
+        elif isinstance(n.func, ast.Attribute) and not module_call(n.func, mods):
             for k, names in (("split", ("split", "rsplit", "splitlines")), ("strip", ("strip", "lstrip", "rstrip")), ("join", ("join",))):
                 if n.func.attr in names and (k != "join" or len(n.args) == 1):
                     got[k].append(ref(f, n))
     shown = sorted(sorted_refs(got["f"]), key=lambda r: not any(w in r.text for w in ("print(", "write(", "blit(", "draw", "text")))
     return [Part("split", sorted_refs(got["split"])), Part("strip", sorted_refs(got["strip"])), Part("join", sorted_refs(got["join"])),
             Part("f-рядок", shown)]  # an f-string the player reads before one in a raise
+
+
+def module_call(func: ast.Attribute, mods: set[str]) -> bool:
+    """re.split, os.path.join — a module's own; Path(p).read_text().splitlines() splits the string a call gave back."""
+    v = func.value
+    while isinstance(v, ast.Attribute):
+        v = v.value
+    return isinstance(v, ast.Name) and v.id in mods
 
 
 @rule("lab2-slices-comprehensions")

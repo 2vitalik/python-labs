@@ -207,6 +207,11 @@ CASES = [  # slug, the state it must be, {file: code}, what the case is about, t
         name = " Hero ".strip()
         print(f"Привіт")
         """}, "os.path.join, re.split, thread.join(), f-рядок без {…}", {"split", "join", "f-рядок"}),
+    ("lab2-string-methods", "full", {"g.py": """
+        from pathlib import Path
+        rows = Path("level.txt").read_text().splitlines()
+        print(", ".join(r.strip() for r in rows), f"рядків: {len(rows)}")
+        """}, "аудит: splitlines на рядку, що повернув виклик модуля, — рядковий метод", set()),
 
     ("lab2-slices-comprehensions", "full", {"g.py": """
         rows = ["#.#", "..."]
@@ -319,6 +324,24 @@ CASES = [  # slug, the state it must be, {file: code}, what the case is about, t
         def pick(key):
             return DIRS[key]
         """}, "dx іншої функції, старт (1, 1) — не напрямок; напрямок взято, але не додано", {"зсув на (dx, dy)"}),
+    ("lab2-direction-tuples", "part", {"g.py": """
+        def move(r, c, key):
+            if key == "w":
+                r -= 1
+            elif key == "s":
+                r += 1
+            return r, c
+        def neighbours(grid, r, c):
+            for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                nr, nc = r + dr, c + dc
+                yield grid[nr][nc]
+        """}, "аудит: сусіди BFS списком, клавіші — ланцюжком if, словника клавіша → напрямок нема", {"словник клавіша → (dx, dy)"}),
+    ("lab2-direction-tuples", "full", {"g.py": """
+        DIRS = dict(zip("wasd", [(0, -1), (-1, 0), (0, 1), (1, 0)]))
+        def move(x, y, key):
+            dx, dy = DIRS[key]
+            return x + dx, y + dy
+        """}, "аудит: словник через dict(zip(…))", set()),
 
     ("lab2-grid-matrix", "full", {"g.py": """
         def load(rows):
