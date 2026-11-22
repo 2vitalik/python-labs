@@ -7,6 +7,7 @@ from ai.delta import norm
 from ai.op_read import Off, item_of, same, spec_of, stat_of
 from core.models.history import record
 from models.game import Game
+from options import unit
 from parts_clean import choices, clean_states, clean_stats, kind_fields
 from routes.my_states import rename
 
@@ -15,6 +16,15 @@ YES = {"true", "так", "yes", "1", "on"}
 
 def form(e: HTTPException) -> Off:
     return Off(f"{e.detail.rstrip('.')} — зміни сам")
+
+
+def bare(v: str, stat: dict, cat: dict) -> str:
+    """A value said with the unit the page adds itself — the stat's own or its card's: «2 кл/тік» → «2»; any other word stays."""
+    card = cat["stat"].get(stat["key"])
+    for u in {stat.get("unit") or "", unit(card) if card else ""} - {""}:
+        if v.lower().endswith(" " + u.lower()):
+            return v[:-len(u)].strip()
+    return v
 
 
 def prop(ctx: Ctx, d: dict, value: str):
@@ -47,6 +57,7 @@ def parse(ctx: Ctx, d: dict, value: str, cur):
     if part == "" and (other := ctx.part(d["what"], v)) and other[0] != d["ref"]:
         raise Off(f"«{other[1]}» у грі вже є — перейменуй сам")
     if part == "stat":
+        v = bare(v, stat_of(doc, d["key"], ctx.cat), ctx.cat)
         try:
             clean_stats([s | {"value": v} if s["key"] == d["key"] else s for s in doc.stats], ctx.cat)
         except HTTPException as e:

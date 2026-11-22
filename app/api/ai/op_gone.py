@@ -1,9 +1,10 @@
 """What a removal (T400) takes with it, exactly as the manual delete does (my_parts.drop_part, my_rules.drop_rule): the rules
 that name the part, the claims on it and on those rules, the screenshots and proof shots, a window's menu items left leading
 nowhere. The red card lists the rules and the claims — an auto one only when the teacher accepted it — and counts them all;
-the click removes only when that is still what goes."""
+the click removes only when that is still what goes. A change that is no removal may take an auto-claim along too (auto)."""
 from ai.context import Ctx
 from ai.op_read import DRIFT
+from auto_claims import wanted
 from models.game import Claim, Game
 from routes.my_parts import drop_part
 from routes.my_rules import drop_rule
@@ -29,6 +30,23 @@ def of(ctx: Ctx, what: str, ref: str) -> tuple[list[dict], dict]:
     lost = {"rules": len(rules), "claims": len(told), "accepted": sum(c.status == "accepted" for c in told),
             "shots": shots + sum(len(c.shots) for c in claims), "items": items}
     return gone, {k: v for k, v in lost.items() if v}
+
+
+def auto(ctx: Ctx, d: dict, new) -> tuple[list[dict], dict]:
+    """A stat removed or a field's option swapped takes its auto-claim along (auto_claims.sync): the card names the ones the
+    teacher accepted — a coin lost — and counts the proof shots that go."""
+    doc = ctx.docs[d["ref"]]
+    if d["part"] == "stat" and new is None:
+        after = doc.model_copy(update={"stats": [s for s in doc.stats if s["key"] != d["key"]]})
+    elif d["part"] == "prop":
+        after = doc.model_copy(update={"props": doc.props | {d["key"]: new}})
+    else:
+        return [], {}
+    left = set(wanted([doc], ctx.cat)) - set(wanted([after], ctx.cat))
+    going = [c for c in ctx.claims if c.auto and (c.task, c.part) in left]
+    told = [c for c in going if c.status == "accepted"]
+    lost = {"claims": len(told), "accepted": len(told), "shots": sum(len(c.shots) for c in going)}
+    return [card(ctx, c) for c in told], {k: v for k, v in lost.items() if v}
 
 
 def what_goes(gone: list[dict], lost: dict) -> tuple:

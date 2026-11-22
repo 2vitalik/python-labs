@@ -4,7 +4,7 @@ puts it into the game, extend.py adds to the things the game had what they lacke
 from fastapi import HTTPException
 
 import templates
-from ai import extend, op_run
+from ai import extend, op_names, op_run
 from core.models.user import User
 from models.draft import Draft
 from models.game import Claim, Game, Part
@@ -91,6 +91,7 @@ async def apply(draft: Draft, game: Game, user: User, keys: list[str]) -> dict:
     if one := next((it for it in draft.items if [it["key"]] == keys and it["group"] == "op"), None):
         return await op_run.run(draft, game, user, one)
     items = chosen(draft, keys)
+    op_names.follow(draft.items, await Part.find(Part.game == game.id).to_list(), items)  # a rename of this draft clicked first
     res = await templates.pour(game, user, piece(items))
     grew, failed = await extend.extend(game, user, items)
     made = await places(game, items)

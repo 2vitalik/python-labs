@@ -6,7 +6,7 @@ from fastapi import HTTPException
 
 import auto_claims
 import options
-from ai import context, op_gone, op_read, op_rule, op_write
+from ai import context, op_gone, op_names, op_read, op_rule, op_write
 from ai.op_read import DRIFT, GONE, LATE, SO, Off
 from core.models.user import User
 from models.draft import Draft
@@ -33,12 +33,15 @@ async def step(ctx: context.Ctx, it: dict, game: Game, actor: str) -> str:
         return ""
     try:
         new = op_write.parse(ctx, d, raw["value"], cur)
-    except Off as e:
-        return str(e)
+    except Off as e:  # a menu item's only need: the window proposed with it
+        return f"спершу додай: вікно «{raw['value']}»" if it["needs"] else str(e)
     if new is not None and op_read.alike(cur, new):
         it.update(state="exists", hint=SO)
         return ""
-    if cur != raw["was"]:
+    gone, lost = op_gone.auto(ctx, d, new)
+    before = op_gone.what_goes(d["gone"], d["lost"])
+    d.update(gone=gone, lost=lost)
+    if cur != raw["was"] or op_gone.what_goes(gone, lost) != before:
         d["was"], raw["was"] = op_read.shown(ctx, d, cur), cur
         return DRIFT
     await op_write.write(game, ctx, d, cur, new, actor)
@@ -52,8 +55,10 @@ async def run(draft: Draft, game: Game, user: User, it: dict) -> dict:
     """`it` — the one operation clicked; one not open stays as it is."""
     why, opened = "", it["state"] == "open"
     if opened:
+        ctx = await context.of_game(game, options.is_admin(user))
+        op_names.follow(draft.items, list(ctx.docs.values()), [it])
         try:
-            why = await step(await context.of_game(game, options.is_admin(user)), it, game, user.email)
+            why = await step(ctx, it, game, user.email)
         except HTTPException as e:
             why = e.detail
         await draft.save()

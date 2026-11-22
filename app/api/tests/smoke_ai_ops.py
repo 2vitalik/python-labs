@@ -431,6 +431,93 @@ with TestClient(main.app) as c:
     x = it("Гравцю тепер швидкість 2", state([e1], "open"))
     check("…an operation added is no proposal: stays added", x["state"] == "added", x)
 
+    # a rename's new title in the same answer: it stands for the part renamed; clicked first, the proposals still find it
+    def ent(title, **kw):
+        return {"title": title, "role": "gate", "icon": "", "description": "", "stats": [], "states": [], "claims": [], "same": "",
+                "quote": f"про {title}"} | kw
+
+    def win(title, task="end-screen", items=()):
+        return {"title": title, "task": task, "description": "", "claims": [], "same": "", "quote": f"вікно {title}",
+                "items": [{"title": t, "window": w, "task": "", "note": ""} for t, w in items]}
+
+    d = cards(answer(entities=[ent("Ворота", stats=[{"key": "lives", "value": "2", "unit": ""}])],
+                     windows=[win("Головне меню", "main-menu", [("Налаштування", "Ігровий екран")])],
+                     rules=[rl("NR", {"kind": "contact", "a": "Гравець", "b": "Ворота"}, [{"kind": "block"}])],
+                     changes=[ch("RD", "entity", "Двері", "rename", "", "", "Ворота"), ch("RW", "window", "Гра", "rename", "", "", "Ігровий екран"),
+                              ch("RX", "entity", "Ворота", "set", "description", "", "Нові ворота")]))
+    gate, nr, mm = it("про Ворота"), it("NR"), it("вікно Головне меню")
+    check("a rule under the new name points at the part renamed — no twin proposed", nr["group"] == "rule" and nr["data"]["when"]["b"] == "Двері"
+          and nr["needs"] == [] and not [x for x in d["items"] if x["group"] == "entity" and not x["on"]], d["items"])
+    check("an entity under the new name adds onto the part renamed", gate["on"] == door
+          and gate["data"] == {"title": "Двері", "role": "gate", "stats": [{"key": "lives", "value": "2"}]}, gate)
+    check("a menu item to the new name leads to the window renamed", mm["on"] == menu_w and mm["data"]["items"] == [{"title": "Налаштування", "window": "Гра"}], mm)
+    check("another change under the new name finds the part; the renames as before", it("RX")["group"] == "op" and it("RX")["data"]["ref"] == door
+          and it("RD")["data"]["now"] == "Ворота" and it("RW")["data"]["now"] == "Ігровий екран", [it(t) for t in ("RX", "RD", "RW")])
+    apply([it("RD")["key"]])
+    apply([it("RW")["key"]])
+    a = apply([nr["key"], gate["key"], mm["key"]])
+    check("renamed first, the proposals then: they find the parts, no twin made", a["skipped"] == []
+          and all(it(t, a["draft"])["state"] == "added" for t in ("NR", "про Ворота", "вікно Головне меню"))
+          and mongo[DB].rules.find_one({"game": ObjectId(gid), "when.kind": "contact", "when.b": door}) and [s["key"] for s in doc(door)["stats"]] == ["lives"]
+          and not mongo[DB].game_parts.find_one({"game": ObjectId(gid), "title": {"$in": ["Двері", "Гра"]}})
+          and {"title": "Налаштування", "window": game_w, "task": "", "note": ""} in doc(main_menu)["items"], (a, doc(main_menu)["items"]))
+    check("…their cards say the titles now", it("NR", a["draft"])["data"]["when"]["b"] == "Ворота" and it("про Ворота", a["draft"])["data"]["title"] == "Ворота")
+
+    # a menu item to a window proposed alongside
+    d = cards(answer(windows=[win("Перемога")], changes=[ch("SI", "window", "Головне меню", "set", "item", "Старт", "перемога")]))
+    si, won = it("SI"), it("вікно Перемога")
+    check("an item to a window proposed alongside: it needs that one, «веде на» its title", si["group"] == "op" and si["needs"] == [won["key"]] and si["state"] == "open"
+          and (si["data"]["was"], si["data"]["now"]) == ("веде на «Ігровий екран»", "веде на «Перемога»"), si)
+    a = apply([si["key"]])
+    check("…clicked first: «спершу додай: вікно», open", a["skipped"] == ["«Головне меню»: спершу додай: вікно «Перемога»"]
+          and it("SI", a["draft"])["state"] == "open" and doc(main_menu)["items"][0]["window"] == game_w, a["skipped"])
+    apply([won["key"]])
+    a = apply([si["key"]])
+    won_id = str(mongo[DB].game_parts.find_one({"game": ObjectId(gid), "title": "Перемога"})["_id"])
+    check("…the window added: the item leads to it", a["added"] == {"ops": 1} and doc(main_menu)["items"][0]["window"] == won_id, a)
+    undo(si["key"])
+    check("…undo: back", doc(main_menu)["items"][0]["window"] == game_w)
+
+    # what the removal of a thing takes anyway
+    walls_rule = rule({"when": {"kind": "contact", "a": player, "b": wall}, "then": [{"kind": "block"}]})
+    order = [str(r["_id"]) for r in mongo[DB].rules.find({"game": ObjectId(gid)}).sort([("created_at", 1), ("_id", 1)])]
+    d = cards(answer(changes=[ch("WR", "rule", f"П{order.index(walls_rule) + 1}", "remove"), ch("WE", "entity", "Стіна", "remove"),
+                              ch("GW", "window", "Ігровий екран", "remove"), ch("GI", "window", "Головне меню", "remove", "item", "Старт")]))
+    quotes = [x["quote"] for x in d["items"]]
+    check("a rule the entity's removal takes anyway — left out, the entity's card lists it", "WR" not in quotes
+          and f"r-{walls_rule}" in [g["ref"] for g in it("WE")["data"]["gone"]], d["items"])
+    check("…a menu item leading to a removed window: its own operation still", it("GI")["group"] == "op" and it("GW")["group"] == "op")
+
+    # a state removed: the rules that name it stay
+    rule({"when": {"kind": "state_on", "a": player, "s": "оглушений"}, "then": [{"kind": "message", "text": "Ой"}]})
+    d = cards(answer(changes=[ch("RS", "entity", "Гравець", "remove", "state", "оглушений")]))
+    check("a state removed: the hint counts the rules that keep naming it", it("RS")["hint"] == "цей стан називають правила: 1 — вони лишаться, перевір їх", it("RS"))
+
+    # a value said with the stat's unit
+    d = cards(answer(changes=[ch("UN", "entity", "Гравець", "set", "stat", "speed", "3 кл/тік")]))
+    check("the stat's own unit said with the value: not doubled", (it("UN")["data"]["now"], it("UN")["raw"]["now"]) == ("3 кл/тік", "3"), it("UN"))
+    d = cards(answer(changes=[ch("UO", "entity", "Гравець", "set", "stat", "speed", "3 с")]))
+    check("…another word stays the student's", (it("UO")["data"]["now"], it("UO")["raw"]["now"]) == ("3 с кл/тік", "3 с"), it("UO"))
+
+    # a coin lost by a change that is no removal: an accepted auto-card goes with a stat or an option
+    speed = mongo[DB].claims.find_one({"part": player, "task": "stat-speed", "auto": True})["_id"]
+    square = mongo[DB].claims.find_one({"part": field, "task": "grid-square", "auto": True})["_id"]
+    mongo[DB].claims.update_one({"_id": speed}, {"$set": {"status": "accepted", "shots": ["x.png"]}})
+    mongo[DB].claims.update_one({"_id": square}, {"$set": {"status": "accepted"}})
+    d = cards(answer(changes=[ch("LS", "entity", "Гравець", "remove", "stat", "speed"), ch("LT", "field", "", "set", "prop", "topology", "hex")]))
+    check("a stat's removal: its accepted auto-card in gone and lost", it("LS")["data"]["gone"] == [{"ref": f"c-{speed}", "text": "картка «Швидкість»", "accepted": True}]
+          and it("LS")["data"]["lost"] == {"claims": 1, "accepted": 1, "shots": 1}, it("LS")["data"])
+    check("an option swapped: the old one's accepted auto-card", it("LT")["data"]["gone"] == [{"ref": f"c-{square}", "text": "картка «Квадратна»", "accepted": True}]
+          and it("LT")["data"]["lost"] == {"claims": 1, "accepted": 1}, it("LT")["data"])
+    mongo[DB].claims.update_one({"_id": square}, {"$set": {"status": "returned"}})
+    a = apply([it("LT")["key"]])
+    check("…the teacher's word changed since: «інакше», nothing written, the card without it", a["skipped"] == [f"«Поле»: {DRIFT}"]
+          and (it("LT", a["draft"])["data"]["gone"], it("LT", a["draft"])["data"]["lost"]) == ([], {}) and doc(field)["props"]["topology"] == "square", a["skipped"])
+    a = apply([it("LT")["key"]])
+    check("…clicked again: swapped", it("LT", a["draft"])["state"] == "added" and doc(field)["props"]["topology"] == "hex")
+    a = apply([it("LS")["key"]])
+    check("…the stat goes, its accepted card with it", it("LS", a["draft"])["state"] == "added" and not mongo[DB].claims.find_one({"_id": speed}))
+
     # no field yet; the replay's context
     login("nofield@nure.ua")
     c.post("/api/my/game", json={"title": "Порожня", "base_custom": "своя"})

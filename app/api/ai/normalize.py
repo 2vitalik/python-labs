@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from ai import delta
 from ai.check import card
 from ai.context import Ctx
+from ai.op_names import alias
 from ai.ops import ops
 from ai.out import Out, quote, text
 from ai.parts import entity, level
@@ -50,7 +51,7 @@ def claim(out: Out, x: dict, seen: set) -> None:
 
 def items(answer: dict, ctx: Ctx, said: str = "") -> list[dict]:
     """`said` — the words the quotes must come from: the student's text or the outline they approved; "" — not checked."""
-    out = Out(ctx)
+    out = Out(alias(ctx, answer.get("changes") or []))
     field(out, answer.get("field") or {})
     taken = set()
     for x in answer.get("entities") or []:
