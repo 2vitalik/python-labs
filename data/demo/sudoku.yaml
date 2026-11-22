@@ -166,7 +166,6 @@ claims:
   - {slug: difficulty-levels, note: "за кількістю прийомів, потрібних солверу"}
   - profile-stats
   - score-records
-  - game-settings
   - undo-redo
   - redo
   - rewind

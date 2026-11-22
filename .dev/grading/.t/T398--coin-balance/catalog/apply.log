@@ -76,3 +76,1074 @@ feature-demo: edit — coin tin → wood
 feature-demo: edit — tiers
 extra-level: edit — max_count, tiers
 
+# 2026-11-22 05:16 · python_labs · dry · змінено 2
+## prices
+lab4-sequence-slices: edit — tags
+lab5-player-profile: edit — tags
+
+# 2026-11-22 05:24 · python_labs · dry · змінено 112
+## prices
+lab4-sequence-slices: edit — tags
+lab5-player-profile: edit — tags
+## cluster «Рух стрілками: слово опису, механіка, код лаби 1»
+control-direct: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+lab1-move-player: edit — description
+lab1-read-key: edit — description
+## cluster «Перевірка клітинки: код лаби 1 і правила клітинок»
+lab1-cell-check: edit — description
+impassable-cells: edit — description
+interaction-table: edit — description
+lab3-base-class: edit — description
+## cluster «Зібрав предмет і отримав очки»
+item-pickup: edit — description
+event-points: edit — description
+## cluster «Рекорд: файл лаби 2, рекорд, збереження, таблиця, JSON»
+lab2-save-text: edit — description
+score-records: edit — description
+save-progress: edit — description
+json-files: edit — description
+level-par: edit — description
+leaderboard: edit — description
+## cluster «Налаштування: вікно, «Налаштування гри», елементи, збереження»
+game-settings: merge → save-progress — status
+settings-window: edit — description
+## cluster «Складність: вибір перед грою, розмір поля, режими, рівні з іншими числами»
+difficulty-levels: edit — description
+field-size-picker: edit — description
+mode-select: edit — description
+rule-variants: edit — description
+level-param-ramp: edit — description
+## cluster ««Рівні складності» і «Рівні за складністю»»
+level-rating: edit — title, description
+difficulty-rating: edit — description
+## cluster «Пауза і Пауза-меню»
+pause-menu: edit — description
+## cluster «Вибір рівня, розблокування, банк, зірки, мапа світу»
+level-select: edit — description
+level-unlock: edit — description
+world-map: edit — description
+## cluster «Магазин: вікно, логіка, превʼю, валюта в раунді»
+shop-window: edit — description
+shop-preview: edit — description
+round-currency: edit — description
+## cluster «Вікно редактора рівнів і «Редактор у грі»»
+editor-window: edit — description
+## cluster «Undo в редакторі й у грі»
+editor-undo: edit — title, description
+undo-redo: edit — description
+## cluster «Інвентар: носіння, вікно, застосування, ключ, бомба»
+inventory: edit — description
+inventory-window: edit — description
+inventory-items: edit — description
+key-and-door: edit — description
+bomb-fuse: edit — description
+## cluster ««Типи підлоги» проти ковзання, перепусток і смерті від середовища»
+floor-types: edit — description
+inertia-slide: edit — description
+environment-death: edit — description
+## cluster «Статистика: у грі, у вікні, на сервері лаби 5»
+profile-stats: edit — description
+## cluster «Досягнення: облік і вікно»
+achievements: edit — description
+achievements-window: edit — description
+## cluster «Повтор: запис, вікно перегляду, нотація, демо-режим»
+replay-window: edit — description
+attract-demo: edit — description
+## cluster «Слоти збережень: логіка і вікно»
+save-load-window: edit — description
+## cluster «Вікно і логіка загалом»
+calendar-window: edit — description
+## cluster «Поразка: смерть, кінець життів, вікно підсумку»
+player-death: edit — не застосовано (питання викладачеві)
+touch-death: edit — не застосовано (питання викладачеві)
+keep-playing-after-win: edit — description
+## cluster «Лічильники на екрані проти правил, що їх вимагають»
+status-panel: edit — description
+goal-counter: edit — description
+move-counter: edit — description
+collect-quota: edit — description
+reinforcements: edit — description
+move-limit: edit — description
+survive-waves: edit — description
+## cluster «Таймери: відлік, секундомір, шаховий годинник, бонус за час»
+move-timer: edit — description
+time-bonus: edit — description
+## cluster «Підсвітка під курсором і курсор клавішами»
+hover-highlight: edit — description
+control-cursor: edit — description
+## cluster «Підсвітки: правило і його показ на полі»
+legal-move-highlight: edit — description
+reachable-highlight: edit — description
+## cluster «Шлях, підказка й пошук шляху»
+path-preview: edit — description
+hint-limited: edit — description
+chase-bfs: edit — description
+control-indirect: edit — description
+## cluster «AI: суперник за сторону, погоня, AI в реальному часі»
+realtime-ai: edit — не застосовано (питання викладачеві)
+## cluster «Перевірка досяжності й генератори»
+reachability-check: edit — description
+maze-generation: edit — description
+dungeon-generation: edit — description
+chunk-generation: edit — description
+## cluster «Спавн, розстановка й міни сапера»
+random-placement: edit — description
+mines-after-first-click: edit — description
+## cluster «Ефекти й анімації проти правил»
+event-effects: edit — description
+blast-wave: edit — description
+## cluster «Інтермісія: сценка чи бонусний рівень»
+cutscene: edit — description
+bonus-stage: edit — description
+## cluster «Мат, шах і пат»
+checkmate: edit — description
+## cluster ««Перетворення на інший тип» проти перетворень у своїх механіках»
+cell-transform: edit — description
+magic-wall-timer: edit — description
+blob-growth: edit — description
+## cluster «Голод і енергія»
+hunger-clock: edit — description
+stat-energy: edit — description
+## cluster «Тести: перший, юніт, parametrize, рівні-фікстури»
+first-test: edit — не застосовано (питання викладачеві)
+unit-tests: edit — description
+fixture-level-tests: edit — description
+lab4-parametrize: edit — description
+## cluster «Dataclass і методи лаби 3»
+dataclass-entities: edit — description
+lab3-eq-hash: edit — description
+lab3-init-str: edit — description
+## cluster «Обовʼязкове лаби і краща версія тієї ж речі»
+typing-mypy: edit — description
+lab4-type-hints: edit — description
+console-render: edit — description
+lab1-field-output: edit — description
+abc-protocol: edit — description
+## cluster ««Рівні з файлів» і картки лаби 2»
+level-from-txt: edit — description
+lab2: edit — description
+level-objects-format: edit — description
+## cluster «Ігровий цикл: лаба 1, розкладка циклу, реальний час»
+game-loop: edit — description
+lab1-game-loop: edit — description
+time-realtime: edit — description
+## cluster «Seed: у коді, на екрані, з дати, ключем запуску»
+seed-share: edit — description
+## cluster «Пазл: правило-підказка, перевірка, показ, перемога»
+markup-validity: edit — description
+line-sum-clue: edit — description
+run-length-clues: edit — description
+conflict-highlight: edit — description
+satisfy-constraints: edit — description
+## cluster «Розстановка перед партією і правила постановки»
+placement-screen: edit — description
+polyomino-placement: edit — description
+cursor-place: edit — description
+## cluster «Слова опису поля і механіки»
+swipe-gestures: edit — description
+## cluster ««Демка фічі» і доказ картки»
+feature-demo: edit — не застосовано (питання викладачеві)
+
+# 2026-11-22 05:40 · python_labs · dry · змінено 256
+## prices
+lab4-sequence-slices: edit — tags
+lab5-player-profile: edit — tags
+single-command-run: edit — tags
+## cluster «Рух стрілками: слово опису, механіка, код лаби 1»
+control-direct: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+lab1-move-player: edit — description
+lab1-read-key: edit — description
+## cluster «Перевірка клітинки: код лаби 1 і правила клітинок»
+lab1-cell-check: edit — description
+impassable-cells: edit — description
+interaction-table: edit — description
+lab3-base-class: edit — description
+## cluster «Зібрав предмет і отримав очки»
+item-pickup: edit — description
+event-points: edit — description
+## cluster «Рекорд: файл лаби 2, рекорд, збереження, таблиця, JSON»
+lab2-save-text: edit — description
+score-records: edit — description
+save-progress: edit — description
+json-files: edit — description
+level-par: edit — description
+leaderboard: edit — description
+## cluster «Налаштування: вікно, «Налаштування гри», елементи, збереження»
+game-settings: merge → save-progress — status
+settings-window: edit — description
+## cluster «Складність: вибір перед грою, розмір поля, режими, рівні з іншими числами»
+difficulty-levels: edit — description
+field-size-picker: edit — description
+mode-select: edit — description
+rule-variants: edit — description
+level-param-ramp: edit — description
+## cluster ««Рівні складності» і «Рівні за складністю»»
+level-rating: edit — title, description
+difficulty-rating: edit — description
+## cluster «Пауза і Пауза-меню»
+pause-menu: edit — description
+## cluster «Вибір рівня, розблокування, банк, зірки, мапа світу»
+level-select: edit — description
+level-unlock: edit — description
+world-map: edit — description
+## cluster «Магазин: вікно, логіка, превʼю, валюта в раунді»
+shop-window: edit — description
+shop-preview: edit — description
+round-currency: edit — description
+## cluster «Вікно редактора рівнів і «Редактор у грі»»
+editor-window: edit — description
+## cluster «Undo в редакторі й у грі»
+editor-undo: edit — title, description
+undo-redo: edit — description
+## cluster «Інвентар: носіння, вікно, застосування, ключ, бомба»
+inventory: edit — description
+inventory-window: edit — description
+inventory-items: edit — description
+key-and-door: edit — description
+bomb-fuse: edit — description
+## cluster ««Типи підлоги» проти ковзання, перепусток і смерті від середовища»
+floor-types: edit — description
+inertia-slide: edit — description
+environment-death: edit — description
+## cluster «Статистика: у грі, у вікні, на сервері лаби 5»
+profile-stats: edit — description
+## cluster «Досягнення: облік і вікно»
+achievements: edit — description
+achievements-window: edit — description
+## cluster «Повтор: запис, вікно перегляду, нотація, демо-режим»
+replay-window: edit — description
+attract-demo: edit — description
+## cluster «Слоти збережень: логіка і вікно»
+save-load-window: edit — description
+## cluster «Вікно і логіка загалом»
+calendar-window: edit — description
+## cluster «Поразка: смерть, кінець життів, вікно підсумку»
+player-death: edit — не застосовано (питання викладачеві)
+touch-death: edit — не застосовано (питання викладачеві)
+keep-playing-after-win: edit — description
+## cluster «Лічильники на екрані проти правил, що їх вимагають»
+status-panel: edit — description
+goal-counter: edit — description
+move-counter: edit — description
+collect-quota: edit — description
+reinforcements: edit — description
+move-limit: edit — description
+survive-waves: edit — description
+## cluster «Таймери: відлік, секундомір, шаховий годинник, бонус за час»
+move-timer: edit — description
+time-bonus: edit — description
+## cluster «Підсвітка під курсором і курсор клавішами»
+hover-highlight: edit — description
+control-cursor: edit — description
+## cluster «Підсвітки: правило і його показ на полі»
+legal-move-highlight: edit — description
+reachable-highlight: edit — description
+## cluster «Шлях, підказка й пошук шляху»
+path-preview: edit — description
+hint-limited: edit — description
+chase-bfs: edit — description
+control-indirect: edit — description
+## cluster «AI: суперник за сторону, погоня, AI в реальному часі»
+realtime-ai: edit — description
+## cluster «Перевірка досяжності й генератори»
+reachability-check: edit — description
+maze-generation: edit — description
+dungeon-generation: edit — description
+chunk-generation: edit — description
+## cluster «Спавн, розстановка й міни сапера»
+random-placement: edit — description
+mines-after-first-click: edit — description
+## cluster «Ефекти й анімації проти правил»
+event-effects: edit — description
+blast-wave: edit — description
+## cluster «Інтермісія: сценка чи бонусний рівень»
+cutscene: edit — description
+bonus-stage: edit — description
+## cluster «Мат, шах і пат»
+checkmate: edit — description
+## cluster ««Перетворення на інший тип» проти перетворень у своїх механіках»
+cell-transform: edit — description
+magic-wall-timer: edit — description
+blob-growth: edit — description
+## cluster «Голод і енергія»
+hunger-clock: edit — description
+stat-energy: edit — description
+## cluster «Тести: перший, юніт, parametrize, рівні-фікстури»
+first-test: edit — не застосовано (питання викладачеві)
+unit-tests: edit — description
+fixture-level-tests: edit — description
+lab4-parametrize: edit — description
+## cluster «Dataclass і методи лаби 3»
+dataclass-entities: edit — description
+lab3-eq-hash: edit — description
+lab3-init-str: edit — description
+## cluster «Обовʼязкове лаби і краща версія тієї ж речі»
+typing-mypy: edit — description
+lab4-type-hints: edit — description
+console-render: edit — description
+lab1-field-output: edit — description
+abc-protocol: edit — description
+## cluster ««Рівні з файлів» і картки лаби 2»
+level-from-txt: edit — description
+lab2: edit — description
+level-objects-format: edit — description
+## cluster «Ігровий цикл: лаба 1, розкладка циклу, реальний час»
+game-loop: edit — description
+lab1-game-loop: edit — description
+time-realtime: edit — description
+## cluster «Seed: у коді, на екрані, з дати, ключем запуску»
+seed-share: edit — description
+## cluster «Пазл: правило-підказка, перевірка, показ, перемога»
+markup-validity: edit — description
+line-sum-clue: edit — description
+run-length-clues: edit — description
+conflict-highlight: edit — description
+satisfy-constraints: edit — description
+## cluster «Розстановка перед партією і правила постановки»
+placement-screen: edit — description
+polyomino-placement: edit — description
+cursor-place: edit — description
+## cluster «Слова опису поля і механіки»
+swipe-gestures: edit — description
+## cluster ««Демка фічі» і доказ картки»
+feature-demo: edit — не застосовано (питання викладачеві)
+## review code-support
+dual-frontends: edit — не застосовано (питання викладачеві)
+commit-history: edit — description
+project-readme: edit — description
+lab4: edit — description
+lab1-cell-check: edit — description
+lab1-conditions: edit — title, description
+lab1-function-params: edit — description
+lab2-grid-matrix: edit — description
+lab3-classes: edit — title, description
+lab3-mixins: edit — description
+lab5-database: edit — description
+lab5-level-api: edit — description
+requirements-pyproject: edit — description
+typing-mypy: edit — description
+dataclass-entities: edit — description
+generators-iterators: edit — description
+custom-exceptions: edit — description
+enum-states: edit — description
+argparse-cli: edit — description
+named-constants: edit — description
+input-robust: edit — description
+fixture-level-tests: edit — description
+property-tests: edit — description
+first-test: edit — description
+player-guide: edit — description
+architecture-doc: edit — description
+game-page: edit — description
+itchio-publish: edit — не застосовано (питання викладачеві)
+game-trailer: edit — description
+demo-effects: edit — description
+## review entities-a
+role-pickup: edit — description
+role-boss: edit — description
+role-container: edit — description
+stat-hp: edit — description
+stat-lives: edit — не застосовано (питання викладачеві)
+stat-speed: edit — description
+stat-size: edit — description
+spawn-random-cell: edit — description
+spawn-points: edit — description
+chase-greedy: edit — title
+move-4dir: edit — description
+move-8dir: edit — description
+move-auto: edit — description
+random-walk: edit — description
+pattern-automaton: edit — description
+row-conveyor: edit — description
+body-queue: edit — description
+turn-when-blocked: edit — description
+ladder-climb: edit — coin tin → bronze
+descend-and-reverse: edit — coin tin → bronze
+self-collision: edit — description
+facing-icon: edit — не застосовано (питання викладачеві)
+notice-and-chase: edit — description
+piece-move-patterns: edit — description
+no-move-into-check: edit — description
+polyomino-placement: edit — description
+piece-drop: edit — description
+cursor-place: edit — description
+## review entities-b
+teleport-one-way: edit — description
+cell-transform: edit — description
+mirror-reflect: edit — title, description
+swap-on-contact: edit — coin tin → wood
+line-match-clear: edit — description
+grow-on-eat: edit — description
+projectile-shot: edit — description
+projectile-collision: edit — description
+telegraphed-intents: edit — description
+beam-tracing: edit — description
+line-of-sight-attack: edit — description
+jump-capture: edit — description
+sandwich-capture: edit — title, description
+temporary-modes: edit — description
+multi-cell-size: edit — description
+orientation-state: edit — description
+coverage-area: edit — description
+status-effects: edit — description
+touch-death: edit — description
+respawn: edit — description
+## review field-levels
+control-direct: edit — description
+control-click-cell: edit — description
+control-drag-piece: edit — description
+control-drag-path: edit — description
+control-typed: edit — description
+grid-hex: edit — description
+grid-graph: edit — description
+grid-iso: edit — description
+grid-layers: edit — description
+grid-3d: edit — description
+grid-nested: edit — description
+gravity-down: edit — description
+gravity-per-type: edit — description
+wrap-edges: edit — description
+time-turn: edit — description
+time-static: edit — description
+view-first-person: edit — description
+level-bank: edit — description
+editor-draw-tools: edit — description
+editor-map-check: edit — description
+editor-erase: edit — description
+level-exchange: edit — description
+import-open-formats: edit — description
+maze-generation: edit — description
+dungeon-generation: edit — description
+unique-puzzle-generation: edit — description
+infinite-field: edit — description
+difficulty-rating: edit — description
+no-guess-generation: edit — description
+chunk-generation: edit — description
+sequential-levels: edit — description
+stairs-levels: edit — description
+difficulty-curve: edit — description
+extra-level: edit — description
+level-solver: edit — description
+## review interface-a
+main-menu: edit — description
+settings-window: edit — description
+about-window: edit — description
+custom-window: edit — description
+stats-window: edit — title
+map-window: edit — description
+tutorial-window: edit — description
+game-over-continue: edit — не застосовано (питання викладачеві)
+level-password: edit — description
+cutscene: edit — description
+dialogue-window: edit — description
+volume-control: edit — description
+music-toggle: edit — description
+settings-elements: edit — description
+profile-stats: edit — description
+share-result: edit — description
+achievements: edit — description
+## review interface-b
+highlights: edit — description
+selection-highlight: edit — description
+status-panel: edit — description
+mode-indicator: edit — description
+threat-range: edit — description
+message-log: edit — description
+objective-text: edit — description
+dot-mark: edit — description
+console-render: edit — description
+gui-render: edit — description
+field-scaling: edit — description
+minimap-radar: edit — description
+movement-animation: edit — description
+event-effects: edit — description
+idle-animation: edit — description
+particles: edit — description
+sound-effects: edit — description
+## review logic
+check-stalemate: edit — description
+deadlock-detection: edit — description
+single-loop-check: edit — description
+difficulty-levels: edit — description
+cheat-codes: edit — description
+game-pause: edit — description
+shop-between-levels: edit — description
+move-notation: edit — description
+rewind: edit — description
+ai-greedy: edit — description
+turn-enforcement: edit — description
+ai-minimax: edit — description
+ai-opponent: edit — description
+repetition-draw: edit — description
+online-multiplayer: edit — не застосовано (питання викладачеві)
+local-two-players: edit — description
+user-procedures: edit — description
+save-single-slot: edit — description
+collect-quota: edit — description
+destroy-all-enemies: edit — description
+satisfy-constraints: edit — coin tin → wood
+home-slots: edit — description
+n-in-a-row-win: edit — description
+
+# 2026-11-22 05:40 · python_labs · змінено 256
+## prices
+lab4-sequence-slices: edit — tags
+lab5-player-profile: edit — tags
+single-command-run: edit — tags
+## cluster «Рух стрілками: слово опису, механіка, код лаби 1»
+control-direct: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+lab1-move-player: edit — description
+lab1-read-key: edit — description
+## cluster «Перевірка клітинки: код лаби 1 і правила клітинок»
+lab1-cell-check: edit — description
+impassable-cells: edit — description
+interaction-table: edit — description
+lab3-base-class: edit — description
+## cluster «Зібрав предмет і отримав очки»
+item-pickup: edit — description
+event-points: edit — description
+## cluster «Рекорд: файл лаби 2, рекорд, збереження, таблиця, JSON»
+lab2-save-text: edit — description
+score-records: edit — description
+save-progress: edit — description
+json-files: edit — description
+level-par: edit — description
+leaderboard: edit — description
+## cluster «Налаштування: вікно, «Налаштування гри», елементи, збереження»
+game-settings: merge → save-progress — status
+settings-window: edit — description
+## cluster «Складність: вибір перед грою, розмір поля, режими, рівні з іншими числами»
+difficulty-levels: edit — description
+field-size-picker: edit — description
+mode-select: edit — description
+rule-variants: edit — description
+level-param-ramp: edit — description
+## cluster ««Рівні складності» і «Рівні за складністю»»
+level-rating: edit — title, description
+difficulty-rating: edit — description
+## cluster «Пауза і Пауза-меню»
+pause-menu: edit — description
+## cluster «Вибір рівня, розблокування, банк, зірки, мапа світу»
+level-select: edit — description
+level-unlock: edit — description
+world-map: edit — description
+## cluster «Магазин: вікно, логіка, превʼю, валюта в раунді»
+shop-window: edit — description
+shop-preview: edit — description
+round-currency: edit — description
+## cluster «Вікно редактора рівнів і «Редактор у грі»»
+editor-window: edit — description
+## cluster «Undo в редакторі й у грі»
+editor-undo: edit — title, description
+undo-redo: edit — description
+## cluster «Інвентар: носіння, вікно, застосування, ключ, бомба»
+inventory: edit — description
+inventory-window: edit — description
+inventory-items: edit — description
+key-and-door: edit — description
+bomb-fuse: edit — description
+## cluster ««Типи підлоги» проти ковзання, перепусток і смерті від середовища»
+floor-types: edit — description
+inertia-slide: edit — description
+environment-death: edit — description
+## cluster «Статистика: у грі, у вікні, на сервері лаби 5»
+profile-stats: edit — description
+## cluster «Досягнення: облік і вікно»
+achievements: edit — description
+achievements-window: edit — description
+## cluster «Повтор: запис, вікно перегляду, нотація, демо-режим»
+replay-window: edit — description
+attract-demo: edit — description
+## cluster «Слоти збережень: логіка і вікно»
+save-load-window: edit — description
+## cluster «Вікно і логіка загалом»
+calendar-window: edit — description
+## cluster «Поразка: смерть, кінець життів, вікно підсумку»
+player-death: edit — не застосовано (питання викладачеві)
+touch-death: edit — не застосовано (питання викладачеві)
+keep-playing-after-win: edit — description
+## cluster «Лічильники на екрані проти правил, що їх вимагають»
+status-panel: edit — description
+goal-counter: edit — description
+move-counter: edit — description
+collect-quota: edit — description
+reinforcements: edit — description
+move-limit: edit — description
+survive-waves: edit — description
+## cluster «Таймери: відлік, секундомір, шаховий годинник, бонус за час»
+move-timer: edit — description
+time-bonus: edit — description
+## cluster «Підсвітка під курсором і курсор клавішами»
+hover-highlight: edit — description
+control-cursor: edit — description
+## cluster «Підсвітки: правило і його показ на полі»
+legal-move-highlight: edit — description
+reachable-highlight: edit — description
+## cluster «Шлях, підказка й пошук шляху»
+path-preview: edit — description
+hint-limited: edit — description
+chase-bfs: edit — description
+control-indirect: edit — description
+## cluster «AI: суперник за сторону, погоня, AI в реальному часі»
+realtime-ai: edit — description
+## cluster «Перевірка досяжності й генератори»
+reachability-check: edit — description
+maze-generation: edit — description
+dungeon-generation: edit — description
+chunk-generation: edit — description
+## cluster «Спавн, розстановка й міни сапера»
+random-placement: edit — description
+mines-after-first-click: edit — description
+## cluster «Ефекти й анімації проти правил»
+event-effects: edit — description
+blast-wave: edit — description
+## cluster «Інтермісія: сценка чи бонусний рівень»
+cutscene: edit — description
+bonus-stage: edit — description
+## cluster «Мат, шах і пат»
+checkmate: edit — description
+## cluster ««Перетворення на інший тип» проти перетворень у своїх механіках»
+cell-transform: edit — description
+magic-wall-timer: edit — description
+blob-growth: edit — description
+## cluster «Голод і енергія»
+hunger-clock: edit — description
+stat-energy: edit — description
+## cluster «Тести: перший, юніт, parametrize, рівні-фікстури»
+first-test: edit — не застосовано (питання викладачеві)
+unit-tests: edit — description
+fixture-level-tests: edit — description
+lab4-parametrize: edit — description
+## cluster «Dataclass і методи лаби 3»
+dataclass-entities: edit — description
+lab3-eq-hash: edit — description
+lab3-init-str: edit — description
+## cluster «Обовʼязкове лаби і краща версія тієї ж речі»
+typing-mypy: edit — description
+lab4-type-hints: edit — description
+console-render: edit — description
+lab1-field-output: edit — description
+abc-protocol: edit — description
+## cluster ««Рівні з файлів» і картки лаби 2»
+level-from-txt: edit — description
+lab2: edit — description
+level-objects-format: edit — description
+## cluster «Ігровий цикл: лаба 1, розкладка циклу, реальний час»
+game-loop: edit — description
+lab1-game-loop: edit — description
+time-realtime: edit — description
+## cluster «Seed: у коді, на екрані, з дати, ключем запуску»
+seed-share: edit — description
+## cluster «Пазл: правило-підказка, перевірка, показ, перемога»
+markup-validity: edit — description
+line-sum-clue: edit — description
+run-length-clues: edit — description
+conflict-highlight: edit — description
+satisfy-constraints: edit — description
+## cluster «Розстановка перед партією і правила постановки»
+placement-screen: edit — description
+polyomino-placement: edit — description
+cursor-place: edit — description
+## cluster «Слова опису поля і механіки»
+swipe-gestures: edit — description
+## cluster ««Демка фічі» і доказ картки»
+feature-demo: edit — не застосовано (питання викладачеві)
+## review code-support
+dual-frontends: edit — не застосовано (питання викладачеві)
+commit-history: edit — description
+project-readme: edit — description
+lab4: edit — description
+lab1-cell-check: edit — description
+lab1-conditions: edit — title, description
+lab1-function-params: edit — description
+lab2-grid-matrix: edit — description
+lab3-classes: edit — title, description
+lab3-mixins: edit — description
+lab5-database: edit — description
+lab5-level-api: edit — description
+requirements-pyproject: edit — description
+typing-mypy: edit — description
+dataclass-entities: edit — description
+generators-iterators: edit — description
+custom-exceptions: edit — description
+enum-states: edit — description
+argparse-cli: edit — description
+named-constants: edit — description
+input-robust: edit — description
+fixture-level-tests: edit — description
+property-tests: edit — description
+first-test: edit — description
+player-guide: edit — description
+architecture-doc: edit — description
+game-page: edit — description
+itchio-publish: edit — не застосовано (питання викладачеві)
+game-trailer: edit — description
+demo-effects: edit — description
+## review entities-a
+role-pickup: edit — description
+role-boss: edit — description
+role-container: edit — description
+stat-hp: edit — description
+stat-lives: edit — не застосовано (питання викладачеві)
+stat-speed: edit — description
+stat-size: edit — description
+spawn-random-cell: edit — description
+spawn-points: edit — description
+chase-greedy: edit — title
+move-4dir: edit — description
+move-8dir: edit — description
+move-auto: edit — description
+random-walk: edit — description
+pattern-automaton: edit — description
+row-conveyor: edit — description
+body-queue: edit — description
+turn-when-blocked: edit — description
+ladder-climb: edit — coin tin → bronze
+descend-and-reverse: edit — coin tin → bronze
+self-collision: edit — description
+facing-icon: edit — не застосовано (питання викладачеві)
+notice-and-chase: edit — description
+piece-move-patterns: edit — description
+no-move-into-check: edit — description
+polyomino-placement: edit — description
+piece-drop: edit — description
+cursor-place: edit — description
+## review entities-b
+teleport-one-way: edit — description
+cell-transform: edit — description
+mirror-reflect: edit — title, description
+swap-on-contact: edit — coin tin → wood
+line-match-clear: edit — description
+grow-on-eat: edit — description
+projectile-shot: edit — description
+projectile-collision: edit — description
+telegraphed-intents: edit — description
+beam-tracing: edit — description
+line-of-sight-attack: edit — description
+jump-capture: edit — description
+sandwich-capture: edit — title, description
+temporary-modes: edit — description
+multi-cell-size: edit — description
+orientation-state: edit — description
+coverage-area: edit — description
+status-effects: edit — description
+touch-death: edit — description
+respawn: edit — description
+## review field-levels
+control-direct: edit — description
+control-click-cell: edit — description
+control-drag-piece: edit — description
+control-drag-path: edit — description
+control-typed: edit — description
+grid-hex: edit — description
+grid-graph: edit — description
+grid-iso: edit — description
+grid-layers: edit — description
+grid-3d: edit — description
+grid-nested: edit — description
+gravity-down: edit — description
+gravity-per-type: edit — description
+wrap-edges: edit — description
+time-turn: edit — description
+time-static: edit — description
+view-first-person: edit — description
+level-bank: edit — description
+editor-draw-tools: edit — description
+editor-map-check: edit — description
+editor-erase: edit — description
+level-exchange: edit — description
+import-open-formats: edit — description
+maze-generation: edit — description
+dungeon-generation: edit — description
+unique-puzzle-generation: edit — description
+infinite-field: edit — description
+difficulty-rating: edit — description
+no-guess-generation: edit — description
+chunk-generation: edit — description
+sequential-levels: edit — description
+stairs-levels: edit — description
+difficulty-curve: edit — description
+extra-level: edit — description
+level-solver: edit — description
+## review interface-a
+main-menu: edit — description
+settings-window: edit — description
+about-window: edit — description
+custom-window: edit — description
+stats-window: edit — title
+map-window: edit — description
+tutorial-window: edit — description
+game-over-continue: edit — не застосовано (питання викладачеві)
+level-password: edit — description
+cutscene: edit — description
+dialogue-window: edit — description
+volume-control: edit — description
+music-toggle: edit — description
+settings-elements: edit — description
+profile-stats: edit — description
+share-result: edit — description
+achievements: edit — description
+## review interface-b
+highlights: edit — description
+selection-highlight: edit — description
+status-panel: edit — description
+mode-indicator: edit — description
+threat-range: edit — description
+message-log: edit — description
+objective-text: edit — description
+dot-mark: edit — description
+console-render: edit — description
+gui-render: edit — description
+field-scaling: edit — description
+minimap-radar: edit — description
+movement-animation: edit — description
+event-effects: edit — description
+idle-animation: edit — description
+particles: edit — description
+sound-effects: edit — description
+## review logic
+check-stalemate: edit — description
+deadlock-detection: edit — description
+single-loop-check: edit — description
+difficulty-levels: edit — description
+cheat-codes: edit — description
+game-pause: edit — description
+shop-between-levels: edit — description
+move-notation: edit — description
+rewind: edit — description
+ai-greedy: edit — description
+turn-enforcement: edit — description
+ai-minimax: edit — description
+ai-opponent: edit — description
+repetition-draw: edit — description
+online-multiplayer: edit — не застосовано (питання викладачеві)
+local-two-players: edit — description
+user-procedures: edit — description
+save-single-slot: edit — description
+collect-quota: edit — description
+destroy-all-enemies: edit — description
+satisfy-constraints: edit — coin tin → wood
+home-slots: edit — description
+n-in-a-row-win: edit — description
+
+# 2026-11-22 05:40 · python_labs · змінено 23
+## prices
+## cluster «Рух стрілками: слово опису, механіка, код лаби 1»
+control-direct: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+## cluster «Перевірка клітинки: код лаби 1 і правила клітинок»
+lab1-cell-check: edit — description
+## cluster «Зібрав предмет і отримав очки»
+## cluster «Рекорд: файл лаби 2, рекорд, збереження, таблиця, JSON»
+## cluster «Налаштування: вікно, «Налаштування гри», елементи, збереження»
+settings-window: edit — description
+## cluster «Складність: вибір перед грою, розмір поля, режими, рівні з іншими числами»
+difficulty-levels: edit — description
+## cluster ««Рівні складності» і «Рівні за складністю»»
+difficulty-rating: edit — description
+## cluster «Пауза і Пауза-меню»
+## cluster «Вибір рівня, розблокування, банк, зірки, мапа світу»
+## cluster «Магазин: вікно, логіка, превʼю, валюта в раунді»
+## cluster «Вікно редактора рівнів і «Редактор у грі»»
+## cluster «Undo в редакторі й у грі»
+## cluster «Інвентар: носіння, вікно, застосування, ключ, бомба»
+## cluster ««Типи підлоги» проти ковзання, перепусток і смерті від середовища»
+## cluster «Статистика: у грі, у вікні, на сервері лаби 5»
+profile-stats: edit — description
+## cluster «Досягнення: облік і вікно»
+achievements: edit — description
+## cluster «Повтор: запис, вікно перегляду, нотація, демо-режим»
+## cluster «Слоти збережень: логіка і вікно»
+## cluster «Вікно і логіка загалом»
+## cluster «Поразка: смерть, кінець життів, вікно підсумку»
+player-death: edit — не застосовано (питання викладачеві)
+touch-death: edit — не застосовано (питання викладачеві)
+## cluster «Лічильники на екрані проти правил, що їх вимагають»
+status-panel: edit — description
+collect-quota: edit — description
+## cluster «Таймери: відлік, секундомір, шаховий годинник, бонус за час»
+## cluster «Підсвітка під курсором і курсор клавішами»
+## cluster «Підсвітки: правило і його показ на полі»
+## cluster «Шлях, підказка й пошук шляху»
+## cluster «AI: суперник за сторону, погоня, AI в реальному часі»
+## cluster «Перевірка досяжності й генератори»
+maze-generation: edit — description
+dungeon-generation: edit — description
+chunk-generation: edit — description
+## cluster «Спавн, розстановка й міни сапера»
+## cluster «Ефекти й анімації проти правил»
+event-effects: edit — description
+## cluster «Інтермісія: сценка чи бонусний рівень»
+cutscene: edit — description
+## cluster «Мат, шах і пат»
+## cluster ««Перетворення на інший тип» проти перетворень у своїх механіках»
+cell-transform: edit — description
+## cluster «Голод і енергія»
+## cluster «Тести: перший, юніт, parametrize, рівні-фікстури»
+first-test: edit — не застосовано (питання викладачеві)
+fixture-level-tests: edit — description
+## cluster «Dataclass і методи лаби 3»
+dataclass-entities: edit — description
+## cluster «Обовʼязкове лаби і краща версія тієї ж речі»
+typing-mypy: edit — description
+console-render: edit — description
+## cluster ««Рівні з файлів» і картки лаби 2»
+## cluster «Ігровий цикл: лаба 1, розкладка циклу, реальний час»
+## cluster «Seed: у коді, на екрані, з дати, ключем запуску»
+## cluster «Пазл: правило-підказка, перевірка, показ, перемога»
+## cluster «Розстановка перед партією і правила постановки»
+polyomino-placement: edit — description
+cursor-place: edit — description
+## cluster «Слова опису поля і механіки»
+## cluster ««Демка фічі» і доказ картки»
+feature-demo: edit — не застосовано (питання викладачеві)
+## review code-support
+dual-frontends: edit — не застосовано (питання викладачеві)
+lab1-cell-check: edit — description
+typing-mypy: edit — description
+dataclass-entities: edit — description
+fixture-level-tests: edit — description
+itchio-publish: edit — не застосовано (питання викладачеві)
+## review entities-a
+stat-lives: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+facing-icon: edit — не застосовано (питання викладачеві)
+polyomino-placement: edit — description
+cursor-place: edit — description
+## review entities-b
+cell-transform: edit — description
+## review field-levels
+maze-generation: edit — description
+dungeon-generation: edit — description
+difficulty-rating: edit — description
+chunk-generation: edit — description
+## review interface-a
+settings-window: edit — description
+game-over-continue: edit — не застосовано (питання викладачеві)
+cutscene: edit — description
+profile-stats: edit — description
+achievements: edit — description
+## review interface-b
+status-panel: edit — description
+console-render: edit — description
+event-effects: edit — description
+## review logic
+difficulty-levels: edit — description
+online-multiplayer: edit — не застосовано (питання викладачеві)
+collect-quota: edit — description
+## review zz-refs
+ai-greedy: edit — description
+chase-player: edit — description
+
+# 2026-11-22 05:40 · python_labs · змінено 0
+## prices
+## cluster «Рух стрілками: слово опису, механіка, код лаби 1»
+control-direct: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+## cluster «Перевірка клітинки: код лаби 1 і правила клітинок»
+lab1-cell-check: edit — description
+## cluster «Зібрав предмет і отримав очки»
+## cluster «Рекорд: файл лаби 2, рекорд, збереження, таблиця, JSON»
+## cluster «Налаштування: вікно, «Налаштування гри», елементи, збереження»
+settings-window: edit — description
+## cluster «Складність: вибір перед грою, розмір поля, режими, рівні з іншими числами»
+difficulty-levels: edit — description
+## cluster ««Рівні складності» і «Рівні за складністю»»
+difficulty-rating: edit — description
+## cluster «Пауза і Пауза-меню»
+## cluster «Вибір рівня, розблокування, банк, зірки, мапа світу»
+## cluster «Магазин: вікно, логіка, превʼю, валюта в раунді»
+## cluster «Вікно редактора рівнів і «Редактор у грі»»
+## cluster «Undo в редакторі й у грі»
+## cluster «Інвентар: носіння, вікно, застосування, ключ, бомба»
+## cluster ««Типи підлоги» проти ковзання, перепусток і смерті від середовища»
+## cluster «Статистика: у грі, у вікні, на сервері лаби 5»
+profile-stats: edit — description
+## cluster «Досягнення: облік і вікно»
+achievements: edit — description
+## cluster «Повтор: запис, вікно перегляду, нотація, демо-режим»
+## cluster «Слоти збережень: логіка і вікно»
+## cluster «Вікно і логіка загалом»
+## cluster «Поразка: смерть, кінець життів, вікно підсумку»
+player-death: edit — не застосовано (питання викладачеві)
+touch-death: edit — не застосовано (питання викладачеві)
+## cluster «Лічильники на екрані проти правил, що їх вимагають»
+status-panel: edit — description
+collect-quota: edit — description
+## cluster «Таймери: відлік, секундомір, шаховий годинник, бонус за час»
+## cluster «Підсвітка під курсором і курсор клавішами»
+## cluster «Підсвітки: правило і його показ на полі»
+## cluster «Шлях, підказка й пошук шляху»
+## cluster «AI: суперник за сторону, погоня, AI в реальному часі»
+## cluster «Перевірка досяжності й генератори»
+maze-generation: edit — description
+dungeon-generation: edit — description
+chunk-generation: edit — description
+## cluster «Спавн, розстановка й міни сапера»
+## cluster «Ефекти й анімації проти правил»
+event-effects: edit — description
+## cluster «Інтермісія: сценка чи бонусний рівень»
+cutscene: edit — description
+## cluster «Мат, шах і пат»
+## cluster ««Перетворення на інший тип» проти перетворень у своїх механіках»
+cell-transform: edit — description
+## cluster «Голод і енергія»
+## cluster «Тести: перший, юніт, parametrize, рівні-фікстури»
+first-test: edit — не застосовано (питання викладачеві)
+fixture-level-tests: edit — description
+## cluster «Dataclass і методи лаби 3»
+dataclass-entities: edit — description
+## cluster «Обовʼязкове лаби і краща версія тієї ж речі»
+typing-mypy: edit — description
+console-render: edit — description
+## cluster ««Рівні з файлів» і картки лаби 2»
+## cluster «Ігровий цикл: лаба 1, розкладка циклу, реальний час»
+## cluster «Seed: у коді, на екрані, з дати, ключем запуску»
+## cluster «Пазл: правило-підказка, перевірка, показ, перемога»
+## cluster «Розстановка перед партією і правила постановки»
+polyomino-placement: edit — description
+cursor-place: edit — description
+## cluster «Слова опису поля і механіки»
+## cluster ««Демка фічі» і доказ картки»
+feature-demo: edit — не застосовано (питання викладачеві)
+## review code-support
+dual-frontends: edit — не застосовано (питання викладачеві)
+lab1-cell-check: edit — description
+typing-mypy: edit — description
+dataclass-entities: edit — description
+fixture-level-tests: edit — description
+itchio-publish: edit — не застосовано (питання викладачеві)
+## review entities-a
+stat-lives: edit — не застосовано (питання викладачеві)
+move-4dir: edit — description
+facing-icon: edit — не застосовано (питання викладачеві)
+polyomino-placement: edit — description
+cursor-place: edit — description
+## review entities-b
+cell-transform: edit — description
+## review field-levels
+maze-generation: edit — description
+dungeon-generation: edit — description
+difficulty-rating: edit — description
+chunk-generation: edit — description
+## review interface-a
+settings-window: edit — description
+game-over-continue: edit — не застосовано (питання викладачеві)
+cutscene: edit — description
+profile-stats: edit — description
+achievements: edit — description
+## review interface-b
+status-panel: edit — description
+console-render: edit — description
+event-effects: edit — description
+## review logic
+difficulty-levels: edit — description
+ai-greedy: edit — description
+online-multiplayer: edit — не застосовано (питання викладачеві)
+collect-quota: edit — description
+## review zz-refs
+ai-greedy: edit — description
+
