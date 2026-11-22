@@ -68,7 +68,7 @@ const op = (key, data, quote, more = {}) => item(key, 'op', { part: '', key: '',
   { on: '', differs: [], like: null, loose: false, ...more })
 // contract 2 of T400, one of each act; words with «інакше» make aiMock.js find the game changed, with «запізно» — refuse the way back
 const ops = (pl, portal, menu, wall) => [
-  op('x1', { act: 'set', what: 'entity', ref: pl.id, title: 'Гравець', part: 'stat', key: 'lives', label: 'життя', was: '5', now: '3' },
+  op('x1', { act: 'set', what: 'entity', ref: pl.id, title: 'Гравець', part: 'stat', key: 'lives', label: 'Життя', was: '5', now: '3' },
     'Гравець — життя: у грі 5, тепер 3 (інакше)', { made: pl.ref }),
   op('x2', { act: 'rename', what: 'window', ref: menu.id, title: 'Головне меню', part: 'item', key: 'Вийти', label: 'пункт меню', was: 'Вийти', now: 'Вихід' },
     'Головне меню — пункт «Вийти» тепер зветься «Вихід» (запізно)', { made: menu.ref }),
@@ -83,7 +83,20 @@ const ops = (pl, portal, menu, wall) => [
   op('x5', { act: 'set', what: 'entity', ref: wall.id, title: 'Стіна', part: 'description', label: 'опис', was: 'Через неї не пройти', now: 'Через неї не пройти' },
     'через стіну не пройти', { made: wall.ref, state: 'exists', hint: 'у грі вже так' }),
   op('x6', { act: 'remove', what: 'entity', ref: pl.id, title: 'Гравець', part: 'state', key: 'оглушений', label: 'стан', was: 'оглушений' },
-    'оглушення я прибрав', { made: pl.ref, loose: true }),
+    'оглушення я прибрав', { made: pl.ref, loose: true, hint: 'цей стан називають правила: 2 — вони лишаться, перевір їх' }),
+  op('x7', { act: 'set', what: 'entity', ref: pl.id, title: 'Гравець', part: 'stat', key: 'speed', label: 'Швидкість', was: '1 кл/тік', now: '2 кл/тік' },
+    'гравець тепер ходить удвічі швидше', { made: pl.ref }),
+  // a change that takes an accepted card with it; a menu item that waits for a window of this very answer
+  op('x8', { act: 'set', what: 'field', ref: '', title: 'Поле', part: 'prop', key: 'grid', label: 'Сітка', was: 'квадратна', now: 'шестикутна',
+    gone: [{ ref: 'zone-game-logic', text: 'картка «Квадратна сітка»', accepted: true }], lost: { claims: 1, accepted: 1 } },
+  'поле тепер із шестикутників', { made: 'field' }),
+  op('x9', { act: 'set', what: 'window', ref: menu.id, title: 'Головне меню', part: 'item', key: 'Грати', label: 'пункт меню', was: 'веде на «Гра»', now: 'веде на «Вибір рівня»' },
+    'Грати тепер веде на вибір рівня', { made: menu.ref, needs: ['w4'] }),
+  op('x10', { act: 'rename', what: 'entity', ref: pl.id, title: 'Гравець', part: 'state', key: 'звичайний', label: 'стан', was: 'звичайний', now: 'спокійний' },
+    'стан «звичайний» тепер зветься «спокійний»', { made: pl.ref, hint: 'слово зміниться і в правилах: 2' }),
+  op('x11', { act: 'remove', what: 'rule', ref: '', title: 'П1', was: 'КОЛИ Гравець стає на Фініш → ТО перемога · вікно «Перемога»',
+    gone: [{ ref: 'zone-game-logic', text: 'картка «Дійти до фінішу»', accepted: true }], lost: { claims: 1, accepted: 1 } },
+  'перемоги на фініші більше нема', { made: 'rules' }),
 ]
 
 export function round2(id, text) {
@@ -100,6 +113,7 @@ export function round2(id, text) {
   Object.assign(by('u1').data, { kind: 'plan', why: 'це план — додаси, коли зробиш' })
   d.items.push(item('e7', 'entity', { title: 'Кажан', role: 'enemy', description: 'Ловить гравця' }, 'Ще є кажан: коли ловить гравця, мінус життя'),
     item('r6', 'rule', rule({ kind: 'contact', a: 'Кажан', b: 'Гравець' }, [{ kind: 'lives', n: -1 }]), 'коли ловить гравця, мінус життя', { needs: ['e7'] }),
+    item('w4', 'window', { title: 'Вибір рівня', task: 'level-select', description: 'Список рівнів' }, 'спершу вибір рівня'),
     item('u2', 'unknown', { kind: 'change', why: 'тип сутності помічник не змінює — зміни сам на картці «Стіна»', candidates: [] }, 'Стіна тепер не просто стіна, а пастка'),
     ...ops(pl, at('Портал', 'entities'), at('Головне меню', 'windows'), at('Стіна', 'entities')))
   return d

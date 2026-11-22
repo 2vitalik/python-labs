@@ -13,19 +13,25 @@ function ruleLine(r) {
   const s = sentence({ cond: [], then: [], ...r }, names(r).map((n) => ({ id: n, title: n, kind: '' })))
   return `${s.when}${s.cond ? `, якщо ${s.cond}` : ''} → ${s.then}`
 }
+// the bit an operation is about, inside a line: a stat's card title lower («Швидкість» → «швидкість», «HP» stays), and the
+// item or state by name where the value does not say it — «пункт меню «Грати»»
+const low = (s = '') => (s.slice(1) !== s.slice(1).toUpperCase() ? s[0].toLowerCase() + s.slice(1) : s)
+export const bitOf = (d) => [low(d.label), ['item', 'state'].includes(d.part) && d.key && d.key !== d.was && `«${d.key}»`].filter(Boolean).join(' ')
+// a bit removed, by name: «параметр «швидкість»», «стан «оглушений»»
+export const partName = (d) => (d.part === 'stat' ? `параметр «${low(d.label || d.key)}»` : `${low(d.label)} «${d.key || d.was}»`)
 const ACT = { set: 'зміна', rename: 'перейменування', replace: 'заміна', remove: 'видалення' }
 export function itemName(it) {
   const d = it.data || {}
-  if (it.group === 'op') return `${ACT[d.act]} «${d.title}${d.label ? ` · ${d.label}` : ''}»`
+  if (it.group === 'op') return `${ACT[d.act]} «${[d.title, bitOf(d)].filter(Boolean).join(' · ')}»`
   if (it.group === 'unknown') return `«${it.quote}»`
   const title = it.group === 'rule' ? cut(ruleLine(d)) : it.group === 'claim' ? taskIndex.value[d.slug || d]?.title || d.slug || d : d.title
   return `${NOUN[it.group] || ''}${title ? ` «${title}»` : ''}`
 }
 // the folded line of a row put away: an operation says what it would have done
 export function foldName(it) {
-  const d = it.data, whose = `${d.title}${d.label ? ` · ${d.label}` : ''}`
+  const d = it.data, whose = [d.title, bitOf(d)].filter(Boolean).join(' · ')
   if (it.group !== 'op') return itemName(it)
-  if (d.act === 'remove') return `видалити ${d.part ? `${whose} «${d.was}»` : `${NOUN[d.what]} «${d.title}»`}`
+  if (d.act === 'remove') return `видалити ${d.part ? `${d.title} · ${partName(d)}` : `${NOUN[d.what]} «${d.title}»`}`
   if (d.act === 'replace') return `заміна правила ${d.title}`
   return it.state === 'rejected' && `${d.was}${d.now}`.length <= 40 ? `${whose}: ${d.was} → ${d.now}` : whose
 }
