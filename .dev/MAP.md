@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T394** · тікетів: 393 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T397** · тікетів: 396 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -401,3 +401,6 @@
 | platform | [T391](platform/.t/T391-Q--stands-choices.md) | ❓ | stands-choices | Стенди — вибори: зупинити старі, види «Зводу» ods, телефон, текст правила | 🔴 ⬜ |
 | games | [T392](games/.t/T392--ai-two-steps/plan.md) | ⚙️ | ai-two-steps | «Описати словами» у два кроки й доповненнями: конспект з «Уточни», картки, дописування до наявного, схоже на наявне — план | 🟢 ⬜ |
 | platform | [T393](platform/.t/T393-C--anthropic-api-keys.md) | 🔆 | anthropic-api-keys | Ключі API Anthropic — тип, scope, де ліміти, скільки ключів і куди їх класти | 🟢 ⬜ |
+| grading | [T394](grading/.t/T394--grade-pace/plan.md) | ⚙️ | grade-pace | Оцінка і темп: оголошена шкала в коді, темп по дедлайнах — план | 🟢 ⬜ |
+| grading | [T395](grading/.t/T395-C--announced-scale.md) | 🔆 | announced-scale | Оголошена шкала: бал = одна монетка свого діапазону | 🟢 ⬜ |
+| grading | [T396](grading/.t/T396-Q--grade-pace-choices.md) | ❓ | grade-pace-choices | Вибори: шкала, темп, тексти сторінки «Бали» | 🟢 ⬜ |
