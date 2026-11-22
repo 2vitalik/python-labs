@@ -6,10 +6,11 @@ from models.game import Claim, Game, Part
 from models.ludo_game import LudoGame
 from models.ref import Ref
 from models.rule import Rule
+from models.scan import Scan
 from models.task import Task
 from models.video import Video
 
-MODELS = [BaseGame, Task, Game, Part, Claim, Rule, Ref, LudoGame, Draft, Video, Defense, Remark]  # the site's own, next to the platform's
+MODELS = [BaseGame, Task, Game, Part, Claim, Rule, Ref, LudoGame, Draft, Video, Defense, Remark, Scan]  # the site's own, next to the platform's
 
 
 async def init_db():

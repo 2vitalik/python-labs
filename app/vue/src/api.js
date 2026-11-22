@@ -37,6 +37,9 @@ export const putClaim = (id, data) => request(`/api/my/claims/${id}`, 'PUT', dat
 export const deleteClaim = (id) => request(`/api/my/claims/${id}`, 'DELETE')
 export const uploadClaimShot = (id, file) => upload(`/api/my/claims/${id}/shot`, file)  // the claim's proof (T284 §7)
 export const deleteClaimShot = (id, name) => request(`/api/my/claims/${id}/shot/${name}`, 'DELETE')
+export const getMyScan = () => request('/api/my/scan')  // what the site sees in the repository (T401)
+export const claimFromScan = (data) => request('/api/my/scan/claims', 'POST', data)  // { tasks: [slug], notes: { slug: line } }
+export const getStudentScan = (nick) => request(`/api/students/${nick}/scan`)
 export const putVideo = (slot, data) => request(`/api/my/game/videos/${encodeURIComponent(slot)}`, 'PUT', data)  // { link, note }: a new link is a new version (T318)
 export const judgeVideo = (nick, slot, data) => request(`/api/students/${nick}/videos/${encodeURIComponent(slot)}`, 'PUT', data)  // the teacher: need, why, status, verdict
 export const postRule = (data) => request('/api/my/game/rules', 'POST', data)

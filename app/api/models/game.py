@@ -73,6 +73,7 @@ class Claim(Document):
     note: str = ""
     why: str = ""  # the student's line to a card outside the core: what in the game does it (T319, claims_clean.clean_why)
     link: str = ""  # GitHub link (commit-pin normalization — later phase)
+    code: dict = {}  # a claim the site found in the repository (T401): {sha, since, refs: [{label, file, line, end}]}; link pins the first ref
     shots: list[str] = []  # the proof (T284 §7): up to three pictures, file names under uploads/<game-id>/
     status: str = "claimed"  # CLAIM_STATUSES; the teacher sets accepted / returned
     verdict: str = ""  # the teacher's line with the status
@@ -84,7 +85,7 @@ class Claim(Document):
     def api(self) -> dict:
         return {
             "id": str(self.id), "game": str(self.game), "task": self.task, "part": self.part, "rule": self.rule,
-            "auto": self.auto, "params": self.params, "note": self.note, "why": self.why, "link": self.link, "shots": self.shots,
+            "auto": self.auto, "params": self.params, "note": self.note, "why": self.why, "link": self.link, "code": self.code, "shots": self.shots,
             "status": self.status, "verdict": self.verdict,
             "created_at": self.created_at.isoformat(),
         }
