@@ -60,8 +60,9 @@ def tidy(answer: dict, text: str, have: dict) -> tuple[str, list[dict], list[str
 
 
 def approved(draft, outline: str, answers: dict[str, str]) -> str:
-    """What step 2 gets: the outline as the student left it, without «— не сказано», «## Уточни» and the sections left
-    empty, and the answers given as «## Уточнення». `draft` — its questions name the answers' keys; None — none."""
+    """What step 2 gets: the outline as the student left it, without «## Уточни», and the answers given as «## Уточнення».
+    A line with «— не сказано» stays: it often says something too («підбирає її; що вона дає — не сказано»), and step 2
+    is told to take the said and leave the gap. `draft` — its questions name the answers' keys; None — none."""
     said = [(q["text"], str(answers.get(q["key"]) or "").strip()[:ANSWER]) for q in (draft.questions if draft else [])]
     block = [f"- {ask} — {a}" for ask, a in said if a]
-    return "\n\n".join(x for x in (sections.clean(outline, unsaid=True), "\n".join(["## Уточнення", *block]) if block else "") if x)
+    return "\n\n".join(x for x in (sections.clean(outline), "\n".join(["## Уточнення", *block]) if block else "") if x)

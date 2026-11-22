@@ -1,6 +1,6 @@
 """Smoke: «Описати словами» in two steps (T392) — tidy()'s filters (a quote not in the text, what the game has, a topic off
-the list, empty and repeated questions), their order and the cap by the text's length, «## Уточни» cut; approved() — no
-«не сказано», no empty sections, the answers' block; the API: an outline with questions q1…, the history's row and the
+the list, empty and repeated questions), their order and the cap by the text's length, «## Уточни» cut; approved() — «не
+сказано» kept, «Уточни» cut with what is nested in it, the answers' block; the API: an outline with questions q1…, the history's row and the
 alerts, step 2 → done, twice → 409, a failed step 2 kept as an outline and retried, one request for both steps, /drop, the
 outline's length, the switch, the key, the budget summing both calls, the direct path as it was; client.ask's errors from
 the SDK's own exceptions; the client's timeout and retries. On a scratch DB, the model replaced by a fake.
@@ -117,12 +117,13 @@ check("tidy: contradiction → same → unclear → missing, stable inside a kin
 caps = [len(outline.tidy({"questions": mixed}, (TEXT * 2)[:n], OLD)[1]) for n in (299, 300, 799, 800)]
 check("tidy: the cap — 2 under 300 chars, 3 under 800, then 5", caps == [2, 3, 3, 5], caps)
 MD = ("## Гра\nЛабіринт.\n\n## Поле\n- Розмір — не сказано\n\n## Сутності\n- **Щит** — що дає — не сказано\n- **Гравець** — герой\n\n"
-      "## Уточни\n- щось?\n\n## Рівні\n- Що після рівня — не сказано\n\n## Плани\n### Потім\n- магазин")
+      "## Уточни\n- щось?\n### Ще\n- інше?\n\n## Рівні\n- Що після рівня — не сказано\n\n## Плани\n### Потім\n- магазин")
 asked = SimpleNamespace(questions=[{"key": "q1", "text": "Що дає щит?"}, {"key": "q2", "text": "Як перемогти?"}, {"key": "q3", "text": "Скільки життів?"}])
 ap = outline.approved(asked, MD, {"q1": "  невразливість на 5 секунд ", "q2": " ", "zz": "чуже", "q3": "т" * 900})
-check("approved: no «не сказано», no «Уточни», empty sections gone, a nested heading with text kept",
-      ap.startswith("## Гра\nЛабіринт.\n\n## Сутності\n- **Гравець** — герой\n\n## Плани\n### Потім\n- магазин\n\n## Уточнення") and "## Поле" not in ap
-      and "## Рівні" not in ap and "не сказано" not in ap and "щось?" not in ap, ap)
+check("approved: «не сказано» kept (it says something too), «Уточни» cut with its nested heading, the rest as it is",
+      ap.startswith("## Гра\nЛабіринт.\n\n## Поле\n- Розмір — не сказано\n\n## Сутності\n- **Щит** — що дає — не сказано\n- **Гравець** — герой\n\n"
+                    "## Рівні\n- Що після рівня — не сказано\n\n## Плани\n### Потім\n- магазин\n\n## Уточнення")
+      and "щось?" not in ap and "інше?" not in ap, ap)
 check("approved: the answered ones only, trimmed and clipped to 500, an unknown key ignored",
       ap.split("## Уточнення\n")[1] == "- Що дає щит? — невразливість на 5 секунд\n- Скільки життів? — " + "т" * 500, ap)
 check("approved: no draft, no answers — the outline alone", outline.approved(None, MD, {"q1": "x"}) == ap.split("\n\n## Уточнення")[0])
@@ -178,8 +179,8 @@ with TestClient(main.app) as c:
     r = c.post(f"{AI}/{d1['id']}/cards", json={"outline": edited, "answers": {"q1": " одразу програш ", "q2": "", "q9": "чуже"}})
     d = r.json()
     check("step 2 → done with the proposals", r.status_code == 200 and d["stage"] == "done" and len(d["items"]) > 5, r.text[:300])
-    check("approved: the student's outline, no «не сказано», the answers' block",
-          "бігає лабіринтом" in d["approved"] and "не сказано" not in d["approved"] and "## Поле" not in d["approved"]
+    check("approved: the student's outline, «не сказано» kept, no «Уточни», the answers' block",
+          "бігає лабіринтом" in d["approved"] and "- **Щит** — що дає — не сказано" in d["approved"] and "Уточни\n" not in d["approved"]
           and d["approved"].endswith("## Уточнення\n- Привид забирає життя чи одразу програш? — одразу програш"), d["approved"])
     check("the answers stored on the questions", [x["answer"] for x in d["questions"]] == ["одразу програш", "", "", ""], d["questions"])
     call2 = fake["calls"][-1]
@@ -206,8 +207,8 @@ with TestClient(main.app) as c:
     d3 = post(c, TEXT + " Третє.").json()
     r = c.post(f"{AI}/{d3['id']}/cards", json={"outline": "x" * 6001})
     check("an outline over outline_chars → 422", r.status_code == 422 and r.json()["detail"].startswith("Задовго: 6001 знаків"), r.text)
-    r = c.post(f"{AI}/{d3['id']}/cards", json={"outline": "## Поле\n- Розмір — не сказано"})
-    check("nothing left but «не сказано» → 422", r.status_code == 422 and r.json()["detail"] == "Конспект порожній — нема чого розкладати.", r.text)
+    r = c.post(f"{AI}/{d3['id']}/cards", json={"outline": "## Уточни\n- Що дає щит?"})
+    check("nothing left but «Уточни» → 422", r.status_code == 422 and r.json()["detail"] == "Конспект порожній — нема чого розкладати.", r.text)
     settings.ai_describe = "off"
     check("step 2, the switch off → 403", c.post(f"{AI}/{d3['id']}/cards", json={}).status_code == 403)
     settings.ai_describe, settings.anthropic_api_key = "students", ""

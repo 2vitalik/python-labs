@@ -1,9 +1,8 @@
-"""The outline's Markdown by its sections (T392): a «## Уточни» section cut out — the questions live apart; for step 2 also
-the «— не сказано» lines and the headings left with nothing under them."""
+"""The outline's Markdown by its sections (T392): a «## Уточни» section is cut out — the questions live apart. The «— не
+сказано» lines stay: such a line often carries what the student did say, step 2 proposes it and leaves the gap."""
 import re
 
 HEAD = re.compile(r"^(#+)\s*(.*?)\s*$")
-UNSAID = "— не сказано"
 
 
 def parts(md: str) -> list[list[str]]:
@@ -21,26 +20,13 @@ def depth(part: list[str]) -> int:
     return len(m[1]) if m else 0
 
 
-def nested(ps: list[list[str]], i: int) -> list[list[str]]:
-    """Part i with the parts under its heading: the deeper headings that follow it."""
-    j = i + 1
-    while depth(ps[i]) and j < len(ps) and depth(ps[j]) > depth(ps[i]):
-        j += 1
-    return ps[i:j]
-
-
-def clean(md: str, unsaid: bool = False) -> str:
-    """Without a «## Уточни» section; `unsaid` — also without the «— не сказано» lines and the headings left empty."""
-    ps = parts(md)
-    if unsaid:
-        ps = [p for p in ([x for x in p if HEAD.match(x) or UNSAID not in x] for p in ps) if p]
-    out, i = [], 0
-    while i < len(ps):
-        group = nested(ps, i)
-        if depth(ps[i]) and HEAD.match(ps[i][0])[2].lower().startswith("уточни"):
-            i += len(group)
+def clean(md: str) -> str:
+    """Without a «## Уточни» section and the deeper headings under it."""
+    out, cut = [], 0  # cut — the depth of the «Уточни» heading being skipped; 0 — none
+    for p in parts(md):
+        if cut and depth(p) > cut:
             continue
-        if not unsaid or not depth(ps[i]) or any(x.strip() and not HEAD.match(x) for p in group for x in p):
-            out += ps[i]
-        i += 1
+        cut = depth(p) if depth(p) and HEAD.match(p[0])[2].lower().startswith("уточни") else 0
+        if not cut:
+            out += p
     return re.sub(r"\n{3,}", "\n\n", "\n".join(out)).strip()
