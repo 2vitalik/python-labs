@@ -110,8 +110,12 @@ async function save() {
       </div>
       <div v-else class="vstack gap-1 align-items-start" data-dock>
         <span class="d-flex align-items-center gap-1"><CardPicker :kinds="['rule']" hold label="картка, яку це правило реалізує" :suggest="fits" @choose="choose" /><span class="tip-dock" /></span>
-        <Tip id="rule-form-card">Картка каталогу — монетка за це правило. Обрана до слів — заповнить правило своєю заготовкою;
-          обрана після — ті, що підходять до написаного, стоять угорі списку</Tip>
+        <Tip id="rule-form-card">Картка каталогу — монетка за це правило
+          <ul>
+            <li>Обрана до слів — заповнить правило своєю заготовкою</li>
+            <li>Обрана після — ті, що підходять до написаного, стоять угорі списку</li>
+          </ul>
+        </Tip>
       </div>
     </template>
     <template v-if="!noting">

@@ -22,8 +22,11 @@ defineExpose({ add })
   <div>
     <WindowDraft v-if="adding" :key="adding.n" :prefill="adding.prefill" class="mb-2" @done="adding = null" @cancel="adding = null" />
     <Tip v-if="!ed.windows.length">
-      Вікна — це екрани гри: ігровий екран, головне меню, пауза, налаштування, кінець гри…<br>
-      У кожного — тип, опис, скриншот{{ ed.has('elements') ? ', елементи на ньому' : '' }}, переходи до інших вікон і дії.
+      Вікна — це екрани гри
+      <ul>
+        <li>ігровий екран, головне меню, пауза, налаштування, кінець гри…</li>
+        <li>у кожного — тип, опис, скриншот{{ ed.has('elements') ? ', елементи на ньому' : '' }}, переходи до інших вікон і дії</li>
+      </ul>
     </Tip>
     <StableColumns v-else v-slot="{ item }" :items="ed.windows" scope="windows">
       <WindowCard :part="item" />

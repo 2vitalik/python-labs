@@ -40,8 +40,12 @@ async function save() {
 <template>
   <div v-if="ed.editable" class="box vstack gap-2" :class="{ editing: dirty }">
     <Tip v-if="!saved" id="moments-how">
-      Покажи по кадрах, як грається твоя гра: звичайний хід, особлива ситуація, перемога. Малюй значками сутностей, «＋ кадр»
-      копіює попередній. Сценарій із трьох кадрів сам заявляє картку «Ігровий момент по кадрах».
+      Покажи по кадрах, як грається твоя гра
+      <ul>
+        <li>звичайний хід, особлива ситуація, перемога</li>
+        <li>малюй значками сутностей, «＋ кадр» копіює попередній</li>
+        <li>сценарій із трьох кадрів сам заявляє картку «Ігровий момент по кадрах»</li>
+      </ul>
     </Tip>
     <MomentEditor v-model="text" :palette empty="▫️" />
     <SaveCancel :class="{ idle: !dirty }" :disabled="busy" @save="save" @cancel="text = saved">

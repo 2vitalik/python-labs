@@ -62,10 +62,18 @@ const showChips = computed(() => props.fresh || !!was.value)
           </div>
           <input v-if="custom" v-model="form.base_custom" class="form-control mt-2" placeholder="Кількома словами: що за гра" required>
           <Tip id="game-base" class="mt-2">
-            <template v-if="chosen">Про основу — на її сторінці: <RouterLink :to="`/games/${chosen.slug}`">{{ chosen.title }} ↗</RouterLink></template>
-            <template v-else-if="custom">Своя — теж на клітинковому полі; викладач подивиться і, може, додасть її в каталог</template>
-            <template v-else>Одна з ігор каталогу — або своя</template>
-            <template v-if="!fresh"> · Зміна основи нічого не стирає: описане лишається, міняються лише еталон і підказки</template>
+            <ul>
+              <li v-if="chosen">Про основу — на її сторінці: <RouterLink :to="`/games/${chosen.slug}`">{{ chosen.title }} ↗</RouterLink></li>
+              <template v-else-if="custom">
+                <li>Своя — теж на клітинковому полі</li>
+                <li>Викладач подивиться і, може, додасть її в каталог</li>
+              </template>
+              <li v-else>Одна з ігор каталогу — або своя</li>
+              <template v-if="!fresh">
+                <li>Зміна основи нічого не стирає: описане лишається</li>
+                <li>Міняються лише еталон і підказки</li>
+              </template>
+            </ul>
           </Tip>
           <div v-if="!fresh" class="d-flex flex-wrap align-items-center gap-2 mt-2 mb-2">
             <button class="btn btn-sm btn-success" :disabled="!moved"><Icon name="check" /> Зберегти</button>

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 
+import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { useEd } from '../ed.js'
 import { GROUPS } from '../videos.js'
@@ -16,8 +17,17 @@ const groups = computed(() => GROUPS.map((g) => ({ ...g, list: ed.videos.filter(
 <template>
   <div class="videos" :class="{ judge: ed.judge }" :data-dock="ed.has('support') ? '' : null">
     <div v-if="ed.has('support')" class="cap"><span class="fw-semibold">Відео</span> <span class="muted">— ці рядки є в кожній грі, картки додавати не треба</span><span class="tip-dock" /></div>
-    <Tip v-if="ed.editable" id="videos-how" class="mb-1">Встав посилання на відео: YouTube («доступ за посиланням»), Google Drive (відкрий доступ усім, хто має посилання) чи Loom.
-      Перезаписав — дай нове посилання кнопкою «оновити»: попередні версії лишаються, а «вчасно» рахується за першим.</Tip>
+    <Tip v-if="ed.editable" id="videos-how" class="mb-1">Встав посилання на відео
+      <ul>
+        <li>YouTube — «доступ за посиланням»</li>
+        <li>Google Drive — відкрий доступ усім, хто має посилання</li>
+        <li>Loom</li>
+      </ul>
+      <ul>
+        <li><Icon name="refresh" /> Перезаписав — дай нове посилання кнопкою «оновити»</li>
+        <li><Icon name="clock" /> Попередні версії лишаються, а «вчасно» рахується за першим</li>
+      </ul>
+    </Tip>
     <div class="thead"><span>відео</span><span>посилання</span><span>нотатка</span></div>
     <div v-for="g in groups" :key="g.kind" class="vstack noflash">
       <div class="sub" :title="g.hint">{{ g.icon }} {{ g.title }} <span class="who">{{ g.who }}</span></div>

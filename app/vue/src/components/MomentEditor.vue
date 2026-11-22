@@ -1,5 +1,6 @@
 <script setup>
 import GrowArea from '@core/components/GrowArea.vue'
+import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { makeMomentEd } from '../momentEd.js'
 import MomentFrame from './MomentFrame.vue'
@@ -19,8 +20,13 @@ const ed = makeMomentEd(text, () => props.palette, () => props.empty)
 <template>
   <div class="vstack gap-3">
     <Tip id="moments-editor">
-      Обери значок над полем і малюй мишкою чи пальцем; відро — заливка. «＋ кадр» копіює поточний — зміни клітину-дві й допиши
-      підпис. Синя рамка — хто щойно ходив, жовта — що змінилось; з ✦ жовта ставиться сама. Помилився — ↶ або Ctrl+Z.
+      <ul>
+        <li>Обери значок над полем і малюй мишкою чи пальцем</li>
+        <li><Icon name="bucket" /> Відро — заливка</li>
+        <li>«＋ кадр» копіює поточний — зміни клітину-дві й допиши підпис</li>
+        <li>Синя рамка — хто щойно ходив, жовта — що змінилось; з ✦ жовта ставиться сама</li>
+        <li>Помилився — ↶ або Ctrl+Z</li>
+      </ul>
     </Tip>
     <div v-if="!palette || ed.model.notes">
       <div class="label">Особливості та інше до кадрів</div>

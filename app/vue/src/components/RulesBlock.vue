@@ -72,9 +72,17 @@ watch(target, (id) => {
     </div>
     <template v-else>
       <Tip v-if="!ed.rules.length && ed.editable">
-        Правило — речення з трьох частин: <b class="kw-when">КОЛИ</b> щось сталося, <b class="kw-if">ЯКЩО</b> виконано умову (можна без неї),
-        <b class="kw-then">ТО</b> ось що відбувається. Наприклад: «<b class="kw-when">КОЛИ</b> куля × танк <b class="kw-then">ТО</b> танк отримує шкоду 1»
-        або «<b class="kw-when">КОЛИ</b> кожні 20 тіків <b class="kw-if">ЯКЩО</b> ворогів на полі &lt; 4 <b class="kw-then">ТО</b> зʼявляється ворог».
+        Правило — речення з трьох частин
+        <ul>
+          <li><b class="kw-when">КОЛИ</b> щось сталося</li>
+          <li><b class="kw-if">ЯКЩО</b> виконано умову — можна без неї</li>
+          <li><b class="kw-then">ТО</b> ось що відбувається</li>
+        </ul>
+        <div class="mt-1">Наприклад</div>
+        <ul>
+          <li>«<b class="kw-when">КОЛИ</b> куля × танк <b class="kw-then">ТО</b> танк отримує шкоду 1»</li>
+          <li>«<b class="kw-when">КОЛИ</b> кожні 20 тіків <b class="kw-if">ЯКЩО</b> ворогів на полі &lt; 4 <b class="kw-then">ТО</b> зʼявляється ворог»</li>
+        </ul>
       </Tip>
       <p v-else-if="!ed.rules.length" class="small text-secondary mb-0">Правил поки нема.</p>
     </template>

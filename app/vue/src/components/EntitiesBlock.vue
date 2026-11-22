@@ -29,8 +29,11 @@ defineExpose({ add })
       <EntityCard :part="item" />
     </StableColumns>
     <Tip v-else-if="!adding">
-      <div>Мешканці поля: гравець, вороги, предмети, стіни, підлога.</div>
-      <div>У кожної — {{ ['тип, опис, скриншот', ed.has('stats') && 'параметри, стани', ed.has('mechanics') && 'механіки'].filter(Boolean).join(', ') }} і правила.</div>
+      Мешканці поля
+      <ul>
+        <li>гравець, вороги, предмети, стіни, підлога</li>
+        <li>у кожної — {{ ['тип, опис, скриншот', ed.has('stats') && 'параметри, стани', ed.has('mechanics') && 'механіки'].filter(Boolean).join(', ') }} і правила</li>
+      </ul>
     </Tip>
   </div>
 </template>

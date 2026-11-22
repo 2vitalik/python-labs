@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, ref, watch } from 'vue'
 
+import EditMark from './EditMark.vue'
 import GrowArea from './GrowArea.vue'
 import Md from './Md.vue'
 
@@ -44,14 +45,15 @@ function key(e) {
 
 <template>
   <GrowArea v-if="open" ref="area" v-model="text" class="form-control soft-input px-2" :placeholder @blur="leave" @keydown="key" />
-  <div v-else class="shown" role="button" tabindex="0" title="Клік — змінити" @click="write" @keydown.enter.prevent="write">
+  <div v-else class="shown edit-host" role="button" tabindex="0" title="Клік — змінити" @click="write" @keydown.enter.prevent="write">
     <Md v-if="text" :text /><span v-else class="empty">{{ placeholder }}</span>
+    <EditMark v-if="text" edge="bottom" />
   </div>
 </template>
 
 <style scoped>
 /* the source's frame and padding, unseen: the text does not move sideways when it turns into the field */
-.shown { padding: .375rem .5rem; border: var(--bs-border-width) solid transparent; border-radius: var(--bs-border-radius); cursor: text; }
+.shown { position: relative; padding: .375rem .5rem; border: var(--bs-border-width) solid transparent; border-radius: var(--bs-border-radius); cursor: text; }
 .shown:hover { border-color: var(--bs-border-color); }
 .empty { color: var(--bs-secondary-color); }
 </style>

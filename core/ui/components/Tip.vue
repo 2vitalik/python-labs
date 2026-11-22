@@ -78,6 +78,18 @@ function hover(on) {
 .tipbox-i { margin-top: .1rem; color: var(--bs-info-text-emphasis); opacity: .8; }
 .tipbox-body { flex: 1 1 0; min-width: 0; }
 .tipbox-body > :last-child { margin-bottom: 0; }
+/* a long explanation is a lead line and short rows (T400): a block of sentences gets skipped. A row's leading icon
+   names its thing, quiet; a row without one gets a dot in the same column, so the texts start in a line. The mark
+   hangs in the row's padding — not a flex row: a <b> or a link inside the text would break it into pieces */
+.tipbox-body ul { display: flex; flex-direction: column; gap: .15rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+.tipbox-body > ul:first-child { margin-top: 0; }
+.tipbox-body ul + ul { margin-top: .4rem; }
+.tipbox-body li { position: relative; padding-left: 1.3em; }
+.tipbox-body li > .icon:first-child { position: absolute; left: 0; top: .15em; color: var(--bs-secondary-color); opacity: .75; }
+.tipbox-body li:not(:has(> .icon:first-child))::before { content: '·'; position: absolute; left: 0; width: 1em; font-weight: 700; text-align: center; }
+/* a list that came out one row long (the rows depend on the page) is just a line */
+.tipbox-body li:only-child:not(:has(> .icon:first-child)) { padding-left: 0; }
+.tipbox-body li:only-child::before { content: none; }
 .tipbox-x, .tipbox-ico { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; padding: 0; border: 0; border-radius: .25rem; background: none; }
 .tipbox-x { width: 1.05rem; height: 1.05rem; color: var(--bs-secondary-color); font-size: .7rem; opacity: .45; }
 .tipbox-x:hover { background: var(--bs-tertiary-bg); opacity: 1; }

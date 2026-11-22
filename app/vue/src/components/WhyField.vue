@@ -15,7 +15,12 @@ onMounted(() => root.value.querySelector('textarea')?.focus())
 
 <template>
   <div ref="root" class="vstack gap-1">
-    <Tip id="why-asked">Цієї картки ще нема в основі курсу. Додай — і напиши, що саме у твоїй грі це робить. Монетка зарахується, коли викладач відкриє картку.</Tip>
+    <Tip id="why-asked">Цієї картки ще нема в основі курсу
+      <ul>
+        <li>Додай — і напиши, що саме у твоїй грі це робить</li>
+        <li>Монетка зарахується, коли викладач відкриє картку</li>
+      </ul>
+    </Tip>
     <label class="vstack gap-1 why">
       <span class="why-l">Що саме у твоїй грі це робить?</span>
       <GrowArea v-model="why" class="form-control form-control-sm" placeholder="…і як це побачити. Якщо бачиш схожу картку чи точнішу назву — напиши й це" />

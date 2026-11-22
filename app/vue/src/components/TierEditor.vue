@@ -26,8 +26,13 @@ function setEndless(t, on) {
 
 <template>
   <div class="vstack gap-1">
-    <Tip id="tiers-how">Картку можна заявити кілька разів, і що далі — то дешевше: перші N за повну ціну, наступні — за частку.
-      Остання сходинка без номера — «далі без межі».</Tip>
+    <Tip id="tiers-how">Картку можна заявити кілька разів, і що далі — то дешевше
+      <ul>
+        <li>перші N — за повну ціну</li>
+        <li>наступні — за частку</li>
+        <li>остання сходинка без номера — «далі без межі»</li>
+      </ul>
+    </Tip>
     <div v-for="(t, i) in tiers" :key="i" class="step">
       <template v-if="last(i) && t[0] === 0"><span class="far">далі</span></template>
       <template v-else>до <input v-model.number="t[0]" type="number" min="1" class="form-control form-control-sm n">-ї</template>

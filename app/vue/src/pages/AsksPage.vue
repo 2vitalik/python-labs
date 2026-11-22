@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 
 import Crumbs from '@core/components/Crumbs.vue'
+import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { getAsks } from '../api.js'
 import { loadCatalog } from '../catalog.js'
@@ -31,9 +32,19 @@ loadCatalog()  // «Відкрити для всіх» saves the catalog's card;
     <Crumbs :items="[['/method', 'Методичка'], ['/tasks', 'Таски'], 'Запити']" />
     <div data-dock class="mb-3">
       <h1 class="h2 mb-2 d-flex align-items-center gap-2">Запити<span v-if="items" class="count fs-5">{{ count }}</span><span class="tip-dock" /></h1>
-      <Tip id="asks-page">Картки за запитом, які студенти додали в ігри, — найчастіші зверху; під карткою — їхні пояснення.
-        «Відкрити для всіх» кладе картку в основу: усі запити на неї стають звичайними заявками. На окремий запит можна відповісти рядком,
-        повернути його, зарахувати лише цьому студентові або перенести на іншу картку</Tip>
+      <Tip id="asks-page">Картки за запитом, які студенти додали в ігри
+        <ul>
+          <li>Найчастіші зверху; під карткою — їхні пояснення</li>
+          <li><Icon name="check" /> «Відкрити для всіх» кладе картку в основу</li>
+          <li>тоді всі запити на неї стають звичайними заявками</li>
+        </ul>
+        <div class="mt-1">На окремий запит можна</div>
+        <ul>
+          <li>відповісти рядком чи повернути його</li>
+          <li>зарахувати лише цьому студентові</li>
+          <li>перенести на іншу картку</li>
+        </ul>
+      </Tip>
     </div>
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
     <AskCard v-for="a in items" :key="a.task.slug" :ask="a" class="mb-3" @changed="load" @status="recount" />

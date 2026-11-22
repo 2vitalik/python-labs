@@ -91,8 +91,13 @@ async function removeAll() {
         <ToolsButton v-if="items.length && !tools" :id="own" what="переходах і діях" />
       </template>
       <Reveal :show="on">
-        <Tip id="menu-form-rows" class="mb-1">Рядок — що натиснули чи що сталось, і куди це веде: інше вікно або дія — картка, що щось робить
-          (рестарт рівня, гучність, збереження). Перехід за подією гри (перемога → вікно) задає правило.</Tip>
+        <Tip id="menu-form-rows" class="mb-1">Рядок — що натиснули чи що сталось, і куди це веде
+          <ul>
+            <li><Icon name="win" /> в інше вікно</li>
+            <li>або в дію — картку, що щось робить: рестарт рівня, гучність, збереження</li>
+            <li><Icon name="bolt" /> перехід за подією гри (перемога → вікно) задає правило</li>
+          </ul>
+        </Tip>
       </Reveal>
       <div v-if="items.length || jumps.length || adding" class="moves" :class="{ on }">
         <div v-for="(it, i) in items" :key="i" class="move">
