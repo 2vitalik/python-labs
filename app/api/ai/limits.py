@@ -1,5 +1,7 @@
 """Who may ask and how much (T289 §7, T291 §14): the switch, the key, the month's budget, a student's requests per day and
-per semester (ai/counts.py), one request at a time; step 2 of a draft is the same request (T392)."""
+per semester (ai/counts.py), one request at a time; step 2 of a draft is the same request (T392). How long the request
+on the way has been running — for the panel's clock (T400)."""
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import HTTPException
@@ -10,6 +12,7 @@ from core.config import settings
 from core.models.user import Status, User
 
 busy: set[str] = set()  # who waits for an answer now — one process serves the API
+since: dict[str, tuple[str, float]] = {}  # … which step (outline · cards · direct) and from when, time.monotonic()
 
 
 def allowed(user: User) -> bool:
@@ -35,7 +38,12 @@ async def state(user: User) -> dict:
     return {"mode": "off" if off else "on", "why": off, "left_today": await left(settings.ai_per_day, "day"),
             "left_total": await left(settings.ai_total, "semester"), "per_day": settings.ai_per_day, "total": settings.ai_total,
             "max_chars": settings.ai_max_chars, "direct_chars": settings.ai_direct_chars, "outline_chars": settings.ai_outline_chars,
-            "busy": user.email in busy}
+            "busy": user.email in busy} | running(user.email)
+
+
+def running(email: str) -> dict:
+    step, start = since.get(email) or ("", None)
+    return {"busy_step": step, "busy_for": None if start is None else round(time.monotonic() - start, 1)}
 
 
 async def gate(user: User) -> None:
@@ -70,11 +78,13 @@ async def check_cards(user: User, text: str) -> None:
 
 
 @asynccontextmanager
-async def alone(email: str):
+async def alone(email: str, step: str = ""):
     if email in busy:
         raise HTTPException(409, "Попередній текст ще розбирається")
     busy.add(email)
+    since[email] = (step, time.monotonic())
     try:
         yield
     finally:
         busy.discard(email)
+        since.pop(email, None)

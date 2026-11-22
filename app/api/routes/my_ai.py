@@ -23,6 +23,7 @@ class TextIn(BaseModel):
 class CardsIn(BaseModel):
     outline: str = ""  # as the student left it; "" — as the model wrote it
     answers: dict[str, str] = {}  # question key → answer
+    skips: dict[str, str] = {}  # question key → skip · later · odd: put away on purpose (T400)
 
 
 class KeysIn(BaseModel):
@@ -52,7 +53,7 @@ async def post_text(data: TextIn, tasks: BackgroundTasks, game: Game = Depends(m
     """A new draft: `cards` — the proposals at once; `outline` — step 1, the outline with «Уточни» waits for the student."""
     text = data.text.strip()
     await limits.check(user, text)
-    async with limits.alone(user.email):
+    async with limits.alone(user.email, "outline" if data.mode == "outline" else "direct"):
         return await (describe.outline if data.mode == "outline" else describe.describe)(game, user, text, tasks)
 
 
@@ -60,8 +61,8 @@ async def post_text(data: TextIn, tasks: BackgroundTasks, game: Game = Depends(m
 async def post_cards(id: PydanticObjectId, data: CardsIn, tasks: BackgroundTasks, game: Game = Depends(my_game),
                      user: User = Depends(author)):
     """Step 2: the outline and the answers → the proposals; the same request in the limits, a failed one may be retried."""
-    async with limits.alone(user.email):
-        return await describe.cards(await get_draft(id, game), game, user, data.outline.strip(), data.answers, tasks)
+    async with limits.alone(user.email, "cards"):
+        return await describe.cards(await get_draft(id, game), game, user, data.outline.strip(), data.answers, tasks, data.skips)
 
 
 @router.post("/{id}/drop")

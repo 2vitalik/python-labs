@@ -53,8 +53,10 @@ async def outline(game: Game, user: User, text: str, tasks: BackgroundTasks) -> 
     return await born(draft, game, user, before, tasks)
 
 
-async def cards(draft: Draft, game: Game, user: User, text: str, answers: dict[str, str], tasks: BackgroundTasks) -> dict:
-    """`text` — the outline as the student left it ("" — as the model wrote it); `answers` — question key → answer."""
+async def cards(draft: Draft, game: Game, user: User, text: str, answers: dict[str, str], tasks: BackgroundTasks,
+                skips: dict[str, str] | None = None) -> dict:
+    """`text` — the outline as the student left it ("" — as the model wrote it); `answers` — question key → answer;
+    `skips` — question key → skip · later · odd."""
     if draft.stage != "outline":
         raise HTTPException(409, "Цей конспект закрито" if draft.stage == "dropped" else "Картки з цього конспекту вже зроблено")
     approved = step1.approved(draft, text or draft.outline, answers)
