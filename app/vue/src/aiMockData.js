@@ -36,7 +36,8 @@ const items = () => [
     'Потім ще хочу зробити туман війни і, може, збереження'),
 ]
 export const maze = (id, text = TEXT) => ({ id, at: new Date().toISOString(), text, model: 'mock', cost: 0.012, error: '', items: items() })
-export const older = () => ({ id: 'm0', at: new Date(Date.now() - 864e5).toISOString(), text: 'Лабіринт зі стінами, підлога звичайна.', model: 'mock', cost: 0.004, error: '', items: [
+export const older = () => ({ id: 'm0', at: new Date(Date.now() - 864e5).toISOString(), text: 'Лабіринт зі стінами, підлога звичайна.', model: 'mock', cost: 0.004, error: '',
+  took: { cards: 9.4 }, items: [
   item('e1', 'entity', { title: 'Стіна', role: 'static' }, 'Лабіринт зі стінами', { state: 'added', made: 'entities' }),
   item('e2', 'entity', { title: 'Підлога', role: 'terrain' }, 'підлога звичайна', { state: 'rejected' }),
 ] })
