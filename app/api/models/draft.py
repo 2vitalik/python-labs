@@ -1,3 +1,4 @@
+from collections import Counter
 from datetime import datetime, timezone
 from typing import Annotated
 
@@ -5,6 +6,16 @@ from beanie import Document, Indexed, PydanticObjectId
 from pydantic import Field
 
 from core.models.history import stamp
+
+
+NO_PROPOSAL = (("", "не розпізнано"), ("change", "зробить сам"), ("plan", "у планах"))  # an unknown's kind → its word
+
+
+def left_out(items: list[dict]) -> str:
+    """The phrases that became no proposal, by kind, for a line of an alert or the history: « · не розпізнано 1 · зробить
+    сам 2»; "" — none. A change to make by hand and a plan are not «не розпізнано»."""
+    n = Counter((it.get("data") or {}).get("kind") or "" for it in items if it.get("group") == "unknown")
+    return "".join(f" · {word} {n[kind]}" for kind, word in NO_PROPOSAL if n[kind])
 
 
 class Draft(Document):

@@ -2,6 +2,7 @@
 Ukrainian with values in words (game_log_names.py)."""
 import videos
 from game_log_names import PARTS, Names
+from models.draft import left_out
 
 WHAT = {"student_games": "гра", "rules": "правило", "claims": "заявка", "game_drafts": "✨ опис словами", "videos": "відео"}
 LABELS = {
@@ -30,7 +31,7 @@ def title(names: Names, coll: str, snap: dict) -> str:
             return f"конспект · питань {len(snap.get('questions') or [])}" + (" · закрито" if snap["stage"] == "dropped" else "")
         items = snap.get("items") or []
         unknown = sum(1 for it in items if it.get("group") == "unknown")
-        return proposals(len(items) - unknown) + (f" · не розпізнано {unknown}" if unknown else "")
+        return proposals(len(items) - unknown) + left_out(items)
     if coll == "rules":
         return names.sentence(snap)
     if coll == "videos":

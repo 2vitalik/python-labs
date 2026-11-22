@@ -145,13 +145,13 @@ with TestClient(main.app) as c:
     check("a rule: names, ints, needs", r3["data"]["then"][1] == {"kind": "counter", "name": "ключів", "n": 1} and r3["needs"] == ["e1", "e3", "e4"], r3)
     check("a menu needs its window", by_title(d, "window", "Головне меню")["needs"] == ["w2"])
     check("field: wrap left out, control a list", group(d, "field")[0]["data"] == {"control": ["direct"], "size": "17×7"})
-    check("the request's alert: the text quoted, counts, the price", any("<blockquote>Гра — лабіринт" in e and "пропозицій 15 · не розпізнано 1" in e
+    check("the request's alert: the text quoted, counts, the price", any("<blockquote>Гра — лабіринт" in e and "пропозицій 15 · у планах 1" in e
                                                                           and "за місяць $0.15 з $30" in e for e in events()), events())
     g = c.get(AI).json()
     check("GET: the draft, 9 left today", len(g["drafts"]) == 1 and g["left_today"] == 9 and g["left_total"] == 59)
     hist = c.get("/api/students/stud/game/history").json()
     row = next((x for x in hist if x["coll"] == "game_drafts"), None)
-    check("history: «✨ опис словами» with the text", row and row["what"] == "✨ опис словами" and row["title"] == "15 пропозицій · не розпізнано 1"
+    check("history: «✨ опис словами» with the text", row and row["what"] == "✨ опис словами" and row["title"] == "15 пропозицій · у планах 1"
           and row["fields"] == [{"key": "text", "label": "текст", "old": None, "new": EXAMPLE["text"]}], row)
 
     # apply one rule: its entities come along
