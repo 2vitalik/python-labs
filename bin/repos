@@ -14,6 +14,8 @@
                                         (commit, verdict, head, head_verdict, kind, required, summary), then the report in Markdown;
                                         lab<N>.facts.json and lab<N>.profile.json next to it go along as `profile`;
                                         --dry — only read the headers and print a table, send nothing
+  bin/repos [-t prod] scan [нік…]       claims from code (T401): the rules of app/api/scan on HEAD and the cut of every lab past
+                                        its deadline → the site and data/reviews/<нік>/scan.json (bin/labscan.py); --dry — send nothing
   bin/repos [-t prod] auto              sync → pull → push; no push when GitHub was out of reach
   bin/repos launchd on|off              run `auto` every hour on this Mac (launchd agent of this user; log — ~/Library/Logs)
 
@@ -217,6 +219,27 @@ def digest(a):
     print(labdigest.digest(REVIEWS, a.lab, {r["nick"]: r["group"] for r in students([])}))
 
 
+def scan(a):
+    """A scan per student with a clone; a line each: files, lines, cards ✓ whole · ◐ in part · not found."""
+    import labscan  # here, not on top: a rule being written must not break `auto` and the rest
+    dues, start, done, failed = labscan.passed(call(a.target, "GET", "/labs")), datetime.now(), 0, []
+    for r in students(a.nicks):
+        home = folder(r)
+        if not r["github"] or not (home / ".git").exists() or not git.head(home)[1]:
+            continue
+        try:
+            body = labscan.one(home, r["github"], dues.get(r["nick"], []))
+        except Exception as e:  # one student's odd repository must not stop the rest
+            failed.append(r["nick"])
+            print(f"⚠️ {r['nick']:22} {e!r}")
+            continue
+        save(REVIEWS / r["nick"] / "scan.json", body)
+        sent = {} if a.dry else call(a.target, "PUT", f"/students/{r['nick']}/scan", body)
+        print(labscan.line(r["nick"], body) + (f" · сайт не знає: {', '.join(sent['dropped'])}" if sent.get("dropped") else ""))
+        done += 1
+    print(f"студентів {done} · {(datetime.now() - start).seconds} с · падінь {len(failed)}" + (" · нічого не надіслано" if a.dry else ""))
+
+
 def parse_review(path: Path) -> dict:
     text = path.read_text()
     if not text.startswith("---\n"):
@@ -319,6 +342,10 @@ def main():
     s = sub.add_parser("digest")
     s.add_argument("lab", type=int)
     s.set_defaults(run=digest)
+    s = sub.add_parser("scan")
+    s.add_argument("nicks", nargs="*")
+    s.add_argument("--dry", action="store_true")
+    s.set_defaults(run=scan)
     a = p.parse_args()
     a.run(a)
 

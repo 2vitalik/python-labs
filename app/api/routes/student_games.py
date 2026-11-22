@@ -35,7 +35,8 @@ async def game_summary(game: Game | None) -> dict:
         "claims": len(claims), "accepted": sum(c.status == "accepted" for c in claims),
         "coins": coins["claimed"], "coins_accepted": coins["accepted"],
         "wood_claimed": wood(coins["claimed"]), "wood_accepted": wood(coins["accepted"]),
-        "waiting": sum(c.status == "claimed" and not c.auto for c in claims) + await videos.waiting(game),  # the teacher's word is due
+        # the teacher's word is due; a claim from code is not waiting for it — a machine checked the proof (T401)
+        "waiting": sum(c.status == "claimed" and not c.auto and not c.code for c in claims) + await videos.waiting(game),
         "asked": sum(c.task in asked and c.status != "accepted" for c in claims),  # on cards outside the core (T319)
         "rules": await Rule.find(Rule.game == game.id).count(),
         "cover": f"/api/uploads/{game.id}/{shots[0]}" if shots else "",
