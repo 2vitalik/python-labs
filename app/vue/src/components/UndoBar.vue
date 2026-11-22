@@ -51,10 +51,14 @@ onBeforeUnmount(hold)
 <style scoped>
 .undo-bar { position: fixed; z-index: 1040; left: 50%; bottom: 1rem; transform: translateX(-50%); display: flex; align-items: center; gap: .6rem;
             max-width: calc(100vw - 1.5rem); padding: .35rem .5rem .35rem .7rem; font-size: .85rem; white-space: nowrap; }
-/* the page's own «Не збережено» bar (MyGameForm) stands in the same place: this one goes over it */
-:global(body:has(.unsaved)) .undo-bar { bottom: 4.25rem; }
 .undo-enter-active { transition: opacity .2s, translate .2s; }
 .undo-leave-active { transition: opacity .5s; }
 .undo-enter-from { opacity: 0; translate: 0 .5rem; }
 .undo-leave-to { opacity: 0; }
+</style>
+
+<!-- not scoped: a scoped `:global(body:has(…)) .undo-bar` compiles to a rule for the body itself and the bar never rose -->
+<style>
+/* the page's own «Не збережено» bar (MyGameForm) stands in the same place: this one goes over it */
+body:has(.unsaved) .undo-bar { bottom: 4.25rem; }
 </style>

@@ -53,8 +53,14 @@ defineExpose({ add })
   <div :id="ed.field ? `p-${ed.field.id}` : null" class="card" :class="{ 'tools-on': tools }">
     <div class="card-body p-2 vstack gap-2">
       <template v-if="!ed.field">
-        <Tip>Поле — де йде гра: яка сітка, як на неї дивимось, як іде час (покроково чи в реальному часі),
-          як керує гравець і що може лежати в одній клітині.</Tip>
+        <Tip>Поле — де йде гра
+          <ul>
+            <li>яка сітка і як на неї дивимось</li>
+            <li>як іде час: покроково чи в реальному часі</li>
+            <li>як керує гравець</li>
+            <li>що може лежати в одній клітині</li>
+          </ul>
+        </Tip>
         <button v-if="ed.editable" type="button" class="btn btn-sm btn-add align-self-start" :disabled="busy" @click="add"><Icon name="plus" /> Описати поле</button>
       </template>
       <template v-else>
