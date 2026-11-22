@@ -9,7 +9,7 @@ from scan.types import PART, RULES, Finding
 def scan(root: Path, git: dict | None = None, only: set[str] | None = None) -> list[Finding]:
     tree, out = load(root, git), []
     for slug, (fn, how) in RULES.items():
-        if only and slug not in only:
+        if only and slug not in only or how == "git" and not tree.git:
             continue
         try:
             found = Finding(slug, fn(tree), how)

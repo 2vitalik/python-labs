@@ -12,6 +12,7 @@ class Ref:
     line: int
     end: int  # the same line unless the rule asked for the whole node
     text: str = ""  # the line itself, stripped
+    sha: str = ""  # set = a ref to a commit, not to a line: file is "", text says what the commit is
 
 
 @dataclass
