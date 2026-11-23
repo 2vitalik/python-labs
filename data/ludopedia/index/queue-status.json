@@ -5083,8 +5083,8 @@
    "star": "https://irregularhex.itch.io/shareflakes",
    "other": "https://confoundingcalendar.itch.io/ · https://www.youtube.com/results?search_query=Shareflakes+Irregular+Hex",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "shareflakes"
   },
   {
    "name": "Filament",
@@ -7377,8 +7377,8 @@
    "star": "https://store.steampowered.com/app/2525310/",
    "other": "https://www.youtube.com/results?search_query=Drop+Duchy+gameplay",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "drop-duchy"
   }
  ],
  "grid-platformer": [
@@ -12675,8 +12675,8 @@
    "star": "https://inkwellgames.com/games/fields/intro",
    "other": "https://inkwellgames.com/faq · https://daverupert.com/2025/11/inkwell-games/",
    "prio": 1,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "inkwell-fields"
   },
   {
    "name": "Dungeons & Diagrams (Last Call BBS)",
@@ -12685,8 +12685,8 @@
    "star": "https://store.steampowered.com/app/1511780/",
    "other": "https://www.zachtronics.com/last-call-bbs/ · https://www.youtube.com/results?search_query=Dungeons+and+Diagrams+Last+Call+BBS",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "dungeons-and-diagrams"
   },
   {
    "name": "Inkwell Lazy River (Loopy River)",
@@ -16069,8 +16069,8 @@
    "star": "https://adamatomic.itch.io/dino-sort",
    "other": "https://www.lexaloffle.com/bbs/?pid=169379 · https://www.bontegames.com/2025/06/dino-sort-browser.html",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "dino-sort"
   }
  ],
  "roguelike": [
@@ -20739,13 +20739,13 @@
    "match": null
   },
   {
-   "name": "D-topia",
+   "name": "~~D-topia~~",
    "year": "2026",
    "why": "числові сітки: блок +1 за крок до значення виходу, лінії-суми, зсув сітки",
    "star": "https://store.steampowered.com/app/1895460/",
-   "other": "https://www.nintendoworldreport.com/review/75486/d-topia-switch-2-review · https://www.shacknews.com/article/150322/d-topia-review-score",
+   "other": "https://www.nintendoworldreport.com/review/75486/d-topia-switch-2-review · https://www.shacknews.com/article/150322/d-topia-review-score · ⊘ 2026-11-23: нема відкритого джерела правил; опис рядка джерела не підтверджують (пачка K002)",
    "prio": 2,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -20755,8 +20755,8 @@
    "star": "https://store.steampowered.com/app/422181/",
    "other": "https://forum.caravelgames.com/viewsiteboard.php?b=59",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "drod-journey-to-rooted-hold"
   },
   {
    "name": "DROD: The Second Sky",
@@ -20765,8 +20765,8 @@
    "star": "https://store.steampowered.com/app/351320/",
    "other": "https://forum.caravelgames.com/viewsiteboard.php?b=59",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "drod-the-second-sky"
   },
   {
    "name": "A Confusing Map",
@@ -22329,8 +22329,8 @@
    "star": "https://ru.wikipedia.org/wiki/Балда_(игра)",
    "other": "https://www.youtube.com/results?search_query=Балда+игра",
    "prio": 1,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "balda"
   },
   {
    "name": "Kotoba no Puzzle: Mojipittan",
@@ -22619,8 +22619,8 @@
    "star": "https://ru.wikipedia.org/wiki/Линейный_кроссворд",
    "other": "—",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "chainword"
   },
   {
    "name": "Diagramless crossword (Carte Blanche)",
@@ -22899,8 +22899,8 @@
    "star": "https://jinandangor.itch.io/the-stupefying-sweater",
    "other": "https://confoundingcalendar.itch.io/",
    "prio": 2,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "the-stupefying-sweater"
   },
   {
    "name": "Can of Words",

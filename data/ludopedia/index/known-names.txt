@@ -200,6 +200,7 @@ adom | adom | game:roguelike/adom
 ADOM | adom | queue:roguelike
 Advance Wars (Famicom Wars) | advance wars famicom wars | queue:tactics
 Advance Wars | advance wars | game:tactics/advance-wars
+advanced dungeons diagrams | advanced dungeons diagrams | game:pencil-logic/dungeons-and-diagrams
 advanced squad leader | advanced squad leader | game:tactics/squad-leader
 advent of code 2016 | advent of code 2016 | game:program-robots/aoc-2016-grid-computing
 Advent of Code 2016, день 22: Grid Computing | advent of code 2016 день 22 grid computing | game:program-robots/aoc-2016-grid-computing
@@ -538,6 +539,7 @@ Baku Baku Animal | baku baku animal | game:falling-match/baku-baku-animal
 Baku Baku Animal | baku baku animal | queue:falling-match
 baku baku | baku baku | game:falling-match/baku-baku-animal
 balatro для шахів | balatro для шахів | game:chess-abstract/passant
+balda | balda | game:word-number/balda
 ball sort puzzle | ball sort puzzle | game:falling-match/water-sort
 ballistic | ballistic | game:falling-match/zuma
 bam | bam | game:roguelike/beneath-apple-manor
@@ -1142,11 +1144,13 @@ Chack'n Pop | chackn pop | queue:grid-platformer
 chackn chack | chackn chack | game:grid-platformer/chackn-pop
 chain factor | chain factor | game:falling-match/drop7
 chain reaction | chain reaction | game:falling-match/magical-drop
+chain word | chain word | game:word-number/chainword
 chain | chain | game:thinky/the-snake-that-eats-puzzle-game-mechanics
 Chained Block (チェンブロ) | chained block | queue:pencil-logic
 Chained Block | chained block | game:pencil-logic/chained-block
 chained blocks | chained blocks | game:pencil-logic/chained-block
 chainedb | chainedb | game:pencil-logic/chained-block
+chainword | chainword | game:word-number/chainword
 chameleon circe | chameleon circe | game:chess-abstract/circe-chess
 championship lode runner | championship lode runner | game:grid-platformer/lode-runner-sequels
 Championship Lode Runner | championship lode runner | queue:grid-platformer
@@ -1659,7 +1663,6 @@ d d grid combat | d d grid combat | game:tactics/dnd-grid-combat
 d d | d d | game:tactics/dnd-grid-combat
 D&D grid combat (Dungeons & Dragons 5e) | d d grid combat dungeons dragons 5e | game:tactics/dnd-grid-combat
 D&D grid combat | d d grid combat | queue:tactics
-D-topia | d topia | queue:thinky
 d2 | d2 | game:build-sim/diablo2-inventory
 d2r | d2r | game:build-sim/diablo2-inventory
 daburu choko | daburu choko | game:pencil-logic/double-choco
@@ -1708,6 +1711,8 @@ Deadhand | deadhand | game:program-robots/deadhand
 Deadhand | deadhand | queue:program-robots
 Deadly Rooms of Death (DROD) | deadly rooms of death drod | queue:thinky
 Deadly Rooms of Death (DROD: King Dugan's Dungeon) | deadly rooms of death drod king dugans dungeon | game:thinky/drod
+deadly rooms of death 2 | deadly rooms of death 2 | game:thinky/drod-journey-to-rooted-hold
+deadly rooms of death the second sky | deadly rooms of death the second sky | game:thinky/drod-the-second-sky
 deadly rooms of death | deadly rooms of death | game:thinky/drod
 Death Howl | death howl | queue:tactics
 Death Squared | death squared | game:thinky/death-squared
@@ -1786,6 +1791,7 @@ Diagramless crossword (Carte Blanche) | diagramless crossword carte blanche | qu
 Diagramless crossword (Кросворд без сітки) | diagramless crossword кросворд без сітки | game:word-number/diagramless-crossword
 diagramless crossword | diagramless crossword | game:word-number/diagramless-crossword
 diagramless | diagramless | game:word-number/diagramless-crossword
+diagrams | diagrams | game:pencil-logic/dungeons-and-diagrams
 diamond game | diamond game | game:chess-abstract/halma-chinese-checkers
 Diamond Mine / Diamond Caves II | diamond mine diamond caves ii | queue:dig-gravity
 Diamond Rush | diamond rush | game:dig-gravity/diamond-rush
@@ -1819,6 +1825,7 @@ Digits (The New York Times) | digits the new york times | game:word-number/nyt-d
 digits of despair | digits of despair | game:pencil-logic/sudokuvania
 digits | digits | game:word-number/number-match
 digits | digits | game:word-number/nyt-digits
+Dino Sort | dino sort | game:push-slide/dino-sort
 Dino Sort | dino sort | queue:push-slide
 dip | dip | game:tactics/diplomacy
 diplomacy game | diplomacy game | game:tactics/diplomacy
@@ -1971,6 +1978,10 @@ Drelbs | drelbs | queue:maze-arcade
 drill land | drill land | game:dig-gravity/mr-driller-drill-land
 drl jupiter hell | drl jupiter hell | game:roguelike/doomrl
 drl | drl | game:roguelike/doomrl
+drod 2 | drod 2 | game:thinky/drod-journey-to-rooted-hold
+drod 20 | drod 20 | game:thinky/drod-journey-to-rooted-hold
+drod 5 | drod 5 | game:thinky/drod-the-second-sky
+drod 50 | drod 50 | game:thinky/drod-the-second-sky
 drod king dugans dungeon | drod king dugans dungeon | game:thinky/drod
 drod rpg 2 a courageous rescue | drod rpg 2 a courageous rescue | game:roguelike/drod-rpg
 drod rpg 2 | drod rpg 2 | game:roguelike/drod-rpg
@@ -1980,9 +1991,12 @@ DROD RPG: Tendry's Tale (+ DROD RPG 2) | drod rpg tendrys tale drod rpg 2 | game
 DROD RPG: Tendry's Tale (+ DROD RPG 2) | drod rpg tendrys tale drod rpg 2 | queue:roguelike
 drod | drod | game:thinky/drod
 DROD: Gunthro and the Epic Blunder | drod gunthro and the epic blunder | skipped:_thinky-dump-checked
+DROD: Journey to Rooted Hold | drod journey to rooted hold | game:thinky/drod-journey-to-rooted-hold
 DROD: Journey to Rooted Hold | drod journey to rooted hold | queue:thinky
 DROD: The City Beneath | drod the city beneath | skipped:_thinky-dump-checked
+DROD: The Second Sky | drod the second sky | game:thinky/drod-the-second-sky
 DROD: The Second Sky | drod the second sky | queue:thinky
+Drop Duchy | drop duchy | game:falling-match/drop-duchy
 Drop Duchy | drop duchy | queue:falling-match
 Drop7 | drop7 | game:falling-match/drop7
 Drop7 | drop7 | queue:falling-match
@@ -2047,7 +2061,9 @@ Dungeon Warfare | dungeon warfare | game:tower-lanes/dungeon-warfare
 Dungeon Warfare | dungeon warfare | queue:tower-lanes
 dungeondice monsters | dungeondice monsters | game:tactics/dungeon-dice-monsters
 Dungeons & Diagrams (Last Call BBS) | dungeons diagrams last call bbs | queue:pencil-logic
+Dungeons & Diagrams | dungeons diagrams | game:pencil-logic/dungeons-and-diagrams
 Dungeons & Diagrams досі стояв лише в «Межових» нотатках черг program-robots і hidden-deduction | dungeons diagrams досі стояв лише в межових нотатках черг program robots і hidden deduction | skipped:_thinky-dump-checked
+dungeons and diagrams | dungeons and diagrams | game:pencil-logic/dungeons-and-diagrams
 dungeons dragons 5e | dungeons dragons 5e | game:tactics/dnd-grid-combat
 dungeons dragons | dungeons dragons | game:tactics/dnd-grid-combat
 Dungeons of Daggorath | dungeons of daggorath | game:roguelike/dungeons-of-daggorath
@@ -2057,6 +2073,7 @@ Dungeons of Dredmor | dungeons of dredmor | queue:roguelike
 dungeons of kesmai 1980 | dungeons of kesmai 1980 | game:roguelike/island-of-kesmai
 dungeons of kesmai | dungeons of kesmai | game:roguelike/island-of-kesmai
 dungeons of kroz | dungeons of kroz | game:maze-arcade/kroz
+dungeons | dungeons | game:pencil-logic/dungeons-and-diagrams
 DungeonUp | dungeonup | game:roguelike/dungeonup
 DungeonUp | dungeonup | queue:roguelike
 duo crostic | duo crostic | game:word-number/acrostic
@@ -2342,6 +2359,8 @@ Fidel Dungeon Rescue | fidel dungeon rescue | queue:roguelike
 fidel | fidel | game:roguelike/fidel-dungeon-rescue
 Fieldrunners | fieldrunners | game:tower-lanes/fieldrunners
 Fieldrunners | fieldrunners | queue:tower-lanes
+Fields (Inkwell Games) | fields inkwell games | game:pencil-logic/inkwell-fields
+fields | fields | game:pencil-logic/inkwell-fields
 Fights in Tight Spaces | fights in tight spaces | game:tactics/fights-in-tight-spaces
 Fights in Tight Spaces | fights in tight spaces | queue:tactics
 figure logic | figure logic | game:word-number/cross-figure
@@ -3196,6 +3215,8 @@ Inkshade | inkshade | queue:tactics
 Inkulinati | inkulinati | game:tactics/inkulinati
 Inkulinati | inkulinati | queue:tactics
 Inkwell Fields (Light and Shadow) | inkwell fields light and shadow | queue:pencil-logic
+inkwell fields | inkwell fields | game:pencil-logic/inkwell-fields
+inkwell games | inkwell games | game:pencil-logic/inkwell-fields
 Inkwell Lazy River (Loopy River) | inkwell lazy river loopy river | queue:pencil-logic
 Inkwell Stars | inkwell stars | skipped:_thinky-dump-checked
 Inner Tao | inner tao | queue:thinky
@@ -3332,6 +3353,7 @@ jr pac man | jr pac man | game:maze-arcade/pac-man-sequels
 Jr. Pac-Man | jr pac man | queue:maze-arcade
 js larn | js larn | game:roguelike/larn
 jsw | jsw | game:grid-platformer/jet-set-willy
+jtrh | jtrh | game:thinky/drod-journey-to-rooted-hold
 julius | julius | game:build-sim/caesar-3
 julius фан рушій | julius фан рушій | game:build-sim/caesar-3
 Jungle (Dou Shou Qi) | jungle dou shou qi | queue:chess-abstract
@@ -3473,6 +3495,7 @@ kings bounty crossworlds | kings bounty crossworlds | game:tactics/kings-bounty-
 kings bounty the legend | kings bounty the legend | game:tactics/kings-bounty-the-legend
 kings bounty легенда | kings bounty легенда | game:tactics/kings-bounty-the-legend
 kings bounty легенда о рыцаре | kings bounty легенда о рыцаре | game:tactics/kings-bounty-the-legend
+kings square | kings square | game:word-number/balda
 kings table | kings table | game:chess-abstract/hnefatafl
 kings valley 2 | kings valley 2 | game:grid-platformer/kings-valley-2
 kings valley ii | kings valley ii | game:grid-platformer/kings-valley-2
@@ -3766,16 +3789,19 @@ lierox | lierox | game:dig-gravity/liero
 life 3333 | life 3333 | game:build-sim/3d-life
 life 4555 | life 4555 | game:build-sim/3d-life
 life 5766 | life 5766 | game:build-sim/3d-life
+light and shadow | light and shadow | game:pencil-logic/inkwell-fields
 light bot | light bot | game:program-robots/lightbot
 Light Up (Akari) | light up akari | queue:pencil-logic
 Light Up (Akari, Бідзюцукан) | light up akari бідзюцукан | game:pencil-logic/light-up
 Light Up / Akari | light up akari | queue:connect-rotate
 light up | light up | game:pencil-logic/light-up
+light | light | game:pencil-logic/inkwell-fields
 Lightbot (Light-Bot) | lightbot light bot | game:program-robots/lightbot
 Lightbot / Lightbot Jr | lightbot lightbot jr | queue:program-robots
 lightbot | lightbot | game:program-robots/lightbot
 Lights Out | lights out | game:connect-rotate/lights-out
 Lights Out | lights out | queue:connect-rotate
+lightshadow | lightshadow | game:pencil-logic/inkwell-fields
 Ligo | ligo | game:grid-platformer/ligo
 Ligo | ligo | queue:push-slide
 Lime Rick (PuzzleScript) | lime rick puzzlescript | queue:thinky
@@ -5870,6 +5896,7 @@ Shackle | shackle | game:push-slide/shackle
 Shadow Gambit: The Cursed Crew | shadow gambit the cursed crew | skipped:_thinky-dump-checked
 Shadow Labyrinth | shadow labyrinth | game:maze-arcade/shadow-labyrinth
 Shadow Labyrinth | shadow labyrinth | queue:maze-arcade
+shadow | shadow | game:pencil-logic/inkwell-fields
 shadowrun dragonfall | shadowrun dragonfall | game:tactics/shadowrun-returns
 shadowrun hong kong | shadowrun hong kong | game:tactics/shadowrun-returns
 Shadowrun Returns | shadowrun returns | game:tactics/shadowrun-returns
@@ -5889,6 +5916,7 @@ shannon switching | shannon switching | game:connect-rotate/shannon-switching
 shapez | shapez | game:build-sim/shapez
 shapez | shapez | queue:build-sim
 shapezio | shapezio | game:build-sim/shapez
+Shareflakes | shareflakes | game:connect-rotate/shareflakes
 Shareflakes | shareflakes | queue:connect-rotate
 Shariki (Шарики) | shariki шарики | game:falling-match/shariki
 shariki for windows | shariki for windows | game:falling-match/shariki
@@ -6064,6 +6092,7 @@ Snekcross | snekcross | game:thinky/snekcross
 Snekcross | snekcross | queue:thinky
 snes | snes | game:build-sim/harvest-moon
 snood | snood | game:falling-match/puzzle-bobble
+snowflakes with friends | snowflakes with friends | game:connect-rotate/shareflakes
 So Clover! | so clover | game:word-number/so-clover
 So Clover! | so clover | queue:word-number
 So Fart Away | so fart away | queue:push-slide
@@ -6855,6 +6884,7 @@ The Snake Is the Tower | snake is the tower | game:maze-arcade/the-snake-is-the-
 The Snake Is the Tower | snake is the tower | queue:maze-arcade
 The Snake That Eats Puzzle Game Mechanics (Thinky Collective) | snake that eats puzzle game mechanics thinky collective | game:thinky/the-snake-that-eats-puzzle-game-mechanics
 The Snake That Eats Puzzle Game Mechanics (Thinky Collective) | snake that eats puzzle game mechanics thinky collective | queue:thinky
+The Stupefying Sweater | stupefying sweater | game:word-number/the-stupefying-sweater
 The Stupefying Sweater | stupefying sweater | queue:word-number
 The Talos Principle 2 | talos principle 2 | skipped:_thinky-dump-checked
 The Tower of Druaga | tower of druaga | game:maze-arcade/the-tower-of-druaga
@@ -7148,6 +7178,7 @@ Trouballs | trouballs | game:falling-match/trouballs
 Trouballs | trouballs | queue:falling-match
 ts | ts | game:tactics/triangle-strategy
 tsitt | tsitt | game:maze-arcade/the-snake-is-the-tower
+tss | tss | game:thinky/drod-the-second-sky
 tsuki ka taiy | tsuki ka taiy | game:pencil-logic/moon-or-sun
 tsunagete pon | tsunagete pon | game:falling-match/puzzle-link
 Tsuro (+ Indigo) | tsuro indigo | game:connect-rotate/tsuro
@@ -7753,6 +7784,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 ~~Boulder Dash Construction Kit~~ | boulder dash construction kit | queue:dig-gravity
 ~~Boxxle~~ | boxxle | queue:push-slide
 ~~Courtyard~~ | courtyard | queue:push-slide
+~~D-topia~~ | d topia | queue:thinky
 ~~Daedalike~~ | daedalike | queue:roguelike
 ~~Desktop Dungeons: Rewind~~ | desktop dungeons rewind | queue:roguelike
 ~~DITTORI / He Who Watches~~ | dittori he who watches | queue:thinky
@@ -7818,7 +7850,9 @@ ZÈRTZ | z rtz | queue:chess-abstract
 баг чал | баг чал | game:chess-abstract/bagh-chal
 багатоніжка | багатоніжка | game:maze-arcade/centipede
 бадук | бадук | game:chess-abstract/go
+Балда (Balda) | балда balda | game:word-number/balda
 Балда (Balda) | балда balda | queue:word-number
+балда | балда | game:word-number/balda
 банананграми | банананграми | game:word-number/bananagrams
 банк друкованих пазлів | банк друкованих пазлів | game:pencil-logic/krazydad
 бао | бао | game:chess-abstract/bao-la-kiswahili
@@ -8078,8 +8112,10 @@ ZÈRTZ | z rtz | queue:chess-abstract
 копенгаген | копенгаген | game:board-digital/copenhagen
 корейські шахи | корейські шахи | game:chess-abstract/janggi
 корові війни | корові війни | game:program-robots/core-war
+королевский квадрат | королевский квадрат | game:word-number/balda
 король дивиться | король дивиться | game:build-sim/the-king-is-watching
 королівська дошка | королівська дошка | game:chess-abstract/hnefatafl
+королівський квадрат | королівський квадрат | game:word-number/balda
 короткозорість | короткозорість | game:pencil-logic/myopia
 космічний хрестовий похід | космічний хрестовий похід | game:tactics/space-crusade
 космічні загарбники | космічні загарбники | game:maze-arcade/space-invaders
@@ -8100,6 +8136,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 кросворд без сітки | кросворд без сітки | game:word-number/diagramless-crossword
 кросворд скелет | кросворд скелет | game:word-number/diagramless-crossword
 кросворд скелет | кросворд скелет | game:word-number/fill-in
+кроссчайнворд | кроссчайнворд | game:word-number/chainword
 кросчисло | кросчисло | game:word-number/cross-figure
 кросінгз | кросінгз | game:chess-abstract/epaminondas
 кругові шахи | кругові шахи | game:chess-abstract/wraparound-chess
@@ -8129,6 +8166,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 лемінги 2 | лемінги 2 | game:dig-gravity/lemmings-2-the-tribes
 лемінги | лемінги | game:dig-gravity/lemmings
 ленія | ленія | game:build-sim/lenia
+линейный кроссворд | линейный кроссворд | game:word-number/chainword
 лихе око | лихе око | game:push-slide/evil-eye
 лише під прямим кутом | лише під прямим кутом | game:pencil-logic/kouchoku
 логіка mindustry | логіка mindustry | game:program-robots/mindustry-logic
@@ -8139,6 +8177,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 лід | лід | game:push-slide/pokemon-overworld-puzzles
 лікарня two point | лікарня two point | game:build-sim/two-point-hospital
 лінго | лінго | game:word-number/lingo
+лінійний кросворд | лінійний кросворд | game:word-number/chainword
 лінія 1 | лінія 1 | game:connect-rotate/linie-1
 лінії | лінії | game:falling-match/lines-98
 лінії дії | лінії дії | game:chess-abstract/breakthrough-loa
@@ -8582,7 +8621,9 @@ ZÈRTZ | z rtz | queue:chess-abstract
 цифрові версії | цифрові версії | game:word-number/scrabble
 цукрова земля | цукрова земля | game:build-sim/sugarscape
 цукроландшафт | цукроландшафт | game:build-sim/sugarscape
+Чайнворд (Chainword) | чайнворд chainword | game:word-number/chainword
 Чайнворд (Chainword) | чайнворд chainword | queue:word-number
+чайнворд | чайнворд | game:word-number/chainword
 чакі ег | чакі ег | game:grid-platformer/chuckie-egg
 чанґі | чанґі | game:chess-abstract/janggi
 чарівний лабіринт | чарівний лабіринт | game:hidden-deduction/das-magische-labyrinth

@@ -3373,6 +3373,11 @@ ai-opponent:
   family: chess-abstract
   url: https://rulespal.com/boop/rulebook
   file: games/chess-abstract/boop.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -4604,6 +4609,11 @@ background-music:
   family: falling-match
   url: https://msky-dev.itch.io/sandtrix
   file: games/falling-match/sandtrix.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: SimEarth (сітковий шар і Daisyworld)
   slug: simearth
   family: build-sim
@@ -5218,6 +5228,11 @@ body-queue:
   family: program-robots
   url: https://store.steampowered.com/app/1212760/Cyborg_Earthworm/
   file: games/program-robots/cyborg-earthworm.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -5610,6 +5625,16 @@ button-toggle:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Deadhand
   slug: deadhand
   family: program-robots
@@ -7238,6 +7263,11 @@ cell-click:
   family: roguelike
   url: https://steamcommunity.com/sharedfiles/filedetails/?id=617950988
   file: games/roguelike/dungeonup.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Dungeons of Dredmor
   slug: dungeons-of-dredmor
   family: roguelike
@@ -7368,6 +7398,11 @@ cell-click:
   family: word-number
   url: https://fibble.xyz
   file: games/word-number/fibble.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -9728,6 +9763,11 @@ cell-click:
   family: tower-lanes
   url: https://amidos2006.itch.io/wordefense
   file: games/tower-lanes/wordefense.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -9738,6 +9778,11 @@ cell-click:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Rule_110
   file: games/build-sim/elementary-cellular-automata.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 - game: Шахи без країв — циліндричні (Cylinder) і кругові (Circular / Byzantine)
   slug: wraparound-chess
   family: chess-abstract
@@ -9889,6 +9934,11 @@ cell-transform:
   family: tactics
   url: https://en.wikipedia.org/wiki/Disgaea:_Hour_of_Darkness
   file: games/tactics/disgaea.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: DungeonUp
   slug: dungeonup
   family: roguelike
@@ -10616,6 +10666,16 @@ chain-reaction:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Devil Dice (XI)
   slug: devil-dice
   family: falling-match
@@ -11162,6 +11222,11 @@ character-select:
   family: tactics
   url: https://store.steampowered.com/app/4613180/Dog_in_the_Machine/
   file: games/tactics/dog-in-the-machine.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dungeon Raid
   slug: dungeon-raid
   family: falling-match
@@ -11778,6 +11843,16 @@ chase-bfs:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Crystal_Castles_(video_game)
   file: games/maze-arcade/crystal-castles.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -12065,6 +12140,16 @@ chase-greedy:
   family: roguelike
   url: https://en.wikipedia.org/wiki/Crypt_of_the_NecroDancer
   file: games/roguelike/crypt-of-the-necrodancer.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -13345,6 +13430,16 @@ checkpoint:
   family: roguelike
   url: https://wiki.cavesofqud.com/wiki/Liquids
   file: games/roguelike/caves-of-qud.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -16138,6 +16233,11 @@ completion-detection:
   family: word-number
   url: https://alexanderell.is/posts/digits/
   file: games/word-number/nyt-digits.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dissembler
   slug: dissembler
   family: falling-match
@@ -16178,6 +16278,11 @@ completion-detection:
   family: word-number
   url: https://en.wikipedia.org/wiki/Dropquote
   file: games/word-number/dropquote.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Easy as ABC (ABC End View)
   slug: easy-as-abc
   family: pencil-logic
@@ -16213,6 +16318,11 @@ completion-detection:
   family: word-number
   url: https://fibble.xyz
   file: games/word-number/fibble.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -16928,6 +17038,11 @@ completion-detection:
   family: connect-rotate
   url: https://en.wikipedia.org/wiki/Shannon_switching_game
   file: games/connect-rotate/shannon-switching.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Sherlock (Everett Kaser)
   slug: sherlock
   family: pencil-logic
@@ -17213,6 +17328,11 @@ completion-detection:
   family: connect-rotate
   url: https://store.steampowered.com/app/1317310/The_Machines_Garden/
   file: games/connect-rotate/the-machines-garden.md
+- game: The Stupefying Sweater
+  slug: the-stupefying-sweater
+  family: word-number
+  url: https://jinandangor.itch.io/the-stupefying-sweater
+  file: games/word-number/the-stupefying-sweater.md
 - game: Tiled Words
   slug: tiled-words
   family: word-number
@@ -17448,6 +17568,16 @@ completion-detection:
   family: pencil-logic
   url: https://puzz.link/list.html
   file: games/pencil-logic/puzz-link.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 confirm-dialog:
 - game: Blind Sweeper
   slug: blind-sweeper
@@ -17670,6 +17800,11 @@ conflict-highlight:
   family: word-number
   url: https://en.wikipedia.org/wiki/Dropquote
   file: games/word-number/dropquote.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Easy as ABC (ABC End View)
   slug: easy-as-abc
   family: pencil-logic
@@ -17685,6 +17820,11 @@ conflict-highlight:
   family: connect-rotate
   url: https://en.wikipedia.org/wiki/Eternity_II_puzzle
   file: games/connect-rotate/eternity-ii.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -18206,6 +18346,11 @@ connectivity-check:
   family: build-sim
   url: https://dragon-quest.org/wiki/Room_Recipes_(Dragon_Quest_Builders)
   file: games/build-sim/dragon-quest-builders-rooms.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Empire Builder (crayon rails)
   slug: empire-builder
   family: connect-rotate
@@ -18216,6 +18361,11 @@ connectivity-check:
   family: board-digital
   url: https://www.ultraboardgames.com/encore/game-rules.php
   file: games/board-digital/noch-mal.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Forest-fire model (модель лісової пожежі Дроссель — Швабля)
   slug: forest-fire-model
   family: build-sim
@@ -19951,6 +20101,11 @@ cursor-place:
   family: tactics
   url: https://store.steampowered.com/app/1877650/Zero_Orders_Tactics/
   file: games/tactics/zero-orders-tactics.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 custom-window:
 - game: Mastermind (+ Bulls and Cows, «Бики й корови»)
   slug: mastermind
@@ -20088,6 +20243,11 @@ daily-puzzle:
   family: word-number
   url: https://alexanderell.is/posts/digits/
   file: games/word-number/nyt-digits.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dissembler
   slug: dissembler
   family: falling-match
@@ -20143,6 +20303,11 @@ daily-puzzle:
   family: roguelike
   url: https://store.steampowered.com/app/573170/Fidel_Dungeon_Rescue/
   file: games/roguelike/fidel-dungeon-rescue.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fights in Tight Spaces
   slug: fights-in-tight-spaces
   family: tactics
@@ -20651,6 +20816,16 @@ destroy-all-enemies:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Crazy_Arcade
   file: games/maze-arcade/crazy-arcade-bnb.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -22258,6 +22433,11 @@ difficulty-levels:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Drelbs
   file: games/maze-arcade/drelbs.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dungeon Hack
   slug: dungeon-hack
   family: roguelike
@@ -23518,6 +23698,11 @@ difficulty-levels:
   family: hidden-deduction
   url: https://duncanacnud.itch.io/omegasweeper
   file: games/hidden-deduction/omegasweeper.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Сучасні mazing-TD (Electromaze, Tower Maze Defense, Thornline TD, Maul Tactics, Back to the Roots 2)
   slug: mazing-td-modern
   family: tower-lanes
@@ -23760,6 +23945,11 @@ difficulty-select:
   family: word-number
   url: https://store.steampowered.com/app/3140120/Wordatro
   file: games/word-number/wordatro.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 dig-hole:
 - game: 3D Lemmings
   slug: 3d-lemmings
@@ -24168,6 +24358,11 @@ dot-mark:
   family: pencil-logic
   url: https://www.nikoli.co.jp/en/puzzles/dosun_fuwari/
   file: games/pencil-logic/dosun-fuwari.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Etrian Odyssey
   slug: etrian-odyssey
   family: roguelike
@@ -28032,6 +28227,11 @@ end-screen:
   family: word-number
   url: https://alexanderell.is/posts/digits/
   file: games/word-number/nyt-digits.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Djambi (Джамбі, «Шахівниця Макіавеллі»)
   slug: djambi
   family: chess-abstract
@@ -30172,6 +30372,11 @@ end-screen:
   family: tower-lanes
   url: https://amidos2006.itch.io/wordefense
   file: games/tower-lanes/wordefense.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -31371,6 +31576,16 @@ environment-death:
   family: dig-gravity
   url: https://retroisle.com/ExtraFiles/crystalmines2_manual.txt
   file: games/dig-gravity/crystal-mines-ii.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Death Squared
   slug: death-squared
   family: thinky
@@ -34529,6 +34744,11 @@ event-points:
   family: tower-lanes
   url: https://amidos2006.itch.io/wordefense
   file: games/tower-lanes/wordefense.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 explode-area:
 - game: 3D Lemmings
   slug: 3d-lemmings
@@ -34665,6 +34885,16 @@ explode-area:
   family: tactics
   url: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat
   file: games/tactics/dnd-grid-combat.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Defense Grid: The Awakening'
   slug: defense-grid
   family: tower-lanes
@@ -36450,6 +36680,11 @@ field-size-picker:
   family: pencil-logic
   url: https://puzz.link/list.html
   file: games/pencil-logic/puzz-link.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Елементарні клітинні автомати (Rule 110, Rule 30, Rule 90)
   slug: elementary-cellular-automata
   family: build-sim
@@ -40127,6 +40362,11 @@ game-screen:
   family: word-number
   url: https://alexanderell.is/posts/digits/
   file: games/word-number/nyt-digits.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dissembler
   slug: dissembler
   family: falling-match
@@ -40202,6 +40442,11 @@ game-screen:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Drelbs
   file: games/maze-arcade/drelbs.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Drop7
   slug: drop7
   family: falling-match
@@ -40242,6 +40487,11 @@ game-screen:
   family: hidden-deduction
   url: https://mvolution.itch.io/squire
   file: games/hidden-deduction/dungeon-squire.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: 'Dupery: A Game of Solo Deduction'
   slug: dupery
   family: hidden-deduction
@@ -40377,6 +40627,11 @@ game-screen:
   family: word-number
   url: https://fibble.xyz
   file: games/word-number/fibble.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fights in Tight Spaces
   slug: fights-in-tight-spaces
   family: tactics
@@ -41982,6 +42237,11 @@ game-screen:
   family: connect-rotate
   url: https://en.wikipedia.org/wiki/Shannon_switching_game
   file: games/connect-rotate/shannon-switching.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shisen-Sho / Onet (Сісен-сьо, «зʼєднай пару»)
   slug: shisen-sho
   family: falling-match
@@ -42867,6 +43127,11 @@ game-screen:
   family: program-robots
   url: https://store.steampowered.com/app/4409920/Towerdefense_Program_The_Fight/
   file: games/program-robots/tower-defense-program-the-fight.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -42882,6 +43147,11 @@ game-screen:
   family: chess-abstract
   url: https://en.wikipedia.org/wiki/Draughts
   file: games/chess-abstract/checkers-variants.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 - game: Шахи без країв — циліндричні (Cylinder) і кругові (Circular / Byzantine)
   slug: wraparound-chess
   family: chess-abstract
@@ -43961,6 +44231,11 @@ goal-counter:
   family: dig-gravity
   url: https://retroisle.com/ExtraFiles/crystalmines2_manual.txt
   file: games/dig-gravity/crystal-mines-ii.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dorfromantik
   slug: dorfromantik
   family: build-sim
@@ -44096,6 +44371,11 @@ goal-counter:
   family: program-robots
   url: https://store.steampowered.com/app/1714050/
   file: games/program-robots/sokobot.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -44517,6 +44797,11 @@ gravity-fall:
   family: falling-match
   url: https://www.mariowiki.com/Dr._Mario_(game)
   file: games/falling-match/dr-mario.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Drop7
   slug: drop7
   family: falling-match
@@ -46815,6 +47100,16 @@ help-window:
   family: hidden-deduction
   url: https://www.ultraboardgames.com/cryptid/game-rules.php
   file: games/hidden-deduction/cryptid.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: DVONN
   slug: dvonn
   family: chess-abstract
@@ -46965,6 +47260,11 @@ help-window:
   family: word-number
   url: https://fibble.xyz
   file: games/word-number/fibble.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -48200,6 +48500,11 @@ help-window:
   family: chess-abstract
   url: https://en.wikipedia.org/wiki/Draughts
   file: games/chess-abstract/checkers-variants.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 - game: Шахи без країв — циліндричні (Cylinder) і кругові (Circular / Byzantine)
   slug: wraparound-chess
   family: chess-abstract
@@ -50159,6 +50464,11 @@ hot-seat:
   family: chess-abstract
   url: https://rulespal.com/boop/rulebook
   file: games/chess-abstract/boop.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Казкові умови шахів — Andernach, Madrasi, Grid
   slug: fairy-chess-conditions
   family: chess-abstract
@@ -51185,6 +51495,11 @@ hover-highlight:
   family: connect-rotate
   url: https://en.wikipedia.org/wiki/Shannon_switching_game
   file: games/connect-rotate/shannon-switching.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shōbu (Шобу)
   slug: shobu
   family: chess-abstract
@@ -54314,6 +54629,16 @@ impassable-cells:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Das magische Labyrinth (Чарівний лабіринт)
   slug: das-magische-labyrinth
   family: hidden-deduction
@@ -54339,6 +54664,11 @@ impassable-cells:
   family: dig-gravity
   url: https://www.touchtapplay.com/diggys-adventure-cheats-tips-strategy-guide/
   file: games/dig-gravity/diggys-adventure.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Diplomacy
   slug: diplomacy
   family: tactics
@@ -57051,6 +57381,16 @@ in-game-editor:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Dandy / Dark Chambers
   slug: dandy
   family: maze-arcade
@@ -57811,6 +58151,11 @@ in-game-editor:
   family: pencil-logic
   url: https://www.nikoli.co.jp/en/puzzles/shakashaka/
   file: games/pencil-logic/shakashaka.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: SimCity 2000
   slug: simcity-2000
   family: build-sim
@@ -63873,6 +64218,11 @@ key-and-door:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
 - game: Dandy / Dark Chambers
   slug: dandy
   family: maze-arcade
@@ -64954,6 +65304,16 @@ keyboard-controls:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Deadhand
   slug: deadhand
   family: program-robots
@@ -64999,6 +65359,11 @@ keyboard-controls:
   family: word-number
   url: https://content.puzzazz.com/how-to/diagramless-crosswords
   file: games/word-number/diagramless-crossword.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dominosa (Доміноза)
   slug: dominosa
   family: pencil-logic
@@ -65024,6 +65389,11 @@ keyboard-controls:
   family: falling-match
   url: https://www.mariowiki.com/Dr._Mario_(game)
   file: games/falling-match/dr-mario.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dropquote (Quotefall)
   slug: dropquote
   family: word-number
@@ -66444,6 +66814,11 @@ keyboard-controls:
   family: push-slide
   url: https://nebu-soku.itch.io/golfshall-we-golf
   file: games/push-slide/shall-we-golf.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shariki (Шарики)
   slug: shariki
   family: falling-match
@@ -67319,6 +67694,11 @@ keyboard-controls:
   family: tower-lanes
   url: https://amidos2006.itch.io/wordefense
   file: games/tower-lanes/wordefense.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 ladder-climb:
 - game: Banana
   slug: banana
@@ -67771,6 +68151,11 @@ language-picker:
   family: pencil-logic
   url: https://puzz.link/list.html
   file: games/pencil-logic/puzz-link.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 last-line-defense:
 - game: Rift of the NecroDancer
   slug: rift-of-the-necrodancer
@@ -71413,6 +71798,16 @@ level-exchange:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -71693,6 +72088,11 @@ level-exchange:
   family: tactics
   url: https://en.wikipedia.org/wiki/Shadowrun_Returns
   file: games/tactics/shadowrun-returns.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Sokoban (Сокобан)
   slug: sokoban
   family: push-slide
@@ -72893,6 +73293,11 @@ level-select:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Dungeon_Keeper
   file: games/tower-lanes/dungeon-keeper.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: E9uations
   slug: e9uations
   family: push-slide
@@ -76638,6 +77043,11 @@ line-sum-clue:
   family: pencil-logic
   url: https://puzz.link/js/pzpr-samples/doppelblock.js
   file: games/pencil-logic/doppelblock.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Hexologic
   slug: hexologic
   family: pencil-logic
@@ -77326,6 +77736,11 @@ main-menu:
   family: push-slide
   url: https://kr0tyara.itch.io/desperatea
   file: games/push-slide/desperatea.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dog in the Machine
   slug: dog-in-the-machine
   family: tactics
@@ -78176,6 +78591,11 @@ main-menu:
   family: chess-abstract
   url: https://rulespal.com/boop/rulebook
   file: games/chess-abstract/boop.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Національні варіанти шашок
   slug: checkers-variants
   family: chess-abstract
@@ -78358,6 +78778,11 @@ map-window:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Dredge_(video_game)
   file: games/build-sim/dredge.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dungeon Hack
   slug: dungeon-hack
   family: roguelike
@@ -78934,6 +79359,11 @@ markup-validity:
   family: word-number
   url: https://en.wikipedia.org/wiki/Dropquote
   file: games/word-number/dropquote.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Easy as ABC (ABC End View)
   slug: easy-as-abc
   family: pencil-logic
@@ -78944,6 +79374,11 @@ markup-validity:
   family: pencil-logic
   url: https://www.nikoli.co.jp/en/puzzles/evolomino/
   file: games/pencil-logic/evolmino.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -81490,6 +81925,16 @@ minimap-radar:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -82998,6 +83443,11 @@ mode-select:
   family: tower-lanes
   url: https://amidos2006.itch.io/wordefense
   file: games/tower-lanes/wordefense.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Сучасні mazing-TD (Electromaze, Tower Maze Defense, Thornline TD, Maul Tactics, Back to the Roots 2)
   slug: mazing-td-modern
   family: tower-lanes
@@ -83499,6 +83949,11 @@ move-4dir:
   family: dig-gravity
   url: https://en.wikipedia.org/wiki/Dig_Dug:_Digging_Strike
   file: games/dig-gravity/dig-dug-digging-strike.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Do! Run Run
   slug: do-run-run
   family: maze-arcade
@@ -85180,6 +85635,16 @@ move-8dir:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Dandy / Dark Chambers
   slug: dandy
   family: maze-arcade
@@ -86117,6 +86582,11 @@ move-by-input:
   family: roguelike
   url: https://shrines.rpgclassics.com/sms/dragoncrystal/manual.shtml
   file: games/roguelike/dragon-crystal.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dungeons of Dredmor
   slug: dungeons-of-dredmor
   family: roguelike
@@ -86682,6 +87152,11 @@ move-by-input:
   family: thinky
   url: https://toombler.itch.io/secure
   file: games/thinky/secure.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shogun Showdown
   slug: shogun-showdown
   family: roguelike
@@ -86973,6 +87448,11 @@ move-counter:
   family: push-slide
   url: https://kr0tyara.itch.io/desperatea
   file: games/push-slide/desperatea.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dots / Two Dots
   slug: dots-two-dots
   family: falling-match
@@ -88016,6 +88496,11 @@ move-timer:
   family: program-robots
   url: https://github.com/aichallenge/aichallenge
   file: games/program-robots/bot-arenas.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -89575,6 +90060,11 @@ music-toggle:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Pictobits
   file: games/falling-match/pictobits.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shinro (しんろ)
   slug: shinro
   family: pencil-logic
@@ -89952,6 +90442,11 @@ next-queue:
   family: board-digital
   url: https://www.ultraboardgames.com/cottage-garden/game-rules.php
   file: games/board-digital/cottage-garden.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Entanglement
   slug: entanglement
   family: connect-rotate
@@ -91093,6 +91588,16 @@ one-way-cell:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Doki Doki Penguin Land (ドキドキペンギンランド)
   slug: doki-doki-penguin-land
   family: dig-gravity
@@ -92184,6 +92689,11 @@ online-multiplayer:
   family: tactics
   url: https://arxiv.org/html/2507.06825v2
   file: games/tactics/generals-io.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -92777,6 +93287,11 @@ party-switch:
   family: push-slide
   url: https://store.steampowered.com/app/4042850/Colorboration/
   file: games/push-slide/colorboration.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Dungeon Master
   slug: dungeon-master
   family: roguelike
@@ -93274,6 +93789,11 @@ pass-turn:
   family: word-number
   url: https://yushino.com/official_yushino_rules.html
   file: games/word-number/yushino.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 path-cut:
 - game: '2248: Number Puzzle'
   slug: '2248'
@@ -93801,6 +94321,11 @@ path-drawing:
   family: build-sim
   url: https://store.steampowered.com/app/1318690
   file: games/build-sim/shapez.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 path-preview:
 - game: 'Anomaly: Warzone Earth'
   slug: anomaly-warzone-earth
@@ -93957,6 +94482,11 @@ path-preview:
   family: tactics
   url: https://en.wikipedia.org/wiki/Shadowrun_Returns
   file: games/tactics/shadowrun-returns.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Squadro
   slug: squadro
   family: chess-abstract
@@ -99329,6 +99859,11 @@ polyomino-placement:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Dredge_(video_game)
   file: games/build-sim/dredge.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: FITS
   slug: fits
   family: board-digital
@@ -101897,6 +102432,11 @@ push-object:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Darwin's Dilemma
   slug: darwins-dilemma
   family: falling-match
@@ -103308,6 +103848,11 @@ puzzle-select:
   family: hidden-deduction
   url: https://puleo.itch.io/rps
   file: games/hidden-deduction/rock-paper-sweeper.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Spellsy
   slug: spellsy
   family: word-number
@@ -103393,6 +103938,11 @@ puzzle-select:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Ziegelmauer/index.htm
   file: games/pencil-logic/ziegelmauer.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 random-walk:
 - game: '''One Way Heroics (Mystery Chronicle: One Way Heroics)'''
   slug: one-way-heroics
@@ -103870,6 +104420,11 @@ rating-system:
   family: tactics
   url: https://arxiv.org/html/2507.06825v2
   file: games/tactics/generals-io.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Шогі з твістом руху — Kyoto shogi і Annan shogi (Кіото-шогі, Аннан-шогі)
   slug: shogi-rule-twists
   family: chess-abstract
@@ -106095,6 +106650,11 @@ redo:
   family: connect-rotate
   url: https://store.steampowered.com/app/332830/Prelogate/
   file: games/connect-rotate/prelogate.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -106729,6 +107289,16 @@ replay:
   family: program-robots
   url: https://en.wikipedia.org/wiki/Core_War
   file: games/program-robots/core-war.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: DVONN
   slug: dvonn
   family: chess-abstract
@@ -107401,6 +107971,11 @@ respawn:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Crazy_Arcade
   file: games/maze-arcade/crazy-arcade-bnb.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Das magische Labyrinth (Чарівний лабіринт)
   slug: das-magische-labyrinth
   family: hidden-deduction
@@ -108627,6 +109202,11 @@ restart-level:
   family: push-slide
   url: https://nebu-soku.itch.io/golfshall-we-golf
   file: games/push-slide/shall-we-golf.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shinro (しんろ)
   slug: shinro
   family: pencil-logic
@@ -109500,6 +110080,11 @@ round-currency:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Dredge_(video_game)
   file: games/build-sim/dredge.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Duelyst
   slug: duelyst
   family: tactics
@@ -111547,6 +112132,11 @@ rule-variants:
   family: pencil-logic
   url: https://puzz.link/list.html
   file: games/pencil-logic/puzz-link.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Елементарні клітинні автомати (Rule 110, Rule 30, Rule 90)
   slug: elementary-cellular-automata
   family: build-sim
@@ -112135,6 +112725,11 @@ satisfy-constraints:
   family: word-number
   url: https://content.puzzazz.com/how-to/diagramless-crosswords
   file: games/word-number/diagramless-crossword.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dominosa (Доміноза)
   slug: dominosa
   family: pencil-logic
@@ -112160,6 +112755,11 @@ satisfy-constraints:
   family: word-number
   url: https://en.wikipedia.org/wiki/Dropquote
   file: games/word-number/dropquote.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: Easy as ABC (ABC End View)
   slug: easy-as-abc
   family: pencil-logic
@@ -112180,6 +112780,11 @@ satisfy-constraints:
   family: connect-rotate
   url: https://store.steampowered.com/app/1597720/Feed_All_Monsters/
   file: games/connect-rotate/feed-all-monsters.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -112930,6 +113535,11 @@ satisfy-constraints:
   family: hidden-deduction
   url: https://rulespal.com/the-search-for-planet-x/rulebook
   file: games/hidden-deduction/the-search-for-planet-x.md
+- game: The Stupefying Sweater
+  slug: the-stupefying-sweater
+  family: word-number
+  url: https://jinandangor.itch.io/the-stupefying-sweater
+  file: games/word-number/the-stupefying-sweater.md
 - game: Tobago
   slug: tobago
   family: hidden-deduction
@@ -113060,6 +113670,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://puzz.link/list.html
   file: games/pencil-logic/puzz-link.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 save-autosave:
 - game: 2048 (+ Threes як предок)
   slug: '2048'
@@ -114804,11 +115419,21 @@ save-progress:
   family: push-slide
   url: https://kr0tyara.itch.io/desperatea
   file: games/push-slide/desperatea.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dragonsweeper
   slug: dragonsweeper
   family: hidden-deduction
   url: https://danielben.itch.io/dragonsweeper
   file: games/hidden-deduction/dragonsweeper.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dynamine
   slug: dynamine
   family: hidden-deduction
@@ -117189,6 +117814,11 @@ selection-highlight:
   family: word-number
   url: https://content.puzzazz.com/how-to/diagramless-crosswords
   file: games/word-number/diagramless-crossword.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Dissembler
   slug: dissembler
   family: falling-match
@@ -117534,6 +118164,11 @@ selection-highlight:
   family: tactics
   url: https://arxiv.org/html/2507.06825v2
   file: games/tactics/generals-io.md
+- game: Чайнворд (Chainword)
+  slug: chainword
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Линейный_кроссворд
+  file: games/word-number/chainword.md
 - game: Шогі з твістом руху — Kyoto shogi і Annan shogi (Кіото-шогі, Аннан-шогі)
   slug: shogi-rule-twists
   family: chess-abstract
@@ -118382,6 +119017,16 @@ sequential-levels:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Daedalian Opus
   slug: daedalian-opus
   family: board-digital
@@ -118482,6 +119127,11 @@ sequential-levels:
   family: word-number
   url: https://alexanderell.is/posts/digits/
   file: games/word-number/nyt-digits.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: 'Disgaea: Hour of Darkness'
   slug: disgaea
   family: tactics
@@ -118582,6 +119232,11 @@ sequential-levels:
   family: roguelike
   url: https://steamcommunity.com/sharedfiles/filedetails/?id=617950988
   file: games/roguelike/dungeonup.md
+- game: Dungeons & Diagrams
+  slug: dungeons-and-diagrams
+  family: pencil-logic
+  url: https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf
+  file: games/pencil-logic/dungeons-and-diagrams.md
 - game: ENYO
   slug: enyo
   family: tactics
@@ -121199,6 +121854,11 @@ settings-window:
   family: word-number
   url: https://fibble.xyz
   file: games/word-number/fibble.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Fill-In (Kriss Kross, Word Fit)
   slug: fill-in
   family: word-number
@@ -121799,6 +122459,11 @@ settings-window:
   family: thinky
   url: https://store.steampowered.com/app/3706120/excellent/
   file: games/thinky/excellent.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -122486,6 +123151,11 @@ shop-between-levels:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Dredge_(video_game)
   file: games/build-sim/dredge.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Etrian Odyssey
   slug: etrian-odyssey
   family: roguelike
@@ -122997,6 +123667,11 @@ shop-buyback:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Dota_Underlords
   file: games/tower-lanes/dota-underlords.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: Dungeon Warfare
   slug: dungeon-warfare
   family: tower-lanes
@@ -125230,6 +125905,11 @@ sound-effects:
   family: thinky
   url: https://store.steampowered.com/app/471810/Death_Squared/
   file: games/thinky/death-squared.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Domino Grove
   slug: domino-grove
   family: board-digital
@@ -125560,6 +126240,11 @@ sound-effects:
   family: push-slide
   url: https://nebu-soku.itch.io/golfshall-we-golf
   file: games/push-slide/shall-we-golf.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shinro (しんろ)
   slug: shinro
   family: pencil-logic
@@ -126806,6 +127491,16 @@ spawn-schedule:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Creeper_World
   file: games/tower-lanes/creeper-world.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -127172,6 +127867,11 @@ spawner-entity:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Clash_Royale
   file: games/tower-lanes/clash-royale.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Dandy / Dark Chambers
   slug: dandy
   family: maze-arcade
@@ -128867,6 +129567,11 @@ state-string:
   family: connect-rotate
   url: https://store.steampowered.com/app/332830/Prelogate/
   file: games/connect-rotate/prelogate.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Sprouts (Паростки)
   slug: sprouts
   family: connect-rotate
@@ -129985,6 +130690,11 @@ status-panel:
   family: dig-gravity
   url: https://en.wikipedia.org/wiki/Dig_Dug_II
   file: games/dig-gravity/dig-dug-ii.md
+- game: Dino Sort
+  slug: dino-sort
+  family: push-slide
+  url: https://adamatomic.itch.io/dino-sort
+  file: games/push-slide/dino-sort.md
 - game: Do! Run Run
   slug: do-run-run
   family: maze-arcade
@@ -136231,6 +136941,16 @@ touch-death:
   family: dig-gravity
   url: https://retroisle.com/ExtraFiles/crystalmines2_manual.txt
   file: games/dig-gravity/crystal-mines-ii.md
+- game: 'DROD: Journey to Rooted Hold'
+  slug: drod-journey-to-rooted-hold
+  family: thinky
+  url: https://forum.caravelgames.com/site/jtrh_showcase
+  file: games/thinky/drod-journey-to-rooted-hold.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: 'Deadly Rooms of Death (DROD: King Dugan''s Dungeon)'
   slug: drod
   family: thinky
@@ -138744,6 +139464,11 @@ turn-enforcement:
   family: chess-abstract
   url: https://rulespal.com/boop/rulebook
   file: games/chess-abstract/boop.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 - game: Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі)
   slug: large-shogi-variants
   family: chess-abstract
@@ -139086,6 +139811,11 @@ tutorial-window:
   family: board-digital
   url: https://store.steampowered.com/app/3966510/Feed_the_Scorchpot/
   file: games/board-digital/feed-the-scorchpot.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: 'Final Fantasy Crystal Chronicles: My Life as a Darklord'
   slug: my-life-as-a-darklord
   family: tower-lanes
@@ -139737,6 +140467,11 @@ undo-redo:
   family: roguelike
   url: https://store.steampowered.com/app/351330/
   file: games/roguelike/drod-rpg.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Desperatea
   slug: desperatea
   family: push-slide
@@ -140192,6 +140927,11 @@ undo-redo:
   family: pencil-logic
   url: https://www.nikoli.co.jp/en/puzzles/shakashaka/
   file: games/pencil-logic/shakashaka.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Shisen-Sho / Onet (Сісен-сьо, «зʼєднай пару»)
   slug: shisen-sho
   family: falling-match
@@ -140548,6 +141288,11 @@ undo-step:
   family: chess-abstract
   url: https://en.wikipedia.org/wiki/Domineering
   file: games/chess-abstract/domineering.md
+- game: Fields (Inkwell Games)
+  slug: inkwell-fields
+  family: pencil-logic
+  url: https://inkwellgames.com/games/fields/intro
+  file: games/pencil-logic/inkwell-fields.md
 - game: Growmi
   slug: growmi
   family: thinky
@@ -141249,6 +141994,11 @@ undo-unlimited:
   family: push-slide
   url: https://nebu-soku.itch.io/golfshall-we-golf
   file: games/push-slide/shall-we-golf.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Singleton Traffic (Toph Wells)
   slug: singleton-traffic
   family: push-slide
@@ -143125,6 +143875,11 @@ visited-trail:
   family: program-robots
   url: https://www.robomind.net/en/docBasicInstructions.htm
   file: games/program-robots/robomind.md
+- game: Shareflakes
+  slug: shareflakes
+  family: connect-rotate
+  url: https://irregularhex.itch.io/shareflakes
+  file: games/connect-rotate/shareflakes.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -143689,6 +144444,11 @@ word-validation:
   family: tower-lanes
   url: https://amidos2006.itch.io/wordefense
   file: games/tower-lanes/wordefense.md
+- game: Балда (Balda)
+  slug: balda
+  family: word-number
+  url: https://ru.wikipedia.org/wiki/Балда_(игра)
+  file: games/word-number/balda.md
 world-map:
 - game: A Little Perspective
   slug: a-little-perspective
@@ -143875,6 +144635,11 @@ world-map:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Crystal_Defenders
   file: games/tower-lanes/crystal-defenders-vanguard-storm.md
+- game: 'DROD: The Second Sky'
+  slug: drod-the-second-sky
+  family: thinky
+  url: https://store.steampowered.com/app/351320/
+  file: games/thinky/drod-the-second-sky.md
 - game: Daedalian Opus
   slug: daedalian-opus
   family: board-digital
@@ -143910,6 +144675,11 @@ world-map:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Dots_(video_game)
   file: games/falling-match/dots-two-dots.md
+- game: Drop Duchy
+  slug: drop-duchy
+  family: falling-match
+  url: https://store.steampowered.com/app/2525310/
+  file: games/falling-match/drop-duchy.md
 - game: E9uations
   slug: e9uations
   family: push-slide

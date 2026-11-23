@@ -1,11 +1,11 @@
 # Реєстр корпусу (автоген)
 
-`scripts/build_index.py` · 2026-11-19 · **1838 ігор** у 17 сімʼях.
+`scripts/build_index.py` · 2026-11-23 · **1848 ігор** у 17 сімʼях.
 
-- Зрілість: v1: 1818 · v2: 20
-- Класи: аватарна: 697 · курсорна: 522 · фігурна: 294 · пазл: 230 · гібрид: 95
-- Середнє покриття структурою: 61%
-- Механік-тегів унікальних: 11046 · пропозицій до словників: 18335
+- Зрілість: v1: 1828 · v2: 20
+- Класи: аватарна: 699 · курсорна: 524 · фігурна: 295 · пазл: 234 · гібрид: 96
+- Середнє покриття структурою: 62%
+- Механік-тегів унікальних: 11115 · пропозицій до словників: 18426
 
 ## board-digital · 112
 
@@ -364,7 +364,7 @@
 | [Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)](../games/chess-abstract/chess-rule-twists.md) | фігурна | 1899 | `square/turn/online/hidden/runtime/state` | v1 | 55% | 28 | [other](https://www.chess.com/terms/duck-chess) |
 | [Шогі з твістом руху — Kyoto shogi і Annan shogi (Кіото-шогі, Аннан-шогі)](../games/chess-abstract/shogi-rule-twists.md) | фігурна | 1926 | `square/turn/online/full/none/state` | v1 | 65% | 31 | [wiki](https://en.wikipedia.org/wiki/Kyoto_shogi) |
 
-## connect-rotate · 74
+## connect-rotate · 75
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -422,6 +422,7 @@
 | [SPIN Protocol](../games/connect-rotate/spin-protocol.md) | курсорна | 2025 | `graph/static/none/full/none/constraints` | v1 | 50% | 16 | [steam](https://store.steampowered.com/app/3342810/SPIN_Protocol/) |
 | [Saboteur (+ Saboteur 2)](../games/connect-rotate/saboteur.md) | курсорна | 2004 | `square/turn/hotseat/hidden/both/score` | v1 | 65% | 17 | [wiki](https://en.wikipedia.org/wiki/Saboteur_(card_game)) |
 | [Shannon switching game / Bridg-It (+ Untangle)](../games/connect-rotate/shannon-switching.md) | курсорна | 1951 | `graph/turn/hotseat/full/none/state` | v1 | 70% | 27 | [wiki](https://en.wikipedia.org/wiki/Shannon_switching_game) |
+| [Shareflakes](../games/connect-rotate/shareflakes.md) | курсорна | 2025 | `tri/turn/none/full/none/state` | v1 | 70% | 31 | [itch](https://irregularhex.itch.io/shareflakes) |
 | [Sim (гра олівцем на K6)](../games/connect-rotate/sim-pencil-game.md) | курсорна | 1969 | `graph/turn/hotseat/full/none/survive` | v1 | 65% | 18 | [wiki](https://en.wikipedia.org/wiki/Sim_(game)) |
 | [Spin Doctor / ClockWerx](../games/connect-rotate/spin-doctor.md) | аватарна | 1995 | `graph/realtime/ai/full/none/state` | v1 | 60% | 17 | [wiki](https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)) |
 | [Sprouts (Паростки)](../games/connect-rotate/sprouts.md) | курсорна | 1967 | `free/turn/hotseat/full/none/survive` | v1 | 50% | 20 | [wiki](https://en.wikipedia.org/wiki/Sprouts_(game)) |
@@ -522,7 +523,7 @@
 | [Where's My Water?](../games/dig-gravity/wheres-my-water.md) | курсорна | 2011 | `free/realtime/none/full/none/collect` | v1 | 55% | 25 | [wiki](https://en.wikipedia.org/wiki/Where%27s_My_Water%3F) |
 | [XOR](../games/dig-gravity/xor.md) | аватарна | 1987 | `square/turn/none/partial/none/collect` | v1 | 70% | 23 | [wiki](https://en.wikipedia.org/wiki/XOR_(video_game)) |
 
-## falling-match · 123
+## falling-match · 124
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -552,6 +553,7 @@
 | [Dissembler](../games/falling-match/dissembler.md) | курсорна | 2018 | `square/static/none/full/none/state` | v1 | 60% | 20 | [steam](https://store.steampowered.com/app/797620/Dissembler/) |
 | [Dots / Two Dots](../games/falling-match/dots-two-dots.md) | курсорна | 2013 | `square/turn/none/full/runtime/collect` | v1 | 65% | 26 | [wiki](https://en.wikipedia.org/wiki/Dots_(video_game)) |
 | [Dr. Mario (Доктор Маріо)](../games/falling-match/dr-mario.md) | аватарна | 1990 | `square/realtime/none/full/both/collect` | v1 | 75% | 21 | [fandom](https://www.mariowiki.com/Dr._Mario_(game)) |
+| [Drop Duchy](../games/falling-match/drop-duchy.md) | гібрид | 2025 | `square/realtime/ai/partial/both/survive` | v1 | 50% | 37 | [steam](https://store.steampowered.com/app/2525310/) |
 | [Drop7](../games/falling-match/drop7.md) | курсорна | 2009 | `square/turn/none/hidden/runtime/score` | v1 | 65% | 17 | [wiki](https://en.wikipedia.org/wiki/Drop7) |
 | [Dungeon Hearts](../games/falling-match/dungeon-hearts.md) | курсорна | 2013 | `square/realtime/ai/full/runtime/survive` | v1 | 55% | 24 | [wiki](https://en.wikipedia.org/wiki/Dungeon_Hearts) |
 | [Dungeon Raid](../games/falling-match/dungeon-raid.md) | курсорна | 2010 | `square/turn/none/full/runtime/survive` | v1 | 60% | 20 | [other](https://www.pocketgamer.com/dungeon-raid/review/) |
@@ -963,7 +965,7 @@
 | [ZZT](../games/maze-arcade/zzt.md) | аватарна | 1991 | `square/realtime/ai/hidden/runtime/state` | v1 | 70% | 42 | [fandom](https://wiki.zzt.org/wiki/Elements) |
 | [Zoo Keeper (Taito, аркада)](../games/maze-arcade/zoo-keeper-taito.md) | аватарна | 1983 | `1d/realtime/ai/full/runtime/score` | v1 | 65% | 21 | [wiki](https://en.wikipedia.org/wiki/Zoo_Keeper_(1983_video_game)) |
 
-## pencil-logic · 150
+## pencil-logic · 152
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -993,8 +995,10 @@
 | [Doppelblock (Double Block)](../games/pencil-logic/doppelblock.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 70% | 18 | [other](https://puzz.link/js/pzpr-samples/doppelblock.js) |
 | [Dosun-Fuwari (ドッスンフワリ)](../games/pencil-logic/dosun-fuwari.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 70% | 17 | [official](https://www.nikoli.co.jp/en/puzzles/dosun_fuwari/) |
 | [Double Choco (Дабл-чоко)](../games/pencil-logic/double-choco.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 13 | [official](https://www.nikoli.co.jp/en/puzzles/double_choco/) |
+| [Dungeons & Diagrams](../games/pencil-logic/dungeons-and-diagrams.md) | пазл | 2022 | `square/static/none/full/none/constraints` | v1 | 75% | 17 | [other](https://trashworldnews.com/files/advanced_dungeons_and_diagrams.pdf) |
 | [Easy as ABC (ABC End View)](../games/pencil-logic/easy-as-abc.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 70% | 16 | [other](https://puzz.link/js/pzpr-samples/easyasabc.js) |
 | [Evolmino](../games/pencil-logic/evolmino.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 50% | 7 | [official](https://www.nikoli.co.jp/en/puzzles/evolomino/) |
+| [Fields (Inkwell Games)](../games/pencil-logic/inkwell-fields.md) | пазл | 2025 | `square/static/none/full/none/constraints` | v1 | 70% | 28 | [official](https://inkwellgames.com/games/fields/intro) |
 | [Fill-a-Pix (Mosaic)](../games/pencil-logic/fill-a-pix.md) | пазл | 2003 | `square/static/none/full/setup/constraints` | v1 | 80% | 21 | [official](https://www.conceptispuzzles.com/index.aspx?uri=puzzle/fill-a-pix) |
 | [Fillomino (Filling, «Заповнення»)](../games/pencil-logic/fillomino.md) | пазл | 1980 | `square/static/none/full/none/constraints` | v1 | 70% | 15 | [wiki](https://en.wikipedia.org/wiki/Fillomino) |
 | [Futoshiki (Unequal, Нерівності)](../games/pencil-logic/futoshiki.md) | пазл | 2001 | `square/static/none/full/setup/constraints` | v1 | 70% | 23 | [other](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/unequal.html) |
@@ -1223,7 +1227,7 @@
 | [tower.defense(): Program The Fight](../games/program-robots/tower-defense-program-the-fight.md) | курсорна | 2026 | `square/programmed/none/full/none/survive` | v1 | 45% | 28 | [steam](https://store.steampowered.com/app/4409920/Towerdefense_Program_The_Fight/) |
 | [Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode)](../games/program-robots/bot-arenas.md) | фігурна | 2011 | `square/programmed/online/hidden/setup/score` | v1 | 65% | 37 | [official](https://github.com/aichallenge/aichallenge) |
 
-## push-slide · 123
+## push-slide · 124
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1253,6 +1257,7 @@
 | [Couch Installation Service](../games/push-slide/couch-installation-service.md) | аватарна | 2020 | `square/turn/none/full/none/state` | v1 | 55% | 17 | [steam](https://store.steampowered.com/app/1412610/Couch_Installation_Service/) |
 | [Delicious Donut](../games/push-slide/delicious-donut.md) | аватарна | 2024 | `layers/turn/none/full/none/state` | v1 | 40% | 12 | [steam](https://store.steampowered.com/app/2791620/Delicious_Donut/) |
 | [Desperatea](../games/push-slide/desperatea.md) | фігурна | 2024 | `square/turn/none/full/none/state` | v1 | 55% | 33 | [itch](https://kr0tyara.itch.io/desperatea) |
+| [Dino Sort](../games/push-slide/dino-sort.md) | фігурна | 2025 | `square/turn/none/full/setup/constraints` | v1 | 85% | 27 | [itch](https://adamatomic.itch.io/dino-sort) |
 | [E9uations](../games/push-slide/e9uations.md) | аватарна | 2026 | `square/turn/none/full/none/state` | v1 | 60% | 22 | [steam](https://store.steampowered.com/app/3345810/E9uations/) |
 | [Escape (Tom 7)](../games/push-slide/escape-tom7.md) | аватарна | 2004 | `layers/turn/none/full/none/state` | v1 | 60% | 40 | [other](http://escape.spacebar.org/win32/escape.txt) |
 | [Evil Eye](../games/push-slide/evil-eye.md) | аватарна | 2026 | `square/turn/none/full/none/state` | v1 | 75% | 29 | [itch](https://iamshyguy.itch.io/evil-eye) |
@@ -1584,7 +1589,7 @@
 | [Zombicide](../games/tactics/zombicide.md) | фігурна | 2012 | `graph/turn/coop/partial/runtime/state` | v1 | 65% | 40 | [wiki](https://en.wikipedia.org/wiki/Zombicide) |
 | [generals.io](../games/tactics/generals-io.md) | курсорна | 2016 | `square/realtime/online/hidden/setup/state` | v1 | 70% | 29 | [other](https://arxiv.org/html/2507.06825v2) |
 
-## thinky · 151
+## thinky · 153
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1623,6 +1628,8 @@
 | [Clover's Quadrants](../games/thinky/clovers-quadrants.md) | аватарна | 2026 | `square/turn/none/full/none/collect` | v1 | 65% | 26 | [steam](https://store.steampowered.com/app/3191170/Clovers_Quadrants/) |
 | [Corrypt](../games/thinky/corrypt.md) | аватарна | 2012 | `square/turn/none/full/none/state` | v1 | 40% | 13 | [itch](https://smestorp.itch.io/corrypt) |
 | [Croquet Conundrum](../games/thinky/croquet-conundrum.md) | аватарна | 2024 | `hex/turn/none/full/none/collect` | v1 | 65% | 35 | [itch](https://lummie-thief.itch.io/croquet-conundrum) |
+| [DROD: Journey to Rooted Hold](../games/thinky/drod-journey-to-rooted-hold.md) | аватарна | 2005 | `square/turn/ai/full/none/state` | v1 | 60% | 41 | [other](https://forum.caravelgames.com/site/jtrh_showcase) |
+| [DROD: The Second Sky](../games/thinky/drod-the-second-sky.md) | аватарна | 2014 | `square/turn/ai/full/none/state` | v1 | 60% | 46 | [steam](https://store.steampowered.com/app/351320/) |
 | [Deadly Rooms of Death (DROD: King Dugan's Dungeon)](../games/thinky/drod.md) | аватарна | 1996 | `square/turn/ai/full/none/state` | v2 | 75% | 37 | [wiki](https://en.wikipedia.org/wiki/Deadly_Rooms_of_Death) |
 | [Death Squared](../games/thinky/death-squared.md) | аватарна | 2017 | `3d/realtime/coop/partial/none/state` | v1 | 40% | 33 | [steam](https://store.steampowered.com/app/471810/Death_Squared/) |
 | [Droplets](../games/thinky/droplets.md) | курсорна | 2023 | `square/turn/none/full/none/state` | v1 | 75% | 29 | [itch](https://juner.itch.io/droplets) |
@@ -1836,7 +1843,7 @@
 | [worDefense](../games/tower-lanes/wordefense.md) | курсорна | 2023 | `square/turn/none/full/runtime/score` | v1 | 75% | 27 | [itch](https://amidos2006.itch.io/wordefense) |
 | [Сучасні mazing-TD (Electromaze, Tower Maze Defense, Thornline TD, Maul Tactics, Back to the Roots 2)](../games/tower-lanes/mazing-td-modern.md) | курсорна | 2018 | `square/realtime/online/full/setup/survive` | v1 | 60% | 42 | [steam](https://store.steampowered.com/app/5300580/Thornline_TD_Maze_Tower_Defense/) |
 
-## word-number · 89
+## word-number · 92
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1909,6 +1916,7 @@
 | [Squaredle](../games/word-number/squaredle.md) | пазл | 2022 | `graph/static/none/full/none/collect` | v1 | 60% | 31 | [play](https://squaredle.app) |
 | [Sumoku](../games/word-number/sumoku.md) | курсорна | 2010 | `square/turn/hotseat/full/runtime/score` | v1 | 65% | 23 | [other](https://ultraboardgames.com/sumoku/game-rules.php) |
 | [Sumplete](../games/word-number/sumplete.md) | пазл | 2023 | `square/static/none/full/setup/constraints` | v1 | 80% | 21 | [play](https://sumplete.com/) |
+| [The Stupefying Sweater](../games/word-number/the-stupefying-sweater.md) | пазл | 2025 | `square/static/none/partial/none/constraints` | v1 | 60% | 10 | [itch](https://jinandangor.itch.io/the-stupefying-sweater) |
 | [Tiled Words](../games/word-number/tiled-words.md) | курсорна | 2025 | `square/static/none/full/none/state` | v1 | 55% | 22 | [official](https://tiledwords.com/how-to-play) |
 | [Triolet](../games/word-number/triolet.md) | курсорна | 1996 | `square/turn/hotseat/partial/runtime/score` | v1 | 75% | 25 | [official](https://export.gigamic.com/wp-content/uploads/2021/02/GIGAMIC_TRIOLET-US_RULES_10-2018-UPDATE.pdf) |
 | [TypeShift](../games/word-number/typeshift.md) | пазл | 2017 | `square/static/none/full/none/collect` | v1 | 60% | 16 | [wiki](https://en.wikipedia.org/wiki/TypeShift) |
@@ -1929,3 +1937,5 @@
 | [Wormspell](../games/word-number/wormspell.md) | аватарна | 2024 | `square/turn/none/partial/none/state` | v1 | 40% | 15 | [itch](https://chriswade.itch.io/wormspell) |
 | [Xordle](../games/word-number/xordle.md) | пазл | 2022 | `square/turn/none/hidden/setup/state` | v1 | 70% | 34 | [play](https://xordle.org/) |
 | [Yushino](../games/word-number/yushino.md) | курсорна | 2012 | `square/turn/online/partial/runtime/score` | v1 | 70% | 31 | [official](https://yushino.com/official_yushino_rules.html) |
+| [Балда (Balda)](../games/word-number/balda.md) | курсорна | None | `square/turn/hotseat/full/none/score` | v1 | 70% | 34 | [wiki](https://ru.wikipedia.org/wiki/Балда_(игра)) |
+| [Чайнворд (Chainword)](../games/word-number/chainword.md) | пазл | None | `1d/static/none/hidden/none/constraints` | v1 | 55% | 15 | [wiki](https://ru.wikipedia.org/wiki/Линейный_кроссворд) |

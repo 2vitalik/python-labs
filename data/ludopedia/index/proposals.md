@@ -6,10 +6,10 @@
 
 - `control` ×67 🔥 — 0PLAYER, 2048 (+ Threes як предок), 3D Lemmings, Advent of Code — сіткові пазли (збірка), Anomaly: Warzone Earth, Arknights, Atomix, Autonauts, Bejeweled (1–3, Twist), Blockly Games Maze і Code.org Classic Maze, Bookworm, Cell Machine, Centipede (Багатоніжка), Chip's Challenge, Clash of Clans — розстановка бази на сітці, Combat, Croquet Conundrum, Cubetto, Dome Keeper, Duskers, Echochrome, Elevator Saga, Factorio — клітинна логістика (конвеєри, маніпулятори, мережі), Frozen Synapse, Gladiabots, Golf Peaks, Gridspech, Handshakes, Kara (Кара — сонечко), Karel the Robot (Reeborg's World), Klax, Labyrinth (Das verrückte Labyrinth, Божевільний лабіринт), Lemmings, Lightbot (Light-Bot), Magical Drop (Chain Reaction), Manufactoria, Mario & Wario, Neon Noodles, Omniban, OpenTTD / Transport Tycoon — залізничний шар (колія, сигнали, резервування), Opus Magnum, Panel de Pon (Tetris Attack, Puzzle League), PixelJunk Monsters, Prison Architect — шар кімнат і зон, Puzzle & Dragons (PAD, Пазли і Дракони), Quadrata, Robo Instructus, RoboRally, RoboZZle, Robot Odyssey, Slider, Snake (Змійка) / Nibbles / Nokia Snake, SpellTower, Star Stuff, SteamWorld Build, Super Sokobot, Taiji + The Witness (панелі), The Farmer Was Replaced, Troddlers, Tron Light Cycles (Світлові мотоцикли) і нащадки, Untrusted — or the Continuing Adventures of Dr. Eval, Walking Dots (てんてん虫), Wilmot's Warehouse, Wizard's Way Out, XOR, Zenji, Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode)
 - `session` ×48 🔥 — A Monster's Expedition, Advent of Code — сіткові пазли (збірка), Blood Bowl, Boulder Dash, Candy Crush Saga, Chess (Шахи) — цифрова гра, Children of Zodiarcs, Cobalt Core, Desktop Tower Defense, Emberward, Fell Seal: Arbiter's Mark, Fieldrunners, Fights in Tight Spaces, Final Fantasy Tactics, Hexguardian, Inscryption (Act 1), Into the Breach, Islands of Insight, Isle of Arrows, Isles of Sea and Sky, Knotwords, Legend of Keepers, Letterpress, Mage Knight Board Game, Mathable, Mewgenics, Monster Train, Mystery Dungeon (Shiren the Wanderer, Pokémon Mystery Dungeon), NYT Connections (+ Strands), Necronator: Dead Wrong, NetHack, RPG dungeon puzzle rooms (Pokémon, Zelda, Golden Sun, Lufia II), Recursed, Rogue, Scrabble (цифрові версії; Words With Friends), StarVaders (Star★Vaders), Sumplete, Super Mario Maker 2, The Battle for Wesnoth (Битва за Веснот), The Battle of Polytopia, Tomb of the Mask, Vandal Hearts, Waffle, Warhammer 40,000: Mechanicus, Wildermyth, Wildfrost, Wordle, XCOM: Enemy Unknown / XCOM 2
-- `actors` ×34 🔥 — 3D Lemmings, 7 Billion Humans, Altered, Bloxorz, BoxBoy! (ハコボーイ!), Catrap (Pitman), FORK BOMB: A Programming Game, Fish Fillets, Gauntlet (1985), Handshakes, HeroQuest + Space Hulk (настільні данжен-кроулери на сітці), Heroes of Sokoban II: Monsters і III: The Bard and the Druid, Kwirk (Puzzle Boy), Lemmings, Opus Magnum, PANIK, Puddle Knights, Robot Odyssey, Screeps (Screeps World, Screeps Arena), Shackle, Shall We Golf? (みんなでGOLF！), Snakebird, Sokobond, Space Invaders (Космічні загарбники), SpaceChem, Spybot: The Nightfall Incident (Lego Spybotics), Star Stuff, The Battle for Wesnoth (Битва за Веснот), Troddlers, Vext Edit, We Are Gum, XOR, bansoko: Class Crossing (ばんそこクロスチェンジ), Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode)
+- `actors` ×35 🔥 — 3D Lemmings, 7 Billion Humans, Altered, Bloxorz, BoxBoy! (ハコボーイ!), Catrap (Pitman), DROD: The Second Sky, FORK BOMB: A Programming Game, Fish Fillets, Gauntlet (1985), Handshakes, HeroQuest + Space Hulk (настільні данжен-кроулери на сітці), Heroes of Sokoban II: Monsters і III: The Bard and the Druid, Kwirk (Puzzle Boy), Lemmings, Opus Magnum, PANIK, Puddle Knights, Robot Odyssey, Screeps (Screeps World, Screeps Arena), Shackle, Shall We Golf? (みんなでGOLF！), Snakebird, Sokobond, Space Invaders (Космічні загарбники), SpaceChem, Spybot: The Nightfall Incident (Lego Spybotics), Star Stuff, The Battle for Wesnoth (Битва за Веснот), Troddlers, Vext Edit, We Are Gum, XOR, bansoko: Class Crossing (ばんそこクロスチェンジ), Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode)
 - `turn-structure` ×29 🔥 — 5D Chess with Multiverse Time Travel, A Feast for Odin (Бенкет для Одіна) і поліоміно-заповнення, Akropolis (Акрополіс), Arimaa, Azul (Азул), Blokus (Блокус), Bughouse (Бʼюгхаус, шахи вдвох на двох дошках), Carcassonne (Каркасон), Cartographers (Картографи), Cascadia + Calico (Каскадія, Калико), Chaos: The Battle of Wizards (+ Chaos Reborn), Codenames, Five Tribes, Frozen Synapse, Game of the Amazons (Амазонки), Gloomhaven, Hey, That's My Fish! (Packeis am Pol), Kingdomino (Кінґдоміно), NMBR 9, Patchwork (Печворк), Quarto, Qwirkle + Ingenious (Квіркл, Genial), Sagrada (Саграда), Sunderfolk, Take It Easy, The Castles of Burgundy (Замки Бургундії), Tiny Towns (Крихітні містечка), Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode), Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)
 - `undo` ×28 🔥 — 2048 (+ Threes як предок), A Good Snowman Is Hard to Build, A Monster's Expedition, At the Hedges of Time, Baba Is You, Bonfire Peaks, CONSTRICTOR, Catrap (Pitman), Deadly Rooms of Death (DROD: King Dugan's Dungeon), Entwined Time, Forever Wonder Colour, Hanano Puzzle (ハナノパズル), Jelly no Puzzle (ゼリーのパズル), Kwirk (Puzzle Boy), Patrick's Parabox, Puddle Knights, Pushmo / Pullblox (引ク押ス) + Crashmo, Puzznic, Simon Tatham's Portable Puzzle Collection, Snakebird, Sokoban (Сокобан), Stephen's Sausage Roll, Tactical Breach Wizards, Theseus and the Minotaur (Тесей і Мінотавр), Toki Tori, Tres Undos, Triple Town, Walking Dots (てんてん虫)
-- `rules` ×19 🔥 — 12 Word Searches, Baba Is You, CIPHER ZERO, Corrypt, Cursed Words, Enigmash, Gorogoa, Gridspech, Hat Stack, LOK Digital, Logic Bombs, Penultima (Пенультима), Reliquia Park, Sudoku Mansion, Sudokuvania: Digits of Despair, Super Sudokoid: Dark Inversion, Taiji + The Witness (панелі), The Artisan of Glimmith, YENDOR
+- `rules` ×20 🔥 — 12 Word Searches, Baba Is You, CIPHER ZERO, Corrypt, Cursed Words, Enigmash, Gorogoa, Gridspech, Hat Stack, LOK Digital, Logic Bombs, Penultima (Пенультима), Reliquia Park, Sudoku Mansion, Sudokuvania: Digits of Despair, Super Sudokoid: Dark Inversion, Taiji + The Witness (панелі), The Artisan of Glimmith, The Stupefying Sweater, YENDOR
 - `gravity` ×16 🔥 — Ahoist Cratey, Chessformer, Columns (Колонки), Dr. Mario (Доктор Маріо), Growmi, Kula World (Roll Away, KulaQuest), Ligo, MC Escher's Equestrian Armageddon, Magical Drop (Chain Reaction), Meteos (Метеос), Panel de Pon (Tetris Attack, Puzzle League), Puyo Puyo (Пуйо Пуйо), Puzznic, SameGame / Clickomania + Flood (Tatham), Tetris (Тетрис, Tetris Guideline), Troddlers
 - `session=run` ×13 🔥 — Beyond Words, Brogue, Card dungeons (Dungelot, Card Crawl, Card Thief, Mini Rogue, Scoundrel), Caves of Qud, Cogmind, DoomRL / DRL → Jupiter Hell, HyperRogue, Larn, Maze Mice, Moria / Angband, Ratropolis, Rift Wizard, Watchword
 - `win-condition` ×11 🔥 — Arimaa, Breakthrough і Lines of Action (Прорив і Лінії дії), Draughts / Checkers (Шашки), Duck Chess (Качині шахи), Game of the Amazons (Амазонки), Gess, Gliński's hexagonal chess (Гексагональні шахи Глінського), Go (Ґо, вейці, бадук), Lichess variants (варіанти шахів Lichess), Surakarta (Roundabouts), Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)
@@ -26,6 +26,7 @@
 - `observation` ×4 🔥 — GVGAI (General Video Game AI), Gymnasium Toy Text: FrozenLake, Taxi, CliffWalking, MiniGrid (з BabyAI), NetHack Learning Environment (NLE, MiniHack)
 - `control=indirect` ×4 🔥 — Desktop Dungeons, Dungeon Crawl Stone Soup, Dungeon Keeper, Shattered Pixel Dungeon (і Pixel Dungeon)
 - `time=programmed` ×3 🔥 — Conway's Game of Life (Гра «Життя»), Cosmic Express, Railbound
+- `symmetry` ×3 🔥 — Chess with Different Armies (шахи різних армій, Betza), Shareflakes, Von Neumann cellular automaton (автомат фон Неймана, 29 станів) і Codd's CA
 - `opponent` ×3 🔥 — Hexapawn (гексапішак) і машина, що вчиться на сірникових коробках, Rampart, Wizard of Wor
 - `physics` ×3 🔥 — Oxyd (+ Enigma), Suika Game (Кавунова гра), Tricky Towers
 - `control=tank` ×3 🔥 — Hex Pivot, Knight Lore, Riko
@@ -40,7 +41,6 @@
 - `turn-structure=action-points` ×2 — Diaballik (Діабалік), Tash-Kalar: Arena of Legends
 - `turn-structure=simultaneous` ×2 — Mechabellum, Ubongo + Katamino / IQ Puzzler (Убонго)
 - `boundary` ×2 — Biham–Middleton–Levine traffic model (модель трафіку BML), Nagel–Schreckenberg model (модель Нагеля–Шрекенберга)
-- `symmetry` ×2 — Chess with Different Armies (шахи різних армій, Betza), Von Neumann cellular automaton (автомат фон Неймана, 29 станів) і Codd's CA
 - `field` ×2 — 5D Chess with Multiverse Time Travel, Kula World (Roll Away, KulaQuest)
 - `info` ×2 — Chess 2: The Sequel (Sirlin's Chess), Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)
 - `sides` ×2 — Djambi (Джамбі, «Шахівниця Макіавеллі»), Four-player chess (шахи на чотирьох)
@@ -220,7 +220,7 @@
 - `opponent=parallel` ×1 — Bingo / Keno / Lotto (Бінго, Лото)
 - `turn-structure=phased` ×1 — Quarrel
 
-## card · 4401
+## card · 4442
 
 - `longest-path-scoring` ×4 🔥 — Catan, Harmonies, Railroad Ink, Ticket to Ride
 - `edge-walls` ×4 🔥 — Das magische Labyrinth (Чарівний лабіринт), Lasergoose, Loophole, Quoridor (Кворидор)
@@ -332,6 +332,7 @@
 - `region-visit-once` ×2 — Country Road, Moon or Sun (月か太陽)
 - `vertex-clue` ×2 — Creek (クリーク), Slant (Gokigen Naname)
 - `visibility-count-clue` ×2 — Deddoanguru (Dead Angle, «Мертвий кут»), Kuromasu (Kurodoko, Range) + Cave (Bag)
+- `dead-end-clue` ×2 — Dungeons & Diagrams, Nurimisaki (ぬりみさき)
 - `hamiltonian-path-check` ×2 — Goishi Hiroi (Збирання каменів го), N-queens і Knight's tour (задача ферзів, хід коня)
 - `linked-cells` ×2 — Acrostic (Double-Crostic), Hexologic
 - `no-touch-8` ×2 — Hidden Oxygen, Tents (Tatham)
@@ -1458,6 +1459,10 @@
 - `spanning-tree-strategy` ×1 — Shannon switching game / Bridg-It (+ Untangle)
 - `crossing-detection` ×1 — Shannon switching game / Bridg-It (+ Untangle)
 - `vertex-drag` ×1 — Shannon switching game / Bridg-It (+ Untangle)
+- `kaleidoscope-draw` ×1 — Shareflakes
+- `downward-only-move` ×1 — Shareflakes
+- `target-pattern-match` ×1 — Shareflakes
+- `segment-canonical-form` ×1 — Shareflakes
 - `monochromatic-clique-check` ×1 — Sim (гра олівцем на K6)
 - `avoidance-goal` ×1 — Sim (гра олівцем на K6)
 - `pulse-collision-merge` ×1 — SOLAS 128
@@ -1841,6 +1846,10 @@
 - `auto-shuffle` ×1 — Dots / Two Dots
 - `lives-regen-timer` ×1 — Dots / Two Dots
 - `booster-items` ×1 — Dots / Two Dots
+- `row-explore-yield` ×1 — Drop Duchy
+- `group-merge-combat` ×1 — Drop Duchy
+- `enemy-pieces-player-placed` ×1 — Drop Duchy
+- `peaceful-node-tradeoff` ×1 — Drop Duchy
 - `match-forms-striker` ×1 — Dungeon Hearts
 - `lane-per-hero` ×1 — Dungeon Hearts
 - `dead-ally-greys-tiles` ×1 — Dungeon Hearts
@@ -3253,6 +3262,7 @@
 - `anti-gravity-support` ×1 — Dosun-Fuwari (ドッスンフワリ)
 - `congruent-halves` ×1 — Double Choco (Дабл-чоко)
 - `two-color-block` ×1 — Double Choco (Дабл-чоко)
+- `treasure-room-check` ×1 — Dungeons & Diagrams
 - `first-seen-clue` ×1 — Easy as ABC (ABC End View)
 - `empty-cells-in-latin` ×1 — Easy as ABC (ABC End View)
 - `growth-chain` ×1 — Evolmino
@@ -3285,6 +3295,8 @@
 - `cell-count-marker` ×1 — Homgard
 - `ice-straight-path` ×1 — Icebarn (アイスバーン)
 - `must-visit-checkpoints` ×1 — Icebarn (アイスバーン)
+- `two-color-partition` ×1 — Fields (Inkwell Games)
+- `given-color-clue` ×1 — Fields (Inkwell Games)
 - `trait-aura` ×1 — Is This Seat Taken?
 - `stop-sequence` ×1 — Is This Seat Taken?
 - `environment-toggle` ×1 — Is This Seat Taken?
@@ -3344,7 +3356,6 @@
 - `acyclic-check` ×1 — Nuri-Maze (Nurimeizu, ぬりめいず)
 - `route-checkpoints` ×1 — Nuri-Maze (Nurimeizu, ぬりめいず)
 - `cell-shade-toggle` ×1 — Nurikabe (Нурікабе, Islands in the Stream)
-- `dead-end-clue` ×1 — Nurimisaki (ぬりみさき)
 - `door-limit-per-region-pair` ×1 — One Room One Door (ワンルームワンドア)
 - `region-internal-connectivity` ×1 — One Room One Door (ワンルームワンドア)
 - `kind-specific-move-rule` ×1 — Oyakodori (Оякодорі, «Батьки й пташенята»)
@@ -3571,6 +3582,9 @@
 - `target-locks-piece` ×1 — Desperatea
 - `dissolve-block` ×1 — Desperatea
 - `npc-tips` ×1 — Desperatea
+- `herd-size-check` ×1 — Dino Sort
+- `scramble-from-solved` ×1 — Dino Sort
+- `need-lines-panel` ×1 — Dino Sort
 - `equation-tiles` ×1 — E9uations
 - `result-spawn` ×1 — E9uations
 - `use-count-colors` ×1 — E9uations
@@ -4090,6 +4104,29 @@
 - `avatar-linked-objects` ×1 — Death Squared
 - `split-stick-dual-avatar` ×1 — Death Squared
 - `color-immunity` ×1 — Death Squared
+- `wall-dweller` ×1 — DROD: Journey to Rooted Hold
+- `rock-pile-remains` ×1 — DROD: Journey to Rooted Hold
+- `invulnerable-blocker` ×1 — DROD: Journey to Rooted Hold
+- `tail-weak-point` ×1 — DROD: Journey to Rooted Hold
+- `corner-cut-blob` ×1 — DROD: Journey to Rooted Hold
+- `diagonal-block-cell` ×1 — DROD: Journey to Rooted Hold
+- `fuse-line` ×1 — DROD: Journey to Rooted Hold
+- `tunnel-jump` ×1 — DROD: Journey to Rooted Hold
+- `wisp-pathfinder` ×1 — DROD: Journey to Rooted Hold
+- `npc-door-errand` ×1 — DROD: Journey to Rooted Hold
+- `scripted-npc` ×1 — DROD: Journey to Rooted Hold
+- `threat-clock` ×1 — DROD: Journey to Rooted Hold
+- `weapon-swap-token` ×1 — DROD: The Second Sky
+- `stun-hit` ×1 — DROD: The Second Sky
+- `crush-against-wall` ×1 — DROD: The Second Sky
+- `dagger-step` ×1 — DROD: The Second Sky
+- `revive-on-clock` ×1 — DROD: The Second Sky
+- `invulnerable-chained` ×1 — DROD: The Second Sky
+- `cloud-coalesce` ×1 — DROD: The Second Sky
+- `puff-to-ice` ×1 — DROD: The Second Sky
+- `pushable-bomb` ×1 — DROD: The Second Sky
+- `room-reseed-beacon` ×1 — DROD: The Second Sky
+- `toggle-arrows` ×1 — DROD: The Second Sky
 - `movement-order` ×1 — Deadly Rooms of Death (DROD: King Dugan's Dungeon)
 - `single-use-patterns` ×1 — Droplets
 - `crush-into-wall` ×1 — Droplets
@@ -4501,6 +4538,7 @@
 - `word-as-attack` ×1 — worDefense
 - `directional-armor` ×1 — worDefense
 - `answer-initials-acrostic` ×1 — Acrostic (Double-Crostic)
+- `place-letter-then-trace` ×1 — Балда (Balda)
 - `peel-all-draw` ×1 — Bananagrams
 - `personal-grid` ×1 — Bananagrams
 - `quiz-capture-cell` ×1 — Blockbusters
@@ -4508,6 +4546,8 @@
 - `bonus-path-word` ×1 — Puzzmo: Bongo
 - `common-word-bonus` ×1 — Puzzmo: Bongo
 - `meta-currency` ×1 — Bonza Word Puzzle
+- `word-chain-overlap` ×1 — Чайнворд (Chainword)
+- `double-segmentation` ×1 — Чайнворд (Chainword)
 - `hidden-key-card` ×1 — Codenames
 - `clue-word-number` ×1 — Codenames
 - `large-small-draw` ×1 — Countdown — numbers round / Countle
@@ -4588,6 +4628,7 @@
 - `bonus-turn-full-set` ×1 — Sumoku
 - `key-number-die` ×1 — Sumoku
 - `spot-the-set` ×1 — Sumoku
+- `same-color-hides-letter` ×1 — The Stupefying Sweater
 - `right-word-wrong-pieces` ×1 — Tiled Words
 - `sum-groups` ×1 — Triolet
 - `exact-sum-bonus` ×1 — Triolet
@@ -4624,7 +4665,7 @@
 - `feedback-switch-after-solve` ×1 — Xordle
 - `recurrence-sequence` ×1 — Yushino
 
-## cond · 1245
+## cond · 1252
 
 - `free` ×34 🔥 — A Monster's Expedition, Advent of Code — сіткові пазли (збірка), Bonfire Peaks, Boulder Dash, Cell Machine, Clash of Clans — розстановка бази на сітці, Deadly Rooms of Death (DROD: King Dugan's Dungeon), Factorio — клітинна логістика (конвеєри, маніпулятори, мережі), Hanano Puzzle (ハナノパズル), Heartlight, Helltaker, Hey, That's My Fish! (Packeis am Pol), Isles of Sea and Sky, Jelly no Puzzle (ゼリーのパズル), Klax, Klotski (Хуажунський шлях) + Lunar Lockout, Kwirk (Puzzle Boy), Mindustry — клітинна логістика й оборона, OpenTTD / Transport Tycoon — залізничний шар (колія, сигнали, резервування), Opus Magnum, Oxygen Not Included — клітинна фізика (гази, рідини, тепло), Patrick's Parabox, Pengo, Prison Architect — шар кімнат і зон, Puddle Knights, Puzznic, RPG dungeon puzzle rooms (Pokémon, Zelda, Golden Sun, Lufia II), Repton 1–3, Rush Hour (ThinkFun), Sokoban (Сокобан), Sokobond, Triple Town, Void Stranger, Wilmot's Warehouse
 - `same` ×28 🔥 — 2048 (+ Threes як предок), A Feast for Odin (Бенкет для Одіна) і поліоміно-заповнення, A Good Snowman Is Hard to Build, Cascadia + Calico (Каскадія, Калико), Columns (Колонки), Dorfromantik, Fillomino (Filling, «Заповнення»), Five Tribes, Flow Free, GemCraft, Hanano Puzzle (ハナノパズル), Jelly no Puzzle (ゼリーのパズル), LYNE, Luck be a Landlord, Magical Drop (Chain Reaction), Oxygen Not Included — клітинна фізика (гази, рідини, тепло), Puzzle & Dragons (PAD, Пазли і Дракони), Puzznic, Qwirkle + Ingenious (Квіркл, Genial), Random Dice (+ Rush Royale), Ricochet Robots (Rasende Roboter), SameGame / Clickomania + Flood (Tatham), Sliding-tile permutation puzzles (пʼятнашки й родичі), Taiji + The Witness (панелі), Teamfight Tactics (TFT), Townscaper, Trainyard, Wilmot's Warehouse
@@ -4652,13 +4693,14 @@
 - `from_behind` ×10 🔥 — Anteater (Мурахоїд), Bokosuka Wars, Card Hunter, Euclidean Skies, Jeanne d'Arc, K.C.'s Krazy Chase!, Mewgenics, Persona 5 Tactica, Slayaway Camp, Telepath Tactics
 - `line_of_sight` ×9 🔥 — Cascadia + Calico (Каскадія, Калико), Chaos: The Battle of Wizards (+ Chaos Reborn), Creeper World, Frozen Synapse, Gauntlet (1985), HeroQuest + Space Hulk (настільні данжен-кроулери на сітці), Rift Wizard, Wizard of Wor, XCOM: Enemy Unknown / XCOM 2
 - `height_diff` ×9 🔥 — From Dust, GraviTrax (+ THE GAME), Populous, QBillion (Q Billion), Santorini (Санторіні), Tactics Ogre, The Miner Was Replaced, Timberborn, Vandal Hearts
+- `group_size` ×8 🔥 — Dino Sort, Just Get 10, Kuroclone (クロクローン), SameGame / Clickomania + Flood (Tatham), Teki Paki (洗脳ゲーム TEKI・PAKI), Tetris Link, The World Next Door, X2 Blocks
 - `prob` ×8 🔥 — Chaos: The Battle of Wizards (+ Chaos Reborn), Final Fantasy Tactics, HeroQuest + Space Hulk (настільні данжен-кроулери на сітці), Luck be a Landlord, Stardew Valley — фермерська сітка, The Battle for Wesnoth (Битва за Веснот), The Powder Toy, XCOM: Enemy Unknown / XCOM 2
 - `visited` ×8 🔥 — Building Walk (ビルウォーク), Captain Sonar, Haisu, Icebarn (アイスバーン), Kouchoku (Коучоку, «Перетин — лише під прямим кутом»), N-queens і Knight's tour (задача ферзів, хід коня), Paper soccer (Футбол на папері), Polarium
 - `lane_has` ×8 🔥 — Cobalt Core, Cross Blitz, Inscryption (Act 1), Mythgard, Plants vs. Zombies (Рослини проти зомбі), Plants vs. Zombies Heroes, Plants vs. Zombies: Vasebreaker і I, Zombie (режим Puzzle), Tapper
 - `in_dictionary` ×8 🔥 — Bookworm, Knotwords, LOK Digital, Letterpress, NYT Connections (+ Strands), Scrabble (цифрові версії; Words With Friends), SpellTower, Wordle
 - `majority` ×7 🔥 — 18XX (1830: Railways & Robber Barons та родина), Blue Lagoon, Bosk, Hanamikoji, Kuralin (クラリン), Maxwell's puzzling demon, Toom's rule (правило Тоома)
+- `visible` ×7 🔥 — A Little Perspective, Cottage Garden (Сільський сад), Dofus (бойова система), Kriegspiel + Dark Chess (Fog of War; «шахи наосліп із суддею» і «шахи в тумані»), Phantom Go, The Stupefying Sweater, Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)
 - `wall_between` ×7 🔥 — CodinGame: The Great Escape, Das magische Labyrinth (Чарівний лабіринт), Flash Point: Fire Rescue, Mr. Jack Pocket, Quoridor (Кворидор), Schnappt Hubi!, Лабіринт (паперова гра з ведучим; цифрова Labirinth)
-- `group_size` ×7 🔥 — Just Get 10, Kuroclone (クロクローン), SameGame / Clickomania + Flood (Tatham), Teki Paki (洗脳ゲーム TEKI・PAKI), Tetris Link, The World Next Door, X2 Blocks
 - `surrounded` ×7 🔥 — Bone Cruncher, Cat Squeeze, DVONN, Hive (Вулик), Hnefatafl (Тафл, «королівська дошка»), Nectaris (Military Madness), Pokémon Duel (Pokémon Comaster)
 - `ports_match` ×7 🔥 — Infinity Loop + Net (Tatham), Loco-Motion (Guttang Gottong), Pipe Mania (Pipe Dream), Pipeline (Capstone Games), Railway Islands - Puzzle (+ Railway Islands 2), Waterworks, Zenji
 - `fall_height` ×7 🔥 — 3D Lemmings, Deep Rune, Doki Doki Penguin Land (ドキドキペンギンランド), Leap Year, Lemmings, Lemmings 2: The Tribes, MouseCraft
@@ -4668,7 +4710,6 @@
 - `path_adjacent8` ×7 🔥 — Boggle, NYT Connections (+ Strands), Puzzlejuice, SpellTower, Spellsy, Squaredle, Wordament
 - `stack_height` ×6 🔥 — Battle Sheep, DVONN, Hat Stack, Reef (Риф), TZAAR, Upwords
 - `edges_match` ×6 🔥 — Beacon Patrol, Carto, Hexguardian, Reliquia Park, Tantrix, TetraVex
-- `visible` ×6 🔥 — A Little Perspective, Cottage Garden (Сільський сад), Dofus (бойова система), Kriegspiel + Dark Chess (Fog of War; «шахи наосліп із суддею» і «шахи в тумані»), Phantom Go, Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)
 - `lit` ×6 🔥 — Brogue, Light Up (Akari, Бідзюцукан), Moria / Angband, Mr. Jack (Містер Джек), The Night Cage, UFO: Enemy Unknown (X-COM: UFO Defense)
 - `sandwiched` ×6 🔥 — Baroque chess / Ultima (Бароккові шахи), CONSTRICTOR, Hnefatafl (Тафл, «королівська дошка»), Kirby's Star Stacker, Pente (Пенте), Soldam
 - `cooldown_ready` ×6 🔥 — 10key Survival, Auro: A Monster-Bumping Adventure, Castle Doombad, Defender's Quest: Valley of the Forgotten, Fort Triumph, Mario + Rabbids Kingdom Battle
@@ -4713,6 +4754,7 @@
 - `adjacent` ×4 🔥 — Bejeweled (1–3, Twist), Candy Crush Saga, Gorogoa, Palago
 - `temp` ×4 🔥 — Combustor, Sandboxels, Sandustry, The Powder Toy
 - `run_length` ×4 🔥 — Aqre, Drop7, Sok7 (Kevin Cancienne), Tawamurenga (たわむれんが)
+- `dead_end` ×4 🔥 — Dungeons & Diagrams, Myopia (Короткозорість), Nurimisaki (ぬりみさき), Pâquerette Down the Bunburrows
 - `flanked` ×4 🔥 — D&D grid combat (Dungeons & Dragons 5e), Hitori-Ribashi (Одиночне реверсі), Tiny Metal, Warhammer Underworlds
 - `sum_eq` ×4 🔥 — Kakuro (Cross Sums, Какуро), KenKen (Keen, CalcuDoku, Кенкен), Magic and Latin squares (Магічний і латинський квадрати), SUMOO
 - `is_rectangle` ×4 🔥 — Rectangle-Slider, Scrin (スクリン, «Екран»), Shakashaka (シャカシャカ), Shikaku (Шікаку, Rectangles, Divide by Box)
@@ -4755,7 +4797,6 @@
 - `same_shape(a, b)` ×3 🔥 — Double Choco (Дабл-чоко), Pentominous («Пентамінус»), Tachiawase Block
 - `same_shape` ×3 🔥 — Kuroclone (クロクローン), LITS (Nuruomino), Ququ
 - `count_in(line, kind, op, n)` ×3 🔥 — Magnets (Tatham), Murdoku, Tents (Tatham)
-- `dead_end` ×3 🔥 — Myopia (Короткозорість), Nurimisaki (ぬりみさき), Pâquerette Down the Bunburrows
 - `increasing` ×3 🔥 — Sudoku Topology, Sudoku line & dot variants (Thermo, Arrow, Kropki, German Whispers), Sudokuvania: Digits of Despair
 - `cooldown_ready(a)` ×3 🔥 — CodinGame Summer Challenge 2025: Soak Overflow, Kaggle Crawl, Lux AI Challenge
 - `powered(net)` ×3 🔥 — KOHCTPYKTOP: Engineer of the People, Turing Complete, Virtual Circuit Board (VCB)
@@ -4763,6 +4804,7 @@
 - `cost` ×3 🔥 — Fights in Tight Spaces, Inkulinati, Mewgenics
 - `facing_side` ×3 🔥 — Neuroshima Hex!, Star Fleet Battles, Steel Panthers
 - `consistent_with_hints` ×3 🔥 — Absurdle, Crosswordle, Wordle
+- `not_played` ×3 🔥 — Boggle, Letterpress, Балда (Balda)
 - `positive_integer` ×3 🔥 — Countdown — numbers round / Countle, Digits (The New York Times), Krypto
 - `equation_holds` ×3 🔥 — Equate, Mathable, Nerdle
 - `size` ×2 — Acquire, Spybot: The Nightfall Incident (Lego Spybotics)
@@ -4890,9 +4932,9 @@
 - `trait` ×2 — Plants vs. Zombies Heroes, The Battle Cats
 - `in_word_list` ×2 — 12 Word Searches, Word search (Пошук слів)
 - `same_symbol_same_value` ×2 — Acrostic (Double-Crostic), Codeword
-- `not_played` ×2 — Boggle, Letterpress
 - `word_weight` ×2 — Bookworm Adventures, Letter Quest і Spellspire — словесні RPG-бої
 - `path_adjacent6` ×2 — Bookworm, WordTactics
+- `chain_segment` ×2 — Spiral puzzle (Спіральний кросворд), Чайнворд (Chainword)
 - `crossings_agree` ×2 — Cross-figure (Crossnumber), Cryptic crossword (Криптичний кросворд)
 - `no_leading_zero` ×2 — Cross-figure (Crossnumber), Equate
 - `fits_enumeration` ×2 — Cryptic crossword (Криптичний кросворд), Spiral puzzle (Спіральний кросворд)
@@ -5133,6 +5175,7 @@
 - `route_free(signal, target)` ×1 — Rail Route
 - `sides_match` ×1 — Saboteur (+ Saboteur 2)
 - `crosses(e1, e2)` ×1 — Shannon switching game / Bridg-It (+ Untangle)
+- `dir_in_sector` ×1 — Shareflakes
 - `mono_clique(k, color)` ×1 — Sim (гра олівцем на K6)
 - `pulse_aligned` ×1 — SOLAS 128
 - `signal_color` ×1 — SPIN Protocol
@@ -5172,6 +5215,7 @@
 - `orientation(shape, dir)` ×1 — Might & Magic: Clash of Heroes
 - `rear_of_column(a)` ×1 — Might & Magic: Clash of Heroes
 - `makes_match` ×1 — Dissembler
+- `type_advantage` ×1 — Drop Duchy
 - `compatible` ×1 — Dungeon Raid
 - `position(a, n)` ×1 — Gems of War (і Marvel Puzzle Quest)
 - `stack_run` ×1 — Hatris
@@ -5329,6 +5373,7 @@
 - `pair_used(a, b)` ×1 — Dominosa (Доміноза)
 - `supported_above` ×1 — Dosun-Fuwari (ドッスンフワリ)
 - `one_area_per_color(block)` ×1 — Double Choco (Дабл-чоко)
+- `room_3x3_single_exit` ×1 — Dungeons & Diagrams
 - `grows_by_one(a, b)` ×1 — Evolmino
 - `count_in(block, kind, op, n)` ×1 — Evolmino
 - `count_in_area` ×1 — Fill-a-Pix (Mosaic)
@@ -5341,6 +5386,7 @@
 - `consecutive_adjacent(k, k+1, n8)` ×1 — Hidato (Хідато)
 - `borders_crossed` ×1 — Hinge (Chōtsugai, ちょうつがい)
 - `move_number` ×1 — Hitori-Ribashi (Одиночне реверсі)
+- `one_clue_in_region` ×1 — Fields (Inkwell Games)
 - `in_front_of` ×1 — Is This Seat Taken?
 - `cage_op` ×1 — KenKen (Keen, CalcuDoku, Кенкен)
 - `right_angle` ×1 — Kouchoku (Коучоку, «Перетин — лише під прямим кутом»)
@@ -5816,10 +5862,12 @@
 - `hit_from` ×1 — worDefense
 - `rectangle_full` ×1 — Alphabear
 - `arrow_direction` ×1 — Arrowword (Сканворд)
+- `path_adjacent4` ×1 — Балда (Balda)
 - `on_card` ×1 — Bingo / Keno / Lotto (Бінго, Лото)
 - `pattern_complete` ×1 — Bingo / Keno / Lotto (Бінго, Лото)
 - `answer_correct` ×1 — Blockbusters
 - `common_word` ×1 — Puzzmo: Bongo
+- `chain_overlap` ×1 — Чайнворд (Chainword)
 - `clue_relation` ×1 — Cross-figure (Crossnumber)
 - `equation_true` ×1 — Crossmath (математичний кросворд)
 - `feedback_equals` ×1 — Crosswordle
@@ -5848,10 +5896,10 @@
 - `in_puzzle_list` ×1 — Apple News+ Quartiles
 - `completes_word` ×1 — RSVP (Scrabble Brand RSVP)
 - `no_new_invalid_words` ×1 — Spell Slide
-- `chain_segment` ×1 — Spiral puzzle (Спіральний кросворд)
 - `required_word` ×1 — Squaredle
 - `sum_multiple` ×1 — Sumoku
 - `sum_equals` ×1 — Sumplete
+- `means_color` ×1 — The Stupefying Sweater
 - `answer_spelled` ×1 — Tiled Words
 - `sum_at_most` ×1 — Triolet
 - `max_run` ×1 — Triolet
@@ -5872,7 +5920,7 @@
 - `disjoint` ×1 — Xordle
 - `sequence_rule` ×1 — Yushino
 
-## effect · 1424
+## effect · 1428
 
 - `draw_card` ×58 🔥 — Arboretum (Дендропарк), Calculords, Caller's Bane (Scrolls), Card Hunter, Children of Zodiarcs, Colt Express, Combat Commander: Europe, Continuo, Culdcept, Descent: Journeys in the Dark, Duelyst, Empire Builder (crayon rails), Escape from the Aliens in Outer Space, Faeria, Fights in Tight Spaces, Gloomhaven, Hanamikoji, Hare and Tortoise (Заєць і черепаха), Hero Academy, Hues and Cues, Kingdom Death: Monster, Knightmare Chess, Mage Knight Board Game, Mechs vs. Minions, Mega Man Star Force (Ryuusei no Rockman), Memoir '44 / Commands & Colors, Metal Gear Acid, Monster Monpiece, Moonsigil Atlas, Mythgard, Necronator: Dead Wrong, Neuroshima Hex!, One Step From Eden, Plants vs. Zombies Heroes, Queen's Blood, Reef (Риф), Riftforce, Saboteur (+ Saboteur 2), Schotten Totten / Battle Line, Sequence, SolForge, Spirit Island, Stamps, StarVaders (Star★Vaders), Summoner Wars, Sunderfolk, Teztlotzl, The Elder Scrolls: Legends, The Eye of Judgment, Ticket to Ride, Tobago, Top Secret Spies (Heimlich & Co.), Trails of Tucana, Undaunted: Normandy, Unmatched, Warhammer Underworlds, Waterworks, Zombicide
 - `discard` ×56 🔥 — Alchemy (PopCap), Arboretum (Дендропарк), Azul (Азул), Beyond Words, Burger Maker, Card Hunter, Card dungeons (Dungelot, Card Crawl, Card Thief, Mini Rogue, Scoundrel), Cartagena, Castle Panic, Catan, Children of Zodiarcs, Colt Express, Combat Commander: Europe, Copenhagen (Копенгаген), Dredge, Empire Builder (crayon rails), Escape from Tarkov (inventory), Fights in Tight Spaces, Forbidden Island, Gloomhaven, Gwent (Гвинт), Hanamikoji, Hero Academy, Isle of Skye: From Chieftain to King (Острів Скай), Karuba (Каруба), Kingdom Builder, Kingdom Death: Monster, Kingdomino (Кінґдоміно), Knightmare Chess, Mage Knight Board Game, Marvel Snap, Mechs vs. Minions, Moonsigil Atlas, Necronator: Dead Wrong, Neuroshima Hex!, Pandemic, Paperback Adventures, Penguin Party, Puzzmo: Pile-Up Poker, Queendomino (Квіндоміно), Ratropolis, Resident Evil 4 (attaché case), Riftforce, Saboteur (+ Saboteur 2), Schotten Totten / Battle Line, Sequence, SolForge, Spirit Island, Summoner Wars, The Night Cage, Ticket to Ride, Undaunted: Normandy, Unmatched, Warhammer Underworlds, Watchword, Waterworks
@@ -5962,6 +6010,7 @@
 - `split_beam` ×7 🔥 — Advent of Code — сіткові пазли (збірка), Archaica: The Path of Light, Chromatron (1–5), Electric Box (+ Lazors), Khet (Deflexion, Laser Chess), Prelogate, ThinkFun Laser Maze і Gravity Maze
 - `unlock` ×7 🔥 — Dorfromantik, Isles of Sea and Sky, Lock 'n' Chase, RPG dungeon puzzle rooms (Pokémon, Zelda, Golden Sun, Lufia II), Taiji + The Witness (панелі), The Battle of Polytopia, Wilmot's Warehouse
 - `reload` ×7 🔥 — DoomRL / DRL → Jupiter Hell, Downwell, Liero, Revenge of the Titans, Save Room – Organization Puzzle, Scorched Earth, Shotgun King: The Final Checkmate
+- `recruit` ×7 🔥 — Drop Duchy, Fire Emblem (GBA, The Blazing Blade як база), Knights in the Nightmare, Massive Assault, SimAnt, Tactics Ogre, The Last Spell
 - `possess` ×7 🔥 — Age of War / Stick War, Dungeon Keeper, SimAnt, SokoGhost: Unfinished Business, StarVaders (Star★Vaders), Vext Edit, Wilderplace
 - `climb` ×7 🔥 — A Slug's Dream, Ahoist Cratey, AmaZoo, Block Dude, Bonfire Peaks, Conveyor Con-fusion, Hive (Вулик)
 - `interest` ×7 🔥 — Defense Grid: The Awakening, Dota Auto Chess, Dota Underlords, Element TD 2, Flash Element TD, Mine Bombers, Teamfight Tactics (TFT)
@@ -5975,7 +6024,6 @@
 - `build` ×6 🔥 — A-Train (A列車で行こう), Keepsweeper, Santorini (Санторіні), Screeps (Screeps World, Screeps Arena), Telepath Tactics, The Last Spell
 - `heal` ×6 🔥 — Archon: The Light and the Dark, Backpack Hero, Bookworm, Gauntlet (1985), Loop Hero, Puzzle & Dragons (PAD, Пазли і Дракони)
 - `score` ×6 🔥 — Atomix, Dorfromantik, Mathable, Pengo, Scrabble (цифрові версії; Words With Friends), SpellTower
-- `recruit` ×6 🔥 — Fire Emblem (GBA, The Blazing Blade як база), Knights in the Nightmare, Massive Assault, SimAnt, Tactics Ogre, The Last Spell
 - `detach` ×6 🔥 — BoxBoy! (ハコボーイ!), Cogmind, Opus Magnum, Shackle, Sokobond, Wilmot's Warehouse
 - `follow_path` ×6 🔥 — Black Path Game, Entanglement, Metro (Iron Horse), Suikyo [Water Mirror], Tsuro (+ Indigo), Unlock The King
 - `launch` ×6 🔥 — BOND, GraviTrax (+ THE GAME), Majokko Princess: Mefi (魔城っ娘プリンセス), Meteos (Метеос), Midwinter Springtime, X2 Blocks
@@ -6440,6 +6488,7 @@
 - `play_note` ×1 — Rytmos
 - `claim_edge` ×1 — Shannon switching game / Bridg-It (+ Untangle)
 - `move(vertex, xy)` ×1 — Shannon switching game / Bridg-It (+ Untangle)
+- `draw_symmetric` ×1 — Shareflakes
 - `reverse_spin` ×1 — Spin Doctor / ClockWerx
 - `route_signal` ×1 — SPIN Protocol
 - `fuse_colors` ×1 — SPIN Protocol
@@ -6484,6 +6533,7 @@
 - `reinforce(n)` ×1 — Might & Magic: Clash of Heroes
 - `cycle` ×1 — Columns (Колонки)
 - `peel_layer` ×1 — Dissembler
+- `explore_row` ×1 — Drop Duchy
 - `armor` ×1 — Dungeon Raid
 - `route_mana(color)` ×1 — Gems of War (і Marvel Puzzle Quest)
 - `surge(×2)` ×1 — Gems of War (і Marvel Puzzle Quest)
@@ -6695,6 +6745,7 @@
 - `goto_label` ×1 — ZZT
 - `place_domino` ×1 — Dominosa (Доміноза)
 - `find_nearest` ×1 — Goishi Hiroi (Збирання каменів го)
+- `paint_cycle` ×1 — Fields (Inkwell Games)
 - `ray` ×1 — Logic Bombs
 - `toggle_pair` ×1 — Nodes of a Feather
 - `timer(-n)` ×1 — Nonogram (Японський кросворд, Picross, Griddlers, Hanjie)
@@ -6841,6 +6892,7 @@
 - `mirror_move` ×1 — A Directionless Cycle
 - `gas` ×1 — Billy Bumbum: A Cheeky Puzzler
 - `spread(from, layer)` ×1 — Blast One Standing
+- `set_mood` ×1 — Dino Sort
 - `evaluate` ×1 — E9uations
 - `pulse` ×1 — Escape (Tom 7)
 - `toggle_cell` ×1 — Escape (Tom 7)
@@ -7299,7 +7351,7 @@
 - `write_word` ×1 — Wormspell
 - `merge_feedback` ×1 — Xordle
 
-## feature · 1100
+## feature · 1109
 
 - `permadeath` ×17 🔥 — 'One Way Heroics (Mystery Chronicle: One Way Heroics)', 868-HACK (+ Imbroglio, Cinco Paus — мікро-роглайки Michael Brough), Brogue, Card dungeons (Dungelot, Card Crawl, Card Thief, Mini Rogue, Scoundrel), Caves of Qud, Cogmind, DoomRL / DRL → Jupiter Hell, Dungeon of the Endless, Fell Seal: Arbiter's Mark, Fort Triumph, Moria / Angband, Mystery Dungeon (Shiren the Wanderer, Pokémon Mystery Dungeon), NetHack, Rift Wizard, Rogue, Shattered Pixel Dungeon (і Pixel Dungeon), Sil
 - `mode-coop` ×14 🔥 — Columns (Колонки), Dungeon of the Endless, Emerald Mine, Gauntlet (1985), Heiankyo Alien (Digger), HeroQuest + Space Hulk (настільні данжен-кроулери на сітці), Mechabellum, Mindustry — клітинна логістика й оборона, Random Dice (+ Rush Royale), Stardew Valley — фермерська сітка, Teamfight Tactics (TFT), Wildermyth, Wilmot's Warehouse, Wizard of Wor
@@ -7360,6 +7412,7 @@
 - `mode-zen` ×3 🔥 — Bejeweled (1–3, Twist), Infinity Loop + Net (Tatham), SpellTower
 - `self-destruct` ×3 🔥 — Bone Cruncher, Crystal Mines II, Flappy (フラッピー)
 - `energy-regen` ×3 🔥 — Alphabear, Merge Mansion / Merge Dragons, Pocket Mine
+- `scripting` ×3 🔥 — DROD: Journey to Rooted Hold, Sandboxels, The Powder Toy
 - `bonus-stage` ×3 🔥 — BLOCKSUM (ブロッサム), Dungeon Hearts, Nebulus
 - `mode-puzzle` ×3 🔥 — Magical Drop (Chain Reaction), Panel de Pon (Tetris Attack, Puzzle League), Puyo Puyo (Пуйо Пуйо)
 - `multiple-endings` ×3 🔥 — Ancient Domains of Mystery (ADOM), ElecHead, Omega
@@ -7403,7 +7456,6 @@
 - `wizard-mode` ×2 — Hackenbush (Хакенбуш), IVAN (Iter Vehemens ad Necem)
 - `auto-solve` ×2 — Shannon switching game / Bridg-It (+ Untangle), Simon Tatham's Portable Puzzle Collection
 - `mode-casual` ×2 — Fire Emblem (GBA, The Blazing Blade як база), Mr. Driller Drill Land
-- `scripting` ×2 — Sandboxels, The Powder Toy
 - `room-code` ×2 — Teztlotzl, Yamainu no Kan (山犬の勘)
 - `stamina` ×2 — Arknights, Puzzle & Dragons (PAD, Пазли і Дракони)
 - `handling-settings` ×2 — Tetris (Тетрис, Tetris Guideline), Tetrisweeper
@@ -7447,6 +7499,7 @@
 - `mode-challenge` ×2 — Absurdle, Hoplite
 - `reset-turn` ×2 — Into the Breach, StarVaders (Star★Vaders)
 - `deck-construction` ×2 — Summoner Wars, Warhammer Underworlds
+- `static-medium` ×2 — 0PLAYER, The Stupefying Sweater
 - `onboarding-hints` ×2 — Carto, Taiji + The Witness (панелі)
 - `insight-level` ×2 — Entwined Time, Forever Wonder Colour
 - `optional-challenges` ×2 — Felix the Reaper, Toodee and Topdee
@@ -7590,6 +7643,7 @@
 - `degradation-speed` ×1 — Rail Route
 - `construction-time-toggle` ×1 — Rail Route
 - `music-history-notes` ×1 — Rytmos
+- `clipboard-share-code` ×1 — Shareflakes
 - `hint-cooldown` ×1 — SOLAS 128
 - `cosmetic-hats` ×1 — Trackastrophe!
 - `saved-solution` ×1 — TRAILS (PurpleSloth)
@@ -7823,6 +7877,9 @@
 - `brightness-slider` ×1 — CrossCells
 - `assist-presets` ×1 — Homgard
 - `in-world-radio` ×1 — Homgard
+- `pause-on-blur` ×1 — Fields (Inkwell Games)
+- `auto-check-on-full` ×1 — Fields (Inkwell Games)
+- `weekly-difficulty-ramp` ×1 — Fields (Inkwell Games)
 - `print-layout` ×1 — Krazydad (банк друкованих пазлів)
 - `solve-order-hint` ×1 — Krazydad (банк друкованих пазлів)
 - `symmetry-option` ×1 — Light Up (Akari, Бідзюцукан)
@@ -8206,7 +8263,6 @@
 - `legacy-heroes` ×1 — Wildermyth
 - `mission-fail-on-death` ×1 — XCOM: Chimera Squad
 - `setting-crossover` ×1 — Zombicide
-- `static-medium` ×1 — 0PLAYER
 - `return-to-base` ×1 — 5 Step Steve
 - `flag-warp-cheat` ×1 — 5 Step Steve
 - `checkpoint-reset` ×1 — All the Gold in Fort Locks
@@ -8226,6 +8282,9 @@
 - `solvability-check` ×1 — Croquet Conundrum
 - `goal-hint` ×1 — Croquet Conundrum
 - `codex-grows` ×1 — Croquet Conundrum
+- `secret-rooms` ×1 — DROD: Journey to Rooted Hold
+- `temporal-split` ×1 — DROD: The Second Sky
+- `room-help-link` ×1 — DROD: The Second Sky
 - `demo-recording` ×1 — Deadly Rooms of Death (DROD: King Dugan's Dungeon)
 - `room-reset-on-leave` ×1 — Deadly Rooms of Death (DROD: King Dugan's Dungeon)
 - `dpad-function` ×1 — Droplets
@@ -8324,6 +8383,8 @@
 - `booster-loadout` ×1 — Alphabear
 - `prestige` ×1 — Alphabear
 - `cosmetic-shop` ×1 — Babble Royale
+- `user-dictionary` ×1 — Балда (Balda)
+- `rating-stakes` ×1 — Балда (Balda)
 - `mode-solitaire` ×1 — Bananagrams
 - `mode-negative-score` ×1 — Beyond Words
 - `auto-daub` ×1 — Bingo / Keno / Lotto (Бінго, Лото)
@@ -8439,6 +8500,7 @@
 - `projectile` ×7 🔥 — Advent of Code — сіткові пазли (збірка), Adventures of Lolo (Eggerland), Dig Dug, Hoplite, Space Invaders (Космічні загарбники), Tomb of the Mask, Wizard of Wor
 - `trap` ×7 🔥 — Castle Doombad, Dungeon Warfare, Fatal Labyrinth (死の迷宮), Harmless7DRL, Orcs Must Die!, Prince of Persia, Vandal Hearts
 - `portal` ×7 🔥 — A Slug's Dream, After Light Fades, Causality, Dreamblade, Give Up the Ghost: a puzzle checklist, PortalBox, Warp Factory
+- `weapon` ×7 🔥 — Combat Commander: Europe, DROD RPG: Tendry's Tale (+ DROD RPG 2), DROD: Journey to Rooted Hold, DROD: The Second Sky, Deadly Rooms of Death (DROD: King Dugan's Dungeon), Squad Leader, Star Fleet Battles
 - `objective` ×6 🔥 — Dragon Castle, Hero Academy, Next Station: London, Takenoko (Такеноко), Tannhäuser, Welcome To… (Ласкаво просимо до…)
 - `visitor` ×6 🔥 — Hot Springs Story, Parkitect, RollerCoaster Tycoon, Theme Hospital, Two Point Hospital, Viva Piñata
 - `terminal` ×6 🔥 — Cosmic Express, Edge Case, Feed All Monsters, Flow Free, LYNE, Shannon switching game / Bridg-It (+ Untangle)
@@ -8453,7 +8515,6 @@
 - `tool` ×5 🔥 — Bingo / Keno / Lotto (Бінго, Лото), Mineshaft, Raking Sokoban (Ilija Biškup), The Castle Doctrine, Unrailed!
 - `sensor` ×5 🔥 — ABI-DOS, Clue: The Great Museum Caper, Infinifactory, Robot Odyssey, U.V.S. Nirmana
 - `trail` ×5 🔥 — Hexanaut.io, Kinetype, Paper.io (Пейпер-іо) і Paper.io 2, Splix.io, The Fury of Dracula
-- `weapon` ×5 🔥 — Combat Commander: Europe, DROD RPG: Tendry's Tale (+ DROD RPG 2), Deadly Rooms of Death (DROD: King Dugan's Dungeon), Squad Leader, Star Fleet Battles
 - `hero` ×5 🔥 — Fort Triumph, Hearthstone Battlegrounds, Heroscape, Maze Keeper, Plants vs. Zombies Heroes
 - `room` ×4 🔥 — Bad Hotel, Castles of Mad King Ludwig (Замки божевільного короля Людвіга), Dungeon Keeper, The Isle of Cats
 - `walker` ×4 🔥 — Caesar III, Gussun Oyoyo (ぐっすんおよよ), Pharaoh, Tetris Plus
@@ -8717,7 +8778,7 @@
 - `food` ×1 — Rift of the NecroDancer
 - `clue-cell` ×1 — Arrowword (Сканворд)
 
-## trigger · 617
+## trigger · 619
 
 - `input` ×77 🔥 — 2048 (+ Threes як предок), 868-HACK (+ Imbroglio, Cinco Paus — мікро-роглайки Michael Brough), A Good Snowman Is Hard to Build, A Monster's Expedition, Adventures of Lolo (Eggerland), Atomix, Bloxorz, Bonfire Peaks, Bookworm, BoxBoy! (ハコボーイ!), Carto, Catrap (Pitman), Chaos: The Battle of Wizards (+ Chaos Reborn), Clash of Clans — розстановка бази на сітці, Deadly Rooms of Death (DROD: King Dugan's Dungeon), Dig Dug, Dorfromantik, Fillomino (Filling, «Заповнення»), Gauntlet (1985), Golf Peaks, Gorogoa, Hanano Puzzle (ハナノパズル), Hashiwokakero (Hashi, Bridges, Мости), Helltaker, HeroQuest + Space Hulk (настільні данжен-кроулери на сітці), Hitman GO (+ Lara Croft GO), Ice-sliding puzzles (Inertia і жанр «ковзай до упору»), Isles of Sea and Sky, Jelly no Puzzle (ゼリーのパズル), Kakuro (Cross Sums, Какуро), Klotski (Хуажунський шлях) + Lunar Lockout, Knotwords, Kwirk (Puzzle Boy), LOK Digital, Letterpress, Luck be a Landlord, Magical Drop (Chain Reaction), Mario & Wario, Masyu (Pearl, «Перлини»), Mathable, Mystery Dungeon (Shiren the Wanderer, Pokémon Mystery Dungeon), NYT Connections (+ Strands), NetHack, Patrick's Parabox, Pengo, Prison Architect — шар кімнат і зон, Puddle Knights, Puzzle & Dragons (PAD, Пазли і Дракони), Puzznic, RPG dungeon puzzle rooms (Pokémon, Zelda, Golden Sun, Lufia II), Recursed, Ricochet Robots (Rasende Roboter), Rush Hour (ThinkFun), SameGame / Clickomania + Flood (Tatham), Scrabble (цифрові версії; Words With Friends), Shattered Pixel Dungeon (і Pixel Dungeon), Simon Tatham's Portable Puzzle Collection, Sliding-tile permutation puzzles (пʼятнашки й родичі), Snakebird, Sokoban (Сокобан), Sokobond, SpellTower, Spybot: The Nightfall Incident (Lego Spybotics), Stardew Valley — фермерська сітка, Stephen's Sausage Roll, Sumplete, Taiji + The Witness (панелі), Theseus and the Minotaur (Тесей і Мінотавр), Tomb of the Mask, Townscaper, Triple Town, Ubongo + Katamino / IQ Puzzler (Убонго), Void Stranger, Waffle, Wilmot's Warehouse, Wordle, XOR
 - `attacked` ×38 🔥 — Battle Brothers, BattleTech, Card Hunter, Castle Doombad, Cross Blitz, Dog in the Machine, Duelyst, Fallout 1–2 (покроковий бій), Fell Seal: Arbiter's Mark, Fights in Tight Spaces, Final Fantasy Tactics, Gloomhaven, Hero Academy, HeroClix, Heroes of Might and Magic III (Герої меча і магії III), Inscryption (Act 1), King's Bounty: The Legend (King's Bounty. Легенда о рыцаре), Kingdom Death: Monster, Leaf's Odyssey, Lock's Quest, Mario + Rabbids Kingdom Battle, Panzer General, Persona 5 Tactica, Phoenix Point, Steel Panthers, Sunderfolk, Tactics Ogre, Tannhäuser, Telepath Tactics, The Battle for Wesnoth (Битва за Веснот), The Battle of Polytopia, The Night Cage, Triangle Strategy, Vandal Hearts, Wargroove, Wildermyth, XCOM: Enemy Unknown / XCOM 2, Yu-Gi-Oh! Dungeon Dice Monsters
@@ -8990,6 +9051,7 @@
 - `fluid_reach` ×1 — Where's My Water?
 - `all_painted` ×1 — Alchemy (PopCap)
 - `hand_empty` ×1 — Block Blast! (і родина 1010! / Woodoku)
+- `row_complete` ×1 — Drop Duchy
 - `path_complete` ×1 — Gunpey (Гунпей)
 - `pattern(ring6)` ×1 — Hexic (Hexic HD, Hexic 2)
 - `spawned` ×1 — Color Lines / Lines 98 (Лінії)
@@ -9327,6 +9389,7 @@
 - `heard` ×1 — They Are Billions
 - `counter_zero` ×1 — Wildfrost
 - `collapsed` ×1 — X-Morph: Defense
+- `pass_streak` ×1 — Балда (Balda)
 - `buzz` ×1 — Blockbusters
 - `region_emptied` ×1 — Dave's Word Game
 - `slot_filled` ×1 — Fill-In (Kriss Kross, Word Fit)
@@ -9337,7 +9400,7 @@
 - `all_found` ×1 — Squaredle
 - `target_found` ×1 — Xordle
 
-## ui · 1726
+## ui · 1734
 
 - `card-hand` ×27 🔥 — Ash of Gods: Redemption, Calculords, Cartagena, Catan, Colt Express, Culdcept, Drunter und Drüber (Drunter & Drüber), Dungeon Twister, Flamme Rouge, Forbidden Island, Golf Peaks, Knightmare Chess, Metal Gear Acid, Moonsigil Atlas, Niagara, Onitama, Pandemic, Paperback Adventures, Pawnbarian, Penguin Party, Sequence, Summoner Wars, Terraforming Mars (Тераформування Марса), Teztlotzl, Ticket to Ride, Triple Triad, Yggdra Union: We'll Never Fight Alone
 - `score-preview` ×18 🔥 — Akropolis (Акрополіс), Azul (Азул), Cartographers (Картографи), Cascadia + Calico (Каскадія, Калико), Continuo, Happy Home (Щасливий дім), Harmonies, Islanders, Kingdomino (Кінґдоміно), Mathable, NMBR 9, Qwirkle + Ingenious (Квіркл, Genial), Sagrada (Саграда), Scrabble (цифрові версії; Words With Friends), Spectrangle, Take It Easy, Trike, Yushino
@@ -9359,6 +9422,7 @@
 - `conflict-highlight` ×8 🔥 — Fillomino (Filling, «Заповнення»), Hashiwokakero (Hashi, Bridges, Мости), Kakuro (Cross Sums, Какуро), Knotwords, Masyu (Pearl, «Перлини»), Prison Architect — шар кімнат і зон, Simon Tatham's Portable Puzzle Collection, Taiji + The Witness (панелі)
 - `mana-bar` ×8 🔥 — Deep Rune, DemonCrawl, King's Bounty: The Legend (King's Bounty. Легенда о рыцаре), Necronator: Dead Wrong, Noita, Rogue Tower, Swords & Soldiers, Teztlotzl
 - `value-popup-menu` ×8 🔥 — Arofuro (アローフロー, Arrow Flow), Detektivschach (Detective Chess), Karakiri, Sukoro (数コロ), Suraido (スライド), Tenner Grid (Zehnergitter, Числобус), Zahlenlabyrinth (Magic Labyrinth, Магічний лабіринт), Ziegelmauer (Bricks, Цегляна стіна)
+- `clue-list` ×8 🔥 — Acrostic (Double-Crostic), Cross-figure (Crossnumber), Cryptic crossword (Криптичний кросворд), Diagramless crossword (Кросворд без сітки), Spiral puzzle (Спіральний кросворд), Tiled Words, TypeShift, Чайнворд (Chainword)
 - `reachable-highlight` ×7 🔥 — Final Fantasy Tactics, Labyrinth (Das verrückte Labyrinth, Божевільний лабіринт), Sokoban (Сокобан), Spybot: The Nightfall Incident (Lego Spybotics), The Battle for Wesnoth (Битва за Веснот), The Battle of Polytopia, XCOM: Enemy Unknown / XCOM 2
 - `target-score` ×7 🔥 — Beyond Words, Cursed Words, Loopz, Sprawlopolis, Watchword, WordJong, Wordatro!
 - `hp-bar` ×7 🔥 — Backpack Hero, Bookworm, Gauntlet (1985), Loop Hero, Maze Mice, Mindustry — клітинна логістика й оборона, Puzzle & Dragons (PAD, Пазли і Дракони)
@@ -9367,7 +9431,6 @@
 - `solved-frame` ×7 🔥 — Arofuro (アローフロー, Arrow Flow), Detektivschach (Detective Chess), Mäander (Meander, Vabyrinth), Sukoro (数コロ), Suraido (スライド), Zahlenlabyrinth (Magic Labyrinth, Магічний лабіринт), Ziegelmauer (Bricks, Цегляна стіна)
 - `status-line` ×7 🔥 — Caves of Qud, Harmless7DRL, Mystery Dungeon (Shiren the Wanderer, Pokémon Mystery Dungeon), NetHack, Rogue, Untrusted — or the Continuing Adventures of Dr. Eval, Xordle
 - `on-screen-keyboard` ×7 🔥 — Absurdle, Fibble, Lexilotl: Crossword Puzzle Run, Nerdle, Squabble, Wordle, Xordle
-- `clue-list` ×7 🔥 — Acrostic (Double-Crostic), Cross-figure (Crossnumber), Cryptic crossword (Криптичний кросворд), Diagramless crossword (Кросворд без сітки), Spiral puzzle (Спіральний кросворд), Tiled Words, TypeShift
 - `word-preview` ×7 🔥 — Boggle, Bookworm, Dave's Word Game, Puzzlejuice, SpellTower, Spellsy, WordTactics
 - `height-badge` ×6 🔥 — Akropolis (Акрополіс), QBillion (Q Billion), Reef (Риф), Taluva (Талува), Torres, Vandal Hearts
 - `live-ranking` ×6 🔥 — BoomBoomBattle, Camel Up, Minesweeper Together, Paper.io (Пейпер-іо) і Paper.io 2, Splix.io, generals.io
@@ -9403,6 +9466,7 @@
 - `mana-counter` ×5 🔥 — Faeria, Labyrinth of Refrain: Coven of Dusk, Mage Wars, Monster Monpiece, Paperback Adventures
 - `timeline-bar` ×5 🔥 — Causality, Entwined Time, Meet me at NooN, Othercide, XCOM: Chimera Squad
 - `shop-bar` ×5 🔥 — Dota Auto Chess, Dota Underlords, Hearthstone Battlegrounds, Super Auto Pets, Teamfight Tactics (TFT)
+- `found-words-list` ×5 🔥 — Apple News+ Quartiles, Boggle, Spellsy, TypeShift, Балда (Balda)
 - `flipped-card` ×4 🔥 — Air, Land & Sea, Avenue, Next Station: London, Trails of Tucana
 - `market-ring` ×4 🔥 — Cottage Garden (Сільський сад), Happy Home (Щасливий дім), Nova Luna, Patchwork (Печворк)
 - `called-tile` ×4 🔥 — FITS, Karuba (Каруба), NMBR 9, Take It Easy
@@ -9435,7 +9499,6 @@
 - `phase-timer` ×4 🔥 — Crystal Defenders: Vanguard Storm, Hearthstone Battlegrounds, Lock's Quest, Rampart
 - `next-wave-button` ×4 🔥 — Desktop Tower Defense, Fieldrunners, Flash Element TD, Grid Forge TD
 - `player-list` ×4 🔥 — Dota Auto Chess, Dota Underlords, Hearthstone Battlegrounds, Teamfight Tactics (TFT)
-- `found-words-list` ×4 🔥 — Apple News+ Quartiles, Boggle, Spellsy, TypeShift
 - `stack-count` ×3 🔥 — Battle Sheep, Heroes of Might and Magic III (Герої меча і магії III), King's Bounty: The Legend (King's Bounty. Легенда о рыцаре)
 - `wind-indicator` ×3 🔥 — Bosk, Scorched Earth, Wooden Ships and Iron Men
 - `color-tracks` ×3 🔥 — Cottage Garden (Сільський сад), Qwirkle + Ingenious (Квіркл, Genial), Tigris & Euphrates (Тигр і Євфрат)
@@ -9583,6 +9646,7 @@
 - `modifier-reveal` ×2 — Gloomhaven, Sunderfolk
 - `record-sheet` ×2 — Ogre, Star Fleet Battles
 - `sp-counter` ×2 — Random Dice (+ Rush Royale), Super Robot Wars
+- `threat-clock` ×2 — DROD: Journey to Rooted Hold, DROD: The Second Sky
 - `target-panel` ×2 — RE:COPY, inbento
 - `energy-pips` ×2 — Cobalt Core, Mycelium Heaven
 - `build-bar` ×2 — Age of War / Stick War, Swords & Soldiers
@@ -10011,6 +10075,8 @@
 - `lantern-timer` ×1 — Rocket Mania!
 - `loop-sequencer` ×1 — Rytmos
 - `crossing-highlight` ×1 — Shannon switching game / Bridg-It (+ Untangle)
+- `match-percent-ring` ×1 — Shareflakes
+- `action-queue` ×1 — Shareflakes
 - `shape-glyph` ×1 — SOLAS 128
 - `liveness-dots` ×1 — Sprouts (Паростки)
 - `go-lever` ×1 — Trackastrophe!
@@ -10066,6 +10132,7 @@
 - `charge-countdown` ×1 — Might & Magic: Clash of Heroes
 - `path-color-flash` ×1 — Dots / Two Dots
 - `virus-counter` ×1 — Dr. Mario (Доктор Маріо)
+- `battle-preview` ×1 — Drop Duchy
 - `meter-bars` ×1 — Dungeon Raid
 - `troop-cards` ×1 — Gems of War (і Marvel Puzzle Quest)
 - `rotation-hint` ×1 — Gururin (ぐるりん)
@@ -10457,6 +10524,8 @@
 - `level-code` ×1 — Bloxorz
 - `booster-bar` ×1 — Color Block Jam
 - `in-range-marker` ×1 — Conveyor Con-fusion
+- `need-lines` ×1 — Dino Sort
+- `mood-row` ×1 — Dino Sort
 - `threat-countdown` ×1 — Evil Eye
 - `solved-flag` ×1 — Golden Arrow
 - `progress-meter` ×1 — Kwirk (Puzzle Boy)
@@ -10783,6 +10852,7 @@
 - `view-dots` ×1 — Chronescher
 - `flag-colors` ×1 — CIPHER ZERO
 - `direction-slots` ×1 — Clover's Quadrants
+- `weapon-indicator` ×1 — DROD: The Second Sky
 - `sword-direction` ×1 — Deadly Rooms of Death (DROD: King Dugan's Dungeon)
 - `action-hints` ×1 — Droplets
 - `audio-countdown` ×1 — Echochrome
@@ -10974,6 +11044,7 @@
 - `solution-word-bar` ×1 — Arrowword (Сканворд)
 - `kill-feed` ×1 — Babble Royale
 - `next-letter-timer` ×1 — Babble Royale
+- `word-definition` ×1 — Балда (Balda)
 - `bunch-counter` ×1 — Bananagrams
 - `word-level` ×1 — Beyond Words
 - `called-board` ×1 — Bingo / Keno / Lotto (Бінго, Лото)
@@ -11109,6 +11180,7 @@
 - `replay-window` ×5 🔥 — Clash of Clans — розстановка бази на сітці, Deadly Rooms of Death (DROD: King Dugan's Dungeon), Frozen Synapse, Mechabellum, Wilmot's Warehouse
 - `stats-window` ×5 🔥 — NYT Connections (+ Strands), Prison Architect — шар кімнат і зон, Sliding-tile permutation puzzles (пʼятнашки й родичі), Waffle, Wordle
 - `name-entry` ×5 🔥 — Binary Land, Burger Maker, K.C.'s Krazy Chase!, Miner 2049er, Puzzle Link (Renketsu Puzzle Tsunagete Pon!)
+- `deck-window` ×5 🔥 — Cobalt Core, Cross Blitz, Drop Duchy, Inscryption (Act 1), Ratropolis
 - `research-tree` ×5 🔥 — Infinitode 2, Keepsweeper, The Farmer Was Replaced, The Miner Was Replaced, They Are Billions
 - `lobby-window` ×5 🔥 — Crypt of the NecroDancer, Dota Auto Chess, Frozen Synapse, Random Dice (+ Rush Royale), Teamfight Tactics (TFT)
 - `perk-select` ×5 🔥 — 'One Way Heroics (Mystery Chronicle: One Way Heroics)', Battle Brothers, Fort Triumph, Tactical Breach Wizards, Thronefall
@@ -11128,7 +11200,6 @@
 - `program-board` ×4 🔥 — Asteroyds, Cubetto, Mechs vs. Minions, RoboRally
 - `spellbook` ×4 🔥 — Bloodwych, Harmless7DRL, Heroes of Might and Magic III (Герої меча і магії III), King's Bounty: The Legend (King's Bounty. Легенда о рыцаре)
 - `recruit-window` ×4 🔥 — Magic Tower: Legion (军团魔塔), The Battle for Wesnoth (Битва за Веснот), The Last Spell, Wargroove
-- `deck-window` ×4 🔥 — Cobalt Core, Cross Blitz, Inscryption (Act 1), Ratropolis
 - `archive-window` ×4 🔥 — Apple News+ Quartiles, NYT Connections (+ Strands), Waffle, WordJong
 - `layout-select` ×3 🔥 — Abalone (Абалон), Ataxx, Dragon Castle
 - `score-sheet` ×3 🔥 — Cogmind, Happy Home (Щасливий дім), New York 1901 (Нью-Йорк 1901)
@@ -11153,6 +11224,7 @@
 - `text-prompt` ×3 🔥 — Depth Charge, Hunt the Wumpus («Полювання на Вампуса»), Hurkle
 - `output-console` ×3 🔥 — Befunge (Befunge-93), Screeps (Screeps World, Screeps Arena), The Farmer Was Replaced
 - `league-ladder` ×3 🔥 — CodinGame Summer Challenge 2024: Olymbits, CodinGame: Cellularena (Winter Challenge 2024), Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode)
+- `world-map` ×3 🔥 — DROD: The Second Sky, Dungeon Keeper, Screeps (Screeps World, Screeps Arena)
 - `tombstone` ×3 🔥 — NetHack, Rogue, YENDOR
 - `hint-stage` ×3 🔥 — An Architect's Adventure, Can of Wormholes, Theta and Paralldox on Worldlines
 - `journal-window` ×3 🔥 — Caves of Qud, Gentoo Rescue, Shattered Pixel Dungeon (і Pixel Dungeon)
@@ -11202,7 +11274,6 @@
 - `truth-table` ×2 — Hard Chip, Turing Complete
 - `terminal` ×2 — Hard Chip, Star Stuff
 - `unlock-tree` ×2 — Kingdom.py, Rogue Tower
-- `world-map` ×2 — Dungeon Keeper, Screeps (Screeps World, Screeps Arena)
 - `assembly-editor` ×2 — Turing Complete, Virtual Circuit Board (VCB)
 - `chapter-select` ×2 — Helltaker, Hitman GO (+ Lara Croft GO)
 - `hero-select` ×2 — 868-HACK (+ Imbroglio, Cinco Paus — мікро-роглайки Michael Brough), Shattered Pixel Dungeon (і Pixel Dungeon)
@@ -11232,6 +11303,7 @@
 - `headquarters` ×2 — Shining Force, Vandal Hearts
 - `treasure-select` ×2 — Bookworm Adventures, Sunken Stones
 - `base-management` ×2 — UFO: Enemy Unknown (X-COM: UFO Defense), XCOM: Enemy Unknown / XCOM 2
+- `hold-select` ×2 — DROD: Journey to Rooted Hold, Deadly Rooms of Death (DROD: King Dugan's Dungeon)
 - `talent-tree` ×2 — Hexguardian, Legend of Keepers
 - `custom-screen` ×2 — Mega Man Battle Network (Rockman.EXE), Mega Man Star Force (Ryuusei no Rockman)
 - `round-results` ×2 — Boggle, Wordament
@@ -11812,7 +11884,6 @@
 - `recipe-panel` ×1 — Bean and Nothingness
 - `trophy-room` ×1 — Bee Magic
 - `story-panels` ×1 — Chronescher
-- `hold-select` ×1 — Deadly Rooms of Death (DROD: King Dugan's Dungeon)
 - `wiring-terminal` ×1 — Edge Case
 - `checkmark-screen` ×1 — Give Up the Ghost: a puzzle checklist
 - `poem-intro` ×1 — Give Up the Ghost: a puzzle checklist
@@ -15349,6 +15420,25 @@
 - `+feature:room-undo` — undo лише в межах кімнати; `+feature:quick-backtrack` — біг до відомого виходу однією командою.
 - `+card:combat-clock`.
 
+### DROD: Journey to Rooted Hold · `games/thinky/drod-journey-to-rooted-hold.md`
+
+- `+role:weapon` — повтор з drod (меч, гак Slayer-а, меч приманки).
+- `+ui:threat-clock` — годинник до наступної події за лічильником.
+- `+window:hold-select` — повтор з drod, тут з рейтингами CaravelNet.
+- `+feature:secret-rooms` — необовʼязкові кімнати з лічильником знайдених (близько до ⏳ `collectibles`, але секрет — ціла кімната); `+feature:scripting` — скрипти персонажів у редакторі рівнів.
+- `+card:…` — 12 карток вище.
+- Код-слова й ⏳, вжиті тут: `input`, `turn_end`, `enter`, `adjacent`, `blocked`, `all_gone`, `state_on`, `timer`, `in_range`, `occupied`, `facing`, `count`, `path_exists`, `explode`, `place`, `teleport`, `transform`, `grow`, `set_state`, `set_cell`, `move`, `disappear`; вікно `dialogue-window` (⏳).
+
+### DROD: The Second Sky · `games/thinky/drod-the-second-sky.md`
+
+- `+role:weapon` — повтор з drod; тут шість видів.
+- `+ui:threat-clock` — годинник до подій за лічильником (повтор з JtRH); `+ui:weapon-indicator` — яка зброя зараз у руках.
+- `+window:world-map` — мапа континенту з переходами між локаціями (ширше за `map-window` рівня).
+- `+feature:temporal-split` — перемотування як елемент поля з повтором минулих ходів; `+feature:room-help-link` — кнопка обговорення конкретної кімнати.
+- `+axis:actors` — `party`: клони, бійці загону й темпоральна проєкція по черзі під Tab.
+- `+card:…` — 11 карток вище.
+- Код-слова й ⏳, вжиті тут: `input`, `turn_end`, `enter`, `leave`, `timer`, `counter`, `blocked`, `died`, `state_on`, `pattern`, `free`, `has`, `occupied`, `state`, `push`, `stun`, `explode`, `move`, `transform`, `respawn`, `grow`, `merge`, `spawn_at`, `set_cell`, `set_state`, `clone`, `disappear`, `disappear_both`; ролі `hazard`, `switch`, `spawner`, `terrain`, `gate`, `neutral`.
+
 ### DVONN · `games/chess-abstract/dvonn.md`
 
 - `+cond:top_side` — верхня фішка стосу належить стороні (Tak, Lasca, DVONN).
@@ -15663,6 +15753,14 @@
 - `+ui:stars-rating` — зірки поточної задачі (Digits, Waffle).
 - `+ui:target-number` — ціль, з якою порівнюється кожен результат.
 - `+feature:reveal-penalty` — показ розвʼязку з мінімальною оцінкою задачі.
+
+### Dino Sort · `games/push-slide/dino-sort.md`
+
+- `+cond:group_size(a, op, n)` — розмір звʼязної групи свого виду порівняно з N (`region_size` має лише «дорівнює»).
+- `+effect:set_mood(a, happy|sad)` — видимий стан задоволеності (окремий від `set_state`, бо його читає HUD).
+- `+ui:need-lines` — рядки умов сутності з підсвіткою виконаних.
+- `+ui:mood-row` — ряд значків «скільки задоволено» по одному на сутність.
+- `+card:herd-size-check`, `+card:scramble-from-solved`, `+card:need-lines-panel`.
 
 ### Diplomacy · `games/tactics/diplomacy.md`
 
@@ -15984,6 +16082,16 @@
 - `+window:bonus-round` — бонус-екран після раунду (250 × коробки).
 - `+card:close-box-cells`, `+card:box-destroyer-enemy`, `+card:timed-portal`, `+card:score-drain`, `+card:captive-rescue` — див. «Мапа на каталог».
 
+### Drop Duchy · `games/falling-match/drop-duchy.md`
+
+- `+trigger:row_complete` — повний ряд без очищення (окремо від `pattern(row_full)`, що в Tetris означає зникнення).
+- `+effect:explore_row` — ряд розвідано: зібрати ресурс з кожної плитки.
+- `+effect:recruit(building, troop, n)` — будівля додає загін за умовою.
+- `+cond:type_advantage(a, b)` — тип A має перевагу над B (трикутник).
+- `+ui:battle-preview` — превʼю результату бою до підтвердження.
+- `+window:deck-window` — огляд колоди з апгрейдом і продажем карток.
+- `+card:row-explore-yield`, `+card:group-merge-combat`, `+card:enemy-pieces-player-placed`, `+card:peaceful-node-tradeoff`.
+
 ### Drop7 · `games/falling-match/drop7.md`
 
 - `+cond:run_length` — довжина неперервного відрізка в рядку/стовпці через клітину порівнюється з N або значенням.
@@ -16159,6 +16267,12 @@
 - `+ui:breakpoint-list` — пороги атаки AB1…ABn для монстра.
 - `+feature:mode-maze` — окремий режим одного поверху.
 - `+card:proximity-strike` · `+card:maze-mode-single-floor`.
+
+### Dungeons & Diagrams · `games/pencil-logic/dungeons-and-diagrams.md`
+
+- `+cond:dead_end(cell)` — відкрита клітина з рівно одним відкритим сусідом (зручніше за `adjacent_count(c, open, ==, 1)` у тексті правил).
+- `+cond:room_3x3_single_exit(cell)` — клітина в повністю відкритому квадраті 3×3 з одним входом.
+- `+card:dead-end-clue`, `+card:treasure-room-check`.
 
 ### Dungeons of Daggorath · `games/roguelike/dungeons-of-daggorath.md`
 
@@ -16793,6 +16907,15 @@
 - `+window:mode-select` — уже ⏳; тут Classic/Extended/Endless.
 - `+feature:mode-endless` — уже ⏳; підтвердження.
 - `+axis:session` — тут `match` (100 хвиль) і `endless` в одній грі.
+
+### Fields (Inkwell Games) · `games/pencil-logic/inkwell-fields.md`
+
+- `+cond:one_clue_in_region(region)` — в області рівно одна підказка (Fillomino, Nurikabe, Shikaku, Fields).
+- `+effect:paint_cycle(cell, colors)` — клік перемикає колір клітини по колу.
+- `+feature:pause-on-blur` — таймер на паузі, поки вікно без фокуса (налаштування).
+- `+feature:auto-check-on-full` — автоперевірка, коли заповнено всі клітини (вимикається).
+- `+feature:weekly-difficulty-ramp` — складність щоденних росте від понеділка до неділі.
+- `+card:two-color-partition`, `+card:given-color-clue`.
 
 ### Fights in Tight Spaces · `games/tactics/fights-in-tight-spaces.md`
 
@@ -23847,6 +23970,16 @@
 - `+feature:seed-input` ⏳, `+feature:auto-solve` ⏳ — підтвердження.
 - `+axis:field=graph` — підтвердження значення.
 
+### Shareflakes · `games/connect-rotate/shareflakes.md`
+
+- `+effect:draw_symmetric(seg, n, mirror)` — намалювати відрізок у всіх копіях групи симетрії.
+- `+cond:dir_in_sector(dir, from, to)` — напрям ходу в дозволеному секторі (тут −90…+90° від «вниз»).
+- `+ui:match-percent-ring` — відсоток і дуга прогресу навколо мініатюри зразка.
+- `+ui:action-queue` — рядок значків поставлених у чергу дій.
+- `+feature:clipboard-share-code` — обмін станом/рівнем через буфер обміну з назвою.
+- `+axis:symmetry` — `none` · `cN` · `dN` · `switchable`.
+- `+card:kaleidoscope-draw`, `+card:downward-only-move`, `+card:target-pattern-match`, `+card:segment-canonical-form`.
+
 ### Shariki (Шарики) · `games/falling-match/shariki.md`
 
 - `+cond:would_match` — хід дав би збіг (пробне виконання ходу без застосування): Shariki, Bejeweled, Candy Crush.
@@ -26130,6 +26263,14 @@
 - `+card:eat-delay-turn`, `+card:sleep-when-no-path`, `+card:chain-jam-collection` — див. вище.
 - ⏳-слова, вжиті тут: `input`, `turn_end`, `enter`, `adjacent`, `all_gone`, `free`, `occupied`, `path_exists`, `state`, `count`, `move`, `grow`, `set_state`, `clear_state`, `set_cell`, `undo`, `restart`, `window`.
 
+### The Stupefying Sweater · `games/word-number/the-stupefying-sweater.md`
+
+- `+cond:visible` — обʼєкт видимий (колір ≠ колір тла; не під кляксою; не в тумані).
+- `+cond:means_color` — значення слова відповідає кольору (словник «слово → колір»).
+- `+feature:static-medium` — гра як картинка/PDF без вводу (повтор із 0PLAYER).
+- `+card:same-color-hides-letter` — механіки нема в каталозі.
+- `+axis:rules` — `unlocked`: правила треба дочитати з самої картинки.
+
 ### The Tower of Druaga · `games/maze-arcade/the-tower-of-druaga.md`
 
 - `+trigger:secret_met` — виконано таємну умову поверху (обгортка над різними тригерами).
@@ -28117,6 +28258,17 @@
 - `+feature:bot-upload` · `+feature:local-referee` · `+feature:league-promotion`.
 - `+axis:control` — `programmed`; `+axis:actors` — `single` (Tron) / `swarm` (Ants, Halite); `+axis:turn-structure` 🔥 — `simultaneous` (Ants, Halite, Tron) vs `sequential` (UTTT, OoC).
 
+### Балда (Balda) · `games/word-number/balda.md`
+
+- `+cond:path_adjacent4` — літери слова йдуть шляхом по 4-сусідах без повтору клітин (Балда; сестра `path_adjacent8` з Boggle).
+- `+cond:not_played` — слово ще не складали в партії (Boggle, Letterpress, Балда).
+- `+trigger:pass_streak` — усі сторони пасували N разів поспіль (Балда, Letterpress, го).
+- `+ui:word-definition` — панель зі значенням щойно складеного слова.
+- `+ui:found-words-list` — списки слів кожного гравця.
+- `+feature:user-dictionary` — власний словник гравця поверх основного.
+- `+feature:rating-stakes` — множник рейтингових очок за партію (турбо-режим).
+- `+card:place-letter-then-trace` — механіки нема в каталозі.
+
 ### Великі шогі — Chu shogi і Tenjiku shogi (Чу-шогі, Тендзіку-шогі) · `games/chess-abstract/large-shogi-variants.md`
 
 - `+effect:capture_in_place` — зняти сусідню фігуру, лишившись на місці (igui: лев, тетрарх).
@@ -28175,6 +28327,13 @@
 - `+feature:world-rules` — світ/розділ міняє одне правило гри для всіх рівнів.
 - `+feature:star-upgrades` — зірки за рівні купують постійні апгрейди (Thornline).
 - `+ui:range-circle` — підтвердження.
+
+### Чайнворд (Chainword) · `games/word-number/chainword.md`
+
+- `+cond:chain_overlap` — останні k літер відповіді n = перші k літер відповіді n+1 (Чайнворд, Города).
+- `+cond:chain_segment` — відрізок ланцюга збігається з відповіддю (повтор зі Spiral puzzle).
+- `+ui:clue-list` — повтор.
+- `+card:word-chain-overlap`, `+card:double-segmentation` — механік нема в каталозі.
 
 ### Шахи без країв — циліндричні (Cylinder) і кругові (Circular / Byzantine) · `games/chess-abstract/wraparound-chess.md`
 

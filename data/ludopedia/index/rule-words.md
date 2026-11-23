@@ -1,13 +1,13 @@
 # Слова правил поза словниками (автоген)
 
-`scripts/rule_words.py` · слів у правилах: КОЛИ 28112 (поза словником 637) · ЯКЩО 16219 (поза словником 931) · ТО 44117 (поза словником 3416)
+`scripts/rule_words.py` · слів у правилах: КОЛИ 28241 (поза словником 641) · ЯКЩО 16303 (поза словником 936) · ТО 44311 (поза словником 3431)
 
-## КОЛИ → `vocab/triggers.md` · невідомих слів 207
+## КОЛИ → `vocab/triggers.md` · невідомих слів 208
 
 - `count` ×71 🔥
 - `use` ×33 🔥
-- `win` ×30 🔥
-- `move` ×18 🔥
+- `win` ×32 🔥
+- `move` ×19 🔥
 - `beam_hit` ×17 🔥
 - `explode` ×15 🔥
 - `push` ×14 🔥
@@ -85,21 +85,21 @@
 - `facing` ×1
 - `legal` ×1
 
-## ЯКЩО → `vocab/conditions.md` · невідомих слів 277
+## ЯКЩО → `vocab/conditions.md` · невідомих слів 278
 
 - `adjacent` ×126 🔥
-- `pattern` ×77 🔥
+- `pattern` ×78 🔥
 - `no_moves` ×57 🔥
 - `block` ×39 🔥
-- `constraint_broken` ×23 🔥
+- `constraint_broken` ×24 🔥
 - `input` ×21 🔥
 - `cond` ×19 🔥
 - `hp_zero` ×15 🔥
 - `move` ×15 🔥
 - `all_gone` ×14 🔥
+- `blocked` ×12 🔥
 - `a` ×12 🔥
 - `lose` ×11 🔥
-- `blocked` ×10 🔥
 - `edge` ×9 🔥
 - `disappear_b` ×9 🔥
 - `afford` ×8 🔥
@@ -170,12 +170,12 @@
 
 ## ТО → `vocab/effects.md` · невідомих слів 624
 
-- `input` ×425 🔥
-- `contact` ×244 🔥
+- `input` ×432 🔥
+- `contact` ×246 🔥
 - `constraint_broken` ×147 🔥
 - `state` ×123 🔥
 - `occupied` ×106 🔥
-- `hp_zero` ×98 🔥
+- `hp_zero` ×99 🔥
 - `enter` ×85 🔥
 - `bk` ×69 🔥
 - `cell` ×64 🔥
@@ -186,7 +186,7 @@
 - `free` ×44 🔥
 - `has` ×43 🔥
 - `mode` ×42 🔥
-- `blocked` ×36 🔥
+- `blocked` ×38 🔥
 - `adjacent_count` ×36 🔥
 - `reach` ×36 🔥
 - `all_gone` ×35 🔥
@@ -194,10 +194,10 @@
 - `nm` ×33 🔥
 - `pattern` ×30 🔥
 - `after` ×29 🔥
+- `leave` ×29 🔥
 - `in_range` ×28 🔥
 - `tick` ×28 🔥
 - `rng` ×28 🔥
-- `leave` ×27 🔥
 - `adjacent` ×25 🔥
 - `chase` ×21 🔥
 - `la` ×21 🔥
