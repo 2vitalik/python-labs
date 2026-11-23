@@ -555,11 +555,21 @@ achievements-window:
   family: thinky
   url: https://store.steampowered.com/app/2683570/
   file: games/thinky/push-the-cat-with-wasd.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzle Pirates — Alchemistry (Алхімія)
   slug: puzzle-pirates-alchemistry
   family: connect-rotate
   url: https://yppedia.puzzlepirates.com/Alchemistry
   file: games/connect-rotate/puzzle-pirates-alchemistry.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quantum Chess (Квантові шахи, Cantwell)
   slug: quantum-chess
   family: chess-abstract
@@ -3715,6 +3725,11 @@ all-on-targets:
   family: push-slide
   url: https://store.steampowered.com/app/1412610/Couch_Installation_Service/
   file: games/push-slide/couch-installation-service.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Death Squared
   slug: death-squared
   family: thinky
@@ -3765,6 +3780,11 @@ all-on-targets:
   family: thinky
   url: https://hempuli.itch.io/gridmount
   file: games/thinky/gridmount.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: Heroes of Sokoban
   slug: heroes-of-sokoban
   family: thinky
@@ -3815,6 +3835,11 @@ all-on-targets:
   family: thinky
   url: https://clickmazes.itch.io/locknpin
   file: games/thinky/lock-and-pin.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Magic Chalkboards
   slug: magic-chalkboards
   family: thinky
@@ -3845,6 +3870,11 @@ all-on-targets:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca
   file: games/push-slide/newtons-crates.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Omniban
   slug: omniban
   family: thinky
@@ -3890,6 +3920,11 @@ all-on-targets:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=2fe3172d2b9fe684977d184f1b6226d5
   file: games/push-slide/pushing-it.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
 - game: Quadrax
   slug: quadrax
   family: grid-platformer
@@ -3975,6 +4010,11 @@ all-on-targets:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=6a6c07f71d7039e4155e
   file: games/push-slide/spacekoban.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: The Brainies (Tiny Skweeks)
   slug: the-brainies
   family: push-slide
@@ -4424,6 +4464,11 @@ background-music:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Bejeweled_3
   file: games/falling-match/bejeweled.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Binary Land
   slug: binary-land
   family: maze-arcade
@@ -4559,6 +4604,11 @@ background-music:
   family: thinky
   url: https://petpumpkin.itch.io/handshakes
   file: games/thinky/handshakes.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Hexcells / Hexcells Plus / Hexcells Infinite
   slug: hexcells
   family: hidden-deduction
@@ -4584,6 +4634,11 @@ background-music:
   family: maze-arcade
   url: https://c64.krissz.hu/hover-bovver/play-online/
   file: games/maze-arcade/hover-bovver.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Inner Tao
   slug: inner-tao
   family: thinky
@@ -4619,6 +4674,11 @@ background-music:
   family: grid-platformer
   url: https://store.steampowered.com/app/2462810/Ligo/
   file: games/grid-platformer/ligo.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Live Wire!
   slug: live-wire
   family: maze-arcade
@@ -4629,6 +4689,11 @@ background-music:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Lode_Runner:_The_Legend_Returns
   file: games/grid-platformer/lode-runner-the-legend-returns.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Lumines (Люмінес)
   slug: lumines
   family: falling-match
@@ -4794,6 +4859,11 @@ background-music:
   family: word-number
   url: https://youre-a-lemon-games.itch.io/spellsy
   file: games/word-number/spellsy.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: SquareCells
   slug: squarecells
   family: pencil-logic
@@ -4839,11 +4909,26 @@ background-music:
   family: pencil-logic
   url: https://store.steampowered.com/app/4160210/The_Artisan_of_Glimmith/
   file: games/pencil-logic/the-artisan-of-glimmith.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: TrapSweeper
   slug: trapsweeper
   family: hidden-deduction
   url: https://celia14.itch.io/trapsweeper
   file: games/hidden-deduction/trapsweeper.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Triga
   slug: triga
   family: thinky
@@ -5035,6 +5120,11 @@ beam-tracing:
   family: thinky
   url: https://parachor.itch.io/reliquiapark
   file: games/thinky/reliquia-park.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Riko
   slug: riko
   family: push-slide
@@ -5055,6 +5145,11 @@ beam-tracing:
   family: push-slide
   url: https://randomerz.itch.io/slider
   file: games/push-slide/slider.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
 - game: 'SokoGhost: Unfinished Business'
   slug: sokoghost-unfinished-business
   family: push-slide
@@ -5065,6 +5160,11 @@ beam-tracing:
   family: tactics
   url: https://en.wikipedia.org/wiki/Space_Crusade
   file: games/tactics/space-crusade.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Star Stuff
   slug: star-stuff
   family: program-robots
@@ -5498,6 +5598,16 @@ body-queue:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: 'Spybot: The Nightfall Incident (Lego Spybotics)'
   slug: spybot-nightfall
   family: tactics
@@ -5513,6 +5623,11 @@ body-queue:
   family: program-robots
   url: https://thefarmerwasreplaced.wiki.gg/
   file: games/program-robots/the-farmer-was-replaced.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: The Last Guy
   slug: the-last-guy
   family: maze-arcade
@@ -5795,6 +5910,11 @@ button-toggle:
   family: thinky
   url: https://smestorp.itch.io/corrypt
   file: games/thinky/corrypt.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: 'DROD RPG: Tendry''s Tale (+ DROD RPG 2)'
   slug: drod-rpg
   family: roguelike
@@ -5940,6 +6060,11 @@ button-toggle:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=6910207
   file: games/thinky/heroes-of-sokoban-sequels.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Invisible, Inc.
   slug: invisible-inc
   family: tactics
@@ -5985,6 +6110,11 @@ button-toggle:
   family: grid-platformer
   url: https://store.steampowered.com/app/792710/Levelhead/
   file: games/grid-platformer/levelhead.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -6045,6 +6175,16 @@ button-toggle:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Ms._Pac-Man_Maze_Madness
   file: games/maze-arcade/ms-pac-man-maze-madness.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: OxRox
   slug: oxrox
   family: dig-gravity
@@ -6130,6 +6270,11 @@ button-toggle:
   family: push-slide
   url: https://store.steampowered.com/app/3409430/Shrink_Rooms/
   file: games/push-slide/shrink-rooms.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
 - game: 'SokoGhost: Unfinished Business'
   slug: sokoghost-unfinished-business
   family: push-slide
@@ -6145,6 +6290,11 @@ button-toggle:
   family: connect-rotate
   url: https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)
   file: games/connect-rotate/spin-doctor.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Star Stuff
   slug: star-stuff
   family: program-robots
@@ -6230,6 +6380,11 @@ button-toggle:
   family: push-slide
   url: https://en.wikipedia.org/wiki/X-It
   file: games/push-slide/x-it.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: ilomilo
   slug: ilomilo
   family: thinky
@@ -6613,6 +6768,11 @@ cell-click:
   family: chess-abstract
   url: https://en.wikipedia.org/wiki/5D_Chess_with_Multiverse_Time_Travel
   file: games/chess-abstract/5d-chess.md
+- game: A Confusing Map
+  slug: a-confusing-map
+  family: thinky
+  url: https://ludipe.itch.io/a-confusing-map
+  file: games/thinky/a-confusing-map.md
 - game: A-Train (A列車で行こう)
   slug: a-train
   family: build-sim
@@ -8868,6 +9028,11 @@ cell-click:
   family: falling-match
   url: https://games.speccy.cz/data/info/Puzznic.txt
   file: games/falling-match/puzznic.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quantum Chess (Квантові шахи, Cantwell)
   slug: quantum-chess
   family: chess-abstract
@@ -9313,6 +9478,11 @@ cell-click:
   family: build-sim
   url: https://en.wikipedia.org/wiki/SteamWorld_Build
   file: games/build-sim/steamworld-build.md
+- game: Stencil Revamped
+  slug: stencil-revamped
+  family: pencil-logic
+  url: https://hutt3.itch.io/stencil-revamped
+  file: games/pencil-logic/stencil-revamped.md
 - game: Stickets
   slug: stickets
   family: falling-match
@@ -10454,6 +10624,11 @@ cell-transform:
   family: dig-gravity
   url: https://en.wikipedia.org/wiki/Noita_(video_game)
   file: games/dig-gravity/noita.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Opus Magnum
   slug: opus-magnum
   family: program-robots
@@ -10559,6 +10734,11 @@ cell-transform:
   family: build-sim
   url: https://archive.org/details/Mac_SimEarth_manual
   file: games/build-sim/simearth.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: SokoSolitaire
   slug: sokosolitaire
   family: push-slide
@@ -10579,6 +10759,11 @@ cell-transform:
   family: word-number
   url: https://store.steampowered.com/app/3330410/
   file: games/word-number/spell-slide.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: Stardew Valley — фермерська сітка
   slug: stardew-farm
   family: build-sim
@@ -13261,6 +13446,11 @@ chase-player:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Tinkle_Pit
   file: games/maze-arcade/tinkle-pit.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Twinfold
   slug: twinfold
   family: roguelike
@@ -13417,6 +13607,11 @@ cheat-codes:
   family: roguelike
   url: https://en.wikipedia.org/wiki/Shovel_Knight_Pocket_Dungeon
   file: games/roguelike/shovel-knight-pocket-dungeon.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: TeenyShire
   slug: teenyshire
   family: board-digital
@@ -13895,6 +14090,11 @@ checkpoint:
   family: grid-platformer
   url: https://store.steampowered.com/app/792710/Levelhead/
   file: games/grid-platformer/levelhead.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Mario vs. Donkey Kong
   slug: mario-vs-donkey-kong
   family: grid-platformer
@@ -13910,6 +14110,11 @@ checkpoint:
   family: thinky
   url: https://epicpikaguy.itch.io/n-step-steve-part-1
   file: games/thinky/n-step-steve.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: OxRox
   slug: oxrox
   family: dig-gravity
@@ -13925,6 +14130,11 @@ checkpoint:
   family: push-slide
   url: https://en.wikipedia.org/wiki/Lufia_II:_Rise_of_the_Sinistrals
   file: games/push-slide/rpg-dungeon-puzzle-rooms.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Rick Dangerous
   slug: rick-dangerous
   family: grid-platformer
@@ -13990,6 +14200,11 @@ checkpoint:
   family: push-slide
   url: https://store.steampowered.com/app/1640370/
   file: games/push-slide/the-court-of-wanderers.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: Toki Tori 2 / Toki Tori 2+
   slug: toki-tori-2
   family: grid-platformer
@@ -14005,6 +14220,11 @@ checkpoint:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 chord-click:
 - game: BoomBoomBattle
   slug: boomboombattle
@@ -15134,6 +15354,16 @@ collect-all:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Shadow_Labyrinth
   file: games/maze-arcade/shadow-labyrinth.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Spell Slide
   slug: spell-slide
   family: word-number
@@ -15199,6 +15429,11 @@ collect-all:
   family: thinky
   url: https://thinkycollective.itch.io/the-snake
   file: games/thinky/the-snake-that-eats-puzzle-game-mechanics.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Toki Tori
   slug: toki-tori
   family: grid-platformer
@@ -16398,6 +16633,11 @@ completion-detection:
   family: hidden-deduction
   url: https://store.steampowered.com/app/1865060/
   file: games/hidden-deduction/14-minesweeper-variants.md
+- game: A Confusing Map
+  slug: a-confusing-map
+  family: thinky
+  url: https://ludipe.itch.io/a-confusing-map
+  file: games/thinky/a-confusing-map.md
 - game: A Little to the Left
   slug: a-little-to-the-left
   family: build-sim
@@ -16913,6 +17153,11 @@ completion-detection:
   family: thinky
   url: https://knexator.itch.io/hat-stack
   file: games/thinky/hat-stack.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Hebi-Ichigo (へびいちご)
   slug: hebi-ichigo
   family: pencil-logic
@@ -17168,6 +17413,11 @@ completion-detection:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Rukkuea/index.htm
   file: games/pencil-logic/look-air.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Magic and Latin squares (Магічний і латинський квадрати)
   slug: magic-latin-squares
   family: pencil-logic
@@ -18169,6 +18419,11 @@ confirm-dialog:
   family: program-robots
   url: https://play.elevatorsaga.com/
   file: games/program-robots/elevator-saga.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Hunt the Wumpus («Полювання на Вампуса»)
   slug: hunt-the-wumpus
   family: hidden-deduction
@@ -18480,6 +18735,11 @@ conflict-highlight:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Rukkuea/index.htm
   file: games/pencil-logic/look-air.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Magic and Latin squares (Магічний і латинський квадрати)
   slug: magic-latin-squares
   family: pencil-logic
@@ -19858,6 +20118,11 @@ controls-remap:
   family: push-slide
   url: https://randomerz.itch.io/slider
   file: games/push-slide/slider.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -19938,6 +20203,11 @@ controls-remap:
   family: thinky
   url: https://jayisgames.com/review/tetrobot-and-co.php
   file: games/thinky/tetrobot-and-co.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tunneler
   slug: tunneler
   family: dig-gravity
@@ -20119,11 +20389,21 @@ coverage-area:
   family: tactics
   url: https://rulespal.com/neuroshima-hex/rulebook
   file: games/tactics/neuroshima-hex.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Pharaoh
   slug: pharaoh
   family: build-sim
   url: https://en.wikipedia.org/wiki/Pharaoh_(video_game)
   file: games/build-sim/pharaoh.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
@@ -21088,6 +21368,11 @@ daily-puzzle:
   family: pencil-logic
   url: https://store.steampowered.com/app/2716690/Liquidum/
   file: games/pencil-logic/liquidum.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Loot River
   slug: loot-river
   family: push-slide
@@ -21400,6 +21685,16 @@ death-animation:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)
   file: games/grid-platformer/prince-of-persia.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Spy vs. Spy
   slug: spy-vs-spy
   family: maze-arcade
@@ -22702,11 +22997,21 @@ destructible-blocks:
   family: roguelike
   url: https://en.wikipedia.org/wiki/The_Castle_Doctrine
   file: games/roguelike/castle-doctrine.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: The Last Spell
   slug: the-last-spell
   family: tactics
   url: https://en.wikipedia.org/wiki/The_Last_Spell
   file: games/tactics/the-last-spell.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Tower of Druaga
   slug: the-tower-of-druaga
   family: maze-arcade
@@ -22722,6 +23027,11 @@ destructible-blocks:
   family: connect-rotate
   url: https://en.wikipedia.org/wiki/Train_Valley
   file: games/connect-rotate/train-valley.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tricone Lab
   slug: tricone-lab
   family: thinky
@@ -23578,6 +23888,11 @@ difficulty-levels:
   family: grid-platformer
   url: https://store.steampowered.com/app/3305720/Lode_Builder/
   file: games/grid-platformer/lode-builder.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Loopz
   slug: loopz
   family: connect-rotate
@@ -23893,6 +24208,11 @@ difficulty-levels:
   family: word-number
   url: https://en.wikipedia.org/wiki/Puzzlejuice
   file: games/word-number/puzzlejuice.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quoridor (Кворидор)
   slug: quoridor
   family: chess-abstract
@@ -25394,6 +25714,11 @@ drag-drop-piece:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Bejeweled_3
   file: games/falling-match/bejeweled.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Block Blast! (і родина 1010! / Woodoku)
   slug: block-blast
   family: falling-match
@@ -27428,6 +27753,11 @@ edge-marking:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Knossos/index.htm
   file: games/pencil-logic/knossos.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Mirror Block (Дзеркальні блоки, ミラーブロック)
   slug: mirror-block
   family: pencil-logic
@@ -27619,6 +27949,11 @@ editor-draw-tools:
   family: pencil-logic
   url: https://www.nikoli.co.jp/en/puzzles/shikaku/
   file: games/pencil-logic/shikaku.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Super Mario Maker 2
   slug: super-mario-maker
   family: grid-platformer
@@ -27644,6 +27979,11 @@ editor-draw-tools:
   family: tactics
   url: https://arxiv.org/html/2507.06825v2
   file: games/tactics/generals-io.md
+- game: loopmaker
+  slug: loopmaker
+  family: pencil-logic
+  url: https://torcado.itch.io/loopmaker
+  file: games/pencil-logic/loopmaker.md
 editor-erase:
 - game: Brian's Brain і Seeds
   slug: brians-brain-seeds
@@ -27720,6 +28060,11 @@ editor-erase:
   family: dig-gravity
   url: https://github.com/MaxBittker/sandspiel-studio
   file: games/dig-gravity/sandspiel-studio.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Super Mario Maker 2
   slug: super-mario-maker
   family: grid-platformer
@@ -28042,6 +28387,11 @@ editor-palette:
   family: dig-gravity
   url: https://github.com/MaxBittker/sandspiel-studio
   file: games/dig-gravity/sandspiel-studio.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Spell Slide
   slug: spell-slide
   family: word-number
@@ -28273,6 +28623,11 @@ editor-playtest:
   family: program-robots
   url: https://karol.arrrg.de/
   file: games/program-robots/robot-karol.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Super Mario Maker 2
   slug: super-mario-maker
   family: grid-platformer
@@ -28324,6 +28679,11 @@ editor-undo:
   family: program-robots
   url: https://store.steampowered.com/app/1248420/Hexahedra/
   file: games/program-robots/hexahedra.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Super Mario Maker 2
   slug: super-mario-maker
   family: grid-platformer
@@ -30987,6 +31347,11 @@ end-screen:
   family: hidden-deduction
   url: https://en.wikipedia.org/wiki/The_Fury_of_Dracula
   file: games/hidden-deduction/fury-of-dracula.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Isle of Cats
   slug: the-isle-of-cats
   family: board-digital
@@ -33171,6 +33536,11 @@ environment-death:
   family: push-slide
   url: https://store.steampowered.com/app/894430/
   file: games/push-slide/push-blox.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushover (Push-Over)
   slug: pushover
   family: grid-platformer
@@ -33286,6 +33656,11 @@ environment-death:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Solstice
   slug: solstice
   family: grid-platformer
@@ -35159,6 +35534,11 @@ event-points:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Puzzle_Bobble
   file: games/falling-match/puzzle-bobble.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzle Link (Renketsu Puzzle Tsunagete Pon!)
   slug: puzzle-link
   family: falling-match
@@ -36320,6 +36700,11 @@ explode-area:
   family: dig-gravity
   url: https://nardio.net/?p=6362
   file: games/dig-gravity/pocket-mine.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzled (Joy Joy Kid)
   slug: puzzled
   family: falling-match
@@ -36340,6 +36725,11 @@ explode-area:
   family: tactics
   url: https://en.wikipedia.org/wiki/Laser_Squad
   file: games/tactics/laser-squad.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Revenge of the Titans
   slug: revenge-of-the-titans
   family: tower-lanes
@@ -36555,6 +36945,11 @@ explode-area:
   family: falling-match
   url: https://www.pocketgamer.com/toon-blast/toon-blast-cheats-tips-and-tricks/
   file: games/falling-match/toon-blast.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Triga
   slug: triga
   family: thinky
@@ -36833,6 +37228,11 @@ facing-icon:
   family: push-slide
   url: https://store.steampowered.com/app/5257240/
   file: games/push-slide/automaticbox.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Dr Jelly and Mr Slime
   slug: dr-jelly-and-mr-slime
   family: thinky
@@ -36898,6 +37298,11 @@ facing-icon:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: self reflection
   slug: self-reflection
   family: connect-rotate
@@ -37946,6 +38351,11 @@ fill-hole:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Ms._Pac-Man_Maze_Madness
   file: games/maze-arcade/ms-pac-man-maze-madness.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Omniban
   slug: omniban
   family: thinky
@@ -37966,6 +38376,11 @@ fill-hole:
   family: push-slide
   url: https://www.ludo.guide/guide/pokemon-gold-and-silver/rising-badge-route-44-and-ice-path
   file: games/push-slide/pokemon-overworld-puzzles.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: SUMOO
   slug: sumoo
   family: push-slide
@@ -37986,6 +38401,11 @@ fill-hole:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Miner Was Replaced
   slug: the-miner-was-replaced
   family: program-robots
@@ -38590,6 +39010,16 @@ floor-types:
   family: thinky
   url: https://www.youtube.com/watch?v=5Ghk4cZw-yU
   file: games/thinky/puddle-knights.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: RPG dungeon puzzle rooms (Pokémon, Zelda, Golden Sun, Lufia II)
   slug: rpg-dungeon-puzzle-rooms
   family: push-slide
@@ -38600,6 +39030,11 @@ floor-types:
   family: thinky
   url: https://store.steampowered.com/app/497780/Recursed/
   file: games/thinky/recursed.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Road Not Taken
   slug: road-not-taken
   family: roguelike
@@ -40827,6 +41262,11 @@ game-screen:
   family: program-robots
   url: https://en.wikipedia.org/wiki/7_Billion_Humans
   file: games/program-robots/7-billion-humans.md
+- game: A Confusing Map
+  slug: a-confusing-map
+  family: thinky
+  url: https://ludipe.itch.io/a-confusing-map
+  file: games/thinky/a-confusing-map.md
 - game: A Slug's Dream
   slug: a-slugs-dream
   family: push-slide
@@ -41217,6 +41657,11 @@ game-screen:
   family: board-digital
   url: https://rulespal.com/barenpark/rulebook
   file: games/board-digital/barenpark.md
+- game: CERT
+  slug: cert
+  family: pencil-logic
+  url: https://tjm35.itch.io/cert
+  file: games/pencil-logic/cert.md
 - game: CIPHER ZERO
   slug: cipher-zero
   family: thinky
@@ -42182,6 +42627,11 @@ game-screen:
   family: board-digital
   url: https://www.parlettgames.uk/haretort/htrules.html
   file: games/board-digital/hare-and-tortoise.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Head On
   slug: head-on
   family: maze-arcade
@@ -42647,6 +43097,16 @@ game-screen:
   family: pencil-logic
   url: https://store.steampowered.com/app/3816700/Logic_Bombs/
   file: games/pencil-logic/logic-bombs.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Loopz
   slug: loopz
   family: connect-rotate
@@ -47072,6 +47532,11 @@ gravity-fall:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Soldam
   slug: soldam
   family: falling-match
@@ -47112,6 +47577,11 @@ gravity-fall:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Spherical_(video_game)
   file: games/grid-platformer/spherical.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -47297,6 +47767,11 @@ gravity-fall:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/The_Bugs_Bunny_Crazy_Castle
   file: games/grid-platformer/bugs-bunny-crazy-castle.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: The Miner Was Replaced
   slug: the-miner-was-replaced
   family: program-robots
@@ -47322,6 +47797,11 @@ gravity-fall:
   family: board-digital
   url: https://geekdad.com/2013/06/laser-maze/
   file: games/board-digital/thinkfun-logic-mazes.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Tidalis
   slug: tidalis
   family: falling-match
@@ -47463,6 +47943,11 @@ gui-render:
   family: build-sim
   url: https://content.wolfram.com/sites/13/2018/02/01-3-1.pdf
   file: games/build-sim/3d-life.md
+- game: A Confusing Map
+  slug: a-confusing-map
+  family: thinky
+  url: https://ludipe.itch.io/a-confusing-map
+  file: games/thinky/a-confusing-map.md
 - game: Abelian sandpile model (модель піщаної купи Бака–Тана–Візенфельда)
   slug: abelian-sandpile
   family: build-sim
@@ -47904,6 +48389,11 @@ height-levels:
   family: push-slide
   url: https://store.steampowered.com/app/950140/Hiding_Spot/
   file: games/push-slide/hiding-spot.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Jagged Alliance 2
   slug: jagged-alliance-2
   family: tactics
@@ -48395,6 +48885,11 @@ help-window:
   family: board-digital
   url: https://rulespal.com/barenpark/rulebook
   file: games/board-digital/barenpark.md
+- game: CERT
+  slug: cert
+  family: pencil-logic
+  url: https://tjm35.itch.io/cert
+  file: games/pencil-logic/cert.md
 - game: Cacao (Какао)
   slug: cacao
   family: board-digital
@@ -49125,6 +49620,11 @@ help-window:
   family: word-number
   url: https://www.lilachbullock.com/linkedin-crossclimb/
   file: games/word-number/linkedin-crossclimb.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Luck be a Landlord
   slug: luck-be-a-landlord
   family: build-sim
@@ -49620,6 +50120,11 @@ help-window:
   family: grid-platformer
   url: https://beepyeah.itch.io/stackrobats
   file: games/grid-platformer/stackrobats.md
+- game: Stencil Revamped
+  slug: stencil-revamped
+  family: pencil-logic
+  url: https://hutt3.itch.io/stencil-revamped
+  file: games/pencil-logic/stencil-revamped.md
 - game: Stratego (Стратего)
   slug: stratego
   family: hidden-deduction
@@ -49720,6 +50225,11 @@ help-window:
   family: hidden-deduction
   url: https://en.wikipedia.org/wiki/The_Fury_of_Dracula
   file: games/hidden-deduction/fury-of-dracula.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Isle of Cats
   slug: the-isle-of-cats
   family: board-digital
@@ -50111,6 +50621,11 @@ hidden-under-block:
   family: maze-arcade
   url: https://snakegame.net/how-to-play-google-snake
   file: games/maze-arcade/google-snake.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: Joshua & the Battle of Jericho
   slug: joshua-battle-of-jericho
   family: dig-gravity
@@ -54841,6 +55356,11 @@ hp-damage:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Puzzle_%26_Dragons
   file: games/falling-match/puzzle-and-dragons.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: 'Puzzle Quest: Challenge of the Warlords'
   slug: puzzle-quest
   family: falling-match
@@ -56054,6 +56574,11 @@ impassable-cells:
   family: thinky
   url: https://joszs.itch.io/boxception
   file: games/thinky/boxception.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Bunny's Flowers
   slug: bunnys-flowers
   family: push-slide
@@ -56274,6 +56799,11 @@ impassable-cells:
   family: push-slide
   url: https://store.steampowered.com/app/1412610/Couch_Installation_Service/
   file: games/push-slide/couch-installation-service.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Creeper World
   slug: creeper-world
   family: tower-lanes
@@ -56694,6 +57224,11 @@ impassable-cells:
   family: push-slide
   url: https://store.steampowered.com/app/1289310/Helltaker/
   file: games/push-slide/helltaker.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: Hermit's New Home
   slug: hermits-new-home
   family: push-slide
@@ -57024,11 +57559,21 @@ impassable-cells:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Lode_Runner:_The_Legend_Returns
   file: games/grid-platformer/lode-runner-the-legend-returns.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
   url: https://store.steampowered.com/app/3629400/Loophole/
   file: games/thinky/loophole.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Lost in Cheese
   slug: lost-in-cheese
   family: push-slide
@@ -57289,6 +57834,11 @@ impassable-cells:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Nibbler_(video_game)
   file: games/maze-arcade/nibbler.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: OCTOPTICOM
   slug: octopticom
   family: connect-rotate
@@ -57314,6 +57864,11 @@ impassable-cells:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/One_Step_From_Eden
   file: games/tower-lanes/one-step-from-eden.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: OpenTTD / Transport Tycoon — залізничний шар (колія, сигнали, резервування)
   slug: openttd-rails
   family: build-sim
@@ -57334,6 +57889,11 @@ impassable-cells:
   family: thinky
   url: https://store.steampowered.com/app/499170/Order_of_the_Sinking_Star/
   file: games/thinky/order-of-the-sinking-star.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: Oxygen Not Included — клітинна фізика (гази, рідини, тепло)
   slug: oxygen-not-included-cells
   family: build-sim
@@ -57469,11 +58029,26 @@ impassable-cells:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushover (Push-Over)
   slug: pushover
   family: grid-platformer
   url: https://domino-chain.gitlab.io/
   file: games/grid-platformer/pushover.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzled (Joy Joy Kid)
   slug: puzzled
   family: falling-match
@@ -57539,6 +58114,16 @@ impassable-cells:
   family: thinky
   url: https://store.steampowered.com/app/497780/Recursed/
   file: games/thinky/recursed.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
@@ -57549,6 +58134,11 @@ impassable-cells:
   family: pencil-logic
   url: https://puzz.link/rules.html?remlen
   file: games/pencil-logic/remembered-length.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Revenge of the Titans
   slug: revenge-of-the-titans
   family: tower-lanes
@@ -57849,6 +58439,11 @@ impassable-cells:
   family: tactics
   url: https://en.wikipedia.org/wiki/Squad_Leader
   file: games/tactics/squad-leader.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -57989,6 +58584,11 @@ impassable-cells:
   family: tactics
   url: https://sinisterdesign.net/telepath-tactics-24-tips-for-survival
   file: games/tactics/telepath-tactics.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Terra Nil
   slug: terra-nil
   family: build-sim
@@ -58034,6 +58634,11 @@ impassable-cells:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: The Machine's Garden
   slug: the-machines-garden
   family: connect-rotate
@@ -58349,6 +58954,11 @@ impassable-cells:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: ZZT
   slug: zzt
   family: maze-arcade
@@ -59826,6 +60436,11 @@ in-game-editor:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Puzzle_Bobble
   file: games/falling-match/puzzle-bobble.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzznic
   slug: puzznic
   family: falling-match
@@ -59981,6 +60596,11 @@ in-game-editor:
   family: build-sim
   url: https://en.wikipedia.org/wiki/SimCity_2000
   file: games/build-sim/simcity-2000.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Sokoban (Сокобан)
   slug: sokoban
   family: push-slide
@@ -60001,6 +60621,11 @@ in-game-editor:
   family: dig-gravity
   url: https://tinysubversions.com/spelunkyGen/
   file: games/dig-gravity/spelunky.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Station to Station
   slug: station-to-station
   family: connect-rotate
@@ -60878,6 +61503,11 @@ inertia-slide:
   family: push-slide
   url: https://toombler.itch.io/headlong-hunt
   file: games/push-slide/headlong-hunt.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: Hermit's New Home
   slug: hermits-new-home
   family: push-slide
@@ -61028,6 +61658,11 @@ inertia-slide:
   family: thinky
   url: https://store.steampowered.com/app/2848800/Pup_Champs/
   file: games/thinky/pup-champs.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quadrata
   slug: quadrata
   family: thinky
@@ -61123,6 +61758,11 @@ inertia-slide:
   family: push-slide
   url: https://en.wikipedia.org/wiki/The_Brainies
   file: games/push-slide/the-brainies.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: Tomb of the Mask
   slug: tomb-of-the-mask
   family: push-slide
@@ -62913,6 +63553,11 @@ inventory-items:
   family: falling-match
   url: https://puyonexus.com/wiki/Puyo_Puyo_Tetris
   file: games/falling-match/puyo-puyo-tetris.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: 'Puzzle Quest: Challenge of the Warlords'
   slug: puzzle-quest
   family: falling-match
@@ -63844,6 +64489,11 @@ inventory-limit:
   family: roguelike
   url: https://setsideb.com/?p=1306
   file: games/roguelike/omega.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: POUND SAND
   slug: pound-sand
   family: dig-gravity
@@ -65111,6 +65761,11 @@ item-pickup:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=6841210
   file: games/thinky/lime-rick.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Live Wire!
   slug: live-wire
   family: maze-arcade
@@ -65346,6 +66001,11 @@ item-pickup:
   family: roguelike
   url: https://setsideb.com/?p=1306
   file: games/roguelike/omega.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Orcs Must Die!
   slug: orcs-must-die
   family: tower-lanes
@@ -65431,6 +66091,11 @@ item-pickup:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)
   file: games/grid-platformer/prince-of-persia.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Pâquerette Down the Bunburrows
   slug: paquerette-down-the-bunburrows
   family: push-slide
@@ -65486,6 +66151,11 @@ item-pickup:
   family: thinky
   url: https://store.steampowered.com/app/497780/Recursed/
   file: games/thinky/recursed.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Repton 1–3
   slug: repton
   family: dig-gravity
@@ -65616,11 +66286,21 @@ item-pickup:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Snake_Rattle_%27n%27_Roll
   file: games/maze-arcade/snake-rattle-n-roll.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
 - game: Snekcross
   slug: snekcross
   family: thinky
   url: https://justcamh.itch.io/snekcross
   file: games/thinky/snekcross.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -66408,6 +67088,11 @@ key-and-door:
   family: grid-platformer
   url: https://store.steampowered.com/app/792710/Levelhead/
   file: games/grid-platformer/levelhead.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: 'Magic Tower: Legion (军团魔塔)'
   slug: magic-tower-legion
   family: roguelike
@@ -66488,6 +67173,11 @@ key-and-door:
   family: maze-arcade
   url: https://c64.krissz.hu/oh-mummy/play-online
   file: games/maze-arcade/oh-mummy.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Oxyd (+ Enigma)
   slug: oxyd
   family: connect-rotate
@@ -66723,6 +67413,11 @@ key-and-door:
   family: roguelike
   url: https://hazelstorm.itch.io/vapormancer
   file: games/roguelike/vapormancer.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Where's My Egg?
   slug: wheres-my-egg
   family: push-slide
@@ -67119,6 +67814,11 @@ keyboard-controls:
   family: thinky
   url: https://joszs.itch.io/boxception
   file: games/thinky/boxception.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Building Walk (ビルウォーク)
   slug: building-walk
   family: pencil-logic
@@ -67309,6 +68009,11 @@ keyboard-controls:
   family: pencil-logic
   url: https://puzz.link/rules.html?country
   file: games/pencil-logic/country-road.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Crazy Arcade BnB (Bomb and Bubbles)
   slug: crazy-arcade-bnb
   family: maze-arcade
@@ -67729,6 +68434,11 @@ keyboard-controls:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Hatris
   file: games/falling-match/hatris.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Hazard Pay
   slug: hazard-pay
   family: push-slide
@@ -67859,6 +68569,11 @@ keyboard-controls:
   family: push-slide
   url: https://monakrom.itch.io/imprisoned
   file: games/push-slide/imprisoned.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Infiniminer
   slug: infiniminer
   family: dig-gravity
@@ -68094,6 +68809,11 @@ keyboard-controls:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=6841210
   file: games/thinky/lime-rick.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: LinkedIn Crossclimb
   slug: linkedin-crossclimb
   family: word-number
@@ -68124,6 +68844,11 @@ keyboard-controls:
   family: pencil-logic
   url: https://store.steampowered.com/app/3816700/Logic_Bombs/
   file: games/pencil-logic/logic-bombs.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Look-Air (るっくえあ)
   slug: look-air
   family: pencil-logic
@@ -68434,6 +69159,11 @@ keyboard-controls:
   family: roguelike
   url: https://indiegamereviewer.com/?p=20451
   file: games/roguelike/not-the-robots.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Number Munchers / Word Munchers
   slug: number-munchers
   family: word-number
@@ -68469,6 +69199,11 @@ keyboard-controls:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Wanrumuwandoa/index.htm
   file: games/pencil-logic/one-room-one-door.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Orakyubu
   slug: orakyubu
   family: thinky
@@ -68484,6 +69219,11 @@ keyboard-controls:
   family: build-sim
   url: http://earslap.com/page/otomata.html
   file: games/build-sim/otomata.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: OxRox
   slug: oxrox
   family: dig-gravity
@@ -68674,16 +69414,31 @@ keyboard-controls:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushing It
   slug: pushing-it
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=2fe3172d2b9fe684977d184f1b6226d5
   file: games/push-slide/pushing-it.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
 - game: Puyo Puyo (Пуйо Пуйо)
   slug: puyo-puyo
   family: falling-match
   url: https://puyonexus.com/wiki/Basic_rules
   file: games/falling-match/puyo-puyo.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzle Link (Renketsu Puzzle Tsunagete Pon!)
   slug: puzzle-link
   family: falling-match
@@ -68709,6 +69464,11 @@ keyboard-controls:
   family: falling-match
   url: https://games.speccy.cz/data/info/Puzznic.txt
   file: games/falling-match/puzznic.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Pâquerette Down the Bunburrows
   slug: paquerette-down-the-bunburrows
   family: push-slide
@@ -68774,11 +69534,26 @@ keyboard-controls:
   family: thinky
   url: https://store.steampowered.com/app/497780/Recursed/
   file: games/thinky/recursed.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
   url: https://parachor.itch.io/reliquiapark
   file: games/thinky/reliquia-park.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Remote Planets
   slug: remote-planets
   family: push-slide
@@ -69054,11 +69829,26 @@ keyboard-controls:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
   url: https://justcamh.itch.io/snekcross
   file: games/thinky/snekcross.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -69159,6 +69949,11 @@ keyboard-controls:
   family: word-number
   url: https://squaredle.app
   file: games/word-number/squaredle.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -69369,6 +70164,11 @@ keyboard-controls:
   family: roguelike
   url: https://en.wikipedia.org/wiki/Telengard
   file: games/roguelike/telengard.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Temple of Snek
   slug: temple-of-snek
   family: thinky
@@ -69479,6 +70279,21 @@ keyboard-controls:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Observer's Paradox
   slug: the-observers-paradox
   family: thinky
@@ -69494,6 +70309,11 @@ keyboard-controls:
   family: thinky
   url: https://store.steampowered.com/app/3219580/
   file: games/thinky/theta-and-paralldox-on-worldlines.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Threes!
   slug: threes
   family: falling-match
@@ -69539,6 +70359,11 @@ keyboard-controls:
   family: pencil-logic
   url: https://puzz.link/rules.html?trainstations
   file: games/pencil-logic/train-stations.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tres Undos
   slug: tres-undos
   family: thinky
@@ -69619,6 +70444,11 @@ keyboard-controls:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -69769,6 +70599,11 @@ keyboard-controls:
   family: falling-match
   url: https://www.mariowiki.com/Yoshi%27s_Cookie
   file: games/falling-match/yoshis-cookie.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: You Are The Code
   slug: you-are-the-code
   family: program-robots
@@ -69834,6 +70669,11 @@ keyboard-controls:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=b8f93072878708ce91fb3e5126a02b0b
   file: games/thinky/increpare-micro-puzzles.md
+- game: loopmaker
+  slug: loopmaker
+  family: pencil-logic
+  url: https://torcado.itch.io/loopmaker
+  file: games/pencil-logic/loopmaker.md
 - game: micro6an
   slug: micro6an
   family: push-slide
@@ -70316,6 +71156,11 @@ language-picker:
   family: connect-rotate
   url: https://store.steampowered.com/app/3419850/Trackastrophe/
   file: games/connect-rotate/trackastrophe.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Wordatro!
   slug: wordatro
   family: word-number
@@ -71479,6 +72324,11 @@ leaderboard:
   family: word-number
   url: https://store.steampowered.com/app/3618850/Pronoun_Palace/
   file: games/word-number/pronoun-palace.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzle Link (Renketsu Puzzle Tsunagete Pon!)
   slug: puzzle-link
   family: falling-match
@@ -74388,6 +75238,11 @@ level-exchange:
   family: connect-rotate
   url: https://irregularhex.itch.io/shareflakes
   file: games/connect-rotate/shareflakes.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Sokoban (Сокобан)
   slug: sokoban
   family: push-slide
@@ -74814,6 +75669,11 @@ level-from-txt:
   family: thinky
   url: https://gate.itch.io/swapbot
   file: games/thinky/swapbot.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: That Gravity Glow
   slug: that-gravity-glow
   family: grid-platformer
@@ -74824,6 +75684,11 @@ level-from-txt:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: Theseus and the Minotaur (Тесей і Мінотавр)
   slug: theseus-and-the-minotaur
   family: roguelike
@@ -75418,6 +76283,11 @@ level-select:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Bejeweled_3
   file: games/falling-match/bejeweled.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Blast One Standing
   slug: blast-one-standing
   family: push-slide
@@ -75898,6 +76768,11 @@ level-select:
   family: falling-match
   url: https://en.wikipedia.org/wiki/I.Q.:_Intelligent_Qube
   file: games/falling-match/intelligent-qube.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Infinifactory
   slug: infinifactory
   family: program-robots
@@ -76043,6 +76918,11 @@ level-select:
   family: pencil-logic
   url: https://store.steampowered.com/app/3816700/Logic_Bombs/
   file: games/pencil-logic/logic-bombs.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -76193,6 +77073,11 @@ level-select:
   family: connect-rotate
   url: https://store.steampowered.com/app/943190/OCTOPTICOM/
   file: games/connect-rotate/octopticom.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Opus Magnum
   slug: opus-magnum
   family: program-robots
@@ -76308,6 +77193,11 @@ level-select:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Puzzle_Bobble
   file: games/falling-match/puzzle-bobble.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzle Link (Renketsu Puzzle Tsunagete Pon!)
   slug: puzzle-link
   family: falling-match
@@ -76483,6 +77373,11 @@ level-select:
   family: push-slide
   url: https://www.imore.com/slayaway-camp-game-guide
   file: games/push-slide/slayaway-camp.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: SokoChess (і SokoChess White / Black)
   slug: sokochess
   family: push-slide
@@ -76538,11 +77433,21 @@ level-select:
   family: thinky
   url: https://spooky.express/
   file: games/thinky/spooky-express.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: SquareCells
   slug: squarecells
   family: pencil-logic
   url: https://store.steampowered.com/app/416770/SquareCells/
   file: games/pencil-logic/squarecells.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stack Machines
   slug: stack-machines
   family: program-robots
@@ -76638,6 +77543,11 @@ level-select:
   family: dig-gravity
   url: https://en.wikipedia.org/wiki/Teardown_(video_game)
   file: games/dig-gravity/teardown.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Tempest
   slug: tempest
   family: maze-arcade
@@ -76663,6 +77573,11 @@ level-select:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/The_Battle_Cats
   file: games/tower-lanes/the-battle-cats.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Snake Is the Tower
   slug: the-snake-is-the-tower
   family: maze-arcade
@@ -76738,6 +77653,11 @@ level-select:
   family: connect-rotate
   url: https://store.steampowered.com/app/2390520/Trans_Neuronica/
   file: games/connect-rotate/trans-neuronica.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tres Undos
   slug: tres-undos
   family: thinky
@@ -76798,6 +77718,11 @@ level-select:
   family: program-robots
   url: https://store.steampowered.com/app/3623200/Upalu_Mundi/
   file: games/program-robots/upalu-mundi.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: WOIM
   slug: woim
   family: thinky
@@ -77760,6 +78685,11 @@ level-unlock:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Bad_Hotel
   file: games/tower-lanes/bad-hotel.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Big Pharma
   slug: big-pharma
   family: build-sim
@@ -78410,6 +79340,11 @@ level-unlock:
   family: connect-rotate
   url: https://store.steampowered.com/app/943190/OCTOPTICOM/
   file: games/connect-rotate/octopticom.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Opus Magnum
   slug: opus-magnum
   family: program-robots
@@ -78635,6 +79570,16 @@ level-unlock:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -78695,6 +79640,11 @@ level-unlock:
   family: tactics
   url: https://github.com/breakid/Spybotics-The-Nightfall-Incident
   file: games/tactics/spybot-nightfall.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -78770,6 +79720,11 @@ level-unlock:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/The_Battle_Cats
   file: games/tower-lanes/the-battle-cats.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Last Guy
   slug: the-last-guy
   family: maze-arcade
@@ -78905,6 +79860,11 @@ level-unlock:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/Unstoppable_Gorg
   file: games/tower-lanes/unstoppable-gorg.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Water Sort / Ball Sort Puzzle (сортування кольорів у пробірках)
   slug: water-sort
   family: falling-match
@@ -79683,6 +80643,11 @@ line-sum-clue:
   family: pencil-logic
   url: https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/tents.html
   file: games/pencil-logic/tents.md
+- game: The Domino Lockpicking Company
+  slug: domino-lockpicking-company
+  family: pencil-logic
+  url: https://garth-sidious.itch.io/domino-lockpicking-company
+  file: games/pencil-logic/domino-lockpicking-company.md
 - game: Tilepaint (タイルペイント, Tairupeinto)
   slug: tilepaint
   family: pencil-logic
@@ -81081,6 +82046,11 @@ main-menu:
   family: hidden-deduction
   url: https://en.wikipedia.org/wiki/The_Fury_of_Dracula
   file: games/hidden-deduction/fury-of-dracula.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Ouroboros King
   slug: ouroboros-king
   family: chess-abstract
@@ -81698,6 +82668,11 @@ map-window:
   family: tactics
   url: https://en.wikipedia.org/wiki/Laser_Squad
   file: games/tactics/laser-squad.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Rytmos
   slug: rytmos
   family: connect-rotate
@@ -81783,6 +82758,11 @@ map-window:
   family: pencil-logic
   url: https://store.steampowered.com/app/4160210/The_Artisan_of_Glimmith/
   file: games/pencil-logic/the-artisan-of-glimmith.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Machine's Garden
   slug: the-machines-garden
   family: connect-rotate
@@ -81919,6 +82899,11 @@ markup-validity:
   family: pencil-logic
   url: https://puzz.link/rules.html?context
   file: games/pencil-logic/context.md
+- game: Counterfill
+  slug: counterfill
+  family: pencil-logic
+  url: https://permatemp.itch.io/counterfill
+  file: games/pencil-logic/counterfill.md
 - game: Country Road
   slug: country-road
   family: pencil-logic
@@ -82209,6 +83194,11 @@ markup-validity:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Rukkuea/index.htm
   file: games/pencil-logic/look-air.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Magic and Latin squares (Магічний і латинський квадрати)
   slug: magic-latin-squares
   family: pencil-logic
@@ -82459,6 +83449,11 @@ markup-validity:
   family: pencil-logic
   url: https://www.gmpuzzles.com/blog/statue-park-rules-and-info/
   file: games/pencil-logic/statue-park.md
+- game: Stencil Revamped
+  slug: stencil-revamped
+  family: pencil-logic
+  url: https://hutt3.itch.io/stencil-revamped
+  file: games/pencil-logic/stencil-revamped.md
 - game: Stitches (Стібки)
   slug: stitches
   family: pencil-logic
@@ -82599,6 +83594,11 @@ markup-validity:
   family: pencil-logic
   url: https://store.steampowered.com/app/4160210/The_Artisan_of_Glimmith/
   file: games/pencil-logic/the-artisan-of-glimmith.md
+- game: The Domino Lockpicking Company
+  slug: domino-lockpicking-company
+  family: pencil-logic
+  url: https://garth-sidious.itch.io/domino-lockpicking-company
+  file: games/pencil-logic/domino-lockpicking-company.md
 - game: Tilepaint (タイルペイント, Tairupeinto)
   slug: tilepaint
   family: pencil-logic
@@ -82684,6 +83684,11 @@ markup-validity:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Ziegelmauer/index.htm
   file: games/pencil-logic/ziegelmauer.md
+- game: loopmaker
+  slug: loopmaker
+  family: pencil-logic
+  url: https://torcado.itch.io/loopmaker
+  file: games/pencil-logic/loopmaker.md
 - game: puzz.link (pzprjs / pzprv3)
   slug: puzz-link
   family: pencil-logic
@@ -84956,6 +85961,11 @@ mirror-reflect:
   family: push-slide
   url: https://randomerz.itch.io/slider
   file: games/push-slide/slider.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: SteamWorld Heist
   slug: steamworld-heist
   family: tactics
@@ -86499,6 +87509,11 @@ move-4dir:
   family: thinky
   url: https://joszs.itch.io/boxception
   file: games/thinky/boxception.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Bunny's Flowers
   slug: bunnys-flowers
   family: push-slide
@@ -86654,6 +87669,11 @@ move-4dir:
   family: push-slide
   url: https://store.steampowered.com/app/1412610/Couch_Installation_Service/
   file: games/push-slide/couch-installation-service.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Crazy Arcade BnB (Bomb and Bubbles)
   slug: crazy-arcade-bnb
   family: maze-arcade
@@ -87104,6 +88124,11 @@ move-4dir:
   family: push-slide
   url: https://monakrom.itch.io/imprisoned
   file: games/push-slide/imprisoned.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Inner Tao
   slug: inner-tao
   family: thinky
@@ -87269,6 +88294,11 @@ move-4dir:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Lode_Runner:_The_Legend_Returns
   file: games/grid-platformer/lode-runner-the-legend-returns.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -87484,6 +88514,11 @@ move-4dir:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca
   file: games/push-slide/newtons-crates.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Number Munchers / Word Munchers
   slug: number-munchers
   family: word-number
@@ -87514,6 +88549,11 @@ move-4dir:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/One_Step_From_Eden
   file: games/tower-lanes/one-step-from-eden.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Orakyubu
   slug: orakyubu
   family: thinky
@@ -87524,6 +88564,11 @@ move-4dir:
   family: thinky
   url: https://store.steampowered.com/app/499170/Order_of_the_Sinking_Star/
   file: games/thinky/order-of-the-sinking-star.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: OxRox
   slug: oxrox
   family: dig-gravity
@@ -87639,6 +88684,11 @@ move-4dir:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushing It
   slug: pushing-it
   family: push-slide
@@ -87649,6 +88699,16 @@ move-4dir:
   family: grid-platformer
   url: https://domino-chain.gitlab.io/
   file: games/grid-platformer/pushover.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Pâquerette Down the Bunburrows
   slug: paquerette-down-the-bunburrows
   family: push-slide
@@ -87699,11 +88759,26 @@ move-4dir:
   family: roguelike
   url: https://torcado.itch.io/rat-king
   file: games/roguelike/rat-king.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
   url: https://parachor.itch.io/reliquiapark
   file: games/thinky/reliquia-park.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Remote Planets
   slug: remote-planets
   family: push-slide
@@ -87839,11 +88914,26 @@ move-4dir:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
   url: https://justcamh.itch.io/snekcross
   file: games/thinky/snekcross.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -87934,6 +89024,11 @@ move-4dir:
   family: tactics
   url: https://github.com/breakid/Spybotics-The-Nightfall-Incident
   file: games/tactics/spybot-nightfall.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stamp Collecting on Planet Q
   slug: stamp-collecting-on-planet-q
   family: thinky
@@ -88009,6 +89104,11 @@ move-4dir:
   family: roguelike
   url: https://en.wikipedia.org/wiki/Telengard
   file: games/roguelike/telengard.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Temple of Snek
   slug: temple-of-snek
   family: thinky
@@ -88059,6 +89159,21 @@ move-4dir:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Miner Was Replaced
   slug: the-miner-was-replaced
   family: program-robots
@@ -88094,6 +89209,11 @@ move-4dir:
   family: thinky
   url: https://store.steampowered.com/app/3219580/
   file: games/thinky/theta-and-paralldox-on-worldlines.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Three Musketeers (Три мушкетери)
   slug: three-musketeers
   family: chess-abstract
@@ -88149,6 +89269,11 @@ move-4dir:
   family: roguelike
   url: https://store.steampowered.com/app/3962750/Towers_of_Scale/
   file: games/roguelike/towers-of-scale.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tres Undos
   slug: tres-undos
   family: thinky
@@ -88189,6 +89314,11 @@ move-4dir:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -88304,6 +89434,11 @@ move-4dir:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: Yu-Gi-Oh! Dungeon Dice Monsters
   slug: dungeon-dice-monsters
   family: tactics
@@ -89327,6 +90462,11 @@ move-by-input:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Booty_(video_game)
   file: games/grid-platformer/booty.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Bumpy
   slug: bumpy
   family: grid-platformer
@@ -89717,6 +90857,11 @@ move-by-input:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=6841210
   file: games/thinky/lime-rick.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Live Wire!
   slug: live-wire
   family: maze-arcade
@@ -90328,6 +91473,11 @@ move-counter:
   family: dig-gravity
   url: https://en.wikipedia.org/wiki/Banana_(1986_video_game)
   file: games/dig-gravity/banana.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Block in the Lock
   slug: block-in-the-lock
   family: push-slide
@@ -90348,6 +91498,11 @@ move-counter:
   family: push-slide
   url: https://store.steampowered.com/app/1412610/Couch_Installation_Service/
   file: games/push-slide/couch-installation-service.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Desperatea
   slug: desperatea
   family: push-slide
@@ -90544,6 +91699,11 @@ move-limit:
   family: push-slide
   url: https://rollic.helpshift.com/hc/en/24-color-block-jam/faq/1234-obstacles-in-color-block-jam/
   file: games/push-slide/color-block-jam.md
+- game: Counterfill
+  slug: counterfill
+  family: pencil-logic
+  url: https://permatemp.itch.io/counterfill
+  file: games/pencil-logic/counterfill.md
 - game: Croquet Conundrum
   slug: croquet-conundrum
   family: thinky
@@ -90644,6 +91804,11 @@ move-limit:
   family: connect-rotate
   url: https://yppedia.puzzlepirates.com/Alchemistry
   file: games/connect-rotate/puzzle-pirates-alchemistry.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quadrata
   slug: quadrata
   family: thinky
@@ -91547,6 +92712,11 @@ movement-animation:
   family: thinky
   url: https://joszs.itch.io/boxception
   file: games/thinky/boxception.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Camel Up
   slug: camel-up
   family: board-digital
@@ -91757,6 +92927,11 @@ movement-animation:
   family: connect-rotate
   url: https://ravensisle.itch.io/lasergoose
   file: games/connect-rotate/lasergoose.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Lost in Cheese
   slug: lost-in-cheese
   family: push-slide
@@ -91907,6 +93082,11 @@ movement-animation:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
@@ -91952,6 +93132,11 @@ movement-animation:
   family: thinky
   url: https://en.wikipedia.org/wiki/Stephen%27s_Sausage_Roll
   file: games/thinky/stephens-sausage-roll.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: Threes!
   slug: threes
   family: falling-match
@@ -92373,6 +93558,11 @@ multi-cell-size:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Head_over_Heels_(video_game)
   file: games/grid-platformer/head-over-heels.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: Hermit's New Home
   slug: hermits-new-home
   family: push-slide
@@ -92568,6 +93758,11 @@ multi-cell-size:
   family: push-slide
   url: https://store.steampowered.com/app/894430/
   file: games/push-slide/push-blox.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushmo / Pullblox (引ク押ス) + Crashmo
   slug: pushmo
   family: grid-platformer
@@ -92578,11 +93773,21 @@ multi-cell-size:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Pushmo_World
   file: games/grid-platformer/pushmo-world-stretchmo.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
 - game: Puyo Puyo (Пуйо Пуйо)
   slug: puyo-puyo
   family: falling-match
   url: https://puyonexus.com/wiki/Basic_rules
   file: games/falling-match/puyo-puyo.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzzled (Joy Joy Kid)
   slug: puzzled
   family: falling-match
@@ -92593,6 +93798,11 @@ multi-cell-size:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Rebuild_3:_Gangs_of_Deadsville
   file: games/build-sim/rebuild-3.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
 - game: Resident Evil 4 (attaché case)
   slug: re4-attache-case
   family: build-sim
@@ -92648,6 +93858,11 @@ multi-cell-size:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Sokobond
   slug: sokobond
   family: thinky
@@ -92773,6 +93988,11 @@ multi-cell-size:
   family: tower-lanes
   url: https://loadlastsave.substack.com/p/the-bazaar-review
   file: games/tower-lanes/the-bazaar.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Settlers II (Die Siedler II)
   slug: settlers-2
   family: build-sim
@@ -92783,6 +94003,11 @@ multi-cell-size:
   family: build-sim
   url: https://en.wikipedia.org/wiki/Theme_Hospital
   file: games/build-sim/theme-hospital.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Timberborn
   slug: timberborn
   family: build-sim
@@ -92833,6 +94058,11 @@ multi-cell-size:
   family: build-sim
   url: https://store.steampowered.com/app/1411740/Urbek_City_Builder/
   file: games/build-sim/urbek-city-builder.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -93025,6 +94255,11 @@ music-toggle:
   family: falling-match
   url: https://apps.apple.com/cz/app/just-get-10/id933122979
   file: games/falling-match/just-get-10.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Manic Miner
   slug: manic-miner
   family: grid-platformer
@@ -93065,6 +94300,11 @@ music-toggle:
   family: build-sim
   url: https://archive.org/details/Mac_SimEarth_manual
   file: games/build-sim/simearth.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Spy vs. Spy
   slug: spy-vs-spy
   family: maze-arcade
@@ -94336,6 +95576,11 @@ no-reverse-turn:
   family: maze-arcade
   url: https://atariage.com/manual_html_page.php?SoftwareLabelID=535
   file: games/maze-arcade/surround.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: Woodworm
   slug: woodworm
   family: thinky
@@ -96035,6 +97280,11 @@ orientation-state:
   family: build-sim
   url: http://earslap.com/page/otomata.html
   file: games/build-sim/otomata.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: Pipe Push Paradise
   slug: pipe-push-paradise
   family: push-slide
@@ -96175,6 +97425,11 @@ orientation-state:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: shapez
   slug: shapez
   family: build-sim
@@ -96231,6 +97486,11 @@ particles:
   family: dig-gravity
   url: https://www.liero.be/THE_OFFICIAL_LIERO_FAQ.txt
   file: games/dig-gravity/liero.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Magicube
   slug: magicube
   family: grid-platformer
@@ -96271,6 +97531,11 @@ particles:
   family: push-slide
   url: https://torcado.itch.io/ssspicy
   file: games/push-slide/ssspicy.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
@@ -96306,6 +97571,11 @@ particles:
   family: dig-gravity
   url: https://petri-dish-games.itch.io/teztlotzl
   file: games/dig-gravity/teztlotzl.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Powder Toy
   slug: the-powder-toy
   family: dig-gravity
@@ -96472,6 +97742,11 @@ party-switch:
   family: thinky
   url: https://store.steampowered.com/app/2848800/Pup_Champs/
   file: games/thinky/pup-champs.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Quadrax
   slug: quadrax
   family: grid-platformer
@@ -96487,6 +97762,11 @@ party-switch:
   family: build-sim
   url: https://oldergeeks.com/downloads/files/SimAnt-The-Electronic-Ant-Colony_Manual_DOS_EN.pdf
   file: games/build-sim/simant.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
 - game: Sokoboxes Duo
   slug: sokoboxes-duo
   family: push-slide
@@ -96512,6 +97792,11 @@ party-switch:
   family: thinky
   url: https://store.steampowered.com/app/1303950/Toodee_and_Topdee/
   file: games/thinky/toodee-and-topdee.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Two Worlds
   slug: two-worlds
   family: thinky
@@ -97126,6 +98411,11 @@ path-drawing:
   family: program-robots
   url: https://store.steampowered.com/app/1528120/ComPressure/
   file: games/program-robots/compressure.md
+- game: Counterfill
+  slug: counterfill
+  family: pencil-logic
+  url: https://permatemp.itch.io/counterfill
+  file: games/pencil-logic/counterfill.md
 - game: Country Road
   slug: country-road
   family: pencil-logic
@@ -97246,6 +98536,11 @@ path-drawing:
   family: thinky
   url: https://store.steampowered.com/app/1923790/Linelith
   file: games/thinky/linelith.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Mini Metro
   slug: mini-metro
   family: connect-rotate
@@ -97276,6 +98571,11 @@ path-drawing:
   family: pencil-logic
   url: https://puzz.link/rules.html?nagenawa
   file: games/pencil-logic/nagenawa.md
+- game: One to Three
+  slug: one-to-three
+  family: pencil-logic
+  url: https://parasectw.itch.io/one-to-three
+  file: games/pencil-logic/one-to-three.md
 - game: Oyakodori (Оякодорі, «Батьки й пташенята»)
   slug: oyakodori
   family: pencil-logic
@@ -97622,6 +98922,11 @@ path-preview:
   family: push-slide
   url: https://chz.itch.io/punt-mazes
   file: games/push-slide/punt-mazes.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Shadowrun Returns
   slug: shadowrun-returns
   family: tactics
@@ -97819,6 +99124,11 @@ pause-menu:
   family: thinky
   url: https://petpumpkin.itch.io/handshakes
   file: games/thinky/handshakes.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Imprisoned!
   slug: imprisoned
   family: push-slide
@@ -97949,6 +99259,11 @@ pause-menu:
   family: grid-platformer
   url: https://ja.wikipedia.org/wiki/すってはっくん
   file: games/grid-platformer/sutte-hakkun.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: Venom Sweep
   slug: venom-sweep
   family: hidden-deduction
@@ -99581,6 +100896,11 @@ piece-move-patterns:
   family: chess-abstract
   url: https://en.wikipedia.org/wiki/Chinese_checkers
   file: games/chess-abstract/halma-chinese-checkers.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: Heroes of Might and Magic III (Герої меча і магії III)
   slug: heroes-of-might-and-magic-3
   family: tactics
@@ -101967,6 +103287,11 @@ player-death:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Libble_Rabble
   file: games/maze-arcade/libble-rabble.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Lizzi Crossing
   slug: lizzi-crossing
   family: hidden-deduction
@@ -102317,6 +103642,11 @@ player-death:
   family: roguelike
   url: https://torcado.itch.io/rat-king
   file: games/roguelike/rat-king.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Repton 1–3
   slug: repton
   family: dig-gravity
@@ -103084,6 +104414,11 @@ polyomino-placement:
   family: build-sim
   url: https://backpackbattles.wiki.gg/wiki/Game_Mechanics
   file: games/build-sim/backpack-battles.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Block Blast! (і родина 1010! / Woodoku)
   slug: block-blast
   family: falling-match
@@ -103099,6 +104434,11 @@ polyomino-placement:
   family: board-digital
   url: https://rulespal.com/barenpark/rulebook
   file: games/board-digital/barenpark.md
+- game: CERT
+  slug: cert
+  family: pencil-logic
+  url: https://tjm35.itch.io/cert
+  file: games/pencil-logic/cert.md
 - game: Cathedral (Собор)
   slug: cathedral
   family: chess-abstract
@@ -105366,6 +106706,11 @@ pull-object:
   family: push-slide
   url: https://store.steampowered.com/app/1304610/Lab_Rat/
   file: games/push-slide/lab-rat.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Minecraft — редстоун
   slug: minecraft-redstone
   family: build-sim
@@ -105376,6 +106721,11 @@ pull-object:
   family: thinky
   url: https://store.steampowered.com/app/499170/Order_of_the_Sinking_Star/
   file: games/thinky/order-of-the-sinking-star.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: Pight
   slug: pight
   family: push-slide
@@ -105787,6 +107137,11 @@ push-object:
   family: push-slide
   url: https://store.steampowered.com/app/1412610/Couch_Installation_Service/
   file: games/push-slide/couch-installation-service.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Crystal Mines II
   slug: crystal-mines-ii
   family: dig-gravity
@@ -106132,6 +107487,11 @@ push-object:
   family: push-slide
   url: https://monakrom.itch.io/imprisoned
   file: games/push-slide/imprisoned.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Infinifactory
   slug: infinifactory
   family: program-robots
@@ -106277,6 +107637,11 @@ push-object:
   family: thinky
   url: https://clickmazes.itch.io/locknpin
   file: games/thinky/lock-and-pin.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -106432,6 +107797,11 @@ push-object:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca
   file: games/push-slide/newtons-crates.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Omniban
   slug: omniban
   family: thinky
@@ -106442,6 +107812,11 @@ push-object:
   family: thinky
   url: https://store.steampowered.com/app/3623490/
   file: games/thinky/one-more-button.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Orakyubu
   slug: orakyubu
   family: thinky
@@ -106452,6 +107827,11 @@ push-object:
   family: thinky
   url: https://store.steampowered.com/app/499170/Order_of_the_Sinking_Star/
   file: games/thinky/order-of-the-sinking-star.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: OxRox
   slug: oxrox
   family: dig-gravity
@@ -106532,6 +107912,11 @@ push-object:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushing It
   slug: pushing-it
   family: push-slide
@@ -106547,6 +107932,16 @@ push-object:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Pushmo_World
   file: games/grid-platformer/pushmo-world-stretchmo.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Puzznic
   slug: puzznic
   family: falling-match
@@ -106577,11 +107972,21 @@ push-object:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=ea5982c0e23eb7f892325d003423f65f
   file: games/push-slide/raking-sokoban.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
   url: https://parachor.itch.io/reliquiapark
   file: games/thinky/reliquia-park.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Remote Planets
   slug: remote-planets
   family: push-slide
@@ -106687,6 +108092,21 @@ push-object:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -106767,6 +108187,11 @@ push-object:
   family: dig-gravity
   url: https://tinysubversions.com/spelunkyGen/
   file: games/dig-gravity/spelunky.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -106852,6 +108277,11 @@ push-object:
   family: tactics
   url: https://sinisterdesign.net/telepath-tactics-24-tips-for-survival
   file: games/tactics/telepath-tactics.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: That Gravity Glow
   slug: that-gravity-glow
   family: grid-platformer
@@ -106872,6 +108302,21 @@ push-object:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Miner Was Replaced
   slug: the-miner-was-replaced
   family: program-robots
@@ -106892,6 +108337,11 @@ push-object:
   family: thinky
   url: https://store.steampowered.com/app/3219580/
   file: games/thinky/theta-and-paralldox-on-worldlines.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Tome Tumble Tournament
   slug: tome-tumble-tournament
   family: thinky
@@ -106917,6 +108367,11 @@ push-object:
   family: push-slide
   url: https://en.wikipedia.org/wiki/Train_shunting_puzzle
   file: games/push-slide/train-shunting-puzzle.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tres Undos
   slug: tres-undos
   family: thinky
@@ -106947,6 +108402,11 @@ push-object:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -107037,6 +108497,11 @@ push-object:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: ZZT
   slug: zzt
   family: maze-arcade
@@ -107213,6 +108678,11 @@ puzzle-select:
   family: pencil-logic
   url: https://www.krazydad.com/sudoku/
   file: games/pencil-logic/krazydad.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Marble Drop
   slug: marble-drop
   family: connect-rotate
@@ -108071,6 +109541,11 @@ reach-exit:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/BoxBoy!_(video_game)
   file: games/grid-platformer/boxboy.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: Bumpy
   slug: bumpy
   family: grid-platformer
@@ -108161,6 +109636,11 @@ reach-exit:
   family: connect-rotate
   url: https://www.youtube.com/watch?v=huIYCSDY8n8
   file: games/connect-rotate/cosmic-express.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Crazy Climber
   slug: crazy-climber
   family: grid-platformer
@@ -108471,6 +109951,11 @@ reach-exit:
   family: push-slide
   url: https://monakrom.itch.io/imprisoned
   file: games/push-slide/imprisoned.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Invisible, Inc.
   slug: invisible-inc
   family: tactics
@@ -108606,6 +110091,11 @@ reach-exit:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Lode_Runner:_The_Legend_Returns
   file: games/grid-platformer/lode-runner-the-legend-returns.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -108776,6 +110266,11 @@ reach-exit:
   family: roguelike
   url: https://indiegamereviewer.com/?p=20451
   file: games/roguelike/not-the-robots.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Nuns on the Run
   slug: nuns-on-the-run
   family: hidden-deduction
@@ -108796,6 +110291,11 @@ reach-exit:
   family: thinky
   url: https://store.steampowered.com/app/3623490/
   file: games/thinky/one-more-button.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Onitama
   slug: onitama
   family: chess-abstract
@@ -108881,6 +110381,11 @@ reach-exit:
   family: thinky
   url: https://store.steampowered.com/app/2683570/
   file: games/thinky/push-the-cat-with-wasd.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushmo / Pullblox (引ク押ス) + Crashmo
   slug: pushmo
   family: grid-platformer
@@ -108926,11 +110431,26 @@ reach-exit:
   family: thinky
   url: https://store.steampowered.com/app/497780/Recursed/
   file: games/thinky/recursed.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
 - game: Reflexions (YoYo Games)
   slug: reflexions
   family: connect-rotate
   url: https://www.pocketgamer.com/reflexions/review/
   file: games/connect-rotate/reflexions.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Ricochet Robots (Rasende Roboter)
   slug: ricochet-robots
   family: push-slide
@@ -109026,11 +110546,26 @@ reach-exit:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
   url: https://justcamh.itch.io/snekcross
   file: games/thinky/snekcross.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Solomon's Key
   slug: solomons-key
   family: grid-platformer
@@ -109066,6 +110601,11 @@ reach-exit:
   family: maze-arcade
   url: https://www.c64-wiki.com/wiki/Spy_vs._Spy
   file: games/maze-arcade/spy-vs-spy.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -109241,6 +110781,11 @@ reach-exit:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Void Stranger
   slug: void-stranger
   family: thinky
@@ -110210,6 +111755,11 @@ redo:
   family: roguelike
   url: https://hazelstorm.itch.io/vapormancer
   file: games/roguelike/vapormancer.md
+- game: loopmaker
+  slug: loopmaker
+  family: pencil-logic
+  url: https://torcado.itch.io/loopmaker
+  file: games/pencil-logic/loopmaker.md
 - game: puzz.link (pzprjs / pzprv3)
   slug: puzz-link
   family: pencil-logic
@@ -111912,6 +113462,11 @@ restart-level:
   family: thinky
   url: https://epicpikaguy.itch.io/bee-magic
   file: games/thinky/bee-magic.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: 'Billy Bumbum: A Cheeky Puzzler'
   slug: billy-bumbum
   family: push-slide
@@ -112262,6 +113817,11 @@ restart-level:
   family: thinky
   url: https://www.clickmazes.com/hattricks/hattricks.htm
   file: games/thinky/hat-tricks.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Headlong Hunt
   slug: headlong-hunt
   family: push-slide
@@ -112332,6 +113892,11 @@ restart-level:
   family: push-slide
   url: https://monakrom.itch.io/imprisoned
   file: games/push-slide/imprisoned.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: Is This Seat Taken?
   slug: is-this-seat-taken
   family: pencil-logic
@@ -112417,6 +113982,11 @@ restart-level:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=6841210
   file: games/thinky/lime-rick.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Liquidum
   slug: liquidum
   family: pencil-logic
@@ -112437,6 +114007,11 @@ restart-level:
   family: pencil-logic
   url: https://store.steampowered.com/app/3816700/Logic_Bombs/
   file: games/pencil-logic/logic-bombs.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -112567,6 +114142,11 @@ restart-level:
   family: pencil-logic
   url: https://sharkwithlasers.itch.io/nodes-of-a-feather
   file: games/pencil-logic/nodes-of-a-feather.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Omniban
   slug: omniban
   family: thinky
@@ -112577,6 +114157,11 @@ restart-level:
   family: thinky
   url: https://store.steampowered.com/app/3623490/
   file: games/thinky/one-more-button.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Orakyubu
   slug: orakyubu
   family: thinky
@@ -112587,6 +114172,11 @@ restart-level:
   family: thinky
   url: https://store.steampowered.com/app/499170/Order_of_the_Sinking_Star/
   file: games/thinky/order-of-the-sinking-star.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: Outpacked
   slug: outpacked
   family: board-digital
@@ -112707,11 +114297,26 @@ restart-level:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushing It
   slug: pushing-it
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=2fe3172d2b9fe684977d184f1b6226d5
   file: games/push-slide/pushing-it.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Pâquerette Down the Bunburrows
   slug: paquerette-down-the-bunburrows
   family: push-slide
@@ -112747,11 +114352,21 @@ restart-level:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=ea5982c0e23eb7f892325d003423f65f
   file: games/push-slide/raking-sokoban.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
 - game: Reflexions (YoYo Games)
   slug: reflexions
   family: connect-rotate
   url: https://www.pocketgamer.com/reflexions/review/
   file: games/connect-rotate/reflexions.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
@@ -112872,11 +114487,26 @@ restart-level:
   family: roguelike
   url: https://squaredev.itch.io/slidemaze
   file: games/roguelike/slidemaze.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
   url: https://justcamh.itch.io/snekcross
   file: games/thinky/snekcross.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -112937,6 +114567,11 @@ restart-level:
   family: pencil-logic
   url: https://store.steampowered.com/app/416770/SquareCells/
   file: games/pencil-logic/squarecells.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stackrobats
   slug: stackrobats
   family: grid-platformer
@@ -113032,6 +114667,11 @@ restart-level:
   family: push-slide
   url: https://bennyboybuggy.itch.io/tactic-toe
   file: games/push-slide/tactic-toe.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Tetromino Slide / Tetromino-Rutsch
   slug: tetromino-slide
   family: falling-match
@@ -113062,6 +114702,21 @@ restart-level:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Observer's Paradox
   slug: the-observers-paradox
   family: thinky
@@ -113072,6 +114727,11 @@ restart-level:
   family: thinky
   url: https://thinkycollective.itch.io/the-snake
   file: games/thinky/the-snake-that-eats-puzzle-game-mechanics.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Tome Tumble Tournament
   slug: tome-tumble-tournament
   family: thinky
@@ -113092,6 +114752,11 @@ restart-level:
   family: connect-rotate
   url: https://store.steampowered.com/app/3419850/Trackastrophe/
   file: games/connect-rotate/trackastrophe.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tres Undos
   slug: tres-undos
   family: thinky
@@ -113152,6 +114817,11 @@ restart-level:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -113222,6 +114892,11 @@ restart-level:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: You Are The Code
   slug: you-are-the-code
   family: program-robots
@@ -113298,6 +114973,11 @@ rewind:
   family: program-robots
   url: https://store.steampowered.com/app/1248420/Hexahedra/
   file: games/program-robots/hexahedra.md
+- game: Induction
+  slug: induction
+  family: thinky
+  url: https://store.steampowered.com/app/381890/Induction/
+  file: games/thinky/induction.md
 - game: 'Kaizen: A Factory Story'
   slug: kaizen-a-factory-story
   family: program-robots
@@ -113323,11 +115003,21 @@ rewind:
   family: tactics
   url: https://en.wikipedia.org/wiki/Tactics_Ogre
   file: games/tactics/tactics-ogre.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: Toki Tori 2 / Toki Tori 2+
   slug: toki-tori-2
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Toki_Tori_2
   file: games/grid-platformer/toki-tori-2.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: 'tower.defense(): Program The Fight'
   slug: tower-defense-program-the-fight
   family: program-robots
@@ -116270,6 +117960,11 @@ satisfy-constraints:
   family: hidden-deduction
   url: https://store.steampowered.com/app/1865060/
   file: games/hidden-deduction/14-minesweeper-variants.md
+- game: A Confusing Map
+  slug: a-confusing-map
+  family: thinky
+  url: https://ludipe.itch.io/a-confusing-map
+  file: games/thinky/a-confusing-map.md
 - game: A Little to the Left
   slug: a-little-to-the-left
   family: build-sim
@@ -116360,6 +118055,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://puzz.link/rules.html?bdwalk
   file: games/pencil-logic/building-walk.md
+- game: CERT
+  slug: cert
+  family: pencil-logic
+  url: https://tjm35.itch.io/cert
+  file: games/pencil-logic/cert.md
 - game: CIPHER ZERO
   slug: cipher-zero
   family: thinky
@@ -116420,6 +118120,11 @@ satisfy-constraints:
   family: connect-rotate
   url: https://www.youtube.com/watch?v=huIYCSDY8n8
   file: games/connect-rotate/cosmic-express.md
+- game: Counterfill
+  slug: counterfill
+  family: pencil-logic
+  url: https://permatemp.itch.io/counterfill
+  file: games/pencil-logic/counterfill.md
 - game: Country Road
   slug: country-road
   family: pencil-logic
@@ -116615,6 +118320,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/bridges.html
   file: games/pencil-logic/hashiwokakero.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Hebi-Ichigo (へびいちご)
   slug: hebi-ichigo
   family: pencil-logic
@@ -116810,6 +118520,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Rukkuea/index.htm
   file: games/pencil-logic/look-air.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Magic and Latin squares (Магічний і латинський квадрати)
   slug: magic-latin-squares
   family: pencil-logic
@@ -116935,6 +118650,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://www.janko.at/Raetsel/Wanrumuwandoa/index.htm
   file: games/pencil-logic/one-room-one-door.md
+- game: One to Three
+  slug: one-to-three
+  family: pencil-logic
+  url: https://parasectw.itch.io/one-to-three
+  file: games/pencil-logic/one-to-three.md
 - game: Outpacked
   slug: outpacked
   family: board-digital
@@ -117175,6 +118895,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://www.gmpuzzles.com/blog/statue-park-rules-and-info/
   file: games/pencil-logic/statue-park.md
+- game: Stencil Revamped
+  slug: stencil-revamped
+  family: pencil-logic
+  url: https://hutt3.itch.io/stencil-revamped
+  file: games/pencil-logic/stencil-revamped.md
 - game: Stitches (Стібки)
   slug: stitches
   family: pencil-logic
@@ -117325,6 +119050,11 @@ satisfy-constraints:
   family: pencil-logic
   url: https://store.steampowered.com/app/4160210/The_Artisan_of_Glimmith/
   file: games/pencil-logic/the-artisan-of-glimmith.md
+- game: The Domino Lockpicking Company
+  slug: domino-lockpicking-company
+  family: pencil-logic
+  url: https://garth-sidious.itch.io/domino-lockpicking-company
+  file: games/pencil-logic/domino-lockpicking-company.md
 - game: The Search for Planet X
   slug: the-search-for-planet-x
   family: hidden-deduction
@@ -117470,6 +119200,11 @@ satisfy-constraints:
   family: connect-rotate
   url: https://store.steampowered.com/app/499440/klocki/
   file: games/connect-rotate/klocki.md
+- game: loopmaker
+  slug: loopmaker
+  family: pencil-logic
+  url: https://torcado.itch.io/loopmaker
+  file: games/pencil-logic/loopmaker.md
 - game: omegasweeper
   slug: omegasweeper
   family: hidden-deduction
@@ -117856,6 +119591,11 @@ save-autosave:
   family: tactics
   url: https://en.wikipedia.org/wiki/The_Last_Spell
   file: games/tactics/the-last-spell.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: Threes!
   slug: threes
   family: falling-match
@@ -118908,6 +120648,11 @@ save-multi-slot:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/Pushmo
   file: games/grid-platformer/pushmo.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: RollerCoaster Tycoon
   slug: rollercoaster-tycoon
   family: build-sim
@@ -119094,6 +120839,11 @@ save-progress:
   family: thinky
   url: https://epicpikaguy.itch.io/bee-magic
   file: games/thinky/bee-magic.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: 'Billy Bumbum: A Cheeky Puzzler'
   slug: billy-bumbum
   family: push-slide
@@ -119404,6 +121154,11 @@ save-progress:
   family: thinky
   url: https://petpumpkin.itch.io/handshakes
   file: games/thinky/handshakes.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Heartlight
   slug: heartlight
   family: dig-gravity
@@ -119824,6 +121579,16 @@ save-progress:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -119874,6 +121639,11 @@ save-progress:
   family: thinky
   url: https://spooky.express/
   file: games/thinky/spooky-express.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: 'Spybot: The Nightfall Incident (Lego Spybotics)'
   slug: spybot-nightfall
   family: tactics
@@ -120170,6 +121940,11 @@ save-single-slot:
   family: roguelike
   url: https://github.com/svk/harmless7drl
   file: games/roguelike/harmless-7drl.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: IVAN (Iter Vehemens ad Necem)
   slug: ivan
   family: roguelike
@@ -121944,6 +123719,11 @@ selection-highlight:
   family: chess-abstract
   url: https://www.pokemon.com/us/strategy/prime-yourself-for-pokemon-duels
   file: games/chess-abstract/pokemon-duel.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quarto
   slug: quarto
   family: board-digital
@@ -122200,6 +123980,11 @@ self-collision:
   family: thinky
   url: https://store.steampowered.com/app/1208590/Temple_Of_Snek/
   file: games/thinky/temple-of-snek.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: The Snake Is the Tower
   slug: the-snake-is-the-tower
   family: maze-arcade
@@ -122587,6 +124372,11 @@ sequential-levels:
   family: falling-match
   url: https://www.148apps.com/reviews/beglitched-review/
   file: games/falling-match/beglitched.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Binary Land
   slug: binary-land
   family: maze-arcade
@@ -122927,6 +124717,16 @@ sequential-levels:
   family: push-slide
   url: https://store.steampowered.com/app/1412610/Couch_Installation_Service/
   file: games/push-slide/couch-installation-service.md
+- game: Counterfill
+  slug: counterfill
+  family: pencil-logic
+  url: https://permatemp.itch.io/counterfill
+  file: games/pencil-logic/counterfill.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Crazy Climber
   slug: crazy-climber
   family: grid-platformer
@@ -123487,6 +125287,11 @@ sequential-levels:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Hatris
   file: games/falling-match/hatris.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Hazard Pay
   slug: hazard-pay
   family: push-slide
@@ -123507,6 +125312,11 @@ sequential-levels:
   family: push-slide
   url: https://store.steampowered.com/app/1289310/Helltaker/
   file: games/push-slide/helltaker.md
+- game: Herd
+  slug: herd
+  family: push-slide
+  url: https://www.letibus.com/herd
+  file: games/push-slide/herd.md
 - game: HeroQuest + Space Hulk (настільні данжен-кроулери на сітці)
   slug: heroquest-space-hulk
   family: tactics
@@ -123902,6 +125712,11 @@ sequential-levels:
   family: connect-rotate
   url: https://www.c64-wiki.com/wiki/Log!cal
   file: games/connect-rotate/logical.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Loophole
   slug: loophole
   family: thinky
@@ -124267,6 +126082,11 @@ sequential-levels:
   family: roguelike
   url: https://indiegamereviewer.com/?p=20451
   file: games/roguelike/not-the-robots.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Number Munchers / Word Munchers
   slug: number-munchers
   family: word-number
@@ -124307,6 +126127,11 @@ sequential-levels:
   family: thinky
   url: https://store.steampowered.com/app/3623490/
   file: games/thinky/one-more-button.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Opus Magnum
   slug: opus-magnum
   family: program-robots
@@ -124562,6 +126387,11 @@ sequential-levels:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushing It
   slug: pushing-it
   family: push-slide
@@ -124577,6 +126407,11 @@ sequential-levels:
   family: grid-platformer
   url: https://domino-chain.gitlab.io/
   file: games/grid-platformer/pushover.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
 - game: Puzzle Bobble / Snood / Frozen Bubble
   slug: puzzle-bobble
   family: falling-match
@@ -124602,6 +126437,11 @@ sequential-levels:
   family: falling-match
   url: https://games.speccy.cz/data/info/Puzznic.txt
   file: games/falling-match/puzznic.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Q*bert
   slug: qbert
   family: maze-arcade
@@ -124707,6 +126547,11 @@ sequential-levels:
   family: connect-rotate
   url: https://www.pocketgamer.com/reflexions/review/
   file: games/connect-rotate/reflexions.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
@@ -124917,6 +126762,11 @@ sequential-levels:
   family: thinky
   url: https://en.wikipedia.org/wiki/Snakebird_(video_game)
   file: games/thinky/snakebird.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: SokoChess (і SokoChess White / Black)
   slug: sokochess
   family: push-slide
@@ -125007,6 +126857,11 @@ sequential-levels:
   family: thinky
   url: https://spooky.express/
   file: games/thinky/spooky-express.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: 'Spybot: The Nightfall Incident (Lego Spybotics)'
   slug: spybot-nightfall
   family: tactics
@@ -125072,6 +126927,11 @@ sequential-levels:
   family: tactics
   url: https://en.wikipedia.org/wiki/Steel_Panthers
   file: games/tactics/steel-panthers.md
+- game: Stencil Revamped
+  slug: stencil-revamped
+  family: pencil-logic
+  url: https://hutt3.itch.io/stencil-revamped
+  file: games/pencil-logic/stencil-revamped.md
 - game: Stephen's Sausage Roll
   slug: stephens-sausage-roll
   family: thinky
@@ -125187,6 +127047,11 @@ sequential-levels:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Targ_(video_game)
   file: games/maze-arcade/targ.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Tempest
   slug: tempest
   family: maze-arcade
@@ -125227,6 +127092,11 @@ sequential-levels:
   family: grid-platformer
   url: https://en.wikipedia.org/wiki/The_Bugs_Bunny_Crazy_Castle
   file: games/grid-platformer/bugs-bunny-crazy-castle.md
+- game: The Domino Lockpicking Company
+  slug: domino-lockpicking-company
+  family: pencil-logic
+  url: https://garth-sidious.itch.io/domino-lockpicking-company
+  file: games/pencil-logic/domino-lockpicking-company.md
 - game: The Flames
   slug: the-flames
   family: push-slide
@@ -125347,6 +127217,11 @@ sequential-levels:
   family: hidden-deduction
   url: https://celia14.itch.io/trapsweeper
   file: games/hidden-deduction/trapsweeper.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tres Undos
   slug: tres-undos
   family: thinky
@@ -125622,6 +127497,11 @@ sequential-levels:
   family: falling-match
   url: https://www.mariowiki.com/Yoshi%27s_Cookie
   file: games/falling-match/yoshis-cookie.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: You Are The Code
   slug: you-are-the-code
   family: program-robots
@@ -126159,6 +128039,11 @@ settings-window:
   family: pencil-logic
   url: https://store.steampowered.com/app/3816700/Logic_Bombs/
   file: games/pencil-logic/logic-bombs.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Luzhanqi (Лучжаньці, китайські армійські шахи)
   slug: luzhanqi
   family: hidden-deduction
@@ -126499,6 +128384,16 @@ settings-window:
   family: pencil-logic
   url: https://store.steampowered.com/app/4160210/The_Artisan_of_Glimmith/
   file: games/pencil-logic/the-artisan-of-glimmith.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The World Next Door
   slug: the-world-next-door
   family: falling-match
@@ -126680,6 +128575,11 @@ share-result:
   family: pencil-logic
   url: https://store.steampowered.com/app/2716690/Liquidum/
   file: games/pencil-logic/liquidum.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Mathler
   slug: mathler
   family: word-number
@@ -128533,6 +130433,11 @@ shop-catalog:
   family: chess-abstract
   url: https://www.pokemon.com/us/strategy/prime-yourself-for-pokemon-duels
   file: games/chess-abstract/pokemon-duel.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Quasimorph
   slug: quasimorph
   family: roguelike
@@ -129708,6 +131613,11 @@ single-loop-check:
   family: pencil-logic
   url: https://www.nikoli.co.jp/en/puzzles/kuralin/
   file: games/pencil-logic/kuralin.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Moon or Sun (月か太陽)
   slug: moon-or-sun
   family: pencil-logic
@@ -129799,6 +131709,11 @@ skip-level:
   family: thinky
   url: https://store.steampowered.com/app/3191170/Clovers_Quadrants/
   file: games/thinky/clovers-quadrants.md
+- game: Covemount
+  slug: covemount
+  family: thinky
+  url: https://hempuli.itch.io/covemount
+  file: games/thinky/covemount.md
 - game: Emeraldia
   slug: emeraldia
   family: falling-match
@@ -129849,6 +131764,11 @@ skip-level:
   family: grid-platformer
   url: https://store.steampowered.com/app/2462810/Ligo/
   file: games/grid-platformer/ligo.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Linelith
   slug: linelith
   family: thinky
@@ -129904,11 +131824,21 @@ skip-level:
   family: push-slide
   url: https://store.steampowered.com/app/2318680/
   file: games/push-slide/sokosolitaire.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: Stig
   slug: stig
   family: thinky
   url: https://store.steampowered.com/app/2834830/
   file: games/thinky/stig.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tumblestone
   slug: tumblestone
   family: falling-match
@@ -129925,6 +131855,11 @@ sound-effects:
   family: thinky
   url: https://coreyhardt.itch.io/4d
   file: games/thinky/4d-sokoban.md
+- game: A Confusing Map
+  slug: a-confusing-map
+  family: thinky
+  url: https://ludipe.itch.io/a-confusing-map
+  file: games/thinky/a-confusing-map.md
 - game: A Little to the Left
   slug: a-little-to-the-left
   family: build-sim
@@ -130005,6 +131940,11 @@ sound-effects:
   family: hidden-deduction
   url: https://en.wikipedia.org/wiki/Battleship_(game)
   file: games/hidden-deduction/battleship.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Berzerk
   slug: berzerk
   family: maze-arcade
@@ -130045,6 +131985,11 @@ sound-effects:
   family: push-slide
   url: https://clickmazes.itch.io/original-boxup
   file: games/push-slide/boxup.md
+- game: Bubble Sort (Patrick Traynor)
+  slug: bubble-sort
+  family: thinky
+  url: https://patrickgh3.itch.io/bubble-sort
+  file: games/thinky/bubble-sort.md
 - game: CIPHER ZERO
   slug: cipher-zero
   family: thinky
@@ -130525,6 +132470,11 @@ sound-effects:
   family: build-sim
   url: https://thesquaregroot.itch.io/sleeper-cells
   file: games/build-sim/sleeper-cells.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -130550,6 +132500,11 @@ sound-effects:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=4adc7b17c2c0449c3a8b6c730e8cbfc9
   file: games/thinky/soliquid.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: Squaredle
   slug: squaredle
   family: word-number
@@ -130620,6 +132575,11 @@ sound-effects:
   family: hidden-deduction
   url: https://store.steampowered.com/app/709920/
   file: games/hidden-deduction/tametsi.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: Temple of Snek
   slug: temple-of-snek
   family: thinky
@@ -130640,11 +132600,31 @@ sound-effects:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: TrapSweeper
   slug: trapsweeper
   family: hidden-deduction
   url: https://celia14.itch.io/trapsweeper
   file: games/hidden-deduction/trapsweeper.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Triga
   slug: triga
   family: thinky
@@ -130680,6 +132660,11 @@ sound-effects:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -132950,6 +134935,11 @@ stairs-levels:
   family: roguelike
   url: https://setsideb.com/?p=1306
   file: games/roguelike/omega.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: POWDER
   slug: powder
   family: roguelike
@@ -136483,6 +138473,11 @@ swipe-gestures:
   family: thinky
   url: https://clickmazes.itch.io/locknpin
   file: games/thinky/lock-and-pin.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Magic Chalkboards
   slug: magic-chalkboards
   family: thinky
@@ -136613,6 +138608,11 @@ swipe-gestures:
   family: word-number
   url: https://en.wikipedia.org/wiki/SpellTower
   file: games/word-number/spelltower.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: Strata
   slug: strata
   family: connect-rotate
@@ -136628,11 +138628,21 @@ swipe-gestures:
   family: connect-rotate
   url: https://store.steampowered.com/app/3605120/Trails/
   file: games/connect-rotate/trails-purplesloth.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: The Snake That Eats Puzzle Game Mechanics (Thinky Collective)
   slug: the-snake-that-eats-puzzle-game-mechanics
   family: thinky
   url: https://thinkycollective.itch.io/the-snake
   file: games/thinky/the-snake-that-eats-puzzle-game-mechanics.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Threes!
   slug: threes
   family: falling-match
@@ -136769,6 +138779,11 @@ telegraph-marker:
   family: roguelike
   url: https://amidos2006.itch.io/terry-the-skeleton
   file: games/roguelike/terry-the-skeleton.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Venom Sweep
   slug: venom-sweep
   family: hidden-deduction
@@ -137336,6 +139351,11 @@ teleport:
   family: roguelike
   url: https://steamcommunity.com/sharedfiles/filedetails/?id=2569875660
   file: games/roguelike/sproggiwood.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Starquake
   slug: starquake
   family: grid-platformer
@@ -137366,6 +139386,11 @@ teleport:
   family: roguelike
   url: https://en.wikipedia.org/wiki/Telengard
   file: games/roguelike/telengard.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: The Bard's Tale / Might and Magic — сіткові dungeon crawl 80-х
   slug: bards-tale
   family: roguelike
@@ -137391,6 +139416,11 @@ teleport:
   family: roguelike
   url: https://store.steampowered.com/app/3962750/Towers_of_Scale/
   file: games/roguelike/towers-of-scale.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Tutankham
   slug: tutankham
   family: maze-arcade
@@ -138837,6 +140867,11 @@ theme-select:
   family: falling-match
   url: https://archive.org/download/neo-geo-pocket-manuals/puzzle_link-english_text.pdf
   file: games/falling-match/puzzle-link.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Really Bad Chess
   slug: really-bad-chess
   family: chess-abstract
@@ -139264,6 +141299,11 @@ threat-range:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/The_Eye_of_Judgment
   file: games/tower-lanes/eye-of-judgment.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Triangle Strategy
   slug: triangle-strategy
   family: tactics
@@ -139375,6 +141415,11 @@ tile-merge:
   family: falling-match
   url: https://en.wikipedia.org/wiki/Money_Puzzle_Exchanger
   file: games/falling-match/money-puzzle-exchanger.md
+- game: Pygmalion
+  slug: pygmalion
+  family: push-slide
+  url: https://store.steampowered.com/app/2234960/Pygmalion/
+  file: games/push-slide/pygmalion.md
 - game: Random Dice (+ Rush Royale)
   slug: random-dice
   family: tower-lanes
@@ -141871,6 +143916,11 @@ touch-death:
   family: maze-arcade
   url: https://en.wikipedia.org/wiki/Libble_Rabble
   file: games/maze-arcade/libble-rabble.md
+- game: Linelight
+  slug: linelight
+  family: thinky
+  url: https://store.steampowered.com/app/469790/Linelight/
+  file: games/thinky/linelight.md
 - game: Lock 'n' Chase
   slug: lock-n-chase
   family: maze-arcade
@@ -142396,6 +144446,11 @@ touch-death:
   family: thinky
   url: https://store.steampowered.com/app/1303950/Toodee_and_Topdee/
   file: games/thinky/toodee-and-topdee.md
+- game: Treasure 'n Trio
+  slug: treasure-n-trio
+  family: push-slide
+  url: https://tntstudio.itch.io/treasure-n-trio-demo
+  file: games/push-slide/treasure-n-trio.md
 - game: Treasure Island Dizzy
   slug: treasure-island-dizzy
   family: grid-platformer
@@ -144471,6 +146526,11 @@ tutorial-window:
   family: program-robots
   url: https://hardchip.io/
   file: games/program-robots/hard-chip.md
+- game: Hatsune Miku Bomb Squad!
+  slug: hatsune-miku-bomb-squad
+  family: pencil-logic
+  url: https://mksf-birdup.itch.io/hatsune-miku-bomb-squad
+  file: games/pencil-logic/hatsune-miku-bomb-squad.md
 - game: Human Resource Machine
   slug: human-resource-machine
   family: program-robots
@@ -144521,6 +146581,11 @@ tutorial-window:
   family: pencil-logic
   url: https://store.steampowered.com/app/3816700/Logic_Bombs/
   file: games/pencil-logic/logic-bombs.md
+- game: Loopy River (Inkwell Games)
+  slug: inkwell-loopy-river
+  family: pencil-logic
+  url: https://inkwellgames.com/games/loopy-river/intro
+  file: games/pencil-logic/inkwell-loopy-river.md
 - game: Magic Chalkboards
   slug: magic-chalkboards
   family: thinky
@@ -144676,6 +146741,11 @@ tutorial-window:
   family: program-robots
   url: https://store.steampowered.com/app/693700/
   file: games/program-robots/prime-mover.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Puzzle Link (Renketsu Puzzle Tsunagete Pon!)
   slug: puzzle-link
   family: falling-match
@@ -145372,6 +147442,11 @@ undo-redo:
   family: pencil-logic
   url: https://store.steampowered.com/app/2716690/Liquidum/
   file: games/pencil-logic/liquidum.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Look-Air (るっくえあ)
   slug: look-air
   family: pencil-logic
@@ -145692,6 +147767,16 @@ undo-redo:
   family: roguelike
   url: https://store.steampowered.com/app/1477330/Soulestination/
   file: games/roguelike/soulestination.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
+- game: SquishCraft
+  slug: squishcraft
+  family: push-slide
+  url: https://store.steampowered.com/app/2081180/SquishCraft/
+  file: games/push-slide/squishcraft.md
 - game: Stamp Collecting on Planet Q
   slug: stamp-collecting-on-planet-q
   family: thinky
@@ -145952,6 +148037,11 @@ undo-redo:
   family: thinky
   url: https://store.steampowered.com/app/3706120/excellent/
   file: games/thinky/excellent.md
+- game: loopmaker
+  slug: loopmaker
+  family: pencil-logic
+  url: https://torcado.itch.io/loopmaker
+  file: games/pencil-logic/loopmaker.md
 - game: puzz.link (pzprjs / pzprv3)
   slug: puzz-link
   family: pencil-logic
@@ -145978,6 +148068,11 @@ undo-step:
   family: chess-abstract
   url: https://store.steampowered.com/app/1883920/Below_the_Crown/
   file: games/chess-abstract/below-the-crown.md
+- game: Bento Blocks
+  slug: bento-blocks
+  family: thinky
+  url: https://store.steampowered.com/app/3311670/Bento_Blocks/
+  file: games/thinky/bento-blocks.md
 - game: Cat Squeeze
   slug: cat-squeeze
   family: push-slide
@@ -146233,11 +148328,21 @@ undo-step:
   family: thinky
   url: https://store.steampowered.com/app/3352300/The_Electrifying_Incident_A_Monster_MiniExpedition/
   file: games/thinky/the-electrifying-incident.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Last Spell
   slug: the-last-spell
   family: tactics
   url: https://en.wikipedia.org/wiki/The_Last_Spell
   file: games/tactics/the-last-spell.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: Triga
   slug: triga
   family: thinky
@@ -146679,16 +148784,31 @@ undo-unlimited:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca
   file: games/push-slide/newtons-crates.md
+- game: Nourish
+  slug: nourish
+  family: push-slide
+  url: https://chambers.itch.io/nourish
+  file: games/push-slide/nourish.md
 - game: Omniban
   slug: omniban
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=96608bd07725a3a105bb0027a7b73da3
   file: games/thinky/omniban.md
+- game: One-Armed Bandit
+  slug: one-armed-bandit
+  family: push-slide
+  url: https://iamshyguy.itch.io/one-armed-bandit
+  file: games/push-slide/one-armed-bandit.md
 - game: Orakyubu
   slug: orakyubu
   family: thinky
   url: https://store.steampowered.com/app/1654900/Orakyubu/
   file: games/thinky/orakyubu.md
+- game: Our Great Journey
+  slug: our-great-journey
+  family: push-slide
+  url: https://mikanhako.itch.io/our-great-journey
+  file: games/push-slide/our-great-journey.md
 - game: Pattern Counter
   slug: pattern-counter
   family: thinky
@@ -146724,11 +148844,26 @@ undo-unlimited:
   family: thinky
   url: https://auroriax.itch.io/pushtool
   file: games/thinky/pushtool.md
+- game: Pusherfish
+  slug: pusherfish
+  family: push-slide
+  url: https://galactical.itch.io/pusherfish
+  file: games/push-slide/pusherfish.md
 - game: Pushing It
   slug: pushing-it
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=2fe3172d2b9fe684977d184f1b6226d5
   file: games/push-slide/pushing-it.md
+- game: Putting the Blocks Away
+  slug: putting-the-blocks-away
+  family: push-slide
+  url: https://holymahogany.itch.io/putting-the-blocks-away
+  file: games/push-slide/putting-the-blocks-away.md
+- game: Puzzle Depot
+  slug: puzzle-depot
+  family: push-slide
+  url: https://store.steampowered.com/app/3108190/Puzzle_Depot/
+  file: games/push-slide/puzzle-depot.md
 - game: Quadrata
   slug: quadrata
   family: thinky
@@ -146739,11 +148874,26 @@ undo-unlimited:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=ea5982c0e23eb7f892325d003423f65f
   file: games/push-slide/raking-sokoban.md
+- game: Reduce Yourself
+  slug: reduce-yourself
+  family: push-slide
+  url: https://late-nine.itch.io/reduce-yourself
+  file: games/push-slide/reduce-yourself.md
+- game: Rejected Hero
+  slug: rejected-hero
+  family: push-slide
+  url: https://kasiski.itch.io/rejected-hero
+  file: games/push-slide/rejected-hero.md
 - game: Reliquia Park
   slug: reliquia-park
   family: thinky
   url: https://parachor.itch.io/reliquiapark
   file: games/thinky/reliquia-park.md
+- game: Remnant Labs
+  slug: remnant-labs
+  family: push-slide
+  url: https://neonesque.itch.io/remnant-labs
+  file: games/push-slide/remnant-labs.md
 - game: Remote Planets
   slug: remote-planets
   family: push-slide
@@ -146794,11 +148944,26 @@ undo-unlimited:
   family: push-slide
   url: https://www.puzzlescript.net/play.html?p=eb0f9102f85b5ea536b1
   file: games/push-slide/singleton-traffic.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
+- game: Snekburd
+  slug: snekburd
+  family: thinky
+  url: https://werxzy.itch.io/snekburd
+  file: games/thinky/snekburd.md
 - game: Snekcross
   slug: snekcross
   family: thinky
   url: https://justcamh.itch.io/snekcross
   file: games/thinky/snekcross.md
+- game: So Fart Away
+  slug: so-fart-away
+  family: push-slide
+  url: https://store.steampowered.com/app/2895750/So_Fart_Away/
+  file: games/push-slide/so-fart-away.md
 - game: Sok7 (Kevin Cancienne)
   slug: sok7
   family: push-slide
@@ -146844,6 +149009,11 @@ undo-unlimited:
   family: word-number
   url: https://youre-a-lemon-games.itch.io/spellsy
   file: games/word-number/spellsy.md
+- game: Spring Falls
+  slug: spring-falls
+  family: thinky
+  url: https://store.steampowered.com/app/1040550/Spring_Falls/
+  file: games/thinky/spring-falls.md
 - game: Stamp Collecting on Planet Q
   slug: stamp-collecting-on-planet-q
   family: thinky
@@ -146889,6 +149059,11 @@ undo-unlimited:
   family: roguelike
   url: https://smithgift.substack.com/p/review-tactical-nexus
   file: games/roguelike/tactical-nexus.md
+- game: Teleporter Troubles
+  slug: teleporter-troubles
+  family: push-slide
+  url: https://tetramouse.itch.io/teleporter-troubles
+  file: games/push-slide/teleporter-troubles.md
 - game: That Gravity Glow
   slug: that-gravity-glow
   family: grid-platformer
@@ -146904,6 +149079,11 @@ undo-unlimited:
   family: push-slide
   url: https://rosden.itch.io/theflames
   file: games/push-slide/the-flames.md
+- game: The Ghost of Christmas Present
+  slug: the-ghost-of-christmas-present
+  family: push-slide
+  url: https://wryandbeary.itch.io/the-ghost-of-christmas-present
+  file: games/push-slide/the-ghost-of-christmas-present.md
 - game: The Observer's Paradox
   slug: the-observers-paradox
   family: thinky
@@ -146914,6 +149094,11 @@ undo-unlimited:
   family: thinky
   url: https://thinkycollective.itch.io/the-snake
   file: games/thinky/the-snake-that-eats-puzzle-game-mechanics.md
+- game: This Bubble Tea Troubles Me
+  slug: this-bubble-tea-troubles-me
+  family: push-slide
+  url: https://scottg.itch.io/bubble-tea
+  file: games/push-slide/this-bubble-tea-troubles-me.md
 - game: Tome Tumble Tournament
   slug: tome-tumble-tournament
   family: thinky
@@ -146954,6 +149139,11 @@ undo-unlimited:
   family: push-slide
   url: https://draxes.itch.io/vertebrae
   file: games/push-slide/vertebrae.md
+- game: Very Normal Lock Opening Game
+  slug: very-normal-lock-opening-game
+  family: push-slide
+  url: https://tetramouse.itch.io/very-normal-lock-opening-game
+  file: games/push-slide/very-normal-lock-opening-game.md
 - game: Vext Edit
   slug: vext-edit
   family: thinky
@@ -147014,6 +149204,11 @@ undo-unlimited:
   family: thinky
   url: https://competor.itch.io/yoohoo
   file: games/thinky/yoohoo.md
+- game: You Are Key and You Want to Open All the Chests
+  slug: you-are-key
+  family: push-slide
+  url: https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests
+  file: games/push-slide/you-are-key.md
 - game: You Are The Code
   slug: you-are-the-code
   family: program-robots
@@ -148650,6 +150845,11 @@ visited-trail:
   family: chess-abstract
   url: https://store.steampowered.com/app/1831830/Chessarama/
   file: games/chess-abstract/chessarama.md
+- game: Counterfill
+  slug: counterfill
+  family: pencil-logic
+  url: https://permatemp.itch.io/counterfill
+  file: games/pencil-logic/counterfill.md
 - game: Do! Run Run
   slug: do-run-run
   family: maze-arcade
@@ -148700,6 +150900,11 @@ visited-trail:
   family: thinky
   url: https://www.puzzlescript.net/play.html?p=6841210
   file: games/thinky/lime-rick.md
+- game: Logica Emotica
+  slug: logica-emotica
+  family: thinky
+  url: https://www.crazygames.com/game/logica-emotica
+  file: games/thinky/logica-emotica.md
 - game: Make Trax (Crush Roller)
   slug: make-trax
   family: maze-arcade
@@ -148941,6 +151146,11 @@ volume-control:
   family: build-sim
   url: https://en.wikipedia.org/wiki/The_King_Is_Watching
   file: games/build-sim/the-king-is-watching.md
+- game: The Legend of Lumina
+  slug: the-legend-of-lumina
+  family: push-slide
+  url: https://wizbane.itch.io/the-legend-of-lumina
+  file: games/push-slide/the-legend-of-lumina.md
 - game: Trackastrophe!
   slug: trackastrophe
   family: connect-rotate
@@ -149124,6 +151334,11 @@ word-validation:
   family: word-number
   url: https://en.wikipedia.org/wiki/Bookworm_Adventures
   file: games/word-number/bookworm-adventures.md
+- game: CERT
+  slug: cert
+  family: pencil-logic
+  url: https://tjm35.itch.io/cert
+  file: games/pencil-logic/cert.md
 - game: Can of Words
   slug: can-of-words
   family: word-number
@@ -149985,6 +152200,11 @@ world-map:
   family: program-robots
   url: https://store.steampowered.com/app/684270/
   file: games/program-robots/silicon-zeroes.md
+- game: Snaliens
+  slug: snaliens
+  family: push-slide
+  url: https://store.steampowered.com/app/1214850/Snaliens/
+  file: games/push-slide/snaliens.md
 - game: Soko Spectacle
   slug: soko-spectacle
   family: push-slide
@@ -150070,6 +152290,11 @@ world-map:
   family: tower-lanes
   url: https://en.wikipedia.org/wiki/The_Battle_Cats
   file: games/tower-lanes/the-battle-cats.md
+- game: The Golem
+  slug: the-golem
+  family: push-slide
+  url: https://bateleur.itch.io/the-golem-level-of-the-day-january-1st-2019
+  file: games/push-slide/the-golem.md
 - game: The Last Spell
   slug: the-last-spell
   family: tactics

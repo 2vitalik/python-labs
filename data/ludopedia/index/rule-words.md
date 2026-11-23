@@ -1,6 +1,6 @@
 # Слова правил поза словниками (автоген)
 
-`scripts/rule_words.py` · слів у правилах: КОЛИ 29102 (поза словником 665) · ЯКЩО 16770 (поза словником 951) · ТО 45687 (поза словником 3528)
+`scripts/rule_words.py` · слів у правилах: КОЛИ 29525 (поза словником 667) · ЯКЩО 17032 (поза словником 958) · ТО 46392 (поза словником 3568)
 
 ## КОЛИ → `vocab/triggers.md` · невідомих слів 209
 
@@ -54,7 +54,9 @@
 - `level` ×3 🔥
 - `attempt` ×3 🔥
 - `timeout` ×3 🔥
+- `rotate` ×3 🔥
 - `threshold` ×3 🔥
+- `clear_state` ×3 🔥
 - `zoc` ×3 🔥
 - `sighted` ×3 🔥
 - `last_drop` ×2
@@ -75,14 +77,12 @@
 - `signal` ×2
 - `beat` ×2
 - `stepped` ×2
-- `clear_state` ×2
 - `caught_by_edge` ×2
 - `cast` ×2
 - `set_side` ×2
 - `fail` ×2
 - `heal` ×2
 - `enemy_moved` ×2
-- `rotate` ×2
 - `spawn` ×2
 
 ## ЯКЩО → `vocab/conditions.md` · невідомих слів 278
@@ -90,22 +90,22 @@
 - `adjacent` ×128 🔥
 - `pattern` ×80 🔥
 - `no_moves` ×58 🔥
-- `block` ×41 🔥
-- `constraint_broken` ×24 🔥
-- `input` ×21 🔥
+- `block` ×43 🔥
+- `constraint_broken` ×25 🔥
+- `input` ×22 🔥
 - `cond` ×19 🔥
 - `all_gone` ×15 🔥
 - `hp_zero` ×15 🔥
 - `move` ×15 🔥
 - `a` ×13 🔥
 - `blocked` ×12 🔥
-- `lose` ×11 🔥
+- `lose` ×12 🔥
 - `score` ×9 🔥
 - `edge` ×9 🔥
 - `disappear_b` ×9 🔥
+- `all_on` ×9 🔥
 - `afford` ×8 🔥
 - `all_constraints_met` ×8 🔥
-- `all_on` ×8 🔥
 - `damage` ×8 🔥
 - `prop` ×7 🔥
 - `b` ×7 🔥
@@ -125,6 +125,7 @@
 - `can_capture` ×4 🔥
 - `in_zone` ×4 🔥
 - `turns` ×4 🔥
+- `set_state` ×4 🔥
 - `identified` ×4 🔥
 - `cursed` ×4 🔥
 - `enter` ×4 🔥
@@ -145,7 +146,6 @@
 - `fall` ×3 🔥
 - `on_top` ×3 🔥
 - `count_in` ×3 🔥
-- `set_state` ×3 🔥
 - `height_diff` ×3 🔥
 - `died` ×3 🔥
 - `free_edge` ×3 🔥
@@ -168,22 +168,22 @@
 - `layer` ×2
 - `temp` ×2
 
-## ТО → `vocab/effects.md` · невідомих слів 637
+## ТО → `vocab/effects.md` · невідомих слів 643
 
-- `input` ×453 🔥
-- `contact` ×252 🔥
+- `input` ×465 🔥
+- `contact` ×256 🔥
 - `constraint_broken` ×148 🔥
 - `state` ×125 🔥
-- `occupied` ×110 🔥
+- `occupied` ×114 🔥
 - `hp_zero` ×101 🔥
-- `enter` ×89 🔥
+- `enter` ×91 🔥
 - `bk` ×70 🔥
-- `cell` ×66 🔥
+- `cell` ×67 🔥
 - `ln` ×59 🔥
 - `prob` ×54 🔥
-- `free` ×47 🔥
+- `died` ×50 🔥
+- `free` ×48 🔥
 - `count` ×47 🔥
-- `died` ×47 🔥
 - `mode` ×46 🔥
 - `has` ×45 🔥
 - `blocked` ×38 🔥
@@ -191,14 +191,14 @@
 - `reach` ×37 🔥
 - `exec` ×37 🔥
 - `all_gone` ×35 🔥
+- `leave` ×33 🔥
 - `nm` ×33 🔥
-- `leave` ×31 🔥
 - `after` ×30 🔥
 - `pattern` ×30 🔥
 - `in_range` ×29 🔥
+- `tick` ×29 🔥
 - `rng` ×29 🔥
-- `tick` ×28 🔥
-- `adjacent` ×26 🔥
+- `adjacent` ×27 🔥
 - `chase` ×21 🔥
 - `la` ×21 🔥
 - `chain` ×20 🔥
@@ -206,7 +206,7 @@
 - `cs` ×20 🔥
 - `turn_end` ×19 🔥
 - `edge` ×19 🔥
-- `same` ×17 🔥
+- `same` ×18 🔥
 - `picked` ×17 🔥
 - `br` ×17 🔥
 - `turn_start` ×16 🔥
@@ -215,8 +215,8 @@
 - `cu` ×15 🔥
 - `wave_start` ×14 🔥
 - `ce` ×14 🔥
+- `settled` ×13 🔥
 - `facing` ×12 🔥
-- `settled` ×12 🔥
 - `level` ×12 🔥
 - `set_status` ×12 🔥
 - `state_off` ×11 🔥

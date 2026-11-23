@@ -12579,14 +12579,14 @@
    "match": "rondoku"
   },
   {
-   "name": "Tatami",
+   "name": "~~Tatami~~",
    "year": "2025",
    "why": "поділ на прямокутники заданої площі; далі жовті клітини віднімають, від'ємні суми",
    "star": "https://apps.apple.com/us/app/tatami/id6575395532",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: основа — shikaku.md, ремікс-механіки лише у внутрішньоігровому Rulebook (пачка K026)",
    "prio": 3,
-   "status": "maybe",
-   "match": "infinity-loop"
+   "status": "skipped",
+   "match": null
   },
   {
    "name": "~~Draw a Loop!~~",
@@ -12635,8 +12635,8 @@
    "star": "https://permatemp.itch.io/counterfill",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "counterfill"
   },
   {
    "name": "Loopmaker",
@@ -12645,8 +12645,8 @@
    "star": "https://torcado.itch.io/loopmaker",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "loopmaker"
   },
   {
    "name": "The Domino Lockpicking Company",
@@ -12655,8 +12655,8 @@
    "star": "https://garth-sidious.itch.io/domino-lockpicking-company",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "domino-lockpicking-company"
   },
   {
    "name": "Stencil Revamped",
@@ -12665,8 +12665,8 @@
    "star": "https://hutt3.itch.io/stencil-revamped",
    "other": "https://hutthutthuttspuzzledump.blogspot.com/2025/06/the-making-of-stencil-revamped.html",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "stencil-revamped"
   },
   {
    "name": "Inkwell Fields (Light and Shadow)",
@@ -12695,8 +12695,8 @@
    "star": "https://inkwellgames.com/",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "inkwell-loopy-river"
   },
   {
    "name": "One to Three",
@@ -12705,8 +12705,8 @@
    "star": "https://parasectw.itch.io/one-to-three",
    "other": "—",
    "prio": 3,
-   "status": "maybe",
-   "match": "no-three"
+   "status": "described",
+   "match": "one-to-three"
   },
   {
    "name": "Hatsune Miku Bomb Squad!",
@@ -12715,17 +12715,17 @@
    "star": "https://mksf-birdup.itch.io/hatsune-miku-bomb-squad",
    "other": "https://mksf-birdup.itch.io/hatsune-miku-bomb-squad/devlog/778123/hatsune-miku-puzzle-game-for-gbc",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "hatsune-miku-bomb-squad"
   },
   {
-   "name": "Dice of Dusk",
+   "name": "~~Dice of Dusk~~",
    "year": "?",
    "why": "розставити кубики 20+ типів за правилами сусідства, злиття типів; правила — з коментарів (?)",
    "star": "https://kultisti.itch.io/dice-of-dusk",
-   "other": "https://itch.io/event/39694937 · https://www.youtube.com/results?search_query=Dice+of+Dusk+Kultisti",
+   "other": "https://itch.io/event/39694937 · https://www.youtube.com/results?search_query=Dice+of+Dusk+Kultisti · ⊘ 2026-11-23: правил текстом нема, лише GIF (пачка K026)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -12735,8 +12735,8 @@
    "star": "https://tjm35.itch.io/cert",
    "other": "https://itch.io/games-like/2293160/cert",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "cert"
   }
  ],
  "program-robots": [
@@ -15813,13 +15813,13 @@
    "match": "mr-swop"
   },
   {
-   "name": "No Anglerfish",
+   "name": "~~No Anglerfish~~",
    "year": "2022",
    "why": "острівна пригода: аркадні автомати зі штовхальними пазлами відкривають острови",
    "star": "https://store.steampowered.com/app/1939040/",
-   "other": "https://gartekstudios.itch.io/no-anglerfish",
+   "other": "https://gartekstudios.itch.io/no-anglerfish · ⊘ 2026-11-23: механіки зон ніде не описані, покриття < 30 (пачка K024)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -15829,8 +15829,8 @@
    "star": "https://chambers.itch.io/nourish",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "nourish"
   },
   {
    "name": "One-Armed Bandit",
@@ -15839,8 +15839,8 @@
    "star": "https://iamshyguy.itch.io/one-armed-bandit",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "one-armed-bandit"
   },
   {
    "name": "Our Great Journey",
@@ -15849,8 +15849,8 @@
    "star": "https://mikanhako.itch.io/our-great-journey",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "our-great-journey"
   },
   {
    "name": "Pusherfish",
@@ -15859,8 +15859,8 @@
    "star": "https://galactical.itch.io/pusherfish",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "pusherfish"
   },
   {
    "name": "Putting the Blocks Away",
@@ -15869,8 +15869,8 @@
    "star": "https://holymahogany.itch.io/putting-the-blocks-away",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "putting-the-blocks-away"
   },
   {
    "name": "Puzzle Depot",
@@ -15879,8 +15879,8 @@
    "star": "https://laughing-manatee.itch.io/puzzledepot",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "puzzle-depot"
   },
   {
    "name": "Reduce Yourself",
@@ -15889,8 +15889,8 @@
    "star": "https://late-nine.itch.io/reduce-yourself",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "reduce-yourself"
   },
   {
    "name": "Rejected Hero",
@@ -15899,8 +15899,8 @@
    "star": "https://kasiski.itch.io/rejected-hero",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "rejected-hero"
   },
   {
    "name": "Remnant Labs",
@@ -15909,8 +15909,8 @@
    "star": "https://neonesque.itch.io/remnant-labs",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "remnant-labs"
   },
   {
    "name": "Snaliens",
@@ -15919,8 +15919,8 @@
    "star": "https://jferreira.itch.io/snaliens",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "snaliens"
   },
   {
    "name": "So Fart Away",
@@ -15929,8 +15929,8 @@
    "star": "https://store.steampowered.com/app/2895750/",
    "other": "https://rataiada.itch.io/so-fart-away-demo",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "so-fart-away"
   },
   {
    "name": "SquishCraft",
@@ -15939,8 +15939,8 @@
    "star": "https://store.steampowered.com/app/2081180/",
    "other": "https://bcat112a.itch.io/squishcraft",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "squishcraft"
   },
   {
    "name": "Teleporter Troubles",
@@ -15949,8 +15949,8 @@
    "star": "https://tetramouse.itch.io/teleporter-troubles",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "teleporter-troubles"
   },
   {
    "name": "The Ghost of Christmas Present",
@@ -15959,8 +15959,8 @@
    "star": "https://wryandbeary.itch.io/the-ghost-of-christmas-present",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "the-ghost-of-christmas-present"
   },
   {
    "name": "The Golem",
@@ -15969,8 +15969,8 @@
    "star": "https://store.steampowered.com/app/1270390/",
    "other": "https://bateleur.itch.io/the-golem",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "the-golem"
   },
   {
    "name": "The Legend of Lumina",
@@ -15979,8 +15979,8 @@
    "star": "https://wizbane.itch.io/the-legend-of-lumina",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "the-legend-of-lumina"
   },
   {
    "name": "This Bubble Tea Troubles Me",
@@ -15989,8 +15989,8 @@
    "star": "https://scottg.itch.io/bubble-tea",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "this-bubble-tea-troubles-me"
   },
   {
    "name": "Treasure 'n Trio",
@@ -15999,8 +15999,8 @@
    "star": "https://tntstudio.itch.io/treasure-n-trio-demo",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "treasure-n-trio"
   },
   {
    "name": "Very Normal Lock Opening Game",
@@ -16009,17 +16009,17 @@
    "star": "https://tetramouse.itch.io/very-normal-lock-opening-game",
    "other": "https://puzzlescriptnext.polyomino.com/play.html?p=7956a0964d700852b785fe36f5566d47",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "very-normal-lock-opening-game"
   },
   {
-   "name": "What Frog Doin'?",
+   "name": "~~What Frog Doin'?~~",
    "year": "2026",
    "why": "атмосферний сокобан-світ жаби: 90+ пазлів, мухи, секрети",
    "star": "https://ikoty.itch.io/what-frog-doin",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: нема джерела правил, гра лише завантаженням (пачка K031)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -16029,8 +16029,8 @@
    "star": "https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests",
    "other": "https://www.puzzlescript.net/editor.html?hack=0b1315e7e796f2847a3d3b95d7e8d2b5",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "you-are-key"
   },
   {
    "name": "Herd",
@@ -16039,8 +16039,8 @@
    "star": "https://www.letibus.com/herd",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "herd"
   },
   {
    "name": "Pygmalion",
@@ -16049,8 +16049,8 @@
    "star": "https://store.steampowered.com/app/2234960/Pygmalion/",
    "other": "https://www.youtube.com/results?search_query=Pygmalion+CandLE+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "pygmalion"
   },
   {
    "name": "Covemount",
@@ -16059,8 +16059,8 @@
    "star": "https://hempuli.itch.io/covemount",
    "other": "https://itch.io/games-like/2458407/covemount",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "covemount"
   },
   {
    "name": "Dino Sort",
@@ -19835,8 +19835,8 @@
    "star": "https://store.steampowered.com/app/469790/Linelight/",
    "other": "https://www.youtube.com/results?search_query=Linelight+gameplay",
    "prio": 3,
-   "status": "maybe",
-   "match": "linelith"
+   "status": "described",
+   "match": "linelight"
   },
   {
    "name": "nuworm (noa)",
@@ -19926,7 +19926,7 @@
    "other": "https://www.youtube.com/results?search_query=Gridmount+gameplay",
    "prio": 1,
    "status": "described",
-   "match": "gridmount"
+   "match": "covemount"
   },
   {
    "name": "All the Gold in Fort Locks",
@@ -20585,8 +20585,8 @@
    "star": "https://patrickgh3.itch.io/bubble-sort",
    "other": "https://www.bontegames.com/2026/05/bubble-sort-browser.html",
    "prio": 3,
-   "status": "maybe",
-   "match": "puzzle-bobble"
+   "status": "described",
+   "match": "bubble-sort"
   },
   {
    "name": "Dr Jelly and Mr Slime",
@@ -20635,8 +20635,8 @@
    "star": "https://store.steampowered.com/app/1040550/Spring_Falls/",
    "other": "https://www.youtube.com/results?search_query=Spring+Falls+gameplay",
    "prio": 3,
-   "status": "maybe",
-   "match": "ringfall"
+   "status": "described",
+   "match": "spring-falls"
   },
   {
    "name": "Abdec",
@@ -20669,14 +20669,14 @@
    "match": null
   },
   {
-   "name": "Tower of Square",
+   "name": "~~Tower of Square~~",
    "year": "2026",
    "why": "48 поверхів: вивчити патерни руху істот і використати їх, щоб пройти",
    "star": "https://store.steampowered.com/app/3628540/Tower_of_Square/",
-   "other": "https://www.youtube.com/results?search_query=Tower+of+Square+gameplay",
+   "other": "https://www.youtube.com/results?search_query=Tower+of+Square+gameplay · ⊘ 2026-11-23: правила ворогів ніде не описані, покриття < 30 (пачка K028)",
    "prio": 3,
-   "status": "maybe",
-   "match": "towers-of-scale"
+   "status": "skipped",
+   "match": null
   },
   {
    "name": "Kickoff League",
@@ -20695,8 +20695,8 @@
    "star": "https://store.steampowered.com/app/3311670/Bento_Blocks/",
    "other": "https://www.youtube.com/results?search_query=Bento+Blocks+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "bento-blocks"
   },
   {
    "name": "Snekburd",
@@ -20705,27 +20705,27 @@
    "star": "https://werxzy.itch.io/snekburd",
    "other": "https://www.bontegames.com/2025/04/snekburd-browser.html",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "snekburd"
   },
   {
-   "name": "Stoff_OS",
+   "name": "~~Stoff_OS~~",
    "year": "2019",
    "why": "мишею «ткати» тканину 4×4 незнайомими інструментами; правила відкриваються спробами",
    "star": "https://tilmannr.itch.io/stoff-os",
-   "other": "https://tilmannr.itch.io/stoff-os/devlog/257223/improvement-plans",
+   "other": "https://tilmannr.itch.io/stoff-os/devlog/257223/improvement-plans · ⊘ 2026-11-23: правила навмисно приховані, джерел нема (пачка K022)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
-   "name": "Observe",
+   "name": "~~Observe~~",
    "year": "2025",
    "why": "дії з пройдених кімнат повторюються в нових; плануєш реплеї для себе майбутнього; сітка (?)",
    "star": "https://store.steampowered.com/app/2738190/Observe/",
-   "other": "https://www.youtube.com/results?search_query=Observe+puzzle+gameplay",
+   "other": "https://www.youtube.com/results?search_query=Observe+puzzle+gameplay · ⊘ 2026-11-23: нема джерела правил, сітка не підтверджена (пачка K022)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -20735,8 +20735,8 @@
    "star": "https://store.steampowered.com/app/381890/Induction/",
    "other": "https://www.youtube.com/results?search_query=Induction+Bryan+Gale+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "induction"
   },
   {
    "name": "~~D-topia~~",
@@ -20775,37 +20775,37 @@
    "star": "https://ludipe.itch.io/a-confusing-map",
    "other": "https://confoundingcalendar.itch.io/",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "a-confusing-map"
   },
   {
-   "name": "IKA",
+   "name": "~~IKA~~",
    "year": "2025",
    "why": "фан-продовження LOK Digital: 16 нових механік стрілок у двох арках, PDF-книжка",
    "star": "https://nitrrose.itch.io/ika",
-   "other": "https://nitrrose.itch.io/ika/devlog/891377/improved-wording-of-rules",
+   "other": "https://nitrrose.itch.io/ika/devlog/891377/improved-wording-of-rules · ⊘ 2026-11-23: правила лише в PDF за завантаженням, відкритих джерел нема (пачка K025)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
-   "name": "Clockwork Rabbit",
+   "name": "~~Clockwork Rabbit~~",
    "year": "2025",
    "why": "ізометричні пазли: план ходів в обидва боки часу, програмовані роботи-помічники (сітка ?)",
    "star": "https://store.steampowered.com/app/2747980/",
-   "other": "https://apps.apple.com/app/clockwork-rabbit/id6747708197",
+   "other": "https://apps.apple.com/app/clockwork-rabbit/id6747708197 · ⊘ 2026-11-23: нема джерела правил, покриття < 30 (пачка K025)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
-   "name": "squish os",
+   "name": "~~squish os~~",
    "year": "2025",
    "why": "вигадана ОС: кілька вікон на одному екрані, одне зображення ріжуть (з коментарів, ?)",
    "star": "https://bcat112a.itch.io/squish-os",
-   "other": "https://confoundingcalendar.itch.io/",
+   "other": "https://confoundingcalendar.itch.io/ · ⊘ 2026-11-23: нема джерела правил, покриття < 30 (пачка K025)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -20815,8 +20815,8 @@
    "star": "https://store.steampowered.com/app/1979700/",
    "other": "https://www.youtube.com/results?search_query=Logica+Emotica+Bart+Bonte",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "logica-emotica"
   }
  ],
  "tower-lanes": [
