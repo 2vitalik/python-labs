@@ -225,7 +225,7 @@
 | Kiko's Apple Adventure | 2025 | штовхати яблука на плоти й плоти до яблук; вороги з дивною поведінкою | https://store.steampowered.com/app/2916300/Kikos_Apple_Adventure/ | https://www.youtube.com/results?search_query=Kiko%27s+Apple+Adventure+gameplay | 3 |
 | Lab Rat | 2025 | 100+ просторових задач: штовхання, лазери, електрика під коментарі ШІ-наглядача | https://store.steampowered.com/app/1304610/Lab_Rat/ | https://www.youtube.com/results?search_query=Lab+Rat+gameplay | 3 |
 | Mr. Swop | 2026 | обмін плиток місцями замість штовхання; квести в містечку (PICO-8, Lowrezjam) | https://werxzy.itch.io/mr-swop | — | 3 |
-| No Anglerfish | 2022 | острівна пригода: аркадні автомати зі штовхальними пазлами відкривають острови | https://store.steampowered.com/app/1939040/ | https://gartekstudios.itch.io/no-anglerfish | 3 |
+| ~~No Anglerfish~~ | 2022 | острівна пригода: аркадні автомати зі штовхальними пазлами відкривають острови | https://store.steampowered.com/app/1939040/ | https://gartekstudios.itch.io/no-anglerfish · ⊘ 2026-11-23: механіки зон ніде не описані, покриття < 30 (пачка K024) | 3 |
 | Nourish | ≤2022 | штовхати лійки до рослин, щоб полити сад капібари (PuzzleScript) | https://chambers.itch.io/nourish | — | 3 |
 | One-Armed Bandit | 2026 | однорукий злодій відмикає двері по одному ключу (PuzzleScript, Thinky Jam 6) | https://iamshyguy.itch.io/one-armed-bandit | — | 3 |
 | Our Great Journey | 2025 | дует «u» і гак: розгойдування навколо опор у дусі Sausage Roll (PuzzleScript) | https://mikanhako.itch.io/our-great-journey | — | 3 |
@@ -245,7 +245,7 @@
 | This Bubble Tea Troubles Me | ≤2025 | один рівень: соломинкою розсунути лід у склянці до кульок тапіоки | https://scottg.itch.io/bubble-tea | — | 3 |
 | Treasure 'n Trio | 2025 | три герої (воїн, злодій, маг-телепортер), перемикання між ними | https://tntstudio.itch.io/treasure-n-trio-demo | — | 3 |
 | Very Normal Lock Opening Game | 2026 | штовхаєш ключ у замок або замок на ключ, 10 рівнів (PuzzleScript Next) | https://tetramouse.itch.io/very-normal-lock-opening-game | https://puzzlescriptnext.polyomino.com/play.html?p=7956a0964d700852b785fe36f5566d47 | 3 |
-| What Frog Doin'? | 2026 | атмосферний сокобан-світ жаби: 90+ пазлів, мухи, секрети | https://ikoty.itch.io/what-frog-doin | — | 3 |
+| ~~What Frog Doin'?~~ | 2026 | атмосферний сокобан-світ жаби: 90+ пазлів, мухи, секрети | https://ikoty.itch.io/what-frog-doin | — · ⊘ 2026-11-23: нема джерела правил, гра лише завантаженням (пачка K031) | 3 |
 | You Are Key and You Want to Open All the Chests | 2026 | гравець — ключ: розсунути скрині, щоб звільнити місце й відкрити кожну | https://nebu-soku.itch.io/you-are-key-and-you-want-to-open-all-the-chests | https://www.puzzlescript.net/editor.html?hack=0b1315e7e796f2847a3d3b95d7e8d2b5 | 3 |
 | Herd | 2025 | книжка з фігурками: пастухи й вівці ковзають, стрибають, стають у стос | https://www.letibus.com/herd | — | 3 |
 | Pygmalion | 2023 | зіштовхнути кольорові блоки між собою, щоб зникли всі, за ліміт ходів | https://store.steampowered.com/app/2234960/Pygmalion/ | https://www.youtube.com/results?search_query=Pygmalion+CandLE+gameplay | 3 |
