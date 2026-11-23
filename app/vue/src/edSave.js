@@ -5,8 +5,8 @@ import { putClaim, putPart, putRule } from './api.js'
 // one value changed in place (T306): the server takes a thing whole, so the rest of it goes back as the page holds it.
 // Saves run one after another, each built from the data the save before brought back — two quick changes of one card
 // must not send its old copy over the fresh one. `patch` — the fields, or a function of the thing as it is now.
-// What a save changed can be taken back (T310): `ed.last` = { what, undo } — the same fields as they were, through the
-// same line (UndoBar.vue shows it for a few seconds)
+// What a save changed can be taken back (T310): `ed.last` = { what, undo, gone } — the same fields as they were, through the
+// same line (UndoBar.vue shows it for a few seconds); `gone()` — the thing was deleted meanwhile: nothing to take back
 const PART = ['title', 'task', 'role', 'icon', 'description', 'window', 'items', 'props', 'stats', 'states', 'order']
 const NAMES = { title: 'назву', description: 'опис', role: 'тип', task: 'тип', icon: 'значок', stats: 'параметри', states: 'стани', props: 'властивості',
   items: 'переходи й дії', note: 'нотатку', link: 'посилання', why: 'пояснення' }
@@ -33,7 +33,7 @@ export function savers(ed) {
       const keys = Object.keys(next)
       const was = copy(pick(now, keys))
       await put(id, { ...whole(now), ...next })
-      ed.last = back ? null : { what: keys.map((k) => NAMES[k] || k).join(', '), undo: () => save(id, was, true) }
+      ed.last = back ? null : { what: keys.map((k) => NAMES[k] || k).join(', '), undo: () => save(id, was, true), gone: () => !ed[list].some((x) => x.id === id) }
     })
     return save
   }

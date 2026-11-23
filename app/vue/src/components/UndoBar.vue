@@ -22,6 +22,12 @@ watch(() => ed.last, (l) => {
   back.value = false
   hide(7000)
 })
+// the thing was deleted while the bar was up: «Повернути» would read as taking the deletion back
+watch(() => shown.value?.gone?.(), (gone) => {
+  if (!gone) return
+  hold()
+  shown.value = null
+})
 async function undo() {
   hold()
   try {
