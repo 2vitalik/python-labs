@@ -68,7 +68,7 @@ with TestClient(main.app) as c:
 
     r = c.get("/api/games/sokoban/etalon")
     check("a guest: nobody, no etalon for them — null, and none poured", c.get("/api/me").json() is None and r.status_code == 200 and r.json() is None
-          and not db.student_games.count_documents({}), r.text[:100])
+          and not db.student_games.count_documents({}) and c.get("/api/vocab").json()["insides"] is False, r.text[:100])
 
     login(c, "stud@nure.ua", "student")
     check("a student: /api/me says locked", c.get("/api/me").json()["insides"] is False)
@@ -136,7 +136,8 @@ with TestClient(main.app) as c:
     check("…and the etalon and the grade scale", c.get("/api/games/sokoban/etalon").json()["parts"] and c.get("/api/vocab").json()["grade"]["scale"])
     settings.fake_user_email = ""
     c.get("/api/auth/logout")
-    check("…and a guest reads the etalon again", c.get("/api/me").json() is None and c.get("/api/games/sokoban/etalon").json()["parts"])
+    check("…and a guest reads the etalon again, the catalog says it is open", c.get("/api/me").json() is None and c.get("/api/games/sokoban/etalon").json()["parts"]
+          and c.get("/api/vocab").json()["insides"] is True)
     login(c, "stud@nure.ua", "student")
     settings.game_insides = "admin"
     check("locked again: the filled insides stay in the base, out of sight", shut(c.post(PARTS, json=HERO))
