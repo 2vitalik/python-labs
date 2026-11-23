@@ -37,6 +37,7 @@ const adding = ref(false)
 const n = ref(0)  // every saved row brings a fresh one to type
 const picking = ref(false)  // the new row's target is being picked: the row stays though its name field closed empty
 const noting = ref(-1)  // the row whose new note is being typed
+const typed = ref('')  // the new row's name, typed before its target was picked: the two make one row
 let kept = false  // …and was picked: the next row waits
 const items = computed(() => props.menu?.items || [])
 const all = useJumps()
@@ -49,7 +50,8 @@ async function addNote(i, note) {
   noting.value = -1
 }
 async function addItem(patch) {
-  const item = { title: '', window: '', task: '', note: '', ...patch }
+  const item = { title: typed.value, window: '', task: '', note: '', ...patch }
+  typed.value = ''
   if (props.menu) await setItems((list) => [...list, item])
   else {
     await postPart({ kind: 'menu', title: `Меню «${props.window.title}»`, window: props.window.id, items: [item] })
@@ -61,9 +63,11 @@ async function addItem(patch) {
   await nextTick()
   if (chain && adding.value) picking.value = true  // window after window: the next row's list is open at once
 }
-// the picker closed with nothing picked: the unborn row goes
+// the name's field closes when the list of targets takes the focus: the name waits there for the pick
+const nameNew = (title) => (picking.value ? void (typed.value = title) : addItem({ title }))
+// the picker closed with nothing picked: the unborn row goes — unless it has its name already
 watch(picking, (on) => {
-  if (!on && !kept) adding.value = false
+  if (!on && !kept) typed.value ? addItem({}) : (adding.value = false)
   if (!on) kept = false
 })
 const dropNew = () => picking.value || (adding.value = false)
@@ -125,7 +129,7 @@ async function removeAll() {
         <!-- outside the columns: a long placeholder must not push the rows' second column away. The name or the target —
              whichever comes first makes the row; the mouse on the target must not close the name's field before the click -->
         <div v-if="adding" :key="`new-${n}`" class="move new">
-          <InlineText value="" can fresh placeholder="пункт, кнопка, клавіша: «Нова гра», Esc…" :save="(title) => addItem({ title })" @drop="dropNew" />
+          <InlineText :value="typed" can fresh placeholder="пункт, кнопка, клавіша: «Нова гра», Esc…" :save="nameNew" @drop="dropNew" />
           <span @mousedown.prevent><MenuTarget v-model:open="picking" :item="{}" :host="window.id" :save="addItem" /></span>
         </div>
         <template v-if="jumps.length">
