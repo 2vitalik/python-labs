@@ -13,9 +13,16 @@ from insides import insider
 from models.draft import Draft
 from models.game import Game, Part
 from models.rule import Rule
-from routes.my_game import author, my_game
+from routes.my_game import author, in_sandbox, my_game
 
-router = APIRouter(prefix="/api/my/game/ai", dependencies=[Depends(insider)])
+
+async def own(user: User = Depends(author)) -> None:
+    """The assistant describes the reader's own game: a sample's sandbox would be a second set of limits (T407)."""
+    if in_sandbox(user):
+        raise HTTPException(403, "У пісочниці зразка ШІ-помічника нема: він описує твою гру.")
+
+
+router = APIRouter(prefix="/api/my/game/ai", dependencies=[Depends(insider), Depends(own)])
 
 
 class TextIn(BaseModel):

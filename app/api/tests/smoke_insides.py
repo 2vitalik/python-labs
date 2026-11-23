@@ -103,6 +103,10 @@ with TestClient(main.app) as c:
     c.post(GAME, json={"title": "Моя", "base_game": "sokoban"})
     r = c.post(CLAIMS, json={"task": task})
     check("…and writes the insides", c.post(PARTS, json=HERO).status_code == 200 and r.status_code == 200, r.text)
+    c.post("/api/games/sokoban/sandbox")
+    r = c.get(AI, headers={"X-Sandbox": "sokoban"})
+    check("the AI is not for a sample's sandbox: no second set of limits", r.status_code == 403 and "пісочниці" in r.json()["detail"]
+          and c.get(AI).status_code == 200, r.text)
     r = c.post(PARTS, headers={"X-Game-Of": "stud"}, json={"kind": "entity", "title": "Привид", "role": "enemy"})
     check("…and a student's game too, under X-Game-Of", r.status_code == 200, r.text)
     r = c.get("/api/students/stud/game").json()
