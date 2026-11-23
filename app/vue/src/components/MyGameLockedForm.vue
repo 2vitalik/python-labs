@@ -12,7 +12,8 @@ defineProps({ dirty: Boolean, saved: Boolean, error: String, fresh: Boolean })
 defineEmits(['save'])
 const form = defineModel({ type: Object, required: true })
 const custom = ref(false)
-watch(() => form.value.base_custom, (v) => v && !form.value.base_game && (custom.value = true))
+// at once too: the page fills the form before this one is born — a game on a base of its own showed no chip pressed
+watch(() => form.value.base_custom, (v) => v && !form.value.base_game && (custom.value = true), { immediate: true })
 const pick = (slug) => { form.value.base_game = slug; custom.value = !slug }
 const chosen = computed(() => games.value.find((g) => g.slug === form.value.base_game))
 </script>
