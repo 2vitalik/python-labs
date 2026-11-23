@@ -1,20 +1,20 @@
-# Жнива по секціях (автоген) · 2026-11-23 · 1848 ігор
+# Жнива по секціях (автоген) · 2026-11-23 · 1876 ігор
 
 ## Вікна — слова словника `windows.md` у секції «Вікна, меню, HUD»
 
-Відомі: `game-screen` ×1827 · `end-screen` ×1221 · `main-menu` ×965 · `settings-window` ×630 · `help-window` ×550 · `custom-window` ×470 · `level-select` ×343 · `leaderboard` ×307 · `map-window` ×297 · `mode-select` ×281 · `match-setup` ×279 · `pause-menu` ×253 · `shop-window` ×251 · `splash-screen` ×227 · `editor-window` ×219 · `puzzle-select` ×185 · `character-select` ×184 · `achievements-window` ×176 · `dialogue-window` ×167 · `tutorial-window` ×160 · `lobby-window` ×132 · `difficulty-select` ×128 · `inventory-window` ×116 · `codex-window` ×107 · `stats-window` ×99 · `save-slots` ×98 · `confirm-dialog` ×96 · `upgrade-window` ×79 · `replay-window` ×78 · `attract-demo` ×71 · `level-password` ×53 · `game-over-continue` ×47 · `hints-window` ×40 · `daily-window` ×36 · `skin-select` ×28 · `profile-window` ×27 · `credits-window` ×25 · `code-editor` ×23 · `about-window` ×21 · `log-window` ×20 · `chapter-select` ×17 · `options-controls` ×13 · `solutions-window` ×11 · `loading-screen` ×7 · `options-accessibility` ×1
+Відомі: `game-screen` ×1855 · `end-screen` ×1235 · `main-menu` ×972 · `settings-window` ×641 · `help-window` ×560 · `custom-window` ×481 · `level-select` ×352 · `leaderboard` ×309 · `map-window` ×301 · `mode-select` ×282 · `match-setup` ×281 · `pause-menu` ×256 · `shop-window` ×251 · `splash-screen` ×231 · `editor-window` ×224 · `puzzle-select` ×190 · `character-select` ×184 · `achievements-window` ×178 · `dialogue-window` ×171 · `tutorial-window` ×161 · `lobby-window` ×132 · `difficulty-select` ×129 · `inventory-window` ×116 · `codex-window` ×107 · `stats-window` ×100 · `save-slots` ×98 · `confirm-dialog` ×97 · `upgrade-window` ×79 · `replay-window` ×78 · `attract-demo` ×71 · `level-password` ×55 · `game-over-continue` ×48 · `hints-window` ×40 · `daily-window` ×36 · `skin-select` ×29 · `profile-window` ×27 · `credits-window` ×25 · `code-editor` ×23 · `about-window` ×22 · `log-window` ×20 · `chapter-select` ×17 · `options-controls` ×13 · `solutions-window` ×11 · `loading-screen` ×7 · `options-accessibility` ×1
 
-Невідомі словнику (≥2 ігор): `score` ×311 · `turn-indicator` ×256 · `timer-countdown` ×156 · `legal-move-highlight` ×154 · `lives` ×154 · `remaining-counter` ×152 · `hp-bar` ×151 · `level-number` ×141 · `conflict-highlight` ×131 · `coins` ×123 · `undo-button` ×95 · `pocket` ×85 · `message-log` ×78 · `tooltip` ×78 · `hi-score` ×76 · `last-move-highlight` ×73 · `objective-text` ×71 · `popup-text` ×67 · `move-counter` ×66 · `timer-elapsed` ×66 · `inventory-bar` ×65 · `selection-highlight` ×62 · `move-list` ×58 · `progress-bar` ×53 · `threat-range` ×53 · `energy-bar` ×52 · `restart-button` ×51 · `turn-counter` ×51 · `opponent-boards` ×48 · `world-map` ×47 · `minimap` ×47 · `player-clock` ×42 · `pass-device` ×41 · `speed-slider` ×40 · `next-piece-preview` ×38 · `path-preview` ×36 · `captured-pieces` ×35 · `tool-palette` ×33 · `check-button` ×32 · `placement-screen` ×31 · `stat-panel` ×30 · `reachable-highlight` ×30 · `toast` ×28 · `instruction-highlight` ×27 · `ability-buttons` ×27 · `hint-button` ×26 · `wave-counter` ×26 · `action-points` ×25 · `redo-button` ×25 · `fog-overlay` ×24 · `zoom-control` ×23 · `step-button` ×23 · `end-turn-button` ×23 · `score-preview` ×22 · `skill-bar` ×22 · `telegraph-marker` ×21 · `status-panel` ×20 · `pencil-marks` ×19 · `pause-button` ×18 · `title-screen` ×18 · `round-summary` ×16 · `drag-ghost` ×15 · `hint-marker` ×15 · `cell-coordinates` ×14 · `generation-counter` ×14 · `element-picker` ×14 · `theme-select` ×14 · `combo-meter` ×14 · `replay-viewer` ×14 · `card-hand` ×13 · `variant-select` ×13 · `par-moves` ×13 · `goal-counter` ×13 · `message` ×13 · `resign-button` ×13 · `danger-line` ×13 · `message-screen` ×13 · `choose` ×12 · `chat-box` ×11 · `mode-indicator` ×11
+Невідомі словнику (≥2 ігор): `score` ×312 · `turn-indicator` ×258 · `timer-countdown` ×157 · `lives` ×155 · `legal-move-highlight` ×154 · `remaining-counter` ×153 · `hp-bar` ×151 · `level-number` ×142 · `conflict-highlight` ×136 · `coins` ×123 · `undo-button` ×97 · `pocket` ×85 · `message-log` ×79 · `tooltip` ×79 · `hi-score` ×76 · `last-move-highlight` ×73 · `objective-text` ×72 · `popup-text` ×68 · `move-counter` ×67 · `timer-elapsed` ×67 · `inventory-bar` ×65 · `selection-highlight` ×62 · `move-list` ×58 · `threat-range` ×54 · `progress-bar` ×53 · `restart-button` ×52 · `energy-bar` ×52 · `turn-counter` ×51 · `opponent-boards` ×48 · `world-map` ×48 · `minimap` ×47 · `player-clock` ×42 · `pass-device` ×41 · `speed-slider` ×40 · `next-piece-preview` ×38 · `path-preview` ×36 · `captured-pieces` ×35 · `tool-palette` ×33 · `check-button` ×32 · `placement-screen` ×31 · `stat-panel` ×30 · `reachable-highlight` ×30 · `instruction-highlight` ×29 · `toast` ×28 · `ability-buttons` ×27 · `hint-button` ×26 · `wave-counter` ×26 · `action-points` ×25 · `redo-button` ×25 · `fog-overlay` ×24 · `zoom-control` ×23 · `step-button` ×23 · `end-turn-button` ×23 · `score-preview` ×22 · `skill-bar` ×22 · `telegraph-marker` ×21 · `status-panel` ×20 · `pencil-marks` ×20 · `pause-button` ×18 · `title-screen` ×18 · `round-summary` ×16 · `drag-ghost` ×15 · `element-picker` ×15 · `hint-marker` ×15 · `cell-coordinates` ×14 · `generation-counter` ×14 · `theme-select` ×14 · `combo-meter` ×14 · `replay-viewer` ×14 · `card-hand` ×13 · `variant-select` ×13 · `par-moves` ×13 · `goal-counter` ×13 · `message` ×13 · `resign-button` ×13 · `danger-line` ×13 · `message-screen` ×13 · `choose` ×12 · `chat-box` ×11 · `mode-indicator` ×11
 
 ## HUD-елементи — слова словника `ui-elements.md` у секції «Вікна, меню, HUD»
 
-Відомі: `score` ×311 · `turn-indicator` ×256 · `timer-countdown` ×156 · `legal-move-highlight` ×154 · `lives` ×154 · `remaining-counter` ×152 · `hp-bar` ×151 · `level-number` ×141 · `conflict-highlight` ×131 · `coins` ×123 · `undo-button` ×95 · `pocket` ×85 · `message-log` ×78 · `tooltip` ×78 · `hi-score` ×76 · `objective-text` ×71 · `popup-text` ×67 · `move-counter` ×66 · `timer-elapsed` ×66 · `inventory-bar` ×65 · `selection-highlight` ×62 · `move-list` ×58 · `progress-bar` ×53 · `threat-range` ×53 · `energy-bar` ×52 · `restart-button` ×51 · `turn-counter` ×51 · `opponent-boards` ×48 · `minimap` ×47 · `player-clock` ×42 · `speed-slider` ×40 · `next-piece-preview` ×38 · `path-preview` ×36 · `captured-pieces` ×35 · `tool-palette` ×33 · `check-button` ×32 · `stat-panel` ×30 · `toast` ×28 · `instruction-highlight` ×27 · `ability-buttons` ×27 · `hint-button` ×26 · `wave-counter` ×26 · `action-points` ×25 · `redo-button` ×25 · `fog-overlay` ×24 · `zoom-control` ×23 · `step-button` ×23 · `end-turn-button` ×23 · `skill-bar` ×22 · `telegraph-marker` ×21 · `pencil-marks` ×19 · `pause-button` ×18 · `drag-ghost` ×15 · `hint-marker` ×15 · `cell-coordinates` ×14 · `element-picker` ×14 · `combo-meter` ×14 · `par-moves` ×13 · `resign-button` ×13 · `danger-line` ×13
+Відомі: `score` ×312 · `turn-indicator` ×258 · `timer-countdown` ×157 · `lives` ×155 · `legal-move-highlight` ×154 · `remaining-counter` ×153 · `hp-bar` ×151 · `level-number` ×142 · `conflict-highlight` ×136 · `coins` ×123 · `undo-button` ×97 · `pocket` ×85 · `message-log` ×79 · `tooltip` ×79 · `hi-score` ×76 · `objective-text` ×72 · `popup-text` ×68 · `move-counter` ×67 · `timer-elapsed` ×67 · `inventory-bar` ×65 · `selection-highlight` ×62 · `move-list` ×58 · `threat-range` ×54 · `progress-bar` ×53 · `restart-button` ×52 · `energy-bar` ×52 · `turn-counter` ×51 · `opponent-boards` ×48 · `minimap` ×47 · `player-clock` ×42 · `speed-slider` ×40 · `next-piece-preview` ×38 · `path-preview` ×36 · `captured-pieces` ×35 · `tool-palette` ×33 · `check-button` ×32 · `stat-panel` ×30 · `instruction-highlight` ×29 · `toast` ×28 · `ability-buttons` ×27 · `hint-button` ×26 · `wave-counter` ×26 · `action-points` ×25 · `redo-button` ×25 · `fog-overlay` ×24 · `zoom-control` ×23 · `step-button` ×23 · `end-turn-button` ×23 · `skill-bar` ×22 · `telegraph-marker` ×21 · `pencil-marks` ×20 · `pause-button` ×18 · `drag-ghost` ×15 · `element-picker` ×15 · `hint-marker` ×15 · `cell-coordinates` ×14 · `combo-meter` ×14 · `par-moves` ×13 · `resign-button` ×13 · `danger-line` ×13
 
 ## Фічі поза полем — слова словника `features.md` у секції «Фічі поза полем»
 
-Відомі: `undo` ×457 · `levels-sequential` ×411 · `custom-rules` ×304 · `restart-level` ×303 · `achievements` ×296 · `level-editor` ×273 · `difficulty-presets` ×253 · `ai-opponent-levels` ×235 · `online-multiplayer` ×233 · `hotseat` ×218 · `cloud-save` ×202 · `leaderboard-online` ×191 · `level-unlock` ×188 · `autosave` ×182 · `puzzle-bank` ×168 · `localization` ×164 · `redo` ×153 · `hint` ×145 · `meta-progression` ×138 · `share-code` ×132 · `save-slots` ×126 · `auto-check` ×124 · `replay` ×119 · `leaderboard-local` ×114 · `tutorial` ×114 · `pause` ×112 · `stats` ×108 · `custom-difficulty` ×107 · `mode-coop` ×102 · `unlockables` ×101 · `mode-versus` ×101 · `mode-endless` ×99 · `world-map` ×99 · `speed-control` ×98 · `level-sharing` ×95 · `local-multiplayer` ×93 · `gamepad-support` ×90 · `seed-input` ×90 · `remap-controls` ×82 · `rules-page` ×79 · `theme-select` ×74 · `mode-sandbox` ×73 · `export-import` ×73 · `continue` ×71 · `colorblind-palette` ×70 · `daily-puzzle` ×70 · `mod-support` ×63 · `mode-daily` ×61 · `mode-time-attack` ×57 · `mode-classic` ×56 · `collectibles` ×56 · `mode-puzzle` ×49 · `turn-timer` ×48 · `touch-controls` ×48 · `show-solution` ×47 · `sound-toggle` ×45 · `stars-rating` ×44 · `step-mode` ×43 · `codex` ×40 · `music-toggle` ×39
+Відомі: `undo` ×466 · `levels-sequential` ×421 · `restart-level` ×311 · `custom-rules` ×305 · `achievements` ×300 · `level-editor` ×279 · `difficulty-presets` ×255 · `ai-opponent-levels` ×235 · `online-multiplayer` ×233 · `hotseat` ×220 · `cloud-save` ×204 · `leaderboard-online` ×192 · `level-unlock` ×190 · `autosave` ×183 · `puzzle-bank` ×172 · `localization` ×165 · `redo` ×154 · `hint` ×148 · `meta-progression` ×138 · `share-code` ×133 · `save-slots` ×126 · `auto-check` ×126 · `replay` ×119 · `leaderboard-local` ×115 · `tutorial` ×114 · `pause` ×112 · `stats` ×108 · `custom-difficulty` ×107 · `mode-coop` ×103 · `unlockables` ×102 · `world-map` ×102 · `mode-versus` ×101 · `speed-control` ×100 · `mode-endless` ×99 · `level-sharing` ×96 · `local-multiplayer` ×95 · `gamepad-support` ×91 · `seed-input` ×90 · `remap-controls` ×83 · `rules-page` ×79 · `theme-select` ×75 · `mode-sandbox` ×74 · `export-import` ×74 · `daily-puzzle` ×72 · `continue` ×71 · `colorblind-palette` ×71 · `mod-support` ×63 · `mode-daily` ×61 · `mode-time-attack` ×57 · `mode-classic` ×56 · `collectibles` ×56 · `touch-controls` ×49 · `mode-puzzle` ×49 · `turn-timer` ×48 · `show-solution` ×48 · `step-mode` ×45 · `sound-toggle` ×45 · `stars-rating` ×44 · `codex` ×40 · `music-toggle` ×40
 
-Невідомі словнику (≥2 ігор): `level-select` ×58 · `permadeath` ×42 · `save-progress` ×41 · `level-password` ×35 · `save-game` ×25 · `cheat-codes` ×19 · `checkpoint` ×16 · `mode-select` ×14 · `local-referee` ×14 · `score-records` ×13 · `rule-variants` ×13 · `bot-upload` ×13 · `solution-metrics` ×12 · `rating` ×11 · `async-multiplayer` ×11 · `progress-acceleration` ×10 · `card-collection` ×8 · `run-relics` ×8 · `handicap` ×8 · `league-promotion` ×8 · `ai-opponent` ×7 · `pass-device` ×7 · `seed` ×7 · `level-from-txt` ×7 · `field-size-picker` ×6 · `round-currency` ×6 · `multiple-endings` ×6 · `rating-system` ×5 · `move-notation` ×5 · `level-bank` ×5 · `shop-window` ×5 · `hard-mode` ×5 · `roster-carryover` ×5 · `expansion-toggle` ×4 · `ability-gating` ×4 · `save-autosave` ×4 · `fast-travel` ×4 · `random-test-cases` ×4 · `tech-tree` ×4 · `dungeon-generation` ×4 · `save-single-slot` ×3 · `side-swap-match` ×3 · `engine-analysis` ×3 · `setup-presets` ×3 · `editor-playtest` ×3 · `story-chapters` ×3 · `secret-area` ×3 · `cartdata` ×3 · `two-part-reveal` ×3 · `personal-input` ×3 · `time-bank` ×3 · `gif-export` ×3 · `travel` ×3 · `auto-explore` ×3 · `new-game-plus` ×3 · `programmed-instruction` ×3 · `sound-effects` ×3 · `solo-rank-table` ×2 · `simultaneous-versus` ×2 · `tooltip` ×2 · `team-play` ×2 · `in-game-editor` ×2 · `move-timer` ×2 · `random-setup` ×2 · `role-swap` ×2 · `accessibility` ×2 · `auto-play` ×2 · `weekly-challenge` ×2 · `komi` ×2 · `level-solver` ×2 · `swap-rule` ×2 · `one-button-mode` ×2 · `difficulty-rating` ×2 · `in-round-upgrades` ×2 · `shop-between-levels` ×2 · `scripting` ×2 · `game-over-continue` ×2 · `shop` ×2 · `extra-life-threshold` ×2 · `respawn` ×2
+Невідомі словнику (≥2 ігор): `level-select` ×59 · `permadeath` ×42 · `save-progress` ×41 · `level-password` ×35 · `save-game` ×25 · `cheat-codes` ×19 · `checkpoint` ×16 · `mode-select` ×14 · `local-referee` ×14 · `score-records` ×13 · `rule-variants` ×13 · `bot-upload` ×13 · `solution-metrics` ×12 · `rating` ×11 · `async-multiplayer` ×11 · `progress-acceleration` ×10 · `card-collection` ×8 · `run-relics` ×8 · `handicap` ×8 · `league-promotion` ×8 · `ai-opponent` ×7 · `pass-device` ×7 · `seed` ×7 · `multiple-endings` ×7 · `level-from-txt` ×7 · `field-size-picker` ×6 · `round-currency` ×6 · `rating-system` ×5 · `move-notation` ×5 · `level-bank` ×5 · `shop-window` ×5 · `hard-mode` ×5 · `roster-carryover` ×5 · `expansion-toggle` ×4 · `ability-gating` ×4 · `save-autosave` ×4 · `fast-travel` ×4 · `random-test-cases` ×4 · `tech-tree` ×4 · `dungeon-generation` ×4 · `save-single-slot` ×3 · `side-swap-match` ×3 · `engine-analysis` ×3 · `setup-presets` ×3 · `editor-playtest` ×3 · `story-chapters` ×3 · `secret-area` ×3 · `cartdata` ×3 · `personal-input` ×3 · `two-part-reveal` ×3 · `time-bank` ×3 · `gif-export` ×3 · `travel` ×3 · `auto-explore` ×3 · `new-game-plus` ×3 · `programmed-instruction` ×3 · `sound-effects` ×3 · `solo-rank-table` ×2 · `simultaneous-versus` ×2 · `tooltip` ×2 · `team-play` ×2 · `in-game-editor` ×2 · `move-timer` ×2 · `random-setup` ×2 · `role-swap` ×2 · `accessibility` ×2 · `auto-play` ×2 · `weekly-challenge` ×2 · `komi` ×2 · `level-solver` ×2 · `swap-rule` ×2 · `one-button-mode` ×2 · `difficulty-rating` ×2 · `in-round-upgrades` ×2 · `shop-between-levels` ×2 · `scripting` ×2 · `game-over-continue` ×2 · `shop` ×2 · `extra-life-threshold` ×2 · `respawn` ×2
 
 ## Пропоновані картки з «Мапи на каталог» (рядок «`+slug` «Назва» · зона · монетка»)
 
@@ -65,6 +65,7 @@
 | `+push-chain` | Штовхання ланцюга до упору | entities/legality | 📎 | 4 | All the Gold in Fort Locks, Cell Machine, Fish Fillets, increpare: мікро-Sokoban-и (Crates move when you move · Pushy-V  |
 | `+swarm-separate-programs` | Кожен герой — свій файл | game-logic/program | 🥇🥈🥉 | 4 | Kingdom.py, Opus Magnum, SOKOBOT, SpaceChem |
 | `+tech-tree` | Дерево досліджень за ресурс | game-logic/economy | 🥈🥉 | 4 | Dredge, Frostpunk, Revenge of the Titans, The Battle of Polytopia |
+| `+trail-wall` | Слід стає стіною | entities/move | 🌱📎 | 4 | Jetstream, Lime Rick, Tron Light Cycles (Світлові мотоцикли) і нащадки, Арени ботів на сітці (CodinGame, AI Challenge An |
 | `+zone-of-control` | Зона контролю | entities/legality | 🌱📎 | 4 | Duelyst, HeroClix, Nectaris (Military Madness), The Battle for Wesnoth (Битва за Веснот) |
 | `+adjacency-income` | Дохід за сусідів за типом/станом | game-logic/economy | 🌱📎 | 3 | Ark Nova, Rogue Tower, Terraforming Mars (Тераформування Марса) |
 | `+bonus-objectives` | Бонус-цілі рівня | game-logic/win | 📎 | 3 | Fights in Tight Spaces, Hitman GO (+ Lara Croft GO), Tactical Breach Wizards |
@@ -87,6 +88,7 @@
 | `+fill-hole` | Блок засипає дірку | entities/interact | 📎 | 3 | A Monster's Expedition, Isles of Sea and Sky, Kwirk (Puzzle Boy) |
 | `+first-person-grid` | Вид від першої особи на клітинній мапі | interface/render | 🥈 | 3 | Dungeon Master, Dungeons of Daggorath, Legend of Grimrock |
 | `+ghost-opponent` | Суперник — збережений білд іншого гравця | game-logic/opponent | 📎🥈 | 3 | Backpack Battles, Hearthstone Battlegrounds, The Bazaar |
+| `+ghost-run` | Привид найкращого проходження | interface/results | 🌱🥈🥉 | 3 | NULLPTR, Pix the Cat, Super Mario Maker 2 |
 | `+group-split` | Група розпадається після зміни поля | game-logic/constraints | 📎🥉 | 3 | A Monster's Snowball, Taluva (Талува), Zombicide |
 | `+hand-limit` | Ліміт руки з примусовим скиданням | game-logic/economy | 🌱 | 3 | Castle Panic, Children of Zodiarcs, Copenhagen (Копенгаген) |
 | `+hand-of-tiles` | Прихована рука з N плиток з добором | game-logic | 🌱📎 | 3 | Qwirkle + Ingenious (Квіркл, Genial), Saboteur (+ Saboteur 2), Tsuro (+ Indigo) |
@@ -108,6 +110,7 @@
 | `+pass-turn` | Пас без ходів | game-logic/opponent | 🌱 | 3 | Ataxx, Onitama, Reversi / Othello (Реверсі) |
 | `+path-cut` | Відкат шляху до клітини | entities/legality | 📎 | 3 | Cosmic Express, Flow Free, LYNE |
 | `+possess-unit` | Вселитися в істоту | interface/input | 🥈🥉 | 3 | Age of War / Stick War, Dungeon Keeper, POWDER |
+| `+production-chain` | Будівля перетворює входи на вихід | game-logic/economy | 📎🥈🥉 | 3 | Kingdom.py, Station to Station, The Settlers II (Die Siedler II) |
 | `+pull-object` | Тягнення обʼєкта | entities/legality | 📎🥉 | 3 | Baba Is You, Pushmo / Pullblox (引ク押ス) + Crashmo, Sokoban (Сокобан) |
 | `+real-language-code` | Справжня мова (Python/JS) керує сутністю через API-обʼєкт | game-logic/program | 🥈 | 3 | CodeCombat, Kingdom.py, Swift Playgrounds (Learn to Code, Byte) |
 | `+research-tree` | Дерево досліджень відкриває будівлі | levels/progression | 📎🥉 | 3 | Big Pharma, Infinitode 2, Rail Route |
@@ -136,7 +139,6 @@
 | `+team-play` | Команди з партнерів навпроти | game-logic/opponent | 🌱📎 | 3 | Halma / Chinese checkers (Хальма / Китайські шашки), Santorini (Санторіні), TetriNET |
 | `+terrain-build-cost` | Ціна будування за тип клітини | game-logic/economy | 🌱 | 3 | 18XX (1830: Railways & Robber Barons та родина), Empire Builder (crayon rails), TransAmerica (+ TransEuropa) |
 | `+throw-item` | Кинути предмет; він летить до перешкоди й падає | entities/combat | 📎🥉 | 3 | Flappy (フラッピー), Mystery Dungeon (Shiren the Wanderer, Pokémon Mystery Dungeon), Spelunky |
-| `+trail-wall` | Слід стає стіною | entities/move | 🌱📎 | 3 | Lime Rick, Tron Light Cycles (Світлові мотоцикли) і нащадки, Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, |
 | `+vision-cone` | Дуга зору перед сутністю з радіусом | entities/combat | 🥉 | 3 | Invisible, Inc., Nuns on the Run, Rebelstar / Laser Squad |
 | `+worker-economy` | Персонал: імпорт vs свій, безробіття → бунт | game-logic/economy | 🌱🥉 | 3 | Afterlife, Kingdom.py, Legion TD / Legion TD 2 |
 | `+ability-gating` | Здібність відкриває тип клітин | levels/progression | 🥉 | 2 | Isles of Sea and Sky, Pokémon overworld puzzles (Gen I–II, лід, валуни Strength, спінери, телепорти) |
@@ -175,6 +177,7 @@
 | `+bonus-tile-cells` | Клітини, що дають додаткові плитки | game-logic/economy | 🌱📎 | 2 | Entanglement, Hero Academy |
 | `+bonus-words` | Необовʼязкові слова дають очки понад ціль | game-logic/score | 🌱 | 2 | Griddle Words, Wordscapes |
 | `+booster-items` | Бустери поза полем (прибрати точку/колір/перемішати) | game-logic/economy | 📎 | 2 | Dots / Two Dots, Number Match / Take Ten (Numberzilla) |
+| `+boss-puzzle` | Багатоетапний пазл, що змінюється, з таймером штрафу | game-logic/difficulty | 📎 | 2 | Sudokuvania: Digits of Despair, Trans Neuronica |
 | `+branching-exits` | Кілька виходів — різний бонус і різна наступна стадія | levels/progression | 🌱📎 | 2 | Gussun Oyoyo (ぐっすんおよよ), Ring of Pain |
 | `+bump-attack` | Атака рухом у ворога | entities/combat | 🌱 | 2 | Ringfall, Shovel Knight Pocket Dungeon |
 | `+button-toggle` | Кнопка/важіль перемикає стан цілей | entities/interact | 🥉 | 2 | Chip's Challenge, Railbound |
@@ -234,6 +237,7 @@
 | `+elemental-weakness` | Трикутник стихій | entities/combat | 🌱📎 | 2 | Azure Dreams, Letter Quest і Spellspire — словесні RPG-бої |
 | `+enemy-as-platform` | Зупинений ворог — опора | entities/move | 📎🥉 | 2 | King's Valley II: The Seal of El Giza, Pushmo World / Stretchmo |
 | `+enemy-mutation` | Ворог тимчасово змінює форму і здібності | entities/state | 📎 | 2 | Cataclysm: Dark Days Ahead, Mr. Do! |
+| `+energy-budget` | Будівлі списують бюджет енергії | game-logic/economy | 🌱📎 | 2 | Automate It: Factory Puzzle, Mycelium Heaven |
 | `+enter-box` | Вхід у ящик / вихід за край | entities/move | 🥈 | 2 | Patrick's Parabox, Recursed |
 | `+equipment-slots` | Лялька-слоти за типом предмета | entities/state | 🌱📎 | 2 | Diablo II (inventory), Mechabellum |
 | `+escort-objective` | Вивести вразливий обʼєкт (бомбу) | game-logic/win | 📎🥉 | 2 | Jeanne d'Arc, Mechs vs. Minions |
@@ -258,7 +262,6 @@
 | `+garbage-offset` | Гасіння вхідного сміття своїм очищенням | game-logic/opponent | 📎 | 2 | Super Puzzle Fighter II Turbo, Tetris (Тетрис, Tetris Guideline) |
 | `+gas-diffusion` | Кілька газів на тайлі вирівнюються з сусідами | entities/state | 🥈 | 2 | Brogue, Space Haven |
 | `+gauge-item-block` | Шкала за кольором кладе предмет у NEXT | game-logic/economy | 📎 | 2 | Cleopatra Fortune, Emeraldia |
-| `+ghost-run` | Привид найкращого проходження | interface/results | 🥈🥉 | 2 | Pix the Cat, Super Mario Maker 2 |
 | `+gif-export` | Експорт GIF | support | 📎🥉 | 2 | Lenia, SOKOBOT |
 | `+god-piety` | Бог: побожність, дари, заборони | rules/meta | 🥈 | 2 | Desktop Dungeons, Dungeon Crawl Stone Soup |
 | `+god-powers` | Сили за ману з лінійкою відкриття | game-logic/economy | 📎🥈 | 2 | Populous, Santorini (Санторіні) |
@@ -376,7 +379,6 @@
 | `+pressure-plate` | Натискна плита з вагою | entities/interact | 🌱📎 | 2 | Legend of Grimrock, Would You Love Me If I Was a Snake? |
 | `+priority-resolution` | Одночасний хід, порядок за пріоритетом | game-logic/opponent | 🌱🥈 | 2 | BattleCON, RoboRally |
 | `+procedural-levels` | Нескінченні процедурні рівні з гарантією розвʼязку | levels/generation | 🥇🥉 | 2 | Mech Armada, Piping Hot |
-| `+production-chain` | Будівля перетворює входи на вихід | entities/state | 🥈🥉 | 2 | Kingdom.py, The Settlers II (Die Siedler II) |
 | `+protect-vip` | Захистити / зберегти NPC | game-logic/lose | 🌱 | 2 | Fights in Tight Spaces, Sunken Stones |
 | `+radial-lanes` | Радіальні лани навколо центру | interface/render | 📎 | 2 | Hextris (Гекстріс), Zoop |
 | `+random-encounter` | Випадковий бій на кроці | entities/spawn | 🌱 | 2 | Etrian Odyssey, Mega Man Battle Network (Rockman.EXE) |
@@ -449,6 +451,7 @@
 | `+spreading-terrain` | Клітина розростається в сусідні | entities/state | 📎 | 2 | Chaos: The Battle of Wizards (+ Chaos Reborn), Kroz |
 | `+spring-jump` | Пружина — вищий стрибок | entities/move | 🌱📎 | 2 | Doki Doki Penguin Land (ドキドキペンギンランド), Nuts & Milk |
 | `+squad-unit` | Одиниця на мапі — партія з кількох бійців | entities/state | 📎 | 2 | Bahamut Lagoon, Mechabellum |
+| `+stack-bonus` | Бонус за кілька звʼязків однією дією | game-logic/score | 📎 | 2 | Grid Forge TD, Station to Station |
 | `+stack-climb` | Підйом на інші фігури (стек) | entities/state | 🥉 | 2 | Catrap (Pitman), Hive (Вулик) |
 | `+stack-height-limit` | Стопка до N | entities/legality | 🌱 | 2 | Reef (Риф), Robot Karol |
 | `+stalemate-loss` | Пат = поразка запатованого | game-logic/lose | 🌱 | 2 | Really Bad Chess, Tori shogi (Пташине шогі) |
@@ -510,6 +513,7 @@
 | `+weapon-durability` | Знос і ремонт з падінням максимуму | entities/state | 🌱📎 | 2 | Fire Emblem (GBA, The Blazing Blade як база), Quasimorph |
 | `+weapon-triangle` | Трикутник переваг | entities/combat | 🌱 | 2 | Fire Emblem (GBA, The Blazing Blade як база), Yggdra Union: We'll Never Fight Alone |
 | `+weather-modifiers` | Погода бою як глобальні правила | world/levels | 🌱📎 | 2 | Mewgenics, Wargroove |
+| `+weekday-themes` | Щоденний пазл з темою за днем тижня | levels/bank | 🌱 | 2 | Gridogram, Liquidum |
 | `+weekly-challenge` | Задача тижня | levels/bank | 📎 | 2 | Hexguardian, Really Bad Chess |
 | `+word-as-attack` | Складене слово стріляє літерами | game-logic/constraints | 🥉 | 2 | Bookworm, worDefense |
 | `+word-challenge` | Оскарження слова | game-logic/opponent | 📎 | 2 | Boggle, Scrabble (цифрові версії; Words With Friends) |
@@ -638,6 +642,7 @@
 | `+agent-vision-harvest` | Агент дивиться на v клітин, іде в найкращу вільну, збирає | entities/move | 📎 | 1 | Sugarscape (Цукрова земля) |
 | `+aggro-meter` | Лічильник, що притягує ворогів і дає стани | entities/state | 📎 | 1 | Rondo of Swords |
 | `+aging-retirement` | Старіння, пенсія і смерть від віку | game-logic/progression | 📎 | 1 | Mewgenics |
+| `+agree-disagree-bluff` | Хід — оцінити чужу відповідь: згоден / не згоден; відповідач може блефувати | game-logic/opponent | 🌱 | 1 | Hollywood Squares |
 | `+agreed-end-majority` | Кінець за згодою, перемагає більшість | game-logic/win | 🌱 | 1 | Surakarta (Roundabouts) |
 | `+agreed-victory-type` | Гравці обирають умову перемоги й пороги перед партією | game-logic/win | 🌱 | 1 | Rithmomachia (Ритмомахія) |
 | `+ai-companions` | Напарники ходять самі за правилами поведінки | game-logic/opponent | 🥉 | 1 | Fallout 1–2 (покроковий бій) |
@@ -681,6 +686,7 @@
 | `+all-types-bonus` | Бонус, якщо зібрано всі види | game-logic/score | 🌱 | 1 | Blue Lagoon |
 | `+allow-anywhere-mode` | Вимкнути перевірку | game-logic/difficulty | 🌱 | 1 | Unpacking |
 | `+allow-mistakes-toggle` | Відхиляти хибний хід чи пропускати й рахувати | game-logic/lose | 🌱 | 1 | Liquidum |
+| `+allowed-piece-set` | Маска дозволених типів на рівень | levels/format | 🌱 | 1 | N-Chessmen |
 | `+allowed-place-cells` | Ставити лише на дозволені плитки | entities/legality | 🌱 | 1 | Archaica: The Path of Light |
 | `+allowed-zone-per-item` | Дозволені місця речі | game-logic/constraints | 📎 | 1 | Unpacking |
 | `+ally-ai-slider` | Повзунок агресії союзника 1–5 | game-logic/opponent | 📎 | 1 | Azure Dreams |
@@ -704,6 +710,7 @@
 | `+alternating-router` | Маршрутизатор, що почергово міняє вихід | entities/interact | 📎 | 1 | Great Permutator |
 | `+alternating-side-turns` | Сторони ходять по одному юніту почергово | game-logic/opponent | 📎 | 1 | The Banner Saga |
 | `+alternating-species-update` | Почергове оновлення груп сутностей у межах тіку | code/architecture | 📎 | 1 | Biham–Middleton–Levine traffic model (модель трафіку BML) |
+| `+always-connected-node` | Вузол, мережу якого не можна розірвати | entities/legality | 🥉 | 1 | Trans Neuronica |
 | `+always-hit-damage` | Детермінована шкода без кидка | entities/combat | 🌱 | 1 | Telepath Tactics |
 | `+ambient-critters` | Декоративні агенти, що реагують на геометрію | interface/graphics | 📎 | 1 | Townscaper |
 | `+ambiguous-cell` | Клітина, яку відкриття не розкриває, лише спецдія | entities/state | 🌱 | 1 | Cargo Quest |
@@ -757,6 +764,7 @@
 | `+ap-percent-cost` | Ціна дії — частка стартових AP | game-logic/opponent | 🌱 | 1 | Rebelstar / Laser Squad |
 | `+ap-to-points` | Дії напряму в очки | game-logic/score | 🌱 | 1 | Torres |
 | `+api-call-disable` | Вимкнення окремих викликів API у сценарії | game-logic/program | 🌱 | 1 | FORK BOMB: A Programming Game |
+| `+apostrophe-skip` | Скорочення з цитати проводяться без апострофа | game-logic/constraints | 🌱 | 1 | Gridogram |
 | `+app-referee` | Застосунок тримає прихований стан і відповідає на запити | architecture | 📎 | 1 | The Search for Planet X |
 | `+appear-after-pass` | Клітина стає твердою, коли аватар пройшов | entities/interact | 🌱 | 1 | Gabbuchi |
 | `+appearance-editor` | Редактор вигляду героя | interface | 📎 | 1 | Fell Seal: Arbiter's Mark |
@@ -932,6 +940,7 @@
 | `+auto-padding-sync` | Очікування дописуються, щоб програми йшли в ногу | game-logic/program | 🥈 | 1 | Neon Noodles |
 | `+auto-pathfind-command` | Команда — ціль-клітина, шлях будує рушій | entities/move | 📎 | 1 | CodinGame: Hypersonic |
 | `+auto-play-step` | Одна клавіша — розумний наступний крок | interface/input | 📎 | 1 | Path of Achra |
+| `+auto-reorder` | Автовпорядкування після розвʼязання всіх слів | interface/input | 🌱 | 1 | LinkedIn Crossclimb |
 | `+auto-resign` | Авто-поразка за неактивність | game-logic/opponent | 📎 | 1 | Yushino |
 | `+auto-resize-die` | Поле росте при будові, стискається після | entities/legality | 🌱 | 1 | Hard Chip |
 | `+auto-resolve-battle` | Автоперемога над слабшим | game-logic/opponent | 🌱 | 1 | Fort Triumph |
@@ -964,6 +973,7 @@
 | `+avatar-gauge` | Індикатор ресурсу на самому аватарі | interface/render | 🌱 | 1 | Guzzler |
 | `+avatar-linked-objects` | Рух аватара рухає привʼязані блоки, турелі, цілі | entities/move | 🥉 | 1 | Death Squared |
 | `+avatar-mine-detector` | Детектор сусідніх мін для аватара | entities/state | 🌱 | 1 | Mined-Out |
+| `+avatar-mode-switch` | Аватар перемикає тип руху на спецклітині | entities/move | 📎 | 1 | Juurru |
 | `+avatar-mount` | Аватар сідає в обʼєкт і далі керує ним | entities/move | 🌱 | 1 | Vertebrae |
 | `+avatar-on-minefield` | Аватар іде мінним полем: відкриття = крок | entities/move | 🌱 | 1 | Minesweeper Genius |
 | `+avatar-only-obstacle` | Перешкода лише для гравця | entities/legality | 🌱 | 1 | K.C.'s Krazy Chase! |
@@ -973,6 +983,7 @@
 | `+avatar-swap-hazard` | Сутність міняє аватарів місцями | entities/interact | 🌱 | 1 | Binary Land |
 | `+avoid-line-bonus` | Бонус-раунд: уникнути лінії | game-logic/win | 🥉 | 1 | Lingo (телешоу; Motus у Франції) |
 | `+avoidance-goal` | Мета-уникання: склав фігуру — програв | game-logic/win | 🌱 | 1 | Sim (гра олівцем на K6) |
+| `+await-input` | Команда чекає предмет | game-logic/program | 📎 | 1 | Hexahedra |
 | `+award-schedule` | Нагороди відкриваються за розкладом раундів | game-logic/score | 📎 | 1 | Planet (Планета) |
 | `+axis-aligned-shooter` | Стріляє, коли гравець майже на лінії | entities/combat | 🌱 | 1 | ZZT |
 | `+axis-dependent-push-pull` | Вісь визначає: штовхати чи тягнути | entities/legality | 🌱 | 1 | increpare: мікро-Sokoban-и (Crates move when you move · Pushy-V Pully-H · Muraphilic Monophobic Multiban) |
@@ -985,6 +996,7 @@
 | `+back-row-majority-win` | Більшість на задньому ряду суперника | game-logic/win | 🌱 | 1 | Epaminondas (Епамінонд) |
 | `+back-rows-zone` | Споруди лише в задніх рядах або біля лідера | entities/legality | 📎 | 1 | Summoner Wars |
 | `+back-to-back` | Серія складних дій | game-logic/score | 📎 | 1 | Tetris (Тетрис, Tetris Guideline) |
+| `+backtrack-erase` | Повернення стирає слід | entities/move | 📎 | 1 | NULLPTR |
 | `+backtrack-key` | Пізній ключ відкриває місця в пройдених рівнях | progression | 🥉 | 1 | Ms. Pac-Man Maze Madness |
 | `+backtrack-keys` | Кілька замків, один ключ на руках | entities/interact | 🌱 | 1 | Tutankham |
 | `+backtracking-visualizer` | Покрокова анімація перебору з поверненням | levels/solvability | 📎 | 1 | N-queens і Knight's tour (задача ферзів, хід коня) |
@@ -1085,6 +1097,7 @@
 | `+belief-set-tracking` | Множина можливих позицій прихованої сутності | ai/logic | 🥈 | 1 | Scotland Yard (Скотланд-Ярд) |
 | `+belief-state-ai` | AI з імовірнісною моделлю прихованих фігур | game-logic/opponent | 🥇 | 1 | Geister (Ghosts!, Good & Bad Ghosts; «Привиди») |
 | `+below-line-puzzle` | Максимум фігур під лінією | game-logic/win | 🌱 | 1 | Tricky Towers |
+| `+belt-anchors-pathfinding` | Конвеєр від якоря до якоря з автошляхом | interface/input | 🥉 | 1 | Automate It: Factory Puzzle |
 | `+belt-columns` | Пояс-колонки з гарячими клавішами й автозаповненням | interface/input | 🌱 | 1 | Diablo II (inventory) |
 | `+belt-lanes` | Конвеєр із двома доріжками | entities/move | 🥉 | 1 | Factorio — клітинна логістика (конвеєри, маніпулятори, мережі) |
 | `+belt-slots` | Швидкі слоти, з яких лише й можна використати витратне | entities/inventory | 🌱 | 1 | Castle of the Winds |
@@ -1117,6 +1130,7 @@
 | `+bite-tail-into-block` | Укус себе відрізає хвіст, і він стає блоком | entities/interact | 🥉 | 1 | Would You Love Me If I Was a Snake? |
 | `+black-hole` | Телепорт без пари знищує | entities/interact | 🌱 | 1 | LaserTank |
 | `+blame-colors` | Помилка фарбується кольором того, хто її зробив | interface/hud | 🌱 | 1 | Minesweeper Together |
+| `+blank-cells` | Порожні клітини в сітці слів | entities/legality | 🌱 | 1 | Gridogram |
 | `+blank-tile` | Джокер-плитка з призначеною літерою | entities/state | 📎 | 1 | Scrabble (цифрові версії; Words With Friends) |
 | `+blank-word-list` | Список слів із пропусками: довжина з моноширинного шрифту | interface/hud | 🌱 | 1 | 12 Word Searches |
 | `+blast-flings-blocks` | Вибух відкидає блоки як снаряди | entities/combat | 📎 | 1 | Rick Dangerous |
@@ -1156,6 +1170,7 @@
 | `+block-split-components` | Блок, втративши клітину, ділиться на звʼязні частини | entities/state | 🥉 | 1 | Riko |
 | `+block-time-bomb` | Кожен блок має таймер-вибух | entities/state | 📎 | 1 | Stickets |
 | `+block-traversal-points` | Очки за повністю пройдене ребро | game-logic/score | 🌱 | 1 | Pac-Manhattan |
+| `+block-types` | Типи блоків з вагою й властивостями | entities/state | 📎 | 1 | X-It (Zonked) |
 | `+block-update` | Поширення оновлень сусідам | game-logic | 🥇 | 1 | Minecraft — редстоун |
 | `+blockable-leap` | Стрибок, що блокується проміжною клітиною | entities/legality | 🌱 | 1 | Xiangqi (Сянці, китайські шахи) |
 | `+blocked-cell-detection` | Клітини, куди вже нічого не ляже | levels/solvability | 🥉 | 1 | Carcassonne (Каркасон) |
@@ -1299,7 +1314,6 @@
 | `+boss-meter` | Шкала боса від дій гравця | game-logic/waves | 🌱 | 1 | Loop Hero |
 | `+boss-per-stage` | Бос наприкінці стадії | game-logic/waves | 🌱 | 1 | Infinitode 2 |
 | `+boss-program-line` | Бос з власною лінією команд, що підсилюється | entities/combat | 🥈 | 1 | Mechs vs. Minions |
-| `+boss-puzzle` | Клітинка-ключ з розвʼязку окремого пазла | levels/progression | 📎 | 1 | Sudokuvania: Digits of Despair |
 | `+boss-rage-meter` | Шкала люті боса від убитих поплічників | entities/state | 📎 | 1 | The Snake Is the Tower |
 | `+boss-respawn-days` | Бос повертається через реальний час | entities/spawn | 🌱 | 1 | Island of Kesmai |
 | `+boss-rule-constraint` | Бос з умовою на маршрут/бої | entities/combat | 🌱 | 1 | Soulestination (魂之归宿) |
@@ -1417,6 +1431,7 @@
 | `+build-to-exit` | Вихід будується з зібраного | game-logic/win | 🌱 | 1 | Frostbite |
 | `+build-where-standing` | Будувати лише в клітинці під аватаром | interface/input | 📎 | 1 | PixelJunk Monsters |
 | `+build-zone` | Зона, де дозволено ставити | levels/editor | 🌱 | 1 | Cell Machine |
+| `+build-zone-limit` | Ставити лише в зоні | entities/legality | 🌱 | 1 | Automate It: Factory Puzzle |
 | `+building-boost-item` | Предмет-підсилення на одну будівлю | entities/state | 🌱 | 1 | SteamWorld Build |
 | `+building-charges` | Будівля з обмеженим виходом зникає | entities/state | 🌱 | 1 | The King Is Watching |
 | `+building-group-clear` | Влучання того ж кольору знищує всю звʼязну групу | entities/legality | 📎 | 1 | Land Maker (Builder's Block) |
@@ -1448,6 +1463,8 @@
 | `+buzz-in` | Хто перший натиснув — той відповідає | interface/input | 📎 | 1 | Blockbusters |
 | `+bytecode-limit` | Бюджет інструкцій на хід | game-logic | 🥈 | 1 | Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode) |
 | `+ca-enemy-colony` | Вороги — живі клітини CA, оновлюються циклами | entities/spawn | 🥉 | 1 | Yawnoc |
+| `+cable-cut-hazard` | Перешкода рве привʼязь | entities/death | 📎 | 1 | Robot Detour |
+| `+cable-wrap-corners` | Кабель огинає кути (натягнута ламана) | entities/move | 🥇 | 1 | Robot Detour |
 | `+cage-vehicle` | Клітка-транспорт: тиснеш на стінку зсередини — їде вся клітка | entities/move | 🥈 | 1 | Imprisoned! |
 | `+caged-enemy-release` | Ворог у клітці вилітає з певного рівня | entities/spawn | 🌱 | 1 | Chuckie Egg |
 | `+calendar-events` | Події календаря змінюють потік гостей | game-logic/waves | 🌱 | 1 | Hot Springs Story |
@@ -1814,6 +1831,7 @@
 | `+click-solidify-block` | Клік робить контур твердим | entities/interact | 📎 | 1 | Mario & Wario |
 | `+click-to-move-avatar` | Клік по клітині — аватар іде туди сам | entities/move | 🥉 | 1 | TrapSweeper |
 | `+click-turn-walker` | Клік розвертає ходця | interface/input | 🌱 | 1 | Mario & Wario |
+| `+client-demand` | Клієнт чекає предмет свого типу | game-logic/win | 📎 | 1 | Sushi For Robots |
 | `+climb-cost` | Підйом коштує руху, спуск безкоштовний | entities/legality | 📎 | 1 | Heroscape |
 | `+climb-if-stuck` | Штовхнути, а якщо не зрушить — залізти | entities/legality | 🥉 | 1 | Ahoist Cratey |
 | `+climb-onto-piece` | NPC вилазить на фігуру, покладену на нього | entities/move | 📎 | 1 | Tetris Plus |
@@ -1872,6 +1890,7 @@
 | `+code-arena-ladder` | Код проти коду, рейтинг | game-logic/opponent | 🥇 | 1 | CodeCombat |
 | `+code-built-level` | Код гравця розставляє елементи рівня | levels/editor | 🥈 | 1 | Swift Playgrounds (Learn to Code, Byte) |
 | `+code-describes-field` | Програма описує поле, а не агента | game-logic/program | 📎 | 1 | Replicube |
+| `+code-eating-bugs` | Вороги стирають символи коду | entities/interact | 🥉 | 1 | You Are The Code |
 | `+code-feedback-pegs` | Відгук на код: точні / неточні | game-logic/constraints | 📎 | 1 | Mastermind (+ Bulls and Cows, «Бики й корови») |
 | `+code-generated-images` | Код генерує 2D-зображення / GIF | interface/render | 📎 | 1 | Replicube |
 | `+code-is-data-blocks` | Блок водночас інструкція і дані | game-logic/program | 🥈 | 1 | Block Machine |
@@ -1933,8 +1952,10 @@
 | `+color-cycling-wildcard` | Плитка циклить вид, дотик фіксує | entities/interact | 📎 | 1 | Zoo Keeper |
 | `+color-door-sets` | Набори дверей за кольором | entities/interact | 🥉 | 1 | Mouse Trap |
 | `+color-exit-door` | Блок виходить крізь двері свого кольору (і розміру) | entities/interact | 📎 | 1 | Color Block Jam |
+| `+color-filter-route` | Фільтр вимикає вузли свого кольору раніше в маршруті | entities/interact | 🥉 | 1 | NULLPTR |
 | `+color-flip-orb` | Перефарбувати всі ключі й двері | entities/interact | 🌱 | 1 | Towers of Scale |
 | `+color-gate` | Двері, що відчиняє промінь кольору | entities/legality | 🌱 | 1 | SOLAS 128 |
+| `+color-gated-pickup` | Предмет береться лише зʼєднанням свого кольору | entities/interact | 📎 | 1 | NULLPTR |
 | `+color-grid-board` | Поле — мапа відтінків з координатами | interface/render | 📎 | 1 | Hues and Cues |
 | `+color-group-move` | Поштовх однієї частини рухає всі частини того ж кольору | entities/move | 🥉 | 1 | Lock & Pin |
 | `+color-group-to-letters` | Група одного кольору за тапом стає літерами | entities/state | 📎 | 1 | Puzzlejuice |
@@ -1962,6 +1983,7 @@
 | `+color-sequence-walk` | Пройти кольори в порядку зразка | game-logic/win | 📎 | 1 | Stig |
 | `+color-set-complete` | Перший/другий заповнив усі клітини кольору | game-logic/score | 🌱 | 1 | The Castles of Burgundy (Замки Бургундії) |
 | `+color-set-win` | Перемога квотою кольору або набором | game-logic/win | 🌱 | 1 | ZÈRTZ |
+| `+color-sort-columns` | Ціль: кожен стовпець одного кольору, колір не прив'язаний до стовпця | game-logic/win | 🌱 | 1 | Nintendo Tumbler Puzzle (Ten Billion Barrel) |
 | `+color-stack-cell` | Клітина-стопка, що приймає ящики свого кольору | entities/legality | 📎 | 1 | SokoSolitaire |
 | `+color-swap-block` | Блок обміну кольором з гравцем | entities/interact | 🌱 | 1 | Monocre |
 | `+color-switch-blocks` | Перемикач активного кольору робить блоки свого кольору суцільними | entities/interact | 📎 | 1 | Mario vs. Donkey Kong |
@@ -2111,6 +2133,7 @@
 | `+context-gated-tiles` | Плитка діє лише біля цілі | entities/interact | 🌱 | 1 | 10000000 |
 | `+context-specialization` | Та сама будівля стає різними типами за оточенням | entities/state | 📎 | 1 | Urbek City Builder |
 | `+context-tile-rules` | Вигляд клітини за сусідами (автотайл) | interface/graphics | 🥉 | 1 | Townscaper |
+| `+contextual-hints` | Підказка на типову помилку | interface/hud | 🌱 | 1 | Sushi For Robots |
 | `+contiguity-clue` | Позначка {n}/-n-: цілі підряд чи розірвано | game-logic/constraints | 📎 | 1 | Hexcells / Hexcells Plus / Hexcells Infinite |
 | `+continue-for-ad` | Продовження після смерті за рекламу/валюту | game-logic/economy | 🌱 | 1 | Tomb of the Mask |
 | `+continue-in-place` | Смерть без скидання прогресу рівня | game-logic/lose | 🌱 | 1 | Flip and Flop |
@@ -2172,6 +2195,7 @@
 | `+core-deposit` | Склад-ядро: предмет у ядро = валюта | game-logic/economy | 🌱 | 1 | Mindustry — клітинна логістика й оборона |
 | `+core-drift-home` | Втрачений предмет повертається сам | entities/move | 🥉 | 1 | Defense Grid: The Awakening |
 | `+core-evolution` | Еволюція: нові слоти на кожному поверсі | levels/progression | 🌱 | 1 | Cogmind |
+| `+corner-bump-rotate` | Удар кутом повертає ящик на 45° | entities/move | 🥉 | 1 | Samuel's Sickoban |
 | `+corner-capture` | Ловля загнаної цілі кроком на неї | game-logic/win | 🌱 | 1 | Pâquerette Down the Bunburrows |
 | `+corner-contact-rule` | Контакт зі своїми лише кутом | entities/legality | 🥉 | 1 | Blokus (Блокус) |
 | `+corner-cut-blob` | Маса ріжеться лише на кутах | entities/state | 🥉 | 1 | DROD: Journey to Rooted Hold |
@@ -2264,12 +2288,14 @@
 | `+crate-steps` | Ящик як сходинка | entities/legality | 🌱 | 1 | Exit |
 | `+crate-target-opens` | Ящик на цілі відкривається | entities/interact | 📎 | 1 | Google Snake (Змійка в пошуку Google) |
 | `+crayon-track-drawing` | Малювання колії по сітці точок | interface/input | 📎 | 1 | Empire Builder (crayon rails) |
+| `+creative-mode-no-limit` | Режим без ліміту | game-logic/difficulty | 🌱 | 1 | Sushi For Robots |
 | `+creature-behavior-tools` | Істоти — інструменти гравця | entities/interact | 🥉 | 1 | Toki Tori 2 / Toki Tori 2+ |
 | `+creature-die-move` | Кубик вибирає вид загрози, гравець — конкретну й маршрут | entities/move | 🌱 | 1 | Escape from Atlantis |
 | `+creature-photo-codex` | Фото заповнює довідник | interface/menus | 📎 | 1 | Toki Tori 2 / Toki Tori 2+ |
 | `+crew-deck-mix` | Колода зі стартових наборів трьох персонажів | game-logic/economy | 📎 | 1 | Cobalt Core |
 | `+crew-hauling` | Агенти несуть ресурс від джерела до споживача | entities/move | 🥈 | 1 | Cosmoteer: Starship Architect & Commander |
 | `+crew-size-task` | Завдання виконується, коли поруч N агентів | game-logic | 🌱 | 1 | SteamWorld Build |
+| `+cribbage-hand-eval` | Підрахунок руки криббеджа: 15-ки, пари, послідовності | game-logic/score | 📎 | 1 | Kings Cribbage |
 | `+crit-meta-stat` | Мета-стат з прогресії діє в кожному матчі | game-logic/economy | 🌱 | 1 | Random Dice (+ Rush Royale) |
 | `+critical-failure` | Критичний промах: заклинило, впустив, влучив у себе | entities/combat | 🌱 | 1 | Fallout 1–2 (покроковий бій) |
 | `+critical-value` | Скільки атаки до меншої кількості раундів | interface/hud | 📎 | 1 | Tower of the Sorcerer / Magic Tower (魔塔) |
@@ -2287,6 +2313,7 @@
 | `+cross-mode-link` | Режими гри обмінюються ресурсами | code/architecture | 🥉 | 1 | ActRaiser (режим симуляції) |
 | `+cross-multiset-clue` | Підказка = мультимножина цифр клітинки та її сусідів, без порядку | game-logic/constraints | 🌱 | 1 | Suraido (スライド) |
 | `+cross-platform-save` | Сейв між платформами | game-logic/save | 🥈 | 1 | Infinitode 2 |
+| `+cross-puzzle-identity` | Знання про плитку переноситься між пазлами | levels/progression | 🥉 | 1 | Letter Coins |
 | `+cross-reference-clue` | Підказка посилається на інший запис | game-logic/constraints | 📎 | 1 | Cross-figure (Crossnumber) |
 | `+cross-room-clues` | Підказки, розкидані по кімнатах і днях | levels | 👑 | 1 | Blue Prince |
 | `+cross-ruleset-garbage` | Сміття між різними правилами: форму визначає одержувач | game-logic/opponent | 🥉 | 1 | Puyo Puyo Tetris |
@@ -2321,7 +2348,9 @@
 | `+ct-initiative` | Черга ходів за швидкістю (CT) | game-logic/opponent | 🥉 | 1 | Final Fantasy Tactics |
 | `+cube-face-adjacency` | Сусідство клітин через ребро 3D-фігури | entities/space | 🥈 | 1 | klocki |
 | `+cube-faces` | Поле — грані куба з поворотом | interface/render | 🥉 | 1 | Rytmos |
+| `+cube-merge-split` | Злити / розібрати куби | entities/interact | 🥉 | 1 | Hexahedra |
 | `+cube-net-wrap` | Обгортання по розгортці куба | entities/move | 🥇 | 1 | Advent of Code — сіткові пазли (збірка) |
+| `+cube-panels` | Обʼєкт із 6 гранями-панелями | entities/state | 🥈 | 1 | Hexahedra |
 | `+culture-tags` | Бітові мітки культури: сусіди перевертають біт, плем'я за більшістю | entities/state | 📎 | 1 | Sugarscape (Цукрова земля) |
 | `+cup-countdown` | Ціль-контейнер з квотою, що спадає | game-logic/goals | 🌱 | 1 | Sugar, Sugar |
 | `+curated-random-puzzles` | Банк відібраних згенерованих пазлів | levels/bank | 🥉 | 1 | Crossing Chains |
@@ -2526,6 +2555,7 @@
 | `+delayed-start-timer` | Обʼєкт вирушає після відліку | entities/move | 🌱 | 1 | Spherical |
 | `+delayed-win-check` | Перемога перевіряється на початку свого ходу | game-logic/win | 🌱 | 1 | Epaminondas (Епамінонд) |
 | `+deliver-goal` | Донести предмет на базу | game-logic/win | 🌱 | 1 | Dome Keeper |
+| `+deliver-item` | Довезти предмет до сутності-цілі | game-logic/win | 🌱 | 1 | Robot Detour |
 | `+deliver-tail-to-goal` | Здати хвіст-вантаж у клітини-цілі | entities/interact | 📎 | 1 | Pix the Cat |
 | `+deliver-to-bottom` | Опустити обʼєкти на дно поля | game-logic/win | 🌱 | 1 | Emeraldia |
 | `+delivery-value-decay` | Нагорода падає з часом доставки | game-logic/score | 🌱 | 1 | Train Valley |
@@ -2554,6 +2584,7 @@
 | `+depth-gauge` | Шкала глибини кольорами | interface/hud | 🌱 | 1 | Blockout (Block Out) |
 | `+depth-goal` | Мета — глибина спуску | game-logic/win | 🌱 | 1 | Mr. Driller |
 | `+depth-guess-feedback` | Прихований вимір (глибина) і відгук різницею | game-logic/info | 🌱 | 1 | Code Name: Sector |
+| `+depth-indicator` | Показ поточної глибини вкладення | interface/hud | 🌱 | 1 | Boxception |
 | `+depth-limit-by-level` | Фігура не опускається нижче свого рівня | entities/legality | 📎 | 1 | Panex (Toshio Akanuma) |
 | `+depth-pull-wall` | Шматки стіни на глибину 0–N | entities/state | 🥈 | 1 | Pushmo / Pullblox (引ク押ス) + Crashmo |
 | `+depth-tiered-ore` | Ресурси за глибиною | levels/generation | 📎 | 1 | Motherload |
@@ -2703,6 +2734,7 @@
 | `+disguise-pass` | Перевдягання: невидимість для свого кольору | entities/state | 📎 | 1 | Hitman GO (+ Lara Croft GO) |
 | `+disguise-uniform` | Предмет-маска: частина ворогів не помічає | entities/ai | 🌱 | 1 | Castle Wolfenstein |
 | `+disguised-agent` | Ворог під виглядом нейтрала | entities/state | 📎 | 1 | Startopia |
+| `+dish-collision-destroy` | Зіткнення двох вантажів — обидва зникають | entities/interact | 🌱 | 1 | Sushi For Robots |
 | `+disjoint-answers` | Відповіді без спільних літер — підказка належить рівно одній | levels/generation | 🌱 | 1 | Xordle |
 | `+disjoint-pattern-count` | Скільки неперетинних входжень | game-logic/score | 🥈 | 1 | Reef (Риф) |
 | `+dislodge-retreat` | Вибитий відступає або гине | entities/combat | 📎 | 1 | Diplomacy |
@@ -2814,6 +2846,7 @@
 | `+drag-paint-line` | Протяжка станом по рядку/стовпцю | interface/input | 📎 | 1 | Nonogram (Японський кросворд, Picross, Griddlers, Hanjie) |
 | `+drag-path-swap` | Перетягнути плитку шляхом, міняючись з кожною | interface/input | 🥉 | 1 | Puzzle & Dragons (PAD, Пазли і Дракони) |
 | `+drag-rectangle` | Ввід прямокутника перетягуванням | interface/input | 📎 | 1 | Shikaku (Шікаку, Rectangles, Divide by Box) |
+| `+drag-reorder-rows` | Перетягнути ряди в правильний порядок; правильні фіксуються | interface/input | 🥉 | 1 | LinkedIn Crossclimb |
 | `+drag-to-hit` | Удар драгом від обʼєкта | interface/input | 🌱 | 1 | Croquet Conundrum |
 | `+drain-hazard` | Пастка забирає HP, не вбиває | entities/combat | 🌱 | 1 | Dandy / Dark Chambers |
 | `+draw-as-action` | Добір замість дії | game-logic | 🌱 | 1 | Children of Zodiarcs |
@@ -2861,6 +2894,7 @@
 | `+dual-target-merged-feedback` | Одна спроба проти двох відповідей, фідбек — максимум по позиції | game-logic/constraints | 🌱 | 1 | Xordle |
 | `+dual-value-tile` | Плитка з двома значеннями на вибір (6/9) | entities/state | 🌱 | 1 | Sumoku |
 | `+dual-win-race` | Дві різні умови перемоги, що можуть настати разом, з тайбрейком | game-logic/win | 🌱 | 1 | Mr. Jack Pocket |
+| `+dual-zone-board` | Поле з двох взаємодоповнювальних зон | entities/state | 📎 | 1 | Inner Tao |
 | `+duck-gated-chapters` | Глави за сумою підцілей | levels/progression | 🌱 | 1 | Where's My Water? |
 | `+dud-trigger-to-garbage` | Детонатор без цілі стає сміттям | entities/state | 🌱 | 1 | Pochi and Nyaa |
 | `+dummy-player` | Віртуальний гравець для гри на двох | game-logic/opponent | 📎 | 1 | Alhambra (Альгамбра) |
@@ -2941,6 +2975,7 @@
 | `+egocentric-view` | Огляд у системі координат агента, повернутий за напрямком | interface/render | 🥉 | 1 | MiniGrid (з BabyAI) |
 | `+either-or-tile` | Плитка з двома альтернативними літерами | entities/state | 📎 | 1 | Wordament |
 | `+ejection-ray` | Промінь виштовхує гравця | entities/interact | 📎 | 1 | ZZT |
+| `+elapsed-time-score` | Результат = час розвʼязання | game-logic/score | 🌱 | 1 | LinkedIn Crossclimb |
 | `+elapsed-timer` | Секундомір від першого кліку | interface/hud | 🌱 | 1 | Sudo Sweep |
 | `+electric-arc` | Дуга по провідних сусідах з пріоритетом | entities/combat | 🥇 | 1 | Caves of Qud |
 | `+electric-signal` | Сигнал провідниками з затримкою | entities/interact | 🥈 | 1 | The Powder Toy |
@@ -3046,6 +3081,7 @@
 | `+enemy-learns-detour` | Ворог запамʼятовує блок і шукає обхід | entities/move | 🥉 | 1 | Mappy |
 | `+enemy-level-scaling` | Рівень ворогів залежить від стану гравця | game-logic/difficulty | 📎 | 1 | Deep Rune |
 | `+enemy-move-timer` | Таймер ходу на ворога | game-logic/opponent | 🥉 | 1 | Shotgun King: The Final Checkmate |
+| `+enemy-on-colored-cells` | Ворог ходить лише клітинами свого типу | entities/move | 📎 | 1 | NULLPTR |
 | `+enemy-phase-after-player` | Усі вороги ходять одночасно після гравця | game-logic/opponent | 🥉 | 1 | Hitman GO (+ Lara Croft GO) |
 | `+enemy-picks-up-items` | Ворог підбирає предмети з підлоги | entities/move | 📎 | 1 | Sword of Fargoal |
 | `+enemy-pieces-player-placed` | Ворожі будівлі приходять фігурами, і ставить їх сам гравець | entities/spawn | 📎 | 1 | Drop Duchy |
@@ -3068,7 +3104,6 @@
 | `+enemy-weak-vowel` | Безкоштовна голосна від ворога | game-logic/opponent | 🌱 | 1 | Paperback Adventures |
 | `+energy-allocation` | Бюджет енергії на хід | game-logic/economy | 📎 | 1 | Star Fleet Battles |
 | `+energy-ammo` | Зброя їсть EN або набої | entities/combat | 🌱 | 1 | Super Robot Wars |
-| `+energy-budget` | Енергія на дії з малим максимумом | game-logic/economy | 📎 | 1 | Mycelium Heaven |
 | `+energy-capacity-buildings` | Будівлі збільшують місткість і регенерацію | game-logic/economy | 📎 | 1 | Diggy's Adventure |
 | `+energy-conversion-chain` | Ланцюг перетворювачів енергії | entities/interact | 🥉 | 1 | Electric Box (+ Lazors) |
 | `+energy-cost` | Енергія за дію | entities/state | 🌱 | 1 | Stardew Valley — фермерська сітка |
@@ -3177,6 +3212,7 @@
 | `+event-trigger-build` | Ефекти на подію і ланцюги подій | game-logic/events | 🥉 | 1 | Path of Achra |
 | `+event-trigger-lines` | Невидимі лінії запускають події мапи | game-logic/waves | 🌱 | 1 | Rondo of Swords |
 | `+event-wait` | Програма чекає ігрову подію (зміна інвентаря, повідомлення) | game-logic/program | 📎 | 1 | ComputerCraft (turtles) |
+| `+every-tile-scores` | Кожна викладена плитка мусить давати очки | game-logic/constraints | 🥉 | 1 | Kings Cribbage |
 | `+evidence-board` | Дошка нотаток: перо, шпильки, нитки поверх поля | interface/input | 🥉 | 1 | Dupery: A Game of Solo Deduction |
 | `+evolution-chain` | Ланцюг еволюції: N збігів → наступний вид | entities/state | 🌱 | 1 | Darwin's Dilemma |
 | `+evolution-tree` | Сутність просувається або мутує за деревом | entities/state | 🥉 | 1 | SimEarth (сітковий шар і Daisyworld) |
@@ -3200,6 +3236,7 @@
 | `+exclusive-carry` | Предмети, що не несуться разом | entities/state | 📎 | 1 | Maziacs |
 | `+exclusive-memberships` | Одне членство з кожної категорії | game-logic/legality | 🌱 | 1 | Omega |
 | `+exclusive-track-variant` | Колії лише для власника | entities/legality | 🌱 | 1 | TransAmerica (+ TransEuropa) |
+| `+execute-line` | Виконати поточний рядок на вимогу | game-logic/program | 📎 | 1 | You Are The Code |
 | `+execute-threshold` | Страта: ціль з HP нижче порогу після удару гине | entities/combat | 🌱 | 1 | Sunderfolk |
 | `+execution-order-grid` | Порядок спрацювання елементів за такт | game-logic/program | 🥉 | 1 | ABI-DOS |
 | `+exhaust-card` | Карта зникає до кінця бою | entities/state | 🌱 | 1 | Cobalt Core |
@@ -3411,6 +3448,7 @@
 | `+first-move-opponent-piece` | Перший хід — чужим каменем | game-logic/balance | 🌱 | 1 | Tak (Так) |
 | `+first-person-grid-view` | Вид від першої особи на клітинній карті | interface/render | 🥉 | 1 | Maze War |
 | `+first-person-view` | Вид від першої особи з клітинної мапи | interface/render | 🥈 | 1 | 3D Monster Maze |
+| `+first-play-bonus` | Бонус за перший хід партії | game-logic/score | 🌱 | 1 | Kings Cribbage |
 | `+first-player-handicap` | Обмеження першого ходу | game-logic/turns | 🌱 | 1 | Summoner Wars |
 | `+first-player-token` | Маркер першого гравця, що переходить | game-logic/opponent | 🌱 | 1 | Azul (Азул) |
 | `+first-player-wins-ties` | Нічия на смузі — 1-му гравцю | game-logic/score | 🌱 | 1 | Air, Land & Sea |
@@ -3474,6 +3512,7 @@
 | `+flight-thrust` | Тяга проти гравітації за паливо | entities/move | 📎 | 1 | Motherload |
 | `+flight-track-race` | Кільцевий трек: позиція = порядок і дні | game-logic/opponent | 🌱 | 1 | Galaxy Trucker |
 | `+flip-after-hit` | Обʼєкт перемикає орієнтацію після проходу променя | entities/state | 📎 | 1 | Lasergoose |
+| `+flip-ambiguous-tile` | Плитка 6/9: значення обирається при викладці й фіксується | entities/state | 🌱 | 1 | Kings Cribbage |
 | `+flip-any-card` | Перевернути карту на полі: вмикає/вимикає здібність | entities/state | 📎 | 1 | Air, Land & Sea |
 | `+flip-area-tile` | Плитка перевертає область | entities/interact | 📎 | 1 | Mendel Palace (Quinty) |
 | `+flip-back` | Повернути обʼєкт назад у потік | interface/input | 🌱 | 1 | Klax |
@@ -3529,6 +3568,7 @@
 | `+fluid-contamination` | Рідина перетворює іншу при дотику | entities/interact | 📎 | 1 | Where's My Water? |
 | `+fluid-network` | Мережа труб | entities/interact | 🥈 | 1 | Factorio — клітинна логістика (конвеєри, маніпулятори, мережі) |
 | `+fluid-particles` | Рідина з безлічі крапель/клітин, що тече | entities/move | 🥉 | 1 | Where's My Water? |
+| `+fluid-pipes` | Труби для рідин і газів | entities/move | 🥉 | 1 | Automate It: Factory Puzzle |
 | `+fluid-sink-goal` | Стік з квотою й забороненими типами | game-logic/win | 🌱 | 1 | Where's My Water? |
 | `+fluid-stop-cell` | Клітина, куди рідина не тече, хоч гравець по ній ходить | entities/legality | 🌱 | 1 | Lava and Aqua |
 | `+fly-over-pits` | У польоті яма не діє; падіння — лише там, де зупинився | entities/move | 📎 | 1 | Midwinter Springtime |
@@ -3600,10 +3640,12 @@
 | `+fork-split` | Предмет розщеплює аватара на копії | entities/state | 📎 | 1 | Theta and Paralldox on Worldlines |
 | `+form-change` | Форма персонажа зі своїми атаками й слабкістю | entities/state | 📎 | 1 | Mega Man Battle Network (Rockman.EXE) |
 | `+form-change-cost` | Зміна стану коштує очок | game-logic/score | 🌱 | 1 | Rock Paper Sweeper |
+| `+form-locked-exit` | Вихід відчинений лише для певної форми | game-logic/win | 🌱 | 1 | Dr Jelly and Mr Slime |
 | `+form-meter` | Шкала, що з часом перемикає форму | entities/state | 🌱 | 1 | Golden Krone Hotel |
 | `+form-safety` | Безпечність відкриття залежить від стану гравця | game-logic/constraints | 🥉 | 1 | Rock Paper Sweeper |
 | `+form-shift` | Герой змінює форму з іншими вміннями й вразливостями | entities/state | 📎 | 1 | Knight Lore |
 | `+form-swap-pad` | Клітина перемикає форму героя з іншими правилами | entities/state | 📎 | 1 | Stoneman's Adventure |
+| `+form-switch-potion` | Зілля перемикає форму аватара з іншою прохідністю | entities/state | 🥉 | 1 | Dr Jelly and Mr Slime |
 | `+formation-bonus` | Бонус за оточення з 4 боків | entities/combat | 📎 | 1 | Valkyrie Profile: Covenant of the Plume |
 | `+formation-fire` | Загін стріляє разом | entities/combat | 🌱 | 1 | Combat |
 | `+formation-leader` | Командир формації: убив — решта розлітається | entities/move | 📎 | 1 | Bosconian |
@@ -3759,6 +3801,7 @@
 | `+gear-rotate-group` | Обертання кільця клітин навколо вузла | entities/legality | 📎 | 1 | Trouballs |
 | `+gear-synthesis` | Синтез спорядження | game-logic/economy | 📎 | 1 | Labyrinth of Refrain: Coven of Dusk |
 | `+gear-train` | Передача обертання шестернями | entities/interact | 🥉 | 1 | Cogs |
+| `+gem-gate` | Тека відкривається за самоцвіти | levels/progression | 🌱 | 1 | You Are The Code |
 | `+gem-grade-combine` | Два однакові → ґрейд +1, ціна ≈ 2^g | entities/legality | 🥉 | 1 | GemCraft |
 | `+gem-high` | N збираних поспіль вмикають тимчасовий стан | entities/state | 🌱 | 1 | Downwell |
 | `+gem-meter-decay` | Шкала комбо, що спадає з часом | game-logic/score | 🌱 | 1 | Shovel Knight Pocket Dungeon |
@@ -3791,6 +3834,7 @@
 | `+gini-lorenz` | Нерівність: крива Лоренца й індекс Джині | interface/results | 📎 | 1 | Sugarscape (Цукрова земля) |
 | `+give-item-to-npc` | Віддати предмет NPC в обмін на інший / прохід | entities/interact | 📎 | 1 | Treasure Island Dizzy |
 | `+give-up-option` | Добровільно вийти з раунду з частковою винагородою | game-logic/lose | 🌱 | 1 | Galaxy Trucker |
+| `+give-up-reveal` | Здатися — показати розвʼязок | levels/solvability | 🌱 | 1 | Gridogram |
 | `+given-border-must-divide` | Дане ребро мусить розділяти дві різні області | game-logic/constraints | 🌱 | 1 | Mirror Block (Дзеркальні блоки, ミラーブロック) |
 | `+given-color-clue` | Підказка має колір, і її область — цього кольору | game-logic/constraints | 🌱 | 1 | Fields (Inkwell Games) |
 | `+given-is-sea` | Дана підказка забороняє фігуру в клітинці | game-logic/constraints | 🌱 | 1 | Battleship Sudoku (Судоку «Морський бій») |
@@ -3830,6 +3874,7 @@
 | `+god-mood` | Настрій богів → благословення/кари | game-logic | 📎 | 1 | Caesar III |
 | `+god-per-level-class` | Клас складається з вибору бога на кожному рівні | entities/state | 📎 | 1 | POWDER |
 | `+gold-as-xp` | Золото конвертується в досвід | game-logic/economy | 🌱 | 1 | Beneath Apple Manor |
+| `+gold-blue-words` | Знайдені слова ділять на цільові й підказкові за позицією | game-logic/score | 🌱 | 1 | Gridogram |
 | `+gold-capacity` | Ліміт золота, що зростає від мішків | entities/state | 🌱 | 1 | Sword of Fargoal |
 | `+gold-draft-distribution` | Переможці по колу вибирають нагороду | game-logic/score | 🌱 | 1 | Saboteur (+ Saboteur 2) |
 | `+gold-for-funeral` | Валюта, що впливає лише на сцену смерті | game-logic/score | 🌱 | 1 | Fatal Labyrinth (死の迷宮) |
@@ -4114,6 +4159,7 @@
 | `+hidden-passages` | Проходи й рампи за стінами | entities/legality | 📎 | 1 | Crystal Castles |
 | `+hidden-play-reveal` | Gravestone: карта лежить прихованою до фази | entities/state | 📎 | 1 | Plants vs. Zombies Heroes |
 | `+hidden-promotion` | Перетворення, невидиме супернику | entities/state | 🌱 | 1 | Kriegspiel + Dark Chess (Fog of War; «шахи наосліп із суддею» і «шахи в тумані») |
+| `+hidden-quote` | Цитата рисками, яку відкривають знайдені слова | game-logic/win | 📎 | 1 | Gridogram |
 | `+hidden-random-params` | Правила з прихованими випадковими параметрами | game-logic | 🥈 | 1 | Lux AI Challenge |
 | `+hidden-rank-reveal` | Прихований ранг, розкриття в бою | entities/state | 🥉 | 1 | Stratego (Стратего) |
 | `+hidden-removed-card` | Карта, вилучена закрито на раунд | game-logic/constraints | 🌱 | 1 | Hanamikoji |
@@ -4172,6 +4218,7 @@
 | `+hint-sequence` | Підказка — наступний крок еталонного розвʼязку | game-logic/difficulty | 🌱 | 1 | Paper Trail |
 | `+hint-solution-overlay` | Підказка малює розвʼязок поверх кімнати | interface/hud | 🌱 | 1 | Growmi |
 | `+hint-solution-steps` | Підказка — наступний крок розвʼязку | levels/solvability | 🥈 | 1 | LOK Digital |
+| `+hint-tiers` | Підказки ступенями | game-logic/difficulty | 🌱 | 1 | Robot Detour |
 | `+hint-tile` | Клітина-підказка | interface/hud | 🌱 | 1 | Chip's Challenge |
 | `+hint-tokens` | Підказки за токени, токени за проходження | game-logic/difficulty | 📎 | 1 | Quell |
 | `+hired-squads` | Найм загонів, закріплених за героєм | progression | 📎 | 1 | Langrisser |
@@ -4269,6 +4316,7 @@
 | `+hyperlink-text-window` | Текст з пунктами вибору | interface/menus | 📎 | 1 | ZZT |
 | `+i-split-you-choose` | Гравець ділить набір, суперник обирає частину | game-logic/opponent | 📎 | 1 | Hanamikoji |
 | `+ice-floe` | Ковзний блок у воді стає тимчасовою підлогою | entities/interact | 🌱 | 1 | Sokobos 2 |
+| `+ice-pass-through` | Лід: обʼєкт ковзає, доки не мине лід | entities/move | 🌱 | 1 | X-It (Zonked) |
 | `+ice-sticks-to-wall` | Блок примерзає до бічного сусіда й не падає | entities/move | 🥉 | 1 | Fire 'n Ice |
 | `+ice-straight-path` | Лід: лінія не повертає, але може перетинатися | game-logic/constraints | 📎 | 1 | Icebarn (アイスバーン) |
 | `+icon-bar-commands` | Панель іконок з вибором стрілками | interface/input | 📎 | 1 | Imogen |
@@ -4321,12 +4369,14 @@
 | `+income-per-owned-cell` | Дохід щоходу за кожну свою клітину | game-logic/economy | 📎 | 1 | Vindinium |
 | `+income-ramp` | Дохід росте кожні N раундів | game-logic/economy | 🌱 | 1 | Terminal (Correlation One) |
 | `+income-tower` | Вежа-генератор доходу в бойовому слоті | game-logic/economy | 🌱 | 1 | Unstoppable Gorg |
+| `+independent-domination` | Покрити всі клітинки фігурами, що не бʼють одна одну | game-logic/constraints | 🥉 | 1 | N-Chessmen |
 | `+indestructible-block` | Блок, що не збігається й не горить | entities/interact | 🌱 | 1 | Bomberman: Panic Bomber (ぱにっくボンバー) |
 | `+indirect-addressing` | Адреса з іншої комірки | game-logic/program | 📎 | 1 | Human Resource Machine |
 | `+indirect-ally-orders` | Автономний союзник з загальними наказами | game-logic/opponent | 🥉 | 1 | Bahamut Lagoon |
 | `+indirect-combat` | Перемога довкіллям: вороги гинуть у пастках | entities/combat | 🥉 | 1 | Harmless7DRL |
 | `+indirect-command-mode` | Гравець командує, персонаж діє сам | interface/input | 🥉 | 1 | Mega Man Battle Network (Rockman.EXE) |
 | `+indirect-control-tactics` | Тактика без наказів | entities/move | 🥇 | 1 | Zero Orders Tactics |
+| `+indirect-feedback-meter` | Лічильник-метафора замість прямої перевірки розвʼязку | interface/hud | 📎 | 1 | Tapa Sink |
 | `+indirect-fire` | Удар по гексу без лінії видимості, з затримкою | entities/combat | 📎 | 1 | Steel Panthers |
 | `+indirect-kill-bonus` | Повні очки за непряме руйнування, половина — за пряме | game-logic/score | 🌱 | 1 | Stomp! |
 | `+inert-body` | Тіло без керування, поки дух/розум деінде | entities/state | 📎 | 1 | Shadowrun Returns |
@@ -4422,6 +4472,7 @@
 | `+inverted-danger-line` | Програш, коли стек нижче лінії | game-logic/lose | 🌱 | 1 | Mad Blocker Alpha |
 | `+inverted-gate` | Стіна, що працює навпаки до перемикача | entities/interact | 🌱 | 1 | Shackle |
 | `+inverted-gravity-zone` | Зона з протилежною гравітацією | entities/move | 🥉 | 1 | Suikyo [Water Mirror] |
+| `+inverted-passability` | Два режими з протилежною прохідністю | entities/legality | 🌱 | 1 | Juurru |
 | `+inverted-plate` | Плита, що відчиняє, поки НЕ натиснута | entities/interact | 🌱 | 1 | Shrink Rooms |
 | `+investment-unlock` | Інвестиція з умовою відкриває контент | game-logic/economy | 🌱 | 1 | Hot Springs Story |
 | `+invincibility-toggle` | Безсмертя вмикається будь-коли | interface/settings | 🌱 | 1 | Gem Worlds |
@@ -4477,6 +4528,7 @@
 | `+item-destroyer` | Пристрій-знищувач предметів | entities/interact | 🌱 | 1 | Great Permutator |
 | `+item-dream` | Міні-данж усередині предмета, що підсилює його | levels/generation | 🥉 | 1 | Tangledeep |
 | `+item-durability` | Тріщина → ремонт або злам | entities/state | 🌱 | 1 | Shining Force |
+| `+item-elevator` | Ліфт між поверхами | entities/move | 📎 | 1 | Automate It: Factory Puzzle |
 | `+item-filter-sort` | Сортер: фільтр прямо, решта вбік | entities/interact | 📎 | 1 | Mindustry — клітинна логістика й оборона |
 | `+item-freshness` | Предмет псується за годинником, ціна за рівнем | entities/state | 🌱 | 1 | Dredge |
 | `+item-handoff` | Передача предмета між агентами | entities/interact | 📎 | 1 | TRAILS (PurpleSloth) |
@@ -4490,6 +4542,7 @@
 | `+item-rarity-tiers` | Якість предмета: normal → unique, колір назви | entities/state | 📎 | 1 | Diablo II (inventory) |
 | `+item-set-bonus` | Бонус за набір предметів | progression/items | 📎 | 1 | Ring of Pain |
 | `+item-sockets` | Гнізда й вставки, порядок дає бонус | entities/state | 📎 | 1 | Diablo II (inventory) |
+| `+item-splitter` | Розгалужувач потоку | entities/move | 📎 | 1 | Automate It: Factory Puzzle |
 | `+item-state-value` | Предмет несе число, машини його змінюють | entities/state | 🌱 | 1 | Big Pharma |
 | `+item-steal` | Вкрасти предмет замість шкоди | entities/interact | 📎 | 1 | Betrayal at House on the Hill |
 | `+item-storage` | Склад, що переживає поразку | game-logic/save | 🌱 | 1 | Torneko's Great Adventure: Mystery Dungeon |
@@ -4892,6 +4945,7 @@
 | `+limited-vision-radius` | Гравець бачить лише коло навколо своєї сутності | interface/render | 📎 | 1 | Pac-Man: сиквели 1983–2021 |
 | `+line-attack` | Атака по лінії в напрямку (струмінь, промінь крізь ворогів) | entities/combat | 🥉 | 1 | PixelJunk Monsters |
 | `+line-auto-complete` | Клік по цілі домальовує лінію | interface/input | 🌱 | 1 | Sumplete |
+| `+line-blocking-holes` | Діри поля обривають лінійні атаки, стрибки — ні | entities/legality | 📎 | 1 | N-Chessmen |
 | `+line-bomb` | Спецплитка зчищає свою лінію | entities/combat | 🌱 | 1 | Zoop |
 | `+line-capture-run` | Знімається весь ряд за першим | entities/combat | 📎 | 1 | Fanorona (Фанорона) |
 | `+line-charge` | Ворог-ривок по лінії, оглушення об стіну | entities/move | 📎 | 1 | Crypt of the NecroDancer |
@@ -4943,6 +4997,7 @@
 | `+linked-blocks` | Зчеплені блоки, що розʼєднуються умовою | entities/legality | 📎 | 1 | Color Block Jam |
 | `+linked-boards` | Дві дошки з переходом фігури | entities/move | 🥈 | 1 | Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage) |
 | `+linked-boxes` | Ящики однієї групи рухаються разом | entities/legality | 📎 | 1 | Gridmount |
+| `+linked-column-shift` | Один хід зсуває кілька зчеплених стовпців разом | entities/move | 📎 | 1 | Nintendo Tumbler Puzzle (Ten Billion Barrel) |
 | `+linked-detonation` | Група звʼязаних бомб вибухає разом | entities/combat | 📎 | 1 | Bombuzal |
 | `+linked-dive-objects` | Обʼєкти, що повторюють спецдію гравця | entities/interact | 🥉 | 1 | Suikyo [Water Mirror] |
 | `+linked-enemies-same-turn` | Звʼязані вороги: вбити всіх за один хід | entities/death | 🌱 | 1 | Sproggiwood |
@@ -4968,6 +5023,7 @@
 | `+litter-cleanup` | Сміття від агентів, прибиральники | entities/spawn | 📎 | 1 | RollerCoaster Tycoon |
 | `+live-market-prices` | Ціни з трендом і новинами | game-logic/economy | 🥈 | 1 | Kingdom.py |
 | `+live-score-delta` | Повний перерахунок після ходу з дельтами на клітинах | interface/hud | 📎 | 1 | TeenyShire |
+| `+lives-and-continues` | Життя на рівні + обмежені continue на гру | game-logic/lose | 🌱 | 1 | X-It (Zonked) |
 | `+lives-and-trophies` | Два лічильники: N перемог або M поразок | game-logic/win | 🌱 | 1 | Super Auto Pets |
 | `+lives-as-lenders` | Життя як іменовані речі | interface/hud | 🌱 | 1 | Hover Bovver |
 | `+lives-by-difficulty` | Запасні серця залежать від складності | game-logic/difficulty | 🌱 | 1 | Maze Keeper |
@@ -5004,6 +5060,7 @@
 | `+lock-on-no-moves` | Безвихідь замикає лишки | game-logic/lose | 🥉 | 1 | Hexic (Hexic HD, Hexic 2) |
 | `+lock-overlay` | Замок-накладка на плитці | entities/legality | 🌱 | 1 | Candy Crush Saga |
 | `+lock-raises-platform` | Замок піднімає/опускає платформи | entities/interact | 📎 | 1 | Swift Playgrounds (Learn to Code, Byte) |
+| `+locked-end-rows` | Кінцеві ряди замкнені, доки не впорядкована середина | levels/progression | 🌱 | 1 | LinkedIn Crossclimb |
 | `+locked-item-cobweb` | Заблокований предмет, що звільняється злиттям | entities/interact | 🌱 | 1 | Merge Mansion / Merge Dragons |
 | `+locked-line` | Готова лінія незламна | game-logic/win | 🌱 | 1 | Sequence |
 | `+locked-registers` | Пошкодження замикає регістри | entities/state | 📎 | 1 | RoboRally |
@@ -5043,6 +5100,7 @@
 | `+loot-box` | Скринька з випадковими картками | game-logic/economy | 📎 | 1 | Fallout Shelter |
 | `+loot-by-strength` | Вибір N нагород з таблиці за порогом сили | game-logic/economy | 🌱 | 1 | Caverna: The Cave Farmers (Каверна) |
 | `+loot-swag-bags` | Здобич на рівні видається після місії | game-logic/economy | 🌱 | 1 | SteamWorld Heist |
+| `+lore-entries` | Тексти-лор, що відкриваються проходженням | interface/menus | 🌱 | 1 | NULLPTR |
 | `+lose-carried-on-death` | Смерть забирає лише взяте | game-logic/lose | 🌱 | 1 | Quasimorph |
 | `+lose-only-if-unplayable` | Повне поле — не програш, якщо наступна фігура звільнить місце | game-logic/lose | 🌱 | 1 | Emeraldia |
 | `+lose-piece-type` | Вимер один тип фігур — поразка | game-logic/lose | 🌱 | 1 | TZAAR |
@@ -5089,6 +5147,7 @@
 | `+majority-bonus` | Бонус першому й другому акціонеру з правилами нічиїх | game-logic/score | 📎 | 1 | Acquire |
 | `+majority-control` | Більшість фігур у спільній зоні | game-logic/score | 📎 | 1 | Carcassonne (Каркасон) |
 | `+majority-control-boat` | Обʼєкт керує той, кого в ньому більше | entities/state | 📎 | 1 | Escape from Atlantis |
+| `+majority-fallback-win` | Якщо лінія неможлива — перемагає той, хто має ≥ 5 клітин | game-logic/win | 🌱 | 1 | Hollywood Squares |
 | `+majority-holder-token` | Спільний токен у того, в кого більшість, з бонусом і обмеженням | game-logic/score | 🌱 | 1 | Queendomino (Квіндоміно) |
 | `+majority-of-categories-win` | Перемога — більшість у більшості категорій | game-logic/win | 📎 | 1 | Samurai (Самурай) |
 | `+majority-of-lanes` | Перемога — більшість смуг, тайбрейк за сумою | game-logic/win | 🌱 | 1 | Marvel Snap |
@@ -5316,6 +5375,7 @@
 | `+mirror-room` | Випадкове дзеркалення кімнати | levels/generation | 🌱 | 1 | Spelunky |
 | `+mirror-symmetric-map` | Карта з дзеркальною симетрією для N сторін | levels/generation | 🥈 | 1 | Vindinium |
 | `+mirror-world-dive` | Пірнання в дзеркальну половину | entities/move | 🥉 | 1 | Suikyo [Water Mirror] |
+| `+mirrored-back-grid` | Зворот поля — дзеркальне відображення тих самих плиток іншою стороною | interface/render | 🌱 | 1 | Letter Coins |
 | `+mirrored-dual-boards` | Два поля навпроти, атака перетинає межу | game-logic/opponent | 🥈 | 1 | Might & Magic: Clash of Heroes |
 | `+mirrored-edit` | Правка клітини дзеркалиться на симетричну | entities/interact | 🌱 | 1 | Entombed |
 | `+mirrored-group` | Друга група рухається дзеркально до вводу | entities/move | 📎 | 1 | Block in the Lock |
@@ -5327,6 +5387,7 @@
 | `+miss-meter` | Лічильник промахів до поразки | game-logic/lose | 🌱 | 1 | Klax |
 | `+miss-scatter-penalty` | Промах розсипає фігуру випадково | entities/move | 📎 | 1 | Magical Beat |
 | `+missed-beat` | Пропуск біта: штраф (скид множника / смерть) | rules/penalty | 📎 | 1 | Crypt of the NecroDancer |
+| `+missed-points-challenge` | Виклик Joker: забрати пропущені суперником очки, штраф за хибний виклик | game-logic/opponent | 📎 | 1 | Kings Cribbage |
 | `+missing-category-penalty` | Мінус за кожну відсутню категорію | game-logic/score | 🌱 | 1 | Caverna: The Cave Farmers (Каверна) |
 | `+missing-track-penalty` | Штраф = довжина бракуючої колії | game-logic/score | 🥉 | 1 | TransAmerica (+ TransEuropa) |
 | `+mission-assignment` | Робітник на клітині виконує місію N днів | game-logic | 📎 | 1 | Rebuild 3: Gangs of Deadsville |
@@ -5555,6 +5616,7 @@
 | `+multi-switch-door` | Двері відкриває лише одночасне натискання N кнопок | entities/interact | 🥉 | 1 | Temple of Snek |
 | `+multi-target-bolts` | Кількість цілей атаки | entities/combat | 🌱 | 1 | HeroClix |
 | `+multi-target-ranks` | Удар по групі рангів | entities/combat | 🌱 | 1 | Darkest Dungeon |
+| `+multi-terminal-network` | N вузлів кольору → одна мережа | game-logic/constraints | 🌱 | 1 | Trans Neuronica |
 | `+multi-train` | Кілька потягів в одній симуляції | entities/move | 🥈 | 1 | Railway Islands - Puzzle (+ Railway Islands 2) |
 | `+multi-tunnel-pairs` | Кілька пар тунелів-тору | entities/move | 🌱 | 1 | Ms. Pac-Man |
 | `+multi-word-chain` | Множник за кількість слів одного ходу | game-logic/score | 🌱 | 1 | Kotoba no Puzzle: Mojipittan (ことばのパズル もじぴったん) |
@@ -5631,6 +5693,7 @@
 | `+nested-chips` | Вкладені чипи з пінами й затримкою на межі | game-logic | 🥇 | 1 | Robot Odyssey |
 | `+nested-containers` | Контейнери в контейнерах із власними лімітами й забороною циклів | entities/inventory | 🥉 | 1 | Castle of the Winds |
 | `+nested-editors` | Курсор редактора й мета-курсор як режими гравця | levels/editor | 🥈 | 1 | Vext Edit |
+| `+nested-level-folders` | Рівні як вкладені теки | levels/progression | 🥉 | 1 | You Are The Code |
 | `+nested-level-gate` | Ворота у вкладений наступний рівень | levels/progression | 🥈 | 1 | Pix the Cat |
 | `+nested-room-memory` | Згорнуті вкладені кімнати відновлюються | entities/state | 🥇 | 1 | All the Gold in Fort Locks |
 | `+nested-room-stack` | Вкладені кімнати зі збереженим станом і поверненням угору | levels/progression | 🥉 | 1 | self reflection |
@@ -5672,6 +5735,7 @@
 | `+no-encircle-player` | Не можна обвести іншого гравця | entities/interact | 🥉 | 1 | Splix.io |
 | `+no-enclosed-holes` | Заборона замкнених порожніх клітин | entities/legality | 🥉 | 1 | Alhambra (Альгамбра) |
 | `+no-equal-spacing` | Три послідовні позначені в лінії не на рівних відстанях | game-logic/constraints | 🌱 | 1 | No Three (ノースリー) |
+| `+no-fail-undo` | Поразки нема — лише відкат | game-logic/history | 🌱 | 1 | Jetstream |
 | `+no-flags-mode` | Режим без прапорців | game-logic/difficulty | 🌱 | 1 | Minato |
 | `+no-free-attack-on-forced-move` | Вимушене зближення не дає ворогу атаки | entities/combat | 🌱 | 1 | Myst (7DRL) |
 | `+no-guess-generation` | Генерація без вгадувань | levels/generation | 🥇 | 1 | Minesweeper (Сапер) |
@@ -5719,11 +5783,13 @@
 | `+no-touch-crown` | Нагорода за рівень без жодного дотику до цілі | game-logic/score | 🌱 | 1 | Castle Doombad |
 | `+no-touch-placement` | Обʼєкти не торкаються (вкл. діагональ) | game-logic/constraints | 📎 | 1 | Battleship (Морський бій) |
 | `+no-touch-same-color-rival` | Не можна торкатися чужої групи того ж кольору | entities/legality | 📎 | 1 | Through the Desert (Крізь пустелю) |
+| `+no-trail-cell` | Клітина, де слід не лишається | entities/legality | 🌱 | 1 | Dr Jelly and Mr Slime |
 | `+no-triple-run` | Заборона k однакових підряд | game-logic/constraints | 🌱 | 1 | Takuzu (Binairo, Unruly, Tic-Tac-Logic) |
 | `+no-turn-zone` | Зона заборони повороту | entities/legality | 🌱 | 1 | Pac-Man (Пекмен) і Ms. Pac-Man |
 | `+no-undo-push` | Заборона скасувати попередній зсув | entities/legality | 🌱 | 1 | Labyrinth (Das verrückte Labyrinth, Божевільний лабіринт) |
 | `+no-validation` | Гра не перевіряє розвʼязок | game-logic/constraints | 🌱 | 1 | 13 Sticky Notes |
 | `+no-walk-under-falling` | Не ступити під падаюче | entities/legality | 🌱 | 1 | Boulder Dash — DOS-клони (bd-fans) |
+| `+no-win-by-error` | Помилка віддає клітину супернику, але не виграшну — її він має заробити сам | game-logic/opponent | 📎 | 1 | Hollywood Squares |
 | `+node-graph-program` | Програма як граф нодів зі звʼязками | game-logic/program | 🥇 | 1 | Craftomation 101 |
 | `+node-grid-network` | Сітка процесорів, звʼязок лише з сусідами | game-logic/program | 🥈 | 1 | TIS-100 |
 | `+node-map-run` | Мапа забігу з вузлами-місіями | levels/progression | 🥉 | 1 | Metal Slug Tactics |
@@ -5848,6 +5914,7 @@
 | `+one-row-street` | Поле — один ряд слотів | field | 🌱 | 1 | Minami Lane |
 | `+one-shot-accusation` | Одна спроба відповіді, помилка — вибування | game-logic/lose | 🌱 | 1 | Cluedo (Clue; «Клуедо») |
 | `+one-shot-blessing` | Разова перевага в руці | entities/state | 🌱 | 1 | Nuns on the Run |
+| `+one-shot-cost-card` | Одноразова картка-знижка | game-logic/economy | 🌱 | 1 | Station to Station |
 | `+one-shot-on-screen` | Новий постріл лише після зникнення попереднього | entities/combat | 🌱 | 1 | Space Invaders (Космічні загарбники) |
 | `+one-shot-state` | Незворотний одноразовий стан (розквіт, активовано) | entities/state | 🌱 | 1 | Hanano Puzzle (ハナノパズル) |
 | `+one-shot-vote-cards` | Зіграні голоси вибувають | game-logic/economy | 🌱 | 1 | Drunter und Drüber (Drunter & Drüber) |
@@ -5952,12 +6019,14 @@
 | `+os-desktop-ui` | Інтерфейс як робочий стіл ОС з вікнами | interface/menus | 🥉 | 1 | Replicube |
 | `+os-meta-puzzle` | Пазл поза вікном гри (ОС) | support | 👑 | 1 | Understand |
 | `+oscillation-detect` | Схема не осідає → не зараховано | game-logic/constraints | 🥉 | 1 | Prelogate |
+| `+out-of-order-pages` | Частина сторінок перемішана — відновити пари | levels/bank | 🌱 | 1 | Letter Coins |
 | `+out-of-supply-decay` | Ефекти за кількістю ходів без постачання | entities/state | 🌱 | 1 | Unity of Command: Stalingrad Campaign |
 | `+outline-from-coloring` | Лінії на межах розфарбованих областей одним дійством | interface/input | 📎 | 1 | Myopia (Короткозорість) |
 | `+outnumber-attrition` | Повторний бій меншого загону з втратою воїна | entities/combat | 📎 | 1 | Yggdra Union: We'll Never Fight Alone |
 | `+outnumber-line-capture` | Взяття коротшої ворожої лінії | entities/combat | 📎 | 1 | Epaminondas (Епамінонд) |
 | `+outpost-delivery` | Доставити вантаж у точку до фінішу | game-logic/win | 📎 | 1 | TRAILS (PurpleSloth) |
 | `+output-blocking` | Вихід блокує виконавця, доки зайнятий | game-logic/program | 🌱 | 1 | SpaceChem |
+| `+output-match-goal` | Вивід має збігтися з ціллю | game-logic/win | 🌱 | 1 | You Are The Code |
 | `+outside-clues` | Підказки ззовні (Sandwich, X-Sums, Skyscraper, Little Killer) | game-logic/constraints | 🥉 | 1 | Sudoku variants (варіанти судоку, Cracking the Cryptic / SudokuPad) |
 | `+outward-facing-slot` | Розміщення лише поглядом назовні | entities/legality | 🥉 | 1 | Space Run |
 | `+overbuild-tile` | Накласти свій тайл поверх свого | entities/legality | 📎 | 1 | Cacao (Какао) |
@@ -6141,6 +6210,7 @@
 | `+path-grows-per-wave` | Шлях росте щохвилі | levels/generation | 🥈 | 1 | Rogue Tower |
 | `+path-hint-ping` | Тимчасова лінія-підказка до виходу | interface/hud | 📎 | 1 | Kinetype |
 | `+path-juggling` | Жонглювання шляхом | entities/move | 🥈 | 1 | Desktop Tower Defense |
+| `+path-length-budget` | Бюджет клітин ліній | game-logic/constraints | 🌱 | 1 | Trans Neuronica |
 | `+path-length-power` | Сила дії = довжина пройденого шляху | entities/combat | 🌱 | 1 | Ticket to Earth |
 | `+path-length-rating` | Оцінка за довжиною шляху (max / min) | game-logic/score | 📎 | 1 | Piping Hot |
 | `+path-match-clear` | Збіг шляхом через сусідні однакові | entities/interact | 📎 | 1 | Dungeon Raid |
@@ -6166,6 +6236,7 @@
 | `+pattern-digger` | Сутність їсть землю, рухаючись за патерном | entities/move | 📎 | 1 | Gem Worlds |
 | `+pattern-directions` | Напрямки й дальність з візерунка фігури | entities/legality | 🥉 | 1 | Gess |
 | `+pattern-frame` | Зразок задано вмістом рамки на полі; його міняють тими самими поштовхами | game-logic/constraints | 🥉 | 1 | Pattern Counter |
+| `+pattern-gallery` | Галерея альтернативних цільових візерунків | game-logic/win | 🌱 | 1 | Nintendo Tumbler Puzzle (Ten Billion Barrel) |
 | `+pattern-goal` | Скласти заданий візерунок на полі | game-logic/win | 📎 | 1 | Chuzzle |
 | `+pattern-library` | Бібліотека патернів | levels/bank | 📎 | 1 | Conway's Game of Life (Гра «Життя») |
 | `+pattern-lines` | Буферні лінії перед полем | game-logic/constraints | 🥉 | 1 | Azul (Азул) |
@@ -6243,6 +6314,7 @@
 | `+perfect-rating` | Оцінка perfect за мінімум ходів | game-logic/score | 🌱 | 1 | Flow Free |
 | `+perfect-stage-life` | Життя за ідеальне проходження стадії | game-logic/score | 📎 | 1 | Diamond Rush |
 | `+performance-grade` | Оцінка S–F за пазл визначає нагороду | game-logic/score | 🌱 | 1 | CiniCross |
+| `+perimeter-clue` | Число = периметр своєї області | game-logic/constraints | 📎 | 1 | Knossos |
 | `+perimeter-color-check` | Кількість змін кольору вздовж периметра | game-logic/constraints | 🌱 | 1 | Yin-Yang (Інь-Ян, Shiromaru-Kuromaru) |
 | `+perimeter-track-move` | Фігура ходить по периметру поля, дивиться всередину | entities/move | 🌱 | 1 | Mr. Jack Pocket |
 | `+periodic-block` | Блок, що циклічно росте/зникає | entities/state | 📎 | 1 | Mario & Wario |
@@ -6319,6 +6391,7 @@
 | `+pickup-and-deliver` | Взяти вантаж у джерелі, здати в цілі | entities/interact | 🥉 | 1 | Empire Builder (crayon rails) |
 | `+pickup-overflow-choice` | Нема місця — обери, що викинути/використати | entities/interact | 🌱 | 1 | Resident Evil 4 (attaché case) |
 | `+pickup-restores-floor` | Предмет відновлює зруйновані клітини | entities/interact | 🌱 | 1 | Knight Move |
+| `+piece-budget` | Не більше N фігур на рівень, лічильник лишку | entities/legality | 🌱 | 1 | N-Chessmen |
 | `+piece-cooldown` | Кулдаун фігури після ходу | game-logic/opponent | 🥈 | 1 | Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage) |
 | `+piece-copy` | Копіювання суперника | entities/combat | 📎 | 1 | Archon: The Light and the Dark |
 | `+piece-crush-stack` | Фігура тоне крізь стос, роздавлюючи його | entities/interact | 🥉 | 1 | Puyo Puyo Tetris |
@@ -6362,6 +6435,7 @@
 | `+pit-fall-relocate` | Падіння в яму: поза полем, приземлення в рядку/стовпці | entities/interact | 📎 | 1 | The Night Cage |
 | `+pit-kill` | Смерть від падіння в прірву/лаву після переміщення | entities/death | 📎 | 1 | Dungeon Warfare |
 | `+pit-knockoff` | Скинути ворога в яму | entities/combat | 🌱 | 1 | Twinfold |
+| `+pit-overhang` | Падіння, лише коли опори нема зовсім | entities/death | 📎 | 1 | Samuel's Sickoban |
 | `+pit-rewind-offer` | Падіння в яму — пропозиція перемотати замість смерті | game-logic/lose | 🌱 | 1 | Full Bore |
 | `+pit-swallow` | Провалля: обʼєкт зникає, аватар гине | entities/interact | 🌱 | 1 | Riko |
 | `+pit-trap-enemy` | Викопана яма ловить ворога | entities/interact | 📎 | 1 | Doki Doki Penguin Land (ドキドキペンギンランド) |
@@ -6428,6 +6502,7 @@
 | `+player-count-cells` | Клітини поля активні за кількістю гравців (крапки) | levels/generation | 🌱 | 1 | My Shelfie |
 | `+player-count-scales-arena` | Розмір арени від кількості гравців | levels/format | 📎 | 1 | Bomberman — мультиплеєрні гілки (Dyna Blaster, Saturn Bomberman, Atomic Bomberman, Bomberman Blast) |
 | `+player-hp-race` | HP гравця падає за програні раунди | game-logic/lose | 🌱 | 1 | Mechabellum |
+| `+player-is-pointer` | Гравець — вказівник інструкцій | game-logic/program | 🥉 | 1 | You Are The Code |
 | `+player-is-symbol` | Аватар — символ, який правила копіюють/стирають | entities/state | 🥈 | 1 | Markov Alg |
 | `+player-lock-tile` | Замок гравця на клітині, клік її не змінює | interface/input | 🌱 | 1 | Gridspech |
 | `+player-made-detonator` | Гравець сам перетворює падаючу фігуру на детонатор | entities/state | 🌱 | 1 | Pochi and Nyaa |
@@ -6474,6 +6549,7 @@
 | `+polymorph` | Перетворення на іншу істоту (випадково / з вибором) | entities/state | 🥉 | 1 | IVAN (Iter Vehemens ad Necem) |
 | `+polymorph-anything` | Поліморф істоти/предмета у випадковий вид класу | entities/state | 🥉 | 1 | NetHack |
 | `+polyomino-engine-building` | Поліоміно-двигун: заповнене повертає фігури й дає нову | game-logic/economy | 📎 | 1 | Project L |
+| `+polyomino-enumeration` | Перелік поліоміно з заданою властивістю навколо клітинки | levels/solvability | 🥉 | 1 | Knossos |
 | `+polyomino-set-progression` | Набір фігур росте з етапами | levels/progression | 🌱 | 1 | BomBliss (Tetris 2 + BomBliss, Tetris Blast) |
 | `+polyomino-tiles` | Тайли-поліоміно | entities/state | 🥈 | 1 | Carto |
 | `+pool-level-up` | Розширення пулу ресурсу: більший максимум і дохід | game-logic/economy | 🌱 | 1 | GemCraft |
@@ -6495,6 +6571,7 @@
 | `+portal-on-box` | Портал на грані рухомого ящика | entities/interact | 🥈 | 1 | PortalBox |
 | `+portal-on-object` | Портал на рухомому ящику | entities/interact | 🥉 | 1 | ScaleBox |
 | `+portal-paradox` | Портал проходить крізь себе: виявлення циклу | entities/legality | 👑 | 1 | PortalBox |
+| `+portal-pocket` | Портал-кишеня: стоячи на ньому ігноруєш клітину під ним; заштовхнутий обʼєкт зберігається й проявляється пізніше | entities/interact | 🥉 | 1 | Bunny's Flowers |
 | `+portal-push-force` | Вихід із порталу штовхає будь-що | entities/interact | 📎 | 1 | ScaleBox |
 | `+portal-recoil` | Заблокований вихід відштовхує сам портал назад | entities/interact | 📎 | 1 | Hat-tricks |
 | `+portal-reverse-on-block` | Вихід і віддача заблоковані — повернення крізь вхідний портал | entities/interact | 📎 | 1 | Hat-tricks |
@@ -6615,6 +6692,7 @@
 | `+probe-reveals-next` | Знахідка відкриває наступну ціль на мапі | levels/progression | 🌱 | 1 | Captive |
 | `+probe-validate` | Валідувати зону: перевірити прапорці й очистити | game-logic/constraints | 🌱 | 1 | Triangulation |
 | `+procedural-arena` | Процедурна арена з укриттями | levels/generation | 🥇 | 1 | Frozen Synapse |
+| `+procedural-custom-level` | Генерація рівня за параметрами гравця | levels/generation | 🥈 | 1 | Station to Station |
 | `+procedural-endless-unlock` | Нескінченний генератор, що відкривається після N рівнів, із серією перемог | levels/generation | 🥇 | 1 | Euclidean Skies |
 | `+procedural-history` | Генерована історія світу | levels/generation | 👑 | 1 | Caves of Qud |
 | `+procedural-island` | Процедурний острів з обмеженнями ландшафту | levels/generation | 🥈 | 1 | Islanders |
@@ -6633,6 +6711,7 @@
 | `+production-chain-automation` | Ланцюг виробництва ресурсів | game-logic/economy | 🥈 | 1 | Autonauts |
 | `+production-engine` | Виробництво й фаза доходу | game-logic/economy | 🥉 | 1 | Terraforming Mars (Тераформування Марса) |
 | `+production-queue` | Черга виробництва будівлі зі слотами | game-logic/economy | 📎 | 1 | FarmVille і Hay Day — ферма на годиннику |
+| `+production-rate-labels` | Значки шт./хв над будівлями | interface/hud | 📎 | 1 | Automate It: Factory Puzzle |
 | `+program-abilities` | Здібності-програми з ціною в ресурсах | entities/state | 🥉 | 1 | 868-HACK (+ Imbroglio, Cinco Paus — мікро-роглайки Michael Brough) |
 | `+program-advance` | Комбо-послідовність карт → суперкарта | game-logic/score | 📎 | 1 | Mega Man Battle Network (Rockman.EXE) |
 | `+program-ahead-mode` | Скласти всю програму, потім запуск | game-logic/program | 📎 | 1 | Robot Turtles |
@@ -6759,6 +6838,7 @@
 | `+quadrant-rotation` | Поворот частини поля | entities/move | 📎 | 1 | N-in-a-row (Хрестики-нулики, Gomoku, Connect Four, Pentago…) |
 | `+quadrant-shape-ops` | Операції над формою з чвертей: різати, крутити, фарбувати | entities/state | 📎 | 1 | shapez |
 | `+quality-roll` | Якість результату | game-logic/economy | 📎 | 1 | Stardew Valley — фермерська сітка |
+| `+quarter-cell-walls` | Стіни з кроком 1/4 клітини (маска тайла) | entities/legality | 📎 | 1 | Samuel's Sickoban |
 | `+quasi-connectivity` | Живлення через сусіда зверху | game-logic | 🥈 | 1 | Minecraft — редстоун |
 | `+quest-board` | Дошка квестів у хабі | game-logic/goals | 📎 | 1 | Etrian Odyssey |
 | `+quest-goal-select` | Мета забігу обирається перед стартом | game-logic/win | 🌱 | 1 | Cave Noire |
@@ -6945,6 +7025,7 @@
 | `+recipe-discovery` | Рецепт відкривається при першому вдалому крафті | levels/progression | 🌱 | 1 | Craftomation 101 |
 | `+recipe-editor` | Рецепт як набір кількостей | interface/input | 📎 | 1 | Minami Lane |
 | `+recipe-fill` | Наповнення за рецептом-комбінацією | game-logic/win | 📎 | 1 | Log!cal |
+| `+recipe-machine` | Машина за рецептом | entities/interact | 📎 | 1 | Automate It: Factory Puzzle |
 | `+recipe-pattern-craft` | Візерунок клітин на полі → предмет | entities/interact | 🥉 | 1 | Mineshaft |
 | `+recipe-spawn` | Сутність з'являється з набору інгредієнтів за рецептом | entities/spawn | 🥉 | 1 | Bean and Nothingness |
 | `+recipe-tiers` | Тири рецептів з кількома шляхами до продукту | game-logic/economy | 📎 | 1 | POUND SAND |
@@ -6973,7 +7054,9 @@
 | `+rectangle-loops` | Кілька петель, кожна — прямокутник; можуть перетинатись прямо | game-logic/constraints | 📎 | 1 | Nagenawa |
 | `+recurrence-sequence` | Ряд за рекурентним правилом (Фібоначчі mod 10) | entities/legality | 🌱 | 1 | Yushino |
 | `+recycler-conversion` | Переробник: загрозливий обʼєкт → ресурс у часовому вікні | entities/interact | 📎 | 1 | SILO 7 |
+| `+redirect-arrow-cell` | Клітина-стрілка задає напрям руху | entities/interact | 🌱 | 1 | Jetstream |
 | `+redirect-enemy` | Розвернути ворога без знищення | entities/move | 🌱 | 1 | Toki Tori |
+| `+redirect-sticker` | Клітина міняє напрям обʼєкта | entities/move | 📎 | 1 | Sushi For Robots |
 | `+redirect-tile` | Плитка, що повертає рухомий обʼєкт на 90° при ударі | entities/move | 🌱 | 1 | Kye |
 | `+redraw-charge` | Перездача руки із зарядом | game-logic/economy | 📎 | 1 | Wildfrost |
 | `+redstone-clock` | Годинник-генератор імпульсів | game-logic | 📎 | 1 | Minecraft — редстоун |
@@ -7032,6 +7115,7 @@
 | `+relation-cells` | Знаки = < > між групами клітин | game-logic/constraints | 📎 | 1 | Hexologic |
 | `+relation-clues` | Підказки-відношення між значеннями (той самий / поруч / праворуч / між) | game-logic/constraints | 📎 | 1 | Zebra Puzzle (Einstein's Riddle, Загадка Ейнштейна) |
 | `+relative-3d-turn` | Поворот відносно погляду в 3D | entities/move | 🥉 | 1 | Knot in 3D |
+| `+relative-controls` | Напрям руху відносно повороту аватара | interface/input | 🌱 | 1 | Samuel's Sickoban |
 | `+relative-moves-3d` | Рух вперед/назад/вгору/вниз + поворот 90° у 3D-сітці | entities/move | 📎 | 1 | ComputerCraft (turtles) |
 | `+relative-neighbor-api` | Правила бачать лише сусідів через get/set(dx, dy) | entities/interact | 📎 | 1 | Sandspiel |
 | `+relative-speed-damage` | Шкода за відставання від лідера в раунді | game-logic/opponent | 🌱 | 1 | Puyo Puyo Tetris |
@@ -7234,6 +7318,7 @@
 | `+reveal-solution` | Показати розвʼязок ціною балу | game-logic/difficulty | 📎 | 1 | Digits (The New York Times) |
 | `+reveal-terrain-on-pickup` | Предмет відкриває нову ділянку поля | levels/progression | 🌱 | 1 | Snekcross |
 | `+reveal-voids-streak` | Reveal до порогу не зараховує пазл | interface/results | 🌱 | 1 | Apple News+ Quartiles |
+| `+reveal-word-row` | Підказка: одна літера / ціле слово | levels/solvability | 🌱 | 1 | LinkedIn Crossclimb |
 | `+revealed-by-step` | Мапа зʼявляється під кроками | interface/render | 🌱 | 1 | Dungeon Encounters |
 | `+revealed-corners-start` | Старт із відкритими опорними клітинами | levels/generation | 🌱 | 1 | Rock Paper Sweeper |
 | `+revealed-unbound` | Після відкриття фігура втрачає зонні обмеження | entities/legality | 🌱 | 1 | Jieqi (揭棋) |
@@ -7409,6 +7494,7 @@
 | `+room-template-grid` | Рівень із сітки кімнат-шаблонів | levels/generation | 🥈 | 1 | Spelunky |
 | `+room-type-adjacency-score` | Очки за суміжні типи кімнат | game-logic/score | 📎 | 1 | Castles of Mad King Ludwig (Замки божевільного короля Людвіга) |
 | `+room-zone-entry` | Кімната-зона: вхід через двері зупиняє рух | entities/legality | 📎 | 1 | Cluedo (Clue; «Клуедо») |
+| `+root-growth-path` | Ріст шляху крізь матеріал від точки до точки | entities/move | 📎 | 1 | Juurru |
 | `+rope-climb-release` | Мотузка: лізти, відпустити — падіння | entities/move | 🌱 | 1 | Spelunker |
 | `+rope-slide` | Транспорт в один бік, одна сутність за раз | entities/move | 🌱 | 1 | 3D Lemmings |
 | `+rope-swing` | Мотузка-маятник | entities/move | 🥉 | 1 | Jet Set Willy |
@@ -7461,6 +7547,7 @@
 | `+round-elimination` | Промах вибиває до кінця раунду | game-logic/lose | 🌱 | 1 | Memoarrr! |
 | `+round-end-by-deck` | Раунд закінчується, коли колода порожня | game-logic/turns | 🌱 | 1 | Mage Knight Board Game |
 | `+round-goals` | Ціль раунду як набір умов (N збігів, колір, довжина, очки) | game-logic/win | 📎 | 1 | Megapanel (メガパネル) |
+| `+round-push-deflect` | Кругле тіло штовхається вздовж нормалі й ковзає по стіні | entities/move | 🥈 | 1 | Samuel's Sickoban |
 | `+round-reset` | Мапа очищується щораунду | levels/progression | 🌱 | 1 | TransAmerica (+ TransEuropa) |
 | `+round-robin-tournament` | Коло всіх з усіма на кількох мапах, 3/1/0 | interface/results | 📎 | 1 | Pac-Man Capture the Flag (UC Berkeley CS188) |
 | `+round-stamp` | Позначка раунду — фіксація ходу | game-logic/history | 🌱 | 1 | Railroad Ink |
@@ -7480,6 +7567,7 @@
 | `+route-planning` | Маршрут кліками по вузлах графа доріг | entities/move | 🥉 | 1 | Anomaly: Warzone Earth |
 | `+route-queue` | Черга маршрутів на сигналі, виконання щойно можливо | entities/state | 📎 | 1 | Rail Route |
 | `+route-revenue-optimization` | Найдохідніший маршрут потяга | game-logic/score | 🥇 | 1 | 18XX (1830: Railways & Robber Barons та родина) |
+| `+route-trace` | Маршрут-слід від точки входу | entities/move | 🥉 | 1 | NULLPTR |
 | `+row-clear-bomb` | Бомба стирає свій ряд | entities/interact | 🌱 | 1 | Kirby's Star Stacker |
 | `+row-clear-letter` | Рідкісна літера чистить ряд | entities/interact | 🌱 | 1 | SpellTower |
 | `+row-clear-when-solved` | Розвʼязаний рядок зникає | entities/interact | 📎 | 1 | endless mines |
@@ -7560,6 +7648,7 @@
 | `+run-setup-deck` | Колода забігу з лімітом очок | game-logic/economy | 📎 | 1 | Feed the Scorchpot |
 | `+run-shape-scoring` | Ланцюг, де кожен має ≤2 однакових сусідів | game-logic/score | 🥉 | 1 | Cascadia + Calico (Каскадія, Калико) |
 | `+run-to-cursor` | Бот сам іде до клітини під курсором | interface/input | 📎 | 1 | Neon Noodles |
+| `+run-to-here` | Виконати до вибраної команди | game-logic/program | 📎 | 1 | Hexahedra |
 | `+run-until-blocked` | Біг до першої перешкоди | entities/move | 🌱 | 1 | Achronal Dungeon |
 | `+rune-crafting` | Заклинання з набору знайдених рун, руни витрачаються | entities/state | 📎 | 1 | Harmless7DRL |
 | `+rune-gate-color-key` | Ворота пропускають рух лише своєї стихії | entities/interact | 🌱 | 1 | Mechs vs. Minions |
@@ -7591,6 +7680,8 @@
 | `+salvage` | Трофеї після бою за часткою | progression/economy | 📎 | 1 | BattleTech |
 | `+salvage-drop` | Уламки ворога: шанс уцілілих деталей | entities/death | 📎 | 1 | Cogmind |
 | `+salvo-shots` | Серія пострілів за живими кораблями | game-logic/opponent | 📎 | 1 | Battleship (Морський бій) |
+| `+same-color-bonus` | Бонус за лінію з 5 плиток одного кольору | game-logic/score | 🌱 | 1 | Kings Cribbage |
+| `+same-color-count-clue` | Число рахує клітинки кольору самої підказки в околі | game-logic/constraints | 🌱 | 1 | Cake Table |
 | `+same-color-hides-letter` | Символ невидимий на тлі свого кольору | interface/render | 🌱 | 1 | The Stupefying Sweater |
 | `+same-color-neighbor-growth` | Ефект на клітину й сусідів того самого типу | entities/interact | 🌱 | 1 | Takenoko (Такеноко) |
 | `+same-color-path-bonus` | Бонус за одноколірну трасу | game-logic/score | 🌱 | 1 | Gunpey (Гунпей) |
@@ -7730,6 +7821,7 @@
 | `+secret-reserve-card` | Закрита карта, що рахується лише в кінці | game-logic/score | 🌱 | 1 | Hanamikoji |
 | `+secret-room-seal` | Предмет відкриває секретний рівень | levels/progression | 📎 | 1 | Solomon's Key |
 | `+secret-spell-select` | Таємний вибір дії до розкриття | game-logic/opponent | 📎 | 1 | Chaos: The Battle of Wizards (+ Chaos Reborn) |
+| `+secret-square-bonus` | Прихована від гравців клітина з бонусним призом | game-logic/score | 🌱 | 1 | Hollywood Squares |
 | `+secret-traitor` | Таємний зрадник у команді | game-logic/players | 📎 | 1 | Specter Ops |
 | `+secret-warp` | Сховані точки перескоку рівнів | levels/progression | 🌱 | 1 | Crystal Castles |
 | `+section-exit-no-clear` | Вихід з рівня без вимоги зачистки | levels/progression | 🌱 | 1 | Hungry Horace |
@@ -7880,6 +7972,7 @@
 | `+shared-card-offer` | Однакові картки обом гравцям | game-logic/opponent | 🌱 | 1 | Mechabellum |
 | `+shared-chip-two-lines` | Друга лінія може взяти одну фішку з першої | game-logic/win | 🌱 | 1 | Sequence |
 | `+shared-clue-maps` | Гравці разом будують умову цілі | game-logic/constraints | 📎 | 1 | Tobago |
+| `+shared-clue-pair` | Одна підказка на два слова, що разом утворюють вираз | game-logic/constraints | 🌱 | 1 | LinkedIn Crossclimb |
 | `+shared-colony-energy` | Спільний пул енергії колонії | game-logic/economy | 🌱 | 1 | FORK BOMB: A Programming Game |
 | `+shared-color-pieces` | Кольори фігур спільні, власник — група | entities/state | 📎 | 1 | Through the Desert (Крізь пустелю) |
 | `+shared-draft-carousel` | Спільний драфт із чергою від слабшого | game-logic/opponent | 📎 | 1 | Teamfight Tactics (TFT) |
@@ -8122,6 +8215,7 @@
 | `+slide-charges` | Обмежені зсуви з перезарядкою за ходи | entities/state | 🌱 | 1 | SlideMaze |
 | `+slide-ends-turn` | Зсув плитки = хід, потім ходять юніти | game-logic/opponent | 🥉 | 1 | Slider |
 | `+slide-needs-blocker` | Ковзання лише до іншої фігури | entities/legality | 🌱 | 1 | Klotski (Хуажунський шлях) + Lunar Lockout |
+| `+slide-on-trail` | Обʼєкт ковзає по сліду гравця | entities/move | 📎 | 1 | Dr Jelly and Mr Slime |
 | `+slide-over-pit` | Ковзний обʼєкт перетинає ями, нерухомий падає | entities/interact | 🌱 | 1 | What Gophers Go For |
 | `+slide-refill-market` | Ринок зсувається до дешевих слотів, доповнюється в кінці раунду | game-logic/economy | 🌱 | 1 | Queendomino (Квіндоміно) |
 | `+slide-structure` | Повзунок зсуває частину поля | entities/state | 📎 | 1 | Monument Valley |
@@ -8176,6 +8270,7 @@
 | `+solid-pickup-support` | Предмет є опорою, доки його не зʼїли | entities/move | 🌱 | 1 | CodinGame: Exotec (Winter Challenge 2026) |
 | `+solidify-after-pass` | Контур стає твердим після проходу | entities/legality | 🌱 | 1 | Monocre |
 | `+solo-automa` | Соло-суперник з колоди правил | game-logic/opponent | 🥉 | 1 | The Isle of Cats |
+| `+solo-character-mode` | Окремий набір рівнів за одного персонажа з власною метою на мапі | levels/progression | 🌱 | 1 | Cats Love Boxes |
 | `+solo-hearts` | Соло-серія пазлів з запасом дозволених провалів | levels | 🌱 | 1 | Laser Reflection (Reflection) |
 | `+solo-rank-table` | Звання за діапазоном очок у соло | interface/results | 🌱 | 1 | FITS |
 | `+solution-code` | Код розвʼязку для перевірки на сайті | levels/bank | 🌱 | 1 | Sudokuvania: Digits of Despair |
@@ -8337,6 +8432,7 @@
 | `+split-bonus` | Розділити ворогів по областях | game-logic/win | 🥉 | 1 | Xonix (Ксонікс) / Qix / Volfied |
 | `+split-by-one-way` | Одностороння платформа розрізає тіло | entities/interact | 🥈 | 1 | Ligo |
 | `+split-card-pairing` | Варіант склеєний з двох карт: що класти + куди | game-logic/economy | 🌱 | 1 | TeenyShire |
+| `+split-clue-cell` | Клітинка-підказка з діагоналлю: два числа, праворуч і донизу | interface/render | 📎 | 1 | Tilepaint (タイルペイント, Tairupeinto) |
 | `+split-field-halves` | Поле з власником кожної клітини, ступати лише на своє | entities/legality | 📎 | 1 | Mega Man Battle Network (Rockman.EXE) |
 | `+split-fire` | Розподіл шкоди між цілями | entities/combat | 📎 | 1 | Space Crusade |
 | `+split-instead-of-attack` | Ворог інколи ділиться замість удару | entities/spawn | 📎 | 1 | Dragon Crystal (ドラゴンクリスタル ツラニの迷宮) |
@@ -8358,6 +8454,7 @@
 | `+splitting-enemy` | Ворог ділиться на два при влучанні або на краю | entities/spawn | 🌱 | 1 | Tempest |
 | `+splitting-platform` | Платформа розходиться на шматки | entities/interact | 📎 | 1 | Frostbite |
 | `+spoilable-goal` | Ціль, яку можна зіпсувати | game-logic/lose | 📎 | 1 | Midas (Wanderlands) |
+| `+spoiler-gallery` | Галерея розвʼязків, розмита від спойлерів | interface/results | 🌱 | 1 | Automate It: Factory Puzzle |
 | `+spore-ray-spawn` | Спавн у вільну клітину на промені погляду | entities/spawn | 📎 | 1 | CodinGame: Cellularena (Winter Challenge 2024) |
 | `+spot-interrupt` | Виявлення ворога зупиняє рух | entities/move | 🌱 | 1 | Phoenix Point |
 | `+spot-the-set` | Хто перший знайде підмножину за умовою | game-logic/opponent | 🥉 | 1 | Sumoku |
@@ -8387,7 +8484,6 @@
 | `+stability-knockdown` | Стабільна шкода і падіння | entities/state | 📎 | 1 | BattleTech |
 | `+stable-doubles-capacity` | Будівля в області множить ємність | entities/state | 🌱 | 1 | Agricola — сітка ферми (Агрікола) |
 | `+stable-state-check` | Перевірка лише після стабілізації | game-logic/win | 📎 | 1 | Hard Chip |
-| `+stack-bonus` | Бонус за накладання фігур одна на одну | entities/legality | 📎 | 1 | Grid Forge TD |
 | `+stack-breed` | Дві сутності в клітині → стос + приплід | entities/spawn | 📎 | 1 | Pâquerette Down the Bunburrows |
 | `+stack-by-size` | Стекування менше на більше | entities/legality | 🥉 | 1 | A Good Snowman Is Hard to Build |
 | `+stack-carry-above` | Рух несе все над обраним елементом стосу; прибуття — на верх | entities/move | 📎 | 1 | Camel Up |
@@ -8404,6 +8500,7 @@
 | `+stack-kill-bonus` | Падаюча сутність убиває ту, на яку впала | entities/combat | 🌱 | 1 | Space Panic |
 | `+stack-machine` | Стекова машина: push/pop, арифметика над вершиною | game-logic/program | 📎 | 1 | Befunge (Befunge-93) |
 | `+stack-match-harvest` | Два однакові блоки один на одному збираються | entities/legality | 📎 | 1 | The Miner Was Replaced |
+| `+stack-memory-nodes` | Стек, куди кладуться клітини поля | entities/state | 🥈 | 1 | NULLPTR |
 | `+stack-on-item` | Річ на річ | entities/legality | 📎 | 1 | Unpacking |
 | `+stack-order-ranking` | Порядок = позиція на треку, далі висота в стосі | game-logic/score | 🌱 | 1 | Camel Up |
 | `+stack-over-rule` | Класти поверх: вулкан на вулкан, інший напрям | entities/legality | 🥉 | 1 | Taluva (Талува) |
@@ -8508,6 +8605,7 @@
 | `+state-gated-switch` | Перемикач, що вимагає стану | entities/interact | 📎 | 1 | Bloxorz |
 | `+state-index-encoding` | Стан гри — одне ціле число (mixed radix) | code/architecture | 📎 | 1 | Gymnasium Toy Text: FrozenLake, Taxi, CliffWalking |
 | `+state-snapshot-jar` | Знімок стану як предмет | entities/state | 🥉 | 1 | Recursed |
+| `+state-space-count` | Підрахунок кількості позицій з однаковими фігурами | levels/solvability | 📎 | 1 | Nintendo Tumbler Puzzle (Ten Billion Barrel) |
 | `+state-string` | Стан поля одним рядком | levels/format | 🌱 | 1 | Rush Hour (ThinkFun) |
 | `+state-token` | Токен перемикає стан аватара; стан визначає дозволені клітини | entities/state | 🥉 | 1 | Blobun |
 | `+static-enemies` | Вороги стоять, бій лише з ініціативи гравця | entities/move | 🌱 | 1 | Desktop Dungeons |
@@ -8516,6 +8614,7 @@
 | `+station-borrow-edge` | Ризикова доплата / обовʼязкові джокери / позичене ребро | entities/legality | 🌱 | 1 | Ticket to Ride |
 | `+station-countdown` | Ціль із таймером: бонус або покарання | game-logic/score | 📎 | 1 | Loco-Motion (Guttang Gottong) |
 | `+station-double-use-error` | Дві дії на одній станції в такті — помилка | game-logic | 📎 | 1 | Neon Noodles |
+| `+station-line-limit` | Ліміт ліній на вузол | entities/legality | 🌱 | 1 | Station to Station |
 | `+station-pass` | Станція зараховується проїздом | game-logic/win | 🌱 | 1 | Tricky Tangled Train Tracks |
 | `+station-token-block` | Станція блокує проїзд чужим | entities/legality | 📎 | 1 | 18XX (1830: Railways & Robber Barons та родина) |
 | `+stationary-push` | Поштовх без руху штовхача | entities/legality | 📎 | 1 | Dynamo chess (Динамо-шахи) |
@@ -8553,6 +8652,7 @@
 | `+step-hints` | Ланцюжок підказок-кроків до пазла | interface/hud | 📎 | 1 | Sudoku Topology |
 | `+step-limit-timeout` | Ліміт кроків виконання → таймаут | game-logic/program | 🌱 | 1 | Blockly Games Maze і Code.org Classic Maze |
 | `+step-limit-truncation` | Епізод обрізається після N кроків | game-logic/goals | 🌱 | 1 | MiniGrid (з BabyAI) |
+| `+step-mode-hold` | Утримання клавіші = рух по клітині | interface/input | 🌱 | 1 | NULLPTR |
 | `+step-off-fuse` | Бомба вибухає, щойно з неї зійшов | entities/combat | 🌱 | 1 | Bombuzal |
 | `+step-penalty-score` | Кроки зменшують рахунок | game-logic/score | 🌱 | 1 | Banana |
 | `+step-refill-flag` | Прапорець поповнює запас кроків | entities/interact | 🌱 | 1 | 5 Step Steve |
@@ -8595,8 +8695,10 @@
 | `+storage-limit` | Обмежений склад (≤3 види товарів) | game-logic/economy | 🌱 | 1 | The Castles of Burgundy (Замки Бургундії) |
 | `+storage-zone` | Сховище неактивних предметів | entities/state | 🌱 | 1 | Backpack Battles |
 | `+stored-power-up` | Бонус у запасі, активація кнопкою | entities/state | 📎 | 1 | Mouse Trap |
+| `+storm-cloud` | Перешкода, що розростається з ходами | entities/state | 📎 | 1 | Jetstream |
 | `+storm-score-cut` | Вибування найменших рахунків за таймером | game-logic/lose | 📎 | 1 | Pac-Man spin-offs (Pac & Pal, Baby Pac-Man, Mega Tunnel Battle) |
 | `+story-chapters` | Сюжетні глави відкриваються прогресом | levels/progression | 📎 | 1 | Homescapes / Gardenscapes / Royal Match (мета-шар ремонту) |
+| `+story-choice` | Сюжетний вибір між рівнями, кілька кінцівок | interface/menus | 📎 | 1 | Trans Neuronica |
 | `+story-choices` | Рішення в подіях змінюють ресурси й сюжет | interface/menus | 📎 | 1 | The Banner Saga |
 | `+story-clues` | Підказки — текстова задача | levels/format | 📎 | 1 | Cross-figure (Crossnumber) |
 | `+story-journal` | Запис журналу після рівня | interface/menus | 🌱 | 1 | The Machine's Garden |
@@ -8610,6 +8712,7 @@
 | `+strategic-layer` | Мапа міст між боями | levels/progression | 🥈 | 1 | Dynasty Tactics |
 | `+stray-bullet-hits` | Промах влучає в те, що на шляху | entities/combat | 🥉 | 1 | Phoenix Point |
 | `+streak-breaker-bonus` | Нагорода за перерваний чужий стрік | game-logic/economy | 🌱 | 1 | Dota Auto Chess |
+| `+streak-freeze` | Заморозка серії за N перемог поспіль, ліміт запасу | interface/results | 📎 | 1 | LinkedIn Crossclimb |
 | `+streak-milestone-bonus` | Бонус кожні N правильних дій поспіль | game-logic/score | 🌱 | 1 | Cargo Quest |
 | `+streak-protection` | Захист серії від пропуску дня | interface/results | 🌱 | 1 | Crossmath (математичний кросворд) |
 | `+streak-score` | Рахунок серії забігів до першої смерті | game-logic/score | 🌱 | 1 | 868-HACK (+ Imbroglio, Cinco Paus — мікро-роглайки Michael Brough) |
@@ -8684,6 +8787,7 @@
 | `+subversion` | Переманити фігуру | entities/state | 📎 | 1 | Chaos: The Battle of Wizards (+ Chaos Reborn) |
 | `+sudden-death-replay` | Нічия → переграш тими картами, що в кого лишились | game-logic/opponent | 🌱 | 1 | Triple Triad |
 | `+sudden-death-roll` | Кінець гри кидком після порогу | game-logic/win | 🌱 | 1 | Combat Commander: Europe |
+| `+sudden-death-tiebreak` | Одне питання вирішує нічию | game-logic/opponent | 🌱 | 1 | Hollywood Squares |
 | `+suggestion-disprove` | Припущення і спростування по колу | game-logic/opponent | 🥉 | 1 | Cluedo (Clue; «Клуедо») |
 | `+suicide-rule` | Самогубство | entities/legality | 📎 | 1 | Go (Ґо, вейці, бадук) |
 | `+suit-change-tile` | Одноразова клітина задає властивість ящика | entities/interact | 📎 | 1 | SokoSolitaire |
@@ -8940,6 +9044,7 @@
 | `+terrain-avoiding-enemy` | Ворог не ступає на певний тип клітин | entities/move | 📎 | 1 | Hover Bovver |
 | `+terrain-builder` | Поле, зібране гравцем з плиток кількох рівнів | levels/editor | 🥈 | 1 | Heroscape |
 | `+terrain-consumed` | Терен витрачається при використанні | entities/interact | 📎 | 1 | A Good Snowman Is Hard to Build |
+| `+terrain-cost` | Ціна будівництва за рельєфом | game-logic/economy | 📎 | 1 | Station to Station |
 | `+terrain-defense` | Захист від місцевості | entities/combat | 📎 | 1 | The Battle for Wesnoth (Битва за Веснот) |
 | `+terrain-dice-reduction` | Місцевість зменшує атаку | entities/combat | 🌱 | 1 | Memoir '44 / Commands & Colors |
 | `+terrain-leg-movement` | Рух відрізками: будь-яка відстань у межах місцевості | entities/move | 🥉 | 1 | Tobago |
@@ -8959,6 +9064,7 @@
 | `+test-kitchen-blueprints` | Пісочниця → блюпринт у кампанію | levels/editor | 🥉 | 1 | Automachef |
 | `+test-on-all-sizes` | Перевірити розвʼязок на всіх розмірах поля n = 2…N | game-logic/win | 📎 | 1 | Firing squad synchronization problem (задача про синхронізацію стрільців) |
 | `+test-phases` | Тести: фази входів і ціль виходу з допуском | game-logic/win | 🥉 | 1 | ComPressure |
+| `+tether-cable` | Аватар на привʼязі до точки | entities/move | 🥈 | 1 | Robot Detour |
 | `+tether-countdown` | Ворог чіпляється й убиває за N ходів, якщо не набрати команду | entities/combat | 📎 | 1 | Kinetype |
 | `+tether-line` | Мотузка між двома точками, що обмотується довкола стовпчиків | entities/move | 🥇 | 1 | Libble Rabble |
 | `+tether-line-sweep` | Слід від покладеного снаряда; відпустив — снаряд повертається слідом і бʼє все на ньому | entities/combat | 🥉 | 1 | Tinkle Pit (ティンクルピット) |
@@ -8988,6 +9094,7 @@
 | `+threat-trajectory` | Загроза повзе треком зі смугами відстані й діями на мітках | game-logic/waves | 📎 | 1 | Space Alert |
 | `+three-boards` | Кілька незалежних дошок у партії | entities/legality | 🥉 | 1 | Artifact |
 | `+three-color-board` | Розфарбування гекс-поля в 3 кольори | interface/render | 📎 | 1 | Gliński's hexagonal chess (Гексагональні шахи Глінського) |
+| `+three-color-candidates` | Кандидати кольорів у клітинці (бітмаска) | interface/input | 📎 | 1 | Cake Table |
 | `+three-direction-sensors` | Сенсори й дії лише попереду / над / під | game-logic/program | 🌱 | 1 | ComputerCraft (turtles) |
 | `+three-lane-threat` | Мініон загрожує смузі навпроти і двом сусіднім | entities/combat | 🌱 | 1 | Mythgard |
 | `+three-player-race` | Перегони трьох з перпендикулярними цілями | game-logic/opponent | 🥉 | 1 | CodinGame: The Great Escape |
@@ -9033,6 +9140,7 @@
 | `+tiered-goals` | Кілька рівнів цілі на етап | game-logic/win | 🌱 | 1 | Triga |
 | `+tiered-hints` | Підказки рівнями: від натяку до розвʼязку | game-logic/difficulty | 📎 | 1 | Gentoo Rescue |
 | `+tiered-overshoot-bonus` | Бонус за перевиконання з порогами | game-logic/score | 🌱 | 1 | JezzBall |
+| `+tiered-spoiler-hints` | Підказки з наростанням спойлерів | levels/solvability | 🌱 | 1 | Letter Coins |
 | `+tile-action` | Дія клітини для того, хто закінчив хід на ній | entities/interact | 📎 | 1 | Five Tribes |
 | `+tile-actions` | Клітина дає дію тому, хто на ній стоїть | entities/interact | 🌱 | 1 | Ghost Stories |
 | `+tile-bag-draw` | Мішок і тягнення наосліп | entities/spawn | 🌱 | 1 | Scrabble (цифрові версії; Words With Friends) |
@@ -9069,6 +9177,7 @@
 | `+tile-reveal-reward` | Новий тайл — нагорода за пазл | levels/progression | 🌱 | 1 | Carto |
 | `+tile-rotate-45` | Поворот кроком 45° | entities/state | 🌱 | 1 | Chromatron (1–5) |
 | `+tile-stack-resource` | Стос плиток як ресурс | game-logic/economy | 🌱 | 1 | Dorfromantik |
+| `+tile-subset-sum` | Число прогону складається з внесків цілих областей | game-logic/constraints | 🥉 | 1 | Tilepaint (タイルペイント, Tairupeinto) |
 | `+tile-supply-counter` | Список тайлів, що лишились | interface/hud | 🌱 | 1 | Carcassonne (Каркасон) |
 | `+tile-tray-exact` | Лоток рівно з потрібних плиток, кожна раз | entities/legality | 🌱 | 1 | Crossmath (математичний кросворд) |
 | `+tile-tray-source` | Склад плиток поряд із полем, можна класти назад | interface/input | 🌱 | 1 | TetraVex |
@@ -9097,6 +9206,7 @@
 | `+time-trial` | Серія пазлів на таймер | game-logic/difficulty | 🌱 | 1 | Flow Free |
 | `+time-void-room` | Кімната, де зовнішній час стоїть | levels/progression | 📎 | 1 | Downwell |
 | `+time-warning-forfeit` | Попередження за повільний хід, N попереджень = поразка | game-logic/opponent | 🌱 | 1 | Pac-Man Capture the Flag (UC Berkeley CS188) |
+| `+time-wheel` | Колесо часу з перемоткою | interface/input | 🥉 | 1 | Hexahedra |
 | `+timed-auto-promote` | Контейнер з часом підвищує / клонує / очищує плитки | entities/state | 🌱 | 1 | Battle Chef Brigade |
 | `+timed-board-half-score` | Таймова дошка: кінець часу — половина очок | game-logic/score | 🌱 | 1 | Beyond Words |
 | `+timed-bomb-drop` | Покласти бомбу з таймером | entities/combat | 📎 | 1 | Supaplex |
@@ -9137,6 +9247,7 @@
 | `+toggle-junction` | Розвилка, що перемикається проходом | entities/state | 🌱 | 1 | Prime Mover |
 | `+toggle-light-goal` | Плитки-лампи, усі on = перемога | game-logic/win | 🌱 | 1 | Lightbot (Light-Bot) |
 | `+toggle-neighbors` | Натиск перемикає клітину й сусідів за шаблоном | entities/state | 🌱 | 1 | Lights Out |
+| `+toggle-preview` | Прев'ю наслідку на клітинах | interface/hud | 📎 | 1 | Dr Jelly and Mr Slime |
 | `+toggle-spikes` | Шипи, що циклічно висуваються | entities/state | 📎 | 1 | Tomb of the Mask |
 | `+token-flow-paths` | Токени біжать доріжками між блоками | game-logic/program | 🥈 | 1 | Infinite Turtles |
 | `+token-merge-sum` | Токени в одній клітині зливаються, значення додаються | entities/interact | 📎 | 1 | ABI-DOS |
@@ -9198,6 +9309,8 @@
 | `+tps-control` | Швидкість симуляції в тіках/с | interface/input | 🌱 | 1 | Sandboxels |
 | `+trace-bundle` | Шина: кілька каналів за кольором дроту | game-logic/program | 📎 | 1 | Virtual Circuit Board (VCB) |
 | `+trace-detection` | Лічильник виявлення під час дії | game-logic/lose | 📎 | 1 | Cogmind |
+| `+trace-meter` | Шкала виявлення, що росте з часом і від дотиків | game-logic/lose | 📎 | 1 | NULLPTR |
+| `+trace-reset-cell` | Клітина, що скидає таймер | entities/interact | 🌱 | 1 | NULLPTR |
 | `+track-before-train` | Клади шлях перед сутністю, що не зупиняється | entities/move | 📎 | 1 | Unrailed! |
 | `+track-budget` | Ліміт елементів, які ставить гравець | game-logic/constraints | 🌱 | 1 | Railbound |
 | `+track-builder` | Колія зі шматків зі станом кінця | entities/legality | 🥈 | 1 | RollerCoaster Tycoon |
@@ -9211,7 +9324,9 @@
 | `+track-pieces` | Шлях лише з прямих і поворотів на 90°, без перехресть | game-logic/constraints | 🌱 | 1 | Tracks (Tatham) |
 | `+track-pieces-per-tile` | Кілька відрізків колії в клітині | entities/move | 🥉 | 1 | OpenTTD / Transport Tycoon — залізничний шар (колія, сигнали, резервування) |
 | `+track-rental-fee` | Плата за проїзд чужою мережею | game-logic/economy | 📎 | 1 | Empire Builder (crayon rails) |
+| `+track-shift-branch` | Перехід на сусідню доріжку як гілка | game-logic/program | 🥉 | 1 | Hexahedra |
 | `+trackball-input` | Трекбол як ввід руху | interface/input | 📎 | 1 | Crystal Castles |
+| `+tractor-beam` | Предмет-промінь рухає обʼєкт на відстані | entities/interact | 📎 | 1 | X-It (Zonked) |
 | `+trade-exchange` | Обмінник: предмет → інший предмет | game-logic/economy | 📎 | 1 | Starquake |
 | `+trade-items` | Обмін між сусідами | entities/state | 📎 | 1 | Fire Emblem (GBA, The Blazing Blade як база) |
 | `+trade-offer` | Обмін між гравцями з пропозиціями | game-logic/economy | 🥉 | 1 | Catan |
@@ -9228,10 +9343,12 @@
 | `+trail-line-spawn` | N клітин сліду в лінію породжують обʼєкт | entities/spawn | 📎 | 1 | Sok7 (Kevin Cancienne) |
 | `+trail-marker` | Фігура лишає слід-маркер | entities/move | 🌱 | 1 | YINSH |
 | `+trail-of-locations` | Стрічка N останніх прихованих місць | game-logic/info | 📎 | 1 | The Fury of Dracula |
+| `+trail-reset-cell` | Клітина стирає весь слід | entities/interact | 🌱 | 1 | Jetstream |
 | `+trail-reveal-on-visit` | Відвідане місто відкриває карту сліду | game-logic/info | 🌱 | 1 | The Fury of Dracula |
 | `+trail-spawn` | Слід гравця за N ходів стає обʼєктом | entities/spawn | 📎 | 1 | Watch Your Step (Aaron Steed) |
 | `+trail-to-objects` | Слід аватара стає рухомими обʼєктами | entities/move | 📎 | 1 | Stoneman's Adventure |
 | `+trail-toggle` | Кнопка тимчасово вимикає слід | entities/move | 🌱 | 1 | Blockade (Блокада) |
+| `+trail-toggle-walls` | Слід, що за подією інвертує стіни й підлогу | entities/interact | 🥉 | 1 | Dr Jelly and Mr Slime |
 | `+trail-vulnerable` | Вразливий незамкнений слід | entities/death | 📎 | 1 | Tron Light Cycles (Світлові мотоцикли) і нащадки |
 | `+train-clone-merge` | Роздвоєння й злиття | entities/spawn | 🥉 | 1 | Trackastrophe! |
 | `+train-crash` | Зіткнення поїздів без сигналів | entities/death | 📎 | 1 | OpenTTD / Transport Tycoon — залізничний шар (колія, сигнали, резервування) |
@@ -9323,6 +9440,7 @@
 | `+triple-collectible-set` | Три однакові колекції → бонус | levels/progression | 🌱 | 1 | Where's My Water? |
 | `+triple-summon-upgrade` | Призов за збігом граней, 3 збіги — рівень +1 | entities/spawn | 🌱 | 1 | Yu-Gi-Oh! Dungeon Dice Monsters |
 | `+tripwire-trap` | Розтяжка запускає механізм | entities/interact | 🌱 | 1 | Lode Runner 2 і Lode Runner 3-D |
+| `+trivia-clue-rows` | Ряди-слова з тривіа-підказками, розгадуються в будь-якому порядку | game-logic/constraints | 🌱 | 1 | LinkedIn Crossclimb |
 | `+troop-transfer` | Перекинути війська на сусідню свою територію | entities/move | 🌱 | 1 | Quarrel |
 | `+troop-type-triangle` | Трикутник родів військ | entities/combat | 🌱 | 1 | Langrisser |
 | `+troops-cap-word-length` | Розмір армії = макс. довжина слова | game-logic/constraints | 🌱 | 1 | Quarrel |
@@ -9410,6 +9528,8 @@
 | `+two-placements-per-turn` | Хід = дві повʼязані дії (друга торкається першої) | game-logic/opponent | 📎 | 1 | Palago |
 | `+two-point-control` | Два аватари одночасно, кожен своїм вводом | interface/input | 🥉 | 1 | Libble Rabble |
 | `+two-price-market` | Ринок з двома цінами | game-logic/economy | 🌱 | 1 | The Isle of Cats |
+| `+two-row-disc` | Диск із кількох рядів обертається як одне ціле | entities/move | 📎 | 1 | Nintendo Tumbler Puzzle (Ten Billion Barrel) |
+| `+two-sided-coins` | Плитка з двома сторонами; пара сторін незмінна між рівнями | entities/state | 📎 | 1 | Letter Coins |
 | `+two-sided-door` | Двері відчиняються, коли фігури стоять з обох боків | entities/interact | 📎 | 1 | Schnappt Hubi! |
 | `+two-sided-field` | Поле з лицьовим і зворотним боком | entities/state | 🥉 | 1 | Paper Trail |
 | `+two-sided-lane` | Загроза з обох кінців лінії | fields/topology | 🌱 | 1 | Ratropolis |
@@ -9500,6 +9620,7 @@
 | `+unlock-next-two` | Пройдений рівень відкриває два наступні | levels/progression | 🌱 | 1 | Markov Alg |
 | `+unlock-parts-by-par` | Деталі редактора відкриваються за par-час | levels/progression | 🌱 | 1 | Levelhead |
 | `+unlock-raffle` | Відкриття контенту лотереєю | levels/progression | 🌱 | 1 | Sunken Stones |
+| `+unlock-region-by-connection` | Звʼязок відкриває частину поля, розрив — закриває | entities/interact | 📎 | 1 | Trans Neuronica |
 | `+unlock-reveal-tile` | Екран відкриття нової плитки | interface/menus | 🌱 | 1 | Threes! |
 | `+unlock-shop` | Банк очок → розблокування тем і розвʼязків | game-logic/economy | 📎 | 1 | Poker Smash |
 | `+unlockables` | Раси/класи/складності відкриваються досягненнями | levels/progression | 🌱 | 1 | Tales of Maj'Eyal |
@@ -9730,7 +9851,6 @@
 | `+weather-die` | Кубик-модифікатор ходу | game-logic/economy | 📎 | 1 | Takenoko (Такеноко) |
 | `+weather-modifier` | Погода змінює виробіток | game-logic | 🌱 | 1 | Block'hood |
 | `+web-pin` | Клітина-павутина: обʼєкт на ній не зрушити | entities/legality | 🌱 | 1 | Pull Chain |
-| `+weekday-themes` | Щоденний пазл з темою за днем тижня | levels/bank | 🌱 | 1 | Liquidum |
 | `+weekly-attempt` | Одна спроба на тиждень + бонусна | levels/bank | 🌱 | 1 | Faux Hollows (Final Fantasy XIV) |
 | `+weekly-gauntlet` | Тижневий турнір з динамічними порогами | interface/results | 🥉 | 1 | Hard Chip |
 | `+weekly-marathon` | 10 рівнів поспіль раз на тиждень | levels/bank | 🌱 | 1 | Liquidum |
@@ -9738,6 +9858,7 @@
 | `+wego-turns` | Одночасне виконання планів обох сторін | game-logic/opponent | 🥈 | 1 | Frozen Synapse |
 | `+weigh-exit` | Вихід відкривається масою/довжиною | game-logic/win | 🌱 | 1 | Snake Rattle 'n' Roll |
 | `+weight-and-bulk` | Ліміт інвентаря двома величинами: вага й обʼєм | entities/inventory | 📎 | 1 | Castle of the Winds |
+| `+weight-branch` | Розгалуження за вагою з порогом | game-logic/program | 📎 | 1 | Hexahedra |
 | `+weight-classes` | Класи ваги визначають наслідок зіткнення | entities/state | 🥉 | 1 | Wizard's Way Out |
 | `+weight-compare` | Вага тіла = кількість злитих частин; розчавлює лише важче | entities/interact | 📎 | 1 | Ligo |
 | `+weight-encumbrance` | Вага сповільнює | entities/state | 🌱 | 1 | Escape from Tarkov (inventory) |
@@ -9802,6 +9923,7 @@
 | `+word-definition-display` | Показати значення складеного слова | interface/hud | 📎 | 1 | Балда (Balda) |
 | `+word-door` | Двері відкриті, поки поруч складено слово | entities/interact | 📎 | 1 | Spell Slide |
 | `+word-duel` | Двобій словами на однакових літерах | game-logic/opponent | 🥉 | 1 | Quarrel |
+| `+word-frequency-chart` | Як часто кожне слово знаходили інші гравці | interface/results | 📎 | 1 | Gridogram |
 | `+word-from-anywhere` | Слово з літер будь-де на полі | game-logic/constraints | 🌱 | 1 | Dave's Word Game |
 | `+word-from-free-tiles` | Слово лише з вільних плиток | game-logic/constraints | 🌱 | 1 | WordJong |
 | `+word-length-levels` | Рівень бази для кожної довжини слова | game-logic/score | 🌱 | 1 | Beyond Words |
@@ -9829,6 +9951,7 @@
 | `+worker-return` | Робітник повертається після підрахунку | game-logic/economy | 🌱 | 1 | Carcassonne (Каркасон) |
 | `+worker-task-list` | Агент виконує список задач взяти/віддати | entities/move | 🥉 | 1 | Factory Town |
 | `+workshop-sharing` | Публікація рівнів у Workshop | levels/editor | 🥈 | 1 | Block in the Lock |
+| `+workstation-tracks` | Станція з кількома доріжками команд | game-logic/program | 🥉 | 1 | Hexahedra |
 | `+world-alignment` | Глобальний баланс, що змінює шанси | game-logic/economy | 🥉 | 1 | Chaos: The Battle of Wizards (+ Chaos Reborn) |
 | `+world-clues` | Підказки, намальовані у світі | interface/graphics | 🌱 | 1 | Leap Year |
 | `+world-code-progression` | Наступний рівень і його код — за результатом | levels/progression | 📎 | 1 | Populous |
@@ -9867,6 +9990,7 @@
 | `+zero-score-play` | Легальний хід без очок (вираз замість рівності) | game-logic/opponent | 🌱 | 1 | Equate |
 | `+zigzag-tiebreak` | Рівні шляхи: чергувати горизонталь і вертикаль | entities/move | 🌱 | 1 | Terminal (Correlation One) |
 | `+zone-bidding` | Торги за розмір зони | game-logic/win | 📎 | 1 | Frozen Synapse |
+| `+zone-bound-avatar` | Аватар ходить лише зоною свого типу | entities/legality | 🌱 | 1 | Inner Tao |
 | `+zone-bound-move` | Фігура не може покинути свою зону | entities/legality | 🌱 | 1 | Congo (шахи «Конго») |
 | `+zone-brush-tools` | Fill / прямокутник / пензель для розмітки клітин | interface/input | 📎 | 1 | Cities: Skylines (зонування) |
 | `+zone-capacity` | Ліміт N фігур на зону з кожного боку | entities/legality | 🌱 | 1 | Marvel Snap |
@@ -9884,61 +10008,63 @@
 | `+zone-ownership` | Власник фігури — зона, де вона стоїть | entities/state | 🌱 | 1 | Martian Chess |
 | `+zone-paint` | Розфарбувати клітини як зону/кімнату | interface/input | 🌱 | 1 | Prison Architect — шар кімнат і зон |
 | `+zone-progression` | Зони забігу з вибором між ними | levels/progression | 📎 | 1 | Sunken Stones |
+| `+zone-recolor-on-push` | Вантаж міняє колір за зоною | entities/interact | 📎 | 1 | Inner Tao |
 | `+zone-rulesets` | Регіони мапи з різними правилами для тих самих обʼєктів | game-logic | 🥈 | 1 | Enigmash |
 | `+zone-skins` | Зона змінює спрайти без зміни правил | interface/graphics | 🌱 | 1 | Evil Eye |
 | `+zone-stay-punisher` | Задовго в зоні → карач | game-logic/lose | 📎 | 1 | Snake Rattle 'n' Roll |
 | `+zone-time-stop` | Зупинка часу за заряд | game-logic/score | 🥉 | 1 | Tetris Effect / Tetris Effect Connected |
 | `+zone-train-limit` | Зона з лімітом потягів | entities/legality | 📎 | 1 | Upalu Mundi |
+| `+zoom-limited-pan` | Швидкість панорамування залежить від масштабу | interface/render | 📎 | 1 | Tapa Sink |
 
 ## Таксономія
 
 | Сімʼя | avatar | cursor | figure | puzzle | hybrid |
 |---|---|---|---|---|---|
 | board-digital | 2 | 82 | 15 | 7 | 6 |
-| build-sim | 12 | 83 | 1 | 4 | 13 |
+| build-sim | 12 | 84 | 1 | 4 | 13 |
 | chess-abstract | 3 | 4 | 109 |  | 1 |
-| connect-rotate | 10 | 48 | 1 | 9 | 7 |
+| connect-rotate | 12 | 49 | 1 | 10 | 7 |
 | dig-gravity | 56 | 14 |  |  | 4 |
 | falling-match | 48 | 66 |  | 1 | 9 |
 | grid-platformer | 78 | 2 | 1 |  | 5 |
 | hidden-deduction | 18 | 46 | 13 | 10 | 11 |
-| maze-arcade | 109 | 2 |  |  | 3 |
-| pencil-logic |  |  |  | 152 |  |
-| program-robots | 38 | 35 | 18 | 1 | 8 |
-| push-slide | 93 | 9 | 19 |  | 3 |
+| maze-arcade | 110 | 2 |  |  | 3 |
+| pencil-logic |  |  |  | 157 |  |
+| program-robots | 38 | 38 | 18 | 1 | 8 |
+| push-slide | 97 | 10 | 19 |  | 3 |
 | roguelike | 93 | 2 |  |  | 4 |
 | tactics | 12 | 2 | 107 |  | 3 |
-| thinky | 117 | 18 | 3 | 6 | 9 |
+| thinky | 121 | 18 | 3 | 6 | 9 |
 | tower-lanes | 7 | 69 | 8 |  | 7 |
-| word-number | 3 | 42 |  | 44 | 3 |
+| word-number | 3 | 44 |  | 47 | 3 |
 
-- `field`: square ×1387 · hex ×106 · graph ×96 · 1d ×64 · layers ×61 · 3d ×48 · free ×41 · iso ×37 · nested ×5 · tri ×2 · hyperbolic ×1
-- `time`: turn ×865 · realtime ×564 · static ×269 · programmed ×130 · wego ×12 · rhythm ×8
-- `opponent`: none ×990 · ai ×412 · hotseat ×290 · online ×112 · coop ×44
-- `info`: full ×1243 · hidden ×354 · partial ×249 · asymmetric ×2
-- `random`: none ×842 · runtime ×494 · setup ×258 · both ×254
-- `goal`: state ×852 · score ×304 · constraints ×212 · collect ×184 · survive ×151 · race ×57 · territory ×44 · none ×44
-- `also`: thinky ×191 · push-slide ×164 · board-digital ×125 · build-sim ×103 · roguelike ×102 · maze-arcade ×75 · pencil-logic ×74 · connect-rotate ×73 · chess-abstract ×56 · tactics ×50 · grid-platformer ×39 · falling-match ×37 · hidden-deduction ×32 · program-robots ×29 · word-number ×27 · tower-lanes ×26 · dig-gravity ×25
+- `field`: square ×1408 · hex ×106 · graph ×96 · 1d ×65 · layers ×62 · 3d ×49 · free ×43 · iso ×37 · nested ×6 · tri ×2 · hyperbolic ×1 · tube ×1
+- `time`: turn ×875 · realtime ×569 · static ×279 · programmed ×133 · wego ×12 · rhythm ×8
+- `opponent`: none ×1015 · ai ×412 · hotseat ×292 · online ×112 · coop ×45
+- `info`: full ×1265 · hidden ×356 · partial ×253 · asymmetric ×2
+- `random`: none ×867 · runtime ×497 · setup ×258 · both ×254
+- `goal`: state ×869 · score ×305 · constraints ×218 · collect ×188 · survive ×151 · race ×57 · territory ×44 · none ×44
+- `also`: thinky ×198 · push-slide ×168 · board-digital ×126 · build-sim ×106 · roguelike ×102 · pencil-logic ×75 · maze-arcade ×75 · connect-rotate ×74 · chess-abstract ×58 · tactics ×50 · grid-platformer ×40 · falling-match ×37 · hidden-deduction ×33 · program-robots ×31 · word-number ×28 · tower-lanes ×26 · dig-gravity ×25
 
 ## Щільність `custom` у правилах і покриття по сімʼях
 
 | Сімʼя | Ігор | Рядків правил | з `custom` | % custom | Середнє покриття |
 |---|---|---|---|---|---|
 | board-digital | 112 | 1843 | 1078 | 58% | 66% |
-| build-sim | 113 | 2038 | 1130 | 55% | 60% |
+| build-sim | 114 | 2051 | 1136 | 55% | 60% |
 | chess-abstract | 117 | 1704 | 808 | 47% | 67% |
-| connect-rotate | 75 | 1101 | 561 | 51% | 60% |
+| connect-rotate | 79 | 1139 | 579 | 51% | 58% |
 | dig-gravity | 74 | 1341 | 543 | 40% | 55% |
 | falling-match | 124 | 1884 | 811 | 43% | 62% |
 | grid-platformer | 86 | 1463 | 574 | 39% | 59% |
 | hidden-deduction | 98 | 1398 | 695 | 50% | 63% |
-| maze-arcade | 114 | 1969 | 745 | 38% | 64% |
-| pencil-logic | 152 | 2081 | 879 | 42% | 66% |
-| program-robots | 100 | 1691 | 997 | 59% | 61% |
-| push-slide | 124 | 1797 | 617 | 34% | 61% |
+| maze-arcade | 115 | 1983 | 755 | 38% | 64% |
+| pencil-logic | 157 | 2134 | 892 | 42% | 66% |
+| program-robots | 103 | 1727 | 1014 | 59% | 61% |
+| push-slide | 129 | 1857 | 633 | 34% | 61% |
 | roguelike | 99 | 2050 | 1122 | 55% | 56% |
 | tactics | 124 | 2661 | 1744 | 66% | 60% |
-| thinky | 153 | 2237 | 875 | 39% | 60% |
+| thinky | 157 | 2284 | 889 | 39% | 59% |
 | tower-lanes | 91 | 1742 | 1055 | 61% | 59% |
-| word-number | 92 | 1326 | 749 | 56% | 62% |
-| **разом** | 1848 | 30326 | 14983 | 49% | 62% |
+| word-number | 97 | 1399 | 804 | 57% | 61% |
+| **разом** | 1876 | 30660 | 15132 | 49% | 61% |

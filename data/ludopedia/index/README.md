@@ -1,11 +1,11 @@
 # Реєстр корпусу (автоген)
 
-`scripts/build_index.py` · 2026-11-23 · **1848 ігор** у 17 сімʼях.
+`scripts/build_index.py` · 2026-11-23 · **1876 ігор** у 17 сімʼях.
 
-- Зрілість: v1: 1828 · v2: 20
-- Класи: аватарна: 699 · курсорна: 524 · фігурна: 295 · пазл: 234 · гібрид: 96
-- Середнє покриття структурою: 62%
-- Механік-тегів унікальних: 11115 · пропозицій до словників: 18426
+- Зрілість: v1: 1856 · v2: 20
+- Класи: аватарна: 710 · курсорна: 532 · фігурна: 295 · пазл: 243 · гібрид: 96
+- Середнє покриття структурою: 61%
+- Механік-тегів унікальних: 11248 · пропозицій до словників: 18627
 
 ## board-digital · 112
 
@@ -124,7 +124,7 @@
 | [Uptown (Blockers!)](../games/board-digital/uptown.md) | курсорна | 2007 | `square/turn/hotseat/partial/runtime/score` | v1 | 80% | 20 | [other](https://en.doc.boardgamearena.com/Gamehelpuptown) |
 | [Welcome To… (Ласкаво просимо до…)](../games/board-digital/welcome-to.md) | курсорна | 2018 | `1d/turn/hotseat/full/runtime/score` | v1 | 65% | 32 | [other](https://www.ultraboardgames.com/welcome-to/game-rules.php) |
 
-## build-sim · 113
+## build-sim · 114
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -139,6 +139,7 @@
 | [Anno 1800 — дальність сервісів по дорогах](../games/build-sim/anno-1800-service-roads.md) | курсорна | 2019 | `square/realtime/ai/partial/setup/score` | v1 | 55% | 17 | [wiki](https://en.wikipedia.org/wiki/Anno_1800) |
 | [Atomicrops](../games/build-sim/atomicrops.md) | аватарна | 2020 | `square/realtime/none/full/both/survive` | v1 | 60% | 35 | [other](https://steamcommunity.com/sharedfiles/filedetails/?id=2232335340) |
 | [Automachef](../games/build-sim/automachef.md) | курсорна | 2019 | `square/programmed/none/full/none/collect` | v1 | 60% | 30 | [steam](https://store.steampowered.com/app/984800/Automachef/) |
+| [Automate It: Factory Puzzle](../games/build-sim/automate-it.md) | курсорна | 2025 | `layers/programmed/none/full/none/collect` | v1 | 45% | 36 | [steam](https://store.steampowered.com/app/2472770/Automate_It_Factory_Puzzle/) |
 | [Backpack Battles](../games/build-sim/backpack-battles.md) | гібрид | 2024 | `square/realtime/online/partial/both/score` | v1 | 65% | 35 | [fandom](https://backpackbattles.wiki.gg/wiki/Game_Mechanics) |
 | [Backpack Hero](../games/build-sim/backpack-hero.md) | гібрид | 2023 | `square/turn/ai/partial/both/survive` | v1 | 60% | 25 | [fandom](https://backpackhero.wiki.gg/wiki/Backpack_Hero_Wiki) |
 | [Before We Leave](../games/build-sim/before-we-leave.md) | курсорна | 2020 | `hex/realtime/none/partial/both/state` | v1 | 55% | 29 | [steam](https://store.steampowered.com/app/1073910) |
@@ -364,7 +365,7 @@
 | [Шахи з твістом правил (Duck, Kung-Fu, Quantum, Kriegspiel/Dark, Alice, Avalanche, Hostage)](../games/chess-abstract/chess-rule-twists.md) | фігурна | 1899 | `square/turn/online/hidden/runtime/state` | v1 | 55% | 28 | [other](https://www.chess.com/terms/duck-chess) |
 | [Шогі з твістом руху — Kyoto shogi і Annan shogi (Кіото-шогі, Аннан-шогі)](../games/chess-abstract/shogi-rule-twists.md) | фігурна | 1926 | `square/turn/online/full/none/state` | v1 | 65% | 31 | [wiki](https://en.wikipedia.org/wiki/Kyoto_shogi) |
 
-## connect-rotate · 75
+## connect-rotate · 79
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -392,6 +393,7 @@
 | [Hands of Time (Final Fantasy XIII-2)](../games/connect-rotate/hands-of-time.md) | пазл | 2011 | `graph/static/none/full/setup/collect` | v1 | 75% | 12 | [other](https://ar5iv.arxiv.org/html/1203.1633) |
 | [Hook](../games/connect-rotate/hook.md) | курсорна | 2015 | `graph/static/none/full/none/state` | v1 | 60% | 17 | [steam](https://store.steampowered.com/app/367580/Hook/) |
 | [Infinity Loop + Net (Tatham)](../games/connect-rotate/infinity-loop.md) | пазл | 2015 | `square/static/none/full/setup/constraints` | v1 | 70% | 23 | [play](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/net.html) |
+| [Juurru](../games/connect-rotate/juurru.md) | аватарна | 2023 | `square/realtime/none/full/none/state` | v1 | 35% | 15 | [itch](https://kultisti.itch.io/juurru) |
 | [Khet (Deflexion, Laser Chess)](../games/connect-rotate/khet.md) | фігурна | 2005 | `square/turn/hotseat/full/none/state` | v1 | 70% | 24 | [wiki](https://en.wikipedia.org/wiki/Khet_(game)) |
 | [LYNE](../games/connect-rotate/lyne.md) | пазл | 2014 | `graph/static/none/full/setup/constraints` | v1 | 70% | 21 | [steam](https://store.steampowered.com/app/266010/LYNE/) |
 | [LaserTank](../games/connect-rotate/laser-tank.md) | аватарна | 1995 | `square/turn/none/full/none/state` | v2 | 75% | 25 | [official](https://laser-tank.com/instructions.html) |
@@ -416,6 +418,7 @@
 | [Rail Route](../games/connect-rotate/rail-route.md) | курсорна | 2024 | `square/realtime/none/full/none/score` | v1 | 55% | 30 | [steam](https://store.steampowered.com/app/1124180/Rail_Route/) |
 | [Railbound](../games/connect-rotate/railbound.md) | курсорна | 2022 | `iso/programmed/none/full/none/state` | v1 | 60% | 29 | [wiki](https://en.wikipedia.org/wiki/Railbound) |
 | [Railway Islands - Puzzle (+ Railway Islands 2)](../games/connect-rotate/railway-islands.md) | курсорна | 2021 | `hex/programmed/none/full/none/collect` | v1 | 45% | 37 | [steam](https://store.steampowered.com/app/1807930/Railway_Islands_Puzzle/) |
+| [Robot Detour](../games/connect-rotate/robot-detour.md) | аватарна | 2024 | `free/realtime/none/full/none/state` | v1 | 40% | 21 | [steam](https://store.steampowered.com/app/2666840/Robot_Detour/) |
 | [Rocket Mania!](../games/connect-rotate/rocket-mania.md) | курсорна | 2003 | `square/realtime/none/full/runtime/score` | v1 | 65% | 28 | [wiki](https://en.wikipedia.org/wiki/Rocket_Mania) |
 | [Rytmos](../games/connect-rotate/rytmos.md) | аватарна | 2023 | `square/turn/none/full/none/state` | v1 | 55% | 23 | [steam](https://store.steampowered.com/app/1634220/Rytmos/) |
 | [SOLAS 128](../games/connect-rotate/solas-128.md) | курсорна | 2021 | `square/rhythm/none/full/none/state` | v1 | 55% | 26 | [steam](https://store.steampowered.com/app/1257850/SOLAS_128/) |
@@ -426,6 +429,7 @@
 | [Sim (гра олівцем на K6)](../games/connect-rotate/sim-pencil-game.md) | курсорна | 1969 | `graph/turn/hotseat/full/none/survive` | v1 | 65% | 18 | [wiki](https://en.wikipedia.org/wiki/Sim_(game)) |
 | [Spin Doctor / ClockWerx](../games/connect-rotate/spin-doctor.md) | аватарна | 1995 | `graph/realtime/ai/full/none/state` | v1 | 60% | 17 | [wiki](https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)) |
 | [Sprouts (Паростки)](../games/connect-rotate/sprouts.md) | курсорна | 1967 | `free/turn/hotseat/full/none/survive` | v1 | 50% | 20 | [wiki](https://en.wikipedia.org/wiki/Sprouts_(game)) |
+| [Station to Station](../games/connect-rotate/station-to-station.md) | курсорна | 2023 | `free/static/none/full/none/state` | v1 | 35% | 19 | [steam](https://store.steampowered.com/app/2272400/Station_to_Station/) |
 | [Strata](../games/connect-rotate/strata.md) | пазл | 2013 | `square/static/none/full/none/constraints` | v1 | 70% | 16 | [steam](https://store.steampowered.com/app/286380/Strata/) |
 | [TRAILS (PurpleSloth)](../games/connect-rotate/trails-purplesloth.md) | курсорна | 2025 | `square/programmed/none/full/none/state` | v1 | 60% | 27 | [steam](https://store.steampowered.com/app/3605120/Trails/) |
 | [Tantrix](../games/connect-rotate/tantrix.md) | гібрид | 1988 | `hex/turn/hotseat/full/runtime/score` | v1 | 70% | 25 | [wiki](https://en.wikipedia.org/wiki/Tantrix) |
@@ -433,6 +437,7 @@
 | [Trackastrophe!](../games/connect-rotate/trackastrophe.md) | курсорна | 2026 | `iso/programmed/none/full/none/state` | v1 | 50% | 24 | [steam](https://store.steampowered.com/app/3419850/Trackastrophe/) |
 | [Train Valley](../games/connect-rotate/train-valley.md) | курсорна | 2015 | `square/realtime/none/full/runtime/survive` | v1 | 60% | 26 | [wiki](https://en.wikipedia.org/wiki/Train_Valley) |
 | [Trainyard](../games/connect-rotate/trainyard.md) | курсорна | 2010 | `square/programmed/none/full/none/state` | v1 | 65% | 25 | [official](https://trainyard.ca/) |
+| [Trans Neuronica](../games/connect-rotate/trans-neuronica.md) | пазл | 2024 | `square/static/none/full/none/constraints` | v1 | 45% | 23 | [steam](https://store.steampowered.com/app/2390520/Trans_Neuronica/) |
 | [TransAmerica (+ TransEuropa)](../games/connect-rotate/transamerica.md) | курсорна | 2001 | `graph/turn/hotseat/partial/setup/score` | v1 | 65% | 12 | [other](https://www.ultraboardgames.com/transamerica/game-rules.php) |
 | [Trax](../games/connect-rotate/trax.md) | курсорна | 1980 | `square/turn/hotseat/full/none/state` | v1 | 75% | 19 | [wiki](https://en.wikipedia.org/wiki/Trax_(board_game)) |
 | [Tricky Tangled Train Tracks](../games/connect-rotate/tricky-tangled-train-tracks.md) | аватарна | 2025 | `free/turn/none/full/none/constraints` | v1 | 45% | 11 | [itch](https://managore.itch.io/tricky-tangled-train-tracks) |
@@ -846,7 +851,7 @@
 | [omegasweeper](../games/hidden-deduction/omegasweeper.md) | курсорна | 2023 | `square/static/none/hidden/setup/state` | v1 | 40% | 12 | [itch](https://duncanacnud.itch.io/omegasweeper) |
 | [Лабіринт (паперова гра з ведучим; цифрова Labirinth)](../games/hidden-deduction/labyrinth-paper-and-pencil.md) | аватарна | None | `square/turn/hotseat/asymmetric/setup/race` | v1 | 65% | 27 | [wiki](https://en.wikipedia.org/wiki/Labyrinth_(paper-and-pencil_game)) |
 
-## maze-arcade · 114
+## maze-arcade · 115
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -919,6 +924,7 @@
 | [Mouse Trap](../games/maze-arcade/mouse-trap.md) | аватарна | 1981 | `square/realtime/none/full/runtime/collect` | v1 | 65% | 23 | [play](https://archive.org/details/arcade_mtrap) |
 | [Ms. Pac-Man](../games/maze-arcade/ms-pac-man.md) | аватарна | 1982 | `square/realtime/ai/full/runtime/collect` | v1 | 70% | 20 | [wiki](https://en.wikipedia.org/wiki/Ms._Pac-Man) |
 | [Ms. Pac-Man Maze Madness](../games/maze-arcade/ms-pac-man-maze-madness.md) | аватарна | 2000 | `square/realtime/ai/full/runtime/collect` | v1 | 50% | 36 | [wiki](https://en.wikipedia.org/wiki/Ms._Pac-Man_Maze_Madness) |
+| [NULLPTR](../games/maze-arcade/nullptr.md) | аватарна | 2025 | `square/realtime/none/full/none/collect` | v1 | 40% | 27 | [steam](https://store.steampowered.com/app/1579650/NULLPTR/) |
 | [Nibbler](../games/maze-arcade/nibbler.md) | аватарна | 1982 | `square/realtime/none/full/none/collect` | v1 | 65% | 21 | [wiki](https://en.wikipedia.org/wiki/Nibbler_(video_game)) |
 | [Nimble Quest](../games/maze-arcade/nimble-quest.md) | аватарна | 2013 | `square/realtime/ai/full/runtime/score` | v1 | 50% | 27 | [other](https://games.jayisgames.com/review/nimble-quest.php) |
 | [Oh Mummy](../games/maze-arcade/oh-mummy.md) | аватарна | 1983 | `graph/realtime/ai/hidden/setup/collect` | v1 | 65% | 28 | [play](https://c64.krissz.hu/oh-mummy/play-online) |
@@ -965,7 +971,7 @@
 | [ZZT](../games/maze-arcade/zzt.md) | аватарна | 1991 | `square/realtime/ai/hidden/runtime/state` | v1 | 70% | 42 | [fandom](https://wiki.zzt.org/wiki/Elements) |
 | [Zoo Keeper (Taito, аркада)](../games/maze-arcade/zoo-keeper-taito.md) | аватарна | 1983 | `1d/realtime/ai/full/runtime/score` | v1 | 65% | 21 | [wiki](https://en.wikipedia.org/wiki/Zoo_Keeper_(1983_video_game)) |
 
-## pencil-logic · 152
+## pencil-logic · 157
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -979,6 +985,7 @@
 | [Battleship Sudoku (Судоку «Морський бій»)](../games/pencil-logic/battleship-sudoku.md) | пазл | 2006 | `square/static/none/full/none/constraints` | v1 | 65% | 15 | [other](https://www.gmpuzzles.com/blog/category/sudoku/battleship-sudoku/) |
 | [Bosanowa (ボサノワ)](../games/pencil-logic/bosanowa.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 12 | [other](https://puzz.link/js/pzpr-samples/bosanowa.js) |
 | [Building Walk (ビルウォーク)](../games/pencil-logic/building-walk.md) | пазл | 2021 | `square/static/none/full/none/constraints` | v1 | 55% | 19 | [other](https://puzz.link/rules.html?bdwalk) |
+| [Cake Table](../games/pencil-logic/cake-table.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 14 | [other](https://www.janko.at/Raetsel/Cake-Table/index.htm) |
 | [Chained Block](../games/pencil-logic/chained-block.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 60% | 17 | [other](https://www.nikoli.co.jp/en/puzzles/chained-block/) |
 | [CiniCross](../games/pencil-logic/cinicross.md) | пазл | 2026 | `square/realtime/none/full/both/state` | v1 | 60% | 35 | [steam](https://store.steampowered.com/app/3933120/CiniCross/) |
 | [Coffee Milk (コーヒー牛乳, Milchkaffee)](../games/pencil-logic/coffee-milk.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 70% | 15 | [other](https://puzz.link/rules.html?coffeemilk) |
@@ -1024,6 +1031,7 @@
 | [Karakiri](../games/pencil-logic/karakiri.md) | пазл | None | `graph/static/none/full/none/constraints` | v1 | 60% | 8 | [other](https://www.janko.at/Raetsel/Karakiri/index.htm) |
 | [KenKen (Keen, CalcuDoku, Кенкен)](../games/pencil-logic/kenken.md) | пазл | 2004 | `square/static/none/full/none/constraints` | v1 | 70% | 22 | [wiki](https://en.wikipedia.org/wiki/KenKen) |
 | [Kin-Kon-Kan (キンコンカン)](../games/pencil-logic/kin-kon-kan.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 70% | 16 | [other](https://www.janko.at/Raetsel/Kinkonkan/index.htm) |
+| [Knossos](../games/pencil-logic/knossos.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 70% | 14 | [other](https://www.janko.at/Raetsel/Knossos/index.htm) |
 | [Kouchoku (Коучоку, «Перетин — лише під прямим кутом»)](../games/pencil-logic/kouchoku.md) | пазл | None | `graph/static/none/full/none/constraints` | v1 | 60% | 17 | [other](https://puzz.link/js/pzpr-samples/kouchoku.js) |
 | [Krazydad (банк друкованих пазлів)](../games/pencil-logic/krazydad.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 55% | 12 | [official](https://www.krazydad.com/sudoku/) |
 | [Kuralin (クラリン)](../games/pencil-logic/kuralin.md) | пазл | 2025 | `square/static/none/full/none/constraints` | v1 | 60% | 12 | [official](https://www.nikoli.co.jp/en/puzzles/kuralin/) |
@@ -1044,6 +1052,7 @@
 | [Murdoku](../games/pencil-logic/murdoku.md) | пазл | 2020 | `square/static/none/full/none/constraints` | v1 | 65% | 14 | [other](https://allthings.how/murdoku-explained-how-the-murder-mystery-sudoku-puzzle-works/) |
 | [Myopia (Короткозорість)](../games/pencil-logic/myopia.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 16 | [other](https://puzz.link/rules.html?myopia) |
 | [Mäander (Meander, Vabyrinth)](../games/pencil-logic/meander.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 50% | 18 | [other](https://www.janko.at/Raetsel/Maeander/index.htm) |
+| [N-Chessmen](../games/pencil-logic/n-chessmen.md) | пазл | 2024 | `square/static/none/full/none/constraints` | v1 | 80% | 22 | [itch](https://tsuhre.itch.io/n-chessmen) |
 | [N-queens і Knight's tour (задача ферзів, хід коня)](../games/pencil-logic/n-queens-knights-tour.md) | пазл | 1848 | `square/static/none/full/none/constraints` | v1 | 60% | 17 | [wiki](https://en.wikipedia.org/wiki/Eight_queens_puzzle) |
 | [Nagareru-Loop](../games/pencil-logic/nagareru-loop.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 60% | 19 | [official](https://www.nikoli.co.jp/en/puzzles/nagareru/) |
 | [Nagenawa](../games/pencil-logic/nagenawa.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 60% | 19 | [play](https://puzz.link/rules.html?nagenawa) |
@@ -1099,11 +1108,13 @@
 | [Tachiawase Block](../games/pencil-logic/tachiawase-block.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 60% | 12 | [other](https://puzz.link/js/pzpr-samples/tachibk.js) |
 | [Takuzu (Binairo, Unruly, Tic-Tac-Logic)](../games/pencil-logic/takuzu.md) | пазл | 2009 | `square/static/none/full/none/constraints` | v1 | 70% | 19 | [wiki](https://en.wikipedia.org/wiki/Takuzu) |
 | [Tapa (Тапа, T-Paint)](../games/pencil-logic/tapa.md) | пазл | 2007 | `square/static/none/full/none/constraints` | v1 | 75% | 17 | [other](https://www.gmpuzzles.com/blog/tapa-rules-and-info/) |
+| [Tapa Sink](../games/pencil-logic/tapa-sink.md) | пазл | 2024 | `square/realtime/none/partial/none/constraints` | v1 | 35% | 13 | [itch](https://bonpsi.itch.io/tapa-sink) |
 | [Tawamurenga (たわむれんが)](../games/pencil-logic/tawamurenga.md) | пазл | None | `hex/static/none/full/none/constraints` | v1 | 65% | 18 | [other](https://puzz.link/rules.html?tawa) |
 | [Tenner Grid (Zehnergitter, Числобус)](../games/pencil-logic/tenner-grid.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 75% | 23 | [other](https://www.janko.at/Raetsel/Zehnergitter/index.htm) |
 | [Tentai Show (Galaxies, Spiral Galaxies)](../games/pencil-logic/tentai-show.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 22 | [official](https://www.nikoli.co.jp/en/puzzles/tentai_show/) |
 | [Tents (Tatham)](../games/pencil-logic/tents.md) | пазл | None | `square/static/none/full/setup/constraints` | v1 | 65% | 19 | [other](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/tents.html) |
 | [The Artisan of Glimmith](../games/pencil-logic/the-artisan-of-glimmith.md) | пазл | 2026 | `square/static/none/full/none/constraints` | v1 | 60% | 39 | [steam](https://store.steampowered.com/app/4160210/The_Artisan_of_Glimmith/) |
+| [Tilepaint (タイルペイント, Tairupeinto)](../games/pencil-logic/tilepaint.md) | пазл | 1995 | `square/static/none/full/none/constraints` | v1 | 70% | 21 | [official](https://www.nikoli.co.jp/en/puzzles/tilepaint/) |
 | [Tracks (Tatham)](../games/pencil-logic/tracks.md) | пазл | None | `square/static/none/full/setup/constraints` | v1 | 65% | 20 | [other](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/tracks.html) |
 | [Train Stations](../games/pencil-logic/train-stations.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 24 | [play](https://puzz.link/rules.html?trainstations) |
 | [Tren](../games/pencil-logic/tren.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 60% | 11 | [other](https://puzz.link/js/pzpr-samples/tren.js) |
@@ -1122,7 +1133,7 @@
 | [Ziegelmauer (Bricks, Цегляна стіна)](../games/pencil-logic/ziegelmauer.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 19 | [other](https://www.janko.at/Raetsel/Ziegelmauer/index.htm) |
 | [puzz.link (pzprjs / pzprv3)](../games/pencil-logic/puzz-link.md) | пазл | 2016 | `square/static/none/full/none/constraints` | v1 | 60% | 40 | [official](https://puzz.link/list.html) |
 
-## program-robots · 100
+## program-robots · 103
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1168,6 +1179,7 @@
 | [Great Permutator](../games/program-robots/great-permutator.md) | курсорна | 2014 | `square/programmed/none/full/runtime/state` | v1 | 45% | 33 | [steam](https://store.steampowered.com/app/319270/Great_Permutator/) |
 | [Gymnasium Toy Text: FrozenLake, Taxi, CliffWalking](../games/program-robots/gymnasium-toy-text.md) | аватарна | 2016 | `square/turn/none/full/both/state` | v1 | 80% | 29 | [official](https://gymnasium.farama.org/environments/toy_text/frozen_lake/) |
 | [Hard Chip](../games/program-robots/hard-chip.md) | курсорна | 2024 | `3d/programmed/none/full/none/constraints` | v1 | 70% | 37 | [official](https://hardchip.io/) |
+| [Hexahedra](../games/program-robots/hexahedra.md) | курсорна | 2024 | `3d/programmed/none/full/runtime/collect` | v1 | 45% | 36 | [steam](https://store.steampowered.com/app/1248420/Hexahedra/) |
 | [Human Resource Machine](../games/program-robots/human-resource-machine.md) | аватарна | 2015 | `1d/programmed/none/full/setup/state` | v1 | 70% | 22 | [steam](https://store.steampowered.com/app/375820/Human_Resource_Machine/) |
 | [Infinifactory](../games/program-robots/infinifactory.md) | курсорна | 2015 | `3d/programmed/none/full/none/collect` | v1 | 60% | 36 | [wiki](https://en.wikipedia.org/wiki/Infinifactory) |
 | [Infinite Turtles](../games/program-robots/infinite-turtles.md) | курсорна | 2022 | `nested/programmed/none/full/none/state` | v1 | 55% | 30 | [steam](https://store.steampowered.com/app/1952740/Infinite_Turtles/) |
@@ -1208,6 +1220,7 @@
 | [SpaceChem](../games/program-robots/spacechem.md) | курсорна | 2011 | `square/programmed/none/full/none/collect` | v1 | 60% | 34 | [wiki](https://en.wikipedia.org/wiki/SpaceChem) |
 | [Stack Machines](../games/program-robots/stack-machines.md) | курсорна | 2023 | `square/programmed/none/full/setup/constraints` | v1 | 35% | 15 | [steam](https://store.steampowered.com/app/2279060/Stack_Machines/) |
 | [Star Stuff](../games/program-robots/star-stuff.md) | гібрид | 2024 | `iso/realtime/none/full/none/state` | v1 | 60% | 26 | [steam](https://store.steampowered.com/app/1955110/Star_Stuff/) |
+| [Sushi For Robots](../games/program-robots/sushi-for-robots.md) | курсорна | 2023 | `square/programmed/none/full/none/state` | v1 | 35% | 16 | [steam](https://store.steampowered.com/app/2160240/Sushi_For_Robots/) |
 | [Swift Playgrounds (Learn to Code, Byte)](../games/program-robots/swift-playgrounds.md) | аватарна | 2016 | `layers/programmed/none/full/setup/collect` | v1 | 65% | 25 | [wiki](https://en.wikipedia.org/wiki/Swift_Playgrounds) |
 | [TIS-100](../games/program-robots/tis-100.md) | курсорна | 2015 | `square/programmed/none/full/setup/state` | v1 | 65% | 29 | [wiki](https://en.wikipedia.org/wiki/TIS-100) |
 | [Terminal (Correlation One)](../games/program-robots/terminal-correlation-one.md) | курсорна | 2018 | `square/programmed/online/full/none/score` | v1 | 65% | 29 | [official](https://github.com/correlation-one/C1GamesStarterKit) |
@@ -1224,10 +1237,11 @@
 | [Word Factori](../games/program-robots/word-factori.md) | курсорна | 2023 | `graph/programmed/none/full/none/state` | v1 | 50% | 27 | [steam](https://store.steampowered.com/app/2072840/Word_Factori/) |
 | [Wumpus world («Світ Вампуса»)](../games/program-robots/wumpus-world.md) | аватарна | 1995 | `square/turn/none/hidden/setup/score` | v1 | 75% | 19 | [wiki](https://en.wikipedia.org/wiki/Wumpus_world) |
 | [YENDOR](../games/program-robots/yendor.md) | аватарна | 2025 | `square/programmed/ai/partial/both/collect` | v1 | 55% | 35 | [itch](https://olifog.itch.io/yendor) |
+| [You Are The Code](../games/program-robots/you-are-the-code.md) | курсорна | 2025 | `1d/turn/none/full/none/state` | v1 | 45% | 23 | [steam](https://store.steampowered.com/app/3333330/You_Are_The_Code/) |
 | [tower.defense(): Program The Fight](../games/program-robots/tower-defense-program-the-fight.md) | курсорна | 2026 | `square/programmed/none/full/none/survive` | v1 | 45% | 28 | [steam](https://store.steampowered.com/app/4409920/Towerdefense_Program_The_Fight/) |
 | [Арени ботів на сітці (CodinGame, AI Challenge Ants, Halite, Battlecode)](../games/program-robots/bot-arenas.md) | фігурна | 2011 | `square/programmed/online/hidden/setup/score` | v1 | 65% | 37 | [official](https://github.com/aichallenge/aichallenge) |
 
-## push-slide · 124
+## push-slide · 129
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1249,7 +1263,9 @@
 | [Bloxorz](../games/push-slide/bloxorz.md) | аватарна | 2007 | `square/static/none/full/none/state` | v1 | 75% | 25 | [play](https://www.coolmathgames.com/0-bloxorz) |
 | [Bloxpath](../games/push-slide/bloxpath.md) | аватарна | 2025 | `square/turn/none/full/none/state` | v1 | 45% | 27 | [steam](https://store.steampowered.com/app/3249900/Bloxpath/) |
 | [BoxUp (Clickmazes BoxUp)](../games/push-slide/boxup.md) | аватарна | 2003 | `square/turn/none/full/none/state` | v1 | 75% | 15 | [itch](https://clickmazes.itch.io/original-boxup) |
+| [Bunny's Flowers](../games/push-slide/bunnys-flowers.md) | аватарна | 2021 | `square/turn/none/full/none/state` | v1 | 35% | 11 | [steam](https://store.steampowered.com/app/1375480/Bunnys_Flowers/) |
 | [Cat Squeeze](../games/push-slide/cat-squeeze.md) | аватарна | 2026 | `square/turn/none/full/none/collect` | v1 | 50% | 20 | [steam](https://store.steampowered.com/app/3739300/Cat_Squeeze/) |
+| [Cats Love Boxes](../games/push-slide/cats-love-boxes.md) | аватарна | 2024 | `square/turn/coop/full/none/state` | v1 | 40% | 16 | [steam](https://store.steampowered.com/app/1961160/Cats_Love_Boxes/) |
 | [Chew Man Fu (Be Ball)](../games/push-slide/chew-man-fu.md) | аватарна | 1990 | `square/realtime/none/full/runtime/state` | v1 | 60% | 27 | [wiki](https://en.wikipedia.org/wiki/Chew_Man_Fu) |
 | [Color Block Jam](../games/push-slide/color-block-jam.md) | фігурна | None | `square/realtime/none/partial/none/state` | v1 | 50% | 31 | [other](https://rollic.helpshift.com/hc/en/24-color-block-jam/faq/1234-obstacles-in-color-block-jam/) |
 | [Colorboration](../games/push-slide/colorboration.md) | аватарна | 2026 | `square/turn/none/full/none/state` | v1 | 35% | 14 | [steam](https://store.steampowered.com/app/4042850/Colorboration/) |
@@ -1272,6 +1288,7 @@
 | [Humbug](../games/push-slide/humbug.md) | фігурна | 2018 | `square/turn/none/full/none/collect` | v1 | 40% | 21 | [other](https://www.pocketgamer.com/humbug/review/) |
 | [Ice-sliding puzzles (Inertia і жанр «ковзай до упору»)](../games/push-slide/ice-sliding-puzzles.md) | аватарна | 2005 | `square/static/none/full/setup/collect` | v1 | 80% | 30 | [other](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/inertia.html) |
 | [Imprisoned!](../games/push-slide/imprisoned.md) | аватарна | 2026 | `square/turn/none/full/none/state` | v1 | 80% | 26 | [itch](https://monakrom.itch.io/imprisoned) |
+| [Jetstream](../games/push-slide/jetstream.md) | аватарна | 2019 | `square/turn/none/full/none/state` | v1 | 45% | 24 | [steam](https://store.steampowered.com/app/738860/Jetstream/) |
 | [Kitten Kaboodle (Nyan Nyan Panic)](../games/push-slide/kitten-kaboodle.md) | аватарна | 1988 | `square/realtime/ai/partial/runtime/collect` | v1 | 55% | 33 | [wiki](https://ja.wikipedia.org/wiki/%E3%81%AB%E3%82%83%E3%82%93%E3%81%AB%E3%82%83%E3%82%93%E3%83%91%E3%83%8B%E3%83%83%E3%82%AF) |
 | [Klotski (Хуажунський шлях) + Lunar Lockout](../games/push-slide/klotski.md) | фігурна | 1909 | `square/static/none/full/none/state` | v1 | 75% | 27 | [wiki](https://en.wikipedia.org/wiki/Klotski) |
 | [Kwirk (Puzzle Boy)](../games/push-slide/kwirk.md) | аватарна | 1989 | `square/turn/none/full/none/state` | v2 | 75% | 19 | [wiki](https://en.wikipedia.org/wiki/Kwirk) |
@@ -1287,6 +1304,7 @@
 | [Mistified](../games/push-slide/mistified.md) | аватарна | 2025 | `square/turn/none/full/none/state` | v1 | 45% | 20 | [steam](https://store.steampowered.com/app/2338020/) |
 | [Nekograms](../games/push-slide/nekograms.md) | фігурна | 2021 | `layers/static/none/full/none/state` | v1 | 55% | 20 | [steam](https://store.steampowered.com/app/2478120/) |
 | [Newton's Crates (Andrey Shevchuk)](../games/push-slide/newtons-crates.md) | аватарна | 2016 | `square/turn/none/full/none/state` | v1 | 85% | 14 | [play](https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca) |
+| [Nintendo Tumbler Puzzle (Ten Billion Barrel)](../games/push-slide/nintendo-tumbler-puzzle.md) | курсорна | 1980 | `tube/static/none/full/none/state` | v1 | 70% | 14 | [other](https://www.jaapsch.net/puzzles/nintendo.htm) |
 | [Panex (Toshio Akanuma)](../games/push-slide/panex.md) | фігурна | 1983 | `graph/static/none/full/none/state` | v1 | 75% | 12 | [other](https://www.jaapsch.net/puzzles/panex.htm) |
 | [Paper Mario: The Origami King — бойова кільцева сітка](../games/push-slide/paper-mario-the-origami-king.md) | курсорна | 2020 | `graph/turn/ai/partial/both/state` | v1 | 60% | 23 | [wiki](https://www.mariowiki.com/Paper_Mario:_The_Origami_King) |
 | [Park It!](../games/push-slide/park-it.md) | аватарна | 2025 | `square/turn/none/full/none/state` | v1 | 45% | 18 | [steam](https://store.steampowered.com/app/2989830/Park_It/) |
@@ -1352,6 +1370,7 @@
 | [Where's My Egg?](../games/push-slide/wheres-my-egg.md) | аватарна | 2026 | `square/turn/none/full/none/state` | v1 | 80% | 28 | [itch](https://levelclear.itch.io/wheres-my-egg) |
 | [Wizard's Way Out](../games/push-slide/wizards-way-out.md) | аватарна | 2023 | `square/turn/none/full/none/state` | v1 | 60% | 29 | [play](https://kikimora.itch.io/wizards-way-out-free) |
 | [Wriggle (clickmazes)](../games/push-slide/wriggle.md) | фігурна | 2006 | `square/static/none/full/none/state` | v1 | 70% | 14 | [itch](https://clickmazes.itch.io/wriggle) |
+| [X-It (Zonked)](../games/push-slide/x-it.md) | аватарна | 1994 | `square/realtime/none/full/none/state` | v1 | 50% | 26 | [wiki](https://en.wikipedia.org/wiki/X-It) |
 | [Yankai's Peak](../games/push-slide/yankais-peak.md) | аватарна | 2017 | `graph/turn/none/full/none/state` | v1 | 55% | 21 | [other](https://www.pocketgamer.com/yankais-peak/review/) |
 | [bansoko: Class Crossing (ばんそこクロスチェンジ)](../games/push-slide/bansoko-class-crossing.md) | аватарна | 2026 | `square/turn/ai/full/none/collect` | v1 | 30% | 9 | [steam](https://store.steampowered.com/app/4919110/) |
 | [micro6an](../games/push-slide/micro6an.md) | аватарна | 2025 | `square/turn/none/full/none/state` | v1 | 85% | 13 | [itch](https://stingby12.itch.io/micro6an) |
@@ -1589,7 +1608,7 @@
 | [Zombicide](../games/tactics/zombicide.md) | фігурна | 2012 | `graph/turn/coop/partial/runtime/state` | v1 | 65% | 40 | [wiki](https://en.wikipedia.org/wiki/Zombicide) |
 | [generals.io](../games/tactics/generals-io.md) | курсорна | 2016 | `square/realtime/online/hidden/setup/state` | v1 | 70% | 29 | [other](https://arxiv.org/html/2507.06825v2) |
 
-## thinky · 153
+## thinky · 157
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1615,6 +1634,7 @@
 | [Bomb Club Deluxe](../games/thinky/bomb-club-deluxe.md) | курсорна | 2022 | `square/static/none/full/none/state` | v1 | 35% | 25 | [steam](https://store.steampowered.com/app/1771440/Bomb_Club_Deluxe/) |
 | [Bombuzal](../games/thinky/bombuzal.md) | аватарна | 1988 | `square/realtime/none/full/runtime/state` | v1 | 70% | 36 | [other](https://www.c64-wiki.com/wiki/Bombuzal) |
 | [Bonfire Peaks](../games/thinky/bonfire-peaks.md) | аватарна | 2021 | `3d/turn/none/full/none/state` | v1 | 65% | 22 | [wiki](https://en.wikipedia.org/wiki/Bonfire_Peaks) |
+| [Boxception](../games/thinky/boxception.md) | аватарна | 2025 | `nested/turn/none/full/none/state` | v1 | 35% | 15 | [itch](https://joszs.itch.io/boxception) |
 | [CIPHER ZERO](../games/thinky/cipher-zero.md) | пазл | 2025 | `graph/static/none/full/none/constraints` | v1 | 50% | 28 | [steam](https://store.steampowered.com/app/1332180/CIPHER_ZERO/) |
 | [CONSTRICTOR](../games/thinky/constrictor.md) | аватарна | 2024 | `square/turn/none/full/none/collect` | v1 | 90% | 19 | [itch](https://beepyeah.itch.io/constrictor) |
 | [Campfire Cooking](../games/thinky/campfire-cooking.md) | фігурна | 2017 | `square/turn/none/full/none/state` | v1 | 50% | 19 | [steam](https://store.steampowered.com/app/679500/Campfire_Cooking/) |
@@ -1632,6 +1652,7 @@
 | [DROD: The Second Sky](../games/thinky/drod-the-second-sky.md) | аватарна | 2014 | `square/turn/ai/full/none/state` | v1 | 60% | 46 | [steam](https://store.steampowered.com/app/351320/) |
 | [Deadly Rooms of Death (DROD: King Dugan's Dungeon)](../games/thinky/drod.md) | аватарна | 1996 | `square/turn/ai/full/none/state` | v2 | 75% | 37 | [wiki](https://en.wikipedia.org/wiki/Deadly_Rooms_of_Death) |
 | [Death Squared](../games/thinky/death-squared.md) | аватарна | 2017 | `3d/realtime/coop/partial/none/state` | v1 | 40% | 33 | [steam](https://store.steampowered.com/app/471810/Death_Squared/) |
+| [Dr Jelly and Mr Slime](../games/thinky/dr-jelly-and-mr-slime.md) | аватарна | 2020 | `square/turn/none/full/none/state` | v1 | 75% | 25 | [itch](https://thinkycollective.itch.io/dr-jelly-and-mr-slime) |
 | [Droplets](../games/thinky/droplets.md) | курсорна | 2023 | `square/turn/none/full/none/state` | v1 | 75% | 29 | [itch](https://juner.itch.io/droplets) |
 | [Echochrome](../games/thinky/echochrome.md) | гібрид | 2008 | `3d/realtime/none/full/none/collect` | v1 | 45% | 24 | [wiki](https://en.wikipedia.org/wiki/Echochrome) |
 | [Edge Case](../games/thinky/edge-case.md) | гібрид | 2021 | `graph/turn/none/full/none/state` | v1 | 70% | 27 | [itch](https://parachor.itch.io/edgecase) |
@@ -1658,6 +1679,7 @@
 | [Heroes of Sokoban II: Monsters і III: The Bard and the Druid](../games/thinky/heroes-of-sokoban-sequels.md) | аватарна | 2013 | `square/turn/none/full/none/state` | v1 | 85% | 30 | [play](https://www.puzzlescript.net/play.html?p=6910207) |
 | [I am Two](../games/thinky/i-am-two.md) | аватарна | 2021 | `square/turn/none/full/none/state` | v1 | 75% | 16 | [itch](https://nebu-soku.itch.io/i-am-two) |
 | [Ice path](../games/thinky/ice-path.md) | аватарна | 2018 | `square/turn/none/full/none/state` | v1 | 80% | 19 | [itch](https://rosden.itch.io/ice-path) |
+| [Inner Tao](../games/thinky/inner-tao.md) | аватарна | 2021 | `square/turn/none/full/none/state` | v1 | 35% | 14 | [steam](https://store.steampowered.com/app/1115870/Inner_Tao/) |
 | [Isaac and the Conservation of Momentum](../games/thinky/isaac-conservation-of-momentum.md) | аватарна | 2021 | `square/turn/none/full/none/state` | v1 | 70% | 20 | [itch](https://menderbug.itch.io/isaac-and-the-conservation-of-momentum) |
 | [Islands of Insight](../games/thinky/islands-of-insight.md) | гібрид | 2024 | `square/static/none/full/setup/constraints` | v1 | 45% | 23 | [other](https://freethoughtblogs.com/atrivialknot/2024/03/18/islands-of-insight-teaches-logic-puzzles) |
 | [Isles of Sea and Sky](../games/thinky/isles-of-sea-and-sky.md) | аватарна | 2024 | `square/turn/none/full/none/collect` | v1 | 55% | 25 | [wiki](https://en.wikipedia.org/wiki/Isles_of_Sea_and_Sky) |
@@ -1699,6 +1721,7 @@
 | [RE:COPY](../games/thinky/recopy.md) | аватарна | 2026 | `square/turn/none/full/none/state` | v1 | 55% | 22 | [steam](https://store.steampowered.com/app/5230820/RECOPY/) |
 | [Recursed](../games/thinky/recursed.md) | аватарна | 2016 | `graph/realtime/none/full/none/state` | v1 | 55% | 27 | [steam](https://store.steampowered.com/app/497780/Recursed/) |
 | [Reliquia Park](../games/thinky/reliquia-park.md) | аватарна | 2024 | `square/turn/none/full/none/constraints` | v1 | 70% | 39 | [itch](https://parachor.itch.io/reliquiapark) |
+| [Samuel's Sickoban](../games/thinky/samuels-sickoban.md) | аватарна | 2025 | `square/turn/none/full/none/state` | v1 | 60% | 19 | [itch](https://spratt.itch.io/samuels-sickoban) |
 | [Secure](../games/thinky/secure.md) | аватарна | 2021 | `square/turn/none/full/none/state` | v1 | 75% | 22 | [itch](https://toombler.itch.io/secure) |
 | [Snakebird](../games/thinky/snakebird.md) | аватарна | 2015 | `square/turn/none/full/none/collect` | v1 | 75% | 24 | [wiki](https://en.wikipedia.org/wiki/Snakebird_(video_game)) |
 | [Snekcross](../games/thinky/snekcross.md) | аватарна | 2025 | `square/turn/none/full/none/state` | v1 | 75% | 22 | [itch](https://justcamh.itch.io/snekcross) |
@@ -1843,7 +1866,7 @@
 | [worDefense](../games/tower-lanes/wordefense.md) | курсорна | 2023 | `square/turn/none/full/runtime/score` | v1 | 75% | 27 | [itch](https://amidos2006.itch.io/wordefense) |
 | [Сучасні mazing-TD (Electromaze, Tower Maze Defense, Thornline TD, Maul Tactics, Back to the Roots 2)](../games/tower-lanes/mazing-td-modern.md) | курсорна | 2018 | `square/realtime/online/full/setup/survive` | v1 | 60% | 42 | [steam](https://store.steampowered.com/app/5300580/Thornline_TD_Maze_Tower_Defense/) |
 
-## word-number · 92
+## word-number · 97
 
 | Гра | Клас | Рік | Осі | Стадія | Покриття | Тегів | ⭐ Вхід |
 |---|---|---|---|---|---|---|---|
@@ -1881,15 +1904,20 @@
 | [Fill-In (Kriss Kross, Word Fit)](../games/word-number/fill-in.md) | пазл | None | `square/static/none/full/none/constraints` | v1 | 65% | 27 | [wiki](https://en.wikipedia.org/wiki/Fill-In_(puzzle)) |
 | [Fruit Box (Apple Game)](../games/word-number/fruit-box.md) | курсорна | None | `square/realtime/none/full/setup/score` | v1 | 65% | 11 | [official](https://en.gamesaien.com/game/fruit_box/) |
 | [Griddle Words](../games/word-number/griddle-words.md) | пазл | 2025 | `square/static/none/full/none/collect` | v1 | 40% | 13 | [other](https://apps.apple.com/app/griddle-words/id6755901046) |
+| [Gridogram](../games/word-number/gridogram.md) | пазл | 2025 | `square/static/none/partial/none/state` | v1 | 60% | 25 | [play](https://www.gridogram.com/) |
 | [Gridwordy](../games/word-number/gridwordy.md) | курсорна | 2020 | `square/realtime/none/full/runtime/score` | v1 | 55% | 19 | [other](https://apps.apple.com/mx/app/gridwordy/id1506039949) |
+| [Hollywood Squares](../games/word-number/hollywood-squares.md) | курсорна | 1966 | `square/turn/hotseat/partial/runtime/state` | v1 | 65% | 17 | [wiki](https://en.wikipedia.org/wiki/Hollywood_Squares) |
 | [Keyword (The Washington Post)](../games/word-number/wapo-keyword.md) | пазл | 2023 | `square/static/none/hidden/none/state` | v1 | 55% | 17 | [official](https://helpcenter.washingtonpost.com/hc/en-us/articles/16190753288475-What-is-Keyword) |
+| [Kings Cribbage](../games/word-number/kings-cribbage.md) | курсорна | 1997 | `square/turn/hotseat/hidden/runtime/score` | v1 | 60% | 24 | [other](https://rulespal.com/kings-cribbage/rulebook) |
 | [Knotwords](../games/word-number/knotwords.md) | пазл | 2022 | `square/static/none/full/none/constraints` | v1 | 70% | 19 | [steam](https://store.steampowered.com/app/1963900/Knotwords/) |
 | [Kotoba no Puzzle: Mojipittan (ことばのパズル もじぴったん)](../games/word-number/mojipittan.md) | курсорна | 2001 | `square/realtime/none/full/setup/collect` | v1 | 65% | 35 | [wiki](https://en.wikipedia.org/wiki/Kotoba_no_Puzzle:_Mojipittan) |
 | [Krypto](../games/word-number/krypto.md) | пазл | 1963 | `1d/realtime/hotseat/full/setup/score` | v1 | 70% | 19 | [wiki](https://en.wikipedia.org/wiki/Krypto_(game)) |
+| [Letter Coins](../games/word-number/letter-coins.md) | пазл | 2025 | `square/static/none/hidden/none/collect` | v1 | 40% | 12 | [itch](https://noblesteedgames.itch.io/letter-coins) |
 | [Letter Quest і Spellspire — словесні RPG-бої](../games/word-number/word-rpg-battlers.md) | курсорна | 2014 | `square/turn/ai/full/runtime/state` | v1 | 60% | 33 | [steam](https://store.steampowered.com/app/328730/) |
 | [Letterpress](../games/word-number/letterpress.md) | курсорна | 2012 | `square/turn/online/full/setup/territory` | v1 | 75% | 15 | [wiki](https://en.wikipedia.org/wiki/Letterpress_(video_game)) |
 | [Lexilotl: Crossword Puzzle Run](../games/word-number/lexilotl.md) | пазл | 2026 | `square/turn/none/hidden/runtime/score` | v1 | 55% | 13 | [steam](https://store.steampowered.com/app/4735750/Lexilotl_Crossword_Puzzle_Run/) |
 | [Lingo (телешоу; Motus у Франції)](../games/word-number/lingo.md) | пазл | 1987 | `square/turn/hotseat/hidden/runtime/score` | v1 | 60% | 19 | [wiki](https://en.wikipedia.org/wiki/Lingo_(American_game_show)) |
+| [LinkedIn Crossclimb](../games/word-number/linkedin-crossclimb.md) | пазл | 2024 | `square/static/none/partial/none/state` | v1 | 60% | 22 | [other](https://www.lilachbullock.com/linkedin-crossclimb/) |
 | [Mathable](../games/word-number/mathable.md) | курсорна | 1987 | `square/turn/hotseat/partial/runtime/score` | v1 | 75% | 21 | [wiki](https://fr.wikipedia.org/wiki/Mathable) |
 | [Mathler](../games/word-number/mathler.md) | пазл | 2022 | `square/turn/none/hidden/setup/state` | v1 | 60% | 18 | [official](https://www.mathler.com/) |
 | [NYT Connections (+ Strands)](../games/word-number/nyt-connections.md) | пазл | 2023 | `square/turn/none/hidden/none/state` | v1 | 65% | 20 | [wiki](https://en.wikipedia.org/wiki/The_New_York_Times_Connections) |

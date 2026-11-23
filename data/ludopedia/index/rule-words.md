@@ -1,24 +1,24 @@
 # Слова правил поза словниками (автоген)
 
-`scripts/rule_words.py` · слів у правилах: КОЛИ 28241 (поза словником 641) · ЯКЩО 16303 (поза словником 936) · ТО 44311 (поза словником 3431)
+`scripts/rule_words.py` · слів у правилах: КОЛИ 28538 (поза словником 648) · ЯКЩО 16455 (поза словником 944) · ТО 44757 (поза словником 3460)
 
 ## КОЛИ → `vocab/triggers.md` · невідомих слів 208
 
-- `count` ×71 🔥
+- `count` ×72 🔥
+- `win` ×33 🔥
 - `use` ×33 🔥
-- `win` ×32 🔥
 - `move` ×19 🔥
 - `beam_hit` ×17 🔥
+- `push` ×15 🔥
 - `explode` ×15 🔥
-- `push` ×14 🔥
 - `day_start` ×13 🔥
 - `lose` ×13 🔥
 - `clear` ×13 🔥
 - `state` ×12 🔥
 - `card_played` ×11 🔥
+- `connected` ×10 🔥
 - `damage` ×10 🔥
 - `placed` ×9 🔥
-- `connected` ×9 🔥
 - `place` ×9 🔥
 - `occupied` ×9 🔥
 - `adjacent_count` ×8 🔥
@@ -38,6 +38,7 @@
 - `cross` ×4 🔥
 - `transform` ×4 🔥
 - `set_state` ×4 🔥
+- `supported` ×4 🔥
 - `all` ×4 🔥
 - `chain` ×4 🔥
 - `kill` ×4 🔥
@@ -46,8 +47,8 @@
 - `free` ×3 🔥
 - `move_done` ×3 🔥
 - `goal` ×3 🔥
+- `cover_all` ×3 🔥
 - `flow_enter` ×3 🔥
-- `supported` ×3 🔥
 - `score` ×3 🔥
 - `level` ×3 🔥
 - `attempt` ×3 🔥
@@ -62,7 +63,6 @@
 - `dir` ×2
 - `step_done` ×2
 - `passes` ×2
-- `cover_all` ×2
 - `pipe` ×2
 - `draw` ×2
 - `sink` ×2
@@ -79,27 +79,28 @@
 - `set_side` ×2
 - `fail` ×2
 - `enemy_moved` ×2
+- `rotate` ×2
 - `spawn` ×2
 - `give` ×1
 - `deck_empty` ×1
 - `facing` ×1
-- `legal` ×1
 
 ## ЯКЩО → `vocab/conditions.md` · невідомих слів 278
 
-- `adjacent` ×126 🔥
-- `pattern` ×78 🔥
-- `no_moves` ×57 🔥
+- `adjacent` ×127 🔥
+- `pattern` ×79 🔥
+- `no_moves` ×58 🔥
 - `block` ×39 🔥
 - `constraint_broken` ×24 🔥
 - `input` ×21 🔥
 - `cond` ×19 🔥
+- `all_gone` ×15 🔥
 - `hp_zero` ×15 🔥
 - `move` ×15 🔥
-- `all_gone` ×14 🔥
 - `blocked` ×12 🔥
 - `a` ×12 🔥
 - `lose` ×11 🔥
+- `score` ×9 🔥
 - `edge` ×9 🔥
 - `disappear_b` ×9 🔥
 - `afford` ×8 🔥
@@ -114,7 +115,6 @@
 - `cost` ×6 🔥
 - `contact` ×6 🔥
 - `length` ×6 🔥
-- `score` ×5 🔥
 - `disappear` ×5 🔥
 - `reach` ×5 🔥
 - `message` ×5 🔥
@@ -168,37 +168,37 @@
 - `layer` ×2
 - `temp` ×2
 
-## ТО → `vocab/effects.md` · невідомих слів 624
+## ТО → `vocab/effects.md` · невідомих слів 630
 
-- `input` ×432 🔥
-- `contact` ×246 🔥
-- `constraint_broken` ×147 🔥
-- `state` ×123 🔥
+- `input` ×439 🔥
+- `contact` ×248 🔥
+- `constraint_broken` ×148 🔥
+- `state` ×124 🔥
 - `occupied` ×106 🔥
 - `hp_zero` ×99 🔥
-- `enter` ×85 🔥
-- `bk` ×69 🔥
+- `enter` ×86 🔥
+- `bk` ×70 🔥
 - `cell` ×64 🔥
 - `ln` ×59 🔥
 - `prob` ×52 🔥
-- `count` ×46 🔥
+- `count` ×47 🔥
 - `died` ×45 🔥
 - `free` ×44 🔥
 - `has` ×43 🔥
-- `mode` ×42 🔥
+- `mode` ×43 🔥
 - `blocked` ×38 🔥
 - `adjacent_count` ×36 🔥
 - `reach` ×36 🔥
+- `exec` ×36 🔥
 - `all_gone` ×35 🔥
-- `exec` ×34 🔥
 - `nm` ×33 🔥
+- `after` ×30 🔥
+- `leave` ×30 🔥
 - `pattern` ×30 🔥
-- `after` ×29 🔥
-- `leave` ×29 🔥
 - `in_range` ×28 🔥
 - `tick` ×28 🔥
 - `rng` ×28 🔥
-- `adjacent` ×25 🔥
+- `adjacent` ×26 🔥
 - `chase` ×21 🔥
 - `la` ×21 🔥
 - `chain` ×20 🔥
@@ -208,7 +208,7 @@
 - `same` ×17 🔥
 - `turn_end` ×17 🔥
 - `picked` ×17 🔥
-- `br` ×16 🔥
+- `br` ×17 🔥
 - `cu` ×15 🔥
 - `turn_start` ×14 🔥
 - `phase_start` ×14 🔥
@@ -219,8 +219,8 @@
 - `settled` ×12 🔥
 - `level` ×12 🔥
 - `set_status` ×12 🔥
+- `state_off` ×11 🔥
 - `no_moves` ×10 🔥
-- `state_off` ×10 🔥
 - `n` ×10 🔥
 - `max` ×10 🔥
 - `identify` ×10 🔥
@@ -230,10 +230,10 @@
 - `random` ×8 🔥
 - `a` ×8 🔥
 - `b` ×8 🔥
+- `supported` ×8 🔥
 - `lr` ×8 🔥
 - `piety` ×8 🔥
 - `connected` ×7 🔥
-- `supported` ×7 🔥
 - `announce` ×7 🔥
 - `turn_of` ×6 🔥
 - `level_start` ×6 🔥

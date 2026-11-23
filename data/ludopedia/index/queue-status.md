@@ -1,7 +1,7 @@
 # Стан черг (автоген)
 
-`scripts/queue_status.py` · 1848 описаних ігор у корпусі.
-Лишилось описати: п1 0 · п2 0 · п3 118 = 118 · пропущено свідомо 38.
+`scripts/queue_status.py` · 1876 описаних ігор у корпусі.
+Лишилось описати: п1 0 · п2 0 · п3 88 = 88 · пропущено свідомо 40.
 
 ## board-digital · у черзі 126 · описано 122 · лишилось 3 (п1 0 · п2 0 · п3 3) · пропущено 1
 
@@ -21,17 +21,12 @@
 
 Пропущено свідомо (⊘ у черзі): Шашки: російські / міжнародні / англійські · Піддавки
 
-## connect-rotate · у черзі 121 · описано 106 · лишилось 8 (п1 0 · п2 0 · п3 8) · пропущено 4
+## connect-rotate · у черзі 121 · описано 111 · лишилось 3 (п1 0 · п2 0 · п3 3) · пропущено 4
 
 Пропущено свідомо (⊘ у черзі): Rotastic · Photon Engineer · ReThink · The Talos Principle
 
 | Назва | рік | чим нова | ⭐ | інші | п |
 |---|---|---|---|---|---|
-| Station to Station | 2023 | ставиш станції й колії між будівлями, ланцюжки оживляють місцевість; оптимізація маршрутів (?) | https://store.steampowered.com/app/2272400/Station_to_Station/ | https://www.youtube.com/results?search_query=Station+to+Station+game+gameplay | 3 |
-| Trans Neuronica | 2024 | Flow-подібні зʼєднання кольорів без перетину плюс перемикачі, спецвузли, обмежувачі, боси | https://store.steampowered.com/app/2390520/Trans_Neuronica/ | https://www.youtube.com/results?search_query=Trans+Neuronica+gameplay | 3 |
-| Jetstream | 2019 | літак ведеш сіткою до мети; 14 механік у взаємодії (деталі — ?) | https://store.steampowered.com/app/738860/Jetstream/ | https://www.youtube.com/results?search_query=Jetstream+puzzle+gameplay | 3 |
-| Robot Detour | 2024 | кабель тягнеться за роботом і чіпляється за ворогів-шипи; доставити батареї (сітка ?) | https://store.steampowered.com/app/2666840/Robot_Detour/ | https://www.youtube.com/results?search_query=Robot+Detour+gameplay | 3 |
-| Juurru | 2023 | вирощувати коріння крізь стіни, щоб переходити з печери в печеру; 24 міні-печери, GGJ | https://kultisti.itch.io/juurru | https://bontegames.com/2023/03/juurru-browser.html | 3 |
 | Tezzel: The Tilemaker's Tale | 2026 | розписати плитку-мозаїку на сітці інструментами з власними правилами (механіка — ?) | https://store.steampowered.com/app/3703730/Tezzel_The_Tilemakers_Tale/ | https://www.youtube.com/results?search_query=Tezzel+gameplay | 3 |
 | Transmission: Information Age | 2014 | поле-граф: сигнали між вузлами; круглі — трансивери (транзит), квадратні — кінцеві приймачі | https://loju.co.uk/transmission.html | https://apps.apple.com/app/id917778256 | 3 |
 | Filament | 2020 | кабель тягнеться за героєм і обмотує стовпи; 300+ кабельних пазлів (рух вільний ?) | https://store.steampowered.com/app/1137350/ | https://www.youtube.com/results?search_query=Filament+game+cable+puzzle | 3 |
@@ -70,17 +65,12 @@
 
 Пропущено свідомо (⊘ у черзі): Snake Pass
 
-## pencil-logic · у черзі 189 · описано 166 · лишилось 18 (п1 0 · п2 0 · п3 18) · пропущено 3
+## pencil-logic · у черзі 189 · описано 171 · лишилось 13 (п1 0 · п2 0 · п3 13) · пропущено 3
 
 Пропущено свідомо (⊘ у черзі): Zebra (Einstein) puzzle · Sandwich Sudoku · Anti-knight / Anti-king (Miracle)
 
 | Назва | рік | чим нова | ⭐ | інші | п |
 |---|---|---|---|---|---|
-| Tilepaint (タイルペイント) | Nikoli vol.53 | плитки фарбуються цілком; какуро-підказки рахують чорні до наступної підказки | https://www.nikoli.co.jp/en/puzzles/tilepaint/ | https://puzz.link/rules.html?tilepaint · https://www.janko.at/Raetsel/Tairupeinto/index.htm | 3 |
-| Cake Table | ? | три кольори; число = скільки клітинок того ж кольору в 3×3 навколо | https://www.janko.at/Raetsel/Cake-Table/index.htm | — | 3 |
-| Knossos | ? | розбити на області; єдине число в області = її периметр | https://www.janko.at/Raetsel/Knossos/index.htm | — | 3 |
-| Tapa Sink (Bonpsi) | 2024 | Tapa на нескінченній сітці, видимій лише під прожектором субмарини | https://bonpsi.itch.io/tapa-sink | — | 3 |
-| N-Chessmen (Ben Matthews) | 2024 | розставити різні шахові фігури: покрити всі клітини, жодна не б'є іншу | https://tsuhre.itch.io/n-chessmen | — | 3 |
 | Rondoku | 2025 | числа в кругових діаграмах за трьома правилами, сусідні — не послідовні (?) | https://store.steampowered.com/app/3791600/Rondoku/ | — | 3 |
 | Draw a Loop! | 2025 | одна сторінка: петля на сітці без інструкцій, правило з єдиності, плюс секрет | https://xxuurruuii.itch.io/draw-a-loop | — | 3 |
 | Lyth | 2025 | PDF без інструкцій: точки, числа, літери — правило виводиш з єдиності розвʼязку | https://xxuurruuii.itch.io/lyth | — | 3 |
@@ -97,30 +87,20 @@
 
 Можливо вже описані (перевірити): Tatami ≈ `infinity-loop` · One to Three ≈ `no-three`
 
-## program-robots · у черзі 131 · описано 123 · лишилось 8 (п1 0 · п2 0 · п3 8)
+## program-robots · у черзі 131 · описано 128 · лишилось 3 (п1 0 · п2 0 · п3 3)
 
 | Назва | рік | чим нова | ⭐ | інші | п |
 |---|---|---|---|---|---|
-| NULLPTR | 2025 | хакерський злам за 20 с: слід руху, стек-памʼять — зберігати й переставляти вузли даних | https://store.steampowered.com/app/1579650/NULLPTR/ | https://store.steampowered.com/app/2771570/NULLPTR_Demo/ | 3 |
-| Automate It: Factory Puzzle | 2025 | 3D-фабрика: конвеєри, ліфти, труби рідин і газів під лімітом розміру, енергії, часу (сітка ?) | https://store.steampowered.com/app/2472770/Automate_It_Factory_Puzzle/ | https://www.youtube.com/results?search_query=Automate+It+Factory+Puzzle+gameplay | 3 |
-| Hexahedra | 2024 | програма — сітка команд машин; фабрика збирає, обертає й фарбує куби, перемотка часу назад | https://store.steampowered.com/app/1248420/Hexahedra/ | https://www.youtube.com/results?search_query=Hexahedra+gameplay | 3 |
-| Sushi for Robots | 2023 | страви їдуть конвеєром по клітинах ресторану; наліпки змінюють поведінку страв (сітка — зі скріншота) | https://store.steampowered.com/app/2160240/Sushi_For_Robots/ | https://www.youtube.com/results?search_query=Sushi+for+Robots+gameplay | 3 |
-| You Are The Code | 2025 | код не пишеш: курсор ходить готовими рядками й виконує їх, баги-вороги поїдають символи | https://store.steampowered.com/app/3333330/You_Are_The_Code/ | https://www.youtube.com/results?search_query=You+Are+The+Code+gameplay | 3 |
 | Fractal Factory | ? | конвеєри й поворотні руки; блоки діляться на дедалі дрібніші фрактальні шари (?) | https://bcat112a.itch.io/fractalfactory | https://www.youtube.com/results?search_query=Fractal+Factory+puzzle+gameplay | 3 |
 | Quantum Odyssey | 2025 | квантові схеми: вентилі Hadamard, CNOT, фазові на лініях кубітів, візуалізація станів (сітка ?) | https://store.steampowered.com/app/2802710/ | https://www.youtube.com/results?search_query=Quantum+Odyssey+gameplay | 3 |
 | Silicon Zeroes | 2017 | процесор з компонентів рівня слів: суматори, засувки, мультиплексори; 70+ пазлів (сітка ?) | https://store.steampowered.com/app/684270/ | https://www.youtube.com/results?search_query=Silicon+Zeroes+gameplay | 3 |
 
-## push-slide · у черзі 202 · описано 158 · лишилось 40 (п1 0 · п2 0 · п3 40) · пропущено 4
+## push-slide · у черзі 202 · описано 162 · лишилось 35 (п1 0 · п2 0 · п3 35) · пропущено 5
 
-Пропущено свідомо (⊘ у черзі): Boxxle · Bomb puzzles (Zelda: Oracle of Ages) · Rubik's Race · Courtyard
+Пропущено свідомо (⊘ у черзі): Boxxle · Bomb puzzles (Zelda: Oracle of Ages) · Rubik's Race · Courtyard · Black Tower Enigma
 
 | Назва | рік | чим нова | ⭐ | інші | п |
 |---|---|---|---|---|---|
-| Nintendo Tumbler Puzzle (Gunpei Yokoi) | 1980 | циліндр-сітка з кульками: стовпці зсуваються вгору-вниз, кільця обертаються | W:Nintendo_Tumbler_Puzzle | — | 3 |
-| X-It (Zonked) | 1994 | ящики різної ваги засипають ями; лід, тягові промені, ліміт часу | W:X-It | — | 3 |
-| Black Tower Enigma | 2026 | Game Boy: короткі загадки зі штовханням блоків відмикають сходи на кожному поверсі | https://store.steampowered.com/app/3895720/Black_Tower_Enigma/ | https://www.youtube.com/results?search_query=Black+Tower+Enigma+gameplay | 3 |
-| Bunny's Flowers | 2021 | магічна сила зсуває камʼяні блоки на шляху до бабусі | https://store.steampowered.com/app/1375480/Bunnys_Flowers/ | https://www.youtube.com/results?search_query=Bunny%27s+Flowers+gameplay | 3 |
-| Cats Love Boxes | 2024 | два коти з різними вміннями штовхають ящики; соло або кооп | https://store.steampowered.com/app/1961160/Cats_Love_Boxes/ | https://www.youtube.com/results?search_query=Cats+Love+Boxes+gameplay | 3 |
 | Club Soko | 2026 | нічний клуб: відвідувачі, вишибали й колонки як фігури, позначити люки на танцполі; 11 типів деталей | https://store.steampowered.com/app/3346410/Club_Soko/ | https://www.youtube.com/results?search_query=Club+Soko+gameplay | 3 |
 | Double Trip | 2025 | два персонажі: камені в ями, колоди-мости між острівцями; локальний кооп | https://store.steampowered.com/app/3414480/Double_Trip/ | https://www.youtube.com/results?search_query=Double+Trip+gameplay | 3 |
 | Fresh Milk For Mars | 2024 | штовхати й тягти корів, повертаючи їх на Марс; 100 рівнів | https://store.steampowered.com/app/1513190/Fresh_Milk_For_Mars/ | https://www.youtube.com/results?search_query=Fresh+Milk+For+Mars+gameplay | 3 |
@@ -176,17 +156,12 @@
 | Inkshade | 2025 | гекс-тактика дерев'яних мініатюр проти гейм-майстра; переможених ворогів можна вербувати | https://store.steampowered.com/app/3141310/Inkshade/ | https://www.youtube.com/results?search_query=Inkshade+gameplay | 3 |
 | Death Howl | 2025 | карти рухають і бʼють на сітці; тотеми, відкритий світ духів | https://store.steampowered.com/app/2825880/Death_Howl/ | https://www.youtube.com/results?search_query=Death+Howl+gameplay | 3 |
 
-## thinky · у черзі 205 · описано 171 · лишилось 20 (п1 0 · п2 0 · п3 20) · пропущено 10
+## thinky · у черзі 205 · описано 175 · лишилось 15 (п1 0 · п2 0 · п3 15) · пропущено 11
 
-Пропущено свідомо (⊘ у черзі): Mosa Lina · Oeuf (increpare) · Hat Tricks: Hare in Box · Logicraft · DITTORI / He Who Watches · Jelly Is Sticky · Heikō · Increasingly Cursed Knight Puzzles · Sepapu · D-topia
+Пропущено свідомо (⊘ у черзі): Countless Rooms of Death · Mosa Lina · Oeuf (increpare) · Hat Tricks: Hare in Box · Logicraft · DITTORI / He Who Watches · Jelly Is Sticky · Heikō · Increasingly Cursed Knight Puzzles · Sepapu · D-topia
 
 | Назва | рік | чим нова | ⭐ | інші | п |
 |---|---|---|---|---|---|
-| Countless Rooms of Death | 2015 | рядок хибний: Steam 341380 — хорор-квест, не DROD-гра; описувати нема чого | https://store.steampowered.com/app/341380/Countless_Rooms_of_Death/ | — · ✔ виправлено 2026-11-09 | 3 |
-| Boxception (joszs) | 2025 | Parabox-подібна рекурсія коробок із замками за глибиною вкладення; ThinkyCon Jam | https://joszs.itch.io/boxception | https://www.bontegames.com/2025/11/boxception-browser.html | 3 |
-| Dr Jelly and Mr Slime | ? | зілля перетворює героя між двома формами з різним штовханням (?); колективна гра | https://thinkycollective.itch.io/dr-jelly-and-mr-slime | https://www.youtube.com/results?search_query=Dr+Jelly+and+Mr+Slime+gameplay | 3 |
-| Inner Tao | 2021 | медитативні головоломки на симетрію й протилежності (Lucas Le Slo) | https://store.steampowered.com/app/1115870/Inner_Tao/ | https://www.youtube.com/results?search_query=Inner+Tao+gameplay | 3 |
-| Samuel's Sickoban | 2025 | навмисно перевернуті правила сокобану (PICO-8, ThinkyCon Jam 2025) | https://spratt.itch.io/samuels-sickoban | — | 3 |
 | Strata-Gems 2 | 2026 | липкі самоцвіти зібрати четвірками; правила відкриваються під час гри (PuzzleScript) | https://ilsilvano.itch.io/strata-gems-2 | https://ilsilvano.itch.io/strata-gems | 3 |
 | Abdec | 2023 | брат LOK: письмо Абб, літери-фігури пакуються в сітку, символи поряд з літерами | https://www.letibus.com/abdec | — | 3 |
 | Workworkwork | 2025 | книжка Letibus: робітники будують фігури шляхами, далі згинання площини | https://www.letibus.com/www | — | 3 |
@@ -209,17 +184,12 @@
 
 Пропущено свідомо (⊘ у черзі): Tower Defence: Back to the Roots 2
 
-## word-number · у черзі 111 · описано 101 · лишилось 8 (п1 0 · п2 0 · п3 8) · пропущено 2
+## word-number · у черзі 111 · описано 106 · лишилось 3 (п1 0 · п2 0 · п3 3) · пропущено 2
 
 Пропущено свідомо (⊘ у черзі): Swixle · Thiruthamizh
 
 | Назва | рік | чим нова | ⭐ | інші | п |
 |---|---|---|---|---|---|
-| King's Cribbage | ? | плитки-карти хрест-навхрест: кожен ряд — комбінація криббеджа з 5 карт | W:Scrabble_variants | — | 3 |
-| LinkedIn Crossclimb | 2024 | драбина слів з тривіа-підказками: рядки перетягнути в порядок, кінці відкриваються останніми | https://www.askdavetaylor.com/how-to-play-the-linkedin-puzzle-game-crossclimb/ | https://crossclimb-site.pages.dev/how-to-play | 3 |
-| Hollywood Squares | 1966 | хрестики-нулики 3×3: клітина твоя, якщо правильно оцінив відповідь знаменитості | W:Hollywood_Squares | — | 3 |
-| Letter Coins | 2025 | 25 двобічних монет-літер, шукати слова серед монет (за 12 Word Searches) | https://noblesteedgames.itch.io/letter-coins | — | 3 |
-| Gridogram | 2025 | щоденна цитата схована в сітці 4×4–5×4; свайп сусідніх літер, слова цитати золоті в алфавітному списку | https://www.gridogram.com/blah/playing | https://www.gridogram.com/blah/words | 3 |
 | Pronoun Palace | 2026 | бій правописом: деревʼяні плитки атакують, пластикові захищають; заклинання зсувають літери абеткою | https://store.steampowered.com/app/3618850/Pronoun_Palace/ | https://www.youtube.com/results?search_query=Pronoun+Palace+gameplay | 3 |
 | Tomb of the Bloodletter | 2026 | поле — QWERTY-клавіатура: на клавішах-літерах лежать магії, набране слово запускає їхні ефекти | https://store.steampowered.com/app/3531630/Tomb_of_the_Bloodletter/ | https://www.youtube.com/results?search_query=Tomb+of+the+Bloodletter+gameplay | 3 |
 | Can of Words | 2025 | Boggle-збірка з 10 режимів: вежа осипається знизу, муха блокує літери, гекс-поле | https://werxzy.itch.io/can-of-words | https://werxzy.itch.io/can-of-words/devlog/1030523/can-of-words-v11-update | 3 |

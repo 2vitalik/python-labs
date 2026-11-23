@@ -479,7 +479,9 @@ auto chess | auto chess | game:tower-lanes/dota-auto-chess
 autodog | autodog | game:tactics/dog-in-the-machine
 Automachef | automachef | game:build-sim/automachef
 Automachef | automachef | queue:build-sim
+automate it | automate it | game:build-sim/automate-it
 Automate It | automate it | skipped:_thinky-dump-checked
+Automate It: Factory Puzzle | automate it factory puzzle | game:build-sim/automate-it
 Automate It: Factory Puzzle | automate it factory puzzle | queue:program-robots
 automatic box | automatic box | game:push-slide/automaticbox
 AutomaticBox | automaticbox | game:push-slide/automaticbox
@@ -684,6 +686,7 @@ biham | biham | game:build-sim/bml-traffic
 Biham–Middleton–Levine traffic model (модель трафіку BML) | biham middleton levine traffic model модель трафіку bml | game:build-sim/bml-traffic
 Biham–Middleton–Levine traffic model | biham middleton levine traffic model | queue:build-sim
 Billiard Dungeon / Pinball Dungeon (7DRL) | billiard dungeon pinball dungeon 7drl | queue:roguelike
+billion barrel | billion barrel | game:push-slide/nintendo-tumbler-puzzle
 billy bum bum | billy bum bum | game:push-slide/billy-bumbum
 billy bumbum | billy bumbum | game:push-slide/billy-bumbum
 Billy Bumbum: A Cheeky Puzzler | billy bumbum a cheeky puzzler | game:push-slide/billy-bumbum
@@ -712,7 +715,6 @@ Black Box (Чорна скринька) | black box чорна скринька 
 black box | black box | game:hidden-deduction/black-box
 Black Path Game | black path game | game:connect-rotate/black-path-game
 Black Path Game | black path game | queue:connect-rotate
-Black Tower Enigma | black tower enigma | queue:push-slide
 black | black | game:connect-rotate/black-path-game
 black | black | game:push-slide/sokochess
 blast 1 standing | blast 1 standing | game:push-slide/blast-one-standing
@@ -890,6 +892,7 @@ BoxBoy! (ハコボーイ!) | boxboy | game:grid-platformer/boxboy
 BoxBoy! + BoxGirl! | boxboy boxgirl | queue:grid-platformer
 BoxBoy! | boxboy | queue:grid-platformer
 Boxception (joszs) | boxception joszs | queue:thinky
+Boxception | boxception | game:thinky/boxception
 Boxception | boxception | skipped:_thinky-dump-checked
 boxes | boxes | game:chess-abstract/dots-and-boxes
 BoxUp (Andrea Gilbert) | boxup andrea gilbert | queue:push-slide
@@ -951,6 +954,7 @@ Bumpy | bumpy | game:grid-platformer/bumpy
 Bumpy's Arcade Fantasy | bumpys arcade fantasy | queue:grid-platformer
 bumpys arcade fantasy | bumpys arcade fantasy | game:grid-platformer/bumpy
 bunburrows | bunburrows | game:push-slide/paquerette-down-the-bunburrows
+Bunny's Flowers | bunnys flowers | game:push-slide/bunnys-flowers
 Bunny's Flowers | bunnys flowers | queue:push-slide
 Burger Maker | burger maker | game:falling-match/burger-maker
 Burger Maker | burger maker | queue:falling-match
@@ -985,6 +989,7 @@ Cadence | cadence | queue:program-robots
 caesar 3 | caesar 3 | game:build-sim/caesar-3
 Caesar III | caesar iii | game:build-sim/caesar-3
 Caesar III | caesar iii | queue:build-sim
+Cake Table | cake table | game:pencil-logic/cake-table
 Cake Table | cake table | queue:pencil-logic
 calcudoku | calcudoku | game:pencil-logic/kenken
 Calculords | calculords | game:tower-lanes/calculords
@@ -1104,6 +1109,7 @@ Catoblepas (7DRL) | catoblepas 7drl | queue:roguelike
 Catrap (Pitman) | catrap pitman | game:grid-platformer/catrap
 Catrap (Pitman) | catrap pitman | queue:grid-platformer
 catrap | catrap | game:grid-platformer/catrap
+Cats Love Boxes | cats love boxes | game:push-slide/cats-love-boxes
 Cats Love Boxes | cats love boxes | queue:push-slide
 Cats Organized Neatly | cats organized neatly | game:board-digital/cats-organized-neatly
 Cats Organized Neatly | cats organized neatly | queue:board-digital
@@ -1131,6 +1137,7 @@ cca | cca | game:tactics/memoir-44
 cce | cce | game:tactics/combat-commander-europe
 cdda | cdda | game:roguelike/cataclysm-dark-days-ahead
 ce dx | ce dx | game:maze-arcade/pac-man-championship-edition
+celebrity squares | celebrity squares | game:word-number/hollywood-squares
 Cell Machine | cell machine | game:build-sim/cell-machine
 Cell Machine | cell machine | queue:build-sim
 cellularena | cellularena | game:program-robots/codingame-cellularena
@@ -1513,7 +1520,6 @@ Countdown — numbers round / Countle | countdown numbers round countle | game:w
 Countdown — numbers round / Countle | countdown numbers round countle | queue:word-number
 Counterfill | counterfill | queue:pencil-logic
 countle | countle | game:word-number/countdown-numbers
-Countless Rooms of Death | countless rooms of death | queue:thinky
 Country Road | country road | game:pencil-logic/country-road
 Country Road | country road | queue:pencil-logic
 Covemount | covemount | queue:push-slide
@@ -1543,6 +1549,7 @@ crazy chase | crazy chase | game:maze-arcade/kcs-krazy-chase
 Crazy Climber | crazy climber | game:grid-platformer/crazy-climber
 Crazy Climber | crazy climber | queue:grid-platformer
 crazy otto | crazy otto | game:maze-arcade/ms-pac-man
+crazy pavement | crazy pavement | game:pencil-logic/tilepaint
 Crazyhouse | crazyhouse | queue:chess-abstract
 crc | crc | game:chess-abstract/capablanca-chess
 creation mode | creation mode | game:build-sim/actraiser-sim
@@ -1576,6 +1583,7 @@ Cross-figure (Crossnumber) | cross figure crossnumber | game:word-number/cross-f
 Cross-figure (crossnumber) | cross figure crossnumber | queue:word-number
 CrossCells | crosscells | game:pencil-logic/crosscells
 CrossCells | crosscells | queue:pencil-logic
+crossclimb | crossclimb | game:word-number/linkedin-crossclimb
 crossclues | crossclues | game:word-number/cross-clues
 crosscram | crosscram | game:chess-abstract/domineering
 Crossing Chains | crossing chains | game:connect-rotate/crossing-chains
@@ -1947,7 +1955,9 @@ Downwell | downwell | queue:dig-gravity
 dq | dq | game:tower-lanes/defenders-quest
 dqb | dqb | game:build-sim/dragon-quest-builders-rooms
 dqb2 | dqb2 | game:build-sim/dragon-quest-builders-rooms
+Dr Jelly and Mr Slime | dr jelly and mr slime | game:thinky/dr-jelly-and-mr-slime
 Dr Jelly and Mr Slime | dr jelly and mr slime | queue:thinky
+dr jelly | dr jelly | game:thinky/dr-jelly-and-mr-slime
 dr mario | dr mario | game:falling-match/dr-mario
 Dr. Mario (Доктор Маріо) | dr mario доктор маріо | game:falling-match/dr-mario
 Dr. Mario | dr mario | queue:falling-match
@@ -2747,6 +2757,7 @@ griddle | griddle | game:word-number/griddle-words
 griddlers | griddlers | game:pencil-logic/nonogram
 Gridmount | gridmount | game:thinky/gridmount
 Gridmount | gridmount | queue:thinky
+Gridogram | gridogram | game:word-number/gridogram
 Gridogram | gridogram | queue:word-number
 GridRacer | gridracer | game:thinky/gridracer
 GridRacer | gridracer | queue:thinky
@@ -2977,6 +2988,7 @@ hexa stack | hexa stack | game:falling-match/hexa-sort
 Hexa-World-3D | hexa world 3d | skipped:_thinky-dump-checked
 hexago continuo | hexago continuo | game:board-digital/continuo
 hexagonal chess | hexagonal chess | game:chess-abstract/glinski-hex-chess
+Hexahedra | hexahedra | game:program-robots/hexahedra
 Hexahedra | hexahedra | queue:program-robots
 hexanaut io | hexanaut io | game:maze-arcade/hexanaut-io
 hexanaut | hexanaut | game:maze-arcade/hexanaut-io
@@ -3030,6 +3042,7 @@ hikari to yami no himegimi to sekai seifuku no t | hikari to yami no himegimi to
 Hinge (Chōtsugai, Chiyotsui, ちょうつがい) | hinge ch tsugai chiyotsui | queue:pencil-logic
 Hinge (Chōtsugai, ちょうつがい) | hinge ch tsugai | game:pencil-logic/hinge
 hinge | hinge | game:pencil-logic/hinge
+hip hop squares | hip hop squares | game:word-number/hollywood-squares
 hiroimono | hiroimono | game:pencil-logic/goishi-hiroi
 history line 1914 1918 | history line 1914 1918 | game:tactics/battle-isle
 history line 1914 | history line 1914 | game:tactics/battle-isle
@@ -3052,6 +3065,7 @@ Hnefatafl (Тафл, «королівська дошка») | hnefatafl тафл
 hnefatafl | hnefatafl | game:chess-abstract/hnefatafl
 Hnefatafl | hnefatafl | queue:chess-abstract
 hoh | hoh | game:grid-platformer/head-over-heels
+Hollywood Squares | hollywood squares | game:word-number/hollywood-squares
 Hollywood Squares | hollywood squares | queue:word-number
 holy invasion of privacy badman what did i do to deserve this | holy invasion of privacy badman what did i do to deserve this | game:tower-lanes/what-did-i-do-to-deserve-this
 holy invasion of privacy badman | holy invasion of privacy badman | game:tower-lanes/what-did-i-do-to-deserve-this
@@ -3219,6 +3233,7 @@ inkwell fields | inkwell fields | game:pencil-logic/inkwell-fields
 inkwell games | inkwell games | game:pencil-logic/inkwell-fields
 Inkwell Lazy River (Loopy River) | inkwell lazy river loopy river | queue:pencil-logic
 Inkwell Stars | inkwell stars | skipped:_thinky-dump-checked
+Inner Tao | inner tao | game:thinky/inner-tao
 Inner Tao | inner tao | queue:thinky
 Inscryption (Act 1) | inscryption act 1 | game:tower-lanes/inscryption
 inscryption | inscryption | game:tower-lanes/inscryption
@@ -3330,6 +3345,7 @@ jeson mor | jeson mor | game:chess-abstract/jeson-mor
 Jeson Mor | jeson mor | queue:chess-abstract
 Jet Set Willy | jet set willy | game:grid-platformer/jet-set-willy
 Jet Set Willy | jet set willy | queue:grid-platformer
+Jetstream | jetstream | game:push-slide/jetstream
 Jetstream | jetstream | queue:connect-rotate
 jezz ball | jezz ball | game:maze-arcade/jezzball
 JezzBall | jezzball | game:maze-arcade/jezzball
@@ -3369,6 +3385,7 @@ Just Get 10 | just get 10 | game:falling-match/just-get-10
 Just Get 10 | just get 10 | queue:falling-match
 just get ten | just get ten | game:falling-match/just-get-10
 Juufuutei Raden's Guide for Pixel Museum | juufuutei radens guide for pixel museum | skipped:_thinky-dump-checked
+Juurru | juurru | game:connect-rotate/juurru
 Juurru | juurru | queue:connect-rotate
 jvn29 | jvn29 | game:build-sim/von-neumann-ca
 k benhavn | k benhavn | game:board-digital/copenhagen
@@ -3495,6 +3512,7 @@ kings bounty crossworlds | kings bounty crossworlds | game:tactics/kings-bounty-
 kings bounty the legend | kings bounty the legend | game:tactics/kings-bounty-the-legend
 kings bounty легенда | kings bounty легенда | game:tactics/kings-bounty-the-legend
 kings bounty легенда о рыцаре | kings bounty легенда о рыцаре | game:tactics/kings-bounty-the-legend
+Kings Cribbage | kings cribbage | game:word-number/kings-cribbage
 kings square | kings square | game:word-number/balda
 kings table | kings table | game:chess-abstract/hnefatafl
 kings valley 2 | kings valley 2 | game:grid-platformer/kings-valley-2
@@ -3529,6 +3547,7 @@ Knights in the Nightmare | knights in the nightmare | game:tactics/knights-in-th
 Knights in the Nightmare | knights in the nightmare | queue:tactics
 knights tour | knights tour | game:pencil-logic/n-queens-knights-tour
 knights vs unicorns | knights vs unicorns | game:grid-platformer/mr-dos-castle
+Knossos | knossos | game:pencil-logic/knossos
 Knossos | knossos | queue:pencil-logic
 Knot in 3D | knot in 3d | game:maze-arcade/knot-in-3d
 Knot in 3D | knot in 3d | queue:maze-arcade
@@ -3758,6 +3777,7 @@ Lethal Geometry | lethal geometry | game:tower-lanes/lethal-geometry
 Lethal Geometry | lethal geometry | queue:tower-lanes
 Letibus Advent Calendar 2025 | letibus advent calendar 2025 | skipped:_thinky-dump-checked
 lets catch the lion | lets catch the lion | game:chess-abstract/dobutsu-shogi
+Letter Coins | letter coins | game:word-number/letter-coins
 Letter Coins | letter coins | queue:word-number
 letter quest grimms journey remastered | letter quest grimms journey remastered | game:word-number/word-rpg-battlers
 letter quest grimms journey | letter quest grimms journey | game:word-number/word-rpg-battlers
@@ -3826,6 +3846,7 @@ Linie 1 (Streetcar) | linie 1 streetcar | game:connect-rotate/linie-1
 Linie 1 (Streetcar) | linie 1 streetcar | queue:connect-rotate
 linie 1 erfahre m nchen | linie 1 erfahre m nchen | game:connect-rotate/linie-1
 linie 1 | linie 1 | game:connect-rotate/linie-1
+LinkedIn Crossclimb | linkedin crossclimb | game:word-number/linkedin-crossclimb
 LinkedIn Crossclimb | linkedin crossclimb | queue:word-number
 liquid war 5 | liquid war 5 | game:dig-gravity/liquid-war
 liquid war 6 | liquid war 6 | game:dig-gravity/liquid-war
@@ -4451,6 +4472,7 @@ mr esc | mr esc | game:grid-platformer/exit-taito
 mr jack london | mr jack london | game:hidden-deduction/mr-jack
 mr jack | mr jack | game:hidden-deduction/mr-jack
 mr packn | mr packn | game:maze-arcade/super-pac-man
+mr slime | mr slime | game:thinky/dr-jelly-and-mr-slime
 Mr. Do! | mr do | game:dig-gravity/mr-do
 Mr. Do! | mr do | queue:dig-gravity
 Mr. Do! | mr do | queue:maze-arcade
@@ -4534,6 +4556,7 @@ N Step Steve: Part 1 | n step steve part 1 | skipped:_thinky-dump-checked
 N Step Steve: Part 2 | n step steve part 2 | skipped:_thinky-dump-checked
 n suriichi | n suriichi | game:pencil-logic/no-three
 N-Chessmen (Ben Matthews) | n chessmen ben matthews | queue:pencil-logic
+N-Chessmen | n chessmen | game:pencil-logic/n-chessmen
 N-in-a-row (Хрестики-нулики, Gomoku, Connect Four, Pentago…) | n in a row хрестики нулики gomoku connect four pentago | game:chess-abstract/line-games
 N-queens / Knight's tour | n queens knights tour | queue:pencil-logic
 N-queens і Knight's tour (задача ферзів, хід коня) | n queens і knights tour задача ферзів хід коня | game:pencil-logic/n-queens-knights-tour
@@ -4594,6 +4617,7 @@ Neuroshima Hex! | neuroshima hex | queue:tactics
 Neutron (Нейтрон) | neutron нейтрон | game:chess-abstract/neutron
 neutron | neutron | game:chess-abstract/neutron
 Neutron | neutron | queue:chess-abstract
+new hollywood squares | new hollywood squares | game:word-number/hollywood-squares
 new horizons | new horizons | game:build-sim/acnh-flowers
 new rally x | new rally x | game:maze-arcade/rally-x
 New York 1901 (Нью-Йорк 1901) | new york 1901 нью йорк 1901 | game:board-digital/new-york-1901
@@ -4627,6 +4651,8 @@ Nine men's morris | nine mens morris | queue:chess-abstract
 nine mens morris | nine mens morris | game:chess-abstract/nine-mens-morris
 ninepenny marl | ninepenny marl | game:chess-abstract/nine-mens-morris
 Nintendo Tumbler Puzzle (Gunpei Yokoi) | nintendo tumbler puzzle gunpei yokoi | queue:push-slide
+Nintendo Tumbler Puzzle (Ten Billion Barrel) | nintendo tumbler puzzle ten billion barrel | game:push-slide/nintendo-tumbler-puzzle
+nintendo tumbler puzzle | nintendo tumbler puzzle | game:push-slide/nintendo-tumbler-puzzle
 ninuki renju | ninuki renju | game:chess-abstract/pente
 nlarn | nlarn | game:roguelike/larn
 nle | nle | game:program-robots/nethack-learning-environment
@@ -4667,6 +4693,8 @@ Nova Luna | nova luna | game:board-digital/nova-luna
 Nova Luna | nova luna | queue:board-digital
 ns hex | ns hex | game:tactics/neuroshima-hex
 nss | nss | game:thinky/n-step-steve
+null ptr | null ptr | game:maze-arcade/nullptr
+NULLPTR | nullptr | game:maze-arcade/nullptr
 NULLPTR | nullptr | queue:program-robots
 number fill in | number fill in | game:word-number/nansuke
 Number Match / Take Ten (Numberzilla) | number match take ten numberzilla | game:word-number/number-match
@@ -5107,6 +5135,7 @@ Pixel Dungeon / Shattered Pixel Dungeon | pixel dungeon shattered pixel dungeon 
 pixel dungeon | pixel dungeon | game:roguelike/pixel-dungeon
 Pixel Miner | pixel miner | game:dig-gravity/pixel-miner
 Pixel Miner | pixel miner | queue:dig-gravity
+pixel | pixel | game:pencil-logic/tilepaint
 pixeljunk monsters deluxe | pixeljunk monsters deluxe | game:tower-lanes/pixeljunk-monsters
 pixeljunk monsters ultimate | pixeljunk monsters ultimate | game:tower-lanes/pixeljunk-monsters
 PixelJunk Monsters | pixeljunk monsters | game:tower-lanes/pixeljunk-monsters
@@ -5550,6 +5579,7 @@ Reflect Link (リフレクトリンク) | reflect link | game:pencil-logic/refle
 Reflect Link | reflect link | queue:pencil-logic
 reflect | reflect | game:pencil-logic/reflect-link
 reflection | reflection | game:hidden-deduction/laser-reflection
+reflectoplasm | reflectoplasm | game:thinky/dr-jelly-and-mr-slime
 Reflector RL (7DRL) | reflector rl 7drl | queue:connect-rotate
 Reflexions (YoYo Games) | reflexions yoyo games | queue:connect-rotate
 refrain no chika meikyuu to majo no ryodan | refrain no chika meikyuu to majo no ryodan | game:roguelike/labyrinth-of-refrain
@@ -5646,6 +5676,7 @@ RoboMind | robomind | queue:program-robots
 RoboRally | roborally | game:program-robots/roborally
 RoboRally | roborally | queue:program-robots
 RoboSport | robosport | queue:tactics
+Robot Detour | robot detour | game:connect-rotate/robot-detour
 Robot Detour | robot detour | queue:connect-rotate
 robot gyro | robot gyro | game:grid-platformer/gyromite
 robot karol online | robot karol online | game:program-robots/robot-karol
@@ -5771,6 +5802,7 @@ SameGame / Clickomania + Flood (Tatham) | samegame clickomania flood tatham | ga
 SameGame / Clickomania / Collapse | samegame clickomania collapse | queue:falling-match
 samegame flood | samegame flood | game:falling-match/samegame-flood
 samegame | samegame | game:falling-match/samegame-flood
+Samuel's Sickoban | samuels sickoban | game:thinky/samuels-sickoban
 Samuel's Sickoban | samuels sickoban | queue:thinky
 Samurai (Самурай) | samurai самурай | game:board-digital/samurai
 samurai knizia | samurai knizia | game:board-digital/samurai
@@ -5977,6 +6009,7 @@ Shōbu (Шобу) | sh bu шобу | game:chess-abstract/shobu
 siamese chess | siamese chess | game:chess-abstract/bughouse
 SIC-1 | sic 1 | skipped:_thinky-dump-checked
 sichtlinie | sichtlinie | game:pencil-logic/look-air
+sickoban | sickoban | game:thinky/samuels-sickoban
 sid meiers civilization vi | sid meiers civilization vi | game:build-sim/civ6-districts
 sid meiers civilization | sid meiers civilization | game:tactics/civilization
 Signpost (Pfeilpfad) | signpost pfeilpfad | game:pencil-logic/signpost
@@ -6057,6 +6090,7 @@ Slider | slider | queue:push-slide
 sliding tile permutation puzzles | sliding tile permutation puzzles | game:push-slide/sliding-tile-permutation
 sliding tile permutation | sliding tile permutation | game:push-slide/sliding-tile-permutation
 Sliding-tile permutation puzzles (пʼятнашки й родичі) | sliding tile permutation puzzles п ятнашки й родичі | game:push-slide/sliding-tile-permutation
+slippery memory | slippery memory | game:thinky/dr-jelly-and-mr-slime
 slither io | slither io | game:maze-arcade/slither-io
 slither | slither | game:maze-arcade/slither-io
 Slither.io | slitherio | game:maze-arcade/slither-io
@@ -6326,6 +6360,7 @@ Startopia | startopia | queue:build-sim
 StarVaders (Star★Vaders) | starvaders star vaders | game:tactics/starvaders
 starvaders | starvaders | game:tactics/starvaders
 StarVaders | starvaders | queue:tactics
+Station to Station | station to station | game:connect-rotate/station-to-station
 Station to Station | station to station | queue:connect-rotate
 Statue Park | statue park | game:pencil-logic/statue-park
 Statue Park | statue park | queue:pencil-logic
@@ -6391,6 +6426,7 @@ stratego | stratego | game:hidden-deduction/stratego
 Stratego | stratego | queue:chess-abstract
 Stratego | stratego | queue:hidden-deduction
 strawberry snake | strawberry snake | game:pencil-logic/hebi-ichigo
+streamline | streamline | game:push-slide/jetstream
 streetcar | streetcar | game:connect-rotate/linie-1
 strength boulders | strength boulders | game:push-slide/pokemon-overworld-puzzles
 stretchmo | stretchmo | game:grid-platformer/pushmo-world-stretchmo
@@ -6527,6 +6563,7 @@ Survo Puzzle (Survo-ristikko) | survo puzzle survo ristikko | game:pencil-logic/
 survo puzzle | survo puzzle | game:pencil-logic/survo-puzzle
 Survo puzzle | survo puzzle | queue:pencil-logic
 survo ristikko | survo ristikko | game:pencil-logic/survo-puzzle
+Sushi For Robots | sushi for robots | game:program-robots/sushi-for-robots
 Sushi for Robots | sushi for robots | queue:program-robots
 susume kinopio taich | susume kinopio taich | game:grid-platformer/captain-toad-treasure-tracker
 Sutte Hakkun | sutte hakkun | game:grid-platformer/sutte-hakkun
@@ -6586,6 +6623,7 @@ taiji witness panels | taiji witness panels | game:thinky/taiji-witness-panels
 taiji | taiji | game:thinky/taiji-witness-panels
 Taiji | taiji | queue:thinky
 taipei | taipei | game:falling-match/mahjong-solitaire
+tairupeinto | tairupeinto | game:pencil-logic/tilepaint
 Taisen Puzzle-dama (対戦ぱずるだま) | taisen puzzle dama | game:falling-match/taisen-puzzle-dama
 Taisen Puzzle-dama | taisen puzzle dama | queue:falling-match
 taito | taito | game:maze-arcade/zoo-keeper-taito
@@ -6647,6 +6685,7 @@ Tantrix | tantrix | queue:connect-rotate
 Tap Away (мобільний жанр) | tap away мобільний жанр | queue:push-slide
 Tapa (Тапа, T-Paint) | tapa тапа t paint | game:pencil-logic/tapa
 Tapa Sink (Bonpsi) | tapa sink bonpsi | queue:pencil-logic
+Tapa Sink | tapa sink | game:pencil-logic/tapa-sink
 tapa | tapa | game:pencil-logic/tapa
 Tapa | tapa | queue:pencil-logic
 Tapper | tapper | game:maze-arcade/tapper
@@ -6707,7 +6746,9 @@ Temple of Snek | temple of snek | game:thinky/temple-of-snek
 Temple of Snek | temple of snek | queue:thinky
 temporal rift the hands of time | temporal rift the hands of time | game:connect-rotate/hands-of-time
 temporal rift | temporal rift | game:connect-rotate/hands-of-time
+ten billion barrel | ten billion barrel | game:push-slide/nintendo-tumbler-puzzle
 ten million | ten million | game:falling-match/10000000
+tenbillion | tenbillion | game:push-slide/nintendo-tumbler-puzzle
 tendrys tale | tendrys tale | game:roguelike/drod-rpg
 tenjiku shogi | tenjiku shogi | game:chess-abstract/large-shogi-variants
 Tenjiku shogi | tenjiku shogi | queue:chess-abstract
@@ -6956,6 +6997,8 @@ tile explorer | tile explorer | game:falling-match/triple-match-3d
 Tiled Words | tiled words | game:word-number/tiled-words
 Tiled Words | tiled words | queue:word-number
 Tilepaint (タイルペイント) | tilepaint | queue:pencil-logic
+Tilepaint (タイルペイント, Tairupeinto) | tilepaint tairupeinto | game:pencil-logic/tilepaint
+tilepaint | tilepaint | game:pencil-logic/tilepaint
 tilesweeper | tilesweeper | game:hidden-deduction/minesweeper-dimensions
 Tilesweeper | tilesweeper | queue:hidden-deduction
 Tilt (ThinkFun) | tilt thinkfun | queue:push-slide
@@ -7106,6 +7149,8 @@ trainstations | trainstations | game:pencil-logic/train-stations
 Trainyard | trainyard | game:connect-rotate/trainyard
 Trainyard | trainyard | queue:connect-rotate
 trans america | trans america | game:connect-rotate/transamerica
+trans neuronica prelude | trans neuronica prelude | game:connect-rotate/trans-neuronica
+Trans Neuronica | trans neuronica | game:connect-rotate/trans-neuronica
 Trans Neuronica | trans neuronica | queue:connect-rotate
 TransAmerica (+ TransEuropa) | transamerica transeuropa | game:connect-rotate/transamerica
 transamerica | transamerica | game:connect-rotate/transamerica
@@ -7191,6 +7236,7 @@ tt2 | tt2 | game:grid-platformer/toki-tori-2
 ttr | ttr | game:board-digital/ticket-to-ride
 ttt | ttt | game:thinky/tome-tumble-tournament
 tueren | tueren | game:pencil-logic/tueren
+tumbler puzzle | tumbler puzzle | game:push-slide/nintendo-tumbler-puzzle
 Tumblestone | tumblestone | game:falling-match/tumblestone
 Tumblestone | tumblestone | queue:falling-match
 Tumbleweed | tumbleweed | game:chess-abstract/tumbleweed
@@ -7621,8 +7667,11 @@ wumpusworld | wumpusworld | game:program-robots/wumpus-world
 x com 1994 | x com 1994 | game:tactics/ufo-enemy-unknown
 x com ufo defense | x com ufo defense | game:tactics/ufo-enemy-unknown
 x com | x com | game:tactics/ufo-enemy-unknown
+x it again | x it again | game:push-slide/x-it
+x it | x it | game:push-slide/x-it
 x morph | x morph | game:tower-lanes/x-morph-defense
 x | x | game:maze-arcade/rally-x
+X-It (Zonked) | x it zonked | game:push-slide/x-it
 X-It (Zonked) | x it zonked | queue:push-slide
 X-Morph: Defense | x morph defense | game:tower-lanes/x-morph-defense
 X-Morph: Defense | x morph defense | queue:tower-lanes
@@ -7671,6 +7720,7 @@ Yamainu no Kan (山犬の勘) | yamainu no kan | game:hidden-deduction/yamainu-n
 Yamainu no Kan (山犬の勘) | yamainu no kan | queue:hidden-deduction
 Yankai's Peak | yankais peak | game:push-slide/yankais-peak
 Yankai's Peak | yankais peak | queue:push-slide
+yatc | yatc | game:program-robots/you-are-the-code
 yawnoc jam version | yawnoc jam version | game:build-sim/yawnoc
 Yawnoc | yawnoc | game:build-sim/yawnoc
 Yawnoc | yawnoc | queue:build-sim
@@ -7697,6 +7747,7 @@ Yoshi's Cookie | yoshis cookie | game:falling-match/yoshis-cookie
 Yoshi's Cookie | yoshis cookie | queue:falling-match
 yoshis egg | yoshis egg | game:falling-match/yoshi-nes
 You Are Key and You Want to Open All the Chests | you are key and you want to open all the chests | queue:push-slide
+You Are The Code | you are the code | game:program-robots/you-are-the-code
 You Are The Code | you are the code | queue:program-robots
 ypp alchemistry | ypp alchemistry | game:connect-rotate/puzzle-pirates-alchemistry
 Yu-Gi-Oh! Dungeon Dice Monsters | yu gi oh dungeon dice monsters | game:tactics/dungeon-dice-monsters
@@ -7753,6 +7804,7 @@ Zombicide | zombicide | game:tactics/zombicide
 Zombicide | zombicide | queue:tactics
 zombie | zombie | game:tower-lanes/pvz-puzzle-modes
 zombies | zombies | game:roguelike/robots
+zonked | zonked | game:push-slide/x-it
 Zoo Keeper (Taito, аркада) | zoo keeper taito аркада | game:maze-arcade/zoo-keeper-taito
 Zoo Keeper (Taito, аркада) | zoo keeper taito аркада | queue:maze-arcade
 zoo keeper taito | zoo keeper taito | game:maze-arcade/zoo-keeper-taito
@@ -7780,9 +7832,11 @@ ZÈRTZ | z rtz | queue:chess-abstract
 ~~Anti-knight / Anti-king (Miracle)~~ | anti knight anti king miracle | queue:pencil-logic
 ~~Bejeweled 1–3 / Blitz~~ | bejeweled 1 3 blitz | queue:falling-match
 ~~Bejeweled Twist~~ | bejeweled twist | queue:falling-match
+~~Black Tower Enigma~~ | black tower enigma | queue:push-slide
 ~~Bomb puzzles (Zelda: Oracle of Ages)~~ | bomb puzzles zelda oracle of ages | queue:push-slide
 ~~Boulder Dash Construction Kit~~ | boulder dash construction kit | queue:dig-gravity
 ~~Boxxle~~ | boxxle | queue:push-slide
+~~Countless Rooms of Death~~ | countless rooms of death | queue:thinky
 ~~Courtyard~~ | courtyard | queue:push-slide
 ~~D-topia~~ | d topia | queue:thinky
 ~~Daedalike~~ | daedalike | queue:roguelike
@@ -7945,6 +7999,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 гномья крепость | гномья крепость | game:build-sim/dwarf-fortress-tiles
 го до першого взяття | го до першого взяття | game:chess-abstract/atari-go
 гоблет | гоблет | game:chess-abstract/gobblet
+голлівудські квадрати | голлівудські квадрати | game:word-number/hollywood-squares
 головоломки покемонів | головоломки покемонів | game:push-slide/pokemon-overworld-puzzles
 голодний горацій | голодний горацій | game:maze-arcade/hungry-horace
 голодні гуси | голодні гуси | game:program-robots/kaggle-hungry-geese
@@ -8116,7 +8171,9 @@ ZÈRTZ | z rtz | queue:chess-abstract
 король дивиться | король дивиться | game:build-sim/the-king-is-watching
 королівська дошка | королівська дошка | game:chess-abstract/hnefatafl
 королівський квадрат | королівський квадрат | game:word-number/balda
+королівський кріббедж | королівський кріббедж | game:word-number/kings-cribbage
 короткозорість | короткозорість | game:pencil-logic/myopia
+корінь | корінь | game:connect-rotate/juurru
 космічний хрестовий похід | космічний хрестовий похід | game:tactics/space-crusade
 космічні загарбники | космічні загарбники | game:maze-arcade/space-invaders
 косі лінії | косі лінії | game:pencil-logic/slant

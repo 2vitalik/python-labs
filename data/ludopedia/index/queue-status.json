@@ -4853,8 +4853,8 @@
    "star": "https://store.steampowered.com/app/2272400/Station_to_Station/",
    "other": "https://www.youtube.com/results?search_query=Station+to+Station+game+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "station-to-station"
   },
   {
    "name": "catAnod",
@@ -5023,8 +5023,8 @@
    "star": "https://store.steampowered.com/app/2390520/Trans_Neuronica/",
    "other": "https://www.youtube.com/results?search_query=Trans+Neuronica+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "trans-neuronica"
   },
   {
    "name": "Jetstream",
@@ -5033,8 +5033,8 @@
    "star": "https://store.steampowered.com/app/738860/Jetstream/",
    "other": "https://www.youtube.com/results?search_query=Jetstream+puzzle+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "jetstream"
   },
   {
    "name": "Robot Detour",
@@ -5043,8 +5043,8 @@
    "star": "https://store.steampowered.com/app/2666840/Robot_Detour/",
    "other": "https://www.youtube.com/results?search_query=Robot+Detour+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "robot-detour"
   },
   {
    "name": "Juurru",
@@ -5053,8 +5053,8 @@
    "star": "https://kultisti.itch.io/juurru",
    "other": "https://bontegames.com/2023/03/juurru-browser.html",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "juurru"
   },
   {
    "name": "Tezzel: The Tilemaker's Tale",
@@ -12355,8 +12355,8 @@
    "star": "https://www.nikoli.co.jp/en/puzzles/tilepaint/",
    "other": "https://puzz.link/rules.html?tilepaint · https://www.janko.at/Raetsel/Tairupeinto/index.htm",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "tilepaint"
   },
   {
    "name": "Cake Table",
@@ -12365,8 +12365,8 @@
    "star": "https://www.janko.at/Raetsel/Cake-Table/index.htm",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "cake-table"
   },
   {
    "name": "Knossos",
@@ -12375,8 +12375,8 @@
    "star": "https://www.janko.at/Raetsel/Knossos/index.htm",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "knossos"
   },
   {
    "name": "Tapa Sink (Bonpsi)",
@@ -12385,8 +12385,8 @@
    "star": "https://bonpsi.itch.io/tapa-sink",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "tapa-sink"
   },
   {
    "name": "N-Chessmen (Ben Matthews)",
@@ -12395,8 +12395,8 @@
    "star": "https://tsuhre.itch.io/n-chessmen",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "n-chessmen"
   },
   {
    "name": "Sudokuvania: Digits of Despair",
@@ -13977,8 +13977,8 @@
    "star": "https://store.steampowered.com/app/1579650/NULLPTR/",
    "other": "https://store.steampowered.com/app/2771570/NULLPTR_Demo/",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "nullptr"
   },
   {
    "name": "Automate It: Factory Puzzle",
@@ -13987,8 +13987,8 @@
    "star": "https://store.steampowered.com/app/2472770/Automate_It_Factory_Puzzle/",
    "other": "https://www.youtube.com/results?search_query=Automate+It+Factory+Puzzle+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "automate-it"
   },
   {
    "name": "Hexahedra",
@@ -13997,8 +13997,8 @@
    "star": "https://store.steampowered.com/app/1248420/Hexahedra/",
    "other": "https://www.youtube.com/results?search_query=Hexahedra+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "hexahedra"
   },
   {
    "name": "Sushi for Robots",
@@ -14007,8 +14007,8 @@
    "star": "https://store.steampowered.com/app/2160240/Sushi_For_Robots/",
    "other": "https://www.youtube.com/results?search_query=Sushi+for+Robots+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "sushi-for-robots"
   },
   {
    "name": "You Are The Code",
@@ -14017,8 +14017,8 @@
    "star": "https://store.steampowered.com/app/3333330/You_Are_The_Code/",
    "other": "https://www.youtube.com/results?search_query=You+Are+The+Code+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "you-are-the-code"
   },
   {
    "name": "Fractal Factory",
@@ -14989,8 +14989,8 @@
    "star": "W:Nintendo_Tumbler_Puzzle",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "nintendo-tumbler-puzzle"
   },
   {
    "name": "X-It (Zonked)",
@@ -14999,8 +14999,8 @@
    "star": "W:X-It",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "x-it"
   },
   {
    "name": "Pluricubus",
@@ -15663,13 +15663,13 @@
    "match": "the-flames"
   },
   {
-   "name": "Black Tower Enigma",
+   "name": "~~Black Tower Enigma~~",
    "year": "2026",
    "why": "Game Boy: короткі загадки зі штовханням блоків відмикають сходи на кожному поверсі",
    "star": "https://store.steampowered.com/app/3895720/Black_Tower_Enigma/",
-   "other": "https://www.youtube.com/results?search_query=Black+Tower+Enigma+gameplay",
+   "other": "https://www.youtube.com/results?search_query=Black+Tower+Enigma+gameplay · ⊘ 2026-11-23: нема джерела правил; штовхання блоків не підтверджено (пачка K004)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -15679,8 +15679,8 @@
    "star": "https://store.steampowered.com/app/1375480/Bunnys_Flowers/",
    "other": "https://www.youtube.com/results?search_query=Bunny%27s+Flowers+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "bunnys-flowers"
   },
   {
    "name": "Cats Love Boxes",
@@ -15689,8 +15689,8 @@
    "star": "https://store.steampowered.com/app/1961160/Cats_Love_Boxes/",
    "other": "https://www.youtube.com/results?search_query=Cats+Love+Boxes+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "cats-love-boxes"
   },
   {
    "name": "Club Soko",
@@ -18969,13 +18969,13 @@
    "match": "drod"
   },
   {
-   "name": "Countless Rooms of Death",
+   "name": "~~Countless Rooms of Death~~",
    "year": "2015",
    "why": "рядок хибний: Steam 341380 — хорор-квест, не DROD-гра; описувати нема чого",
    "star": "https://store.steampowered.com/app/341380/Countless_Rooms_of_Death/",
-   "other": "— · ✔ виправлено 2026-11-09",
+   "other": "— · ✔ виправлено 2026-11-09 · ⊘ 2026-11-23: хорор-квест від першої особи, сітки нема (пачка K005)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -20575,8 +20575,8 @@
    "star": "https://joszs.itch.io/boxception",
    "other": "https://www.bontegames.com/2025/11/boxception-browser.html",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "boxception"
   },
   {
    "name": "Bubble Sort (Patrick Traynor)",
@@ -20595,8 +20595,8 @@
    "star": "https://thinkycollective.itch.io/dr-jelly-and-mr-slime",
    "other": "https://www.youtube.com/results?search_query=Dr+Jelly+and+Mr+Slime+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "dr-jelly-and-mr-slime"
   },
   {
    "name": "Inner Tao",
@@ -20605,8 +20605,8 @@
    "star": "https://store.steampowered.com/app/1115870/Inner_Tao/",
    "other": "https://www.youtube.com/results?search_query=Inner+Tao+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "inner-tao"
   },
   {
    "name": "Samuel's Sickoban",
@@ -20615,8 +20615,8 @@
    "star": "https://spratt.itch.io/samuels-sickoban",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "samuels-sickoban"
   },
   {
    "name": "Strata-Gems 2",
@@ -22739,8 +22739,8 @@
    "star": "W:Scrabble_variants",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "kings-cribbage"
   },
   {
    "name": "LinkedIn Crossclimb",
@@ -22749,8 +22749,8 @@
    "star": "https://www.askdavetaylor.com/how-to-play-the-linkedin-puzzle-game-crossclimb/",
    "other": "https://crossclimb-site.pages.dev/how-to-play",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "linkedin-crossclimb"
   },
   {
    "name": "Hollywood Squares",
@@ -22759,8 +22759,8 @@
    "star": "W:Hollywood_Squares",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "hollywood-squares"
   },
   {
    "name": "Tiled Words",
@@ -22859,8 +22859,8 @@
    "star": "https://noblesteedgames.itch.io/letter-coins",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "letter-coins"
   },
   {
    "name": "Gridogram",
@@ -22869,8 +22869,8 @@
    "star": "https://www.gridogram.com/blah/playing",
    "other": "https://www.gridogram.com/blah/words",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "gridogram"
   },
   {
    "name": "Pronoun Palace",
