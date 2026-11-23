@@ -28,7 +28,11 @@ const tiles = computed(() => Object.keys(WORDS).filter((k) => !FEATURES.includes
 const mine = computed(() => allOf(props.coins))
 const rows = computed(() => COIN_ORDER.filter((c) => mine.value[c] || props.coins?.accepted?.[c]))
 const sum = computed(() => ({ claimed: woodOf(mine.value), accepted: woodOf(props.coins?.accepted), asked: woodOf(props.coins?.asked) }))
-const grade = computed(() => ({ claimed: gradeOf(sum.value.claimed, goldOf(mine.value)), accepted: gradeOf(sum.value.accepted, goldOf(props.coins?.accepted)) }))
+// the grade is the owner's business and the teacher's: on a fellow student's page a reader sees the wallet alone (T407)
+const own = computed(() => ed.editable || ed.judge)
+const grade = computed(() => (own.value
+  ? { claimed: gradeOf(sum.value.claimed, goldOf(mine.value)), accepted: gradeOf(sum.value.accepted, goldOf(props.coins?.accepted)) }
+  : { claimed: null, accepted: null }))
 const next = computed(() => nextWords(sum.value.claimed, goldOf(mine.value)))
 const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
 </script>
