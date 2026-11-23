@@ -33,6 +33,7 @@ export function useTaskFilter(fixedGame = '') {
   const src = computed(() => local || route.query)
   const { s: mode, coreOnly, askedOnly } = useCardsMode()
   const hidden = (t) => coreOnly.value && asked(t)
+  const gone = (t) => coreOnly.value && t.status === 'archived'  // the teacher's to see, and not of the core: «Усі» has it
 
   const f = computed(() => ({
     q: src.value.q || '', game: fixedGame || src.value.game || '', algo: src.value.algo === '1',
@@ -66,7 +67,7 @@ export function useTaskFilter(fixedGame = '') {
   }
 
   // roots only (a family counts as one card); everything except the zone filter — so the nav shows where matches live
-  const found = computed(() => tasks.value.filter((t) => !t.parent && matches(t)))
+  const found = computed(() => tasks.value.filter((t) => !t.parent && !gone(t) && matches(t)))
 
   // what is shown: the cards «за запитом» behind their rows are not counted
   const counts = computed(() => {
