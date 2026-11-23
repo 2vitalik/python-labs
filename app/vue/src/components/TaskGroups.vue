@@ -3,6 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import { subStyle } from '../catalog.js'
+import { toggleMore } from '../coreMode.js'
+import { useCardsMode } from '../taskFilter.js'
 import { isUnfolded, unfoldAll } from '../unfold.js'
 import { user } from '@core/user.js'
 import IdeaPop from './IdeaPop.vue'
@@ -12,11 +14,24 @@ import TaskMoreRow from './TaskMoreRow.vue'
 
 // a category's subcategories, each a full-width row (T274 §1): its cards dealt into as many columns as fit (≈320 px),
 // the first part of the list into the first column. The columns are separate stacks: an unfolded card lengthens only its own.
-// Under «Основа» the cards «за запитом» wait behind a row at the end (T319, TaskMoreRow).
+// Under «Основа» the cards «за запитом» wait behind a word in the heading (T319, TaskMoreRow); a subcategory with nothing
+// in the core is its pale name alone, neighbours of the kind share a line (T407) — a click opens it in place.
 // `bare` — no ids on the subcategories: the catalog stands in a window over another page (T318)
 const props = defineProps({ zone: String, color: String, subs: Array, bare: Boolean })
 const admin = computed(() => user.value?.status === 'admin')
+const { s: mode } = useCardsMode()
 const scope = (s) => `${props.zone}/${s.key}`
+const subId = (s) => (props.bare ? null : `sub-${props.zone}-${s.key}`)
+// the page's rows in the catalog's order: a subcategory with cards, or a run of the empty ones
+const rows = computed(() => {
+  const out = []
+  for (const s of props.subs) {
+    if (s.list.length) out.push({ key: s.key, subs: [s] })
+    else if (out.at(-1)?.empty) out.at(-1).subs.push(s)
+    else out.push({ key: `empty-${s.key}`, empty: true, subs: [s] })
+  }
+  return out
+})
 const adding = ref('')  // the subcategory whose «＋» opened a new card's form over its columns
 const blank = (s) => ({ zone: props.zone, subzone: s.key, status: 'draft' })
 
@@ -39,10 +54,18 @@ function split(list, n) {
 
 <template>
   <div ref="el">
-    <div v-for="s in subs" :id="bare ? null : `sub-${zone}-${s.key}`" :key="s.key" class="task-group noflash mb-3" :style="subStyle(color, s.i)">
-      <div class="group-head d-flex align-items-center gap-1">
-        <span>{{ s.icon }} {{ s.title }}</span>
+    <template v-for="r in rows" :key="r.key">
+    <div v-if="r.empty" class="empty-run d-flex flex-wrap mb-3">
+      <button v-for="s in r.subs" :id="subId(s)" :key="s.key" type="button" class="empty-sub noflash" :style="subStyle(color, s.i)"
+              :title="`Тут лише картки за запитом (${s.more}) — показати`" @click="toggleMore(mode, scope(s))">
+        {{ s.icon }} {{ s.title }} <span class="count">＋{{ s.more }}</span>
+      </button>
+    </div>
+    <div v-for="s in r.empty ? [] : r.subs" :id="subId(s)" :key="s.key" class="task-group noflash mb-3" :style="subStyle(color, s.i)">
+      <div class="group-head d-flex flex-wrap align-items-center gap-1">
+        <span class="text-nowrap">{{ s.icon }} {{ s.title }}</span>
         <span class="count">{{ s.list.length }}</span>
+        <TaskMoreRow chip :scope="scope(s)" :n="s.more" class="ms-1" />
         <button type="button" class="iact ms-auto" :title="isUnfolded(scope(s)) ? 'згорнути всі' : 'розгорнути всі'"
                 @click="unfoldAll(scope(s), !isUnfolded(scope(s)))">
           <Icon :name="isUnfolded(scope(s)) ? 'fold' : 'unfold'" />
@@ -60,8 +83,8 @@ function split(list, n) {
           <TaskCard v-for="t in col" :key="t.id" :task="t" />
         </div>
       </div>
-      <TaskMoreRow :scope="scope(s)" :n="s.more" class="mt-1" />
     </div>
+    </template>
   </div>
 </template>
 
@@ -75,4 +98,10 @@ function split(list, n) {
 .idea { padding: .05rem .4rem; border: 0; border-radius: .3rem; background: none; font-size: .75rem; font-weight: 400; color: var(--act-add); white-space: nowrap; }
 .idea:hover { background: color-mix(in srgb, var(--act-add) 12%, transparent); }
 [data-bs-theme=dark] .group-head { color: color-mix(in srgb, var(--sc) 60%, #fff); }
+/* nothing in the core here: the heading's own colour and bar, pale until the mouse comes */
+.empty-run { gap: .2rem 1rem; }
+.empty-sub { padding: 0 0 0 .5rem; border: 0; border-left: 3px solid var(--sc); background: none; color: var(--sc);
+             font-size: .8rem; font-weight: 600; white-space: nowrap; opacity: .5; }
+.empty-sub:hover, .empty-sub:focus-visible { opacity: 1; }
+[data-bs-theme=dark] .empty-sub { color: color-mix(in srgb, var(--sc) 60%, #fff); }
 </style>

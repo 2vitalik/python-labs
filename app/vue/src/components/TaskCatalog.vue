@@ -21,7 +21,7 @@ const zone = computed(() => f.value.zone || only.value)
 
   <p v-if="!grouped.length" class="text-secondary mt-3">Нічого не знайдено — спробуй інші слова чи зніми фільтри.</p>
   <section v-for="z in grouped" :id="local ? null : 'zone-' + z.key" :key="z.key" class="zone noflash mb-4">
-    <h2 v-if="!zone" class="h6 zone-head" :style="{ '--zc': z.color }">
+    <h2 v-if="!zone" class="h6 zone-head" :class="{ pale: !counts[z.key] }" :style="{ '--zc': z.color }">
       {{ z.icon }} {{ z.title }} <span class="count">{{ counts[z.key] || 0 }}</span>
     </h2>
     <TaskGroups :zone="z.key" :color="z.color" :subs="z.subs" :bare="local" />
@@ -36,5 +36,6 @@ const zone = computed(() => f.value.zone || only.value)
   padding-bottom: .25rem; margin-bottom: .75rem;
 }
 [data-bs-theme=dark] .zone-head { color: color-mix(in srgb, var(--zc) 60%, #fff); }
+.pale { opacity: .55; }  /* a category with nothing in the core, under «Основа» (T407) */
 .count { font-weight: 400; opacity: .55; font-size: .85em; }
 </style>

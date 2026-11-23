@@ -57,7 +57,7 @@ onMounted(() => { loadCatalog(); loadMyGame() })  // the student's game lets a c
     <div class="catalog-area">
       <div id="catalog" class="d-flex flex-wrap align-items-center gap-2 mb-2">
         <h1 class="h3 mb-0 me-auto">Завдання
-          <span v-if="coreOnly && total > shown" class="count fs-6" :title="`Основа: ${shown}; ще ${total - shown} — за запитом, під рядком у кінці підкатегорії`">({{ shown }} з {{ total }})</span>
+          <span v-if="coreOnly && total > shown" class="count fs-6" :title="`Основа: ${shown}; ще ${total - shown} — за запитом, за словом «＋N за запитом» у заголовку підкатегорії`">({{ shown }} з {{ total }})</span>
           <span v-else class="count fs-6">({{ shown }})</span>
         </h1>
         <RouterLink v-if="ideas" to="/ideas" class="btn btn-outline-secondary btn-sm">💡 Знахідки</RouterLink>
