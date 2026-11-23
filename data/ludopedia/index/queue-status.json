@@ -1137,8 +1137,8 @@
    "star": "W:Fjords_(board_game)",
    "other": "https://www.youtube.com/results?search_query=Fjords+board+game+how+to+play",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "fjords"
   },
   {
    "name": "Cats Organized Neatly",
@@ -1247,8 +1247,8 @@
    "star": "https://dr-d-king.itch.io/tiny-islands",
    "other": "https://www.youtube.com/results?search_query=Tiny+Islands+David+King",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "tiny-islands"
   },
   {
    "name": "Dicevaders",
@@ -1257,8 +1257,8 @@
    "star": "https://store.steampowered.com/app/3917700/Dicevaders/",
    "other": "https://www.youtube.com/results?search_query=Dicevaders+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "dicevaders"
   }
  ],
  "build-sim": [
@@ -4857,14 +4857,14 @@
    "match": "station-to-station"
   },
   {
-   "name": "catAnod",
+   "name": "~~catAnod~~",
    "year": "2018",
    "why": "ланцюг плюс-мінус елементів на гекс-сітці без короткого замикання",
    "star": "https://store.steampowered.com/app/833260/catAnod/",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: правил — один рядок, покриття < 30 (пачка K017)",
    "prio": 3,
-   "status": "maybe",
-   "match": "catan"
+   "status": "skipped",
+   "match": null
   },
   {
    "name": "Tiny Connections",
@@ -4873,8 +4873,8 @@
    "star": "https://store.steampowered.com/app/2736650/Tiny_Connections/",
    "other": "—",
    "prio": 3,
-   "status": "maybe",
-   "match": "nyt-connections"
+   "status": "described",
+   "match": "tiny-connections"
   },
   {
    "name": "Reflexions (YoYo Games)",
@@ -4883,8 +4883,8 @@
    "star": "https://www.pocketgamer.com/reflexions/review/",
    "other": "—",
    "prio": 3,
-   "status": "maybe",
-   "match": "khet"
+   "status": "described",
+   "match": "reflexions"
   },
   {
    "name": "Lights Out",
@@ -5057,13 +5057,13 @@
    "match": "juurru"
   },
   {
-   "name": "Tezzel: The Tilemaker's Tale",
+   "name": "~~Tezzel: The Tilemaker's Tale~~",
    "year": "2026",
    "why": "розписати плитку-мозаїку на сітці інструментами з власними правилами (механіка — ?)",
    "star": "https://store.steampowered.com/app/3703730/Tezzel_The_Tilemakers_Tale/",
-   "other": "https://www.youtube.com/results?search_query=Tezzel+gameplay",
+   "other": "https://www.youtube.com/results?search_query=Tezzel+gameplay · ⊘ 2026-11-23: нема джерела правил (пачка K017)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -5073,8 +5073,8 @@
    "star": "https://loju.co.uk/transmission.html",
    "other": "https://apps.apple.com/app/id917778256",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "transmission-information-age"
   },
   {
    "name": "Shareflakes",
@@ -5093,8 +5093,8 @@
    "star": "https://store.steampowered.com/app/1137350/",
    "other": "https://www.youtube.com/results?search_query=Filament+game+cable+puzzle",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "filament"
   }
  ],
  "dig-gravity": [
@@ -8269,8 +8269,8 @@
    "star": "W:Bagman_(video_game)",
    "other": "https://www.youtube.com/results?search_query=Bagman+arcade+gameplay",
    "prio": 3,
-   "status": "maybe",
-   "match": "what-did-i-do-to-deserve-this"
+   "status": "described",
+   "match": "bagman"
   },
   {
    "name": "Bumpy's Arcade Fantasy",
@@ -8339,27 +8339,27 @@
    "star": "W:Booty_(video_game)",
    "other": "https://www.youtube.com/results?search_query=Booty+ZX+Spectrum+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "booty"
   },
   {
-   "name": "Ruins & Switch",
+   "name": "~~Ruins & Switch~~",
    "year": "2022",
    "why": "перемикач міняє місцями порожні й тверді блоки рівня",
    "star": "https://store.steampowered.com/app/1898410/",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: нема джерела правил, лише рядок опису Steam (пачка K012)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
-   "name": "Dwarfer",
+   "name": "~~Dwarfer~~",
    "year": "2022",
    "why": "двоє гномів: кожен крок одного дзеркально повторює інший",
    "star": "https://store.steampowered.com/app/2206450/Dwarfer/",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: нема джерела правил, два речення в Steam (пачка K012)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -8389,17 +8389,17 @@
    "star": "https://store.steampowered.com/app/861520/AkiRobots/",
    "other": "https://www.youtube.com/results?search_query=AkiRobots+gameplay",
    "prio": 3,
-   "status": "maybe",
-   "match": "robots"
+   "status": "described",
+   "match": "akirobots"
   },
   {
-   "name": "UltraNothing",
+   "name": "~~UltraNothing~~",
    "year": "2024",
    "why": "покроковий сокобан-платформер (лише теги Steam, опис скупий)",
    "star": "https://store.steampowered.com/app/2662590/",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: нема джерела правил (пачка K012)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -8409,8 +8409,8 @@
    "star": "https://store.steampowered.com/app/1608270/FILMECHANISM/",
    "other": "https://www.youtube.com/results?search_query=FILMECHANISM+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "filmechanism"
   }
  ],
  "hidden-deduction": [
@@ -9571,8 +9571,8 @@
    "star": "https://store.steampowered.com/app/2455920/Mimic_Logic/",
    "other": "https://www.youtube.com/results?search_query=Mimic+Logic+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "mimic-logic"
   }
  ],
  "maze-arcade": [
@@ -12575,8 +12575,8 @@
    "star": "https://store.steampowered.com/app/3791600/Rondoku/",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "rondoku"
   },
   {
    "name": "Tatami",
@@ -12589,33 +12589,33 @@
    "match": "infinity-loop"
   },
   {
-   "name": "Draw a Loop!",
+   "name": "~~Draw a Loop!~~",
    "year": "2025",
    "why": "одна сторінка: петля на сітці без інструкцій, правило з єдиності, плюс секрет",
    "star": "https://xxuurruuii.itch.io/draw-a-loop",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: правила навмисно приховані, вивести не вдалось (пачка K016)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
-   "name": "Lyth",
+   "name": "~~Lyth~~",
    "year": "2025",
    "why": "PDF без інструкцій: точки, числа, літери — правило виводиш з єдиності розвʼязку",
    "star": "https://xxuurruuii.itch.io/lyth",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: правила навмисно приховані, вивести не вдалось (пачка K016)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
-   "name": "A Rule-Explorer's Adventure",
+   "name": "~~A Rule-Explorer's Adventure~~",
    "year": "2025",
    "why": "PDF без інструкцій за пазлом FDUPH; за описом — у кожного пазла рівно два розвʼязки",
    "star": "https://xxuurruuii.itch.io/a-rule-explorers-adventure",
-   "other": "—",
+   "other": "— · ⊘ 2026-11-23: правила навмисно приховані, покриття < 30 (пачка K016)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -12625,8 +12625,8 @@
    "star": "https://xxuurruuii.itch.io/overblock",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "overblock"
   },
   {
    "name": "Counterfill",
@@ -14027,8 +14027,8 @@
    "star": "https://bcat112a.itch.io/fractalfactory",
    "other": "https://www.youtube.com/results?search_query=Fractal+Factory+puzzle+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "fractal-factory"
   },
   {
    "name": "Quantum Odyssey",
@@ -14037,8 +14037,8 @@
    "star": "https://store.steampowered.com/app/2802710/",
    "other": "https://www.youtube.com/results?search_query=Quantum+Odyssey+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "quantum-odyssey"
   },
   {
    "name": "Silicon Zeroes",
@@ -14047,8 +14047,8 @@
    "star": "https://store.steampowered.com/app/684270/",
    "other": "https://www.youtube.com/results?search_query=Silicon+Zeroes+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "silicon-zeroes"
   }
  ],
  "push-slide": [
@@ -15699,8 +15699,8 @@
    "star": "https://store.steampowered.com/app/3346410/Club_Soko/",
    "other": "https://www.youtube.com/results?search_query=Club+Soko+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "club-soko"
   },
   {
    "name": "Double Trip",
@@ -15709,17 +15709,17 @@
    "star": "https://store.steampowered.com/app/3414480/Double_Trip/",
    "other": "https://www.youtube.com/results?search_query=Double+Trip+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "double-trip"
   },
   {
-   "name": "Fresh Milk For Mars",
+   "name": "~~Fresh Milk For Mars~~",
    "year": "2024",
    "why": "штовхати й тягти корів, повертаючи їх на Марс; 100 рівнів",
    "star": "https://store.steampowered.com/app/1513190/Fresh_Milk_For_Mars/",
-   "other": "https://www.youtube.com/results?search_query=Fresh+Milk+For+Mars+gameplay",
+   "other": "https://www.youtube.com/results?search_query=Fresh+Milk+For+Mars+gameplay · ⊘ 2026-11-23: нема джерела правил, покриття < 30 (пачка K014)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -15729,8 +15729,8 @@
    "star": "https://store.steampowered.com/app/2692620/Hazard_Pay/",
    "other": "https://www.youtube.com/results?search_query=Hazard+Pay+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "hazard-pay"
   },
   {
    "name": "Hermitage",
@@ -15739,8 +15739,8 @@
    "star": "https://hazzen.itch.io/hermitage",
    "other": "https://www.youtube.com/results?search_query=Hermitage+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "hermitage"
   },
   {
    "name": "Hermit's New Home",
@@ -15749,8 +15749,8 @@
    "star": "https://bnhw.itch.io/hermit-the-crab",
    "other": "https://www.youtube.com/results?search_query=Hermit%27s+New+Home+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "hermits-new-home"
   },
   {
    "name": "Indiana Hat and the Temple of Puzz",
@@ -15779,8 +15779,8 @@
    "star": "https://kultisti.itch.io/katti",
    "other": "https://www.youtube.com/results?search_query=Katti+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "katti"
   },
   {
    "name": "Kiko's Apple Adventure",
@@ -15789,8 +15789,8 @@
    "star": "https://store.steampowered.com/app/2916300/Kikos_Apple_Adventure/",
    "other": "https://www.youtube.com/results?search_query=Kiko%27s+Apple+Adventure+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "kikos-apple-adventure"
   },
   {
    "name": "Lab Rat",
@@ -15799,8 +15799,8 @@
    "star": "https://store.steampowered.com/app/1304610/Lab_Rat/",
    "other": "https://www.youtube.com/results?search_query=Lab+Rat+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "lab-rat"
   },
   {
    "name": "Mr. Swop",
@@ -15809,8 +15809,8 @@
    "star": "https://werxzy.itch.io/mr-swop",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "mr-swop"
   },
   {
    "name": "No Anglerfish",
@@ -17401,8 +17401,8 @@
    "star": "https://hazelstorm.itch.io/vapormancer",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "vapormancer"
   }
  ],
  "tactics": [
@@ -18643,8 +18643,8 @@
    "star": "https://store.steampowered.com/app/291860/Pit_People/",
    "other": "W:Pit_People",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "pit-people"
   },
   {
    "name": "RoboSport",
@@ -18653,8 +18653,8 @@
    "star": "W:RoboSport",
    "other": "https://www.youtube.com/results?search_query=RoboSport+Maxis+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "robosport"
   },
   {
    "name": "Master of Monsters",
@@ -18663,8 +18663,8 @@
    "star": "W:Master_of_Monsters",
    "other": "https://www.youtube.com/results?search_query=Master+of+Monsters+Genesis+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "master-of-monsters"
   },
   {
    "name": "Dragon Quest Wars",
@@ -18673,8 +18673,8 @@
    "star": "W:Dragon_Quest_Wars",
    "other": "https://www.youtube.com/results?search_query=Dragon+Quest+Wars+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "dragon-quest-wars"
   },
   {
    "name": "ENYO",
@@ -18753,8 +18753,8 @@
    "star": "https://store.steampowered.com/app/3141310/Inkshade/",
    "other": "https://www.youtube.com/results?search_query=Inkshade+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "inkshade"
   },
   {
    "name": "Death Howl",
@@ -18763,8 +18763,8 @@
    "star": "https://store.steampowered.com/app/2825880/Death_Howl/",
    "other": "https://www.youtube.com/results?search_query=Death+Howl+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "death-howl"
   }
  ],
  "thinky": [
@@ -20625,8 +20625,8 @@
    "star": "https://ilsilvano.itch.io/strata-gems-2",
    "other": "https://ilsilvano.itch.io/strata-gems",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "strata-gems-2"
   },
   {
    "name": "Spring Falls",
@@ -20645,8 +20645,8 @@
    "star": "https://www.letibus.com/abdec",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "abdec"
   },
   {
    "name": "Workworkwork",
@@ -20655,17 +20655,17 @@
    "star": "https://www.letibus.com/www",
    "other": "—",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "workworkwork"
   },
   {
-   "name": "Anastomosis",
+   "name": "~~Anastomosis~~",
    "year": "2024",
    "why": "Git-таймлайн рівня: коміти-знімки, гілки, merge, revert і конфлікти злиття; сітка (?)",
    "star": "https://jakebortz.itch.io/anastomosis",
-   "other": "https://jakebortz.itch.io/anastomosis/devlog/706792/level-list-with-screenshots",
+   "other": "https://jakebortz.itch.io/anastomosis/devlog/706792/level-list-with-screenshots · ⊘ 2026-11-23: фізичний платформер, сітки нема (пачка K015)",
    "prio": 3,
-   "status": "remaining",
+   "status": "skipped",
    "match": null
   },
   {
@@ -20685,8 +20685,8 @@
    "star": "https://kickoffleague.com/",
    "other": "https://www.producthunt.com/products/kickoff-league",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "kickoff-league"
   },
   {
    "name": "Bento Blocks",
@@ -22879,8 +22879,8 @@
    "star": "https://store.steampowered.com/app/3618850/Pronoun_Palace/",
    "other": "https://www.youtube.com/results?search_query=Pronoun+Palace+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "pronoun-palace"
   },
   {
    "name": "Tomb of the Bloodletter",
@@ -22889,8 +22889,8 @@
    "star": "https://store.steampowered.com/app/3531630/Tomb_of_the_Bloodletter/",
    "other": "https://www.youtube.com/results?search_query=Tomb+of+the+Bloodletter+gameplay",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "tomb-of-the-bloodletter"
   },
   {
    "name": "The Stupefying Sweater",
@@ -22909,8 +22909,8 @@
    "star": "https://werxzy.itch.io/can-of-words",
    "other": "https://werxzy.itch.io/can-of-words/devlog/1030523/can-of-words-v11-update",
    "prio": 3,
-   "status": "remaining",
-   "match": null
+   "status": "described",
+   "match": "can-of-words"
   }
  ]
 }

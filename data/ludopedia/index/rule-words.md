@@ -1,26 +1,26 @@
 # Слова правил поза словниками (автоген)
 
-`scripts/rule_words.py` · слів у правилах: КОЛИ 28538 (поза словником 648) · ЯКЩО 16455 (поза словником 944) · ТО 44757 (поза словником 3460)
+`scripts/rule_words.py` · слів у правилах: КОЛИ 29102 (поза словником 665) · ЯКЩО 16770 (поза словником 951) · ТО 45687 (поза словником 3528)
 
-## КОЛИ → `vocab/triggers.md` · невідомих слів 208
+## КОЛИ → `vocab/triggers.md` · невідомих слів 209
 
-- `count` ×72 🔥
-- `win` ×33 🔥
+- `count` ×74 🔥
+- `win` ×39 🔥
 - `use` ×33 🔥
 - `move` ×19 🔥
 - `beam_hit` ×17 🔥
-- `push` ×15 🔥
+- `push` ×16 🔥
 - `explode` ×15 🔥
 - `day_start` ×13 🔥
 - `lose` ×13 🔥
 - `clear` ×13 🔥
 - `state` ×12 🔥
+- `damage` ×11 🔥
 - `card_played` ×11 🔥
 - `connected` ×10 🔥
-- `damage` ×10 🔥
+- `occupied` ×10 🔥
 - `placed` ×9 🔥
 - `place` ×9 🔥
-- `occupied` ×9 🔥
 - `adjacent_count` ×8 🔥
 - `mode` ×7 🔥
 - `trigger` ×7 🔥
@@ -38,16 +38,17 @@
 - `cross` ×4 🔥
 - `transform` ×4 🔥
 - `set_state` ×4 🔥
+- `cover_all` ×4 🔥
 - `supported` ×4 🔥
 - `all` ×4 🔥
 - `chain` ×4 🔥
 - `kill` ×4 🔥
+- `attacked` ×4 🔥
 - `round_start` ×3 🔥
 - `n` ×3 🔥
 - `free` ×3 🔥
 - `move_done` ×3 🔥
 - `goal` ×3 🔥
-- `cover_all` ×3 🔥
 - `flow_enter` ×3 🔥
 - `score` ×3 🔥
 - `level` ×3 🔥
@@ -55,9 +56,9 @@
 - `timeout` ×3 🔥
 - `threshold` ×3 🔥
 - `zoc` ×3 🔥
-- `attacked` ×3 🔥
 - `sighted` ×3 🔥
 - `last_drop` ×2
+- `give` ×2
 - `shop` ×2
 - `season_change` ×2
 - `dir` ×2
@@ -65,6 +66,7 @@
 - `passes` ×2
 - `pipe` ×2
 - `draw` ×2
+- `spawn_at` ×2
 - `sink` ×2
 - `fill` ×2
 - `edge_between` ×2
@@ -78,35 +80,33 @@
 - `cast` ×2
 - `set_side` ×2
 - `fail` ×2
+- `heal` ×2
 - `enemy_moved` ×2
 - `rotate` ×2
 - `spawn` ×2
-- `give` ×1
-- `deck_empty` ×1
-- `facing` ×1
 
 ## ЯКЩО → `vocab/conditions.md` · невідомих слів 278
 
-- `adjacent` ×127 🔥
-- `pattern` ×79 🔥
+- `adjacent` ×128 🔥
+- `pattern` ×80 🔥
 - `no_moves` ×58 🔥
-- `block` ×39 🔥
+- `block` ×41 🔥
 - `constraint_broken` ×24 🔥
 - `input` ×21 🔥
 - `cond` ×19 🔥
 - `all_gone` ×15 🔥
 - `hp_zero` ×15 🔥
 - `move` ×15 🔥
+- `a` ×13 🔥
 - `blocked` ×12 🔥
-- `a` ×12 🔥
 - `lose` ×11 🔥
 - `score` ×9 🔥
 - `edge` ×9 🔥
 - `disappear_b` ×9 🔥
 - `afford` ×8 🔥
+- `all_constraints_met` ×8 🔥
 - `all_on` ×8 🔥
 - `damage` ×8 🔥
-- `all_constraints_met` ×7 🔥
 - `prop` ×7 🔥
 - `b` ×7 🔥
 - `validate` ×7 🔥
@@ -134,6 +134,7 @@
 - `choose` ×3 🔥
 - `reveal` ×3 🔥
 - `path_clear` ×3 🔥
+- `undo` ×3 🔥
 - `draw` ×3 🔥
 - `pattern_present` ×3 🔥
 - `to` ×3 🔥
@@ -150,7 +151,6 @@
 - `free_edge` ×3 🔥
 - `c` ×3 🔥
 - `not_reverse` ×2
-- `undo` ×2
 - `give` ×2
 - `swap` ×2
 - `stronger` ×2
@@ -168,60 +168,60 @@
 - `layer` ×2
 - `temp` ×2
 
-## ТО → `vocab/effects.md` · невідомих слів 630
+## ТО → `vocab/effects.md` · невідомих слів 637
 
-- `input` ×439 🔥
-- `contact` ×248 🔥
+- `input` ×453 🔥
+- `contact` ×252 🔥
 - `constraint_broken` ×148 🔥
-- `state` ×124 🔥
-- `occupied` ×106 🔥
-- `hp_zero` ×99 🔥
-- `enter` ×86 🔥
+- `state` ×125 🔥
+- `occupied` ×110 🔥
+- `hp_zero` ×101 🔥
+- `enter` ×89 🔥
 - `bk` ×70 🔥
-- `cell` ×64 🔥
+- `cell` ×66 🔥
 - `ln` ×59 🔥
-- `prob` ×52 🔥
+- `prob` ×54 🔥
+- `free` ×47 🔥
 - `count` ×47 🔥
-- `died` ×45 🔥
-- `free` ×44 🔥
-- `has` ×43 🔥
-- `mode` ×43 🔥
+- `died` ×47 🔥
+- `mode` ×46 🔥
+- `has` ×45 🔥
 - `blocked` ×38 🔥
-- `adjacent_count` ×36 🔥
-- `reach` ×36 🔥
-- `exec` ×36 🔥
+- `adjacent_count` ×37 🔥
+- `reach` ×37 🔥
+- `exec` ×37 🔥
 - `all_gone` ×35 🔥
 - `nm` ×33 🔥
+- `leave` ×31 🔥
 - `after` ×30 🔥
-- `leave` ×30 🔥
 - `pattern` ×30 🔥
-- `in_range` ×28 🔥
+- `in_range` ×29 🔥
+- `rng` ×29 🔥
 - `tick` ×28 🔥
-- `rng` ×28 🔥
 - `adjacent` ×26 🔥
 - `chase` ×21 🔥
 - `la` ×21 🔥
 - `chain` ×20 🔥
 - `destroyed` ×20 🔥
 - `cs` ×20 🔥
+- `turn_end` ×19 🔥
 - `edge` ×19 🔥
 - `same` ×17 🔥
-- `turn_end` ×17 🔥
 - `picked` ×17 🔥
 - `br` ×17 🔥
+- `turn_start` ×16 🔥
+- `phase_start` ×16 🔥
+- `line_of_sight` ×15 🔥
 - `cu` ×15 🔥
-- `turn_start` ×14 🔥
-- `phase_start` ×14 🔥
 - `wave_start` ×14 🔥
 - `ce` ×14 🔥
-- `line_of_sight` ×13 🔥
 - `facing` ×12 🔥
 - `settled` ×12 🔥
 - `level` ×12 🔥
 - `set_status` ×12 🔥
 - `state_off` ×11 🔥
+- `n` ×11 🔥
 - `no_moves` ×10 🔥
-- `n` ×10 🔥
 - `max` ×10 🔥
 - `identify` ×10 🔥
 - `level_end` ×9 🔥
@@ -235,6 +235,8 @@
 - `piety` ×8 🔥
 - `connected` ×7 🔥
 - `announce` ×7 🔥
+- `path_exists` ×6 🔥
+- `discard` ×6 🔥
 - `turn_of` ×6 🔥
 - `level_start` ×6 🔥
 - `extend_path` ×6 🔥
@@ -242,8 +244,6 @@
 - `ar` ×6 🔥
 - `y` ×6 🔥
 - `cond` ×6 🔥
-- `path_exists` ×5 🔥
-- `discard` ×5 🔥
 - `k` ×5 🔥
 - `adjacent8` ×5 🔥
 - `schedule` ×5 🔥
@@ -266,6 +266,7 @@
 - `games/pencil-logic/kouchoku.md` · 22: then:constraint_broken×10, then:ln×6, then:nm×3, then:lattice×1, then:enline×1, then:br×1
 - `games/pencil-logic/nagareru-loop.md` · 22: then:constraint_broken×10, then:ln×4, then:lr×4, then:ar×2, cond:turns×1, then:br×1
 - `games/pencil-logic/puzz-link.md` · 22: then:input×6, then:mode×3, then:shade×1, then:unshade×1, then:line×1, then:peke×1, then:number×1, then:border×1, then:completion×1, then:bgcolor×1, then:auto×1, then:enter×1
+- `games/tactics/death-howl.md` · 22: then:line_of_sight×2, then:died×2, then:draw_card×1, cond:block×1, then:discard×1, then:has×1, then:sacrifice_card×1, then:contact×1, then:turn_start×1, then:turn_end×1, then:in_range×1, when:attacked×1
 - `games/dig-gravity/emerald-mine.md` · 20: when:smashed×4, when:explode×2, cond:move×1, cond:pickup×1, then:cell×1, cond:prop×1, cond:roll×1, then:state×1, then:prop×1, then:chain×1, then:blocked×1, then:chase×1
 - `games/thinky/taiji-witness-panels.md` · 20: cond:constraint_broken×9, cond:cond×6, then:constraint_broken×2, cond:color_of×1, cond:cells×1, then:cond×1
 - `games/roguelike/card-dungeons.md` · 19: when:card_played×5, then:deal×2, then:discard×2, when:room_dealt×1, cond:skipped_last×1, then:to_bottom×1, then:room_dealt×1, then:equip×1, cond:last_kill×1, then:stack×1, then:card_played×1, cond:adjacent_lock×1
@@ -372,4 +373,3 @@
 - `games/maze-arcade/tinkle-pit.md` · 9: then:contact×4, then:picked×3, then:blocked×1, then:hp_zero×1
 - `games/maze-arcade/zzt.md` · 9: then:contact×3, then:occupied×1, when:explode×1, when:damage×1, when:energized×1, when:any×1, when:flag×1
 - `games/pencil-logic/haisu.md` · 9: then:ln×4, then:haisu×2, then:peke×1, then:diraux×1, then:ce×1
-- `games/pencil-logic/heyawake.md` · 9: then:bk×2, when:count×1, when:adjacent_count×1, then:cs×1, when:connected×1, then:cu×1, then:constraint_broken×1, then:br×1

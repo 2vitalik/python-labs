@@ -1,3 +1,4 @@
+#AkiRobots | akirobots | game:grid-platformer/akirobots
 'One Way Heroics (Mystery Chronicle: One Way Heroics)' | one way heroics mystery chronicle one way heroics | game:roguelike/one-way-heroics
 000 mechanicus | 000 mechanicus | game:tactics/warhammer-40k-mechanicus
 0PLAYER | 0player | game:thinky/0player
@@ -138,7 +139,6 @@ A Monster's Expedition | monsters expedition | queue:push-slide
 A Monster's Expedition | monsters expedition | queue:thinky
 A Monster's Snowball | monsters snowball | game:push-slide/a-monsters-snowball
 A Monster's Snowball | monsters snowball | queue:push-slide
-A Rule-Explorer's Adventure | rule explorers adventure | queue:pencil-logic
 A Short Bike | short bike | game:grid-platformer/a-short-bike
 A Short Bike | short bike | queue:grid-platformer
 A Slug's Dream | slugs dream | game:push-slide/a-slugs-dream
@@ -158,6 +158,8 @@ abalone | abalone | game:chess-abstract/abalone
 Abalone | abalone | queue:chess-abstract
 abapa | abapa | game:chess-abstract/oware
 abc end view | abc end view | game:pencil-logic/easy-as-abc
+abdec the writing system of the abb creatures | abdec the writing system of the abb creatures | game:thinky/abdec
+Abdec | abdec | game:thinky/abdec
 Abdec | abdec | queue:thinky
 Abelian sandpile model (Bak–Tang–Wiesenfeld) | abelian sandpile model bak tang wiesenfeld | queue:build-sim
 Abelian sandpile model (модель піщаної купи Бака–Тана–Візенфельда) | abelian sandpile model модель піщаної купи бака тана візенфельда | game:build-sim/abelian-sandpile
@@ -248,6 +250,7 @@ air | air | game:tower-lanes/air-land-and-sea
 Air, Land & Sea | air land sea | game:tower-lanes/air-land-and-sea
 Air, Land & Sea | air land sea | queue:tower-lanes
 akari | akari | game:pencil-logic/light-up
+aki robots | aki robots | game:grid-platformer/akirobots
 AkiRobots | akirobots | queue:grid-platformer
 Akropolis (Акрополіс) | akropolis акрополіс | game:board-digital/akropolis
 akropolis | akropolis | game:board-digital/akropolis
@@ -291,7 +294,6 @@ Amidar | amidar | queue:maze-arcade
 An Architect's Adventure | architects adventure | game:push-slide/an-architects-adventure
 An Architect's Adventure | architects adventure | queue:push-slide
 anacrostic | anacrostic | game:word-number/acrostic
-Anastomosis | anastomosis | queue:thinky
 Ancient Domains of Mystery (ADOM) | ancient domains of mystery adom | game:roguelike/adom
 ancient domains of mystery deluxe | ancient domains of mystery deluxe | game:roguelike/adom
 ancient domains of mystery | ancient domains of mystery | game:roguelike/adom
@@ -530,7 +532,11 @@ bagh chal | bagh chal | game:chess-abstract/bagh-chal
 Bagh-chal (Баґ-чал, «Тигри й кози») | bagh chal баґ чал тигри й кози | game:chess-abstract/bagh-chal
 Bagh-chal | bagh chal | queue:chess-abstract
 baghchal | baghchal | game:chess-abstract/bagh-chal
+bagitman | bagitman | game:grid-platformer/bagman
+Bagman (Le Bagnard) | bagman le bagnard | game:grid-platformer/bagman
+bagman | bagman | game:grid-platformer/bagman
 Bagman | bagman | queue:grid-platformer
+bagnard | bagnard | game:grid-platformer/bagman
 baham to rag n | baham to rag n | game:tactics/bahamut-lagoon
 Bahamut Lagoon | bahamut lagoon | game:tactics/bahamut-lagoon
 Bahamut Lagoon | bahamut lagoon | queue:tactics
@@ -866,6 +872,7 @@ BoomBoomBattle | boomboombattle | queue:hidden-deduction
 boomo | boomo | game:push-slide/slider
 boop. | boop | game:chess-abstract/boop
 boop. | boop | queue:chess-abstract
+Booty | booty | game:grid-platformer/booty
 Booty | booty | queue:grid-platformer
 Bosanowa (ボサノワ) | bosanowa | game:pencil-logic/bosanowa
 Bosanowa | bosanowa | queue:pencil-logic
@@ -1005,6 +1012,7 @@ Camel Up | camel up | queue:board-digital
 Campfire Cooking | campfire cooking | game:thinky/campfire-cooking
 Campfire Cooking | campfire cooking | queue:thinky
 campo minado | campo minado | game:hidden-deduction/mined-out
+Can of Words | can of words | game:word-number/can-of-words
 Can of Words | can of words | queue:word-number
 Can of Wormholes | can of wormholes | game:thinky/can-of-wormholes
 Can of Wormholes | can of wormholes | queue:push-slide
@@ -1100,7 +1108,6 @@ Cataclysm: Dark Days Ahead | cataclysm dark days ahead | game:roguelike/cataclys
 Cataclysm: Dark Days Ahead | cataclysm dark days ahead | queue:roguelike
 Catan | catan | game:board-digital/catan
 Catan | catan | queue:board-digital
-catAnod | catanod | queue:connect-rotate
 Cathedral (Собор) | cathedral собор | game:chess-abstract/cathedral
 cathedral the game of the mediaeval city | cathedral the game of the mediaeval city | game:chess-abstract/cathedral
 cathedral | cathedral | game:chess-abstract/cathedral
@@ -1332,6 +1339,7 @@ Clover's Quadrants | clovers quadrants | queue:thinky
 clu clu land d | clu clu land d | game:maze-arcade/clu-clu-land
 Clu Clu Land | clu clu land | game:maze-arcade/clu-clu-land
 Clu Clu Land | clu clu land | queue:maze-arcade
+Club Soko | club soko | game:push-slide/club-soko
 Club Soko | club soko | queue:push-slide
 clue | clue | game:hidden-deduction/cluedo
 Clue: The Great Museum Caper | clue the great museum caper | game:hidden-deduction/clue-the-great-museum-caper
@@ -1722,6 +1730,7 @@ Deadly Rooms of Death (DROD: King Dugan's Dungeon) | deadly rooms of death drod 
 deadly rooms of death 2 | deadly rooms of death 2 | game:thinky/drod-journey-to-rooted-hold
 deadly rooms of death the second sky | deadly rooms of death the second sky | game:thinky/drod-the-second-sky
 deadly rooms of death | deadly rooms of death | game:thinky/drod
+Death Howl | death howl | game:tactics/death-howl
 Death Howl | death howl | queue:tactics
 Death Squared | death squared | game:thinky/death-squared
 Death Squared | death squared | queue:thinky
@@ -1805,6 +1814,7 @@ Diamond Mine / Diamond Caves II | diamond mine diamond caves ii | queue:dig-grav
 Diamond Rush | diamond rush | game:dig-gravity/diamond-rush
 Diamond Rush | diamond rush | queue:dig-gravity
 Dice of Dusk | dice of dusk | queue:pencil-logic
+Dicevaders | dicevaders | game:board-digital/dicevaders
 Dicevaders | dicevaders | queue:board-digital
 die burgen von burgund | die burgen von burgund | game:board-digital/the-castles-of-burgundy
 die g rten der alhambra | die g rten der alhambra | game:board-digital/carat
@@ -1945,6 +1955,7 @@ double choco | double choco | game:pencil-logic/double-choco
 Double Choco | double choco | queue:pencil-logic
 double crostic | double crostic | game:word-number/acrostic
 double move chess | double move chess | game:chess-abstract/multi-move-chess
+Double Trip | double trip | game:push-slide/double-trip
 Double Trip | double trip | queue:push-slide
 doubles chess | doubles chess | game:chess-abstract/bughouse
 doublets | doublets | game:word-number/weaver
@@ -1952,6 +1963,7 @@ doubutsu shogi | doubutsu shogi | game:chess-abstract/dobutsu-shogi
 Down Fall | down fall | queue:dig-gravity
 Downwell | downwell | game:dig-gravity/downwell
 Downwell | downwell | queue:dig-gravity
+dq wars | dq wars | game:tactics/dragon-quest-wars
 dq | dq | game:tower-lanes/defenders-quest
 dqb | dqb | game:build-sim/dragon-quest-builders-rooms
 dqb2 | dqb2 | game:build-sim/dragon-quest-builders-rooms
@@ -1971,13 +1983,13 @@ Dragon Quest Builders (rooms) | dragon quest builders rooms | game:build-sim/dra
 dragon quest builders 2 | dragon quest builders 2 | game:build-sim/dragon-quest-builders-rooms
 dragon quest builders | dragon quest builders | game:build-sim/dragon-quest-builders-rooms
 Dragon Quest Builders | dragon quest builders | queue:build-sim
+Dragon Quest Wars | dragon quest wars | game:tactics/dragon-quest-wars
 Dragon Quest Wars | dragon quest wars | queue:tactics
 Dragonsweeper | dragonsweeper | game:hidden-deduction/dragonsweeper
 Dragonsweeper | dragonsweeper | queue:hidden-deduction
 Draughts / Checkers (Шашки) | draughts checkers шашки | game:chess-abstract/checkers
 draughts variants | draughts variants | game:chess-abstract/checkers-variants
 draughts | draughts | game:chess-abstract/checkers
-Draw a Loop! | draw a loop | queue:pencil-logic
 Dreamblade | dreamblade | game:tactics/dreamblade
 Dreamblade | dreamblade | queue:tactics
 Dredge | dredge | game:build-sim/dredge
@@ -2107,7 +2119,6 @@ dwarf fortress | dwarf fortress | game:build-sim/dwarf-fortress-tiles
 Dwarf Fortress | dwarf fortress | queue:build-sim
 Dwarf Fortress | dwarf fortress | queue:dig-gravity
 Dwarf Fortress — призначення клітин і рідини | dwarf fortress призначення клітин і рідини | game:build-sim/dwarf-fortress-tiles
-Dwarfer | dwarfer | queue:grid-platformer
 dwg | dwg | game:word-number/daves-word-game
 dyna blaster | dyna blaster | game:maze-arcade/bomberman-multiplayer-variants
 Dynablaster / Bomberman Blast | dynablaster bomberman blast | queue:maze-arcade
@@ -2375,6 +2386,7 @@ Fights in Tight Spaces | fights in tight spaces | game:tactics/fights-in-tight-s
 Fights in Tight Spaces | fights in tight spaces | queue:tactics
 figure logic | figure logic | game:word-number/cross-figure
 figure logics | figure logics | game:word-number/cross-figure
+Filament | filament | game:connect-rotate/filament
 Filament | filament | queue:connect-rotate
 fill a pix minesweeper | fill a pix minesweeper | game:pencil-logic/fill-a-pix
 fill a pix | fill a pix | game:pencil-logic/fill-a-pix
@@ -2388,6 +2400,7 @@ filling | filling | game:pencil-logic/fillomino
 Fillomino (Filling, «Заповнення») | fillomino filling заповнення | game:pencil-logic/fillomino
 fillomino | fillomino | game:pencil-logic/fillomino
 Fillomino | fillomino | queue:pencil-logic
+FILMECHANISM | filmechanism | game:grid-platformer/filmechanism
 FILMECHANISM | filmechanism | queue:grid-platformer
 filosofisk fotball | filosofisk fotball | game:chess-abstract/phutball
 Final Fantasy Crystal Chronicles: My Life as a Darklord | final fantasy crystal chronicles my life as a darklord | game:tower-lanes/my-life-as-a-darklord
@@ -2427,6 +2440,8 @@ five cells | five cells | game:pencil-logic/palisade
 Five Tribes | five tribes | game:board-digital/five-tribes
 Five Tribes | five tribes | queue:board-digital
 Fivefold | fivefold | skipped:_thinky-dump-checked
+fjorde | fjorde | game:board-digital/fjords
+Fjords | fjords | game:board-digital/fjords
 Fjords | fjords | queue:board-digital
 fl exploration of space zackman the pit | fl exploration of space zackman the pit | game:dig-gravity/the-pit
 Flamme Rouge | flamme rouge | game:board-digital/flamme-rouge
@@ -2491,9 +2506,9 @@ Four-player chess (шахи на чотирьох) | four player chess шахи 
 Four-player chess | four player chess | queue:chess-abstract
 Fourteen Definitions | fourteen definitions | skipped:_thinky-dump-checked
 fowers games | fowers games | game:word-number/paperback-adventures
+Fractal Factory | fractal factory | game:program-robots/fractal-factory
 Fractal Factory | fractal factory | queue:program-robots
 frenzy | frenzy | game:maze-arcade/berzerk
-Fresh Milk For Mars | fresh milk for mars | queue:push-slide
 Freshly Frosted | freshly frosted | game:connect-rotate/freshly-frosted
 Freshly Frosted | freshly frosted | queue:connect-rotate
 frisch hasslacher pomeau | frisch hasslacher pomeau | game:build-sim/lattice-gas-hpp-fhp
@@ -2629,6 +2644,7 @@ Ghost Stories | ghost stories | game:tower-lanes/ghost-stories
 Ghost Stories | ghost stories | queue:tower-lanes
 ghosts | ghosts | game:hidden-deduction/geister
 gi anvil of victory | gi anvil of victory | game:tactics/squad-leader
+gilligans gold | gilligans gold | game:grid-platformer/bagman
 giotto | giotto | game:hidden-deduction/jotto
 GIPF | gipf | game:chess-abstract/gipf
 GIPF | gipf | queue:chess-abstract
@@ -2909,6 +2925,7 @@ Havannah | havannah | queue:chess-abstract
 hawaiian checkers | hawaiian checkers | game:chess-abstract/konane
 hay day | hay day | game:build-sim/mobile-farm-timers
 Hay Day | hay day | queue:build-sim
+Hazard Pay | hazard pay | game:push-slide/hazard-pay
 Hazard Pay | hazard pay | queue:push-slide
 hbs battletech | hbs battletech | game:tactics/battletech
 head on 2 | head on 2 | game:maze-arcade/head-on
@@ -2940,7 +2957,10 @@ Helltaker | helltaker | queue:thinky
 hen house harry | hen house harry | game:grid-platformer/chuckie-egg
 her | her | game:chess-abstract/hexapawn
 Herd | herd | queue:push-slide
+hermit the crab | hermit the crab | game:push-slide/hermits-new-home
+Hermit's New Home | hermits new home | game:push-slide/hermits-new-home
 Hermit's New Home | hermits new home | queue:push-slide
+Hermitage | hermitage | game:push-slide/hermitage
 Hermitage | hermitage | queue:push-slide
 Hero Academy | hero academy | game:tactics/hero-academy
 Hero Academy | hero academy | queue:tactics
@@ -3225,6 +3245,7 @@ inglenook | inglenook | game:push-slide/train-shunting-puzzle
 inkognito the card game | inkognito the card game | game:hidden-deduction/inkognito
 Inkognito | inkognito | game:hidden-deduction/inkognito
 Inkognito | inkognito | queue:hidden-deduction
+Inkshade | inkshade | game:tactics/inkshade
 Inkshade | inkshade | queue:tactics
 Inkulinati | inkulinati | game:tactics/inkulinati
 Inkulinati | inkulinati | queue:tactics
@@ -3357,6 +3378,7 @@ jikai sh jo matto meg | jikai sh jo matto meg | game:grid-platformer/met-mag
 jikai sh nen met mag | jikai sh nen met mag | game:grid-platformer/met-mag
 jikai shounen mettomag | jikai shounen mettomag | game:grid-platformer/met-mag
 jogo do l | jogo do l | game:chess-abstract/l-game
+jolly roger | jolly roger | game:grid-platformer/booty
 Joshua & the Battle of Jericho | joshua the battle of jericho | game:dig-gravity/joshua-battle-of-jericho
 Joshua & the Battle of Jericho | joshua the battle of jericho | queue:dig-gravity
 joshua and the battle of jericho | joshua and the battle of jericho | game:dig-gravity/joshua-battle-of-jericho
@@ -3440,6 +3462,7 @@ Karuba | karuba | queue:board-digital
 kaser sherlock | kaser sherlock | game:pencil-logic/sherlock
 katamino | katamino | game:board-digital/ubongo
 Katamino | katamino | queue:board-digital
+Katti | katti | game:push-slide/katti
 Katti | katti | queue:push-slide
 kb | kb | game:board-digital/kingdom-builder
 kb | kb | game:tactics/kings-bounty-the-legend
@@ -3467,11 +3490,16 @@ khet | khet | game:connect-rotate/khet
 Kickle Cubicle (迷宮島) | kickle cubicle | game:grid-platformer/kickle-cubicle
 Kickle Cubicle | kickle cubicle | queue:grid-platformer
 Kickle Cubicle | kickle cubicle | queue:push-slide
+Kickoff League | kickoff league | game:thinky/kickoff-league
 Kickoff League | kickoff league | queue:thinky
+kickoff match of the day | kickoff match of the day | game:thinky/kickoff-league
+kickoff | kickoff | game:thinky/kickoff-league
 Kiki the Nano Bot | kiki the nano bot | game:grid-platformer/kiki-the-nano-bot
 Kiki the Nano Bot | kiki the nano bot | queue:grid-platformer
 kiki the nanobot | kiki the nanobot | game:grid-platformer/kiki-the-nano-bot
 kiki | kiki | game:grid-platformer/kiki-the-nano-bot
+kiko | kiko | game:push-slide/kikos-apple-adventure
+Kiko's Apple Adventure | kikos apple adventure | game:push-slide/kikos-apple-adventure
 Kiko's Apple Adventure | kikos apple adventure | queue:push-slide
 killer mathler | killer mathler | game:word-number/mathler
 Killer Sudoku | killer sudoku | queue:pencil-logic
@@ -3650,6 +3678,7 @@ la pucelle ragnarok | la pucelle ragnarok | game:tactics/la-pucelle-tactics
 la pucelle | la pucelle | game:tactics/la-pucelle-tactics
 La Pucelle: Tactics | la pucelle tactics | game:tactics/la-pucelle-tactics
 La Pucelle: Tactics | la pucelle tactics | queue:tactics
+Lab Rat | lab rat | game:push-slide/lab-rat
 Lab Rat | lab rat | queue:push-slide
 labirinth | labirinth | game:hidden-deduction/labyrinth-paper-and-pencil
 Labyrinth (Das verrückte Labyrinth, Божевільний лабіринт) | labyrinth das verr ckte labyrinth божевільний лабіринт | game:board-digital/labyrinth
@@ -3739,6 +3768,7 @@ lava | lava | game:thinky/lava-and-aqua
 lazors | lazors | game:connect-rotate/electric-box
 Lazors | lazors | queue:connect-rotate
 ld jam version | ld jam version | game:push-slide/hiding-spot
+le bagnard | le bagnard | game:grid-platformer/bagman
 le compte est bon | le compte est bon | game:word-number/countdown-numbers
 Leaf's Odyssey | leafs odyssey | game:thinky/leafs-odyssey
 Leaf's Odyssey | leafs odyssey | queue:thinky
@@ -3970,7 +4000,6 @@ luzhanqi | luzhanqi | game:hidden-deduction/luzhanqi
 Luzhanqi | luzhanqi | queue:hidden-deduction
 LYNE | lyne | game:connect-rotate/lyne
 LYNE | lyne | queue:connect-rotate
-Lyth | lyth | queue:pencil-logic
 m ander | m ander | game:pencil-logic/meander
 m hle | m hle | game:chess-abstract/nine-mens-morris
 m m1 | m m1 | game:roguelike/bards-tale
@@ -4119,6 +4148,7 @@ massive assault network | massive assault network | game:tactics/massive-assault
 massive assault phantom renaissance | massive assault phantom renaissance | game:tactics/massive-assault
 Massive Assault | massive assault | game:tactics/massive-assault
 Massive Assault | massive assault | queue:tactics
+Master of Monsters | master of monsters | game:tactics/master-of-monsters
 Master of Monsters | master of monsters | queue:tactics
 Mastermind (+ Bulls and Cows, «Бики й корови») | mastermind bulls and cows бики й корови | game:hidden-deduction/mastermind
 mastermind | mastermind | game:hidden-deduction/mastermind
@@ -4286,6 +4316,7 @@ mills | mills | game:chess-abstract/nine-mens-morris
 Mimic (Mimic Classic) | mimic mimic classic | game:thinky/mimic
 Mimic (Mimic Classic) | mimic mimic classic | queue:thinky
 mimic classic | mimic classic | game:thinky/mimic
+Mimic Logic | mimic logic | game:hidden-deduction/mimic-logic
 Mimic Logic | mimic logic | queue:hidden-deduction
 mimic | mimic | game:thinky/mimic
 Mimic | mimic | skipped:_thinky-dump-checked
@@ -4401,6 +4432,7 @@ MOLEK-SYNTEZ | molek syntez | queue:program-robots
 Molekularis (Молекуляріс) | molekularis молекуляріс | game:pencil-logic/molekularis
 molekularis | molekularis | game:pencil-logic/molekularis
 Molekularis | molekularis | queue:pencil-logic
+mom | mom | game:tactics/master-of-monsters
 momentum puzzlescript | momentum puzzlescript | game:thinky/isaac-conservation-of-momentum
 momentum | momentum | game:thinky/isaac-conservation-of-momentum
 money idol exchanger | money idol exchanger | game:falling-match/money-puzzle-exchanger
@@ -4486,6 +4518,7 @@ Mr. Jack (Містер Джек) | mr jack містер джек | game:hidden-d
 Mr. Jack Pocket | mr jack pocket | game:hidden-deduction/mr-jack-pocket
 Mr. Jack Pocket | mr jack pocket | queue:hidden-deduction
 Mr. Jack | mr jack | queue:hidden-deduction
+Mr. Swop | mr swop | game:push-slide/mr-swop
 Mr. Swop | mr swop | queue:push-slide
 mraha wa tso | mraha wa tso | game:chess-abstract/bao-la-kiswahili
 mrkb | mrkb | game:tactics/mario-rabbids-kingdom-battle
@@ -4847,6 +4880,7 @@ ouroboros chess | ouroboros chess | game:chess-abstract/ouroboros-king
 Ouros | ouros | skipped:_thinky-dump-checked
 Outpacked | outpacked | game:board-digital/outpacked
 Outpacked | outpacked | queue:board-digital
+Overblock | overblock | game:pencil-logic/overblock
 Overblock | overblock | queue:pencil-logic
 overwords calm word puzzle | overwords calm word puzzle | game:word-number/overwords
 overwords infinity | overwords infinity | game:word-number/overwords
@@ -5127,6 +5161,7 @@ pipes | pipes | game:connect-rotate/plumber-pipe-rotation
 Piping Hot | piping hot | game:connect-rotate/piping-hot
 Piping Hot | piping hot | queue:connect-rotate
 pique plume | pique plume | game:hidden-deduction/zicke-zacke-huehnerkacke
+Pit People | pit people | game:tactics/pit-people
 Pit People | pit people | queue:tactics
 pitman | pitman | game:grid-platformer/catrap
 Pix the Cat | pix the cat | game:maze-arcade/pix-the-cat
@@ -5289,6 +5324,7 @@ Project L | project l | game:board-digital/project-l
 Project L | project l | queue:board-digital
 project triangle strategy | project triangle strategy | game:tactics/triangle-strategy
 promontory | promontory | game:pencil-logic/nurimisaki
+Pronoun Palace | pronoun palace | game:word-number/pronoun-palace
 Pronoun Palace | pronoun palace | queue:word-number
 prototype | prototype | game:thinky/stonemans-adventure
 Proverbs | proverbs | skipped:_thinky-dump-checked
@@ -5420,6 +5456,7 @@ qbillion | qbillion | game:push-slide/qbillion
 qc | qc | game:chess-abstract/quantum-chess
 qix | qix | game:maze-arcade/xonix
 Qix | qix | queue:maze-arcade
+qo | qo | game:program-robots/quantum-odyssey
 qos 2 | qos 2 | game:dig-gravity/quarries-of-scred-2
 qos2 | qos2 | game:dig-gravity/quarries-of-scred-2
 Quadrata | quadrata | game:thinky/quadrata
@@ -5431,6 +5468,7 @@ Quantum Chess (Квантові шахи, Cantwell) | quantum chess кванто
 quantum chess remastered | quantum chess remastered | game:chess-abstract/quantum-chess
 quantum chess | quantum chess | game:chess-abstract/quantum-chess
 Quantum Chess | quantum chess | queue:chess-abstract
+Quantum Odyssey | quantum odyssey | game:program-robots/quantum-odyssey
 Quantum Odyssey | quantum odyssey | queue:program-robots
 quantum | quantum | game:chess-abstract/chess-rule-twists
 QuantumPulse 2A | quantumpulse 2a | skipped:_thinky-dump-checked
@@ -5581,7 +5619,9 @@ reflect | reflect | game:pencil-logic/reflect-link
 reflection | reflection | game:hidden-deduction/laser-reflection
 reflectoplasm | reflectoplasm | game:thinky/dr-jelly-and-mr-slime
 Reflector RL (7DRL) | reflector rl 7drl | queue:connect-rotate
+Reflexions (YoYo Games) | reflexions yoyo games | game:connect-rotate/reflexions
 Reflexions (YoYo Games) | reflexions yoyo games | queue:connect-rotate
+reflexions | reflexions | game:connect-rotate/reflexions
 refrain no chika meikyuu to majo no ryodan | refrain no chika meikyuu to majo no ryodan | game:roguelike/labyrinth-of-refrain
 reiner knizias my city | reiner knizias my city | game:board-digital/my-city
 Rejected Hero | rejected hero | queue:push-slide
@@ -5675,6 +5715,8 @@ RoboMind | robomind | game:program-robots/robomind
 RoboMind | robomind | queue:program-robots
 RoboRally | roborally | game:program-robots/roborally
 RoboRally | roborally | queue:program-robots
+robosport for windows | robosport for windows | game:tactics/robosport
+RoboSport | robosport | game:tactics/robosport
 RoboSport | robosport | queue:tactics
 Robot Detour | robot detour | game:connect-rotate/robot-detour
 Robot Detour | robot detour | queue:connect-rotate
@@ -5736,6 +5778,7 @@ Rompers | rompers | queue:maze-arcade
 rondo of deception | rondo of deception | game:tactics/rondo-of-swords
 Rondo of Swords | rondo of swords | game:tactics/rondo-of-swords
 Rondo of Swords | rondo of swords | queue:tactics
+Rondoku | rondoku | game:pencil-logic/rondoku
 Rondoku | rondoku | queue:pencil-logic
 Room to Grow | room to grow | game:push-slide/room-to-grow
 Room to Grow | room to grow | queue:push-slide
@@ -5759,7 +5802,6 @@ rsvp | rsvp | game:word-number/rsvp
 RSVP | rsvp | queue:word-number
 rttr | rttr | game:build-sim/settlers-2
 rubiks puzzle galaxy rush | rubiks puzzle galaxy rush | game:program-robots/rush-two-tribes
-Ruins & Switch | ruins switch | queue:grid-platformer
 rukkuea | rukkuea | game:pencil-logic/look-air
 Rule 110 (елементарні 1D автомати) | rule 110 елементарні 1d автомати | queue:build-sim
 rule 110 | rule 110 | game:build-sim/elementary-cellular-automata
@@ -6022,6 +6064,7 @@ Sil | sil | queue:roguelike
 silent storm sentinels | silent storm sentinels | game:tactics/silent-storm
 Silent Storm | silent storm | game:tactics/silent-storm
 Silent Storm | silent storm | queue:tactics
+Silicon Zeroes | silicon zeroes | game:program-robots/silicon-zeroes
 Silicon Zeroes | silicon zeroes | queue:program-robots
 SILO 7 | silo 7 | game:dig-gravity/silo-7
 SILO 7 | silo 7 | queue:dig-gravity
@@ -6420,6 +6463,7 @@ straights | straights | game:pencil-logic/str8ts
 strands | strands | game:word-number/nyt-connections
 Strata | strata | game:connect-rotate/strata
 Strata | strata | queue:connect-rotate
+Strata-Gems 2 | strata gems 2 | game:thinky/strata-gems-2
 Strata-Gems 2 | strata gems 2 | queue:thinky
 Stratego (Стратего) | stratego стратего | game:hidden-deduction/stratego
 stratego | stratego | game:hidden-deduction/stratego
@@ -6593,6 +6637,7 @@ Sygo (Сіґо) | sygo сіґо | game:chess-abstract/sygo
 sygo | sygo | game:chess-abstract/sygo
 Sygo | sygo | queue:chess-abstract
 sym a pix | sym a pix | game:pencil-logic/tentai-show
+sz | sz | game:program-robots/silicon-zeroes
 szachy heksagonalne | szachy heksagonalne | game:chess-abstract/glinski-hex-chess
 t e | t e | game:board-digital/tigris-and-euphrates
 t engine 4 | t engine 4 | game:roguelike/tales-of-maj-eyal
@@ -6833,7 +6878,6 @@ Tetromino Slide / Tetromino-Rutsch | tetromino slide tetromino rutsch | game:fal
 tetromino slide | tetromino slide | game:falling-match/tetromino-slide
 Teztlotzl | teztlotzl | game:dig-gravity/teztlotzl
 Teztlotzl | teztlotzl | queue:dig-gravity
-Tezzel: The Tilemaker's Tale | tezzel the tilemakers tale | queue:connect-rotate
 tfm | tfm | game:board-digital/terraforming-mars-board
 tft | tft | game:tower-lanes/teamfight-tactics
 tggw | tggw | game:roguelike/infra-arcana
@@ -7011,8 +7055,10 @@ Timesweeper | timesweeper | queue:thinky
 tinies | tinies | game:push-slide/the-brainies
 Tinkle Pit (ティンクルピット) | tinkle pit | game:maze-arcade/tinkle-pit
 Tinkle Pit | tinkle pit | queue:maze-arcade
+Tiny Connections | tiny connections | game:connect-rotate/tiny-connections
 Tiny Connections | tiny connections | queue:connect-rotate
 tiny death star | tiny death star | game:build-sim/tiny-tower-simtower
+Tiny Islands | tiny islands | game:board-digital/tiny-islands
 Tiny Islands | tiny islands | queue:board-digital
 tiny metal full metal rumble | tiny metal full metal rumble | game:tactics/tiny-metal
 Tiny Metal | tiny metal | game:tactics/tiny-metal
@@ -7052,6 +7098,7 @@ Toki Tori 2 | toki tori 2 | queue:grid-platformer
 Toki Tori | toki tori | game:grid-platformer/toki-tori
 Toki Tori | toki tori | queue:grid-platformer
 tom 7 | tom 7 | game:push-slide/escape-tom7
+Tomb of the Bloodletter | tomb of the bloodletter | game:word-number/tomb-of-the-bloodletter
 Tomb of the Bloodletter | tomb of the bloodletter | queue:word-number
 Tomb of the Mask | tomb of the mask | game:push-slide/tomb-of-the-mask
 Tomb of the Mask | tomb of the mask | queue:push-slide
@@ -7098,6 +7145,7 @@ Torres | torres | queue:board-digital
 tortoise | tortoise | game:board-digital/hare-and-tortoise
 torus chess | torus chess | game:chess-abstract/wraparound-chess
 toshio akanuma | toshio akanuma | game:push-slide/panex
+totb | totb | game:word-number/tomb-of-the-bloodletter
 toter winkel | toter winkel | game:pencil-logic/deddoanguru
 tower defense program the fight | tower defense program the fight | game:program-robots/tower-defense-program-the-fight
 tower ii | tower ii | game:build-sim/tiny-tower-simtower
@@ -7157,7 +7205,9 @@ transamerica | transamerica | game:connect-rotate/transamerica
 TransAmerica | transamerica | queue:connect-rotate
 transeuropa | transeuropa | game:connect-rotate/transamerica
 transfer chess | transfer chess | game:chess-abstract/bughouse
+transmission | transmission | game:connect-rotate/transmission-information-age
 Transmission | transmission | skipped:_thinky-dump-checked
+Transmission: Information Age | transmission information age | game:connect-rotate/transmission-information-age
 Transmission: Information Age | transmission information age | queue:connect-rotate
 transport tycoon | transport tycoon | game:build-sim/openttd-rails
 trap sweeper | trap sweeper | game:hidden-deduction/trapsweeper
@@ -7310,7 +7360,6 @@ Ultima / Baroque chess | ultima baroque chess | queue:chess-abstract
 ultima | ultima | game:chess-abstract/baroque-chess
 ultimate adom | ultimate adom | game:roguelike/adom
 Ultimate tic-tac-toe | ultimate tic tac toe | queue:chess-abstract
-UltraNothing | ultranothing | queue:grid-platformer
 umoria | umoria | game:roguelike/angband
 Unblock Me / Parking Jam (мобільні) | unblock me parking jam мобільні | queue:push-slide
 unblock me free | unblock me free | game:push-slide/unblock-me
@@ -7390,6 +7439,7 @@ Vandal Hearts | vandal hearts | queue:tactics
 vandaru h tsu | vandaru h tsu | game:tactics/vandal-hearts
 vanguard storm | vanguard storm | game:tower-lanes/crystal-defenders-vanguard-storm
 vant | vant | game:build-sim/langtons-ant
+Vapormancer | vapormancer | game:roguelike/vapormancer
 Vapormancer | vapormancer | queue:roguelike
 vasebreaker | vasebreaker | game:tower-lanes/pvz-puzzle-modes
 vcb | vcb | game:program-robots/virtual-circuit-board
@@ -7641,6 +7691,7 @@ Wordscapes | wordscapes | queue:word-number
 WordTactics | wordtactics | game:word-number/wordtactics
 WordTactics | wordtactics | queue:word-number
 Wordtris | wordtris | queue:word-number
+Workworkwork | workworkwork | game:thinky/workworkwork
 Workworkwork | workworkwork | queue:thinky
 world processor | world processor | game:program-robots/mindustry-logic
 World's Hardest 15-Puzzle | worlds hardest 15 puzzle | game:thinky/worlds-hardest-15-puzzle
@@ -7664,6 +7715,7 @@ Wumpus world («Світ Вампуса») | wumpus world світ вампус�
 wumpus world | wumpus world | game:program-robots/wumpus-world
 Wumpus world | wumpus world | queue:program-robots
 wumpusworld | wumpusworld | game:program-robots/wumpus-world
+www | www | game:thinky/workworkwork
 x com 1994 | x com 1994 | game:tactics/ufo-enemy-unknown
 x com ufo defense | x com ufo defense | game:tactics/ufo-enemy-unknown
 x com | x com | game:tactics/ufo-enemy-unknown
@@ -7749,6 +7801,7 @@ yoshis egg | yoshis egg | game:falling-match/yoshi-nes
 You Are Key and You Want to Open All the Chests | you are key and you want to open all the chests | queue:push-slide
 You Are The Code | you are the code | game:program-robots/you-are-the-code
 You Are The Code | you are the code | queue:program-robots
+yoyo games | yoyo games | game:connect-rotate/reflexions
 ypp alchemistry | ypp alchemistry | game:connect-rotate/puzzle-pirates-alchemistry
 Yu-Gi-Oh! Dungeon Dice Monsters | yu gi oh dungeon dice monsters | game:tactics/dungeon-dice-monsters
 Yu-Gi-Oh! Dungeon Dice Monsters | yu gi oh dungeon dice monsters | queue:tactics
@@ -7829,6 +7882,8 @@ zzt oop | zzt oop | game:maze-arcade/zzt
 ZZT | zzt | game:maze-arcade/zzt
 ZÈRTZ | z rtz | game:chess-abstract/zertz
 ZÈRTZ | z rtz | queue:chess-abstract
+~~A Rule-Explorer's Adventure~~ | a rule explorers adventure | queue:pencil-logic
+~~Anastomosis~~ | anastomosis | queue:thinky
 ~~Anti-knight / Anti-king (Miracle)~~ | anti knight anti king miracle | queue:pencil-logic
 ~~Bejeweled 1–3 / Blitz~~ | bejeweled 1 3 blitz | queue:falling-match
 ~~Bejeweled Twist~~ | bejeweled twist | queue:falling-match
@@ -7836,6 +7891,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 ~~Bomb puzzles (Zelda: Oracle of Ages)~~ | bomb puzzles zelda oracle of ages | queue:push-slide
 ~~Boulder Dash Construction Kit~~ | boulder dash construction kit | queue:dig-gravity
 ~~Boxxle~~ | boxxle | queue:push-slide
+~~catAnod~~ | catanod | queue:connect-rotate
 ~~Countless Rooms of Death~~ | countless rooms of death | queue:thinky
 ~~Courtyard~~ | courtyard | queue:push-slide
 ~~D-topia~~ | d topia | queue:thinky
@@ -7843,12 +7899,16 @@ ZÈRTZ | z rtz | queue:chess-abstract
 ~~Desktop Dungeons: Rewind~~ | desktop dungeons rewind | queue:roguelike
 ~~DITTORI / He Who Watches~~ | dittori he who watches | queue:thinky
 ~~Dogs Organized Neatly~~ | dogs organized neatly | queue:board-digital
+~~Draw a Loop!~~ | draw a loop | queue:pencil-logic
+~~Dwarfer~~ | dwarfer | queue:grid-platformer
+~~Fresh Milk For Mars~~ | fresh milk for mars | queue:push-slide
 ~~Gridvania~~ | gridvania | queue:grid-platformer
 ~~Hat Tricks: Hare in Box~~ | hat tricks hare in box | queue:thinky
 ~~Heikō~~ | heik | queue:thinky
 ~~Increasingly Cursed Knight Puzzles~~ | increasingly cursed knight puzzles | queue:thinky
 ~~Jelly Is Sticky~~ | jelly is sticky | queue:thinky
 ~~Logicraft~~ | logicraft | queue:thinky
+~~Lyth~~ | lyth | queue:pencil-logic
 ~~Mosa Lina~~ | mosa lina | queue:thinky
 ~~Mystic Tesserae~~ | mystic tesserae | queue:dig-gravity
 ~~Oeuf (increpare)~~ | oeuf increpare | queue:thinky
@@ -7856,15 +7916,18 @@ ZÈRTZ | z rtz | queue:chess-abstract
 ~~ReThink~~ | rethink | queue:connect-rotate
 ~~Rotastic~~ | rotastic | queue:connect-rotate
 ~~Rubik's Race~~ | rubiks race | queue:push-slide
+~~Ruins & Switch~~ | ruins switch | queue:grid-platformer
 ~~Sandwich Sudoku~~ | sandwich sudoku | queue:pencil-logic
 ~~Sepapu~~ | sepapu | queue:thinky
 ~~shapez 2~~ | shapez 2 | queue:build-sim
 ~~Snake Pass~~ | snake pass | queue:maze-arcade
 ~~Swixle~~ | swixle | queue:word-number
 ~~Tetris 99~~ | tetris 99 | queue:falling-match
+~~Tezzel: The Tilemaker's Tale~~ | tezzel the tilemakers tale | queue:connect-rotate
 ~~The Talos Principle~~ | the talos principle | queue:connect-rotate
 ~~Thiruthamizh~~ | thiruthamizh | queue:word-number
 ~~Tower Defence: Back to the Roots 2~~ | tower defence back to the roots 2 | queue:tower-lanes
+~~UltraNothing~~ | ultranothing | queue:grid-platformer
 ~~Wyrmspace Tactics~~ | wyrmspace tactics | queue:roguelike
 ~~Zebra (Einstein) puzzle~~ | zebra einstein puzzle | queue:pencil-logic
 ~~Піддавки~~ | піддавки | queue:chess-abstract
@@ -7963,6 +8026,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 венчур | венчур | game:maze-arcade/venture
 верблюжі перегони | верблюжі перегони | game:board-digital/camel-up
 весна посеред зими | весна посеред зими | game:push-slide/midwinter-springtime
+виття смерті | виття смерті | game:tactics/death-howl
 вишивка хрестиком | вишивка хрестиком | game:pencil-logic/crossstitch
 водогін | водогін | game:connect-rotate/waterworks
 водяний бій | водяний бій | game:program-robots/codingame-soak-overflow
@@ -8186,7 +8250,9 @@ ZÈRTZ | z rtz | queue:chess-abstract
 криптид | криптид | game:hidden-deduction/cryptid
 криптичний кросворд | криптичний кросворд | game:word-number/cryptic-crossword
 крипто | крипто | game:word-number/krypto
+крихітні з єднання | крихітні з єднання | game:connect-rotate/tiny-connections
 крихітні містечка | крихітні містечка | game:board-digital/tiny-towns
+крихітні острови | крихітні острови | game:board-digital/tiny-islands
 кришталеві замки | кришталеві замки | game:maze-arcade/crystal-castles
 кролячий лабіринт | кролячий лабіринт | game:grid-platformer/rabi-laby
 кросворд без схеми | кросворд без схеми | game:word-number/diagramless-crossword
@@ -8328,6 +8394,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 неперервне життя | неперервне життя | game:build-sim/lenia
 нердл | нердл | game:word-number/nerdle
 нерівності | нерівності | game:pencil-logic/futoshiki
+нитка | нитка | game:connect-rotate/filament
 нова луна | нова луна | game:board-digital/nova-luna
 нонданго | нонданго | game:pencil-logic/nondango
 нурі мейз | нурі мейз | game:pencil-logic/nuri-maze
@@ -8387,6 +8454,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 пентопія | пентопія | game:pencil-logic/pentopia
 пенультима | пенультима | game:hidden-deduction/penultima
 пеппер ii | пеппер ii | game:maze-arcade/pepper-ii
+передача | передача | game:connect-rotate/transmission-information-age
 перекотиполе | перекотиполе | game:chess-abstract/tumbleweed
 перетин | перетин | game:pencil-logic/kouchoku
 перетин лише під прямим кутом | перетин лише під прямим кутом | game:pencil-logic/kouchoku
@@ -8638,6 +8706,7 @@ ZÈRTZ | z rtz | queue:chess-abstract
 фростпанк | фростпанк | game:build-sim/frostpunk
 футбол на бумаге | футбол на бумаге | game:chess-abstract/paper-soccer
 футбол на папері | футбол на папері | game:chess-abstract/paper-soccer
+фіорди | фіорди | game:board-digital/fjords
 хайсу | хайсу | game:pencil-logic/haisu
 хакенбуш | хакенбуш | game:connect-rotate/hackenbush
 хальма | хальма | game:chess-abstract/halma-chinese-checkers
