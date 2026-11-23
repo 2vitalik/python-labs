@@ -6,9 +6,9 @@ from collections import defaultdict
 from fastapi import APIRouter, Depends, HTTPException
 
 import templates
-from core.deps import active_user
 from core.models.history import Change
 from core.models.user import Status, User
+from insides import insider
 from models.base_game import BaseGame
 from models.game import Claim, Game, Part
 from models.rule import Rule
@@ -20,7 +20,7 @@ locks = defaultdict(asyncio.Lock)  # a double click would pour twice
 
 
 @router.post("/{slug}/sandbox")
-async def reset_sandbox(slug: str, user: User = Depends(active_user)):
+async def reset_sandbox(slug: str, user: User = Depends(insider)):
     """A clean copy of the etalon `slug`, whatever the old copy held or was based on."""
     t = templates.load(slug)
     if not t:
@@ -39,7 +39,7 @@ async def reset_sandbox(slug: str, user: User = Depends(active_user)):
 
 
 @router.get("/{slug}/sandbox")
-async def get_sandbox(slug: str, user: User = Depends(active_user)):
+async def get_sandbox(slug: str, user: User = Depends(insider)):
     game = await Game.find_one(Game.owner == sandbox_owner(user.email))
     if not game or game.base_game != slug:
         raise HTTPException(404, "Пісочницю не відкрито.")

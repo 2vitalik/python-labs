@@ -6,13 +6,14 @@ from pydantic import BaseModel
 
 from core.models.history import record
 from core.models.user import User
+from insides import insider
 from models.game import Game, Part
 from models.rule import Rule
 from parts_clean import clean_states
 from routes.my_game import author, my_game
 from routes.my_parts import get_part
 
-router = APIRouter(prefix="/api/my/game/parts")
+router = APIRouter(prefix="/api/my/game/parts", dependencies=[Depends(insider)])
 
 
 class RenameIn(BaseModel):

@@ -11,6 +11,7 @@ from bot import game_alerts
 from core.deps import admin_user
 from core.models.history import record, record_new
 from core.models.user import User
+from insides import insider
 from models.game import CLAIM_STATUSES, Claim, Game
 from models.task import Task
 from models.video import NEEDS, Video
@@ -73,7 +74,7 @@ async def put_note(game: Game, slot: str, doc: Video | None, note: str, user: Us
     return doc
 
 
-@router.put("/my/game/videos/{slot}")
+@router.put("/my/game/videos/{slot}", dependencies=[Depends(insider)])
 async def put_link(slot: str, data: LinkIn, tasks: BackgroundTasks, game: Game = Depends(my_game), user: User = Depends(author)):
     """The same link again changes its note; another one is a new version. No link — the row's own note."""
     if in_sandbox(user):

@@ -5,11 +5,12 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile
 import uploads
 from core.models.history import record
 from core.models.user import User
+from insides import insider
 from models.game import Game
 from routes.my_game import author, in_sandbox, my_game
 from routes.my_parts import get_part
 
-router = APIRouter(prefix="/api/my/game/parts")
+router = APIRouter(prefix="/api/my/game/parts", dependencies=[Depends(insider)])
 
 
 @router.post("/{id}/screenshot")

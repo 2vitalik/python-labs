@@ -7,13 +7,14 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 import game_log
 from core.deps import active_user
 from core.models.user import Status, User
+from insides import insider
 from models.game import Game
 from routes.student_games import visible_owner
 
 router = APIRouter(prefix="/api/students")
 
 
-@router.get("/{nick}/game/history")
+@router.get("/{nick}/game/history", dependencies=[Depends(insider)])
 async def game_history(nick: str, before: datetime | None = None, limit: int = Query(50, ge=1, le=200),
                        who: Literal["", "student", "staff"] = "", user: User = Depends(active_user)):
     """Newest first; `before` — `at` of the last row seen, for the next page; `who` — the owner's own changes or everyone

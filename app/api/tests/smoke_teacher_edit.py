@@ -21,6 +21,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import main  # noqa: E402
 import uploads  # noqa: E402
 from core.config import settings  # noqa: E402
+settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 100
 GAME, PARTS, RULES, CLAIMS = "/api/my/game", "/api/my/game/parts", "/api/my/game/rules", "/api/my/claims"

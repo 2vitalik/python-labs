@@ -18,6 +18,7 @@ subprocess.run([sys.executable, "catalog_io.py", "import"], check=True, capture_
 
 from core.config import settings
 from fastapi.testclient import TestClient
+settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 
 import main
 import scan

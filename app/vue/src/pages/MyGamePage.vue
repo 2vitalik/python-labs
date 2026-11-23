@@ -7,13 +7,16 @@ import Icon from '@core/components/Icon.vue'
 import GameEditor from '../components/GameEditor.vue'
 import GameHead from '../components/GameHead.vue'
 import MyGameForm from '../components/MyGameForm.vue'
+import MyGameLockedForm from '../components/MyGameLockedForm.vue'
 import { loadCatalog } from '../catalog.js'
+import { insides } from '../insides.js'
 import { loadMyGame, myClaims, myCoins, myGame, myParts, myRules, myTasks, myVideos, reloadInsides } from '../myGame.js'
 import { useForm } from '@core/form.js'
 import { user } from '@core/user.js'
 import { wideOf } from '@core/wide.js'
 
-// the student's game: base, title, description — then its description proper: the base sections and the features turned on
+// the student's game: base, title, description — then its description proper: the base sections and the features turned on;
+// while the insides are locked for the reader (T407) — the head alone, in the form the site had before them
 const loaded = ref(false)
 const wide = wideOf('game').on
 const { form, dirty, changed, saved, error, fill, save, reset } = useForm({ title: '', base_game: '', base_custom: '', description: '' })
@@ -55,14 +58,15 @@ onMounted(async () => {
     <Crumbs :items="['Моя гра']">
       <RouterLink to="/students?view=cards" class="btn btn-outline-secondary btn-sm"><Icon name="gamepad" /> Ігри студентів</RouterLink>
     </Crumbs>
-    <GameHead :game="myGame" title="Моя гра" :checks="!myGame" :rename>
+    <GameHead :game="myGame" title="Моя гра" :checks="!myGame || !insides" :rename="insides ? rename : undefined">
       <RouterLink v-if="myGame" :to="`/students/${nick}`" class="ms-auto small text-nowrap">Як це бачать інші →</RouterLink>
-      <RouterLink v-if="myGame" to="/my/game/history" class="small text-nowrap" title="Хто що змінював у грі"><Icon name="clock" /> Історія</RouterLink>
+      <RouterLink v-if="myGame && insides" to="/my/game/history" class="small text-nowrap" title="Хто що змінював у грі"><Icon name="clock" /> Історія</RouterLink>
     </GameHead>
-    <p v-if="!myGame" class="text-secondary">Обери основу з каталогу або опиши свою, дай назву — і гра твоя. Далі опишеш основне — сутності, правила, вікна й код, а решту відкриєш, коли знадобиться.</p>
-    <MyGameForm v-model="form" :dirty :changed :saved :error :fresh="!myGame" @save="submit" @reset="reset" />
+    <p v-if="!myGame" class="text-secondary">Обери основу з каталогу або опиши свою, дай назву — і гра твоя.<template v-if="insides"> Далі опишеш основне — сутності, правила, вікна й код, а решту відкриєш, коли знадобиться.</template></p>
+    <MyGameForm v-if="insides" v-model="form" :dirty :changed :saved :error :fresh="!myGame" @save="submit" @reset="reset" />
+    <MyGameLockedForm v-else v-model="form" :dirty :saved :error :fresh="!myGame" @save="submit" />
     </div>
-    <GameEditor v-if="myGame" :game="myGame" :parts="myParts" :claims="myClaims" :rules="myRules" :tasks="myTasks" :coins="myCoins" :videos="myVideos"
+    <GameEditor v-if="myGame && insides" :game="myGame" :parts="myParts" :claims="myClaims" :rules="myRules" :tasks="myTasks" :coins="myCoins" :videos="myVideos"
                 editable :nick :reload="() => loadMyGame(true)" />
   </div>
 </template>

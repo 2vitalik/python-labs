@@ -26,6 +26,7 @@ import catalog_io  # noqa: E402
 import main  # noqa: E402
 from core.config import settings  # noqa: E402
 from pricing import factor, worth  # noqa: E402
+settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 
 CLAIMS = "/api/my/claims"
 STEPS = [[3, 1], [10, 0.5], [0, 0.25]]

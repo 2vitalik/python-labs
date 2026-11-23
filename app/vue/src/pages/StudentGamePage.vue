@@ -10,6 +10,7 @@ import GameHead from '../components/GameHead.vue'
 import Md from '@core/components/Md.vue'
 import StudentPager from '../components/StudentPager.vue'
 import { loadCatalog } from '../catalog.js'
+import { insides } from '../insides.js'
 import { studentsCrumbs } from '@core/students.js'
 import { editing, setEditing } from '../teacher.js'
 import { useTitle } from '@core/title.js'
@@ -18,7 +19,8 @@ import { wideOf } from '@core/wide.js'
 
 // a student's game as others see it — the passport: head, description, then the same sections as the editor, read-only;
 // the teacher accepts or returns claims right here, edits the game in the student's stead («Редагувати», T282 Б: the
-// history signs it with the teacher's name) and pages through the list they came from
+// history signs it with the teacher's name) and pages through the list they came from. A reader the insides are locked
+// for (T407) sees the head and the description
 const route = useRoute()
 const nick = computed(() => route.params.nick)  // paging keeps the page and changes the nick
 const data = ref(null)
@@ -64,7 +66,7 @@ onMounted(async () => {
         <RouterLink v-if="data.mine" to="/my/game" class="ms-auto small text-nowrap"><Icon name="pencil" /> Редагувати в «Моїй грі»</RouterLink>
         <button v-if="canEdit && !editor" type="button" class="btn btn-sm btn-outline-secondary text-nowrap"
                 title="Правити гру за студента: в історії зміни підписані твоїм іменем" @click="setEditing(nick)"><Icon name="pencil" /> Редагувати</button>
-        <RouterLink v-if="admin || data.mine" :to="`/students/${nick}/history`" class="small text-nowrap" :class="{ 'ms-auto': !data.mine }"
+        <RouterLink v-if="admin || (data.mine && insides)" :to="`/students/${nick}/history`" class="small text-nowrap" :class="{ 'ms-auto': !data.mine }"
                     title="Хто що змінював у грі"><Icon name="clock" /> Історія</RouterLink>
       </GameHead>
       <Md v-if="data.game.description" :text="data.game.description" class="mb-3" />
@@ -73,7 +75,7 @@ onMounted(async () => {
         <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" @click="setEditing('')">Вийти</button>
       </div>
       </div>
-      <GameEditor :key="nick" :game="data.game" :parts="data.parts" :claims="data.claims" :rules="data.rules" :tasks="data.tasks"
+      <GameEditor v-if="insides" :key="nick" :game="data.game" :parts="data.parts" :claims="data.claims" :rules="data.rules" :tasks="data.tasks"
                   :coins="data.coins" :videos="data.videos" :editable="editor" :judge="admin && !data.mine" :nick :reload />
     </template>
   </div>

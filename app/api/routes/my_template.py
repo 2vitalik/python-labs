@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 import templates
 from core.models.user import User
+from insides import insider
 from models.game import Game
 from routes.my_game import author, in_sandbox, my_game
 
@@ -19,7 +20,7 @@ async def list_templates():
     return templates.all_summaries()
 
 
-@router.post("/api/my/game/template")
+@router.post("/api/my/game/template", dependencies=[Depends(insider)])
 async def apply_template(data: TemplateIn, game: Game = Depends(my_game), user: User = Depends(author)):
     if in_sandbox(user):
         raise HTTPException(403, "Пісочниця — вже копія зразка: щоб почати наново, натисни «Скинути».")

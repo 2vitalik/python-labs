@@ -30,6 +30,7 @@ const shown = computed(() => grouped.value.reduce((n, z) => n + z.subs.reduce((m
 
 const SHOW_TASKS = false  // «Завдання гри» hidden until the catalog has enough per-game cards (T125 п. 44)
 const etalon = ref(null)  // the classic version described the way students describe theirs; absent for a base without one
+// and for a reader the game's insides are locked for (the API answers null, T407)
 // the teacher changes the title and the line under it where they read (T306); the rest — on the edit page. The server
 // takes a game whole: the rest goes back as the catalog holds it, and its answer takes the game's place there
 const admin = computed(() => user.value?.status === 'admin')

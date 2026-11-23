@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { asked } from './asked.js'
 import { aliasesOf, kidsOf, tasks, zones } from './catalog.js'
 import { askedKids, isMore, stateOf, withAsked } from './coreMode.js'
+import { insides } from './insides.js'
 import { norm } from '@core/search.js'
 
 // the filter of a catalog not on /tasks (T318, CatalogWindow): its state lives in an object, not in the address —
@@ -17,11 +18,12 @@ export function useTaskQuery() {
   return computed(() => (local ? local.q : route.query.q) || '')
 }
 // «Основа · За запитом · Усі» (coreMode.js): its state — the window's own or the page's; whether the cards «за запитом» wait
-// behind their rows now (a search by words finds among all of them) or are all there is
+// behind their rows now (a search by words finds among all of them) or are all there is; a reader the insides are locked for
+// (T407) has the whole catalog, whatever the choice their browser remembers
 export function useCardsMode() {
   const s = stateOf(inject(KEY, null))
   const q = useTaskQuery()
-  return { s, coreOnly: computed(() => s.show === 'core' && !q.value), askedOnly: computed(() => s.show === 'asked') }
+  return { s, coreOnly: computed(() => insides.value && s.show === 'core' && !q.value), askedOnly: computed(() => insides.value && s.show === 'asked') }
 }
 
 export function useTaskFilter(fixedGame = '') {

@@ -26,6 +26,7 @@ import main  # noqa: E402
 from ai import client, context, normalize, prompt  # noqa: E402
 from core.config import settings  # noqa: E402
 from models.game import Game  # noqa: E402
+settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 
 AI, PARTS = "/api/my/game/ai", "/api/my/game/parts"
 EX = json.loads(Path("ai/examples.json").read_text())[1]

@@ -9,12 +9,13 @@ from pydantic import BaseModel
 
 from ai import apply, describe, limits, op_run
 from core.models.user import User
+from insides import insider
 from models.draft import Draft
 from models.game import Game, Part
 from models.rule import Rule
 from routes.my_game import author, my_game
 
-router = APIRouter(prefix="/api/my/game/ai")
+router = APIRouter(prefix="/api/my/game/ai", dependencies=[Depends(insider)])
 
 
 class TextIn(BaseModel):

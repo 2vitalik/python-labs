@@ -21,6 +21,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import main  # noqa: E402
 from core.config import settings  # noqa: E402
 from moments import scenes  # noqa: E402
+settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 
 GAME, PARTS, H = "/api/my/game", "/api/my/game/parts", "/api/students/stud/game/history"
 BASE = {"title": "Лабіринт", "base_custom": "своя"}

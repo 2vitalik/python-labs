@@ -27,6 +27,7 @@ import features  # noqa: E402
 import main  # noqa: E402
 from claims_clean import WHY  # noqa: E402
 from core.config import settings  # noqa: E402
+settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 
 CLAIMS, ASKS, EXTRAS = "/api/my/claims", "/api/asks", "/api/my/game/extras"
 WHY_OK = "  Гравець зберігає гру клавішею S і продовжує з того ж місця  "

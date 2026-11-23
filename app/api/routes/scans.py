@@ -7,6 +7,7 @@ from core.models.user import User
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
+from insides import insider
 from models.game import Game
 from models.scan import Scan
 from models.task import Task
@@ -56,13 +57,13 @@ async def student_scan(nick: str, user: User = Depends(editor_user)):
     return await view(user, owner.email, await Game.find_one(Game.owner == owner.email))
 
 
-@router.get("/api/my/scan")
+@router.get("/api/my/scan", dependencies=[Depends(insider)])
 async def my_scan(game: Game = Depends(my_game), user: User = Depends(author)):
     """Under `X-Game-Of` — the student's code and game, through the teacher's eyes."""
     return await view(user, game.owner, game)
 
 
-@router.post("/api/my/scan/claims")
+@router.post("/api/my/scan/claims", dependencies=[Depends(insider)])
 async def claim_scan(data: ClaimsIn, tasks: BackgroundTasks, game: Game = Depends(my_game), user: User = Depends(author)):
     can = await gate(user, game.owner, game)
     if not can["see"]:

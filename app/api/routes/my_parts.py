@@ -9,6 +9,7 @@ import uploads
 from bot import game_alerts
 from core.models.history import record, record_delete, record_new
 from core.models.user import User
+from insides import insider
 from models.game import Claim, Game, Part
 from models.rule import Rule
 from models.task import Task
@@ -18,7 +19,7 @@ from routes.my_game import author, my_game
 from routes.my_rules import drop_rule
 from zones import kind_of
 
-router = APIRouter(prefix="/api/my/game/parts")
+router = APIRouter(prefix="/api/my/game/parts", dependencies=[Depends(insider)])
 
 
 class PartIn(BaseModel):

@@ -32,6 +32,11 @@ def coins_of(claims: list[Claim], tasks: list[Task]) -> dict:
     return out
 
 
+def head(game: Game) -> dict:
+    """The same shape with the game's head alone: for a reader its insides are locked for (insides.py)."""
+    return {"game": game.api(), "parts": [], "claims": [], "rules": [], "coins": coins_of([], []), "tasks": {}}
+
+
 async def passport(game: Game) -> dict:
     parts = await Part.find(Part.game == game.id).sort("order", "created_at").to_list()
     claims = await Claim.find(Claim.game == game.id).sort("created_at").to_list()

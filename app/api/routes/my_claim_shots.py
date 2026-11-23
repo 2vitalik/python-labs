@@ -5,11 +5,12 @@ from fastapi import APIRouter, Depends, HTTPException, UploadFile
 import uploads
 from core.models.history import record
 from core.models.user import User
+from insides import insider
 from models.game import Game
 from routes.my_claims import get_claim
 from routes.my_game import author, in_sandbox, my_game
 
-router = APIRouter(prefix="/api/my/claims")
+router = APIRouter(prefix="/api/my/claims", dependencies=[Depends(insider)])
 MAX = 3
 
 

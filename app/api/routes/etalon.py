@@ -3,9 +3,11 @@ poured from data/catalog/templates/<slug>.yaml when first asked and again once t
 Nobody's game: no user has such an email, so the gallery, the table and «Моя гра» never meet it; the pour leaves no history."""
 import asyncio
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
+import insides
 import templates
+from core.deps import viewer
 from core.models.history import Change
 from core.models.user import Status, User
 from models.base_game import BaseGame
@@ -40,6 +42,9 @@ async def etalon(slug: str) -> Game:
 
 
 @router.get("/{slug}/etalon")
-async def get_etalon(slug: str):
-    """Open to anyone, a guest too: the same shape as a student's game, without the student."""
+async def get_etalon(slug: str, user: User | None = Depends(viewer)):
+    """The same shape as a student's game, without the student. Open to anyone, a guest too — once the insides are open to
+    students; until then to those they are open to, and nothing (null) to the rest: the page shows no sample (T407)."""
+    if not insides.reads(user):
+        return None
     return await passport(await etalon(slug))

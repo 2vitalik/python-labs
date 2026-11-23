@@ -13,11 +13,14 @@ from core.models.history import record
 from core.models.user import Status, User
 
 router = APIRouter()
+EXTRAS = []  # a site's own keys of /api/me: functions `user → dict` (python: whether a game's insides are open to them)
 
 
 async def me_data(user: User, link: bool = True) -> dict:
     """`link=False` — a real student seen by an admin: their bot link would bind the admin's Telegram to them."""
     data = user.api()
+    for extra in EXTRAS:
+        data |= extra(user)
     if link and user.status != Status.pending and settings.tg_bot_name:
         if not user.tg_token:
             user.tg_token = secrets.token_urlsafe(16)

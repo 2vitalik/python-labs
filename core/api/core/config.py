@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     zoom_account_id: str = ""  # a Server-to-Server OAuth app in Zoom Marketplace (T221): attendance of a lesson from its meeting
     zoom_client_id: str = ""
     zoom_client_secret: str = ""  # all three empty = «Оновити із Zoom» says it is not set up
+    game_insides: str = "admin"  # a game beyond its head — entities, rules, windows, cards, the AI (T407): admin — the teacher and test students · students
     code_claims: str = "off"  # claims from code (T401): off · admin · map — students see what was found, a claim wants their own line · defense — one click for those who defended · all
     ai_describe: str = "off"  # «Описати словами» (T291 §14): off · admin — the teacher only · students — every active user
     ai_model: str = "claude-opus-5-5"  # the pick of the three measured on the etalons (T292): the fewest proposals to fix by hand

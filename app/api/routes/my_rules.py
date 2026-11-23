@@ -6,12 +6,13 @@ import uploads
 from bot import game_alerts
 from core.models.history import record, record_delete, record_new
 from core.models.user import User
+from insides import insider
 from models.game import Claim, Game, Part
 from models.rule import Rule
 from models.vocab import CONDITIONS, EFFECTS, OPTIONS, SIDES, TRIGGERS
 from routes.my_game import author, my_game
 
-router = APIRouter(prefix="/api/my/game/rules")
+router = APIRouter(prefix="/api/my/game/rules", dependencies=[Depends(insider)])
 
 
 class RuleIn(BaseModel):

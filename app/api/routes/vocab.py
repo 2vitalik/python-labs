@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 
 import features
 import grading
+import insides
 import options
 from core.config import settings
 from core.deps import viewer
@@ -18,7 +19,7 @@ async def get_vocab(user: User | None = Depends(viewer)):
     and from the catalog — entity roles, stats, the field's options; the page's features — which are closed, and to whom it matters."""
     admin = options.is_admin(user)
     cat = await options.catalog(admin)
-    seen = settings.grade_scale == "open" or admin
+    seen = admin or (settings.grade_scale == "open" and insides.opened(user))  # the scale goes with the wallet (T407)
     return vocab() | await options.described(cat) | {
         "kinds": KINDS, "features": {"all": list(features.EXTRAS), "closed": await features.closed(), "free": admin},
         "grade": {"wood": grading.WOOD, "scale": grading.SCALE if seen else [], "draft": settings.grade_scale != "open",

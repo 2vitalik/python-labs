@@ -9,6 +9,7 @@ from bot import game_alerts
 from claims_clean import clean_params, clean_why
 from core.models.history import record, record_delete, record_new
 from core.models.user import Status, User
+from insides import insider
 from models.game import Claim, Game
 from models.rule import Rule
 from models.task import Task
@@ -17,7 +18,7 @@ from routes.my_game import author, in_sandbox, my_game
 from routes.my_parts import part_of
 from zones import kind_of, misplaced
 
-router = APIRouter(prefix="/api/my/claims")
+router = APIRouter(prefix="/api/my/claims", dependencies=[Depends(insider)])
 HELD = "Ця заявка тримається сама: зміни тип, параметр чи властивість."
 DRAWN = "Ця картка заявляється сама, щойно намалюєш: мапу — у формі рівня, кадри — в секції «Розкадровка»."
 

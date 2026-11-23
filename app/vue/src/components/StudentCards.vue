@@ -5,10 +5,11 @@ import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
 import { getGames } from '../api.js'
 import { games } from '../catalog.js'
+import { insides } from '../insides.js'
 import { lookAs, user } from '@core/user.js'
 
 // /students as a gallery: who picked which game — and its cover, once a window has a screenshot; the counters of the
-// description are everyone's since the insides opened (T259); the admin also sees what is accepted, what waits for
+// description are everyone's the insides are open to (T259, T407); the admin also sees what is accepted, what waits for
 // their word (⏳) and has «👁» — straight into the student's own «Моя гра» as them
 defineProps({ students: Array })
 const admin = computed(() => user.value?.status === 'admin')
@@ -42,7 +43,7 @@ if (!games.value.length) getGames().then((g) => (games.value = g))
           <div v-if="s.game.id" class="mt-1">
             🎮 {{ s.game.title }}
             <div class="text-secondary small">основа: {{ baseText(s.game) }}</div>
-            <div v-if="counts(s.game)" class="text-secondary small">{{ counts(s.game) }}<span v-if="admin && s.game.accepted" class="text-success"> · ✓ {{ s.game.accepted }}</span><span
+            <div v-if="insides && counts(s.game)" class="text-secondary small">{{ counts(s.game) }}<span v-if="admin && s.game.accepted" class="text-success"> · ✓ {{ s.game.accepted }}</span><span
               v-if="admin && s.game.waiting" class="wait" :title="waits(s.game.waiting)"> · ⏳ {{ s.game.waiting }}</span></div>
           </div>
           <div v-else class="text-secondary mt-1">Гру ще не обрано</div>

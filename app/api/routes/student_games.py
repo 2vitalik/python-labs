@@ -2,6 +2,7 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
+import insides
 import options
 import pace
 import videos
@@ -15,7 +16,7 @@ from grading import wood
 from models.game import CLAIM_STATUSES, Claim, Game, Part
 from models.rule import Rule
 from models.task import Task
-from passport import coins_of, passport
+from passport import coins_of, head, passport
 
 router = APIRouter(prefix="/api/students")
 
@@ -66,6 +67,8 @@ async def student_game(nick: str, user: User = Depends(active_user)):
     game = await Game.find_one(Game.owner == owner.email)
     if not game:
         return {"student": owner.person(), "game": None}  # the student is there, the game is yet to come
+    if not insides.opened(user):
+        return head(game) | {"student": owner.person(), "mine": game.owner == user.email, "videos": []}
     p = await passport(game)
     if options.is_admin(user) or (game.owner == user.email and settings.grade_scale == "open"):  # who sees the grade sees its pace
         p["coins"]["trail"] = await pace.trail(game, owner)

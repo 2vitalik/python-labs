@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import Icon from '@core/components/Icon.vue'
 import { games, ruShown, setRuShown } from '../catalog.js'
 import { setShow } from '../coreMode.js'
+import { insides } from '../insides.js'
 import { useTaskFilter } from '../taskFilter.js'
 import { isUnfolded, unfoldAll } from '../unfold.js'
 import { user } from '@core/user.js'
@@ -23,7 +24,7 @@ const MODES = [
   <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
     <input :value="f.q" class="form-control form-control-sm w-auto flex-grow-1" style="max-width: 28rem"
            placeholder="Пошук: назва, інші назви будь-якою мовою, опис…" @input="set({ q: $event.target.value })">
-    <div class="btn-group btn-group-sm" role="group" aria-label="які картки показати">
+    <div v-if="insides" class="btn-group btn-group-sm" role="group" aria-label="які картки показати">
       <button v-for="[show, label, tip] in MODES" :key="show" type="button" class="btn" :class="mode.show === show ? 'btn-secondary' : 'btn-outline-secondary'"
               :aria-pressed="mode.show === show" :title="tip" @click="setShow(mode, show)">{{ label }}</button>
     </div>

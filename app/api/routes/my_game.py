@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 import auto_claims
 import features
+import insides
 from bot import game_alerts
 from core.deps import active_user
 from core.models.history import Change, record, record_new
@@ -51,6 +52,8 @@ async def author(request: Request, user: User = Depends(active_user)):
     if not request.headers.get(SANDBOX):
         yield user
         return
+    if not insides.opened(user):
+        raise HTTPException(403, insides.SHUT)
     me = User(email=sandbox_owner(user.email), status=Status.student, test=True)
     try:
         yield me
@@ -92,8 +95,9 @@ def clean_phases(phases: list[str]) -> list[str]:
     return out
 
 
-async def clean(data: GameIn) -> dict:
-    d = data.model_dump()
+async def clean(data: GameIn, user: User) -> dict:
+    """While the insides are locked for the writer, the head alone is theirs to write: the rest stays as it is."""
+    d = data.model_dump(include=None if insides.opened(user) else set(insides.HEAD))
     d["title"] = d["title"].strip()
     if not d["title"]:
         raise HTTPException(422, "Назва — обовʼязкова.")
@@ -102,6 +106,8 @@ async def clean(data: GameIn) -> dict:
             raise HTTPException(422, "Немає такої гри-основи в каталозі.")
     elif not d["base_custom"].strip():
         raise HTTPException(422, "Обери гру-основу з каталогу або опиши свою.")
+    if "phases" not in d:
+        return d
     d["phases"] = clean_phases(d["phases"])
     if d["moments"] is None:
         del d["moments"]
@@ -122,7 +128,7 @@ async def create_game(data: GameIn, request: Request, tasks: BackgroundTasks, us
         raise HTTPException(403, "Створити гру за студента не можна — лише редагувати наявну.")
     if await Game.find_one(Game.owner == user.email):
         raise HTTPException(409, "Гра вже створена — вона в тебе одна.")
-    game = Game(owner=user.email, **await clean(data))
+    game = Game(owner=user.email, **await clean(data, user))
     await game.insert()
     await record_new(game, actor=user.email)
     if game.moments:
@@ -134,7 +140,7 @@ async def create_game(data: GameIn, request: Request, tasks: BackgroundTasks, us
 @router.put("")
 async def update_game(data: GameIn, tasks: BackgroundTasks, game: Game = Depends(my_game),
                       user: User = Depends(author)):
-    d = await clean(data)
+    d = await clean(data, user)
     if in_sandbox(user) and d["base_game"] != game.base_game:  # X-Sandbox names the base: another one would lock the copy out
         raise HTTPException(422, "У пісочниці основа не міняється — це копія зразка.")
     if changes := await record(game, d, actor=user.email):
@@ -144,7 +150,7 @@ async def update_game(data: GameIn, tasks: BackgroundTasks, game: Game = Depends
     return game.api()
 
 
-@router.put("/extras")
+@router.put("/extras", dependencies=[Depends(insides.insider)])
 async def set_extras(data: ExtrasIn, game: Game = Depends(my_game), user: User = Depends(author)):
     """The features turned on (T319). A closed one a student cannot add, only keep what the game had before it closed."""
     if bad := [x for x in data.extras if x not in features.EXTRAS]:

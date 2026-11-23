@@ -6,6 +6,7 @@ import { asked } from '../asked.js'
 import { COINS, kidsOf, STATUSES } from '../catalog.js'
 import { isMore } from '../coreMode.js'
 import { useGameCtx } from '../gameCtx.js'
+import { insides } from '../insides.js'
 import { hl, norm } from '@core/search.js'
 import { useCardsMode, useTaskQuery } from '../taskFilter.js'
 import { saveTask } from '../taskForm.js'
@@ -68,7 +69,7 @@ watch(order, (o) => { if (covers(scope.value)) open.value = o.open })
           <span v-html="hl(task.title, q)"></span>
         </InlineText>
         <span v-if="task.tags.includes('algo')" class="ms-1" title="алгоритмічне — золото">⭐</span>
-        <TierBadge :task class="ms-1" />
+        <TierBadge v-if="insides" :task class="ms-1" />
         <span v-if="admin && task.status !== 'active'"
               class="badge text-bg-light border text-secondary fw-normal ms-1">{{ STATUSES[task.status] }}</span>
         <span v-if="isAsked" class="ask-tag ms-1"
