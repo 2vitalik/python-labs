@@ -246,7 +246,7 @@
 
 | Назва | рік | чим нова для корпусу | лінк-⭐ | інші лінки | пріоритет |
 |---|---|---|---|---|---|
-| D-topia | 2026 | числові сітки: блок +1 за крок до значення виходу, лінії-суми, зсув сітки | https://store.steampowered.com/app/1895460/ | https://www.nintendoworldreport.com/review/75486/d-topia-switch-2-review · https://www.shacknews.com/article/150322/d-topia-review-score | 2 |
+| ~~D-topia~~ | 2026 | числові сітки: блок +1 за крок до значення виходу, лінії-суми, зсув сітки | https://store.steampowered.com/app/1895460/ | https://www.nintendoworldreport.com/review/75486/d-topia-switch-2-review · https://www.shacknews.com/article/150322/d-topia-review-score · ⊘ 2026-11-23: нема відкритого джерела правил; опис рядка джерела не підтверджують (пачка K002) | 2 |
 | DROD: Journey to Rooted Hold | 2005 | сиквел DROD (drod.md — лише набір KDD): 17 монстрів, 15 елементів — зілля, вибухівка, тунелі | https://store.steampowered.com/app/422181/ | https://forum.caravelgames.com/viewsiteboard.php?b=59 | 2 |
 | DROD: The Second Sky | 2014 | сиквел DROD: понад 12 нових елементів — нова зброя й монстри, мапи-континенти | https://store.steampowered.com/app/351320/ | https://forum.caravelgames.com/viewsiteboard.php?b=59 | 2 |
 | A Confusing Map | 2025 | намалювати карту маршруту за навмисно розмитими текстовими вказівками оповідача (сітка ?) | https://ludipe.itch.io/a-confusing-map | https://confoundingcalendar.itch.io/ | 3 |
