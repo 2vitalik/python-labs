@@ -250,9 +250,9 @@ Norinori, Kurotto, Coral, Kurochute, Mannequin Gate, Canal View, Ant Mill, Choco
 | Logic Bombs | 2025 | бомби на полі: вибух кожної має зачепити рівно задану кількість ворогів | https://store.steampowered.com/app/3816700/Logic_Bombs/ | https://www.youtube.com/results?search_query=Logic+Bombs+Matthewmatosis | 2 |
 | Rondoku | 2025 | числа в кругових діаграмах за трьома правилами, сусідні — не послідовні (?) | https://store.steampowered.com/app/3791600/Rondoku/ | — | 3 |
 | Tatami | 2025 | поділ на прямокутники заданої площі; далі жовті клітини віднімають, від'ємні суми | https://apps.apple.com/us/app/tatami/id6575395532 | — | 3 |
-| Draw a Loop! | 2025 | одна сторінка: петля на сітці без інструкцій, правило з єдиності, плюс секрет | https://xxuurruuii.itch.io/draw-a-loop | — | 3 |
-| Lyth | 2025 | PDF без інструкцій: точки, числа, літери — правило виводиш з єдиності розвʼязку | https://xxuurruuii.itch.io/lyth | — | 3 |
-| A Rule-Explorer's Adventure | 2025 | PDF без інструкцій за пазлом FDUPH; за описом — у кожного пазла рівно два розвʼязки | https://xxuurruuii.itch.io/a-rule-explorers-adventure | — | 3 |
+| ~~Draw a Loop!~~ | 2025 | одна сторінка: петля на сітці без інструкцій, правило з єдиності, плюс секрет | https://xxuurruuii.itch.io/draw-a-loop | — · ⊘ 2026-11-23: правила навмисно приховані, вивести не вдалось (пачка K016) | 3 |
+| ~~Lyth~~ | 2025 | PDF без інструкцій: точки, числа, літери — правило виводиш з єдиності розвʼязку | https://xxuurruuii.itch.io/lyth | — · ⊘ 2026-11-23: правила навмисно приховані, вивести не вдалось (пачка K016) | 3 |
+| ~~A Rule-Explorer's Adventure~~ | 2025 | PDF без інструкцій за пазлом FDUPH; за описом — у кожного пазла рівно два розвʼязки | https://xxuurruuii.itch.io/a-rule-explorers-adventure | — · ⊘ 2026-11-23: правила навмисно приховані, покриття < 30 (пачка K016) | 3 |
 | Overblock | 2025 | PDF: пакування обʼємних фігур у порожнини, фінальне розкриття | https://xxuurruuii.itch.io/overblock | — | 3 |
 | Counterfill | 2025 | PDF: 20 паперових пазлів, правила замазані фарбою — відновити з єдиності | https://permatemp.itch.io/counterfill | — | 3 |
 | Loopmaker | 2025 | одна картинка, 25 рівнів: петлі між синіми точками, правила відкриваєш сам | https://torcado.itch.io/loopmaker | — | 3 |

@@ -162,7 +162,7 @@
 | Sprouts | 1960-ті | лінія між точками з новою точкою на ній; ≤3 лінії на точку; без перетинів | W:Sprouts_(game) | https://www.youtube.com/results?search_query=Sprouts+game+Conway | 3 |
 | Railway Islands - Puzzle | 2021 | колія на гекс-сітці через архіпелаг; потяг везе ресурси, щоб відкрити наступний острів | https://store.steampowered.com/app/1807930/Railway_Islands_Puzzle/ | https://store.steampowered.com/app/2621900/Railway_Islands_2_Puzzle/ | 3 |
 | Station to Station | 2023 | ставиш станції й колії між будівлями, ланцюжки оживляють місцевість; оптимізація маршрутів (?) | https://store.steampowered.com/app/2272400/Station_to_Station/ | https://www.youtube.com/results?search_query=Station+to+Station+game+gameplay | 3 |
-| catAnod | 2018 | ланцюг плюс-мінус елементів на гекс-сітці без короткого замикання | https://store.steampowered.com/app/833260/catAnod/ | — | 3 |
+| ~~catAnod~~ | 2018 | ланцюг плюс-мінус елементів на гекс-сітці без короткого замикання | https://store.steampowered.com/app/833260/catAnod/ | — · ⊘ 2026-11-23: правил — один рядок, покриття < 30 (пачка K017) | 3 |
 | Tiny Connections | 2024 | лінії від будинків до ресурсу свого кольору; обмежений запас ланок, без перетинів (перевірити: ≈ `nyt-connections`) | https://store.steampowered.com/app/2736650/Tiny_Connections/ | — | 3 |
 | Reflexions (YoYo Games) | 2011 | real-time: кулька вже летить, а ти тапом крутиш дзеркала; зібрати діаманти | https://www.pocketgamer.com/reflexions/review/ | — | 3 |
 | Lights Out | 1995 | натиск інвертує клітину й 4 сусідів; погасити все поле (Tiger Electronics; родичі Flip у Tatham, Polarium) | W:Lights_Out_(game) | https://www.youtube.com/results?search_query=Lights+Out+Tiger+Electronics+puzzle | 2 |
@@ -187,7 +187,7 @@
 | Jetstream | 2019 | літак ведеш сіткою до мети; 14 механік у взаємодії (деталі — ?) | https://store.steampowered.com/app/738860/Jetstream/ | https://www.youtube.com/results?search_query=Jetstream+puzzle+gameplay | 3 |
 | Robot Detour | 2024 | кабель тягнеться за роботом і чіпляється за ворогів-шипи; доставити батареї (сітка ?) | https://store.steampowered.com/app/2666840/Robot_Detour/ | https://www.youtube.com/results?search_query=Robot+Detour+gameplay | 3 |
 | Juurru | 2023 | вирощувати коріння крізь стіни, щоб переходити з печери в печеру; 24 міні-печери, GGJ | https://kultisti.itch.io/juurru | https://bontegames.com/2023/03/juurru-browser.html | 3 |
-| Tezzel: The Tilemaker's Tale | 2026 | розписати плитку-мозаїку на сітці інструментами з власними правилами (механіка — ?) | https://store.steampowered.com/app/3703730/Tezzel_The_Tilemakers_Tale/ | https://www.youtube.com/results?search_query=Tezzel+gameplay | 3 |
+| ~~Tezzel: The Tilemaker's Tale~~ | 2026 | розписати плитку-мозаїку на сітці інструментами з власними правилами (механіка — ?) | https://store.steampowered.com/app/3703730/Tezzel_The_Tilemakers_Tale/ | https://www.youtube.com/results?search_query=Tezzel+gameplay · ⊘ 2026-11-23: нема джерела правил (пачка K017) | 3 |
 | Transmission: Information Age | 2014 | поле-граф: сигнали між вузлами; круглі — трансивери (транзит), квадратні — кінцеві приймачі | https://loju.co.uk/transmission.html | https://apps.apple.com/app/id917778256 | 3 |
 
 ## Хвиля 4 — 2026-11-19: нові кандидати (пошукові агенти Opus)

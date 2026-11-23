@@ -233,7 +233,7 @@
 | Spring Falls | 2019 | формувати схил гори, щоб вода стікала й поливала квіти; сітка (?) | https://store.steampowered.com/app/1040550/Spring_Falls/ | https://www.youtube.com/results?search_query=Spring+Falls+gameplay | 3 |
 | Abdec | 2023 | брат LOK: письмо Абб, літери-фігури пакуються в сітку, символи поряд з літерами | https://www.letibus.com/abdec | — | 3 |
 | Workworkwork | 2025 | книжка Letibus: робітники будують фігури шляхами, далі згинання площини | https://www.letibus.com/www | — | 3 |
-| Anastomosis | 2024 | Git-таймлайн рівня: коміти-знімки, гілки, merge, revert і конфлікти злиття; сітка (?) | https://jakebortz.itch.io/anastomosis | https://jakebortz.itch.io/anastomosis/devlog/706792/level-list-with-screenshots | 3 |
+| ~~Anastomosis~~ | 2024 | Git-таймлайн рівня: коміти-знімки, гілки, merge, revert і конфлікти злиття; сітка (?) | https://jakebortz.itch.io/anastomosis | https://jakebortz.itch.io/anastomosis/devlog/706792/level-list-with-screenshots · ⊘ 2026-11-23: фізичний платформер, сітки нема (пачка K015) | 3 |
 | Tower of Square | 2026 | 48 поверхів: вивчити патерни руху істот і використати їх, щоб пройти | https://store.steampowered.com/app/3628540/Tower_of_Square/ | https://www.youtube.com/results?search_query=Tower+of+Square+gameplay | 3 |
 | Kickoff League | 2025 | щоденний пазл: відтворити голи матчу гравцями, що ходять і пасують як шахові фігури | https://kickoffleague.com/ | https://www.producthunt.com/products/kickoff-league | 3 |
 | Bento Blocks | 2026 | розрізати інгредієнти й укласти в коробку-бенто з мінімумом розрізів; родич inbento | https://store.steampowered.com/app/3311670/Bento_Blocks/ | https://www.youtube.com/results?search_query=Bento+Blocks+gameplay | 3 |

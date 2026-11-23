@@ -136,8 +136,8 @@
 | Lode Builder | 2026 | наступник Lode Runner: з обмежених ресурсів будувати драбини й ланцюги (ще не вийшла) | https://store.steampowered.com/app/3305720/Lode_Builder/ | — | 3 |
 | Nuts & Milk | 1983 | зібрати всі фрукти — відчиняються двері; мотузяні мости, довге падіння оглушує | W:Nuts_%26_Milk | https://www.youtube.com/results?search_query=Nuts+%26+Milk+Famicom+gameplay | 3 |
 | Booty | 1984 | 20 екранів корабля; двері з номером відкриває лише ключ із тим самим номером | W:Booty_(video_game) | https://www.youtube.com/results?search_query=Booty+ZX+Spectrum+gameplay | 3 |
-| Ruins & Switch | 2022 | перемикач міняє місцями порожні й тверді блоки рівня | https://store.steampowered.com/app/1898410/ | — | 3 |
-| Dwarfer | 2022 | двоє гномів: кожен крок одного дзеркально повторює інший | https://store.steampowered.com/app/2206450/Dwarfer/ | — | 3 |
+| ~~Ruins & Switch~~ | 2022 | перемикач міняє місцями порожні й тверді блоки рівня | https://store.steampowered.com/app/1898410/ | — · ⊘ 2026-11-23: нема джерела правил, лише рядок опису Steam (пачка K012) | 3 |
+| ~~Dwarfer~~ | 2022 | двоє гномів: кожен крок одного дзеркально повторює інший | https://store.steampowered.com/app/2206450/Dwarfer/ | — · ⊘ 2026-11-23: нема джерела правил, два речення в Steam (пачка K012) | 3 |
 
 ## Хвиля 3 — 2026-11-09: нові кандидати (пошукові агенти Opus)
 
@@ -146,5 +146,5 @@
 | A Short Bike | 2025 | заднім колесом велосипеда піднімаєш ящики й розвертаєш його, щоб виїхати на скелю | https://werxzy.itch.io/a-short-bike | https://www.youtube.com/results?search_query=A+Short+Bike+gameplay · ✔ 2026-11-19: рік було ? | 2 |
 | Magicube | 2023 | PICO-8: заклинання, націлене стрілками, створює жовтий блок-опору; стрибки з плануванням | https://store.steampowered.com/app/2216120/Magicube/ | https://www.youtube.com/results?search_query=Magicube+gameplay | 2 |
 | AkiRobots | 2020 | керуєш кількома роботами одночасно, щоб довести Акі до розетки; сітка (?) | https://store.steampowered.com/app/861520/AkiRobots/ | https://www.youtube.com/results?search_query=AkiRobots+gameplay | 3 |
-| UltraNothing | 2024 | покроковий сокобан-платформер (лише теги Steam, опис скупий) | https://store.steampowered.com/app/2662590/ | — | 3 |
+| ~~UltraNothing~~ | 2024 | покроковий сокобан-платформер (лише теги Steam, опис скупий) | https://store.steampowered.com/app/2662590/ | — · ⊘ 2026-11-23: нема джерела правил (пачка K012) | 3 |
 | FILMECHANISM | 2021 | зібрана плівка зберігає стан екрана; відновити знімок будь-коли — новий шлях | https://store.steampowered.com/app/1608270/FILMECHANISM/ | https://www.youtube.com/results?search_query=FILMECHANISM+gameplay | 3 |
