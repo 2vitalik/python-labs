@@ -1,0 +1,520 @@
+<title>Опис гри за два тижні</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column on graph-paper ground (a sibling of «База гри: цеглинки»); every change is a pair of framed
+   screenshots stacked «було» over «стало»; the full list is a tree in the site's own category colours. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --ink: #17212b; --muted: #57626e; --line: #dbe1e7; --code: #eaeef2; --grid: #e4e9ee;
+  --ent: #2e7d32; --ent-soft: #e3f2e4; --rule: #7b1fa2; --rule-soft: #f1e4f6; --win: #0277bd; --win-soft: #e1f1fa;
+  --field: #00796b; --field-soft: #dff2ef; --lvl: #d65a00; --lvl-soft: #fdebdc; --coin: #8a6d1a; --coin-soft: #f6efd6;
+  --ai: #6a3fc4; --ai-soft: #ece5fa; --was: #6a7684; --was-soft: #e6eaee; --now: #1d7448; --now-soft: #e2f2e8;
+  --hero: #fff3c4; --frame: #c9d1d9; --shade: rgba(23, 33, 43, 0.10); --veil: rgba(12, 16, 20, 0.86);
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161a; --surface: #1a2026; --ink: #e6e9ec; --muted: #9da7b1; --line: #2e3740; --code: #151a1f; --grid: #1c232a;
+    --ent: #7fd487; --ent-soft: #17301b; --rule: #d59cf0; --rule-soft: #2c1b36; --win: #7cc4f2; --win-soft: #14293a;
+    --field: #62cdbd; --field-soft: #12302c; --lvl: #ffa25c; --lvl-soft: #3a2413; --coin: #e3c768; --coin-soft: #332b12;
+    --ai: #b79cf5; --ai-soft: #261d3d; --was: #a3adb8; --was-soft: #262d35; --now: #5cc98f; --now-soft: #173225;
+    --hero: #4a4015; --frame: #3a444e; --shade: rgba(0, 0, 0, 0.35); --veil: rgba(6, 8, 10, 0.9); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161a; --surface: #1a2026; --ink: #e6e9ec; --muted: #9da7b1; --line: #2e3740; --code: #151a1f; --grid: #1c232a;
+  --ent: #7fd487; --ent-soft: #17301b; --rule: #d59cf0; --rule-soft: #2c1b36; --win: #7cc4f2; --win-soft: #14293a;
+  --field: #62cdbd; --field-soft: #12302c; --lvl: #ffa25c; --lvl-soft: #3a2413; --coin: #e3c768; --coin-soft: #332b12;
+  --ai: #b79cf5; --ai-soft: #261d3d; --was: #a3adb8; --was-soft: #262d35; --now: #5cc98f; --now-soft: #173225;
+  --hero: #4a4015; --frame: #3a444e; --shade: rgba(0, 0, 0, 0.35); --veil: rgba(6, 8, 10, 0.9); color-scheme: dark;
+}
+body { background: var(--bg) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 28px; color: var(--ink); font: 17px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5.4vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.45rem, 3.2vw, 1.9rem); font-weight: 800; margin-top: 72px; }
+h3 { font-size: clamp(1.2rem, 2.6vw, 1.5rem); font-weight: 800; }
+h4 { font-size: 1rem; font-weight: 700; }
+p { margin: 8px 0 0; }
+a { color: var(--win); }
+.lead { color: var(--muted); max-width: 66ch; font-size: 1.12rem; }
+.sub { color: var(--muted); max-width: 70ch; }
+.kicker { font: 700 0.76rem var(--font-head); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--win); outline-offset: 2px; }
+footer { margin-top: 72px; color: var(--muted); font-size: 0.88rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* the hero: the claim, the scale in three figures, the fortnight as an axis */
+.scale { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 22px; }
+.scale div { min-width: 0; }
+.scale b { display: block; font: 800 clamp(1.7rem, 4.4vw, 2.5rem)/1.1 var(--font-head); font-variant-numeric: tabular-nums; }
+.scale span { color: var(--muted); font-size: 0.92rem; }
+.axis { margin-top: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 12px; }
+.axis-row { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); gap: 2px 14px; align-items: baseline; padding: 5px 0; border-top: 1px dashed var(--line); }
+.axis-row:first-of-type { border-top: 0; }
+.axis-row time { font: 600 0.84rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+.axis-row p { margin: 0; font-size: 0.95rem; }
+.axis-row.edge p { font-weight: 600; }
+nav.toc { margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.98rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* one key change: a coloured tab says the area, the pair of shots says the rest */
+.diff { margin-top: 56px; }
+.diff > .tab { display: inline-block; font: 700 0.76rem var(--font-head); text-transform: uppercase; letter-spacing: 0.07em; border-radius: 6px; padding: 2px 10px; margin-bottom: 8px; background: var(--code); color: var(--muted); }
+.tab.ai { background: var(--ai-soft); color: var(--ai); }
+.tab.edit { background: var(--lvl-soft); color: var(--lvl); }
+.tab.read { background: var(--win-soft); color: var(--win); }
+.tab.base { background: var(--ent-soft); color: var(--ent); }
+.tab.coin { background: var(--coin-soft); color: var(--coin); }
+.tab.cat { background: var(--rule-soft); color: var(--rule); }
+.tab.vid { background: var(--field-soft); color: var(--field); }
+.diff > p { max-width: 70ch; }
+.points { margin: 12px 0 0; padding-left: 1.2em; max-width: 72ch; }
+.points li { margin-top: 4px; }
+.shots { display: grid; gap: 18px; margin-top: 18px; }
+.shots.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+figure.shot { margin: 0; min-width: 0; }
+.shot .frame { position: relative; background: var(--surface); border: 1px solid var(--frame); border-radius: 10px; box-shadow: 0 6px 22px var(--shade); overflow: hidden; }
+.shot.tall .frame { max-height: 620px; overflow-y: auto; }
+.shot img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.shot.fit .frame { width: fit-content; max-width: 100%; }
+.shot.fit img { width: auto; max-width: 100%; }
+.shot.half .frame { max-width: min(100%, 760px); }
+.shot figcaption { margin-top: 7px; font-size: 0.9rem; color: var(--muted); max-width: 76ch; }
+.when { display: inline-block; font: 700 0.74rem var(--font-head); letter-spacing: 0.05em; text-transform: uppercase; border-radius: 999px; padding: 1px 10px; margin-right: 6px; white-space: nowrap; }
+.when.was { background: var(--was-soft); color: var(--was); }
+.when.now { background: var(--now-soft); color: var(--now); }
+.shot.was .frame { border-style: dashed; }
+.shot.was img { filter: saturate(0.82); }
+
+/* the helper's steps are a real sequence */
+.steps { counter-reset: step; display: grid; gap: 26px; margin-top: 20px; }
+.step { counter-increment: step; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 0 14px; }
+.step::before { content: counter(step); font: 800 1.05rem/2.2rem var(--font-head); width: 2.2rem; height: 2.2rem; text-align: center; border-radius: 50%; background: var(--ai-soft); color: var(--ai); }
+.step > div { min-width: 0; }
+.step h4 { font-size: 1.08rem; margin-top: 4px; }
+.step p { max-width: 68ch; }
+.step .shot { margin-top: 12px; }
+
+/* the full list: a tree of areas and sub-areas */
+.treebar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 14px; }
+.treebar button { font: 600 0.9rem var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+.treebar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tree { margin-top: 14px; display: grid; gap: 10px; }
+.tree > details { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 0 16px; }
+.tree summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 12px 0; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary::before { content: "▸"; color: var(--muted); width: 0.9em; display: inline-block; }
+.tree details[open] > summary::before { content: "▾"; }
+.tree summary h3 { font-size: 1.14rem; display: inline; }
+.tree .cnt { font: 600 0.84rem var(--font-mono); color: var(--muted); }
+.tree .branch { border-top: 1px dashed var(--line); padding: 10px 0 12px; display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 4px 18px; }
+.tree .branch h4 { color: var(--muted); font-size: 0.95rem; padding-top: 2px; }
+.tree ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.tree li { position: relative; padding-left: 1.1em; font-size: 0.97rem; line-height: 1.45; }
+.tree li::before { content: ""; position: absolute; left: 0.1em; top: 0.62em; width: 6px; height: 6px; border-radius: 2px; background: var(--line); }
+.tree li.key::before { background: var(--now); width: 8px; height: 8px; top: 0.55em; left: 0; }
+.tree li b { font-weight: 600; }
+.tree li span { color: var(--muted); }
+.tree.brief li:not(.key) { display: none; }
+.tree.brief .branch:not(:has(li.key)) { display: none; }
+@media (max-width: 640px) { .tree .branch { grid-template-columns: minmax(0, 1fr); } }
+
+/* a shot opens large over the page */
+.zoom { position: fixed; inset: 0; z-index: 20; background: var(--veil); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: calc(20px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); cursor: zoom-out; }
+.zoom img { max-width: min(100%, 1500px); height: auto; border-radius: 8px; background: #fff; margin: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+</style>
+<div class="page">
+<header class="hero">
+  <p class="kicker">Python · опис гри на сайті</p>
+  <h1>Що змінилось в описі гри за два тижні</h1>
+  <p class="lead">10 листопада на парі був перший варіант сторінки, де ти описуєш свою гру. Відтоді її перероблено майже цілком. Спершу головне з картинками, далі весь перелік.</p>
+  <div class="scale">
+    <div><b class="num">218</b><span>комітів у код сайту</span></div>
+    <div><b class="num">35&nbsp;000</b><span>нових рядків коду</span></div>
+    <div><b class="num" id="n-changes">86</b><span>змін, які помітить студент</span></div>
+  </div>
+  <nav class="toc" aria-label="Зміст">
+    <a href="#ai">ШІ-помічник</a>
+    <a href="#edit">Редагування без форм</a>
+    <a href="#base">Основа й можливості</a>
+    <a href="#peek">Картки під мишкою</a>
+    <a href="#graph">Схема вікон</a>
+    <a href="#look">Вигляд і навігація</a>
+    <a href="#grade">Оцінка й темп</a>
+    <a href="#video">Відео</a>
+    <a href="#tasks">Таски</a>
+    <a href="#all">Усі зміни</a>
+  </nav>
+  <div class="axis" aria-label="Два тижні за днями">
+    <div class="axis-row edge"><time>10.11</time><p>Пара: перший показ опису гри</p></div>
+    <div class="axis-row"><time>11–13.11</time><p>Схема вікон у кольорі, картки під мишкою, гаманець, меню, що прилипає</p></div>
+    <div class="axis-row"><time>14–15.11</time><p>Стовпці й вигляд секцій, навігація довгою сторінкою, перша версія ШІ-помічника</p></div>
+    <div class="axis-row"><time>16.11</time><p>Редагування на місці, без форм; велике віконце значків</p></div>
+    <div class="axis-row"><time>17.11</time><p>Основа й можливості; рядки відео; каталог у вікні над грою</p></div>
+    <div class="axis-row"><time>21–22.11</time><p>ШІ-помічник у два кроки, зміни й видалення; оцінка зараз і темп; точніші описи й ціни карток</p></div>
+    <div class="axis-row edge"><time>24.11</time><p>Сьогодні</p></div>
+  </div>
+</header>
+<h2 id="key">Головне</h2>
+
+<section class="diff" id="top">
+  <span class="tab read">Та сама гра</span>
+  <h3>Верх сторінки 10 листопада і сьогодні</h3>
+  <p>Демо-гра «Сталевий рій»: 23 сутності, 54 правила, 15 вікон. Клік по знімку відкриває його на весь екран.</p>
+  <div class="shots">
+    <figure class="shot was"><div class="frame"><img src="img/was-top.png" width="1500" height="1125" alt="Сторінка «Моя гра» 10 листопада: опис гри сирим текстом із зірочками, рядок лічильників і монеток значками, поле швидкого додавання, підказки" loading="lazy"></div>
+      <figcaption><span class="when was">10 листопада</span>Опис сирим текстом, монетки рядком значків, одразу під ними секції.</figcaption></figure>
+    <figure class="shot now"><div class="frame"><img src="img/now-top.png" width="1500" height="1125" alt="Сторінка «Моя гра» сьогодні: відформатований опис із підписом «клік — змінити», плитки 23 сутності, 15 вікон, 54 правила, 5 рівнів, кнопка «Можливості», гаманець з оцінкою й темпом" loading="lazy"></div>
+      <figcaption><span class="when now">сьогодні</span>Опис відформатований, плитки ведуть до секцій, кнопка «Можливості», гаманець з оцінкою й темпом.</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="ai">
+  <span class="tab ai">ШІ-помічник · нове</span>
+  <h3>Розкажи гру словами — помічник розкладе її на картки</h3>
+  <p>10 листопада кожну сутність, правило й вікно ти вносив руками. Тепер гру можна написати чи надиктувати одним текстом, як розповів би другові. Помічник пропонує, а що потрапить у гру, вирішуєш ти.</p>
+  <div class="steps">
+    <div class="step"><div>
+      <h4>Пишеш, як умієш</h4>
+      <p>Без термінів і без порядку. З телефона зручно диктувати.</p>
+      <figure class="shot fit now"><div class="frame"><img src="img/ai-input.png" width="816" height="366" alt="Поле «Описати словами» з текстом студента про пінгвіна на крижинах: поле, життя, риба, тюлені, тріщини, рівні, вікна" loading="lazy"></div>
+        <figcaption>Справжній текст із перевірки: пінгвін на крижинах, 1081 знак.</figcaption></figure>
+    </div></div>
+    <div class="step"><div>
+      <h4>Помічник думає й показує, скільки ще чекати</h4>
+      <figure class="shot fit now"><div class="frame"><img src="img/ai-wait.png" width="816" height="91" alt="Під полем: годинник 0:07, «зазвичай 10–15 с» і смужка, заповнена наполовину" loading="lazy"></div></figure>
+    </div></div>
+    <div class="step"><div>
+      <h4>Перепитує, чого не зрозумів</h4>
+      <p>У тексті було і «три життя», і «п’ять сердечок». На питання відповідаєш кнопкою чи своїми словами, або пропускаєш.</p>
+      <figure class="shot fit now"><div class="frame"><img src="img/ai-ask.png" width="812" height="330" alt="Блок «Уточни»: питання «Скільки життів у пінгвіна?» з кнопками «Три життя» і «П’ять сердечок», два питання пропущено з причинами" loading="lazy"></div></figure>
+    </div></div>
+    <div class="step"><div>
+      <h4>Показує конспект: ось як він тебе зрозумів</h4>
+      <p>Зелене уточнено твоєю відповіддю, жовтого в тексті не було. Не так зрозумів — виправ просто в конспекті.</p>
+      <figure class="shot fit now"><div class="frame"><img src="img/ai-outline.png" width="791" height="520" alt="Конспект гри за розділами: сутності, правила, вікна й переходи, рівні; два рядки зелені з позначкою «уточнено», два жовті «не сказано»" loading="lazy"></div></figure>
+    </div></div>
+    <div class="step"><div>
+      <h4>Розкладає на картки, ти додаєш кліком</h4>
+      <p>Сутності з параметрами й станами, правила «коли → то», вікна з переходами. Саме нічого не додається: кожну пропозицію береш або відхиляєш.</p>
+      <figure class="shot fit tall now"><div class="frame"><img src="img/ai-cards.png" width="812" height="883" alt="Пропозиції помічника: сутність Пінгвін з новим параметром і станом, три правила, два вікна; біля кожної кнопки «Додати» і «відхилити»" loading="lazy"></div>
+        <figcaption>Жовта картка попереджає: схоже правило в грі вже є.</figcaption></figure>
+    </div></div>
+    <div class="step"><div>
+      <h4>Гра змінилась — опиши ще раз</h4>
+      <p>Помічник бачить, що в грі вже є, і дописує лише нове. Зміну чи видалення пропонує окремою карткою «було → стало», кожну підтверджуєш сам.</p>
+      <div class="shots">
+        <figure class="shot fit now"><div class="frame"><img src="img/ai-ops.png" width="812" height="465" alt="Блок «Зміни»: Гравець, життя 5 → 3; Фініш, назва → Вихід. Блок «Видалення»: Портал, разом зникне правило П1 і картка «Телепорт»" loading="lazy"></div></figure>
+        <figure class="shot fit now"><div class="frame"><img src="img/ai-remove.png" width="779" height="316" alt="Підтвердження: «Видалити сутність Портал з гри? Разом зникне 1 правило і 1 картка. Назад не повернути», кнопка «Так, видалити»" loading="lazy"></div>
+          <figcaption>Перед видаленням сайт показує все, що зникне разом із річчю, і монетку теж.</figcaption></figure>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<section class="diff" id="edit">
+  <span class="tab edit">Редагування</span>
+  <h3>Правиш там, де читаєш</h3>
+  <p>Тоді олівець перетворював картку на форму з кнопками «Зберегти» і «Скасувати». Тепер картка лишається карткою.</p>
+  <div class="shots">
+    <figure class="shot was"><div class="frame"><img src="img/was-edit.png" width="1500" height="1592" alt="10 листопада: картка «Танк гравця» замінена формою з полями назви, типу, опису, параметрів, станів і кнопками «Зберегти» та «Скасувати»" loading="lazy"></div>
+      <figcaption><span class="when was">10 листопада</span>Олівець відкривав форму на місці картки.</figcaption></figure>
+    <figure class="shot now"><div class="frame"><img src="img/now-edit.png" width="1500" height="1622" alt="Сьогодні: на картці «Танк гравця» з увімкненим олівцем з’явились плюси біля «Параметри», «Стани», «Механіки» і мінуси біля кожного рядка" loading="lazy"></div>
+      <figcaption><span class="when now">сьогодні</span>Олівець вмикає плюси й мінуси на самій картці. Форми нема, зберігати окремо не треба.</figcaption></figure>
+  </div>
+  <div class="shots two">
+    <figure class="shot fit now"><div class="frame"><img src="img/now-inline.png" width="828" height="840" alt="Клік по опису сутності: на місці тексту поле з курсором посеред речення" loading="lazy"></div>
+      <figcaption>Клік по тексту — і курсор уже в ньому. Enter зберігає, Esc повертає, як було.</figcaption></figure>
+    <figure class="shot fit now"><div class="frame"><img src="img/now-emoji.png" width="852" height="960" alt="Віконце значків: у пошуку слово «стіна», знайдено 41 значок — цегла, камінь, блоки й символи рамок для консольних ігор; фільтр за кольором" loading="lazy"></div>
+      <figcaption>Значок обираєш у великому віконці. Пошук «стіна» знайшов 41, серед них символи для консольних ігор.</figcaption></figure>
+  </div>
+  <div class="shots">
+    <figure class="shot now"><div class="frame"><img src="img/now-add.png" width="1500" height="505" alt="Нова сутність: над картками рядок із полем назви, вибором типу й кнопками скасувати та зберегти" loading="lazy"></div>
+      <figcaption>Нова сутність починається з одного рядка: назва й тип.</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="base">
+  <span class="tab base">Основа й можливості</span>
+  <h3>Сторінка починається з малого</h3>
+  <p>Тоді всі секції стояли на сторінці одразу, порожні теж. Тепер у кожній грі є основа з шести частин, а решту вмикаєш, коли вона знадобиться.</p>
+  <div class="shots">
+    <figure class="shot fit half now"><div class="frame"><img src="img/now-features.png" width="1232" height="478" alt="Панель «Можливості»: рядок «Основа — є завжди: Про гру, Сутності, Правила, Вікна, Код, Відео»; нижче «Можна додати» з галочками: вигляд «Картки», налаштування вигляду, поле, параметри й стани, механіки, порядок ходу, таблиці правил, логіка гри" loading="lazy"></div>
+      <figcaption>Верх панелі «Можливості». Замок означає, що в цій частині вже щось описано, тому вона не ховається.</figcaption></figure>
+    <figure class="shot now"><div class="frame"><img src="img/now-more.png" width="1500" height="330" alt="Під секцією «Сутності» рядок «ще тут: параметри й стани · механіки» з плюсами" loading="lazy"></div>
+      <figcaption>Увімкнути можна й на місці: під секцією рядок «ще тут».</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="peek">
+  <span class="tab read">Читання</span>
+  <h3>Зупинив мишку — побачив картку</h3>
+  <p>У правилі згадано «Базу»? Зупини на ній мишку, і спливе її картка з параметрами й станами. З картки можна піти далі: до типу сутності, до її правил. Сторінку гортати не треба.</p>
+  <div class="shots two">
+    <figure class="shot fit now"><div class="frame"><img src="img/now-peek.png" width="1026" height="698" alt="Над правилом «коли Куля × База» спливла картка сутності «База»: опис, параметр HP, стани «ціла» і «зруйнована», посилання «до сутності на сторінці»" loading="lazy"></div>
+      <figcaption>Картка сутності просто над правилом.</figcaption></figure>
+    <figure class="shot fit now"><div class="frame"><img src="img/now-peek2.png" width="898" height="684" alt="З картки «База» відкрилась друга картка — тип сутності «Об’єкт / ящик» з поясненням із каталогу" loading="lazy"></div>
+      <figcaption>З неї відкрилась наступна: що таке «об’єкт / ящик».</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="graph">
+  <span class="tab read">Вікна й переходи</span>
+  <h3>Схема вікон читається з кольору</h3>
+  <p>Тоді всі вікна були сірі, а схема не вміщалась у свою рамку. Тепер колір каже тип вікна, над вікном підписано, який пункт меню туди веде, а блискавка називає подію: «поразка», «перемога».</p>
+  <div class="shots">
+    <figure class="shot was"><div class="frame"><img src="img/was-graph.png" width="1500" height="1344" alt="10 листопада: схема переходів між вікнами, усі вікна сірі, права частина схеми обрізана рамкою" loading="lazy"></div>
+      <figcaption><span class="when was">10 листопада</span>Усе одним кольором, «за правилом» без пояснення, правий край обрізано.</figcaption></figure>
+    <figure class="shot now"><div class="frame"><img src="img/now-graph.png" width="1500" height="1635" alt="Сьогодні: схема вікон деревом; головне меню жовте, гра зелена, решта вікон блакитні; над вікнами підписи пунктів меню, фіолетові блискавки «Esc», «поразка, зникли всі Ворожий танк, перемога»; внизу легенда" loading="lazy"></div>
+      <figcaption><span class="when now">сьогодні</span>Головне меню, гра й решта вікон мають свої кольори. Внизу легенда.</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="look">
+  <span class="tab read">Вигляд і навігація</span>
+  <h3>Довгою сторінкою легко ходити</h3>
+  <p>Гра з пів сотнею правил — це довга сторінка. Меню, заголовок секції й групи правил тепер прилипають угорі, зміст завжди під рукою, а вигляд секцій обираєш сам.</p>
+  <div class="shots">
+    <figure class="shot now"><div class="frame"><img src="img/now-toc.png" width="1500" height="1125" alt="Посеред секції «Правила»: угорі прилипли меню, заголовок «Правила (54)» і група «Контакт»; праворуч відкритий зміст із підсвіченим рядком «Правила»" loading="lazy"></div>
+      <figcaption>Посеред «Правил»: угорі видно, де ти, праворуч зміст.</figcaption></figure>
+    <figure class="shot now"><div class="frame"><img src="img/now-cols.png" width="1500" height="1035" alt="Секція «Сутності» у три стовпці; праворуч на заголовку кнопки вигляду" loading="lazy"></div>
+      <figcaption>«Сутності» у три стовпці на всю ширину вікна. Кнопки вигляду праворуч на заголовку; на своїй грі вони з’являються з можливістю «Налаштування вигляду».</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="grade">
+  <span class="tab coin">Монетки й оцінка</span>
+  <h3>Видно оцінку, на яку вже назбирав</h3>
+  <p>Тоді монетки були рядком значків. Тепер гаманець зводить їх до однієї суми й показує оцінку за оголошеною шкалою: за заявленим і за вже зарахованим. Нижче темп: куди прийдеш, якщо рухатимешся так само.</p>
+  <div class="shots">
+    <figure class="shot now"><div class="frame"><img src="img/now-wallet.png" width="1500" height="719" alt="Плитки 23 сутності, 15 вікон, 54 правила, 5 рівнів; гаманець: заявлено 303, зараховано 66; оцінка зараз 87 і 71; темп до третього дедлайну веде на 89" loading="lazy"></div>
+      <figcaption>Демо-гра: заявленого вистачає на 87, зарахованого на 71. Свою оцінку бачиш лише ти й викладач.</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="video">
+  <span class="tab vid">Відео</span>
+  <h3>Для відео вже є рядки</h3>
+  <p>Тоді в «Супроводі» було лише нагадування про відео-демку. Тепер у кожній грі стоять готові рядки: демки до лаб 3 і 4, два асинхронні захисти й рядок на кожну золоту картку. Лишається вставити посилання.</p>
+  <div class="shots">
+    <figure class="shot now"><div class="frame"><img src="img/now-video.png" width="1500" height="847" alt="Секція «Супровід», блок «Відео»: підказка про YouTube, Google Drive і Loom; рядки «Демка до лаби 3», «Демка до лаби 4», «Захист 1», «Захист 2» і золота картка «Пошук шляху BFS / A*», біля кожного «посилання» і «нотатка»" loading="lazy"></div>
+      <figcaption>Перезаписав відео — даєш нове посилання. «Вчасно» рахується за першим.</figcaption></figure>
+  </div>
+</section>
+
+<section class="diff" id="tasks">
+  <span class="tab cat">Таски</span>
+  <h3>Каталог: спершу основа, решта за запитом</h3>
+  <p>Тоді каталог показував усі картки одразу. Тепер спершу видно невелику основу. Решту теж можна взяти: пишеш одне речення, що саме у твоїй грі ця картка робить, і монетку зарахує викладач. Сам каталог відкривається просто над грою.</p>
+  <div class="shots">
+    <figure class="shot now"><div class="frame"><img src="img/now-catalog.png" width="1500" height="1125" alt="Вікно «Каталог · Сутності» поверх сторінки гри: перемикач «Основа · За запитом · Усі», підкатегорії «Типи сутностей», «Параметри», «Рух», картки з галочками «вже в грі» і позначками «+13 за запитом»" loading="lazy"></div>
+      <figcaption>Значок на заголовку «Сутностей» відкрив каталог над грою: картки саме для сутностей, галочка на тих, що вже в грі.</figcaption></figure>
+    <figure class="shot now"><div class="frame"><img src="img/now-asked.png" width="1500" height="633" alt="Сторінка «Таски» в режимі «Усі»: картка «Квадратна» з галочкою і сім блідих карток з позначкою «за запитом» і плюсом у пунктирному колі" loading="lazy"></div>
+      <figcaption>Режим «Усі»: бліді картки з позначкою «за запитом».</figcaption></figure>
+  </div>
+</section>
+
+<h2 id="all">Усі зміни</h2>
+<p class="sub">Лише те, що видно студентові. Зелена позначка — найпомітніше. Ще близько півтори сотні дрібних правок (відступи, кольори, виправлені помилки) сюди не потрапили.</p>
+<div class="treebar">
+  <button type="button" id="tree-all" aria-pressed="true">Усе</button>
+  <button type="button" id="tree-key" aria-pressed="false">Лише найпомітніше</button>
+  <button type="button" id="tree-fold">Згорнути</button>
+</div>
+<div class="tree" id="tree">
+
+<details open><summary><h3>Читати опис гри</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>Сторінка й секції</h4><ul>
+    <li><b>Підсумок гри плитками</b> <span>— число й слово; клік по плитці веде до її секції.</span></li>
+    <li><b>Сторінка на всю ширину вікна</b> <span>— і сайт пам’ятає твій вибір.</span></li>
+    <li><b>Стовпці: один · кілька · щільно</b> <span>— картки секції читаються так, як зручно тобі.</span></li>
+    <li><b>Картки рядами або згорнуті</b> <span>— згорнута картка показує заголовок, два рядки опису й що всередині.</span></li>
+    <li><b>Секція: усе · коротко · згорнуто</b> <span>— «коротко» лишає початок секції й кнопку «Показати все».</span></li>
+    <li><b>Утримав кнопку вигляду — змінились усі секції</b> <span>— короткий клік міняє одну; працює й на телефоні.</span></li>
+    <li><b>Заголовок секції й картки прилипає</b> <span>— під час прокрутки видно, що саме читаєш; заголовок має колір своєї категорії.</span></li>
+    <li><b>Опис гри відформатований</b> <span>— жирне, списки, посилання показуються так, як їх побачать інші.</span></li>
+    <li><b>Групи правил згортаються разом</b> <span>— однією кнопкою на заголовку «Правил».</span></li>
+    <li><b>Заявлена картка займає один рядок</b> <span>— значок кольору категорії, монетка в кінці.</span></li>
+  </ul></div>
+  <div class="branch"><h4>Картки під мишкою</h4><ul>
+    <li class="key"><b>Зупинив мишку — спливла картка</b> <span>— вікна, сутності, правила чи картки каталогу, там, де її згадано.</span></li>
+    <li><b>Картка від картки</b> <span>— згадка всередині відкриває наступну; є «назад» і перехід до місця на сторінці.</span></li>
+    <li><b>Картки не вискакують під час прокрутки</b> <span>— приходять, коли мишка зупинилась; швидкість появи обираєш сам.</span></li>
+    <li><b>Підказки на назвах і значках</b> <span>— коротке пояснення під мишкою, з клавіатури теж.</span></li>
+  </ul></div>
+  <div class="branch"><h4>Схема вікон</h4><ul>
+    <li><b>Колір вікна каже його тип</b> <span>— головне меню, гра й решта вікон; поруч легенда.</span></li>
+    <li><b>Підпис переходу стоїть над вікном</b> <span>— видно, який пункт меню чи клавіша туди веде.</span></li>
+    <li><b>«⚡» називає причину</b> <span>— перехід за правилом підписано словом («перемога», «поразка»), клік веде до правила.</span></li>
+    <li><b>Значок показує, чи є скриншот вікна</b> <span>— заповнена рамка чи порожня.</span></li>
+  </ul></div>
+  <div class="branch"><h4>Правила й пояснення</h4><ul>
+    <li><b>Сторони А і Б у правилах — кольорові плашки</b> <span>— хто на кого наїхав, видно з першого погляду.</span></li>
+    <li><b>Пояснення можна сховати</b> <span>— лишається значок біля заголовка; тексти пояснень стали короткими списками.</span></li>
+    <li><b>Бракує скриншота чи опису — червоним</b> <span>— сторінка сама показує незаповнене.</span></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>Редагувати</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>На місці, без форм</h4><ul>
+    <li class="key"><b>Клік по значенню — поле просто там</b> <span>— назва, тип, опис, параметр, перехід, посилання; Enter зберігає, Esc повертає.</span></li>
+    <li class="key"><b>Олівець вмикає інструменти на самій картці</b> <span>— «＋ параметр», «＋ стани», «＋ нотатка», мінуси біля рядків; форма лишилась тільки в правила.</span></li>
+    <li><b>«Повернути» після збереження</b> <span>— щойно змінене відкочується однією кнопкою.</span></li>
+    <li><b>Нова сутність, вікно чи рівень — рядком-чернеткою</b> <span>— з’являється заголовок, у який одразу пишеш назву.</span></li>
+    <li><b>Назва гри змінюється кліком у заголовку</b></li>
+    <li><b>Опис гри: «клік — змінити»</b> <span>— курсор стає туди, куди клацнув.</span></li>
+    <li><b>Стани сутності — пігулки</b> <span>— перейменував стан, і слово змінилось в усіх правилах.</span></li>
+    <li><b>«⊕» біля підписів «Параметри», «Стани», «Переходи й дії»</b> <span>— додати рядок одним знаком.</span></li>
+    <li><b>Перехід між вікнами без назви</b> <span>— «→ куди?», вікно за вікном; назву пункту допишеш потім.</span></li>
+  </ul></div>
+  <div class="branch"><h4>Значки</h4><ul>
+    <li><b>Велике віконце значків</b> <span>— близько двох тисяч у ігрових групах, символи для консольних ігор (█ ╔ ♥ @), пошук словами й за кольором, «нещодавні».</span></li>
+  </ul></div>
+  <div class="branch"><h4>Картки каталогу в грі</h4><ul>
+    <li class="key"><b>Каталог відкривається у вікні над грою</b> <span>— значок на заголовку секції показує картки саме для неї; кілька «＋» поспіль.</span></li>
+    <li><b>Скриншот чи гіфка до заявки</b> <span>— до трьох файлів на картку.</span></li>
+    <li><b>Картку можна заявити кілька разів</b> <span>— наприклад, ще один рівень: перші за повну ціну, далі дешевше.</span></li>
+    <li><b>«＋» біля підзаголовків</b> <span>— додаєш там, де читаєш, без зайвої прокрутки.</span></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>ШІ-помічник «Описати словами»</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>Як ним користуватись</h4><ul>
+    <li class="key"><b>«Описати словами» поруч із «＋ Додати»</b> <span>— пишеш чи диктуєш розповідь про гру.</span></li>
+    <li class="key"><b>Крок 1: конспект і питання «Уточни»</b> <span>— помічник переказує гру розділами й питає лише про те, чого не сказано.</span></li>
+    <li class="key"><b>Крок 2: пропозиції, які додаєш кліком</b> <span>— сутності, правила, вікна, рівні, картки каталогу.</span></li>
+    <li><b>Короткий текст іде одразу на картки</b> <span>— без конспекту.</span></li>
+    <li><b>Описувати можна знову й знову</b> <span>— помічник бачить, що в грі вже є, і дописує лише нове.</span></li>
+    <li class="key"><b>Пропонує змінити чи прибрати наявне</b> <span>— карткою «було → стало» або червоною з переліком того, що зникне; кожну підтверджуєш сам.</span></li>
+    <li><b>Чого не вміє — «Зроби сам»</b> <span>— рядок каже, де це зробити руками.</span></li>
+    <li><b>Пропозиція каже, що відкриє на сторінці</b> <span>— і яка картка буде «за запитом».</span></li>
+  </ul></div>
+  <div class="branch"><h4>Поки чекаєш і відповідаєш</h4><ul>
+    <li><b>Годинник і «зазвичай 10–15 с»</b> <span>— видно, скільки минуло й скільки ще.</span></li>
+    <li><b>Питання з готовими відповідями</b> <span>— кнопка кладе відповідь у поле; можна пропустити.</span></li>
+    <li><b>Конспект правиш кліком</b> <span>— і можеш повернути, як написав помічник.</span></li>
+    <li><b>Пропозиції за станами</b> <span>— додана зелена, відхилена бліда; «Додати все» і «відхилити решту».</span></li>
+    <li><b>Є ліміт запитів на день і на семестр</b> <span>— свої запити видно рядками в панелі.</span></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>Основа й можливості</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>З чого починається сторінка</h4><ul>
+    <li class="key"><b>Сторінка починається з основи</b> <span>— про гру, сутності, правила, вікна зі схемою, код, відео.</span></li>
+    <li class="key"><b>Решту вмикаєш сам</b> <span>— параметри й стани, механіки, порядок ходу, поле, рівні, логіка гри, інтерфейс, вигляд сторінки та інше.</span></li>
+    <li><b>Панель «Можливості» — мапа сторінки</b> <span>— основа рядком, нижче все, що можна додати, у порядку сторінки; «Усе / Нічого».</span></li>
+    <li><b>Увімкнути можна на місці</b> <span>— рядок «ще тут» під секцією і блок «Ще можна описати» внизу.</span></li>
+    <li><b>Заповнене не ховається</b> <span>— додав щось у можливість, і вона ввімкнулась сама; вимкнути можна лише порожню.</span></li>
+    <li><b>Зразок основи</b> <span>— порожню гру можна почати зі зразкового опису гри-основи; сторінка підказує, що у зразку є, а в тебе ще нема.</span></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>Каталог «Таски»</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>Основа й картки за запитом</h4><ul>
+    <li class="key"><b>«Основа · За запитом · Усі»</b> <span>— спершу видно невелику основу, решта за перемикачем.</span></li>
+    <li class="key"><b>Картка за запитом — з одним реченням</b> <span>— пишеш, що саме у твоїй грі вона робить; монетку зараховує викладач.</span></li>
+    <li><b>Порожні підкатегорії — блідими словами в рядок</b> <span>— клік відкриває на місці.</span></li>
+  </ul></div>
+  <div class="branch"><h4>Каталог і гра</h4><ul>
+    <li><b>Галочка «вже в грі» веде до місця в грі</b></li>
+    <li><b>Лічильник родини карток</b> <span>— скільки варіантів уже в грі і як дешевшає повтор.</span></li>
+    <li><b>Картка підказує, чим показати зроблене</b> <span>— гіфкою, скриншотом, кодом чи відео.</span></li>
+  </ul></div>
+  <div class="branch"><h4>Вигляд і зміст</h4><ul>
+    <li><b>Один колір на категорію</b> <span>— категорії в один рядок, кількість карток малим числом.</span></li>
+    <li><b>Рядок «де я» під меню</b> <span>— категорія й підкатегорія, яку читаєш; зміст із підкатегоріями.</span></li>
+    <li><b>«На всю ширину» працює в кожного</b></li>
+    <li><b>Описи карток точніші</b> <span>— близько половини переписано: названо мінімум («щонайменше три…») і межу з сусідньою карткою.</span></li>
+    <li><b>Ціни за часом першокурсника</b> <span>— теми лаб на сходинку дешевші; золото лишилось алгоритмам.</span></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>Монетки й оцінка</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>Біля гаманця</h4><ul>
+    <li><b>Гаманець таблицею</b> <span>— заявлено, зараховано й разом, зведене до однієї монетки.</span></li>
+    <li class="key"><b>«Оцінка зараз»</b> <span>— яку оцінку вже дають твої монетки за оголошеною шкалою.</span></li>
+    <li><b>«До наступних п’яти балів ще…»</b> <span>— підказка під мишкою.</span></li>
+    <li class="key"><b>Темп по дедлайнах</b> <span>— скільки було на кожен дедлайн і куди веде такий темп.</span></li>
+    <li><b>Картки за запитом рахуються одразу</b> <span>— окремим рядком видно, скільки з них чекає викладача.</span></li>
+    <li><b>Оцінку бачиш лише ти й викладач</b></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>Відео</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>Секція «Супровід»</h4><ul>
+    <li class="key"><b>Рядки відео вже є в кожній грі</b> <span>— демки до лаб 3 і 4, два асинхронні захисти, рядок на кожну золоту картку.</span></li>
+    <li><b>Посилання з версіями</b> <span>— оновлену демку вставляєш ще раз; «вчасно» рахується за першою.</span></li>
+    <li><b>У демки твій дедлайн</b> <span>— дата твоєї групи або перенесення.</span></li>
+    <li><b>Слово викладача на рядку</b> <span>— «треба» чи «не треба», зараховано чи повернуто.</span></li>
+    <li><b>Нотатка без посилання</b> <span>— можна спершу написати, що буде у відео.</span></li>
+    <li><b>Лише посилання</b> <span>— YouTube, Google Drive, Loom; файли на сайт не вантажаться.</span></li>
+  </ul></div>
+</details>
+
+<details open><summary><h3>Сайт загалом</h3><span class="cnt"></span></summary>
+  <div class="branch"><h4>Меню й крихти</h4><ul>
+    <li><b>Меню: «Лаби · Ігри · Гра · Таски…»</b> <span>— «Гра» стоїть одразу після каталогу ігор.</span></li>
+    <li><b>Меню значками</b> <span>— малюнки замість слів, коли вузько; «Ще» відкривається наведенням.</span></li>
+    <li><b>Меню прилипає</b> <span>— після прокрутки тоншає й лишається вгорі; клік по порожньому місцю веде нагору.</span></li>
+    <li><b>Крихти зі значками</b> <span>— номери лаб одним рядком праворуч.</span></li>
+  </ul></div>
+  <div class="branch"><h4>По довгій сторінці</h4><ul>
+    <li><b>«↑» і «☰ зміст» біля колонки</b> <span>— на кожній довгій сторінці.</span></li>
+    <li><b>Зміст підсвічує розділ, який читаєш</b></li>
+    <li><b>«#» біля блоку</b> <span>— посилання саме на це місце сторінки.</span></li>
+    <li><b>«↩ Назад» після переходу</b> <span>— повертає туди, звідки прийшов.</span></li>
+    <li><b>Клік по прилиплому заголовку</b> <span>— на початок секції чи картки.</span></li>
+  </ul></div>
+</details>
+
+</div>
+
+<footer>Знімки зроблено на демо-грі «Сталевий рій» вигаданого студента. «10 листопада» — код сайту того дня, «сьогодні» — 24 листопада 2026.</footer>
+</div>
+<script>
+const tree = document.getElementById('tree')
+const press = (id, on) => document.getElementById(id).setAttribute('aria-pressed', on)
+
+// the counts come from the list itself, so they cannot drift from it
+for (const d of tree.querySelectorAll(':scope > details')) d.querySelector('.cnt').textContent = d.querySelectorAll('li').length
+document.getElementById('n-changes').textContent = tree.querySelectorAll('li').length
+
+function brief(on) {
+  tree.classList.toggle('brief', on)
+  press('tree-all', !on)
+  press('tree-key', on)
+  if (on) for (const d of tree.querySelectorAll('details')) d.open = true
+}
+document.getElementById('tree-all').onclick = () => brief(false)
+document.getElementById('tree-key').onclick = () => brief(true)
+document.getElementById('tree-fold').onclick = (e) => {
+  const open = [...tree.querySelectorAll('details')].some((d) => d.open)
+  for (const d of tree.querySelectorAll('details')) d.open = !open
+  e.target.textContent = open ? 'Розгорнути' : 'Згорнути'
+}
+
+// a shot opens large over the page; a click or Esc closes it
+let zoom
+function shut() {
+  zoom?.remove()
+  zoom = null
+}
+document.addEventListener('click', (e) => {
+  if (zoom) return shut()
+  if (!e.target.matches('.shot img')) return
+  zoom = document.createElement('div')
+  zoom.className = 'zoom'
+  const img = new Image()
+  img.src = e.target.src
+  img.alt = e.target.alt
+  zoom.append(img)
+  document.body.append(zoom)
+})
+document.addEventListener('keydown', (e) => e.key === 'Escape' && shut())
+
+</script>

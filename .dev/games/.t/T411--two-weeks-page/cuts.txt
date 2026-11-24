@@ -1,0 +1,10 @@
+# name source x y w h — cuts of pictures other tickets already have (the helper on a real model: T392, T400)
+ai-input ../T392--ai-two-steps/img/input.png 0 88 816 366
+ai-wait ../T400--ai-edits/img/wait-new.png 0 0 816 91
+ai-ask ../T400--ai-edits/img/ask-new.png 0 0 812 330
+ai-outline ../T400--ai-edits/img/lines-settled.png 0 0 791 520
+ai-cards ../T392--ai-two-steps/img/add-cards.png 0 82 812 883
+ai-ops ../T400--ai-edits/img/ops-cards.png 0 0 812 465
+ai-remove ../T400--ai-edits/img/op-remove-ask.png 0 0 779 316
+now-features cut-src/n3-features.png 0 0 1232 478
+now-add cut-src/p6-add-entity.png 0 0 1664 560
