@@ -32,6 +32,9 @@ const base = computed(() => gameIcon({ ...props.game, icon: '' }))
 .mark { position: absolute; right: -4px; bottom: -4px; display: flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem;
         border: 1px solid var(--bs-border-color); border-radius: 50%; background: var(--bs-body-bg); color: var(--act-add); font-size: .8rem; }
 .mark.own { color: var(--bs-secondary-color); }
+/* not picked yet: the plus calls the eye three times as the page opens, then rests */
+@media (prefers-reduced-motion: no-preference) { .mark:not(.own) { animation: sign-call 1.6s ease-out .8s 3; } }
+@keyframes sign-call { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--act-add) 55%, transparent); } to { box-shadow: 0 0 0 .7rem transparent; } }
 /* the light ground under the mouse (`.inl`) is a ring around the circle, not a square */
 :deep(.inl) { display: inline-flex; border-radius: 50%; }
 </style>
