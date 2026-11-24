@@ -33,7 +33,7 @@ function setAmount(choose, keep) {
 
 <template>
   <InlinePop v-model:open="open" :can width="17rem" :tip="`${COIN_NAMES[task.coin]}${task.amount !== 1 ? ` ×${task.amount}` : ''}\nКлік — змінити`">
-    <span class="badge-in"><CoinBadge :coin="task.coin" :amount="task.amount" /></span>
+    <span :class="{ 'badge-in': can }"><CoinBadge :coin="task.coin" :amount="task.amount" /></span>
     <template #panel="{ choose, close }">
       <div class="cap">{{ cap }}</div>
       <TaskChoices :items="coins" :current="task.coin" @pick="pick($event, choose, close)" />
