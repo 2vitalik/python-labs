@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T410** · тікетів: 409 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T411** · тікетів: 410 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -416,4 +416,5 @@
 | games | [T406](games/.t/T406-Q--ai-edits-choices.md) | ❓ | ai-edits-choices | ШІ-помічник: зміни й видалення, час, питання — вибори | 🔴 ⬜ |
 | platform | [T407](platform/.t/T407--game-lock/plan.md) | ⚙️ | game-lock | Замок на нове в «Грі» перед деплоєм — студентам як на сервері; готовність опису гри, ШІ й запитів; «Таски» без порожніх підкатегорій — план | 🟢 ⬜ |
 | platform | [T408](platform/.t/T408-C--python-deploy-steps.md) | 🔆 | python-deploy-steps | Деплой python-сайту закритим — кроки по порядку, з «має надрукувати» | 🟢 ⬜ |
-| platform | [T409](platform/.t/T409-Q--game-lock-choices.md) | ❓ | game-lock-choices | Замок на начинку гри й деплой — вибори | 🟢 ⬜ |
+| platform | [T409](platform/.t/T409-Q--game-lock-choices.md) | ❓ | game-lock-choices | Замок на начинку гри й деплой — вибори | 🔴 ⬜ |
+| tasks | [T410](tasks/.t/T410--base-bricks/plan.md) | ⚙️ | base-bricks | База гри: цеглинки — перевірка бази перед запуском, сторінка студентам і сторінка для себе — план | 🟢 ⬜ |
