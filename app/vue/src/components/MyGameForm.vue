@@ -20,7 +20,8 @@ const form = defineModel({ type: Object, required: true })
 const custom = ref(false)
 const writing = ref(false)  // the description shows its Markdown source (MdField)
 const was = ref(null)  // the base before «змінити основу», while the choice is open
-watch(() => form.value.base_custom, (v) => v && !form.value.base_game && (custom.value = true))
+// at once too: the page fills the form before this one is born (a game on a base of its own showed no chip pressed)
+watch(() => form.value.base_custom, (v) => v && !form.value.base_game && (custom.value = true), { immediate: true })
 watch(() => props.saved, (v) => v && (was.value = null))
 // what waits for «Зберегти» — named in the bar that floats over the page, wherever it is scrolled to
 const NAMES = { title: 'назва гри', description: 'опис гри', base_game: 'основа', base_custom: 'основа' }

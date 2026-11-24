@@ -103,5 +103,6 @@ function split(list, n) {
 .empty-sub { padding: 0 0 0 .5rem; border: 0; border-left: 3px solid var(--sc); background: none; color: var(--sc);
              font-size: .8rem; font-weight: 600; white-space: nowrap; opacity: .5; }
 .empty-sub:hover, .empty-sub:focus-visible { opacity: 1; }
-[data-bs-theme=dark] .empty-sub { color: color-mix(in srgb, var(--sc) 60%, #fff); }
+[data-bs-theme=dark] .empty-sub { color: color-mix(in srgb, var(--sc) 60%, #fff); opacity: .7; }  /* a pale word on a dark page is harder to read */
+[data-bs-theme=dark] .empty-sub:hover, [data-bs-theme=dark] .empty-sub:focus-visible { opacity: 1; }
 </style>
