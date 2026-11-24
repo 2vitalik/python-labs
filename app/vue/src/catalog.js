@@ -59,6 +59,8 @@ export const roleOf = (role) => vocab.value.roles[role] || { label: role, icon: 
 const PART_ICON = { window: '🪟', field: '🗺️', level: '🪜', menu: '☰' }
 // a part's icon: the student's own emoji on an entity, else its type's
 export const iconOf = (part) => (part.kind === 'entity' ? part.icon || roleOf(part.role).icon : PART_ICON[part.kind] || '')
+// a student's game wears its own sign, the student's pick (T415), or its base's
+export const gameIcon = (game) => game.icon || games.value.find((g) => g.slug === game.base_game)?.icon || '✨'
 export const statOf = (key) => vocab.value.stats.find((s) => s.key === key)
 export const roleGroups = computed(() => {
   const out = {}

@@ -7,7 +7,7 @@ import { mark } from '@core/pick.js'
 // the picker's bottom line (T309): the icon under the mouse or the keys with its two names — and why the search brought
 // it, or which entity of the game already wears it; at rest — the icon the entity has `now`. At the right — back to the
 // type's icon. The line keeps its height: nothing in the panel moves
-const p = defineProps({ item: Object, now: Object, why: String, taken: String, q: String, icon: String, fallback: String })
+const p = defineProps({ item: Object, now: Object, why: String, taken: String, q: String, icon: String, fallback: String, like: String })
 defineEmits(['reset'])
 const qs = computed(() => (p.item ? wordsOf(p.q || '') : []))
 const it = computed(() => p.item || p.now)
@@ -18,11 +18,11 @@ const it = computed(() => p.item || p.now)
     <span class="big">{{ item?.char || icon || fallback }}</span>
     <span class="txt">
       <span v-if="it" class="name"><b v-html="mark(it.uk, qs)" /> <span class="en" v-html="mark(it.en, qs)" /></span>
-      <span v-if="!item" class="sub">{{ icon ? 'зараз' : fallback ? 'зараз — як у типу' : 'наведи на значок — побачиш назву' }}</span>
+      <span v-if="!item" class="sub">{{ icon ? 'зараз' : fallback ? `зараз — ${like}` : 'наведи на значок — побачиш назву' }}</span>
       <span v-else-if="taken" class="sub taken">уже в сутності «{{ taken }}»</span>
       <span v-else-if="why" class="sub">знайдено за словом «{{ why }}»</span>
     </span>
-    <button v-if="fallback && icon" type="button" class="reset" title="прибрати свою іконку" @click="$emit('reset')">як у типу {{ fallback }}</button>
+    <button v-if="fallback && icon" type="button" class="reset" title="прибрати свою іконку" @click="$emit('reset')">{{ like }} {{ fallback }}</button>
   </div>
 </template>
 

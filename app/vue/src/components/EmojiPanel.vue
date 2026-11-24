@@ -16,7 +16,7 @@ import EmojiTabs from './EmojiTabs.vue'
 // found, the best first: the arrows walk them, Enter takes. A text that finds nothing can be taken as it is — any emoji
 // or symbol of one's own. An icon another entity of the game wears has a dot. Emits pick(char); '' — back to the type's
 // `fallback`. `legend` — for a storyboard's legend: no letters, digits or punctuation
-const p = defineProps({ icon: String, fallback: String, hint: String, legend: Boolean })
+const p = defineProps({ icon: String, fallback: String, hint: String, legend: Boolean, like: { type: String, default: 'як у типу' } })  // `like` — whose the fallback is, in words: a game's — «як в основи»
 const emit = defineEmits(['pick'])
 const ed = useEd()
 const data = shallowRef(null)
@@ -101,7 +101,7 @@ watch(parts, () => nextTick(spy))
       <div v-else-if="own" class="note">Такого в переліку нема. <button type="button" class="own" @click.stop="pick(own)">взяти «{{ own }}» як є</button> — або Enter</div>
       <div v-else-if="!flat.length" class="note">Нічого не знайшлось{{ color ? ' цього кольору' : '' }} — спробуй інше слово.</div>
     </div>
-    <EmojiFoot :item="shown" :now="data?.by.get(icon || fallback)" :why="view.why.get(shown)" :taken="shown && taken.get(shown.char)" :q="view.as || q" :icon :fallback @reset="pick('')" />
+    <EmojiFoot :item="shown" :now="data?.by.get(icon || fallback)" :why="view.why.get(shown)" :taken="shown && taken.get(shown.char)" :q="view.as || q" :icon :fallback :like @reset="pick('')" />
   </div>
 </template>
 

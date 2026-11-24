@@ -10,6 +10,7 @@ from core.models.history import Change, record, record_new
 from core.models.user import Status, User
 from models.base_game import BaseGame
 from models.game import Game
+from parts_clean import clean_icon
 
 router = APIRouter(prefix="/api/my/game")
 SANDBOX = "x-sandbox"  # header: the base game's slug of the sandbox the editor works in (T274 §7, routes/sandbox.py)
@@ -23,6 +24,7 @@ class GameIn(BaseModel):
     description: str = ""
     phases: list[str] = []
     moments: str | None = None  # None — left as it is: the forms of the title and the phases do not send it
+    icon: str | None = None  # the same: the head's picker alone sends it (T415)
 
 
 class ExtrasIn(BaseModel):
@@ -106,6 +108,10 @@ async def clean(data: GameIn, user: User) -> dict:
             raise HTTPException(422, "Немає такої гри-основи в каталозі.")
     elif not d["base_custom"].strip():
         raise HTTPException(422, "Обери гру-основу з каталогу або опиши свою.")
+    if d["icon"] is None:
+        del d["icon"]
+    else:
+        d["icon"] = clean_icon(d["icon"])
     if "phases" not in d:
         return d
     d["phases"] = clean_phases(d["phases"])

@@ -13,6 +13,7 @@ class Game(Document):
     title: str
     base_game: str = ""  # catalog game slug; "" = custom base
     base_custom: str = ""  # free-text base when not from the catalog
+    icon: str = ""  # the game's own emoji, the student's pick (T415); "" = the base game's
     description: str = ""  # markdown
     phases: list[str] = []  # the order of one tick / turn: ввід → гравець → вороги → … (T257)
     moments: str = ""  # «Розкадровка»: scenarios of frames, markdown like a base game's examples (T276, moments.py)
@@ -26,7 +27,7 @@ class Game(Document):
     def api(self) -> dict:
         return {
             "id": str(self.id), "owner": self.owner, "title": self.title,
-            "base_game": self.base_game, "base_custom": self.base_custom,
+            "base_game": self.base_game, "base_custom": self.base_custom, "icon": self.icon,
             "description": self.description, "phases": self.phases, "moments": self.moments, "extras": self.extras,
             "created_at": self.created_at.isoformat(),
         }

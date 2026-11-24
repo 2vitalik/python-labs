@@ -40,6 +40,12 @@ async function rename(title) {
   fill({ title: myGame.value.title })
 }
 
+// the game's own sign is picked on the big one in the head and saved at once too (T415) — under the lock as well: it is of the head
+async function pickIcon(icon) {
+  const g = myGame.value
+  myGame.value = await putMyGame({ title: g.title, base_game: g.base_game, base_custom: g.base_custom, description: g.description, phases: g.phases, icon })
+}
+
 // the description written from elsewhere (an outline of «Описати словами» saved into it, T392) comes into the form — else
 // the card shows the old text and its next save writes it back over the new one; a text being typed here stays
 watch(() => myGame.value?.description, (d) => d !== undefined && !changed.value.includes('description') && fill({ description: d }))
@@ -58,7 +64,7 @@ onMounted(async () => {
     <Crumbs :items="['Моя гра']">
       <RouterLink to="/students?view=cards" class="btn btn-outline-secondary btn-sm"><Icon name="gamepad" /> Ігри студентів</RouterLink>
     </Crumbs>
-    <GameHead :game="myGame" title="Моя гра" :checks="!myGame || !insides" :rename="insides ? rename : undefined">
+    <GameHead :game="myGame" title="Моя гра" :checks="!myGame || !insides" :rename="insides ? rename : undefined" :pick="myGame ? pickIcon : undefined">
       <RouterLink v-if="myGame" :to="`/students/${nick}`" class="ms-auto small text-nowrap">Як це бачать інші →</RouterLink>
       <RouterLink v-if="myGame && insides" to="/my/game/history" class="small text-nowrap" title="Хто що змінював у грі"><Icon name="clock" /> Історія</RouterLink>
     </GameHead>

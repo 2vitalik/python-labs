@@ -81,6 +81,11 @@ with TestClient(main.app) as c:
     check("the head is theirs to change", r.status_code == 200 and (g["title"], g["base_custom"], g["description"]) == ("Привиди 2", "своя", "новий текст")
           and not g.get("phases"), r.text)
     check("a title is still asked for", c.put(GAME, json={"title": " ", "base_game": "sokoban"}).status_code == 422)
+    r = c.put(GAME, json={"title": "Привиди 2", "base_custom": "своя", "description": "новий текст", "icon": "👻"})
+    check("the game's own icon is of the head: theirs to pick", r.status_code == 200 and r.json()["icon"] == "👻", r.text)
+    r = c.put(GAME, json={"title": "Привиди 2", "base_custom": "своя", "description": "новий текст"})
+    check("…a save that does not name it leaves it", r.json()["icon"] == "👻" and r.json()["description"] == "новий текст", r.text)
+    check("…and a long text is no icon", c.put(GAME, json={"title": "Привиди 2", "base_custom": "своя", "icon": "x" * 17}).status_code == 422)
     answers = locked_writes(c, task)
     check("every way into the insides → 403 in words", all(shut(r) for r in answers.values()),
           str({k: (r.status_code, r.text[:80]) for k, r in answers.items() if not shut(r)}))
@@ -88,7 +93,8 @@ with TestClient(main.app) as c:
     check("the catalog reads as before", all(c.get(p).status_code == 200 for p in ("/api/tasks", "/api/games", "/api/zones", "/api/templates", "/api/vocab")))
     check("…with no etalon and no grade scale in it", c.get("/api/games/sokoban/etalon").json() is None and c.get("/api/vocab").json()["grade"]["scale"] == [])
     row = next(s for s in c.get("/api/students").json() if s["nick"] == "stud")["game"]
-    check("the list of students: a game's head alone, no counters", row["title"] == "Привиди 2" and set(row) == {"id", "owner", "created_at", "title", "base_game", "base_custom", "description"}, str(row))
+    check("the list of students: a game's head alone, its icon too, no counters", row["title"] == "Привиди 2" and row["icon"] == "👻"
+          and set(row) == {"id", "owner", "created_at", "title", "base_game", "base_custom", "icon", "description"}, str(row))
     r = c.get("/api/students/stud/game").json()
     check("their own game page: the head alone", r["game"]["title"] == "Привиди 2" and r["mine"] and (r["parts"], r["claims"], r["rules"], r["videos"]) == ([], [], [], [])
           and "trail" not in r["coins"], str(r)[:200])

@@ -8,7 +8,7 @@ from core.deps import active_user
 from core.models.user import Status, User
 from core.routes import me
 
-HEAD = ("title", "base_game", "base_custom", "description")  # what a student writes of the game while it is locked
+HEAD = ("title", "base_game", "base_custom", "icon", "description")  # what a student writes of the game while it is locked
 SHUT = "Опис гри ще відкривається: поки що — основа, назва й текст."
 
 

@@ -41,7 +41,7 @@ if (!games.value.length) getGames().then((g) => (games.value = g))
             </span>
           </div>
           <div v-if="s.game.id" class="mt-1">
-            🎮 {{ s.game.title }}
+            {{ s.game.icon || '🎮' }} {{ s.game.title }}
             <div class="text-secondary small">основа: {{ baseText(s.game) }}</div>
             <div v-if="insides && counts(s.game)" class="text-secondary small">{{ counts(s.game) }}<span v-if="admin && s.game.accepted" class="text-success"> · ✓ {{ s.game.accepted }}</span><span
               v-if="admin && s.game.waiting" class="wait" :title="waits(s.game.waiting)"> · ⏳ {{ s.game.waiting }}</span></div>
