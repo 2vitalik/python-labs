@@ -1,0 +1,524 @@
+<title>Перед деплоєм #415 рев’ю</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column; schemes, cards and screenshots stack one under another. Same look as the #401 review page. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6;
+  --accent: #c94f18; --accent-soft: #fbe8dd; --brown: #b85a18;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --violet: #6a4cc9; --violet-soft: #ece7fa;
+  --code: #f1eee9; --shot-bg: #ffffff; --scrim: rgba(20, 22, 25, 0.88); --scrim-ink: #e8e6e3;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+    --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --violet: #b5a2f5; --violet-soft: #2a2342;
+    --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+  --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --violet: #b5a2f5; --violet-soft: #2a2342;
+  --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 56px 0 10px; display: flex; gap: 12px; align-items: baseline; }
+h3 { font-size: 1.12rem; margin: 28px 0 8px; }
+h4 { font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-family: var(--font-mono); font-size: 0.9rem; color: var(--surface); background: var(--brown); border-radius: 6px; padding: 2px 9px; }
+.sub { color: var(--muted); margin: 0 0 14px; }
+.lead { color: var(--muted); max-width: 78ch; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--ok); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; }
+.verdict > p { margin: 0 0 4px; }
+.verdict ul { margin: 4px 0 0; padding-left: 20px; }
+.verdict li { margin: 2px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 14px 0 0; }
+.tile { background: var(--ok-soft); border-radius: 10px; padding: 8px 14px; }
+.tile b { display: block; font: 800 1.9rem/1.1 var(--font-head); color: var(--ok); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.86rem; }
+.tile.main { box-shadow: inset 0 0 0 2px var(--ok); }
+.caveat { margin: 10px 0 0; padding: 8px 14px; border-radius: 10px; background: var(--warn-soft); font-size: 0.9rem; }
+.caveat b { color: var(--warn); }
+.wait { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 0; }
+.wait > b { font-family: var(--font-head); font-size: 0.85rem; margin-right: 4px; min-width: 6.5rem; }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.chip { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.big { font-size: 0.85rem; padding: 3px 12px; white-space: normal; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.vio { background: var(--violet-soft); color: var(--violet); }
+.chip.off { background: var(--code); color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; margin: 14px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.box.now { border-color: var(--ok); }
+.box.miss { border-color: var(--warn); }
+.box h4 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box ul { margin: 6px 0 0; padding-left: 18px; }
+.box li { margin: 3px 0; }
+.box p { font-size: 0.9rem; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); font-variant-numeric: tabular-nums; }
+table.grid th, table.grid td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.grid th { background: var(--code); font-family: var(--font-head); font-size: 0.82rem; }
+table.grid td.n, table.grid th.n { text-align: right; }
+table.grid tr.now td { background: var(--info-soft); }
+table.grid tr.pick td { background: var(--ok-soft); }
+table.grid.narrow { max-width: 860px; }
+.shots { display: grid; gap: 22px; margin: 14px 0; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 18px; min-width: 0; }
+.shot header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.shot h4 { margin: 0; font-size: 1.06rem; }
+.shot dl { margin: 0 0 10px; display: grid; grid-template-columns: 7rem 1fr; gap: 4px 12px; font-size: 0.9rem; }
+.shot dt { color: var(--muted); font-weight: 600; font-size: 0.82rem; padding-top: 1px; }
+.shot dd { margin: 0; min-width: 0; }
+.shot.side { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 22px; align-items: start; }
+.shot.side header { grid-column: 1 / -1; }
+a.zoom { display: block; cursor: zoom-in; border-radius: 8px; max-width: 760px; }
+a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.zoom img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--shot-bg); }
+a.zoom.phone { max-width: 300px; }
+a.zoom.crop { position: relative; max-height: 720px; overflow: hidden; }
+a.zoom.crop::after { content: "ще нижче — клік, щоб побачити цілком"; position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 8px 8px; text-align: center; font-size: 0.78rem; color: var(--muted); background: linear-gradient(to bottom, transparent, var(--surface) 70%); }
+.zoombox { position: fixed; inset: 0; z-index: 50; background: var(--scrim); overflow: auto; cursor: zoom-out; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.zoombox img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--shot-bg); border-radius: 6px; }
+.zoombox p { color: var(--scrim-ink); text-align: center; font-size: 0.82rem; margin: 0 0 8px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.cards > * { min-width: 0; }
+.cards.three { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.rough { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.rough header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.rough h4 { margin: 0; }
+.rough p { font-size: 0.88rem; margin: 0 0 6px; }
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+.note { font-size: 0.84rem; color: var(--muted); }
+.fig { margin: 8px 0 0; display: grid; gap: 6px; }
+.fig figcaption { font-size: 0.88rem; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+
+/* from #401: the chain of steps, the access cards, the stacked split, the bars, the list of choices */
+.chain { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 8px 0; align-items: stretch; }
+.chain li { display: flex; align-items: stretch; min-width: 0; flex: 1 1 0; }
+.chain .node { flex: 1 1 auto; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; line-height: 1.4; overflow-wrap: anywhere; }
+.chain .node b { display: block; font-family: var(--font-head); font-size: 0.92rem; }
+.chain .node small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+.chain .node .tag { display: block; font: 600 0.68rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.chain .node.pc { border-color: var(--warn); background: var(--warn-soft); }
+.chain .node.ai { border-color: var(--info); background: var(--info-soft); }
+.chain .node.you { border-color: var(--ok); background: var(--ok-soft); }
+.chain .arrow { align-self: center; color: var(--muted); font-size: 1.1rem; padding: 0 6px; }
+.chain li:last-child .arrow { display: none; }
+.chain li:last-child { flex-grow: 0.86; }
+.both { margin: 4px 0 0; font-size: 0.88rem; padding: 8px 14px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.later { margin: 18px 0 0; padding: 10px 14px 12px; border: 1px dashed var(--line); border-radius: 12px; }
+.later > p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+.access { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.access > * { min-width: 0; }
+.acc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 14px; display: grid; gap: 6px; align-content: start; }
+.acc.yes { border-color: var(--ok); border-width: 2px; }
+.acc.no { border-color: var(--bad); }
+.acc header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.acc h4 { margin: 0; font-size: 1.05rem; }
+.acc dl { margin: 0; display: grid; grid-template-columns: 6.6rem 1fr; gap: 4px 10px; font-size: 0.85rem; }
+.acc dt { color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.acc dd { margin: 0; min-width: 0; }
+.acc .say { margin: 4px 0 0; font-size: 0.86rem; font-weight: 600; }
+.acc.yes .say { color: var(--ok); } .acc.no .say { color: var(--bad); }
+.split { margin: 14px 0 6px; display: flex; gap: 2px; height: 34px; border-radius: 6px; overflow: hidden; max-width: 860px; }
+.split > span { display: flex; align-items: center; justify-content: center; color: var(--surface); font: 700 0.85rem var(--font-head); min-width: 0; }
+.metric { display: grid; gap: 3px; font-size: 0.84rem; }
+.metric .lbl { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); }
+.metric .lbl b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 5px; background: var(--code); position: relative; overflow: hidden; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--info); }
+ol.qs { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px; max-width: 900px; }
+ol.qs li { display: grid; grid-template-columns: 3.4rem 1fr; gap: 4px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; align-items: baseline; }
+ol.qs li > b { font: 700 1.05rem var(--font-mono); color: var(--brown); }
+ol.qs li.key { border-color: var(--warn); }
+ol.qs li p { margin: 0; font-size: 0.9rem; }
+ol.qs li p small { color: var(--muted); }
+
+/* this page: the request, the lock cards, the height bars, the deploy steps, the readiness strips, the audit legend, what's next */
+.asks { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; max-width: 900px; }
+.asks li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; align-items: baseline; }
+.asks li > b { font: 700 1.05rem var(--font-mono); color: var(--brown); }
+.asks h4 { margin: 0 0 4px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.asks blockquote { margin: 0; font-style: italic; color: var(--muted); font-size: 0.9rem; }
+.acc.shut { border-color: var(--warn); border-width: 2px; }
+.acc.shut .say { color: var(--warn); }
+.acc.vio { border-color: var(--violet); border-width: 2px; }
+.acc.vio .say { color: var(--violet); }
+.access.lock dl { grid-template-columns: 7.2rem 1fr; }
+.heights { display: grid; gap: 10px; max-width: 860px; margin: 14px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.bar.was i { background: var(--muted); }
+.bar.now i { background: var(--ok); }
+pre { font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.5; background: var(--code); border-radius: 8px; padding: 8px 12px; margin: 6px 0; overflow-x: auto; max-width: 100%; }
+pre code { background: transparent; padding: 0; font-size: inherit; overflow-wrap: normal; }
+h3.grp { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 22px 0 6px; }
+h3.grp code { text-transform: none; letter-spacing: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-width: 900px; }
+.steps li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: 2px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; align-items: baseline; }
+.steps li.opt { border-style: dashed; }
+.steps li > b { font: 700 1.05rem var(--font-mono); color: var(--brown); }
+.steps li > div { min-width: 0; }
+.steps p { margin: 0 0 4px; font-size: 0.92rem; }
+.steps p.note { font-size: 0.84rem; }
+.steps .expect { margin: 6px 0 2px; padding: 6px 10px; border-radius: 8px; background: var(--ok-soft); font-size: 0.86rem; }
+.expect > span { font-weight: 600; color: var(--ok); margin-right: 4px; }
+.expect pre { background: var(--surface); margin: 4px 0 0; }
+.states { display: grid; gap: 8px; margin: 14px 0; max-width: 900px; }
+.state { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2px 16px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--ok); border-radius: 10px; padding: 10px 16px; }
+.state.no { border-left-color: var(--bad); }
+.state h4 { margin: 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.state p { margin: 0; font-size: 0.9rem; }
+.k-ok { background: var(--ok); } .k-info { background: var(--info); } .k-bad { background: var(--bad); } .k-warn { background: var(--warn); } .k-vio { background: var(--violet); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.84rem; margin: 0 0 10px; max-width: 860px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+ol.qs .opt { display: block; font-size: 0.88rem; margin: 2px 0 0; }
+ol.qs .opt > b { font-family: var(--font-mono); color: var(--muted); margin-right: 6px; }
+ol.qs .opt.a > b { color: var(--ok); }
+ol.qs li h4 { margin: 0 0 2px; display: flex; gap: 8px; flex-wrap: wrap; align-items: baseline; }
+.nextrows { display: grid; gap: 8px; margin: 14px 0; max-width: 900px; }
+.nextrow { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; align-items: baseline; font-size: 0.92rem; }
+.nextrow > b { font-family: var(--font-head); }
+.nextrow.you { border-color: var(--warn); }
+.nextrow.me { border-color: var(--info); }
+@media (max-width: 700px) {
+  .shot dl { grid-template-columns: 1fr; } .shot dt { margin-top: 6px; }
+  .shot.side { grid-template-columns: 1fr; }
+  .chain { flex-direction: column; }
+  .chain li { flex-direction: column; align-items: stretch; }
+  .chain .arrow { transform: rotate(90deg); padding: 2px 0 2px 1.2rem; }
+  .acc dl, .access.lock dl { grid-template-columns: 1fr; } .acc dt { margin-top: 4px; }
+  ol.qs li { grid-template-columns: 1fr; }
+  .state, .nextrow { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+<style>
+/* this page: a row «було → стало» of a text, a step done on another machine */
+.swap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; font-size: 0.88rem; margin: 0; }
+.swap dt { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--bad); padding: 4px 0; border-top: 1px solid var(--line); }
+.swap dd { margin: 0; padding: 4px 0; border-top: 1px solid var(--line); }
+.where { font: 600 0.68rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-right: 6px; }
+.verdict.warn { border-left-color: var(--warn); }
+@media (max-width: 700px) { .swap { grid-template-columns: 1fr; } .swap dd { border-top: 0; padding-top: 0; } }
+</style>
+
+<div class="page">
+<header>
+  <p class="kicker">python-labs · T415 · нагадування перед деплоєм і сьогоднішні дрібниці</p>
+  <h1>Перед деплоєм #415 рев’ю</h1>
+  <p class="sub">ранок 24.11.2026 · гілка <code>ods</code> · стисло з «Замок і деплой #407» і те, що змінилось після нього</p>
+
+  <div class="verdict">
+    <p><b>Деплоїти закритим можна. «Просто закомітити» не досить: коміти вже є, деплой — це <code>git push origin ods:main</code> і три команди на сервері одразу після нього.</b></p>
+    <ul>
+      <li><b>Критичних блокерів для деплою нема.</b> Замок їде в коді закритим: студенти після деплою бачать те саме, що зараз, плюс одне нове — значок гри; решта нового — тобі й тестовому студентові.</li>
+      <li><b>Три речі, які не можна пропустити:</b> копія бази до push · саме <code>ods:main</code>, не голий <code>git push</code> · імпорт каталогу одразу після деплою.</li>
+      <li><b>Критичні питання є лише до відкриття студентам</b>, не до деплою: найважливіше — T413 Q1 (порожній опис гри дає 65 балів), далі T409 Q1–Q4.</li>
+      <li><b>Після нічної перевірки каталог мінявся тричі</b> (база гри, еталони, зелені монетки), тому репетицію деплою повторено. Блокерів нема; з рядків «має надрукувати» змінився один: «основа 107» замість 103.</li>
+      <li><b>Значок гри студенти досі обрати не могли</b> — гра носила значок основи. Зроблено: клік по великому значку в шапці «Моєї гри» відкриває віконце емодзі. Працює й під замком, тож на парі про це можна казати одразу.</li>
+    </ul>
+    <div class="tiles">
+      <div class="tile main"><b>51</b><span>файл смоуків зелений у репетиції на Python 3.12: 1922 перевірки</span></div>
+      <div class="tile"><b>4 з 4</b><span>скрипти після деплою пройшли, повтор каже «без змін»</span></div>
+      <div class="tile"><b>26 днів</b><span>роботи їде на сервер разом: там код від 29.10</span></div>
+      <div class="tile"><b>15–20 хв</b><span>твоїх рук на весь деплой</span></div>
+    </div>
+    <p class="caveat"><b>Не перевірено:</b> сам сервер. Команда запуску скриптів <code>systemd-run …</code> на vv3 ще ні разу не запускалась, хук <code>pre-push</code> і <code>vv</code> у репетиціях не бігли. Safari, Firefox і справжній телефон не перевірялись.</p>
+    <div class="wait"><b>Чекає тебе</b><span class="chip big warn">деплой: 7 кроків нижче</span><span class="chip big warn">«Бали» на сервер — T416 Q1</span><span class="chip big warn">значок гри під замком — T416 Q6</span><span class="chip big off">решта T416 — мовчання = «a»</span></div>
+  </div>
+
+  <nav class="toc" aria-label="Зміст">
+    <a href="#deploy">Як задеплоїти</a>
+    <a href="#care">Що не пропустити</a>
+    <a href="#crit">Критичні питання</a>
+    <a href="#open">До відкриття студентам</a>
+    <a href="#today">Сьогоднішні дрібниці</a>
+    <a href="#proof">Як перевірено</a>
+    <a href="#next">Що далі</a>
+  </nav>
+</header>
+
+<h2 id="deploy"><span class="num">1</span>Як задеплоїти</h2>
+<p class="lead">Повні кроки з поясненнями — тікет T408 (там нумерація інша). Тут лише обов’язкове, по порядку. Кроки про ШІ на сервері (ключ) пропущено: без них сайт працює, панель ШІ каже «ще не підключено».</p>
+
+<ol class="chain">
+  <li><div class="node pc"><span class="tag">сервер</span><b>Копія бази</b><small>єдина дорога назад для даних</small></div><span class="arrow">→</span></li>
+  <li><div class="node you"><span class="tag">ноутбук</span><b>push ods:main</b><small>хук сам збирає статику</small></div><span class="arrow">→</span></li>
+  <li><div class="node pc"><span class="tag">сервер · 2 хв</span><b>vv check</b><small>новий код піднявся</small></div><span class="arrow">→</span></li>
+  <li><div class="node pc"><span class="tag">сервер · одразу</span><b>Каталог</b><small>import · core · auto_claims</small></div><span class="arrow">→</span></li>
+  <li><div class="node ai"><span class="tag">браузер</span><b>Погляд</b><small>ти · 👁 тестовий · 👁 справжній</small></div><span class="arrow">→</span></li>
+</ol>
+
+<h3 class="grp">Сервер <code>ssh vv3</code>, до push</h3>
+<ol class="steps">
+  <li><b>1</b><div>
+    <pre><code>sudo vv check python-labs</code></pre>
+    <p class="expect"><span>має показати</span><code>deploy 4235a9c = origin/main = www</code>, таймер <code>active · enabled</code></p>
+  </div></li>
+  <li><b>2</b><div>
+    <p><b>Копія бази.</b> Без неї не їдь.</p>
+    <pre><code>sudo systemd-run -q --wait --pipe --collect -p EnvironmentFile=/srv/python-labs/shared/env \
+  sh -c 'mongodump --uri="$MONGO_URI" --gzip --archive' > ~/python_labs-before-T407.gz
+ls -lh ~/python_labs-before-T407.gz</code></pre>
+    <p class="expect"><span>має показати</span>файл у кілька сотень кілобайт або більше, не нуль</p>
+    <p class="note">Чи є <code>mongodump</code> на vv3, невідомо (<code>mongorestore</code> там є). Нема команди — напиши мені, придумаю інший спосіб.</p>
+  </div></li>
+</ol>
+
+<h3 class="grp">Ноутбук</h3>
+<ol class="steps">
+  <li><b>3</b><div>
+    <pre><code>git push origin ods:main</code></pre>
+    <p class="expect"><span>має надрукувати</span>рядки хука <code>www: build …</code>, <code>www: origin/www ← …</code>, наприкінці <code>4235a9c..&lt;новий&gt;  ods -> main</code></p>
+    <p class="note">Саме так. Голий <code>git push</code> поїде в <code>origin/ods</code> — це сайт ods, туди чекає 130+ комітів. Якщо збірка статики впаде, хук зупинить push і на сервер нічого не поїде.</p>
+  </div></li>
+</ol>
+
+<h3 class="grp">Сервер, після push</h3>
+<ol class="steps">
+  <li><b>4</b><div>
+    <p>Почекати півтори-дві хвилини, тоді:</p>
+    <pre><code>sudo vv check python-labs</code></pre>
+    <p class="expect"><span>має показати</span><code>deploy &lt;новий&gt; = origin/main = www</code></p>
+    <p class="note">Якщо ні: <code>sudo journalctl -u deploy@python-labs.service -n 30 -o cat</code> — і мені в чат.</p>
+  </div></li>
+  <li><b>5</b><div>
+    <p><b>Каталог — одразу</b>, до першого погляду в «Мою гру»:</p>
+    <pre><code>sudo systemd-run -q --wait --pipe --collect -p User=app-python-labs \
+  -p EnvironmentFile=/srv/python-labs/shared/env -p WorkingDirectory=/srv/python-labs/repo/app/api \
+  -p Environment=PYTHONUNBUFFERED=1 /srv/python-labs/venv/bin/python catalog_io.py import --prune</code></pre>
+    <div class="expect"><span>має надрукувати</span> за 10–20 с<pre><code>games: додано 0 · оновлено 0 · без змін 17
+tasks: додано 330 · оновлено 209 · без змін 0
+tasks: в архів 0</code></pre></div>
+  </div></li>
+  <li><b>6</b><div>
+    <p>Та сама команда, наприкінці замість <code>catalog_io.py import --prune</code> — по черзі:</p>
+    <div class="expect"><span><code>catalog_io.py core</code></span><pre><code>tasks: основа 107 · змінено 0</code></pre></div>
+    <div class="expect"><span><code>auto_claims.py</code></span><pre><code>ігор 78 · авто-заявок додано 1 · прийнято 2 · оновлено 0 · прибрано 0</code></pre></div>
+    <div class="expect"><span><code>ludopedia_io.py import --prune</code> — ігротека, лише тобі, пів хвилини, можна пізніше</span><pre><code>ludo_games: додано 1955 · оновлено 0 · без змін 0 · видалено 0</code></pre></div>
+    <p class="note">У T408 для <code>core</code> стоїть «основа 103»: після нього в основу додано п’ять карток, правильне число — 107. Числа <code>auto_claims</code> залежать від твоєї гри на сервері: у репетиції її відтворено за лічильниками.</p>
+  </div></li>
+</ol>
+
+<h3 class="grp">Браузер, сервер</h3>
+<ol class="steps">
+  <li><b>7</b><div>
+    <p><b>Свій акаунт</b> → «Гра»: стара «Моя найкраща гра :)» відкривається в новому редакторі. «Таски» — три режими «Основа · За запитом · Усі».</p>
+    <p><b>👁 → тестовий студент</b> (<code>test.student</code>): створити гру, сутність, правило — йому відкрито все.</p>
+    <p><b>«Студи» → 👁 на справжньому студентові</b> → «Гра»: форма з трьох карток, як була; «Таски» без «＋» і режимів. Це бачать усі студенти.</p>
+  </div></li>
+</ol>
+
+<div class="later">
+  <p><b>Якщо щось пішло не так.</b> Сайт не піднявся — журнал з кроку 4 мені в чат. Назад кодом: <code>git push -f origin 4235a9c:main</code> (лише на твоє рішення). Назад даними: <code>sudo vv db restore python-labs ~/python_labs-before-T407.gz --drop</code>. Застереження: якщо ти чи тестовий студент уже створили правило новим кодом, сторінка такої гри на старому коді покаже «Щось пішло не так»; ігор студентів це не зачіпає.</p>
+</div>
+
+<h2 id="care"><span class="num">2</span>Що не пропустити</h2>
+<div class="cards three">
+  <div class="rough"><header><h4>Копія бази до push</h4><span class="chip bad">крок 2</span></header>
+    <p>Код відкочується однією командою, дані — лише з копії. На сервері 78 ігор і 115 користувачів.</p></div>
+  <div class="rough"><header><h4>Не голий <code>git push</code></h4><span class="chip bad">крок 3</span></header>
+    <p><code>git push origin ods:main</code>. Голий push поїде на сайт ods, <code>git push origin main</code> відвезе стару локальну <code>main</code> від 13.11.</p></div>
+  <div class="rough"><header><h4>Імпорт каталогу одразу</h4><span class="chip bad">крок 5</span></header>
+    <p>Між деплоєм і імпортом у тебе й тестового студента сутності не створюються (422 «Тип сутності — зі списку типів»). Студентів це не зачіпає.</p></div>
+  <div class="rough"><header><h4>Каталог оновиться для всіх</h4><span class="chip warn">бачать студенти</span></header>
+    <p>«Таски» у студентів відкриті для читання: після імпорту там новий каталог з ☘️ і 🌳 замість 🌱 і 📎, новими описами й цінами. Більше для студентів нічого не міняється.</p></div>
+  <div class="rough"><header><h4>Значок гри — нове й під замком</h4><span class="chip warn">T416 Q6</span></header>
+    <p>Це єдине, що зміниться для студента одразу після деплою: великий значок у шапці «Моєї гри» стає кнопкою з фіолетовим «＋», поруч — «свій значок гри». Не хочеш до відкриття — скажи, сховаю за замок.</p></div>
+  <div class="rough"><header><h4>«Бали» на сервері</h4><span class="chip warn">T416 Q1</span></header>
+    <p>Монетки там ти вже перейменував сам (rev 83), лишився один 📎 і стара таблиця. Залити нову сторінку — після деплою: <code>GO=1 bash .dev/.drafts/T415/score-to-server.sh</code> або слово мені. Три рядки про гаманець у «Моїй грі» студент під замком не перевірить — раджу до відкриття сховати їх чернеткою.</p></div>
+  <div class="rough"><header><h4>Дедлайни лаб 3 і 4 на «Строках»</h4><span class="chip warn">сьогодні 24.11</span></header>
+    <p>На сервері їх ще нема. Від них беруться дати в рядках відео-демок і блок «Темп за дедлайнами» — у тебе на сервері він буде без дат, доки не поставиш.</p></div>
+  <div class="rough"><header><h4>ШІ на сервері</h4><span class="chip off">необов’язково</span></header>
+    <p>Хочеш показати «Описати словами» із сервера — потрібен ключ: рядок <code>ANTHROPIC_API_KEY!</code> у vps-infra закомітити й запушити, тоді <code>sudo vv self-update</code> і <code>sudo vv env set python-labs ANTHROPIC_API_KEY</code>. Без ключа панель скаже «ще не підключено».</p></div>
+  <div class="rough"><header><h4>Показ на парі</h4><span class="chip ok">замок закритий</span></header>
+    <p>Зі свого акаунта й 👁 тестового студента видно все нове. Справжній студент побачить це лише після відкриття: один рядок <code>GAME_INSIDES=students</code>, коміт, той самий push.</p></div>
+  <div class="rough"><header><h4>Сторінки студентам</h4><span class="chip off">Share</span></header>
+    <p>«Цеглинки бази гри» й «Опис гри за два тижні» приватні: перш ніж давати посилання, відкрий доступ у меню «Share».</p></div>
+</div>
+
+<h2 id="crit"><span class="num">3</span>Критичні питання</h2>
+<p class="lead">Жодне не заважає деплою закритим. Усі — про мить, коли нове відкриється студентам. На жодне відповіді ще нема; мовчання означає «a», і «a» вже в коді — крім першого.</p>
+<ol class="qs">
+  <li class="key"><b>T413 Q1</b><div>
+    <h4>Слова опису платять без поведінки <span class="chip bad">єдине небезпечне</span></h4>
+    <p>Порожній опис — 11 сутностей-заглушок, 6 вікон без змісту, усі значення «Часу» й «Керування» — дає 40 ☘️, тобто 65 балів; мінімальна чесна гра — 61,5. Ці заявки не потрапляють у твою чергу. Без твого слова тут нічого не роблю. <small>Раджу «a»: слово платить, коли воно в ділі (S–M).</small></p></div></li>
+  <li class="key"><b>T409 Q2</b><div>
+    <h4>Коли й чим відкривати студентам</h4>
+    <p><small>a — на твоє слово одним комітом · b — перемикач на сайті · c — спершу одній групі.</small></p></div></li>
+  <li class="key"><b>T409 Q3</b><div>
+    <h4>Що відкривається разом із замком</h4>
+    <p>Зараз — усе одразу: редактор, каталог із «＋», ШІ-помічник (10 запитів на день, $30 на місяць на всіх) і «оцінка зараз» із темпом. <small>b — ШІ окремо, пізніше · c — без «оцінки зараз», доки стеля захисту й мінус 3 не ввійдуть у число.</small></p></div></li>
+  <li><b>T409 Q4</b><div>
+    <h4>Чужа гра після відкриття</h4>
+    <p>Студент побачить на сторінці одногрупника весь опис, заявки з твоїми вердиктами й «чому повернуто», гаманець і посилання на відео. Чужу «оцінку зараз» уже сховано.</p></div></li>
+  <li><b>T409 Q1</b><div>
+    <h4>Звідки показувати на парі</h4>
+    <p><small>a — із сервера після деплою закритим, ноутбук — запасний · b — з ноутбука, деплой після пари.</small></p></div></li>
+  <li><b>T399 Q1 · T331</b><div>
+    <h4>«Оцінка зараз» завищена</h4>
+    <p>Запити рахуються як заявлені (T399 Q1), а стеля захисту й мінус 3 за дедлайн поки лише рядком під числом (чекає правил T331 Q9–Q13).</p></div></li>
+</ol>
+
+<h2 id="open"><span class="num">4</span>До відкриття студентам</h2>
+<p class="lead">Те, що нічна перевірка лишила відкритим. Для деплою закритим нічого з цього не потрібне.</p>
+<div class="scroll"><table class="grid narrow">
+  <tr><th>Що</th><th>Чиє</th><th>Розмір</th></tr>
+  <tr><td>Ключ ШІ на сервері</td><td>твоє</td><td>XS</td></tr>
+  <tr><td>Дедлайни лаб 3 і 4 на «Строках»</td><td>твоє</td><td>XS</td></tr>
+  <tr><td>Тексти студентам: «Здача» досі каже «механізм ще не відкрито», «Бали» на сервері старі, «Таски» — «зона / підзона»</td><td>твоє слово, текст мій</td><td>XS кожен</td></tr>
+  <tr><td>«Оцінка зараз» зі стелею захисту й мінусом 3</td><td>моє, після T331 Q9–Q13</td><td>S</td></tr>
+  <tr><td>Слова опису без поведінки — T413 Q1</td><td>твоє слово, далі моє</td><td>S–M</td></tr>
+  <tr><td>Safari, Firefox і справжній телефон: не було в жодному проході за два тижні</td><td>моє або твоє око</td><td>S</td></tr>
+  <tr><td>Одночасні правки однієї картки: пізніше збереження затирає чуже</td><td>моє</td><td>S</td></tr>
+  <tr><td>Відповіді «Уточни» ШІ живуть лише в браузері: відповів на телефоні, надіслав з ноутбука — не дійдуть</td><td>моє</td><td>S</td></tr>
+  <tr><td>Вибори без відповіді: які відео просимо (T324 Q1–Q3), видалення через ШІ (T406 Q1–Q2)</td><td>твоє</td><td>—</td></tr>
+</table></div>
+<p class="note">Нічого з «мого» в цій таблиці сьогодні не робила: це зміни розміру S у редакторі, а вносити їх за годину до деплою без нового кола перевірки ризикованіше, ніж лишити. Скажеш слово — зроблю після деплою.</p>
+
+<h2 id="today"><span class="num">5</span>Сьогоднішні дрібниці</h2>
+<p class="lead">Значок гри й чотири правки сторінок: закомічено, поїдуть із тим самим деплоєм. Подивитись: <code>http://localhost:5030/my/game</code>, <code>http://localhost:5030/tasks</code>, <code>http://localhost:5030/score</code>.</p>
+
+<div class="shots">
+  <article class="shot"><header><h4>Значок гри: студент обирає сам</h4><span class="chip vio">нове</span><span class="chip ok">і під замком</span></header>
+    <dl><dt>Було</dt><dd>Гра носила значок своєї основи, змінити його було нічим.</dd>
+        <dt>Як видно</dt><dd>На великому значку — фіолетовий «＋» у кутку, поруч з основою — «свій значок гри». Обидва відкривають те саме віконце емодзі, що й у сутностей: пошук трьома мовами, кольори, зверху — значки за назвою гри.</dd>
+        <dt>Після вибору</dt><dd>«＋» стає сірим олівцем, запрошення зникає. Значок видно в шапці, на сторінці гри для інших і в «Іграх студентів» перед назвою. Назад до значка основи — кнопкою внизу віконця.</dd></dl>
+    <a class="zoom" href="img/icon-head-before.png"><img src="img/icon-head-before.png" alt="Шапка «Моєї гри»: значок основи з фіолетовим плюсом у кутку і запрошення «свій значок гри» поруч з основою"></a>
+    <figure class="fig"><figcaption><span class="chip off">клік</span>віконце емодзі: перший ряд — за назвою гри</figcaption>
+      <a class="zoom" href="img/icon-picker-crop.png"><img src="img/icon-picker-crop.png" alt="Відкрите віконце емодзі під значком гри: пошук, кольори, ряд «за назвою й типом», далі групи"></a></figure>
+    <figure class="fig"><figcaption><span class="chip ok">обрано</span>демо-студент «Мишка і сир»: 🐭 замість ключа основи Maze</figcaption>
+      <a class="zoom" href="img/icon-head-after.png"><img src="img/icon-head-after.png" alt="Шапка гри «Мишка і сир» зі своїм значком-мишкою і сірим олівцем у кутку; запрошення зникло"></a></figure>
+  </article>
+
+  <article class="shot"><header><h4>«Таски»: категорії й підкатегорії згортаються</h4><span class="chip ok">стало</span></header>
+    <dl><dt>Що</dt><dd>Шеврон перед назвою; клік по назві згортає й розгортає, браузер пам’ятає. ⌥-клік чи утримання — усі одразу, як секції на сторінці гри.</dd>
+        <dt>Пошук</dt><dd>Поки в полі є слова, видно все знайдене, а шеврони бліді й кажуть чому.</dd></dl>
+    <a class="zoom" href="img/tasks-folded.png"><img src="img/tasks-folded.png" alt="«Таски»: категорія «Поле» згорнута до заголовка з шевроном, «Сутності» розгорнуті, у кожної підкатегорії свій шеврон"></a>
+    <figure class="fig"><figcaption><span class="chip off">підкатегорія</span>«Параметри» згорнуто: лишився заголовок із числом</figcaption>
+      <a class="zoom" href="img/tasks-sub.png"><img src="img/tasks-sub.png" alt="Підкатегорія «Параметри 5» згорнута до одного рядка між розгорнутими сусідами"></a></figure>
+    <figure class="fig"><figcaption><span class="chip off">⌥-клік</span>усі категорії одразу</figcaption>
+      <a class="zoom" href="img/tasks-all.png"><img src="img/tasks-all.png" alt="Усі сім категорій каталогу згорнуто до заголовків"></a></figure>
+  </article>
+
+  <article class="shot"><header><h4>Картка: клік розгортає, назву змінює подвійний клік</h4><span class="chip ok">стало</span></header>
+    <dl><dt>Було</dt><dd>Клік по назві відкритої картки одразу вмикав редагування назви.</dd>
+        <dt>Стало</dt><dd>Клік по заголовку завжди розгортає й згортає, як у студентів. Назву викладач змінює подвійним кліком; ціну — як і раніше, кліком по монетці.</dd>
+        <dt>Дрібниця</dt><dd>Клік саме по тексту назви відкритої картки згортає її на 0,3 с пізніше: так картка не закривається й не відкривається знову під подвійним кліком. Деінде на заголовку — одразу.</dd></dl>
+    <a class="zoom" href="img/after-tasks-title-edit.png"><img src="img/after-tasks-title-edit.png" alt="Картка «Квадратна» після подвійного кліку по назві: назва стала полем, картка лишилась відкритою"></a>
+  </article>
+
+  <article class="shot"><header><h4>Сторінка гри: гаманець і темп</h4><span class="chip bad">було</span></header>
+    <a class="zoom" href="img/before-game-1440.png"><img src="img/before-game-1440.png" alt="Було: плитки й перемикачі зліва, один довгий блок справа з монетками, оцінкою і дедлайнами разом"></a>
+    <figure class="fig"><figcaption><span class="chip ok">стало</span>два блоки зверху, під ними плитки, «Можливості» й перемикачі</figcaption>
+      <a class="zoom" href="img/after-game-1440.png"><img src="img/after-game-1440.png" alt="Стало: блок «Гаманець» і блок «Темп за дедлайнами» поруч угорі, однієї висоти; нижче плитки й перемикачі"></a></figure>
+  </article>
+  <article class="shot side"><header><h4>Те саме на телефоні</h4><span class="chip ok">390 px</span></header>
+    <p class="note">Блоки стають один під одним на всю ширину.</p>
+    <a class="zoom phone" href="img/after-game-390.png"><img src="img/after-game-390.png" alt="Телефон: «Гаманець», під ним «Темп за дедлайнами», далі плитки"></a>
+  </article>
+
+  <article class="shot side"><header><h4>«Бали»: таблиця монеток на телефоні</h4><span class="chip bad">було</span></header>
+    <p class="note">Значок і назва монетки розпадались на два рядки, «1» і «☘️» теж.</p>
+    <a class="zoom phone" href="img/before-score-390.png"><img src="img/before-score-390.png" alt="Було: у вузькій таблиці значок монетки стоїть над її назвою, число над листочком"></a>
+  </article>
+  <article class="shot side"><header><h4>«Бали»: стало</h4><span class="chip ok">390 px</span></header>
+    <p class="note">Коротка клітинка тепер тримає рядок у будь-якій таблиці методички; переноситься довгий сусід.</p>
+    <a class="zoom phone" href="img/after-score-390.png"><img src="img/after-score-390.png" alt="Стало: «☘️ листочок» і «1☘️» в один рядок, пояснення коротші"></a>
+  </article>
+</div>
+
+<h3>Що змінилось у тексті «Балів»</h3>
+<p class="sub">Лише в деві (rev 97). Сервер не чіпано.</p>
+<div class="pair">
+  <div class="box"><h4>Колонка «що це зазвичай» <span class="chip off">3 рядки з 6</span></h4>
+    <dl class="swap">
+      <dt>база й дрібниці: одна умова, лічильник, слово опису гри, конструкція Python у коді</dt><dd>база й дрібниці: умова, лічильник, конструкція Python</dd>
+      <dt>невелике правило чи вікно, більші завдання з тем лаб</dt><dd>невелике правило чи вікно, більше завдання з лаб</dd>
+      <dt>вагома механіка, підсистема: збереження, редактор рівнів</dt><dd>вагома механіка: збереження, редактор рівнів</dd>
+    </dl>
+    <p class="note">Бронзова, золота й корона — як були. Не так скоротила — скажи, як краще.</p></div>
+  <div class="box now"><h4>Шкала дорахована <span class="chip ok">сходиться</span></h4>
+    <div class="scroll"><table class="grid">
+      <tr><th>оцінка</th><th>1 бал</th><th>разом від початку</th></tr>
+      <tr><td>50 → 60</td><td>🌳 2 ☘️</td><td>10 × 2 = <b>20 ☘️</b></td></tr>
+      <tr><td>60 → 75</td><td>🥉 4 ☘️</td><td>+ 60 = <b>80 ☘️</b></td></tr>
+      <tr><td>75 → 90</td><td>🥈 8 ☘️</td><td>+ 120 = <b>200 ☘️</b></td></tr>
+      <tr class="pick"><td>90 → 96</td><td>🥇 16 ☘️</td><td>+ 96 = <b>296 ☘️</b></td></tr>
+      <tr class="pick"><td>96 → 100</td><td>👑 32 ☘️</td><td>+ 128 = <b>424 ☘️</b></td></tr>
+    </table></div>
+    <p class="note">Зелені рядки дописала я: 6 × 16 = 96 і 4 × 32 = 128. Перші три — твої.</p></div>
+</div>
+
+<h2 id="proof"><span class="num">6</span>Як перевірено і чого не перевірено</h2>
+<div class="pair">
+  <div class="box now"><h4>Перевірено</h4>
+    <ul>
+      <li><b>Основний дев-сайт очима викладача</b> (окремий Chrome, записи заглушено): згортання категорії й підкатегорії, пам’ять після перезавантаження, ⌥-клік в обидва боки, пошук; картка — клік, клік по назві, подвійний клік по закритій і відкритій, Esc; консоль без помилок.</li>
+      <li><b>Гра</b>: <code>demo.chess</code> і твоя «Моя гра» на 1440, 760 і 390 px; вікно каталогу над грою — без шевронів, як і задумано.</li>
+      <li><b>«Бали»</b>: 1440 і 390 px, до й після.</li>
+      <li><b>Значок гри</b>: смоук замка — 35 перевірок (закритий студент ставить значок; збереження без значка його не стирає; довгий текст — 422; у списку студентів він є). У браузері очима демо-студента <code>demo.sketch</code>: вибір, перезавантаження, телефон, «Ігри студентів», сторінка гри для інших.</li>
+      <li><b>Збірка фронту</b> python і ods проходить. <b>Усі смоуки</b> на нинішньому коді: 51 файл зелений.</li>
+      <li><b>Репетиція деплою</b> (агент Opus, вивід скриптів звірила сама): старий код → база зі 115 користувачами й 78 іграми сервера → новий код → чотири скрипти двічі → очі викладача (14 сторінок), справжнього студента під замком (16 сторінок), тестового студента й гостя; у журналі помилок нуль.</li>
+    </ul></div>
+  <div class="box miss"><h4>Не перевірено</h4>
+    <ul>
+      <li>Сам сервер: <code>systemd-run</code>, хук <code>pre-push</code>, <code>vv</code>, вхід через Google, бот, ключ ШІ.</li>
+      <li>Safari, Firefox, справжній телефон: лише Chrome, телефон — емуляцією.</li>
+      <li>Подвійний клік справжньою мишкою: перевірено подіями браузера з інтервалом 90 мс; дуже повільний подвійний клік (понад 0,3 с) закриє картку.</li>
+      <li>Темна тема для сьогоднішніх правок.</li>
+      <li>Репетиція деплою знята на коді до п’яти останніх комітів (чотири правки сторінок і значок гри): їх перевірено смоуками, збіркою й браузером на дев-сайті, на Python 3.12 окремо не запускались.</li>
+      <li>Значок гри очима справжнього студента під замком у браузері: перевірено смоуком і на тестовому студентові, шлях у коді той самий.</li>
+    </ul></div>
+</div>
+<p class="note"><b>Бюджет.</b> Нічого не зрізано: тижневий ліміт Fable на початок — 24 % використано.</p>
+
+<h2 id="next"><span class="num">7</span>Що далі</h2>
+<div class="nextrows">
+  <div class="nextrow you"><b>Ти — деплой</b><span>сім кроків розділу 1; крок 5 одразу після 4</span></div>
+  <div class="nextrow you"><b>Ти — «Бали»</b><span>після деплою: <code>GO=1 bash .dev/.drafts/T415/score-to-server.sh</code> або слово мені; спершу T416 Q1 — три рядки про гаманець</span></div>
+  <div class="nextrow you"><b>Ти — на парі</b><span>сказати про значок гри: «Моя гра» → клік по великому значку; у «Іграх студентів» його видно всім</span></div>
+  <div class="nextrow you"><b>Ти — до відкриття</b><span>T413 Q1 і T409 Q2–Q4; дедлайни лаб 3 і 4 на «Строках»</span></div>
+  <div class="nextrow me"><b>Я — на твоє слово</b><span>коміт відкриття <span class="chip off">XS</span> · слово платить лише з поведінкою <span class="chip off">S–M</span> · Safari, Firefox і телефон <span class="chip off">S</span> · одночасні правки <span class="chip off">S</span> · «Уточни» на сервер <span class="chip off">S</span></span></div>
+</div>
+
+<footer>
+  Записи: <code>.dev/platform/.t/T415--trifles-folds-wallet/report.md</code> — звіт · тікет T416 — вибори · кроки деплою повністю — <code>.dev/platform/.t/T408-C--python-deploy-steps.md</code> · нічна перевірка — <code>.dev/platform/.t/T407--game-lock/report.md</code> · повторна репетиція — <code>.dev/.drafts/T415/reh/reh2.md</code>. Push і деплой робиш ти.
+</footer>
+</div>
+<div id="zoombox" class="zoombox" hidden tabindex="-1" role="dialog" aria-label="Знімок на весь екран"><p>клік або Esc — закрити</p><img id="zoomimg" alt=""></div>
+<script>
+const zoombox = document.getElementById("zoombox"), zoomimg = document.getElementById("zoomimg");
+document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const img = a.querySelector("img");
+  zoomimg.src = img.src; zoomimg.alt = img.alt;
+  zoombox.hidden = false; zoombox.scrollTop = 0; zoombox.focus();
+}));
+zoombox.addEventListener("click", () => { zoombox.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoombox.hidden = true; });
+</script>
