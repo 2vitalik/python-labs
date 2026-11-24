@@ -81,13 +81,14 @@ with TestClient(main.app) as c:
     check("a note alone keeps the teacher's word", autos(RULE)[0]["status"] == "accepted", autos(RULE))
     c.put(f"{RULES}/{rid}", json=touch | {"cond": [scared], "then": [{"kind": "disappear", "a": "@b"}, {"kind": "score", "n": 200}]})
     now = autos(COMPLEX)
-    check("the sentence grew complex: the same claim on the other card, waiting for a new word — the verdict stays to read",
-          [x["id"] for x in now] == [own] and (now[0]["status"], now[0]["verdict"]) == ("claimed", "є, працює"), now)
+    check("the sentence grew complex: the same claim on the other card, waiting for a new word — «зараховано» gone with its line",
+          [x["id"] for x in now] == [own] and (now[0]["status"], now[0]["verdict"]) == ("claimed", ""), now)
     c.put(f"{RULES}/{rid}", json=touch)
     check("…plain again: still the same claim", [x["id"] for x in autos(RULE)] == [own] and not autos(COMPLEX), autos(RULE))
-    mongo[DB].claims.update_one({"_id": ObjectId(own)}, {"$set": {"status": "accepted"}})
+    mongo[DB].claims.update_one({"_id": ObjectId(own)}, {"$set": {"status": "returned", "verdict": "а де мінус життя?"}})
     c.put(f"{RULES}/{rid}", json=touch | {"then": [{"kind": "lives", "n": -2}]})
-    check("another sentence of the same kind: the word is asked again", autos(RULE)[0]["status"] == "claimed", autos(RULE))
+    now = autos(RULE)[0]
+    check("a returned rule reworded: asked again, what was asked stays to read", (now["status"], now["verdict"]) == ("claimed", "а де мінус життя?"), now)
     c.put(f"{RULES}/{rid}", json=touch)
 
     for slug in SELF:

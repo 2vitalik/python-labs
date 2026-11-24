@@ -88,11 +88,12 @@ async def drop_rule(rule: Rule, actor: str) -> None:
 
 async def reworded(rule: Rule, changes: dict, actor: str) -> None:
     """The sentence says another thing: the teacher's word on the rule's own coin was about the old one — the coin waits
-    for a new word, the verdict stays to read. A note alone changes nothing."""
+    for a new word. «Зараховано» goes with its line, which would read as still true; what was asked on a return stays to
+    read. A note alone changes nothing."""
     if {"when", "cond", "then"} & set(changes):
         for claim in await Claim.find(Claim.game == rule.game, Claim.rule == str(rule.id)).to_list():
             if claim.auto:
-                await record(claim, {"status": "claimed"}, actor=actor)
+                await record(claim, {"status": "claimed"} | ({"verdict": ""} if claim.status == "accepted" else {}), actor=actor)
 
 
 async def get_rule(id: PydanticObjectId, game: Game) -> Rule:

@@ -54,7 +54,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
             <a v-if="claim.link" :href="claim.link" target="_blank" rel="noopener" class="lnk" title="код" @click.stop><Icon name="link" /></a>
             <span v-if="ask && claim.why" class="why" :title="claim.why">{{ claim.why }}</span>
             <span class="end">
-              <span v-if="where && place" class="where" role="button" title="показати" @click.stop="jump(place.id)">{{ place.text }}</span>
+              <span v-if="where && place" class="where" role="button" :title="place.full ? `показати: ${place.full}` : 'показати'" @click.stop="jump(place.id)">{{ place.text }}</span>
               <span v-if="claim.status === 'accepted'" class="text-success" title="зараховано"><Icon name="done" /></span>
               <span v-else-if="claim.status === 'returned'" class="text-danger" title="повернуто — доробити"><Icon name="back" /></span>
               <span v-if="ask" class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span>
