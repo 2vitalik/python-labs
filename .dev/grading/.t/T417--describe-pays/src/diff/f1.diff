@@ -1,0 +1,10 @@
+#app/api/described.py · bb06a59
++TWIN = {RULE: COMPLEX, COMPLEX: RULE}
++def turned(claim, want: dict) -> str:
++    other = TWIN.get(claim.task, "")
++    stays = (claim.task, "", claim.rule) in want
++    return other if claim.auto and claim.rule and not stays and (other, "", claim.rule) in want else ""
+#app/api/auto_claims.py · bb06a59
+     for c in await Claim.find(Claim.game == game.id).to_list():
++        if slug := described.turned(c, want):
++            await record(c, {"task": slug}, actor=actor)

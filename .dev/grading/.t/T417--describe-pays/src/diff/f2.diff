@@ -1,0 +1,8 @@
+#app/api/routes/my_rules.py · bb06a59, e5914df
++async def reworded(rule: Rule, changes: dict, actor: str) -> None:
++    if {"when", "cond", "then"} & set(changes):
++        for claim in await Claim.find(Claim.game == rule.game, Claim.rule == str(rule.id)).to_list():
++            if claim.auto:
++                await record(claim, {"status": "claimed"} | ({"verdict": ""} if claim.status == "accepted" else {}), actor=actor)
+-    await record(rule, await clean(data, game), actor=user.email)
++    await reworded(rule, await record(rule, await clean(data, game), actor=user.email), user.email)

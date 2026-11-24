@@ -1,0 +1,7 @@
+#app/vue/src/claimPlace.js · e5914df — обрізано раз
++  if (r) return { id: `r-${r.id}`, text: `правило: ${cut(`${s.when} → ${s.then}`, 30)}`, full: `${s.when} → ${s.then}` }
+#app/vue/src/components/ClaimRow.vue · e5914df — повне місце під мишкою
+-  … class="where" role="button" title="показати" …
++  … class="where" role="button" :title="place.full ? `показати: ${place.full}` : 'показати'" …
+#app/vue/src/components/ClaimRow.vue · 25033f2 — на телефоні місце поступається назві
++@media (max-width: 575.98px) { .where { max-width: 6.5rem; } }

@@ -1,0 +1,3 @@
+#app/vue/src/components/EtalonGap.vue · b29828b
+-    .map((s) => taskIndex.value[s]).filter((t) => t?.status === 'active')
++    .map((s) => taskIndex.value[s]).filter((t) => t?.status === 'active' && !drawn(t))  // a card that claims itself has no plus

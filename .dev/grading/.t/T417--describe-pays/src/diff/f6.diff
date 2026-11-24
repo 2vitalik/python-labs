@@ -1,0 +1,5 @@
+#app/vue/src/claimPlace.js · b29828b
+-  if (r) return { id: `r-${r.id}`, text: `правило: ${cut(sentence(r, parts).when, 28)}` }
++  if (r) return { id: `r-${r.id}`, text: `правило: ${cut(s.when, 24)} → ${cut(s.then, 20)}` }
+#app/vue/src/claimPlace.js · e5914df
++  if (r) return { id: `r-${r.id}`, text: `правило: ${cut(`${s.when} → ${s.then}`, 30)}`, full: `${s.when} → ${s.then}` }

@@ -1,0 +1,125 @@
+/* T417 on top of the T414 review styles: price steps, the grade ladder, shares, findings with diffs, catalog cards */
+:root { --leaf: #2f8a3c; --leaf-soft: #dcefdc; --tree: #1f6b45; --tree-soft: #d3e9dc; --half: #8fc79a; --quarter: #c9e4cd; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --leaf: #6fcf7f; --leaf-soft: #183320; --tree: #4fbf86; --tree-soft: #14302a; --half: #3f7d4c; --quarter: #29452f; }
+}
+:root[data-theme="dark"] { --leaf: #6fcf7f; --leaf-soft: #183320; --tree: #4fbf86; --tree-soft: #14302a; --half: #3f7d4c; --quarter: #29452f; }
+
+.pays { font-size: 1.02rem; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+.pays span { white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips .chip { font-size: 0.82rem; padding: 2px 11px; }
+.alarm { margin-top: 14px; border: 2px solid var(--warn); background: var(--warn-soft); border-radius: 12px; padding: 10px 16px 12px; }
+.alarm h3 { margin: 0; color: var(--warn); font-size: 1.08rem; }
+.alarm .tiles { margin-top: 8px; }
+.alarm .tile { background: var(--surface); }
+.alarm .tile b { color: var(--warn); font-size: 1.45rem; }
+
+/* price steps: one column — one claim, the same scale in every row */
+.steps { display: grid; gap: 10px; margin-top: 14px; }
+.steprow { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 4px 14px; align-items: center; }
+.steprow > b { font-family: var(--font-head); font-size: 0.92rem; }
+.steprow > b small { display: block; font: 400 0.76rem var(--font-body); color: var(--muted); }
+.strip { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); height: 30px; }
+.strip i { --k: 1; font: 700 0.72rem/30px var(--font-head); font-style: normal; text-align: center; white-space: nowrap; overflow: hidden; color: var(--ink);
+  background-image: linear-gradient(to right, transparent calc(100% - 1px), rgb(255 255 255 / 0.55) 0); background-size: calc(100% / var(--k)) 100%; }
+.strip i:first-child { border-radius: 6px 0 0 6px; }
+.strip i:last-child { border-radius: 0 6px 6px 0; }
+.strip .full { background-color: var(--leaf); color: var(--surface); }
+.strip.tin .full { background-color: var(--tree); }
+.strip .half { background-color: var(--half); }
+.strip .quarter { background-color: var(--quarter); color: var(--muted); -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+@media (max-width: 640px) { .steprow { grid-template-columns: minmax(0, 1fr); } }
+
+/* the grade ladder: 60…85 on one scale; the thin dark bar — before, the green one — now */
+.ladder { display: grid; grid-template-columns: minmax(0, 17rem) minmax(80px, 1fr) minmax(0, 7.4rem); gap: 8px 12px; align-items: center; margin-top: 14px; font-size: 0.9rem; }
+.ladder .scale { grid-column: 2; display: flex; justify-content: space-between; font: 600 0.7rem var(--font-mono); color: var(--muted); }
+.ladder .lbl { min-width: 0; }
+.lbar { position: relative; height: 20px; background: var(--code); border-radius: 4px; }
+.lbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; }
+.lbar .now { background: var(--ok); }
+.lbar .was { background: var(--ink); height: 6px; top: 7px; opacity: 0.75; }
+.lbar .mark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 2px dashed var(--warn); }
+.ladder .val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ladder .val b { color: var(--ok); }
+.ladder .same { color: var(--muted); }
+@media (max-width: 640px) { .ladder { grid-template-columns: minmax(0, 1fr) minmax(0, 6.6rem); } .ladder .lbar, .ladder .scale { grid-column: 1 / -1; } .ladder .lbl { grid-column: 1; } }
+
+/* shares of the etalons' rules under three thresholds: a row each — the words, the bar, the share */
+.shares { display: grid; gap: 8px; margin-top: 12px; font-size: 0.9rem; max-width: 760px; }
+.srow { display: grid; grid-template-columns: minmax(0, 15rem) minmax(80px, 1fr) 3.4rem; gap: 4px 12px; align-items: center; }
+.srow.pick > span { font-weight: 700; }
+.srow > b { text-align: right; font-variant-numeric: tabular-nums; }
+.sbar { height: 18px; background: var(--code); border-radius: 4px; position: relative; }
+.sbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--muted); opacity: 0.55; }
+.sbar.pick i { background: var(--tree); opacity: 1; }
+@media (max-width: 640px) { .srow { grid-template-columns: minmax(0, 1fr) auto; } .srow .sbar { order: 3; grid-column: 1 / -1; } }
+
+/* findings: a card each — what shows · why · proof · the fix */
+.finds { display: grid; gap: 14px; margin-top: 14px; }
+.find { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--ok); border-radius: 12px; padding: 10px 16px 14px; min-width: 0; }
+.find.kept { border-left-color: var(--ask); }
+.find header { display: flex; gap: 8px 12px; align-items: baseline; flex-wrap: wrap; }
+.find header b { font-family: var(--font-head); font-size: 1rem; }
+.find header .id { font: 700 0.8rem var(--font-mono); background: var(--ink); color: var(--surface); border-radius: 6px; padding: 1px 8px; }
+.find dl { margin: 8px 0 0; display: grid; grid-template-columns: 6.4rem minmax(0, 1fr); gap: 5px 12px; font-size: 0.92rem; }
+.find dt { color: var(--muted); font-weight: 600; font-size: 0.8rem; padding-top: 2px; }
+.find dd { margin: 0; min-width: 0; }
+@media (max-width: 640px) { .find dl { grid-template-columns: minmax(0, 1fr); } .find dt { padding-top: 6px; } }
+.ba-shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 4px; }
+.ba-shots figure { margin: 0; min-width: 0; }
+.ba-shots figcaption { font: 700 0.72rem var(--font-head); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.ba-shots figure.before figcaption { color: var(--bad); } .ba-shots figure.after figcaption { color: var(--ok); }
+.ba-shots img, .find img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.ba-shots img.narrow { max-width: 200px; }
+pre.diff { margin: 4px 0 0; padding: 8px 0; background: var(--code); border-radius: 8px; overflow-x: auto; font: 0.78rem/1.5 var(--font-mono); }
+pre.diff span { display: block; padding: 0 12px; white-space: pre; min-width: max-content; }
+pre.diff .add { background: var(--ok-soft); color: var(--ok); }
+pre.diff .del { background: var(--bad-soft); color: var(--bad); }
+pre.diff .ctx { color: var(--muted); }
+pre.diff .file { color: var(--ink); font-weight: 600; }
+
+/* the shots of the site */
+.shot .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
+.shot .phones img { max-width: 100%; }
+.shot img.half { max-width: min(100%, 440px); }
+
+/* catalog cards as «Таски» show them */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-top: 14px; align-items: start; }
+.tcard { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; overflow: hidden; }
+.tcard header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding: 8px 14px; background: var(--ok-soft); }
+.tcard header b { font-family: var(--font-head); font-size: 1.02rem; }
+.tcard header .coin { font-size: 1.15rem; }
+.tcard .body { padding: 8px 14px 12px; display: grid; gap: 7px; font-size: 0.9rem; }
+.tcard .meta { color: var(--muted); font-size: 0.82rem; }
+.tcard .tiers { color: var(--muted); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.tcard .tiers div::before { content: "↻ "; }
+.tcard .where { font: 700 0.7rem var(--font-head); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+/* «what next»: a line per question */
+.qs { display: grid; gap: 6px; margin-top: 12px; }
+.qrow { display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 15rem); gap: 4px 12px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: 0.92rem; }
+.qrow > b { font: 800 0.95rem var(--font-head); color: var(--warn); }
+.qrow .def { color: var(--muted); font-size: 0.86rem; }
+.qrow .def b { color: var(--ok); }
+.qrow.main { border: 2px solid var(--warn); }
+@media (max-width: 640px) { .qrow { grid-template-columns: 2.4rem minmax(0, 1fr); } .qrow .def { grid-column: 2; } }
+.find img.phone { max-width: min(100%, 390px); }
+/* a close shot of one coin: its top row only */
+.ba-shots .crop { width: 140px; height: 104px; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.ba-shots .crop img { width: 140px; max-width: none; border: 0; border-radius: 0; }
+/* a table of many numbers keeps its columns on a phone and scrolls inside its own box */
+.scroll > table.grid.wide { min-width: 640px; }
+.chips .chip { white-space: normal; }
+table.grid.wide td:first-child { min-width: 11rem; }
+/* a wide shot on a phone keeps a readable size and scrolls inside its own box, the page does not */
+.zoom { overflow-x: auto; max-width: 100%; }
+@media (max-width: 640px) {
+  .zoom img { width: 640px; max-width: none; }
+  .ba-shots figure { overflow-x: auto; }
+  .ba-shots figure > img { width: 620px; max-width: none; }
+}
+/* the point of these shots is at their right edge: on a phone the box starts scrolled there */
+.ba-shots figure.right { direction: rtl; }
+.ba-shots figure.right > * { direction: ltr; }
+.ba-shots figure.right figcaption { text-align: left; }

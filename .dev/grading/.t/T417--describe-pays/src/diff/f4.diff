@@ -1,0 +1,3 @@
+#app/vue/src/components/JudgeMark.vue · b29828b
+-  <span v-else-if="claim?.status === 'returned'" class="jm text-danger" …>↩</span>
++  <span v-else-if="claim?.status === 'returned'" class="jm text-danger" …>↩&#xFE0E;</span>

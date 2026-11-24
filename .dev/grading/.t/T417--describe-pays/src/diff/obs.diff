@@ -1,0 +1,3 @@
+#app/api/routes/my_rules.py · e5914df
+-                await record(claim, {"status": "claimed"}, actor=actor)
++                await record(claim, {"status": "claimed"} | ({"verdict": ""} if claim.status == "accepted" else {}), actor=actor)

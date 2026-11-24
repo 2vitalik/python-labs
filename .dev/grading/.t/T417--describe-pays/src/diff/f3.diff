@@ -1,0 +1,9 @@
+#app/vue/src/components/OwnCoin.vue · b29828b
+-const factor = computed(() => factorsOf(props.claim.task, info.value, ed.claims)[props.claim.id] ?? 1)
+-  … class="own-coin"><CoinBadge :coin="info.coin" :amount="info.amount" :factor /><JudgeMark :claim />
++  … class="own-coin"><CoinBadge :coin="info.coin" :amount="info.amount" /><JudgeMark :claim />
+#app/vue/src/components/RulesBlock.vue · b29828b
++      <RulesWorth />
+#app/vue/src/components/RulesWorth.vue · b29828b, новий
++const cheaper = computed(() => rows.value.some((r) => r.full && r.n > r.full))
++  <div v-if="cheaper" class="worth">
