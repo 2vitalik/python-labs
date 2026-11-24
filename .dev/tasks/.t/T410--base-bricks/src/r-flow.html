@@ -1,0 +1,52 @@
+<h2 id="flow"><span class="num">3</span>Чи підходить база потоку</h2>
+<p class="sub">76 ігор зі знімка сервера від 17.11. Начинки ще нема ні в кого — лише основа, назва й опис, тож це прогноз: для кожної гри агент оцінив найменшу чесну версію. 34 гри без опису класифіковано за еталоном основи.</p>
+
+<div class="pair">
+  <div class="box">
+    <h4>Якого роду ігри</h4>
+    <div class="stack" role="img" aria-label="Аватарних 59, курсорних 9, фігур 3, пазлів 2, інших 3">
+      <i style="flex: 59; background: var(--ent)">59</i><i style="flex: 9; background: var(--win)">9</i><i style="flex: 3; background: var(--rule)">3</i><i style="flex: 2; background: var(--lvl)">2</i><i style="flex: 3; background: var(--muted)">3</i>
+    </div>
+    <ul class="legend-row">
+      <li><span class="dot" style="background: var(--ent)"></span><b>59</b> з героєм, що ходить полем</li>
+      <li><span class="dot" style="background: var(--win)"></span><b>9</b> курсорних: 2048, сапер, PvZ</li>
+      <li><span class="dot" style="background: var(--rule)"></span><b>3</b> настільні з фігурами</li>
+      <li><span class="dot" style="background: var(--lvl)"></span><b>2</b> пазли</li>
+      <li><span class="dot" style="background: var(--muted)"></span><b>3</b> інші: тамагочі, ритм-гра, артилерія</li>
+    </ul>
+    <p class="note">Основи: своя 22 · Maze 9 · Snake 9 · Sokoban 6 · Pac-Man 5 · Battle City 4 · решта по 1–3.</p>
+  </div>
+  <div class="box">
+    <h4>Скільки ігор мають це в базі</h4>
+    <div class="ba">
+      <span class="ba-name">свій рух</span><div class="bar2"><i class="was" style="width: 53%"></i><i class="now" style="width: 72%"></i></div><span class="ba-val">53 → <b>72 %</b></span>
+      <span class="ba-name">перемогу</span><div class="bar2"><i class="was" style="width: 59%"></i><i class="now" style="width: 59%"></i></div><span class="ba-val">59 → <b>59 %</b></span>
+      <span class="ba-name">поразку</span><div class="bar2"><i class="was" style="width: 54%"></i><i class="now" style="width: 66%"></i></div><span class="ba-val">54 → <b>66 %</b></span>
+      <span class="ba-name">усе три разом</span><div class="bar2"><i class="was" style="width: 20%"></i><i class="now" style="width: 45%"></i></div><span class="ba-val">20 → <b>45 %</b></span>
+    </div>
+    <p class="note">Темна смужка — було, зелена — стало. Перемога не зросла навмисно: усі перемоги, яких бракує, спираються на картки за запитом (нижче).</p>
+  </div>
+</div>
+
+<h3>Кому база не дає перемоги — і чому я це лишив</h3>
+<div class="scroll"><table class="grid">
+  <tr><th>Перемога за запитом</th><th class="n">Ігор</th><th>На що спирається</th><th>Чому не в базі</th></tr>
+  <tr><td>«Знищити всіх ворогів» 🌱</td><td class="n">9</td><td>«Постріл» 🥉, «Бомба із запалом» 🥉</td><td>не замкнена: у базі ворога нема чим знищити</td></tr>
+  <tr><td>«Усі обʼєкти на цілях» 🌱</td><td class="n">6</td><td>«Штовхання» 🥉</td><td>уся Sokoban; студент однаково пише запит на штовхання</td></tr>
+  <tr><td>«Протриматись усі хвилі» 🌱</td><td class="n">6</td><td>«Хвилі ворогів» 🥉</td><td>те саме</td></tr>
+  <tr><td>нема картки зовсім</td><td class="n">6</td><td>плитка 2048, нічия, PvP</td><td>діра каталогу, не бази</td></tr>
+</table></div>
+<p class="note">Ці три 🌱 я б відкрив на перший же запит: пояснення там перевіряти майже не треба. Якщо хочеш відкрити одразу — це T413 Q7; з ними перемогу з бази матимуть 83 % ігор.</p>
+
+<div class="pair">
+  <div class="box warn">
+    <h4>17 студентів без героя — 22 % потоку</h4>
+    <p>Курсор 9, фігури 3, пазл 2, інше 3. База дає їм слова, вікна, рівні, рекорд і рестарт, а з тринадцяти карток на правилах — жодної. Мінімальна консольна версія: сапер 13 🌱, шашки 11, гомоку 10, 2048 — 9. В ігор з героєм — 16–27.</p>
+    <p>Доповнювати базу для них не став: їхня суть — це 🥉 («Злиття однакових», «Патерни ходів фігур») або картка однієї родини («Мат»). Чесніше — розібрати їхні перші запити наперед і відкрити першого ж дня (T413 Q6).</p>
+  </div>
+  <div class="box warn">
+    <h4>Snake — найбільший споживач запитів</h4>
+    <p>9 студентів. Рух у них тепер із бази, а далі кожен попросить чотири картки по 🌱: «Ріст від їжі», «Зіткнення з власним тілом», «Спавн у випадковій клітині», тип «Хвіст / сегмент» — і «Тіло-черга» 🥉.</p>
+    <p>Це картки однієї гри, тож у базу не пішли. Але 36 однакових запитів — зайва робота: відкрий їх списком після перших двох-трьох (T413 Q9).</p>
+  </div>
+</div>

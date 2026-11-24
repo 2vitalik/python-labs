@@ -1,0 +1,82 @@
+<section id="toy" class="toy" aria-label="Міні-гра, складена з самої бази">
+  <div class="toy-left">
+    <div id="toy-screen" class="screen" tabindex="0" aria-label="Екран гри: клацни й керуй стрілками">
+      <header class="titlebar"><span class="wkind">вікно</span><b id="toy-title">Гра</b><span id="toy-goal" class="goal"></span></header>
+      <div id="toy-play">
+        <div id="toy-hud" class="hud"></div>
+        <div id="toy-board" class="board"></div>
+      </div>
+      <div id="toy-window" class="wbody" hidden></div>
+    </div>
+    <p class="onwin note">На вікні «Гра»: <span class="card-chip">Панель стану 📎</span> <span class="card-chip">Лічильник цілей 🌱</span> <span class="card-chip">Рекорд 📎</span></p>
+    <div class="pad">
+      <div class="arrows" aria-label="Кроки героя">
+        <button type="button" class="key up" data-dir="0,-1" aria-label="Вгору">▲</button>
+        <button type="button" class="key left" data-dir="-1,0" aria-label="Ліворуч">◀</button>
+        <button type="button" class="key down" data-dir="0,1" aria-label="Вниз">▼</button>
+        <button type="button" class="key right" data-dir="1,0" aria-label="Праворуч">▶</button>
+      </div>
+      <div class="acts">
+        <button type="button" class="key wide" data-act="restart"><kbd>R</kbd> рівень заново</button>
+        <button type="button" class="key wide" data-act="pause"><kbd>P</kbd> пауза</button>
+        <button type="button" class="key wide" data-act="menu">меню</button>
+      </div>
+      <fieldset class="mode">
+        <legend>Час <small>властивість поля</small></legend>
+        <label><input type="radio" name="toy-mode" id="toy-mode-turn" value="turn" checked> покроковий: твій хід — один тік</label>
+        <label><input type="radio" name="toy-mode" id="toy-mode-real" value="real"> реальний: тіки йдуть самі</label>
+      </fieldset>
+    </div>
+    <div class="said"><span class="said-label">що сталося за цей хід, по порядку</span><ol id="toy-said" aria-live="polite"></ol></div>
+    <p class="note">Клацни по полю — і керуй стрілками чи WASD. На телефоні — кнопками.</p>
+  </div>
+  <div class="toy-right">
+    <p class="kicker">Правила цієї гри — зніми галочку й подивись, що зникне</p>
+    <div id="toy-rules"></div>
+  </div>
+</section>
+
+<div class="tally">
+  <div><b>6</b><span>сутностей: гравець, стіна, кристал, привид, вогонь, вихід</span></div>
+  <div><b>10</b><span>правил — три види з шести</span></div>
+  <div><b>6</b><span>вікон і переходи між ними</span></div>
+  <div><b>2</b><span>рівні — кожен у своєму файлі</span></div>
+  <div class="sum"><b>35</b><span>карток бази з 52 — і жодної за запитом</span></div>
+</div>
+<div class="under">
+  <figure class="ubox">
+    <figcaption><b>Вікна й переходи</b> <span class="note">підсвічено вікно, яке зараз на екрані</span></figcaption>
+    <div class="scroll">
+      <svg id="toy-map" viewBox="0 0 600 236" role="img" aria-label="Схема вікон міні-гри й переходів між ними">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="ahead"/></marker></defs>
+        <g class="wires">
+          <path d="M240 35H164"/><path d="M100 54 248 114"/>
+          <path d="M360 28h76"/><path d="M440 42h-76"/>
+          <path d="M300 54v58"/>
+          <path d="M240 128h-76"/><path d="M160 142h76"/>
+          <path d="M360 128h76"/><path d="M440 142h-76"/>
+          <path d="M100 154v38"/><path d="M500 154v38"/>
+        </g>
+        <g class="wlabels">
+          <text x="306" y="88">Грати</text><text x="200" y="121" text-anchor="middle">P</text>
+          <text x="400" y="121" text-anchor="middle">за правилом</text><text x="400" y="158" text-anchor="middle">Ще раз</text>
+          <text x="168" y="92">рівень</text>
+        </g>
+        <g data-win="levels"><rect x="40" y="16" width="120" height="38" rx="7"/><text x="100" y="40">Вибір рівня</text></g>
+        <g data-win="menu"><rect x="240" y="16" width="120" height="38" rx="7"/><text x="300" y="40">Головне меню</text></g>
+        <g data-win="help"><rect x="440" y="16" width="120" height="38" rx="7"/><text x="500" y="40">Довідка</text></g>
+        <g data-win="pause"><rect x="40" y="116" width="120" height="38" rx="7"/><text x="100" y="140">Пауза</text></g>
+        <g data-win="game"><rect x="240" y="116" width="120" height="38" rx="7"/><text x="300" y="140">Гра</text></g>
+        <g data-win="end"><rect x="440" y="116" width="120" height="38" rx="7"/><text x="500" y="140">Кінець гри</text></g>
+        <g class="copy"><rect x="46" y="194" width="108" height="30" rx="7"/><text x="100" y="213">Головне меню</text></g>
+        <g class="copy"><rect x="446" y="194" width="108" height="30" rx="7"/><text x="500" y="213">Головне меню</text></g>
+      </svg>
+    </div>
+    <p class="note">Пунктир — те саме «Головне меню», намальоване ще раз, щоб стрілки не перетинались.</p>
+  </figure>
+  <figure class="ubox">
+    <figcaption><b>Рівень — це файл</b> <code id="toy-file-name">level1.txt</code></figcaption>
+    <pre id="toy-file" class="lfile"></pre>
+    <p class="note"><code>#</code> стіна · <code>P</code> гравець · <code>*</code> кристал · <code>G</code> привид · <code>E</code> вихід · <code>^</code> вогонь. Новий рівень — новий файл, код не міняється.</p>
+  </figure>
+</div>

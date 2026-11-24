@@ -1,0 +1,64 @@
+<h2 id="entities"><span class="brick ent">👾</span> Сутності — хто і що є на полі</h2>
+<p class="sub">Усе, що можна показати пальцем на полі, — сутність: герой, стіна, монета, ворог, вихід. Скільки б стін не стояло на рівні, сутність «Стіна» одна.</p>
+
+<div class="anatomy">
+  <div class="demo-card ent-card">
+    <header><span class="big-icon">👻</span><div><b>Привид</b><span class="chip ent">Ворог</span></div></header>
+    <p>Блукає лабіринтом; торкнувся героя — мінус життя.</p>
+    <div class="shot-ph">скриншот із гри</div>
+  </div>
+  <ol class="legend">
+    <li><b>Значок</b> — емодзі, яким сутність позначена на полі й у правилах.</li>
+    <li><b>Назва</b> — твоя, як у грі: «Привид», «Танк», «Зомбі».</li>
+    <li><b>Тип</b> — одне слово зі списку: воно каже, <em>чим</em> ця сутність є для гри. У базі їх одинадцять.</li>
+    <li><b>Опис</b> — одне-два речення: що вона робить.</li>
+    <li><b>Скриншот</b> — як вона виглядає у твоїй грі.</li>
+  </ol>
+</div>
+
+<h3>Одинадцять типів бази</h3>
+<p class="sub">Тип обирається раз. Перший раз, коли у грі зʼявилась сутність цього типу, — це 🌱.</p>
+<div class="types">
+  <section class="tgroup">
+    <h4>Живі <small>мають волю</small></h4>
+    <div class="type"><span class="ti">🙂</span><div><b>Гравець</b><p>Той, ким ти керуєш на полі.</p></div></div>
+    <div class="type"><span class="ti">👻</span><div><b>Ворог</b><p>Сам рухається чи атакує і заважає тобі.</p></div></div>
+  </section>
+  <section class="tgroup">
+    <h4>Клітини <small>стоять на місці</small></h4>
+    <div class="type"><span class="ti"><i class="wallbit lg"></i></span><div><b>Стіна / статика</b><p>Стати на неї не можна.</p></div></div>
+    <div class="type"><span class="ti">🧊</span><div><b>Підлога з властивістю</b><p>Стаєш — і щось змінюється: лід, пісок, драбина.</p></div></div>
+    <div class="type"><span class="ti">🔥</span><div><b>Пастка / стихія</b><p>Шкодить тому, хто на неї потрапив; сама нікого не шукає.</p></div></div>
+    <div class="type"><span class="ti">🚪</span><div><b>Двері / барʼєр</b><p>Як стіна, але може відчинитись.</p></div></div>
+    <div class="type"><span class="ti">🏁</span><div><b>Зона / область</b><p>Клітини, які правила перевіряють разом: фініш, база, цілі.</p></div></div>
+  </section>
+  <section class="tgroup">
+    <h4>Речі <small>без своєї волі</small></h4>
+    <div class="type"><span class="ti">💎</span><div><b>Предмет / бонус</b><p>Лежить, зникає, коли взяв, і щось дає.</p></div></div>
+    <div class="type"><span class="ti">📦</span><div><b>Обʼєкт / ящик</b><p>Його штовхають, він падає чи котиться, але сам не вирішує куди.</p></div></div>
+  </section>
+  <section class="tgroup">
+    <h4>Настільні й пазли</h4>
+    <div class="type"><span class="ti">♟️</span><div><b>Фігура</b><p>Належить стороні й ходить за своїм візерунком, коли її обрав гравець.</p></div></div>
+    <div class="type"><span class="ti">🚩</span><div><b>Розмітка</b><p>Позначка в клітині без поведінки: цифра, прапорець, хрестик.</p></div></div>
+  </section>
+</div>
+
+<div class="decide">
+  <p class="kicker">Клітина на полі — який це тип?</p>
+  <ol class="steps">
+    <li><span class="q">Можна на неї стати?</span><span class="a no">ні, ніколи → <b>Стіна</b></span><span class="a no">ні, поки не відчиниш → <b>Двері</b></span></li>
+    <li><span class="q">Стати можна. Що стається?</span><span class="a">шкодить чи вбиває → <b>Пастка</b></span><span class="a">сповільнює, везе, ковзає → <b>Підлога з властивістю</b></span><span class="a">сама нічого, але гра перевіряє, чи ти тут → <b>Зона</b></span></li>
+  </ol>
+</div>
+
+<h3>Пʼять параметрів бази <span class="more-tag">можливість «Параметри й стани»</span></h3>
+<p class="sub">Параметр — число сутності, яке гра справді рахує. Вписати всім «швидкість: 1» чи «життя: 1» — не параметр.</p>
+<div class="params">
+  <div class="param"><b>Життя</b> <span class="coin">🌱</span><p>Скільки разів можна загинути й почати знову. Рахується від двох.</p><code>Гравець · життя: 3</code></div>
+  <div class="param"><b>HP (здоровʼя)</b> <span class="coin">📎</span><p>Скільки ударів витримує — коли є правило, що знімає HP.</p><code>Танк · HP: 4</code></div>
+  <div class="param"><b>Швидкість</b> <span class="coin">📎</span><p>Клітин за тік — коли сутності ходять різним темпом.</p><code>Куля · швидкість: 2</code></div>
+  <div class="param"><b>Очки / цінність</b> <span class="coin">🌱</span><p>Скільки очок дає — коли в різних сутностей ціни різні.</p><code>Привид · очки: 200</code></div>
+  <div class="param"><b>Кількість на полі</b> <span class="coin">🌱</span><p>Скільки таких на рівні.</p><code>Привид · кількість: 2</code></div>
+</div>
+<p class="vs"><b>Життя чи HP?</b> Після удару сутність лишилась, де була, і просто стала слабшою — це HP. Загинула й почала знову зі старту — це життя.</p>

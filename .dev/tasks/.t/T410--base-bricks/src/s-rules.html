@@ -1,0 +1,43 @@
+<h2 id="rules"><span class="brick rule">⚡</span> Правила — що відбувається у грі</h2>
+<p class="sub">Правило — одне речення: коли щось сталося, то щось змінюється. Ти його не друкуєш, а складаєш зі слів у списках. Сутності у правилі — твої, з розділу вище.</p>
+
+<div class="dissect">
+  <div class="sentence big">
+    <span class="kw when">коли</span><span><span class="ent">🙂 Гравець</span> стає на <span class="ent">🏁 Вихід</span></span>
+    <span class="kw if">якщо</span><span><span class="ent">🏁 Вихід</span> у стані <span class="state">відчинений</span></span>
+    <span class="kw then">то</span><span>перемога 🏆</span>
+    <span class="kw then"></span><span>відкривається вікно <span class="wnd">Кінець гри</span></span>
+  </div>
+  <dl class="parts">
+    <div><dt class="kw when">коли</dt><dd><b>Подія</b> — рівно одна. Що щойно сталося: двоє зустрілись, гравець натиснув, минув тік, лічильник дійшов до нуля.</dd></div>
+    <div><dt class="kw if">якщо</dt><dd><b>Умови</b> — необовʼязкові, скільки завгодно. Усі мають бути правдою, інакше правило мовчить. Кожну можна заперечити: «<i>не</i> у стані».</dd></div>
+    <div><dt class="kw then">то</dt><dd><b>Ефекти</b> — один чи кілька. Що змінюється: хтось зникає, очки ростуть, відкривається вікно, перемога.</dd></div>
+  </dl>
+</div>
+<p class="vs"><b>Хто такі А і Б.</b> У події «Гравець × Привид» перший — А, другий — Б. Далі на них можна послатись, не називаючи: «зникає Б». А «будь-хто» означає: правило для всіх одразу — «будь-хто × Стіна → блок».</p>
+
+<h3>Шість видів правил — за тим, що їх запускає</h3>
+<p class="sub">Так само правила згруповано на сторінці гри. Вид правила — це його подія.</p>
+<div class="kinds">
+  <section class="kind g-contact"><h4><b>контакт</b></h4><p class="cap">сутності зіткнулись, стали поруч чи побачили одна одну</p>
+    <ul><li>А × Б</li><li>А стає на клітину Б</li><li>А сходить з Б</li><li>А вперся в перешкоду</li><li>А вийшов за край поля</li></ul>
+    <div class="sentence"><span class="kw when">коли</span><span><span class="ent">🙂 Гравець</span> × <span class="ent"><i class="wallbit"></i> Стіна</span></span><span class="kw then">то</span><span>блок</span></div></section>
+  <section class="kind g-io"><h4><b>ввід і час</b></h4><p class="cap">гравець щось зробив або минув час</p>
+    <ul><li>гравець зробив дію</li><li>кожен тік</li><li>кожні N тіків</li><li>гравець не діє N тіків</li><li>з ймовірністю N %</li></ul>
+    <div class="sentence"><span class="kw when">коли</span><span>кожен тік</span><span class="kw then">то</span><span><span class="ent">👻 Привид</span> рухається <span class="free">випадково</span></span></div></section>
+  <section class="kind g-state"><h4><b>стан і лічильники</b></h4><p class="cap">змінився стан чи число дійшло до межі</p>
+    <ul><li>лічильник досяг N</li><li>зникли всі А</li><li>усі А на Б</li><li>HP А вичерпано</li><li>А увійшов у стан</li></ul>
+    <div class="sentence"><span class="kw when">коли</span><span>життя = <b class="num">0</b></span><span class="kw then">то</span><span>поразка 💀</span></div></section>
+  <section class="kind g-life"><h4><b>життєвий цикл</b></h4><p class="cap">щось зʼявилось, зникло, почався чи скінчився рівень</p>
+    <ul><li>старт рівня</li><li>кінець рівня</li><li>зʼявився А</li><li>загинув А</li><li>А підібрав Б</li></ul>
+    <div class="sentence"><span class="kw when">коли</span><span>старт рівня</span><span class="kw then">то</span><span>зʼявляється <span class="ent">🙂 Гравець</span> у <span class="free">лівому куті</span></span></div></section>
+  <section class="kind g-puzzle"><h4><b>пазли</b></h4><p class="cap">виконано чи порушено умови розвʼязку</p>
+    <ul><li>усі обмеження виконано</li><li>порушено обмеження</li></ul>
+    <div class="sentence"><span class="kw when">коли</span><span>усі обмеження виконано</span><span class="kw then">то</span><span>перемога 🏆</span></div></section>
+  <section class="kind g-other"><h4><b>інше</b></h4><p class="cap">подія, якої нема у списку, — словами</p>
+    <ul><li>інше (словами)</li></ul>
+    <div class="sentence"><span class="kw when">коли</span><span><span class="free">гравець тричі поспіль промахнувся</span></span><span class="kw then">то</span><span>повідомлення <span class="free">«Цілься краще»</span></span></div></section>
+</div>
+<figure class="site"><img src="img/rule-form-when.png" alt="Форма правила на сайті: розкритий список подій з пошуком і групою «Контакт»"><figcaption>Форма правила на сайті: слово події обираєш зі списку, у ньому є пошук і ті самі групи.</figcaption></figure>
+<!--@ src/s-words.html -->
+<!--@ src/s-rulecards.html -->
