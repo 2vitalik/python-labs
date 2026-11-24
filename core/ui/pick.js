@@ -1,6 +1,7 @@
 import { esc, norm } from './search.js'
 
-// the search behind Picker.vue: every word of the query must hit somewhere, and the row says where when it is not the title
+// the search behind Picker.vue: every word of the query must hit somewhere, and the row says where when it is not the title;
+// a synonym typed whole is the thing's own name — it goes before a title that merely has the word inside
 export const words = (q) => norm(q).split(/\s+/).filter(Boolean)
 
 export function match(it, qs) {
@@ -8,6 +9,8 @@ export function match(it, qs) {
   let score = 0, why = ''
   for (const w of qs) {
     if (title.startsWith(w)) { score += 10; continue }
+    const own = (it.words || []).find((s) => norm(s) === w)
+    if (own) { score += 9; why ||= `синонім: ${own}`; continue }
     if (title.includes(w)) { score += 7; continue }
     const syn = (it.words || []).find((s) => norm(s).includes(w))
     const at = syn ? -1 : norm(it.desc || '').indexOf(w)
