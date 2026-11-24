@@ -101,28 +101,28 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Манкала-рух на сітці: перелік усіх шляхів довжини N без розвороту з кінцевою умовою кольору — 🥈 (DFS з обмеженням + підсвітка легальних кінців).
-- «Останній камінь визначає дію» — таблиця дій за кольором — 📎.
-- Контроль плитки «спорожнив — став верблюда» — 🌱.
-- Будівельники: сума за сусідством 3×3 × множник — 📎.
+- «Останній камінь визначає дію» — таблиця дій за кольором — 🌳.
+- Контроль плитки «спорожнив — став верблюда» — ☘️.
+- Будівельники: сума за сусідством 3×3 × множник — 🌳.
 - Ставка за порядок ходу з ціною слотів — 🥉 (аукціон + переупорядкування черги).
-- Сети товарів 1/3/7/13… — 🌱 (таблиця трикутних-подібних сум).
+- Сети товарів 1/3/7/13… — ☘️ (таблиця трикутних-подібних сум).
 - AI, що оцінює всі легальні ходи раунду (сотні шляхів × дії) — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` · `legal-move-highlight` (кінці шляху) · `turn-enforcement` · `hot-seat` · `ai-opponent` · `event-points` · `round-currency` (золото) · `no-moves-left` · `piece-capture` (вбивця) · `game-settings`.
 - **Нема** → пропозиції карток:
   - `+mancala-sowing` «Сівба: підбери всіх і розклади по одному» · entities/move · 🥈 · слоти {grid: 1d|2d, no_reverse: bool}.
-  - `+last-piece-action` «Останній покладений визначає дію» · entities/interact · 📎.
-  - `+tile-control-on-empty` «Спорожнив клітину — вона твоя» · game-logic/score · 🌱.
+  - `+last-piece-action` «Останній покладений визначає дію» · entities/interact · 🌳.
+  - `+tile-control-on-empty` «Спорожнив клітину — вона твоя» · game-logic/score · ☘️.
   - `+turn-order-auction` «Ставка за порядок ходу» · game-logic/opponent · 🥉 · слот {slots: costs}.
   - `+drafting-market` (як Azul/Sagrada) — ряд карт ресурсів і джинів.
-  - `+set-collection-scoring` «Сети різних карт за таблицею» · game-logic/score · 🌱.
-  - `+majority-bonus` «Бонус за перевагу над кожним суперником» (візирі) · game-logic/score · 🌱.
-  - `+area-multiplier-income` «Дохід = сусіди 3×3 × кількість» · game-logic/economy · 📎.
-  - `+ranged-kill` «Знищити сутність у радіусі N» · entities/combat · 📎.
+  - `+set-collection-scoring` «Сети різних карт за таблицею» · game-logic/score · ☘️.
+  - `+majority-bonus` «Бонус за перевагу над кожним суперником» (візирі) · game-logic/score · ☘️.
+  - `+area-multiplier-income` «Дохід = сусіди 3×3 × кількість» · game-logic/economy · 🌳.
+  - `+ranged-kill` «Знищити сутність у радіусі N» · entities/combat · 🌳.
   - `+power-cards` «Карти з постійними здатностями» · game-logic/economy · 🥉.
-  - `+end-on-last-marker` «Кінець, коли хтось виклав останній маркер» · game-logic/win · 🌱.
-  - `+tile-action` «Дія клітини для того, хто закінчив хід на ній» · entities/interact · 📎.
+  - `+end-on-last-marker` «Кінець, коли хтось виклав останній маркер» · game-logic/win · ☘️.
+  - `+tile-action` «Дія клітини для того, хто закінчив хід на ній» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+effect:sow(path)` — розкласти взяті сутності по одній уздовж шляху (манкала).

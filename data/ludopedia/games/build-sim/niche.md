@@ -125,27 +125,27 @@ date: 2026-11-09
 - Родичі в корпусі: [sugarscape](sugarscape.md) (агенти з генами, імунітет бітовими рядками, розмноження), [viva-pinata](viva-pinata.md) (розведення видів під умови), [rimworld-rooms](rimworld-rooms.md) (потреби колоністів), [simant](simant.md) (колонія проти хижаків).
 
 ## Цікавинки для курсу
-- Генотип як два алелі на ген + домінування за ланцюжком порядку («Medium > Big > Round > Bearyena») — 📎.
+- Генотип як два алелі на ген + домінування за ланцюжком порядку («Medium > Big > Round > Bearyena») — 🌳.
 - Спарювання = функція двох генотипів; кодомінування (лапи ліва/права) і неповне домінування (змішування кольорів RGB) — 🥉.
-- Однаковий алель імунітету → хворе дитя назавжди + зараження сусідів у кінці ходу — 🌱.
+- Однаковий алель імунітету → хворе дитя назавжди + зараження сусідів у кінці ходу — ☘️.
 - Три режими сприйняття з різними радіусами (зір 0–2, слух 3–8, нюх 0–5) і заборона дії на невідчуту клітину — 🥉.
-- Ранг A/B/C як черга годування при нестачі їжі — 🌱.
+- Ранг A/B/C як черга годування при нестачі їжі — ☘️.
 - Родовід із фарбуванням носіїв прихованого гена — 🥈 (обхід дерева предків + відображення).
-- Порт подорожі: «береш лише тих, хто в зоні», назад дороги нема — 📎.
+- Порт подорожі: «береш лише тих, хто в зоні», назад дороги нема — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `hunger-clock` (їжа зграї) · `fog-of-war` (висока трава, радіуси чуттів) · `status-effects` (кровотеча, отрута, хвороба, вагітність) · `spawn-random-cell` (мандрівники, хижаки) · `chase-player` (хижаки) · `item-pickup` · `permadeath` (вимирання = новий світ) · `save-game` · `difficulty-levels` · `mode-select` · `tutorial-window` · `achievements-window`.
 - Перевикористано з корпусу: `+animal-breeding`, `+mutations`, `+resource-regrowth`.
 - **Нема** → пропозиції карток:
-  - `+mendelian-inheritance` «Нащадок бере по алелю від кожного з батьків; домінування за порядком» · entities/state · 📎 · слоти {interaction: dominant|codominant|partial}.
-  - `+immunity-allele-sickness` «Гомозигота за імунітетом = хворе дитя» · entities/state · 🌱.
-  - `+energy-per-action` «Енергія на день, кожна дія −1» · game-logic · 🌱 (родич `action-points`).
+  - `+mendelian-inheritance` «Нащадок бере по алелю від кожного з батьків; домінування за порядком» · entities/state · 🌳 · слоти {interaction: dominant|codominant|partial}.
+  - `+immunity-allele-sickness` «Гомозигота за імунітетом = хворе дитя» · entities/state · ☘️.
+  - `+energy-per-action` «Енергія на день, кожна дія −1» · game-logic · ☘️ (родич `action-points`).
   - `+sense-ranges` «Кілька чуттів з різними радіусами; дія лише на відчуту клітину» · interface/render · 🥉.
-  - `+pack-rank-feeding` «Черга годування за рангом при нестачі» · game-logic/economy · 🌱.
-  - `+invite-wanderer` «Найняти мандрівника за ресурс» · entities/interact · 🌱.
-  - `+nest-birth` «Народження лише в гнізді вночі» · entities/spawn · 🌱.
-  - `+lifespan-death` «Смерть від віку» · entities/state · 🌱.
-  - `+island-travel-port` «Перехід на нову карту лише з зони порту, без повернення» · levels/progression · 📎.
+  - `+pack-rank-feeding` «Черга годування за рангом при нестачі» · game-logic/economy · ☘️.
+  - `+invite-wanderer` «Найняти мандрівника за ресурс» · entities/interact · ☘️.
+  - `+nest-birth` «Народження лише в гнізді вночі» · entities/spawn · ☘️.
+  - `+lifespan-death` «Смерть від віку» · entities/state · ☘️.
+  - `+island-travel-port` «Перехід на нову карту лише з зони порту, без повернення» · levels/progression · 🌳.
   - `+family-tree-sort` «Родовід із сортуванням за ознакою» · interface/menus · 🥈.
   - `+hybrid-breeding` · `+thorns-counter-damage` · `+infection-spread` · `+gene-pool-drift` — гібриди з іншим видом; шкода тому, хто торкнувся; зараження сусідів у кінці ходу; потік генів через мандрівників.
 

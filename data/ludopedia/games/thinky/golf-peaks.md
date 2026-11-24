@@ -111,22 +111,22 @@ date: 2026-11-02
 - Карта = мала програма руху (`fly(N)`, `roll(M)`), інтерпретована покроково по клітинах — 🥉.
 - Типи поверхні з різною реакцією на «стан руху» (котиться / летить / зупинився) — 🥈: `floor-types` × фаза руху.
 - Висоти й уступи: вгору лише рампою/стрибком, вниз вільно — 🥉.
-- Відбиття від стіни з рештою відстані — 📎.
+- Відбиття від стіни з рештою відстані — 🌳.
 - Розвʼязувач: перебір перестановок карт × 4 напрямки (рука ≤ 5 карт → ≤ 5!·4⁵) — 🥈, гарне BFS/DFS-завдання.
-- Повернення на останню сушу (water reset) — 📎.
+- Повернення на останню сушу (water reset) — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ напрям удару; `floor-types` ↔ пісок/вода/лід/схил/конвеєр; `inertia-slide` ↔ лід; `impassable-cells` ↔ стіни; `teleport-pair` ↔ портали; `reach-exit` ↔ лунка; `environment-death` ↔ вода/провал (у мʼякій формі); `no-moves-left` ↔ рука порожня; `sequential-levels` + `level-unlock` + `level-select` ↔ гора; `swipe-gestures` + `keyboard-controls`; `settings-window`; `save-progress`; `movement-animation`.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎 — як у Baba Is You.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳 — як у Baba Is You.
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — як у Baba Is You.
   - `+card-hand-moves` «Ходи з руки карт» · game-logic/rules · 🥉 · слот {hand: fixed|deck} — карта = рух, витрачається.
-  - `+exact-landing` «Ціль лише при точній зупинці» · game-logic/win · 🌱.
+  - `+exact-landing` «Ціль лише при точній зупинці» · game-logic/win · ☘️.
   - `+height-levels` «Висоти клітин і уступи» · entities/legality · 🥉 · слот {climb: ramp|jump}.
-  - `+jump-arc` «Стрибок через N клітин» · entities/move · 📎.
-  - `+slope-roll` «Схил скочує вниз» · entities/move · 📎.
-  - `+bounce-back` «Відбиття від стіни з рештою руху» · entities/move · 📎.
-  - `+checkpoint-reset` «Повернення на останню безпечну клітину» · entities/death · 🌱.
+  - `+jump-arc` «Стрибок через N клітин» · entities/move · 🌳.
+  - `+slope-roll` «Схил скочує вниз» · entities/move · 🌳.
+  - `+bounce-back` «Відбиття від стіни з рештою руху» · entities/move · 🌳.
+  - `+checkpoint-reset` «Повернення на останню безпечну клітину» · entities/death · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:input(card, dir)` — вибір карти + напрям; `+trigger:settled(ball)` — мʼяч зупинився (🔥 ×6 уже); `+trigger:enter(ball, terrain)`.

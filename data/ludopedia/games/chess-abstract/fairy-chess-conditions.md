@@ -134,10 +134,10 @@ date: 2026-11-09
   - **Геометрія легальності**: будь-яка клітина за патерном · хід мусить перетнути межу області (Grid; 2×2, зсунута, довільна).
 
 ## Цікавинки для курсу
-- Andernach: `set_side` після взяття + перевірка «чи не атакує тепер перефарбована фігура свого колишнього короля» — 📎 поверх готового рушія.
+- Andernach: `set_side` після взяття + перевірка «чи не атакує тепер перефарбована фігура свого колишнього короля» — 🌳 поверх готового рушія.
 - Madrasi: стан `paralysed` з карт атак «того ж типу», з винятками (король, en passant), окремо для паралізації, ходів і шаху — 🥉.
-- Isardam поверх Madrasi: фільтр ходів, що створюють паралізацію — 📎.
-- Grid: фільтр `region(from) ≠ region(to)` і казковий шах — 🌱; довільні області (мапа клітина → id області) і зсунуті сітки — 📎.
+- Isardam поверх Madrasi: фільтр ходів, що створюють паралізацію — 🌳.
+- Grid: фільтр `region(from) ≠ region(to)` і казковий шах — ☘️; довільні області (мапа клітина → id області) і зсунуті сітки — 🌳.
 - Казкова умова як плагін: інтерфейс «фільтр ходу / ефект після ходу / перевірка шаху» й комбінування кількох умов — 🥈.
 - Розвʼязувач «мат за N / допоміжний мат» з умовою (перебір з відсіканням, як Popeye) — 🥇.
 - Доказова партія: знайти найкоротшу гру, що веде до діаграми (Caillaud 3.0) — 👑.
@@ -145,9 +145,9 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `legal-move-highlight` ↔ обовʼязкова для неочевидних заборон · `no-move-into-check` ↔ з казковим шахом · `check-stalemate` · `checkmate` · `pawn-promotion` ↔ Andernach: спершу перетворення · `castling` ↔ перефарбована тура «не ходила» · `en-passant` ↔ виняток Madrasi · `hot-seat` · `rule-variants` ↔ умова як перемикач · `move-notation` · `game-screen` · `editor-window` ↔ позиція задачі · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+capturer-switches-side` «Фігура, що взяла, переходить до суперника» · entities/combat · 📎 · слоти {when: capture | non-capture | any; kings: false}.
+  - `+capturer-switches-side` «Фігура, що взяла, переходить до суперника» · entities/combat · 🌳 · слоти {when: capture | non-capture | any; kings: false}.
   - `+mutual-paralysis` «Атакована однойменною ворожою — паралізована» · entities/legality · 🥉 · слоти {kings: bool, mode: paralyse | forbid (Isardam)}.
-  - `+region-cross-move` «Хід легальний, лише якщо перетинає межу області» · entities/legality · 🌱 · слоти {grid: 2×2 | shifted | lines | irregular}.
+  - `+region-cross-move` «Хід легальний, лише якщо перетинає межу області» · entities/legality · ☘️ · слоти {grid: 2×2 | shifted | lines | irregular}.
   - `+stipulation-solver` «Розвʼязувач задач: мат за N, допоміжний, самомат» · game-logic/opponent · 🥇.
   - `+proof-game` «Доказова партія: найкоротша гра до заданої позиції» · levels/solvability · 👑.
 

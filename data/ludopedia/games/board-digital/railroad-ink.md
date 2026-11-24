@@ -101,29 +101,29 @@ date: 2026-11-09
 - **Осі варіацій**: хто дає фрагмент (кубики / колода / викликач) · типи портів (1 / 2 + адаптер / 3 з річкою) · обовʼязковість (усі грані / за вибором) · що рахується (виходи / найдовша лінія / центр / площа озера) · штраф за обірваний кінець (−1 / 0).
 
 ## Цікавинки для курсу
-- Плитка-зʼєднувач з 4 портами трьох типів, поворот і дзеркало як перестановка портів — 📎.
-- Перевірка легальності: «торкається мережі» + «порти сумісні» + «грань ще не використана» — 📎.
+- Плитка-зʼєднувач з 4 портами трьох типів, поворот і дзеркало як перестановка портів — 🌳.
+- Перевірка легальності: «торкається мережі» + «порти сумісні» + «грань ще не використана» — 🌳.
 - Обовʼязковість: чи можна ще кудись поставити хоч одну грань (перебір клітин × 8 орієнтацій) — 🥉.
 - Мережі через union-find / BFS з естакадами (одна клітина — два вузли) і рахунок виходів у кожній — 🥉.
 - Найдовший шлях без петель і розгалужень по одному типу — NP-важко в загальному, але поле мале: DFS із відсіканням — 🥈.
-- Підрахунок обірваних кінців (порт без пари й не на краю) — 🌱.
+- Підрахунок обірваних кінців (порт без пари й не на краю) — ☘️.
 - AI-порадник «куди найкраще» з очікуванням майбутніх кидків — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` · `legal-move-highlight` · `tile-rotate` + `piece-rotate-flip` (поворот і дзеркало) · `pipe-connectors` ↔ фрагменти з портами · `connectivity-check` ↔ мережі · `event-points` · `score-records` · `game-settings` · `rule-variants` ↔ розширення · `game-screen`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
   - `+named-resource-all-place` (Tiny Towns) · `+simultaneous-turns` (Cartographers) — усі малюють той самий кидок.
-  - `+dice-pool-draw` «Кидок кубиків = набір фігур на хід» · levels/generation · 🌱 · слоти {dice: 4, faces}.
+  - `+dice-pool-draw` «Кидок кубиків = набір фігур на хід» · levels/generation · ☘️ · слоти {dice: 4, faces}.
   - `+mandatory-use-all` «Використати всі показані фігури, якщо можливо» · entities/legality · 🥉.
-  - `+limited-special-pieces` «Джокери з лімітами за раунд і за гру» · game-logic/economy · 📎 · слоти {per_round: 1, per_game: 3, pool: 6}.
+  - `+limited-special-pieces` «Джокери з лімітами за раунд і за гру» · game-logic/economy · 🌳 · слоти {per_round: 1, per_game: 3, pool: 6}.
   - `+connected-exits-scoring` «Очки за кількість виходів у мережі» · game-logic/score · 🥉 · слоти {table}.
   - `+longest-path-scoring` «Найдовший шлях без розгалужень» · game-logic/score · 🥈.
-  - `+open-end-penalty` «Мінус за обірваний кінець» · game-logic/score · 🌱.
-  - `+central-area-bonus` «Бонус за зайняті центральні клітини» · game-logic/score · 🌱.
-  - `+round-stamp` «Позначка раунду — фіксація ходу» · game-logic/history · 🌱.
-  - `+crossing-overpass` «Перехрестя без зʼєднання» · entities/state · 📎 (родич `bridge-cell` у Flow Free).
-  - `+type-adapter-tile` «Плитка-адаптер між двома типами портів» · entities/state · 📎 — станція.
-  - `+expansion-modules` «Модулі правил: одне розширення за гру» · game-logic/constraints · 📎 (дитина `rule-variants`).
+  - `+open-end-penalty` «Мінус за обірваний кінець» · game-logic/score · ☘️.
+  - `+central-area-bonus` «Бонус за зайняті центральні клітини» · game-logic/score · ☘️.
+  - `+round-stamp` «Позначка раунду — фіксація ходу» · game-logic/history · ☘️.
+  - `+crossing-overpass` «Перехрестя без зʼєднання» · entities/state · 🌳 (родич `bridge-cell` у Flow Free).
+  - `+type-adapter-tile` «Плитка-адаптер між двома типами портів» · entities/state · 🌳 — станція.
+  - `+expansion-modules` «Модулі правил: одне розширення за гру» · game-logic/constraints · 🌳 (дитина `rule-variants`).
 
 ## Пропозиції до словників
 - `+trigger:round_end` — кінець раунду (Railroad Ink: фіксація; Cartographers, Odin).

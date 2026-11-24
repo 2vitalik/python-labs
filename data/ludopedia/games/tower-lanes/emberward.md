@@ -90,9 +90,9 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Розміщення тетроміно з поворотом + перевірка, що шлях не перекрито (BFS) — 🥇.
 - Обмежений запас блоків з колоди: рішення «довжина шляху vs місце для вежі» — 🥉.
-- Вежі різних форм (1×3, 2×2, 3×3) на тій самій сітці — 📎 (`multi-cell-size`).
+- Вежі різних форм (1×3, 2×2, 3×3) на тій самій сітці — 🌳 (`multi-cell-size`).
 - Руни-модифікатори на картах-блоках — 🥉.
-- Вежа D20: шкода від кидка кубика — 🌱.
+- Вежа D20: шкода від кидка кубика — ☘️.
 
 ## Мапа на каталог
 - Є: `enemy-waves` · `enemy-reached-base` · `chase-bfs` ↔ шлях монстрів · `reachability-check` ↔ заборона перекриття (?) · `multi-cell-size` ↔ вежі 2×2/3×3 · `projectile-shot` + `hp-damage` · `temporary-modes` ↔ отрута · `round-currency` (?) · `dungeon-generation` ↔ мапи забігу · `leaderboard` · `save-progress` · `drag-drop-piece`.
@@ -100,8 +100,8 @@ date: 2026-11-02
   - `+polyomino-placement` — див. rampart.
   - `+maze-by-towers`, `+path-recompute`, `+tower-placement`, `+tower-range` — див. fieldrunners (тут лабіринт із блоків, не веж).
   - `+deck-draw`, `+card-sigils` (руни) — див. inscryption; `+run-relics` — див. isle-of-arrows.
-  - `+limited-blocks` «Обмежений запас стін» · game-logic/economy · 📎 · слот {hand_size}.
-  - `+tower-on-wall` «Вежа ставиться на стіну / окремо від шляху» · entities/legality · 🌱 (?).
+  - `+limited-blocks` «Обмежений запас стін» · game-logic/economy · 🌳 · слот {hand_size}.
+  - `+tower-on-wall` «Вежа ставиться на стіну / окремо від шляху» · entities/legality · ☘️ (?).
 
 ## Пропозиції до словників
 - `+trigger:path_changed`, `+cond:path_exists`, `+effect:recompute_path` — підтвердження.

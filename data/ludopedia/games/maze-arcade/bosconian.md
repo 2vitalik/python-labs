@@ -89,21 +89,21 @@ date: 2026-11-09
 - **Осі варіацій:** ціль (вороги / бази з частинами / предмети); тривога (таймер / подія-шпигун / обидва); поле (клітинний лабіринт Rally-X / вільний тор Bosconian).
 
 ## Цікавинки для курсу
-- База як складена сутність: ядро + 6 гармат, два шляхи знищення з різною ціною — 📎.
-- Шкала тривоги GREEN → YELLOW → RED від таймера і від втечі шпигуна — 🌱.
-- Формація з командиром: убив лідера — решта розлітається — 📎.
-- Постріл вперед і назад одночасно — 🌱.
-- Міни з ланцюговою детонацією — 📎.
+- База як складена сутність: ядро + 6 гармат, два шляхи знищення з різною ціною — 🌳.
+- Шкала тривоги GREEN → YELLOW → RED від таймера і від втечі шпигуна — ☘️.
+- Формація з командиром: убив лідера — решта розлітається — 🌳.
+- Постріл вперед і назад одночасно — ☘️.
+- Міни з ланцюговою детонацією — 🌳.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `move-auto` · `wrap-edges` · `player-camera` · `minimap-radar` · `projectile-shot` · `chase-player` · `destroy-all-enemies` (бази) · `chain-detonation` (міни) · `timeout-punisher` (Condition Red) · `extra-life-threshold` · `game-over-continue` · `event-points` · `sound-warnings` · `difficulty-levels` · `sequential-levels` · `touch-death`.
 - **Нема** → пропозиції карток:
-  - `+fire-front-back` «Постріл уперед і назад» · entities/combat · 🌱.
-  - `+multi-part-base` «Ціль із частин: ядро або всі модулі» · entities/combat · 📎.
-  - `+formation-leader` «Командир формації: убив — решта розлітається» · entities/move · 📎.
-  - `+spy-escape-alarm` «Втеча розвідника піднімає тривогу» · game-logic/waves · 🌱.
-  - `+alert-level` «Рівні тривоги ворогів» · game-logic/waves · 🌱.
-  - `+no-miss-bonus` «Бонус за раунд без смертей» · game-logic/score · 🌱.
+  - `+fire-front-back` «Постріл уперед і назад» · entities/combat · ☘️.
+  - `+multi-part-base` «Ціль із частин: ядро або всі модулі» · entities/combat · 🌳.
+  - `+formation-leader` «Командир формації: убив — решта розлітається» · entities/move · 🌳.
+  - `+spy-escape-alarm` «Втеча розвідника піднімає тривогу» · game-logic/waves · ☘️.
+  - `+alert-level` «Рівні тривоги ворогів» · game-logic/waves · ☘️.
+  - `+no-miss-bonus` «Бонус за раунд без смертей» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+ui:condition-indicator` — табло рівня тривоги (GREEN / YELLOW / RED).

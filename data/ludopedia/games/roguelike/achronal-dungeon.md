@@ -121,23 +121,23 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Два undo-буфери: звичайний стек ходів і «мета»-список зелених подій; restart = undo до нуля; meta-restart = ще й мета-список — 🥉 (event sourcing з двома журналами).
 - Зелений аватар: undo відкочує світ, але не героя → дублювання предметів — 🥈 (тонкі інваріанти при частковому відкаті).
-- Формула бою з прогнозом і підказкою «скільки ATK до меншої кількості ударів» — 🌱.
-- Заборона бою, що вбив би: поразки нема, є лише софтлок, який лікує undo — 🌱.
-- Warp Wings: точка `(x_max − x, y_max − y)` + звичайна обробка входу в клітину — 🌱.
-- Кінцівка за тим, який сусід цілі відкритий (зі сходу, згори/знизу, жоден) — 🌱.
-- Реплей як рядок символів з різними літерами для кроку / Greenality / undo / рестарту — 📎.
+- Формула бою з прогнозом і підказкою «скільки ATK до меншої кількості ударів» — ☘️.
+- Заборона бою, що вбив би: поразки нема, є лише софтлок, який лікує undo — ☘️.
+- Warp Wings: точка `(x_max − x, y_max − y)` + звичайна обробка входу в клітину — ☘️.
+- Кінцівка за тим, який сусід цілі відкритий (зі сходу, згори/знизу, жоден) — ☘️.
+- Реплей як рядок символів з різними літерами для кроку / Greenality / undo / рестарту — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` · `cell-click` (автошлях) · `hover-highlight` (інспекція) · `key-and-door` (замки на m ключів) · `hp-damage` · `item-pickup` · `impassable-cells` (сталь, дзеркало) · `destructible-blocks` (стіна + кирка) · `reach-exit` · `undo-unlimited` + `restart-level` · `state-string` + `replay` (реплей і рівень рядком) · `in-game-editor` + `editor-palette` + `level-exchange` + `level-metadata` · `save-progress` (заряди) · `status-panel` · `message-log` (рядок повідомлення) · `sound-effects` · `keep-playing-after-win`.
 - **Нема** → пропозиції карток:
   - `+undo-immune-objects` «Обʼєкти, взаємодія з якими переживає undo/рестарт» · game-logic/history · 🥈 · слот {що саме лишається: зникнення, ефект, рани}.
   - `+undo-immune-avatar` «Аватар поза undo: світ відкочується, герой ні» · game-logic/history · 🥈.
-  - `+meta-restart` «Рестарт глибший за рестарт: скинути все, крім знань/зарядів» · game-logic/history · 🌱.
-  - `+point-mirror-warp` «Стрибок у центрально-симетричну клітину» · entities/interact · 🌱.
-  - `+cell-value-multiplier` «Множник на клітині масштабує обʼєкт» · entities/state · 🌱.
-  - `+no-losing-fight` «Смертельний бій заборонено» · entities/combat · 🌱.
-  - `+run-until-blocked` «Біг до першої перешкоди» · entities/move · 🌱.
-  - `+secret-endings` «Таємні кінцівки за рекордами» · game-logic/win · 📎; повтори з корпусу: `+deterministic-combat`, `+damage-preview`, `+critical-value`, `+stat-gems`, `+multiple-endings`, `+undo-keeps-progress`, `+auto-pathfind-command`.
+  - `+meta-restart` «Рестарт глибший за рестарт: скинути все, крім знань/зарядів» · game-logic/history · ☘️.
+  - `+point-mirror-warp` «Стрибок у центрально-симетричну клітину» · entities/interact · ☘️.
+  - `+cell-value-multiplier` «Множник на клітині масштабує обʼєкт» · entities/state · ☘️.
+  - `+no-losing-fight` «Смертельний бій заборонено» · entities/combat · ☘️.
+  - `+run-until-blocked` «Біг до першої перешкоди» · entities/move · ☘️.
+  - `+secret-endings` «Таємні кінцівки за рекордами» · game-logic/win · 🌳; повтори з корпусу: `+deterministic-combat`, `+damage-preview`, `+critical-value`, `+stat-gems`, `+multiple-endings`, `+undo-keeps-progress`, `+auto-pathfind-command`.
 
 ## Пропозиції до словників
 - `+axis:undo=selective` — значення осі `undo`: частина стану (позначені обʼєкти) не відкочується.

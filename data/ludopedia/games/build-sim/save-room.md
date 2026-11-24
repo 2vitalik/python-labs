@@ -83,18 +83,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Поліміно-пакування в прямокутник з поворотом — 🥉 (`polyomino-placement`).
-- Поєднання двох предметів у третій, що займає менше — 📎 (таблиця рецептів як дані).
-- Зарядження: предмет «всередину» іншого за сумісністю типу — 📎.
+- Поєднання двох предметів у третій, що займає менше — 🌳 (таблиця рецептів як дані).
+- Зарядження: предмет «всередину» іншого за сумісністю типу — 🌳.
 - Порядок дій як частина розвʼязку (спершу пошкодитись гнилою їжею, потім лікуватись) — 🥉.
 - Розвʼязувач рівня (пошук розміщення + дії) — 🥇.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` · `piece-rotate-flip` · `drag-drop-piece` · `inventory-limit` (кейс) · `multi-cell-size` · `satisfy-constraints` + `completion-detection` · `sequential-levels` + `level-select` · `achievements-window` · `hp-damage` (здоровʼя героя як обмеження).
 - **Нема** → пропозиції карток:
-  - `+item-combine` «Два предмети → один» · entities/interact · 📎 · слот {recipes}.
-  - `+load-into-item` «Зарядити предмет іншим» · entities/interact · 📎 · слот {compat}.
-  - `+use-order-frees-space` «Використання предмета звільняє клітини» · game-logic/constraints · 🌱.
-  - `+attache-case-packing` «Вмістити все в кейс» · game-logic/win · 🌱 — ціль-обмеження «запас порожній».
+  - `+item-combine` «Два предмети → один» · entities/interact · 🌳 · слот {recipes}.
+  - `+load-into-item` «Зарядити предмет іншим» · entities/interact · 🌳 · слот {compat}.
+  - `+use-order-frees-space` «Використання предмета звільняє клітини» · game-logic/constraints · ☘️.
+  - `+attache-case-packing` «Вмістити все в кейс» · game-logic/win · ☘️ — ціль-обмеження «запас порожній».
 
 ## Пропозиції до словників
 - `+effect:combine` — два предмети стають третім за рецептом (відмінне від `merge` значень 2048 рецептурою).

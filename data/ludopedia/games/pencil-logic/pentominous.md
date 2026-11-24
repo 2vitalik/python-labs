@@ -89,8 +89,8 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Канонізація форми: нормалізувати 5 клітинок за 8 симетріями (повороти × відбиття) і порівняти — 🥉.
-- Розпізнавання літери (F…Z) за канонічною формою — 📎.
-- Перевірка «сусідні фігури різні» по графу суміжності областей — 📎.
+- Розпізнавання літери (F…Z) за канонічною формою — 🌳.
+- Перевірка «сусідні фігури різні» по графу суміжності областей — 🌳.
 - Два способи відповіді (межі або літери в клітинках) з одним валідатором — 🥉.
 - Генератор з єдиністю розвʼязку і мінімальними літерами — 🥇.
 
@@ -98,9 +98,9 @@ date: 2026-11-09
 - Є: `satisfy-constraints` · `markup-validity` · `completion-detection` · `cell-click` · `keyboard-controls` · `edge-marking` · `conflict-highlight` · `connectivity-check` (фігура звʼязна) · `piece-rotate-flip` (форма з точністю до поворотів/відбиттів) · `in-game-editor` · `level-bank` · `undo-redo`.
 - **Нема** → пропозиції карток:
   - `+shape-identity-check` (пропоновано в LITS) — тут на пентаміно, 8 симетрій.
-  - `+letter-shape-clue` «Літера-підказка = форма фігури» · game-logic/constraints · 📎.
+  - `+letter-shape-clue` «Літера-підказка = форма фігури» · game-logic/constraints · 🌳.
   - `+equal-size-partition` (пропоновано в Palisade) — тут K = 5.
-  - `+obstacle-cells` «Клітинки поза розбиттям» · entities/legality · 🌱.
+  - `+obstacle-cells` «Клітинки поза розбиттям» · entities/legality · ☘️.
 
 ## Пропозиції до словників
 - `+cond:same_shape(a, b)` — однакова форма з точністю до поворотів і відбиттів (Pentominous, LITS, Double Choco).

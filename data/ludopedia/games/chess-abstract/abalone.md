@@ -87,20 +87,20 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Гекс-поле 61 клітина: осьові/кубові координати, 6 напрямків, перевірка «в межах гексагона» — 🥉.
-- Валідація групи (1–3 у ряд впритул) + in-line vs side-step — 📎.
-- Sumito: підрахунок своїх і ворожих на промені, умови «затиснута / через проміжок / рівні сили» — 📎.
-- Виштовхування за край як єдиний вид взяття + лічильник до 6 — 🌱.
+- Валідація групи (1–3 у ряд впритул) + in-line vs side-step — 🌳.
+- Sumito: підрахунок своїх і ворожих на промені, умови «затиснута / через проміжок / рівні сили» — 🌳.
+- Виштовхування за край як єдиний вид взяття + лічильник до 6 — ☘️.
 - AI minimax з оцінкою «центр + згуртованість + вибулі» — 🥇 (велике розгалуження: десятки групових ходів).
-- Альтернативні розстановки як дані (Daisy) — 🌱.
+- Альтернативні розстановки як дані (Daisy) — ☘️.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ sumito (тут з порівнянням сил) · `piece-capture` ↔ виштовхування · `legal-move-highlight` · `hot-seat`, `turn-enforcement`, `move-timer` · `ai-opponent`, `ai-minimax` · `cell-click`, `hover-highlight`, `drag-drop-piece` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window`, `theme-select` · `replay`, `state-as-data`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` (див. hex.md) — шестикутна дошка-гексагон.
-  - `+group-move` «Хід групою фігур» · entities/move · 📎 · слоти {max: 3, modes: [inline, broadside]}.
-  - `+majority-push` «Штовхання чисельною перевагою» · entities/combat · 📎 · слоти {max_pusher: 3} — дитина `push-object`.
-  - `+push-off-capture` «Взяття виштовхуванням за край» · entities/combat · 🌱.
-  - `+capture-count-win` «Перемога за кількістю взятих» · game-logic/win · 🌱 · слоти {n: 6|10}.
+  - `+group-move` «Хід групою фігур» · entities/move · 🌳 · слоти {max: 3, modes: [inline, broadside]}.
+  - `+majority-push` «Штовхання чисельною перевагою» · entities/combat · 🌳 · слоти {max_pusher: 3} — дитина `push-object`.
+  - `+push-off-capture` «Взяття виштовхуванням за край» · entities/combat · ☘️.
+  - `+capture-count-win` «Перемога за кількістю взятих» · game-logic/win · ☘️ · слоти {n: 6|10}.
   - `+board-layouts` (див. ataxx.md) — Standard / Daisy.
   - `+rule-variants` (див. lichess-variants.md) — Grand Abalone.
 

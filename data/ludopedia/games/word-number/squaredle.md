@@ -96,22 +96,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Солвер усіх слів поля з trie і поділ на обовʼязкові/бонусні за курованим списком — 🥇.
-- Лічильники на клітинах (скільки слів починається / використовує) з результату солвера — 📎.
-- Згасання клітини, коли всі її обовʼязкові слова знайдено — 📎.
-- Перки за порогами прогрес-бару — 🌱.
+- Лічильники на клітинах (скільки слів починається / використовує) з результату солвера — 🌳.
+- Згасання клітини, коли всі її обовʼязкові слова знайдено — 🌳.
+- Перки за порогами прогрес-бару — ☘️.
 - Ввід з клавіатури: за набраним словом знайти шлях на сітці + Space перебирає однакові літери — 🥉.
-- Лідерборд з тай-брейками (бонуси → точність → швидкість) і таймер, що паузиться у фоні — 📎.
+- Лідерборд з тай-брейками (бонуси → точність → швидкість) і таймер, що паузиться у фоні — 🌳.
 
 ## Мапа на каталог
 - Є: `daily-puzzle` · `word-validation` ↔ NWL2023 · `path-drawing` ↔ drag · `keyboard-controls` ↔ набір з автошляхом · `completion-detection` · `collect-all` ↔ усі обовʼязкові · `goal-counter` / `remaining-counter` ↔ знайдено/лишилось · `share-result` · `streak-stats` · `leaderboard` · `stats-window` · `settings-window` · `theme-select` · `achievements-window` · `puzzle-select` / `level-bank` ↔ архів · `help-window` · `tutorial-window` · `music-toggle` · `sound-effects` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+path-trace-word`, `+found-words-list` — див. `boggle.md`.
-  - `+required-bonus-words` «Обовʼязковий курований список + бонусні слова поза рахунком» · game-logic/score · 📎.
-  - `+tile-fade-when-exhausted` «Клітина згасає, коли всі її слова знайдено» · interface/hud · 📎.
-  - `+progress-perks` «Підказки відкриваються порогами прогресу» · game-logic/score · 🌱.
-  - `+word-reveal-hint` «Розкрити одне слово як обмежений ресурс» · levels/solvability · 🌱.
-  - `+accuracy-score` «Точність = частка валідних спроб» · game-logic/score · 🌱.
-  - `+board-rotate-view` «Поворот поля лише для погляду» · interface/render · 🌱.
+  - `+required-bonus-words` «Обовʼязковий курований список + бонусні слова поза рахунком» · game-logic/score · 🌳.
+  - `+tile-fade-when-exhausted` «Клітина згасає, коли всі її слова знайдено» · interface/hud · 🌳.
+  - `+progress-perks` «Підказки відкриваються порогами прогресу» · game-logic/score · ☘️.
+  - `+word-reveal-hint` «Розкрити одне слово як обмежений ресурс» · levels/solvability · ☘️.
+  - `+accuracy-score` «Точність = частка валідних спроб» · game-logic/score · ☘️.
+  - `+board-rotate-view` «Поворот поля лише для погляду» · interface/render · ☘️.
   - `+next-puzzle-countdown` — див. `wordle.md`.
 
 ## Пропозиції до словників

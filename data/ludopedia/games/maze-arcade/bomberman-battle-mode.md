@@ -125,11 +125,11 @@ Versus-режим серії Bomberman: кілька бомберменів на
 - **Осі варіацій:** кількість гравців 4 / 8 / 10 / 64 · удар вибуху: миттєва смерть / 2 життя · кара за час: нічия / стіни спіраллю / падаючі блоки й закриті зони · вибулий: глядач / візок-мисобон із поверненням · формат: кожен за себе / команди 3×3 / асиметрія 1×15 · прокачка: без меж / ліміти персонажа.
 
 ## Цікавинки для курсу
-- Арена «останній вижилий» з трофеями до N — 🌱 поверх готового Bomberman.
-- Hurry Up: розклад `set_cell` по спіралі як годинник раунду — 📎.
-- Мисобон: вибулий гравець лишається в грі на краю поля й може повернутися — 📎: другий шанс без нового життя.
+- Арена «останній вижилий» з трофеями до N — ☘️ поверх готового Bomberman.
+- Hurry Up: розклад `set_cell` по спіралі як годинник раунду — 🌳.
+- Мисобон: вибулий гравець лишається в грі на краю поля й може повернутися — 🌳: другий шанс без нового життя.
 - Злиття арен Battle 64: 16 полів → 12 → … → 1, перенесення гравців між полями — 🥈: кілька незалежних симуляцій і міграція.
-- Ліміти прокачки персонажа (стелі bombs/fire/speed) — 🌱: дані персонажа керують правилом підбору.
+- Ліміти прокачки персонажа (стелі bombs/fire/speed) — ☘️: дані персонажа керують правилом підбору.
 - Асиметрична облога Castle: 1 захисник з пастками проти 15 з ключами — 🥈: різні ролі, умови перемоги для сторін.
 - CPU-бомбермен на мульти-арені: карта загроз у часі від усіх бомб — 🥇.
 
@@ -137,13 +137,13 @@ Versus-режим серії Bomberman: кілька бомберменів на
 - Є: `move-4dir` · `impassable-cells` · `bomb-fuse` · `blast-wave` · `chain-detonation` · `destructible-blocks` · `hidden-under-block` · `in-round-upgrades` · `item-pickup` · `touch-death` · `environment-death` · `hp-damage` (2 удари R Online) · `timeout-punisher` (Hurry Up) · `ai-opponent` · `realtime-ai` · `online-multiplayer` · `rating-system` (ліга) · `character-select` · `avatar-picker` · `match-setup` · `mode-select` · `in-game-editor`, `level-exchange` (R 2) · `floor-types` (лід, пружини) · `spawn-points` (кути).
 - **Нема** → пропозиції карток:
   - `+shrinking-arena`, `+match-trophies`, `+bomb-kick`, `+bomb-throw` — уже запропоновані в `bomberman`; підтверджую.
-  - `+bomb-punch` «Удар бомби кулаком» · entities/combat · 📎.
+  - `+bomb-punch` «Удар бомби кулаком» · entities/combat · 🌳.
   - `+arena-merge-royale` «Злиття арен battle royale» · game-logic/opponent · 🥈 · слот {arenas: 16, drop: 4} .
-  - `+eliminated-revenge-cart` «Вибулий атакує з краю» · game-logic/opponent · 📎.
-  - `+character-stat-caps` «Стелі прокачки персонажа» · entities/state · 🌱.
-  - `+team-gem-collect` «Командний збір самоцвітів на час» · game-logic/score · 📎.
+  - `+eliminated-revenge-cart` «Вибулий атакує з краю» · game-logic/opponent · 🌳.
+  - `+character-stat-caps` «Стелі прокачки персонажа» · entities/state · ☘️.
+  - `+team-gem-collect` «Командний збір самоцвітів на час» · game-logic/score · 🌳.
   - `+asymmetric-castle-siege` «Асиметрична облога 1 проти N» · game-logic/opponent · 🥈.
-  - `+key-opens-chest-exit` «Ключ відкриває скриню й виводить з матчу» · entities/interact · 🌱.
+  - `+key-opens-chest-exit` «Ключ відкриває скриню й виводить з матчу» · entities/interact · ☘️.
 
 ## Пропозиції до словників
 - `+effect:eliminate` — гравець вибуває з раунду, гра триває для інших (є в інших іграх корпусу; підтверджую).

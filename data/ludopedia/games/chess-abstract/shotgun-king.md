@@ -98,18 +98,18 @@ date: 2026-11-09
 - Король проти армії з таймерами ходу: черга подій «чий таймер дійшов» — 🥉.
 - Віяло дробу на сітці: промені в секторі, перетин з клітинами, розподіл шкоди — 🥈.
 - Обчислення «шах»: чи атакує біла фігура клітину короля після її ходу; підсвітка небезпечних клітин — 🥉.
-- Набої й перезарядка як ресурс темпу (постріл ↔ хід) — 📎.
+- Набої й перезарядка як ресурс темпу (постріл ↔ хід) — 🌳.
 - Парні карти «плюс тобі / плюс ворогу» як модифікатори правил на забіг — 🥈 (правила як дані, `run-relics`).
 - AI білих: жадібно до клітини, що бʼє короля, з урахуванням таймерів — 🥉.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ білі фігури · `move-8dir` ↔ король · `shoot-spread` ↔ дріб · `hp-damage` ↔ HP фігур · `explode-area` ↔ граната · `status-effects` ↔ оглушення · `threat-range`, `check-stalemate`, `checkmate` ↔ шах/мат королю гравця · `ai-opponent`, `reinforcements` · `pawn-promotion` · `run-relics`, `in-round-upgrades` ↔ карти · `permadeath`, `sequential-levels`, `difficulty-levels`, `mode-select`, `codex-window`, `achievements-window` · `game-screen`, `main-menu`, `end-screen`, `settings-window`, `cell-click`, `keyboard-controls`, `controls-remap`.
 - **Нема** → пропозиції карток:
-  - `+ammo-reload` «Набої й перезарядка за хід» · entities/combat · 📎 · слоти {capacity, reload: turn|click}.
+  - `+ammo-reload` «Набої й перезарядка за хід» · entities/combat · 🌳 · слоти {capacity, reload: turn|click}.
   - `+enemy-move-timer` «Таймер ходу на ворога» · game-logic/opponent · 🥉 · слоти {period per type} — ворог ходить раз на N ходів, бейдж з лічильником.
   - `+paired-upgrade-choice` «Пара апгрейдів: тобі + ворогу» · game-logic/economy · 🥉 — вибір з N пар між рівнями.
-  - `+knockback` «Відкидання від удару» · entities/combat · 📎.
-  - `+extra-life` «Друге життя на рівень» · game-logic/lose · 🌱 — відродження поруч.
+  - `+knockback` «Відкидання від удару» · entities/combat · 🌳.
+  - `+extra-life` «Друге життя на рівень» · game-logic/lose · ☘️ — відродження поруч.
   - `+mod-support` · code/packaging (?) · 🥈 — завантаження сторонніх карт/правил.
 
 ## Пропозиції до словників

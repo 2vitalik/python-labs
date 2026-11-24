@@ -110,19 +110,19 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Стіни із заокругленням з одного боку + правило «обидва вільні → ліворуч, конфлікт → правий першим» — 🥉: детермінізм порядку.
-- Яйце: обʼєкт-контейнер, що падає як камінь і з затримкою вилуплює ворога — 📎.
+- Яйце: обʼєкт-контейнер, що падає як камінь і з затримкою вилуплює ворога — 🌳.
 - Дух → клітка: ворога треба **заманити** (wall-follower + перебудова лабіринту каменями) — 🥈, бо це пазл про маршрут чужого агента.
-- Грибок: ріст у порожнечу, що відрізає зону назавжди — 📎.
-- Одноразові транспортери й «використати всі» як ціль — 🌱.
+- Грибок: ріст у порожнечу, що відрізає зону назавжди — 🌳.
+- Одноразові транспортери й «використати всі» як ціль — ☘️.
 - Редактор логіки (Reptol) як «правила як дані» — 👑 для повного; 🥈 для таблиці взаємодій.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `gravity-fall` · `push-object` · `collect-all` · `time-out` · `touch-death` · `environment-death` · `player-death` · `key-and-door` ↔ ключ → сейфи · `chase-player`/`chase-greedy` ↔ монстри · `teleport` ↔ транспортери · `item-pickup` · `event-points` · `sequential-levels` · `in-game-editor` + `editor-palette` · `player-camera` · `minimap-radar` ↔ мапа · `cheat-codes` ↔ паролі як пропуск.
 - **Нема** → пропозиції карток:
-  - `+egg-hatch` «Яйце: падає й вилуплює ворога» · entities/spawn · 📎 · слот {delay}.
+  - `+egg-hatch` «Яйце: падає й вилуплює ворога» · entities/spawn · 🌳 · слот {delay}.
   - `+lure-to-goal` «Заманити ворога в ціль» · game-logic/win · 🥈 — дух у клітку → діамант.
-  - `+teleport-single-use` «Одноразовий телепорт» · entities/interact · 🌱 — дитина `teleport`.
-  - `+timer-reset-pickup` «Предмет, що скидає таймер» · entities/state · 🌱.
+  - `+teleport-single-use` «Одноразовий телепорт» · entities/interact · ☘️ — дитина `teleport`.
+  - `+timer-reset-pickup` «Предмет, що скидає таймер» · entities/state · ☘️.
   - `+level-password` «Вхід за паролем» — повтор із Chip's Challenge.
   - Повтори: `+dig-terrain`, `+roll-off-rounded` (слот side: left|right|both на стіні), `+wall-follower`, `+blob-growth` (грибок — без фіналу-перетворення).
 

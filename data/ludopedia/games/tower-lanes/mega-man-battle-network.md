@@ -135,29 +135,29 @@ MegaMan.EXE стоїть на своїй половині поля 6×3 і в р
 ## Цікавинки для курсу
 - Поле 6×3 з власником кожної панелі й заборона ступати на чуже + чип, що перефарбовує стовпець, — 🥉 (стан панелі = сторона, а не лише тип).
 - Рука з 5 карт і правило вибору «однакова назва або однаковий код, `*` — джокер» — 🥉 (валідація множини вибору, підсвітка недоступних).
-- Program Advance: послідовність у черзі → одна суперкарта — 📎 (пошук підпослідовності за таблицею рецептів).
+- Program Advance: послідовність у черзі → одна суперкарта — 🌳 (пошук підпослідовності за таблицею рецептів).
 - Типи панелей як шар клітини (тріщина → дірка → відновлення за таймером, лід, отрута, трава ×2 від вогню) — 🥈 (таблиця «тип панелі × елемент атаки»).
 - Custom Gauge: real-time бій, що зупиняється на «хід» вибору карт, — 🥉 (два режими одного ігрового циклу).
 - Navi Customizer: поліоміно-програми на сітці з правилами сумісності, порушення → баг — 🥈.
-- Валідатор колоди (30 карт, ліміти копій за класом) — 🌱.
+- Валідатор колоди (30 карт, ліміти копій за класом) — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ рух по 3×3 · `hp-damage` · `projectile-shot` + `shoot-forward` ↔ бастер · `line-of-sight-attack` ↔ удар першого в рядку · `floor-types` ↔ типи панелей · `inertia-slide` ↔ лід · `cell-transform` ↔ чипи зміни панелей · `impassable-cells` ↔ дірки/зламані/чужі панелі · `destroy-all-enemies` · `player-death` · `temporary-modes` ↔ Beast Out · `polyomino-placement` ↔ Navi Customizer · `world-map` ↔ Мережа з вузлами · `shop-catalog` · `codex-window` ↔ Chip Library · `save-game` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+deck-draw` — уже пропонувалась сімʼєю (Clash Royale); тут: 5 випадкових з 30 на кожен «хід».
   - `+hand-select-by-code` «Вибір карт з руки за спільною ознакою» · interface/input · 🥉 · слоти {keys: name|code, wildcard: *}.
-  - `+program-advance` «Комбо-послідовність карт → суперкарта» · game-logic/score · 📎 · слот {recipes}.
-  - `+split-field-halves` «Поле з власником кожної клітини, ступати лише на своє» · entities/legality · 📎 · слот {split: column}.
-  - `+panel-steal` «Перехоплення клітин супротивника» · entities/interact · 📎.
-  - `+charge-shot` «Заряджений постріл утриманням» · entities/combat · 🌱 · слот {charge}.
-  - `+damage-type-wheel` «Коло елементів ×2» · entities/combat · 📎 — уже пропонувалась (Element TD 2).
-  - `+folder-limits` «Валідатор колоди: розмір і ліміти копій» · game-logic/constraints · 🌱 · слоти {size, max_copies, per_class}.
-  - `+random-encounter` «Бій як випадкова зустріч на кроці» · entities/spawn · 🌱 · слот {p}.
-  - `+ante-chip-versus` «Ставка карткою у PvP» · game-logic/opponent · 📎.
-  - `+panel-regen` «Клітина відновлюється за таймером» · entities/state · 🌱 · слот {delay}.
-  - `+placement-bug-rule` «Порушення правил розкладки дає штраф-стан» · entities/legality · 📎.
-  - `+form-change` «Форма персонажа зі своїми атаками й слабкістю» · entities/state · 📎.
-  - `+chip-trader` «Автомат обміну N карт на випадкову» · game-logic/economy · 🌱.
+  - `+program-advance` «Комбо-послідовність карт → суперкарта» · game-logic/score · 🌳 · слот {recipes}.
+  - `+split-field-halves` «Поле з власником кожної клітини, ступати лише на своє» · entities/legality · 🌳 · слот {split: column}.
+  - `+panel-steal` «Перехоплення клітин супротивника» · entities/interact · 🌳.
+  - `+charge-shot` «Заряджений постріл утриманням» · entities/combat · ☘️ · слот {charge}.
+  - `+damage-type-wheel` «Коло елементів ×2» · entities/combat · 🌳 — уже пропонувалась (Element TD 2).
+  - `+folder-limits` «Валідатор колоди: розмір і ліміти копій» · game-logic/constraints · ☘️ · слоти {size, max_copies, per_class}.
+  - `+random-encounter` «Бій як випадкова зустріч на кроці» · entities/spawn · ☘️ · слот {p}.
+  - `+ante-chip-versus` «Ставка карткою у PvP» · game-logic/opponent · 🌳.
+  - `+panel-regen` «Клітина відновлюється за таймером» · entities/state · ☘️ · слот {delay}.
+  - `+placement-bug-rule` «Порушення правил розкладки дає штраф-стан» · entities/legality · 🌳.
+  - `+form-change` «Форма персонажа зі своїми атаками й слабкістю» · entities/state · 🌳.
+  - `+chip-trader` «Автомат обміну N карт на випадкову» · game-logic/economy · ☘️.
   - `+indirect-command-mode` «Гравець командує, персонаж діє сам» · interface/input · 🥉 (4.5 Real Operation).
 
 ## Пропозиції до словників

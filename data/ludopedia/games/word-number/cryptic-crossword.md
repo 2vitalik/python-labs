@@ -112,10 +112,10 @@ date: 2026-11-09
 - **Осі варіацій:** сітка (чорні клітини / риски) · частка checked (½ / ¾ / усі) · підказки (означення / означення + wordplay / нема) · enumeration (є / нема) · тема (нема / відповіді змінюються перед вписуванням) · стиль (Ximenean / Libertarian).
 
 ## Цікавинки для курсу
-- Модель сітки: номери з білих клітин, слова Across/Down, checked/unchecked — 🌱.
-- Ввід зі зміною напрямку, автокурсор, підсвітка поточної підказки — 📎.
-- Check / reveal по літері, слову, сітці — 🌱.
-- Перевірка симетрії 180° і правила «≥ ½ літер checked» для генератора сіток — 📎.
+- Модель сітки: номери з білих клітин, слова Across/Down, checked/unchecked — ☘️.
+- Ввід зі зміною напрямку, автокурсор, підсвітка поточної підказки — 🌳.
+- Check / reveal по літері, слову, сітці — ☘️.
+- Перевірка симетрії 180° і правила «≥ ½ літер checked» для генератора сіток — 🌳.
 - Помічник розвʼязування: за enumeration і вписаними літерами знайти кандидатів у словнику (шаблон «?A?E??») — 🥉.
 - Валідатор типів підказки: перевірити, що відповідь — анаграма фодера / підрядок тексту / реверс — 🥉.
 - Автогенерація криптичних підказок за типами — 👑 (семантика означень і правдоподібна поверхня).
@@ -123,15 +123,15 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `cell-click` · `keyboard-controls` · `selection-highlight` ↔ поточне слово · `word-validation` ↔ відповідь = розвʼязку · `completion-detection` · `satisfy-constraints` ↔ перетини й enumeration · `conflict-highlight` ↔ check · `daily-puzzle` · `level-bank` ↔ архів · `save-progress` · `difficulty-levels` ↔ quick / standard / advanced · `game-screen` · `help-window` · `puzzle-select`.
 - **Нема** → пропозиції карток:
-  - `+across-down-entry` «Ввід по словах Across/Down з перемиканням» · interface/input · 📎.
-  - `+enumeration` «Довжина й будова відповіді (7,9) у підказці» · game-logic/constraints · 🌱.
-  - `+clue-list` «Списки підказок з позначкою розвʼязаних» · interface/hud · 🌱.
+  - `+across-down-entry` «Ввід по словах Across/Down з перемиканням» · interface/input · 🌳.
+  - `+enumeration` «Довжина й будова відповіді (7,9) у підказці» · game-logic/constraints · ☘️.
+  - `+clue-list` «Списки підказок з позначкою розвʼязаних» · interface/hud · ☘️.
   - `+definition-plus-wordplay` «Підказка = означення + інструкція» · game-logic/constraints · 🥈.
-  - `+anagram-clue` · `+hidden-word-clue` · `+container-clue` · `+reversal-clue` · `+homophone-clue` · `+double-definition` · `+charade-clue` · `+deletion-clue` · `+letter-selection-clue` — типи словесної гри як окремі перевірки · game-logic/constraints · 🌱–🥉 кожна.
-  - `+checked-unchecked-cells` «Частина клітин без перетину» · levels/format · 🌱.
-  - `+barred-grid` «Межі слів рисками замість чорних клітин» · levels/format · 📎.
-  - `+reveal-letter` (є в `codeword.md`) · `+check-entry` «Перевірити літеру/слово/сітку» · game-logic/constraints · 🌱.
-  - `+anagram-helper` «Перемішувач літер фодера» · interface/input · 🌱.
+  - `+anagram-clue` · `+hidden-word-clue` · `+container-clue` · `+reversal-clue` · `+homophone-clue` · `+double-definition` · `+charade-clue` · `+deletion-clue` · `+letter-selection-clue` — типи словесної гри як окремі перевірки · game-logic/constraints · ☘️–🥉 кожна.
+  - `+checked-unchecked-cells` «Частина клітин без перетину» · levels/format · ☘️.
+  - `+barred-grid` «Межі слів рисками замість чорних клітин» · levels/format · 🌳.
+  - `+reveal-letter` (є в `codeword.md`) · `+check-entry` «Перевірити літеру/слово/сітку» · game-logic/constraints · ☘️.
+  - `+anagram-helper` «Перемішувач літер фодера» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+cond:fits_enumeration` — вписане відповідає довжині й розбиттю (7,9) (кросворди всіх видів).

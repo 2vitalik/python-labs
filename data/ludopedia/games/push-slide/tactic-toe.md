@@ -98,22 +98,22 @@ date: 2026-11-09
   - **правило рівня**: одне для всієї гри / окреме для кожного рівня (паки experimental і orwell).
 
 ## Цікавинки для курсу
-- Генерація легальних ходів «відштовхуванням» з 8 сусідами і правилом пар — 📎 (три гілки умови, легко помилитись знаком).
+- Генерація легальних ходів «відштовхуванням» з 8 сусідами і правилом пар — 🌳 (три гілки умови, легко помилитись знаком).
 - Три типи блоків як стратегії над одним списком напрямків (крок / ковзання / «Г») — 🥉.
 - Кнопка «чи ≤3 ходи до перемоги»: DFS з обмеженням глибини й кількості гілок — 🥉.
 - Генератор рівнів з фільтром «розвʼязний за 4–5, але не за 3» — 🥈 (генерація + солвер як суддя складності).
 - Правило на рівень (30 модифікаторів: дзеркало, еволюція типів, перемога без ходів, undo навпаки) — 🥈: вимагає архітектури з хуками до ходу/після ходу/перевірки перемоги.
-- Рівень як рядок трійок «x y тип» + редактор зі збереженням — 📎.
+- Рівень як рядок трійок «x y тип» + редактор зі збереженням — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` + `keyboard-controls` ↔ мишка й стрілки; `piece-move-patterns` ↔ кінь і типи блоків; `inertia-slide` ↔ ракета; `impassable-cells` ↔ камінь; `legal-move-highlight` + `selection-highlight` ↔ точки й рамка; `undo-unlimited` + `restart-level`; `level-select` + `sequential-levels` + `level-bank` ↔ паки з прогресом; `tutorial-window` ↔ rules; `in-game-editor` + `editor-palette` + `editor-playtest`; `state-string` ↔ рядок рівня; `save-game` ↔ cartdata; `level-solver` ↔ перевірка «3 moves away»; `difficulty-rating` ↔ фільтр генератора за глибиною.
 - **Нема** → пропозиції карток:
-  - `+adjacency-repel-move` «Рух лише від сусіда: блок без сусідів нерухомий» · entities/legality · 📎.
-  - `+goal-cover-any` «Цілі накрити будь-якими блоками» · game-logic/win · 🌱 (на відміну від `all-on-targets`, ящиків може бути більше за цілі).
+  - `+adjacency-repel-move` «Рух лише від сусіда: блок без сусідів нерухомий» · entities/legality · 🌳.
+  - `+goal-cover-any` «Цілі накрити будь-якими блоками» · game-logic/win · ☘️ (на відміну від `all-on-targets`, ящиків може бути більше за цілі).
   - `+per-level-ruleset` «Окреме правило для кожного рівня» · game-logic · 🥈 · слот {hooks: before_move, after_move, win_check}.
   - `+n-moves-away-check` «Підказка "чи за N ходів"» · levels/solvability · 🥉 · слот {depth}.
   - `+depth-filtered-generator` «Генератор із солвером-суддею» · levels/generation · 🥈 · слоти {min_depth, max_depth}.
-  - `+type-cycle-per-move`, `+mirror-move`, `+trail-spawn` — модифікатори з паків experimental/orwell, кожен 📎.
+  - `+type-cycle-per-move`, `+mirror-move`, `+trail-spawn` — модифікатори з паків experimental/orwell, кожен 🌳.
 
 ## Пропозиції до словників
 - `+cond:pushed_off(a, dir)` — у A є «відштовхувач» для напрямку dir (сусід позаду або пара бокових сусідів позаду).

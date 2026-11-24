@@ -96,15 +96,15 @@ date: 2026-11-09
 - Спільний скінченний пул копій і шанси магазину за рівнем — 🥈.
 - Злиття 3 → 2★, 9 → 3★ з урахуванням лави й дошки (каскад) — 🥉.
 - Синергії рас і класів: одна фігура в кількох лічильниках, пороги — 🥉.
-- Економіка: відсотки з капом + стріки + бонус за перерваний стрік — 📎.
+- Економіка: відсотки з капом + стріки + бонус за перерваний стрік — 🌳.
 - Автобій на квадратній сітці: найближча ціль, рух, атака, мана — 🥈.
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ золото · `shop-catalog` ↔ магазин · `shop-buyback` ↔ продаж · `tile-merge` ↔ 3 копії · `inventory-items` + `inventory-limit` ↔ предмети, лава 8 · `drag-drop-piece` ↔ розстановка · `hp-damage` · `chase-greedy` · `melee-vs-ranged` · `ai-opponent` + `enemy-waves` ↔ крипи · `move-timer` ↔ таймер фази · `online-multiplayer` · `run-relics` ↔ реліквії · `leaderboard`.
 - **Нема** → пропозиції карток (більшість уже запропоновані в teamfight-tactics):
   - `+auto-battle` · `+bench-and-board` · `+interest-economy` · `+streak-bonus` · `+shop-reroll` · `+star-up-merge` · `+trait-synergy` · `+item-combine` · `+shared-unit-pool`.
-  - `+home-away-board` «Бій на дошці одного з суперників» · game-logic/opponent · 🌱.
-  - `+streak-breaker-bonus` «Нагорода за перерваний чужий стрік» · game-logic/economy · 🌱.
+  - `+home-away-board` «Бій на дошці одного з суперників» · game-logic/opponent · ☘️.
+  - `+streak-breaker-bonus` «Нагорода за перерваний чужий стрік» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+role:unit` — бойовий юніт загону; `+role:bench` — зона запасу поза полем.

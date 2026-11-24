@@ -86,22 +86,22 @@ date: 2026-11-09
 - Осі варіацій: **дальність руху** (= висота / ≤ висоти / = кількість на лінії) · **куди можна сісти** (лише на зайняте / будь-куди) · **якір звʼязності** (нейтральні фішки / свої) · **підсумок** (сума фішок / найвищий стос).
 
 ## Цікавинки для курсу
-- Фаза розстановки + фаза руху з різними правилами в одному двіжку — 🌱.
-- Генерація ходів «рівно на h полів, приземлитись на зайняте, не з оточення» — 📎.
+- Фаза розстановки + фаза руху з різними правилами в одному двіжку — ☘️.
+- Генерація ходів «рівно на h полів, приземлитись на зайняте, не з оточення» — 🌳.
 - Відрізання островів: BFS від усіх DVONN-фішок після кожного ходу, зняття решти — 🥉.
-- Стос як список з власником = верх, переливання стосу на стос — 🌱.
-- Підрахунок наприкінці і пас лише без ходів (гра до повного виснаження обох) — 🌱.
+- Стос як список з власником = верх, переливання стосу на стос — ☘️.
+- Підрахунок наприкінці і пас лише без ходів (гра до повного виснаження обох) — ☘️.
 - AI: розгалуження падає з кожним ходом — minimax з оцінкою «контроль висот + близькість до DVONN» — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ рух на h · `connectivity-check` ↔ звʼязок із DVONN · `pass-turn`, `no-moves-left` ↔ пас і кінець гри · `legal-move-highlight`, `selection-highlight`, `last-move-highlight` · `hot-seat`, `turn-enforcement`, `move-timer`, `online-multiplayer` · `ai-opponent`, `ai-minimax` · `cell-click`, `hover-highlight`, `drag-drop-piece` · `move-notation`, `replay`, `state-as-data`, `unit-tests` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` (див. hex.md).
-  - `+placement-phase` «Фаза розстановки на полі перед рухом» · game-logic/opponent · 🌱 — DVONN, YINSH, млин.
+  - `+placement-phase` «Фаза розстановки на полі перед рухом» · game-logic/opponent · ☘️ — DVONN, YINSH, млин.
   - `+stack-control` (див. tak.md) — власник стосу = верх.
-  - `+stack-height-move` «Рух рівно на висоту стосу» · entities/move · 📎.
+  - `+stack-height-move` «Рух рівно на висоту стосу» · entities/move · 🌳.
   - `+disconnect-removal` «Відрізане від якоря зникає» · entities/interact · 🥉 · слоти {anchor: neutral|own}.
-  - `+stack-height-score` «Перемога за сумою висот стосів» · game-logic/win · 🌱.
+  - `+stack-height-score` «Перемога за сумою висот стосів» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+cond:top_side` — верхня фішка стосу належить стороні (Tak, Lasca, DVONN).

@@ -89,9 +89,9 @@ date: 2026-11-02
 - **Осі варіацій:** звідки тиск (нічого — вежа / ряд за слово / ряд за таймером / сміття від суперника) · напрямок гравітації (вниз / знизу-вгору) · «бонус довжини» (вибух сусідів / знищення ряду / множник) · шлях (8-сусіди / 4-сусіди / будь-які літери).
 
 ## Цікавинки для курсу
-- Перевірка шляху: 8-суміжність + без повторів + словник — 🌱.
-- Гравітація стовпців після видалення довільного набору клітин — 📎 (картка `gravity-fall`).
-- «Вибух» сусідів для 5+ і знищення ряду рідкісною літерою як каскад ефектів — 📎.
+- Перевірка шляху: 8-суміжність + без повторів + словник — ☘️.
+- Гравітація стовпців після видалення довільного набору клітин — 🌳 (картка `gravity-fall`).
+- «Вибух» сусідів для 5+ і знищення ряду рідкісною літерою як каскад ефектів — 🌳.
 - Rush: нові ряди за таймером із прискоренням і лінія переповнення — 🥉.
 - Пошук усіх слів на полі (DFS з trie) для детекції «нема ходів» і підказки — 🥇.
 - Battle: сміття на поле суперника — 🥈 (стан двох полів + мережа/hotseat).
@@ -100,11 +100,11 @@ date: 2026-11-02
 - Є: `swipe-gestures` ↔ ведення шляху · `cell-click` · `gravity-fall` · `event-points` ↔ вартість літер · `score-records` · `leaderboard` · `no-moves-left` ↔ кінець Tower · `time-out`-подібне переповнення в Rush · `progress-acceleration` ↔ темп рядів · `spawn-random-cell` ↔ нові ряди · `daily-puzzle` (Puzzmo) · `profile-stats` · `save-progress` · `hot-seat`/мультиплеєр · `end-screen` · `game-screen` · `help-window` · `settings-window` · `theme-select` · `background-music`.
 - **Нема** → пропозиції карток:
   - `+word-validation` — див. wordle.md; `+path-trace-word` — див. nyt-connections.md (шлях по 8-сусідах).
-  - `+word-length-scoring` «Рахунок слова: Σ вартостей × довжина» · game-logic/score · 🌱 · слоти {formula}.
-  - `+long-word-blast` «Довге слово знищує сусідні клітини» · entities/interact · 📎 · слоти {min_len: 5}.
-  - `+row-clear-letter` «Рідкісна літера чистить ряд» · entities/interact · 🌱 · слоти {letters}.
-  - `+rising-rows` «Нові ряди знизу (за хід / за таймером)» · entities/spawn · 📎 · слоти {trigger: move|timer, interval}.
-  - `+min-length-tile` «Плитка, що вимагає довгого слова» · game-logic/constraints · 🌱 (?).
+  - `+word-length-scoring` «Рахунок слова: Σ вартостей × довжина» · game-logic/score · ☘️ · слоти {formula}.
+  - `+long-word-blast` «Довге слово знищує сусідні клітини» · entities/interact · 🌳 · слоти {min_len: 5}.
+  - `+row-clear-letter` «Рідкісна літера чистить ряд» · entities/interact · ☘️ · слоти {letters}.
+  - `+rising-rows` «Нові ряди знизу (за хід / за таймером)» · entities/spawn · 🌳 · слоти {trigger: move|timer, interval}.
+  - `+min-length-tile` «Плитка, що вимагає довгого слова» · game-logic/constraints · ☘️ (?).
   - `+garbage-send` «Твої дії надсилають сміття супернику» · game-logic/opponent · 🥈.
 
 ## Пропозиції до словників

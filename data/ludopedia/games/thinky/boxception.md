@@ -93,7 +93,7 @@ date: 2026-11-23
 - **Нема** → пропозиції карток:
   - `+recursive-boxes`, `+enter-box` — уже пропоновані (Parabox, Recursed); тут без самовкладення.
   - `+depth-door` — уже пропонована (Forever Wonder Colour); тут число на дверях = потрібна глибина.
-  - `+depth-indicator` «Показ поточної глибини вкладення» · interface/hud · 🌱.
+  - `+depth-indicator` «Показ поточної глибини вкладення» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+effect:enter` / `+effect:exit` — зміна рівня вкладення (повтор пропозиції з Parabox).

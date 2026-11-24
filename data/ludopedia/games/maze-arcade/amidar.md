@@ -85,25 +85,25 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Amidar-рух ворогів: детермінований автомат на графі ліній (униз + кожна перекладина) — 🥉, і гарне завдання показати «Amidakuji = перестановка».
-- Tracer: черга кроків гравця, яку ворог відтворює з затримкою, але без пауз — 📎 (deque позицій).
-- Заливка прямокутника, коли всі 4 сторони пофарбовані — 📎 (граф ребер → грані).
+- Tracer: черга кроків гравця, яку ворог відтворює з затримкою, але без пауз — 🌳 (deque позицій).
+- Заливка прямокутника, коли всі 4 сторони пофарбовані — 🌳 (граф ребер → грані).
 - Правило «лише суміжні до захопленого» + неприєднані лінії зникають — 🥉.
-- Обмежені 3 «стрибки» як аварійний вихід — 🌱.
-- Бонус чотирьох кутів → невразливість з наростаючими очками — 🌱.
+- Обмежені 3 «стрибки» як аварійний вихід — ☘️.
+- Бонус чотирьох кутів → невразливість з наростаючими очками — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `touch-death` · `player-death` · `pattern-automaton` (Amidar-рух) · `chase-player` (Tracer, особливий варіант) · `temporary-modes` (сила кутів) · `respawn` (впалі вороги) · `event-points` · `collect-all` (усі прямокутники) · `sequential-levels` · `progress-acceleration` · `speed-per-type` · `mode-indicator` · `status-panel` · `game-screen` · `leaderboard`.
 - **Нема** → пропозиції карток:
   - `+grid-line-field` «Поле-граф ліній: рух по ребрах, захоплення граней» · entities/legality · 🥉.
   - `+amidakuji-walker` «Ворог ходить за правилом драбинки» · entities/move · 🥉.
-  - `+path-replay-chaser` «Ворог повторює точний шлях гравця з затримкою» · entities/move · 📎 · слот {delay_laps}.
+  - `+path-replay-chaser` «Ворог повторює точний шлях гравця з затримкою» · entities/move · 🌳 · слот {delay_laps}.
   - `+edge-walker` (вже Q*bert) — Tracer до погоні обходить периметр.
-  - `+line-paint-box-fill` «Пофарбувати 4 сторони → залити прямокутник» · game-logic/win · 📎.
+  - `+line-paint-box-fill` «Пофарбувати 4 сторони → залити прямокутник» · game-logic/win · 🌳.
   - `+adjacent-to-owned-rule` «Захоплювати можна лише суміжне з уже захопленим» · entities/legality · 🥉.
-  - `+limited-escape-charges` «Аварійна дія з лімітом зарядів на рівень» · entities/state · 🌱 · слот {charges: 3}.
-  - `+corner-power-up` «Сила за захоплення всіх кутів» · game-logic/score · 🌱.
+  - `+limited-escape-charges` «Аварійна дія з лімітом зарядів на рівень» · entities/state · ☘️ · слот {charges: 3}.
+  - `+corner-power-up` «Сила за захоплення всіх кутів» · game-logic/score · ☘️.
   - `+escalating-kill-points` (вже Pac-Man) — 200/400/800/1600.
-  - `+amidakuji-bonus-round` «Бонус-раунд: вибрати момент старту, драбинка веде до призу» · levels/progression · 📎.
+  - `+amidakuji-bonus-round` «Бонус-раунд: вибрати момент старту, драбинка веде до призу» · levels/progression · 🌳.
   - `+extra-life-threshold` (вже Pac-Man).
 
 ## Пропозиції до словників

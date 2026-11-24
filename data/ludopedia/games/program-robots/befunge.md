@@ -111,7 +111,7 @@ Befunge — езотерична мова Chris Pressey (1993), де прогр�
 ## Цікавинки для курсу
 - Інтерпретатор Befunge-93 на сітці: IP, напрямок, тор, стек, string mode — 🥉 (повний набір з ~30 інструкцій за вечір-день).
 - Візуальний покроковий дебагер: поле з курсором IP, стек, вивід, швидкість — 🥈 (UI + стан виконання).
-- `p`/`g` — самозмінний код, поле як памʼять — 📎 при готовому інтерпретаторі, але пастка для компіляції.
+- `p`/`g` — самозмінний код, поле як памʼять — 🌳 при готовому інтерпретаторі, але пастка для компіляції.
 - Детектор нескінченного циклу (повтор стану IP + стек + поле) — 🥇 (стан може рости; евристики).
 - Компілятор/JIT прямих ділянок з інвалідацією при `p` (як Betty) — 👑.
 - «Пазл-режим»: дано вхід → очікуваний вивід, обмеження розміру поля (як Zachtronics-рівні) — 🥈.
@@ -120,14 +120,14 @@ Befunge — езотерична мова Chris Pressey (1993), де прогр�
 - Є в каталозі: `wrap-edges` ↔ тор 80×25; `command-program` ↔ програма як набір команд; `step-execution` ↔ покроковий інтерпретатор; `code-editor-window` ↔ редактор сітки; `console-render` ↔ поле символами; `level-from-txt` ↔ програма — txt-файл; `state-as-data` ↔ поле+стек+IP як стан.
 - **Нема** → пропозиції карток:
   - `+instruction-grid-2d` «Програма як 2D-сітка інструкцій» · game-logic/program · 🥉.
-  - `+instruction-pointer-direction` «Вказівник з напрямком, стрілки його повертають» · game-logic/program · 📎.
-  - `+stack-machine` «Стекова машина: push/pop, арифметика над вершиною» · game-logic/program · 📎.
+  - `+instruction-pointer-direction` «Вказівник з напрямком, стрілки його повертають» · game-logic/program · 🌳.
+  - `+stack-machine` «Стекова машина: push/pop, арифметика над вершиною» · game-logic/program · 🌳.
   - `+self-modifying-playfield` «Програма переписує клітини поля» · game-logic/program · 🥉.
-  - `+string-mode` «Режим, у якому клітини читаються як дані» · game-logic/program · 🌱.
-  - `+random-direction-cell` «Клітина випадкового напрямку» · entities/move · 🌱.
-  - `+branch-on-pop` «Розгалуження за значенням зі стека» · game-logic/program · 🌱.
-  - `+bridge-skip-cell` «Перестрибнути наступну клітину» · entities/move · 🌱.
-  - `+stack-view` «Панель вмісту стека» · interface/hud · 📎.
+  - `+string-mode` «Режим, у якому клітини читаються як дані» · game-logic/program · ☘️.
+  - `+random-direction-cell` «Клітина випадкового напрямку» · entities/move · ☘️.
+  - `+branch-on-pop` «Розгалуження за значенням зі стека» · game-logic/program · ☘️.
+  - `+bridge-skip-cell` «Перестрибнути наступну клітину» · entities/move · ☘️.
+  - `+stack-view` «Панель вмісту стека» · interface/hud · 🌳.
 
 ## Пропозиції до словників
 - `+effect:stack_push(v)` / `+effect:stack_pop(n)` — операції зі стеком (Befunge, Cargo-Bot-стек викликів, стекові мови).

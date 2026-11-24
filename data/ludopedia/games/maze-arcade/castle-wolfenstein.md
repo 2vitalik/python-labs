@@ -100,25 +100,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Генерація замку з набору планів кімнат і перевірка, що вихід досяжний, — 🥇.
-- Відмикання на час з альтернативою «постріл = швидко, але шумно» — 🌱 (ризик vs час).
-- Уніформа як маска: умова в AI вартового за типом ворога — 🌱.
-- Капітуляція під прицілом без набоїв + обшук тіла з правилом «обойма, лише якщо більша» — 📎.
-- Причина смерті визначає, що перегенерувати — 🌱.
-- Розділення напрямку руху й прицілу (twin-stick 1981 року) — 📎.
+- Відмикання на час з альтернативою «постріл = швидко, але шумно» — ☘️ (ризик vs час).
+- Уніформа як маска: умова в AI вартового за типом ворога — ☘️.
+- Капітуляція під прицілом без набоїв + обшук тіла з правилом «обойма, лише якщо більша» — 🌳.
+- Причина смерті визначає, що перегенерувати — ☘️.
+- Розділення напрямку руху й прицілу (twin-stick 1981 року) — 🌳.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `orientation-state` (приціл) · `projectile-shot` + `shoot-forward` · `explode-area` (граната) · `line-of-sight-attack` · `key-and-door` · `item-pickup` + `inventory-items` + `inventory-limit` (3 гранати) · `player-death` · `dungeon-generation` · `stairs-levels` · `reach-exit` · `difficulty-levels` (звання) · `save-game` + `save-single-slot` · `keyboard-controls` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+room-exits` (`berzerk`, `atari-adventure`); `+search-action` (`spy-vs-spy`); `+taunt-speech` (`berzerk`).
-  - `+disguise-uniform` «Предмет-маска: частина ворогів не помічає» · entities/ai · 🌱.
-  - `+surrender-on-aim` «Ворог здається під прицілом» · entities/ai · 📎.
-  - `+timed-unlock` «Відмикання триває N тіків, можна пришвидшити» · entities/interact · 🌱.
-  - `+noise-alert` «Постріл кличе ворогів кімнати» · entities/ai · 🌱.
-  - `+explosive-chest` «Скриня з вибухівкою вибухає від пострілу» · entities/interact · 🌱.
-  - `+armored-enemy` «Ворог, якого не бере звичайна зброя» · entities/combat · 🌱.
-  - `+rank-promotion` «Перемога підвищує звання = складність» · levels/progression · 🌱.
-  - `+death-keeps-layout` «Смерть: той самий світ чи новий — за причиною» · entities/death · 🌱.
-  - `+aim-separate-from-move` «Приціл окремо від руху» · interface/input · 📎.
+  - `+disguise-uniform` «Предмет-маска: частина ворогів не помічає» · entities/ai · ☘️.
+  - `+surrender-on-aim` «Ворог здається під прицілом» · entities/ai · 🌳.
+  - `+timed-unlock` «Відмикання триває N тіків, можна пришвидшити» · entities/interact · ☘️.
+  - `+noise-alert` «Постріл кличе ворогів кімнати» · entities/ai · ☘️.
+  - `+explosive-chest` «Скриня з вибухівкою вибухає від пострілу» · entities/interact · ☘️.
+  - `+armored-enemy` «Ворог, якого не бере звичайна зброя» · entities/combat · ☘️.
+  - `+rank-promotion` «Перемога підвищує звання = складність» · levels/progression · ☘️.
+  - `+death-keeps-layout` «Смерть: той самий світ чи новий — за причиною» · entities/death · ☘️.
+  - `+aim-separate-from-move` «Приціл окремо від руху» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:room_exit` — підтверджую з `berzerk` / `atari-adventure`.

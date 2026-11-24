@@ -104,22 +104,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Трасування з телепортами, дільником і конвертером кольору одним циклом (черга променів) — 🥉.
-- Маска дозволених клітин як окремий шар рівня (як вежі TD) — 🌱.
-- Багатоетапний рівень: розвʼязок секції змінює поле наступної, обʼєкти лишаються — 📎.
-- Підказка, яку треба заробити збиранням, з зарядами, що відновлюються — 📎.
+- Маска дозволених клітин як окремий шар рівня (як вежі TD) — ☘️.
+- Багатоетапний рівень: розвʼязок секції змінює поле наступної, обʼєкти лишаються — 🌳.
+- Підказка, яку треба заробити збиранням, з зарядами, що відновлюються — 🌳.
 - Ізометричний рендер квадратної сітки + обертання камери (перерахунок порядку малювання) — 🥈.
-- Курсор, що прилипає до найближчого обʼєкта (і чому це заважає) — 🌱.
+- Курсор, що прилипає до найближчого обʼєкта (і чому це заважає) — ☘️.
 
 ## Мапа на каталог
 - Є: `beam-tracing` · `mirror-reflect` · `tile-rotate` · `cursor-place` · `teleport-pair` · `button-toggle` (сенсор) · `hidden-under-block` (приховані збиранки) · `completion-detection` · `sequential-levels` · `level-unlock` · `level-select` · `world-map` (5 зон) · `achievements-window` · `codex-window` (Альманах) · `game-screen` · `main-menu` · `player-camera`.
 - **Нема** → пропозиції карток:
-  - `+allowed-place-cells` «Ставити лише на дозволені плитки» · entities/legality · 🌱.
-  - `+piece-limited-placement` «Обʼєкт рухається по клітині, не стрибає» · interface/input · 🌱.
-  - `+multi-stage-level` «Рівень з етапами» · levels/progression · 📎.
-  - `+hint-from-collectibles` «Підказка за зібрані предмети» · game-logic/difficulty · 📎.
-  - `+hint-placement-only` «Підказка: де, а не що» · 📎 (як у SOLAS 128).
-  - `+bonus-levels-by-key` «Бонус-рівні за ключі» · levels/progression · 🌱.
-  - `+color-converter` «Пристрій змінює колір променя» · entities/interact · 🌱; `+beam-splitter`, `+beam-color-mix`, `+multi-beam-target` — як у Chromatron.
+  - `+allowed-place-cells` «Ставити лише на дозволені плитки» · entities/legality · ☘️.
+  - `+piece-limited-placement` «Обʼєкт рухається по клітині, не стрибає» · interface/input · ☘️.
+  - `+multi-stage-level` «Рівень з етапами» · levels/progression · 🌳.
+  - `+hint-from-collectibles` «Підказка за зібрані предмети» · game-logic/difficulty · 🌳.
+  - `+hint-placement-only` «Підказка: де, а не що» · 🌳 (як у SOLAS 128).
+  - `+bonus-levels-by-key` «Бонус-рівні за ключі» · levels/progression · ☘️.
+  - `+color-converter` «Пристрій змінює колір променя» · entities/interact · ☘️; `+beam-splitter`, `+beam-color-mix`, `+multi-beam-target` — як у Chromatron.
 
 ## Пропозиції до словників
 - `+trigger:beam_hit(a)` — промінь влучив у кристал/сенсор (Deflektor, Chromatron, SOLAS 128).

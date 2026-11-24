@@ -116,25 +116,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Пошук візерунка карти серед своїх фішок з 8 симетріями і правилом «вищий ранг підходить за нижчий» — 🥉.
-- Словник ходів: хід/стрибок × звичайний/бойовий × правило знищення за рангом — 📎.
-- Флер як catch-up: умова на різницю підвищених/усіх фішок — 🌱.
-- Deathmatch melee: результат = мінімум по кольорах суперників — 🌱.
-- Черга завдань (3 + наступне) з обмеженнями типів при поповненні — 📎.
-- Undo в межах ходу до незворотної події (добір карт) — 📎.
+- Словник ходів: хід/стрибок × звичайний/бойовий × правило знищення за рангом — 🌳.
+- Флер як catch-up: умова на різницю підвищених/усіх фішок — ☘️.
+- Deathmatch melee: результат = мінімум по кольорах суперників — ☘️.
+- Черга завдань (3 + наступне) з обмеженнями типів при поповненні — 🌳.
+- Undo в межах ходу до незворотної події (добір карт) — 🌳.
 - AI, що шукає комбінації з 2 дій «поставити + викликати» — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-capture` (знищення фішки) · `piece-move-patterns` (ефекти-ходи) · `cell-click` · `selection-highlight` · `legal-move-highlight` · `hover-highlight` · `turn-enforcement` · `hot-seat` · `online-multiplayer` · `undo-redo` (у межах ходу) · `event-points` · `pocket` (рука) · `objective-text` (завдання) · `match-setup` · `mode-select` · `end-screen` · `help-window` · `rule-variants` (режими).
 - **Нема** → пропозиції карток:
   - `+pattern-summon` «Візерунок з фішок → нова фігура в позначеній клітині + ефект» · entities/spawn · 🥉.
-  - `+rank-hierarchy` «Ранги фішок: бити/займати лише ≤; вищий підходить за нижчий» · entities/legality · 📎.
-  - `+action-points-per-turn` «N дій за хід, ефекти дають +1» · game-logic/opponent · 🌱.
-  - `+catch-up-card` «Карта, доступна лише при відставанні на X» · game-logic/opponent · 🌱.
-  - `+public-task-queue` «Спільна черга завдань: N поточних + наступне» · game-logic/score · 📎.
-  - `+min-color-score` «Результат = мінімум з кількох рахунків» · game-logic/score · 🌱.
-  - `+shared-legend-pool` «Спільна колода сильних карт для всіх» · game-logic/economy · 🌱.
-  - `+personal-deck-timer` «Кінець гри, коли вичерпано власну колоду» · game-logic/win · 🌱.
-  - `+final-round-after-trigger` «Після умови кінця кожен грає ще хід» · game-logic/win · 🌱.
+  - `+rank-hierarchy` «Ранги фішок: бити/займати лише ≤; вищий підходить за нижчий» · entities/legality · 🌳.
+  - `+action-points-per-turn` «N дій за хід, ефекти дають +1» · game-logic/opponent · ☘️.
+  - `+catch-up-card` «Карта, доступна лише при відставанні на X» · game-logic/opponent · ☘️.
+  - `+public-task-queue` «Спільна черга завдань: N поточних + наступне» · game-logic/score · 🌳.
+  - `+min-color-score` «Результат = мінімум з кількох рахунків» · game-logic/score · ☘️.
+  - `+shared-legend-pool` «Спільна колода сильних карт для всіх» · game-logic/economy · ☘️.
+  - `+personal-deck-timer` «Кінець гри, коли вичерпано власну колоду» · game-logic/win · ☘️.
+  - `+final-round-after-trigger` «Після умови кінця кожен грає ще хід» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:summoned(being)` — істоту викликано (ланцюг до ефекту карти).

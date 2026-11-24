@@ -112,24 +112,24 @@ date: 2026-11-09
 - Осі варіацій: **ціна дії** (мана-пул / заряди / кулдаун / кулдаун + ресурс) · **ресурс** (один спільний / свій у класу з власною фізикою) · **смерть** (permadeath / ліміт життів / нескінченно) · **скейл світу** (глибина / рівень героя в межах зони).
 
 ## Цікавинки для курсу
-- Таланти з кулдауном: одна модель «дія — ціна — перезарядка» для всіх класів — 📎.
-- Сустейни, що резервують частину пулу (або ставлять нижню межу для Equilibrium/Paradox) — 📎.
+- Таланти з кулдауном: одна модель «дія — ціна — перезарядка» для всіх класів — 🌳.
+- Сустейни, що резервують частину пулу (або ставлять нижню межу для Equilibrium/Paradox) — 🌳.
 - Paradox: три пороги з шансами `(mP/200)²`, `(mP/300)³`, `(mP/400)⁴` → провал / аномалія / відбій — 🥉.
 - Ресурси з різною фізикою (регенерація / росте від дій / від вбивств / платиш Life) як інтерфейс з кількома реалізаціями — 🥉.
-- Скейлінг зони під героя з floor/ceiling і +1 на поверх — 🌱.
-- Блок сходів N ходів після вбивства як параметр складності — 🌱.
-- Ліміт життів, що поповнюється на заданих рівнях героя — 🌱.
+- Скейлінг зони під героя з floor/ceiling і +1 на поверх — ☘️.
+- Блок сходів N ходів після вбивства як параметр складності — ☘️.
+- Ліміт життів, що поповнюється на заданих рівнях героя — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `gui-render` · `move-8dir` · `stairs-levels` · `dungeon-generation` · `hp-damage` · `status-effects` · `unit-xp-skills` (очки талантів) · `melee-vs-ranged` · `projectile-shot` · `explode-area` · `difficulty-levels` + `difficulty-select` · `character-select` · `achievements-window` · `profile-stats` · `permadeath` (режим Roguelike) · `extra-life-threshold` (життя на порогах рівня героя, не очок) · `world-map` + `map-window`.
 - **Нема** → пропозиції карток:
-  - `+talent-cooldown` «Дія з перезарядкою в ходах (узагальнення `shoot-cooldown` на будь-яку дію)» · entities/combat · 📎 · слоти {cooldown, cost}.
-  - `+sustained-talent` «Увімкнений ефект резервує частину пулу ресурсу» · entities/state · 📎.
+  - `+talent-cooldown` «Дія з перезарядкою в ходах (узагальнення `shoot-cooldown` на будь-яку дію)» · entities/combat · 🌳 · слоти {cooldown, cost}.
+  - `+sustained-talent` «Увімкнений ефект резервує частину пулу ресурсу» · entities/state · 🌳.
   - `+resource-per-class` «Свій ресурс у класу з власними правилами росту й штрафів» · entities/state · 🥉.
-  - `+talent-points` «Очки статів / класові / загальні / категорійні на рівнях» · entities/state · 📎.
-  - `+zone-level-scaling` «Рівень зони = рівень героя в межах floor/ceiling + глибина» · levels/generation · 🌱.
-  - `+stairs-lock-after-kill` «Сходи блоковано N ходів після вбивства» · game-logic/difficulty · 🌱.
-  - `+unlockables` «Раси/класи/складності відкриваються досягненнями» · levels/progression · 🌱.
+  - `+talent-points` «Очки статів / класові / загальні / категорійні на рівнях» · entities/state · 🌳.
+  - `+zone-level-scaling` «Рівень зони = рівень героя в межах floor/ceiling + глибина» · levels/generation · ☘️.
+  - `+stairs-lock-after-kill` «Сходи блоковано N ходів після вбивства» · game-logic/difficulty · ☘️.
+  - `+unlockables` «Раси/класи/складності відкриваються досягненнями» · levels/progression · ☘️.
   - `+mod-support` «Модулі й аддони на скриптовій мові» · interface/settings · 🥇. Перевикористано: `+overworld-travel`.
 
 ## Пропозиції до словників

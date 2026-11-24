@@ -108,21 +108,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Поле як граф: список суміжності, відстань BFS, підказка «у радіусі k ребер» — 🥉.
-- Орієнтовані ребра: та сама підказка, але BFS лише за стрілками — 📎 (одна зміна в обході, великий вплив на логіку).
-- Перевірка `{n}` / `-n-` — звʼязність підмножини вузлів у підграфі — 📎.
+- Орієнтовані ребра: та сама підказка, але BFS лише за стрілками — 🌳 (одна зміна в обході, великий вплив на логіку).
+- Перевірка `{n}` / `-n-` — звʼязність підмножини вузлів у підграфі — 🌳.
 - Детектор вгадування: перед прийняттям ходу перевірити, чи стан вузла однозначно виводиться з відкритих підказок (SAT/перебір на межі) — 🥇.
 - Генератор з налаштуваннями + перевірка «без вгадувань» солвером — 👑.
-- Лічильники кольорових груп як глобальні обмеження — 🌱.
+- Лічильники кольорових груп як глобальні обмеження — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `satisfy-constraints` · `completion-detection` · `neighbor-count-clue` ↔ число з одним кільцем · `connectivity-check` ↔ `{n}` / `-n-` · `no-guess-generation` ↔ генератор · `level-bank` + `sequential-levels` + `tutorial-window` · `in-game-editor` + `level-exchange` ↔ редактор і Workshop · `game-settings` ↔ опції генератора · `hover-highlight` + `highlights` ↔ підсвітка зони · `remaining-counter` · `wrong-mark-lose` ↔ hardcore · `achievements-window` · `game-screen` · `background-music`.
 - **Нема** → пропозиції карток:
   - `+graph-adjacency` «Поле-граф: сусідство за ребрами» · field · 🥉.
-  - `+clue-radius-rings` «Радіус підказки задається на самій підказці (1–3 кільця)» · game-logic/constraints · 📎 · слот {r}.
-  - `+directed-edges` «Однонапрямні ребра: підказка рахує лише за стрілкою» · game-logic/constraints · 📎.
-  - `+color-group-count` «Лічильник групи кольору: лишилось / з них цілей» · game-logic/constraints · 🌱 (уже пропонував Tametsi).
+  - `+clue-radius-rings` «Радіус підказки задається на самій підказці (1–3 кільця)» · game-logic/constraints · 🌳 · слот {r}.
+  - `+directed-edges` «Однонапрямні ребра: підказка рахує лише за стрілкою» · game-logic/constraints · 🌳.
+  - `+color-group-count` «Лічильник групи кольору: лишилось / з них цілей» · game-logic/constraints · ☘️ (уже пропонував Tametsi).
   - `+guess-detection` «Попередження/помилка, якщо хід не виводиться логікою» · game-logic/lose · 🥇.
-  - `+tentative-mark` «Попередня позначка без перевірки» · interface/input · 🌱.
+  - `+tentative-mark` «Попередня позначка без перевірки» · interface/input · ☘️.
   - `+custom-graph-generator` «Користувацькі генератори форми графа для рандом-рівнів» · levels/generation · 🥈.
   - `+contiguity-clue`, `+mistake-counter` — як у Hexcells.
 

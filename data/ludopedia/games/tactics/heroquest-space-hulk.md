@@ -122,26 +122,26 @@ date: 2026-11-02
 - Блипи: жетон невідомого розміру, що розкривається в полі зору, — 🥉.
 - Overwatch з заклинюванням на дублі: реакція в ході суперника на кожну його дію — 🥈 (переривання черги дій).
 - Очки дій з різною ціною дій (вперед 1, назад 2, поворот 1) + орієнтація фігури — 🥉.
-- Кубики з символами (3 черепи / 2 білих щити / 1 чорний) як «шкода − захист» — 📎.
-- Пошук у кімнаті без монстрів → картка скарбу з «поганими» картами (блукаючий монстр) — 📎.
-- Таймер на хід і приховані командні очки — 📎; майстер як AI, що відкриває кімнати, — 🥈.
+- Кубики з символами (3 черепи / 2 білих щити / 1 чорний) як «шкода − захист» — 🌳.
+- Пошук у кімнаті без монстрів → картка скарбу з «поганими» картами (блукаючий монстр) — 🌳.
+- Таймер на хід і приховані командні очки — 🌳; майстер як AI, що відкриває кімнати, — 🥈.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` (стіни, меблі, обвал) · `hp-damage` (тіло, розум) · `melee-vs-ranged` (генокрад лише впритул, Термінатор стріляє) · `projectile-shot` · `blast-wave` (вогнемет секцією) · `key-and-door` (двері) · `item-pickup` / `inventory-items` (скарби, зілля, спорядження) · `spawn-points` + `reinforcements` (блипи на входах, блукаючий монстр) · `move-timer` (пісочний годинник) · `hot-seat` · `ai-opponent` (цифрові версії) · `destroy-all-enemies` · `reach-exit` (повернутись на сходи / вивести загін) · `sequential-levels` (квести поспіль) · `save-progress` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+room-reveal` «Кімната відкривається дверима/видимістю» · interface/render · 🥉.
-  - `+search-action` «Пошук у кімнаті: скарб, пастки, таємні двері» · entities/interact · 📎.
+  - `+search-action` «Пошук у кімнаті: скарб, пастки, таємні двері» · entities/interact · 🌳.
   - `+game-master` «Сторона-майстер з прихованою мапою» · game-logic/opponent · 🥈.
-  - `+dice-movement` «Рух на кидок кубиків» · entities/move · 🌱.
-  - `+combat-dice-symbols` «Кубики з символами: удар проти захисту» · entities/combat · 📎.
+  - `+dice-movement` «Рух на кидок кубиків» · entities/move · ☘️.
+  - `+combat-dice-symbols` «Кубики з символами: удар проти захисту» · entities/combat · 🌳.
   - `+action-points` «Очки дій з ціною дій» · entities/state · 🥉 (є в tactics).
-  - `+command-points` «Спільний (прихований) запас бонус-дій» · game-logic/economy · 📎.
+  - `+command-points` «Спільний (прихований) запас бонус-дій» · game-logic/economy · 🌳.
   - `+overwatch` · `+facing-hit-bonus` · `+fog-of-war` · `+line-of-sight-attack` · `+spell-once` · `+permadeath` — наявні пропозиції корпусу.
-  - `+weapon-jam` «Заклинювання при дублі» · entities/combat · 🌱.
+  - `+weapon-jam` «Заклинювання при дублі» · entities/combat · ☘️.
   - `+blips` «Сигнал невідомого розміру» · entities/spawn · 🥉.
-  - `+treasure-deck` «Колода знахідок з поганими картами» · game-logic/economy · 📎.
-  - `+wandering-monster` «Блукаючий монстр за подією» · entities/spawn · 🌱.
-  - `+sustained-fire` «Повторний постріл у ту саму ціль легший» · entities/combat · 🌱.
+  - `+treasure-deck` «Колода знахідок з поганими картами» · game-logic/economy · 🌳.
+  - `+wandering-monster` «Блукаючий монстр за подією» · entities/spawn · ☘️.
+  - `+sustained-fire` «Повторний постріл у ту саму ціль легший» · entities/combat · ☘️.
   - `+asymmetric-sides` «Асиметричні сторони з різними правилами» · game-logic/opponent · 🥉.
 
 ## Пропозиції до словників

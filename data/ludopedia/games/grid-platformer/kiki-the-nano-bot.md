@@ -115,9 +115,9 @@ date: 2026-11-09
 - Падіння штовхнутого обʼєкта в «низ» штовхача, а не світу — 🥉 (параметр у правилі падіння).
 - Бомба з 6 осколками вздовж осей, що штовхають, і ланцюгова детонація — 🥉.
 - Мережа енергії: мотор → суміжні шестерні → генератор → дроти, перерахунок при зсуві каменя з дротами — 🥈 (BFS по графу суміжності, події перерахунку).
-- Перемикач, що перемикається кулею, і завдання рівня як скрипт — 📎.
+- Перемикач, що перемикається кулею, і завдання рівня як скрипт — 🌳.
 - Відносне керування (поворот + уперед) і камера за ботом у 3D — 🥈.
-- Мутанти-NPC, що воюють між собою і є «шумом» — 🌱.
+- Мутанти-NPC, що воюють між собою і є «шумом» — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` ↔ крок/поворот; `orientation-state` ↔ орієнтація бота; `gravity-fall` ↔ падіння; `push-object` ↔ камені, шестерні, генератори; `impassable-cells` ↔ стіни; `projectile-shot` ↔ кулі; `blast-wave` ↔ хрест осколків (у 3D — 6 променів); `chain-detonation` ↔ бомба підриває бомбу; `button-toggle` ↔ перемикачі; `reach-exit` ↔ ворота; `sequential-levels` + `level-select`; `objective-text` + `help-window` ↔ завдання рівня; `settings-window` + `controls-remap` ↔ Setup; `stats-window` ↔ Statistics; `language-picker` ↔ 7 мов; `move-counter`; `player-camera` + `movement-animation`.
@@ -125,8 +125,8 @@ date: 2026-11-09
   - `+pusher-relative-gravity` «Штовхнутий падає в низ штовхача» · entities/move · 🥉.
   - `+splitter-push-blast` «Вибух штовхає осколками вздовж осей» · entities/combat · 🥉 — родич `blast-wave`, але без руйнування.
   - `+current-network` «Мотор → шестерні → генератор → дріт» · entities/interact · 🥈 — родич `+motor-gear` (Mekorama).
-  - `+task-activates-exit` «Довільне завдання рівня вмикає вихід» · game-logic/win · 📎.
-  - `+edge-roll-gravity` (Kula World), `+relative-turn-controls` (Kula World), `+jump-forward` «Стрибок угору-вперед з перевіркою двох клітин» · entities/move · 🌱, `+ignorable-npc-bots` «Ворожі NPC воюють між собою» · entities/move · 🌱.
+  - `+task-activates-exit` «Довільне завдання рівня вмикає вихід» · game-logic/win · 🌳.
+  - `+edge-roll-gravity` (Kula World), `+relative-turn-controls` (Kula World), `+jump-forward` «Стрибок угору-вперед з перевіркою двох клітин» · entities/move · ☘️, `+ignorable-npc-bots` «Ворожі NPC воюють між собою» · entities/move · ☘️.
 
 ## Пропозиції до словників
 - `+axis:gravity=actor-relative` — нове значення осі `gravity`: «низ» задає орієнтація сутності (Kiki), а не поле (`down`, `toward-center`) чи тип (`per-type`).

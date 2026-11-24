@@ -92,21 +92,21 @@ date: 2026-11-09
 - **Осі варіацій**: сила (тип фігури / висота стосу) · стоси (одноколірні — TZAAR / змішані — DVONN, Lasca) · поразка (король / будь-який тип вимер / нема ходу) · старт (повне поле випадково / порожнє з розстановкою).
 
 ## Цікавинки для курсу
-- Генератор ходів «до першої зайнятої точки» в 6 напрямках на гекс-сітці без центру — 📎.
-- Стос як `(колір, висота, верхній тип)`; взяття за висотою, нарощення = додавання висот — 🌱.
-- Хід із двох фаз з обовʼязковим взяттям, винятком першого ходу і пасом лише в другій фазі — 📎.
-- Перевірка поразки «вимер тип» по видимих фішках (верх стосу) + «нема взяття на старті ходу» — 🌱.
-- Випадкова розстановка 60 фішок і фіксована схема кільцями — 🌱.
+- Генератор ходів «до першої зайнятої точки» в 6 напрямках на гекс-сітці без центру — 🌳.
+- Стос як `(колір, висота, верхній тип)`; взяття за висотою, нарощення = додавання висот — ☘️.
+- Хід із двох фаз з обовʼязковим взяттям, винятком першого ходу і пасом лише в другій фазі — 🌳.
+- Перевірка поразки «вимер тип» по видимих фішках (верх стосу) + «нема взяття на старті ходу» — ☘️.
+- Випадкова розстановка 60 фішок і фіксована схема кільцями — ☘️.
 - AI: minimax з оцінкою «баланс типів × висоти, загроза останній фішці типу»; гілкування велике на старті — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ рух прямою до першої фішки · `piece-capture` ↔ взяття · `legal-move-highlight`, `selection-highlight`, `last-move-highlight`, `hover-highlight`, `cell-click`, `drag-drop-piece` · `mode-indicator` ↔ фаза ходу · `hot-seat`, `turn-enforcement`, `move-timer` · `ai-opponent`, `ai-minimax` · `online-multiplayer`, `rating-system` ↔ BoardSpace · `move-notation`, `replay` · `match-setup` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `state-as-data`, `unit-tests`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` (див. [hex](hex.md)), `+random-setup` (див. [banqi](banqi.md)), `+placement-phase` (див. [dvonn](dvonn.md)), `+forced-capture` (див. [checkers](checkers.md)), `+two-phase-turn` і `+first-turn-exception` (див. [neutron](neutron.md)), `+piece-stacking` (див. [octi](octi.md)).
-  - `+stack-height-capture` «Бити можна ціль не вищу за себе» · entities/legality · 🌱 · слоти {compare: ≥ | >}.
-  - `+lose-piece-type` «Вимер один тип фігур — поразка» · game-logic/lose · 🌱 · слоти {count: visible | all}.
-  - `+no-capture-lose` «Нема обовʼязкового взяття — поразка» · game-logic/lose · 🌱 — дзеркало `no-moves-left`.
-  - `+setup-presets` «Кілька стартових розстановок» · game-logic/constraints · 🌱 · слоти {random, fixed, draft}.
+  - `+stack-height-capture` «Бити можна ціль не вищу за себе» · entities/legality · ☘️ · слоти {compare: ≥ | >}.
+  - `+lose-piece-type` «Вимер один тип фігур — поразка» · game-logic/lose · ☘️ · слоти {count: visible | all}.
+  - `+no-capture-lose` «Нема обовʼязкового взяття — поразка» · game-logic/lose · ☘️ — дзеркало `no-moves-left`.
+  - `+setup-presets` «Кілька стартових розстановок» · game-logic/constraints · ☘️ · слоти {random, fixed, draft}.
 
 ## Пропозиції до словників
 - `+cond:can_capture` — у сторони є хоч одне легальне взяття (TZAAR: інакше поразка; шашки).

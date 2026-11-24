@@ -117,8 +117,8 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Блокування: оператор тримає до N ворогів, великі займають 2–4 «місця», неблоковані проходять — 🥈 (ресурс на клітині + розподіл черги ворогів).
 - Форма дальності (шаблон клітин), повернута за напрямком розгортання — 🥉 (поворот матриці-шаблону навколо клітини).
-- Типізовані клітини (низька/висока) як обмеження розстановки — 🌱, але одразу дає «гру в розстановку».
-- Економіка DP: тече 1/с, відступ повертає половину, повторне розгортання ×1.5/×2, кулдаун — 📎 за кожне правило, разом 🥉.
+- Типізовані клітини (низька/висока) як обмеження розстановки — ☘️, але одразу дає «гру в розстановку».
+- Економіка DP: тече 1/с, відступ повертає половину, повторне розгортання ×1.5/×2, кулдаун — 🌳 за кожне правило, разом 🥉.
 - Штовхання ворога в яму з силою проти ваги — 🥉.
 - Auto Deploy — запис і відтворення дій на детермінованому рівні — 🥈 (`replay` як механіка, а не відео).
 - Навички з SP трьох типів заряду (час / атаки / отримані удари) — 🥉.
@@ -127,12 +127,12 @@ date: 2026-11-02
 - Є: `enemy-waves` + `spawn-schedule` + `spawn-points` · `enemy-reached-base` ↔ Protection Objective і LP · `round-currency` ↔ DP · `hp-damage` (оператори теж гинуть) · `melee-vs-ranged` ↔ класи й клітини · `projectile-shot` · `blast-wave` ↔ AoE-маги · `temporary-modes` ↔ навички, сповільнення · `speed-per-type` · `impassable-cells` · `floor-types` ↔ руни, лава, вода, лід · `teleport-one-way` ↔ тунелі · `game-pause` · `drag-drop-piece` ↔ розгортання · `legal-move-highlight` ↔ підсвітка легальних клітин · `telegraphed-intents` ↔ маршрут ворога пунктиром · `level-select` + `level-unlock` · `replay` ↔ Auto Deploy · `save-progress` · `dungeon-generation` ↔ мапа IS · `shop-between-levels` ↔ магазин IS.
 - **Нема** → пропозиції карток:
   - `+tower-placement`, `+tower-range` — див. fieldrunners; `+placement-cooldown`, `+loadout-select` — див. plants-vs-zombies (redeploy, загін 12); `+run-relics` — див. isle-of-arrows.
-  - `+tile-class-placement` «Клітини за класом юніта» · entities/legality · 🌱 · слот {classes: low|high}.
+  - `+tile-class-placement` «Клітини за класом юніта» · entities/legality · ☘️ · слот {classes: low|high}.
   - `+block-count` «Блокування N ворогів» · entities/combat · 🥈 · слоти {block, enemy_size}.
   - `+facing-range` «Дальність-шаблон за напрямком» · entities/combat · 🥉 · слот {pattern}.
-  - `+cost-escalation` «Ціна росте з повторами» · game-logic/economy · 🌱 · слот {steps: [1, 1.5, 2]}.
-  - `+retreat-refund` «Відступ із частковим поверненням» · game-logic/economy · 🌱 (≈ `shop-buyback` на полі).
-  - `+unit-limit` «Ліміт юнітів на полі» · game-logic/economy · 🌱.
+  - `+cost-escalation` «Ціна росте з повторами» · game-logic/economy · ☘️ · слот {steps: [1, 1.5, 2]}.
+  - `+retreat-refund` «Відступ із частковим поверненням» · game-logic/economy · ☘️ (≈ `shop-buyback` на полі).
+  - `+unit-limit` «Ліміт юнітів на полі» · game-logic/economy · ☘️.
   - `+skill-charge` «Навичка з зарядом» · entities/state · 🥉 · слот {charge: time|attack|hit}.
   - `+shift-push-pull` «Штовхнути/потягнути з силою проти ваги» · entities/combat · 🥉.
   - `+auto-deploy` «Автоповтор записаних дій» · interface/results · 🥈.

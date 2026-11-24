@@ -80,16 +80,16 @@ date: 2026-11-09
 - Осі варіацій: **як зʼєднують труби**: поворот плитки (Plumber) / зсув блоків (Water Me Please) / розстановка з черги (Pipe Mania) · **тиск часу**: нема (Relax) / таймер (Challenge).
 
 ## Цікавинки для курсу
-- Ковзні блоки на тісному полі (як «пʼятнашки», але блоків багато) — 📎.
-- Перевірка звʼязку джерело→приймач по стиках труб (BFS) — 📎 (картка `pipe-connectors`).
-- Автозавершення рівня, щойно шлях замкнувся — 🌱.
+- Ковзні блоки на тісному полі (як «пʼятнашки», але блоків багато) — 🌳.
+- Перевірка звʼязку джерело→приймач по стиках труб (BFS) — 🌳 (картка `pipe-connectors`).
+- Автозавершення рівня, щойно шлях замкнувся — ☘️.
 - Помічники за валюту (план, молоток, заморожений годинник) — 🥉 (економіка + три різні дії).
 
 ## Мапа на каталог
 - Є: `pipe-connectors` ↔ труби на блоках; `swipe-gestures`; `connectivity-check` ↔ лійка→квітка; `completion-detection`; `sequential-levels` + `level-select`; `difficulty-levels`; `mode-select` ↔ Relax/Challenge; `tutorial-window`, `achievements-window`, `shop-window`.
 - **Нема** → пропозиції карток:
-  - `+sliding-pipe-blocks` «Ковзні блоки з трубами» · entities/move · 📎.
-  - `+flow-propagation` «Вода тече від джерела стиками» · entities/state · 📎 (є в сімʼї).
+  - `+sliding-pipe-blocks` «Ковзні блоки з трубами» · entities/move · 🌳.
+  - `+flow-propagation` «Вода тече від джерела стиками» · entities/state · 🌳 (є в сімʼї).
   - `+hint-reveal` · `+stars-rating` — уже пропоновані.
   - `+helper-items` «Помічники за валюту» · game-logic/economy · 🥉.
 

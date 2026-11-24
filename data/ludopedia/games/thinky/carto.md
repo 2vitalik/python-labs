@@ -104,22 +104,22 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Тайл з 4 типізованими ребрами + перевірка сумісності при вставці + обертання (зсув масиву ребер) — 🥉.
 - Два масштаби: макро-сітка тайлів і мікро-сітка всередині, перехід героїні між тайлами через сумісні ребра — 🥈.
-- Переміщення тайла разом із гравцем (координати гравця відносно тайла) — 📎.
+- Переміщення тайла разом із гравцем (координати гравця відносно тайла) — 🌳.
 - Детектор патернів розкладки («найбільший ліс», «гирло річки») → подія — 🥈 (flood fill по типах ребер).
 - Тайли-поліоміно на тій самій карті — 🥇 разом з edge-matching.
-- Ліс-лабіринт, де поворот тайла змінює шлях — 📎.
+- Ліс-лабіринт, де поворот тайла змінює шлях — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ ходьба; `impassable-cells` ↔ край світу/вода; `item-pickup` + `inventory-items` ↔ предмети; `drag-drop-piece` ↔ тайли на карті; `sequential-levels` ↔ розділи; `player-camera` ↔ камера світу; `game-screen`, `help-window` (підказки NPC), `settings-window`, `save-progress`.
 - **Нема** → пропозиції карток:
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — тут мапа сама є світом (варіант).
   - `+tile-edge-matching` «Плитки з ребрами, що мають збігатися» · entities/legality · 🥉 · слот {edge_types: list}.
-  - `+tile-rotate` «Обертання плитки на 90°» · entities/state · 📎.
+  - `+tile-rotate` «Обертання плитки на 90°» · entities/state · 🌳.
   - `+map-is-world` «Карта = рівень, редагування карти міняє світ» · levels/format · 🥈.
-  - `+carry-tile-with-player` «Тайл переїжджає разом із аватаром» · entities/move · 📎.
+  - `+carry-tile-with-player` «Тайл переїжджає разом із аватаром» · entities/move · 🌳.
   - `+polyomino-tiles` «Тайли-поліоміно» · entities/state · 🥈.
   - `+layout-request` «Запит NPC на розкладку (детектор патерну)» · game-logic/win · 🥈.
-  - `+tile-reveal-reward` «Новий тайл — нагорода за пазл» · levels/progression · 🌱.
+  - `+tile-reveal-reward` «Новий тайл — нагорода за пазл» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:input(open_map|drag|rotate)`; `+trigger:pattern(river_mouth|largest_forest)` (🔥 ×9 уже); `+trigger:layout_formed(pattern)` — розкладка тайлів збіглася з умовою.

@@ -125,24 +125,24 @@ date: 2026-11-19
 ## Цікавинки для курсу
 - Один генератор ходів фігур, багато режимів: ціль і реакція середовища як окремі модулі — 🥈 (архітектура «правило-плагін»).
 - Farm Life: тур коня з «повторне відвідування скасовує» + розвʼязувач пошуком з поверненням — 🥉 (з двома синхронними конями — 🥇).
-- Dragon Slayers: після кожного ходу пішака — обчислити множину захищених клітин і прибрати решту — 📎.
+- Dragon Slayers: після кожного ходу пішака — обчислити множину захищених клітин і прибрати решту — 🌳.
 - Lady Ronin: правило «бити лише незахищених» + штовхання фігур — 🥉.
 - Street Soccer: пошук ланцюга пасів за патернами фігур до воріт (BFS по «хто має мʼяч») — 🥉.
-- Pawn Mania: перетворення з вибором серед казкових фігур (Camel, Alfil, Dabbabah) — 📎.
-- Челенджі-корони як додаткові умови рівня («гол турою», «≤ 12 ходів») — 🌱.
+- Pawn Mania: перетворення з вибором серед казкових фігур (Camel, Alfil, Dabbabah) — 🌳.
+- Челенджі-корони як додаткові умови рівня («гол турою», «≤ 12 ходів») — ☘️.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `hover-highlight` ↔ віконце патерну · `cell-click` · `push-object` ↔ Lady Ronin · `impassable-cells` ↔ паркани, конуси · `cell-transform` + `visited-trail` ↔ оранка · `move-limit` · `pawn-promotion` ↔ Pawn Mania, Dragon Slayers · `checkmate` ↔ Knight Supreme · `destroy-all-enemies` ↔ Last Stand, Lady Ronin · `ai-opponent` + `difficulty-levels` ↔ 5 складностей · `online-multiplayer` + `move-timer` ↔ матчі · `daily-puzzle` · `leaderboard` · `level-unlock` + `sequential-levels` ↔ XP і фази · `restart-level` · `help-window` ↔ мануал · `profile-stats` · `theme-select` ↔ набори фігур і дошки.
 - **Нема** → пропозиції карток:
-  - `+knight-tour-cover` «Покрий усі клітини ходами коня» · game-logic/win · 📎 · слот {piece: knight}.
-  - `+revisit-resets-cell` «Повторний візит скасовує позначку клітини» · entities/interact · 🌱.
+  - `+knight-tour-cover` «Покрий усі клітини ходами коня» · game-logic/win · 🌳 · слот {piece: knight}.
+  - `+revisit-resets-cell` «Повторний візит скасовує позначку клітини» · entities/interact · ☘️.
   - `+twin-sync-move` «Один хід рухає дві фігури синхронно» · entities/move · 🥉 (?).
   - `+ball-pass` (повтор) — пас мʼяча за патерном фігури-власника.
   - `+chess-push` «Шахові фігури штовхають одна одну» · entities/legality · 🥉.
-  - `+capture-only-unprotected` «Бити можна лише незахищену фігуру» · entities/legality · 📎.
-  - `+sweep-undefended` «Після події гинуть усі незахищені» · entities/combat · 📎 · слот {trigger: pawn_move}.
+  - `+capture-only-unprotected` «Бити можна лише незахищену фігуру» · entities/legality · 🌳.
+  - `+sweep-undefended` «Після події гинуть усі незахищені» · entities/combat · 🌳 · слот {trigger: pawn_move}.
   - `+protect-target` (повтор) — пішак-герой.
-  - `+fairy-pieces` «Казкові фігури (Camel, Alfil, Dabbabah)» · entities/legality · 📎.
+  - `+fairy-pieces` «Казкові фігури (Camel, Alfil, Dabbabah)» · entities/legality · 🌳.
   - `+random-setup` (повтор) — випадкові розстановки Battles.
   - `+chess-soccer` «Хід = рух фігури або пас; гол = очко» · game-logic/win · 🥉.
   - `+optional-challenges`, `+weekly-challenge`, `+skin-unlock-progression` — повтори.

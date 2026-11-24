@@ -98,9 +98,9 @@ date: 2026-11-02
 - WEGO: дві черги наказів виконуються одночасно в одному детермінованому симуляторі — 🥈 (сутності з таймлайном, конфлікти в один момент часу).
 - Пісочниця прогнозу: накази ворогу «на пробу» + симуляція на копії стану — 🥇 (`state-as-data` + повтор симуляції).
 - Лінія видимості в неперервному просторі з укриттями й стійкою — 🥈 (геометрія відрізків, конус огляду).
-- Остання відома позиція ворога в тумані з часом «відтоді» — 📎.
+- Остання відома позиція ворога в тумані з часом «відтоді» — 🌳.
 - Повтор ходу/партії з детермінованого стану й наказів — 🥉 (детермінізм = безкоштовний replay).
-- Торги в Secure: ставка площею зони, що зобовʼязуєшся втримати, — 📎.
+- Торги в Secure: ставка площею зони, що зобовʼязуєшся втримати, — 🌳.
 
 ## Мапа на каталог
 - Є: `line-of-sight-attack` (пропозиція корпусу) · `melee-vs-ranged` (дробовик / снайпер) · `projectile-shot` · `blast-wave` (ракета, граната) · `impassable-cells` (стіни) · `destructible-blocks` (ракета руйнує) · `path-preview` (маршрут вейпоінтів) · `replay` · `ai-opponent` · `destroy-all-enemies` · `reach-exit` (евакуація) · `game-screen` · `main-menu` · `end-screen` · `level-select`.
@@ -110,14 +110,14 @@ date: 2026-11-02
   - `+cover-system` «Укриття» · entities/combat · 🥉 (є в xcom).
   - `+fog-of-war` «Туман війни» · interface/render · 🥉 (є в корпусі).
   - `+enemy-plan-sandbox` «Пісочниця прогнозу ходу суперника» · game-logic/opponent · 🥇.
-  - `+last-seen-ghost` «Остання відома позиція» · interface/hud · 📎.
+  - `+last-seen-ghost` «Остання відома позиція» · interface/hud · 🌳.
   - `+aim-advantage` «Перевага того, хто прицілився раніше» · entities/combat · 🥉.
   - `+async-multiplayer` «Асинхронна партія через сервер» · game-logic/opponent · 🥈.
-  - `+zone-bidding` «Торги за розмір зони» · game-logic/win · 📎.
+  - `+zone-bidding` «Торги за розмір зони» · game-logic/win · 🌳.
   - `+procedural-arena` «Процедурна арена з укриттями» · levels/generation · 🥇.
-  - `+deterministic-combat` «Бій без випадковості» · entities/combat · 🌱 (протиставлення `+hit-chance`).
-  - `+stance-duck` «Стійка: присісти за укриттям» · entities/state · 📎.
-  - `+rescue-carry` «Евакуація заручника» · game-logic/win · 📎 (є в tactics).
+  - `+deterministic-combat` «Бій без випадковості» · entities/combat · ☘️ (протиставлення `+hit-chance`).
+  - `+stance-duck` «Стійка: присісти за укриттям» · entities/state · 🌳.
+  - `+rescue-carry` «Евакуація заручника» · game-logic/win · 🌳 (є в tactics).
 
 ## Пропозиції до словників
 - `+axis:time` — значення **`wego`**: план без часу + одночасне виконання фіксованого відрізка; ні `turn`, ні `realtime`, ні `programmed` не описують чесно (найближче — `programmed`, але програма тут на 5 с і пишеться щоходу).

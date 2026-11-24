@@ -115,26 +115,26 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Ручна мапа: сітка-редактор з пером по ребрах, пензлем по клітинах і лімітом іконок — 🥉 (два шари: ребра й клітини).
-- Звірка мапи гравця з еталоном лише за стінами → нагорода — 📎.
+- Звірка мапи гравця з еталоном лише за стінами → нагорода — 🌳.
 - FOE: патруль по маршруту, на кожен крок гравця; помітив — переслідує; інший FOE може дійти в бій — 🥉.
-- Індикатор випадкового бою, що росте з кроками — 🌱.
-- Дерево навичок з передумовами й очками за рівень — 📎.
-- Місто-хаб: продаж матеріалів відкриває нові товари — 📎.
+- Індикатор випадкового бою, що росте з кроками — ☘️.
+- Дерево навичок з передумовами й очками за рівень — 🌳.
+- Місто-хаб: продаж матеріалів відкриває нові товари — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `orientation-state` (рух з поворотом) · `impassable-cells` · `enemy-patrol` + `chase-player` (FOE) · `reinforcements` (FOE доходить у бій) · `hp-damage` · `inventory` · `item-pickup` · `round-currency` · `shop-catalog` · `unit-xp-skills` · `status-effects` · `stairs-levels` · `player-death` · `fog-of-war` · `map-window` · `codex-window` · `character-select` · `difficulty-levels` · `save-multi-slot` · `cell-click` (стилус) · `dot-mark` (іконки).
 - **Нема** → пропозиції карток:
   - `+hand-drawn-map` «Мапу малює гравець: ребра-стіни, колір клітин, іконки» · interface/input · 🥉 · слоти {tools, icon_limit}.
-  - `+auto-floor-trace` «Пройдені клітини позначаються автоматично» · interface/render · 🌱.
-  - `+map-icon-limit` «Ліміт іконок на поверх» · interface/input · 🌱 · слот {limit}.
-  - `+map-completion-reward` «Нагорода за мапу, що збіглася з еталоном» · game-logic/goals · 📎.
-  - `+random-encounter` «Випадковий бій на кроці» · entities/spawn · 🌱 · слот {p}.
-  - `+party-formation` «Передній/задній ряд загону» · entities/combat · 📎.
-  - `+skill-tree` «Дерево навичок з передумовами» · game-logic/economy · 📎.
-  - `+gathering-point` «Точка збирання матеріалів» · entities/interact · 🌱.
-  - `+return-to-town-item` «Предмет повернення в хаб» · entities/interact · 🌱.
-  - `+quest-board` «Дошка квестів у хабі» · game-logic/goals · 📎.
-  - `+town-hub` «Місто між експедиціями з закладами» · interface/menus · 📎.
+  - `+auto-floor-trace` «Пройдені клітини позначаються автоматично» · interface/render · ☘️.
+  - `+map-icon-limit` «Ліміт іконок на поверх» · interface/input · ☘️ · слот {limit}.
+  - `+map-completion-reward` «Нагорода за мапу, що збіглася з еталоном» · game-logic/goals · 🌳.
+  - `+random-encounter` «Випадковий бій на кроці» · entities/spawn · ☘️ · слот {p}.
+  - `+party-formation` «Передній/задній ряд загону» · entities/combat · 🌳.
+  - `+skill-tree` «Дерево навичок з передумовами» · game-logic/economy · 🌳.
+  - `+gathering-point` «Точка збирання матеріалів» · entities/interact · ☘️.
+  - `+return-to-town-item` «Предмет повернення в хаб» · entities/interact · ☘️.
+  - `+quest-board` «Дошка квестів у хабі» · game-logic/goals · 🌳.
+  - `+town-hub` «Місто між експедиціями з закладами» · interface/menus · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:noticed` — ворог помітив гравця й перейшов у переслідування (FOE; як у Brogue).

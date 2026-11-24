@@ -113,25 +113,25 @@ date: 2026-11-02
 - Історія: Noyes Chapman (Канастота, NY), виробник Matthias Rice — «Gem Puzzle»; манія в США 1880 р.; Сем Лойд з 1891 р. приписував собі винахід і обіцяв $1000 за нерозвʼязну «14-15».
 
 ## Цікавинки для курсу
-- Fifteen з кліком «зсунь усі між діркою і курсором» + лічильник — 🌱 (одна функція swap).
-- Перевірка розвʼязності за парністю (інверсії + рядок дірки) і генератор, що її гарантує — 📎 (класичне «чому половина нерозвʼязна»).
-- Sixteen/Loopover: циклічний зсув ряду + умовна парність (обидва виміри непарні) — 📎; drag ряду мишею з прилипанням до клітин — 🥉.
+- Fifteen з кліком «зсунь усі між діркою і курсором» + лічильник — ☘️ (одна функція swap).
+- Перевірка розвʼязності за парністю (інверсії + рядок дірки) і генератор, що її гарантує — 🌳 (класичне «чому половина нерозвʼязна»).
+- Sixteen/Loopover: циклічний зсув ряду + умовна парність (обидва виміри непарні) — 🌳; drag ряду мишею з прилипанням до клітин — 🥉.
 - Twiddle: обертання вікна n×n з орієнтацією плиток — 🥉 (індексна арифметика + стан орієнтації).
-- Перемішування «N ходів від розвʼязку без скасовних пар» + режим «знайди зворотний шлях за N» — 📎.
+- Перемішування «N ходів від розвʼязку без скасовних пар» + режим «знайди зворотний шлях за N» — 🌳.
 - Оптимальний розвʼязувач 8-puzzle BFS — 🥉; 15-puzzle IDA* з манхеттенською евристикою (+ linear conflict) — 🥇; God's number Loopover 3×3/4×4 BFS з хешем станів — 🥇.
 - Rubik's Race: два поля + скремблер-зразок + гонка (hot-seat на одному екрані або проти AI) — 🥈.
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ клік-зсув; `keyboard-controls` ↔ стрілки/рамка; `swipe-gestures` + `drag-drop-piece` ↔ drag ряду (Loopover); `completion-detection` ↔ «упорядковано»; `unsolvable-states` ↔ нерозвʼязні 50 % (парність); `level-solver` ↔ Solve/hint; `difficulty-levels` + `field-size-picker` + `game-settings` ↔ Type/Custom; `movement-animation` ↔ анімація зсуву; `score-records` + `leaderboard` + `profile-stats` ↔ час/ходи Loopover; `hot-seat` ↔ Rubik's Race; `state-as-data` ↔ game ID; `property-tests` ↔ «генератор завжди розвʼязний»; `logic-render-split` ↔ мід-енд Tatham.
 - **Нема** → пропозиції карток:
-  - `+slide-into-gap` «Зсув плитки в дірку» · entities/move · 🌱 · слот {multi: bool} — хід = обмін з порожнечею; multi — увесь відрізок до курсора.
-  - `+shift-line` «Циклічний зсув ряду/стовпця» · entities/move · 📎 · слот {wrap: bool} — Sixteen, Loopover (родич `row-conveyor`, але за вводом).
+  - `+slide-into-gap` «Зсув плитки в дірку» · entities/move · ☘️ · слот {multi: bool} — хід = обмін з порожнечею; multi — увесь відрізок до курсора.
+  - `+shift-line` «Циклічний зсув ряду/стовпця» · entities/move · 🌳 · слот {wrap: bool} — Sixteen, Loopover (родич `row-conveyor`, але за вводом).
   - `+rotate-2x2` (є в корпусі) — обертання блока, слот {n, orientable}.
   - `+wrap-edges` (є) — тор по рядах/стовпцях.
-  - `+parity-check` «Перевірка розвʼязності за парністю» · levels/solvability · 📎 — інверсії + позиція дірки / непарні виміри.
-  - `+scramble-by-moves` «Перемішування N ходами від розвʼязку» · levels/generation · 📎 · слот {moves, no_cancel}.
-  - `+speedsolve-timer` «Секундомір спідсолву від першого ходу» · interface/hud · 🌱 · слоти {inspection, averages: ao5|ao12}.
-  - `+orientation-goal` «Орієнтація плитки як частина цілі» · game-logic/win · 📎 — Twiddle orientable (родич `orientation-state`, але без перекочування).
+  - `+parity-check` «Перевірка розвʼязності за парністю» · levels/solvability · 🌳 — інверсії + позиція дірки / непарні виміри.
+  - `+scramble-by-moves` «Перемішування N ходами від розвʼязку» · levels/generation · 🌳 · слот {moves, no_cancel}.
+  - `+speedsolve-timer` «Секундомір спідсолву від першого ходу» · interface/hud · ☘️ · слоти {inspection, averages: ao5|ao12}.
+  - `+orientation-goal` «Орієнтація плитки як частина цілі» · game-logic/win · 🌳 — Twiddle orientable (родич `orientation-state`, але без перекочування).
   - `+race-to-pattern` «Гонка до випадкового зразка» · game-logic/win · 🥉 — Rubik's Race.
   - Повтор корпусу: `+undo-redo`, `+seed-share`, `+solve-into-undo`, `+move-vs-step` (single-tile vs multi-tile), `+state-string` (game ID).
 

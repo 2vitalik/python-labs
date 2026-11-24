@@ -105,22 +105,22 @@ date: 2026-11-09
   - **поле**: лише рельєф / пастки й механізми як частина мапи (VH, Into the Breach).
 
 ## Цікавинки для курсу
-- Трикутник класів як таблиця множників — 🌱.
-- Розділений рух із залишком бюджету — 📎 (стан «юніт ще має Move»).
-- Умови перемоги на вибір (вбити всіх / ватажка / дійти / вберегти) як дані рівня — 📎.
-- Смерть союзника = штраф і повернення в наступному бою — 🌱.
-- Пастки, привʼязані до клітин мапи (тригер на вхід) — 📎.
-- Таємний рівень, що відкривається дією на звичайній мапі — 📎.
+- Трикутник класів як таблиця множників — ☘️.
+- Розділений рух із залишком бюджету — 🌳 (стан «юніт ще має Move»).
+- Умови перемоги на вибір (вбити всіх / ватажка / дійти / вберегти) як дані рівня — 🌳.
+- Смерть союзника = штраф і повернення в наступному бою — ☘️.
+- Пастки, привʼязані до клітин мапи (тригер на вхід) — 🌳.
+- Таємний рівень, що відкривається дією на звичайній мапі — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `impassable-cells` ↔ вода/дерева/будинки · `height-levels` · `floor-types` · `reachable-highlight` · `inventory-items` · `shop-between-levels` · `unit-xp-skills` · `destroy-all-enemies` · `reach-exit` · `player-death` ↔ смерть Еша · `environment-death` ↔ пастки · `player-camera` ↔ поворот камери.
 - **Нема** → пропозиції карток:
-  - `+class-triangle` «Трикутник класів» · entities/combat · 🌱 · слот {matrix}.
-  - `+split-movement` «Рух частинами» · entities/legality · 📎.
-  - `+class-promotion` «Підвищення класу за рівнем» · entities/state · 📎.
-  - `+map-traps` «Пастки мапи» · entities/cells · 📎.
-  - `+escort-npc` «Вберегти NPC» · levels/goal · 🌱.
-  - `+hidden-trials` «Таємні випробування» · levels/progression · 📎.
+  - `+class-triangle` «Трикутник класів» · entities/combat · ☘️ · слот {matrix}.
+  - `+split-movement` «Рух частинами» · entities/legality · 🌳.
+  - `+class-promotion` «Підвищення класу за рівнем» · entities/state · 🌳.
+  - `+map-traps` «Пастки мапи» · entities/cells · 🌳.
+  - `+escort-npc` «Вберегти NPC» · levels/goal · ☘️.
+  - `+hidden-trials` «Таємні випробування» · levels/progression · 🌳.
   - `+leader-death-lose`, `+retaliation` — як у Fire Emblem/Wesnoth.
 
 ## Пропозиції до словників

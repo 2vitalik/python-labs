@@ -105,17 +105,17 @@ date: 2026-11-09
 - Потік токенів по доріжках з клон/фільтр/замок/перемикач — 🥈 (dataflow-машина з синхронізацією).
 - Nul як термінатор списку; ділення повторним відніманням, порівняння списків токен за токеном — 🥉 (задачі-тести).
 - Стек вкладення при інспекції (зайти в підкомпонент під час прогону) — 🥉.
-- Пропуск «порожніх» кроків візуалізації — 📎.
+- Пропуск «порожніх» кроків візуалізації — 🌳.
 
 ## Мапа на каталог
 - Є: `path-drawing` (доріжки) · `cell-click` · `piece-rotate-flip` (віддзеркалення блоків) · `user-procedures` (пройдені дизайни, рекурсія) · `step-execution` (пауза, на початок, швидкість) · `sequential-levels` / `level-unlock` / `level-select` · `game-screen` · `help-window` · `undo-redo` / `redo` · `state-string` · `level-exchange` · `in-game-editor`.
 - **Нема** → пропозиції карток:
   - `+token-flow-paths` «Токени біжать доріжками між блоками» · game-logic/program · 🥈.
-  - `+self-recursion-downie` «Дизайн вкладає сам себе» · game-logic/program · 🥇; `+recursion-depth-limit` · 📎.
-  - `+token-clone` · `+token-filter-zero-nul` · `+token-lock` · `+token-switch` — базові блоки dataflow · entities/interact · 📎 кожен.
+  - `+self-recursion-downie` «Дизайн вкладає сам себе» · game-logic/program · 🥇; `+recursion-depth-limit` · 🌳.
+  - `+token-clone` · `+token-filter-zero-nul` · `+token-lock` · `+token-switch` — базові блоки dataflow · entities/interact · 🌳 кожен.
   - `+nul-terminated-lists` «Список як черга токенів з Nul у кінці» · game-logic/program · 🥉.
-  - `+port-spec-tests` «Тест-кейси: черги на портах» · game-logic/win · 🥉; `+breakpoint-watchpoint` · interface/input · 🥉; `+skip-idle-steps` · 📎.
-  - `+community-levels` + `+friend-solutions-delay` · levels/bank · 🥉; `+custom-path-colors` · 🌱; `+design-as-component` · 🥈.
+  - `+port-spec-tests` «Тест-кейси: черги на портах» · game-logic/win · 🥉; `+breakpoint-watchpoint` · interface/input · 🥉; `+skip-idle-steps` · 🌳.
+  - `+community-levels` + `+friend-solutions-delay` · levels/bank · 🥉; `+custom-path-colors` · ☘️; `+design-as-component` · 🥈.
 
 ## Пропозиції до словників
 - `+effect:route(a, dir)` — спрямувати токен на один із виходів блока (фільтр, перемикач); у правилах поки `move`.

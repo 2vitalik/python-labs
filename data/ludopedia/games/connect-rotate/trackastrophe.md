@@ -93,22 +93,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - План → запуск симуляції → повернення в план при аварії — 🥉 (стан як дані).
-- Плитки-команди на клітинах, що повертають «програму»-потяг — 📎.
-- Стрибун на 1/2/3 клітини з перевіркою клітини приземлення — 📎.
-- Портал із збереженням напряму проти тунелю — 🌱.
+- Плитки-команди на клітинах, що повертають «програму»-потяг — 🌳.
+- Стрибун на 1/2/3 клітини з перевіркою клітини приземлення — 🌳.
+- Портал із збереженням напряму проти тунелю — ☘️.
 - Клонер: роздвоєння потяга й злиття в другому клонері — 🥉.
-- Склад, що росте з кожним вагоном і повторює шлях голови — 📎 (картка `body-queue`).
+- Склад, що росте з кожним вагоном і повторює шлях голови — 🌳 (картка `body-queue`).
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ розстановка; `teleport-pair` ↔ тунелі й портали; `impassable-cells` ↔ камені, урвища; `reach-exit`; `inertia-slide` ↔ лід (?); `restart-level`; `sequential-levels` + `level-unlock` + `level-select` + `world-map` ↔ біоми; `avatar-picker` ↔ капелюхи й кольори; `language-picker`, `volume-control`; `save-progress`; `game-screen`, `settings-window`, `end-screen`.
 - **Нема** → пропозиції карток:
   - `+run-simulation` «План → запуск симуляції» · game-logic · 🥉 (є в сімʼї).
-  - `+hint-reveal` «Підказка ставить частину розвʼязку» · interface/hud · 🌱.
-  - `+jump-pad` «Стрибун через N клітин» · entities/move · 📎 · слот {n: 1|2|3}.
-  - `+portal-keep-direction` «Портал із збереженням напряму» · entities/interact · 🌱 (дитина `teleport`).
+  - `+hint-reveal` «Підказка ставить частину розвʼязку» · interface/hud · ☘️.
+  - `+jump-pad` «Стрибун через N клітин» · entities/move · 🌳 · слот {n: 1|2|3}.
+  - `+portal-keep-direction` «Портал із збереженням напряму» · entities/interact · ☘️ (дитина `teleport`).
   - `+train-clone-merge` «Роздвоєння й злиття» · entities/spawn · 🥉.
-  - `+wagon-collect-grow` «Склад росте з кожним вагоном» · entities/state · 📎.
-  - `+crash-on-obstacle` «Аварія зупиняє симуляцію» · game-logic/lose · 🌱.
+  - `+wagon-collect-grow` «Склад росте з кожним вагоном» · entities/state · 🌳.
+  - `+crash-on-obstacle` «Аварія зупиняє симуляцію» · game-logic/lose · ☘️.
 
 ## Пропозиції до словників
 - `+effect:jump` — перестрибнути N клітин (тут — `custom`).

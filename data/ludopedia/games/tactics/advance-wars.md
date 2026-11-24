@@ -110,26 +110,26 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Матриця шкоди «юніт × юніт» + множник HP атакуючого + зірки ландшафту — 🥉 (таблиця як дані, формула).
-- Захоплення будівлі за кілька ходів (лічильник 20 − HP) зі скиданням при відході — 📎.
+- Захоплення будівлі за кілька ходів (лічильник 20 − HP) зі скиданням при відході — 🌳.
 - Економіка: дохід з будівель → виробництво на базах із переліком цін — 🥉.
-- Пальне й набої + постачання від APC, падіння літаків без пального — 📎.
-- Непряма атака: «або рух, або постріл», без контратаки — 📎.
+- Пальне й набої + постачання від APC, падіння літаків без пального — 🌳.
+- Непряма атака: «або рух, або постріл», без контратаки — 🌳.
 - Туман війни з радіусом зору, укриттям у лісі й «пасткою» при русі — 🥈.
-- CO Power: шкала, що наповнюється шкодою, і тимчасовий бонус армії — 📎.
+- CO Power: шкала, що наповнюється шкодою, і тимчасовий бонус армії — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (Mov + тип пересування) · `legal-move-highlight` · `melee-vs-ranged` (прямі/непрямі) · `hp-damage` · `round-currency` (G щодня) · `destroy-all-enemies` (rout) · `ai-greedy` · `hot-seat` · `turn-enforcement` · `interaction-table` (шкода як таблиця) · `inventory-limit` (місткість транспорту) · `in-game-editor` + `editor-palette` (Design Room) · `level-select` + `level-unlock` (War Room, Battle Maps) · `shop-between-levels` (Battle Maps) · `score-records` (ранги War Room) · `save-single-slot` · `game-screen` · `main-menu` · `mode-indicator` (чий день, CO Power) · `minimap-radar` (Intel-мапа) (?).
 - **Нема** → пропозиції карток:
-  - `+capture-property` «Захоплення будівлі за кілька ходів» · game-logic/economy · 📎 · слот {points: 20}.
+  - `+capture-property` «Захоплення будівлі за кілька ходів» · game-logic/economy · 🌳 · слот {points: 20}.
   - `+unit-production` «Виробництво юнітів на базі» · game-logic/economy · 🥉.
-  - `+fuel-ammo` «Пальне і набої» · entities/state · 📎.
+  - `+fuel-ammo` «Пальне і набої» · entities/state · 🌳.
   - `+terrain-bonus` / `+terrain-move-cost` — спільні з Fire Emblem.
   - `+damage-matrix` «Таблиця шкоди тип × тип» · entities/combat · 🥉.
-  - `+commander-power` «Сила командира за шкалою» · game-logic/economy · 📎.
+  - `+commander-power` «Сила командира за шкалою» · game-logic/economy · 🌳.
   - `+fog-of-war` — спільна з Fire Emblem.
-  - `+transport-load` «Транспорт з місткістю» · entities/interact · 📎.
-  - `+unit-merge` «Злиття поранених юнітів» · entities/state · 🌱.
-  - `+resupply-adjacent` «Постачання сусідам на початку ходу» · entities/interact · 🌱.
+  - `+transport-load` «Транспорт з місткістю» · entities/interact · 🌳.
+  - `+unit-merge` «Злиття поранених юнітів» · entities/state · ☘️.
+  - `+resupply-adjacent` «Постачання сусідам на початку ходу» · entities/interact · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:phase_start` — початок дня армії (дохід, ремонт, пальне) — уточнення ⏳ `turn_start(side)`.

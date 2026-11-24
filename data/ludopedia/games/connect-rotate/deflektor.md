@@ -101,26 +101,26 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Трасування променя по сітці з дзеркалами (таблиця «напрям × кут дзеркала → новий напрям») і захист від нескінченної петлі — 🥉.
-- Пристрої-модифікатори променя: поляризатор (фільтр кута), призма (випадковий напрям), оптоволокно (телепорт променя) — 📎 кожен.
-- Шкала перегріву, що росте від «поганого» стану й спадає — 📎; разом з енергією-таймером — дві шкали HUD.
+- Пристрої-модифікатори променя: поляризатор (фільтр кута), призма (випадковий напрям), оптоволокно (телепорт променя) — 🌳 кожен.
+- Шкала перегріву, що росте від «поганого» стану й спадає — 🌳; разом з енергією-таймером — дві шкали HUD.
 - Гремлін, що псує стан поля (повертає дзеркала), і курсор, що його ловить — 🥉.
-- Барʼєр, що зникає після квоти цілей — 🌱 (як розетка Chip's Challenge).
+- Барʼєр, що зникає після квоти цілей — ☘️ (як розетка Chip's Challenge).
 - Нецілі кути променя (16 напрямків) і перетин з клітинами — 🥇 (геометрія, а не BFS).
 
 ## Мапа на каталог
 - Є: `cell-click`/`keyboard-controls` (курсор) · `collect-all` (усі клітини) · `reach-exit` (приймач) · `time-out` (енергія) · `player-death` (3 життя) · `environment-death` (міна, перегрів) · `sequential-levels` · `score-records` · `leaderboard` · `cheat-codes` · `game-screen` · `main-menu` · `status-panel` · `mode-indicator`.
 - **Нема** → пропозиції карток:
   - `+beam-tracing` «Трасування променя по сітці» · entities/combat · 🥉 · слоти {directions: 4|8|16, max_length}.
-  - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 📎 · слот {positions: 2|4|8|16}.
-  - `+tile-rotate` «Обертання клітини гравцем» · entities/state · 🌱.
-  - `+one-way-cell` «Одностороння клітина (поляризатор)» · entities/legality · 🌱.
-  - `+random-deflector` «Випадковий відхилювач (призма)» · entities/interact · 🌱.
-  - `+fiber-link` «Парні кінці для променя (оптоволокно)» · entities/interact · 📎 (як `teleport-pair`, але для променя).
-  - `+overheat-meter` «Шкала перегріву» · game-logic/lose · 📎 · слоти {fill_rate, cool_rate}.
+  - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 🌳 · слот {positions: 2|4|8|16}.
+  - `+tile-rotate` «Обертання клітини гравцем» · entities/state · ☘️.
+  - `+one-way-cell` «Одностороння клітина (поляризатор)» · entities/legality · ☘️.
+  - `+random-deflector` «Випадковий відхилювач (призма)» · entities/interact · ☘️.
+  - `+fiber-link` «Парні кінці для променя (оптоволокно)» · entities/interact · 🌳 (як `teleport-pair`, але для променя).
+  - `+overheat-meter` «Шкала перегріву» · game-logic/lose · 🌳 · слоти {fill_rate, cool_rate}.
   - `+enemy-tamper` «Ворог псує стан поля» · entities/move · 🥉.
-  - `+auto-rotate` «Само-обертна клітина» · entities/move · 🌱 · слот {period}.
-  - `+barrier-after-quota` «Барʼєр зникає після квоти» · game-logic/win · 🌱.
-  - `+practice-mode` «Режим тренування з більшим часом» · game-logic/difficulty · 🌱.
+  - `+auto-rotate` «Само-обертна клітина» · entities/move · ☘️ · слот {period}.
+  - `+barrier-after-quota` «Барʼєр зникає після квоти» · game-logic/win · ☘️.
+  - `+practice-mode` «Режим тренування з більшим часом» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+role:source` / `+role:sink` — гармата / приймач (спільне з Pipe Mania); `+role:conduit` — дзеркало, поляризатор, призма, оптоволокно.

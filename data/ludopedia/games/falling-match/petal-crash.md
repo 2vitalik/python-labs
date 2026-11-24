@@ -100,27 +100,27 @@ date: 2026-11-09
 - **Осі варіацій**: як рухається плитка (свайп / падіння / **поштовх до упору**) · що дає збіг (зникнення / **вибух + відкидання сусідів**) · звідки нові плитки (згори / **спавнери на полі з лічильником**) · versus-умова (стек до верху / **tug-of-war із серцями**).
 
 ## Цікавинки для курсу
-- Поштовх курсором → ковзання до упору → перевірка кольору при ударі — 📎.
+- Поштовх курсором → ковзання до упору → перевірка кольору при ударі — 🌳.
 - Ударна хвиля: усі сусіди вибуху відкидаються від нього і ковзають, ланцюги з порядком обробки одночасних рухів — 🥈 (детермінізм каскаду).
-- Спавнер з лічильником на хід, якого блокує зайнята клітина, + fast-forward — 📎.
+- Спавнер з лічильником на хід, якого блокує зайнята клітина, + fast-forward — 🌳.
 - Сміття, яке не штовхається і зникає лише від вибуху поруч, + offset — 🥉.
 - Tug-of-war зі шкалою, що коротшає з часом, і 3 серцями — 🥉.
-- Сітка пазлів 5×5 «легкі в центрі» як вікно прогресії — 🌱.
-- Коди пазлів (серіалізація поля в рядок) — 📎 (картка `state-string`).
+- Сітка пазлів 5×5 «легкі в центрі» як вікно прогресії — ☘️.
+- Коди пазлів (серіалізація поля в рядок) — 🌳 (картка `state-string`).
 
 ## Мапа на каталог
 - Є: `inertia-slide` (ковзання до упору) · `chain-reaction` · `spawner-entity` + `spawn-schedule` (спавнери на лічильнику) · `garbage-attack` · `simultaneous-versus` · `ai-opponent` · `online-multiplayer` · `move-limit` (Turn Trial, Puzzle) · `time-out` (Time Trial) · `event-points` · `score-records` · `level-bank` + `puzzle-select` (5×5 на персонажа) · `in-game-editor` + `state-string` (коди) · `character-select` · `mode-select` · `game-settings` + `field-size-picker` (mini board, turbo) · `tutorial-window` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+cursor-push` «Курсор штовхає обраний блок у напрямку» · interface/input · 🌱.
-  - `+collide-match-burst` «Удар ковзного блока об свій колір → вибух групи» · entities/interact · 📎.
+  - `+cursor-push` «Курсор штовхає обраний блок у напрямку» · interface/input · ☘️.
+  - `+collide-match-burst` «Удар ковзного блока об свій колір → вибух групи» · entities/interact · 🌳.
   - `+shockwave-knockback` «Вибух відкидає сусідів у 4 боки» · entities/combat · 🥉 · слот {dist: 1|slide}.
-  - `+spawn-fast-forward` «Кнопка: усі спавнери негайно» · interface/input · 🌱.
-  - `+garbage-adjacent-clear` «Сміття зникає лише від зачистки поруч» · game-logic/opponent · 📎.
+  - `+spawn-fast-forward` «Кнопка: усі спавнери негайно» · interface/input · ☘️.
+  - `+garbage-adjacent-clear` «Сміття зникає лише від зачистки поруч» · game-logic/opponent · 🌳.
   - `+garbage-offset` (вже є з Tetris) — ланцюги гасять або повертають сміття.
   - `+tug-of-war-meter` «Спільна шкала: маркер до того, хто відстає» · game-logic/opponent · 🥉.
-  - `+shrinking-meter` «Шкала коротшає з часом раунду» · game-logic/opponent · 🌱.
-  - `+direction-restricted-moves` «Пазл дозволяє лише деякі напрямки» · levels/rules · 🌱.
-  - `+adaptive-difficulty` «Перемога підвищує, поразка знижує складність» · progression · 📎.
+  - `+shrinking-meter` «Шкала коротшає з часом раунду» · game-logic/opponent · ☘️.
+  - `+direction-restricted-moves` «Пазл дозволяє лише деякі напрямки» · levels/rules · ☘️.
+  - `+adaptive-difficulty` «Перемога підвищує, поразка знижує складність» · progression · 🌳.
 
 ## Пропозиції до словників
 - `+effect:knockback` — відкинути сутність від джерела удару (тут — сусіди вибуху); уже ×11 🔥 у пропозиціях.

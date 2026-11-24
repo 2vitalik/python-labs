@@ -109,27 +109,27 @@ date: 2026-11-09
 - **Осі варіацій**: шанс влучання — гладкий % ([xcom](xcom.md)) / 0-50-100 (MRKB) / без шансу ([Into the Breach](into-the-breach.md)) · рух — лише переміщення / таран крізь ворога / стрибок від союзника / труби-телепорти · реакція — Overwatch на всіх / реакційна техніка з перезарядкою.
 
 ## Цікавинки для курсу
-- Три рівні шансу за типом укриття і напрямком пострілу (прямий / фланг) — 🌱.
-- Таран під час руху: шкода кожному ворогу на шляху без зупинки — 📎.
+- Три рівні шансу за типом укриття і напрямком пострілу (прямий / фланг) — ☘️.
+- Таран під час руху: шкода кожному ворогу на шляху без зупинки — 🌳.
 - Team Jump: союзник як трамплін, що перераховує досяжність (BFS з «вузлами-стрибками») — 🥉.
-- Суперефекти зброї з шансом: мед, підпал (випадкова втеча), відскок, фарба — 📎.
-- Реакційний постріл по першому, хто рухається в лінії огляду + перезарядка — 📎.
-- Обмеження складу загону («Маріо + ≥1 Раббід») при виборі — 🌱.
-- Труби: телепорт з дальністю виходу як частина руху — 🌱.
+- Суперефекти зброї з шансом: мед, підпал (випадкова втеча), відскок, фарба — 🌳.
+- Реакційний постріл по першому, хто рухається в лінії огляду + перезарядка — 🌳.
+- Обмеження складу загону («Маріо + ≥1 Раббід») при виборі — ☘️.
+- Труби: телепорт з дальністю виходу як частина руху — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `legal-move-highlight` + `reachable-highlight` · `path-preview` · `threat-range` · `height-levels` · `destroy-all-enemies` · `reach-exit` · `ai-opponent` · `status-effects` · `telegraphed-intents` (пастки) · `difficulty-levels` (Easy mode) · `sequential-levels` · `world-map` · `shop-between-levels` · `character-select`.
 - **Нема** → пропозиції карток:
-  - `+action-slots` «Дії за типом: рух, зброя, техніка — по одній» · game-logic/turns · 🌱.
-  - `+hit-chance-tiers` «Шанс 0/50/100 % за укриттям» · entities/combat · 🌱.
-  - `+dash-through-damage` «Таран під час руху крізь ворога» · entities/combat · 📎.
+  - `+action-slots` «Дії за типом: рух, зброя, техніка — по одній» · game-logic/turns · ☘️.
+  - `+hit-chance-tiers` «Шанс 0/50/100 % за укриттям» · entities/combat · ☘️.
+  - `+dash-through-damage` «Таран під час руху крізь ворога» · entities/combat · 🌳.
   - `+team-jump` «Стрибок від союзника» · entities/move · 🥉.
   - `+warp-pipe-move` «Труба-телепорт з дальністю виходу» — близька до `teleport-one-way`.
   - `+destructible-blocks-cover` «Укриття ламається від промахів» — близька до `destructible-blocks`.
-  - `+super-effect-proc` «Ефект зброї з шансом» · entities/combat · 📎.
-  - `+party-constraints` «Обовʼязкові учасники загону» · interface/windows · 🌱.
-  - `+skill-tree-respec` «Дерево навичок зі скидом» · game-logic/progress · 📎.
-  - `+easy-mode-toggle` «Легкий режим на старті будь-якого бою» · game-logic/settings · 🌱.
+  - `+super-effect-proc` «Ефект зброї з шансом» · entities/combat · 🌳.
+  - `+party-constraints` «Обовʼязкові учасники загону» · interface/windows · ☘️.
+  - `+skill-tree-respec` «Дерево навичок зі скидом» · game-logic/progress · 🌳.
+  - `+easy-mode-toggle` «Легкий режим на старті будь-якого бою» · game-logic/settings · ☘️.
   - `+cover-system` / `+overwatch` / `+reaction-attack` / `+cooldown-ability` / `+aura-buff` / `+knockback-push` / `+height-attack-bonus` / `+escort-npc` / `+turn-limit-score` / `+local-coop` — уже в корпусі.
 
 ## Пропозиції до словників

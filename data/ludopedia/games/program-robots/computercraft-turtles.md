@@ -127,32 +127,32 @@ ComputerCraft — мод до Minecraft, що додає програмован�
 ## Цікавинки для курсу
 - Мертвий рахунок позиції й орієнтації (`xPos/zPos/depth/xDir/zDir`) + повернення додому — 🥉 (векторна арифметика поворотів, тест на розбіжність).
 - Excavate: змійка шарами, повернення при повному інвентарі, розрахунок палива «на дорогу назад», продовження з тієї ж точки — 🥈.
-- Паливо як бюджет переміщень (поворот безкоштовний, копання безкоштовне) — 📎.
-- Сенсори лише в 3 напрямки і `detect`/`compare`/`inspect` як три рівні деталізації — 🌱.
-- Гравій, що падає в щойно звільнену клітину: копати в циклі, поки `detect` — 📎.
-- Невдача як `false, reason` замість винятку (і `assert`, щоб не проґавити) — 🌱.
+- Паливо як бюджет переміщень (поворот безкоштовний, копання безкоштовне) — 🌳.
+- Сенсори лише в 3 напрямки і `detect`/`compare`/`inspect` як три рівні деталізації — ☘️.
+- Гравій, що падає в щойно звільнену клітину: копати в циклі, поки `detect` — 🌳.
+- Невдача як `false, reason` замість винятку (і `assert`, щоб не проґавити) — ☘️.
 - GPS трилатерацією від відстаней до хостів — 🥇 (геометрія + шум/таймаут).
 - Рій черепах з rednet-повідомленнями (розподіл ділянок, «я закінчив») — 🥈.
 
 ## Мапа на каталог
 - Є: `command-program` (Lua-програма черепахи) · `user-procedures` (функції Lua) · `sensor-predicates` (detect/compare/inspect) · `orientation-state` (напрям черепахи) · `dig-terrain` (dig) · `item-pickup` (suck) · `inventory`, `inventory-items`, `inventory-limit` (16 слотів, ліміт стека) · `gravity-fall` (гравій/пісок) · `code-editor-window` (`edit`) · `help-window` (`help`) · `game-loop` (подієвий цикл `os.pullEvent`).
 - **Нема** → пропозиції карток:
-  - `+relative-moves-3d` «Рух вперед/назад/вгору/вниз + поворот 90° у 3D-сітці» · entities/move · 📎.
-  - `+fuel-per-move` «Паливо витрачається на крок, поворот безкоштовний» · entities/state · 🌱.
-  - `+three-direction-sensors` «Сенсори й дії лише попереду / над / під» · game-logic/program · 🌱.
-  - `+selected-inventory-slot` «Вибраний слот як аргумент дій (place, drop, refuel)» · entities/state · 🌱.
-  - `+place-from-slot` «Поставити блок з вибраного слота в сусідню клітину» · entities/interact · 🌱.
-  - `+tool-upgrade-sides` «Два боки для інструментів-апгрейдів, обмін з інвентарем» · entities/state · 📎.
-  - `+failure-as-return-value` «Команда повертає false і причину замість помилки» · game-logic/program · 🌱.
+  - `+relative-moves-3d` «Рух вперед/назад/вгору/вниз + поворот 90° у 3D-сітці» · entities/move · 🌳.
+  - `+fuel-per-move` «Паливо витрачається на крок, поворот безкоштовний» · entities/state · ☘️.
+  - `+three-direction-sensors` «Сенсори й дії лише попереду / над / під» · game-logic/program · ☘️.
+  - `+selected-inventory-slot` «Вибраний слот як аргумент дій (place, drop, refuel)» · entities/state · ☘️.
+  - `+place-from-slot` «Поставити блок з вибраного слота в сусідню клітину» · entities/interact · ☘️.
+  - `+tool-upgrade-sides` «Два боки для інструментів-апгрейдів, обмін з інвентарем» · entities/state · 🌳.
+  - `+failure-as-return-value` «Команда повертає false і причину замість помилки» · game-logic/program · ☘️.
   - `+dead-reckoning-position` «Програма сама рахує позицію і напрям» · game-logic/program · 🥉.
   - `+return-home-unload` «Повернутись на базу, розвантажитись, продовжити з тієї ж точки» · game-logic/program · 🥈.
   - `+gps-trilateration` «Позиція з відстаней до відомих точок» · game-logic/program · 🥇.
   - `+radio-messaging` «Повідомлення між роботами за ID / broadcast» · game-logic/program · 🥉.
-  - `+persistent-file-system` «Програми зберігаються у файлах компʼютера» · code/architecture · 📎.
-  - `+startup-script` «Автозапуск програми при завантаженні» · game-logic/program · 🌱.
-  - `+event-wait` «Програма чекає ігрову подію (зміна інвентаря, повідомлення)» · game-logic/program · 📎.
+  - `+persistent-file-system` «Програми зберігаються у файлах компʼютера» · code/architecture · 🌳.
+  - `+startup-script` «Автозапуск програми при завантаженні» · game-logic/program · ☘️.
+  - `+event-wait` «Програма чекає ігрову подію (зміна інвентаря, повідомлення)» · game-logic/program · 🌳.
   - `+craft-from-inventory` «Крафт з предметів інвентаря за рецептом» · entities/interact · 🥉.
-  - `+server-config-unlimited-fuel` «Налаштування сервера знімає ліміт палива» · game-logic/difficulty · 🌱.
+  - `+server-config-unlimited-fuel` «Налаштування сервера знімає ліміт палива» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+effect:dig` — зламати блок у клітині й отримати предмет (CC, FORK BOMB, Farmer).

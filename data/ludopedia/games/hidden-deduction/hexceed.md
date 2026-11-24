@@ -78,16 +78,16 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Гекс-сапер із числами сусідів (axial-координати) — 🥉 (як у Hexcells).
-- Стіна як модифікатор сусідства й ліній — 📎.
+- Стіна як модифікатор сусідства й ліній — 🌳.
 - Мапа світу з основним маршрутом і побічними вузлами — 🥉.
-- Пакети рівнів як контент поза ядром (завантаження набору рівнів з файла) — 📎.
+- Пакети рівнів як контент поза ядром (завантаження набору рівнів з файла) — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `neighbor-count-clue` ↔ числа 6 сусідів · `no-guess-generation` ↔ «without the element of guesswork» (ручні рівні, перевірені на логіку) · `world-map` + `level-unlock` ↔ milestone/side · `level-bank` · `completion-detection` · `save-progress` ↔ Cloud · `game-screen` · `achievements-window`.
 - **Нема** → пропозиції карток:
-  - `+directional-line-clue` «Плитка-стрілка: підказка вздовж напрямку» · game-logic/constraints · 📎 (родич `line-sum-clue`, але на полі, а не за краєм).
-  - `+wall-cell` «Стіна рве сусідство й лінії підказок» · game-logic/constraints · 🌱.
-  - `+level-pack-dlc` «Пакети рівнів як окремий контент» · levels/bank · 📎.
+  - `+directional-line-clue` «Плитка-стрілка: підказка вздовж напрямку» · game-logic/constraints · 🌳 (родич `line-sum-clue`, але на полі, а не за краєм).
+  - `+wall-cell` «Стіна рве сусідство й лінії підказок» · game-logic/constraints · ☘️.
+  - `+level-pack-dlc` «Пакети рівнів як окремий контент» · levels/bank · 🌳.
 
 ## Пропозиції до словників
 - `+cond:in_direction` — клітина лежить на промені від підказки в заданому напрямку (до стіни/краю).

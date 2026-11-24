@@ -96,20 +96,20 @@ date: 2026-11-23
 ## Цікавинки для курсу
 - Провід як ламана, що огинає точкові стовпи (геометрія «нитка на цвяхах») — 🥇 (обгортка й зняття з опор при перемотці).
 - Лічильник дотиків стовпа + чорний стовп, що гасить провід далі по ланцюгу — 🥉.
-- Заборона самоперетину проводу — 📎 (перетин відрізків).
-- Перемотка як стек точок проводу — 📎.
+- Заборона самоперетину проводу — 🌳 (перетин відрізків).
+- Перемотка як стек точок проводу — 🌳.
 - Дискретна версія на сітці (стовпи у вузлах, провід по ребрах) — 🥉 як задача для студента.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `self-collision` (провід не перетинає себе) · `impassable-cells` (стіни, найближче) · `reach-exit` · `party-switch` · `rewind` · `restart-level` · `undo-redo` · `level-bank` · `completion-detection` · `achievements-window` · `settings-window` · `game-screen`.
 - Уже запропоновано: `+tether-line` (Libble Rabble) · `+hold-to-restart`.
 - **Нема** → пропозиції карток:
-  - `+touch-count-node` «Вузол вмикається після N дотиків лінії» · entities/state · 📎 · слот {n}.
-  - `+power-cut-node` «Вузол гасить живлення лінії далі» · entities/interact · 📎.
-  - `+tether-recolor` «Вузол перефарбовує лінію» · entities/state · 🌱.
+  - `+touch-count-node` «Вузол вмикається після N дотиків лінії» · entities/state · 🌳 · слот {n}.
+  - `+power-cut-node` «Вузол гасить живлення лінії далі» · entities/interact · 🌳.
+  - `+tether-recolor` «Вузол перефарбовує лінію» · entities/state · ☘️.
   - `+winding-direction` «Зараховується лише обхід за / проти годинникової» · game-logic/constraints · 🥉.
-  - `+linked-node-door` «Пара засвічених вузлів відчиняє двері» · entities/interact · 🌱.
-  - `+hint-steps` «Підказка показує кілька наступних кроків» · game-logic/difficulty · 📎.
+  - `+linked-node-door` «Пара засвічених вузлів відчиняє двері» · entities/interact · ☘️.
+  - `+hint-steps` «Підказка показує кілька наступних кроків» · game-logic/difficulty · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:touched` — лінія торкнулась вузла (тут записано як `contact(filament, pillar)`).

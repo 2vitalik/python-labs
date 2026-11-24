@@ -94,10 +94,10 @@ date: 2026-11-02
 - **Осі варіацій**: форма кімнат (прямокутник / поліоміно) · що рахує число (чорні / розмір білої області) · обмеження відрізка (межі / кімнати / нема) · симетрія всередині кімнати.
 
 ## Цікавинки для курсу
-- Квота чорних у кімнаті — 🌱 (`+region-quota`).
-- Заборона сусідства чорних + звʼязність білих — 🌱 + 📎 (спільний «двигун» Hitori, Kurodoko, Heyawake).
-- Перевірка білих відрізків: пройти рядок, розбити на білі серії, порахувати перетнуті межі кімнат — 📎 (потрібна модель кімнат як мапа клітинка → id).
-- Модель кімнат із ребер (товсті межі → id регіонів через flood fill) — 📎.
+- Квота чорних у кімнаті — ☘️ (`+region-quota`).
+- Заборона сусідства чорних + звʼязність білих — ☘️ + 🌳 (спільний «двигун» Hitori, Kurodoko, Heyawake).
+- Перевірка білих відрізків: пройти рядок, розбити на білі серії, порахувати перетнуті межі кімнат — 🌳 (потрібна модель кімнат як мапа клітинка → id).
+- Модель кімнат із ребер (товсті межі → id регіонів через flood fill) — 🌳.
 - Розвʼязувач: локальні правила + «точка розрізу білих» + шахові патерни — 🥇.
 - Генератор з унікальним розвʼязком і NP-повнотою (Holzer, Ruepp 2007) — 👑.
 
@@ -105,8 +105,8 @@ date: 2026-11-02
 - Є: `markup-validity` ↔ коди помилок · `completion-detection`, `satisfy-constraints` · `cell-click` ↔ фарба/крапка · `reachability-check` ↔ звʼязність білих · `level-solver`, `unique-puzzle-generation` · `level-bank` · `import-open-formats` ↔ puzz.link URL · `in-game-editor` ↔ edit mode.
 - Перевикористано: `+undo-redo`, `+cell-shade-toggle`, `+dot-mark`, `+no-adjacent-check` (Hitori, Yajilin), `+global-connectivity` (Tatham, Hitori), `+region-quota` (Star Battle; тут N своє для кожної кімнати), `+irregular-regions` (Heyawacky).
 - **Нема** → пропозиції карток:
-  - `+white-run-border-limit` «Біла серія в лінії перетинає ≤ K меж регіонів» · game-logic/constraints · 📎 · слот {max_borders: 1, measure: borders|rooms}.
-  - `+room-symmetry-check` «Розмітка в регіоні симетрична відносно його центру» · game-logic/constraints · 📎 · слот {symmetry: rot180|mirror} — Symmetry Heyawake.
+  - `+white-run-border-limit` «Біла серія в лінії перетинає ≤ K меж регіонів» · game-logic/constraints · 🌳 · слот {max_borders: 1, measure: borders|rooms}.
+  - `+room-symmetry-check` «Розмітка в регіоні симетрична відносно його центру» · game-logic/constraints · 🌳 · слот {symmetry: rot180|mirror} — Symmetry Heyawake.
 
 ## Пропозиції до словників
 - `+cond:run_rooms` — скільки регіонів охоплює неперервна серія клітинок одного стану в рядку/стовпці.

@@ -102,21 +102,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Зсунуті фази: поки один рухає, інший стріляє — 🥉 (два гравці в одному тіку з різними легальними діями).
-- Розділений екран з двома курсорами і двома вʼюпортами — 📎.
-- Рух відбувається, лише якщо юніт пережив чужу фазу атаки — 📎.
-- Енергія фабрик із сировини, яку треба довезти — 📎.
-- Перемога «піхота в штаб» поруч із «знищ усіх» — 🌱.
-- Паролі мап кампанії — 🌱.
+- Розділений екран з двома курсорами і двома вʼюпортами — 🌳.
+- Рух відбувається, лише якщо юніт пережив чужу фазу атаки — 🌳.
+- Енергія фабрик із сировини, яку треба довезти — 🌳.
+- Перемога «піхота в штаб» поруч із «знищ усіх» — ☘️.
+- Паролі мап кампанії — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ сила загону · `melee-vs-ranged` ↔ артилерія · `piece-move-patterns` ↔ суша/море/повітря · `legal-move-highlight` · `destroy-all-enemies` · `ai-opponent` · `simultaneous-versus` ↔ обидва діють одночасно · `level-password` · `sequential-levels` · `save-game` · `fog-of-war` (?) · `unit-xp-skills` ↔ досвід · `round-currency` ↔ енергія · `collect-quota` ↔ сировина · `cursor-place`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render`, `+split-screen-versus`, `+phase-cycle`, `+unit-production`, `+capture-property`, `+strength-points`, `+terrain-move-cost`, `+terrain-defense`, `+fuel-ammo`, `+mount-transport`, `+air-ground-layers` — уже в корпусі.
   - `+offset-phases` «Зсунуті фази: Рух одного ‖ Дія іншого» · game-logic/opponent · 🥉.
-  - `+capture-hq-win` «Піхота у ворожому штабі — перемога» · game-logic/win · 🌱.
-  - `+repair-depot` «Депо ремонтує за енергію» · entities/state · 🌱.
-  - `+energy-crystals` «Сировина на мапі живить фабрики» · game-logic/economy · 📎.
-  - `+combat-animation` «Окрема сцена поєдинку» · interface/render · 📎.
+  - `+capture-hq-win` «Піхота у ворожому штабі — перемога» · game-logic/win · ☘️.
+  - `+repair-depot` «Депо ремонтує за енергію» · entities/state · ☘️.
+  - `+energy-crystals` «Сировина на мапі живить фабрики» · game-logic/economy · 🌳.
+  - `+combat-animation` «Окрема сцена поєдинку» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+cond:phase` — поточна фаза гравця (рух чи дія).

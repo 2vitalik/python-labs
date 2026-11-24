@@ -125,24 +125,24 @@ date: 2026-11-19
 - Три стани сигналу, поширення на клітину за тік, розряд відʼєднаного сегмента й коротке замикання — 🥈: флуд із конфліктом джерел.
 - Розпізнавання MOS як 3D-шаблону зі спільними блоками сусідів — 🥇.
 - Затримки 3 / 4 / 100 тіків і перевірка «схема стабільна» перед порівнянням — 🥉.
-- Валідатор таблиці істинності з `any` і фазою PWR — 📎.
-- Чотири метрики, пʼять оцінок з порогами 1.3× / 0.9× / рекорд, оцінка чипа = floor(середнього) — 📎.
+- Валідатор таблиці істинності з `any` і фазою PWR — 🌳.
+- Чотири метрики, пʼять оцінок з порогами 1.3× / 0.9× / рекорд, оцінка чипа = floor(середнього) — 🌳.
 - Проба як точка зупинки за даними — 🥉.
 - Blueprints: копіювання з віддзеркаленням X / Z і поворотом R на 3D-сітці — 🥉.
-- Термінали з командами status / modelchip / fabricate / reboot як мета-шар — 🌱.
+- Термінали з командами status / modelchip / fabricate / reboot як мета-шар — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ блок кліком · `multi-select` ↔ рамка й куб · `editor-draw-tools` ↔ лінія «Г», площина · `undo-redo` · `step-execution` ↔ пуск / крок / швидкість · `save-multi-slot` ↔ 5 слотів · `save-autosave` ↔ кожні 60 с · `sequential-levels` / `level-unlock` / `level-select` ↔ modelchip · `leaderboard` ↔ рейтинги сайту · `game-screen` · `tutorial-window` ↔ навчальні стадії · `player-camera` ↔ камера кристала · `keyboard-controls` / `controls-remap` · `language-picker` ↔ 8 мов.
 - **Нема** → пропозиції карток:
   - `+propagation-delay` «Сигнал іде на клітину за тік, ключ вмикається з затримкою» · entities/interact · 🥉 · слоти {wire: 1 тік/клітина, nmos: 3, pmos: 4}.
-  - `+short-circuit-error` «Зіткнення 0 і 1 — стан помилки» · game-logic/constraints · 📎.
-  - `+floating-gate-decay` «Нейтральний затвор гасне за N тіків» · entities/state · 📎 · слот {decay: 100}.
-  - `+stable-state-check` «Перевірка лише після стабілізації» · game-logic/win · 📎.
-  - `+metric-grades` «Пʼять оцінок за метрикою з порогами» · game-logic/score · 🌱.
+  - `+short-circuit-error` «Зіткнення 0 і 1 — стан помилки» · game-logic/constraints · 🌳.
+  - `+floating-gate-decay` «Нейтральний затвор гасне за N тіків» · entities/state · 🌳 · слот {decay: 100}.
+  - `+stable-state-check` «Перевірка лише після стабілізації» · game-logic/win · 🌳.
+  - `+metric-grades` «Пʼять оцінок за метрикою з порогами» · game-logic/score · ☘️.
   - `+probe-breakpoint` «Проба-індикатор із паузою за значенням» · interface/hud · 🥉.
-  - `+clock-source` «Генератор тактового сигналу» · entities/spawn · 🌱; `+power-up-phase` «Фаза ініціалізації до тесту» · game-logic · 📎.
-  - `+terminal-commands` «Текстові команди машин у світі» · interface/input · 📎; `+reference-schematic` «Еталонна схема поруч» · interface/hud · 🌱.
-  - `+weekly-gauntlet` «Тижневий турнір з динамічними порогами» · interface/results · 🥉; `+auto-resize-die` «Поле росте при будові, стискається після» · entities/legality · 🌱.
+  - `+clock-source` «Генератор тактового сигналу» · entities/spawn · ☘️; `+power-up-phase` «Фаза ініціалізації до тесту» · game-logic · 🌳.
+  - `+terminal-commands` «Текстові команди машин у світі» · interface/input · 🌳; `+reference-schematic` «Еталонна схема поруч» · interface/hud · ☘️.
+  - `+weekly-gauntlet` «Тижневий турнір з динамічними порогами» · interface/results · 🥉; `+auto-resize-die` «Поле росте при будові, стискається після» · entities/legality · ☘️.
   - Повтори: `+signal-propagation`, `+transistor-crossing`, `+layer-via`, `+edge-io-pins` (KOHCTPYKTOP), `+io-test-streams`, `+solution-metrics`, `+blueprints`, `+sandbox-mode`.
 
 ## Пропозиції до словників

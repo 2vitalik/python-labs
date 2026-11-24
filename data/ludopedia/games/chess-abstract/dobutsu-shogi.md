@@ -96,17 +96,17 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Найменша гра з рукою й дропами — перший крок до шогі: 5 типів, 12 клітин — 🥉.
-- Try-перевірка: після ходу лева на дальній ряд згенерувати відповіді суперника й перевірити, чи бʼє хтось лева — 📎.
+- Try-перевірка: після ходу лева на дальній ряд згенерувати відповіді суперника й перевірити, чи бʼє хтось лева — 🌳.
 - Повний розвʼязувач ретроградним аналізом (~2,5·10⁸ досяжних позицій, компактний індекс позиції з рукою) — 🥇.
 - Minimax з таблицею транспозицій і детектором повторень на 3×4 — 🥈.
-- Порівняння «лишити короля під шахом можна» vs «заборонено» як перемикач правил — 📎.
+- Порівняння «лишити короля під шахом можна» vs «заборонено» як перемикач правил — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ 5 типів · `piece-capture` · `piece-drop` + `pocket` ↔ рука · `pawn-promotion` ↔ курча → курка · `repetition-draw` ↔ 3 повторення · `legal-move-highlight`, `selection-highlight`, `last-move-highlight` · `cell-click`, `drag-drop-piece` · `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-minimax` · `online-multiplayer` · `level-solver` ↔ розвʼязок · `game-screen`, `main-menu`, `end-screen`, `help-window`, `tutorial-window` · `state-as-data`, `unit-tests`.
 - **Нема** → пропозиції карток:
   - `+king-capture-win` (див. chess-rule-twists.md) — Catch.
   - `+reach-row-win` (див. checkers.md) — Try, але з умовою безпеки.
-  - `+royal-try` «Трай: король на дальньому ряду, не під ударом» · game-logic/win · 📎 · слоти {row, safe: bool}.
+  - `+royal-try` «Трай: король на дальньому ряду, не під ударом» · game-logic/win · 🌳 · слоти {row, safe: bool}.
   - `+dead-square-allowed` (див. shogi-rule-twists.md) — курча на дальньому ряду.
   - `+retrograde-solver` «Ретроградний розвʼязок усієї гри» · levels/solvability · 🥇 · слоти {index, max_ply}.
 

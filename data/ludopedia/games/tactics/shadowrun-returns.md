@@ -115,11 +115,11 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Два поля з різним темпом (3:1) і спільним станом — 🥈: два цикли тіків з синхронізацією.
 - Вкладене поле: вузол Матриці перемикає двері/турель у реальному світі — 🥉 (звʼязок сутностей між мапами).
-- Шкода спершу в «щит-деку» (IP), потім у HP; окремий тип атаки в обхід — 📎.
-- Поріг тривоги: кожна дія додає, перевищення спавнить сильного ворога — 🌱.
-- Дух з ймовірністю бунту, що росте з часом і силою — 📎.
-- AP з трьома зброями без витрат на зміну і платною перезарядкою — 🌱.
-- Сейв лише на переходах зон — 🌱 (і чому гравці його не люблять).
+- Шкода спершу в «щит-деку» (IP), потім у HP; окремий тип атаки в обхід — 🌳.
+- Поріг тривоги: кожна дія додає, перевищення спавнить сильного ворога — ☘️.
+- Дух з ймовірністю бунту, що росте з часом і силою — 🌳.
+- AP з трьома зброями без витрат на зміну і платною перезарядкою — ☘️.
+- Сейв лише на переходах зон — ☘️ (і чому гравці його не люблять).
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `inventory-items` · `fog-of-war` · `ai-opponent` · `reachable-highlight` / `path-preview` / `hover-highlight` · `in-game-editor` ↔ Shadowrun Editor · `level-exchange` ↔ Workshop · `save-game` / `checkpoint` ↔ сейви на переходах · `character-select` ↔ створення персонажа · `difficulty-levels` · `permadeath` ↔ смерть найманця (?).
@@ -128,13 +128,13 @@ date: 2026-11-09
   - `+cover-system`, `+hit-chance` (з XCOM, Wesnoth).
   - `+nested-battlefield` «Вкладене поле зі своїми сутностями» · levels/format · 🥈 · слот {entry: jack_point}.
   - `+time-ratio-fields` «Різний темп двох полів» · game-logic/opponent · 🥈 · слот {ratio: 3}.
-  - `+inert-body` «Тіло без керування, поки дух/розум деінде» · entities/state · 📎.
-  - `+alarm-threshold` «Шкала тривоги з порогом» · game-logic/waves · 🌱 · слот {threshold}.
+  - `+inert-body` «Тіло без керування, поки дух/розум деінде» · entities/state · 🌳.
+  - `+alarm-threshold` «Шкала тривоги з порогом» · game-logic/waves · ☘️ · слот {threshold}.
   - `+summon-ally` «Закликаний союзник із ризиком бунту» · entities/spawn · 🥉.
-  - `+drone-control` «Друге тіло за AP власника» · entities/move · 📎.
-  - `+reload-action` «Перезарядка як дія» · entities/combat · 🌱.
-  - `+classless-skills` «Очки досвіду на будь-які навички» · entities/state · 📎.
-  - `+terminal-hack-switch` «Хакнутий термінал перемикає двері/турелі» · entities/interact · 📎.
+  - `+drone-control` «Друге тіло за AP власника» · entities/move · 🌳.
+  - `+reload-action` «Перезарядка як дія» · entities/combat · ☘️.
+  - `+classless-skills` «Очки досвіду на будь-які навички» · entities/state · 🌳.
+  - `+terminal-hack-switch` «Хакнутий термінал перемикає двері/турелі» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:jack_in(a, point)` / `+trigger:jack_out(a)` — вхід у вкладене поле й вихід.

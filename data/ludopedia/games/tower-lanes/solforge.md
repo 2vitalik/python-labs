@@ -107,22 +107,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Зіграна карта йде у скид рівнем вище, а скид повертається в колоду лише на ранг кожні 4 ходи — «темп прокачки» як модель колоди (deque + discard + reshuffle) — 🥉.
-- 5 з руки → зіграти 2 → решту скинути: вибір і жертва щоходу — 🌱.
-- Кнопка Battle раз за хід у будь-який момент, бʼються і свої, і чужі в наступі — 📎.
-- Бій навпроти в смузі + шкода героєві з порожньої смуги, порядок зліва направо — 🌱.
-- Mobility X: перестрибнути в порожню смугу до X позицій — 🌱.
-- Consistent: гарантувати карту в перших 20 при перетасовці — 📎 (контрольований shuffle).
+- 5 з руки → зіграти 2 → решту скинути: вибір і жертва щоходу — ☘️.
+- Кнопка Battle раз за хід у будь-який момент, бʼються і свої, і чужі в наступі — 🌳.
+- Бій навпроти в смузі + шкода героєві з порожньої смуги, порядок зліва направо — ☘️.
+- Mobility X: перестрибнути в порожню смугу до X позицій — ☘️.
+- Consistent: гарантувати карту в перших 20 при перетасовці — 🌳 (контрольований shuffle).
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` · `pocket` ↔ рука · `hp-damage` · `piece-capture` ↔ загибель істоти · `status-effects` ↔ Poison, Armor, сон · `ai-opponent`, `online-multiplayer`, `rating-system`, `hot-seat` (фан-клієнт) · `mode-select` · `tutorial-window` · `message-log` ↔ лог фан-клієнта.
 - **Нема** → пропозиції карток:
   - `+lane-grid`, `+deck-draw`, `+deck-builder`, `+card-collection`, `+card-keywords`, `+draft-mode`, `+rarity-copy-limit`, `+retaliation`, `+second-player-compensation` — уже в корпусі.
   - `+card-level-up-on-play` «Зіграна карта повертається в колоду наступним рівнем» · game-logic/economy · 🥉.
-  - `+rank-reshuffle` «Кожні N ходів скид перетасовується в колоду (ранг)» · game-logic/economy · 📎.
-  - `+play-n-of-hand` «З руки в K карт зіграти лише N» · game-logic/legality · 🌱; `+discard-unplayed` «Незігране скидається в кінці ходу» · 🌱.
-  - `+opposed-lane-combat` «Бій лише з фігурою навпроти, порожня смуга — удар по героєві» · entities/combat · 🌱.
+  - `+rank-reshuffle` «Кожні N ходів скид перетасовується в колоду (ранг)» · game-logic/economy · 🌳.
+  - `+play-n-of-hand` «З руки в K карт зіграти лише N» · game-logic/legality · ☘️; `+discard-unplayed` «Незігране скидається в кінці ходу» · ☘️.
+  - `+opposed-lane-combat` «Бій лише з фігурою навпроти, порожня смуга — удар по героєві» · entities/combat · ☘️.
   - `+summoning-sickness`, `+excess-damage-through` — як у TESL (ця пачка).
-  - `+lane-mobility` «Перехід у порожню смугу до X позицій» · entities/move · 🌱; `+spawn-random-empty-lane` · entities/spawn · 🌱.
+  - `+lane-mobility` «Перехід у порожню смугу до X позицій» · entities/move · ☘️; `+spawn-random-empty-lane` · entities/spawn · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:card_played` — повтор; `+trigger:rank_up(side)` — минуло N ходів рангу.

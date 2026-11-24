@@ -121,25 +121,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Штовхання й кидок у клітини з ефектом (вода, лава, пастка, урвище) + AI, що робить те саме — 🥉.
-- Енергія, що відновлюється від бездіяльності (+5 стоячи, +1 лише рухаючись) — 🌱.
-- Backstab +50 % множником за орієнтацією наприкінці ходу і стан «awareness» — 📎.
-- Рух частинами: пройти, вдарити, дорухатись (лишок руху як ресурс) — 📎.
+- Енергія, що відновлюється від бездіяльності (+5 стоячи, +1 лише рухаючись) — ☘️.
+- Backstab +50 % множником за орієнтацією наприкінці ходу і стан «awareness» — 🌳.
+- Рух частинами: пройти, вдарити, дорухатись (лишок руху як ресурс) — 🌳.
 - Будування/руйнування поля: мости, барикади, заморожування річки — 🥉 (тайл як змінний стан).
-- Пастка, яку AI не бачить — асиметрична інформація для AI — 📎.
-- Детермінована шкода з винятком «ухилення проти не-ментальних атак» — 🌱.
+- Пастка, яку AI не бачить — асиметрична інформація для AI — 🌳.
+- Детермінована шкода з винятком «ухилення проти не-ментальних атак» — ☘️.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ shove · `pull-object` ↔ ментальне тягнення · `height-levels` ↔ висоти й урвища · `environment-death` ↔ вода/лава/урвище · `destructible-blocks` ↔ стіни, мости, барикади · `cell-transform` ↔ заморожування води · `floor-types` ↔ вода, лава · `impassable-cells` · `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` (?) · `status-effects` / `temporary-modes` ↔ stun, freeze, blind, burning, mind control · `orientation-state` ↔ орієнтація для backstab · `unit-xp-skills` · `permadeath` (?) · `destroy-all-enemies` · `reach-exit` ↔ клітина відступу · `shop-between-levels` · `inventory-items` · `dungeon-generation` ↔ процедурні підземелля · `difficulty-levels` · `ai-opponent` · `hot-seat` · `in-game-editor` / `level-exchange` ↔ редактор і обмін кампаніями · `reachable-highlight` · `threat-range` · `hover-highlight`.
 - **Нема** → пропозиції карток:
-  - `+backstab-facing` «Удар у спину за орієнтацією цілі» · entities/combat · 📎 · {mult: 1.5}.
-  - `+energy-regen-rest` «Енергія скілів, відновлення від бездіяльності» · game-logic/economy · 🌱 · {rest: 5, move: 1}.
-  - `+split-move` «Рух частинами з дією посередині» · entities/movement · 📎.
-  - `+water-swim` «Вода: плавання з обмеженнями й утопленням» · entities/state · 📎.
-  - `+build-terrain` «Будування мостів і барикад» · entities/terrain · 📎.
-  - `+trap-placement` «Пастки, які ставить гравець» · entities/combat · 📎.
-  - `+always-hit-damage` «Детермінована шкода без кидка» · entities/combat · 🌱.
-  - `+elemental-resistance` «Стихії атак, опори й слабкості» · entities/combat · 📎.
-  - `+extra-turn-grant` «Дати союзнику додатковий хід» · game-logic/turns · 🌱.
+  - `+backstab-facing` «Удар у спину за орієнтацією цілі» · entities/combat · 🌳 · {mult: 1.5}.
+  - `+energy-regen-rest` «Енергія скілів, відновлення від бездіяльності» · game-logic/economy · ☘️ · {rest: 5, move: 1}.
+  - `+split-move` «Рух частинами з дією посередині» · entities/movement · 🌳.
+  - `+water-swim` «Вода: плавання з обмеженнями й утопленням» · entities/state · 🌳.
+  - `+build-terrain` «Будування мостів і барикад» · entities/terrain · 🌳.
+  - `+trap-placement` «Пастки, які ставить гравець» · entities/combat · 🌳.
+  - `+always-hit-damage` «Детермінована шкода без кидка» · entities/combat · ☘️.
+  - `+elemental-resistance` «Стихії атак, опори й слабкості» · entities/combat · 🌳.
+  - `+extra-turn-grant` «Дати союзнику додатковий хід» · game-logic/turns · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:attacked` — юніта обрано ціллю атаки (контратака).

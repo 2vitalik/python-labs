@@ -118,10 +118,10 @@ date: 2026-11-09
 - Осі варіацій: **стохастичність** (детерміновано / слизько 1/3 / дощ 0.8 / примхливий пасажир) · **нагорода** (рідкісна в цілі / −1 за крок / штраф за обрив) · **кінець при помилці** (ополонка — кінець / обрив — на старт) · **стіни** (клітини / тонкі між клітинами).
 
 ## Цікавинки для курсу
-- Своє «озеро» з `reset/step` і текстовим рендером за 50 рядків — 🌱.
-- Слизький рух: розподіл «1/3 прямо, по 1/3 убік» як таблиця переходів — 📎.
-- Taxi: кодування стану в одне число й назад (`encode/decode`) — 📎.
-- Тонкі стіни між клітинами в мапі з символів `|` і `:` — 📎.
+- Своє «озеро» з `reset/step` і текстовим рендером за 50 рядків — ☘️.
+- Слизький рух: розподіл «1/3 прямо, по 1/3 убік» як таблиця переходів — 🌳.
+- Taxi: кодування стану в одне число й назад (`encode/decode`) — 🌳.
+- Тонкі стіни між клітинами в мапі з символів `|` і `:` — 🌳.
 - Value iteration за таблицею `P` і порівняння з Q-learning — 🥈.
 - Генератор випадкового озера з перевіркою досяжності (DFS) — 🥉.
 - SARSA проти Q-learning на CliffWalking: «безпечна» і «ризикована» стежки — 🥇.
@@ -130,15 +130,15 @@ date: 2026-11-09
 - Є: `command-program` (агент — програма) · `move-4dir` · `impassable-cells` (тонкі стіни Taxi) · `environment-death` (ополонка) · `reach-exit` · `item-pickup` (пасажир) · `event-points` (+20, −10, −1, −100) · `floor-types` (лід / ополонка / обрив) · `respawn` (обрив → старт) · `maze-generation` (випадкове озеро) · `reachability-check` (гарантований шлях) · `seed-share` · `rule-variants` · `level-from-txt` (мапа з рядків) · `console-render` / `gui-render` / `logic-render-split` · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+agent-program-interface` — з [wumpus-world](wumpus-world.md), підтвердження.
-  - `+slippery-move` «Хід у задуманий бік з імовірністю p, інакше вбік» · entities/move · 📎.
+  - `+slippery-move` «Хід у задуманий бік з імовірністю p, інакше вбік» · entities/move · 🌳.
   - `+transition-table` «Модель світу як таблиця P[s][a]» · code/architecture · 🥉.
-  - `+state-index-encoding` «Стан гри — одне ціле число (mixed radix)» · code/architecture · 📎.
-  - `+reward-per-step` «Кожен крок −1, щоб квапити» · game-logic/score · 🌱.
-  - `+thin-walls` «Стіни на ребрах між клітинами» · entities/legality · 📎.
-  - `+action-mask` «Маска дій, що змінять стан» · interface/hud · 🌱.
+  - `+state-index-encoding` «Стан гри — одне ціле число (mixed radix)» · code/architecture · 🌳.
+  - `+reward-per-step` «Кожен крок −1, щоб квапити» · game-logic/score · ☘️.
+  - `+thin-walls` «Стіни на ребрах між клітинами» · entities/legality · 🌳.
+  - `+action-mask` «Маска дій, що змінять стан» · interface/hud · ☘️.
   - `+step-limit-truncation` — з [minigrid](minigrid.md), підтвердження.
-  - `+fall-resets-to-start` «Пастка повертає на старт зі штрафом, без кінця гри» · entities/interact · 🌱.
-  - `+passenger-delivery` «Забрати сутність в одній зоні й висадити в іншій» · game-logic/goals · 📎.
+  - `+fall-resets-to-start` «Пастка повертає на старт зі штрафом, без кінця гри» · entities/interact · ☘️.
+  - `+passenger-delivery` «Забрати сутність в одній зоні й висадити в іншій» · game-logic/goals · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:step_done`, `+trigger:truncated(max_steps)`, `+effect:reward(r)` — підтвердження з minigrid / wumpus-world.

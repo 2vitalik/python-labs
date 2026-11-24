@@ -123,10 +123,10 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Бій фазами ініціативи N → 0 з одночасною дією й відкладеним зняттям знищених — 🥉 (двофазне оновлення стану: спершу всі шкоди, потім видалення).
 - Постріл-промінь уздовж однієї з 6 гексових осей, крізь своїх, до першого ворога; броня — за гранню, звідки прийшов — 🥉 (кубічні координати гекса + зворотний напрям).
-- Тайл з орієнтацією: значки на 6 гранях і перерахунок під час повороту — 📎.
+- Тайл з орієнтацією: значки на 6 гранях і перерахунок під час повороту — 🌳.
 - Сітки, що скасовують одна одну, і замкнені кола сіток — 🥈 (розвʼязання залежностей у графі «хто кого спутав», пошук циклів).
-- Модулі зі стрілками зʼєднання, бафи сумуються, медик гасить одну атаку — 📎.
-- «Добери до 3 — скинь 1» + Unlucky Draw + фінальний бій після кінця колоди — 🌱.
+- Модулі зі стрілками зʼєднання, бафи сумуються, медик гасить одну атаку — 🌳.
+- «Добери до 3 — скинь 1» + Unlucky Draw + фінальний бій після кінця колоди — ☘️.
 - AI, що симулює бій для кожного варіанта викладання й повороту, — 🥇 (пошук за 19 гексами × 6 поворотів × тайли руки).
 
 ## Мапа на каталог
@@ -134,14 +134,14 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+initiative-order` «Фази ініціативи з одночасністю» · game-logic/opponent · 🥉 · слот {max_initiative: 4, simultaneous: true, removal: end_of_phase}.
   - `+multi-initiative` — кілька значків ініціативи = атака в кожній з фаз.
-  - `+battle-trigger-tile` «Бій за тригером» · game-logic/opponent · 📎 · слот {triggers: [battle_tile, board_full, deck_end]}.
-  - `+draw-n-discard-one` «Добери N — скинь 1» · game-logic/random · 🌱 · слот {hand: 3, discard: 1, redraw_if_all_instant}.
+  - `+battle-trigger-tile` «Бій за тригером» · game-logic/opponent · 🌳 · слот {triggers: [battle_tile, board_full, deck_end]}.
+  - `+draw-n-discard-one` «Добери N — скинь 1» · game-logic/random · ☘️ · слот {hand: 3, discard: 1, redraw_if_all_instant}.
   - `+instant-action-tile` — тайл-дія, що не лишається на полі (снайпер, граната, рух, відкидання).
-  - `+directional-attacks` «Стрілки атак на гранях фігури» · entities/combat · 📎 · слот {sides: 6}; `+armor-by-facing` (Steel Panthers) — броня гранню.
+  - `+directional-attacks` «Стрілки атак на гранях фігури» · entities/combat · 🌳 · слот {sides: 6}; `+armor-by-facing` (Steel Panthers) — броня гранню.
   - `+net-disable` «Сітка: вимкнути фігуру» · entities/state · 🥈 · слот {mutual_cancel, cycles}.
-  - `+module-adjacency-buff` «Модуль-баф сусідів» · entities/state · 📎.
+  - `+module-adjacency-buff` «Модуль-баф сусідів» · entities/state · 🌳.
   - `+knockback` (корпус) — відкидання на 1 гекс із вибором клітини власником.
-  - `+hq-health-victory` «ОЗ штабу як рахунок» · game-logic/win · 🌱.
+  - `+hq-health-victory` «ОЗ штабу як рахунок» · game-logic/win · ☘️.
   - `+board-full-trigger`, `+final-battle-on-deck-end` — тригери кінця/бою; `+asymmetric-sides` — армії з різними наборами тайлів; `+hex-grid-render`, `+deck-draw`.
 
 ## Пропозиції до словників

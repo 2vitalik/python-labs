@@ -104,10 +104,10 @@ date: 2026-11-09
   - інформація: туман у радіусі / повна.
 
 ## Цікавинки для курсу
-- Тор з евклідовою відстанню «через край» і огляд radius² з обгортанням — 📎.
+- Тор з евклідовою відстанню «через край» і огляд radius² з обгортанням — 🌳.
 - Focus-бій: для кожної мурахи — кількість ворогів у радіусі, смерть порівнянням з мінімумом серед ворогів, усі смерті одночасно — 🥇 (легко зробити порядкозалежним і зламати).
 - Одночасне застосування наказів: «у клітині >1 мурахи → усі гинуть», накази на їжу/воду блокуються — 🥉.
-- Спавн з мурашника, найдавніше торканого, ≤1 за хід; збір їжі лише без конкурентів — 📎.
+- Спавн з мурашника, найдавніше торканого, ≤1 за хід; збір їжі лише без конкурентів — 🌳.
 - Cutoff-и: 85 % популяції 150 ходів, rank stabilized (найкращий/найгірший сценарій очок) — 🥈.
 - Суддя + два студентські боти через stdin/stdout з лімітом часу і реплеєм — 🥈: готова лабораторна «турнір ботів».
 - Бот: BFS від їжі/ворожих мурашників по тору, розподіл цілей між мурахами, бій групами — 🥇.
@@ -116,8 +116,8 @@ date: 2026-11-09
 - Є: `command-program` ↔ бот; `move-4dir`; `wrap-edges` ↔ тор; `impassable-cells` ↔ вода; `fog-of-war` ↔ огляд radius²; `spawner-entity` + `spawn-points` ↔ мурашники; `item-pickup` + `collect-quota` ↔ їжа → мурахи; `piece-capture` ↔ бій без HP; `chase-bfs` + `ai-greedy` + `realtime-ai` ↔ стратегії ботів; `move-timer` ↔ turntime; `replay` + `replay-window` ↔ візуалізатор; `level-from-txt` + `maze-generation` + `map-validation` ↔ карти; `rating-system` + `leaderboard`; `state-as-data` ↔ протокол; `fixture-level-tests` ↔ test_bot.
 - **Нема** → пропозиції карток (частину вже просив `bot-arenas.md`):
   - `+focus-battle-resolution`, `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+swarm-same-program`, `+local-referee`, `+cutoff-rules`, `+symmetric-map-generation` — уже запропоновані.
-  - `+collision-kills-all` «Кілька юнітів в одній клітині — гинуть усі» · entities/death · 📎.
-  - `+contested-food-destroyed` «Спірний ресурс знищується» · game-logic/economy · 🌱.
+  - `+collision-kills-all` «Кілька юнітів в одній клітині — гинуть усі» · entities/death · 🌳.
+  - `+contested-food-destroyed` «Спірний ресурс знищується» · game-logic/economy · ☘️.
   - `+rank-stabilized-cutoff` «Кінець, коли ранг уже не зміниться» · game-logic/win · 🥈.
 
 ## Пропозиції до словників

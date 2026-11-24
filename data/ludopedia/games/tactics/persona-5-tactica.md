@@ -132,27 +132,27 @@ date: 2026-11-09
 - **Осі варіацій**: додатковий хід — за Down поза укриттям (P5T) / за вбивство / нема · атака формацією — трикутник з трьох (P5T) / pincer з двох ([Triangle Strategy](triangle-strategy.md)) / союзник у лінії огляду ([Metal Slug Tactics](metal-slug-tactics.md)) · закляття — шкода стихією / дебаф-переміщення (P5T).
 
 ## Цікавинки для курсу
-- Down → 1 MORE з винятками (вже збитий, в укритті, Shielder спереду, Revenger до контратаки, бос) — 📎: стан + таблиця імунітетів.
+- Down → 1 MORE з винятками (вже збитий, в укритті, Shielder спереду, Revenger до контратаки, бос) — 🌳: стан + таблиця імунітетів.
 - Triple Threat: перевірка «точка в трикутнику з трьох клітин героїв» і шкода всім усередині — 🥉 (геометрія на сітці).
 - Закляття-переміщення: штовхнути в напрямку атаки / від кастера / стягнути вир / заманити в обхід перешкод (BFS до кастера) — 🥉 за набір.
-- Вільний рух до атаки: хід героя фіксується лише дією, до того позицію можна міняти — 🌱.
-- Charge за пропуск дії і Voltage-шкала загону — 📎.
-- Камера спостереження: зона, вхід у яку спавнить ворогів — 🌱.
+- Вільний рух до атаки: хід героя фіксується лише дією, до того позицію можна міняти — ☘️.
+- Charge за пропуск дії і Voltage-шкала загону — 🌳.
+- Камера спостереження: зона, вхід у яку спавнить ворогів — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `legal-move-highlight` + `reachable-highlight` · `path-preview` · `threat-range` · `height-levels` · `status-effects` (Burn, Freeze, Shock…) · `explode-area` (бочки, площа заклять) · `spawner-entity` (камера) · `button-toggle` (ліфт) · `destroy-all-enemies` · `reach-exit` · `ai-opponent` · `character-select` · `level-select` · `sequential-levels` · `achievements-window`; вікно `dialogue-window` — з `vocab/windows.md`.
 - **Нема** → пропозиції карток:
-  - `+extra-turn-on-down` «Збий — отримай ще дію» · game-logic/turns · 📎 · слот {immune: list}.
+  - `+extra-turn-on-down` «Збий — отримай ще дію» · game-logic/turns · 🌳 · слот {immune: list}.
   - `+triangle-formation-attack` «Атака площею трикутника з трьох союзників» · entities/combat · 🥉.
-  - `+knock-off-height` «Скинути з висоти: падіння + бонус» · entities/legality · 📎.
-  - `+follow-up-attack` «Союзник добиває поруч із місцем падіння» · entities/combat · 🌱.
-  - `+free-move-until-act` «Рух не фіксується до дії» · game-logic/turns · 🌱.
-  - `+charge-on-wait` «Пропуск дії заряджає наступну» · entities/state · 🌱.
+  - `+knock-off-height` «Скинути з висоти: падіння + бонус» · entities/legality · 🌳.
+  - `+follow-up-attack` «Союзник добиває поруч із місцем падіння» · entities/combat · ☘️.
+  - `+free-move-until-act` «Рух не фіксується до дії» · game-logic/turns · ☘️.
+  - `+charge-on-wait` «Пропуск дії заряджає наступну» · entities/state · ☘️.
   - `+status-displacement` «Дебаф, що переміщує ціль (здути, стягнути, заманити)» · entities/move · 🥉 · слот {mode: push|pull|lure|random}.
-  - `+team-gauge-ultimate` «Спільна шкала загону відкриває унікальну дію» · entities/state · 📎.
+  - `+team-gauge-ultimate` «Спільна шкала загону відкриває унікальну дію» · entities/state · 🌳.
   - `+sub-persona-equip` / `+persona-fusion` «Друга душа з навичками; злиття двох у нову» · game-logic/progress · 🥉.
-  - `+puzzle-missions` «Квести-головоломки з фіксованою ситуацією» · levels/bank · 📎.
-  - `+carry-item-to-goal` «Донести предмет до цілі» · game-logic/win · 🌱.
+  - `+puzzle-missions` «Квести-головоломки з фіксованою ситуацією» · levels/bank · 🌳.
+  - `+carry-item-to-goal` «Донести предмет до цілі» · game-logic/win · ☘️.
   - `+cover-system` / `+knockback` / `+retaliation` / `+flanking` / `+skill-tree` / `+turn-limit-objectives` / `+new-game-plus` — уже пропоновані корпусом.
 
 ## Пропозиції до словників

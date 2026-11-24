@@ -120,20 +120,20 @@ date: 2026-11-09
   - **зростання бійця**: досвід / **перевертання картки за умовою** / покращення-карти.
 
 ## Цікавинки для курсу
-- Inspire: подієві умови («атакував», «отримав шкоду», «скарб у руках») → перевернути картку на кращі характеристики — 📎.
-- Кубики з символами й умовними успіхами (Flanked/Surrounded залежно від кількості сусідів) — 📎.
+- Inspire: подієві умови («атакував», «отримав шкоду», «скарб у руках») → перевернути картку на кращі характеристики — 🌳.
+- Кубики з символами й умовними успіхами (Flanked/Surrounded залежно від кількості сусідів) — 🌳.
 - Відкидання / overrun / stand fast з порівняння кількості успіхів і критів — 🥉.
 - Крок сили після кожної дії: обидва по черзі грають картки, доки двоє не пасують поспіль — 🥉 (вікно реакцій).
-- Glory як і очки, і бюджет покращень — 🌱.
-- Розбиття нічиєї ланцюжком (живі → скарби в території → Bounty) — 🌱.
-- Розстановка жетонів з обмеженнями (≥ 1 у кожній території, не ближче 2 гексів, не на краю) — 📎.
+- Glory як і очки, і бюджет покращень — ☘️.
+- Розбиття нічиєї ланцюжком (живі → скарби в території → Bounty) — ☘️.
+- Розстановка жетонів з обмеженнями (≥ 1 у кожній території, не ближче 2 гексів, не на краю) — 🌳.
 
 ## Мапа на каталог
 - Є: `line-of-sight-attack` ↔ видимість від центру до центру · `melee-vs-ranged` ↔ Range зброї · `impassable-cells` ↔ заблоковані гекси · `hp-damage` ↔ Health і жетони шкоди · `hot-seat`, `online-multiplayer`, `ai-opponent` (цифрова) · `character-select` ↔ ворбенд · `placement-screen` ↔ розстановка · `pocket` ↔ рука карт.
 - **Нема** → пропозиції карток:
-  - `+inspire-flip` «Перевернути картку бійця за умовою» · entities/state · 📎 · слот {condition, uninspire: bool}.
+  - `+inspire-flip` «Перевернути картку бійця за умовою» · entities/state · 🌳 · слот {condition, uninspire: bool}.
   - `+alternating-activation`, `+turn-limit-score` (3 раунди × 4 ходи), `+reactive-cards` (крок сили).
-  - `+secret-objective`, `+surge-scoring` «Ціль зараховується одразу» · game-logic/score · 🌱; `+glory-spend-upgrades`; `+equipment-cards`; `+bounty-glory`.
+  - `+secret-objective`, `+surge-scoring` «Ціль зараховується одразу» · game-logic/score · ☘️; `+glory-spend-upgrades`; `+equipment-cards`; `+bounty-glory`.
   - `+combat-dice-symbols`, `+flanking`, `+knockback`, `+overrun-follow`, `+stand-fast`, `+guard-token`, `+charge-move-attack`, `+stagger-reroll`, `+weapon-abilities`.
   - `+catch-up-initiative` (underdog), `+treasure-tiebreak`, `+delve-flip-token`, `+focus-redraw`, `+roll-off-ranking`, `+deployment-phase`, `+deck-building`, `+draw-to-hand-size`, `+heal`.
 

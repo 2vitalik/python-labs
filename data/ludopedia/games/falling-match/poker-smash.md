@@ -102,25 +102,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Предикат «покерна рука» для лінії 3–9 карт (сет, каре, фул-хаус, стрит, флеш, роял) — 🥉: класифікатор комбінацій на сітці.
-- Обмін з порожнечею — swap-курсор, що «везе» карту в дірку — 📎.
-- Фішки як спільне HP: кожна рука порівну списує з усіх суперників — 📎.
+- Обмін з порожнечею — swap-курсор, що «везе» карту в дірку — 🌳.
+- Фішки як спільне HP: кожна рука порівну списує з усіх суперників — 🌳.
 - Дилер по черзі + сміття лише на непарних ланцюгах — 🥉 (стан матчу, черга ролей).
-- Уповільнення часу за енергію, що відновлюється — 🌱.
-- Challenge Hand: випадкова вимога з таймером і зростаючим бонусом — 📎.
-- Бомба на одну карту з обмеженим запасом, що поповнюється — 🌱.
+- Уповільнення часу за енергію, що відновлюється — ☘️.
+- Challenge Hand: випадкова вимога з таймером і зростаючим бонусом — 🌳.
+- Бомба на одну карту з обмеженим запасом, що поповнюється — ☘️.
 
 ## Мапа на каталог
 - Є: `keyboard-controls` · `gravity-fall` · `chain-reaction` · `combo-multiplier` · `event-points` · `progress-acceleration` · `time-out` (Timed) · `garbage-attack` · `simultaneous-versus` · `online-multiplayer` · `rating-system` (TrueSkill) · `leaderboard` · `score-records` · `game-pause` · `end-screen` · `mode-select` · `theme-select` · `satisfy-constraints` (Puzzle) · `level-bank` (пазли).
 - **Нема** → пропозиції карток:
   - `+rising-stack` · `+manual-row-add` · `+swap-cursor` · `+garbage-adjacent-clear` — ⏳ підтверджую (Panel de Pon).
   - `+poker-hand-match` «Лінія карт зникає, якщо утворює покерну комбінацію» · entities/interact · 🥉 · слоти {hands: [set, quads, full, straight, flush, royal], min: 3}.
-  - `+shape-bonus` «Бонус за кілька збігів одним ходом» · game-logic/score · 🌱.
-  - `+challenge-hand` «Випадкова ціль-збіг на час» · game-logic/score · 📎.
-  - `+slow-time-meter` «Сповільнення за енергію, що відновлюється» · game-logic/difficulty · 🌱.
-  - `+bomb-single-clear` «Лімітована бомба на одну плитку» · entities/interact · 🌱.
-  - `+chip-stack-hp` «Очки = життя; збіг списує їх із суперників» · game-logic/opponent · 📎.
+  - `+shape-bonus` «Бонус за кілька збігів одним ходом» · game-logic/score · ☘️.
+  - `+challenge-hand` «Випадкова ціль-збіг на час» · game-logic/score · 🌳.
+  - `+slow-time-meter` «Сповільнення за енергію, що відновлюється» · game-logic/difficulty · ☘️.
+  - `+bomb-single-clear` «Лімітована бомба на одну плитку» · entities/interact · ☘️.
+  - `+chip-stack-hp` «Очки = життя; збіг списує їх із суперників» · game-logic/opponent · 🌳.
   - `+rotating-dealer` «Роль дилера по черзі: лише він шле сміття» · game-logic/opponent · 🥉.
-  - `+unlock-shop` «Банк очок → розблокування тем і розвʼязків» · game-logic/economy · 📎.
+  - `+unlock-shop` «Банк очок → розблокування тем і розвʼязків» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+cond:poker_hand` — лінія карт утворює покерну комбінацію (Poker Smash; карткові match-гри).

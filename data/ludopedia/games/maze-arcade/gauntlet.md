@@ -114,31 +114,31 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Генератор-спавнер з рівнями міцності, що породжує монстрів свого рівня, — 🥉.
-- Здоровʼя як таймер (тане щосекунди) + їжа як ресурс, за який змагаються союзники, — 📎.
+- Здоровʼя як таймер (тане щосекунди) + їжа як ресурс, за який змагаються союзники, — 🌳.
 - Шість поведінок монстрів: камікадзе, ближній бій, стрільба на лінії, кидок через стіни, невидимість, висмоктування — 🥉 за сімʼю.
-- Зілля «розумна бомба» + постріл у предмет (знищити їжу / підірвати зілля) — 📎.
+- Зілля «розумна бомба» + постріл у предмет (знищити їжу / підірвати зілля) — 🌳.
 - Класи зі статами (броня, сила, магія, швидкість) як дані — 🥉.
 - Спільна камера для 4 гравців — 🥈 (обмеження руху краєм кадру).
-- Пастки, що прибирають стіни, і телепорт до найближчого — 📎.
+- Пастки, що прибирають стіни, і телепорт до найближчого — 🌳.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `impassable-cells` · `projectile-shot` · `shoot-forward` · `melee-vs-ranged` (ближній удар vs постріл, лобери) · `hp-damage` · `item-pickup` · `inventory-items` (ключі, зілля) · `inventory-limit` (?) · `key-and-door` · `reach-exit` · `teleport` (до найближчого) · `chase-player`/`chase-greedy` · `spawn-schedule` (генератори) · `touch-death` · `player-death` · `event-points` · `sequential-levels` · `progress-acceleration` · `player-camera` · `status-panel` · `score-records` · `leaderboard` · `game-screen` · `splash-screen`.
 - **Нема** → пропозиції карток:
   - `+character-classes` «Класи героя зі статами» · entities/state · 🥉 · слоти {armor, shot, melee, magic, speed}.
   - `+destructible-spawner` «Спавнер, якого можна зруйнувати» · entities/spawn · 🥉 · слоти {hp, every}.
-  - `+health-drain` «Здоровʼя тане з часом» · entities/state · 🌱 · слот {rate}.
-  - `+smart-bomb` «Предмет уражає всіх на екрані» · entities/combat · 📎.
-  - `+shoot-items` «Постріл знищує/активує предмет» · entities/interact · 📎.
-  - `+kamikaze-enemy` «Ворог гине разом з ударом» · entities/combat · 🌱.
+  - `+health-drain` «Здоровʼя тане з часом» · entities/state · ☘️ · слот {rate}.
+  - `+smart-bomb` «Предмет уражає всіх на екрані» · entities/combat · 🌳.
+  - `+shoot-items` «Постріл знищує/активує предмет» · entities/interact · 🌳.
+  - `+kamikaze-enemy` «Ворог гине разом з ударом» · entities/combat · ☘️.
   - `+lobbed-projectile` «Кидок через стіни» · entities/combat · 🥉.
-  - `+life-drain-enemy` «Ворог висмоктує HP до ліміту і зникає» · entities/combat · 📎.
-  - `+thief` «Злодій забирає предмети» · entities/interact · 📎 (Chip's Challenge).
-  - `+wall-trap` «Плита прибирає звʼязані стіни» · entities/interact · 📎.
-  - `+multi-exit` «Виходи на різні рівні» · levels/progression · 🌱.
-  - `+stall-exits` «Після затримки все стає виходом» · levels/progression · 🌱 (протилежність Bomberman `+timeout-punisher`).
+  - `+life-drain-enemy` «Ворог висмоктує HP до ліміту і зникає» · entities/combat · 🌳.
+  - `+thief` «Злодій забирає предмети» · entities/interact · 🌳 (Chip's Challenge).
+  - `+wall-trap` «Плита прибирає звʼязані стіни» · entities/interact · 🌳.
+  - `+multi-exit` «Виходи на різні рівні» · levels/progression · ☘️.
+  - `+stall-exits` «Після затримки все стає виходом» · levels/progression · ☘️ (протилежність Bomberman `+timeout-punisher`).
   - `+shared-camera` «Одна камера тримає всіх гравців» · interface/render · 🥈.
-  - `+coin-continue` «Продовження за ресурс із відліком» · game-logic/lose · 📎.
-  - `+stat-upgrade-pickup` «Предмет назавжди підсилює стат» · entities/state · 📎.
+  - `+coin-continue` «Продовження за ресурс із відліком» · game-logic/lose · 🌳.
+  - `+stat-upgrade-pickup` «Предмет назавжди підсилює стат» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:tick` / `timer` — танення HP; `+trigger:hp_zero` — смерть героя; `+trigger:idle` — довго без проходу → стіни-виходи; `+trigger:input` — Fire / Magic.

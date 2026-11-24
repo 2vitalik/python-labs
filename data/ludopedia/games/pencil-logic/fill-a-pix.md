@@ -88,17 +88,17 @@ date: 2026-11-09
 - **Осі варіацій**: окіл (3×3 з собою / 8 сусідів / 4 сусіди / хрест) · видимість (усе / приховано, як сапер) · мета (малюнок / випадкова сітка) · кількість кольорів (1 / кілька (?)).
 
 ## Цікавинки для курсу
-- Підрахунок чорних в околі 3×3 з урахуванням краю — 🌱.
-- Конфлікт підказки: чорних > n або білих > розмір околу − n — 🌱.
-- Розвʼязувач правилом «повний/порожній» до нерухомої точки — 📎; пари перетинних околів (Advanced) — 🥉.
+- Підрахунок чорних в околі 3×3 з урахуванням краю — ☘️.
+- Конфлікт підказки: чорних > n або білих > розмір околу − n — ☘️.
+- Розвʼязувач правилом «повний/порожній» до нерухомої точки — 🌳; пари перетинних околів (Advanced) — 🥉.
 - Генератор з малюнка: підказки з бітмапу, прибирати зайві, доки розвʼязок єдиний (Aggressive generation) — 🥇.
-- Анімація-проявлення малюнка після розвʼязання — 🌱.
+- Анімація-проявлення малюнка після розвʼязання — ☘️.
 
 ## Мапа на каталог
 - Є: `satisfy-constraints`, `markup-validity`, `completion-detection`, `conflict-highlight` · `cell-click`, `keyboard-controls` · `neighbor-count-clue` ↔ число околу (з варіантом «включно з собою») · `dot-mark` ↔ біла · `unique-puzzle-generation`, `no-guess-generation` ↔ «using logic alone» · `difficulty-levels`, `difficulty-rating` ↔ Basic / Advanced · `field-size-picker` (Tatham Custom) · `level-bank` (Conceptis) · `undo-redo`, `seed-share` (Tatham).
 - Перевикористано: `+picture-reveal`, `+drag-paint-line` (з nonogram), `+cell-shade-toggle` (з nurikabe), `+clue-done-mark`.
 - **Нема** → пропозиції карток:
-  - `+self-inclusive-neighborhood` «Окіл підказки включно з її клітинкою» · game-logic/constraints · 🌱 · слот {shape: 3x3|plus|8-neighbors, include_self} — параметр до `neighbor-count-clue`.
+  - `+self-inclusive-neighborhood` «Окіл підказки включно з її клітинкою» · game-logic/constraints · ☘️ · слот {shape: 3x3|plus|8-neighbors, include_self} — параметр до `neighbor-count-clue`.
 
 ## Пропозиції до словників
 - `+cond:count_in_area` — кількість клітинок стану в заданому околі (3×3, хрест) порівняно з n; відрізняється від `adjacent_count` тим, що включає саму клітинку.

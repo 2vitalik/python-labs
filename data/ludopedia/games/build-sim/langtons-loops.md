@@ -99,9 +99,9 @@ date: 2026-11-09
 - Родичі в корпусі: [wireworld](wireworld.md) (сигнали провідником), [langtons-ant](langtons-ant.md) (той самий автор), [game-of-life](game-of-life.md) (реплікатор HighLife), [brians-brain-seeds](brians-brain-seeds.md).
 
 ## Цікавинки для курсу
-- Двіжок таблиці переходів CTRBL з розгортанням 4 поворотів і перевіркою конфліктів — 📎.
+- Двіжок таблиці переходів CTRBL з розгортанням 4 поворотів і перевіркою конфліктів — 🌳.
 - Парсер файла правила + RLE-патерну, запуск петлі: тест «через 151 тік є друга петля, ідентична першій» — 🥉 (fixture-тест).
-- Візуалізація сигналів у ядрі (окремі кольори 4/5/6/7) і лічильник петель у колонії — 📎.
+- Візуалізація сигналів у ядрі (окремі кольори 4/5/6/7) і лічильник петель у колонії — 🌳.
 - Byl's loop: 43 правила — таблицю можна ввести руками й налагодити — 🥉.
 - Детектор мертвих і живих петель у колонії (є гени в ядрі чи ні) — 🥈.
 - Свій реплікатор: спроєктувати петлю з меншим геномом під власну таблицю — 👑.
@@ -109,8 +109,8 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `game-loop` + `game-pause` · `state-as-data` · `level-from-txt` + `import-open-formats` (RLE, файли правил) · `cell-click` + `editor-palette` (8 станів) · `field-scaling` · `rule-variants` (Byl, Chou-Reggia, Evoloop тим самим двіжком) · `logic-render-split` · `unit-tests` + `fixture-level-tests` (період 151).
 - **Нема** → пропозиції карток:
-  - `+rule-table-file` «Правило автомата як таблиця переходів у файлі» · levels/format · 📎 · слоти {n_states, neighbourhood, symmetry}.
-  - `+rotational-symmetry` «Один запис правила діє в усіх поворотах» · game-logic · 🌱.
+  - `+rule-table-file` «Правило автомата як таблиця переходів у файлі» · levels/format · 🌳 · слоти {n_states, neighbourhood, symmetry}.
+  - `+rotational-symmetry` «Один запис правила діє в усіх поворотах» · game-logic · ☘️.
   - `+self-replication` «Конфігурація будує власну копію» · game-logic · 👑 · слоти {genome, period}.
   - Перевикористано: `+cellular-automaton-rule`, `+multi-state-cell`, `+signal-propagation`, `+step-run-speed`, `+pattern-library`.
 

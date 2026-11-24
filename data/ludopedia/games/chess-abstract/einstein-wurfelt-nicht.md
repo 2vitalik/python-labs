@@ -91,19 +91,19 @@ date: 2026-11-09
 - **Осі варіацій**: хто обирає фігуру (гравець / кубик / колір клітини — Kamisado) · кого можна бити (лише ворога / будь-кого) · мета (кут / усіх зняти / обидва) · розстановка (фіксована / вільна / випадкова).
 
 ## Цікавинки для курсу
-- Вибір куба за кидком з правилом «найближчий вищий/нижчий» — 🌱 (гарна вправа на крайні випадки).
-- Генерація ходів: 1–2 куби × 3 напрямки, взяття своїх — 🌱.
+- Вибір куба за кидком з правилом «найближчий вищий/нижчий» — ☘️ (гарна вправа на крайні випадки).
+- Генерація ходів: 1–2 куби × 3 напрямки, взяття своїх — ☘️.
 - AI expectimax: вузли випадковості (6 результатів кидка) між ходами — 🥇; «Schwarz score» (очікувана кількість ходів до кута) як оцінка позиції — 🥉.
 - Повний перебір/ендшпільні таблиці на малій дошці — 🥇.
-- Матч Best of Five з правилом «хто програв, той ходить першим» і кубом подвоєння — 📎.
-- Екран розстановки з «випадково» — 🌱.
+- Матч Best of Five з правилом «хто програв, той ходить першим» і кубом подвоєння — 🌳.
+- Екран розстановки з «випадково» — ☘️.
 
 ## Мапа на каталог
 - Є: `piece-capture` · `reach-exit` ↔ куб у куті суперника · `legal-move-highlight`, `selection-highlight`, `last-move-highlight` · `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-random`, `ai-greedy`, `ai-minimax` · `cell-click`, `drag-drop-piece` · `placement-screen` ↔ розстановка в трикутнику · `async-multiplayer` ↔ Little Golem · `match-setup` · `game-screen`, `main-menu`, `end-screen`, `help-window` · `state-as-data`, `unit-tests`.
 - Наявні пропозиції корпусу: `+die-selects-piece` (див. tetris-link: кубик визначає фігуру) · `+friendly-fire-capture` (бити своїх) · `+capture-all-win` · `+random-setup` (онлайн-розстановка) · `+multi-round-match` (Best of Five, див. [kamisado](kamisado.md)).
 - **Нема** → пропозиції карток:
-  - `+nearest-value-fallback` «Нема фігури з випалим числом — найближча вища чи нижча» · game-logic/opponent · 🌱.
-  - `+doubling-cube` «Куб подвоєння ставки в матчі» · game-logic/score · 📎 · слоти {max: 64}.
+  - `+nearest-value-fallback` «Нема фігури з випалим числом — найближча вища чи нижча» · game-logic/opponent · ☘️.
+  - `+doubling-cube` «Куб подвоєння ставки в матчі» · game-logic/score · 🌳 · слоти {max: 64}.
   - `+ai-expectimax` «AI з вузлами випадковості (кидки)» · game-logic/opponent · 🥇 · слоти {depth, chance_nodes: d6} — дитина `ai-opponent`.
 
 ## Пропозиції до словників

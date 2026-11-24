@@ -84,13 +84,13 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Спільне поле на 4 гравців з одночасним вводом і камінням, що вбиває будь-кого — 🥉.
 - Режими як набір правил перемоги над тим самим двіжком (LDS, команди, площа, перегони, самоцвіт, кредити) — 🥉.
-- Фінальний екран з журналом смертей і причиною («SQUISHED») — 🌱.
+- Фінальний екран з журналом смертей і причиною («SQUISHED») — ☘️.
 - ШІ-суперник у BD-фізиці (не стати під камінь, дістатися самоцвіта) — 🥈.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls`; `dig-terrain` ↔ земля; `gravity-fall` ↔ камені; `environment-death` + `player-death` ↔ SQUISHED; `item-pickup` ↔ самоцвіти; `time-out` ↔ відлік; `ai-opponent` + `realtime-ai` ↔ ШІ; `mode-select` + `match-setup` + `character-select` ↔ налаштування матчу; `end-screen` + `message-log` ↔ GAME OVER і журнал смертей; `main-menu`.
 - Повтори з корпусу: `+shared-field-versus` · `+player-elimination` · `+team-play` · `+territory-capture` (Mycological Melee, (?)) · `+local-referee` (коментатор-«суддя»).
-- **Нема** → `+last-drone-standing` «Перемагає останній живий гравець / команда» · game-logic/win · 🌱.
+- **Нема** → `+last-drone-standing` «Перемагає останній живий гравець / команда» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+window:match-results` — фінал матчу: тип, час, команди, журнал смертей, переможець (ширше за `end-screen` одного гравця).

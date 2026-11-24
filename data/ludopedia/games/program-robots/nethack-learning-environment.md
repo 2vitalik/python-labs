@@ -108,10 +108,10 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 - Осі варіацій: **простір дій** (8 напрямків / 23 / 75 / 98 клавіш); **спостереження** (гліфи / символи / пікселі / текст / обрізка); **нагорода** (рахунок / подія / золото / дослідження); **рівні** (повна гра / des-файл / генератор).
 
 ## Цікавинки для курсу
-- Обгортка «гра → середовище»: `reset/step/render`, словник спостережень, статус кінця епізоду — 📎.
+- Обгортка «гра → середовище»: `reset/step/render`, словник спостережень, статус кінця епізоду — 🌳.
 - Парсер міні-des-файлу (`MAP`, `MONSTER`, `OBJECT`, `IF[50%]`) у власну клітинну гру — 🥉.
-- `RewardManager`: події з нагородою й прапорцем «обовʼязкова для кінця» — 📎.
-- Штраф «застиглих» кроків і обрив «без прогресу» як захист від зациклення агента — 🌱.
+- `RewardManager`: події з нагородою й прапорцем «обовʼязкова для кінця» — 🌳.
+- Штраф «застиглих» кроків і обрив «без прогресу» як захист від зациклення агента — ☘️.
 - Бот на правилах для MiniHack-Room/Corridor: BFS по видимій карті, пошук прихованих дверей `SEARCH` — 🥈.
 - Rog-O-Matic-подібна експертна система, що читає 24 × 80 і грає справжній роглайк — 👑.
 
@@ -119,14 +119,14 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 - Є: `move-8dir` · `fog-of-war` · `dungeon-generation` · `maze-generation` (`MAZEWALK`, MazeWalk) · `stairs-levels` · `item-identification` · `hunger-clock` · `permadeath` · `inventory`, `inventory-items` · `key-and-door` (KeyRoom, замкнені двері) · `push-object` (валуни River) · `environment-death` (лава, вода) · `touch-death` · `level-from-txt` (`MAP … ENDMAP`) · `seed-share` · `keyboard-controls` (`nle-play`) · `console-render` · `gui-render` (`mh-guiplay`, пікселі) · `replay` (ttyrec) · `ai-random` (`--mode random`) · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+agent-program-interface`, `+step-limit-truncation`, `+egocentric-view`, `+observation-wrappers` — з [minigrid](minigrid.md).
-  - `+action-subset` «Обрізаний набір дій під завдання (8 напрямків + 3 команди)» · code/architecture · 🌱.
-  - `+auto-skip-prompts` «Середовище саме проходить меню й --More--» · code/architecture · 📎.
-  - `+reward-from-score-delta` «Нагорода = приріст внутрішнього рахунку гри» · game-logic/score · 🌱.
-  - `+frozen-step-penalty` «Штраф за кроки, що не рухають ігровий час» · game-logic/score · 🌱.
-  - `+no-progress-abort` «Обрив епізоду, якщо N кроків нема прогресу» · game-logic/lose · 🌱.
+  - `+action-subset` «Обрізаний набір дій під завдання (8 напрямків + 3 команди)» · code/architecture · ☘️.
+  - `+auto-skip-prompts` «Середовище саме проходить меню й --More--» · code/architecture · 🌳.
+  - `+reward-from-score-delta` «Нагорода = приріст внутрішнього рахунку гри» · game-logic/score · ☘️.
+  - `+frozen-step-penalty` «Штраф за кроки, що не рухають ігровий час» · game-logic/score · ☘️.
+  - `+no-progress-abort` «Обрив епізоду, якщо N кроків нема прогресу» · game-logic/lose · ☘️.
   - `+level-description-dsl` «Рівень описується мовою з випадковістю (des-файл)» · levels/format · 🥈.
-  - `+reward-event-manager` «Нагороди як список подій з прапорцем обовʼязковості» · game-logic/score · 📎.
-  - `+ttyrec-recording` «Запис терміналу епізоду для повтору» · interface/results · 📎.
+  - `+reward-event-manager` «Нагороди як список подій з прапорцем обовʼязковості» · game-logic/score · 🌳.
+  - `+ttyrec-recording` «Запис терміналу епізоду для повтору» · interface/results · 🌳.
   - `+offline-dataset` «Датасет записаних ігор для навчання агентів» · code/architecture · 🥉.
 
 ## Пропозиції до словників

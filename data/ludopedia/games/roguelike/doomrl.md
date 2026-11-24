@@ -112,28 +112,28 @@ date: 2026-11-09
 - Осі варіацій: **влучання** (завжди / кубик проти точності / залежить від укриття) · **набої** (безкінечні / магазин і запас) · **рівень** (один екран / прокрутка) · **вдосконалення** (трейти / моди / асамблеї-рецепти).
 
 ## Цікавинки для курсу
-- Шанс влучання 3d6 проти точності з модифікаторами відстані й тактики — 📎 (дзвоноподібний розподіл замість рівномірного).
+- Шанс влучання 3d6 проти точності з модифікаторами відстані й тактики — 🌳 (дзвоноподібний розподіл замість рівномірного).
 - Бочки: штовхання, вибух, ланцюг, калюжі кислоти/лави — 🥉.
-- Мод-паки й асамблеї: збіг мультимножини модів з рецептом → новий предмет — 📎.
-- Стан «біг» на 30 дій з фазою втоми до наступного рівня — 🌱.
-- Магазин і перезаряджання як окрема дія з ціною часу — 🌱.
-- Челенджі як конструктор правил (обмеження зброї, інвентаря, таймер) — 📎.
+- Мод-паки й асамблеї: збіг мультимножини модів з рецептом → новий предмет — 🌳.
+- Стан «біг» на 30 дій з фазою втоми до наступного рівня — ☘️.
+- Магазин і перезаряджання як окрема дія з ціною часу — ☘️.
+- Челенджі як конструктор правил (обмеження зброї, інвентаря, таймер) — 🌳.
 - Укриття (Jupiter Hell): лінія від стрільця до цілі через клітину укриття — 🥉.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `projectile-shot` · `shoot-spread` (дробовик) · `melee-vs-ranged` · `line-of-sight-attack` · `explode-area` · `chain-detonation` (бочки) · `blast-wave` · `push-object` (бочки) · `destructible-blocks` (стіни під вибухом) · `floor-types` + `environment-death` (кислота, лава) · `hp-damage` · `inventory` + `inventory-limit` (19) · `temporary-modes` (сфери) · `status-effects` · `unit-xp-skills` (трейти) · `chase-bfs` · `stairs-levels` · `sequential-levels` · `fog-of-war` · `permadeath` · `difficulty-levels` · `rule-variants` (челенджі) · `score-records` · `message-log` · `console-render` + `gui-render` · `button-toggle` (важелі).
 - **Нема** → пропозиції карток:
-  - `+hit-chance` «Шанс влучання кидком проти точності» · entities/combat · 📎 · слоти {dice, modifiers}.
-  - `+ammo-reload` «Магазин, запас і перезаряджання» · entities/combat · 🌱 · слоти {clip, ammo_type}.
-  - `+weapon-mods` «Мод-паки на зброю/броню з лімітом за типом» · game-logic/economy · 📎.
-  - `+item-assembly` «Рецепт: набір модів → новий предмет» · game-logic/economy · 📎 · слоти {recipes}.
-  - `+trait-pick` «Вибір трейта за рівень з деревом» · game-logic/economy · 📎.
-  - `+tactics-stance` «Стійка з бонусами/штрафами й тривалістю» · entities/combat · 🌱.
-  - `+special-level-stairs` «Спецсходи у бічний рівень» · game-logic/levels · 🌱.
-  - `+challenge-modes` «Челенджі-обмеження з рангом відкриття» · game-logic/settings · 📎.
-  - `+rank-unlocks` «Ранги гравця між партіями відкривають режими» · game-logic/progress · 📎.
+  - `+hit-chance` «Шанс влучання кидком проти точності» · entities/combat · 🌳 · слоти {dice, modifiers}.
+  - `+ammo-reload` «Магазин, запас і перезаряджання» · entities/combat · ☘️ · слоти {clip, ammo_type}.
+  - `+weapon-mods` «Мод-паки на зброю/броню з лімітом за типом» · game-logic/economy · 🌳.
+  - `+item-assembly` «Рецепт: набір модів → новий предмет» · game-logic/economy · 🌳 · слоти {recipes}.
+  - `+trait-pick` «Вибір трейта за рівень з деревом» · game-logic/economy · 🌳.
+  - `+tactics-stance` «Стійка з бонусами/штрафами й тривалістю» · entities/combat · ☘️.
+  - `+special-level-stairs` «Спецсходи у бічний рівень» · game-logic/levels · ☘️.
+  - `+challenge-modes` «Челенджі-обмеження з рангом відкриття» · game-logic/settings · 🌳.
+  - `+rank-unlocks` «Ранги гравця між партіями відкривають режими» · game-logic/progress · 🌳.
   - `+cover-system` «Укриття зменшує шанс влучання» · entities/combat · 🥉.
-  - `+action-cost-queue` «Черга ходів за ціною дії» · game-logic/turns · 📎.
+  - `+action-cost-queue` «Черга ходів за ціною дії» · game-logic/turns · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:shot(a, target)` — сутність вистрілила (для правил реакції).

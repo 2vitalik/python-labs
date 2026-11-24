@@ -82,19 +82,19 @@ date: 2026-11-09
 - Родичі в корпусі: [game-of-life](game-of-life.md) (народження при 3 з 8, з вмиранням), [elementary-cellular-automata](elementary-cellular-automata.md) (Rule 90 — теж Серпінський), [abelian-sandpile](abelian-sandpile.md) (фрактал з одного джерела), [von-neumann-ca](von-neumann-ca.md) (те саме сусідство-4).
 
 ## Цікавинки для курсу
-- Двіжок UWCA на множині ON-клітин з підрахунком кандидатів — 🌱 (менше коду, ніж Life; пастка — вмикати «на місці»).
-- Перевірка симуляції проти формули u(n) = 4·3^(wt(n−1)−1) як unit-тест — 🌱 (bit_count і порівняння послідовностей).
-- Розфарбування за поколінням + графік U(n)/n² з межею 4/3 — 📎.
-- Hex-UWCA на осьових координатах гекса — 📎 (сусідство-6 і рендер шестикутників).
-- Property-тест «U(n) ≤ (4/3)n² − 1/3, рівність лише на n = 2^k» — 📎.
+- Двіжок UWCA на множині ON-клітин з підрахунком кандидатів — ☘️ (менше коду, ніж Life; пастка — вмикати «на місці»).
+- Перевірка симуляції проти формули u(n) = 4·3^(wt(n−1)−1) як unit-тест — ☘️ (bit_count і порівняння послідовностей).
+- Розфарбування за поколінням + графік U(n)/n² з межею 4/3 — 🌳.
+- Hex-UWCA на осьових координатах гекса — 🌳 (сусідство-6 і рендер шестикутників).
+- Property-тест «U(n) ≤ (4/3)n² − 1/3, рівність лише на n = 2^k» — 🌳.
 - Зубочистки (A139250) як граф-автомат поруч з UWCA — 🥉.
 
 ## Мапа на каталог
 - Є: `cell-click` (зерна) · `game-loop` + `game-pause` · `state-as-data` (множина ON) · `field-scaling` (зум) · `logic-render-split` · `unit-tests` + `property-tests` (послідовність A147562) · `console-render` / `gui-render`.
 - **Нема** → пропозиції карток:
-  - `+growth-only-automaton` «Автомат без смерті: клітина вмикається назавжди» · game-logic · 🌱 · слоти {neighbourhood, birth_counts} — UWCA, Life without Death.
-  - `+population-sequence-check` «Порівняти кількість клітин з відомою послідовністю (OEIS)» · code/testing · 🌱.
-  - `+self-similar-growth` «Фрактальний ріст з поверненням до форми на 2^k» · interface/render · 📎 — розфарбування поколінь, графік U(n)/n².
+  - `+growth-only-automaton` «Автомат без смерті: клітина вмикається назавжди» · game-logic · ☘️ · слоти {neighbourhood, birth_counts} — UWCA, Life without Death.
+  - `+population-sequence-check` «Порівняти кількість клітин з відомою послідовністю (OEIS)» · code/testing · ☘️.
+  - `+self-similar-growth` «Фрактальний ріст з поверненням до форми на 2^k» · interface/render · 🌳 — розфарбування поколінь, графік U(n)/n².
   - Перевикористано: `+cellular-automaton-rule`, `+step-run-speed`.
 
 ## Пропозиції до словників

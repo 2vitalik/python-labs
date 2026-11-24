@@ -105,9 +105,9 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Форма вибуху = патерн ходу фігури: одна функція «клітини атаки фігури» для руху й для вибуху — 🥉.
-- Фільтр за кольором клітини (слон — свій колір, кінь — протилежний) — 📎.
+- Фільтр за кольором клітини (слон — свій колір, кінь — протилежний) — 🌳.
 - Ланцюгова детонація з різними формами вибухів — 🥉 (картка `chain-detonation` є, тут форми різні).
-- Кулдаун на тип бомби замість ліміту бомб — 🌱.
+- Кулдаун на тип бомби замість ліміту бомб — ☘️.
 - Пазл «розбий усі мішені обмеженим набором бомб» + редактор і обмін — 🥈.
 - Tennis Battle: поле, поділене лінією, бомби перекидають на чужу половину — 🥉.
 
@@ -115,10 +115,10 @@ date: 2026-11-09
 - Є: `move-by-input`; `bomb-fuse` ↔ фітиль; `piece-move-patterns` ↔ патерни фігур; `explode-area` + `blast-wave` ↔ форми вибуху; `chain-detonation` ↔ ланцюги; `placement-cooldown` ↔ кулдаун фігур; `environment-death` ↔ власний вибух; `destroy-all-enemies` ↔ зачистка; `hp-damage` ↔ серця боса; `projectile-shot` ↔ снаряди слона; `line-of-sight-attack` ↔ таран тури (?); `world-map` ↔ павутина етапів; `dungeon-generation` + `round-currency` + `in-round-upgrades` ↔ Dungeon; `in-game-editor` + `level-exchange` ↔ редактор пазлів; `ai-opponent` + `online-multiplayer` + `match-setup` ↔ Battle; `difficulty-levels` + `skip-level` ↔ Arcade і Assist; `controls-remap` + `game-settings`; `tutorial-window`.
 - **Нема** → пропозиції карток:
   - `+piece-pattern-blast` «Вибух за патерном шахової фігури» · entities/combat · 🥉 · слот {piece} — дитина `explode-area`.
-  - `+square-color-blast` «Вибух лише по клітинах певного кольору» · entities/combat · 📎.
-  - `+bomb-budget` «Обмежений набір бомб на пазл» · game-logic/lose · 🌱 — родич `move-limit`.
+  - `+square-color-blast` «Вибух лише по клітинах певного кольору» · entities/combat · 🌳.
+  - `+bomb-budget` «Обмежений набір бомб на пазл» · game-logic/lose · ☘️ — родич `move-limit`.
   - `+bomb-tennis` «Бомби через центральну лінію» · game-logic/opponent · 🥉.
-  - `+team-battle` «Командний бій» · game-logic/opponent · 📎.
+  - `+team-battle` «Командний бій» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+cond:square_color` — колір клітини (свій / протилежний) як умова ураження.

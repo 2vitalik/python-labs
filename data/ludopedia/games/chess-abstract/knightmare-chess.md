@@ -149,8 +149,8 @@ date: 2026-11-09
 - Реєстр тривалих ефектів: умова дії, призупинення й відновлення, маркер на фігурі — 🥉.
 - Розвʼязувач конфліктів: Checkmate Rule > карта > шахи; тривала > звичайна; інакше остання зіграна — 🥉.
 - Перевірка Checkmate Rule: застосувати карту, перевірити мат/взяття короля за **зміненими** правилами, відкотити й анулювати карту — 🥇.
-- Збирання колоди з бюджетом очок, унікальними картами й гандикапом — 📎.
-- Окремі карти: Fireball (вибух 3×3) · Forbidden City (непрохідна клітина) · Seat of Power (клітина-«ферзь») — 🌱 кожна.
+- Збирання колоди з бюджетом очок, унікальними картами й гандикапом — 🌳.
+- Окремі карти: Fireball (вибух 3×3) · Forbidden City (непрохідна клітина) · Seat of Power (клітина-«ферзь») — ☘️ кожна.
 - Карта Knightmare: скасувати щойно зроблений хід суперника й змусити піти інакше — 🥉 (undo + заборона того самого ходу).
 
 ## Мапа на каталог
@@ -159,7 +159,7 @@ date: 2026-11-09
   - `+card-modifies-rules` «Карта змінює правило на хід або назавжди» · game-logic/constraints · 🥈 · слоти {timing: before | instead | after | opponent | response; duration: move | continuing}.
   - `+continuing-effect-card` «Тривалий ефект з призупиненням за умовою» · entities/state · 🥉.
   - `+rule-precedence` «Пріоритет правил при конфлікті» · game-logic/constraints · 🥉 · слоти {order: list}.
-  - `+deck-point-budget` «Колода за бюджетом очок + унікальні карти» · interface/menus · 📎 · слоти {budget, unique_marker}.
+  - `+deck-point-budget` «Колода за бюджетом очок + унікальні карти» · interface/menus · 🌳 · слоти {budget, unique_marker}.
   - `+card-hand` · `+deck-builder` — 🔥 у корпусі (Onitama, Gwent, Duelyst…).
   - `+card-timing-windows` · `+cancel-opponent-turn` · `+goal-card` — дрібні, слоти `+card-modifies-rules`.
 

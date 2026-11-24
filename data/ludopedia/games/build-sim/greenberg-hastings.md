@@ -105,10 +105,10 @@ date: 2026-11-09
 - Родичі в корпусі: [cyclic-cellular-automaton](cyclic-cellular-automaton.md) (та сама рамка FGG, оновлення контактом для всіх кольорів), [brians-brain-seeds](brians-brain-seeds.md) (теж «збуджений → рефрактерний → спокій», але народження рівно при 2 сусідах з 8), [forest-fire-model](forest-fire-model.md) (випадкова GH дає «лісопожежні» рівноваги), [wireworld](wireworld.md) (голова → хвіст сигналу — той самий рефрактерний хвіст), [game-of-life](game-of-life.md).
 
 ## Цікавинки для курсу
-- Класична GH на 3 стани з тором і спіраллю з півпрямої — 🌱 (той самий двіжок, що Life, інше правило).
-- Узагальнення (ρ, θ, κ, D/B) + пресети з таблиці FGG — 📎.
+- Класична GH на 3 стани з тором і спіраллю з півпрямої — ☘️ (той самий двіжок, що Life, інше правило).
+- Узагальнення (ρ, θ, κ, D/B) + пресети з таблиці FGG — 🌳.
 - Тест смуги: формула θ < (2ρ+1)⌊(ρ+1)/2⌋ проти симуляції — 🥉 (unit-test теорії).
-- Перевірка, чи конфігурація — SPO (кожен колір k має ≥ θ сусідів k+1), і «вставити SPO в шум» — 📎.
+- Перевірка, чи конфігурація — SPO (кожен колір k має ≥ θ сусідів k+1), і «вставити SPO в шум» — 🌳.
 - Детектор багів: знайти рухомі структури і їхній напрям — 🥈.
 - Перевірка теореми про 2×2-патерни і число обертання на скінченних стартах — 🥇.
 - Пошук SPO для «макаронного» правила (2B, 4, 5) перебором або SAT — 👑.
@@ -117,11 +117,11 @@ date: 2026-11-09
 - Є: `game-loop` + `game-pause` · `state-as-data` · `rule-variants` + `game-settings` (ρ, θ, κ, D/B) · `field-size-picker` (25×25…640×480) · `field-scaling` · `wrap-edges` · `cell-click` + `in-game-editor` (правка у зумі) · `save-game` (.PIC) · `gui-render` · `logic-render-split` · `unit-tests` + `property-tests`.
 - Перевикористано з корпусу: `+cellular-automaton-rule`, `+multi-state-cell`, `+random-soup`, `+step-run-speed`, `+refractory-state`, `+pattern-library`, `+spiral-core-detector`, `+cycle-detection`.
 - **Нема** → пропозиції карток:
-  - `+excitable-threshold` «Збудження від ≥ θ сусідів у радіусі ρ, далі автоматичний цикл» · game-logic · 🌱 · слоти {κ, ρ, θ, neighbourhood}.
-  - `+band-test-init` «Спеціальний старт-смуга для перевірки поширення хвилі» · levels/generation · 🌱 · слоти {w, l}.
-  - `+boundary-mode` «Межа поля: тор / вільна / фіксований стан» · game-logic · 🌱.
-  - `+pattern-stamp` «Вирізати / вставити вікно конфігурації» · levels/editor · 📎.
-  - `+async-update-prob` «Клітина оновлюється з імовірністю p» · game-logic · 🌱.
+  - `+excitable-threshold` «Збудження від ≥ θ сусідів у радіусі ρ, далі автоматичний цикл» · game-logic · ☘️ · слоти {κ, ρ, θ, neighbourhood}.
+  - `+band-test-init` «Спеціальний старт-смуга для перевірки поширення хвилі» · levels/generation · ☘️ · слоти {w, l}.
+  - `+boundary-mode` «Межа поля: тор / вільна / фіксований стан» · game-logic · ☘️.
+  - `+pattern-stamp` «Вирізати / вставити вікно конфігурації» · levels/editor · 🌳.
+  - `+async-update-prob` «Клітина оновлюється з імовірністю p» · game-logic · ☘️.
 
 ## Пропозиції до словників
 - `+card:excitable-threshold`, `+card:band-test-init`, `+card:boundary-mode`, `+card:pattern-stamp` — див. «Мапа на каталог».

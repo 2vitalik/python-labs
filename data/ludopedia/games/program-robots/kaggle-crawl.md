@@ -103,30 +103,30 @@ Kaggle-середовище 2026 року для двох ботів: дзерк
 
 ## Цікавинки для курсу
 - Лабіринт Еллера рядок за рядком з дзеркалом і дверима — 🥉 (нескінченна генерація з seed).
-- Прокрутка вікна з лінійним прискоренням і знищенням позаду — 📎.
+- Прокрутка вікна з лінійним прискоренням і знищенням позаду — 🌳.
 - Стіни на ребрах (4 біти, синхронізація сусідів) + робітник, що їх змінює — 🥉.
 - Одночасний рух з обміном «крізь» і розчавленням за ієрархією, однакові гинуть разом — 🥈.
-- Туман з різною памʼяттю для різних типів обʼєктів — 📎.
+- Туман з різною памʼяттю для різних типів обʼєктів — 🌳.
 - Бот: фабрика тікає від межі, будує майнерів до вузлів і розвідників на кристали — 🥇.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` · `maze-generation` · `infinite-field` (нескінченний лабіринт на північ) · `fog-of-war` · `item-pickup` (кристали) · `environment-death` (межа) · `round-currency` (енергія) · `replay` · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+symmetric-map-generation`, `+simultaneous-hidden-orders`, `+turn-time-limit`, `+local-referee` — з [bot-arenas](bot-arenas.md); `+cooldown-per-action` — з [lux-ai](lux-ai.md).
-  - `+auto-scroll-boundary` «Межа поля сама зсувається й знищує все позаду» · levels/generation · 📎.
+  - `+auto-scroll-boundary` «Межа поля сама зсувається й знищує все позаду» · levels/generation · 🌳.
   - `+edge-walls` «Стіни на ребрах між клітинами» · entities/legality · 🥉.
-  - `+build-remove-walls` «Юніт ставить і знімає стіни за ресурс» · entities/interact · 📎.
-  - `+crush-hierarchy` «У клітині сильніший тип знищує слабших» · entities/combat · 🌱.
-  - `+same-type-annihilation` «Однакові в клітині гинуть разом, навіть свої» · entities/combat · 🌱.
-  - `+swap-pass-through` «Зустрічні проходять крізь один одного» · entities/move · 🌱.
-  - `+unit-becomes-building` «Юніт перетворюється на споруду на спецклітині» · entities/interact · 📎.
-  - `+mine-generator` «Споруда накопичує ресурс, свій юніт забирає» · game-logic/economy · 🌱.
-  - `+energy-transfer` «Передати енергію сусідньому своєму юніту» · entities/interact · 🌱.
-  - `+energy-upkeep-idle` «Енергія −1 щоходу, на нулі — бездіяльність» · entities/state · 🌱.
-  - `+jump-over-walls` «Стрибок на 2 клітини крізь стіни з кулдауном» · entities/move · 📎.
-  - `+move-period-per-type` «Рух раз на N ходів за типом» · entities/state · 🌱.
-  - `+vision-memory-split` «Що з туману памʼятається, а що ні — за типом» · interface/render · 📎.
-  - `+tiebreak-cascade` «Тайбрейк ланцюжком критеріїв» · game-logic/win · 🌱.
+  - `+build-remove-walls` «Юніт ставить і знімає стіни за ресурс» · entities/interact · 🌳.
+  - `+crush-hierarchy` «У клітині сильніший тип знищує слабших» · entities/combat · ☘️.
+  - `+same-type-annihilation` «Однакові в клітині гинуть разом, навіть свої» · entities/combat · ☘️.
+  - `+swap-pass-through` «Зустрічні проходять крізь один одного» · entities/move · ☘️.
+  - `+unit-becomes-building` «Юніт перетворюється на споруду на спецклітині» · entities/interact · 🌳.
+  - `+mine-generator` «Споруда накопичує ресурс, свій юніт забирає» · game-logic/economy · ☘️.
+  - `+energy-transfer` «Передати енергію сусідньому своєму юніту» · entities/interact · ☘️.
+  - `+energy-upkeep-idle` «Енергія −1 щоходу, на нулі — бездіяльність» · entities/state · ☘️.
+  - `+jump-over-walls` «Стрибок на 2 клітини крізь стіни з кулдауном» · entities/move · 🌳.
+  - `+move-period-per-type` «Рух раз на N ходів за типом» · entities/state · ☘️.
+  - `+vision-memory-split` «Що з туману памʼятається, а що ні — за типом» · interface/render · 🌳.
+  - `+tiebreak-cascade` «Тайбрейк ланцюжком критеріїв» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+cond:greater(a, b, prop)` — ранг типу в ієрархії розчавлення (спільне з battlesnake, kore).

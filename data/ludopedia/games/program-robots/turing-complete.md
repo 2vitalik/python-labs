@@ -102,20 +102,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Симулятор комбінаційної схеми на сітці з топологічним сортуванням — 🥉.
-- Детектор циклу без затримки (пошук циклів у графі) — 📎.
+- Детектор циклу без затримки (пошук циклів у графі) — 🌳.
 - Послідовна логіка: Delay Line, Register, Counter по тактах — 🥈.
-- Тест-раннер «таблиця істинності» з першою розбіжністю — 📎.
+- Тест-раннер «таблиця істинності» з першою розбіжністю — 🌳.
 - Власний компонент: схема → блок із пінами (рекурсивна вкладеність) — 🥇.
 - Асемблер з користувацькими мнемоніками → байти → виконання на схемі гравця — 🥇.
-- Оцінка вартості схеми як сума NAND-еквівалентів — 📎.
+- Оцінка вартості схеми як сума NAND-еквівалентів — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `multi-select` · `sequential-levels` · `level-unlock` · `world-map` · `level-select` · `command-program` · `step-execution` · `code-editor-window` · `in-game-editor` (пісочниця) · `leaderboard` · `game-screen` · `end-screen` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+logic-gates` (як у редстоуні), `+signal-propagation` (Kohctpyktop), `+io-test-streams`, `+solution-metrics` (TIS-100) — підтвердження.
-  - `+wire-drawing` «Дроти між пінами компонентів» · interface/input · 📎.
+  - `+wire-drawing` «Дроти між пінами компонентів» · interface/input · 🌳.
   - `+custom-component` «Схема гравця стає блоком палітри» · game-logic · 🥇.
-  - `+bit-word-buses` «Біт і слово, сплітери/мейкери» · 🥉; `+truth-table-spec` · 📎.
+  - `+bit-word-buses` «Біт і слово, сплітери/мейкери» · 🥉; `+truth-table-spec` · 🌳.
   - `+custom-assembly-language` «Гравець задає мнемоніки своєї ISA» · 🥇; `+self-built-cpu-runs-program` · 👑.
 
 ## Пропозиції до словників

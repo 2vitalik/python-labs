@@ -120,24 +120,24 @@ date: 2026-11-19
 - **Осі варіацій**: чим задано регіон — фарбою / межами / обома (Glimmith); де живе правило — картка (глобальне) / символ у клітині / символ на межі; що порівнюють — площу / форму / набір символів; показ помилок — нема / лише на картці / на полі.
 
 ## Цікавинки для курсу
-- Виділення регіонів: BFS по клітинах через ребра без межі, площа під курсором — 📎.
+- Виділення регіонів: BFS по клітинах через ребра без межі, площа під курсором — 🌳.
 - Канонічна форма поліоміно з поворотами й віддзеркаленнями; Gemini, Delta, Mismatch, Shape Bank, Polyomino — порівняння ключів — 🥈.
 - Рушій правил-плагінів: 20+ валідаторів з картками й підсвіткою порушень у трьох режимах — 🥇.
-- Compass і Watchtower: підрахунок клітин регіону за напрямком і кількості регіонів біля точки — 📎 кожне.
+- Compass і Watchtower: підрахунок клітин регіону за напрямком і кількості регіонів біля точки — 🌳 кожне.
 - Palisade: межі клітини як 4-бітна маска, порівняння з візерунком з урахуванням поворотів — 🥉.
-- Палітра, що підбирає колір, відмінний від сусідів, і нові відтінки при розщепленні регіону — 📎.
+- Палітра, що підбирає колір, відмінний від сусідів, і нові відтінки при розщепленні регіону — 🌳.
 - Редактор пазлів зі зміною розміру сітки й перевіркою єдиності розвʼязку — 👑.
 
 ## Мапа на каталог
 - Є: `satisfy-constraints`, `completion-detection`, `markup-validity`; `cell-click` ↔ фарбування; `edge-marking` ↔ свинцеві межі; `conflict-highlight` ↔ Show Errors; `undo-redo` + `redo` + `restart-level`; `in-game-editor` + `editor-window` ↔ редактор; `world-map` + `map-window` ↔ острови з плінтами; `tutorial-window`, `settings-window`, `game-screen`, `keyboard-controls`; `level-rating` ↔ Difficulty N; `background-music` ↔ плеєр музики.
 - Повтори з корпусу: `+cell-coloring`, `+equal-size-partition` (Precision), `+region-size-check` (Area Number, Range, Minimum, Size Separation), `+shape-identity-check` (Gemini, Delta, Mismatch), `+rect-shape-check` (Boxy), `+shape-bank` (тут фігура з банку, можливо, повторюється (?)), `+compass-clue`, `+region-symbol-count` (Solitude, Rose Windows), `+edge-inequality-clue` (Inequality, Difference — між площами), `+rules-panel`, `+free-draw-notes`, `+open-world-puzzles`, `+workshop-sharing`, `+secret-area`.
 - **Нема** → пропозиції карток:
-  - `+border-pattern-clue` «Клітина показує візерунок своїх меж, повороти дозволено» · game-logic/constraints · 📎.
+  - `+border-pattern-clue` «Клітина показує візерунок своїх меж, повороти дозволено» · game-logic/constraints · 🌳.
   - `+region-shape-clue` «Гліф-поліоміно задає форму свого регіону» · game-logic/constraints · 🥉.
-  - `+touching-regions-count` «Число = скільки регіонів торкається підказки» · game-logic/constraints · 📎.
-  - `+region-area-hover` «Утримати клавішу й навести — підсвітити регіон і показати його площу» · interface/hud · 🌱.
-  - `+error-display-modes` «Показ помилок: на полі / лише на картці правила / вимкнено» · interface/settings · 🌱.
-  - `+custom-palette` «Палітра фарб: авто на пазл, свої набори, випадковий колір, що уникає сусідів» · interface/settings · 📎.
+  - `+touching-regions-count` «Число = скільки регіонів торкається підказки» · game-logic/constraints · 🌳.
+  - `+region-area-hover` «Утримати клавішу й навести — підсвітити регіон і показати його площу» · interface/hud · ☘️.
+  - `+error-display-modes` «Показ помилок: на полі / лише на картці правила / вимкнено» · interface/settings · ☘️.
+  - `+custom-palette` «Палітра фарб: авто на пазл, свої набори, випадковий колір, що уникає сусідів» · interface/settings · 🌳.
 
 ## Пропозиції до словників
 - `+cond:region_shape(r, s)` — форма регіону з точністю до повороту чи віддзеркалення.

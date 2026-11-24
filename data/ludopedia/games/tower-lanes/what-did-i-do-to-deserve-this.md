@@ -131,8 +131,8 @@ date: 2026-11-09
 - Харчовий ланцюг мох → личинка → ящір, де хижак забирає поживу здобичі — 🥈.
 - Закон збереження поживи: смерть повертає її в сусідні блоки, без блоків — втрачено — 🥉.
 - Життєві цикли (мох → бутон → квітка → нові мохи; личинка → лялечка → муха → личинки) як автомат станів — 🥉.
-- Програш «ядро винесли»: герой несе Badman назад своїм шляхом, а гравець ще може відбити — 📎.
-- Герой оминає тунелі, прокопані після входу (памʼять карти на момент входу) — 📎.
+- Програш «ядро винесли»: герой несе Badman назад своїм шляхом, а гравець ще може відбити — 🌳.
+- Герой оминає тунелі, прокопані після входу (памʼять карти на момент входу) — 🌳.
 
 ## Мапа на каталог
 - Є: `dig-terrain` · `hp-damage` · `enemy-waves` · `round-currency` (Dig Power) · `hunger-clock` (життєвість) · `turn-when-blocked` (мох) · `line-of-sight-attack` (ящір, дракон) · `status-effects` (липкість, феромон, послід) · `spawner-entity` (магічне коло) · `cell-transform` (блок → тунель, труп → скелет) · `drop-on-death` (яйце дракона) · `difficulty-levels` · `mode-select` (3D).
@@ -141,8 +141,8 @@ date: 2026-11-09
   - `+food-chain` «Харчовий ланцюг: хто кого їсть» · entities/interact · 🥈 · слот {table: predator→prey}.
   - `+nutrient-conservation` «Ресурс не зникає, а переходить» · game-logic/economy · 🥉.
   - `+life-cycle-stages` «Стадії життя сутності» · entities/state · 🥉 (мох/личинка/дракон).
-  - `+carry-off-loss` «Ворог виносить ядро — ще можна відбити» · game-logic/win · 📎.
-  - `+corpse-reanimate`, `+egg-hatch-delay`, `+pupate-in-corridor`, `+mana-from-spells`, `+relocate-core`, `+hero-avoids-new-tunnels`, `+torch-heal`, `+mutation-by-stress`, `+dungeon-quake`, `+predator-prey` — 🌱–📎.
+  - `+carry-off-loss` «Ворог виносить ядро — ще можна відбити» · game-logic/win · 🌳.
+  - `+corpse-reanimate`, `+egg-hatch-delay`, `+pupate-in-corridor`, `+mana-from-spells`, `+relocate-core`, `+hero-avoids-new-tunnels`, `+torch-heal`, `+mutation-by-stress`, `+dungeon-quake`, `+predator-prey` — ☘️–🌳.
 
 ## Пропозиції до словників
 - `+cond:nutrient(cell, op, n)` — рівень поживи/мани в клітині порівняно з N (який монстр народиться).

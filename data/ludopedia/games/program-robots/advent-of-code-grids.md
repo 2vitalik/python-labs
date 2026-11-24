@@ -119,26 +119,26 @@ Advent of Code (Eric Wastl, з 2015) — адвент-календар прог�
 - 2022 D22: перехід через ребро розгортки куба з поворотом напрямку — 🥇.
 - 2023 D16: промені з розщепленням і відсіканням циклів — 🥉.
 - 2024 D6: патруль «впершись — праворуч» + пошук перешкоди, що зациклює — 🥉 / 🥈.
-- 2022 D14: падаючий пісок трьома правилами — 📎; 2019 D24 рекурсивний Life — 🥈.
+- 2022 D14: падаючий пісок трьома правилами — 🌳; 2019 D24 рекурсивний Life — 🥈.
 - 2024 D21: ланцюг роботів, що натискають клавіатури один одного (DP за рівнями) — 👑 як курсова «гра в гру».
 
 ## Мапа на каталог
 - Є: `level-from-txt` (усі вводи) · `push-object` (D15) · `multi-cell-size` (широкі ящики, фігури D17) · `gravity-fall` (пісок, камені) · `inertia-slide` (рух до стіни в D22) · `impassable-cells` · `enemy-patrol` (D6) · `chase-bfs` (D15 2018) · `hp-damage` + `piece-capture` (бій) · `teleport` (обгортання) · `unsolvable-states` (цикли) · `state-as-data` · `game-loop` · `unit-tests` / `fixture-level-tests` (приклади з умови) · `console-render`.
 - **Нема** → пропозиції карток:
-  - `+reading-order-tiebreak` «Порядок читання для ходів і рівних варіантів» · game-logic · 📎.
-  - `+turn-when-blocked` (з Chip's Challenge) · entities/move · 📎.
-  - `+intersection-turn-cycle` «Циклічний вибір повороту на перехресті» · entities/move · 📎.
-  - `+collision-detect` «Виявлення зіткнення рухомих» · entities/interact · 📎.
+  - `+reading-order-tiebreak` «Порядок читання для ходів і рівних варіантів» · game-logic · 🌳.
+  - `+turn-when-blocked` (з Chip's Challenge) · entities/move · 🌳.
+  - `+intersection-turn-cycle` «Циклічний вибір повороту на перехресті» · entities/move · 🌳.
+  - `+collision-detect` «Виявлення зіткнення рухомих» · entities/interact · 🌳.
   - `+cellular-automaton-rule` (з Game of Life) · 🥉; `+recursive-grid` «Вкладені сітки з межами-сусідами» · 🥈.
-  - `+falling-sand` · entities/move · 📎; `+jet-push` «Поштовх за циклічною програмою» · entities/move · 🌱.
+  - `+falling-sand` · entities/move · 🌳; `+jet-push` «Поштовх за циклічною програмою» · entities/move · ☘️.
   - `+cycle-detection` «Виявлення циклу стану для великих N» · game-logic · 🥇.
-  - `+cube-net-wrap` «Обгортання по розгортці куба» · entities/move · 🥇; `+torus-wrap` · 🌱; `+velocity-wrap` · 🌱.
+  - `+cube-net-wrap` «Обгортання по розгортці куба» · entities/move · 🥇; `+torus-wrap` · ☘️; `+velocity-wrap` · ☘️.
   - `+beam-tracing`, `+mirror-reflect` (з Deflektor/Laser Tank); `+beam-split` «Розщеплення променя» · 🥉.
-  - `+loop-detection` «Зациклення актора за (клітина, напрямок)» · 📎.
+  - `+loop-detection` «Зациклення актора за (клітина, напрямок)» · 🌳.
   - `+emergent-picture` «Ціль — картинка, а не число» · 🥉.
   - `+chain-push-wide` «Ланцюгове штовхання широких обʼєктів» · entities/legality · 🥈.
   - `+control-chain-keypads` «Актор керує актором через інтерфейс» · 👑.
-  - `+answer-checksum` «Стан → контрольне число (GPS, біорізноманіття, пароль)» · game-logic/score · 🌱; `+two-part-puzzle` · levels · 📎.
+  - `+answer-checksum` «Стан → контрольне число (GPS, біорізноманіття, пароль)» · game-logic/score · ☘️; `+two-part-puzzle` · levels · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:tick`, `+trigger:turn_start(side)`, `+trigger:blocked`, `+trigger:repetition` (повтор стану — 2019 D24, цикли), `+trigger:beam_hit`.

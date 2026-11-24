@@ -102,23 +102,23 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Двофазний хід: match-3 фаза → фаза розстановки → автобій — 🥉 (стан-машина фаз, спільне поле).
 - Лишені тайли як рельєф для шляху ворогів (pathfinding по полю, яке перекроїв match-3) — 🥈.
-- Будівля працює, лише якщо її НЕ зматчили — збіг як вибір «знищити/зберегти» — 🌱.
-- Фермер збирає з того, що ти лишив, — компроміс «ресурс зараз (матч) чи потім (урожай)» — 📎.
+- Будівля працює, лише якщо її НЕ зматчили — збіг як вибір «знищити/зберегти» — ☘️.
+- Фермер збирає з того, що ти лишив, — компроміс «ресурс зараз (матч) чи потім (урожай)» — 🌳.
 - Автобій юнітів з простою поведінкою «йти до цілі, бити сусіда» — 🥉.
-- Серія збігів дає додаткові ходи фази — 🌱.
+- Серія збігів дає додаткові ходи фази — ☘️.
 
 ## Мапа на каталог
 - Є: `line-match-clear` · `gravity-fall` (?) · `swap-on-contact` (найближча до свапу) · `round-currency` (їжа/камінь/дерево) · `move-auto` (юніти) · `enemy-reached-base` · `hp-damage` · `tower-placement` (розстановка юнітів; найближча) · `impassable-cells` · `floor-types` (рельєф) · `map-window` · `world-map` · `run-relics` · `in-round-upgrades` · `shop-window` · `dungeon-generation` (роглайк-мапа) · `permadeath` (забіг) · `save-autosave`.
 - **Нема** → пропозиції карток:
-  - `+match-3-swap` (спільна з Bejeweled) · entities/interact · 📎.
+  - `+match-3-swap` (спільна з Bejeweled) · entities/interact · 🌳.
   - `+two-phase-turn` «Хід із двох фаз з різним вводом» · game-logic/opponent · 🥉.
-  - `+match-yields-resource` «Збіг типу → ресурс цього типу» · game-logic/economy · 🌱.
-  - `+extra-turn-on-big-match` (спільна з PQ; тут за серію) · game-logic/opponent · 🌱.
+  - `+match-yields-resource` «Збіг типу → ресурс цього типу» · game-logic/economy · ☘️.
+  - `+extra-turn-on-big-match` (спільна з PQ; тут за серію) · game-logic/opponent · ☘️.
   - `+terrain-as-defense` «Тайли поля — рельєф для шляху ворогів» · entities/move · 🥈.
-  - `+preserve-tile-to-use` «Плитка працює, лише якщо її не зматчили» · entities/interact · 🌱.
+  - `+preserve-tile-to-use` «Плитка працює, лише якщо її не зматчили» · entities/interact · ☘️.
   - `+auto-battle-units` «Юніти воюють самі, гравець лише ставить» · game-logic/opponent · 🥉.
-  - `+harvest-leftover-tiles` «Юніт збирає ресурс з плиток на полі» · game-logic/economy · 📎.
-  - `+card-draft-upgrades` «Вибір 1 з N карток після бою» · game-logic/economy · 📎.
+  - `+harvest-leftover-tiles` «Юніт збирає ресурс з плиток на полі» · game-logic/economy · 🌳.
+  - `+card-draft-upgrades` «Вибір 1 з N карток після бою» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:phase_start(high_tide|low_tide)` — підтверджую `phase_start` з аргументом фази ходу (не тіку).

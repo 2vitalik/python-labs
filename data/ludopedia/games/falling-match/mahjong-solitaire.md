@@ -95,22 +95,22 @@ date: 2026-11-09
 - **Осі варіацій**: розкладка (Turtle / інші / 3D-куб) · правило вільної (лівий-або-правий бік / будь-який бік) · набір (маджонг / квіти / самоцвіти) · спецплитки-джокери · генерація (випадкова / гарантовано розвʼязна) · допомога (shuffle при глухому куті / hint / undo) · час (рекорд / ліміт).
 
 ## Цікавинки для курсу
-- Перевірка «вільна плитка» в шарах з півклітинковим зсувом — 📎.
-- Детектор «є вільна пара?» і підказка — 🌱; shuffle лишків по тих самих місцях — 🌱.
+- Перевірка «вільна плитка» в шарах з півклітинковим зсувом — 🌳.
+- Детектор «є вільна пара?» і підказка — ☘️; shuffle лишків по тих самих місцях — ☘️.
 - Розкладка з текстового файла (шар, x, y) + редактор — 🥉.
 - Генератор гарантовано розвʼязної роздачі (будувати зворотно: розставляти пари на місця, що були б вільними) — 🥇.
 - Розвʼязувач з пошуком (DFS із відсіканням, порядок однакових пар) — 🥇.
-- Пауза, що ховає поле, і «hint знімає з рекордів» — 🌱 (правило чесності як стан).
+- Пауза, що ховає поле, і «hint знімає з рекордів» — ☘️ (правило чесності як стан).
 
 ## Мапа на каталог
 - Є: `cell-click` · `selection-highlight` · `hover-highlight` · `height-levels` (шари) · `undo-redo` · `restart-level` · `game-pause` · `time-out` (режим на час) · `time-bonus` / `score-records` / `leaderboard` (рекорд за часом) · `no-moves-left` · `unsolvable-states` · `level-solver` · `seed-share` (нумерована гра) · `attract-demo` (Demo) · `in-game-editor` + `editor-window` · `save-game` · `theme-select` · `game-screen` · `end-screen` · `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+pair-match-removal` «Зняти пару однакових» · entities/interact · 🌱 · слот {match: identical|group}.
-  - `+free-tile-rule` «Вільна плитка в шарах» · entities/legality · 📎 · слот {sides: left-or-right|any}.
-  - `+reshuffle-remaining` «Перемішати лишки на тих самих місцях» · levels/generation · 🌱.
+  - `+pair-match-removal` «Зняти пару однакових» · entities/interact · ☘️ · слот {match: identical|group}.
+  - `+free-tile-rule` «Вільна плитка в шарах» · entities/legality · 🌳 · слот {sides: left-or-right|any}.
+  - `+reshuffle-remaining` «Перемішати лишки на тих самих місцях» · levels/generation · ☘️.
   - `+solvable-deal` «Гарантовано розвʼязна роздача» · levels/generation · 🥇.
-  - `+hint-pair` «Підказати доступну пару» · interface/hud · 🌱.
-  - `+pause-hides-field` «Пауза ховає поле» · game-logic/difficulty · 🌱.
+  - `+hint-pair` «Підказати доступну пару» · interface/hud · ☘️.
+  - `+pause-hides-field` «Пауза ховає поле» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+cond:free_tile` — плитка вільна: нема плитки зверху і відкритий лівий або правий бік (Mahjong; не те саме, що `free(cell)` — порожня клітина).

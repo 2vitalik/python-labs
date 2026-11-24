@@ -112,22 +112,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Нескінченна генерація лабіринту рядами зі звʼязністю нового ряду з попереднім — 🥇: `infinite-field` + `maze-generation` разом.
-- Фронт-переслідувач знизу (глітч) зі «сірою зоною» сповільнення — 📎.
-- Серія 256 точок підряд → очищення екрана — 🌱: лічильник + скидання.
+- Фронт-переслідувач знизу (глітч) зі «сірою зоною» сповільнення — 🌳.
+- Серія 256 точок підряд → очищення екрана — ☘️: лічильник + скидання.
 - Вісім привидів = вісім простих автоматів (погоня, ривок по лінії, прямокутник, смуга групою, сон-погоня, телепорт) — 🥉 за набір.
 - Лоадаут із 3 power-up-ів + прокачка між забігами — 🥈 (сейв метапрогресу, магазин).
-- Фрукт-множник з таймером — 🌱.
+- Фрукт-множник з таймером — ☘️.
 
 ## Мапа на каталог
 - Є: `move-auto` + `move-4dir` · `infinite-field` · `maze-generation` · `item-pickup` · `touch-death` · `environment-death` (глітч) · `temporary-modes` · `chase-player`/`chase-greedy` (Blinky) · `pattern-automaton` (Inky, Clyde) · `enemy-patrol` (Sue, Funky) · `speed-per-type` · `spawn-schedule` · `wrap-edges` · `combo-multiplier` · `event-points` · `player-death` · `projectile-shot` (Laser) · `explode-area` (Bomb) · `inventory-items` + `inventory-duration` (power-up-и) · `score-records` · `leaderboard` · `theme-select` · `swipe-gestures` · `keyboard-controls` · `achievements-window` · `end-screen` · `game-settings`.
 - **Нема** → пропозиції карток:
-  - `+rising-hazard-front` «Фронт небезпеки наздоганяє» · game-logic/lose · 📎 · слот {speed, grey_zone}.
-  - `+dot-streak-clear` «Серія підбирань очищає екран» · game-logic/score · 🌱 · слот {n: 256}.
+  - `+rising-hazard-front` «Фронт небезпеки наздоганяє» · game-logic/lose · 🌳 · слот {speed, grey_zone}.
+  - `+dot-streak-clear` «Серія підбирань очищає екран» · game-logic/score · ☘️ · слот {n: 256}.
   - `+loadout-powerups` «Набір з N power-up-ів перед забігом» · game-logic/economy · 🥉 · слот {slots: 3}.
   - `+meta-upgrades` «Прокачка між забігами за валюту» · game-logic/economy · 🥈.
-  - `+fruit-score-multiplier` «Предмет-множник очок на час» · game-logic/score · 🌱.
+  - `+fruit-score-multiplier` «Предмет-множник очок на час» · game-logic/score · ☘️.
   - `+sleeping-enemy` (запропоновано в `pac-man-championship-edition`) — Spunky.
-  - `+lane-rusher` «Ворог робить ривок, коли гравець у його лінії» · entities/move · 📎 — Pinky.
+  - `+lane-rusher` «Ворог робить ривок, коли гравець у його лінії» · entities/move · 🌳 — Pinky.
   - `+mission-goals` «Місії з нагородами» · levels/progression · 🥉.
 
 ## Пропозиції до словників

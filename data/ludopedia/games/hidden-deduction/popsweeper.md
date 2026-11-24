@@ -91,20 +91,20 @@ date: 2026-11-09
 - **Осі варіацій**: суміжність «сітка / граф / граф дотиків, що змінюється»; що рухає поле «нічого / гравітація / сили гравця»; сили «нема / обмежені / заборонені в рівні».
 
 ## Цікавинки для курсу
-- Граф дотиків із фізики: пара кіл торкається, якщо відстань ≤ r1 + r2 + ε — 📎.
+- Граф дотиків із фізики: пара кіл торкається, якщо відстань ≤ r1 + r2 + ε — 🌳.
 - Перерахунок чисел після осідання і питання «чи лишилась дедукція чесною» — 🥈.
 - Простий двіжок осідання кіл у банці (гравітація + розштовхування) — 🥉.
-- Сили як обмежені дії: Lantern = `reveal` однієї бомби, Rift = переставити згори — 🌱.
+- Сили як обмежені дії: Lantern = `reveal` однієї бомби, Rift = переставити згори — ☘️.
 - Генерація рівня без вгадування на змінному графі — 👑 (дослідницьке: граф після ходу наперед невідомий).
 
 ## Мапа на каталог
 - Є: `cell-click` · `neighbor-count-clue` (сусіди = дотики) · `mines-after-first-click` · `gravity-fall` · `completion-detection` · `no-guess-generation` (Ice Field) · `tutorial-window` · `save-progress` · `language-picker` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+contact-graph-neighbors` «Сусіди = тіла, що торкаються» · game-logic/constraints · 📎.
+  - `+contact-graph-neighbors` «Сусіди = тіла, що торкаються» · game-logic/constraints · 🌳.
   - `+physics-reshuffle` «Поле осідає й міняє суміжність після ходу» · entities/move · 🥈.
-  - `+limited-powers` «Обмежені сили-підказки на рівень» · game-logic/difficulty · 🌱.
-  - `+no-powers-challenge` «Рівень із забороною підказок» · game-logic/difficulty · 🌱.
-  - `+zone-mechanic-per-world` «Кожен світ вводить один новий тип сутності» · levels/progression · 🌱.
+  - `+limited-powers` «Обмежені сили-підказки на рівень» · game-logic/difficulty · ☘️.
+  - `+no-powers-challenge` «Рівень із забороною підказок» · game-logic/difficulty · ☘️.
+  - `+zone-mechanic-per-world` «Кожен світ вводить один новий тип сутності» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+cond:touching(a, b)` — тіла торкаються (суміжність без сітки).

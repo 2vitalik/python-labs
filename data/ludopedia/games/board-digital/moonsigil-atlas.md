@@ -107,17 +107,17 @@ date: 2026-11-09
 - «Місце замість енергії»: рука карт-фігур, хід триває, доки щось вміщається — перевірка `fits` для кожної карти руки — 🥉.
 - Трикутна сітка: координати трикутників, поворот фігури на 60° — 🥈.
 - Руни, що діють лише в «своєму» сегменті поля, + щити по зонах атаки — 🥉.
-- Ворожі сигіли з правилами («накрий мене», «+1 сила за карту») як дані — 📎.
-- Апгрейд «змінити форму карти / прибрати клітину» — редагування поліамонда — 📎.
+- Ворожі сигіли з правилами («накрий мене», «+1 сила за карту») як дані — 🌳.
+- Апгрейд «змінити форму карти / прибрати клітину» — редагування поліамонда — 🌳.
 - Мапа вузлів з актами й нагородами (як у Slay the Spire) — 🥉.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` + `piece-rotate-flip` + `multi-cell-size` ↔ сигіли на Місяці; `cursor-place`; `hp-damage`; `status-effects` (Exposed, Burn); `telegraphed-intents` ↔ зони атаки; `run-relics` ↔ артефакти; `permadeath` ↔ кінець забігу; `world-map` + `map-window` ↔ мапа вузлів; `character-select`; `codex-window` ↔ Compendium; `difficulty-levels` ↔ Eclipse; `achievements-window`, `save-game`, `game-screen`, `main-menu`, `settings-window`, `end-screen`.
 - **Нема** → пропозиції карток:
   - `+space-as-energy` «Зіграти карту = вмістити її фігуру на поле; ліміту енергії нема» · game-logic/economy · 🥉.
-  - `+region-runes` «Ефект частини фігури діє лише в певному сегменті поля» · entities/interact · 📎.
-  - `+hostile-sigils` «Ворог кладе фігури на поле гравця з правилами» · entities/interact · 📎.
-  - `+overlap-bonus` «Посилення за накладання на використані клітини» · entities/legality · 📎.
+  - `+region-runes` «Ефект частини фігури діє лише в певному сегменті поля» · entities/interact · 🌳.
+  - `+hostile-sigils` «Ворог кладе фігури на поле гравця з правилами» · entities/interact · 🌳.
+  - `+overlap-bonus` «Посилення за накладання на використані клітини» · entities/legality · 🌳.
   - `+card-reshape` «Апгрейд змінює форму карти» · game-logic/economy · 🥉.
   - `+shield-zones` · `+run-history` — дрібні, теги.
 

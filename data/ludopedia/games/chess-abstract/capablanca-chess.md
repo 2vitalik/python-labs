@@ -104,19 +104,19 @@ date: 2026-11-09
   - **Вхід нових фігур**: з початку на дошці · з руки на звільнене поле (Seirawan).
 
 ## Цікавинки для курсу
-- Складена фігура як обʼєднання патернів (union з двох генераторів ходів) — 🌱 поверх шахового рушія з даними-патернами.
-- Параметризована дошка W×H (10×8 / 10×10) і нотація a–j — 📎.
-- Розстановка CRC з обмеженнями (захищені пішаки, кольори) — генерація з перевіркою — 📎; підрахунок 12 118 позицій — 🥉.
-- Рокіровка з параметром «на скільки йде король» — 🌱.
-- Seirawan-ввід фігури на звільнене поле — 📎.
+- Складена фігура як обʼєднання патернів (union з двох генераторів ходів) — ☘️ поверх шахового рушія з даними-патернами.
+- Параметризована дошка W×H (10×8 / 10×10) і нотація a–j — 🌳.
+- Розстановка CRC з обмеженнями (захищені пішаки, кольори) — генерація з перевіркою — 🌳; підрахунок 12 118 позицій — 🥉.
+- Рокіровка з параметром «на скільки йде король» — ☘️.
+- Seirawan-ввід фігури на звільнене поле — 🌳.
 - Оцінка цінності нових фігур для AI (A проти C проти Q) — 🥈.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ складені патерни · `piece-capture` · `legal-move-highlight` · `no-move-into-check` · `check-stalemate` · `checkmate` · `castling` ↔ король на 3 · `en-passant` · `pawn-promotion` ↔ +A, +C · `repetition-draw` · `move-notation` · `hot-seat` · `ai-opponent` / `ai-minimax` · `field-size-picker` ↔ 10×8 / 10×10 · `rule-variants` · `match-setup` · `pocket` ↔ рука Seirawan.
 - **Нема** → пропозиції карток:
-  - `+compound-piece` «Складена фігура = обʼєднання патернів» · entities/legality · 🌱 · слоти {components: [bishop, knight] | [rook, knight] | [queen, knight]}.
-  - `+piece-gating` «Ввід фігури з руки на звільнене поле» · entities/legality · 📎 — Seirawan.
-  - `+setup-constraints` «Випадкова розстановка з обмеженнями» · levels/generation · 📎 · слоти {pawns_protected, bishops_opposite, Q_A_opposite} — CRC (родич `+random-setup`).
+  - `+compound-piece` «Складена фігура = обʼєднання патернів» · entities/legality · ☘️ · слоти {components: [bishop, knight] | [rook, knight] | [queen, knight]}.
+  - `+piece-gating` «Ввід фігури з руки на звільнене поле» · entities/legality · 🌳 — Seirawan.
+  - `+setup-constraints` «Випадкова розстановка з обмеженнями» · levels/generation · 🌳 · слоти {pawns_protected, bishops_opposite, Q_A_opposite} — CRC (родич `+random-setup`).
   - `+random-setup`, `+move-count-draw` — див. [lichess-variants.md](lichess-variants.md), [chess.md](chess.md).
 
 ## Пропозиції до словників

@@ -110,27 +110,27 @@ date: 2026-11-09
 - **Осі варіацій**: обмеження армії — Leadership (KB) / приріст і гроші (HoMM) / лише кількість слотів · рука героя — 1 заклинання за раунд (HoMM) / заклинання + дух гніву (KB) · арена — порожня з перешкодами / з інтерактивними обʼєктами.
 
 ## Цікавинки для курсу
-- Leadership-ліміт: кількість у стеку ≤ лідерство / ціна одиниці — 🌱.
-- Стек як одна фігура: HP пулом, шкода × кількість, гинуть цілі одиниці — 📎.
-- Ініціатива + Speed-як-AP, атака обнуляє AP — 📎.
-- Rage-економіка: росте від обміну ударами, ×2 за знищений загін, витрачається на духів з відпочинком — 📎.
-- Інтерактивні обʼєкти арени, які бʼють випадковий загін у зоні (будь-чий) — 📎.
-- Опори до 4 типів шкоди (від'ємна опора = вразливість) — 🌱.
-- Тип арени і час доби як модифікатори рас — 🌱.
+- Leadership-ліміт: кількість у стеку ≤ лідерство / ціна одиниці — ☘️.
+- Стек як одна фігура: HP пулом, шкода × кількість, гинуть цілі одиниці — 🌳.
+- Ініціатива + Speed-як-AP, атака обнуляє AP — 🌳.
+- Rage-економіка: росте від обміну ударами, ×2 за знищений загін, витрачається на духів з відпочинком — 🌳.
+- Інтерактивні обʼєкти арени, які бʼють випадковий загін у зоні (будь-чий) — 🌳.
+- Опори до 4 типів шкоди (від'ємна опора = вразливість) — ☘️.
+- Тип арени і час доби як модифікатори рас — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `piece-move-patterns` ↔ піші/летючі · `reachable-highlight` · `destroy-all-enemies` · `ai-opponent` · `realtime-ai` ↔ армії на мапі · `chase-player` ↔ армії біжать до героя · `status-effects` · `inventory-items` · `world-map` / `map-window` · `shop-window` · `round-currency` ↔ золото · `unit-xp-skills` ↔ духи · `multi-cell-size` · `explode-area` ↔ бочка · `item-pickup` ↔ скриня · `save-game` · `difficulty-levels`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render`, `+unit-stack-count`, `+retaliation`, `+initiative-order`, `+morale-states`, `+elemental-resistance`, `+hero-spell-per-round`, `+mana-pool-spells`, `+summon-creature`, `+flying-move`, `+retreat-surrender` — уже в корпусі.
-  - `+leadership-cap` «Розмір стека ≤ лідерство героя / ціна одиниці» · entities/state · 🌱 · слот {leadership}.
-  - `+speed-as-ap` «Speed = AP; атака забирає всі» · game-logic/opponent · 🌱.
-  - `+race-relations-morale` «Раси в армії псують мораль одна одній» · entities/state · 📎.
-  - `+talent-charges` «Уміння з зарядами або перезарядкою в ходах» · entities/state · 🌱.
-  - `+scroll-or-learned-spell` «Сувій одноразовий, вивчене — за ману» · game-logic/economy · 📎.
-  - `+rage-meter` «Гнів росте від бою і живить духів з відпочинком» · game-logic/economy · 📎.
-  - `+arena-interactive-objects` «Обʼєкти арени діють на випадковий загін у зоні» · entities/interact · 📎.
-  - `+arena-terrain-bonus` «Тип арени й доба змінюють параметри рас» · entities/state · 🌱.
-  - `+living-item-morale` «Предмет з мораллю, що бунтує» · entities/state · 📎.
+  - `+leadership-cap` «Розмір стека ≤ лідерство героя / ціна одиниці» · entities/state · ☘️ · слот {leadership}.
+  - `+speed-as-ap` «Speed = AP; атака забирає всі» · game-logic/opponent · ☘️.
+  - `+race-relations-morale` «Раси в армії псують мораль одна одній» · entities/state · 🌳.
+  - `+talent-charges` «Уміння з зарядами або перезарядкою в ходах» · entities/state · ☘️.
+  - `+scroll-or-learned-spell` «Сувій одноразовий, вивчене — за ману» · game-logic/economy · 🌳.
+  - `+rage-meter` «Гнів росте від бою і живить духів з відпочинком» · game-logic/economy · 🌳.
+  - `+arena-interactive-objects` «Обʼєкти арени діють на випадковий загін у зоні» · entities/interact · 🌳.
+  - `+arena-terrain-bonus` «Тип арени й доба змінюють параметри рас» · entities/state · ☘️.
+  - `+living-item-morale` «Предмет з мораллю, що бунтує» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:round_start` — початок раунду (ініціативна черга); `+trigger:attacked` — загін атаковано (відповідь).

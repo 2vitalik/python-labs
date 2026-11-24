@@ -89,21 +89,21 @@ date: 2026-11-09
 - **Осі варіацій**: фігури (полікуби 1–5 / Сома / плоскі) · обертання (2 осі / 3 осі) · очистка (повний шар / повний ряд у площині) · розмір стакана (фіксований / налаштовуваний / за раундом) · versus (без / підйом стеку).
 
 ## Цікавинки для курсу
-- 3D-поле як масив `[z][y][x]` + очистка повного шару — 📎.
+- 3D-поле як масив `[z][y][x]` + очистка повного шару — 🌳.
 - Поворот полікуба на 90° навколо трьох осей з перевіркою колізій — 🥉 (матриці поворотів, нормалізація координат).
 - Генерація всіх полікубів до 5 (41 вільна фігура) з відкиданням поворотних дублів — 🥇.
 - Проєкція 3D-стакана на 2D-екран (вид згори, глибина кольором) — 🥈 у консолі, 🥉 у GUI.
-- Конфігурація партії «стакан × набір × швидкість» з окремими рекордами — 🌱.
+- Конфігурація партії «стакан × набір × швидкість» з окремими рекордами — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall`, `multi-cell-size`, `keyboard-controls`, `progress-acceleration`, `event-points`, `time-out` (бонус-етап 30 с), `score-records`, `leaderboard`, `difficulty-levels`, `field-size-picker` (стакан), `game-settings`, `replay` (BlockOut II), `simultaneous-versus` + `garbage-attack` (Mega Drive versus).
 - **Нема** → пропозиції карток:
   - `+3d-polycube-rotation` «Поворот полікуба по трьох осях» · entities/legality · 🥉 · слот {axes: 3}.
-  - `+layer-clear-3d` «Повний шар 3D-поля зникає» · entities/interact · 📎.
-  - `+depth-gauge` «Шкала глибини кольорами» · interface/hud · 🌱.
-  - `+drop-height-bonus` «Очки за висоту скидання» · game-logic/score · 🌱.
-  - `+empty-pit-bonus` «Бонус за порожнє поле» · game-logic/score · 🌱.
-  - `+piece-set-select` «Вибір набору фігур» · interface/settings · 🌱.
+  - `+layer-clear-3d` «Повний шар 3D-поля зникає» · entities/interact · 🌳.
+  - `+depth-gauge` «Шкала глибини кольорами» · interface/hud · ☘️.
+  - `+drop-height-bonus` «Очки за висоту скидання» · game-logic/score · ☘️.
+  - `+empty-pit-bonus` «Бонус за порожнє поле» · game-logic/score · ☘️.
+  - `+piece-set-select` «Вибір набору фігур» · interface/settings · ☘️.
 
 ## Пропозиції до словників
 - `+effect:rotate3d` — поворот обʼємної фігури на 90° навколо X/Y/Z (наявний `rotate` — лише в площині).

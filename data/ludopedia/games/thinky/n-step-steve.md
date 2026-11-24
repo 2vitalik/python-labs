@@ -117,18 +117,18 @@ date: 2026-11-19
 - Осі варіацій: **запас кроків** — фіксований (5) / за прапорцем (N) / додається («зелені» прапорці в X Step Steve (?)) · **смерть** — кінець / тіло-обʼєкт + відродження · **відродження** — один Стів / по одному на кожен засвічений checkpoint · **хто штовхає прапорець** — ніхто / камінь / Стів.
 
 ## Цікавинки для курсу
-- Спільний лічильник кроків, що скидається прапорцями (з правилом «більше число перемагає» для кількох аватарів) — 🌱.
+- Спільний лічильник кроків, що скидається прапорцями (з правилом «більше число перемагає» для кількох аватарів) — ☘️.
 - Смерть як дія: тіло стає штовханим обʼєктом, а відродження множить аватарів за кількістю засвічених checkpoint — 🥉.
 - Синхронний рух кількох аватарів з колізіями між собою і штовханням (порядок обробки!) — 🥈.
-- Світ кімнат-екранів зі стиком країв, мапою й телепортами між базами — 🥉; undo через межі кімнат — 📎.
+- Світ кімнат-екранів зі стиком країв, мапою й телепортами між базами — 🥉; undo через межі кімнат — 🌳.
 - Редактор рівня з рядком-кодом для обміну (copy/paste) — 🥈.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `move-by-input` + `keyboard-controls`; `push-object` ↔ камені й тіла; `checkpoint` + `respawn` ↔ рожеві прапорці; `player-death` + `touch-death` ↔ кроки скінчились / шипи; `inertia-slide` ↔ лід; `carrier-platform` ↔ конвеєри; `floor-types` ↔ лід, конвеєри, шипи; `item-pickup` + `collect-all` ↔ кошенята; `teleport` ↔ бази на мапі; `teleport-pair` ↔ червоточини; `map-window`; `undo-redo` + `undo-unlimited` + `restart-level`; `in-game-editor` + `state-string` + `level-exchange` (Part 2); `save-autosave` + `save-progress`; `settings-window` + `controls-remap`; `pause-menu`, `main-menu`, `confirm-dialog`, `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+step-budget-refill` «Запас кроків, який прапорець виставляє на своє число» · entities/state · 🌱 — родич `move-limit`.
+  - `+step-budget-refill` «Запас кроків, який прапорець виставляє на своє число» · entities/state · ☘️ — родич `move-limit`.
   - `+multi-checkpoint-respawn` «Відродження на кожному засвіченому checkpoint — аватарів стає більше» · game-logic/lose · 🥉.
-  - `+pushable-checkpoint` «Checkpoint — сутність, яку можна посунути іншими обʼєктами» · entities/interact · 🌱.
+  - `+pushable-checkpoint` «Checkpoint — сутність, яку можна посунути іншими обʼєктами» · entities/interact · ☘️.
   - `+sync-avatars`, `+corpse-blocker`, `+duplicator-clone`, `+flip-screen-rooms`, `+quota-gate`, `+optional-collectibles`, `+collectible-secrets` — уже в корпусі.
 
 ## Пропозиції до словників

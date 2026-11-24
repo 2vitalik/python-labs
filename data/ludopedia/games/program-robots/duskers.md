@@ -121,9 +121,9 @@ date: 2026-11-09
 - Парсер команд із суфіксом `all`, скороченнями і аліасами-макросами з параметрами — 🥉.
 - Граф кімнат з дверима, живленням від входів і станами «живлені / без живлення / зламані» — 🥈.
 - Ворог, якого видно лише сенсором руху в сусідніх кімнатах; заманювання й замикання дверима — 🥈.
-- Знос модулів зі шансом відмови й ремонт за ресурс — 📎.
+- Знос модулів зі шансом відмови й ремонт за ресурс — 🌳.
 - Процедурна станція з віком-небезпекою (більше ворогів і радіації) — 🥇.
-- Буксирування зламаного дрона й `swap` модулів — 📎.
+- Буксирування зламаного дрона й `swap` модулів — 🌳.
 
 ## Мапа на каталог
 - Є: `console-render` ↔ консоль; `keyboard-controls`; `fog-of-war` ↔ непросканувані кімнати; `minimap-radar` ↔ план; `key-and-door`/`button-toggle` ↔ двері й термінали; `teleport`; `hp-damage`; `permadeath`; `round-currency` ↔ скрап; `shop-window`; `map-window` ↔ галактика; `dungeon-generation` ↔ процедурні станції; `spawner-entity` ↔ вентиляція; `chase-player` ↔ жнець; `environment-death` ↔ вакуум/радіація; `explode-area` ↔ міна/пастка; `message-log`; `status-panel`; `stats-window`; `party-switch` ↔ вибір дрона.
@@ -132,14 +132,14 @@ date: 2026-11-09
   - `+command-alias-macro` «Аліаси-макроси з параметрами» · interface/input · 🥉.
   - `+room-graph-doors` «Поле-граф кімнат і дверей» · entities/legality · 🥈.
   - `+power-routing` «Живлення кімнат і дверей від входу» · entities/interact · 🥈.
-  - `+component-wear-failure` «Знос модуля → шанс відмови» · entities/state · 📎.
-  - `+lure-enemy` «Приманка змінює ціль ворога» · entities/move · 📎.
-  - `+motion-sensor-adjacent` «Сенсор руху в сусідніх вузлах» · interface/render · 📎.
-  - `+tow-disabled-unit` «Буксирування непрацюючого юніта» · entities/move · 📎.
+  - `+component-wear-failure` «Знос модуля → шанс відмови» · entities/state · 🌳.
+  - `+lure-enemy` «Приманка змінює ціль ворога» · entities/move · 🌳.
+  - `+motion-sensor-adjacent` «Сенсор руху в сусідніх вузлах» · interface/render · 🌳.
+  - `+tow-disabled-unit` «Буксирування непрацюючого юніта» · entities/move · 🌳.
   - `+module-swap` «Переставляння модулів між юнітами» · entities/state · 🥉.
-  - `+ship-age-danger` «Небезпека рівня за параметром генерації» · levels/generation · 📎.
-  - `+fuel-two-tier` «Два палива: ближнє і дальнє» · game-logic/economy · 📎.
-  - `+meta-keep-logs` «Між забігами лишаються лише знання/логи» · levels/progression · 🌱.
+  - `+ship-age-danger` «Небезпека рівня за параметром генерації» · levels/generation · 🌳.
+  - `+fuel-two-tier` «Два палива: ближнє і дальнє» · game-logic/economy · 🌳.
+  - `+meta-keep-logs` «Між забігами лишаються лише знання/логи» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+window:command-console` — консоль вводу команд з історією (Duskers, Quadrilateral Cowboy).

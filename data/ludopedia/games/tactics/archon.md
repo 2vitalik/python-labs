@@ -99,27 +99,27 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Взяття як запуск окремої мініігри (дошка ↔ арена, результат повертається в стан дошки з пораненнями) — 🥇 (два режими гри зі спільним станом).
 - Цикл світла: третина клітин змінює колір у часі, бонус залежить від фази — 🥉 (таймер стану клітин + бонус).
-- Перемога контролем 5 точок + імунітет на точках — 📎.
+- Перемога контролем 5 точок + імунітет на точках — 🌳.
 - Сім одноразових заклять з обмеженнями (не на точці сили, не ув'язнені) — 🥉 як таблиця «ефект × заборони».
-- Тюрма, що спадає, коли колір клітини зміниться, — 📎: статус з умовою зняття від середовища.
-- Перевертень, що копіює суперника на арені, — 📎.
-- Три типи руху (наземний, політ, телепорт) — 📎 поверх `piece-move-patterns`.
+- Тюрма, що спадає, коли колір клітини зміниться, — 🌳: статус з умовою зняття від середовища.
+- Перевертень, що копіює суперника на арені, — 🌳.
+- Три типи руху (наземний, політ, телепорт) — 🌳 поверх `piece-move-patterns`.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (наземні/літаючі/телепорт) · `piece-capture` (через дуель) · `legal-move-highlight` · `hp-damage` (поранення між боями) · `projectile-shot` · `melee-vs-ranged` · `shoot-cooldown` · `speed-per-type` · `impassable-cells` (перешкоди арени) · `ai-opponent` · `hot-seat` · `turn-enforcement` · `destroy-all-enemies` · `game-screen` · `main-menu` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+combat-arena` «Взяття вирішує мініігра» · game-logic/opponent · 🥇 · слот {arena: realtime|dice}.
   - `+day-night-cycle` «Цикл кольору/доби змінює бонуси» · entities/state · 🥉 (є в tactics).
-  - `+terrain-bonus` «Бонус від клітини» · entities/combat · 📎 (є в tactics).
-  - `+control-points-win` «Перемога утриманням точок» · game-logic/win · 📎 · слот {points: 5}.
-  - `+spell-once` «Здібність раз за гру» · entities/state · 🌱.
-  - `+summon-creature` «Виклик сутності закляттям» · entities/spawn · 📎.
-  - `+revive-piece` «Повернути збиту фігуру» · entities/spawn · 📎.
-  - `+imprison` «Знерухомлення зі зняттям за умовою» · entities/state · 📎.
-  - `+piece-copy` «Копіювання суперника» · entities/combat · 📎.
-  - `+heal-over-time` «Загоєння з часом, швидше на зоні» · entities/state · 🌱.
-  - `+ground-fly-teleport` «Типи руху: наземний / політ / телепорт» · entities/legality · 📎.
-  - `+swap-pieces` «Обмін двох своїх фігур» · entities/move · 🌱.
+  - `+terrain-bonus` «Бонус від клітини» · entities/combat · 🌳 (є в tactics).
+  - `+control-points-win` «Перемога утриманням точок» · game-logic/win · 🌳 · слот {points: 5}.
+  - `+spell-once` «Здібність раз за гру» · entities/state · ☘️.
+  - `+summon-creature` «Виклик сутності закляттям» · entities/spawn · 🌳.
+  - `+revive-piece` «Повернути збиту фігуру» · entities/spawn · 🌳.
+  - `+imprison` «Знерухомлення зі зняттям за умовою» · entities/state · 🌳.
+  - `+piece-copy` «Копіювання суперника» · entities/combat · 🌳.
+  - `+heal-over-time` «Загоєння з часом, швидше на зоні» · entities/state · ☘️.
+  - `+ground-fly-teleport` «Типи руху: наземний / політ / телепорт» · entities/legality · 🌳.
+  - `+swap-pieces` «Обмін двох своїх фігур» · entities/move · ☘️.
   - `+adaptive-ai` «AI підлаштовується під результати» · game-logic/opponent · 🥈.
 
 ## Пропозиції до словників

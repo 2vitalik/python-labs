@@ -112,23 +112,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Шина подій: сили підписуються на «on hit», «on kill», «on step»…, ефект публікує нову подію — 🥉 (observer + захист від нескінченних циклів).
-- Конвеєр розвʼязання атаки Dodge → Block → Armor → Hit → Damage, на кожному кроці свій тригер — 📎.
-- Auto play: «атакуй ціль / іди до ворога / підбери / до виходу» — пріоритетна поведінка-ланцюжок — 📎.
-- Молитви з зарядами + Divine Intervention (повний заряд рятує від смерті) — 🌱.
-- Encumbrance > Strength ріже Speed і Dodge: одна нерівність дає два штрафи — 🌱.
-- Генератор героя з трьох незалежних частин, кожна додає стати й тригери — 🌱.
+- Конвеєр розвʼязання атаки Dodge → Block → Armor → Hit → Damage, на кожному кроці свій тригер — 🌳.
+- Auto play: «атакуй ціль / іди до ворога / підбери / до виходу» — пріоритетна поведінка-ланцюжок — 🌳.
+- Молитви з зарядами + Divine Intervention (повний заряд рятує від смерті) — ☘️.
+- Encumbrance > Strength ріже Speed і Dodge: одна нерівність дає два штрафи — ☘️.
+- Генератор героя з трьох незалежних частин, кожна додає стати й тригери — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `keyboard-controls` · `hp-damage` · `status-effects` (стеки, тік) · `inventory-items` · `item-pickup` · `run-relics` (сили й void-предмети до кінця забігу) · `in-round-upgrades` (очки сил) · `unit-xp-skills` (Glory → стати й сили) · `permadeath` · `dungeon-generation` · `sequential-levels` · `reach-exit` · `world-map` (дні-області) · `chain-reaction` (каскад подій) · `melee-vs-ranged` (дальність зброї) · `speed-per-type` · `message-log` · `character-select` · `leaderboard`.
 - **Нема** → пропозиції карток:
   - `+event-trigger-build` «Ефекти на подію і ланцюги подій» · game-logic/events · 🥉 · слоти {events, max_depth}.
-  - `+attack-resolution-pipeline` «Етапи атаки: ухил → блок → броня → шкода» · entities/combat · 📎.
-  - `+auto-play-step` «Одна клавіша — розумний наступний крок» · interface/input · 📎.
-  - `+prayer-charges` «Активки з зарядами й умовою перезаряду» · entities/state · 🌱.
-  - `+death-save-charge` «Повний заряд рятує від смерті» · game-logic/lose · 🌱.
-  - `+route-choice-no-return` «Вибір наступної області без повернення» · levels/progression · 🌱.
-  - `+summon-limit` «Ліміт призваних за статом» · entities/spawn · 🌱.
-  - `+encumbrance-speed` «Вага понад силу ріже швидкість» · entities/state · 🌱.
+  - `+attack-resolution-pipeline` «Етапи атаки: ухил → блок → броня → шкода» · entities/combat · 🌳.
+  - `+auto-play-step` «Одна клавіша — розумний наступний крок» · interface/input · 🌳.
+  - `+prayer-charges` «Активки з зарядами й умовою перезаряду» · entities/state · ☘️.
+  - `+death-save-charge` «Повний заряд рятує від смерті» · game-logic/lose · ☘️.
+  - `+route-choice-no-return` «Вибір наступної області без повернення» · levels/progression · ☘️.
+  - `+summon-limit` «Ліміт призваних за статом» · entities/spawn · ☘️.
+  - `+encumbrance-speed` «Вага понад силу ріже швидкість» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:on_event(name)` — спрацювати на іменовану подію бою (on hit, on dodge, on kill, on prayer) — ширше за `after(effect)`.

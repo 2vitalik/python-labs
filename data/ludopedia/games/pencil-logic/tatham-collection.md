@@ -138,25 +138,25 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Оболонка-платформа: один мід-енд (меню, undo, seed, Solve) + бекенд на гру з API `new_desc / validate_desc / interpret_move / execute_move / solve / status` — 🥇 (архітектура, що дає N ігор за ціною однієї оболонки).
 - Хід як рядок + undo як список станів + Solve, вставлений у кінець історії — 🥉 (просто, але змушує відділити ввід від логіки).
-- Game ID: описовий рядок vs seed; параметри кодуються без `:` і `#` — 📎 (серіалізація стану й відтворюваність генерації).
+- Game ID: описовий рядок vs seed; параметри кодуються без `:` і `#` — 🌳 (серіалізація стану й відтворюваність генерації).
 - Генератор з гарантією унікального логічного розвʼязку для обраної складності (генеруй → розвʼязуй солвером з обмеженими техніками → приймай/відкидай) — 👑 у загальному вигляді, 🥇 для однієї гри.
 - Підсвітка лише **очевидних** порушень (Bridges: «недостача» червона, лише якщо вже неминуча) — 🥈 (потрібна часткова дедукція, а не порівняння з відповіддю).
-- Однокнопкові шорткати з вимикачем у Preferences — 🌱.
+- Однокнопкові шорткати з вимикачем у Preferences — ☘️.
 
 ## Мапа на каталог
 - Є: `satisfy-constraints` · `markup-validity` (червоні порушення) · `completion-detection` (status +1, спалах) · `cell-click` · `keyboard-controls` (курсор у всіх іграх) · `hover-highlight` · `unique-puzzle-generation` · `difficulty-rating` (рівні складності = техніки солвера) · `difficulty-levels` · `level-solver` (Solve) · `game-settings` + `field-size-picker` (Custom) · `save-game` (файл з історією) · `import-open-formats` (game ID як формат) · `state-as-data` · `logic-render-split` (мід-енд/бекенд/фронтенд) · `help-window` · `about-window` · `event-effects` (спалах завершення) · `mines-after-first-click` · `inertia-slide`.
 - **Нема** → пропозиції карток:
   - `+undo-redo` (уже є в корпусі) — тут ∞ до старту сесії, restart — теж крок.
   - `+state-string` (уже є) — описовий game ID `params:desc`.
-  - `+seed-share` «Пазл із seed і обмін кодом» · levels/generation · 📎 · слот {format: seed|desc}.
+  - `+seed-share` «Пазл із seed і обмін кодом» · levels/generation · 🌳 · слот {format: seed|desc}.
   - `+platform-shell` «Спільна оболонка для кількох ігор» · code/architecture · 🥇 — мід-енд + інтерфейс бекенда.
   - `+move-string` «Хід як рядок (interpret → execute)» · code/architecture · 🥉.
-  - `+solve-into-undo` «Розвʼязок як крок історії» · game-logic/flow · 📎.
+  - `+solve-into-undo` «Розвʼязок як крок історії» · game-logic/flow · 🌳.
   - `+edge-marking` (є в slitherlink) — лінія / хрестик на ребрі: Loopy, Pearl, Bridges, Tracks.
   - `+single-loop-check` (є в slitherlink) — одна замкнена петля: Loopy, Pearl.
-  - `+global-connectivity` «Усе зʼєднано в одну групу» · game-logic/constraints · 📎 — Bridges, Range, Singles, Net.
+  - `+global-connectivity` «Усе зʼєднано в одну групу» · game-logic/constraints · 🌳 — Bridges, Range, Singles, Net.
   - `+multi-select` (є в sudoku) — виділити кілька клітин і заповнити разом: Filling.
-  - `+print-puzzles` «Друк/експорт пачки пазлів» · levels/generation · 📎.
+  - `+print-puzzles` «Друк/експорт пачки пазлів» · levels/generation · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:input`, `+trigger:constraint_broken`, `+trigger:all_constraints_met` — ядро всіх пазлів збірки (⏳ → кандидати на ✅ за правилом трьох).

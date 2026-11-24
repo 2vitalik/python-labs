@@ -99,20 +99,20 @@ date: 2026-11-23
 - Симулятор вектора стану для 1–3 кубітів: гейт як матриця 2ⁿ×2ⁿ, крок — множення — 🥈.
 - Візуалізація амплітуд кульками: розмір = |a|, колір = фаза (4 кольори для 1, i, −1, −i) — 🥉.
 - Інтерференція як злиття кульок у стовпці з комплексним додаванням (гасіння протилежних) — 🥉.
-- CTRL-гейт: умова на біт керуючого кубіта — 📎.
-- Перевірка рішення: вихідний вектор ≈ цільовий з допуском — 📎.
+- CTRL-гейт: умова на біт керуючого кубіта — 🌳.
+- Перевірка рішення: вихідний вектор ≈ цільовий з допуском — 🌳.
 - Пазл «відкоти прихований оператор»: знайти обернений гейт до «?» — 🥇 (пошук у просторі схем).
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` · `cursor-place` · `level-select` · `level-unlock` · `world-map` · `puzzle-select` · `leaderboard` · `in-game-editor` · `editor-window` · `codex-window` · `tutorial-window` · `particles` (інтерференція) · `achievements-window` · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+gate-slot-circuit` «Схема: слоти кубіт × крок» · interface/input · 📎.
-  - `+amplitude-balls` «Амплітуди як кульки над бітрядками» · interface/graphics · 🥉; `+phase-color` · 🌱.
+  - `+gate-slot-circuit` «Схема: слоти кубіт × крок» · interface/input · 🌳.
+  - `+amplitude-balls` «Амплітуди як кульки над бітрядками» · interface/graphics · 🥉; `+phase-color` · ☘️.
   - `+interference-merge` «Складання амплітуд у стовпці» · game-logic · 🥉.
-  - `+controlled-gate` · 📎; `+custom-gate-builder` · 🥈; `+mystery-gate` «Прихований оператор пазла» · 📎; `+gate-cap` (?) · 🌱.
-  - `+state-vector-panel` «Тензор і вектор стану поточного кроку» · interface/hud · 📎; `+target-state-match` · 📎.
+  - `+controlled-gate` · 🌳; `+custom-gate-builder` · 🥈; `+mystery-gate` «Прихований оператор пазла» · 🌳; `+gate-cap` (?) · ☘️.
+  - `+state-vector-panel` «Тензор і вектор стану поточного кроку» · interface/hud · 🌳; `+target-state-match` · 🌳.
   - `+solution-metrics`, `+metric-histograms`, `+sandbox-mode` — підтвердження (TIS-100, Opus Magnum).
-  - `+async-hack-pvp` «Зламати рішення іншого гравця» · game-logic/opponent · 🥈; `+qiskit-export` · 🥉; `+story-dialogue` · 🌱.
+  - `+async-hack-pvp` «Зламати рішення іншого гравця» · game-logic/opponent · 🥈; `+qiskit-export` · 🥉; `+story-dialogue` · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:circuit_changed` — схема змінилась → перерахунок стану.

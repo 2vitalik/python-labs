@@ -100,21 +100,21 @@ date: 2026-11-09
 - Кілька роботів з окремими циклічними рядками команд, один такт на всіх — 🥉.
 - Сон / пробудження як найпростіша синхронізація агентів — 🥈.
 - Збирання фігури з блоків, поворот фігури з перевіркою колізій — 🥇.
-- Плита появи + ціль з квотою = нескінченна складальна лінія — 📎.
+- Плита появи + ціль з квотою = нескінченна складальна лінія — 🌳.
 - Три метрики розвʼязку і гістограма з перцентилями — 🥉.
-- GIF-експорт запису розвʼязку — 📎.
+- GIF-експорт запису розвʼязку — 🌳.
 
 ## Мапа на каталог
 - Є: `command-program` · `step-execution` · `cursor-place` · `move-4dir` · `stick-together` (желе) · `collect-quota` · `goal-counter` · `leaderboard` · `world-map` · `level-unlock` · `game-screen` · `settings-window` · `keyboard-controls` · `height-levels`.
 - **Нема** → пропозиції карток:
   - `+swarm-separate-programs` «Кожен робот — свій рядок команд» · game-logic/program · 🥉.
-  - `+looping-program` «Програма повторюється по колу до стопу» · game-logic/program · 🌱.
-  - `+grab-and-carry` «Взяти / нести / відпустити обʼєкт» · entities/interact · 📎.
+  - `+looping-program` «Програма повторюється по колу до стопу» · game-logic/program · ☘️.
+  - `+grab-and-carry` «Взяти / нести / відпустити обʼєкт» · entities/interact · 🌳.
   - `+entity-rotate` «Поворот робота разом з вантажем, з перевіркою місця» · entities/move · 🥈.
   - `+solution-metrics`, `+metric-histograms`, `+percentile-leaderboard` — метрики, гістограми, Top 1 % / 10 %.
-  - `+gif-export` «Запис розвʼязку в GIF» · interface/results · 📎.
-  - `+solution-files` «Кілька збережених розвʼязків рівня» · game-logic/save · 🌱.
-  - `+command-repeat-count` «Число повторів на команді» · game-logic/program · 🌱.
+  - `+gif-export` «Запис розвʼязку в GIF» · interface/results · 🌳.
+  - `+solution-files` «Кілька збережених розвʼязків рівня» · game-logic/save · ☘️.
+  - `+command-repeat-count` «Число повторів на команді» · game-logic/program · ☘️.
   - `+step-run-speed` — спільна для сімʼї.
 
 ## Пропозиції до словників

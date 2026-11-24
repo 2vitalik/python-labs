@@ -103,10 +103,10 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Розгортка куба: перехід через ребро зі зміною грані й перерахунком координат і напрямку — 🥈 (таблиці сусідства граней, `mod 7`).
 - Три випадки переходу (внутрішній кут, рівне продовження, зовнішнє ребро) з пріоритетом — 🥇 (3D-сусідство кубів + 2D-позиції).
-- Куб як платформа, що везе свої грані — 📎 (вміст привʼязаний до куба, не до світу).
+- Куб як платформа, що везе свої грані — 🌳 (вміст привʼязаний до куба, не до світу).
 - Стрілки відносно ракурсу камери — 🥉.
-- Undo як стек обʼєктів-ходів з `Apply/Undo` (патерн Command) — 📎.
-- Граф розблокування рівнів з лініями прогресу — 📎.
+- Undo як стек обʼєктів-ходів з `Apply/Undo` (патерн Command) — 🌳.
+- Граф розблокування рівнів з лініями прогресу — 🌳.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ ящики; `move-4dir` · `move-by-input` · `keyboard-controls` ↔ WASD; `impassable-cells` ↔ стіни; `all-on-targets` ↔ перемога; `carrier-platform` ↔ куб везе грані; `party-switch` ↔ два кола у фіналі, вибір кліком; `undo-unlimited` · `restart-level` ↔ Z/R; `world-map` · `level-unlock` ↔ вибір рівня з лініями; `save-progress`; `in-game-editor`; `selection-highlight` · `hover-highlight`; `movement-animation`; меню й налаштування — `main-menu`, `pause-menu`, `settings-window`, `confirm-dialog`, `volume-control`, `language-picker`.
@@ -115,8 +115,8 @@ date: 2026-11-09
   - `+surface-transfer` «Перехід між поверхнями сусідніх кубів» · entities/move · 🥇 · слоти {cases: inner-corner|flat|outer-edge, priority}.
   - `+camera-relative-input` «Стрілки відносно ракурсу камери» · interface/input · 🥉.
   - `+camera-orbit` «Обертання камери навколо сцени» · interface/render · 🥉.
-  - `+in-world-tutorial` «Підказки, намальовані на самому полі» · interface/menus · 🌱.
-  - `+click-select-actor` «Вибір активного обʼєкта кліком (коло або куб)» · interface/input · 📎.
+  - `+in-world-tutorial` «Підказки, намальовані на самому полі» · interface/menus · ☘️.
+  - `+click-select-actor` «Вибір активного обʼєкта кліком (коло або куб)» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+effect:cross_edge` — обʼєкт переходить через ребро на іншу грань / куб зі зміною напрямку (тут — `custom` у правилах A/B/C).

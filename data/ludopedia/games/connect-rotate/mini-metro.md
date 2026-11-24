@@ -98,18 +98,18 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Маршрутизація пасажира: BFS по графу ліній до будь-якої станції потрібної форми, з пересадками — 🥉.
 - Перерахунок маршрутів при зміні мережі + пасажири вже у поїзді — 🥈.
-- Таймер переповнення з накопиченням і відкатом — 📎.
+- Таймер переповнення з накопиченням і відкатом — 🌳.
 - Лінія як ламана 45°/90° між вільними точками + перетин з водою (тунель) — 🥈.
 - Поїзд туди-назад / по петлі з посадкою-висадкою на зупинках — 🥉.
-- Щотижневий вибір з двох активів — 🌱.
+- Щотижневий вибір з двох активів — ☘️.
 
 ## Мапа на каталог
 - Є: `path-drawing` ↔ лінії · `drag-drop-piece` ↔ поїзди/вагони · `spawn-random-cell` ↔ станції · `spawn-schedule` ↔ пасажири · `progress-acceleration` · `move-auto` ↔ поїзди · `inventory` + `inventory-limit` ↔ запас активів · `impassable-cells` ↔ вода без тунелю · `game-pause` · `mode-select` · `level-select` · `level-unlock` · `end-screen` · `score-records` · `leaderboard` · `theme-select` · `background-music` · `game-settings` · `field-scaling`.
 - **Нема** → пропозиції карток:
-  - `+overflow-timer` «Таймер переповнення сутності» · game-logic/lose · 📎 (вже пропонувала Mini Motorways).
-  - `+choose-upgrade` «Вибір 1 з N активів за період» · game-logic/economy · 🌱.
+  - `+overflow-timer` «Таймер переповнення сутності» · game-logic/lose · 🌳 (вже пропонувала Mini Motorways).
+  - `+choose-upgrade` «Вибір 1 з N активів за період» · game-logic/economy · ☘️.
   - `+route-network` «Агенти маршрутизуються по мережі ліній з пересадками» · entities/move · 🥈.
-  - `+shape-matched-delivery` «Доставка до будь-якої цілі своєї форми» · game-logic/score · 🌱.
+  - `+shape-matched-delivery` «Доставка до будь-якої цілі своєї форми» · game-logic/score · ☘️.
   - `+line-edit-live` «Правка мережі під час руху, ресурси повертаються після звільнення» · interface/input · 🥉.
   - `+procedural-music` «Музика з подій гри» · interface/sound · 🥈.
 

@@ -110,24 +110,24 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Union-find мереж: заснування, ріст з підхопленням вільних тайлів, злиття 2–4 мереж — 🥉.
 - Конвеєр злиття: виживаюча → бонуси з нічиїми й округленням → розпорядження акціями по колу → наступна поглинута — 🥈.
-- Таблиця цін «розмір × ціновий клас» і бонуси від неї — 📎.
-- Класифікація тайла на руці: вільний / засновує / росте / зливає / заборонений (8-ма мережа) / непридатний (дві безпечні) — 📎.
+- Таблиця цін «розмір × ціновий клас» і бонуси від неї — 🌳.
+- Класифікація тайла на руці: вільний / засновує / росте / зливає / заборонений (8-ма мережа) / непридатний (дві безпечні) — 🌳.
 - AI, що оцінює злиття й купівлю акцій (жадібна оцінка мажоритету) — 🥇.
-- Hot-seat з прихованою рукою (завіса між ходами) — 🌱.
+- Hot-seat з прихованою рукою (завіса між ходами) — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` · `legal-move-highlight` · `turn-enforcement` · `hot-seat` · `pass-device` · `ai-opponent` (Computer Acquire) · `connectivity-check` (мережі — звʼязні групи) · `round-currency` (гроші) · `shop-catalog` (купівля акцій) · `pocket` (рука) · `status-panel` · `message-log` · `end-screen` · `help-window` · `game-settings`.
 - **Нема** → пропозиції карток:
-  - `+tile-coordinate-draw` «Тайл має фіксовану клітину; добір з пулу» · entities/legality · 🌱.
-  - `+chain-founding` «Перша група з ≥2 тайлів засновує іменовану мережу (ліміт 7)» · game-logic/economy · 📎.
+  - `+tile-coordinate-draw` «Тайл має фіксовану клітину; добір з пулу» · entities/legality · ☘️.
+  - `+chain-founding` «Перша група з ≥2 тайлів засновує іменовану мережу (ліміт 7)» · game-logic/economy · 🌳.
   - `+union-merge` «Злиття груп: більша поглинає меншу, нічия — вибір» · entities/interact · 🥉.
   - `+merger-resolution` «Конвеєр злиття: бонуси → продаж/обмін/тримання по колу» · game-logic/economy · 🥈.
-  - `+majority-bonus` «Бонус першому й другому акціонеру з правилами нічиїх» · game-logic/score · 📎.
-  - `+size-price-table` «Ціна = розмір групи × клас» · game-logic/economy · 🌱.
-  - `+safe-size-threshold` «Група з розміром ≥N незнищенна» · game-logic/constraints · 🌱.
-  - `+dead-tile-replace` «Непридатна плитка на руці міняється» · game-logic/opponent · 🌱.
+  - `+majority-bonus` «Бонус першому й другому акціонеру з правилами нічиїх» · game-logic/score · 🌳.
+  - `+size-price-table` «Ціна = розмір групи × клас» · game-logic/economy · ☘️.
+  - `+safe-size-threshold` «Група з розміром ≥N незнищенна» · game-logic/constraints · ☘️.
+  - `+dead-tile-replace` «Непридатна плитка на руці міняється» · game-logic/opponent · ☘️.
   - `+stock-market` «Акції: купівля з лімітом, банк, фінальний продаж» · game-logic/economy · 🥉.
-  - `+optional-end-call` «Гравець може оголосити кінець, коли умова виконана» · game-logic/win · 🌱.
+  - `+optional-end-call` «Гравець може оголосити кінець, коли умова виконана» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:groups_joined(a, b)` — дві групи зʼєдналися тайлом (Acquire; Go — злиття груп).

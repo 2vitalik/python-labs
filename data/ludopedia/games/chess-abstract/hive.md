@@ -109,11 +109,11 @@ date: 2026-11-02
   - `+one-hive-rule` «Звʼязність поля після ходу» · entities/legality · 🥈.
   - `+freedom-to-move` «Ковзання через вузький прохід» · entities/legality · 🥈.
   - `+stack-climb` «Підйом на інші фігури (стек)» · entities/state · 🥉 · слоти {max_height}.
-  - `+jump-over-line` «Стрибок через ряд до першої порожньої» · entities/move · 📎.
+  - `+jump-over-line` «Стрибок через ряд до першої порожньої» · entities/move · 🌳.
   - `+copy-move-pattern` «Копіювання патерну сусіда» · entities/legality · 🥉.
   - `+throw-neighbor` «Перекинути сусідню фігуру» · entities/interact · 🥉.
-  - `+surround-win` «Перемога оточенням фігури» · game-logic/win · 📎 · слоти {sides}.
-  - `+placement-deadline` «Обовʼязкове викладання фігури до N-го ходу» · game-logic/constraints · 🌱.
+  - `+surround-win` «Перемога оточенням фігури» · game-logic/win · 🌳 · слоти {sides}.
+  - `+placement-deadline` «Обовʼязкове викладання фігури до N-го ходу» · game-logic/constraints · ☘️.
   - `+unbounded-field` «Поле без меж, що росте від фігур» · interface/render · 🥉 (камера + зум).
 
 ## Пропозиції до словників

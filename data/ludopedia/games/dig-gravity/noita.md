@@ -120,21 +120,21 @@ date: 2026-11-09
 - Таблиця реакцій «матеріал × матеріал → продукти» (лава + вода → камінь + пара) — 🥉.
 - Вибух з енергією й durability: руйнує лише слабші пікселі — 🥉.
 - Жезл як черга заклинань (модифікатори до наступного снаряда, мультикаст, тригер з payload, recharge після вичерпання) — 🥇.
-- Пляма-статус від рідини (поліморф → вівця) — 📎.
-- Безпечна зона-крамниця, яка карає за руйнування своїх стін — 📎.
-- Пара → дощ: фазовий перехід, що замикає цикл води — 📎.
+- Пляма-статус від рідини (поліморф → вівця) — 🌳.
+- Безпечна зона-крамниця, яка карає за руйнування своїх стін — 🌳.
+- Пара → дощ: фазовий перехід, що замикає цикл води — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `gravity-fall` ↔ порошки, рідини · `cell-transform` ↔ реакції · `interaction-table` ↔ алхімія · `destructible-blocks` · `explode-area` · `chain-detonation` ↔ порох, бочки · `projectile-shot` · `shoot-cooldown` ↔ cast delay · `hp-damage` · `environment-death` · `player-death` · `permadeath` · `status-effects` ↔ мокрий/горить/пляма · `run-relics` ↔ перки · `shop-between-levels` + `shop-catalog` ↔ Holy Mountain · `round-currency` ↔ золото · `item-pickup` · `inventory-items` · `inventory-limit` · `dungeon-generation` · `stairs-levels` ↔ біоми вниз · `player-camera` · `particles` · `game-loop` · `command-program` ↔ жезл як програма.
 - **Нема** → пропозиції карток:
   - `+falling-sand-cell` (повтор з Powder Toy/Sandspiel) · `+density-displacement` (повтор) · `+phase-transition` (повтор).
-  - `+fire-spread` «Вогонь поширюється по горючому» · entities/state · 📎 · слот {chance}.
+  - `+fire-spread` «Вогонь поширюється по горючому» · entities/state · 🌳 · слот {chance}.
   - `+rigid-body-debris` «Уламки як фізичні тіла поверх клітин» · entities/move · 🥇.
-  - `+material-durability` «Руйнування за міцністю матеріалу» · entities/interact · 📎 · слот {durability}.
+  - `+material-durability` «Руйнування за міцністю матеріалу» · entities/interact · 🌳 · слот {durability}.
   - `+spell-queue` «Зброя як черга команд-модифікаторів» · entities/combat · 🥇 · слоти {per_cast, recharge, shuffle}.
-  - `+stain-status` «Статус від контакту з рідиною» · entities/state · 📎.
-  - `+safe-zone-shop` «Безпечна зона з крамницею між рівнями» · game-logic/economy · 🌱.
-  - `+angered-guardian` «Страж за руйнування захищеного» · entities/spawn · 📎.
+  - `+stain-status` «Статус від контакту з рідиною» · entities/state · 🌳.
+  - `+safe-zone-shop` «Безпечна зона з крамницею між рівнями» · game-logic/economy · ☘️.
+  - `+angered-guardian` «Страж за руйнування захищеного» · entities/spawn · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:submerged` — сутність повністю в рідині (статус за 20 с у поліморфіні; утоплення).

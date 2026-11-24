@@ -92,17 +92,17 @@ date: 2026-11-09
 - **Осі варіацій**: що обмежує кімнати (кількість дверей між парою / довжина білого ряду / симетрія) · чи мусить кімната лишатись цілою · квота чорних чи розмір білої області.
 
 ## Цікавинки для курсу
-- Двері між парою кімнат: словник `(min_id, max_id) → список ребер`, лічильник білих пар (так у pzpr `getAllBorders`) — 📎.
-- Модель кімнат з ребер (flood fill по товстих межах) — 📎.
-- Звʼязність білих глобально й усередині кожної кімнати (BFS з межами-перегородками) — 🌱 + 📎.
+- Двері між парою кімнат: словник `(min_id, max_id) → список ребер`, лічильник білих пар (так у pzpr `getAllBorders`) — 🌳.
+- Модель кімнат з ребер (flood fill по товстих межах) — 🌳.
+- Звʼязність білих глобально й усередині кожної кімнати (BFS з межами-перегородками) — ☘️ + 🌳.
 - Повний валідатор із підсвіткою всіх дверей пари — 🥉; розвʼязувач — 🥇.
 
 ## Мапа на каталог
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `cell-click`, `dot-mark` · `connectivity-check` ↔ білі · `conflict-highlight` · `keyboard-controls` · `in-game-editor`, `import-open-formats` · `undo-redo` · `level-bank` (Janko).
 - Перевикористано: `+cell-shade-toggle`, `+no-adjacent-check`, `+global-connectivity`, `+region-quota`, `+irregular-regions` (Heyawake), `+input-scheme-toggle`.
 - **Нема** → пропозиції карток:
-  - `+door-limit-per-region-pair` «Між будь-якими двома регіонами ≤ K переходів» · game-logic/constraints · 📎 · слот {k: 1, door: white-white|line-crossing}.
-  - `+region-internal-connectivity` «Позначені клітинки кожного регіону звʼязні всередині нього» · game-logic/constraints · 🌱.
+  - `+door-limit-per-region-pair` «Між будь-якими двома регіонами ≤ K переходів» · game-logic/constraints · 🌳 · слот {k: 1, door: white-white|line-crossing}.
+  - `+region-internal-connectivity` «Позначені клітинки кожного регіону звʼязні всередині нього» · game-logic/constraints · ☘️.
 
 ## Пропозиції до словників
 - `+cond:door_count(room_a, room_b)` — кількість пар білих клітинок через спільну межу двох регіонів.

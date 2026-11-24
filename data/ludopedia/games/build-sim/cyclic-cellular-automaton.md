@@ -89,8 +89,8 @@ date: 2026-11-09
 - Родичі: Greenberg–Hastings (у черзі хвилі 3), [brians-brain-seeds](brians-brain-seeds.md) (збудливе середовище з рефрактерним станом), [forest-fire-model](forest-fire-model.md) (випадкові GH-моделі дають «forest fire»-рівноваги), реакція Бєлоусова — Жаботинського (схожі спіралі), [game-of-life](game-of-life.md); камінь-ножиці-папір на сітці — та сама циклічна перевага при κ = 3 (?).
 
 ## Цікавинки для курсу
-- Базовий CCA (1D-сусідство, θ = 1) з випадковим стартом — 🌱 (той самий двіжок, що Life, але `(k+1) % n`).
-- Узагальнення (ρ, θ, κ, D/B) + пресети з таблиці FGG — 📎.
+- Базовий CCA (1D-сусідство, θ = 1) з випадковим стартом — ☘️ (той самий двіжок, що Life, але `(k+1) % n`).
+- Узагальнення (ρ, θ, κ, D/B) + пресети з таблиці FGG — 🌳.
 - Детектор демона: знайти цикл сусідніх клітин з усіма κ кольорами по порядку — 🥉.
 - Перевірка тесту смуги: формула θ < (2ρ+1)ρ проти симуляції — 🥉 (unit-test теорії).
 - Вимір часу до локальної періодичності залежно від κ і розміру поля — 🥈.
@@ -99,7 +99,7 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `game-loop` + `game-pause` · `state-as-data` · `rule-variants` + `game-settings` (ρ, θ, κ) · `field-size-picker` · `field-scaling` · `wrap-edges` (тор) · `cell-click` · `gui-render` · `logic-render-split` · `unit-tests` · `property-tests`.
 - **Нема** → пропозиції карток:
-  - `+cyclic-advance` «Стан переходить у наступний по колу від контакту» · game-logic · 🌱 · слоти {κ, ρ, θ, neighbourhood, auto_advance}.
+  - `+cyclic-advance` «Стан переходить у наступний по колу від контакту» · game-logic · ☘️ · слоти {κ, ρ, θ, neighbourhood, auto_advance}.
   - `+spiral-core-detector` «Знайти демона/SPO на полі» · game-logic · 🥉.
   - Перевикористано: `+cellular-automaton-rule`, `+multi-state-cell`, `+random-soup`, `+step-run-speed`, `+cycle-detection`, `+pattern-library`.
 

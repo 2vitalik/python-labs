@@ -121,18 +121,18 @@ date: 2026-11-09
 - Fool: патерн, що копіює останній хід суперника — потрібна історія ходів — 🥉.
 - Leper: зараження того, хто бʼє, і Immortal «бʼє лише король» — правила взяття як таблиця — 🥉.
 - Портали, що продовжують промінь руху з парного порталу — 🥈.
-- Бомба-фігура з вибухом 3×3 при взятті — 📎.
+- Бомба-фігура з вибухом 3×3 при взятті — 🌳.
 - Драфт армії «3 з N» + мапа вузлів + рівні фігур — роглайк-оболонка над шахами — 🥉.
 - AI проти казкових фігур і тайлів: мінімакс з оцінкою матеріалу — 🥇.
 
 ## Мапа на каталог
 - Є в каталозі: `piece-move-patterns`, `piece-capture` ↔ ~30 фігур · `pawn-promotion` ↔ Marching Pawn · `cell-transform` (?) · `teleport-pair` ↔ Portal Gate · `explode-area` ↔ Bomb · `impassable-cells` ↔ Rock · `hover-highlight`, `cell-click` · `ai-opponent`, `hot-seat` · `run-relics`, `shop-between-levels`, `round-currency` (?) · `world-map` ↔ мапа вузлів · `sequential-levels`, `permadeath`, `difficulty-levels`, `seed-share` · `game-screen`, `main-menu`, `map-window`, `shop-window`, `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+army-draft` «Драфт стартової армії: обрати k з N випадкових» · game-logic/economy · 📎 · слоти {k, n}.
+  - `+army-draft` «Драфт стартової армії: обрати k з N випадкових» · game-logic/economy · 🌳 · слоти {k, n}.
   - `+piece-level-up` «Рівні фігур і еволюція в сильнішу» · entities/progression · 🥉.
-  - `+king-capture-win` «Перемога взяттям короля (без мату)» · game-logic/win · 🌱.
-  - `+consumable-items` «Витратні предмети в бою» · game-logic/economy · 📎.
-  - `+transform-on-capture` «Перетворення від взяття (Princess → Queen, Leper заражає)» · entities/interact · 📎.
+  - `+king-capture-win` «Перемога взяттям короля (без мату)» · game-logic/win · ☘️.
+  - `+consumable-items` «Витратні предмети в бою» · game-logic/economy · 🌳.
+  - `+transform-on-capture` «Перетворення від взяття (Princess → Queen, Leper заражає)» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+effect:copy_pattern(a, b)` — A ходить за патерном фігури B (Fool, Tabitha).

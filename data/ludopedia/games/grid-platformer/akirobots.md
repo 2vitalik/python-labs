@@ -91,21 +91,21 @@ date: 2026-11-23
 
 ## Цікавинки для курсу
 - Один ввід, N акторів з різними функціями реакції (`dir → dir`, `dir → −dir`, …) і порядок розвʼязання конфліктів, коли двоє хочуть у одну клітину, — 🥉.
-- Робот-конвеєр, що везе сусідів у своєму напрямку, — 📎.
-- Мета «хоча б один Акі в розетці» замість «усі на цілях» — 🌱.
-- Лічильник ходів на кнопці undo + perfect-бейдж за ліміт — 🌱.
+- Робот-конвеєр, що везе сусідів у своєму напрямку, — 🌳.
+- Мета «хоча б один Акі в розетці» замість «усі на цілях» — ☘️.
+- Лічильник ходів на кнопці undo + perfect-бейдж за ліміт — ☘️.
 - Код рівня для обміну між платформами (серіалізація сітки в рядок) — 🥉.
 - BFS-розвʼязувач: стан = позиції всіх роботів, ввід 4 напрямки, — 🥈.
 
 ## Мапа на каталог
 - Є: `move-by-input`, `keyboard-controls`, `swipe-gestures` · `gravity-fall` (?) · `push-object` · `carrier-platform` (ліфт), `row-conveyor` (конвеєр) · `impassable-cells` · `reach-exit` · `multi-cell-size` (?) · `undo-redo`, `undo-unlimited`, `restart-level` · `sequential-levels`, `level-unlock`, `world-map`, `level-select` · `in-game-editor`, `editor-palette`, `editor-playtest`, `level-exchange` · `move-counter` · `game-screen`, `editor-window`, `pause-menu`.
 - **Нема** → пропозиції карток:
-  - `+move-all-at-once` «Один ввід рухає всіх акторів» · entities/move · 📎 · слот {reaction: same|mirror|custom}.
-  - `+inverted-actor` «Актор рухається навпаки вводу» · entities/move · 🌱.
-  - `+any-reaches-goal` «Досить одного актора на цілі» · game-logic/win · 🌱.
-  - `+par-badge` «Бейдж за ліміт ходів» · levels · 🌱.
+  - `+move-all-at-once` «Один ввід рухає всіх акторів» · entities/move · 🌳 · слот {reaction: same|mirror|custom}.
+  - `+inverted-actor` «Актор рухається навпаки вводу» · entities/move · ☘️.
+  - `+any-reaches-goal` «Досить одного актора на цілі» · game-logic/win · ☘️.
+  - `+par-badge` «Бейдж за ліміт ходів» · levels · ☘️.
   - `+level-share-code` «Рівень як код для обміну» · levels · 🥉 (родич `state-string`).
-  - `+hint-by-level-name` «Назва рівня як підказка» · interface · 🌱.
+  - `+hint-by-level-name` «Назва рівня як підказка» · interface · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:input(dir) → all` — ввід, що застосовується до всіх підконтрольних (варіант `input`).

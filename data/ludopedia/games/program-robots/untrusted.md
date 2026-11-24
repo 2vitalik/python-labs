@@ -106,25 +106,25 @@ Dr. Eval (символ `@`) мусить вибратися з «MACHINE CONTINU
 - Рівень як Python-модуль з `start_level(map)`, частина рядків якого заблокована, а гравець вводить свій код — 🥇 (пісочниця `exec`, маркери, перезбирання).
 - `validate_level` як набір інваріантів («≥N стін», «рівно 1 вихід», «без таймерів») — 🥉.
 - `define_object(type, {symbol, impassable, on_collision, behavior})` — таблиця взаємодій як дані/функції — 🥈 (картка `interaction-table`).
-- `on_exit(map)` — умова виходу як функція, а не клітина — 📎.
+- `on_exit(map)` — умова виходу як функція, а не клітина — 🌳.
 - Дрон з `behavior` «жадібно до гравця» і робот, поведінку якого пише гравець (`me.can_move`, `me.move`) — 🥉.
-- Перевизначення клавіш (`override_key`) і «телефон» як callback — 📎.
-- Консольний рендер rot.js з кольором тла клітини як окремим шаром — 🌱.
+- Перевизначення клавіш (`override_key`) і «телефон» як callback — 🌳.
+- Консольний рендер rot.js з кольором тла клітини як окремим шаром — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` · `push-object` (`pushable`) · `item-pickup` + `inventory-items` (компʼютер, телефон, ключі) · `key-and-door` (барʼєри/ключі) · `teleport-pair` (`setTarget`) · `chase-greedy` (дрон `moveToward`) · `touch-death` · `projectile-shot` · `reach-exit` · `interaction-table` (`onCollision`/`impassable` як функції) · `maze-generation` (`DividedMaze`) · `level-from-txt` (`createFromGrid` з рядків) · `sequential-levels` · `level-select` · `game-screen` · `help-window` (API) · `music-toggle`.
 - **Нема** → пропозиції карток:
   - `+editable-locked-code` «Код рівня із заблокованими й відкритими рядками» · levels/format · 🥇.
   - `+level-validation` «Інваріанти рівня після зміни коду» · levels/solvability · 🥉 · слоти {checks: list}.
-  - `+exit-condition-hook` «Вихід з умовою-функцією» · game-logic/win · 📎.
+  - `+exit-condition-hook` «Вихід з умовою-функцією» · game-logic/win · 🌳.
   - `+object-definition-api` «Новий тип обʼєкта з поведінкою на рівень» · entities · 🥈.
   - `+code-editor-window` (є з Karel) · `+user-procedures` (функції JS) · `+runtime-error-stop` (виняток → рівень не стартує).
-  - `+key-override` «Перевизначити дію клавіші» · interface/input · 📎.
-  - `+phone-callback` «Предмет = користувацька функція на клавіші» · entities/state · 📎.
-  - `+api-reference-window` «Довідник API, що росте з рівнями» · interface/menus (#window) · 📎.
-  - `+level-reset-execute` «Execute/Reset: перезбирання рівня з коду» · interface/input · 📎.
+  - `+key-override` «Перевизначити дію клавіші» · interface/input · 🌳.
+  - `+phone-callback` «Предмет = користувацька функція на клавіші» · entities/state · 🌳.
+  - `+api-reference-window` «Довідник API, що росте з рівнями» · interface/menus (#window) · 🌳.
+  - `+level-reset-execute` «Execute/Reset: перезбирання рівня з коду» · interface/input · 🌳.
   - `+bonus-levels-mod` «Бонус-рівні як файли-моди» · levels/editor · 🥉.
-  - `+notepad` «Нотатник гравця в грі» · interface · 🌱.
+  - `+notepad` «Нотатник гравця в грі» · interface · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:exec(cmd)` — спільний для сімʼї; `+trigger:level_start` — є ⏳ (`startLevel`); `+trigger:validate` — після збирання рівня; `+trigger:on_exit` — спроба вийти; `+trigger:phone` — використано предмет-функцію.

@@ -117,9 +117,9 @@ date: 2026-11-02
 - Робот із сенсорами-бамперами й рушіями, керований такою схемою (обхід стіни праворуч з двох вентилів) — 🥈.
 - «Пропалювання» схеми в чип з 8 пінами і вкладення чипів (+1 такт на межі) — 🥇: абстракція як у функцій.
 - Кімната всередині обʼєкта: аватар заходить у робота, робот везе його світом — 🥉 (два масштаби поля, портал-сутність).
-- Спільний радіоканал «хтось передає → усі чують» для синхронізації кількох роботів — 📎.
+- Спільний радіоканал «хтось передає → усі чують» для синхронізації кількох роботів — 🌳.
 - Збереження чипа у файл + загадковий текст-опис, поведінку якого гравець перевіряє експериментом — 🥉.
-- Швидкість симуляції від паузи до 200× — 📎.
+- Швидкість симуляції від паузи до 200× — 🌳.
 
 ## Мапа на каталог
 - Є: `impassable-cells` (стіни кімнат) · `key-and-door` (?) · `item-pickup` (гравець/захват носить предмети) · `sequential-levels` (п'ять рівнів міста) · `save-game` (Saved Games/Labs) · `level-exchange` + `state-as-data` (чип як файл) · `enemy-patrol` (вартові (?)) · `game-screen` · `main-menu` · `help-window`.
@@ -128,16 +128,16 @@ date: 2026-11-02
   - `+flip-flop-memory` «Тригер як памʼять 1 біт» · entities/state · 🥉.
   - `+nested-chips` «Вкладені чипи з пінами й затримкою на межі» · game-logic · 🥇.
   - `+chip-burning` «Зберегти схему як компонент» · levels/editor · 🥈 — схема → чип, чип → файл.
-  - `+sensor-bumpers` «Сенсор дотику з кожного боку» · entities/state · 📎 (дитина `+sensor-predicates`).
-  - `+thruster-propulsion` «Рушій штовхає в протилежний бік» · entities/move · 📎.
-  - `+grabber-carry` «Захват: тримати, доки сигнал» · entities/interact · 📎.
-  - `+shared-radio-channel` «Спільний радіоканал між ботами» · game-logic · 📎.
+  - `+sensor-bumpers` «Сенсор дотику з кожного боку» · entities/state · 🌳 (дитина `+sensor-predicates`).
+  - `+thruster-propulsion` «Рушій штовхає в протилежний бік» · entities/move · 🌳.
+  - `+grabber-carry` «Захват: тримати, доки сигнал» · entities/interact · 🌳.
+  - `+shared-radio-channel` «Спільний радіоканал між ботами» · game-logic · 🌳.
   - `+robot-ride-inside` «Аватар усередині сутності; кімната-нутрощі» · entities/interact · 🥉.
   - `+swarm-separate-programs` (є пропозиція з Opus Magnum) — у кожного робота своя схема.
-  - `+signal-visualization` «Стан дротів кольором» · interface/graphics · 📎.
-  - `+simulation-speed` «Пауза…200× для симуляції» · interface/input · 📎.
+  - `+signal-visualization` «Стан дротів кольором» · interface/graphics · 🌳.
+  - `+simulation-speed` «Пауза…200× для симуляції» · interface/input · 🌳.
   - `+sandbox-lab` «Лабораторія без цілі для прототипів» · levels · 🥉.
-  - `+battery-charge` «Заряд, що витрачають дії» · entities/state · 🌱.
+  - `+battery-charge` «Заряд, що витрачають дії» · entities/state · ☘️.
   - `+step-execution` — пауза/повільна швидкість як покрокове виконання.
 
 ## Пропозиції до словників

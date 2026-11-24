@@ -99,23 +99,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Політ кульки з відбиттям від стін і пошук першого зіткнення з колами — 🥉.
-- «Snap» вільної позиції у найближчу клітину гекс-сітки (зсунуті ряди) — 📎.
-- Обвал підвішених: BFS від стелі, усе непосяжне — падає — 📎.
-- Стеля, що опускається за пострілами / Danger Meter — 🌱.
-- Колір наступної кульки лише з наявних на полі — 🌱.
-- Прицільна лінія з передбаченням рикошету — 📎.
+- «Snap» вільної позиції у найближчу клітину гекс-сітки (зсунуті ряди) — 🌳.
+- Обвал підвішених: BFS від стелі, усе непосяжне — падає — 🌳.
+- Стеля, що опускається за пострілами / Danger Meter — ☘️.
+- Колір наступної кульки лише з наявних на полі — ☘️.
+- Прицільна лінія з передбаченням рикошету — 🌳.
 - Versus зі сміттям за впалі кульки — 🥉.
 
 ## Мапа на каталог
 - Є: `projectile-shot` · `gravity-fall` (обвал) · `connectivity-check` (звʼязок зі стелею) · `chain-reaction` (Frozen Bubble) · `next-queue` · `event-points` · `sequential-levels` · `simultaneous-versus` · `garbage-attack` · `ai-opponent` · `in-game-editor` · `online-multiplayer` · `score-records` · `game-over-continue` · `level-select` · `time-bonus`.
 - **Нема** → пропозиції карток:
-  - `+wall-bounce-shot` «Постріл з рикошетом від стін» · entities/combat · 📎.
-  - `+hex-snap` «Прилипання до гекс-сітки» · entities/move · 📎.
-  - `+hanging-drop` «Відірване від опори падає» · entities/interact · 📎 · слоти {anchor: ceiling|floor}.
-  - `+descending-ceiling` «Стеля опускається за лічильником» · game-logic/waves · 🌱 · слоти {every_n_shots}.
-  - `+danger-meter` «Шкала небезпеки росте з ходами» · interface/hud · 🌱.
-  - `+wildcard-tile` «Плитка-джокер підходить до будь-якого кольору» · entities/legality · 🌱.
-  - `+auto-fire` «Автохід при бездіяльності» · game-logic/turns · 🌱.
+  - `+wall-bounce-shot` «Постріл з рикошетом від стін» · entities/combat · 🌳.
+  - `+hex-snap` «Прилипання до гекс-сітки» · entities/move · 🌳.
+  - `+hanging-drop` «Відірване від опори падає» · entities/interact · 🌳 · слоти {anchor: ceiling|floor}.
+  - `+descending-ceiling` «Стеля опускається за лічильником» · game-logic/waves · ☘️ · слоти {every_n_shots}.
+  - `+danger-meter` «Шкала небезпеки росте з ходами» · interface/hud · ☘️.
+  - `+wildcard-tile` «Плитка-джокер підходить до будь-якого кольору» · entities/legality · ☘️.
+  - `+auto-fire` «Автохід при бездіяльності» · game-logic/turns · ☘️.
 
 ## Пропозиції до словників
 - `+effect:snap` — сутність з вільними координатами прилипає до найближчої вільної клітини сітки (bubble shooter).

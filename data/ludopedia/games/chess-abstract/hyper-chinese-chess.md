@@ -90,7 +90,7 @@ date: 2026-11-09
 - **Осі варіацій**: темп (черга / кулдаун фігури / спільний запас AP) · рух (миттєвий / у часі зі швидкістю типу) · взяття (на клітині / перехоплення в русі за сектором) · інформація (повна / туман) · армія (сянці / шахи).
 
 ## Цікавинки для курсу
-- Запас AP з регенерацією по таймеру й вартістю ходу — 📎.
+- Запас AP з регенерацією по таймеру й вартістю ходу — 🌳.
 - Рух у часі: позиція фігури між перетинами, швидкість за типом, перехоплення зіткненням з сектором 90° — 🥈.
 - Перевести покроковий генератор ходів сянці в real-time (легальність перевіряти в момент подачі, конфлікти прибуття) — 🥈.
 - Туман: видимість як обʼєднання околиць своїх фігур, `reveal`/`hide` щотіку — 🥉.
@@ -101,10 +101,10 @@ date: 2026-11-09
 - Є: `piece-move-patterns`, `piece-capture` ↔ фігури сянці · `speed-per-type` ↔ кінь/слон/радник · `movement-animation` ↔ рух у часі · `realtime-ai`, `ai-opponent`, `difficulty-levels` · `online-multiplayer`, `lobby-window`, `match-setup`, `game-settings` ↔ мапа, AP, туман · `fog-of-war` · `pawn-promotion` ↔ пішак → ферзь · `run-relics` ↔ печатки/гравіювання/тактики · `sequential-levels` + `tutorial-window` ↔ кампанія · `achievements-window` · `attract-demo` ↔ демо ендшпілів у меню · `game-screen`, `main-menu`, `end-screen` · `cell-click`, `drag-drop-piece`.
 - **Нема** → пропозиції карток:
   - `+action-points` (корпус), `+piece-cooldown` (див. chess-rule-twists.md), `+army-select` (корпус), `+meta-progression` (корпус).
-  - `+realtime-ap-regen` «Запас очок дій, що відновлюється в реальному часі» · game-logic/opponent · 📎 · слоти {max: 4, regen_s: 3, cost: 1}.
+  - `+realtime-ap-regen` «Запас очок дій, що відновлюється в реальному часі» · game-logic/opponent · 🌳 · слоти {max: 4, regen_s: 3, cost: 1}.
   - `+directional-hit-arc` «Шкода лише в секторі напрямку руху» · entities/combat · 🥉 · слоти {arc_deg: 90}.
-  - `+random-endgame-start` «Старт з випадкової ендшпільної позиції» · levels/generation · 🌱.
-  - `+escort-goal` «Довести визначену фігуру до цілі» · game-logic/win · 🌱.
+  - `+random-endgame-start` «Старт з випадкової ендшпільної позиції» · levels/generation · ☘️.
+  - `+escort-goal` «Довести визначену фігуру до цілі» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:arrived` — рух у часі завершився, фігура на цілі.

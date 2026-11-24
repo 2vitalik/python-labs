@@ -85,21 +85,21 @@ Wilmot — квадратик на сітці складу: привозять �
 
 ## Цікавинки для курсу
 - Перенесення групи плиток як одного тіла з перевіркою, що всі клітини вільні — 🥉 (рух поліоміно, складеного на льоту).
-- Черга клієнтів із таймерами терпіння й запитами за типом — 📎.
-- Розширення поля апгрейдом (нові ряди сітки) — 🌱.
-- Таймлапс складу: знімок поля щодня + відтворення — 📎 (`state-as-data`).
-- Штовхання ряду товарів — 📎 (`+push-chain`).
+- Черга клієнтів із таймерами терпіння й запитами за типом — 🌳.
+- Розширення поля апгрейдом (нові ряди сітки) — ☘️.
+- Таймлапс складу: знімок поля щодня + відтворення — 🌳 (`state-as-data`).
+- Штовхання ряду товарів — 🌳 (`+push-chain`).
 - Мета-пазл «твоя власна система категорій»: генератор партій зі схожими/двозначними товарами — 🥈 (дизайн даних, не код).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `push-object` · `inventory-limit` (місткість перенесення) · `collect-quota` (запити клієнта) · `time-out` (фаза доставки) · `time-bonus` (зірки за швидкість) · `shop-between-levels` (апгрейди) · `in-round-upgrades` · `sequential-levels` (дні) · `save-progress` · `keyboard-controls` · `player-camera`.
 - **Нема** → пропозиції карток:
   - `+carry-cluster` «Нести групу плиток як одне тіло» · entities/move · 🥉 · слот {capacity} — родич `stick-together`.
-  - `+order-queue` «Черга замовлень із таймером терпіння» · game-logic · 📎 · слоти {max_customers, patience} (Overcooked, Diner Dash).
-  - `+field-expansion` «Розширення поля апгрейдом» · levels/progression · 🌱 (родич `+bag-expansion` з Backpack Hero).
+  - `+order-queue` «Черга замовлень із таймером терпіння» · game-logic · 🌳 · слоти {max_customers, patience} (Overcooked, Diner Dash).
+  - `+field-expansion` «Розширення поля апгрейдом» · levels/progression · ☘️ (родич `+bag-expansion` з Backpack Hero).
   - `+self-organised-storage` «Гравець сам задає порядок, гра перевіряє швидкістю» · game-logic · 🥈.
-  - `+timelapse-replay` «Таймлапс станів поля» · interface/results · 📎 — дитина `replay`.
-  - `+star-currency` «Зірки за швидкість як валюта апгрейдів» · game-logic/economy · 🌱.
+  - `+timelapse-replay` «Таймлапс станів поля» · interface/results · 🌳 — дитина `replay`.
+  - `+star-currency` «Зірки за швидкість як валюта апгрейдів» · game-logic/economy · ☘️.
   - `+push-chain` (з Cell Machine) — повторно.
 
 ## Пропозиції до словників

@@ -112,21 +112,21 @@ date: 2026-11-09
 - **Осі варіацій:** гравців на полі 4 / 5 / 8 / 10 / 64 · масштаб поля фіксований / залежить від кількості гравців · правила підсилень зашиті / у файлі схеми · маунт: нема / динозавр, що росте · ввід: кнопки / жест (трусіння).
 
 ## Цікавинки для курсу
-- Арена, що масштабується від кількості гравців (понад 8 → ширше поле, менше підсилень) — 📎: параметри поля від налаштувань матчу.
-- Маунт як зайвий удар + ріст від яєць — 🌱: стан «верхи», ефект поглинає шкоду.
+- Арена, що масштабується від кількості гравців (понад 8 → ширше поле, менше підсилень) — 🌳: параметри поля від налаштувань матчу.
+- Маунт як зайвий удар + ріст від яєць — ☘️: стан «верхи», ефект поглинає шкоду.
 - Схема арени й «менеджер підсилень» у текстовому файлі — 🥉: правила й контент як дані, конфлікти предметів.
-- Одна розкладка клавіатури — один гравець: кілька гравців на одній клавіатурі — 🌱.
+- Одна розкладка клавіатури — один гравець: кілька гравців на одній клавіатурі — ☘️.
 - Онлайн до 8 з рейтингом — 🥇: синхронізація real-time поля.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `bomb-fuse` · `blast-wave` · `destructible-blocks` · `hidden-under-block` · `in-round-upgrades` · `item-pickup` · `touch-death` · `ai-opponent`, `realtime-ai` · `online-multiplayer` · `rating-system` (Blast) · `field-scaling` (широка арена) · `match-setup` · `avatar-picker` (Mii) · `in-game-editor`, `editor-palette` (Atomic) · `rule-variants` (Powerup Manager, classic/enhanced) · `shop-catalog`, `round-currency` (самоцвіти) · `tutorial-window` · `score-records`, `leaderboard` (Master) · `destroy-all-enemies`/`reach-exit` (зарфи → вихід) · `keyboard-controls`.
 - **Нема** → пропозиції карток:
   - `+shared-field-versus`, `+shrinking-arena` — уже запропоновані в `blockade` / `bomberman`; підтверджую.
-  - `+rideable-mount` «Осідлати маунта» · entities/state · 🌱.
-  - `+mount-absorbs-hit` «Маунт приймає удар замість вершника» · entities/state · 🌱.
-  - `+player-count-scales-arena` «Розмір арени від кількості гравців» · levels/format · 📎 · слот {threshold: 8}.
+  - `+rideable-mount` «Осідлати маунта» · entities/state · ☘️.
+  - `+mount-absorbs-hit` «Маунт приймає удар замість вершника» · entities/state · ☘️.
+  - `+player-count-scales-arena` «Розмір арени від кількості гравців» · levels/format · 🌳 · слот {threshold: 8}.
   - `+powerup-manager` «Таблиця підсилень: частота, руйнованість, конфлікти» · game-logic/constraints · 🥉.
-  - `+motion-activated-item` «Предмет вмикається жестом/рухом контролера» · interface/input · 📎.
+  - `+motion-activated-item` «Предмет вмикається жестом/рухом контролера» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+effect:mount` / `+effect:dismount` — сісти на / злізти з сутності-носія, що рухається з гравцем і має власне HP.

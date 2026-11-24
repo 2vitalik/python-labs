@@ -105,22 +105,22 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Хрестоподібна дошка як маска «дірок» на 14×14 + повороти координат для чотирьох сторін (напрям пішака, «свій» ряд перетворення) — 🥉.
 - Черга N сторін зі скіпом вибулих і перевірка мату «одразу» vs «на своєму ходу» — 🥉.
-- Мертві фігури: сторона зникає з черги, але її фігури лишаються перешкодами без очок — 📎.
+- Мертві фігури: сторона зникає з черги, але її фігури лишаються перешкодами без очок — 🌳.
 - Таблиця очок FFA + бонус за шах кільком королям (рахувати, скільки королів атакує фігура після ходу) — 🥈.
-- Король-блукач після здачі: `ai-random` для однієї фігури всередині людської партії — 📎.
+- Король-блукач після здачі: `ai-random` для однієї фігури всередині людської партії — 🌳.
 - Teams: заборона ходу, що відкриває шах партнерові, — легальність з урахуванням чужого короля — 🥈.
-- Умова «лідер на ≥21 при двох живих» → claim win — 🌱.
+- Умова «лідер на ≥21 при двох живих» → claim win — ☘️.
 
 ## Мапа на каталог
 - Є в каталозі: `piece-move-patterns`, `piece-capture` ↔ фігури й взяття · `no-move-into-check`, `check-stalemate`, `checkmate` · `pawn-promotion` (FFA — автоферзь у центрі) · `castling` (?) · `repetition-draw` · `turn-enforcement` ↔ черга 4 сторін · `move-timer` · `online-multiplayer`, `hot-seat` (настільно) · `event-points`, `score-records`, `rating-system` · `legal-move-highlight`, `last-move-highlight`, `drag-drop-piece`, `cell-click`, `move-notation` · `lobby-window`, `game-screen`, `end-screen` · `rule-variants` ↔ FFA/Teams/клуб.
 - **Нема** → пропозиції карток:
-  - `+multi-side-turn-order` «Черга N сторін по колу» · game-logic/turns · 📎 · слоти {sides, skip_eliminated}.
+  - `+multi-side-turn-order` «Черга N сторін по колу» · game-logic/turns · 🌳 · слоти {sides, skip_eliminated}.
   - `+player-elimination` «Вибування сторони посеред партії» · game-logic/lose · 🥉 · слоти {when: immediate|on-own-turn}.
-  - `+dead-pieces` «Мертві фігури вибулого — перешкоди без очок» · entities/death · 📎.
+  - `+dead-pieces` «Мертві фігури вибулого — перешкоди без очок» · entities/death · 🌳.
   - `+team-partners` «Союзник: не бити, не відкривати його короля» · game-logic/legality · 🥈.
   - `+multi-king-check-bonus` «Бонус за шах кільком королям» · game-logic/score · 🥉.
-  - `+lead-claim-win` «Дострокова перемога за відривом» · game-logic/win · 🌱.
-  - `+cross-board` «Хрестоподібна дошка з вирізаними кутами» · field/topology · 📎.
+  - `+lead-claim-win` «Дострокова перемога за відривом» · game-logic/win · ☘️.
+  - `+cross-board` «Хрестоподібна дошка з вирізаними кутами» · field/topology · 🌳.
 
 ## Пропозиції до словників
 - `+effect:eliminate(side)` — сторона вибуває з черги ходів (мат/пат/здача у грі на N).

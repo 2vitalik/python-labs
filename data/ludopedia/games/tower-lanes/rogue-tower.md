@@ -111,25 +111,25 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Дорога, що росте плиткою в обраний бік, з випадковими поворотами й розвилками — 🥈 (граф шляху, прибудова плиток, кілька спавнів).
 - Балансування довжин гілок, щоб хвилі не приходили разом — 🥉 (довжина шляху = час прибуття).
-- Висота клітини як множник шкоди/дальності — 🌱.
-- Шари захисту ворога (щит → броня → HP) з множниками за типом вежі — 📎.
+- Висота клітини як множник шкоди/дальності — ☘️.
+- Шари захисту ворога (щит → броня → HP) з множниками за типом вежі — 🌳.
 - Пріоритети цілей + XP вежі за типом цілі — 🥉.
-- Монети за вежі навколо будинку (сусідство) — 🌱.
+- Монети за вежі навколо будинку (сусідство) — ☘️.
 
 ## Мапа на каталог
 - Є: `enemy-waves` + `spawn-schedule` + `spawn-points` · `enemy-reached-base` · `tower-placement` + `tower-range` · `height-levels` ↔ бонус висоти · `round-currency` · `in-round-upgrades` · `projectile-shot` + `shoot-cooldown` · `explode-area` ↔ Mortar · `status-effects` ↔ отрута/кровотеча/горіння · `hp-damage` · `speed-per-type` · `unit-xp-skills` ↔ XP веж · `coverage-area` ↔ Tesla/Encampment · `run-relics` ↔ картки забігу · `spawner-entity` ↔ монстр-породжувач · `save-progress` ↔ мета-XP.
 - **Нема** → пропозиції карток:
   - `+path-grows-per-wave` «Шлях росте щохвилі» · levels/generation · 🥈 · слоти {every, tile_set}.
   - `+path-branching` «Розвилки множать входи» · levels/generation · 🥉.
-  - `+tile-expansion-choice` «Гравець обирає, де прибудувати плитку» · interface/input · 📎.
-  - `+upgrade-card-draw` «Апгрейди випадковими картками» · game-logic/economy · 📎 · слот {choices}.
-  - `+mana-resource` «Мана для веж і будівель» · game-logic/economy · 🌱.
-  - `+shield-armor-layers` «Щит → броня → HP» · entities/combat · 📎.
-  - `+targeting-priorities` «Пріоритети вибору цілі» · entities/combat · 📎.
-  - `+adjacency-income` «Дохід за сусідство» · game-logic/economy · 🌱.
-  - `+building-on-node` «Будівля лише на спецвузлі» · entities/legality · 🌱.
-  - `+meta-xp-unlocks` «XP між забігами відкриває пул» · game-logic/progression · 📎.
-  - `+card-pool-reset` «Скинути пул відкриттів» · game-logic/progression · 🌱.
+  - `+tile-expansion-choice` «Гравець обирає, де прибудувати плитку» · interface/input · 🌳.
+  - `+upgrade-card-draw` «Апгрейди випадковими картками» · game-logic/economy · 🌳 · слот {choices}.
+  - `+mana-resource` «Мана для веж і будівель» · game-logic/economy · ☘️.
+  - `+shield-armor-layers` «Щит → броня → HP» · entities/combat · 🌳.
+  - `+targeting-priorities` «Пріоритети вибору цілі» · entities/combat · 🌳.
+  - `+adjacency-income` «Дохід за сусідство» · game-logic/economy · ☘️.
+  - `+building-on-node` «Будівля лише на спецвузлі» · entities/legality · ☘️.
+  - `+meta-xp-unlocks` «XP між забігами відкриває пул» · game-logic/progression · 🌳.
+  - `+card-pool-reset` «Скинути пул відкриттів» · game-logic/progression · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:expand` — гравець розширив поле/шлях (нагороди «за розширення»).

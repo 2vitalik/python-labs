@@ -95,17 +95,17 @@ date: 2026-11-09
 - Інтерпретатор черги команд бігуна на сітці з гравітацією — 🥉.
 - Оголошені зміни: генератор змін типу timing/layout/state і прогноз «N змін, тип» — 🥉.
 - Розвʼязувач, що перевіряє план проти **всіх** можливих змін (робастне планування) — 🥇.
-- Одне переривання: пауза й переписування хвоста черги — 📎.
-- Тріснута плитка з затримкою на 1 тік — 🌱.
-- Спільна черга двох бігунів — 📎.
-- WATCH: replay плану разом із випалими змінами — 📎.
+- Одне переривання: пауза й переписування хвоста черги — 🌳.
+- Тріснута плитка з затримкою на 1 тік — ☘️.
+- Спільна черга двох бігунів — 🌳.
+- WATCH: replay плану разом із випалими змінами — 🌳.
 
 ## Мапа на каталог
 - Є: `command-program` · `reach-exit` · `push-object` (ящик) · `button-toggle` (перемикач) · `gravity-fall` · `daily-puzzle` · `leaderboard` · `replay` (WATCH) · `sequential-levels` (етапи) · `keyboard-controls` · `cell-click` (миша/тач).
 - **Нема** → пропозиції карток:
   - `+announced-perturbations` «Після запуску рівень змінюється; оголошено кількість і тип» · game-logic/program · 🥉.
-  - `+single-interrupt` «Одне переривання програми за спробу зі штрафом» · game-logic/program · 📎.
-  - `+shared-queue-runners` «Кілька виконавців однієї черги команд» · game-logic/program · 📎.
+  - `+single-interrupt` «Одне переривання програми за спробу зі штрафом» · game-logic/program · 🌳.
+  - `+shared-queue-runners` «Кілька виконавців однієї черги команд» · game-logic/program · 🌳.
   - `+solver-verified-levels` «Рівень перевірено на виграшність за всіх змін» · levels/solvability · 🥇.
   - `+plan-then-execute`, `+crumbling-floor`, `+medal-rating`, `+watch-others-solutions` — підтвердження.
 

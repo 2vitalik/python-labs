@@ -100,26 +100,26 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Злиття 3 однакових у зірку (з урахуванням лави і поля, каскадне ★1→★2→★3) — 🥉.
-- Економіка: дохід + відсотки з капом + серії — 📎 (формула, але вчить точкам рішень).
+- Економіка: дохід + відсотки з капом + серії — 🌳 (формула, але вчить точкам рішень).
 - Трейти: підрахунок унікальних юнітів за трейтом і пороги бонусів — 🥉.
 - Предмети: таблиця «компонент × компонент → предмет» (рецепти як дані) — 🥉.
 - Авто-бій на гексах: пошук найближчої цілі, рух, атака, мана — 🥈 (гекс-сітка + real-time AI).
 - Магазин зі шансами за рівнем і спільним скінченним пулом копій — 🥈.
-- Карусель з чергою від найслабшого — 📎 (catch-up механіка).
+- Карусель з чергою від найслабшого — 🌳 (catch-up механіка).
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ золото · `shop-catalog` + `shop-preview` ↔ магазин з трейтами · `shop-buyback` ↔ продаж · `tile-merge` ↔ 3 копії → зірка · `inventory-items` + `inventory-limit` ↔ предмети, 3 слоти · `drag-drop-piece` ↔ розстановка · `hp-damage` · `chase-greedy` ↔ рух до найближчої цілі · `melee-vs-ranged` ↔ дальність юнітів · `ai-opponent` ↔ PvE-раунди · `enemy-waves` ↔ PvE-стадії · `move-timer` ↔ таймер фази · `status-panel` · `leaderboard`.
 - **Нема** → пропозиції карток:
   - `+auto-battle` «Автобій без участі гравця» · game-logic/opponent · 🥈.
-  - `+bench-and-board` «Лава і поле з лімітом» · entities/state · 📎 · слот {limit: level}.
-  - `+interest-economy` «Відсотки на накопичене» · game-logic/economy · 📎 · слоти {per, cap}.
-  - `+streak-bonus` «Бонус за серію» · game-logic/economy · 🌱.
-  - `+shop-reroll` «Оновити вітрину за ціну» · game-logic/economy · 📎 · слот {odds_by_level}.
+  - `+bench-and-board` «Лава і поле з лімітом» · entities/state · 🌳 · слот {limit: level}.
+  - `+interest-economy` «Відсотки на накопичене» · game-logic/economy · 🌳 · слоти {per, cap}.
+  - `+streak-bonus` «Бонус за серію» · game-logic/economy · ☘️.
+  - `+shop-reroll` «Оновити вітрину за ціну» · game-logic/economy · 🌳 · слот {odds_by_level}.
   - `+star-up-merge` «Три копії → вища зірка» · entities/legality · 🥉 (дитина `tile-merge`).
   - `+trait-synergy` «Синергії за кількістю» · game-logic/economy · 🥉 · слот {thresholds}.
   - `+item-combine` «Рецепти: два предмети в один» · entities/state · 🥉.
-  - `+shared-draft-carousel` «Спільний драфт із чергою від слабшого» · game-logic/opponent · 📎.
-  - `+augment-choice` «Вибір 1 з 3 бонусів» · game-logic/economy · 📎.
+  - `+shared-draft-carousel` «Спільний драфт із чергою від слабшого» · game-logic/opponent · 🌳.
+  - `+augment-choice` «Вибір 1 з 3 бонусів» · game-logic/economy · 🌳.
   - `+shared-unit-pool` «Спільний скінченний пул копій» · game-logic/economy · 🥉.
 
 ## Пропозиції до словників

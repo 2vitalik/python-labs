@@ -108,7 +108,7 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Дерево поведінки з обходом у глибину і відкатом, конекторами й sub-AI — 🥇.
 - Селектори цілі (closest, weakest health+shield) і смуги дальності як умови — 🥉.
-- Щит з регенерацією після 3 с без шкоди поверх HP — 📎.
+- Щит з регенерацією після 3 с без шкоди поверх HP — 🌳.
 - Теги ботів як спільна памʼять команди без змінних — 🥉.
 - Три режими на одному рушії (збір, утримання баз, знищення) — 🥈.
 - Пісочниця «обидві команди мої» + реплей з перемоткою — 🥈.
@@ -118,15 +118,15 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+behavior-tree-priority` «Дерево умов і дій з обходом у глибину» · game-logic/program · 🥇.
   - `+target-selector` «Вибір цілі: найближчий / найслабший» · game-logic/program · 🥉.
-  - `+range-bands` «Дальність як смуги short/medium/long» · entities/combat · 📎.
-  - `+health-band-conditions` «Умови за смугами HP/щита» · game-logic/program · 📎.
-  - `+shield-regen-delay` «Щит відновлюється після паузи без шкоди» · entities/state · 📎.
+  - `+range-bands` «Дальність як смуги short/medium/long» · entities/combat · 🌳.
+  - `+health-band-conditions` «Умови за смугами HP/щита» · game-logic/program · 🌳.
+  - `+shield-regen-delay` «Щит відновлюється після паузи без шкоди» · entities/state · 🌳.
   - `+bot-tags-memory` «Теги як памʼять і координація» · game-logic/program · 🥉.
-  - `+class-composition-limit` «Ліміт частки класу в команді» · game-logic/constraints · 🌱.
+  - `+class-composition-limit` «Ліміт частки класу в команді» · game-logic/constraints · ☘️.
   - `+symmetric-map-generation` (з Bot Arenas) — симетрична процедурна арена.
-  - `+carry-slows` «Ноша сповільнює» · entities/state · 🌱.
+  - `+carry-slows` «Ноша сповільнює» · entities/state · ☘️.
   - `+domination-capture` «Захоплення й утримання точок» · game-logic/win · 🥉.
-  - `+sandbox-both-teams` «Пісочниця з керуванням обома командами» · game-logic/opponent · 📎.
+  - `+sandbox-both-teams` «Пісочниця з керуванням обома командами» · game-logic/opponent · 🌳.
   - `+replay-rewind-speed` «Реплей з перемоткою й швидкістю» · interface/results · 🥉.
   - `+tournaments` «Турніри гравців» · interface/results · 🥈.
 

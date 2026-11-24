@@ -108,18 +108,18 @@ date: 2026-11-09
 - Тести з фазами, допуском 5 % і очками «найгірший тест» — 🥉.
 - Дизайн-як-компонент: стек вкладених схем, оновлення всіх використань, «customize» як копія — 🥇.
 - Три режими оцінки одного розвʼязку (точність, ціна, пара) з глобальним графіком — 🥉.
-- Режим експерименту: повзунки портів + графік історії — 📎.
+- Режим експерименту: повзунки портів + графік історії — 🌳.
 
 ## Мапа на каталог
 - Є: `pipe-connectors` (труби з портами) · `path-drawing` (протягування труби) · `tile-rotate` / `piece-rotate-flip` (поворот, віддзеркалення) · `cell-click` · `user-procedures` (пройдені дизайни як функції) · `sequential-levels` / `level-unlock` / `level-select` · `game-screen` · `help-window` · `tutorial-window` · `pause-menu` · `undo-redo` / `undo-unlimited` / `redo` · `save-multi-slot` (4 слоти) · `state-string` (дизайн рядком) · `level-exchange` · `in-game-editor` / `editor-playtest` · `language-picker` · `volume-control` · `background-music` · `sound-effects`.
 - **Нема** → пропозиції карток:
   - `+analog-pressure-diffusion` «Аналоговий тиск вирівнюється по трубах» · entities/interact · 🥉.
-  - `+pressure-valve` «Клапан: відкритість = P(+) − P(−)» · entities/interact · 🥈; `+pressure-divider` «Дільник S/(S+V)» · 📎.
-  - `+crossing-pipe-tile` «Перехрестя без зʼєднання» · entities/state · 🌱.
-  - `+port-spec-tests` / `+test-phases` «Тести: фази входів і ціль виходу з допуском» · game-logic/win · 🥉; `+worst-test-score` · 📎.
-  - `+score-modes` «Кілька режимів оцінки розвʼязку» · game-logic/score · 📎; `+global-score-graph` · interface/results · 🥉.
-  - `+design-as-component` «Пройдений дизайн — компонент наступних» · game-logic/program · 🥈; `+component-inherits-quality` · 📎; `+customize-local-copy` · 📎.
-  - `+experiment-sliders` «Ручні повзунки портів + графік» · interface/input · 🥉; `+friend-design-inspect` · 📎; `+signs-comments` · 🌱.
+  - `+pressure-valve` «Клапан: відкритість = P(+) − P(−)» · entities/interact · 🥈; `+pressure-divider` «Дільник S/(S+V)» · 🌳.
+  - `+crossing-pipe-tile` «Перехрестя без зʼєднання» · entities/state · ☘️.
+  - `+port-spec-tests` / `+test-phases` «Тести: фази входів і ціль виходу з допуском» · game-logic/win · 🥉; `+worst-test-score` · 🌳.
+  - `+score-modes` «Кілька режимів оцінки розвʼязку» · game-logic/score · 🌳; `+global-score-graph` · interface/results · 🥉.
+  - `+design-as-component` «Пройдений дизайн — компонент наступних» · game-logic/program · 🥈; `+component-inherits-quality` · 🌳; `+customize-local-copy` · 🌳.
+  - `+experiment-sliders` «Ручні повзунки портів + графік» · interface/input · 🥉; `+friend-design-inspect` · 🌳; `+signs-comments` · ☘️.
 
 ## Пропозиції до словників
 - `+effect:equalize(a, b)` — вирівняти значення між сусідніми точками на частку різниці (тиск, тепло).

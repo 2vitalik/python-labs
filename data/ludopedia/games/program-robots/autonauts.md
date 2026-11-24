@@ -106,7 +106,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Запис дій гравця в програму бота й відтворення в циклі — 🥉.
-- `Repeat until` з умовами «руки повні / інвентар порожній» — 📎.
+- `Repeat until` з умовами «руки повні / інвентар порожній» — 🌳.
 - «Find nearest X у зоні маяка» — BFS/відстань до найближчого обʼєкта виду в радіусі — 🥉.
 - Ланцюг ботів, що передають предмет із рук у руки, з пошуком іншого отримувача — 🥈.
 - Крики-сигнали між ботами (подія → реакція слухачів) — 🥈.
@@ -116,15 +116,15 @@ date: 2026-11-09
 - Є: `command-program` ↔ програма бота; `step-execution` ↔ виконання блоків (?); `item-pickup`, `inventory`, `inventory-limit` ↔ руки й рюкзак; `cell-click` ↔ ЛКМ по клітині; `drag-drop-piece` ↔ drag в інвентарі; `keyboard-controls`; `save-game`; `game-pause`; `tutorial-window`; `in-game-editor` ↔ меню будівництва (наближено).
 - **Нема** → пропозиції карток:
   - `+teach-by-demonstration` «Запис дій гравця в програму сутності» · game-logic/program · 🥉.
-  - `+repeat-until-condition` «Цикл до умови стану (руки повні…)» · game-logic/program · 📎.
+  - `+repeat-until-condition` «Цикл до умови стану (руки повні…)» · game-logic/program · 🌳.
   - `+find-nearest-in-area` «Найближчий обʼєкт виду в зоні» · entities/move · 🥉.
-  - `+work-area-beacon` «Маяк задає зону роботи» · entities/interact · 📎.
+  - `+work-area-beacon` «Маяк задає зону роботи» · entities/interact · 🌳.
   - `+bot-crafting-chain` «Бот збирається з крафтових частин» · game-logic/economy · 🥉.
   - `+bot-upgrade-parts` «Апгрейд частин бота: памʼять, швидкість, дальність» · entities/state · 🥉.
-  - `+program-copy-chip` «Копіювання програми між ботами» · game-logic/program · 🌱.
+  - `+program-copy-chip` «Копіювання програми між ботами» · game-logic/program · ☘️.
   - `+bot-shout-signal` «Сигнали-крики між ботами» · game-logic/program · 🥈.
-  - `+bot-to-bot-handoff` «Передача предмета іншому боту» · entities/interact · 📎.
-  - `+bot-fuel` «Паливо бота, дозаправка» · entities/state · 📎.
+  - `+bot-to-bot-handoff` «Передача предмета іншому боту» · entities/interact · 🌳.
+  - `+bot-fuel` «Паливо бота, дозаправка» · entities/state · 🌳.
   - `+colony-needs-tiers` «Рівні потреб NPC-колоністів» · game-logic/win · 🥈.
   - `+production-chain-automation` «Ланцюг виробництва ресурсів» · game-logic/economy · 🥈.
   - `+code-sharing-database` «Онлайн-база програм гравців» · levels/bank · 🥈.

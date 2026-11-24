@@ -120,22 +120,22 @@ date: 2026-11-09
 - Цілі-шаблони L/S/T «з поворотом і дзеркалом» — родич карток поліоміно (`blokus.md`, `patchwork.md`), але тут фігура складається з однотипних марок, а не кладеться цілою.
 
 ## Цікавинки для курсу
-- Таблиця правил країн як дані: `country → effect(target_filter)`, один обробник «після викладання» — 📎 (картка `interaction-table`).
+- Таблиця правил країн як дані: `country → effect(target_filter)`, один обробник «після викладання» — 🌳 (картка `interaction-table`).
 - Вибір цілі ефекту: обчислити допустимі цілі, підсвітити, чекати клік; автопропуск, якщо цілей нема — 🥉.
 - Перевірка 22 цілей: рядок/стовпець/кути/діагональ + поліоміно-шаблони L/S/T у всіх орієнтаціях на сітці 4×3 — 🥉.
 - Undo зі «стінами» (добір, нова стадія, сейв, Австралія) — стек команд з незворотними точками — 🥉.
-- Стадії з заміною виконаних цілей і поверненням марок у мішок — 📎.
+- Стадії з заміною виконаних цілей і поверненням марок у мішок — 🌳.
 - Daily з однаковим seed для всіх, лідерборд «лише перша спроба», тижневий бал — 🥈.
 - Розвʼязувач пазлу «3 марки»: перебір позицій × цілей ефектів — 🥈.
 
 ## Мапа на каталог
 - Є: `cursor-place` + `cell-click` ↔ викладання з руки; `interaction-table` ↔ правила країн; `push-object`/`pull-object` ↔ правило «штовхни, інакше тягни»; `satisfy-constraints` + `completion-detection` + `goal-counter` ↔ цілі стадії; `no-moves-left` ↔ Out of Moves; `undo-redo` ↔ Undo; `daily-puzzle` + `leaderboard` + `streak-stats` + `profile-stats` + `score-records` ↔ Daily і статистика; `difficulty-levels`; `level-bank` ↔ Puzzles; `sequential-levels` ↔ 5 стадій; вікна `main-menu`, `pause-menu`, `settings-window`, `game-screen`, `end-screen`, `tutorial-window`; `language-picker`, `volume-control`, `background-music`, `sound-effects`, `save-game`.
 - **Нема** → пропозиції карток:
-  - `+country-rule-on-place` «Правило набору спрацьовує при викладанні плитки» · entities/interact · 📎 · слоти {effect, target_filter}.
+  - `+country-rule-on-place` «Правило набору спрацьовує при викладанні плитки» · entities/interact · 🌳 · слоти {effect, target_filter}.
   - `+choose-effect-target` «Гравець обирає ціль ефекту з підсвічених» · interface/input · 🥉.
-  - `+stage-goals` «Стадії з набором випадкових цілей, кількість росте» · game-logic/win · 📎.
-  - `+goal-replacement` «Виконані цілі замінюються, їхні плитки повертаються в мішок» · game-logic/win · 📎.
-  - `+limited-power-uses` «Здібність із N зарядами на партію» · game-logic/economy · 🌱.
+  - `+stage-goals` «Стадії з набором випадкових цілей, кількість росте» · game-logic/win · 🌳.
+  - `+goal-replacement` «Виконані цілі замінюються, їхні плитки повертаються в мішок» · game-logic/win · 🌳.
+  - `+limited-power-uses` «Здібність із N зарядами на партію» · game-logic/economy · ☘️.
   - `+deck-draw`, `+hand-of-tiles`, `+shape-pattern-match`, `+weekly-score` — як теги.
 
 ## Пропозиції до словників

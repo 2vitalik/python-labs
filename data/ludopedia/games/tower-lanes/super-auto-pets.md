@@ -99,23 +99,23 @@ date: 2026-11-09
 - **Осі варіацій**: поле — ряд (SAP) / дошка (DAC) · злиття — 2 копії → досвід (SAP) / 3 копії → зірка · суперник — записаний асинхронно / живий синхронно · економіка — фіксовані 10 золота / відсотки.
 
 ## Цікавинки для курсу
-- Бій двох черг: передній проти переднього, одночасний удар, зсув черги — 🌱 (ідеально для deque).
+- Бій двох черг: передній проти переднього, одночасний удар, зсув черги — ☘️ (ідеально для deque).
 - Подієва система тригерів (buy/sell/faint/hurt/start of battle) з ланцюгами: призов від смерті, що викликає «friend summoned» — 🥈.
-- Магазин з рероллом і заморожуванням слотів — 📎.
-- Досвід через дублікати + бонус-вибір наступного тиру — 📎.
+- Магазин з рероллом і заморожуванням слотів — 🌳.
+- Досвід через дублікати + бонус-вибір наступного тиру — 🌳.
 - Асинхронний PvP: зберегти команду ходу N і віддати іншому гравцю на тому ж ході — 🥈.
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ 10 золота · `shop-catalog` + `shop-preview` ↔ вітрина з описом здібностей · `shop-buyback` ↔ продаж · `tile-merge` ↔ злиття дубліката · `drag-drop-piece` · `hp-damage` · `async-multiplayer` ↔ записані команди · `online-multiplayer` ↔ Versus · `move-timer` ↔ таймер Versus · `status-effects` ↔ перки/ailments · `chain-reaction` ↔ ланцюги тригерів · `achievements-window` · `mode-select` · `leaderboard`.
 - **Нема** → пропозиції карток:
   - `+ability-triggers` «Здібності на подіях життєвого циклу (buy/sell/faint/hurt)» · entities/state · 🥈.
-  - `+front-of-line-combat` «Бій двох черг передніми» · entities/combat · 🌱.
-  - `+shop-freeze` «Заморозити слот вітрини» · game-logic/economy · 🌱.
-  - `+lives-and-trophies` «Два лічильники: N перемог або M поразок» · game-logic/win · 🌱.
-  - `+tier-by-turn` «Тир магазину росте з ходом» · game-logic/economy · 🌱.
-  - `+level-up-bonus-pick` «Новий рівень дає вибір з наступного тиру» · game-logic/economy · 📎.
-  - `+handicap-toys` «Обовʼязкові гандикапи на вибір» · game-logic/difficulty · 📎.
-  - `+pack-select` «Набір контенту на партію» · game-logic/constraints · 🌱.
+  - `+front-of-line-combat` «Бій двох черг передніми» · entities/combat · ☘️.
+  - `+shop-freeze` «Заморозити слот вітрини» · game-logic/economy · ☘️.
+  - `+lives-and-trophies` «Два лічильники: N перемог або M поразок» · game-logic/win · ☘️.
+  - `+tier-by-turn` «Тир магазину росте з ходом» · game-logic/economy · ☘️.
+  - `+level-up-bonus-pick` «Новий рівень дає вибір з наступного тиру» · game-logic/economy · 🌳.
+  - `+handicap-toys` «Обовʼязкові гандикапи на вибір» · game-logic/difficulty · 🌳.
+  - `+pack-select` «Набір контенту на партію» · game-logic/constraints · ☘️.
 
 ## Пропозиції до словників
 - `+role:unit` — бойовий юніт загону.

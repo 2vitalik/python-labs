@@ -97,20 +97,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Відповідь «3 карти, ≥1 правдива» і дедукція перетином множин гіпотез — 🥉.
-- Правило повтору (той самий набір → на карту менше) з обліком показаного — 📎.
-- Фантом як генератор 3 дій з мішка кульок (вибірка без повернення) — 🌱.
-- Підставні фігури: справжній агент — прихований атрибут однієї з 4 — 🌱.
+- Правило повтору (той самий набір → на карту менше) з обліком показаного — 🌳.
+- Фантом як генератор 3 дій з мішка кульок (вибірка без повернення) — ☘️.
+- Підставні фігури: справжній агент — прихований атрибут однієї з 4 — ☘️.
 - AI-відповідач, що обирає найменш інформативну трійку — 🥇.
 
 ## Мапа на каталог
 - Є: `turn-enforcement` / `hot-seat` · `fog-of-war` ↔ приховані особи · `cell-click` / `legal-move-highlight` · `pencil-marks` ↔ аркуш нотаток · `message-log` · `objective-text` · `rule-variants` · `game-screen` / `end-screen` / `main-menu` / `help-window` / `match-setup` / `pass-device`.
 - **Нема** → пропозиції карток:
-  - `+hidden-identity` «Прихована особа гравця» · game-logic/info · 🌱.
-  - `+hidden-partner` «Приховані команди: партнер невідомий» · game-logic/players · 📎.
-  - `+decoy-figures` «Справжня фігура серед підставних» · entities/info · 🌱.
-  - `+truth-among-lies-answer` «Відповідь N карт, ≥1 правдива» · game-logic/info · 📎 · слоти {shown: 3, true_min: 1}.
-  - `+action-randomizer-balls` «Мішок кульок визначає дії ходу» · game-logic/turns · 🌱.
-  - `+split-mission-code` «Ціль складається з двох половин у двох гравців» · game-logic/goals · 🌱.
+  - `+hidden-identity` «Прихована особа гравця» · game-logic/info · ☘️.
+  - `+hidden-partner` «Приховані команди: партнер невідомий» · game-logic/players · 🌳.
+  - `+decoy-figures` «Справжня фігура серед підставних» · entities/info · ☘️.
+  - `+truth-among-lies-answer` «Відповідь N карт, ≥1 правдива» · game-logic/info · 🌳 · слоти {shown: 3, true_min: 1}.
+  - `+action-randomizer-balls` «Мішок кульок визначає дії ходу» · game-logic/turns · ☘️.
+  - `+split-mission-code` «Ціль складається з двох половин у двох гравців» · game-logic/goals · ☘️.
   - Також: `+repeat-answer-penalty`, `+meeting-on-node`.
 
 ## Пропозиції до словників

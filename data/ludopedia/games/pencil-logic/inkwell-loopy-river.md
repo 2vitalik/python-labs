@@ -87,19 +87,19 @@ date: 2026-11-23
 - **Осі варіацій**: що дає дедукцію (лише форма поля / числа / перлини) · клітини поза петлею (задані чорні / вибирає гравець, як Yajilin) · одна петля чи кілька · поле (прямокутник / з дірками).
 
 ## Цікавинки для курсу
-- Перевірка: ступінь кожної білої клітини = 2 і BFS по відрізках дає одну компоненту — 📎.
+- Перевірка: ступінь кожної білої клітини = 2 і BFS по відрізках дає одну компоненту — 🌳.
 - Дедукції тутора як правила розвʼязувача: кут — одна форма, клітина з двома можливими виходами, каньйон, заборона міні-петель — 🥈.
 - Генератор: випадковий гамільтонів цикл на сітці й вибір чорних клітин, що лишають розвʼязок єдиним, — 🥇.
-- Drag-малювання з перемиканням «малювати / стирати» за першою клітиною жесту — 📎.
+- Drag-малювання з перемиканням «малювати / стирати» за першою клітиною жесту — 🌳.
 - Покрокове навчання: крок = набір очікуваних відрізків + текст — 🥉.
 
 ## Мапа на каталог
 - Є: `single-loop-check` ↔ одна петля; `path-drawing` ↔ drag; `edge-marking` ↔ X на ребрі; `impassable-cells` ↔ чорні клітини; `satisfy-constraints`, `markup-validity`, `completion-detection`; `conflict-highlight`; `daily-puzzle`, `puzzle-select`, `difficulty-levels` ↔ практика easy/medium/hard; `share-result`; вікна `tutorial-window`, `help-window`, `settings-window`, `game-screen`.
 - **Нема** → пропозиції карток:
   - `+hamiltonian-cycle` «Петля через усі вільні клітини» · game-logic/constraints · 🥉 (родич `+hamiltonian-path-check` з N-queens).
-  - `+checkerboard-toggle` «Шахове тло сітки для орієнтації» · interface/render · 🌱.
-  - `+practice-collections` «Практичні пазли за рівнями поза щоденним» · levels/bank · 🌱.
-  - `+embed-partner` «Гра вбудовується на сайт партнера» · support/sites · 📎.
+  - `+checkerboard-toggle` «Шахове тло сітки для орієнтації» · interface/render · ☘️.
+  - `+practice-collections` «Практичні пазли за рівнями поза щоденним» · levels/bank · ☘️.
+  - `+embed-partner` «Гра вбудовується на сайт партнера» · support/sites · 🌳.
   - `+mistake-check`, `+hint-reveal`, `+elapsed-timer`, `+pause-on-blur`, `+auto-check-on-full`, `+weekly-difficulty-ramp`, `+weekly-challenge` — повтори з Fields.
 
 ## Пропозиції до словників

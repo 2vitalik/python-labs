@@ -110,24 +110,24 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Breach-фаза: розподіл агентів по точках з місткістю й вимогами + сповільнений вхід по черзі — 🥉.
 - Спільний таймлайн агентів і ворогів з вміннями «зсунь ворога назад / мене вперед» — 🥉 (черга як список, вставки).
-- Bleeding out з таймером 4 раунди й стабілізацією сусідом — 🌱.
-- Затримання замість убивства (Subdue): шкода, що на 0 HP дає інший результат — 🌱.
-- Підкріплення з попередженням у таймлайні за N ходів — 📎.
-- Місто: 9 районів з неспокоєм, переповнення → анархія → game over — 📎.
+- Bleeding out з таймером 4 раунди й стабілізацією сусідом — ☘️.
+- Затримання замість убивства (Subdue): шкода, що на 0 HP дає інший результат — ☘️.
+- Підкріплення з попередженням у таймлайні за N ходів — 🌳.
+- Місто: 9 районів з неспокоєм, переповнення → анархія → game over — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` · `destructible-blocks` ↔ укриття й стіни · `status-effects` · `unit-xp-skills` ↔ ранги агентів · `inventory-items` ↔ утиліти · `reinforcements` + `spawn-points` ↔ точки-черепи · `telegraphed-intents` ↔ попередження в таймлайні · `legal-move-highlight` + `reachable-highlight` + `path-preview` · `ai-opponent` · `destroy-all-enemies` · `time-out` ↔ таймер мети · `permadeath` ↔ Hardcore · `difficulty-levels` · `save-autosave` · `map-window` ↔ City 31 · `placement-screen` ↔ breach · `character-select`.
 - **Нема** → пропозиції карток:
   - `+breach-phase` «Фаза прориву з точками входу» · game-logic/opponent · 🥉 · слот {points, slots, modifiers}.
   - `+interleaved-timeline` «Спільна черга юнітів обох сторін» · game-logic/opponent · 🥉.
-  - `+turn-order-manipulation` «Вміння зсувають юніта в черзі» · entities/combat · 📎.
+  - `+turn-order-manipulation` «Вміння зсувають юніта в черзі» · entities/combat · 🌳.
   - `+cover-system`, `+flanking`, `+hit-chance` (з XCOM).
-  - `+bleed-out-revive` «Таймер стікання кровʼю й стабілізація» · entities/combat · 🌱 (родич `+death-countdown` з FFT).
-  - `+subdue-capture` «Затримати замість убити» · entities/combat · 🌱.
-  - `+civilian-rescue` «Порятунок цивільних дотиком» · entities/combat · 🌱.
-  - `+district-unrest` «Неспокій регіонів → загальна анархія» · progression · 📎.
-  - `+field-teams` «Пасивні команди в регіонах з вміннями» · progression · 📎.
-  - `+encounter-chain` «Місія = ланцюг енкаунтерів зі станом загону» · progression · 📎.
+  - `+bleed-out-revive` «Таймер стікання кровʼю й стабілізація» · entities/combat · ☘️ (родич `+death-countdown` з FFT).
+  - `+subdue-capture` «Затримати замість убити» · entities/combat · ☘️.
+  - `+civilian-rescue` «Порятунок цивільних дотиком» · entities/combat · ☘️.
+  - `+district-unrest` «Неспокій регіонів → загальна анархія» · progression · 🌳.
+  - `+field-teams` «Пасивні команди в регіонах з вміннями» · progression · 🌳.
+  - `+encounter-chain` «Місія = ланцюг енкаунтерів зі станом загону» · progression · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:breach` (є як пропозиція з Tactical Breach Wizards) — старт прориву в енкаунтер.

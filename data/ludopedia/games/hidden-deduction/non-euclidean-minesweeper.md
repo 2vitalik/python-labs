@@ -92,18 +92,18 @@ date: 2026-11-09
 - Генерація гіперболічної плитки {p,q} кільцями навколо центру (комбінаторно, без координат) — 🥇.
 - Рендер у диску Пуанкаре з панорамуванням (перетворення Мебіуса) — 👑.
 - No-guess генератор із двома рівнями логіки: Easy — висновки з однієї підказки, Hard — з пар/множин підказок (моє прочитання (?)) — 🥇.
-- ID задачі → відтворення генерації (seed) — 📎.
+- ID задачі → відтворення генерації (seed) — 🌳.
 - Чому гіперболічний сапер «у P» (Kopczyński, FUN 2021): обмежена ширина дерева локальних обмежень — 👑 як тема для доповіді.
 
 ## Мапа на каталог
 - Є: `cell-click` · `neighbor-count-clue` · `no-guess-generation` + `level-solver` ↔ власний солвер · `difficulty-levels` ↔ Easy/Hard · `field-size-picker` ↔ 1–6 · `game-settings` · `seed-share` ↔ problem ID · `undo-step` · `save-autosave` · `theme-select` · `tutorial-window` · `remaining-counter` · `goal-counter` ↔ Must open · `mode-indicator` ↔ кнопка-прапорець · `gui-render` · `field-scaling` ↔ великі поля на 1000+ клітин · `sound-effects` + `background-music` · `achievements-window` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+hyperbolic-grid` (вже пропонована HyperRogue) — плитка {p,q} як граф.
-  - `+tiling-select` «Вибір тесселяції поля» · levels/generation · 📎 · слот {tilings: list}.
+  - `+tiling-select` «Вибір тесселяції поля» · levels/generation · 🌳 · слот {tilings: list}.
   - `+mixed-tiling` «Змішана плитка з двох типів многокутників» · levels/generation · 🥈.
   - `+poincare-disk-view` «Рендер гіперболічного поля в диску з панорамуванням» · interface/graphics · 👑.
-  - `+flag-mode-toggle` «Кнопка: клік ставить прапорець замість відкриття» · interface/input · 🌱.
-  - `+portrait-tate-mode` «Портретна розкладка інтерфейсу» · interface/settings · 📎.
+  - `+flag-mode-toggle` «Кнопка: клік ставить прапорець замість відкриття» · interface/input · ☘️.
+  - `+portrait-tate-mode` «Портретна розкладка інтерфейсу» · interface/settings · 🌳.
   - `+logic-level-select` «Рівень логіки no-guess генератора» · levels/generation · 🥈.
 
 ## Пропозиції до словників

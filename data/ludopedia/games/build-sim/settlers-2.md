@@ -152,11 +152,11 @@ date: 2026-11-09
 - Є: `cell-click` + `hover-highlight` ↔ клік по вузлу; `path-drawing` ↔ дорога по сусідніх вузлах; `chase-bfs` ↔ авто-маршрут дороги й маршрути товарів; `impassable-cells` + `floor-types` ↔ вода, сніг, лава, болото, пустеля; `multi-cell-size` ↔ замок на 4 вузли; `coverage-area` ↔ радіус кордону військової будівлі; `fog-of-war` ↔ огляд лише своєї території, оглядова вежа; `ai-opponent` ↔ Human vs. Computer; `simultaneous-versus` ↔ split-screen на двох; `sequential-levels` ↔ кампанія; `unit-xp-skills` ↔ ранг солдата від золотих монет (найближча картка).
 - **Нема** → пропозиції карток:
   - `+flag-road-network` «Мережа доріг між прапорцями, 1 носій на відрізок» · entities/move · 🥈 · слоти {min_flag_gap: 2, carriers_per_segment: 1..2}.
-  - `+road-split-flag` «Новий прапорець ділить дорогу на два відрізки» · entities/interact · 📎.
-  - `+donkey-upgrade` «Завантажена дорога отримує другого носія» · entities/state · 📎.
+  - `+road-split-flag` «Новий прапорець ділить дорогу на два відрізки» · entities/interact · 🌳.
+  - `+donkey-upgrade` «Завантажена дорога отримує другого носія» · entities/state · 🌳.
   - `+build-quality-map` «Якість вузла визначає розмір будівлі» · game-logic/constraints · 🥉 · слоти {sizes: flag|hut|house|castle|mine}.
   - `+production-chain` «Будівля перетворює входи на вихід» · entities/state · 🥉.
-  - `+goods-priority` «Черга товарів на вузлі за пріоритетом» · game-logic · 📎.
+  - `+goods-priority` «Черга товарів на вузлі за пріоритетом» · game-logic · 🌳.
   - `+worker-economy`, `+territory-capture` — уже пропоновані в корпусі; `+soldier-from-goods`, `+ship-transport`, `+resource-depletion` — дрібні.
 
 ## Пропозиції до словників

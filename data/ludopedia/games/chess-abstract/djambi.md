@@ -124,12 +124,12 @@ date: 2026-11-09
   - `+player-elimination`, `+multi-side-turn-order` (див. four-player-chess).
   - `+move-opponent-piece` (див. chess-rule-twists) — Провокатор.
   - `+relocate-victim` «Вбивця обирає, куди лягає жертва» · entities/combat · 🥉 · слоти {any_free, origin, in_place}.
-  - `+capture-by-swap` «Взяття обміном: жертва на клітину нападника» · entities/combat · 📎.
-  - `+adjacent-kill-after-move` «Удар по сусіду після руху» · entities/combat · 📎 · слоти {neighborhood: 4|8}.
+  - `+capture-by-swap` «Взяття обміном: жертва на клітину нападника» · entities/combat · 🌳.
+  - `+adjacent-kill-after-move` «Удар по сусіду після руху» · entities/combat · 🌳 · слоти {neighborhood: 4|8}.
   - `+throne-extra-turn` «Клітина влади: зайвий хід після кожного суперника» · game-logic/opponent · 🥉.
-  - `+inherit-army` «Убивця лідера отримує його фігури» · game-logic/opponent · 📎.
+  - `+inherit-army` «Убивця лідера отримує його фігури» · game-logic/opponent · 🌳.
   - `+encirclement-loss` «Лідер, оточений трупами, гине» · game-logic/lose · 🥉.
-  - `+hostage-side` «Партія без гравця — спільні заручники» · game-logic/opponent · 🌱.
+  - `+hostage-side` «Партія без гравця — спільні заручники» · game-logic/opponent · ☘️.
   - `+table-diplomacy` — переговори поза правилами (подача/мультиплеєр).
 
 ## Пропозиції до словників

@@ -105,20 +105,20 @@ Zach-like про автоматизацію кухні: на сітці стоя
 ## Цікавинки для курсу
 - Програмування демонстрацією: ввід пишеться в рядок таймлайну, потім правка вставкою / видаленням / заміною — 🥉.
 - Кілька ботів, кожен з власною циклічною програмою, і вирівнювання очікуваннями (auto-padding) — 🥈.
-- Таблиця рецептів «інструмент + інгредієнти → продукт(и)» з кількома входами й виходами — 📎.
-- Виявлення double-use: дві команди на одну станцію в одному такті — 📎.
+- Таблиця рецептів «інструмент + інгредієнти → продукт(и)» з кількома входами й виходами — 🌳.
+- Виявлення double-use: дві команди на одну станцію в одному такті — 🌳.
 - Три моделі руху ботів на одній сітці — 🥉.
-- Чотири метрики (Program Size = сума довжин), гістограми з лінією рекорду, GIF — 📎 / 🥉.
+- Чотири метрики (Program Size = сума довжин), гістограми з лінією рекорду, GIF — 🌳 / 🥉.
 
 ## Мапа на каталог
 - Є: `command-program` ↔ програма бота · `step-execution` ↔ відтворення, кроки вперед/назад · `code-editor-window` ↔ таймлайн · `drag-drop-piece` / `cursor-place` ↔ розстановка станцій · `cell-transform` ↔ станції рецептів · `row-conveyor` ↔ конвеєри · `teleport` ↔ станції-телепорти · `collect-quota` ↔ GOALS 0/12 · `undo-redo` · `game-pause` · `sequential-levels` / `level-select` ↔ розділи I–VII · `leaderboard` · `save-multi-slot` ↔ дизайни · `mode-indicator` ↔ EDITING / PAUSED · `goal-counter` · `status-panel` ↔ STATS · `keyboard-controls` / `controls-remap` · `game-screen` / `end-screen`.
 - **Нема** → пропозиції карток:
   - `+record-replay-programming` «Програма = записаний ввід гравця» · game-logic/program · 🥉 · слот {edit: insert|delete|replace}.
   - `+auto-padding-sync` «Очікування дописуються, щоб програми йшли в ногу» · game-logic/program · 🥈.
-  - `+program-linking` «Звʼязати програми кількох ботів» · game-logic/program · 📎; `+loop-markers` «Мітки початку й кінця циклу» · game-logic/program · 🌱.
-  - `+station-double-use-error` «Дві дії на одній станції в такті — помилка» · game-logic · 📎.
+  - `+program-linking` «Звʼязати програми кількох ботів» · game-logic/program · 🌳; `+loop-markers` «Мітки початку й кінця циклу» · game-logic/program · ☘️.
+  - `+station-double-use-error` «Дві дії на одній станції в такті — помилка» · game-logic · 🌳.
   - `+bot-movement-models` «Боти з різною кінематикою» · entities/move · 🥉 · слот {model: arm|rail|drone}.
-  - `+run-to-cursor` «Бот сам іде до клітини під курсором» · interface/input · 📎.
+  - `+run-to-cursor` «Бот сам іде до клітини під курсором» · interface/input · 🌳.
   - Повтори: `+instruction-timeline`, `+swarm-separate-programs`, `+craft-at-station`, `+item-filter-sort`, `+solution-metrics`, `+metric-histograms`, `+gif-export`.
 
 ## Пропозиції до словників

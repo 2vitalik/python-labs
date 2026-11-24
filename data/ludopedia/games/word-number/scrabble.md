@@ -106,9 +106,9 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Легальність викладання (одна лінія, без дірок, звʼязність, перший хід через центр) — 🥈.
 - Підрахунок очок усіх утворених слів з преміями, що діють лише на нові плитки — 🥈 (пошук перпендикулярних слів від кожної нової плитки).
-- Мішок і рука: тягнення до 7, обмін лише за ≥ 7 у мішку, кінцевий перерахунок рук — 📎.
-- Бланк із призначеною літерою й нульовою вартістю — 📎.
-- Перевірка слів за словником-файлом (set / trie) — 🌱.
+- Мішок і рука: тягнення до 7, обмін лише за ≥ 7 у мішку, кінцевий перерахунок рук — 🌳.
+- Бланк із призначеною літерою й нульовою вартістю — 🌳.
+- Перевірка слів за словником-файлом (set / trie) — ☘️.
 - AI, що генерує всі легальні ходи (anchor squares + cross-checks, trie/DAWG/GADDAG) і бере максимум — 🥇; оцінка «залишку руки» — 👑.
 - «Word Radar» — підсвітка клітин, де існує хоч один легальний хід — 🥇 (той самий генератор).
 
@@ -116,16 +116,16 @@ date: 2026-11-02
 - Є: `hot-seat` ↔ пас-і-грай · `turn-enforcement` · `move-timer` ↔ таймери ходу/шаховий годинник у турнірах · `ai-opponent` / `ai-greedy` ↔ бот за очками · `drag-drop-piece` ↔ плитки з руки · `cell-click` · `event-points` ↔ вартості літер · `score-records` · `profile-stats` · `leaderboard` · `save-game` ↔ асинхронні партії живуть між сесіями · `completion-detection` ↔ кінець гри (мішок і рука порожні) · `end-screen` · `game-screen` · `help-window` · `settings-window`.
 - **Нема** → пропозиції карток:
   - `+word-validation` — див. wordle.md.
-  - `+premium-squares` «Премійні клітини ×2/×3 літери/слова» · game-logic/score · 📎 · слоти {layout: file}.
-  - `+tile-rack` «Рука з N плиток» · entities/state · 📎 · слоти {size: 7}.
-  - `+tile-bag-draw` «Мішок і тягнення наосліп» · entities/spawn · 🌱 · слоти {distribution: table}.
+  - `+premium-squares` «Премійні клітини ×2/×3 літери/слова» · game-logic/score · 🌳 · слоти {layout: file}.
+  - `+tile-rack` «Рука з N плиток» · entities/state · 🌳 · слоти {size: 7}.
+  - `+tile-bag-draw` «Мішок і тягнення наосліп» · entities/spawn · ☘️ · слоти {distribution: table}.
   - `+line-placement` «Викладання в одну лінію зі звʼязністю» · entities/legality · 🥈.
   - `+cross-word-scoring` «Рахунок усіх утворених слів» · game-logic/score · 🥈.
-  - `+bingo-bonus` «Бонус за всю руку» · game-logic/score · 🌱 · слоти {bonus: 50|35}.
-  - `+blank-tile` «Джокер-плитка з призначеною літерою» · entities/state · 📎.
-  - `+tile-exchange` «Обмін плиток замість ходу» · game-logic/opponent · 🌱.
-  - `+word-challenge` «Челендж слова суперника» · game-logic/opponent · 📎 · слоти {penalty: double|free|points}.
-  - `+endgame-rack-penalty` «Штраф за плитки в руці на кінець» · game-logic/score · 🌱.
+  - `+bingo-bonus` «Бонус за всю руку» · game-logic/score · ☘️ · слоти {bonus: 50|35}.
+  - `+blank-tile` «Джокер-плитка з призначеною літерою» · entities/state · 🌳.
+  - `+tile-exchange` «Обмін плиток замість ходу» · game-logic/opponent · ☘️.
+  - `+word-challenge` «Челендж слова суперника» · game-logic/opponent · 🌳 · слоти {penalty: double|free|points}.
+  - `+endgame-rack-penalty` «Штраф за плитки в руці на кінець» · game-logic/score · ☘️.
   - `+move-generator` «Генератор усіх легальних ходів (AI, підказки)» · game-logic/opponent · 🥇.
 
 ## Пропозиції до словників

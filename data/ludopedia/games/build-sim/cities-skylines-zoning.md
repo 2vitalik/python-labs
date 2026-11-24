@@ -94,19 +94,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дорога-сегмент породжує смуги клітин обабіч; перетин смуг різних доріг — 🥈 (геометрія + колізії сіток).
-- Пензель зон: fill замкненої області / прямокутник / пензель — 📎.
+- Пензель зон: fill замкненої області / прямокутник / пензель — 🌳.
 - Ріст будівель: пошук найбільшого прямокутника вільних клітин фасадом до дороги за попитом — 🥉.
-- RCI-попит як три лічильники з формулами — 📎.
+- RCI-попит як три лічильники з формулами — 🌳.
 - Рівні будівель від карти вартості землі й покриття сервісами — 🥈.
-- Купівля сусідніх ділянок мапи з milestone-обмеженням — 🌱.
+- Купівля сусідніх ділянок мапи з milestone-обмеженням — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` · `multi-cell-size` (лоти) · `coverage-area` (сервіси) · `connectivity-check` (дорога до лота) · `round-currency` · `cell-transform` (рівень, покинута) · `spawn-random-cell` (ріст у вільних клітинах) · `game-pause` · `save-game` · `map-window` + `minimap-radar` (?) · `in-game-editor` · `level-unlock` (milestones).
 - **Нема** → пропозиції карток:
   - `+road-zone-grid` «Дорога породжує смуги зонних клітин» · entities/spawn · 🥈.
-  - `+district-paint` «Район фарбується поверх і міняє правила клітин» · entities/state · 📎.
-  - `+zone-brush-tools` «Fill / прямокутник / пензель для розмітки клітин» · interface/input · 📎.
-  - `+milestone-unlocks` «Пороги населення відкривають інструменти» · levels/progression · 🌱.
+  - `+district-paint` «Район фарбується поверх і міняє правила клітин» · entities/state · 🌳.
+  - `+zone-brush-tools` «Fill / прямокутник / пензель для розмітки клітин» · interface/input · 🌳.
+  - `+milestone-unlocks` «Пороги населення відкривають інструменти» · levels/progression · ☘️.
   - Повтори: `+zone-growth`, `+rci-demand`, `+influence-map`, `+map-overlay` (simcity-1989), `+house-evolution` (caesar-3), `+land-purchase` (forager).
 
 ## Пропозиції до словників

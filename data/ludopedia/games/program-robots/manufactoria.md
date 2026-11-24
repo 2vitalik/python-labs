@@ -101,22 +101,22 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Черговий автомат на сітці: розгалужувач = `pop` + умовний перехід, письмак = `push` — 🥈 (симулятор + перевірка).
 - Генератор тестових стрічок для специфікації мови й порівняння з еталонним предикатом — 🥉.
-- Показ провального тесту (контрприклад) — 📎.
-- Дзеркальне відображення деталі (chirality) поряд з поворотом — 🌱.
+- Показ провального тесту (контрприклад) — 🌳.
+- Дзеркальне відображення деталі (chirality) поряд з поворотом — ☘️.
 - Рівні як формальні мови (паліндром, баланс, двійкова арифметика) — 🥇 за повний набір з генерацією тестів.
-- Код рішення/рівня для обміну — 📎.
+- Код рішення/рівня для обміну — 🌳.
 
 ## Мапа на каталог
 - Є: `row-conveyor` (конвеєри) · `cell-click` / `drag-drop-piece` (розстановка) · `sequential-levels` / `level-unlock` / `level-select` (дерево замовлень) · `game-pause` (стоп) · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+queue-tape` «Стрічка-черга на обʼєкті» · entities/state · 🥉 · слот {alphabet}.
   - `+branch-reader` «Розгалужувач за символом голови» · entities/interact · 🥉 · слоти {colors, consume: yes}.
-  - `+tape-writer` «Письмак дописує символ» · entities/interact · 📎.
-  - `+conveyor-bridge` «Перехрестя потоків» · entities/move · 📎.
+  - `+tape-writer` «Письмак дописує символ» · entities/interact · 🌳.
+  - `+conveyor-bridge` «Перехрестя потоків» · entities/move · 🌳.
   - `+accept-reject-spec` «Прийняти/відбракувати за специфікацією» · game-logic/win · 🥉.
-  - `+random-test-cases` (спільна з 7 Billion Humans) · levels/solvability · 🥉; `+failing-test-view` · interface/hud · 📎.
-  - `+solution-metrics` / `+part-count-score` · game-logic/score · 🌱.
-  - `+level-code-share` · levels/editor · 📎; `+level-editor-custom-spec` · levels/editor · 🥈.
+  - `+random-test-cases` (спільна з 7 Billion Humans) · levels/solvability · 🥉; `+failing-test-view` · interface/hud · 🌳.
+  - `+solution-metrics` / `+part-count-score` · game-logic/score · ☘️.
+  - `+level-code-share` · levels/editor · 🌳; `+level-editor-custom-spec` · levels/editor · 🥈.
   - `+step-execution` · interface/input · 🥉.
 
 ## Пропозиції до словників

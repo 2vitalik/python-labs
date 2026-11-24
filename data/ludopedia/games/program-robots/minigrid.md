@@ -103,7 +103,7 @@ date: 2026-11-09
 - Осі варіацій: **спостереження** (егоцентричне вікно / повна мапа / символьне / пікселі) · **місія** (фіксована / текстова з композицією «then / after / and») · **дії** (поворот + вперед / 4 напрямки) · **випадковість** (лише генерація / рухомі перешкоди / стохастична дія) · **нагорода** (рідкісна за ціль / бонуси за новизну).
 
 ## Цікавинки для курсу
-- Своє середовище з `reset()/step()` і стіною-дверима-ключем у кілька класів (`WorldObj.can_overlap / can_pickup / toggle`) — 📎.
+- Своє середовище з `reset()/step()` і стіною-дверима-ключем у кілька класів (`WorldObj.can_overlap / can_pickup / toggle`) — 🌳.
 - Егоцентричне вікно 7×7 з поворотом і тінями від стін — 🥉.
 - Текстова місія: граматика BabyAI (GoTo / Open / Pickup / PutNext + «then / after / and») і верифікатор, що стежить за подіями — 🥈.
 - Бот-планувальник для DoorKey / KeyCorridor: BFS з підцілями «ключ → двері → ціль», ящик як схованка ключа — 🥉.
@@ -117,11 +117,11 @@ date: 2026-11-09
   - `+agent-program-interface`, `+percept-vector` — з [wumpus-world](wumpus-world.md), підтвердження.
   - `+egocentric-view` «Огляд у системі координат агента, повернутий за напрямком» · interface/render · 🥉.
   - `+occlusion-by-walls` «Непрозорі клітини затуляють, що за ними» · interface/render · 🥉.
-  - `+text-mission` «Мета рівня — згенерований текст» · levels/generation · 📎.
+  - `+text-mission` «Мета рівня — згенерований текст» · levels/generation · 🌳.
   - `+mission-verifier` «Перевірка складеної місії за подіями (then / after / and)» · game-logic/goals · 🥈.
-  - `+reward-decay-by-steps` «Нагорода за успіх тим менша, чим довше йшов» · game-logic/score · 🌱.
-  - `+step-limit-truncation` «Епізод обрізається після N кроків» · game-logic/goals · 🌱.
-  - `+box-reveals-content` «Відкритий контейнер замінюється вмістом» · entities/interact · 🌱.
+  - `+reward-decay-by-steps` «Нагорода за успіх тим менша, чим довше йшов» · game-logic/score · ☘️.
+  - `+step-limit-truncation` «Епізод обрізається після N кроків» · game-logic/goals · ☘️.
+  - `+box-reveals-content` «Відкритий контейнер замінюється вмістом» · entities/interact · ☘️.
   - `+wfc-level-generation` «Рівень з wave function collapse за зразком» · levels/generation · 🥇.
   - `+observation-wrappers` «Один світ — кілька форм спостереження» · code/architecture · 🥉.
 

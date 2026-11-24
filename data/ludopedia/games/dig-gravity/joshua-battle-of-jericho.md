@@ -93,17 +93,17 @@ date: 2026-11-09
 - **Осі варіацій**: квота — «один вид (BD) / сума вартостей (CM II) / кілька видів окремо (Joshua)»; між рівнями — «нічого / пароль / вікторина без наслідку / вікторина → бонус (Exodus)».
 
 ## Цікавинки для курсу
-- Квота кількох видів ресурсів, кожен зі своїм лічильником, + умова «і ще 5 жетонів» — 🌱.
-- Вікно-вікторина між рівнями з банком питань і нагородою без штрафу — 📎: окреме вікно, дані питань з файла.
-- Рескін як вправа: той самий двіжок, інший набір спрайтів, назв і вікон (тема як дані) — 📎; добре показує `logic-render-split`.
-- Предмет під руйнівним блоком — 🌱 (картка `hidden-under-block` є).
+- Квота кількох видів ресурсів, кожен зі своїм лічильником, + умова «і ще 5 жетонів» — ☘️.
+- Вікно-вікторина між рівнями з банком питань і нагородою без штрафу — 🌳: окреме вікно, дані питань з файла.
+- Рескін як вправа: той самий двіжок, інший набір спрайтів, назв і вікон (тема як дані) — 🌳; добре показує `logic-render-split`.
+- Предмет під руйнівним блоком — ☘️ (картка `hidden-under-block` є).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `shoot-forward` + `projectile-shot` ↔ ноти · `destructible-blocks` ↔ стіна й «гріхи» · `hidden-under-block` · `push-object` ↔ валуни · `impassable-cells` · `item-pickup` · `collect-quota` ↔ метали · `reach-exit` · `time-out` · `touch-death` · `player-death` · `sequential-levels` · `level-password` · `hot-seat` · `status-panel` + `goal-counter`.
 - **Нема** → пропозиції карток:
-  - `+multi-resource-quota` «Квота кількох видів ресурсів» · game-logic/win · 🌱 · слот {kinds: {name: n}} — дитина `collect-quota`.
-  - `+quiz-between-levels` «Вікторина між рівнями» · interface/menus · 📎 · слоти {questions_per_round, reward, penalty: none|life}.
-  - `+engine-reskin` «Рескін: та сама механіка, інша тема» · code/architecture · 📎 — тема (спрайти, назви, тексти) як дані поверх двіжка.
+  - `+multi-resource-quota` «Квота кількох видів ресурсів» · game-logic/win · ☘️ · слот {kinds: {name: n}} — дитина `collect-quota`.
+  - `+quiz-between-levels` «Вікторина між рівнями» · interface/menus · 🌳 · слоти {questions_per_round, reward, penalty: none|life}.
+  - `+engine-reskin` «Рескін: та сама механіка, інша тема» · code/architecture · 🌳 — тема (спрайти, назви, тексти) як дані поверх двіжка.
 
 ## Пропозиції до словників
 - `+window:quiz-window` — вікно питання з варіантами відповіді (між рівнями; у Pokémon — ворота-вікторина на полі).

@@ -118,26 +118,26 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Цикл «день — будуємо на тій самій мапі, ніч — ця мапа стає полем бою» — 🥈 (два режими однієї сітки, стан будівель переходить).
 - Орда з сотень ворогів, що кожна йде до кола й бʼє найближче в радіусі — 🥉 (BFS/потенціальне поле до цілі один раз на хід).
-- Формула шкоди «діапазон → Accuracy звужує → Resistance → Block → Armor → Health» — 📎 (конвеєр модифікаторів, легко тестувати).
-- AP + MP як два окремі бюджети ходу, навички від зброї, перемикання сетів — 📎.
+- Формула шкоди «діапазон → Accuracy звужує → Resistance → Block → Armor → Health» — 🌳 (конвеєр модифікаторів, легко тестувати).
+- AP + MP як два окремі бюджети ходу, навички від зброї, перемикання сетів — 🌳.
 - Стіни, що ворог мусить пробити, і вежі зі стрільбою — 🥉 (місток з TD).
-- Mist-лінія як межа досяжності атак — 🌱.
-- Omens зі слотами різної ваги перед забігом — 📎 (рюкзак-задача на модифікаторах).
+- Mist-лінія як межа досяжності атак — ☘️.
+- Omens зі слотами різної ваги перед забігом — 🌳 (рюкзак-задача на модифікаторах).
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `explode-area` (AoE навичок) · `status-effects` (отрута, поранення) · `reachable-highlight` · `hover-highlight` · `destroy-all-enemies` (ніч) · `enemy-waves` + `progress-acceleration` (ніч за ніччю важче) · `unit-xp-skills` · `inventory-items` · `shop-between-levels` + `shop-catalog` · `round-currency` (золото/матеріали) · `tower-placement` (вежі, катапульти) · `destructible-blocks` (стіни, будівлі) · `world-map` · `difficulty-levels` (Apocalypse) · `undo-step` · `save-autosave` (?) · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+day-night-cycle` «Дві фази однієї мапи: будування і бій» · game-logic/waves · 🥈.
-  - `+protect-core` «Захисти ядро: поразка, коли ціль у центрі знищена» · game-logic/lose · 🌱.
+  - `+protect-core` «Захисти ядро: поразка, коли ціль у центрі знищена» · game-logic/lose · ☘️.
   - `+town-building` / `+worker-assignment` «Будівлі й робітники між боями» · game-logic/economy · 🥉.
-  - `+damage-range-accuracy` «Точність звужує діапазон шкоди, без промахів» · entities/combat · 🌱.
-  - `+armor-layer` «Шар броні, що з'їдається перед HP і регенерує» · entities/state · 🌱.
-  - `+weapon-grants-skills` / `+weapon-swap` «Навички від зброї, два сети» · entities/state · 📎.
-  - `+run-modifiers` «Модифікатори забігу зі слотами» · game-logic/difficulty · 📎.
-  - `+meta-progression` «Постійні відкриття між забігами» · game-logic/economy · 📎.
-  - `+mist-line` «Межа, за якою атаки неможливі» · interface/render · 🌱.
-  - `+wound-slows` «Поранений ворог повільніший і слабший» · entities/state · 🌱.
-  - `+elite-enemies` / `+boss-night` — рідкісні посилені вороги, бос останньої ночі · 📎.
+  - `+damage-range-accuracy` «Точність звужує діапазон шкоди, без промахів» · entities/combat · ☘️.
+  - `+armor-layer` «Шар броні, що з'їдається перед HP і регенерує» · entities/state · ☘️.
+  - `+weapon-grants-skills` / `+weapon-swap` «Навички від зброї, два сети» · entities/state · 🌳.
+  - `+run-modifiers` «Модифікатори забігу зі слотами» · game-logic/difficulty · 🌳.
+  - `+meta-progression` «Постійні відкриття між забігами» · game-logic/economy · 🌳.
+  - `+mist-line` «Межа, за якою атаки неможливі» · interface/render · ☘️.
+  - `+wound-slows` «Поранений ворог повільніший і слабший» · entities/state · ☘️.
+  - `+elite-enemies` / `+boss-night` — рідкісні посилені вороги, бос останньої ночі · 🌳.
   - `+action-points` / `+movement-points` — спільні з XCOM і корпусом.
 
 ## Пропозиції до словників

@@ -108,21 +108,21 @@ En passant:
   - **Ціль**: мат · взяти все (Take-All).
 
 ## Цікавинки для курсу
-- Серія з N ходів поверх шахового рушія + передача ходу за лічильником — 📎 (лічильник + стан «чия серія»).
-- Обрив серії шахом (Scottish/Marseillais) — 🌱 поверх готового `in_check`.
+- Серія з N ходів поверх шахового рушія + передача ходу за лічильником — 🌳 (лічильник + стан «чия серія»).
+- Обрив серії шахом (Scottish/Marseillais) — ☘️ поверх готового `in_check`.
 - Italian: «шах лише останнім ходом» і progressive checkmate — 🥉 (треба перебрати, чи існує вихід із шаху, що не дає шаху).
-- English: обмеження «кожна фігура по разу, потім по два» — 📎.
-- En passant крізь серію (мітка живе одну серію суперника, бити лише першим ходом) — 📎.
+- English: обмеження «кожна фігура по разу, потім по два» — 🌳.
+- En passant крізь серію (мітка живе одну серію суперника, бити лише першим ходом) — 🌳.
 - AI для Progressive: пошук мату в серії з N ходів (дерево (ходів)^N) — 🥇.
 - Задачі «мат за одну серію» як банк пазлів — 🥈 (генерація й розвʼязувач).
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `no-move-into-check` ↔ кожен хід серії окремо · `check-stalemate` · `checkmate` · `castling` · `en-passant` ↔ з поправкою на серію · `pawn-promotion` · `repetition-draw` ↔ правило 10 тихих серій · `turn-enforcement` · `hot-seat` · `ai-opponent` / `ai-minimax` · `async-multiplayer` ↔ гра поштою · `move-notation` · `last-move-highlight` ↔ уся серія · `move-counter` ↔ лічильник серії · `rule-variants` · `match-setup`.
 - **Нема** → пропозиції карток:
-  - `+multi-move-turn` «Серія ходів за хід» · game-logic/opponent · 📎 · слоти {series: fixed(2) | progressive(1,2,3…), first_turn_short} — Marseillais, Progressive, Monster.
+  - `+multi-move-turn` «Серія ходів за хід» · game-logic/opponent · 🌳 · слоти {series: fixed(2) | progressive(1,2,3…), first_turn_short} — Marseillais, Progressive, Monster.
   - `+check-ends-series` «Шах обриває / дозволений лише в кінці серії» · game-logic/constraints · 🥉 · слоти {check_rule: ends | last-only}.
-  - `+one-move-per-piece` «Кожна фігура по разу до повтору в серії» · entities/legality · 📎 — English progressive.
-  - `+capture-all-win` «Перемога взяттям усіх фігур» · game-logic/win · 🌱 — Progressive Take-All (родич `destroy-all-enemies`).
+  - `+one-move-per-piece` «Кожна фігура по разу до повтору в серії» · entities/legality · 🌳 — English progressive.
+  - `+capture-all-win` «Перемога взяттям усіх фігур» · game-logic/win · ☘️ — Progressive Take-All (родич `destroy-all-enemies`).
   - `+move-count-draw` — див. [chess.md](chess.md).
 
 ## Пропозиції до словників

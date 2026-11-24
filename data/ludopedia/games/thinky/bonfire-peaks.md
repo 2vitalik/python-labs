@@ -94,23 +94,23 @@ Sokoban у воксельному 3D: персонаж ходить по клі�
 ## Цікавинки для курсу
 - Воксельна сітка з висотами: «залізти на 1, впасти на будь-скільки» — 🥈 (3D-масив, перевірка опори).
 - Стос ящиків на голові як стек, що рухається й колізить разом з персонажем — 🥉 (список над гравцем + перевірка всіх клітин).
-- Танкове керування з обертанням вантажу — 📎; з довгими ящиками, що зачіпають стіни при повороті, — 🥈.
-- Ящик як ресурс: кожен використаний на сходи — мінус вантаж; знищення у вогнищі — 🌱.
+- Танкове керування з обертанням вантажу — 🌳; з довгими ящиками, що зачіпають стіни при повороті, — 🥈.
+- Ящик як ресурс: кожен використаний на сходи — мінус вантаж; знищення у вогнищі — ☘️.
 - Хаб, що сам є пазлом, і нагороди-ящики, які відкривають шлях — 🥉.
-- Undo через знімки 3D-стану — 📎.
+- Undo через знімки 3D-стану — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` + `keyboard-controls` ↔ крок; `gravity-fall` ↔ падіння ящиків; `impassable-cells`; `multi-cell-size` ↔ довгі ящики; `orientation-state` ↔ напрямок погляду і стосу; `floor-types` ↔ потоки; `reach-exit` ↔ вогнище як ціль (наближено); `sequential-levels` + `level-unlock` + `save-progress`; `movement-animation`; `player-camera`.
 - **Нема** → пропозиції карток:
-  - `+tank-controls` «Уперед/назад + поворот» · interface/input · 📎 (з Sausage Roll).
+  - `+tank-controls` «Уперед/назад + поворот» · interface/input · 🌳 (з Sausage Roll).
   - `+height-levels` «Висоти клітин, уступи» · entities/legality · 🥈 (з Sausage Roll).
   - `+carry-stack` «Нести стос обʼєктів над собою» · entities/state · 🥉 · слот {max: 6}.
-  - `+climb-step` «Залізти на сходинку висоти 1» · entities/move · 📎 — дитина `height-levels`.
-  - `+burn-goal` «Знищити цільовий обʼєкт у клітині-цілі» · game-logic/win · 🌱.
-  - `+undo-redo` · game-logic/flow · 📎.
+  - `+climb-step` «Залізти на сходинку висоти 1» · entities/move · 🌳 — дитина `height-levels`.
+  - `+burn-goal` «Знищити цільовий обʼєкт у клітині-цілі» · game-logic/win · ☘️.
+  - `+undo-redo` · game-logic/flow · 🌳.
   - `+world-map` «Хаб із вузлами-рівнями» · levels/progression · 🥉.
-  - `+optional-levels` «Достатньо частини рівнів для прогресу» · levels/progression · 🌱.
-  - `+photo-mode` «Фоторежим: вільна камера без HUD» · interface/render · 📎.
+  - `+optional-levels` «Достатньо частини рівнів для прогресу» · levels/progression · ☘️.
+  - `+photo-mode` «Фоторежим: вільна камера без HUD» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:input`; `+trigger:enter` — ящик у вогнище, гравець у потік.

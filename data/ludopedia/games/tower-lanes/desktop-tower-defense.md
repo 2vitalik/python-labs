@@ -107,8 +107,8 @@ date: 2026-11-02
 - Перерахунок шляху для кожного кріпа з його поточної клітини (кріп розвертається) — 🥈.
 - Жонглювання: емерджентна поведінка з двох простих правил (продаж + перерахунок шляху) — 🥈, гарний приклад «механіка, яку не проєктували».
 - Boost-аура: вежа без атаки, що модифікує сусідів — 🥉 (сусідство на сітці + модифікатори параметрів).
-- Кріп, що розпадається при смерті (Spawn) — 📎.
-- Челенджі як конфіг обмежень до тих самих правил — 📎.
+- Кріп, що розпадається при смерті (Spawn) — 🌳.
+- Челенджі як конфіг обмежень до тих самих правил — 🌳.
 
 ## Мапа на каталог
 - Є: `enemy-waves` + `spawn-schedule` + `spawn-points` · `enemy-reached-base` + `player-death` (життя) · `chase-bfs` ↔ найкоротший шлях · `reachability-check` ↔ заборона перекриття · `round-currency` ↔ золото · `in-round-upgrades` ↔ апгрейд веж · `shop-buyback` ↔ продаж · `shop-catalog` ↔ панель веж · `projectile-shot` + `shoot-cooldown` · `blast-wave` ↔ сплеск Dart/Bash · `temporary-modes` ↔ сповільнення/оглушення · `hp-damage` · `speed-per-type` · `multi-cell-size` ↔ вежа 2×2 · `difficulty-levels` · `game-pause` · `hover-highlight` + `cell-click` · `keyboard-controls` (гарячі клавіші) · `leaderboard` · `status-panel`.
@@ -116,8 +116,8 @@ date: 2026-11-02
   - `+tower-placement`, `+tower-range`, `+maze-by-towers`, `+path-recompute`, `+flying-ignores-maze`, `+call-wave-early` — див. fieldrunners.
   - `+path-juggling` «Жонглювання шляхом» · entities/move · 🥈 — посадка/продаж вежі розвертає натовп; тест на коректний перерахунок шляху з середини.
   - `+aura-buff` «Аура-підсилення сусідів» · entities/state · 🥉 · слот {radius, bonus}.
-  - `+split-on-death` «Розпад при смерті» · entities/spawn · 📎 · слот {children}.
-  - `+challenge-modes` «Режими-обмеження» · game-logic/difficulty · 📎 · слоти {gold_cap, tower_cap, allowed_towers}.
+  - `+split-on-death` «Розпад при смерті» · entities/spawn · 🌳 · слот {children}.
+  - `+challenge-modes` «Режими-обмеження» · game-logic/difficulty · 🌳 · слоти {gold_cap, tower_cap, allowed_towers}.
 
 ## Пропозиції до словників
 - `+trigger:path_changed`, `+cond:path_exists`, `+effect:recompute_path`, `+effect:sell`, `+effect:upgrade`, `+role:tower` — підтвердження з fieldrunners.

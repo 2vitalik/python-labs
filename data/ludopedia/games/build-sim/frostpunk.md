@@ -109,8 +109,8 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Полярна сітка: координати (кільце, сектор), кількість секторів росте з кільцем, сусідство по кільцю й радіусу — 🥈.
-- Зони тепла від кількох джерел як сума рівнів + ізоляція → порогові стани — 📎.
-- Генератор: рівень і радіус ↔ витрата вугілля, overdrive зі стрес-лічильником — 📎.
+- Зони тепла від кількох джерел як сума рівнів + ізоляція → порогові стани — 🌳.
+- Генератор: рівень і радіус ↔ витрата вугілля, overdrive зі стрес-лічильником — 🌳.
 - Дві шкали суспільства (надія/невдоволення) і закони як незворотні модифікатори правил — 🥉.
 - Призначення робітників у будівлі з денним циклом і аварійною зміною — 🥉.
 
@@ -118,11 +118,11 @@ date: 2026-11-09
 - Є: `coverage-area` (зона тепла генератора/хаба) · `multi-cell-size` · `cell-click` + `drag-drop-piece` + `hover-highlight` · `round-currency` · `map-window` · `mode-select` · `status-panel` · `objective-text` · `save-game` + `save-autosave` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+polar-grid` «Кругова сітка: кільця × сектори» · levels · 🥈 · слоти {rings, sectors_per_ring}.
-  - `+heat-zones` «Зони тепла від кількох джерел» · entities/state · 📎 · слоти {radius, level}.
-  - `+overload-stress` «Форсаж з лічильником стресу і вибухом» · entities/state · 📎.
+  - `+heat-zones` «Зони тепла від кількох джерел» · entities/state · 🌳 · слоти {radius, level}.
+  - `+overload-stress` «Форсаж з лічильником стресу і вибухом» · entities/state · 🌳.
   - `+hope-discontent` «Дві шкали настрою і бунт» · game-logic · 🥉.
   - `+law-book` «Закони — незворотні модифікатори» · game-logic · 🥉.
-  - `+worker-assignment` «Призначення людей у будівлі» · game-logic/economy · 📎.
+  - `+worker-assignment` «Призначення людей у будівлі» · game-logic/economy · 🌳.
   - `+tech-tree` «Дерево досліджень» · levels/progression · 🥉.
   - `+day-tick`, `+influence-map` — уже пропоновані (Stardew, SimCity).
 

@@ -116,13 +116,13 @@ date: 2026-11-02
   - **кінець гри**: ліміт ходів і очки / знищення всіх / перший до N очок.
 
 ## Цікавинки для курсу
-- Детермінована формула бою з відповіддю й прогнозом «до кліку» — 📎 (чиста функція від двох юнітів).
-- Міста-«сайти»: стати, витратити хід, змінити власника, отримати дохід — 📎.
+- Детермінована формула бою з відповіддю й прогнозом «до кліку» — 🌳 (чиста функція від двох юнітів).
+- Міста-«сайти»: стати, витратити хід, змінити власника, отримати дохід — 🌳.
 - Дерево технологій з ціною, що залежить від кількості міст, і розблокуванням дій/юнітів — 🥉.
-- Рівень міста → вибір з двох нагород (`choose`) — 🌱.
+- Рівень міста → вибір з двох нагород (`choose`) — ☘️.
 - Туман із розвідкою та бонусом огляду з гори — 🥉.
 - Племена як набори правил над спільним двіжком — 🥈 (`custom-rules` як дані).
-- Perfection: обмежено 30 ходів, мета — очки, а не знищення — 🌱.
+- Perfection: обмежено 30 ходів, мета — очки, а не знищення — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ лучник/катапульта vs ближній · `impassable-cells` ↔ гори без Climbing, вода · `floor-types` ↔ ліс/гора/вода · `round-currency` ↔ зірки · `legal-move-highlight` · `cell-click` · `ai-opponent` + `ai-greedy` · `hot-seat` · `difficulty-levels` · `field-size-picker` · `save-autosave` · `score-records` + `event-points` ↔ рахунок Perfection · `destroy-all-enemies` ↔ Domination · `game-screen`/`main-menu`/`end-screen`/`help-window`.
@@ -130,15 +130,15 @@ date: 2026-11-02
   - `+capture-income` (з Wesnoth) — села й міста як точки доходу.
   - `+recruit-from-base` (з Wesnoth) — найм у місті.
   - `+retaliation` (з Wesnoth) — відповідь вцілілого.
-  - `+damage-formula` «Детермінована формула бою» · entities/combat · 📎 · слот {k: 4.5}.
+  - `+damage-formula` «Детермінована формула бою» · entities/combat · 🌳 · слот {k: 4.5}.
   - `+tech-tree` «Дерево технологій» · game-logic/economy · 🥉 · слот {cost_formula}.
   - `+fog-of-war` (з Wesnoth).
   - `+pilot-xp-skills` (з Into the Breach) — ветеран після 3 вбивств.
   - `+movement-points` (з Wesnoth) — ліс/гора зупиняють, дорога прискорює.
-  - `+turn-limit-score` «Очки за обмежену кількість ходів» · game-logic/win · 🌱 · слот {turns: 30}.
-  - `+roads` «Дороги прискорюють рух» · entities/move · 📎.
-  - `+unit-cap-per-city` «Ліміт юнітів на місто» · game-logic/economy · 🌱.
-  - `+city-levelup-choice` «Рівень бази з вибором нагороди» · game-logic/economy · 📎.
+  - `+turn-limit-score` «Очки за обмежену кількість ходів» · game-logic/win · ☘️ · слот {turns: 30}.
+  - `+roads` «Дороги прискорюють рух» · entities/move · 🌳.
+  - `+unit-cap-per-city` «Ліміт юнітів на місто» · game-logic/economy · ☘️.
+  - `+city-levelup-choice` «Рівень бази з вибором нагороди» · game-logic/economy · 🌳.
   - `+tribe-rules` «Фракції з власними правилами» · game-logic/difficulty · 🥈.
 
 ## Пропозиції до словників

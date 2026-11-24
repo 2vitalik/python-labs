@@ -152,7 +152,7 @@ date: 2026-11-02
   - **Ціль**: мат · взяття короля · пат = перемога.
 
 ## Цікавинки для курсу
-- Duck: другий крок ходу (нейтральний блокер) + взяття короля замість мату — 📎 поверх готового шахового рушія.
+- Duck: другий крок ходу (нейтральний блокер) + взяття короля замість мату — 🌳 поверх готового шахового рушія.
 - Kung-Fu: перевести покроковий рушій у real-time з кулдаунами й рухом у часі — 🥈 (конфлікти «хто перший прибув»).
 - Dark chess: туман як множина досяжних клітин, рендер прихованих клітин — 🥉; Kriegspiel-арбітр з відповідями й напрямком шаху — 🥈.
 - Alice: дві дошки з перевіркою «ціль на іншій дошці порожня» і шаху на обох — 🥈.
@@ -163,9 +163,9 @@ date: 2026-11-02
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `no-move-into-check` (Alice, Avalanche, Hostage, Kriegspiel) · `check-stalemate` · `checkmate` · `move-timer` · `realtime-ai` ↔ Kung-Fu проти бота · `ai-opponent` · `drag-drop-piece` · `legal-move-highlight` · `cell-click` · `game-settings` ↔ вибір варіанта · `game-screen` · `end-screen` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+king-capture-win` «Перемога взяттям короля (без шаху)» · game-logic/win · 🌱 — Duck, Kung-Fu, Quantum, Dark.
-  - `+stalemate-win` «Пат = перемога запатованого» · game-logic/win · 🌱 — Duck.
-  - `+neutral-blocker` «Нейтральний блокер, якого переставляє той, хто сходив» · entities/legality · 📎 — качка.
+  - `+king-capture-win` «Перемога взяттям короля (без шаху)» · game-logic/win · ☘️ — Duck, Kung-Fu, Quantum, Dark.
+  - `+stalemate-win` «Пат = перемога запатованого» · game-logic/win · ☘️ — Duck.
+  - `+neutral-blocker` «Нейтральний блокер, якого переставляє той, хто сходив» · entities/legality · 🌳 — качка.
   - `+piece-cooldown` «Кулдаун фігури після ходу» · game-logic/opponent · 🥈 · слоти {cooldown, move_speed} — Kung-Fu.
   - `+superposition-move` «Хід у суперпозицію й вимірювання» · entities/state · 👑 — Quantum.
   - `+fog-of-war` «Туман: видно лише досяжне» · interface/render · 🥉 · слоти {reveal: own|reachable|radius} — Dark.

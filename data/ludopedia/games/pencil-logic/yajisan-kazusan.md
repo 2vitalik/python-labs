@@ -98,10 +98,10 @@ date: 2026-11-09
 - **Осі варіацій**: хто «вимикає» підказку (зафарбування / ящик / нічого) · квота брехунів (вільна / 1 на рядок і стовпець) · напрям стрілок (4 / діагоналі / кілька) · що рахує (чорні / білі / сума).
 
 ## Цікавинки для курсу
-- Промінь стрілки до краю й підрахунок чорних — 🌱.
-- Правило «зафарбована підказка не діє» як умова у валідаторі — 🌱.
-- Звʼязність білих + заборона дотику чорних — 📎 (спільний двигун Hitori-родини).
-- Підсвітка порушеної підказки разом з усім її променем — 🌱.
+- Промінь стрілки до краю й підрахунок чорних — ☘️.
+- Правило «зафарбована підказка не діє» як умова у валідаторі — ☘️.
+- Звʼязність білих + заборона дотику чорних — 🌳 (спільний двигун Hitori-родини).
+- Підсвітка порушеної підказки разом з усім її променем — ☘️.
 - Розвʼязувач: для кожної підказки дві гілки «чорна / правдива» + CSP — 🥇.
 - Конструктор варіантів Janko (Multi, Diagonal, Liar, Off by One…) перемикачами — 🥉.
 
@@ -109,8 +109,8 @@ date: 2026-11-09
 - Є: `cell-click`, `dot-mark` · `line-sum-clue` ↔ кількість чорних у промені · `connectivity-check` ↔ білі звʼязні · `markup-validity`, `completion-detection`, `satisfy-constraints`, `conflict-highlight` · `undo-redo` · `in-game-editor`, `import-open-formats`, `level-bank`, `level-solver`, `unique-puzzle-generation`.
 - Перевикористано: `+cell-shade-toggle`, `+no-adjacent-check` (Hitori, Heyawake) · `+arrow-count-clue` (Yajilin, Yajisan-Sokoban) · `+clue-void-when-covered` (Yajisan-Sokoban; тут «накриття» = зафарбування) · `+liar-clue` (Usowan, 14 Minesweeper Variants).
 - **Нема** → пропозиції карток:
-  - `+clue-void-when-covered` «Накрита / зафарбована підказка не діє» · game-logic/constraints · 🌱 · слот {cover: shade|object}.
-  - `+arrow-count-clue` «Число зі стрілкою рахує клітинки виду в промені до краю» · game-logic/constraints · 🌱 · слоти {dirs: 4|8|multi, kind: shaded|object}.
+  - `+clue-void-when-covered` «Накрита / зафарбована підказка не діє» · game-logic/constraints · ☘️ · слот {cover: shade|object}.
+  - `+arrow-count-clue` «Число зі стрілкою рахує клітинки виду в промені до краю» · game-logic/constraints · ☘️ · слоти {dirs: 4|8|multi, kind: shaded|object}.
 
 ## Пропозиції до словників
 - `+cond:count_dir` — кількість сутностей у напрямку від клітинки (повтор з Yajilin, Yajisan-Sokoban).

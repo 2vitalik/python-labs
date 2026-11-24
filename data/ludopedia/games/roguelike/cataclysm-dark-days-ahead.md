@@ -151,10 +151,10 @@ date: 2026-11-09
 - Транспорт як **власна сітка частин**: у клітині кілька «місць» (рама, двигун, колесо, сидіння, дах), одна частина на місце; рух можливий, коли центр мас між колесами — 🥇 (структура даних + перевірки встановлення + фізика руху).
 - Очки руху: крок 100, атака за вагою, швидкість монстра 20–300 — хто ходить наступним — 🥉 (черга подій/енергії замість «хід за хід»).
 - Тіло з частин: HP на голові, торсі, кінцівках; критичні частини = смерть, кінцівки = перелом і шина; кровотеча й інфекція як стани з тіком — 🥉.
-- Зомбі повстає через час, якщо труп не розтрощено/не розібрано — 📎 (стан трупа + таймер).
+- Зомбі повстає через час, якщо труп не розтрощено/не розібрано — 🌳 (стан трупа + таймер).
 - Мутації: мутаген + праймер категорії, поріг на 2200 праймеру, `cancels`/`changes_to`/`types` — дерево правил як дані — 🥈.
 - Крафт: рецепт + інструменти + компоненти + навичка ≈ 1.5 × складність, штрафи за світло й мораль — 🥉 (таблиця рецептів, перевірка вимог).
-- Плавучість: маса < ¼ · довжина · ширина — 🌱 (одна формула поверх сітки машини).
+- Плавучість: маса < ¼ · довжина · ширина — ☘️ (одна формула поверх сітки машини).
 
 ## Мапа на каталог
 - Є: `move-8dir` · `hp-damage` (частини тіла) · `inventory` + `inventory-items` + `inventory-limit` · `item-pickup` · `hunger-clock` (голод і спрага) · `status-effects` (кровотеча, інфекція, біль, ломка) · `environment-death` · `permadeath` · `destructible-blocks` (терен руйнується) · `cell-transform` (будівництво змінює клітини) · `projectile-shot` + `shoot-burst` (черга знижує точність) · `fog-of-war` (запамʼятована карта) · `player-camera` · `map-window` · `message-log` · `status-panel` · `console-render` + `gui-render` · `keyboard-controls` + `cell-click` · `game-settings` · `save-game` · `help-window`.
@@ -162,15 +162,15 @@ date: 2026-11-09
   - `+speed-turn-order` «Очки руху й швидкість визначають, хто ходить» · game-logic/opponent · 🥉 · слот {cost_per_action}.
   - `+limb-disable` «Частина тіла на нулі вимикає функцію» · entities/state · 🥉 · слот {critical: [head, torso]}.
   - `+crafting-recipes` «Рецепт: інструменти + компоненти + навичка» · game-logic/economy · 🥉.
-  - `+construction-menu` «Будівництво змінює терен з матеріалів» · entities/interact · 📎.
+  - `+construction-menu` «Будівництво змінює терен з матеріалів» · entities/interact · 🌳.
   - `+vehicle-grid-builder` «Машина з частин на власній сітці, одна частина на місце» · entities/state · 🥇.
   - `+center-of-mass-drive` «Рух лише якщо центр мас між колесами» · entities/move · 🥈.
-  - `+season-cycle` «Сезони змінюють світ» · levels/progression · 📎; `+crop-growth` «Посів росте за сезоном/температурою» · entities/state · 📎.
+  - `+season-cycle` «Сезони змінюють світ» · levels/progression · 🌳; `+crop-growth` «Посів росте за сезоном/температурою» · entities/state · 🌳.
   - `+mutation-tree` / `+mutation-threshold` «Мутації категорій, поріг назавжди» · entities/state · 🥈.
   - `+bionic-implants` «Імплант-модулі з ризиком встановлення» · entities/state · 🥉.
-  - `+morale-states`, `+focus-learning`, `+skill-by-practice` «Навичка росте від дії, швидкість навчання — фокус» · entities/state · 📎.
-  - `+corpse-revive` «Труп повстає, якщо не знищити» · entities/death · 📎; `+enemy-mutation` «Монстри еволюціонують з часом» · entities/spawn · 📎.
-  - `+addiction` «Залежність і ломка» · entities/state · 📎; `+weather-modifiers` · 🥉; `+safe-mode-stop` «Автостоп, коли видно ворога» · interface/input · 🌱; `+persistent-world` «Світ переживає персонажа» · game-logic/save · 🥉.
+  - `+morale-states`, `+focus-learning`, `+skill-by-practice` «Навичка росте від дії, швидкість навчання — фокус» · entities/state · 🌳.
+  - `+corpse-revive` «Труп повстає, якщо не знищити» · entities/death · 🌳; `+enemy-mutation` «Монстри еволюціонують з часом» · entities/spawn · 🌳.
+  - `+addiction` «Залежність і ломка» · entities/state · 🌳; `+weather-modifiers` · 🥉; `+safe-mode-stop` «Автостоп, коли видно ворога» · interface/input · ☘️; `+persistent-world` «Світ переживає персонажа» · game-logic/save · 🥉.
 
 ## Пропозиції до словників
 - `+role:body-part` — частина тіла як сутність зі своїм HP і станом (голова, торс, кінцівки).

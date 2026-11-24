@@ -101,20 +101,20 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Атака рухом: stab (обхід сусіда) і lunge (рух на ворога з відстані 2) на гекс-сітці — 🥉 (геометрія гекс-сусідства до і після ходу).
 - Кожен ворог = функція «які клітини я атакую» + підсвітка по тапу — 🥉 за 4 типи, 🥈 якщо гравець бачить сумарну небезпечну зону.
-- Бомба з таймером, яку можна відштовхнути щитом у ворогів — 📎.
-- Кидок зброї з обовʼязковим поверненням (втрачаєш lunge, доки не підбереш) — 📎.
-- Вівтар-вибір дару за жертву max HP — 📎 (`choose` + ціна у ресурсі життя).
+- Бомба з таймером, яку можна відштовхнути щитом у ворогів — 🌳.
+- Кидок зброї з обовʼязковим поверненням (втрачаєш lunge, доки не підбереш) — 🌳.
+- Вівтар-вибір дару за жертву max HP — 🌳 (`choose` + ціна у ресурсі життя).
 - Генерація гекс-арени з гарантією безпечного першого ходу — 🥇.
 
 ## Мапа на каталог
 - Є: `move-by-input` (гекс) · `cell-click` · `push-object` (bash) · `piece-capture` (вбивство однією дією) · `melee-vs-ranged` (мечник / лучник, маг) · `projectile-shot` (спис, стріла, промінь) · `blast-wave` (бомба радіус 1) · `environment-death` (лава) · `hp-damage` · `reach-exit` (сходи) · `dungeon-generation` · `sequential-levels` (глибини) · `shop-between-levels` (вівтар як «магазин» за HP) · `in-round-upgrades` · `event-points` + `time-bonus` (бонус руна) · `daily-puzzle` · `save-autosave` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+move-attack` «Атака рухом (обхід/випад)» · entities/combat · 🥉 · слот {kind: stab|lunge}.
-  - `+threat-preview` «Зона атаки ворога на запит» · interface/hud · 📎 — сестра `telegraphed-intents`, але без часу наперед.
-  - `+cooldown-ability` «Здібність з перезарядкою» · entities/state · 📎 · слот {cooldown}.
-  - `+energy-resource` «Енергія за позицію (поряд з ворогом)» · entities/state · 📎.
-  - `+sacrifice-max-hp` «Апгрейд за жертву max HP» · game-logic/economy · 📎.
-  - `+spear-retrieve` «Кинута зброя, яку треба підібрати» · entities/combat · 📎.
+  - `+threat-preview` «Зона атаки ворога на запит» · interface/hud · 🌳 — сестра `telegraphed-intents`, але без часу наперед.
+  - `+cooldown-ability` «Здібність з перезарядкою» · entities/state · 🌳 · слот {cooldown}.
+  - `+energy-resource` «Енергія за позицію (поряд з ворогом)» · entities/state · 🌳.
+  - `+sacrifice-max-hp` «Апгрейд за жертву max HP» · game-logic/economy · 🌳.
+  - `+spear-retrieve` «Кинута зброя, яку треба підібрати» · entities/combat · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:move_from_to` — хід гравця з умовою на стартову й кінцеву клітину (stab: обидві сусідні з ворогом).

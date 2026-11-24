@@ -100,27 +100,27 @@ Electric Box (TwinkleStarGames, 2009, Flash) — головоломка в ду�
 
 ## Цікавинки для курсу
 - Ланцюг перетворювачів енергії як граф типів: таблиця «пристрій: вхід → вихід, напрям» + симуляція поширення — 🥉.
-- Інвентар обмежених деталей з поверненням з поля і закріплені/рухомі предмети — 📎.
-- Lazors: трасування діагонального променя з відбиттям від граней блоків на півкроковій сітці — 🥉; скло, що розщеплює промінь (черга променів, захист від циклу) — 📎.
+- Інвентар обмежених деталей з поверненням з поля і закріплені/рухомі предмети — 🌳.
+- Lazors: трасування діагонального променя з відбиттям від граней блоків на півкроковій сітці — 🥉; скло, що розщеплює промінь (черга променів, захист від циклу) — 🌳.
 - Lazors-розвʼязувач: перебір розстановок блоків по слотах з відсіканням + перевірка всіх цілей — 🥇 (класичне студентське завдання, формат `.bff`, ?).
 - Редактор рівнів + обмін рівнями гравців (EB2) — 🥈.
-- Щоденний пазл з календарем — 📎.
+- Щоденний пазл з календарем — 🌳.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` · `cell-click` · `game-screen` · `end-screen` · `level-select` · `level-unlock` · `sequential-levels` · `in-game-editor` · `level-exchange` (EB2) · `completion-detection` · `score-records` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+run-simulation` «План → запуск симуляції» · game-logic · 🥉 — з Cosmic Express/Railbound.
   - `+energy-conversion-chain` «Ланцюг перетворювачів енергії» · entities/interact · 🥉 · слоти {kinds: [current, light, wind, laser, steam], table: text}.
-  - `+limited-parts-inventory` «Набір деталей рівня з поверненням» · entities/state · 📎 · слот {must_use_all: bool}.
-  - `+fixed-vs-movable` «Закріплені й рухомі предмети» · entities/legality · 🌱.
-  - `+tile-rotate` «Обертання/перевертання предмета» · entities/state · 🌱.
+  - `+limited-parts-inventory` «Набір деталей рівня з поверненням» · entities/state · 🌳 · слот {must_use_all: bool}.
+  - `+fixed-vs-movable` «Закріплені й рухомі предмети» · entities/legality · ☘️.
+  - `+tile-rotate` «Обертання/перевертання предмета» · entities/state · ☘️.
   - `+beam-tracing` «Трасування променя» · entities/combat · 🥉 · слот {directions: diagonal}.
-  - `+mirror-reflect` «Дзеркало» · entities/interact · 📎.
-  - `+beam-splitter` «Розщеплення променя» · entities/interact · 📎 — з Khet.
-  - `+all-targets-hit` «Усі цілі одночасно на промені» · game-logic/win · 🌱.
-  - `+lit-from-source` «Підсвітка живлених від джерела» · interface/hud · 📎.
-  - `+hint-reveal` «Підказка відкриває частину розвʼязку» · game-logic/difficulty · 📎.
-  - `+daily-puzzle-calendar` «Календар щоденних пазлів» · levels/bank · 📎 (розширення `daily-puzzle`).
+  - `+mirror-reflect` «Дзеркало» · entities/interact · 🌳.
+  - `+beam-splitter` «Розщеплення променя» · entities/interact · 🌳 — з Khet.
+  - `+all-targets-hit` «Усі цілі одночасно на промені» · game-logic/win · ☘️.
+  - `+lit-from-source` «Підсвітка живлених від джерела» · interface/hud · 🌳.
+  - `+hint-reveal` «Підказка відкриває частину розвʼязку» · game-logic/difficulty · 🌳.
+  - `+daily-puzzle-calendar` «Календар щоденних пазлів» · levels/bank · 🌳 (розширення `daily-puzzle`).
 
 ## Пропозиції до словників
 - `+role:source` / `+role:sink` / `+role:conduit` — джерело, ціль, перетворювач/дзеркало (підтвердження); `+role:supply` — лоток деталей.

@@ -105,7 +105,7 @@ AI-змагання від автора lichess (ornicar) і vjousse: граве
 - Порядок фаз кінця ходу (бійка → видобуток → спрага з підлогою 1 HP) і телефраг при респавні з ланцюгом — 🥈.
 - HTTP/JSON-протокол бота + таймаут 1 с + «crashed» бот, що лишається на полі — 🥈 (клієнт-сервер у лабі).
 - Простий бот: BFS до найближчої чужої шахти / таверни з евристикою HP — 🥉; minimax/MCTS для 4 гравців — 👑.
-- Elo попарно для гри 4 гравців — 📎.
+- Elo попарно для гри 4 гравців — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` (ліс) · `hp-damage` · `respawn` · `spawn-points` · `ai-random` (тренувальні боти) · `online-multiplayer` · `rating-system` (Elo) · `leaderboard` · `replay` / `replay-window` · `profile-stats` · `move-timer` (1 с на хід) · `turn-enforcement` («Not your turn to move») · `level-from-txt` (карти рядком по 2 символи) · `reachability-check` (генератор) · `state-as-data` (JSON стану) · `game-loop`.
@@ -113,13 +113,13 @@ AI-змагання від автора lichess (ornicar) і vjousse: граве
   - `+http-json-bot` «Бот як HTTP-клієнт: стан JSON → наказ» · game-logic/opponent · 🥈.
   - `+training-vs-arena` «Тренування без рейтингу проти випадкових ботів і рейтингова арена» · game-logic/opponent · 🥉.
   - `+mine-capture-guardian` «Захоплення клітини-шахти ціною HP» · entities/interact · 🥉.
-  - `+income-per-owned-cell` «Дохід щоходу за кожну свою клітину» · game-logic/economy · 📎.
-  - `+tavern-heal-for-gold` «Лікування за валюту на клітині» · entities/interact · 🌱.
-  - `+adjacent-auto-attack` «Автоатака сусіда в кінці ходу» · entities/combat · 📎.
-  - `+spawn-telefrag` «Респавн вбиває того, хто стоїть на точці» · entities/death · 📎.
-  - `+hp-floor-drain` «Втрата HP щоходу з підлогою 1» · entities/state · 🌱.
+  - `+income-per-owned-cell` «Дохід щоходу за кожну свою клітину» · game-logic/economy · 🌳.
+  - `+tavern-heal-for-gold` «Лікування за валюту на клітині» · entities/interact · ☘️.
+  - `+adjacent-auto-attack` «Автоатака сусіда в кінці ходу» · entities/combat · 🌳.
+  - `+spawn-telefrag` «Респавн вбиває того, хто стоїть на точці» · entities/death · 🌳.
+  - `+hp-floor-drain` «Втрата HP щоходу з підлогою 1» · entities/state · ☘️.
   - `+mirror-symmetric-map` «Карта з дзеркальною симетрією для N сторін» · levels/generation · 🥈.
-  - `+crashed-bot-stays` «Бот, що не відповів, стоїть до кінця» · game-logic/opponent · 🌱; `+starter-packs` · support/docs · 📎.
+  - `+crashed-bot-stays` «Бот, що не відповів, стоїть до кінця» · game-logic/opponent · ☘️; `+starter-packs` · support/docs · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:timeout(bot)` — бот не надіслав наказ за ліміт часу (Vindinium 1 с, Battlesnake, AI Challenge).

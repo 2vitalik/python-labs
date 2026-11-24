@@ -93,23 +93,23 @@ date: 2026-11-09
 - **Осі варіацій**: що очищує (групи самі / лише детонатор свого кольору) · бонус форми (прямокутник → power gem / нема) · сміття (одразу тверде / таймер-лічильник ходів) · шаблон сміття (випадковий / фіксований на персонажа) · offset (є / вимикається з часом / нема).
 
 ## Цікавинки для курсу
-- Crash gem як детонатор: flood fill групи кольору лише з точки контакту — 📎.
+- Crash gem як детонатор: flood fill групи кольору лише з точки контакту — 🌳.
 - Злиття однакових у максимальні прямокутники ≥2×2 з ростом power gem — 🥇 (пошук і розширення прямокутників без розпаду).
-- Counter gems з лічильником ходів, що «дозрівають» у звичайні — 🌱.
-- Шаблон сміття на персонажа як дані (матриця кольорів) — 🌱.
-- Offset з вимкненням через 3 хв — 📎.
-- Діамант «очистити колір» кожні 25 пар — 🌱.
+- Counter gems з лічильником ходів, що «дозрівають» у звичайні — ☘️.
+- Шаблон сміття на персонажа як дані (матриця кольорів) — ☘️.
+- Offset з вимкненням через 3 хв — 🌳.
+- Діамант «очистити колір» кожні 25 пар — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `multi-cell-size` (power gem) · `chain-reaction` · `garbage-attack` · `simultaneous-versus` · `ai-opponent` · `hot-seat` (одночасно; найближча) · `character-select` · `mode-select` · `difficulty-levels` · `keyboard-controls` · `event-effects` (анімації атаки) · `online-multiplayer` · `leaderboard` · `end-screen` · `game-over-continue` · `next-queue`.
 - **Нема** → пропозиції карток:
-  - `+crash-gem-detonate` «Група очищається лише детонатором свого кольору» · entities/interact · 📎.
+  - `+crash-gem-detonate` «Група очищається лише детонатором свого кольору» · entities/interact · 🌳.
   - `+power-gem-merge` «Злиття однакових у прямокутник» · entities/state · 🥇 · слоти {min: 2×2}.
-  - `+counter-gem-countdown` «Сміття з лічильником ходів до дозрівання» · game-logic/opponent · 🌱 · слоти {start: 5}.
-  - `+drop-pattern-per-character` «Фіксований шаблон сміття на персонажа» · game-logic/opponent · 🌱.
-  - `+color-clear-item` «Предмет очищує весь колір» · entities/interact · 🌱 (спільне з монетою Baku Baku).
-  - `+garbage-offset` «Гасіння вхідного сміття своїм очищенням» · game-logic/opponent · 📎 (спільне з Puyo).
-  - `+offset-timeout` «Offset вимикається з часом матчу» · game-logic/opponent · 🌱.
+  - `+counter-gem-countdown` «Сміття з лічильником ходів до дозрівання» · game-logic/opponent · ☘️ · слоти {start: 5}.
+  - `+drop-pattern-per-character` «Фіксований шаблон сміття на персонажа» · game-logic/opponent · ☘️.
+  - `+color-clear-item` «Предмет очищує весь колір» · entities/interact · ☘️ (спільне з монетою Baku Baku).
+  - `+garbage-offset` «Гасіння вхідного сміття своїм очищенням» · game-logic/opponent · 🌳 (спільне з Puyo).
+  - `+offset-timeout` «Offset вимикається з часом матчу» · game-logic/opponent · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:pattern(rect)` — форма шаблону «прямокутник ≥ w×h» (поруч з наявною `square`).

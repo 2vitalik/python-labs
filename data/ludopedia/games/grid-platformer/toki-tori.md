@@ -100,24 +100,24 @@ date: 2026-11-02
 - Осі: **бюджет дій** (інструменти поштучно / загальний ліміт / необмежено); **відкат** (рестарт / undo / rewind); **вороги як ресурс** (заморожений ворог = блок).
 
 ## Цікавинки для курсу
-- Бюджет інструментів на рівень, заданий у файлі рівня — 📎 (+ HUD з лічильниками).
+- Бюджет інструментів на рівень, заданий у файлі рівня — 🌳 (+ HUD з лічильниками).
 - Заморожений ворог → блок-опора: ворог як будівельний матеріал — 🥉.
 - Міст/блок/телепорт — три способи «створити клітину» під одним інтерфейсом `use_tool(tool, target)` — 🥉.
 - Rewind як стек станів з безперервним прокручуванням — 🥈 (state-as-data + історія).
-- Ghost Trap: відкладений ефект «клітина провалиться, коли на неї стане ворог певного типу» — 📎.
+- Ghost Trap: відкладений ефект «клітина провалиться, коли на неї стане ворог певного типу» — 🌳.
 - Перевірка «рівень став нерозвʼязним» (заряди скінчились, яйце недосяжне) — 🥇 через пошук у просторі станів.
 
 ## Мапа на каталог
 - Є: `move-4dir` (ліво/право + уступ) · `gravity-fall` · `collect-all` · `touch-death` · `player-death` · `enemy-patrol` · `inventory-items` + `inventory-limit` (заряди) · `teleport` (Telewarp) · `temporary-modes` (Eyes) · `sequential-levels` · `level-unlock` · `level-select` · `time-out` (?) · `game-pause` · `status-panel` · `goal-counter`.
 - **Нема** → пропозиції карток:
-  - `+tool-allotment` «Бюджет інструментів на рівень» · entities/state · 📎 · слот {tools: map}.
-  - `+place-bridge` «Міст над прірвою» · entities/interact · 📎.
-  - `+place-block` «Поставити блок у клітину» · entities/interact · 📎.
+  - `+tool-allotment` «Бюджет інструментів на рівень» · entities/state · 🌳 · слот {tools: map}.
+  - `+place-bridge` «Міст над прірвою» · entities/interact · 🌳.
+  - `+place-block` «Поставити блок у клітину» · entities/interact · 🌳.
   - `+freeze-into-block` «Ворог → блок» · entities/interact · 🥉.
-  - `+floor-collapse-for-enemy` «Підлога-пастка для типу ворога» · entities/interact · 📎.
-  - `+redirect-enemy` «Розвернути ворога без знищення» · entities/move · 🌱.
-  - `+ladder-climb` «Драбини» · entities/move · 📎 (спільна з Lode Runner).
-  - `+look-around-mode` «Режим огляду рівня з паузою» · interface/render · 📎.
+  - `+floor-collapse-for-enemy` «Підлога-пастка для типу ворога» · entities/interact · 🌳.
+  - `+redirect-enemy` «Розвернути ворога без знищення» · entities/move · ☘️.
+  - `+ladder-climb` «Драбини» · entities/move · 🌳 (спільна з Lode Runner).
+  - `+look-around-mode` «Режим огляду рівня з паузою» · interface/render · 🌳.
   - `+rewind` «Безперервний відкат часу» · game-logic/save · 🥈.
 
 ## Пропозиції до словників

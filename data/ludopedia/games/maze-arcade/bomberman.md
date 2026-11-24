@@ -130,27 +130,27 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Вибух-хрест з дальністю й зупинкою на перешкоді — 🥉: промінь з трьома типами реакції (колона гасить, цегла руйнується й гасить, бомба детонує).
 - Ланцюгова детонація з чергою подій в одному тіку — 🥉: черга/BFS по бомбах, щоб уникнути рекурсії й подвійного вибуху.
-- Приховане під блоком (вихід, підсилення) і кара за підрив виходу — 📎: другий шар клітини + реакція спавном.
-- Таймер, що не вбиває, а «спускає собак» (Pontan) — 📎: м'яка кара замість `time-out`.
+- Приховане під блоком (вихід, підсилення) і кара за підрив виходу — 🌳: другий шар клітини + реакція спавном.
+- Таймер, що не вбиває, а «спускає собак» (Pontan) — 🌳: м'яка кара замість `time-out`.
 - Battle mode зі звуженням арени спіраллю — 🥈: розклад `set_cell` по спіралі + кілька гравців + CPU, що тікає з ліній вогню.
 - CPU-бомбермен: оцінка небезпечних клітин (усі майбутні хрести з таймерами) і пошук безпечної — 🥇: карта загроз у часі + BFS.
-- Прокляття-черепа, що передаються дотиком — 📎 за кожне, 🥉 за систему.
+- Прокляття-черепа, що передаються дотиком — 🌳 за кожне, 🥉 за систему.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` (колони) · `blast-wave` (хрест на range) · `chain-detonation` · `in-round-upgrades` (bombs, fire — картка прямо про це) · `item-pickup` · `destroy-all-enemies` + `reach-exit` (двері відкриваються після зачистки) · `time-out` (у варіанті «кара») · `touch-death` · `environment-death` (власний вибух) · `random-walk` · `chase-greedy` (Pass/Pontan) · `speed-per-type` · `event-points` · `player-death` · `sequential-levels` · `temporary-modes` (Mystery) · `inventory-duration` · `spawn-points`.
 - **Нема** → пропозиції карток:
-  - `+destructible-blocks` «Руйновані блоки» · entities/interact · 🌱 · слот {drops: none|item|exit} — цегла, що зникає від вибуху.
-  - `+hidden-under-block` «Сховане під блоком» · entities/interact · 📎 — вихід/підсилення видно лише після руйнування.
-  - `+bomb-fuse` «Бомба із запалом» · entities/combat · 📎 · слоти {fuse, max_bombs} — постановка й відкладений вибух.
-  - `+remote-detonation` «Дистанційний підрив» · entities/combat · 🌱 — найстаріша бомба за кнопкою.
-  - `+bomb-kick` «Штовхнути бомбу ногою» · entities/legality · 📎 — бомба ковзає до упору (дитина `inertia-slide`).
+  - `+destructible-blocks` «Руйновані блоки» · entities/interact · ☘️ · слот {drops: none|item|exit} — цегла, що зникає від вибуху.
+  - `+hidden-under-block` «Сховане під блоком» · entities/interact · 🌳 — вихід/підсилення видно лише після руйнування.
+  - `+bomb-fuse` «Бомба із запалом» · entities/combat · 🌳 · слоти {fuse, max_bombs} — постановка й відкладений вибух.
+  - `+remote-detonation` «Дистанційний підрив» · entities/combat · ☘️ — найстаріша бомба за кнопкою.
+  - `+bomb-kick` «Штовхнути бомбу ногою» · entities/legality · 🌳 — бомба ковзає до упору (дитина `inertia-slide`).
   - `+bomb-throw` «Кинути бомбу» · entities/combat · 🥉 · слот {distance} — політ через перешкоди, приземлення з обгортанням (?).
   - `+shrinking-arena` «Звуження арени» · game-logic/waves · 🥉 · слот {start_at, pattern: spiral|rows} — Hurry Up.
   - `+curse-item` «Предмет-прокляття» · entities/state · 🥉 · слот {curses} — череп, передача дотиком.
-  - `+timeout-punisher` «Кара за час без смерті» · game-logic/lose · 🌱 — Pontan.
+  - `+timeout-punisher` «Кара за час без смерті» · game-logic/lose · ☘️ — Pontan.
   - `+permit-item` (вже запропонована в Chip's Challenge) — Wall/Bomb/Flame Pass.
   - `+level-password` (вже запропонована) — пароль з закодованим станом.
-  - `+match-trophies` «Матч до N перемог у раундах» · game-logic/opponent · 🌱 · слот {wins: 1..5}.
+  - `+match-trophies` «Матч до N перемог у раундах» · game-logic/opponent · ☘️ · слот {wins: 1..5}.
 
 ## Пропозиції до словників
 - `+effect:explode` — підрив із формою (хрест, радіус) як один ефект; зараз доводиться писати `custom` + `spawn(blast)`.

@@ -117,21 +117,21 @@ Action-TD від третьої особи: War Mage стоїть у лабір�
 
 ## Цікавинки для курсу
 - Пастки за поверхнями: клітинка має тип поверхні, пастка — список дозволених; легальність розміщення = поверхня + вільні клітинки + гроші — 🥉.
-- Перезарядка пастки: стан armed/disarmed з cooldown і шкодою всім на клітинках — 📎.
+- Перезарядка пастки: стан armed/disarmed з cooldown і шкодою всім на клітинках — 🌳.
 - Барикада як мейзинг: перерахунок шляху BFS; якщо шляху нема — вороги атакують перешкоду замість «заборони будувати» — 🥈.
 - Відкидання (spring) у небезпеку: імпульс + перевірка клітинки приземлення (лава, прірва, інша пастка) — 🥉.
-- Пул rift points, з якого платять і прориви ворогів, і смерті гравця, і рейтинг 1–5 за залишок + час — 📎.
-- Лоадаут з ≤10 слотів і блокування після першої пастки — 🌱.
-- Повний рефанд при продажу: план «переставити оборону між хвилями» — 🌱.
+- Пул rift points, з якого платять і прориви ворогів, і смерті гравця, і рейтинг 1–5 за залишок + час — 🌳.
+- Лоадаут з ≤10 слотів і блокування після першої пастки — ☘️.
+- Повний рефанд при продажу: план «переставити оборону між хвилями» — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement` + `cursor-place` ↔ пастка під прицілом · `tower-range` ↔ стіна стріл · `enemy-waves`, `spawn-points`, `enemy-reached-base` ↔ розлом · `round-currency`, `shop-buyback` (тут — повний рефанд) · `drop-on-death`, `item-pickup` ↔ зілля й монети · `hp-damage`, `projectile-shot`, `shoot-cooldown`, `melee-vs-ranged` ↔ лучник/мечник · `speed-per-type` · `environment-death` ↔ лава/прірва · `impassable-cells`, `destructible-blocks`, `chase-bfs` ↔ барикада · `player-death`, `respawn` · `shop-between-levels` ↔ апгрейди за черепи · `in-round-upgrades` ↔ weaver · `difficulty-levels`, `sequential-levels`, `level-unlock`, `leaderboard`, `save-progress`, `event-points`.
 - **Нема** → пропозиції карток:
   - `+trap-surfaces` «Пастка лише на свій тип поверхні (підлога/стіна/стеля)» · entities/legality · 🥉 · слот {surfaces}.
-  - `+trap-rearm` «Пастка спрацьовує і перезаряджається» · entities/combat · 📎 · слот {cooldown}.
-  - `+loadout-select` «Лоадаут перед рівнем» (з PvZ/Monster Train) · game-logic/economy · 🌱.
-  - `+rift-points-pool` «Спільний пул життів бази, з якого платить і смерть гравця» · game-logic/lose · 📎.
-  - `+skull-rating` «Рейтинг 1–N за залишок життів і час» · game-logic/score · 🌱.
+  - `+trap-rearm` «Пастка спрацьовує і перезаряджається» · entities/combat · 🌳 · слот {cooldown}.
+  - `+loadout-select` «Лоадаут перед рівнем» (з PvZ/Monster Train) · game-logic/economy · ☘️.
+  - `+rift-points-pool` «Спільний пул життів бази, з якого платить і смерть гравця» · game-logic/lose · 🌳.
+  - `+skull-rating` «Рейтинг 1–N за залишок життів і час» · game-logic/score · ☘️.
   - `+knockback-push`, `+maze-by-barricade`, `+call-wave-early` — як у dungeon-warfare.
 
 ## Пропозиції до словників

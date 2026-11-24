@@ -90,24 +90,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Розміщення поліформи на гекс-сітці з перевіркою «не вода/скеля, не за краєм, спільне ребро» — 🥉.
-- Мінімальна відстань між кіосками (BFS-відстань на гексах) — 📎.
-- Вимога тварини «≥ N сусідніх клітин води/скель» — 📎.
-- Дохід кіоску = сусідні будівлі за типом і станом (порожній/зайнятий) — 📎.
-- Карти дій як черга сили: використана → у слот 1 — 🌱 (проста, але елегантна механіка).
+- Мінімальна відстань між кіосками (BFS-відстань на гексах) — 🌳.
+- Вимога тварини «≥ N сусідніх клітин води/скель» — 🌳.
+- Дохід кіоску = сусідні будівлі за типом і станом (порожній/зайнятий) — 🌳.
+- Карти дій як черга сили: використана → у слот 1 — ☘️ (проста, але елегантна механіка).
 - Повна перевірка «чи вміщується вольєр десь на мапі» для підсвітки — 🥉.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` (тут поліформи на гексах) · `impassable-cells` ↔ вода/скелі · `drag-drop-piece`, `hover-highlight`, `legal-move-highlight` · `event-points`, `round-currency` · `hot-seat`, `turn-enforcement`, `ai-opponent` · `game-screen`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
   - `+polyhex-placement` «Поліформа на гекс-сітці» · entities/legality · 🥉 — дитина `polyomino-placement`.
-  - `+placement-bonus-cells` «Бонус за накриту клітину» · entities/interact · 🌱 (також Bärenpark, Feast for Odin).
-  - `+adjacent-terrain-requirement` «Розміщення лише біля місцевості виду» · entities/legality · 📎 · слоти {terrain, n}.
-  - `+min-distance-rule` «Мінімальна відстань між однаковими» · entities/legality · 📎 · слоти {kind, n}.
-  - `+adjacency-income` «Дохід за сусідів за типом/станом» · game-logic/economy · 📎.
-  - `+cover-all-bonus` «Бонус за повне заповнення мапи» · game-logic/score · 🌱.
+  - `+placement-bonus-cells` «Бонус за накриту клітину» · entities/interact · ☘️ (також Bärenpark, Feast for Odin).
+  - `+adjacent-terrain-requirement` «Розміщення лише біля місцевості виду» · entities/legality · 🌳 · слоти {terrain, n}.
+  - `+min-distance-rule` «Мінімальна відстань між однаковими» · entities/legality · 🌳 · слоти {kind, n}.
+  - `+adjacency-income` «Дохід за сусідів за типом/станом» · game-logic/economy · 🌳.
+  - `+cover-all-bonus` «Бонус за повне заповнення мапи» · game-logic/score · ☘️.
   - `+action-strength-slots` «Карти дій зі слотами сили» · game-logic/opponent · 🥉.
-  - `+two-track-end-trigger` «Кінець, коли зустрілися два треки» · game-logic/win · 🌱.
-  - `+map-choice-setup` «Вибір особистої мапи з кількох» · levels/bank · 🌱.
+  - `+two-track-end-trigger` «Кінець, коли зустрілися два треки» · game-logic/win · ☘️.
+  - `+map-choice-setup` «Вибір особистої мапи з кількох» · levels/bank · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:covered` — будівля накрила клітину з іконкою (також Bärenpark).

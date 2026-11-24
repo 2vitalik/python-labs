@@ -117,7 +117,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - `hero`-обʼєкт з методами, що викликає Python-код студента в пісочниці з лімітом кроків — 🥈 (sandbox + ліміт + звʼязок з рушієм).
-- Спорядження відкриває методи (API як інвентар) — 📎.
+- Спорядження відкриває методи (API як інвентар) — 🌳.
 - Список цілей рівня (required, optional, hidden bonus) зі статусами — 🥉.
 - `findNearestEnemy` + `attack` з підходом до цілі — 🥉 (пошук найближчого + рух до радіуса).
 - Покадрова детермінована симуляція і програвання з повзунком — 🥈.
@@ -128,13 +128,13 @@ date: 2026-11-09
 - Є в каталозі: `command-program` ↔ код героя; `sensor-predicates` ↔ `findNearestEnemy`, перевірки `if enemy`; `code-editor-window` ↔ редактор справа; `hp-damage`, `item-pickup`, `inventory`/`inventory-items` ↔ спорядження; `shop-between-levels`/`shop-catalog`/`shop-window`; `character-select`; `world-map`/`map-window`; `collect-all`, `destroy-all-enemies`, `reach-exit` ↔ типи цілей; `environment-death` ↔ шипи; `chase-player`, `enemy-patrol` ↔ огри; `in-game-editor`/`editor-window`; `online-multiplayer`, `rating-system`, `leaderboard` ↔ арени; `objective-text`; `language-picker` ↔ вибір мови програмування.
 - **Нема** → пропозиції карток:
   - `+real-language-code` «Справжня мова (Python/JS) керує сутністю через API-обʼєкт» · game-logic/program · 🥈.
-  - `+equipment-unlocks-api` «Предмет відкриває метод у коді» · game-logic/program · 📎.
+  - `+equipment-unlocks-api` «Предмет відкриває метод у коді» · game-logic/program · 🌳.
   - `+goal-checklist` «Кілька цілей рівня зі статусами, обовʼязкові й бонусні» · game-logic/win · 🥉.
   - `+required-restricted-methods` «Рівень вимагає/забороняє методи» · game-logic/constraints · 🥈.
-  - `+clean-code-bonus` «Бонус за код без попереджень» · game-logic/score · 📎.
+  - `+clean-code-bonus` «Бонус за код без попереджень» · game-logic/score · 🌳.
   - `+code-arena-ladder` «Код проти коду, рейтинг» · game-logic/opponent · 🥇.
   - `+frame-simulation-playback` «Симуляція наперед і програвання кадрів» · code/architecture · 🥈.
-  - `+stuck-code-warning` «Попередження про нескінченний цикл» · game-logic/program · 📎.
+  - `+stuck-code-warning` «Попередження про нескінченний цикл» · game-logic/program · 🌳.
 
 ## Пропозиції до словників
 - `+feature:equipment-unlocks-api` — спорядження визначає доступні команди.

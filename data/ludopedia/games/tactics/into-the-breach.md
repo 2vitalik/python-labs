@@ -131,23 +131,23 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Телеграфовані атаки, привʼязані до вектора ворога: штовхнеш Vek — його удар полетить в іншу клітину — 🥈 (стан «намірів» + перерахунок після кожної дії гравця).
 - Фаза ворога як впорядкований конвеєр (вогонь → середовище → дії за номерами → поява) — 🥉; з повним превʼю наслідків ходу гравця (симуляція на копії стану) — 🥇.
-- Штовхання із зіткненням (bump = 1 шкоди обом, будівля → мережа) — 📎 поверх `push-object`.
+- Штовхання із зіткненням (bump = 1 шкоди обом, будівля → мережа) — 🌳 поверх `push-object`.
 - Плитки, що змінюються від шкоди (ліс → вогонь, пісок → дим, лід → тріщина → вода, гора 2 HP) — 🥉 як таблиця взаємодій.
-- Блокування появи тілом (поставив меха на нору — Vek не вилазить, 1 шкоди) — 🌱.
-- Reset Turn раз за бій + Undo Move до атаки — 📎 (знімок стану).
-- Глобальний ресурс «енергомережа» замість HP героїв — 🌱, але змінює весь стиль гри.
+- Блокування появи тілом (поставив меха на нору — Vek не вилазить, 1 шкоди) — ☘️.
+- Reset Turn раз за бій + Undo Move до атаки — 🌳 (знімок стану).
+- Глобальний ресурс «енергомережа» замість HP героїв — ☘️, але змінює весь стиль гри.
 
 ## Мапа на каталог
 - Є: `telegraphed-intents` ↔ оголошені атаки · `push-object` ↔ штовхання зброєю · `hp-damage` · `impassable-cells` (гори, будівлі) · `floor-types` (вода, лава, лід, кислота, ліс, пісок) · `environment-death` (утоплення, прірва) · `spawn-points` + `spawn-animation` (нори, що тріснули) · `melee-vs-ranged` (ближній/лінійний/артилерія) · `projectile-shot` · `blast-wave` (артилерія зі штовханням сусідів) · `temporary-modes` (вогонь, лід, щит, дим, кислота) · `destroy-all-enemies` (деякі бонус-цілі) · `legal-move-highlight` · `hover-highlight` · `difficulty-levels` · `shop-between-levels` · `in-round-upgrades` (ядра) · `save-autosave` · `game-screen` · `main-menu` · `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+collision-damage` «Шкода від зіткнення при штовханні» · entities/combat · 📎 · слот {dmg: 1} — дитина `push-object`.
+  - `+collision-damage` «Шкода від зіткнення при штовханні» · entities/combat · 🌳 · слот {dmg: 1} — дитина `push-object`.
   - `+resolution-order` «Впорядкована фаза ворога» · game-logic/opponent · 🥉 · слот {phases: list} — вогонь → середовище → дії → поява.
-  - `+spawn-block` «Блок точки появи тілом» · entities/spawn · 🌱.
-  - `+protect-structures` «Захистити споруди (спільний ресурс)» · game-logic/lose · 📎 · слот {pool: grid_power}.
-  - `+turn-limit-survive` «Протриматись N ходів» · game-logic/win · 🌱 · слот {turns}.
-  - `+reset-turn` «Відкат ходу раз за бій» · game-logic/difficulty · 📎 · слот {uses: 1}.
+  - `+spawn-block` «Блок точки появи тілом» · entities/spawn · ☘️.
+  - `+protect-structures` «Захистити споруди (спільний ресурс)» · game-logic/lose · 🌳 · слот {pool: grid_power}.
+  - `+turn-limit-survive` «Протриматись N ходів» · game-logic/win · ☘️ · слот {turns}.
+  - `+reset-turn` «Відкат ходу раз за бій» · game-logic/difficulty · 🌳 · слот {uses: 1}.
   - `+pilot-xp-skills` «Досвід і навички загону» · entities/state · 🥉.
-  - `+run-meta-carry` «Перенесення юніта між забігами» · levels/progression · 📎.
+  - `+run-meta-carry` «Перенесення юніта між забігами» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:telegraph_resolve` — момент, коли оголошена атака виконується (фаза ворога); відмінне від `turn_start`, бо атаки розвʼязуються по черзі.

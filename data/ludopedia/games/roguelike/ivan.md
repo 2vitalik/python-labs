@@ -131,27 +131,27 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Тіло як список частин з HP і AV, вибір частини при влучанні, смерть лише від втрати життєво важливих — 🥉.
-- Відрубана кінцівка як предмет на підлозі, який можна підібрати й приєднати — 📎.
+- Відрубана кінцівка як предмет на підлозі, який можна підібрати й приєднати — 🌳.
 - Предмет = тип × матеріал (міцність, щільність, гнучкість) з перерахунком шкоди й ваги — 🥉 (композиція замість спадкування).
-- Сувій зміни матеріалу, що діє і на предмети, і на власне тіло — 📎.
-- Атрибути від вжитку з «стелею» для кожної дії (ходьба тренує Agi лише до певної межі) — 🌱.
-- Їжа з гниттям 0–8 і ефектами за видом мʼяса (проказа, лікантропія, поліморф) — 📎.
-- Рахунок Σ √(вбивств) × (сила виду)² — 🌱, гарна задача на зважування.
+- Сувій зміни матеріалу, що діє і на предмети, і на власне тіло — 🌳.
+- Атрибути від вжитку з «стелею» для кожної дії (ходьба тренує Agi лише до певної межі) — ☘️.
+- Їжа з гниттям 0–8 і ефектами за видом мʼяса (проказа, лікантропія, поліморф) — 🌳.
+- Рахунок Σ √(вбивств) × (сила виду)² — ☘️, гарна задача на зважування.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `move-by-input` · `impassable-cells` · `hp-damage` · `inventory` / `inventory-items` / `inventory-limit` (вантаж) · `item-pickup` · `hunger-clock` · `status-effects` · `multi-cell-size` (2×2) · `chase-player` · `melee-vs-ranged` · `projectile-shot` (метання, жезли) · `explode-area` (міни) · `dungeon-generation` · `stairs-levels` · `world-map` · `shop-catalog` / `shop-buyback` · `round-currency` · `permadeath` · `player-death` · `save-single-slot` · `score-records` · `message-log` · `keyboard-controls` · `gui-render` · `fog-of-war`.
 - **Нема** → пропозиції карток:
   - `+body-part-targeting`, `+limb-disable`, `+armor-absorb` — уже в корпусі; тут — по броні на кожну частину.
-  - `+limb-sever-reattach` «Відрубана кінцівка — предмет; приєднати назад» · entities/state · 📎.
+  - `+limb-sever-reattach` «Відрубана кінцівка — предмет; приєднати назад» · entities/state · 🌳.
   - `+item-material` «Предмет = тип × матеріал» · entities/state · 🥉 · слоти {strength, density, flexibility}.
-  - `+transmute-material` «Змінити матеріал предмета або частини тіла» · entities/interact · 📎.
-  - `+per-limb-attributes` «Атрибути належать кінцівкам» · entities/state · 📎.
-  - `+attribute-by-use` «Атрибути ростуть від дій, зі стелею на дію» · entities/state · 🌱.
+  - `+transmute-material` «Змінити матеріал предмета або частини тіла» · entities/interact · 🌳.
+  - `+per-limb-attributes` «Атрибути належать кінцівкам» · entities/state · 🌳.
+  - `+attribute-by-use` «Атрибути ростуть від дій, зі стелею на дію» · entities/state · ☘️.
   - `+polymorph` «Перетворення на іншу істоту (випадково / з вибором)» · entities/state · 🥉.
-  - `+god-mood` (як у корпусі) + `+sacrifice-altar` «Жертва на вівтар за матеріалом» · game-logic/economy · 📎.
+  - `+god-mood` (як у корпусі) + `+sacrifice-altar` «Жертва на вівтар за матеріалом» · game-logic/economy · 🌳.
   - `+recruit-ally` (як у корпусі) — найманці й раби.
-  - `+food-spoilage` «Їжа гниє за рівнями з ефектами» · entities/state · 🌱.
-  - `+monster-breeding` «Монстри розмножуються» · entities/spawn · 🌱.
+  - `+food-spoilage` «Їжа гниє за рівнями з ефектами» · entities/state · ☘️.
+  - `+monster-breeding` «Монстри розмножуються» · entities/spawn · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:limb_hp_zero(a, part)` — HP окремої частини тіла вичерпано (відрізняється від ✅ `hp_zero(a)` усієї сутності).

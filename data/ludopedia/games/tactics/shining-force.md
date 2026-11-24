@@ -105,24 +105,24 @@ date: 2026-11-09
 - **Осі варіацій**: структура ходу — фази сторін (FE/AW) / черга за спритністю (SF) / шкала часу CT (FFT) · смерть — остаточна (FE) / воскресіння за гроші (SF) · поразка — Game Over / штраф і повернення.
 
 ## Цікавинки для курсу
-- Спільна черга ходу всіх юнітів за AGI × випадковий множник — 🌱 (сортування з шумом).
-- Land Effect як % зменшення шкоди + ціна руху ландшафту (BFS з вагами) — 📎.
-- Промоція класу з ресетом рівня і зниженням статів — 🌱.
-- Предмети, що тріскають і ламаються без ремонту; прокляте спорядження — 🌱.
-- Поразка без Game Over: штраф і відкат у церкву, EXP лишається — 🌱.
-- ШІ ворога, що ходить по одному в спільній черзі (ціль — найслабший у досяжності) — 📎.
+- Спільна черга ходу всіх юнітів за AGI × випадковий множник — ☘️ (сортування з шумом).
+- Land Effect як % зменшення шкоди + ціна руху ландшафту (BFS з вагами) — 🌳.
+- Промоція класу з ресетом рівня і зниженням статів — ☘️.
+- Предмети, що тріскають і ламаються без ремонту; прокляте спорядження — ☘️.
+- Поразка без Game Over: штраф і відкат у церкву, EXP лишається — ☘️.
+- ШІ ворога, що ходить по одному в спільній черзі (ціль — найслабший у досяжності) — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `reachable-highlight` · `melee-vs-ranged` (списи/луки/магія) · `hp-damage` · `status-effects` (отрута, сон, прокляття) · `unit-xp-skills` · `inventory-items` + `inventory-limit` · `shop-between-levels` + `shop-catalog` + `shop-buyback` (Sell) · `destroy-all-enemies` · `reach-exit` · `player-death` (Макс) · `sequential-levels` · `save-multi-slot` · `map-window` · `character-select` (Join у штабі).
 - **Нема** → пропозиції карток:
-  - `+initiative-order` «Спільна черга ходу за швидкістю» · game-logic/opponent · 🌱.
-  - `+class-promotion` «Промоція класу з ресетом рівня» · entities/state · 🌱.
+  - `+initiative-order` «Спільна черга ходу за швидкістю» · game-logic/opponent · ☘️.
+  - `+class-promotion` «Промоція класу з ресетом рівня» · entities/state · ☘️.
   - `+leader-death-lose` — спільна з корпусом (смерть Макса).
-  - `+retreat-keep-xp` «Втеча з бою зі збереженням досвіду» · game-logic/lose · 🌱.
-  - `+item-durability` «Тріщина → ремонт або злам» · entities/state · 🌱.
-  - `+cursed-equipment` «Предмет, що не знімається» · entities/state · 🌱.
-  - `+revive-at-church` «Воскресіння полеглих за гроші» · game-logic/economy · 🌱.
-  - `+party-reserve` «Резерв загону поза боєм» · entities/state · 🌱.
+  - `+retreat-keep-xp` «Втеча з бою зі збереженням досвіду» · game-logic/lose · ☘️.
+  - `+item-durability` «Тріщина → ремонт або злам» · entities/state · ☘️.
+  - `+cursed-equipment` «Предмет, що не знімається» · entities/state · ☘️.
+  - `+revive-at-church` «Воскресіння полеглих за гроші» · game-logic/economy · ☘️.
+  - `+party-reserve` «Резерв загону поза боєм» · entities/state · ☘️.
   - `+terrain-bonus` — спільна з AW/FE.
 
 ## Пропозиції до словників

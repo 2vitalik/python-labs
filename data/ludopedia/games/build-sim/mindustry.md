@@ -115,24 +115,24 @@ Top-down клітинна фабрика з tower defense: з ядра вилі�
 
 ## Цікавинки для курсу
 - Роутер, сортер, overflow, розвилка — 4 блоки-автомати «вхід → вихід» на одній сітці; студент збирає логістику з правил по 2 рядки — 🥉 за набір.
-- Бур на руді → конвеєр → ядро як лічильник валюти: мінімальний «конвеєр предметів» у консолі — 📎.
+- Бур на руді → конвеєр → ядро як лічильник валюти: мінімальний «конвеєр предметів» у консолі — 🌳.
 - Турель, що стріляє лише з набоїв, які їй привіз конвеєр: звʼязок економіки й оборони — 🥉.
 - Енергомережа як звʼязний граф (вузли + сусідні блоки), баланс генерації/споживання — 🥈.
 - Хвилі, що йдуть полем потоку (BFS від ядра) і атакують блоки на шляху — 🥇: flow field + перерахунок, коли гравець ставить стіну.
-- Міст-конвеєр як «телепорт предмета» в межах N — 📎.
+- Міст-конвеєр як «телепорт предмета» в межах N — 🌳.
 
 ## Мапа на каталог
 - Є: `row-conveyor` (потік предметів конвеєром) · `multi-cell-size` (бури 2×2, ядро 3×3) · `orientation-state` (напрям конвеєра/мосту) · `impassable-cells` · `cell-click` + `drag-drop-piece` + `hover-highlight` · `round-currency` (ресурси ядра) · `enemy-waves` + `spawn-points` · `enemy-reached-base` (ядро) · `hp-damage` · `chase-bfs` (шлях до ядра) · `projectile-shot` + `shoot-cooldown` (турелі) · `player-camera` + `minimap-radar` · `save-game` · `in-game-editor` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+entity-rotate`, `+sideload`, `+underground-link` (міст), `+splitter-balance` (роутер), `+blueprint-ghost` (схеми), `+fluid-network` (рідини), `+coverage-area` (радіус турелі, вузла, mender) — ті самі, що в Factorio/Stardew.
-  - `+item-filter-sort` «Сортер: фільтр прямо, решта вбік» · entities/interact · 📎 · слот {inverted}.
-  - `+overflow-gate` «Вбік лише при заторі спереду» · entities/interact · 📎.
-  - `+junction-cross` «Перехрестя двох потоків без змішування» · entities/move · 🌱.
-  - `+ore-drill` «Бур на рудній клітині видає предмет» · entities/spawn · 📎 · слоти {period, tier}.
+  - `+item-filter-sort` «Сортер: фільтр прямо, решта вбік» · entities/interact · 🌳 · слот {inverted}.
+  - `+overflow-gate` «Вбік лише при заторі спереду» · entities/interact · 🌳.
+  - `+junction-cross` «Перехрестя двох потоків без змішування» · entities/move · ☘️.
+  - `+ore-drill` «Бур на рудній клітині видає предмет» · entities/spawn · 🌳 · слоти {period, tier}.
   - `+ammo-feed` «Турель живиться предметами з конвеєра» · entities/combat · 🥉 · слоти {ammo_types, shots_per_item}.
   - `+power-graph` «Енергомережа як граф із балансом» · entities/interact · 🥈.
   - `+unit-factory` «Фабрика юнітів з рецептом» · entities/spawn · 🥉.
-  - `+core-deposit` «Склад-ядро: предмет у ядро = валюта» · game-logic/economy · 🌱.
+  - `+core-deposit` «Склад-ядро: предмет у ядро = валюта» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+role:terrain` (конвеєр, сортер — по них їдуть предмети), `+role:resource` (руда), `+role:container` (роутер, батарея), `+role:spawner` (бур, фабрика, точка спавну), `+role:ally` (турелі, свої юніти).

@@ -94,21 +94,21 @@ date: 2026-11-09
 - **Осі варіацій**: умова очищення ряду = заповнення / заповнення + розвʼязок; час на розвʼязок = миттєво / до фіксації наступної фігури / вручну (hard clear); допомога = нема / очищені фігури.
 
 ## Цікавинки для курсу
-- Подвійна умова очищення: `row_full` і «ряд розвʼязано» — 📎.
-- Clear on Lock: відкладене очищення до наступної фіксації — 🌱.
+- Подвійна умова очищення: `row_full` і «ряд розвʼязано» — 🌳.
+- Clear on Lock: відкладене очищення до наступної фіксації — ☘️.
 - Генерація мін у фігурі так, щоб сапер у вежі лишався розвʼязним — 🥇.
-- Множник із затримкою й спадом, що росте з рівнем — 🌱.
-- Cleanse як витрата ресурсу на «чисту» фігуру — 🌱.
-- Ввід двома пристроями одночасно (клавіатура — Tetris, миша — сапер) або двома гравцями — 📎.
+- Множник із затримкою й спадом, що росте з рівнем — ☘️.
+- Cleanse як витрата ресурсу на «чисту» фігуру — ☘️.
+- Ввід двома пристроями одночасно (клавіатура — Tetris, миша — сапер) або двома гравцями — 🌳.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `piece-rotate-flip` · `next-queue` · `keyboard-controls` · `cell-click` + `chord-click` · `neighbor-count-clue` · `flood-reveal` (?) · `combo-multiplier` + `event-points` · `chain-reaction` ↔ каскад осідання · `score-records` + `leaderboard` · `keep-playing-after-win` ↔ Marathon → Endless · `controls-remap` · `volume-control`.
 - **Нема** → пропозиції карток:
-  - `+solve-to-clear-line` «Ряд зникає лише розвʼязаним (клітини-сапери)» · game-logic/constraints · 📎.
-  - `+clear-on-lock` «Очищення відкладено до наступної фіксації» · entities/interact · 🌱.
-  - `+cleanse-piece` «Фігура без мін за ресурс» · entities/state · 🌱.
-  - `+multiplier-drain` «Множник спадає після затримки» · game-logic/score · 🌱.
-  - `+dual-input-coop` «Дві підігри на двох пристроях / двох гравцях» · game-logic/opponent · 📎.
+  - `+solve-to-clear-line` «Ряд зникає лише розвʼязаним (клітини-сапери)» · game-logic/constraints · 🌳.
+  - `+clear-on-lock` «Очищення відкладено до наступної фіксації» · entities/interact · ☘️.
+  - `+cleanse-piece` «Фігура без мін за ресурс» · entities/state · ☘️.
+  - `+multiplier-drain` «Множник спадає після затримки» · game-logic/score · ☘️.
+  - `+dual-input-coop` «Дві підігри на двох пристроях / двох гравцях» · game-logic/opponent · 🌳.
   - Решта `+` — як у Tetris (`+line-clear`, `+ghost-piece`, `+hold-piece`, `+lock-delay`, `+hard-drop`, `+t-spin-detection`, `+back-to-back`).
 
 ## Пропозиції до словників

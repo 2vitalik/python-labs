@@ -89,20 +89,20 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Висотна мапа + симуляція води «тече вниз, вирівнює рівень» на сітці — 🥈 (клітинний автомат рідини з обсягом).
 - Пошук озер як басейнів (flood fill за рівнем води, «priority-flood») — 🥇.
-- Злив-метр як «життя» гри з наповненням від витоку — 🌱.
-- Фігура змінює поле (+1/−1 висоти) замість займати клітини — 📎.
-- Землетрус за порогом висоти — 🌱.
+- Злив-метр як «життя» гри з наповненням від витоку — ☘️.
+- Фігура змінює поле (+1/−1 висоти) замість займати клітини — 🌳.
+- Землетрус за порогом висоти — ☘️.
 - Ізометричний 3D-рендер висотної мапи — 🥉.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `height-levels` (висота клітин) · `piece-rotate-flip` · `keyboard-controls` · `event-points` · `combo-multiplier` · `score-records` · `difficulty-levels` (Pro, handicap) · `mode-select` · `simultaneous-versus` · `garbage-attack` (кольоровий метр) · `game-pause` · `end-screen` · `next-queue`.
 - **Нема** → пропозиції карток:
-  - `+terrain-raise-lower` «Фігура піднімає/опускає рельєф» · entities/interact · 📎.
+  - `+terrain-raise-lower` «Фігура піднімає/опускає рельєф» · entities/interact · 🌳.
   - `+water-flow-sim` «Рідина на висотній мапі» · entities/move · 🥈 · слоти {flow_rate}.
-  - `+leak-meter-lose` «Програш: метр витоку повний» · game-logic/lose · 🌱.
-  - `+evaporate-for-points` «Очки за знищений обсяг» · game-logic/score · 🌱.
-  - `+earthquake-flatten` «Вирівнювання за порогом висоти» · entities/state · 🌱.
-  - `+handicap-start` «Гандикап-старт (зіпсоване поле)» · game-logic/difficulty · 🌱.
+  - `+leak-meter-lose` «Програш: метр витоку повний» · game-logic/lose · ☘️.
+  - `+evaporate-for-points` «Очки за знищений обсяг» · game-logic/score · ☘️.
+  - `+earthquake-flatten` «Вирівнювання за порогом висоти» · entities/state · ☘️.
+  - `+handicap-start` «Гандикап-старт (зіпсоване поле)» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+effect:raise(cells, n)` / `+effect:lower(cells, n)` — зміна висоти клітин (Wetrix; рельєф у build-sim).

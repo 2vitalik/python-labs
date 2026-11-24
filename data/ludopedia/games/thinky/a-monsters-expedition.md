@@ -102,20 +102,20 @@ date: 2026-11-02
 - Колода у воді → міст або пліт за умовою «обидва кінці на березі» — 🥉.
 - Пліт, що везе гравця до упору (кілька сутностей рухаються як одна) — 🥉.
 - Reset лише поточного острова з поверненням «рідних» колод, навіть якщо вони вже деінде — 🥈 (треба памʼятати походження кожного обʼєкта).
-- Необмежений undo на історії станів — 📎 (з `state-as-data` — тривіально, без — 🥉).
+- Необмежений undo на історії станів — 🌳 (з `state-as-data` — тривіально, без — 🥉).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `push-object` · `multi-cell-size` (колода 1×2) · `orientation-state` (лежить/стоїть) · `inertia-slide` (котіння до упору) · `cell-transform` (дерево → колода, вода → міст) · `impassable-cells` · `reach-exit` (фінальний корабель) · `item-pickup` (експонати) · `keyboard-controls` · `swipe-gestures` · `movement-animation` · `save-autosave` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+fell-tree` «Звалити дерево» · entities/interact · 📎 — статичний обʼєкт від поштовху стає рухомим багатоклітинним.
+  - `+fell-tree` «Звалити дерево» · entities/interact · 🌳 — статичний обʼєкт від поштовху стає рухомим багатоклітинним.
   - `+log-roll-tip` «Котити або перекидати» · entities/state · 🥈 · слот {tip: yes|no} — фізика за орієнтацією (дитина `orientation-state`).
-  - `+fill-hole` «Обʼєкт заповнює яму/воду» · entities/interact · 📎 · слот {result: floor|bridge|raft}.
+  - `+fill-hole` «Обʼєкт заповнює яму/воду» · entities/interact · 🌳 · слот {result: floor|bridge|raft}.
   - `+carrier-platform` «Платформа везе гравця» · entities/move · 🥉 (є як пропозиція з Frogger).
   - `+undo-redo` «Undo/redo ходів» · game-logic · 🥉 (є як пропозиція з Sokoban).
   - `+reset-zone` «Скидання зони, а не рівня» · levels/progression · 🥈.
-  - `+fast-travel-points` «Точки швидкого переміщення» · levels/progression · 📎.
+  - `+fast-travel-points` «Точки швидкого переміщення» · levels/progression · 🌳.
   - `+open-world-puzzles` «Відкритий світ пазлів замість списку рівнів» · levels/progression · 🥈.
-  - `+exhibit-collectible` «Колекційні предмети з текстом» · levels/progression · 🌱.
+  - `+exhibit-collectible` «Колекційні предмети з текстом» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:roll` — обʼєкт котиться до упору, лишаючи орієнтацію (колода, сніжка); `+effect:tip` — обʼєкт перекидається торцем через себе, змінюючи кількість зайнятих клітин.

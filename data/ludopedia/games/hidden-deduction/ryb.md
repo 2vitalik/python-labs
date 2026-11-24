@@ -97,18 +97,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Граф сегментів зі спільним ребром (полігони → суміжність) — 🥉.
-- Перевірка точок як мультимножини «≥ k сусідів, що містять P» з урахуванням змішування — 📎.
-- Змішування RYB як бітова маска (R=1, Y=2, B=4; помаранчевий = 3) і «містить складник» = `mask & P` — 🌱.
-- Біла точка: розмір компоненти одного кольору (flood fill) — 📎.
+- Перевірка точок як мультимножини «≥ k сусідів, що містять P» з урахуванням змішування — 🌳.
+- Змішування RYB як бітова маска (R=1, Y=2, B=4; помаранчевий = 3) і «містить складник» = `mask & P` — ☘️.
+- Біла точка: розмір компоненти одного кольору (flood fill) — 🌳.
 - Розвʼязувач/генератор з єдиним розвʼязком для часткових підказок — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `satisfy-constraints` + `completion-detection` · `remaining-counter` ↔ підсумкові точки · `sequential-levels` + `level-select` + `world-map` ↔ розділи · `drag-drop-piece` ↔ пізні пазли з фігурами (?) · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+neighbor-color-dots` «Набір кольорових точок = кольори серед сусідів (без позицій, неповний)» · game-logic/constraints · 📎.
-  - `+color-mixing` «Вторинний колір виконує підказки обох складників» · game-logic/constraints · 📎 · слот {model: ryb}.
-  - `+negative-clue` «Закреслена підказка: такого сусіда нема» · game-logic/constraints · 🌱.
-  - `+uncolored-cells` «Частина клітин у розвʼязку порожня» · game-logic/constraints · 🌱.
+  - `+neighbor-color-dots` «Набір кольорових точок = кольори серед сусідів (без позицій, неповний)» · game-logic/constraints · 🌳.
+  - `+color-mixing` «Вторинний колір виконує підказки обох складників» · game-logic/constraints · 🌳 · слот {model: ryb}.
+  - `+negative-clue` «Закреслена підказка: такого сусіда нема» · game-logic/constraints · ☘️.
+  - `+uncolored-cells` «Частина клітин у розвʼязку порожня» · game-logic/constraints · ☘️.
   - Також: `+cell-coloring`, `+irregular-regions`, `+region-size-check`, `+mistake-limit`, `+rule-teaching-by-example`.
 
 ## Пропозиції до словників

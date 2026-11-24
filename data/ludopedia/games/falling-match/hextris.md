@@ -88,22 +88,22 @@ date: 2026-11-09
 - **Осі варіацій**: топологія (стовпці / радіальні лани / сфера Tetrisphere) · що обертає гравець (фігуру / поле) · джерело падіння (зверху / з усіх сторін) · умова очищення (група ≥3 / ряд) · комбо (каскад / часове вікно).
 
 ## Цікавинки для курсу
-- Радіальна сітка «6 лан × рядів» з циклічним сусідством і flood-fill групи ≥3 — 📎.
-- Обертання поля без перекладання даних: зсув індексу `position` замість переміщення масивів — 🌱.
-- Генератор хвиль з патернами (spiral, circle, crosswise) і перемиканням за ймовірністю — 📎.
-- Комбо як часове вікно між очищеннями, а не довжина каскаду — 🌱.
-- Плавне обертання з кутовою швидкістю і «трусінням» лани при прилипанні — 📎 (GUI-анімація).
-- Збереження/відновлення повного стану в localStorage — 🌱 (`state-as-data`).
+- Радіальна сітка «6 лан × рядів» з циклічним сусідством і flood-fill групи ≥3 — 🌳.
+- Обертання поля без перекладання даних: зсув індексу `position` замість переміщення масивів — ☘️.
+- Генератор хвиль з патернами (spiral, circle, crosswise) і перемиканням за ймовірністю — 🌳.
+- Комбо як часове вікно між очищеннями, а не довжина каскаду — ☘️.
+- Плавне обертання з кутовою швидкістю і «трусінням» лани при прилипанні — 🌳 (GUI-анімація).
+- Збереження/відновлення повного стану в localStorage — ☘️ (`state-as-data`).
 
 ## Мапа на каталог
 - Є: `gravity-fall` (до центру) · `line-match-clear` (група ≥3; найближча) · `chain-reaction` · `combo-multiplier` · `event-points` · `progress-acceleration` · `spawn-schedule` · `keyboard-controls` · `game-pause` · `end-screen` · `help-window` · `save-autosave` · `score-records` · `popup-text` · `game-loop` · `state-as-data`.
 - **Нема** → пропозиції карток:
-  - `+radial-lanes` «Радіальні лани навколо центру» · interface/render · 📎 · слоти {lanes: 6, rows}.
-  - `+rotate-field-not-piece` «Гравець обертає поле, а не фігуру» · entities/move · 🌱.
-  - `+spawn-wave-patterns` «Патерни спавну хвиль» · entities/spawn · 📎 · слоти {patterns, switch_p}.
-  - `+combo-time-window` «Комбо за часове вікно» · game-logic/score · 🌱 · слоти {window}.
-  - `+colorblind-palette` «Палітра для дальтоніків» · interface/settings · 🌱.
-  - `+lane-overflow-lose` «Програш: стовпець перевищив ліміт» · game-logic/lose · 🌱.
+  - `+radial-lanes` «Радіальні лани навколо центру» · interface/render · 🌳 · слоти {lanes: 6, rows}.
+  - `+rotate-field-not-piece` «Гравець обертає поле, а не фігуру» · entities/move · ☘️.
+  - `+spawn-wave-patterns` «Патерни спавну хвиль» · entities/spawn · 🌳 · слоти {patterns, switch_p}.
+  - `+combo-time-window` «Комбо за часове вікно» · game-logic/score · ☘️ · слоти {window}.
+  - `+colorblind-palette` «Палітра для дальтоніків» · interface/settings · ☘️.
+  - `+lane-overflow-lose` «Програш: стовпець перевищив ліміт» · game-logic/lose · ☘️.
 
 ## Пропозиції до словників
 - `+cond:since(event, op, t)` — від останньої події минуло порівняно з t (вікно комбо Hextris; затримка повороту).

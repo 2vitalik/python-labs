@@ -102,22 +102,22 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Рушій на 100 ходів з двома студентськими `robot()`-функціями, імпортованими як модулі — 🥉.
 - Розвʼязання руху: пріоритет напрямку, заборона обміну, ланцюжок звільнених клітин — 🥈 (порядок і каскад — пастка).
-- Атаки за позиціями після руху, шкода = кількість атакувальників, загиблий теж бʼє — 📎.
-- Спавн дзеркальними парами + «очищення» клітин спавну — 🌱.
+- Атаки за позиціями після руху, шкода = кількість атакувальників, загиблий теж бʼє — 🌳.
+- Спавн дзеркальними парами + «очищення» клітин спавну — ☘️.
 - Бот «фокус на одній цілі» через глобальний стан і `init_turn` — 🥉; рій з формацією й відходом поранених — 🥇.
-- Hill: очко лише юніту, що не діяв, — компроміс захоплення і бою — 📎.
+- Hill: очко лише юніту, що не діяв, — компроміс захоплення і бою — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `hp-damage` (5 HP, удар 1) · `spawn-schedule` (кожні 10 ходів, 4 юніти) · `spawn-points` (кільце спавну) · `impassable-cells` (стіни) · `replay` · `state-as-data` · `game-loop` · `ai-greedy` (приклад «до найближчого ворога»).
 - **Нема** → пропозиції карток:
   - `+swarm-same-program`, `+simultaneous-hidden-orders`, `+local-referee`, `+symmetric-map-generation` — з [bot-arenas](bot-arenas.md); `+move-conflict-cancel` — з [lux-ai](lux-ai.md).
-  - `+per-unit-function` «Функція викликається для кожного юніта окремо» · game-logic/program · 📎.
-  - `+move-priority-by-direction` «Конфлікт за клітину: перемагає напрямок за пріоритетом» · entities/legality · 🌱.
-  - `+swap-blocked` «Обмін місцями зустрічних — обидва стоять» · entities/legality · 🌱.
-  - `+spawn-zone-clear` «Перед спавном зона очищується від юнітів» · entities/spawn · 🌱.
-  - `+damage-by-attacker-count` «Шкода = кількість атак у клітину» · entities/combat · 🌱.
-  - `+friendly-fire` «Атака бʼє і своїх» · entities/combat · 🌱.
-  - `+king-of-the-hill` «Очки за утримання центральної зони» · game-logic/score · 📎.
+  - `+per-unit-function` «Функція викликається для кожного юніта окремо» · game-logic/program · 🌳.
+  - `+move-priority-by-direction` «Конфлікт за клітину: перемагає напрямок за пріоритетом» · entities/legality · ☘️.
+  - `+swap-blocked` «Обмін місцями зустрічних — обидва стоять» · entities/legality · ☘️.
+  - `+spawn-zone-clear` «Перед спавном зона очищується від юнітів» · entities/spawn · ☘️.
+  - `+damage-by-attacker-count` «Шкода = кількість атак у клітину» · entities/combat · ☘️.
+  - `+friendly-fire` «Атака бʼє і своїх» · entities/combat · ☘️.
+  - `+king-of-the-hill` «Очки за утримання центральної зони» · game-logic/score · 🌳.
   - `+wasm-sandbox` «Код гравця в пісочниці з лімітом часу» · code/architecture · 🥇.
   - `+board-seasons` «Дошки й сезони з матчмейкером» · interface/results · 🥉.
 

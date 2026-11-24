@@ -108,25 +108,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Постріл як N променів з випадковим відхиленням у конусі (розподіл дзвоном) і влучання в перший обʼєкт на шляху — 🥈 (геометрія, raycast).
-- Ворог з частин тіла: окремі HP/броня, вимкнення частини забирає здібність — 📎 (композиція сутностей).
-- Броня на частину + shred + вибух «за найслабшою бронею» — 📎.
-- AP з частками дій + синя/жовта зони досяжності (BFS з бюджетом) — 📎.
-- Will Points як ресурс навичок і тригер паніки — 🌱.
+- Ворог з частин тіла: окремі HP/броня, вимкнення частини забирає здібність — 🌳 (композиція сутностей).
+- Броня на частину + shred + вибух «за найслабшою бронею» — 🌳.
+- AP з частками дій + синя/жовта зони досяжності (BFS з бюджетом) — 🌳.
+- Will Points як ресурс навичок і тригер паніки — ☘️.
 - Еволюція ворожого складу: успішні варіанти множаться — 🥇 (генетичний відбір на рівні кампанії).
-- Клітини-стихії з тривалістю 3 ходи (вогонь, слиз) і їхня взаємодія — 🌱.
+- Клітини-стихії з тривалістю 3 ходи (вогонь, слиз) і їхня взаємодія — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `projectile-shot` (куля як промінь) · `shoot-burst` (черга — кожна куля окремо) · `line-of-sight-attack` · `explode-area` · `destructible-blocks` · `status-effects` (кровотеча, отрута, параліч, вірус, паніка) · `fog-of-war` · `reachable-highlight` · `inventory-items` + `inventory-limit` (вага за Strength) · `unit-xp-skills` · `ai-opponent` · `world-map` (геоскейп) · `difficulty-levels` · `save-autosave` · `player-camera`.
 - **Нема** → пропозиції карток:
   - `+free-aim-spread` «Вільне прицілювання з конусом розкиду» · entities/combat · 🥈.
-  - `+body-part-targeting` / `+limb-disable` «Ціль — частина тіла; вимкнення забирає здібність» · entities/combat · 📎.
-  - `+armor-per-part` / `+armor-shred` «Броня по частинах і її зношування» · entities/state · 📎.
+  - `+body-part-targeting` / `+limb-disable` «Ціль — частина тіла; вимкнення забирає здібність» · entities/combat · 🌳.
+  - `+armor-per-part` / `+armor-shred` «Броня по частинах і її зношування» · entities/state · 🌳.
   - `+stray-bullet-hits` «Промах влучає в те, що на шляху» · entities/combat · 🥉.
-  - `+will-points-panic` «Воля як ресурс і поріг паніки» · entities/state · 🌱.
-  - `+return-fire` «Відповідний вогонь на постріл» · entities/combat · 🌱.
-  - `+spot-interrupt` «Виявлення ворога зупиняє рух» · entities/move · 🌱.
+  - `+will-points-panic` «Воля як ресурс і поріг паніки» · entities/state · ☘️.
+  - `+return-fire` «Відповідний вогонь на постріл» · entities/combat · ☘️.
+  - `+spot-interrupt` «Виявлення ворога зупиняє рух» · entities/move · ☘️.
   - `+enemy-evolution` «Ворожий склад адаптується до гравця» · game-logic/opponent · 🥇.
-  - `+hazard-tiles` «Клітини-стихії з тривалістю» · entities/state · 🌱.
+  - `+hazard-tiles` «Клітини-стихії з тривалістю» · entities/state · ☘️.
   - `+action-points` / `+cover-system` / `+overwatch` — спільні з XCOM.
 
 ## Пропозиції до словників

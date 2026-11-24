@@ -95,21 +95,21 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Рій машин з однією програмою, кожна — від початку коду: розподілені алгоритми без координатора — 🥇.
 - Бюджет інструкцій на тік (кооперативне планування інтерпретатора) — 🥈.
-- `send(text, range)` / `recv()` зі скринькою і координатами відправника — 📎.
-- Гекс-сітка з осьовими координатами q, r і «погляд» по 6 прямих — 📎.
+- `send(text, range)` / `recv()` зі скринькою і координатами відправника — 🌳.
+- Гекс-сітка з осьовими координатами q, r і «погляд» по 6 прямих — 🌳.
 - Детермінований прогін за seed (повтор рішення) — 🥉.
-- Пісочниця, що вмикає/вимикає виклики API — 🌱.
+- Пісочниця, що вмикає/вимикає виклики API — ☘️.
 
 ## Мапа на каталог
 - Є: `dig-terrain` · `step-execution` · `code-editor-window` · `help-window` · `rule-variants` (пісочниця) · `daily-puzzle` · `level-select` · `sequential-levels` · `game-screen` · `+hex-grid-render` · `+real-language-code` · `+self-replicating-robots` · `+swarm-same-program` · `+tick-cost-model` · `+function-unlock-progression` · `+sandbox-mode` · `+runtime-error-stop` (уже в корпусі).
 - **Нема** → пропозиції карток:
   - `+instruction-budget-per-tick` «Фіксований бюджет інструкцій агента на тік» · game-logic/program · 🥈.
-  - `+range-broadcast-message` «Повідомлення в радіусі зі скринькою» · game-logic/program · 📎.
-  - `+machine-lifespan-upkeep` «Тривалість життя й утримання агентів» · entities/state · 📎.
-  - `+shared-colony-energy` «Спільний пул енергії колонії» · game-logic/economy · 🌱.
+  - `+range-broadcast-message` «Повідомлення в радіусі зі скринькою» · game-logic/program · 🌳.
+  - `+machine-lifespan-upkeep` «Тривалість життя й утримання агентів» · entities/state · 🌳.
+  - `+shared-colony-energy` «Спільний пул енергії колонії» · game-logic/economy · ☘️.
   - `+deterministic-seed-run` «Той самий seed + програма = той самий прогін» · game-logic/history · 🥉.
-  - `+api-call-disable` «Вимкнення окремих викликів API у сценарії» · game-logic/program · 🌱.
-  - `+code-snippets-library` «Бібліотека сніпетів коду гравця» · interface/input · 📎.
+  - `+api-call-disable` «Вимкнення окремих викликів API у сценарії» · game-logic/program · ☘️.
+  - `+code-snippets-library` «Бібліотека сніпетів коду гравця» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+effect:send`, `+effect:recv` — повідомлення між агентами (уже пропоновані в сімʼї; ще одне підтвердження).

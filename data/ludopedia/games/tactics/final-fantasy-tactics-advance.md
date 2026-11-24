@@ -108,25 +108,25 @@ date: 2026-11-09
   - **ресурс спецдій**: MP / MP від нуля щоходу / окремі очки судді (JP).
 
 ## Цікавинки для курсу
-- Закони бою: перевірка кожної дії проти списку заборон (предикат над дією) — 📎; з рекомендованими діями й очками — 🥉.
-- Жовта → червона картка: скінченний автомат порушень на юніта — 🌱.
+- Закони бою: перевірка кожної дії проти списку заборон (предикат над дією) — 🌳; з рекомендованими діями й очками — 🥉.
+- Жовта → червона картка: скінченний автомат порушень на юніта — ☘️.
 - Law Cards: правила як предмети інвентаря, які гравець вмикає/вимикає — 🥉 («мета-правила», ріднить з Baba Is You).
-- MP від нуля, +n щоходу: темп сильних дій — 🌱.
-- Вивчення навички через спорядження за AP — 📎.
+- MP від нуля, +n щоходу: темп сильних дій — ☘️.
+- Вивчення навички через спорядження за AP — 🌳.
 - Розстановка символів областей на мапі з умовними нагородами — 🥉.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `height-levels` · `status-effects` · `unit-xp-skills` ↔ AP і навички · `inventory-items` · `shop-between-levels` + `shop-catalog` · `world-map` + `map-window` · `destroy-all-enemies` · `player-death` ↔ вʼязниця Марша · `legal-move-highlight` · `save-multi-slot`.
 - **Нема** → пропозиції карток:
-  - `+battle-laws` «Закони бою: заборонені дії» · game-logic/constraints · 📎 · слоти {forbidden[], recommended[]}.
-  - `+law-penalty-cards` «Картки за порушення (жовта/червона)» · entities/state · 🌱.
-  - `+judge-points` «Очки за дотримання правил» · game-logic/economy · 🌱.
+  - `+battle-laws` «Закони бою: заборонені дії» · game-logic/constraints · 🌳 · слоти {forbidden[], recommended[]}.
+  - `+law-penalty-cards` «Картки за порушення (жовта/червона)» · entities/state · ☘️.
+  - `+judge-points` «Очки за дотримання правил» · game-logic/economy · ☘️.
   - `+law-cards-edit` «Гравець додає/стирає закон» · game-logic/constraints · 🥉.
-  - `+lawless-zone-permadeath` «Смерть остаточна лише в зонах без судді» · game-logic/lose · 🌱.
-  - `+gear-learned-abilities` «Навичка вчиться носінням спорядження» · entities/state · 📎 · слот {ap_cost}.
-  - `+race-job-tree` «Професії, доступні за расою» · entities/state · 📎.
-  - `+mp-from-zero` «MP від нуля, росте щоходу» · entities/state · 🌱.
-  - `+dispatch-missions` «Відправити юніта на місію без бою» · levels/progression · 📎.
+  - `+lawless-zone-permadeath` «Смерть остаточна лише в зонах без судді» · game-logic/lose · ☘️.
+  - `+gear-learned-abilities` «Навичка вчиться носінням спорядження» · entities/state · 🌳 · слот {ap_cost}.
+  - `+race-job-tree` «Професії, доступні за расою» · entities/state · 🌳.
+  - `+mp-from-zero` «MP від нуля, росте щоходу» · entities/state · ☘️.
+  - `+dispatch-missions` «Відправити юніта на місію без бою» · levels/progression · 🌳.
   - `+map-tile-placement` «Гравець розставляє області на мапі світу» · levels/progression · 🥉.
   - `+clan-encounters`, `+combo-attack`, `+summon-creature` (з Gloomhaven), `+job-system` (з FFT).
 

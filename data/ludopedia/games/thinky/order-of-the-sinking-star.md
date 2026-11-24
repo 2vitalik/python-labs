@@ -116,7 +116,7 @@ date: 2026-11-09
 - Сила від променя, поки стоїш у ньому: стан, що залежить від трасування — 🥈 (перерахунок променів після кожного ходу).
 - Схрещування механік: один рушій, у якому правила світів вмикаються прапорцями рівня — 🥇 (архітектура правил як даних).
 - Дзеркальні клони героїв, що ходять разом — 🥈 (синхронний рух кількох аватарів з колізіями між собою).
-- Undo без ліміту на стеку станів — 📎.
+- Undo без ліміту на стеку станів — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir`, `move-by-input`, `keyboard-controls` ↔ крок · `push-object` ↔ воїн · `pull-object` ↔ злодій · `party-switch` ↔ перемикання героїв · `swap-on-contact` ↔ чарівник · `mirror-reflect`, `beam-tracing` ↔ промені й дзеркала · `impassable-cells` · `all-on-targets`, `reach-exit` · `undo-step`, `restart-level` · `world-map` ↔ оверворлд із входами в пазли · `fog-of-war` ↔ туман невідкритої суші · `field-scaling`, `player-camera` ↔ відʼїзд камери · `save-autosave`, `achievements-window`, `game-screen`, `pause-menu`, `settings-window`.

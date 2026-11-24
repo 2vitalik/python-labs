@@ -101,22 +101,22 @@ date: 2026-11-09
   - **таймер кампанії**: нема / шкала, що росте від кожної кімнати й місії (Mechanicus, Invisible Inc).
 
 ## Цікавинки для курсу
-- Спільний пул CP: ціни дій + поповнення з обʼєктів поля — 📎.
-- Рух у кредит: безкоштовні N клітин + 1 CP за кожну зайву — 🌱.
-- Відродження ворога за лічильником і «добивання» поваленого — 🌱.
+- Спільний пул CP: ціни дій + поповнення з обʼєктів поля — 🌳.
+- Рух у кредит: безкоштовні N клітин + 1 CP за кожну зайву — ☘️.
+- Відродження ворога за лічильником і «добивання» поваленого — ☘️.
 - Карта кімнат з подіями і шкалою Awakening як ціною досліджень — 🥉 (граф + події + глобальний таймер).
-- Навички раз за місію, що відкриваються досягненнями — 🌱.
+- Навички раз за місію, що відкриваються досягненнями — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` · `unit-xp-skills` · `inventory-items` · `reinforcements`/`enemy-waves` ↔ некрони прибувають · `round-currency` ↔ Blackstone · `map-window`/`world-map` · `achievements-window`.
 - **Нема** → пропозиції карток:
-  - `+shared-action-pool` «Спільний пул дій загону» · entities/combat · 📎 · слоти {start, max}.
-  - `+resource-from-objects` «Ресурс з обʼєктів поля» · entities/cells · 📎.
-  - `+pay-for-extra-move` «Рух за ресурс понад норму» · entities/legality · 🌱.
+  - `+shared-action-pool` «Спільний пул дій загону» · entities/combat · 🌳 · слоти {start, max}.
+  - `+resource-from-objects` «Ресурс з обʼєктів поля» · entities/cells · 🌳.
+  - `+pay-for-extra-move` «Рух за ресурс понад норму» · entities/legality · ☘️.
   - `+room-crawl-events` «Підземелля кімнат з подіями» · levels/progression · 🥉.
-  - `+doom-clock` «Шкала загрози кампанії» · levels/progression · 📎.
-  - `+enemy-revive-timer` · `+finish-downed` «Відродження і добивання» · entities/death · 🌱.
-  - `+once-per-mission-powers` · `+talent-trees` · levels/progression · 📎.
+  - `+doom-clock` «Шкала загрози кампанії» · levels/progression · 🌳.
+  - `+enemy-revive-timer` · `+finish-downed` «Відродження і добивання» · entities/death · ☘️.
+  - `+once-per-mission-powers` · `+talent-trees` · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+effect:revive(a)` — повалений встає; `+cond:downed(a)` — сутність повалена, не знищена.

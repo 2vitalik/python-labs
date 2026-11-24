@@ -95,20 +95,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Двіжок, що виконує правила-дані: інтерпретатор дерева блоків на кожну клітину — 🥈.
-- Симетрії: For Each / Random Transformation розгортає одне правило в 4–8 поворотів — 📎: прибирає дублювання «вліво/вправо».
-- Регістри клітини 0–100 (Color Fade, Hue Rotate, Extra Data) і скидання при Change — 🌱.
-- End of Frame — відкладена черга дій після проходу всіх клітин — 📎.
-- Керована частинка через Keyboard + Arrow Keys — 📎: з автомата виростає гра.
+- Симетрії: For Each / Random Transformation розгортає одне правило в 4–8 поворотів — 🌳: прибирає дублювання «вліво/вправо».
+- Регістри клітини 0–100 (Color Fade, Hue Rotate, Extra Data) і скидання при Change — ☘️.
+- End of Frame — відкладена черга дій після проходу всіх клітин — 🌳.
+- Керована частинка через Keyboard + Arrow Keys — 🌳: з автомата виростає гра.
 - Галерея з ремікс-деревом (`parentId`) і зірками — 🥈 як вебчастина.
-- Довідник блоків як «паспорт гри» для студентів (Check/Touching/Swap — готові тригери й ефекти) — 🌱.
+- Довідник блоків як «паспорт гри» для студентів (Check/Touching/Swap — готові тригери й ефекти) — ☘️.
 
 ## Мапа на каталог
 - Є: `interaction-table` (правила елементів як дані) · `cell-transform` (Change) · `sensor-predicates` (Check, Touching, Keyboard) · `code-editor-window` · `rule-variants` (гравець конструює правила) · `game-loop` · `state-as-data` · `in-game-editor` + `editor-palette` + `editor-erase` · `level-exchange` + `level-rating` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
   - `+block-programming` «Правила елемента блоками» · game-logic/program · 🥈 · слоти {cells, logic, direction, number, data}.
-  - `+symmetry-expansion` «Одне правило в усіх поворотах і віддзеркаленнях» · entities/interact · 📎.
-  - `+remix-tree` «Ремікс памʼятає батька» · levels/editor · 📎.
-  - `+end-of-frame-queue` «Дії після проходу всіх клітин» · code/python · 📎.
+  - `+symmetry-expansion` «Одне правило в усіх поворотах і віддзеркаленнях» · entities/interact · 🌳.
+  - `+remix-tree` «Ремікс памʼятає батька» · levels/editor · 🌳.
+  - `+end-of-frame-queue` «Дії після проходу всіх клітин» · code/python · 🌳.
   - `+user-defined-elements` «Гравець додає нові види клітин» · levels/editor · 🥈.
   - `+falling-sand-cell` · `+relative-neighbor-api` · `+cell-registers` — повтори з Sandspiel.
 

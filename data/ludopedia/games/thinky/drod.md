@@ -127,7 +127,7 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Меч як сутність у сусідній клітині й поворот як хід: убивство при вході меча в клітину — 🥉.
-- Бестіарій із 8 формул руху (тарган, королева, око, гоблін, wraithwing, змія, смоляня, мозок) — 🥉 за сімʼю, кожна дитина 📎…🥉.
+- Бестіарій із 8 формул руху (тарган, королева, око, гоблін, wraithwing, змія, смоляня, мозок) — 🥉 за сімʼю, кожна дитина 🌳…🥉.
 - Мозок: увімкнути BFS-переслідування всім монстрам, поки він живий — 🥇.
 - Гоблін з оцінкою клітин балами (тяжіння до гравця, відштовхування від меча) — 🥈: «поле потенціалів» на 9 клітинах.
 - Wraithwing: поведінка залежить від інших монстрів (зграя) — 🥈.
@@ -139,16 +139,16 @@ date: 2026-11-02
 - Є: `move-8dir` · `keyboard-controls` · `chase-player`/`chase-greedy` (тарган) · `chase-bfs` (мозок) · `spawn-schedule` (королева, смола) · `impassable-cells` · `destroy-all-enemies` · `touch-death` · `player-death` · `checkpoint` · `key-and-door` (сфери/двері — найближче) · `sequential-levels` · `in-game-editor` · `level-exchange` (holds) · `replay` (демо) · `state-as-data` · `minimap-radar` · `help-window` · `body-queue` (змія).
 - **Нема** → пропозиції карток:
   - `+sword-cell` «Зброя в сусідній клітині» · entities/combat · 🥉 — меч як сутність, що вбиває входом у клітину.
-  - `+rotate-as-move` «Поворот як хід» · entities/move · 📎.
-  - `+flee-player` «Утеча від гравця» · entities/move · 📎 — дзеркало `chase-greedy`.
-  - `+wake-on-event` «Сплячий ворог прокидається» · entities/state · 📎 (є з Lolo) — тут за променем погляду.
+  - `+rotate-as-move` «Поворот як хід» · entities/move · 🌳.
+  - `+flee-player` «Утеча від гравця» · entities/move · 🌳 — дзеркало `chase-greedy`.
+  - `+wake-on-event` «Сплячий ворог прокидається» · entities/state · 🌳 (є з Lolo) — тут за променем погляду.
   - `+score-field-move` «Крок за оцінкою клітин» · entities/move · 🥈 — гоблін.
   - `+pack-behaviour` «Поведінка залежить від зграї» · entities/move · 🥈 — wraithwing.
   - `+blob-growth` «Ріст маси» · entities/spawn · 🥉 (є з Boulder Dash) — смола.
-  - `+shrink-to-death` «Скорочення в пастці» · entities/state · 📎 — змія.
+  - `+shrink-to-death` «Скорочення в пастці» · entities/state · 🌳 — змія.
   - `+button-toggle` (є з Chip's) — сфера з дією open/close/toggle.
-  - `+clear-unlocks` «Зачистка відкриває двері» · game-logic/win · 📎 — зелені двері.
-  - `+crumble-floor` «Підлога руйнується, коли з неї зійшли» · entities/interact · 📎 — люк (також скло у Void Stranger).
+  - `+clear-unlocks` «Зачистка відкриває двері» · game-logic/win · 🌳 — зелені двері.
+  - `+crumble-floor` «Підлога руйнується, коли з неї зійшли» · entities/interact · 🌳 — люк (також скло у Void Stranger).
   - `+one-way-cell` (є з Lolo) — стрілки.
   - `+hint-tile` (є з Chip's) — сувої.
   - `+room-memory` «Непідкорена кімната скидається при виході» · levels/progression · 🥉.

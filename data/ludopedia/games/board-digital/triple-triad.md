@@ -99,25 +99,25 @@ date: 2026-11-09
 - **Осі варіацій**: порівняння (більше / менше — Reverse / 1 бʼє A) · комбо (нема / Same / Plus / Same Wall / Combo-ланцюг) · видимість (закрито / Three Open / All Open) · вибір руки (своя / Random / Order / Chaos / Draft / Swap) · модифікатор клітини (нема / елемент / тип у полі) · ставка (One / Diff / Direct / Full / Null).
 
 ## Цікавинки для курсу
-- Базове захоплення: 4 порівняння ребер з урахуванням сторони — 🌱 (ідеальне перше завдання про сусідство).
-- Same / Plus / Same Wall: пошук пар серед ≤4 сусідів (рівні ранги або рівні суми) + край як A — 📎.
-- Combo-ланцюг: черга захоплених карт, кожна бʼє далі (BFS по полю 3×3) — 📎.
+- Базове захоплення: 4 порівняння ребер з урахуванням сторони — ☘️ (ідеальне перше завдання про сусідство).
+- Same / Plus / Same Wall: пошук пар серед ≤4 сусідів (рівні ранги або рівні суми) + край як A — 🌳.
+- Combo-ланцюг: черга захоплених карт, кожна бʼє далі (BFS по полю 3×3) — 🌳.
 - Перемикачі правил матчу (до 2 з 15, Roulette) як дані — 🥉: одна функція порівняння з модифікаторами Reverse/Fallen Ace/Ascension.
-- Колекція + правила обміну One/Diff/Direct/Full — 📎: ставка як окремий шар поверх партії.
+- Колекція + правила обміну One/Diff/Direct/Full — 🌳: ставка як окремий шар поверх партії.
 - AI з відкритими руками: повний перебір дерева 9 ходів з альфа-бета і memo — 🥇 (дерево ~10⁹ листків без відсікань).
 
 ## Мапа на каталог
 - Є: `cursor-place` + `cell-click` ↔ карту на вільну клітину · `pocket` ↔ рука · `ai-opponent` ↔ NPC (`ai-minimax` — для завдання-розвʼязника) · `online-multiplayer` ↔ PvP FF XIV · `move-timer` ↔ 90 с + 5 с · `rule-variants` ↔ правила матчу · `chain-reaction` ↔ Combo · `match-setup` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+edge-rank-capture` «Захоплення сусіда числом на ребрі» · entities/combat · 🌱 · слоти {compare: greater|less, ace_rule}.
-  - `+same-plus-capture` «Захоплення парами: рівні ранги або рівні суми» · entities/combat · 📎 · слоти {min_pairs: 2, wall_rank: A}.
+  - `+edge-rank-capture` «Захоплення сусіда числом на ребрі» · entities/combat · ☘️ · слоти {compare: greater|less, ace_rule}.
+  - `+same-plus-capture` «Захоплення парами: рівні ранги або рівні суми» · entities/combat · 🌳 · слоти {min_pairs: 2, wall_rank: A}.
   - `+wall-as-rank` · `+combo-capture-chain` — підкартки до попередньої.
-  - `+trade-rule-stakes` «Ставка партії: що переможець забирає» · game-logic/economy · 📎 · слот {one|diff|direct|full|null}.
+  - `+trade-rule-stakes` «Ставка партії: що переможець забирає» · game-logic/economy · 🌳 · слот {one|diff|direct|full|null}.
   - `+regional-rules` «Набір правил залежить від місця й поширюється» · game-logic/constraints · 🥉.
-  - `+type-count-modifier` «Ранги ростуть/падають від кількості карт типу на полі» · entities/state · 🌱.
-  - `+sudden-death-replay` «Нічия → переграш тими картами, що в кого лишились» · game-logic/opponent · 🌱.
-  - `+deck-rarity-limit` «Ліміт рідкісних карт у колоді» · game-logic/economy · 🌱.
-  - `+forced-card-order` «Order / Chaos: карту на хід задає порядок або випадок» · game-logic/opponent · 🌱.
+  - `+type-count-modifier` «Ранги ростуть/падають від кількості карт типу на полі» · entities/state · ☘️.
+  - `+sudden-death-replay` «Нічия → переграш тими картами, що в кого лишились» · game-logic/opponent · ☘️.
+  - `+deck-rarity-limit` «Ліміт рідкісних карт у колоді» · game-logic/economy · ☘️.
+  - `+forced-card-order` «Order / Chaos: карту на хід задає порядок або випадок» · game-logic/opponent · ☘️.
   - `+majority-win` · `+elemental-field-bonus` · `+hidden-hand-cards` · `+card-collection` · `+win-card-reward` · `+reverse-compare` — уже в корпусі або очевидні.
 
 ## Пропозиції до словників

@@ -79,8 +79,8 @@ date: 2026-11-09
 - **Осі варіацій** (продовжують Cosmic Express): пасажир → дім за кольором / за видом · вантаж лише «довезти» / «вивезти до загрози» · місткість 1 / N.
 
 ## Цікавинки для курсу
-- Колія drag-ом без самоперетину з відкатом — 📎 (як у Cosmic Express).
-- Посадка/висадка за сусідством, дім за видом пасажира — 📎.
+- Колія drag-ом без самоперетину з відкатом — 🌳 (як у Cosmic Express).
+- Посадка/висадка за сусідством, дім за видом пасажира — 🌳.
 - Люди під загрозою: черговість «спершу врятувати, потім довезти» в одній колії — 🥉 (стан загрози на кожному кроці симуляції).
 - Розвʼязувач: DFS по колії з симуляцією — 🥇.
 
@@ -88,7 +88,7 @@ date: 2026-11-09
 - Є: `path-drawing`, `path-cut` ↔ колія · `cell-click` · `reach-exit` · `collect-all` ↔ усі монстри вдома · `completion-detection` · `impassable-cells` · `sequential-levels`, `level-select`, `save-progress` · `game-screen`, `main-menu`, `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+adjacent-transfer`, `+carriage-capacity`, `+run-simulation` — див. cosmic-express.md.
-  - `+typed-destination` «Пасажир має дім свого виду» · entities/interact · 🌱 · слоти {match: color|kind}.
+  - `+typed-destination` «Пасажир має дім свого виду» · entities/interact · ☘️ · слоти {match: color|kind}.
   - `+escort-before-threat` «Вивезти вразливих, поки до них не дістались загрози» · game-logic/win · 🥉.
 
 ## Пропозиції до словників

@@ -117,25 +117,25 @@ date: 2026-11-09
 - **Осі варіацій**: рух у рельєфі «лише копати / мотузка / джетпак»; зброя «фіксований набір / 5 обраних з N / бонуси»; обмеження стрільби «патрони / перезарядка (Liero) / енергія»; рельєф «руйнується / ще й насипається»; камера «спільна / розділений екран / мережа».
 
 ## Цікавинки для курсу
-- Піксельний рельєф з трьома матеріалами (земля / камінь / тло) і копання-жест — 📎.
-- Вибух як `set_cell` у колі з незламним винятком; зброя-лопата (Laser, Flamer) — 🌱 кожна.
+- Піксельний рельєф з трьома матеріалами (земля / камінь / тло) і копання-жест — 🌳.
+- Вибух як `set_cell` у колі з незламним винятком; зброя-лопата (Laser, Flamer) — ☘️ кожна.
 - Ninja rope: гак летить, чіпляється, далі пружинна/маятникова фізика з довжиною — 🥉.
-- Перезарядка замість патронів і правило «лише поки обрана» — 🌱.
-- Розділений екран: дві камери на одному полі — 📎.
-- Game of tag з лічильником часу «it» — 🌱; CTF з роллю колектора — 📎.
-- Grasshopper (самокопіювання до 7) і Missile (керований снаряд) — 📎 кожна.
+- Перезарядка замість патронів і правило «лише поки обрана» — ☘️.
+- Розділений екран: дві камери на одному полі — 🌳.
+- Game of tag з лічильником часу «it» — ☘️; CTF з роллю колектора — 🌳.
+- Grasshopper (самокопіювання до 7) і Missile (керований снаряд) — 🌳 кожна.
 
 ## Мапа на каталог
 - Є: `projectile-shot` · `shoot-modes` / `shoot-burst` / `shoot-spread` / `shoot-cooldown` ↔ 40 зброй · `explode-area` · `bomb-fuse` ↔ гранати · `gravity-fall` · `hp-damage` · `respawn` · `item-pickup` / `inventory` / `inventory-items` ↔ 5 слотів і ящики · `dig-terrain` · `destructible-blocks` · `impassable-cells` ↔ камінь · `spawn-random-cell` ↔ ящики · `particles` ↔ кров · `hot-seat` · `ai-opponent` / `ai-random` / `realtime-ai` · `player-camera` · `minimap-radar` · `status-panel` · `game-settings` / `settings-elements` · `controls-remap` · `keyboard-controls` · `replay` · `main-menu` / `game-screen` / `end-screen`.
 - **Нема** → пропозиції карток:
   - `+ninja-rope` «Гак на мотузці: чіпляється, тягне, гойдає» · entities/move · 🥉 · слоти {length, swing}.
-  - `+weapon-loadout-select` «Вибір N зброй з пулу перед боєм» · game-logic/setup · 🌱 · слот {n}.
-  - `+reload-time` «Перезарядка обойми замість скінченних патронів» · entities/combat · 🌱 · слот {loading_pct}.
-  - `+dig-by-input-gesture` «Копання жестом вводу» · entities/move · 🌱.
-  - `+dirt-producing-weapons` «Снаряд насипає землю» · entities/combat · 📎 (див. `+dirt-weapons` Scorched Earth).
-  - `+split-screen-duel` «Дві камери на одному полі» · interface/render · 📎.
-  - `+tag-timer-mode` «Режим "квач" з лічильником часу» · game-logic/goals · 🌱.
-  - `+booby-crate` «Бонус-пастка, схожа на справжній» · entities/pickup · 🌱.
+  - `+weapon-loadout-select` «Вибір N зброй з пулу перед боєм» · game-logic/setup · ☘️ · слот {n}.
+  - `+reload-time` «Перезарядка обойми замість скінченних патронів» · entities/combat · ☘️ · слот {loading_pct}.
+  - `+dig-by-input-gesture` «Копання жестом вводу» · entities/move · ☘️.
+  - `+dirt-producing-weapons` «Снаряд насипає землю» · entities/combat · 🌳 (див. `+dirt-weapons` Scorched Earth).
+  - `+split-screen-duel` «Дві камери на одному полі» · interface/render · 🌳.
+  - `+tag-timer-mode` «Режим "квач" з лічильником часу» · game-logic/goals · ☘️.
+  - `+booby-crate` «Бонус-пастка, схожа на справжній» · entities/pickup · ☘️.
   - Також: `+steerable-missile`, `+capture-the-flag`, `+weapon-availability-settings`.
 
 ## Пропозиції до словників

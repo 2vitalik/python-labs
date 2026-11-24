@@ -98,20 +98,20 @@ Snake, повернутий набік і покроковий: птах-змі�
 ## Цікавинки для курсу
 - Гравітація для багатоклітинного тіла: «падає, якщо жодна клітина не оперта» + падіння всіх обʼєктів до стабілізації — 🥈 (ітерація до нерухомої точки, порядок падіння).
 - Ланцюгове штовхання різнорідних обʼєктів (птах → птах → блок) з перевіркою «весь ланцюг може зсунутись» — 🥈.
-- Ріст від фрукта поверх `body-queue` — 📎.
-- Кілька аватарів із перемиканням активного — 📎.
-- Автоматичний undo після смерті замість «Game Over» — 🌱, але змінює відчуття гри.
+- Ріст від фрукта поверх `body-queue` — 🌳.
+- Кілька аватарів із перемиканням активного — 🌳.
+- Автоматичний undo після смерті замість «Game Over» — ☘️, але змінює відчуття гри.
 - Розвʼязувач рівня (BFS по станам «позиції всіх птахів + блоків + фрукти») — 🥇; є дослідження Sturtevant (Anhinga).
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ крок голови; `body-queue` ↔ тіло; `gravity-fall` ↔ падіння; `push-object` ↔ блоки й птахи; `multi-cell-size` ↔ блоки-фігури; `collect-quota` ↔ фрукти відкривають портал; `reach-exit` ↔ портал; `touch-death` ↔ шипи; `environment-death` ↔ падіння у воду; `teleport-pair` ↔ телепорти; `keyboard-controls` + `cell-click` + `swipe-gestures` ↔ ввід ПК/мобільний; `sequential-levels` + `level-unlock` + `save-progress` ↔ мапа; `movement-animation` ↔ анімації кроку й падіння.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎 · слот {depth: ∞}.
-  - `+grow-on-eat` «Тіло росте від їжі» · entities/state · 📎 — для класичного Snake теж.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳 · слот {depth: ∞}.
+  - `+grow-on-eat` «Тіло росте від їжі» · entities/state · 🌳 — для класичного Snake теж.
   - `+segment-support` «Опора будь-якою клітиною тіла» · entities/move · 🥈 · слот {support: any|head|bottom} — дитина `gravity-fall`.
-  - `+multi-avatar-switch` «Кілька аватарів, перемикання активного» · interface/input · 📎.
-  - `+auto-undo-on-death` «Смерть = відкат ходу» · game-logic/lose · 🌱.
-  - `+exit-all-actors` «Рівень пройдено, коли всі аватари вийшли» · game-logic/win · 🌱.
+  - `+multi-avatar-switch` «Кілька аватарів, перемикання активного» · interface/input · 🌳.
+  - `+auto-undo-on-death` «Смерть = відкат ходу» · game-logic/lose · ☘️.
+  - `+exit-all-actors` «Рівень пройдено, коли всі аватари вийшли» · game-logic/win · ☘️.
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — також у Baba Is You.
 
 ## Пропозиції до словників

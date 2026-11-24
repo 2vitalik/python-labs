@@ -104,20 +104,20 @@ date: 2026-11-02
 - **Осі варіацій**: звідки дивимось (зсередини / ззовні поля) · що зупиняє погляд (чорна / стіна / вища вежа) · що рахуємо (клітинки / вежі / освітлення) · глобальна умова чорних (не торкаються / тримаються за край / нема).
 
 ## Цікавинки для курсу
-- Підрахунок видимості 4 променями до перешкоди — 🌱 (`+ray-cast-light`, слот dirs: 4).
-- Заборона сусідства чорних + звʼязність білих — 🌱 + 📎 (той самий модуль, що в Hitori/Heyawake).
-- Cave: «кожна чорна група торкається краю» — 📎 (flood fill від рамки або віртуальна вершина «зовні»).
+- Підрахунок видимості 4 променями до перешкоди — ☘️ (`+ray-cast-light`, слот dirs: 4).
+- Заборона сусідства чорних + звʼязність білих — ☘️ + 🌳 (той самий модуль, що в Hitori/Heyawake).
+- Cave: «кожна чорна група торкається краю» — 🌳 (flood fill від рамки або віртуальна вершина «зовні»).
 - Інтервальна дедукція: для кожного числа мінімум/максимум видимості в кожному напрямку — 🥉, класична техніка розвʼязувача.
-- Схема кнопок, що циклюють стани в протилежних напрямках, + Shift-стрілки для серії крапок — 📎.
+- Схема кнопок, що циклюють стани в протилежних напрямках, + Shift-стрілки для серії крапок — 🌳.
 - Розвʼязувач (інтервали + точки розрізу білих) — 🥇; генератор з унікальним розвʼязком (Kölker 2012: NP-повнота) — 👑.
 
 ## Мапа на каталог
 - Є: `markup-validity` ↔ коди помилок · `completion-detection`, `satisfy-constraints` · `cell-click`, `keyboard-controls` ↔ Tatham · `reachability-check` ↔ звʼязність білих, чорні до краю · `level-solver`, `unique-puzzle-generation` · `field-size-picker`, `game-settings` ↔ Custom… / Preferences · `level-bank` · `import-open-formats` · `in-game-editor`.
 - Перевикористано: `+undo-redo`, `+seed-share`, `+solve-into-undo`, `+cell-shade-toggle`, `+dot-mark`, `+input-scheme-toggle` (Hitori), `+no-adjacent-check`, `+global-connectivity` (Tatham Range), `+ray-cast-light` (Light Up).
 - **Нема** → пропозиції карток:
-  - `+visibility-count-clue` «Число = скільки клітинок видно до перешкоди» · game-logic/constraints · 🌱 · слот {from: inside|outside, stop: shaded|wall|taller, counts: cells|towers}.
-  - `+edge-connectivity` «Кожна група стану зʼєднана з краєм поля» · game-logic/constraints · 📎 — Cave; родич `+global-connectivity` з віртуальною вершиною «зовні».
-  - `+drag-dot-trail` «Модифікатор + стрілки ставить мітки на шляху курсора» · interface/input · 🌱 — Tatham Range.
+  - `+visibility-count-clue` «Число = скільки клітинок видно до перешкоди» · game-logic/constraints · ☘️ · слот {from: inside|outside, stop: shaded|wall|taller, counts: cells|towers}.
+  - `+edge-connectivity` «Кожна група стану зʼєднана з краєм поля» · game-logic/constraints · 🌳 — Cave; родич `+global-connectivity` з віртуальною вершиною «зовні».
+  - `+drag-dot-trail` «Модифікатор + стрілки ставить мітки на шляху курсора» · interface/input · ☘️ — Tatham Range.
 
 ## Пропозиції до словників
 - `+cond:view_count` — кількість клітинок, видимих з клітинки в 4 напрямках до перешкоди (включно з собою).

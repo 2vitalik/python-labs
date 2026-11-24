@@ -117,22 +117,22 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Бій на одній осі: два ряди частин, постріл у колонку, зсув корабля — 🥉 (простий стан, багато рішень).
 - Середній ряд: обʼєкти блокують постріли, дрон-фаза зліва направо, футбол зсувається на шкоду — 🥉.
-- Телеграф: кожна частина ворога має намір, підсвітка колонок, Concussable скасовує — 📎.
-- Модифікатори частин Weak/Brittle/Armored, багатоударні атаки — 🌱.
+- Телеграф: кожна частина ворога має намір, підсвітка колонок, Concussable скасовує — 🌳.
+- Модифікатори частин Weak/Brittle/Armored, багатоударні атаки — ☘️.
 - Колода: рука 5, енергія 3, Exhaust, сміттєві карти — 🥉.
-- Апгрейд карти з двома гілками A/B — 📎.
+- Апгрейд карти з двома гілками A/B — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ hull/shield · `telegraphed-intents` + `telegraph-marker` ↔ червоні колонки · `status-effects` ↔ Evade/Heat/Overdrive · `run-relics` ↔ артефакти · `projectile-shot` + `projectile-collision` ↔ ракети в midrow · `shoot-forward` ↔ гармата бʼє навпроти · `map-window` · `character-select` · `difficulty-select` · `daily-puzzle` ↔ Daily · `leaderboard` · `permadeath` ↔ забіг з нуля.
 - **Нема** → пропозиції карток:
-  - `+ship-lane-shift` «Зсув цілого корабля по осі» · entities/move · 🌱.
+  - `+ship-lane-shift` «Зсув цілого корабля по осі» · entities/move · ☘️.
   - `+ship-part-grid` «Корабель із частин-колонок, шкода по частині» · entities/state · 🥉.
   - `+midrow-objects` «Нейтральний ряд між сторонами: блок і дрон-фаза» · entities/combat · 🥉.
-  - `+shield-and-temp-shield` «Щит до максимуму + тимчасовий, що згорає» · entities/state · 🌱.
-  - `+card-upgrade-branch` «Апгрейд карти: гілка A або B» · game-logic/economy · 📎.
-  - `+exhaust-card` «Карта зникає до кінця бою» · entities/state · 🌱.
-  - `+heat-overload` «Лічильник перегріву з порогом» · entities/state · 🌱.
-  - `+crew-deck-mix` «Колода зі стартових наборів трьох персонажів» · game-logic/economy · 📎.
+  - `+shield-and-temp-shield` «Щит до максимуму + тимчасовий, що згорає» · entities/state · ☘️.
+  - `+card-upgrade-branch` «Апгрейд карти: гілка A або B» · game-logic/economy · 🌳.
+  - `+exhaust-card` «Карта зникає до кінця бою» · entities/state · ☘️.
+  - `+heat-overload` «Лічильник перегріву з порогом» · entities/state · ☘️.
+  - `+crew-deck-mix` «Колода зі стартових наборів трьох персонажів» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+role:card` — карта в руці/колоді; `+role:part` — частина багатоклітинної сутності з власним станом; `+role:lane` — колонка-смуга удару.

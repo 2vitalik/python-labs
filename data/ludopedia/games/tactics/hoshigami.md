@@ -97,9 +97,9 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - RAP-шкала: витрати на дії відсувають наступний хід, перебір карає — 🥉 (черга пріоритетів за часом).
 - Shoot на 2 клітини + Session-приймач, що відбиває у свій фасинг — 🥈 (траєкторія з перенаправленнями, ланцюг до 6).
-- Монета з запасом і вартістю (20/40 → два чари), поповнення з ходами — 📎.
-- Гравіювання печаток з випадковим результатом — 📎.
-- Відданість богові: 100 очок → наступна навичка, бог змінюється в храмі — 📎.
+- Монета з запасом і вартістю (20/40 → два чари), поповнення з ходами — 🌳.
+- Гравіювання печаток з випадковим результатом — 🌳.
+- Відданість богові: 100 очок → наступна навичка, бог змінюється в храмі — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `ai-opponent` · `impassable-cells` (перешкоди) · `permadeath` · `unit-xp-skills` · `inventory-items` · `shop-between-levels` · `difficulty-levels` · `game-screen`.
@@ -107,12 +107,12 @@ date: 2026-11-09
   - `+action-points` · `+initiative-order` · `+knockback` · `+elemental-resistance` — уже в корпусі (тут RAP поєднує обидва перші).
   - `+session-relay` «Союзник-приймач продовжує відкидання» · entities/combat · 🥈 · слот {max_chain: 6}.
   - `+facing-redirect` «Фасинг задає новий напрям руху цілі» · entities/move · 🥉 — спільне з [la-pucelle-tactics](la-pucelle-tactics.md).
-  - `+combo-steal` «Комбо краде предмет» · entities/interact · 🌱.
-  - `+spell-coins` «Закляття-заряди з запасом» · entities/state · 📎.
-  - `+seal-engrave` «Модифікація предмета з випадковим результатом» · game-logic/economy · 📎.
-  - `+deity-devotion` «Відданість фракції відкриває навички» · entities/state · 📎.
-  - `+training-tower` «Необовʼязкові бої для прокачки» · levels/progression · 🌱.
-  - `+camera-rotate` «Поворот ізокамери на 90°» · interface/render · 📎.
+  - `+combo-steal` «Комбо краде предмет» · entities/interact · ☘️.
+  - `+spell-coins` «Закляття-заряди з запасом» · entities/state · 🌳.
+  - `+seal-engrave` «Модифікація предмета з випадковим результатом» · game-logic/economy · 🌳.
+  - `+deity-devotion` «Відданість фракції відкриває навички» · entities/state · 🌳.
+  - `+training-tower` «Необовʼязкові бої для прокачки» · levels/progression · ☘️.
+  - `+camera-rotate` «Поворот ізокамери на 90°» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+effect:knockback` — відкинути сутність на N клітин від джерела (уже пропоновано в корпусі).

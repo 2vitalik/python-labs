@@ -101,29 +101,29 @@ date: 2026-11-09
 - **Осі варіацій**: хто наступає — хвиля ворогів / один герой, що росте / загін героїв · як шлях — фіксований / процедурний з реролом / будуєш сам · реакція на «фарм» — нема / гнів героя (Maze Keeper) / втома.
 
 ## Цікавинки для курсу
-- Герой, що повертається сильнішим після кожної спроби: крива рівнів проти економіки охоронця — 📎.
+- Герой, що повертається сильнішим після кожної спроби: крива рівнів проти економіки охоронця — 🌳.
 - Умови розміщення монстрів (що сильніший — то суворіша умова) — 🥉 (валідатор правил на сітці).
 - Гнів за повтор «той самий монстр/клітина» + спад шкоди за повторний перетин клітини — 🥉 (антифарм-механіка).
-- Автобій з ініціативою за Agility і енергією, що дорожчає без шкоди — 📎.
-- Пастки-відкидання на N клітин назад шляхом і отрута за крок — 🌱 кожна.
-- Тотеми, що повзуть шляхом залежно від складності — 🌱.
+- Автобій з ініціативою за Agility і енергією, що дорожчає без шкоди — 🌳.
+- Пастки-відкидання на N клітин назад шляхом і отрута за крок — ☘️ кожна.
+- Тотеми, що повзуть шляхом залежно від складності — ☘️.
 
 ## Мапа на каталог
 - Є: `maze-generation` ↔ процедурний лабіринт; `hp-damage`; `unit-xp-skills` ↔ рівні авантюриста; `drop-on-death` ↔ лут; `round-currency` + `shop-catalog` ↔ золото, крамниця; `difficulty-levels`; `permadeath` ↔ Hard/Extreme; `leaderboard`; `codex-window` ↔ Grimoire; `mode-select`, `game-screen`, `end-screen`.
 - Уже в корпусі як `+`: `+reverse-td`, `+deck-draw`, `+auto-battle`, `+level-regenerate`, `+knockback`.
 - **Нема** → пропозиції карток:
-  - `+hero-retry-scaling` «Той самий ворог повертається сильнішим після кожної спроби» · game-logic/difficulty · 📎.
+  - `+hero-retry-scaling` «Той самий ворог повертається сильнішим після кожної спроби» · game-logic/difficulty · 🌳.
   - `+placement-conditions` «Умова розміщення юніта на клітині» · entities/legality · 🥉.
-  - `+monster-families` «Сімʼї юнітів зі спеціалізацією» · entities/state · 🌱.
-  - `+run-relics-on-board` «Реліквії-тотеми лежать на полі й можуть рухатись» · entities/state · 📎.
+  - `+monster-families` «Сімʼї юнітів зі спеціалізацією» · entities/state · ☘️.
+  - `+run-relics-on-board` «Реліквії-тотеми лежать на полі й можуть рухатись» · entities/state · 🌳.
   - `+anger-meter` «Ворог лютішає від повторних поразок в одному місці» · game-logic/difficulty · 🥉.
-  - `+repeat-tile-falloff` «Шкода клітини спадає за повторні перетини» · entities/combat · 🌱.
-  - `+poison-per-step` «Отрута шкодить за кожен крок» · entities/state · 🌱.
-  - `+turret-upkeep` «Вежа потребує обслуговування» · game-logic/economy · 📎.
-  - `+monster-evolve-potion` «Зілля перетворює юніта на сильнішого» · entities/state · 🌱.
-  - `+travelling-merchant` «Торговець ходить полем» · game-logic/economy · 📎.
-  - `+lives-by-difficulty` «Запасні серця залежать від складності» · game-logic/difficulty · 🌱.
-  - `+meta-unlock-keys` «Ключі за очки відкривають юнітів» · game-logic/progression · 🌱.
+  - `+repeat-tile-falloff` «Шкода клітини спадає за повторні перетини» · entities/combat · ☘️.
+  - `+poison-per-step` «Отрута шкодить за кожен крок» · entities/state · ☘️.
+  - `+turret-upkeep` «Вежа потребує обслуговування» · game-logic/economy · 🌳.
+  - `+monster-evolve-potion` «Зілля перетворює юніта на сильнішого» · entities/state · ☘️.
+  - `+travelling-merchant` «Торговець ходить полем» · game-logic/economy · 🌳.
+  - `+lives-by-difficulty` «Запасні серця залежать від складності» · game-logic/difficulty · ☘️.
+  - `+meta-unlock-keys` «Ключі за очки відкривають юнітів» · game-logic/progression · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:run_start` — герой починає нову спробу; `+trigger:hero_exit` — герой дійшов виходу (варіант `reach`, але з наслідком «наступна спроба»).

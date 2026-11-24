@@ -114,9 +114,9 @@ date: 2026-11-23
 - Генерація з відкиданням: зважені групи літер + згасання повторів 1.5/(k+1) + «перегенеруй, поки слів < 60» + фікс Q→U — 🥉: імовірності й критерій якості поля.
 - Ввід з клавіатури без шляху: знайти всі шляхи для набраного рядка й обрати найближчий до попереднього — 🥉 (неоднозначність і стабільність виділення).
 - Словник у 32 КБ картриджа: індекс префіксів + стиснений trie (регістр літери = кінець слова, цифра = відкат на N рівнів) — 🥈.
-- Soupagon: використані клітини зникають, порожні заповнюються, гарантія ≥ 6 можливих слів — 📎.
-- Десять режимів як прапорці одного движка (time, allow_dupe, known_words_only…) — 📎: архітектурний урок «варіанти правил як дані».
-- Seed-и: random / daily з дати / custom 8 hex — 🌱.
+- Soupagon: використані клітини зникають, порожні заповнюються, гарантія ≥ 6 можливих слів — 🌳.
+- Десять режимів як прапорці одного движка (time, allow_dupe, known_words_only…) — 🌳: архітектурний урок «варіанти правил як дані».
+- Seed-и: random / daily з дати / custom 8 hex — ☘️.
 
 ## Мапа на каталог
 - Є: `word-validation` ↔ словник; `path-drawing` + `path-cut` ↔ drag по банках з обрізанням; `cell-click`, `swipe-gestures`, `keyboard-controls` ↔ три способи вводу; `time-out` ↔ 2 хв; `time-bonus` ↔ кадри за всі слова / +1 с у Soupagon; `event-points` ↔ (len−1)×50; `score-records` + `save-progress` ↔ рекорд на режим; `completion-detection` ↔ знайдено всі слова; `daily-puzzle`, `seed-share`; `weighted-spawn` ↔ групи літер; `spawn-random-cell` ↔ заміщення в Soupagon/Crumbly; `level-solver` ↔ пошук усіх слів сітки; `rule-variants` ↔ 10 режимів-прапорців; `sound-warnings` ↔ останні 10 с; `popup-text`, `game-pause`, вікна.
@@ -125,11 +125,11 @@ date: 2026-11-23
   - `+found-words-list`, `+word-length-scoring` (вже пропоновані) — список знайденого, очки від довжини.
   - `+reject-sparse-grid` «Перегенерувати поле, поки в ньому мало розвʼязків» · levels/generation · 🥉 · слот {min_words}.
   - `+typed-path-resolve` «Набране з клавіатури слово → шлях у сітці» · interface/input · 🥉.
-  - `+loop-any-order` «Поле без сусідства: кожна літера сусідить з усіма» · entities/state · 🌱.
-  - `+consume-and-refill` «Використані клітини зникають, порожні заповнюються» · entities/spawn · 📎.
-  - `+rising-letter-tower` «Слово знімає нижній ряд вежі» · entities/move · 📎.
-  - `+letter-crumble` «Літери поля підміняються з часом» · entities/state · 🌱.
-  - `+review-grid` «Подивитись поле раунду після кінця» · interface/results · 🌱.
+  - `+loop-any-order` «Поле без сусідства: кожна літера сусідить з усіма» · entities/state · ☘️.
+  - `+consume-and-refill` «Використані клітини зникають, порожні заповнюються» · entities/spawn · 🌳.
+  - `+rising-letter-tower` «Слово знімає нижній ряд вежі» · entities/move · 🌳.
+  - `+letter-crumble` «Літери поля підміняються з часом» · entities/state · ☘️.
+  - `+review-grid` «Подивитись поле раунду після кінця» · interface/results · ☘️.
   - `+packed-trie-dictionary` «Стиснений словник у малій памʼяті» · code/architecture · 🥈.
 
 ## Пропозиції до словників

@@ -99,9 +99,9 @@ date: 2026-11-09
 - **Осі варіацій**: набір операцій (+ / × / усі 4 / приховані / екзотичні) · повтор у клітці (дозволено / ні) · розмір клітки для −/÷ (2 / будь-який) · діапазон цифр (1…n / з 0 / відʼємні).
 
 ## Цікавинки для курсу
-- Перевірка латинського квадрата — 🌱.
-- Перевірка клітки з 4 операціями (−/÷ у будь-якому порядку для двох клітинок) — 🌱.
-- Перелік комбінацій клітки з урахуванням рядків/стовпців (генератор кортежів + фільтр) — 📎; як помічник кандидатів «M» + звуження — 🥉.
+- Перевірка латинського квадрата — ☘️.
+- Перевірка клітки з 4 операціями (−/÷ у будь-якому порядку для двох клітинок) — ☘️.
+- Перелік комбінацій клітки з урахуванням рядків/стовпців (генератор кортежів + фільтр) — 🌳; як помічник кандидатів «M» + звуження — 🥉.
 - Розвʼязувач: пропагація кандидатів кліток і рядків + backtracking — 🥇.
 - Генератор: випадковий латинський квадрат → випадкове розбиття на клітки → вибір операцій → перевірка єдиності розвʼязку — 👑.
 - Рівні складності за набором дедукцій, потрібних розвʼязувачу (як у Tatham), — 🥇.
@@ -110,8 +110,8 @@ date: 2026-11-09
 - Є: `markup-validity` ↔ дублікати в рядку/стовпці · `completion-detection`, `satisfy-constraints` · `cell-click`, `keyboard-controls`, `hover-highlight` · `pencil-marks` ↔ кандидати · `unique-puzzle-generation`, `difficulty-levels`, `difficulty-rating`, `level-solver` · `field-size-picker`, `game-settings` ↔ Custom · `rule-variants` ↔ Multiplication only · `undo-redo`, `seed-share`, `import-open-formats` ↔ game ID.
 - Перевикористано: `+auto-candidates` (з Sudoku) ↔ клавіша M · `+solve-into-undo` · `+sum-clue` (з Kakuro) ↔ «+»-клітки.
 - **Нема** → пропозиції карток:
-  - `+arith-cage` «Клітка з ціллю й операцією» · game-logic/constraints · 📎 · слот {ops: +|−|×|÷|hidden, repeat: allowed|forbidden} — KenKen, Killer (лише +, без повтору).
-  - `+latin-square` «Кожна цифра раз у рядку й стовпці» · game-logic/constraints · 🌱 — KenKen, Towers, Futoshiki, Sudoku без блоків.
+  - `+arith-cage` «Клітка з ціллю й операцією» · game-logic/constraints · 🌳 · слот {ops: +|−|×|÷|hidden, repeat: allowed|forbidden} — KenKen, Killer (лише +, без повтору).
+  - `+latin-square` «Кожна цифра раз у рядку й стовпці» · game-logic/constraints · ☘️ — KenKen, Towers, Futoshiki, Sudoku без блоків.
 
 ## Пропозиції до словників
 - `+cond:sum_eq` — сума групи = N (повтор з Kakuro).

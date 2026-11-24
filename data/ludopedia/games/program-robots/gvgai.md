@@ -139,7 +139,7 @@ TerminationSet:
 
 ## Цікавинки для курсу
 - Мінірушій VGDL: таблиця взаємодій «A × B → ефект» з текстового файла + рівень-матриця — 🥈 (дані замість коду, будь-яка аркада з одного рушія).
-- `undoAll` / `stepBack`: відкат тіку при забороненій колізії замість перевірки «чи можна» — 📎.
+- `undoAll` / `stepBack`: відкат тіку при забороненій колізії замість перевірки «чи можна» — 🌳.
 - Forward model: `copy()` + `advance()` і жадібний one-step агент — 🥉.
 - MCTS-агент з бюджетом 40 мс на хід — 🥇.
 - Генератор рівнів з фільтром «DoNothing не гине, найкращий агент виграє» — 🥇.
@@ -155,7 +155,7 @@ TerminationSet:
   - `+level-generator-agent` «Програма генерує рівні для заданої гри» · levels/generation · 🥇.
   - `+rule-generator-agent` «Програма генерує правила для заданих спрайтів» · levels/generation · 👑.
   - `+playability-constraints` «Фільтр рівня: агенти-тестери, покриття, довжина розвʼязку» · levels/solvability · 🥈.
-  - `+undo-whole-tick` «Заборонена колізія відкочує весь тік» · entities/legality · 📎.
+  - `+undo-whole-tick` «Заборонена колізія відкочує весь тік» · entities/legality · 🌳.
   - `+ai-mcts` «Monte Carlo Tree Search з бюджетом часу» · game-logic/opponent · 🥇.
   - `+agent-program-interface`, `+turn-time-limit` — підтвердження.
 

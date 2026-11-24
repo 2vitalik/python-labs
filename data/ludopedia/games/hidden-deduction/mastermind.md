@@ -95,8 +95,8 @@ date: 2026-11-02
 - **Осі варіацій**: відгук «агрегований (Mastermind) / позиційний (Wordle) / лише кількість спільних (Jotto)»; алфавіт «кольори / цифри / літери зі словником»; повтори «так / ні»; спроби «вільні / мусять бути сумісні (hard mode)»; шифрувальник «людина / випадковий / адверсарний (код не фіксований, обирає найгірший сумісний)».
 
 ## Цікавинки для курсу
-- Функція відгуку black/white з повторами (`min(count)` по кольорах) — 🌱 сама, 📎 з тестами на крайні випадки (RRBB vs RRRB).
-- Сітка рядів-спроб з палітрою й ключовими кілочками 2×2 — 📎 (UI, який легко зробити і в консолі, і в GUI).
+- Функція відгуку black/white з повторами (`min(count)` по кольорах) — ☘️ сама, 🌳 з тестами на крайні випадки (RRBB vs RRRB).
+- Сітка рядів-спроб з палітрою й ключовими кілочками 2×2 — 🌳 (UI, який легко зробити і в консолі, і в GUI).
 - Фільтр сумісних кодів («лишилось 37 можливих») + підказка — 🥉.
 - Алгоритм Кнута: мінімакс по 1296 кодах, старт 1122, ≤5 спроб — 🥇 (класичний перебір з оцінкою найгіршого розбиття).
 - Режим «я загадую — AI ламає» з показом ходу думок — 🥈.
@@ -106,13 +106,13 @@ date: 2026-11-02
 ## Мапа на каталог
 - Є: `cell-click` (слот/палітра) · `hot-seat` · `ai-opponent` + `ai-minimax` (Кнут) · `level-solver` (зламувач) · `difficulty-levels` + `game-settings` · `daily-puzzle` (Wordle) · `score-records` + `profile-stats` · `event-points` (очки шифрувальника) · `game-screen` / `end-screen` / `main-menu` / `settings-window` / `help-window` · `custom-window` (code-setter).
 - **Нема** → пропозиції карток:
-  - `+code-feedback-pegs` «Відгук на код: точні / неточні» · game-logic/constraints · 📎 · слот {feedback: aggregate|positional|common-count}.
-  - `+guess-row-board` «Дошка рядів-спроб» · interface/render · 📎 · слоти {rows, length}.
+  - `+code-feedback-pegs` «Відгук на код: точні / неточні» · game-logic/constraints · 🌳 · слот {feedback: aggregate|positional|common-count}.
+  - `+guess-row-board` «Дошка рядів-спроб» · interface/render · 🌳 · слоти {rows, length}.
   - `+consistent-guess-filter` «Фільтр сумісних кандидатів» · levels/solvability · 🥉.
   - `+knuth-minimax-solver` «Мінімакс-зламувач коду» · game-logic/opponent · 🥇 (дитина `ai-opponent`).
-  - `+hard-mode-reuse` «Спроба мусить використати відкрите» · game-logic/constraints · 📎.
-  - `+emoji-share-grid` «Шер результату емодзі» · interface/results · 🌱.
-  - `+code-setter-role` «Обмін ролей загадує/вгадує» · game-logic/opponent · 📎.
+  - `+hard-mode-reuse` «Спроба мусить використати відкрите» · game-logic/constraints · 🌳.
+  - `+emoji-share-grid` «Шер результату емодзі» · interface/results · ☘️.
+  - `+code-setter-role` «Обмін ролей загадує/вгадує» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+cond:consistent` — спроба сумісна з усіма попередніми відгуками (hard mode, фільтр кандидатів).

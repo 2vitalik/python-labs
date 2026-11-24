@@ -103,26 +103,26 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Інтерпретатор 11 команд з акумулятором і памʼяттю-плитками — 🥉.
-- `JUMP`-мітки й стрілки в лістингу — 📎.
-- Непряма адресація `[n]` — 📎.
+- `JUMP`-мітки й стрілки в лістингу — 🌳.
+- Непряма адресація `[n]` — 🌳.
 - Перевірка на випадкових входах з показом контрприкладу — 🥉.
-- Метрики size/speed і цілі начальника — 📎.
+- Метрики size/speed і цілі начальника — 🌳.
 - Анімація працівника, що ходить між inbox, плитками й outbox, синхронно з кроками — 🥈.
-- Текстовий формат програми для copy/paste + парсер — 📎.
+- Текстовий формат програми для copy/paste + парсер — 🌳.
 
 ## Мапа на каталог
 - Є в каталозі: `command-program` ↔ програма працівника; `sensor-predicates` ↔ `JUMP IF ZERO/NEGATIVE`; `step-execution` ↔ Step + підсвітка; `code-editor-window`; `drag-drop-piece` ↔ перетягування команд; `sequential-levels`, `level-unlock`, `level-select`; `tutorial-window`; `save-progress`; `game-screen`, `end-screen`.
 - **Нема** → пропозиції карток:
   - `+jump-labels` «Мітки й переходи замість циклів» · game-logic/program · 🥉 (вже з 7 Billion Humans).
-  - `+inbox-outbox-queues` «Вхідна й вихідна черги з очікуваним виходом» · game-logic/program · 📎.
-  - `+floor-memory-cells` «Нумеровані комірки памʼяті на полі» · entities/state · 📎.
-  - `+accumulator-hand` «Руки актора як єдиний регістр» · entities/state · 🌱.
-  - `+indirect-addressing` «Адреса з іншої комірки» · game-logic/program · 📎.
+  - `+inbox-outbox-queues` «Вхідна й вихідна черги з очікуваним виходом» · game-logic/program · 🌳.
+  - `+floor-memory-cells` «Нумеровані комірки памʼяті на полі» · entities/state · 🌳.
+  - `+accumulator-hand` «Руки актора як єдиний регістр» · entities/state · ☘️.
+  - `+indirect-addressing` «Адреса з іншої комірки» · game-logic/program · 🌳.
   - `+random-test-cases` · levels/solvability · 🥉 (з 7 Billion Humans).
-  - `+solution-metrics` · game-logic/score · 📎 (з 7 Billion Humans).
-  - `+runtime-error-stop` «Зупинка програми з поясненням помилки» · game-logic/lose · 📎.
+  - `+solution-metrics` · game-logic/score · 🌳 (з 7 Billion Humans).
+  - `+runtime-error-stop` «Зупинка програми з поясненням помилки» · game-logic/lose · 🌳.
   - `+hand-drawn-labels` «Малюнки-підписи до коду й памʼяті» · interface/input · 🥉.
-  - `+program-text-clipboard` «Програма текстом у буфер обміну» · levels/format · 📎.
+  - `+program-text-clipboard` «Програма текстом у буфер обміну» · levels/format · 🌳.
 
 ## Пропозиції до словників
 - `+effect:store(cell)` / `+effect:load(cell)` — запис/читання значення в комірку памʼяті актором (COPYTO/COPYFROM).

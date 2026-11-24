@@ -106,22 +106,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дерево технологій з передумовами (DAG, до 7 батьків) і незворотним вибором — 🥈.
-- Рафінерія, що працює лише біля родовища, і ручний збір грошей — 📎.
+- Рафінерія, що працює лише біля родовища, і ручний збір грошей — 🌳.
 - Add-on, що підсилює сусідні турелі (Scanner, shield) — 🥉 (сусідство + модифікатори).
 - Ворог, що оминає вежі й іде до бази (pathfinding з вагами «небезпеки») — 🥈.
-- Броня, яку пробиває лише прокачана зброя, + попередження за рівень наперед — 📎.
+- Броня, яку пробиває лише прокачана зброя, + попередження за рівень наперед — 🌳.
 
 ## Мапа на каталог
 - Є: `tower-placement` + `tower-range` · `enemy-waves` + `spawn-points` · `enemy-reached-base` ↔ командний центр · `round-currency` ↔ гроші з рафінерій · `shop-between-levels` + `shop-catalog` ↔ екран покупок · `in-round-upgrades` · `projectile-shot` · `explode-area` ↔ міни · `hp-damage` · `temporary-modes` ↔ оглушення Capacitor · `coverage-area` ↔ add-on поруч · `impassable-cells` ↔ барикади · `level-unlock` · `leaderboard` · `in-game-editor` · `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+tech-tree` «Дерево технологій з передумовами» · game-logic/economy · 🥈 · слот {prereqs}.
-  - `+resource-node-building` «Будівля лише біля родовища» · entities/legality · 📎 · слот {radius}.
-  - `+manual-collect` «Ручний збір виробленого» · game-logic/economy · 🌱.
-  - `+manual-reload` «Ручна перезарядка вежі» · entities/combat · 🌱.
+  - `+resource-node-building` «Будівля лише біля родовища» · entities/legality · 🌳 · слот {radius}.
+  - `+manual-collect` «Ручний збір виробленого» · game-logic/economy · ☘️.
+  - `+manual-reload` «Ручна перезарядка вежі» · entities/combat · ☘️.
   - `+adjacency-addon` «Add-on підсилює сусідні будівлі» · entities/state · 🥉.
-  - `+core-defense` «Ядро-база як ціль ворогів» · game-logic/lose · 🌱.
-  - `+no-respec` «Незворотний вибір апгрейдів» · game-logic/economy · 🌱.
-  - `+threat-forecast` «Попередження про загрозу наступного рівня» · interface/hud · 🌱.
+  - `+core-defense` «Ядро-база як ціль ворогів» · game-logic/lose · ☘️.
+  - `+no-respec` «Незворотний вибір апгрейдів» · game-logic/economy · ☘️.
+  - `+threat-forecast` «Попередження про загрозу наступного рівня» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:research_done` — завершено дослідження (відкриває будівлю).

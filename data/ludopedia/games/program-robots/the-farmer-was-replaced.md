@@ -116,7 +116,7 @@ date: 2026-11-02
 - Кактус: сортування свопами на 2D-сітці + ланцюгова жатва flood fill з n² — 🥇.
 - Лабіринт з куща: генерація ідеального лабіринту, скарб за `measure()`, повторне використання з видаленням стін — 🥇 (генерація + розвʼязувач).
 - Динозавр-змійка на дроні (хвіст, яблука, n² кісток) — 🥈.
-- Дерева з подвоєнням росту за сусіда → шахівниця — 📎.
+- Дерева з подвоєнням росту за сусіда → шахівниця — 🌳.
 - Гігантський гарбуз: злиття повного квадрата дозрілих + 20 % гниття — 🥉.
 - Мова, що розблоковується тех-деревом (цикли, функції, списки як апгрейди) — 👑 (власний інтерпретатор з вмиканням конструкцій).
 
@@ -124,15 +124,15 @@ date: 2026-11-02
 - Є: `move-4dir` · `impassable-cells` (огорожа лабіринту) · `inventory-items` · `round-currency` (урожай як валюта) · `in-round-upgrades` (Speed, Expand) · `maze-generation` · `body-queue` (хвіст динозавра) · `collect-quota` (ціни розблокувань) · `save-progress` · `leaderboard` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+tech-tree-unlock-language` «Конструкції мови відкриваються прогресією» · game-logic/economy · 👑.
-  - `+crop-growth-timer` «Рослина росте за випадковий час, вода прискорює» · entities/state · 📎 · слоти {min, max, water_mult}.
-  - `+torus-wrap` «Поле-тор» · entities/move · 🌱.
+  - `+crop-growth-timer` «Рослина росте за випадковий час, вода прискорює» · entities/state · 🌳 · слоти {min, max, water_mult}.
+  - `+torus-wrap` «Поле-тор» · entities/move · ☘️.
   - `+tick-cost-model` «Кожна операція програми коштує тіки» · code/architecture · 🥈.
-  - `+adjacency-growth-penalty` «Сусіди того ж виду сповільнюють ріст» · entities/state · 📎.
+  - `+adjacency-growth-penalty` «Сусіди того ж виду сповільнюють ріст» · entities/state · 🌳.
   - `+sort-by-swap` «Сортування сітки обмінами сусідів» · game-logic/constraints · 🥈.
   - `+giant-merge` «Повний квадрат дозрілих зливається в один обʼєкт» · entities/legality · 🥉.
   - `+multi-drone-spawn` «Запуск додаткових виконавців з функцією» · entities/spawn · 🥇.
   - `+command-program`, `+sensor-predicates`, `+user-procedures` — спільні для сімʼї.
-  - `+code-editor-window` · interface/menus · 🥉; `+external-editor-sync` «Код у файлах, підхоплення змін» · code/architecture · 📎.
+  - `+code-editor-window` · interface/menus · 🥉; `+external-editor-sync` «Код у файлах, підхоплення змін» · code/architecture · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:exec(cmd)` — спільний для сімʼї; `+trigger:grown(a)` — рослина дозріла (подія росту за таймером).

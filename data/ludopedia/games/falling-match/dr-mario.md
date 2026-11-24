@@ -84,21 +84,21 @@ date: 2026-11-02
 - **Осі варіацій**: ціль поля (нема / віруси / квота) · фігура (1×2 / L / 2×2) · звʼязок половинок після зникнення (розрив / нема) · умова (4 у лінію / група) · сміття (одинокі половинки / ряди).
 
 ## Цікавинки для курсу
-- Генерація стартового поля з N вірусів без готових ліній — 📎 (перегенерація або перевірка 3 в ряд при розстановці).
+- Генерація стартового поля з N вірусів без готових ліній — 🌳 (перегенерація або перевірка 3 в ряд при розстановці).
 - Капсула з двох половинок, що «розривається» при зникненні однієї — 🥉 (звʼязок пар як стан клітини).
 - Каскад з двома видами падіння (пара разом / одинока окремо) — 🥉.
-- Подвоєння очок за вірус у межах одного ходу × швидкість — 🌱.
+- Подвоєння очок за вірус у межах одного ходу × швидкість — ☘️.
 - Versus зі сміттям-половинками кольорів зчищених ліній — 🥉.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `multi-cell-size` (капсула 1×2) · `keyboard-controls` · `collect-all` / `destroy-all-enemies` (усі віруси) · `sequential-levels` · `difficulty-levels` (рівень + швидкість) · `progress-acceleration` · `event-points` · `combo-multiplier` · `score-records` · `game-pause` · `background-music` + `music-toggle` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+line-match-clear` «Зникнення лінії з N однакових» · entities/legality · 📎 · слоти {n: 3|4|5, dirs: 2|4}.
+  - `+line-match-clear` «Зникнення лінії з N однакових» · entities/legality · 🌳 · слоти {n: 3|4|5, dirs: 2|4}.
   - `+chain-reaction` «Ланцюгова реакція збігів» · game-logic/score · 🥉 (спільна з Puyo).
   - `+split-on-clear` «Розрив звʼязаної фігури» · entities/state · 🥉.
-  - `+next-queue` · interface/hud · 🌱 (спільна).
+  - `+next-queue` · interface/hud · ☘️ (спільна).
   - `+garbage-attack` · game-logic/opponent · 🥉 (спільна).
-  - `+virus-board-generation` «Стартове поле з цілей без готових збігів» · levels/generation · 📎 · слот {count}.
+  - `+virus-board-generation` «Стартове поле з цілей без готових збігів» · levels/generation · 🌳 · слот {count}.
 
 ## Пропозиції до словників
 - `+trigger:locked`, `+trigger:settled` — як у Tetris/Puyo.

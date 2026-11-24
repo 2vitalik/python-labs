@@ -148,26 +148,26 @@ date: 2026-11-23
 - **Осі варіацій**: рух — з того ж пулу мани, що й карти (DH) / лише картами (FiTS) / окремий крок (Hoplite) · ціна карти — фіксована / від стану ходу / від царства · смерть — HP / карта-прокляття в руці · структура — забіг (StS, FiTS) / відкритий світ із чекпойнтами (DH).
 
 ## Цікавинки для курсу
-- Спільний пул 5 мани на рух і карти, рух лише ортогонально по 1 мані — 📎 (один лічильник, дві витрати).
+- Спільний пул 5 мани на рух і карти, рух лише ортогонально по 1 мані — 🌳 (один лічильник, дві витрати).
 - Колода / рука / скидання з повним скиданням руки й перетасовкою, ліміт 15–20 карт — 🥉.
 - Таймінгові ключові слова First / Still / Last і ціна від стану ходу (Furious Strike, Defensive Swing) — 🥈: треба вести історію ходу й перераховувати ціни на кожну дію.
-- Сміттєві карти ворогів: Doomed (смерть, якщо не скинуто), Mind Glare (займає слот), Blinded (скинути за ману) — 📎.
+- Сміттєві карти ворогів: Doomed (смерть, якщо не скинуто), Mind Glare (займає слот), Blinded (скинути за ману) — 🌳.
 - Реакції духів: равлик ховається за Block, щука контратакує або ривком проходить крізь Ро й підставляє спину, павук стрибає через фігури — 🥉 (таблиця «подія → реакція»).
 - Гай-чекпойнт: відпочинок лікує, конвертує валюту без скасування й відроджує світ — 🥉 (стан світу + скидання до знімка).
-- Ціни карт за царством + дерево навичок на кожне царство — 📎.
+- Ціни карт за царством + дерево навичок на кожне царство — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ рух як тура · `impassable-cells` ↔ каміння · `hp-damage` · `status-effects` / `temporary-modes` ↔ отрута, заморозка, Weak, Block · `melee-vs-ranged` ↔ карти впритул / з мін. дальністю · `line-of-sight-attack` ↔ каміння блокує атаки · `threat-range` ↔ рух ворога під портретом · `telegraphed-intents` ↔ знак «!» · `hover-highlight` ↔ огляд карти й ворога · `destroy-all-enemies` · `spawner-entity` ↔ закликачі лікувальників · `checkpoint` + `respawn` ↔ гай · `map-window` · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+action-points` «Пул дій на хід» · game-logic/economy · 🌱 · {mana: 5, move_cost: 1} — є в корпусі.
+  - `+action-points` «Пул дій на хід» · game-logic/economy · ☘️ · {mana: 5, move_cost: 1} — є в корпусі.
   - `+deck-draw` · `+deck-builder` · `+card-keywords` · `+junk-cards` · `+knockback` · `+retaliation` · `+facing-hit-bonus` · `+status-stacks` · `+crafting-recipes` · `+skill-tree` · `+equip-loadout` · `+deployment-phase` · `+fast-travel-points` · `+overworld-travel` · `+boss-fight` — уже в корпусі.
-  - `+spirit-card-on-kill` «Вбивство дає тимчасову карту на цей хід» · game-logic/economy · 📎.
-  - `+dynamic-card-cost` «Ціна карти від стану ходу» · game-logic/economy · 📎 · {base, per: cards_played | block_stacks}.
+  - `+spirit-card-on-kill` «Вбивство дає тимчасову карту на цей хід» · game-logic/economy · 🌳.
+  - `+dynamic-card-cost` «Ціна карти від стану ходу» · game-logic/economy · 🌳 · {base, per: cards_played | block_stacks}.
   - `+rest-resets-world` «Відпочинок лікує й відроджує ворогів» · levels/progression · 🥉 — багаття soulslike.
-  - `+realm-card-cost` «Карти старих зон дорожчають» · game-logic/economy · 🌱 · {delta}.
-  - `+realm-gauge` «Шкала зони від улюбленої дії» · game-logic/score · 📎 · {action, reward}.
-  - `+poison-trail` «Ворог лишає небезпечний слід» · entities/spawn · 📎.
-  - `+quest-card-burden` «Квест-предмет у колоді забороняє телепорт» · game-logic/economy · 🌱.
+  - `+realm-card-cost` «Карти старих зон дорожчають» · game-logic/economy · ☘️ · {delta}.
+  - `+realm-gauge` «Шкала зони від улюбленої дії» · game-logic/score · 🌳 · {action, reward}.
+  - `+poison-trail` «Ворог лишає небезпечний слід» · entities/spawn · 🌳.
+  - `+quest-card-burden` «Квест-предмет у колоді забороняє телепорт» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:attacked` — сутність стала ціллю атаки (щука контратакує, равлик ховається).

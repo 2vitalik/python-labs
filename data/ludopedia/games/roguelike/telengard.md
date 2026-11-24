@@ -138,27 +138,27 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Хеш-генерація кімнати з (x, y, z): поле, яке не зберігається, але однакове щоразу; сусіди ділять межі — 🥉.
-- Тайм-аут ходу: `idle(5 s)` → Stay, а в бою — пропуск удару — 🌱.
-- Фази ходу «зустріч → здобич → особливість → команда» з імовірностями й формулами рівня/HP монстра — 📎.
-- Вертикальні «особливості» з різною логікою: яма (кидок DEX), ліфт (неминуче вгору), телепорт (формула + ланцюг 20 %), куб (вибір рівня + 20 % випадку) — 📎 за всі.
-- CHR як «соціальний» стат: ельф лікує, гобіт краде, дракон дарує — шанс від одного числа — 🌱.
-- Закляття Teleport з перевіркою дальності `√(dx² + dy² + 5dz²) ≤ 5·рівень` — 🌱.
+- Тайм-аут ходу: `idle(5 s)` → Stay, а в бою — пропуск удару — ☘️.
+- Фази ходу «зустріч → здобич → особливість → команда» з імовірностями й формулами рівня/HP монстра — 🌳.
+- Вертикальні «особливості» з різною логікою: яма (кидок DEX), ліфт (неминуче вгору), телепорт (формула + ланцюг 20 %), куб (вибір рівня + 20 % випадку) — 🌳 за всі.
+- CHR як «соціальний» стат: ельф лікує, гобіт краде, дракон дарує — шанс від одного числа — ☘️.
+- Закляття Teleport з перевіркою дальності `√(dx² + dy² + 5dz²) ≤ 5·рівень` — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` (межі-стіни) · `fog-of-war` (огляд найближчих кімнат) · `stairs-levels` · `teleport` (пасток-телепортів) / `teleport-one-way` (куби) · `hp-damage` · `unit-xp-skills` · `inventory-items` / `item-pickup` · `round-currency` (золото) · `thief` (гобіт) · `status-effects` (сон, параліч, висмоктування) · `temporary-modes` (Invisibility, Fear, Levitation, Time Stop) · `player-death` · `permadeath` · `save-game` · `cheat-codes` (SV) · `keyboard-controls` · `state-as-data` (мапа як функція).
 - Вже пропоновані: `+town-hub` (корчма) · `+random-encounter` · `+altar-sacrifice` · `+exp-doubling-by-level` · `+coordinate-teleport` (як у Wizardry).
 - **Нема** → пропозиції карток:
   - `+hash-room-generation` «Кімната обчислюється з координат: хеш → біти стін і особливість» · levels/generation · 🥉.
-  - `+idle-auto-turn` «Нема вводу N секунд → гра робить хід за гравця» · game-logic/opponent · 🌱.
-  - `+encounter-roll` «Шанс зустрічі на хід + кидок класу монстра» · entities/spawn · 🌱.
-  - `+gold-to-xp` «Золото міняється на досвід у безпечному місці» · game-logic/economy · 🌱.
-  - `+pit-fall-check` «Яма: кидок спритності — впав чи спустився сам» · entities/interact · 🌱.
-  - `+forced-elevator` «Клітина неминуче переносить на рівень вище» · entities/interact · 🌱.
-  - `+level-choice-portal` «Портал, де гравець вводить номер рівня» · entities/interact · 🌱.
-  - `+random-feature-effect` «Особливість кімнати з випадковим ефектом (фонтан, трон)» · entities/interact · 📎.
-  - `+level-drain` «Ворог забирає рівень досвіду» · entities/state · 📎.
-  - `+charisma-reactions` «Стат героя змінює реакцію монстрів» · entities/state · 🌱.
-  - `+save-at-inn` «Збереження лише в безпечному місці» · game-logic/save · 🌱.
+  - `+idle-auto-turn` «Нема вводу N секунд → гра робить хід за гравця» · game-logic/opponent · ☘️.
+  - `+encounter-roll` «Шанс зустрічі на хід + кидок класу монстра» · entities/spawn · ☘️.
+  - `+gold-to-xp` «Золото міняється на досвід у безпечному місці» · game-logic/economy · ☘️.
+  - `+pit-fall-check` «Яма: кидок спритності — впав чи спустився сам» · entities/interact · ☘️.
+  - `+forced-elevator` «Клітина неминуче переносить на рівень вище» · entities/interact · ☘️.
+  - `+level-choice-portal` «Портал, де гравець вводить номер рівня» · entities/interact · ☘️.
+  - `+random-feature-effect` «Особливість кімнати з випадковим ефектом (фонтан, трон)» · entities/interact · 🌳.
+  - `+level-drain` «Ворог забирає рівень досвіду» · entities/state · 🌳.
+  - `+charisma-reactions` «Стат героя змінює реакцію монстрів» · entities/state · ☘️.
+  - `+save-at-inn` «Збереження лише в безпечному місці» · game-logic/save · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:room_feature(kind)` — герой у кімнаті з особливістю (фаза «особливість»).

@@ -115,25 +115,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Тайл з висотами 4 кутів: схил/обрив/сідло, «гірський» інструмент — 🥉.
-- Доріжки з автозʼєднанням (маска 4 сусідів → спрайт) — 🌱.
-- Черга як FIFO на ланцюжку тайлів від входу атракціону — 📎.
+- Доріжки з автозʼєднанням (маска 4 сусідів → спрайт) — ☘️.
+- Черга як FIFO на ланцюжку тайлів від входу атракціону — 🌳.
 - Конструктор колії: шматок з вхідним і вихідним станом (напрям, нахил, банк), перевірка колізій по висоті — 🥈.
 - Рейтинг атракціону з геометрії: G-сили, спуски, інверсії, пороги-штрафи — 🥈 (симуляція потяга).
-- Гість з потребами й вибором атракціону за бажаною інтенсивністю — 📎.
+- Гість з потребами й вибором атракціону за бажаною інтенсивністю — 🌳.
 - Пошук шляху з бюджетом кроків і перехресть, евристика відстані — 🥇 (обмежений A*/DFS з відомими артефактами).
 
 ## Мапа на каталог
 - Є: `height-levels` (тайли з висотою; кути — глибше) · `multi-cell-size` (атракціони N×N) · `impassable-cells` · `cell-click` + `drag-drop-piece` + `hover-highlight` · `chase-bfs` (пошук шляху гостя) · `random-walk` (блукання) · `round-currency` · `game-pause` · `save-game` + `save-multi-slot` · `objective-text` + `status-panel` · `sequential-levels` + `level-unlock` · `minimap-radar` (?) · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+corner-heights` «Висота в кутах тайла: схили й обриви» · entities/legality · 🥉 (Populous, OpenTTD — родичі).
-  - `+queue-line` «Черга-доріжка FIFO до обʼєкта» · entities/move · 📎 · слоти {capacity, join_rule}.
+  - `+queue-line` «Черга-доріжка FIFO до обʼєкта» · entities/move · 🌳 · слоти {capacity, join_rule}.
   - `+track-builder` «Колія зі шматків зі станом кінця» · entities/legality · 🥈.
   - `+ride-ratings` «Рейтинг споруди з її геометрії й оточення» · game-logic/score · 🥈.
-  - `+agent-needs` «Агенти з потребами обирають ціль» · entities/state · 📎.
-  - `+land-rights` «Тайли: власні / право будови / чужі» · entities/legality · 🌱.
-  - `+breakdown-repair` «Поломка за ймовірністю, лагодить агент» · entities/state · 📎.
+  - `+agent-needs` «Агенти з потребами обирають ціль» · entities/state · 🌳.
+  - `+land-rights` «Тайли: власні / право будови / чужі» · entities/legality · ☘️.
+  - `+breakdown-repair` «Поломка за ймовірністю, лагодить агент» · entities/state · 🌳.
   - `+pathfind-budget` «Пошук шляху з бюджетом кроків» · entities/move · 🥇.
-  - `+litter-cleanup` «Сміття від агентів, прибиральники» · entities/spawn · 📎.
+  - `+litter-cleanup` «Сміття від агентів, прибиральники» · entities/spawn · 🌳.
   - `+drag-build-line`, `+entity-rotate`, `+town-builder` — уже пропоновані іншими.
 
 ## Пропозиції до словників

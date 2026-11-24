@@ -111,10 +111,10 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+portal-rotate-reflect` «Портал повертає/віддзеркалює обʼєкт» · entities/interact · 🥈 · слоти {deg: 90|180|270, mirror: bool}.
   - `+portal-through-portal` «Портал — рухомий обʼєкт, проходить крізь інші портали» · entities/interact · 🥇.
-  - `+portal-toggle-by-wire` «Портал вмикається/вимикається сигналом» · entities/interact · 📎.
+  - `+portal-toggle-by-wire` «Портал вмикається/вимикається сигналом» · entities/interact · 🌳.
   - `+ghost-preview-through-portal` «Превʼю обʼєкта на виході порталу» · interface/hud · 🥉.
-  - `+magnet-hold` «Магніт тримає, доки є сигнал» · entities/interact · 📎.
-  - `+level-side-challenges` «Опційні виклики рівня (без X, на час)» · game-logic/score · 🌱.
+  - `+magnet-hold` «Магніт тримає, доки є сигнал» · entities/interact · 🌳.
+  - `+level-side-challenges` «Опційні виклики рівня (без X, на час)» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:reflect(a, axis)` — віддзеркалити сутність/фігуру (бракує поруч із `rotate`).

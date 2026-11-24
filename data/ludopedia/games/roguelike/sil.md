@@ -149,28 +149,28 @@ date: 2026-11-09
 - **Осі варіацій**: звідки досвід (вбивства / зустрічі й спуск / ідентифікація / нема досвіду — Cave Noire); що тисне час (голод / годинник min depth / таймер рівня); бій (детермінований — Desktop Dungeons / прозорі кістки — Sil / прихований шанс — NetHack); стелс (радіус шуму — Brogue / протиставлені кидки щохід — Sil).
 
 ## Цікавинки для курсу
-- Протиставлені кидки «навичка+1d20 проти навички+1d20» + кістки шкоди мінус кістки захисту — 📎 (дві формули, але дуже прозора модель бою).
+- Протиставлені кидки «навичка+1d20 проти навички+1d20» + кістки шкоди мінус кістки захисту — 🌳 (дві формули, але дуже прозора модель бою).
 - Alertness як лічильник: щохід perception проти stealth з відстанню звуку й дверима — 🥉 (BFS звуку по мапі + стани сну/unwary/alert).
 - Мораль монстрів з десятком модифікаторів і трьома стійками — 🥈 (таблиця + поведінка втечі «якнайдалі від гравця»).
-- Досвід за перше побачене з затуханням для однотипних — 🌱.
-- Годинник min depth: «назад не можна, з часом — і на рівень вище» — 📎.
+- Досвід за перше побачене з затуханням для однотипних — ☘️.
+- Годинник min depth: «назад не можна, з часом — і на рівень вище» — 🌳.
 - Реакції Flanking / Controlled Retreat / Zone of Control — 🥉 (перевірка геометрії «до і після ходу»).
-- Штраф за оточення з різною вагою для протилежних боків — 📎.
+- Штраф за оточення з різною вагою для протилежних боків — 🌳.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `keyboard-controls` · `console-render` · `dungeon-generation` · `stairs-levels` (сходи/шахти) · `fog-of-war` · `hp-damage` · `melee-vs-ranged` · `projectile-shot` (стріли, кидки) · `status-effects` (отрута, кровотеча, оглушення 3 ступенів) · `item-identification` · `hunger-clock` · `permadeath` · `inventory`, `inventory-items`, `inventory-limit` (вага → повільність) · `destructible-blocks` (прокопати завал) · `unit-xp-skills` (XP → навички, без рівнів) · `message-log` · `tutorial-window` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+xp-for-discovery` «Досвід за перше побачене / глибину / ідентифікацію, а не лише вбивства» · game-logic/progression · 🌱 · слоти {sources, decay}.
+  - `+xp-for-discovery` «Досвід за перше побачене / глибину / ідентифікацію, а не лише вбивства» · game-logic/progression · ☘️ · слоти {sources, decay}.
   - `+stealth-alertness` «Лічильник пильності монстра: perception проти stealth щохід» · entities/ai · 🥉 · слоти {noise, distance, doors}.
-  - `+light-level` «Рівень освітлення клітини як модифікатор правил» · entities/state · 📎.
-  - `+opposed-skill-roll` «Протиставлений кидок навичка+кістка проти навичка+кістка» · game-logic/combat · 🌱.
-  - `+dice-protection` «Броня кидає кістки захисту, віднімає від шкоди» · game-logic/combat · 🌱.
-  - `+surround-penalty` «Штраф захисту за кількість сусідніх ворогів» · entities/combat · 📎.
+  - `+light-level` «Рівень освітлення клітини як модифікатор правил» · entities/state · 🌳.
+  - `+opposed-skill-roll` «Протиставлений кидок навичка+кістка проти навичка+кістка» · game-logic/combat · ☘️.
+  - `+dice-protection` «Броня кидає кістки захисту, віднімає від шкоди» · game-logic/combat · ☘️.
+  - `+surround-penalty` «Штраф захисту за кількість сусідніх ворогів» · entities/combat · 🌳.
   - `+morale-flee` «Мораль ворога: нападає / хитрує / тікає» · entities/ai · 🥈.
-  - `+forced-descent` «Мінімальна глибина росте з часом» · levels · 📎.
+  - `+forced-descent` «Мінімальна глибина росте з часом» · levels · 🌳.
   - `+reaction-attacks` «Вільний удар за геометрію руху (фланг, відступ, зона контролю)» · entities/combat · 🥉.
   - `+forge-crafting` «Кування з ціною в досвіді/статах на станції» · entities/items · 🥈.
-  - `+song-upkeep` «Пісня-аура: щохід ціна в voice і шум» · entities/state · 📎.
+  - `+song-upkeep` «Пісня-аура: щохід ціна в voice і шум» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:noticed(monster, player)` — монстр перейшов у alert (зручніше за `counter(alertness, >=, 0)`).

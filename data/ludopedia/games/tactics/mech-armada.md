@@ -90,25 +90,25 @@ date: 2026-11-09
   - **ціна**: одна валюта / дві (будівництво vs дослідження) / мета-валюта між забігами.
 
 ## Цікавинки для курсу
-- Юніт = композиція трьох частин; параметри збираються з частин — 📎 (класична задача ООП: композиція замість спадкування).
+- Юніт = композиція трьох частин; параметри збираються з частин — 🌳 (класична задача ООП: композиція замість спадкування).
 - Патерн руху від шасі (ноги / павук / гусениці / реактивне) з прохідністю за типом місцевості — 🥉.
-- Ресурс на мапі, який можна втратити, якщо ворог дійде першим — 🌱.
-- Шкода, що переходить між місіями, і розбирання меха на частину вартості — 🌱.
-- Ціна дослідження, що росте з кожним відкриттям — 🌱.
+- Ресурс на мапі, який можна втратити, якщо ворог дійде першим — ☘️.
+- Шкода, що переходить між місіями, і розбирання меха на частину вартості — ☘️.
+- Ціна дослідження, що росте з кожним відкриттям — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `ai-opponent` · `reachable-highlight` / `threat-range` · `impassable-cells` ↔ місцевість · `destroy-all-enemies` ↔ Eliminate · `permadeath` ↔ кінець забігу · `shop-between-levels` ↔ дослідження · `round-currency` ↔ Energy/Credits · `mode-select` ↔ Run / Sandbox.
 - **Нема** → пропозиції карток:
   - `+modular-unit-builder` «Юніт збирається з частин» · entities/state · 🥉 · слот {slots: [chassis, body, weapon]}.
-  - `+part-slots` «Корпус задає кількість слотів зброї» · entities/state · 📎.
-  - `+movement-pattern-by-part` «Патерн руху задає частина» · entities/legality · 📎.
+  - `+part-slots` «Корпус задає кількість слотів зброї» · entities/state · 🌳.
+  - `+movement-pattern-by-part` «Патерн руху задає частина» · entities/legality · 🌳.
   - `+terrain-move-cost` (вже в черзі) — тут прохідність за типом шасі.
   - `+turn-limit-survive` (з Into the Breach) — Survive 5 раундів.
   - `+run-meta-carry` (вже в черзі) — Meta-Energy між забігами.
-  - `+hp-carryover` «HP зберігається між місіями» · entities/state · 🌱.
-  - `+scrap-refund` «Розібрати юніт — частина вартості назад» · game-logic/economy · 🌱.
-  - `+rising-research-cost` «Кожне дослідження дорожче» · game-logic/economy · 🌱.
-  - `+map-pickup-race` «Ресурс на мапі, який може забрати ворог» · entities/interact · 🌱.
+  - `+hp-carryover` «HP зберігається між місіями» · entities/state · ☘️.
+  - `+scrap-refund` «Розібрати юніт — частина вартості назад» · game-logic/economy · ☘️.
+  - `+rising-research-cost` «Кожне дослідження дорожче» · game-logic/economy · ☘️.
+  - `+map-pickup-race` «Ресурс на мапі, який може забрати ворог» · entities/interact · ☘️.
   - `+procedural-levels` «Процедурна тактична мапа» · levels/generation · 🥇.
 
 ## Пропозиції до словників

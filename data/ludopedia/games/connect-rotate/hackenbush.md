@@ -96,21 +96,21 @@ date: 2026-11-09
 - Осі варіацій: **хто що ріже** — усі все (Green) / кожен свій колір (Blue-Red) / змішано · **поле** — стебла / дерева / графи з циклами · **скінченність** — скінченна / нескінченна дошка · **мета** — normal play (останній хід виграє) / misère.
 
 ## Цікавинки для курсу
-- Каскад «відірване від землі зникає»: BFS від землі після кожного зрізу — 📎.
-- Значення стебла Blue-Red за двійковим правилом і сума незалежних частин → хто виграє — 📎.
+- Каскад «відірване від землі зникає»: BFS від землі після кожного зрізу — 🌳.
+- Значення стебла Blue-Red за двійковим правилом і сума незалежних частин → хто виграє — 🌳.
 - Green Hackenbush на деревах: colon principle (nim-сума гілок знизу вгору) і ідеальний AI — 🥉; з циклами (fusion principle) — 🥇.
 - Значення довільної Blue-Red позиції через {L | R} і «найпростіше число між» з мемоізацією — 🥇.
 - Редактор позицій: точки, ребра, кольори, земля, збереження в текстовий формат — 🥈.
-- Wizard-підказка значення біля курсора — 🌱 поверх готового розвʼязувача.
+- Wizard-підказка значення біля курсора — ☘️ поверх готового розвʼязувача.
 - Генератор «складних» розфарбувань за метрикою Davis — 🥈.
 
 ## Мапа на каталог
 - Є: `hot-seat` ↔ Manual; `turn-enforcement`; `ai-opponent` + `ai-minimax` ↔ ідеальний AI з повного аналізу; `cell-click` ↔ клік по ребру; `hover-highlight` ↔ wizard-підказка біля ребра; `no-moves-left` ↔ поразка без ходу; `connectivity-check` ↔ звʼязок із землею; `rule-variants` ↔ Green / Blue-Red / Blue-Red-Green; `level-solver` ↔ повний аналіз позиції; `difficulty-rating` ↔ оцінка розфарбувань; `in-game-editor` + `editor-palette` + `editor-draw-tools` + `editor-erase` + `editor-playtest` ↔ режими редагування й Play; `save-game` ↔ `.hack`; `undo-step` ↔ Take Back Move; `restart-level` ↔ Reset Game; `tutorial-window`, `help-window`, `settings-window`, `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+edge-cut-cascade` «Зріз ребра: усе, що втратило звʼязок із коренем, зникає» · entities/interact · 📎.
+  - `+edge-cut-cascade` «Зріз ребра: усе, що втратило звʼязок із коренем, зникає» · entities/interact · 🌳.
   - `+game-value-sum` «Значення позиції як число; сума незалежних частин» · game-logic/opponent · 🥉.
   - `+nim-reduction` «Зведення до Nim (Sprague–Grundy, colon / fusion)» · game-logic/opponent · 🥇.
-  - `+value-hint` «Підказка: значення позиції після кожного можливого ходу» · game-logic/difficulty · 🌱 (поверх розвʼязувача).
+  - `+value-hint` «Підказка: значення позиції після кожного можливого ходу» · game-logic/difficulty · ☘️ (поверх розвʼязувача).
 
 ## Пропозиції до словників
 - `+role:node` / `+role:edge` — вершина й ребро графа як сутності (підтвердження: Shannon, Sim).

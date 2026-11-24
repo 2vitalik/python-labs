@@ -116,24 +116,24 @@ date: 2026-11-09
 - Родичі: [ice-sliding-puzzles](ice-sliding-puzzles.md), [pengo](pengo.md), [tomb-of-the-mask](tomb-of-the-mask.md), [hitman-go](hitman-go.md) (копи-охоронці, шум-приманка), [helltaker](helltaker.md).
 
 ## Цікавинки для курсу
-- Ковзання до упору, де ціль-жертва — і перешкода, і обʼєкт удару — 🌱: Inertia з одним новим `if`.
-- Втеча жертви від сусіда з подальшою смертю в небезпеці (другий «ковзний» актор) — 📎.
+- Ковзання до упору, де ціль-жертва — і перешкода, і обʼєкт удару — ☘️: Inertia з одним новим `if`.
+- Втеча жертви від сусіда з подальшою смертю в небезпеці (другий «ковзний» актор) — 🌳.
 - Коп «бачить» лише сусідню клітину перед собою, вбивається ззаду/збоку + SWAT із лінією і темрявою — 🥉 (орієнтація як стан + умова з боку удару).
-- Шафа, що падає на сусідню клітину й давить — 📎.
+- Шафа, що падає на сусідню клітину й давить — 🌳.
 - Парні телефони: дзвінок кличе найближчого в рядку/стовпці — 🥉 (вибір найближчого + рух до цілі).
 - Розвʼязувач рівня BFS по станах (позиція вбивці + множина живих + стан світла) — 🥈.
-- QTE-смуга з таймінгом як нагорода між рівнями — 🌱.
+- QTE-смуга з таймінгом як нагорода між рівнями — ☘️.
 
 ## Мапа на каталог
 - Є: `inertia-slide` ↔ ковзання до упору; `move-4dir` + `keyboard-controls` + `swipe-gestures` ↔ ввід; `impassable-cells` ↔ стіни/дерева; `destroy-all-enemies` ↔ «убити всіх жертв»; `reach-exit` ↔ портал; `player-death` + `environment-death` ↔ вода, вогонь, дірки; `line-of-sight-attack` ↔ SWAT/мисливці; `teleport-pair` ↔ телепорти; `undo-redo` ↔ перемотка; `sequential-levels` + `level-select` + `level-unlock` ↔ касети; `shop-window` + `avatar-picker` ↔ магазин вбивць.
 - **Нема** → пропозиції карток:
-  - `+flee-player` (вже пропонована DROD) «Сутність тікає від гравця» · entities/move · 📎 · слот {trigger: adjacent|sight, mode: slide|step}.
-  - `+topple-crush` «Меблі падають на сусідню клітину й давлять» · entities/interact · 📎.
+  - `+flee-player` (вже пропонована DROD) «Сутність тікає від гравця» · entities/move · 🌳 · слот {trigger: adjacent|sight, mode: slide|step}.
+  - `+topple-crush` «Меблі падають на сусідню клітину й давлять» · entities/interact · 🌳.
   - `+noise-lure` (Hitman GO) — телефонний дзвінок кличе найближчого.
   - `+lights-off-stealth` «Вимкнене світло вимикає виявлення» · entities/state · 🥉 · слот {sees_in_dark: kinds}.
-  - `+must-not-kill` «Сутність, загибель якої = поразка» · game-logic/lose · 🌱 — коти.
+  - `+must-not-kill` «Сутність, загибель якої = поразка» · game-logic/lose · ☘️ — коти.
   - `+paid-hint` (Chuzzle, Mekorama) · слот {levels: hint|full_solution}.
-  - `+qte-finisher` «QTE-смуга з таймінгом після рівня» · game-logic/score · 🌱.
+  - `+qte-finisher` «QTE-смуга з таймінгом після рівня» · game-logic/score · ☘️.
   - `+hard-mode` — NC-17-версії рівнів; `+character-classes` — 5 класів вбивць сиквела.
 
 ## Пропозиції до словників

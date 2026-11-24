@@ -112,26 +112,26 @@ date: 2026-11-23
   - **кількість**: окремі вороги / множник xN на клітині.
 
 ## Цікавинки для курсу
-- Детермінований бій «удари до смерті» з формулою й превʼю шкоди до бою — 📎 (`hp-damage` + чиста функція).
+- Детермінований бій «удари до смерті» з формулою й превʼю шкоди до бою — 🌳 (`hp-damage` + чиста функція).
 - Знакова MAG: дві стихії в одній змінній, вразливість за знаком, ворота за знаком, скрол ×(−1) і ×2 — 🥉 (мала модель, багато наслідків для маршруту).
 - Підказка «скільки ще ресурсу зріже один удар ворога» (обернена формула з цілочисельним діленням) — 🥉.
-- Клік-шлях A* з непрохідними предметами/ворогами, де ціль робиться прохідною на час пошуку — 📎.
+- Клік-шлях A* з непрохідними предметами/ворогами, де ціль робиться прохідною на час пошуку — 🌳.
 - Undo/redo як стек подій із `do/undo` для кожного типу (Move, Battle, Collect, Unlock, Use…) і збереження як той самий стек — 🥈.
-- Множник xN на клітині замість N копій сутності — 🌱.
+- Множник xN на клітині замість N копій сутності — ☘️.
 - Розвʼязувач/оптимізатор максимального рахунку (пошук по станах: зібрані/переможені + MAG/Steam/HP) — 👑 (відкрита задача: найкращий рахунок у спільноти росте).
 
 ## Мапа на каталог
 - Є: `move-4dir`, `keyboard-controls`, `cell-click`, `path-preview`, `hover-highlight` · `hp-damage` · `key-and-door` (Key/Lock) · `destructible-blocks` (Pickaxe) · `item-pickup`, `inventory`, `inventory-items` · `impassable-cells` · `reach-exit` · `event-points` · `undo-redo`, `undo-unlimited`, `redo`, `restart-level` · `save-multi-slot`, `state-string` (експорт сейва) · `game-screen`, `tutorial-window` · звук: `sound-effects`, `background-music`, `volume-control`, `music-toggle`.
 - **Нема** → пропозиції карток:
-  - `+deterministic-combat` «Бій-формула без рандому» · entities/combat · 📎 — є пропозиція з Magic Tower.
-  - `+damage-preview` «Превʼю шкоди до бою» · interface/hud · 🌱.
+  - `+deterministic-combat` «Бій-формула без рандому» · entities/combat · 🌳 — є пропозиція з Magic Tower.
+  - `+damage-preview` «Превʼю шкоди до бою» · interface/hud · ☘️.
   - `+signed-polarity-stat` «Стат зі знаком: дві протилежні стихії в одному числі» · entities/state · 🥉 · слоти {pos_name, neg_name}.
-  - `+stat-gate` «Ворота за значенням стату» · entities/legality · 🌱 · слот {cond: >0|<0|≥n}.
-  - `+stack-multiplier` «Множник xN на клітині» · entities/state · 🌱.
-  - `+click-to-path` «Клік → автошлях A* до цілі» · interface/input · 📎.
-  - `+shield-first-hits` «Щит гасить перші N ударів» · entities/combat · 🌱; `+flat-armor` «Броня віднімає з кожного удару» · entities/combat · 🌱.
-  - `+fight-refusal` «Смертельний бій заборонено» · game-logic/legality · 🌱.
-  - `+adaptive-music` «Музика за станом гри» · audio · 📎; `+move-history` «Історія ходів текстом» · interface/hud · 🌱.
+  - `+stat-gate` «Ворота за значенням стату» · entities/legality · ☘️ · слот {cond: >0|<0|≥n}.
+  - `+stack-multiplier` «Множник xN на клітині» · entities/state · ☘️.
+  - `+click-to-path` «Клік → автошлях A* до цілі» · interface/input · 🌳.
+  - `+shield-first-hits` «Щит гасить перші N ударів» · entities/combat · ☘️; `+flat-armor` «Броня віднімає з кожного удару» · entities/combat · ☘️.
+  - `+fight-refusal` «Смертельний бій заборонено» · game-logic/legality · ☘️.
+  - `+adaptive-music` «Музика за станом гри» · audio · 🌳; `+move-history` «Історія ходів текстом» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+effect:fight` — авто-бій до смерті одного (повтор з Magic Tower → кандидат на ⏳).

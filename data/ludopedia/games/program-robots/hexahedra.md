@@ -110,18 +110,18 @@ date: 2026-11-23
 - Куб як 6 граней: обертання куба переставляє панелі, збіг зі специфікацією за розгорткою — 🥈 (групи поворотів куба).
 - Детермінована симуляція + перемотка назад: знімки стану на кожен крок — 🥈.
 - Виявлення зіткнень кубів на 3D-сітці з точкою провалу — 🥉.
-- Три метрики й гістограми результатів гравців — 📎.
-- Розгалуження лазером «влучив у свій колір» — 📎 (трасування променя по 3D-сітці — 🥉).
+- Три метрики й гістограми результатів гравців — 🌳.
+- Розгалуження лазером «влучив у свій колір» — 🌳 (трасування променя по 3D-сітці — 🥉).
 
 ## Мапа на каталог
 - Є: `command-program` ↔ доріжки; `sensor-predicates` ↔ лазер, ваги, сенсор панелі; `step-execution` ↔ крок, Run To Here, пауза; `code-editor-window` ↔ доріжки біля станцій; `beam-tracing` ↔ лазер; `teleport` ↔ телепорт; `cell-transform` ↔ фарбування / підпал; `rewind` ↔ колесо часу; `restart-level`; `drag-drop-piece` ↔ пристрої й команди; `sequential-levels` + `level-select`; `in-game-editor` + `editor-undo` + `editor-playtest` + `level-exchange` ↔ редактор і Workshop; `leaderboard` + `profile-stats` ↔ гістограми й друзі; `game-screen`, `end-screen`.
 - **Нема** → пропозиції карток:
   - `+workstation-tracks` «Станція з кількома доріжками команд» · game-logic/program · 🥉.
   - `+track-shift-branch` «Перехід на сусідню доріжку як гілка» · game-logic/program · 🥉.
-  - `+await-input` «Команда чекає предмет» · game-logic/program · 📎.
-  - `+cube-panels` «Обʼєкт із 6 гранями-панелями» · entities/state · 🥈; `+panel-paint` · 📎; `+cube-merge-split` «Злити / розібрати куби» · entities/interact · 🥉; `+payload-add` · 🌱.
-  - `+weight-branch` «Розгалуження за вагою з порогом» · game-logic/program · 📎.
-  - `+run-to-here` «Виконати до вибраної команди» · game-logic/program · 📎; `+time-wheel` «Колесо часу з перемоткою» · interface/input · 🥉.
+  - `+await-input` «Команда чекає предмет» · game-logic/program · 🌳.
+  - `+cube-panels` «Обʼєкт із 6 гранями-панелями» · entities/state · 🥈; `+panel-paint` · 🌳; `+cube-merge-split` «Злити / розібрати куби» · entities/interact · 🥉; `+payload-add` · ☘️.
+  - `+weight-branch` «Розгалуження за вагою з порогом» · game-logic/program · 🌳.
+  - `+run-to-here` «Виконати до вибраної команди» · game-logic/program · 🌳; `+time-wheel` «Колесо часу з перемоткою» · interface/input · 🥉.
   - Повтори: `+collision-halt`, `+wrong-output-fail`, `+solution-metrics`, `+metric-histograms` (Opus Magnum, Infinifactory), `+workshop-sharing` (A=B), `+narrative-scenes`.
 
 ## Пропозиції до словників

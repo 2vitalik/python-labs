@@ -114,23 +114,23 @@ date: 2026-11-09
 - Автохідник зі сходинкою рівно в 1 блок і реакціями «тікає / завмирає» — 🥉 (автомат з кількома тригерами-стимулами).
 - Tetris-шар (падаючий блок під керуванням, фіксація в рельєф, програш на стелі) над платформерним шаром — 🥉.
 - Підвезти героя на ще падаючому блоці (сутність-платформа, що сама рухається під керуванням) — 🥈.
-- Вода, що підіймається, і предмет, що її зупиняє, — 📎.
-- Ворог Gacha-kun, що ламає блоки, як «гумка» для гравця — 🌱; замурований ворог випадає з респавну — 📎.
-- Двері з різним бонусом і різною наступною стадією — 📎 (граф стадій).
+- Вода, що підіймається, і предмет, що її зупиняє, — 🌳.
+- Ворог Gacha-kun, що ламає блоки, як «гумка» для гравця — ☘️; замурований ворог випадає з респавну — 🌳.
+- Двері з різним бонусом і різною наступною стадією — 🌳 (граф стадій).
 
 ## Мапа на каталог
 - Є: `gravity-fall` ↔ блоки й герой · `move-auto` ↔ Гуссун · `cursor-place` ↔ куди впаде блок · `explode-area` ↔ бомби · `bomb-fuse` ↔ Bakuhatsu-kun (випадковий запал) · `touch-death` + `environment-death` + `player-death` ↔ вороги, шипи, вода · `reach-exit` · `random-walk` ↔ Hinotama · `chase-player` ↔ Fuu-kun · `spawner-entity` ↔ Yoyo-kun з блоків · `respawn` ↔ вороги повертаються · `item-pickup` + `temporary-modes` ↔ предмети · `event-points` · `level-select` · `carrier-platform` ↔ падаючий блок везе героя.
 - **Нема** → пропозиції карток:
   - `+auto-walker-guide` (вже пропонована) — тут {control: drop-pieces}.
-  - `+step-climb-one` «Автомат лізе лише на сходинку висотою 1» · entities/move · 🌱.
-  - `+scare-away` «Новий блок поруч — автомат розвертається й тікає» · entities/move · 📎; `+fear-freeze` «Вибух поруч — завмирає» · entities/state · 🌱.
+  - `+step-climb-one` «Автомат лізе лише на сходинку висотою 1» · entities/move · ☘️.
+  - `+scare-away` «Новий блок поруч — автомат розвертається й тікає» · entities/move · 🌳; `+fear-freeze` «Вибух поруч — завмирає» · entities/state · ☘️.
   - `+ride-falling-piece` «Падаючий керований блок підвозить/штовхає сутність» · entities/interact · 🥈.
   - `+rising-hazard-front` (вже пропонована) — вода знизу.
-  - `+top-out-lose` «Стос до стелі — програш» · game-logic/lose · 🌱.
-  - `+block-breaker-enemy` «Ворог, що ламає блок, який на нього впав» · entities/interact · 🌱.
-  - `+trap-removes-respawn` «Замурований ворог виключається з респавну» · entities/spawn · 📎.
-  - `+branching-exits` «Кілька виходів — різний бонус і різна наступна стадія» · levels/progression · 📎.
-  - `+collect-for-life` «N зібраних — додаткове життя» · game-logic/score · 🌱.
+  - `+top-out-lose` «Стос до стелі — програш» · game-logic/lose · ☘️.
+  - `+block-breaker-enemy` «Ворог, що ламає блок, який на нього впав» · entities/interact · ☘️.
+  - `+trap-removes-respawn` «Замурований ворог виключається з респавну» · entities/spawn · 🌳.
+  - `+branching-exits` «Кілька виходів — різний бонус і різна наступна стадія» · levels/progression · 🌳.
+  - `+collect-for-life` «N зібраних — додаткове життя» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:raise_level` — рівень води/лави підіймається на крок (Gussun, Pac-Man 256 — фронт небезпеки).

@@ -140,26 +140,26 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Типи підлоги як **окремий шар** клітини (лід, вода, вогонь, конвеєр) + черевики-«дозволи», що скасовують ефект — 🥈 (два шари поля + інвентар дозволів).
-- Сімейство «впершись → поворот» для ворогів: 7 поведінок із одного параметра — 🥉 за сімʼю, кожна дитина 📎.
+- Сімейство «впершись → поворот» для ворогів: 7 поведінок із одного параметра — 🥉 за сімʼю, кожна дитина 🌳.
 - Кнопка → пара-ціль (toggle-стіни, клон-машина, пастка, танки): одна механіка `switch→target` з 4 видами наслідків — 🥈.
-- Блок у воду → земля: трансформація клітини наслідком взаємодії двох сутностей — 📎 (картка `cell-transform` є).
-- Пароль рівня як прогресія без збереження стану — 🌱, але гарний приклад вікна.
+- Блок у воду → земля: трансформація клітини наслідком взаємодії двох сутностей — 🌳 (картка `cell-transform` є).
+- Пароль рівня як прогресія без збереження стану — ☘️, але гарний приклад вікна.
 - Два набори правил як налаштування гри (MS/Lynx) — 🥇, якщо студент реалізує обидві поведінки за перемикачем.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` (стіни, тонкі стіни) · `floor-types` (лід/вода/вогонь/силова) · `key-and-door` · `push-object` · `inventory-items` (черевики, ключі) · `item-pickup` · `collect-quota` (чипи → розетка) · `reach-exit` · `time-out` · `touch-death` · `environment-death` · `teleport-pair` · `cell-transform` · `inertia-slide` (лід) · `level-select` + `score-records` + `time-bonus` + `event-points` · `game-pause` · `music-toggle` · `help-window` · `splash-screen`.
 - **Нема** → пропозиції карток:
   - `+wall-follower` «Ворог тримається стіни» · entities/move · 🥉 · слот {side: left|right} — жук/парамеція.
-  - `+turn-when-blocked` «Поворот при упорі» · entities/move · 📎 · слот {turn: left|right|reverse|random|stop} — куля/планер/рожева куля/ходок/танк (сімʼя з `enemy-patrol`).
+  - `+turn-when-blocked` «Поворот при упорі» · entities/move · 🌳 · слот {turn: left|right|reverse|random|stop} — куля/планер/рожева куля/ходок/танк (сімʼя з `enemy-patrol`).
   - `+button-toggle` «Кнопка перемикає стан цілей» · entities/interact · 🥉 · слот {targets: text} — зелена кнопка/toggle-стіни, синя/танки.
   - `+clone-machine` «Клон-машина за кнопкою» · entities/spawn · 🥉 — спавн копії при натисканні.
-  - `+trap-release` «Пастка і кнопка звільнення» · entities/interact · 📎.
-  - `+popup-wall` «Прохід один раз» · entities/legality · 🌱.
-  - `+fake-wall` «Стіна-обманка» · entities/legality · 🌱 · слот {reveal: on_touch|never}.
-  - `+thief` «Злодій забирає предмети» · entities/interact · 📎.
-  - `+hint-tile` «Клітина-підказка» · interface/hud · 🌱.
-  - `+permit-item` «Предмет-дозвіл на тип підлоги» · entities/state · 📎 — черевики як скасування ефекту (дитина `inventory`).
-  - `+level-password` «Вхід на рівень за паролем» · interface/menus (#window) · 🌱.
+  - `+trap-release` «Пастка і кнопка звільнення» · entities/interact · 🌳.
+  - `+popup-wall` «Прохід один раз» · entities/legality · ☘️.
+  - `+fake-wall` «Стіна-обманка» · entities/legality · ☘️ · слот {reveal: on_touch|never}.
+  - `+thief` «Злодій забирає предмети» · entities/interact · 🌳.
+  - `+hint-tile` «Клітина-підказка» · interface/hud · ☘️.
+  - `+permit-item` «Предмет-дозвіл на тип підлоги» · entities/state · 🌳 — черевики як скасування ефекту (дитина `inventory`).
+  - `+level-password` «Вхід на рівень за паролем» · interface/menus (#window) · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:enter` — сутність стала на клітину типу (лід, вода, силова підлога); відрізняється від `contact`, бо друга сторона — плитка-шар, а не сутність.

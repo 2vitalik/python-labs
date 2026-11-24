@@ -91,18 +91,18 @@ date: 2026-11-19
 - **Осі варіацій**: поворотів на зʼєднання (0 / ≤ 1 / ≤ 2) · перетини (заборонені / дозволені поза вузлами) · кратність (1 / 2) · заборонені пари кінців (рівні числа — Magnetic) · ціль (одна мережа / групи).
 
 ## Цікавинки для курсу
-- Обхід лінії від кружка до кружка з лічильником поворотів — 🌱.
-- Ступінь кружка й «≥ 1» для кружка без числа — 🌱.
-- Звʼязність мережі (BFS по кружках через лінії) — 📎.
-- Кандидати-зʼєднання: пряма або дві L-траєкторії для пари кружків, перевірка вільних клітинок і перетинів — 📎.
+- Обхід лінії від кружка до кружка з лічильником поворотів — ☘️.
+- Ступінь кружка й «≥ 1» для кружка без числа — ☘️.
+- Звʼязність мережі (BFS по кружках через лінії) — 🌳.
+- Кандидати-зʼєднання: пряма або дві L-траєкторії для пари кружків, перевірка вільних клітинок і перетинів — 🌳.
 - Розвʼязувач: вибір підмножини L-шляхів без перетинів зі ступенями й звʼязністю (Hashi з геометрією) — 🥇.
-- Варіанти Magnetic і Crossing як перемикачі в налаштуваннях — 🌱 кожен.
+- Варіанти Magnetic і Crossing як перемикачі в налаштуваннях — ☘️ кожен.
 
 ## Мапа на каталог
 - Є: `satisfy-constraints`, `completion-detection`, `markup-validity` · `path-drawing` ↔ лінія протяжкою · `edge-marking` ↔ хрестики на межах · `connectivity-check` ↔ одна мережа · `conflict-highlight` · `undo-redo` · `in-game-editor`, `import-open-formats`, `keyboard-controls` ↔ редактор і URL.
 - Перевикористано: `+bend-limited-path` (Shisen-Sho; слот max_turns: 1) · `+valence-bonds` (Sokobond: число = скільки зʼєднань) · `+crossing-detection` · `+wildcard-clue` (кружок без числа, ≥ 1) · `+trial-mode`.
 - **Нема** → пропозиції карток:
-  - `+link-pair-ban` «Заборонені пари кінців лінії» · game-logic/constraints · 🌱 · слот {ban: equal-numbers | white-black | same-colour} — Magnetic Ichimaga, [Coffee Milk](coffee-milk.md), Shirokuro-link.
+  - `+link-pair-ban` «Заборонені пари кінців лінії» · game-logic/constraints · ☘️ · слот {ban: equal-numbers | white-black | same-colour} — Magnetic Ichimaga, [Coffee Milk](coffee-milk.md), Shirokuro-link.
 
 ## Пропозиції до словників
 - `+cond:path_turns` — повтор (Shisen-Sho): поворотів на шляху ≤ N; тут N = 1.

@@ -88,25 +88,25 @@ date: 2026-11-09
 - **Осі варіацій «Lode Runner у 3D»:** подача (плоска сітка / ізометрія з поверхами / спіраль на вежі / воксельна 2D); що 3D ламає (напрямки керування, видимість — силові поля, стрибки лише на кутах); мета рівня (усе золото + вихід / квота + портал).
 
 ## Цікавинки для курсу
-- Обмеження на копання (не під себе, не в прохід шириною 1) — 🌱.
-- Бомби з кількома патернами вибуху, що шкодять і собі — 📎.
+- Обмеження на копання (не під себе, не в прохід шириною 1) — ☘️.
+- Бомби з кількома патернами вибуху, що шкодять і собі — 🌳.
 - Ізометрична сітка з поверхами: координати → екран і діагональне керування — 🥉.
 - Рівень на спіралі навколо вежі (циліндрична сітка) — 🥈.
-- Квота золота активує портал + карти відкривають світи — 🌱.
+- Квота золота активує портал + карти відкривають світи — ☘️.
 
 ## Мапа на каталог
 - Є: `dig-hole` · `hole-refill` · `ladder-climb` · `gravity-fall` · `collect-all` (LR2) · `collect-quota` (LR 3-D) · `reach-exit` · `chase-player` · `touch-death` · `explode-area` · `inventory-items` · `in-game-editor` · `level-unlock` · `world-map`.
 - **Нема** → пропозиції карток:
   - `+iso-grid-movement` «Рух по ізометричній сітці з поверхами» · interface/render · 🥉.
-  - `+dig-restrictions` «Де копати не можна» · entities/legality · 🌱.
-  - `+blast-patterns` «Бомби з різною формою вибуху» · entities/combat · 📎 (дитина `explode-area`).
-  - `+disguise-item` «Маскування: вороги не переслідують» · entities/state · 📎.
-  - `+block-morph` «Предмет змінює тип блока» · entities/interact · 🌱.
-  - `+tripwire-trap` «Розтяжка запускає механізм» · entities/interact · 🌱.
-  - `+invisible-force-field` «Невидима стіна» · entities/legality · 🌱.
-  - `+corner-only-jump` «Стрибок лише з певних клітин» · entities/move · 🌱.
+  - `+dig-restrictions` «Де копати не можна» · entities/legality · ☘️.
+  - `+blast-patterns` «Бомби з різною формою вибуху» · entities/combat · 🌳 (дитина `explode-area`).
+  - `+disguise-item` «Маскування: вороги не переслідують» · entities/state · 🌳.
+  - `+block-morph` «Предмет змінює тип блока» · entities/interact · ☘️.
+  - `+tripwire-trap` «Розтяжка запускає механізм» · entities/interact · ☘️.
+  - `+invisible-force-field` «Невидима стіна» · entities/legality · ☘️.
+  - `+corner-only-jump` «Стрибок лише з певних клітин» · entities/move · ☘️.
   - `+spiral-tower-level` «Рівень-спіраль навколо вежі» · levels/format · 🥈.
-  - `+card-unlocks-world` «N колекційних предметів відкривають світ» · levels/progression · 🌱.
+  - `+card-unlocks-world` «N колекційних предметів відкривають світ» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+cond:width(cell, n)` — ширина проходу в клітинах (LR2: копати не можна в прохід шириною 1).

@@ -96,9 +96,9 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Фідбек із дублікатами (два проходи: спочатку green, потім yellow з лічильником залишку) — 🥉: класична пастка, наївна версія фарбує зайві копії.
-- Hard mode як валідатор спроби проти всієї історії підказок — 📎: збирання обмежень і перевірка з людським повідомленням.
-- Клавіатура зі станами (максимум за пріоритетом) — 🌱: похідний стан від історії спроб.
-- Share-сітка емодзі + серії й гістограма спроб — 📎: статистика між сесіями й «спойлер-вільний» експорт.
+- Hard mode як валідатор спроби проти всієї історії підказок — 🌳: збирання обмежень і перевірка з людським повідомленням.
+- Клавіатура зі станами (максимум за пріоритетом) — ☘️: похідний стан від історії спроб.
+- Share-сітка емодзі + серії й гістограма спроб — 🌳: статистика між сесіями й «спойлер-вільний» експорт.
 - Absurdle: адверсарій, що групує ~2 300 кандидатів у ≤243 патерни і вибирає найбільшу групу — 🥈: чистий алгоритм над словником.
 - Розвʼязувач/«WordleBot»: вибір спроби з максимальною ентропією (очікуване зменшення множини) — 🥇.
 - Squardle: фідбек одночасно по рядку й стовпцю з 6 кольорами — 🥈 (2D-узагальнення правила дублікатів).
@@ -107,13 +107,13 @@ date: 2026-11-02
 - Є: `daily-puzzle` ↔ слово дня · `keyboard-controls` ↔ введення літер · `cell-click` ↔ тап по екранній клавіатурі · `completion-detection` ↔ рядок з 5 зелених · `profile-stats` ↔ статистика · `save-progress` ↔ серії між днями · `end-screen` · `game-screen` · `help-window` · `settings-window` · `theme-select` ↔ темна тема · `event-effects` ↔ перевертання плиток, «трясіння» рядка.
 - **Нема** → пропозиції карток:
   - `+letter-feedback` «Позиційний кольоровий фідбек спроби» · game-logic/constraints · 🥉 · слоти {duplicates: count-limited|naive} — Wordle, Mastermind.
-  - `+word-validation` «Перевірка слова за словником» · game-logic/constraints · 🌱 · слоти {list: file} — Wordle, Scrabble, Letterpress.
-  - `+hard-mode` «Hard mode: спроба мусить враховувати підказки» · game-logic/difficulty · 📎.
-  - `+keyboard-state` «Клавіатура зі станами літер» · interface/hud · 🌱.
-  - `+share-result` «Поширення результату емодзі-сіткою» · interface/results · 🌱.
-  - `+streak-stats` «Серії днів і розподіл результатів» · interface/results · 📎 (дитина `profile-stats`).
+  - `+word-validation` «Перевірка слова за словником» · game-logic/constraints · ☘️ · слоти {list: file} — Wordle, Scrabble, Letterpress.
+  - `+hard-mode` «Hard mode: спроба мусить враховувати підказки» · game-logic/difficulty · 🌳.
+  - `+keyboard-state` «Клавіатура зі станами літер» · interface/hud · ☘️.
+  - `+share-result` «Поширення результату емодзі-сіткою» · interface/results · ☘️.
+  - `+streak-stats` «Серії днів і розподіл результатів» · interface/results · 🌳 (дитина `profile-stats`).
   - `+adversarial-answer` «Адверсарне загадування (Absurdle)» · game-logic/opponent · 🥈.
-  - `+multi-board` «Одна спроба — кілька полів одночасно (Quordle)» · game-logic/constraints · 📎 · слоти {boards: int, guesses: int}.
+  - `+multi-board` «Одна спроба — кілька полів одночасно (Quordle)» · game-logic/constraints · 🌳 · слоти {boards: int, guesses: int}.
   - `+grid-word-feedback` «Фідбек по рядку й стовпцю (Squardle)» · game-logic/constraints · 🥈.
 
 ## Пропозиції до словників

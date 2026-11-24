@@ -105,18 +105,18 @@ date: 2026-11-09
 - Гравітація для предметів довільної форми з каскадом падінь після кожного кроку — 🥉.
 - Різниця «впало на рибку» ↔ «лежить на рибці»: треба памʼятати, чи предмет падав цього тіку — 🥈.
 - Хто тримає купу: граф опори «предмет → на чому стоїть», смерть малої під сталлю навіть через проміжні предмети — 🥈.
-- Ланцюгове штовхання кількох предметів з перевіркою сили — 📎.
+- Ланцюгове штовхання кількох предметів з перевіркою сили — 🌳.
 - Розвʼязувач (BFS по станах двох рибок і предметів) — 🥇.
 
 ## Мапа на каталог
 - Є: `move-4dir`, `keyboard-controls` ↔ стрілки; `party-switch` ↔ Space; `push-object` ↔ зсув; `gravity-fall` ↔ падіння предметів; `multi-cell-size` ↔ предмети-фігури; `impassable-cells` ↔ скелі; `environment-death` + `player-death` ↔ предмет упав на рибку; `unsolvable-states` ↔ глухий кут після незворотного падіння; `reach-exit` ↔ проріз; `undo-redo`, `redo`, `restart-level`; `save-single-slot` ↔ F2/F3; `world-map`; `move-counter`; `help-window`, `settings-window`; `background-music`, `sound-effects`, `movement-animation`, `idle-animation` ↔ мешканці.
 - **Нема** → пропозиції карток:
-  - `+strength-classes` «Клас сили аватара: що він може рухати» · entities/legality · 📎 · слот {classes}.
+  - `+strength-classes` «Клас сили аватара: що він може рухати» · entities/legality · 🌳 · слот {classes}.
   - `+carry-on-back` «Ноша: предмет лежить на аватарі й рухається з ним» · entities/interact · 🥉.
-  - `+push-chain` «Штовхання ряду предметів одним ходом» · entities/legality · 📎.
+  - `+push-chain` «Штовхання ряду предметів одним ходом» · entities/legality · 🌳.
   - `+all-must-exit` (Kwirk) — вийти мають усі аватари.
   - `+rest-vs-impact` «Удар падінням вбиває, спокійна вага — ні» · entities/death · 🥉.
-  - `+level-banter` «Персонажі коментують рівень і дії» · interface/sound · 🌱.
+  - `+level-banter` «Персонажі коментують рівень і дії» · interface/sound · ☘️.
 
 ## Пропозиції до словників
 - `+cond:strength` — сила сутності ≥ вага того, що рухається (рибки, сила в Strength-пазлах).

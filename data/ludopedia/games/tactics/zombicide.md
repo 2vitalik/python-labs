@@ -123,25 +123,25 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Граф зон замість сітки + пряма лінія видимості на вулицях і «одна кімната вглиб» у будинках — 🥉.
 - Алгоритм зомбі (атака → видимий → найгучніша зона, найкоротший шлях, розщеплення групи при рівності) — 🥉; з вирівнюванням складу групи — 🥈.
-- Шум як «запах»: жетони на зонах, вцілілий = 1 шум, зняття в кінці раунду — 📎.
-- Danger level за найсильнішим героєм обирає рядок карти спавну — 📎 (динамічна складність одним рядком таблиці).
-- Пріоритет цілей при стрільбі з friendly fire — 🌱.
-- Поріг шкоди проти броні (1/2/3), зайве згорає — 🌱.
-- Ціна виходу з зони = +1 дія за зомбі — 🌱.
+- Шум як «запах»: жетони на зонах, вцілілий = 1 шум, зняття в кінці раунду — 🌳.
+- Danger level за найсильнішим героєм обирає рядок карти спавну — 🌳 (динамічна складність одним рядком таблиці).
+- Пріоритет цілей при стрільбі з friendly fire — ☘️.
+- Поріг шкоди проти броні (1/2/3), зайве згорає — ☘️.
+- Ціна виходу з зони = +1 дія за зомбі — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ 2 рани · `melee-vs-ranged` ↔ дальність 0 vs min–max · `line-of-sight-attack` · `spawn-points` ↔ зони спавну · `spawn-schedule` ↔ щораунду · `weighted-spawn` ↔ колода · `reinforcements` · `speed-per-type` ↔ Runner 2 дії · `chase-bfs` ↔ найкоротший шлях · `key-and-door` · `item-pickup` + `inventory-items` + `inventory-limit` (5 карт, 2 руки) · `unit-xp-skills` · `explode-area` ↔ Молотов · `player-death`.
 - **Нема** → пропозиції карток:
   - `+zone-graph-board` «Поле з зон замість клітин» · board/topology · 🥉.
-  - `+noise-attraction` «Шум притягує ворогів» · entities/move · 📎 · слоти {decay: end_of_round}.
-  - `+danger-level-spawn` «Спавн за рівнем найсильнішого героя» · game-logic/difficulty · 📎 · слоти {levels: [7, 19, 43]}.
-  - `+spawn-card-deck` «Колода спавну з рядками складності» · entities/spawn · 📎.
-  - `+extra-activation` «Додаткова активація типу ворогів» · entities/spawn · 🌱.
+  - `+noise-attraction` «Шум притягує ворогів» · entities/move · 🌳 · слоти {decay: end_of_round}.
+  - `+danger-level-spawn` «Спавн за рівнем найсильнішого героя» · game-logic/difficulty · 🌳 · слоти {levels: [7, 19, 43]}.
+  - `+spawn-card-deck` «Колода спавну з рядками складності» · entities/spawn · 🌳.
+  - `+extra-activation` «Додаткова активація типу ворогів» · entities/spawn · ☘️.
   - `+group-split` «Група ворогів ділиться на рівних шляхах» · entities/move · 🥉.
-  - `+target-priority` «Фіксований пріоритет цілей + friendly fire» · entities/combat · 🌱.
-  - `+exit-cost-per-enemy` «Вихід із зони коштує дій за ворогів» · entities/legality · 🌱.
-  - `+dice-hit-threshold` «Кубик ≥ точність = влучання» · entities/combat · 🌱.
-  - `+damage-threshold-armor` «Поріг шкоди для типу ворога» · entities/combat · 🌱.
+  - `+target-priority` «Фіксований пріоритет цілей + friendly fire» · entities/combat · ☘️.
+  - `+exit-cost-per-enemy` «Вихід із зони коштує дій за ворогів» · entities/legality · ☘️.
+  - `+dice-hit-threshold` «Кубик ≥ точність = влучання» · entities/combat · ☘️.
+  - `+damage-threshold-armor` «Поріг шкоди для типу ворога» · entities/combat · ☘️.
   - `+dual-wield`, `+craft-combine`, `+vehicle-drive`, `+room-reveal` (з HeroQuest), `+search-action` (з HeroQuest), `+action-points`, `+modular-board` (з Descent), `+coop-shared-win`, `+mission-objectives`.
 
 ## Пропозиції до словників

@@ -102,22 +102,22 @@ date: 2026-11-09
 - Родичі: Columns, Puyo Puyo, Magical Drop (`magical-drop`).
 
 ## Цікавинки для курсу
-- Горизонтальна трійка з перестановкою кольорів замість обертання — 🌱.
-- Звʼязні групи 4+ (flood fill) з каскадом після осідання — 📎.
-- Ланцюг ≥ 8 → зважена рулетка бонусів → слоти під трьома кнопками — 📎.
-- Три бонус-блоки: колір (усі такого кольору), стовпець, хрест — 🌱 кожен, 📎 разом.
-- Moke: мертвий ряд, який прибирає лише ланцюг (окремий тип клітини з особливим правилом очищення) — 📎.
+- Горизонтальна трійка з перестановкою кольорів замість обертання — ☘️.
+- Звʼязні групи 4+ (flood fill) з каскадом після осідання — 🌳.
+- Ланцюг ≥ 8 → зважена рулетка бонусів → слоти під трьома кнопками — 🌳.
+- Три бонус-блоки: колір (усі такого кольору), стовпець, хрест — ☘️ кожен, 🌳 разом.
+- Moke: мертвий ряд, який прибирає лише ланцюг (окремий тип клітини з особливим правилом очищення) — 🌳.
 - Tower: інвертована межа (тримати стек вище лінії) + випадкові перешкоди — 🥉 (баланс).
 
 ## Мапа на каталог
 - Є: `gravity-fall`; `keyboard-controls` ↔ хрестовина й кнопки; `next-queue` ↔ майбутня трійка; `chain-reaction` ↔ каскади; `blast-wave` ↔ Bomb Block хрестом; `inventory-items` ↔ збережені бонуси під кнопками; `event-points`; `score-records` + `leaderboard` ↔ локальні рекорди; `time-out` ↔ етапи Story на час; `mode-select`; `sequential-levels` + `world-map` ↔ 17 етапів Story на мапі; `progress-acceleration` ↔ Endless.
 - Уже пропоновані: `+connected-group-pop` (n = 4), `+bonus-roulette`, `+stored-power-up`, `+color-clear-special` (Mad Block), `+mission-objectives`.
 - **Нема** → пропозиції карток:
-  - `+horizontal-trio-reorder` «Падає рядок із 3; лише зсув і перестановка» · entities/move · 🌱.
-  - `+column-drill-block` «Блок пробиває стовпець донизу» · entities/combat · 🌱.
-  - `+dead-row-blocker` «Ворожий блок мертвить цілий ряд» · entities/interact · 📎.
-  - `+chain-only-clear` «Клітини, які прибирає лише ланцюг» · entities/interact · 📎.
-  - `+inverted-danger-line` «Програш, коли стек нижче лінії» · game-logic/lose · 🌱.
+  - `+horizontal-trio-reorder` «Падає рядок із 3; лише зсув і перестановка» · entities/move · ☘️.
+  - `+column-drill-block` «Блок пробиває стовпець донизу» · entities/combat · ☘️.
+  - `+dead-row-blocker` «Ворожий блок мертвить цілий ряд» · entities/interact · 🌳.
+  - `+chain-only-clear` «Клітини, які прибирає лише ланцюг» · entities/interact · 🌳.
+  - `+inverted-danger-line` «Програш, коли стек нижче лінії» · game-logic/lose · ☘️.
 
 ## Пропозиції до словників
 - `+effect:clear_color` — знищити всі клітини кольору (вже пропонувалось у `bejeweled`, `columns`; тут — Mad Block).

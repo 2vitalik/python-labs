@@ -107,26 +107,26 @@ date: 2026-11-09
 - Осі: **радіус впливу** — лише сусіди (Islanders, Backpack Hero) / квадрат 5×5 (Kairosoft) / дорожня мережа (Factory Town) · **знак** — лише бонус / бонус і штраф · **кому** — всім / за сегментами гостей.
 
 ## Цікавинки для курсу
-- Зона впливу 5×5 і таблиця пар «будівля × будівля → ±для сегментів» — 📎.
-- Вид як сума значень пейзажу в зоні із сезонним модифікатором — 🌱.
-- Ефект джерела як «рецепт сусідства»: набір будівель у зоні відкриває нову властивість — 📎.
-- Гість іде в найближчі заклади до свого номера — 📎 (BFS/відстань).
-- Предмет діє на весь тип будівель — 🌱.
+- Зона впливу 5×5 і таблиця пар «будівля × будівля → ±для сегментів» — 🌳.
+- Вид як сума значень пейзажу в зоні із сезонним модифікатором — ☘️.
+- Ефект джерела як «рецепт сусідства»: набір будівель у зоні відкриває нову властивість — 🌳.
+- Гість іде в найближчі заклади до свого номера — 🌳 (BFS/відстань).
+- Предмет діє на весь тип будівель — ☘️.
 - Періодичний рейтинг за голосами + розблокування за порогами — 🥉.
 
 ## Мапа на каталог
 - Є: `cursor-place` · `multi-cell-size` · `cell-click` · `hover-highlight` · `coverage-area` (зона 5×5) · `round-currency` · `shop-catalog` + `shop-window` · `in-round-upgrades` (насіння) · `level-unlock` · `popup-text` · `status-panel` · `save-game` + `save-autosave` · `game-pause`.
 - **Нема** → пропозиції карток:
-  - `+compat-pairs` «Таблиця сумісності пар будівель у зоні: ±для сегментів» · entities/state · 📎.
-  - `+seasonal-modifier` «Значення тайла залежить від сезону/часу доби» · entities/state · 🌱.
-  - `+recipe-unlock-by-neighbors` «Набір сусідів відкриває властивість» · entities/state · 📎.
+  - `+compat-pairs` «Таблиця сумісності пар будівель у зоні: ±для сегментів» · entities/state · 🌳.
+  - `+seasonal-modifier` «Значення тайла залежить від сезону/часу доби» · entities/state · ☘️.
+  - `+recipe-unlock-by-neighbors` «Набір сусідів відкриває властивість» · entities/state · 🌳.
   - `+guest-segments` «Гості за сегментами з окремим задоволенням» · game-logic/economy · 🥉.
-  - `+periodic-ranking` «Рейтинг за голосами за розкладом» · game-logic/score · 📎.
-  - `+investment-unlock` «Інвестиція з умовою відкриває контент» · game-logic/economy · 🌱.
-  - `+type-wide-upgrade` «Апгрейд діє на всі будівлі типу» · game-logic/economy · 🌱.
-  - `+monthly-upkeep` «Утримання за будівлю щомісяця» · game-logic/economy · 🌱.
-  - `+calendar-events` «Події календаря змінюють потік гостей» · game-logic/waves · 🌱.
-  - `+new-game-plus` «Перенесення частини прогресу в нове проходження» · game-logic/save · 🌱.
+  - `+periodic-ranking` «Рейтинг за голосами за розкладом» · game-logic/score · 🌳.
+  - `+investment-unlock` «Інвестиція з умовою відкриває контент» · game-logic/economy · ☘️.
+  - `+type-wide-upgrade` «Апгрейд діє на всі будівлі типу» · game-logic/economy · ☘️.
+  - `+monthly-upkeep` «Утримання за будівлю щомісяця» · game-logic/economy · ☘️.
+  - `+calendar-events` «Події календаря змінюють потік гостей» · game-logic/waves · ☘️.
+  - `+new-game-plus` «Перенесення частини прогресу в нове проходження» · game-logic/save · ☘️.
   - Повтори: `+adjacency-score`, `+radius-scoring` (Islanders), `+adjacency-buff` (Backpack Hero), `+agent-needs`.
 
 ## Пропозиції до словників

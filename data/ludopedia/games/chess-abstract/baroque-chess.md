@@ -97,25 +97,25 @@ date: 2026-11-09
 - **Осі варіацій**: як береться жертва (заходом · затиском · відходом · перестрибом · перехрестям з королем · копією способу жертви) · аура фігури (нема · параліч сусідів) · множинні взяття (так · лише перша жертва) · розстановка (фіксована · з вибором симетрії).
 
 ## Цікавинки для курсу
-- Custodial capture (затиск) з чотирма напрямками — 📎.
+- Custodial capture (затиск) з чотирма напрямками — 🌳.
 - Withdrawal (взяття відходом) і long leap з кількома жертвами — 🥉: взяття не на клітині приходу.
 - Координатор: «віртуальні» клітини перетину з власним королем — 🥉.
 - Імобілізатор як аура (стан сусідів перераховується після кожного ходу будь-кого) — 🥉.
 - Хамелеон: взяття поліморфне — правило взяття береться з типу жертви (диспетчеризація за парою типів) — 🥈; плюс спецвипадки (король, імобілізатор, хамелеон).
-- `capture-preview` — показати всі зняті фігури до ходу — 📎, але без нього гра незрозуміла.
+- `capture-preview` — показати всі зняті фігури до ходу — 🌳, але без нього гра незрозуміла.
 - AI: генератор ходів із шістьма правилами взяття + minimax — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ ферзь/тура/король · `piece-capture` ↔ лише король бере «як у шахах» · `legal-move-highlight` · `cell-click` · `drag-drop-piece` · `hot-seat` · `ai-opponent` · `turn-enforcement` · `rule-variants` ↔ поправки Abbott, Leaper-варіант · `help-window` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+custodial-capture` «Взяття затиском між двома своїми» · entities/combat · 📎 — Baroque, хнефатафл, Hasami Shogi.
-  - `+withdrawal-capture` «Взяття відходом від сусіда» · entities/combat · 📎 — Baroque, Fanorona.
-  - `+leap-capture` «Взяття перестрибом» · entities/combat · 📎 — шашки, Baroque.
+  - `+custodial-capture` «Взяття затиском між двома своїми» · entities/combat · 🌳 — Baroque, хнефатафл, Hasami Shogi.
+  - `+withdrawal-capture` «Взяття відходом від сусіда» · entities/combat · 🌳 — Baroque, Fanorona.
+  - `+leap-capture` «Взяття перестрибом» · entities/combat · 🌳 — шашки, Baroque.
   - `+coordinator-capture` «Взяття на перехресті з іншою своєю фігурою» · entities/combat · 🥉.
   - `+immobilizer-aura` «Аура паралічу сусідніх ворогів» · entities/state · 🥉.
   - `+chameleon-capture` «Взяття способом жертви» · entities/combat · 🥈.
   - `+king-capture-win` — підтверджую (chess-rule-twists).
-  - `+setup-symmetry-choice` «Вибір дзеркальних варіантів розстановки перед партією» · levels/generation · 🌱.
+  - `+setup-symmetry-choice` «Вибір дзеркальних варіантів розстановки перед партією» · levels/generation · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:move_away(a, b)` — A відійшов від сусіда B (відступник).

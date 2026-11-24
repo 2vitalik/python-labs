@@ -122,20 +122,20 @@ date: 2026-11-23
 - Генератор пазлів з **єдиним** розвʼязком під обрані правила брехні — 🥇.
 - Перемикач правил брехні (Standard / Doubt / Confuse) поверх одного рушія тверджень — 🥈.
 - Numbers-режим: сапер, де частина чисел бреше, — 🥉.
-- Кристали-підказки як «платний оракул» з бюджетом — 🌱.
-- Розклад поверхів за останньою цифрою (скарби / бонус / бій / місто / бос) — 🌱.
-- Формула рахунку з часом, поверхами, скарбами — 🌱.
+- Кристали-підказки як «платний оракул» з бюджетом — ☘️.
+- Розклад поверхів за останньою цифрою (скарби / бонус / бій / місто / бос) — ☘️.
+- Формула рахунку з часом, поверхами, скарбами — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click`, `dot-mark` (мітки o/x) · `hidden-under-block` (що в скрині — невідомо) · `satisfy-constraints` · `neighbor-count-clue` (Numbers) · `unique-puzzle-generation`, `dungeon-generation` · `hp-damage` · `inventory`, `inventory-items` · `round-currency`, `shop-between-levels`, `shop-catalog` · `run-relics` · `hunger-clock` (Gut) · `permadeath`, `player-death` · `stairs-levels`, `sequential-levels` · `mode-select`, `difficulty-levels`, `level-unlock` · `event-points`, `time-bonus`, `score-records` · `game-screen`, `shop-window`.
 - **Нема** → пропозиції карток:
   - `+knights-and-knaves` «Твердження правдивих і брехунів» · game-logic/constraints · 🥉 · слоти {statement_types}.
-  - `+statement-clues` «Підказка-твердження про групу/колір/кількість» · entities/legality · 📎.
-  - `+color-groups` «Групи за кольором як область тверджень» · entities/state · 🌱.
+  - `+statement-clues` «Підказка-твердження про групу/колір/кількість» · entities/legality · 🌳.
+  - `+color-groups` «Групи за кольором як область тверджень» · entities/state · ☘️.
   - `+liar-variants` «Правила брехні як режим» · game-logic/constraints · 🥈 · слот {mode: standard|robbers|doubt|confuse|numbers|random}.
-  - `+liar-reveal-item` «Предмет-оракул: показати безпечну/небезпечну клітину» · entities/interact · 🌱.
-  - `+weapon-durability` «Міцність спорядження» · entities/state · 🌱; `+optimal-gear` «Автопідбір спорядження під ворога» · interface · 📎.
-  - `+town-services` «Місто з послугами між поверхами» · levels · 📎; `+floor-schedule` «Тип поверху за номером» · levels · 🌱; `+practice-mode`.
+  - `+liar-reveal-item` «Предмет-оракул: показати безпечну/небезпечну клітину» · entities/interact · ☘️.
+  - `+weapon-durability` «Міцність спорядження» · entities/state · ☘️; `+optimal-gear` «Автопідбір спорядження під ворога» · interface · 🌳.
+  - `+town-services` «Місто з послугами між поверхами» · levels · 🌳; `+floor-schedule` «Тип поверху за номером» · levels · ☘️; `+practice-mode`.
 
 ## Пропозиції до словників
 - `+trigger:open(a)` — гравець відкрив контейнер (не `contact`: аватара на полі нема).

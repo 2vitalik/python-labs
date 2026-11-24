@@ -102,18 +102,18 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Склеювання сусідів і рух групи цілком (BFS по компоненті, перевірка фронту) — 🥉.
-- Склеювання за типом і віссю (ящики ↔ горизонталь, колони ↔ вертикаль) — 📎 поверх групи.
+- Склеювання за типом і віссю (ящики ↔ горизонталь, колони ↔ вертикаль) — 🌳 поверх групи.
 - Опора групи: падає, лише якщо жоден блок не спирається; консолі над ямами в 3D — 🥈.
-- Ящик у ямі з водою → сходинка — 🌱 (`fill-hole`).
+- Ящик у ямі з водою → сходинка — ☘️ (`fill-hole`).
 - Мапа світу, де нагорода за рівень — будівельний блок для мостів — 🥈.
-- Підказка-мінірівень (Gain Insight) — 📎.
-- Undo, що скасовує й reset — 🌱.
+- Підказка-мінірівень (Gain Insight) — 🌳.
+- Undo, що скасовує й reset — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ кроки; `push-object` ↔ поштовх; `stick-together` ↔ склеювання; `multi-cell-size` ↔ склеєна фігура рухається як одна; `height-levels` + `gravity-fall` ↔ висоти й опора групи; `fill-hole` ↔ ящик у ямі з водою; `reach-exit` ↔ клітина X; `item-pickup` ↔ трофеї; `world-map` + `level-unlock` ↔ мапа островів; `undo-unlimited` + `restart-level` ↔ undo / reset; `theme-select` ↔ стиль графіки; `language-picker` ↔ 4 мови.
 - **Нема** → пропозиції карток:
   - `+weld-adjacent` (є з Infinifactory) — склеювання назавжди.
-  - `+directional-glue` «Склеювання лише вздовж осі, що залежить від типу блока» · entities/interact · 📎.
+  - `+directional-glue` «Склеювання лише вздовж осі, що залежить від типу блока» · entities/interact · 🌳.
   - `+group-support` (є) — група тримається або падає цілком.
   - `+level-reward-piece` «Пройдений рівень дає будівельний блок на мапі світу» · levels/progression · 🥉.
   - `+hint-ministage` (є з Can of Wormholes) · `+undo-through-restart` (є) · `+open-world-puzzles` (є) · `+fast-travel-points` (є).

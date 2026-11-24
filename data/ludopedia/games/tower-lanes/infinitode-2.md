@@ -97,8 +97,8 @@ date: 2026-11-09
 - **Осі варіацій**: на що йде клітина — вежа / економіка / підсилювач · економіка — лише нагорода за вбивства / видобуток на полі · прогрес вежі — апгрейд за гроші / досвід у бою / обидва · мета-прогрес — нема / дерево досліджень.
 
 ## Цікавинки для курсу
-- Модифікатор, що підсилює всі суміжні вежі — 📎 (сусідство на сітці + модифікатори).
-- Майнер на плитці-джерелі: швидкість × щільність, ціна наступного ×1.6 — 📎.
+- Модифікатор, що підсилює всі суміжні вежі — 🌳 (сусідство на сітці + модифікатори).
+- Майнер на плитці-джерелі: швидкість × щільність, ціна наступного ×1.6 — 🌳.
 - Вежа з XP і вибором вміння на рівні — 🥉.
 - Редактор плиткових мап з плейтестом — 🥈.
 - Дерево досліджень з передумовами як граф — 🥉.
@@ -106,13 +106,13 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `enemy-waves` + `spawn-schedule` + `spawn-points` · `enemy-reached-base` · `tower-placement` + `tower-range` · `coverage-area` ↔ модифікатори · `unit-xp-skills` ↔ XP і вміння веж · `round-currency` · `in-round-upgrades` · `shop-buyback` · `shop-catalog` · `projectile-shot` + `shoot-cooldown` · `explode-area` · `status-effects` · `hp-damage` · `speed-per-type` · `in-game-editor` + `editor-palette` + `editor-playtest` · `level-select` + `level-unlock` · `save-progress` · `leaderboard` · `game-pause` · `status-panel`.
 - **Нема** → пропозиції карток:
-  - `+resource-miner` «Видобувач на клітині-джерелі» · game-logic/economy · 📎 · слоти {speed, density}.
-  - `+miner-cost-escalation` «Кожен наступний дорожчий» · game-logic/economy · 🌱 · слот {factor}.
+  - `+resource-miner` «Видобувач на клітині-джерелі» · game-logic/economy · 🌳 · слоти {speed, density}.
+  - `+miner-cost-escalation` «Кожен наступний дорожчий» · game-logic/economy · ☘️ · слот {factor}.
   - `+research-tree` «Дерево досліджень» · game-logic/progression · 🥉.
-  - `+endless-research` «Нескінченні дослідження» · game-logic/progression · 📎.
-  - `+ability-cast` «Активне вміння гравця по області» · entities/combat · 📎.
-  - `+boss-per-stage` «Бос наприкінці стадії» · game-logic/waves · 🌱.
-  - `+trophy-bonuses` «Досягнення дають бонуси в грі» · game-logic/progression · 🌱.
+  - `+endless-research` «Нескінченні дослідження» · game-logic/progression · 🌳.
+  - `+ability-cast` «Активне вміння гравця по області» · entities/combat · 🌳.
+  - `+boss-per-stage` «Бос наприкінці стадії» · game-logic/waves · ☘️.
+  - `+trophy-bonuses` «Досягнення дають бонуси в грі» · game-logic/progression · ☘️.
   - `+cross-platform-save` «Сейв між платформами» · game-logic/save · 🥈.
   - `+aura-buff` — див. desktop-tower-defense.
 

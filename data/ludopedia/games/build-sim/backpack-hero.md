@@ -108,21 +108,21 @@ date: 2026-11-02
 - Осі «використання»: клік з енергією (BH) / автоматичний cooldown (BB) / карта з колоди, що кладеться в сітку (Tote).
 
 ## Цікавинки для курсу
-- Предмети-поліміно в сітці: розміщення, поворот на 90°, колізії — 📎 (основа: як Tetris без падіння).
+- Предмети-поліміно в сітці: розміщення, поворот на 90°, колізії — 🌳 (основа: як Tetris без падіння).
 - Діаграма сусідства ★ (предмет підсилює клітини навколо себе, обертається разом із ним) — 🥉.
 - Покроковий бій з енергією і телеграфованими намірами ворогів — 🥉.
 - Статуси-стеки з тіком на початку/кінці ходу (16 видів з різними правилами) — 🥉 за сімʼю.
-- Розширення рюкзака при рівні вибором клітин/тетроміно — 📎.
+- Розширення рюкзака при рівні вибором клітин/тетроміно — 🌳.
 - CR-8: заряд енергії біжить рюкзаком по прямій, компоненти повертають його — 🥈 (рюкзак як «плата» з маршрутом, близько до Factorio-конвеєра).
 - Tote: колода карт, що кладуться в сітку, з синергіями груп ≥3 — 🥇 (дві системи разом: deckbuilder + полімінальне поле).
 
 ## Мапа на каталог
 - Є: `inventory` + `inventory-items` + `inventory-limit` (рюкзак) · `multi-cell-size` (форми) · `orientation-state` (поворот) · `drag-drop-piece` + `hover-highlight` · `hp-damage` · `temporary-modes` (статуси) · `telegraphed-intents` · `ai-opponent` · `shop-between-levels` + `shop-catalog` + `shop-buyback` + `shop-window` · `dungeon-generation` · `sequential-levels` (поверхи) · `save-game` · `item-pickup`.
 - **Нема** → пропозиції карток:
-  - `+shaped-items` «Предмети-фігури в сітці інвентаря» · entities/state · 📎 · слоти {shapes, rotate} — дитина `inventory`.
+  - `+shaped-items` «Предмети-фігури в сітці інвентаря» · entities/state · 🌳 · слоти {shapes, rotate} — дитина `inventory`.
   - `+adjacency-buff` «Бонус за сусідство в сітці» · entities/interact · 🥉 · слоти {pattern, filter} — Backpack Hero/Battles, Luck be a Landlord.
-  - `+bag-expansion` «Розширення поля клітинами/фігурами» · levels/progression · 📎.
-  - `+energy-per-turn` «Енергія на хід» · game-logic/economy · 🌱.
+  - `+bag-expansion` «Розширення поля клітинами/фігурами» · levels/progression · 🌳.
+  - `+energy-per-turn` «Енергія на хід» · game-logic/economy · ☘️.
   - `+status-stacks` «Статуси зі стеками й тіком» · entities/state · 🥉.
   - `+charge-routing` «Заряд іде полем по прямій і активує клітини» · entities/move · 🥈 (CR-8).
   - `+deck-in-grid` «Карти з колоди кладуться в сітку» · game-logic · 🥇 (Tote).

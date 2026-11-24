@@ -89,8 +89,8 @@ date: 2026-11-02
 - **Осі варіацій**: форма клітин (квадрат / гекс / трикутник) · вимір (2D / 2 шари / 3D-піраміда) · фігури (задані кубиком / обираєш сам / усі) · час (пісок / без часу / на рекорд) · змагання (одночасна гонка / соло-банк).
 
 ## Цікавинки для курсу
-- Перевірка точного покриття: множина клітин контуру = обʼєднання фігур без перетинів — 📎.
-- 8 орієнтацій поліоміно (повороти × дзеркало) з нормалізацією для дедуплікації — 📎.
+- Перевірка точного покриття: множина клітин контуру = обʼєднання фігур без перетинів — 🌳.
+- 8 орієнтацій поліоміно (повороти × дзеркало) з нормалізацією для дедуплікації — 🌳.
 - Розвʼязувач exact cover (backtracking → Algorithm X / Dancing Links) — 🥇: класика, 6×10 має 2339 розвʼязків.
 - Генератор задач з гарантованим розвʼязком (склади фігури → обріз контуру) — 🥈; з оцінкою складності/єдиності — 👑.
 - Одночасна гонка з порядком фінішу й нагородами за місце + друга спроба таймера — 🥉.
@@ -100,16 +100,16 @@ date: 2026-11-02
 - Є: `drag-drop-piece` · `hover-highlight` · `completion-detection` · `satisfy-constraints` · `time-out` · `time-bonus` (порядок фінішу) · `event-points` · `level-bank` · `level-solver` · `difficulty-levels` · `unique-puzzle-generation` (генератор задач) · `score-records` · `game-settings` · `hot-seat`.
 - **Нема** → пропозиції карток:
   - `+polyomino-placement` · `+piece-rotate-flip` — як у Blokus.
-  - `+exact-cover-outline` «Укласти набір фігур рівно в контур» · game-logic/constraints · 📎 · слоти {pieces: 3|4, outline}.
-  - `+piece-subset-by-die` «Кубик обирає, які фігури треба використати» · game-logic/difficulty · 🌱.
+  - `+exact-cover-outline` «Укласти набір фігур рівно в контур» · game-logic/constraints · 🌳 · слоти {pieces: 3|4, outline}.
+  - `+piece-subset-by-die` «Кубик обирає, які фігури треба використати» · game-logic/difficulty · ☘️.
   - `+speedsolve-timer` · `+race-to-pattern` — як у п'ятнашках; тут пісочний годинник і гонка кількох гравців.
   - `+simultaneous-turns` — як у Take It Easy; тут real-time.
-  - `+finish-order-reward` «Нагорода за місцем фінішу» · game-logic/score · 🌱 · слоти {rewards: [2, 2, 1, 1]}.
-  - `+random-gem-draw` «Випадкова нагорода з мішка» · game-logic/economy · 🌱.
-  - `+second-chance-timer` «Нікому не вдалось — друга спроба» · game-logic/lose · 🌱.
-  - `+shrinking-reward-track` «Доріжка нагород = лічильник раундів» · game-logic/waves · 🌱.
-  - `+best-color-set-win` «Переможець — найбільше одного кольору» · game-logic/win · 🌱 (старіша редакція (?)).
-  - `+width-slider-challenge` «Розмір задачі задається повзунком» · game-logic/difficulty · 🌱 — Katamino.
+  - `+finish-order-reward` «Нагорода за місцем фінішу» · game-logic/score · ☘️ · слоти {rewards: [2, 2, 1, 1]}.
+  - `+random-gem-draw` «Випадкова нагорода з мішка» · game-logic/economy · ☘️.
+  - `+second-chance-timer` «Нікому не вдалось — друга спроба» · game-logic/lose · ☘️.
+  - `+shrinking-reward-track` «Доріжка нагород = лічильник раундів» · game-logic/waves · ☘️.
+  - `+best-color-set-win` «Переможець — найбільше одного кольору» · game-logic/win · ☘️ (старіша редакція (?)).
+  - `+width-slider-challenge` «Розмір задачі задається повзунком» · game-logic/difficulty · ☘️ — Katamino.
 
 ## Пропозиції до словників
 - `+trigger:all_constraints_met` (уже ⏳) — «Ubongo!»; `+trigger:timer` — кінець піску.

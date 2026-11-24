@@ -89,24 +89,24 @@ date: 2026-11-02
 - **Осі варіацій**: що таке пара «однаковий малюнок / ранг+колір / протилежний колір / трійка»; після пари «ходиш ще / хід далі»; знайдене «лишається / зникає»; закрите «стоїть / перемішується»; гравці «соло на ходи/час / по черзі на пари / проти AI».
 
 ## Цікавинки для курсу
-- Машина станів ходу: idle → one open → two open (locked) → resolve — 🌱; з таймером паузи без блокування UI (after/timer) — 📎.
-- Блокування вводу під час анімації — класична помилка студентів (3-тя карта) — 🌱, але повчально.
-- AI із «забудькуватою» памʼяттю: памʼятає кожну побачену карту з імовірністю p або лише K останніх — 📎; оптимальна стратегія (спершу невідома карта, потім вирішувати, чи відкривати відому) — 🥈.
-- Перемішування закритих карт після промаху — 🌱.
-- Генерація поля довільної форми (Fancy: коло/ромб) з парною кількістю клітин — 📎.
+- Машина станів ходу: idle → one open → two open (locked) → resolve — ☘️; з таймером паузи без блокування UI (after/timer) — 🌳.
+- Блокування вводу під час анімації — класична помилка студентів (3-тя карта) — ☘️, але повчально.
+- AI із «забудькуватою» памʼяттю: памʼятає кожну побачену карту з імовірністю p або лише K останніх — 🌳; оптимальна стратегія (спершу невідома карта, потім вирішувати, чи відкривати відому) — 🥈.
+- Перемішування закритих карт після промаху — ☘️.
+- Генерація поля довільної форми (Fancy: коло/ромб) з парною кількістю клітин — 🌳.
 - Порахувати очікувану кількість ходів симуляцією і порівняти з формулою ≈0.8·n — 🥉.
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` · `completion-detection` + `collect-all` · `difficulty-levels` + `field-size-picker` + `game-settings` · `theme-select` · `score-records` + `leaderboard` + `profile-stats` · `hot-seat` + `turn-enforcement` · `ai-opponent` / `ai-random` · `mode-indicator` (чий хід) · `goal-counter` (пар лишилось) · `status-panel` · `event-effects` (переворот карти) · `sound-effects` · `game-screen` / `main-menu` / `end-screen` / `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+pair-flip-match` «Відкрий дві — однакові лишаються» · entities/interact · 🌱 · слот {group: 2|3, rule: same|zebra}.
-  - `+flip-back-delay` «Показ промаху і переворот назад за таймером» · game-logic/turn · 🌱 · слот {delay_ms}.
-  - `+input-lock` «Блокування вводу під час анімації/резолву» · interface/input · 🌱.
-  - `+extra-turn-on-success` «Успіх — ще хід» · game-logic/opponent · 🌱.
-  - `+shuffle-unmatched` «Перемішування закритих після промаху» · levels/generation · 🌱.
-  - `+ai-forgetful-memory` «AI з обмеженою памʼяттю» · game-logic/opponent · 📎 · слот {p_remember | k_last}.
-  - `+card-sets` «Набори малюнків» · interface/settings · 🌱 (близько до `theme-select`, але змінює сам вміст пар).
-  - `+special-cards` «Спецкартки: wild / take / forfeit» · entities/interact · 📎.
+  - `+pair-flip-match` «Відкрий дві — однакові лишаються» · entities/interact · ☘️ · слот {group: 2|3, rule: same|zebra}.
+  - `+flip-back-delay` «Показ промаху і переворот назад за таймером» · game-logic/turn · ☘️ · слот {delay_ms}.
+  - `+input-lock` «Блокування вводу під час анімації/резолву» · interface/input · ☘️.
+  - `+extra-turn-on-success` «Успіх — ще хід» · game-logic/opponent · ☘️.
+  - `+shuffle-unmatched` «Перемішування закритих після промаху» · levels/generation · ☘️.
+  - `+ai-forgetful-memory` «AI з обмеженою памʼяттю» · game-logic/opponent · 🌳 · слот {p_remember | k_last}.
+  - `+card-sets` «Набори малюнків» · interface/settings · ☘️ (близько до `theme-select`, але змінює сам вміст пар).
+  - `+special-cards` «Спецкартки: wild / take / forfeit» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:delay(t)` — одноразова затримка після події (відмінно від `timer(every)`, що повторюється).

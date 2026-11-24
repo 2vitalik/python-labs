@@ -88,9 +88,9 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Енерджайзер як PvP-перемикач «хто кого їсть» з синіми суперниками — 🥉 (стан, що залежить від інших гравців).
-- Зіткнення рівних — відкидання без шкоди — 📎 (окреме правило за порівнянням станів).
-- Раунд «останній вижив» + матч до N раундів — 🌱.
-- Поповнення точок і бонус-«перемішування» — 🌱.
+- Зіткнення рівних — відкидання без шкоди — 🌳 (окреме правило за порівнянням станів).
+- Раунд «останній вижив» + матч до N раундів — ☘️.
+- Поповнення точок і бонус-«перемішування» — ☘️.
 - Кілька аватарів у реальному часі на одній клавіатурі — 🥉.
 - CPU-Пекмен для гри на одного — 🥈 (AI, що полює на тебе і тікає від посиленого).
 
@@ -98,11 +98,11 @@ date: 2026-11-09
 - Є: `move-auto` · `collect-all` (у межах «хвилі» точок) · `item-pickup` · `temporary-modes` · `touch-death` · `player-death` · `mode-indicator` (сині суперники) · `time-out` (2 хв) · `ai-opponent` · `realtime-ai` · `match-setup` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+eat-rival-when-powered` «Посилений гравець їсть суперників» · game-logic/opponent · 🥉.
-  - `+equal-bump-knockback` «Рівні при зіткненні відскакують» · entities/interact · 📎.
-  - `+last-standing-round` «Раунд до останнього живого» · game-logic/win · 🌱.
-  - `+round-wins-match` «Матч до N виграних раундів» · game-logic/win · 🌱 · слот {rounds}.
-  - `+dot-refill` «Зібране зʼявляється знову» · entities/spawn · 🌱.
-  - `+bonus-wipes-dots` «Бонус перезапускає точки» · entities/interact · 🌱.
+  - `+equal-bump-knockback` «Рівні при зіткненні відскакують» · entities/interact · 🌳.
+  - `+last-standing-round` «Раунд до останнього живого» · game-logic/win · ☘️.
+  - `+round-wins-match` «Матч до N виграних раундів» · game-logic/win · ☘️ · слот {rounds}.
+  - `+dot-refill` «Зібране зʼявляється знову» · entities/spawn · ☘️.
+  - `+bonus-wipes-dots` «Бонус перезапускає точки» · entities/interact · ☘️.
   - `+local-versus-shared-field` «Кілька гравців на одному полі одночасно» · game-logic/opponent · 🥉.
 
 ## Пропозиції до словників

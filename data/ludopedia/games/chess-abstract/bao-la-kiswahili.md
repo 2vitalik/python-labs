@@ -108,21 +108,21 @@ Nyumba (лише Bao la Kiswahili, поки функціональна):
 - **Осі варіацій** (манкала): рядів 2 / 4 · розсів однокруговий / естафетний · захоплене → комора / пересів на свою половину · умова захоплення: 2–3 (Oware) / маркер навпроти (Bao) / парне (Togyzkumalak) · фази: одна / з рукою · кінець: рахунок / порожній ряд.
 
 ## Цікавинки для курсу
-- Дві половини як два кільця по 16 + ребра «навпроти» для внутрішніх рядів — 🌱.
-- Естафетний розсів з перевіркою маркера й зупинкою на порожній лунці — 📎.
+- Дві половини як два кільця по 16 + ребра «навпроти» для внутрішніх рядів — ☘️.
+- Естафетний розсів з перевіркою маркера й зупинкою на порожній лунці — 🌳.
 - Захоплення з пересівом із kichwa: правило kimbi, вибір напрямку лише першого разу, далі напрямок фіксований — 🥉.
 - Машина станів ходу: фаза namua/mtaji × тип mtaji/takata × стан nyumba (функціональна/звичайна) — 🥈.
-- Фільтр «захоплювати обовʼязково» через симуляцію кожного старту — 📎.
+- Фільтр «захоплювати обовʼязково» через симуляцію кожного старту — 🌳.
 - AI для Bao: довгі естафети й обовʼязкові захоплення, оцінка за внутрішнім рядом — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` · `legal-move-highlight` · `last-move-highlight` · `movement-animation` (насінини по одній) · `turn-enforcement` · `hot-seat` · `ai-opponent` · `online-multiplayer` / `async-multiplayer` (BGA, KIBA) · `pocket` (насінини в руці) · `chain-reaction` (захоплення ланцюгом в одному ході) · `rule-variants` · `mode-indicator` (фаза й тип ходу) · `move-notation` · `state-as-data` (64 числа + рука) · `game-screen` / `help-window` / `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+relay-sowing` «Естафетний розсів» · entities/state · 📎 · слоти {stop_on: empty, continue_from: last_pit}.
-  - `+opposite-pit-capture` «Захоплення лунки навпроти» · entities/combat · 🌱 · слоти {needs: own_nonempty|marker}.
+  - `+relay-sowing` «Естафетний розсів» · entities/state · 🌳 · слоти {stop_on: empty, continue_from: last_pit}.
+  - `+opposite-pit-capture` «Захоплення лунки навпроти» · entities/combat · ☘️ · слоти {needs: own_nonempty|marker}.
   - `+capture-resow` «Захоплене пересівається на свою половину» · entities/combat · 🥉 · слоти {entry: end_pit, direction_rule}.
-  - `+two-phase-game` «Фаза з руки → фаза на полі» · game-logic/opponent · 📎 (Bao, Nine Men's Morris).
-  - `+special-house-pit` «Лунка з власними правилами, що втрачає статус» · entities/state · 📎.
+  - `+two-phase-game` «Фаза з руки → фаза на полі» · game-logic/opponent · 🌳 (Bao, Nine Men's Morris).
+  - `+special-house-pit` «Лунка з власними правилами, що втрачає статус» · entities/state · 🌳.
   - `+sowing-direction-choice` — напрямок розсіву за вибором гравця.
   - `+sowing` (oware.md), `+must-capture-legality` (reversi.md).
 

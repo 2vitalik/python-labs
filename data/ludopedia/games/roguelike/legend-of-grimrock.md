@@ -120,32 +120,32 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Перша особа на сітці: рендер «коридору» з клітин попереду за напрямком — 🥉 (класичний трюк raycast-free).
 - Натискна плита + вага (загін, монстр, кинутий предмет) + звʼязки «механізм → ціль» — 🥉.
-- Кинутий предмет летить по клітинах і лягає — і натискає плиту здалеку — 📎.
+- Кинутий предмет летить по клітинах і лягає — і натискає плиту здалеку — 🌳.
 - Формація 2×2 і правило «хто може бити з якого ряду», атака з флангу по ряду — 🥉.
-- Кулдаун кожної руки окремо як real-time ресурс — 📎.
-- Руни 3×3 як формула заклинання (послідовність → словник) — 📎.
-- Автомапа з нотатками vs Old School mode — 🌱 / 🥉 (мапа з відкриттям клітин).
-- «Танець» монстра навколо квадрата 2×2 — 🌱 як урок про експлойти ШІ з фіксованим кроком.
+- Кулдаун кожної руки окремо як real-time ресурс — 🌳.
+- Руни 3×3 як формула заклинання (послідовність → словник) — 🌳.
+- Автомапа з нотатками vs Old School mode — ☘️ / 🥉 (мапа з відкриттям клітин).
+- «Танець» монстра навколо квадрата 2×2 — ☘️ як урок про експлойти ШІ з фіксованим кроком.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `move-by-input` · `orientation-state` (напрямок загону) · `impassable-cells` · `key-and-door` · `teleport` + `teleport-pair` + `teleport-one-way` · `hp-damage` · `inventory` + `inventory-items` + `inventory-limit` (вага) · `item-pickup` · `projectile-shot` (кинуті предмети, стріли, заклинання) · `melee-vs-ranged` · `chase-bfs` · `enemy-patrol` · `shoot-cooldown` · `temporary-modes` (щити, невидимість) · `player-death` · `sequential-levels` (поверхи) · `save-multi-slot` · `minimap-radar` (автомапа) · `in-game-editor` · `gui-render` · `keyboard-controls` · `cell-click` · `game-screen` · `main-menu` · `settings-window` · `pause-menu`.
 - **Нема** → пропозиції карток:
   - `+first-person-grid` «Вид від першої особи на клітинному полі» · interface/render · 🥈.
   - `+party-formation` «Загін 2×2: передній і задній ряд» · entities/state · 🥉.
-  - `+action-cooldown` «Кулдаун кожної дії/руки» · entities/state · 📎.
-  - `+pressure-plate` «Натискна плита з вагою» · entities/interact · 📎 · слоти {who, once}.
-  - `+lever-toggle` «Важіль перемикає ціль» · entities/interact · 🌱.
-  - `+hidden-button` «Прихована кнопка в стіні» · entities/interact · 🌱.
-  - `+pit-trapdoor` «Яма-люк на поверх нижче» · entities/interact · 📎.
-  - `+item-alcove` «Ніша, що чекає предмет» · entities/interact · 📎.
-  - `+throw-to-cell` «Кинутий предмет летить і лягає на клітину» · entities/combat · 📎.
-  - `+spinner-tile` «Клітина-обертач» · entities/interact · 🌱.
-  - `+rune-casting` «Заклинання послідовністю рун» · interface/input · 📎.
+  - `+action-cooldown` «Кулдаун кожної дії/руки» · entities/state · 🌳.
+  - `+pressure-plate` «Натискна плита з вагою» · entities/interact · 🌳 · слоти {who, once}.
+  - `+lever-toggle` «Важіль перемикає ціль» · entities/interact · ☘️.
+  - `+hidden-button` «Прихована кнопка в стіні» · entities/interact · ☘️.
+  - `+pit-trapdoor` «Яма-люк на поверх нижче» · entities/interact · 🌳.
+  - `+item-alcove` «Ніша, що чекає предмет» · entities/interact · 🌳.
+  - `+throw-to-cell` «Кинутий предмет летить і лягає на клітину» · entities/combat · 🌳.
+  - `+spinner-tile` «Клітина-обертач» · entities/interact · ☘️.
+  - `+rune-casting` «Заклинання послідовністю рун» · interface/input · 🌳.
   - `+facing-attack-rows` «Атака з напрямку бʼє відповідний ряд» · entities/combat · 🥉.
-  - `+light-source` «Смолоскип вигорає, темрява» · entities/state · 🌱.
+  - `+light-source` «Смолоскип вигорає, темрява» · entities/state · ☘️.
   - `+auto-map-notes` «Автомапа з нотатками гравця» · interface/render · 🥉.
-  - `+old-school-mode` «Режим без автомапи» · game-logic/difficulty · 🌱.
-  - `+step-dance` «Обхід ворога по квадрату (ШІ-експлойт як механіка)» · entities/move · 🌱.
+  - `+old-school-mode` «Режим без автомапи» · game-logic/difficulty · ☘️.
+  - `+step-dance` «Обхід ворога по квадрату (ШІ-експлойт як механіка)» · entities/move · ☘️.
   - `+hunger-clock` (з Rogue).
 
 ## Пропозиції до словників

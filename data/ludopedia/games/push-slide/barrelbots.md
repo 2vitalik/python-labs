@@ -96,16 +96,16 @@ date: 2026-11-19
 - Клешня збоку: звʼязка «робот + бочка» рухається як одне тіло з перевіркою вільності для обох — 🥉.
 - Стоси з бочок і роботів у 3D-сітці з гравітацією — 🥈.
 - Ліфт, що піднімає цілий стос, і баг «крізь стелю» як урок перевірки колізій — 🥉.
-- Хаб із капсулами рівнів і позначкою «DONE» — 📎.
-- Undo й рестарт без ліміту на стеку станів — 🌱.
+- Хаб із капсулами рівнів і позначкою «DONE» — 🌳.
+- Undo й рестарт без ліміту на стеку станів — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls`; `gravity-fall` ↔ падіння без опори (?); `height-levels` ↔ поверхи; `carrier-platform` ↔ ліфт везе стос; `undo-redo` + `undo-unlimited` + `restart-level`; `sequential-levels`; `game-settings` + `volume-control` ↔ налаштування доступності.
 - **Нема** → пропозиції карток:
   - `+side-claw-carry` «Хапання вантажу клешнею збоку: аватар і вантаж рухаються разом» · entities/interact · 🥉 (родич `+grab-and-carry`).
-  - `+disposal-goal` «Мета — доставити всі обʼєкти в контейнер-утилізатор» · game-logic/win · 🌱 (родич `+deliver-goal`).
-  - `+activate-ally` «Дотик вмикає сплячого напарника» · entities/interact · 📎 (?).
-  - `+nonlinear-progress` «Іти далі можна, не розвʼязавши всіх пазлів» · levels/progression · 🌱.
+  - `+disposal-goal` «Мета — доставити всі обʼєкти в контейнер-утилізатор» · game-logic/win · ☘️ (родич `+deliver-goal`).
+  - `+activate-ally` «Дотик вмикає сплячого напарника» · entities/interact · 🌳 (?).
+  - `+nonlinear-progress` «Іти далі можна, не розвʼязавши всіх пазлів» · levels/progression · ☘️.
   - `+grab-and-carry`, `+carry-stack`, `+piece-stacking`, `+elevator-cell`, `+hub-world` — підтверджую наявні нові теги.
 
 ## Пропозиції до словників

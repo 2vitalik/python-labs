@@ -108,21 +108,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дерево рецептів веж (1 → 2 → 3 стихії, periodic за всі 6) як граф передумов — 🥉.
-- Коло стихій (кожна сильна проти сусіда) — таблиця множників шкоди — 🌱.
-- Пік-система: кожні 5 хвиль вибір «сила / економіка», за силу — бос-іспит — 📎.
+- Коло стихій (кожна сильна проти сусіда) — таблиця множників шкоди — ☘️.
+- Пік-система: кожні 5 хвиль вибір «сила / економіка», за силу — бос-іспит — 🌳.
 - Блокери, які можна переставляти безкоштовно, з перерахунком шляху й вейпоінтами — 🥈 (BFS через послідовність точок).
-- Нескінченні боси після фіналу як шкала рахунку — 🌱.
+- Нескінченні боси після фіналу як шкала рахунку — ☘️.
 
 ## Мапа на каталог
 - Є: `enemy-waves` + `spawn-schedule` + `spawn-points` · `enemy-reached-base` + `player-death` · `tower-placement` + `tower-range` · `round-currency` · `in-round-upgrades` · `shop-buyback` · `shop-catalog` · `projectile-shot` + `shoot-cooldown` · `explode-area` · `status-effects` · `hp-damage` · `speed-per-type` · `chase-bfs` + `reachability-check` (Mazing) · `level-select` + `level-unlock` · `difficulty-levels` · `leaderboard` · `online-multiplayer` · `keyboard-controls` (Ctrl-апгрейд).
 - **Нема** → пропозиції карток:
-  - `+element-pick-boss` «Пік стихії з босом-іспитом» · game-logic/economy · 📎 · слоти {every, max_picks}.
-  - `+damage-type-wheel` «Коло типів шкоди» · entities/combat · 🌱 · слот {matrix}.
+  - `+element-pick-boss` «Пік стихії з босом-іспитом» · game-logic/economy · 🌳 · слоти {every, max_picks}.
+  - `+damage-type-wheel` «Коло типів шкоди» · entities/combat · ☘️ · слот {matrix}.
   - `+tower-recipe-table` «Таблиця рецептів веж» · game-logic/economy · 🥉.
-  - `+waypoint-route` «Маршрут через вейпоінти» · entities/move · 📎.
+  - `+waypoint-route` «Маршрут через вейпоінти» · entities/move · 🌳.
   - `+blocker-tiles` «Безкоштовні блокери-лабіринт» · entities/legality · 🥈.
-  - `+endless-boss` «Нескінченні боси після фіналу» · game-logic/waves · 🌱.
-  - `+game-modifiers` «Модифікатори правил партії» · game-logic/difficulty · 📎.
+  - `+endless-boss` «Нескінченні боси після фіналу» · game-logic/waves · ☘️.
+  - `+game-modifiers` «Модифікатори правил партії» · game-logic/difficulty · 🌳.
   - `+maze-by-towers`, `+path-recompute`, `+interest-economy`, `+element-combo-tower` — див. родину й flash-element-td.
 
 ## Пропозиції до словників

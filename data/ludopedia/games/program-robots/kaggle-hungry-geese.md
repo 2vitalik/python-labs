@@ -93,9 +93,9 @@ Kaggle-симуляція 2021 року: Python-функція `agent(obs, confi
 - Осі варіацій: **голод** (за календарем / лічильник здоровʼя / нема); **лоб у лоб** (обидва гинуть / довший виграє); **розворот** (смерть / заборонено / ігнор); **нагорода** (виживання / довжина / їжа); **поле** (тор / стіни).
 
 ## Цікавинки для курсу
-- Рушій кроку з чергою-тілом, тором, голодом і доповненням їжі — 🌱.
-- Зіткнення через гістограму позицій після руху всіх (лоб у лоб = обидва) — 📎: учить «спершу всі рухаються, потім рахуємо».
-- `GreedyAgent`: фільтр небезпечних клітин (тіла, сусіди чужих голів, розворот) + жадібна відстань до їжі — 📎.
+- Рушій кроку з чергою-тілом, тором, голодом і доповненням їжі — ☘️.
+- Зіткнення через гістограму позицій після руху всіх (лоб у лоб = обидва) — 🌳: учить «спершу всі рухаються, потім рахуємо».
+- `GreedyAgent`: фільтр небезпечних клітин (тіла, сусіди чужих голів, розворот) + жадібна відстань до їжі — 🌳.
 - Flood fill «скільки клітин мені лишиться» як оцінка ходу — 🥉.
 - Пошук на кілька кроків з одночасними ходами 4 гравців (paranoid / MCTS) — 🥇.
 - Навчання з підкріпленням або імітацією на реплеях — 👑.
@@ -104,11 +104,11 @@ Kaggle-симуляція 2021 року: Python-функція `agent(obs, confi
 - Є: `move-4dir` · `body-queue` (тіло-черга) · `self-collision` (смерть) · `wrap-edges` (тор) · `hunger-clock` (раз на 40 кроків −1 сегмент) · `spawn-random-cell` (їжа) · `touch-death` (чуже тіло) · `ai-greedy`, `ai-random` (вбудовані агенти) · `replay` · `leaderboard` · `console-render` (ASCII-рендер) · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+simultaneous-hidden-orders`, `+turn-time-limit`, `+local-referee` — з [bot-arenas](bot-arenas.md); `+time-bank` — з [kaggle-kore-fleets](kaggle-kore-fleets.md); `+collect-then-apply-eliminations` — з [battlesnake](battlesnake.md).
-  - `+head-to-head-both-die` «Лоб у лоб гинуть обидва» · entities/move · 🌱 (пара до `+head-to-head-length-wins`).
-  - `+reverse-move-kills` «Розворот на 180° — смерть, а не заборона» · entities/legality · 🌱.
-  - `+food-min-count` «Їжа доповнюється до мінімуму на полі» · entities/spawn · 🌱.
-  - `+length-cap` «Довжина тіла обмежена, надлишок відрізається» · entities/state · 🌱.
-  - `+survival-time-reward` «Нагорода = час виживання, довжина — тай-брейк» · game-logic/score · 🌱.
+  - `+head-to-head-both-die` «Лоб у лоб гинуть обидва» · entities/move · ☘️ (пара до `+head-to-head-length-wins`).
+  - `+reverse-move-kills` «Розворот на 180° — смерть, а не заборона» · entities/legality · ☘️.
+  - `+food-min-count` «Їжа доповнюється до мінімуму на полі» · entities/spawn · ☘️.
+  - `+length-cap` «Довжина тіла обмежена, надлишок відрізається» · entities/state · ☘️.
+  - `+survival-time-reward` «Нагорода = час виживання, довжина — тай-брейк» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:timeout(bot)` · `+effect:eliminate(bot)` · `+window:replay-viewer` — підтвердження з арен.

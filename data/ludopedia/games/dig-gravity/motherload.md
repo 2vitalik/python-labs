@@ -118,24 +118,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Два ресурси-таймери (паливо й корпус) + трюм: кожен рейс — задача планування маршруту туди-назад — 🥉.
-- Смуги руди за глибиною й ціни, що ростуть експоненційно, — генерація з таблицею ймовірностей за рядом — 📎.
+- Смуги руди за глибиною й ціни, що ростуть експоненційно, — генерація з таблицею ймовірностей за рядом — 🌳.
 - Магазин апгрейдів з 6 гілками й рівнями, що міняють фізику капсули — 🥉 (дані + застосування).
-- Замаскована небезпека (газ = ґрунт) — 🌱.
-- Шкода від падіння за швидкістю приземлення — 📎.
-- Землетрус, що переставляє клітини біля поверхні після виходу з магазину — 📎.
+- Замаскована небезпека (газ = ґрунт) — ☘️.
+- Шкода від падіння за швидкістю приземлення — 🌳.
+- Землетрус, що переставляє клітини біля поверхні після виходу з магазину — 🌳.
 - Сплави Super Motherload: послідовність зібраного як рецепт — 🥉.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `gravity-fall` · `dig-terrain` · `impassable-cells` ↔ валуни · `hp-damage` ↔ корпус · `environment-death` ↔ лава, газ · `player-death` · `item-pickup` · `inventory-limit` ↔ трюм · `inventory-items` ↔ вибухівка, телепорти · `explode-area` ↔ радіус 1/2 · `teleport-one-way` ↔ на поверхню · `round-currency` · `shop-between-levels` + `shop-catalog` · `in-round-upgrades` ↔ 6 вузлів · `hunger-clock` ↔ паливо · `event-points` · `save-game` · `player-camera` · `status-panel` · `leaderboard`.
 - **Нема** → пропозиції карток:
-  - `+fuel-tank` «Паливо як таймер рейсу з заправкою» · entities/state · 📎 · слоти {capacity, burn} — дитина `hunger-clock`.
-  - `+sell-cargo` «Продаж зібраного на базі» · game-logic/economy · 🌱.
-  - `+depth-tiered-ore` «Ресурси за глибиною» · levels/generation · 📎 · слот {table}.
-  - `+fall-damage` «Шкода від падіння» · entities/death · 📎 (повтор зі SteamWorld Dig).
-  - `+hidden-hazard-cell` «Небезпека під виглядом звичайної клітини» · entities/legality · 🌱.
-  - `+surface-quake` «Подія перебудовує частину поля» · levels/generation · 📎.
+  - `+fuel-tank` «Паливо як таймер рейсу з заправкою» · entities/state · 🌳 · слоти {capacity, burn} — дитина `hunger-clock`.
+  - `+sell-cargo` «Продаж зібраного на базі» · game-logic/economy · ☘️.
+  - `+depth-tiered-ore` «Ресурси за глибиною» · levels/generation · 🌳 · слот {table}.
+  - `+fall-damage` «Шкода від падіння» · entities/death · 🌳 (повтор зі SteamWorld Dig).
+  - `+hidden-hazard-cell` «Небезпека під виглядом звичайної клітини» · entities/legality · ☘️.
+  - `+surface-quake` «Подія перебудовує частину поля» · levels/generation · 🌳.
   - `+upgrade-tiers` «Гілки апгрейдів з рівнями» · game-logic/economy · 🥉 · слот {branches, tiers}.
-  - `+flight-thrust` «Тяга проти гравітації за паливо» · entities/move · 📎.
+  - `+flight-thrust` «Тяга проти гравітації за паливо» · entities/move · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:land` — приземлення після падіння (шкода за швидкістю; повтор зі SteamWorld Dig).

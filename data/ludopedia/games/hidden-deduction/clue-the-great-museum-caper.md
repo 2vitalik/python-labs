@@ -105,26 +105,26 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Прихований рух на копії поля + відповіді на запити (камера/очі/колір) — `belief-set-tracking` для детективів: множина можливих клітин злодія після кожного відгуку — 🥈.
-- Лінія зору по сітці зі стінами (ортогональні промені камери й персонажа) — 📎.
-- Саботаж сенсорів, що виявляється лише при запиті («Power's off», камера знімається з поля) — 📎.
-- Затримка взяття картини на один хід як захист від миттєвого «засвічення» — 🌱.
-- Випадкові замки на виходах і погоня після появи — 🌱.
+- Лінія зору по сітці зі стінами (ортогональні промені камери й персонажа) — 🌳.
+- Саботаж сенсорів, що виявляється лише при запиті («Power's off», камера знімається з поля) — 🌳.
+- Затримка взяття картини на один хід як захист від миттєвого «засвічення» — ☘️.
+- Випадкові замки на виходах і погоня після появи — ☘️.
 - AI-злодій: обирати хід, що мінімізує шанс бути побаченим (перебір клітин 1–3 кроки × видимість) — 🥇.
-- Hot-seat із прихованою роллю: `pass-device` і окремий екран планшета — 📎.
+- Hot-seat із прихованою роллю: `pass-device` і окремий екран планшета — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` ↔ стіни · `hot-seat` + `turn-enforcement` ↔ злодій після кожного детектива · `item-pickup` ↔ картини · `reach-exit` ↔ втеча · `placement-screen` ↔ розстановка музею · `pass-device` ↔ ширма злодія · `game-screen` / `end-screen` / `help-window`.
 - Наявні пропозиції: `+hidden-movement`, `+team-vs-one`, `+belief-set-tracking`, `+dice-move-steps` (тут «до N»).
 - **Нема** → пропозиції карток:
-  - `+action-die-symbols` «Кубик-картинка обирає дію ходу» · game-logic/opponent · 🌱 · слот {faces: eye|scan|motion}.
-  - `+sensor-query` «Сенсор на запит: так/ні без точного місця» · game-logic/constraints · 📎.
-  - `+sight-line-reveal` «Побачив по лінії без перешкод — прихована сутність виходить на поле» · entities/interact · 📎.
-  - `+region-color-reveal` «Відгук — колір/зона, де стоїть прихований» · game-logic/constraints · 🌱.
-  - `+sabotage-sensors` «Прихована сутність вимикає сенсори, видно лише при запиті» · entities/state · 📎 · слоти {snips: 2, power_switch: true}.
-  - `+delayed-pickup-reveal` «Взяття предмета видно з затримкою в хід» · entities/interact · 🌱.
-  - `+random-locked-exits` «Виходи з прихованими замками L/O» · levels/generation · 🌱.
-  - `+rotating-role-rounds` «Кожен гравець раз грає особливу роль, підсумок за раундами» · game-logic/opponent · 🌱.
-  - `+honor-system-capture` «Прихована сторона сама оголошує спіймання» · game-logic/win · 🌱.
+  - `+action-die-symbols` «Кубик-картинка обирає дію ходу» · game-logic/opponent · ☘️ · слот {faces: eye|scan|motion}.
+  - `+sensor-query` «Сенсор на запит: так/ні без точного місця» · game-logic/constraints · 🌳.
+  - `+sight-line-reveal` «Побачив по лінії без перешкод — прихована сутність виходить на поле» · entities/interact · 🌳.
+  - `+region-color-reveal` «Відгук — колір/зона, де стоїть прихований» · game-logic/constraints · ☘️.
+  - `+sabotage-sensors` «Прихована сутність вимикає сенсори, видно лише при запиті» · entities/state · 🌳 · слоти {snips: 2, power_switch: true}.
+  - `+delayed-pickup-reveal` «Взяття предмета видно з затримкою в хід» · entities/interact · ☘️.
+  - `+random-locked-exits` «Виходи з прихованими замками L/O» · levels/generation · ☘️.
+  - `+rotating-role-rounds` «Кожен гравець раз грає особливу роль, підсумок за раундами» · game-logic/opponent · ☘️.
+  - `+honor-system-capture` «Прихована сторона сама оголошує спіймання» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+effect:secret_move` — таємний хід на планшеті (повтор Scotland Yard / Fury of Dracula); у реченнях — `custom`.

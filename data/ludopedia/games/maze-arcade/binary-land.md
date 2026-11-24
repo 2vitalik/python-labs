@@ -103,21 +103,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дзеркальне керування двома аватарами з незалежним упором у стіни — 🥉 (один ввід → два ходи з окремою перевіркою `free`).
-- Мета «обидва в цілі одночасно» — 📎.
-- Павутиння вимикає одного аватара, і керування переходить до другого, доки той не визволить — 📎.
-- Птах міняє аватарів місцями — 🌱.
-- Спрей перетворює певні перешкоди на бонус-панелі — 🌱.
+- Мета «обидва в цілі одночасно» — 🌳.
+- Павутиння вимикає одного аватара, і керування переходить до другого, доки той не визволить — 🌳.
+- Птах міняє аватарів місцями — ☘️.
+- Спрей перетворює певні перешкоди на бонус-панелі — ☘️.
 - Розвʼязувач раунду: BFS по парах позицій (до (10×15)² станів) з урахуванням дзеркала й упорів — 🥇.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` · `random-walk` ↔ павуки й кулі · `touch-death` + `player-death` ↔ міс · `time-out` + `time-bonus` ↔ таймер і залишок часу в очки · `event-points` · `item-pickup` · `temporary-modes` ↔ карта-кит · `cell-transform` ↔ перешкода → спецпанель · `sequential-levels` ↔ 99 стадій · `character-select` ↔ Грін або Марон · `game-pause` · `score-records` ↔ топ-5 · `game-screen` · `end-screen` · `background-music`.
 - **Нема** → пропозиції карток:
   - `+mirrored-twin-control` «Два аватари від одного вводу, один дзеркально» · entities/move · 🥉 · слот {mirror_axis: horizontal|vertical|both}.
-  - `+simultaneous-goal` «Усі аватари в цілі в один тік» · game-logic/win · 📎.
-  - `+trap-control-handoff` «Пастка вимикає одного аватара, керування — другому» · entities/state · 📎.
-  - `+avatar-swap-hazard` «Сутність міняє аватарів місцями» · entities/interact · 🌱.
-  - `+short-spray` «Короткий спрей перед собою» · entities/combat · 🌱 (дитина `shoot-modes`).
-  - `+bonus-round-rescue` «Бонус-раунд: визволи напарника, збери все» · levels/progression · 📎.
+  - `+simultaneous-goal` «Усі аватари в цілі в один тік» · game-logic/win · 🌳.
+  - `+trap-control-handoff` «Пастка вимикає одного аватара, керування — другому» · entities/state · 🌳.
+  - `+avatar-swap-hazard` «Сутність міняє аватарів місцями» · entities/interact · ☘️.
+  - `+short-spray` «Короткий спрей перед собою» · entities/combat · ☘️ (дитина `shoot-modes`).
+  - `+bonus-round-rescue` «Бонус-раунд: визволи напарника, збери все» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+axis:actors=mirrored-pair` — два підконтрольні від одного вводу з дзеркалом по осі (поруч із `actors=pair` Libble Rabble).

@@ -103,21 +103,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Сегменти змійки як юніти з HP і власною авто-атакою в радіусі — 🥉.
-- Ближні й дальні герої: порядок у ланцюгу як тактика (міцні спереду) — 📎.
+- Ближні й дальні герої: порядок у ланцюгу як тактика (міцні спереду) — 🌳.
 - Позиція в ланцюгу вмикає здібність (MageTrain) — 🥉.
-- Дроп героя з ворога → приєднання в хвіст — 🌱.
-- Магніт для предметів (притягувати пікапи в радіусі) — 🌱.
-- Етап закривається квотою вбивств, смерть — назад на етап 1 або продовження з ціною, що росте — 📎.
+- Дроп героя з ворога → приєднання в хвіст — ☘️.
+- Магніт для предметів (притягувати пікапи в радіусі) — ☘️.
+- Етап закривається квотою вбивств, смерть — назад на етап 1 або продовження з ціною, що росте — 🌳.
 
 ## Мапа на каталог
 - Є: `move-auto` · `body-queue` · `self-collision` · `touch-death` · `environment-death` (край) · `swipe-gestures` · `hp-damage` · `melee-vs-ranged` · `projectile-shot` · `drop-on-death` · `item-pickup` · `temporary-modes` (баффи) · `round-currency` (геми) · `shop-between-levels` · `shop-window` · `character-select` · `game-over-continue` · `mode-select` · `leaderboard` · `sequential-levels` · `world-map` (MageTrain, Snake Core).
 - **Нема** → пропозиції карток:
   - `+party-snake` «Ланцюг-загін: кожен сегмент — юніт» · entities/move · 🥉.
-  - `+auto-attack-in-range` «Автоатака в радіусі за кулдауном» · entities/combat · 📎 · слоти {range, cooldown}.
+  - `+auto-attack-in-range` «Автоатака в радіусі за кулдауном» · entities/combat · 🌳 · слоти {range, cooldown}.
   - `+position-ability` «Здібність залежить від позиції в ланцюгу» · entities/state · 🥉.
-  - `+escalating-continue-cost` «Продовження за валюту з ростом ціни» · game-logic/economy · 🌱.
-  - `+kill-quota` «Рівень закінчується після N вбивств» · game-logic/win · 🌱.
-  - `+item-magnet` «Магніт притягує предмети» · entities/interact · 🌱.
+  - `+escalating-continue-cost` «Продовження за валюту з ростом ціни» · game-logic/economy · ☘️.
+  - `+kill-quota` «Рівень закінчується після N вбивств» · game-logic/win · ☘️.
+  - `+item-magnet` «Магніт притягує предмети» · entities/interact · ☘️.
 
 ## Пропозиції до словників
 - `+feature:guild-quests` — гільдії гравців із тимчасовими спільними квестами й рейтингом (Nimble Quest).

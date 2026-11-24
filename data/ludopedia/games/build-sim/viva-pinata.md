@@ -114,25 +114,25 @@ date: 2026-11-09
 - Осі «сходинок»: одна умова появи / ланцюг контур → гість → мешканець → романс.
 
 ## Цікавинки для курсу
-- Сходинки вимог виду як автомат станів (контур → гість → мешканець → пара) — 📎.
-- Предикат «частка площі покриву ≥ p %» по всьому полю — 🌱 (агрегат над сіткою).
+- Сходинки вимог виду як автомат станів (контур → гість → мешканець → пара) — 🌳.
+- Предикат «частка площі покриву ≥ p %» по всьому полю — ☘️ (агрегат над сіткою).
 - Вимога «має N мешканців іншого виду» → граф залежностей видів; знайти порядок, щоб відкрити всіх — 🥉 (топосорт).
-- Харчовий ланцюг: хижак оселяється, лише зʼївши здобич — 📎.
-- Кисла піньята, що приручається огорожею навколо — 📎 (перевірка замкненого контуру).
-- Хвороба з таймером і «ворог-кат», якого відлякують певні мешканці — 📎.
-- Колір-варіант від їжі — 🌱.
+- Харчовий ланцюг: хижак оселяється, лише зʼївши здобич — 🌳.
+- Кисла піньята, що приручається огорожею навколо — 🌳 (перевірка замкненого контуру).
+- Хвороба з таймером і «ворог-кат», якого відлякують певні мешканці — 🌳.
+- Колір-варіант від їжі — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-transform` / `floor-types` (покрив) · `cursor-place` (рослини, будиночки) · `interaction-table` (хто кого їсть) · `chase-player` / `random-walk` (рух піньят) (?) · `item-pickup` · `round-currency` · `shop-catalog` / `shop-window` · `inventory` · `codex-window` (журнал) · `objective-text` · `popup-text` · `save-game` · `online-multiplayer` · `achievements-window`.
 - **Нема** → пропозиції карток:
-  - `+species-requirement-ladder` «Сходинки вимог для появи виду» · entities/spawn · 📎 · слоти {appear, visit, resident, romance}.
-  - `+terrain-area-share` «Умова на частку площі покриву» · game-logic/constraints · 🌱.
+  - `+species-requirement-ladder` «Сходинки вимог для появи виду» · entities/spawn · 🌳 · слоти {appear, visit, resident, romance}.
+  - `+terrain-area-share` «Умова на частку площі покриву» · game-logic/constraints · ☘️.
   - `+attract-visitors` «Сутності приходять самі, коли поле відповідає умові» · entities/spawn · 🥉.
-  - `+food-variant-color` «Їжа змінює варіант сутності» · entities/state · 🌱.
-  - `+breed-same-species` «Пара одного виду → яйце» · entities/spawn · 📎.
-  - `+predator-prey` «Хижак мусить зʼїсти здобич» · entities/interact · 📎.
-  - `+sour-visitor` «Шкідник, що приручається огорожею» · entities/interact · 📎.
-  - `+weed-spread`, `+sickness-timer`, `+helper-npc`, `+house-required` — 🌱 кожна.
+  - `+food-variant-color` «Їжа змінює варіант сутності» · entities/state · ☘️.
+  - `+breed-same-species` «Пара одного виду → яйце» · entities/spawn · 🌳.
+  - `+predator-prey` «Хижак мусить зʼїсти здобич» · entities/interact · 🌳.
+  - `+sour-visitor` «Шкідник, що приручається огорожею» · entities/interact · 🌳.
+  - `+weed-spread`, `+sickness-timer`, `+helper-npc`, `+house-required` — ☘️ кожна.
 
 ## Пропозиції до словників
 - `+cond:area_share(type, op, pct)` — частка/площа покриву типу на полі.

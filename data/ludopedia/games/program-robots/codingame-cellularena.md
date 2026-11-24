@@ -104,7 +104,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Симулятор ходу з фазами й одночасними діями: дві дії в одну клітину → стіна — 🥉 (порядок фаз важливіший за код).
-- Дерево органів: батьки, корені, каскадне видалення піддерева — 📎.
+- Дерево органів: батьки, корені, каскадне видалення піддерева — 🌳.
 - `GROW` з автошляхом: A* лише крізь свої клітини і вибір «останній свій вузол → перший вільний крок» — 🥉.
 - Економіка 4 білків: коли ставити збирача, скільки ходів окупається, що купувати — 🥈.
 - Спора: промінь до першої перешкоди, вибір найкращої клітини для нового кореня — 🥉.
@@ -115,14 +115,14 @@ date: 2026-11-09
 - Є: `command-program` (бот = програма) · `impassable-cells` · `item-pickup` (поглинання джерела) · `round-currency` (білки: здобуття й витрати) · `orientation-state` (напрям органа визначає збір і атаку) · `spawn-points` (симетричний старт) · `reachability-check` (зшивання островів) · `ai-opponent` (бос ліги) · `move-timer` (50 мс) · `replay` · `leaderboard` · `hover-highlight` · `message-log` · `death-animation`.
 - **Нема** → пропозиції карток:
   - `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+league-boss-promotion`, `+local-referee`, `+symmetric-map-generation`, `+auto-pathfind-command`, `+territory-by-presence` — з [bot-arenas](bot-arenas.md) і [codingame-keep-off-the-grass](codingame-keep-off-the-grass.md), тут підтвердження.
-  - `+grow-from-parent` «Нова сутність виростає з наявної в сусідню клітину, памʼятає батька» · entities/spawn · 📎.
-  - `+cascade-death-subtree` «Смерть вузла вбиває все піддерево» · entities/state · 📎.
-  - `+contested-cell-becomes-wall` «Одночасні дії в одну клітину → стіна» · game-logic/opponent · 📎.
-  - `+facing-harvester` «Збирач доїть клітину, на яку дивиться, раз на хід» · game-logic/economy · 🌱.
-  - `+multi-resource-cost` «Таблиця цін у кількох ресурсах» · game-logic/economy · 🌱.
-  - `+spore-ray-spawn` «Спавн у вільну клітину на промені погляду» · entities/spawn · 📎.
-  - `+facing-zone-of-control` «Клітина перед органом закрита для ворога» · entities/combat · 🌱.
-  - `+tiebreak-by-stock` «Нічия за рахунком → більший запас ресурсу» · game-logic/score · 🌱.
+  - `+grow-from-parent` «Нова сутність виростає з наявної в сусідню клітину, памʼятає батька» · entities/spawn · 🌳.
+  - `+cascade-death-subtree` «Смерть вузла вбиває все піддерево» · entities/state · 🌳.
+  - `+contested-cell-becomes-wall` «Одночасні дії в одну клітину → стіна» · game-logic/opponent · 🌳.
+  - `+facing-harvester` «Збирач доїть клітину, на яку дивиться, раз на хід» · game-logic/economy · ☘️.
+  - `+multi-resource-cost` «Таблиця цін у кількох ресурсах» · game-logic/economy · ☘️.
+  - `+spore-ray-spawn` «Спавн у вільну клітину на промені погляду» · entities/spawn · 🌳.
+  - `+facing-zone-of-control` «Клітина перед органом закрита для ворога» · entities/combat · ☘️.
+  - `+tiebreak-by-stock` «Нічия за рахунком → більший запас ресурсу» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:timeout(bot)` — підтвердження (bot-arenas, Hypersonic, Battlesnake).

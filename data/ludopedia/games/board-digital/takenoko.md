@@ -114,10 +114,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Мережа зрошення на ребрах гексів від кутів ставка й обчислення «зрошених» ділянок (BFS по ребрах) — 🥉.
-- Хід «прямою на будь-яку відстань» у гекс-координатах (кубічні координати, 6 напрямків, обрив на порожньому) — 📎.
-- Ріст садівника: кінцева ділянка + сусіди того самого кольору, лише зрошені, кап 4, добриво ×2 — 🌱.
+- Хід «прямою на будь-яку відстань» у гекс-координатах (кубічні координати, 6 напрямків, обрив на порожньому) — 🌳.
+- Ріст садівника: кінцева ділянка + сусіди того самого кольору, лише зрошені, кап 4, добриво ×2 — ☘️.
 - Перевірка цілі-візерунка «3–4 ділянки заданих кольорів і форми» з поворотами на гекс-сітці — 🥈.
-- Кубик погоди як таблиця модифікаторів ходу (зайва дія, дубль дій, телепорт панди) — 📎.
+- Кубик погоди як таблиця модифікаторів ходу (зайва дія, дубль дій, телепорт панди) — 🌳.
 - AI, що оцінює ходи за власними прихованими цілями й не допомагає суперникам — 🥇.
 
 ## Мапа на каталог
@@ -125,16 +125,16 @@ date: 2026-11-09
 - Уже в корпусі: `+hex-grid-render`, `+path-move-any-distance` (Hey, That's My Fish!), `+connected-placement` (Carcassonne, Kingdomino).
 - **Нема** → пропозиції карток:
   - `+irrigation-network` «Мережа на ребрах від джерела вмикає стан клітин» · game-logic/constraints · 🥉 · слоти {source: pond_corners, edge_layer: true}.
-  - `+bamboo-stack-growth` «Стос на клітині росте до капу» · entities/state · 🌱 · слоти {max: 4}.
-  - `+same-color-neighbor-growth` «Ефект на клітину й сусідів того самого типу» · entities/interact · 🌱.
-  - `+weather-die` «Кубик-модифікатор ходу» · game-logic/economy · 📎.
-  - `+two-different-actions` «N різних дій на хід» · game-logic/turns · 🌱.
-  - `+secret-objective-hand` «Рука таємних цілей, очки за виконані» · game-logic/score · 📎.
-  - `+objective-hand-limit` «Ліміт карт цілей у руці» · entities/legality · 🌱.
+  - `+bamboo-stack-growth` «Стос на клітині росте до капу» · entities/state · ☘️ · слоти {max: 4}.
+  - `+same-color-neighbor-growth` «Ефект на клітину й сусідів того самого типу» · entities/interact · ☘️.
+  - `+weather-die` «Кубик-модифікатор ходу» · game-logic/economy · 🌳.
+  - `+two-different-actions` «N різних дій на хід» · game-logic/turns · ☘️.
+  - `+secret-objective-hand` «Рука таємних цілей, очки за виконані» · game-logic/score · 🌳.
+  - `+objective-hand-limit` «Ліміт карт цілей у руці» · entities/legality · ☘️.
   - `+pattern-objective` «Ціль — візерунок на полі» · game-logic/win · 🥈.
-  - `+endgame-trigger-by-count` «Поріг виконаних цілей запускає фінальне коло» · game-logic/win · 🌱.
-  - `+tile-draft-three-keep-one` «Взяти 3, лишити 1, решту назад у заданому порядку» · entities/legality · 🌱.
-  - `+protected-cell-improvement` «Поліпшення клітини блокує ворожий ефект» · entities/state · 🌱.
+  - `+endgame-trigger-by-count` «Поріг виконаних цілей запускає фінальне коло» · game-logic/win · ☘️.
+  - `+tile-draft-three-keep-one` «Взяти 3, лишити 1, решту назад у заданому порядку» · entities/legality · ☘️.
+  - `+protected-cell-improvement` «Поліпшення клітини блокує ворожий ефект» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+cond:irrigated(cell)` — клітина отримує ресурс від мережі/джерела (Takenoko; родич `connected_to_network`).

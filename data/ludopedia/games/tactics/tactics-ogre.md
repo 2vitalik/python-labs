@@ -111,21 +111,21 @@ date: 2026-11-09
   - **перемотка**: нема / Chariot на 50 ходів з рандомізацією ворога.
 
 ## Цікавинки для курсу
-- WT-черга: пріоритетна черга за «часом до ходу», де вага спорядження й вартість дії зсувають наступний хід — 📎 (heapq).
+- WT-черга: пріоритетна черга за «часом до ходу», де вага спорядження й вартість дії зсувають наступний хід — 🌳 (heapq).
 - Висота як третя координата: ціна підйому + бонус стрільця згори — 🥉.
 - Chariot: журнал ходів із перемоткою на 50 назад і рандомізацією дій ворога після відкату — 🥈 (снепшоти стану + seed).
-- Persuade: переманити ворога з шансом — 🌱.
-- Дроп карт таро з тимчасовим бонусом тому, хто підбере, — 🌱.
-- Стихії з колом сильних/слабких і бонусом за збіг — 📎.
+- Persuade: переманити ворога з шансом — ☘️.
+- Дроп карт таро з тимчасовим бонусом тому, хто підбере, — ☘️.
+- Стихії з колом сильних/слабких і бонусом за збіг — 🌳.
 - Розгалужений сюжет з прихованим лічильником ставлення фракцій — 🥉.
 
 ## Мапа на каталог
 - Є: `height-levels` ↔ висота клітин · `hp-damage` · `melee-vs-ranged` · `floor-types`, `impassable-cells` · `legal-move-highlight`, `threat-range` · `status-effects` · `permadeath` · `unit-xp-skills` ↔ рівні класів · `inventory-items`, `shop-between-levels` · `world-map` · `rewind` ↔ Chariot · `save-game` · `hot-seat` ↔ Training на двох · `codex-window` ↔ Warren Report.
 - **Нема** → пропозиції карток:
   - `+facing-hit-bonus`, `+initiative-queue`, `+death-countdown`, `+leader-death-lose`, `+recruit-talk`, `+world-alignment` — як у корпусі.
-  - `+weight-speed` «Вага сповільнює чергу» · entities/state · 🌱 · слот {weight_formula}.
-  - `+elemental-affinity` «Стихії з колом переваг» · entities/combat · 📎 · слот {elements: 8}.
-  - `+card-drop-buff` «Дроп тимчасового бонусу» · entities/interact · 🌱.
+  - `+weight-speed` «Вага сповільнює чергу» · entities/state · ☘️ · слот {weight_formula}.
+  - `+elemental-affinity` «Стихії з колом переваг» · entities/combat · 🌳 · слот {elements: 8}.
+  - `+card-drop-buff` «Дроп тимчасового бонусу» · entities/interact · ☘️.
   - `+branching-story` «Гілки сюжету з розвилками» · levels/progression · 🥉.
 
 ## Пропозиції до словників

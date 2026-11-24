@@ -99,21 +99,21 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Валідатор викладання: збіг стін на спільних краях + BFS від фонтану по ребрах без стін + перевірка «замкнених дір» (flood fill порожніх клітин ззовні) — 🥉.
 - Найдовша зовнішня стіна: зовнішній контур палацу як цикл, найдовший суцільний відрізок стін — 🥈.
-- Оплата без решти: підмножина карт однієї валюти з сумою ≥ ціни, мінімізуючи переплату; точна — бонус (subset sum) — 📎.
-- Картки підрахунку, вкладені в певні стоси колоди (контрольована випадковість моменту) — 🌱.
-- Більшість із діленням очок місць при рівності + віртуальний гравець Дірк — 📎.
+- Оплата без решти: підмножина карт однієї валюти з сумою ≥ ціни, мінімізуючи переплату; точна — бонус (subset sum) — 🌳.
+- Картки підрахунку, вкладені в певні стоси колоди (контрольована випадковість моменту) — ☘️.
+- Більшість із діленням очок місць при рівності + віртуальний гравець Дірк — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hover-highlight` · `legal-move-highlight` · `reachability-check` (від фонтану) · `connectivity-check` (палац звʼязний) · `impassable-cells` (стіни як ребра) · `turn-enforcement` · `hot-seat` · `pass-device` · `ai-opponent` · `event-points` · `round-currency` (4 валюти) · `match-setup` · `end-screen` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+tile-reserve-slots` · `+connected-placement` · `+majority-bonus` · `+bag-draw-refill` — уже в сімʼї.
-  - `+multi-currency-market` «Слот ринку визначає валюту оплати» · game-logic/economy · 📎 · слоти {slots: 4, currencies: 4}.
-  - `+exact-payment-bonus` «Точна оплата без решти → додаткова дія» · game-logic/economy · 🌱 · слоти {max_actions: 5}.
-  - `+wall-edge-match` «Стіни на спільних краях мають збігатись» · entities/legality · 🌱 — дитина `+edge-matching`.
+  - `+multi-currency-market` «Слот ринку визначає валюту оплати» · game-logic/economy · 🌳 · слоти {slots: 4, currencies: 4}.
+  - `+exact-payment-bonus` «Точна оплата без решти → додаткова дія» · game-logic/economy · ☘️ · слоти {max_actions: 5}.
+  - `+wall-edge-match` «Стіни на спільних краях мають збігатись» · entities/legality · ☘️ — дитина `+edge-matching`.
   - `+no-enclosed-holes` «Заборона замкнених порожніх клітин» · entities/legality · 🥉.
-  - `+scoring-card-in-deck` «Картка підрахунку вкладена у випадкову частину колоди» · game-logic/waves · 🌱.
+  - `+scoring-card-in-deck` «Картка підрахунку вкладена у випадкову частину колоди» · game-logic/waves · ☘️.
   - `+longest-wall-scoring` «Очки за найдовшу зовнішню стіну» · game-logic/score · 🥈 — родич `+longest-path-scoring`.
-  - `+dummy-player` «Віртуальний гравець для гри на двох» · game-logic/opponent · 📎.
+  - `+dummy-player` «Віртуальний гравець для гри на двох» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+cond:afford` — уже в сімʼї (9 разів), тут з валютою слоту.

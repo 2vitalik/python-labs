@@ -122,7 +122,7 @@ date: 2026-11-02
 - Висновки (виведено з правила): 0 — 1 і 9 поруч; 35 — 1 і 9 на кінцях ряду (2+…+8); суми 1 і 34 неможливі. Начинка з k клітинок дає від 2+…+(k+1) до (9−k)+…+8: k=1 → 2–8, k=2 → 5–15, k=3 → 9–21, k=4 → 14–26, k=5 → 20–30, k=6 → 27–33, k=7 → 35. Тож сума 2–4 — одна клітинка, 31–33 — рівно шість, а відстань між скибками в рядку й стовпці звʼязує позиції 1 і 9 по всьому полю.
 - Історія: CtC зробили варіант вірусним (Guardian, 6 травня 2019, «Sandwich sudoku – a new puzzle goes viral» — за Wikipedia «Cracking the Cryptic»); застосунок «Sandwich Sudoku» (Steam, 19.08.2019): 40 рівнів на старті + 5 щомісяця до 100, підказки від Simon і Mark, теми.
 - Родичі: [doppelblock](doppelblock.md) — сума між двома чорними клітинками (картка `+sum-between-clue`); X-Sums і Skyscraper — інші зовнішні підказки (таблиця сутностей); Non-Consecutive Sandwich — у застосунку Miracle Sudoku.
-- Цікавинка: перевірка ряду (індекси 1 і 9, сума між ними) — 🌱; таблиця «сума → можливі набори начинки» для розвʼязувача — 📎.
+- Цікавинка: перевірка ряду (індекси 1 і 9, сума між ними) — ☘️; таблиця «сума → можливі набори начинки» для розвʼязувача — 🌳.
 
 ### Miracle Sudoku — anti-knight + anti-king + non-consecutive і дві дані цифри
 - Правила (ethmcc «On Miracle Sudoku», 11.05.2020): класичне судоку + однакові цифри не на відстані ходу коня + не на відстані ходу короля + ортогональні сусіди не послідовні (по діагоналі — можна). Chess Sudoku CtC формулює King як «a digit must not be a single diagonal move away from itself» — ортогональних сусідів і так покривають рядок і стовпець.
@@ -140,7 +140,7 @@ date: 2026-11-02
 - Рендер шарів поверх сітки: лінії, пунктир кліток, крапки на ребрах, зовнішнє кільце — 🥈 (консоль: ASCII-лінії — окремий виклик).
 - Killer з комбінаціями сум і правилом 45 у розвʼязувачі — 🥇.
 - Fog of War: розкриття за правильністю цифри — 🥉 (потрібно мати розвʼязок і правило розкриття).
-- Негативні обмеження («усі крапки дано») — 📎 як прапорець над модулем, але тест цікавий.
+- Негативні обмеження («усі крапки дано») — 🌳 як прапорець над модулем, але тест цікавий.
 - Пазл як файл з правилами (JSON: сітка + модулі + розвʼязок) і короткий лінк — 🥈.
 
 ## Мапа на каталог
@@ -148,12 +148,12 @@ date: 2026-11-02
 - **Нема** → пропозиції карток:
   - `+constraint-overlay` «Шари обмежень поверх сітки» · interface/render · 🥈.
   - `+killer-cage` «Клітка з сумою» · game-logic/constraints · 🥉 · слот {sum, unique}.
-  - `+line-constraints` «Лінії-обмеження (thermo/whisper/renban/palindrome/region-sum/between)» · game-logic/constraints · 🥉 за сімʼю, 📎 кожна.
-  - `+dot-constraints` «Обмеження на ребрі (Kropki, XV)» · game-logic/constraints · 📎 · слот {negative: bool}.
+  - `+line-constraints` «Лінії-обмеження (thermo/whisper/renban/palindrome/region-sum/between)» · game-logic/constraints · 🥉 за сімʼю, 🌳 кожна.
+  - `+dot-constraints` «Обмеження на ребрі (Kropki, XV)» · game-logic/constraints · 🌳 · слот {negative: bool}.
   - `+outside-clues` «Підказки ззовні (Sandwich, X-Sums, Skyscraper, Little Killer)» · game-logic/constraints · 🥉.
-  - `+chess-move-constraint` «Anti-knight / anti-king» · game-logic/constraints · 🌱 · слот {piece}.
+  - `+chess-move-constraint` «Anti-knight / anti-king» · game-logic/constraints · ☘️ · слот {piece}.
   - `+fog-reveal` «Туман, що сходить від правильної цифри» · game-logic/constraints · 🥉 · слот {reveal: neighbours|sightlines|scripted}.
-  - `+irregular-regions` «Нерегулярні регіони (Jigsaw)» · levels/format · 📎.
+  - `+irregular-regions` «Нерегулярні регіони (Jigsaw)» · levels/format · 🌳.
 
 ## Пропозиції до словників
 - `+role:line` — послідовність клітинок з порядком (термометр, стрілка, whisper): `zone` не передає порядок.

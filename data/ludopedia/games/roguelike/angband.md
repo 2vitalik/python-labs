@@ -118,26 +118,26 @@ date: 2026-11-09
 - Осі варіацій: **рівні** (постійні / перегенеруються на сходах / одноразові «лише вниз») · **глибина** (фіксований фінал / нескінченна) · **хаб** (нема / місто з крамницями / дім-склад) · **складність** (пресети / опції народження).
 
 ## Цікавинки для курсу
-- Перегенерація рівня на кожних сходах + seed на глибину: генерація як функція від числа — 📎.
-- Глибина як шкала складності: таблиці монстрів/предметів за мінімальною глибиною — 📎.
-- Відчуття рівня: оцінка небезпеки за вмістом при генерації, 9 градацій — 🌱.
-- Word of Recall з затримкою: телепорт місто ⇄ найглибший рівень — 🌱.
-- Опції народження як конструктор варіантів правил (connected stairs, force descent, persistent levels) — 📎.
-- Переривання повторних дій (біг, відпочинок) за подіями — 📎.
+- Перегенерація рівня на кожних сходах + seed на глибину: генерація як функція від числа — 🌳.
+- Глибина як шкала складності: таблиці монстрів/предметів за мінімальною глибиною — 🌳.
+- Відчуття рівня: оцінка небезпеки за вмістом при генерації, 9 градацій — ☘️.
+- Word of Recall з затримкою: телепорт місто ⇄ найглибший рівень — ☘️.
+- Опції народження як конструктор варіантів правил (connected stairs, force descent, persistent levels) — 🌳.
+- Переривання повторних дій (біг, відпочинок) за подіями — 🌳.
 - Автодослідження до найближчої невідомої клітини — 🥇 (BFS по памʼяті мапи).
 
 ## Мапа на каталог
 - Є: `move-8dir` · `dungeon-generation` · `stairs-levels` · `hp-damage` · `inventory` + `inventory-items` + `inventory-limit` · `item-pickup` · `item-identification` · `hunger-clock` · `status-effects` · `unit-xp-skills` · `melee-vs-ranged` · `projectile-shot` · `chase-bfs` · `random-walk` · `dig-terrain` (жили й щебінь) · `round-currency` · `shop-catalog` + `shop-buyback` (продаж) · `permadeath` · `score-records` · `fog-of-war` · `message-log` · `status-panel` · `console-render` + `gui-render` · `rule-variants` (опції народження) · `codex-window` (знання) · `character-select`.
 - **Нема** → пропозиції карток:
-  - `+town-level` «Місто-рівень 0 з входами в крамниці» · interface/menus · 📎.
-  - `+level-regenerate` «Покинутий рівень зникає; новий на тій самій глибині» · game-logic/levels · 📎.
-  - `+connected-stairs` «Стартуєш на сходах протилежного типу» · game-logic/levels · 🌱.
-  - `+level-feeling` «Оцінка небезпеки/скарбів рівня при вході» · game-logic/levels · 🌱 · слоти {grades}.
-  - `+word-of-recall` «Відкладений телепорт хаб ⇄ максимальна глибина» · entities/interact · 🌱 · слот {delay}.
-  - `+light-source` «Світло з паливом визначає видимість» · entities/visibility · 📎.
-  - `+home-storage` «Дім-склад між спусками» · game-logic/economy · 🌱.
-  - `+birth-options` «Опції народження змінюють правила забігу» · game-logic/settings · 📎.
-  - `+character-dump` «Текстовий дамп персонажа» · game-logic/saves · 🌱.
+  - `+town-level` «Місто-рівень 0 з входами в крамниці» · interface/menus · 🌳.
+  - `+level-regenerate` «Покинутий рівень зникає; новий на тій самій глибині» · game-logic/levels · 🌳.
+  - `+connected-stairs` «Стартуєш на сходах протилежного типу» · game-logic/levels · ☘️.
+  - `+level-feeling` «Оцінка небезпеки/скарбів рівня при вході» · game-logic/levels · ☘️ · слоти {grades}.
+  - `+word-of-recall` «Відкладений телепорт хаб ⇄ максимальна глибина» · entities/interact · ☘️ · слот {delay}.
+  - `+light-source` «Світло з паливом визначає видимість» · entities/visibility · 🌳.
+  - `+home-storage` «Дім-склад між спусками» · game-logic/economy · ☘️.
+  - `+birth-options` «Опції народження змінюють правила забігу» · game-logic/settings · 🌳.
+  - `+character-dump` «Текстовий дамп персонажа» · game-logic/saves · ☘️.
   - Перевикористано: `+auto-explore`, `+remembered-map`, `+search-hidden`, `+run-command`.
 
 ## Пропозиції до словників

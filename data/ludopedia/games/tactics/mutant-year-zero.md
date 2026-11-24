@@ -108,24 +108,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Перемикання режиму часу real-time ↔ turn на тій самій мапі — 🥈: два цикли й передача стану.
-- Тиха зброя + «вцілілий кличе підмогу у свій хід» — 📎: правило, що робить фокус-вогонь обовʼязковим.
-- Зона помічання з модифікаторами (ліхтар, присід, прожектор) — 📎.
-- Розділення загону й розставлення засідки поза боєм — 📎.
-- Контроль натовпу: knockdown/root на 1 раунд блокує «кличе підмогу» — 🌱.
-- Бонус висоти до влучання і криту — 🌱.
+- Тиха зброя + «вцілілий кличе підмогу у свій хід» — 🌳: правило, що робить фокус-вогонь обовʼязковим.
+- Зона помічання з модифікаторами (ліхтар, присід, прожектор) — 🌳.
+- Розділення загону й розставлення засідки поза боєм — 🌳.
+- Контроль натовпу: knockdown/root на 1 раунд блокує «кличе підмогу» — ☘️.
+- Бонус висоти до влучання і криту — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `status-effects` ↔ горіння, коріння, збиття · `fog-of-war` · `ai-opponent` · `inventory-items` · `shop-between-levels` ↔ Ark · `unit-xp-skills` ↔ мутації · `party-switch` ↔ розділення загону · `reachable-highlight` / `path-preview` / `threat-range` · `+destructible-blocks` (з XCOM) ↔ стіни · `height-levels` ↔ висота · `difficulty-levels` · `save-game` · `map-window`.
 - **Нема** → пропозиції карток:
   - `+action-points`, `+cover-system`, `+hit-chance`, `+overwatch` (з XCOM).
   - `+stealth-to-combat` «Real-time стелс перемикається в покроковий бій» · game-logic/opponent · 🥈 · слот {first_turn: ambusher}.
-  - `+silent-kill` «Тиха атака не будить сусідів» · entities/combat · 📎.
-  - `+call-reinforcements` «Вцілілий ворог кличе підмогу у свій хід» · game-logic/waves · 📎.
-  - `+vision-radius` (поруч із `+vision-cone`) «Коло помічання з модифікаторами світла» · entities/legality · 📎.
-  - `+light-toggle-stealth` «Ліхтар: бачиш більше — помітніший» · entities/state · 🌱.
-  - `+split-party` «Рух загону цілим або по одному» · entities/move · 📎.
-  - `+mutation-loadout` «Слоти здібностей: 1 пасивна + 2 активні» · entities/state · 🌱.
-  - `+kill-recharge` «Здібність перезаряджається вбивствами» · entities/state · 🌱.
+  - `+silent-kill` «Тиха атака не будить сусідів» · entities/combat · 🌳.
+  - `+call-reinforcements` «Вцілілий ворог кличе підмогу у свій хід» · game-logic/waves · 🌳.
+  - `+vision-radius` (поруч із `+vision-cone`) «Коло помічання з модифікаторами світла» · entities/legality · 🌳.
+  - `+light-toggle-stealth` «Ліхтар: бачиш більше — помітніший» · entities/state · ☘️.
+  - `+split-party` «Рух загону цілим або по одному» · entities/move · 🌳.
+  - `+mutation-loadout` «Слоти здібностей: 1 пасивна + 2 активні» · entities/state · ☘️.
+  - `+kill-recharge` «Здібність перезаряджається вбивствами» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:spotted(a, by)` — A помічений ворогом (≈ `sighted` з XCOM, але з боку жертви) — можна злити.

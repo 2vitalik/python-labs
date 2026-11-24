@@ -108,22 +108,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Розгортка куба як гексаміно: перевірка «влазить, не накладається, торкається свого» — 🥉 (polyomino + поворот + звʼязність).
-- Монстри ходять лише по побудованих клітинах — поле як граф, що росте щоходу (BFS по підземеллю) — 📎.
-- Економіка гербів: 5 накопичуваних ресурсів з лімітом 10 і грані призову, що не накопичуються — 🌱.
-- Кубики різних рівнів з різною кількістю граней призову (4/3/2/1 з 6) — ризик vs користь — 🌱.
-- Повелитель з LP, які знімаються по одному незалежно від сили атаки — 🌱.
+- Монстри ходять лише по побудованих клітинах — поле як граф, що росте щоходу (BFS по підземеллю) — 🌳.
+- Економіка гербів: 5 накопичуваних ресурсів з лімітом 10 і грані призову, що не накопичуються — ☘️.
+- Кубики різних рівнів з різною кількістю граней призову (4/3/2/1 з 6) — ризик vs користь — ☘️.
+- Повелитель з LP, які знімаються по одному незалежно від сили атаки — ☘️.
 - Вікна часу здібностей (свій хід / бій / будь-коли) і ланцюг відповідей LIFO — 🥈.
-- Тайбрейк, коли підземелля не зʼєдналось (LP → призвано → рівні) — 🌱.
+- Тайбрейк, коли підземелля не зʼєдналось (LP → призвано → рівні) — ☘️.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` ↔ розгортка кубика · `cursor-place` ↔ місце призову · `move-4dir` ↔ лише ортогонально · `hp-damage` ↔ HP монстрів · `round-currency` ↔ герби · `inventory` ↔ пул кубиків · `hot-seat`, `ai-opponent`, `turn-enforcement`, `legal-move-highlight`, `reachable-highlight`.
 - **Нема** → пропозиції карток:
   - `+dice-unfold-path` «Кубик розгортається в шматок поля» · entities/legality · 🥉 · слот {nets, rotate}.
-  - `+connected-placement` «Нова частина торкається своєї» · entities/legality · 🌱.
-  - `+walk-on-built-only` «Ходити лише по збудованих клітинах» · entities/move · 🌱.
-  - `+dice-crest-economy` «Грані кубиків як ресурси» · game-logic/economy · 📎 · слот {crests}; `+crest-cap` «ліміт 10 на тип» · 🌱.
-  - `+dice-pool-select` «Вибір N кубиків з пулу на кидок» · game-logic/random · 🌱.
-  - `+match-summon-roll` / `+triple-summon-upgrade` «Призов за збігом граней, 3 збіги — рівень +1» · entities/spawn · 🌱.
+  - `+connected-placement` «Нова частина торкається своєї» · entities/legality · ☘️.
+  - `+walk-on-built-only` «Ходити лише по збудованих клітинах» · entities/move · ☘️.
+  - `+dice-crest-economy` «Грані кубиків як ресурси» · game-logic/economy · 🌳 · слот {crests}; `+crest-cap` «ліміт 10 на тип» · ☘️.
+  - `+dice-pool-select` «Вибір N кубиків з пулу на кидок» · game-logic/random · ☘️.
+  - `+match-summon-roll` / `+triple-summon-upgrade` «Призов за збігом граней, 3 збіги — рівень +1» · entities/spawn · ☘️.
   - `+move-then-attack` · `+defend-cost-reaction` «захист коштує ресурс у чужий хід» · `+flying-only-vs-flying` · `+tunnel-pass-through` · `+fixed-lord-target` · `+leader-death-lose` · `+hidden-trap-item` · `+ability-timing-windows` · `+chain-lifo-stack` · `+tiebreak-chain` · `+basic-advanced-rules` · `+summon-creature`.
 
 ## Пропозиції до словників

@@ -101,8 +101,8 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Інтерпретатор mlog-підмножини (`set`, `op`, `jump`, `end`, `print`) з `@counter` і ipt — 🥉.
-- Буфери `print`/`draw` з явним flush — 📎.
-- Будівля-процесор, що лінкує сусідів у радіусі й дає їм імена `тип+N` — 📎.
+- Буфери `print`/`draw` з явним flush — 🌳.
+- Будівля-процесор, що лінкує сусідів у радіусі й дає їм імена `тип+N` — 🌳.
 - `ubind`-цикл: процесор по черзі керує всіма юнітами типу (рій шахтарів) — 🥈.
 - Візуальний блоковий редактор ↔ текст (серіалізація в обидва боки) — 🥈.
 - Світовий процесор як скриптовий рушій сценаріїв — 🥇.
@@ -110,11 +110,11 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `command-program` · `sensor-predicates` (`sensor` + `jump`) · `step-execution` (ipt) · `code-editor-window` · `user-procedures` (через `@counter`) (?) · `fsm-program` · `coverage-area` (радіус лінку/радара) · `gui-render` · `in-game-editor` (мапи зі світовими процесорами).
 - **Нема** → пропозиції карток:
-  - `+ipt-speed-tiers` «Швидкість процесора — інструкцій за тік» · game-logic/program · 🌱.
-  - `+building-link` «Процесор лінкує будівлі в радіусі, імена тип+N» · entities · 📎.
-  - `+unit-bind-control` · 🥈; `+print-buffer-flush` · 📎; `+draw-buffer-display` · 🥉; `+memory-cell` · 📎.
-  - `+program-counter-variable` «Лічильник команд як звичайна змінна» · 🌱; `+privileged-world-processor` · 🥇.
-  - `+block-code-editor` · 🥈; `+text-code-export` · 📎.
+  - `+ipt-speed-tiers` «Швидкість процесора — інструкцій за тік» · game-logic/program · ☘️.
+  - `+building-link` «Процесор лінкує будівлі в радіусі, імена тип+N» · entities · 🌳.
+  - `+unit-bind-control` · 🥈; `+print-buffer-flush` · 🌳; `+draw-buffer-display` · 🥉; `+memory-cell` · 🌳.
+  - `+program-counter-variable` «Лічильник команд як звичайна змінна» · ☘️; `+privileged-world-processor` · 🥇.
+  - `+block-code-editor` · 🥈; `+text-code-export` · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:exec(cmd)` — уже в 🔥, тут підтвердження (кілька сутностей-процесорів).

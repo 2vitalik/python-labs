@@ -87,21 +87,21 @@ date: 2026-11-23
 
 ## Цікавинки для курсу
 - Інтерпретатор міні-мови з мітками, `goto`, змінними й виразами — 🥉.
-- Жуки, що стирають символи, і повторний розбір рядка після кожної зміни — 📎 (стійкий до «зламаних» рядків парсер — 🥉).
-- Undo, що відкочує і стан програми, і поле жуків (стек знімків) — 📎.
+- Жуки, що стирають символи, і повторний розбір рядка після кожної зміни — 🌳 (стійкий до «зламаних» рядків парсер — 🥉).
+- Undo, що відкочує і стан програми, і поле жуків (стек знімків) — 🌳.
 - Вкладені рівні як теки (`enter level$a`, Q — назад): стек контекстів — 🥉.
-- Перевірка Output = Goal як умова перемоги — 🌱.
+- Перевірка Output = Goal як умова перемоги — ☘️.
 - Розвʼязувач: BFS по станах (курсор, позиції жуків, змінні, Output) — 🥇.
 
 ## Мапа на каталог
 - Є: `command-program` ↔ рядки коду; `step-execution` ↔ рядок за рядком з підсвіткою; `keyboard-controls`; `enemy-patrol` ↔ жуки повзуть рядком; `undo-redo` + `undo-unlimited` ↔ Z; `restart-level` ↔ R; `sequential-levels` + `level-select` + `level-unlock` ↔ теки й самоцвіти; `in-game-editor` + `level-exchange` ↔ редактор і Workshop; `game-screen`.
 - **Нема** → пропозиції карток:
   - `+player-is-pointer` «Гравець — вказівник інструкцій» · game-logic/program · 🥉.
-  - `+execute-line` «Виконати поточний рядок на вимогу» · game-logic/program · 📎.
-  - `+output-match-goal` «Вивід має збігтися з ціллю» · game-logic/win · 🌱.
+  - `+execute-line` «Виконати поточний рядок на вимогу» · game-logic/program · 🌳.
+  - `+output-match-goal` «Вивід має збігтися з ціллю» · game-logic/win · ☘️.
   - `+code-eating-bugs` «Вороги стирають символи коду» · entities/interact · 🥉.
   - `+nested-level-folders` «Рівні як вкладені теки» · levels/progression · 🥉.
-  - `+variables-panel` · interface/hud · 🌱; `+gem-gate` «Тека відкривається за самоцвіти» · levels/progression · 🌱; `+slow-motion-toggle` · game-logic/difficulty · 🌱.
+  - `+variables-panel` · interface/hud · ☘️; `+gem-gate` «Тека відкривається за самоцвіти» · levels/progression · ☘️; `+slow-motion-toggle` · game-logic/difficulty · ☘️.
   - Повтори: `+jump-labels` (HRM), `+workshop-sharing` (A=B).
 
 ## Пропозиції до словників

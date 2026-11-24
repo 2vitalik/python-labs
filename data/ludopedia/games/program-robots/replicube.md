@@ -94,29 +94,29 @@ date: 2026-11-09
 - Осі варіацій: **що описує програма** (агента — Karel / поле поклітинно — Replicube / потік даних — TIS-100); **метрика** (розмір / цикли / площа); **еталон** (точний обʼєкт / вільна творчість).
 
 ## Цікавинки для курсу
-- Поле як функція f(x, y, z) → колір: студент пише генератор рівня однією формулою — 📎.
-- Перевірка збігу з еталоном поклітинно + звіт розбіжностей — 🌱.
+- Поле як функція f(x, y, z) → колір: студент пише генератор рівня однією формулою — 🌳.
+- Перевірка збігу з еталоном поклітинно + звіт розбіжностей — ☘️.
 - Метрики коду: підрахунок «інструкцій» (токенів) і середніх циклів на клітину — 🥈 (потрібен інтерпретатор / лічильник).
 - Дві суперечливі метрики й гістограма-перцентиль гравців — 🥉.
-- Пісочниця з експортом у відкритий формат (.vox / PNG) — 📎.
-- Обмеження-челенджі («без if») як модифікатор пазла — 📎.
+- Пісочниця з експортом у відкритий формат (.vox / PNG) — 🌳.
+- Обмеження-челенджі («без if») як модифікатор пазла — 🌳.
 
 ## Мапа на каталог
 - Є: `code-editor-window` · `help-window` (документація) · `puzzle-select` · `leaderboard` · `satisfy-constraints` / `completion-detection` (збіг з еталоном) · `user-procedures` (власні функції Lua) · `level-exchange` (форум творінь) · `tutorial-window` (навчальні проєкти).
 - **Нема** → пропозиції карток:
-  - `+code-describes-field` «Програма описує поле, а не агента» · game-logic/program · 📎.
-  - `+per-cell-function` «Та сама функція виконується для кожної клітини з координатами» · game-logic/program · 📎.
+  - `+code-describes-field` «Програма описує поле, а не агента» · game-logic/program · 🌳.
+  - `+per-cell-function` «Та сама функція виконується для кожної клітини з координатами» · game-logic/program · 🌳.
   - `+voxel-3d-target` «Ціль — 3D-воксельний обʼєкт» · interface/render · 🥈.
-  - `+reference-replication` «Відтворити еталон точно» · game-logic/win · 🌱.
-  - `+palette-index-colors` «Колір як індекс палітри, 0 = порожньо» · interface/render · 🌱.
+  - `+reference-replication` «Відтворити еталон точно» · game-logic/win · ☘️.
+  - `+palette-index-colors` «Колір як індекс палітри, 0 = порожньо» · interface/render · ☘️.
   - `+code-size-metric` «Рахунок — розмір коду в інструкціях» · score · 🥉.
   - `+cycles-per-cell-metric` «Рахунок — середні цикли на клітину» · score · 🥈.
   - `+percentile-leaderboard` «Лідерборд як розподіл / перцентиль» · interface/menus · 🥉.
-  - `+free-edit-sandbox` «Пісочниця без цілі тим самим інструментом» · levels/editor · 📎.
-  - `+code-generated-images` «Код генерує 2D-зображення / GIF» · interface/render · 📎.
+  - `+free-edit-sandbox` «Пісочниця без цілі тим самим інструментом» · levels/editor · 🌳.
+  - `+code-generated-images` «Код генерує 2D-зображення / GIF» · interface/render · 🌳.
   - `+community-forum-challenges` «Гравці викладають творіння як виклики» · levels/editor · 🥈.
   - `+os-desktop-ui` «Інтерфейс як робочий стіл ОС з вікнами» · interface/menus · 🥉.
-  - `+optional-restriction-challenges` «Додаткове обмеження на розвʼязок (без if)» · game-logic/constraints · 📎.
+  - `+optional-restriction-challenges` «Додаткове обмеження на розвʼязок (без if)» · game-logic/constraints · 🌳.
 
 ## Пропозиції до словників
 - `+effect:eval_per_cell(code)` — виконати код для кожної клітини поля.

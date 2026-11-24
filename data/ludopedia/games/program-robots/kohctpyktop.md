@@ -87,7 +87,7 @@ date: 2026-11-09
 - Утворення транзистора з перетину двох смуг — розпізнавання патерну на сітці — 🥈.
 - Поширення сигналу мережами з керованими ключами (флуд з перевіркою затворів до стабілізації) — 🥇.
 - Діаграма хвиль: еталон проти факту з підсвіткою розбіжності — 🥉.
-- Рівні-«справжні схеми»: суматор, тригер, мультиплексор як тести — 📎 (дані).
+- Рівні-«справжні схеми»: суматор, тригер, мультиплексор як тести — 🌳 (дані).
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` (протягування) · `sequential-levels` / `level-unlock` / `level-select` · `game-screen` · `end-screen` · `tutorial-window`.
@@ -95,7 +95,7 @@ date: 2026-11-09
   - `+layered-grid-drawing` «Малювання шарами на клітині» · interface/input · 🥉.
   - `+signal-propagation` «Сигнал іде провідною мережею» · entities/interact · 🥈.
   - `+transistor-crossing` «Ключ із перетину двох типів доріжок» · entities/interact · 🥈.
-  - `+layer-via` «Зʼєднання шарів у клітині» · entities/legality · 📎; `+edge-io-pins` · 📎.
+  - `+layer-via` «Зʼєднання шарів у клітині» · entities/legality · 🌳; `+edge-io-pins` · 🌳.
   - `+waveform-spec` / `+waveform-compare` «Еталонні хвилі в часі й порівняння» · game-logic/win · 🥉.
   - `+io-test-streams` (як у TIS-100), `+solution-metrics`, `+step-execution`.
 

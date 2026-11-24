@@ -127,23 +127,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Таблиця імпульсів: розподілити N кроків рівномірно по 32 тіках (алгоритм типу Брезенхема) — 🥉.
-- Форма розподілу енергії: бюджет з обовʼязковими й опційними рядками, валідація суми, вимкнені системи — 📎.
+- Форма розподілу енергії: бюджет з обовʼязковими й опційними рядками, валідація суми, вимкнені системи — 🌳.
 - Щит, що отримує удар: напрям від цілі до атакера → номер грані відносно напряму корабля на гекс-сітці — 🥉.
-- DAC: кожна точка шкоди — кидок і «перший наявний бокс зліва направо» — 📎.
-- Turn mode за швидкістю + лічильник прямих гексів — 🌱.
+- DAC: кожна точка шкоди — кидок і «перший наявний бокс зліва направо» — 🌳.
+- Turn mode за швидкістю + лічильник прямих гексів — ☘️.
 - Керована зброя, що наближається з turn mode 1 і живе N ходів; плазма слабне з відстанню — 🥉.
 - Одночасний рух кількох кораблів у межах імпульсу й порядок розвʼязання (рух → керована зброя → вогонь) — 🥈.
-- Зарядка зброї кілька ходів і утримання за енергію — 🌱.
+- Зарядка зброї кілька ходів і утримання за енергію — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ бокси щитів і корпусу · `orientation-state` ↔ напрям корабля визначає щит і дуги · `speed-per-type` ↔ кожен корабель має свою швидкість у тіках-імпульсах · `projectile-shot` ↔ дрони й плазма як фішки · `chase-greedy` ↔ керована зброя мусить скорочувати відстань · `hot-seat`, `online-multiplayer` (SFBOL) · `sequential-levels` ↔ кадетські сценарії.
 - **Нема** → пропозиції карток:
   - `+impulse-movement-chart` «Рух розподілено по імпульсах» · entities/move · 🥉 · слот {impulses: 8|16|32, max_speed: 31}.
-  - `+energy-allocation` «Бюджет енергії на хід» · game-logic/economy · 📎 · слот {mandatory: [life, fire_control, shields], carryover: capacitors}; `+reserve-power` — батареї посеред ходу.
-  - `+turn-mode` «Поворот лише після N прямих гексів» · entities/move · 🌱 · слот {by_speed}.
+  - `+energy-allocation` «Бюджет енергії на хід» · game-logic/economy · 🌳 · слот {mandatory: [life, fire_control, shields], carryover: capacitors}; `+reserve-power` — батареї посеред ходу.
+  - `+turn-mode` «Поворот лише після N прямих гексів» · entities/move · ☘️ · слот {by_speed}.
   - `+facing-arcs` (BattleTech) — дуги зброї; `+shields-by-facing` «6 щитів за гранями» · entities/state · 🥉.
-  - `+subsystem-damage` (Ogre) + `+damage-allocation-chart` «Таблиця розподілу пошкоджень» · entities/state · 📎 · слот {dice: 1d6|2d6, bold_once_per_volley}.
-  - `+weapon-arming-turns` «Зарядка зброї кілька ходів» · entities/combat · 🌱; `+overload-weapons` — ×2 шкоди, ≤ 8 дальності.
+  - `+subsystem-damage` (Ogre) + `+damage-allocation-chart` «Таблиця розподілу пошкоджень» · entities/state · 🌳 · слот {dice: 1d6|2d6, bold_once_per_volley}.
+  - `+weapon-arming-turns` «Зарядка зброї кілька ходів» · entities/combat · ☘️; `+overload-weapons` — ×2 шкоди, ≤ 8 дальності.
   - `+seeking-weapons` «Керована зброя-фішка» · entities/combat · 🥉 · слот {speed, endurance, turn_mode: 1}; `+plasma-decay` — сила падає з відстанню.
   - `+lock-on-roll`, `+cloaking`, `+tractor-beam`, `+boarding-capture`, `+disengage-exit` — системи корабля й вихід з бою.
   - `+simultaneous-movement`, `+point-buy-setup` (Ogre, BPV), `+programmed-instruction`, `+asymmetric-sides` (раси), `+hex-grid-render`.

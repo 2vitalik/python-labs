@@ -111,22 +111,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Маршрут на графі вулиць кліками по перехрестях, конвой їде сам — 🥉 (граф доріг + рух по шляху).
-- Колона з порядком: щит покриває сусідів, далекобійні ззаду, переставляння як тактика — 📎.
+- Колона з порядком: щит покриває сусідів, далекобійні ззаду, переставляння як тактика — 🌳.
 - Вежі з кутом повороту (Scorcher не повертається, Behemoth повільно) — заходити збоку — 🥈 (орієнтація + швидкість повороту).
-- Пріоритет цілей веж: Decoy > юніти > Commander; Hacker перемикає пріоритет — 📎.
-- Energizer воскрешає вежі за 3 с, якщо не вбити його першим — 📎.
-- Шкала здібностей за вбивства з циклом типів Repair→Smoke→Decoy→Airstrike — 🌱.
-- Продаж юніта з поверненням, пропорційним HP — 🌱.
+- Пріоритет цілей веж: Decoy > юніти > Commander; Hacker перемикає пріоритет — 🌳.
+- Energizer воскрешає вежі за 3 с, якщо не вбити його першим — 🌳.
+- Шкала здібностей за вбивства з циклом типів Repair→Smoke→Decoy→Airstrike — ☘️.
+- Продаж юніта з поверненням, пропорційним HP — ☘️.
 
 ## Мапа на каталог
 - Є: `enemy-waves` (наближено — тут статичні вежі) · `hp-damage` · `projectile-shot` + `shoot-cooldown` · `tower-range` + `threat-range` ↔ радіуси веж · `explode-area` ↔ Behemoth, авіаудар · `beam-tracing` ↔ промінь Scorcher (наближено) · `status-effects` ↔ дим, сповільнення, підпал · `melee-vs-ranged` · `speed-per-type` · `in-round-upgrades` · `shop-buyback` ↔ продаж юніта · `round-currency` ↔ гроші з веж · `item-pickup` ↔ здібності · `respawn` ↔ Commander · `temporary-modes` + `coverage-area` ↔ зони здібностей · `path-preview` ↔ лінія маршруту · `map-window` ↔ тактична карта · `sequential-levels` · `leaderboard` · `achievements-window` · `mode-select` · `difficulty-select`.
 - **Нема** → пропозиції карток:
   - `+reverse-td` — див. pvz-puzzle-modes.
   - `+route-planning` «Маршрут кліками по вузлах графа доріг» · entities/move · 🥉 · слот {graph: streets}.
-  - `+convoy-order` «Колона з порядком і ефектами сусідства» · entities/move · 📎.
+  - `+convoy-order` «Колона з порядком і ефектами сусідства» · entities/move · 🌳.
   - `+support-abilities` «Здібності-зони підтримки (ремонт, дим, приманка, удар)» · entities/combat · 🥉 · слот {radius, duration}.
-  - `+target-priority` «Пріоритет цілей ворога» · game-logic/opponent · 📎 · слот {order}.
-  - `+tower-revive` «Воскресіння знищених сутностей сусідом» · entities/death · 📎 · слот {delay}.
+  - `+target-priority` «Пріоритет цілей ворога» · game-logic/opponent · 🌳 · слот {order}.
+  - `+tower-revive` «Воскресіння знищених сутностей сусідом» · entities/death · 🌳 · слот {delay}.
 
 ## Пропозиції до словників
 - `+trigger:junction` — сутність досягла вузла графа доріг (перехрестя) — тут вирішується поворот.

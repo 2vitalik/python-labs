@@ -93,7 +93,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Програма як упорядкований список шаблонів околиці 3×3/5×5 → напрям; перший збіг виграє — 🥉.
-- Шаблони з поворотом під напрям голови (щоб не думати про орієнтацію) — 📎.
+- Шаблони з поворотом під напрям голови (щоб не думати про орієнтацію) — 🌳.
 - Фарба в ґрунті як зовнішня памʼять (стигмергія) + внутрішня памʼять = скінченний автомат — 🥈.
 - Прогін програми на N згенерованих рівнях і статистика довжини — 🥉.
 - Евристика заповнення поля змійкою (гамільтонів обхід) — 🥇.
@@ -103,8 +103,8 @@ date: 2026-11-09
 - Є: `body-queue` · `self-collision` · `move-auto` · `fsm-program` (памʼять × шаблони) · `sensor-predicates` · `step-execution` · `code-editor-window` · `stats-window` · `tutorial-window` · `confirm-dialog` · `level-select` · `sequential-levels` · `game-screen` · `+shape-pattern-match` · `+paint-cell-command` · `+worker-memory` · `+random-test-cases` · `+solution-metrics` (уже в корпусі).
 - **Нема** → пропозиції карток:
   - `+pattern-rule-program` «Програма — список шаблонів околиці → дія» · game-logic/program · 🥉 · слоти {view: 3|5, first_match: yes}.
-  - `+rule-order-priority` «Вищий шаблон перекриває нижчі» · game-logic/program · 🌱.
-  - `+fill-all-free-space` «Мета — заповнити тілом усе вільне» · game-logic/win · 📎.
+  - `+rule-order-priority` «Вищий шаблон перекриває нижчі» · game-logic/program · ☘️.
+  - `+fill-all-free-space` «Мета — заповнити тілом усе вільне» · game-logic/win · 🌳.
   - `+procedural-level-per-area` «Зона = генератор рівнів, тест на N з них» · levels/generation · 🥉.
 
 ## Пропозиції до словників

@@ -111,10 +111,10 @@ date: 2026-11-09
   - **Хто вчиться**: HER проти людини · HER проти HER (самогра) · проти ідеального гравця.
 
 ## Цікавинки для курсу
-- Генератор ходів пішака + перемога «дійшов або суперник без ходів» на n×m — 🌱.
-- Повний перебір дерева 3×3 і доказ «другий виграє» (minimax без евристик) — 📎; Octapawn 4×4 з підрахунком 11 420 позицій — 🥉.
+- Генератор ходів пішака + перемога «дійшов або суперник без ходів» на n×m — ☘️.
+- Повний перебір дерева 3×3 і доказ «другий виграє» (minimax без евристик) — 🌳; Octapawn 4×4 з підрахунком 11 420 позицій — 🥉.
 - HER як алгоритм: таблиця «позиція → мультимножина ходів», випадковий вибір, конфіскація за поразку — 🥉 (табличне RL з нуля, без бібліотек).
-- Канонізація позиції з дзеркальною симетрією (ключ коробки) — 📎.
+- Канонізація позиції з дзеркальною симетрією (ключ коробки) — 🌳.
 - Крива навчання: HER проти HER або проти minimax на 1000 партій і графік поразок — 🥈.
 - Перенести машину на хрестики-нулики (MENACE, 300+ коробок) чи Octapawn і порівняти швидкість навчання — 🥇.
 - Dawson's chess як нім: обчислити значення Шпрага–Гранді для 3×N — 🥇.
@@ -123,8 +123,8 @@ date: 2026-11-09
 - Є: `piece-move-patterns` ↔ хід/взяття пішака · `piece-capture` · `no-moves-left` ↔ поразка без ходів · `ai-opponent` / `ai-random` ↔ HER до навчання · `ai-minimax` ↔ ідеальний суперник · `level-solver` ↔ розвʼязок дерева · `hot-seat` · `cell-click` / `drag-drop-piece` · `legal-move-highlight` · `field-size-picker` ↔ 3×3 / 4×4 / 3×N · `rule-variants` ↔ Dawson · `state-as-data` ↔ ключ позиції для коробки · `stats-window` · `game-screen` · `end-screen` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+matchbox-learning` «Машина, що вчиться на сірникових коробках (MENACE/HER)» · game-logic/opponent · 🥉 · слоти {reward: none|+1, beads_per_move, resign_on_empty}.
-  - `+symmetry-reduction` «Злиття симетричних позицій в один ключ» · code/architecture · 📎 · слоти {symmetries: mirror|rot|both}.
-  - `+learning-curve` «Графік навчання AI за партіями» · interface/results · 📎.
+  - `+symmetry-reduction` «Злиття симетричних позицій в один ключ» · code/architecture · 🌳 · слоти {symmetries: mirror|rot|both}.
+  - `+learning-curve` «Графік навчання AI за партіями» · interface/results · 🌳.
   - `+reach-row-win`, `+forced-capture` — див. [chess-2-sequel.md](chess-2-sequel.md), [lichess-variants.md](lichess-variants.md).
 
 ## Пропозиції до словників

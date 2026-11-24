@@ -118,20 +118,20 @@ Item Dreams:
 - Джоби з очками JP і перенесенням вивчених навичок у слоти іншого джоба — 🥉 (граф «джоб → навички» + loadout).
 - Ловля монстра в корраль і схрещування з успадкуванням рис — 🥈 (генетика петів, стосунки).
 - Item Dream: предмет як сід міні-підземелля, прохід якого змінює сам предмет — 🥉.
-- Модифікатори забігу (15+ перемикачів правил) — 📎 кожен, 🥉 за систему (правила як дані).
-- Банк і дерево, спільні між персонажами, — найпростіший мета-прогрес — 🌱.
+- Модифікатори забігу (15+ перемикачів правил) — 🌳 кожен, 🥉 за систему (правила як дані).
+- Банк і дерево, спільні між персонажами, — найпростіший мета-прогрес — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `cell-click` · `dungeon-generation` · `stairs-levels` · `hp-damage` · `unit-xp-skills` · `inventory` + `inventory-items` · `item-pickup` · `melee-vs-ranged` · `status-effects` · `shop-catalog` · `round-currency` · `permadeath` · `difficulty-levels` (модифікатори/режими) · `daily-puzzle` (daily run) · `leaderboard` · `controls-remap` · `save-autosave` · `message-log` · `fog-of-war` · `run-relics` (реліквії DLC).
 - **Нема** → пропозиції карток:
   - `+job-system` «Класи-джоби з окремими деревами й очками» · entities/state · 🥉 · слоти {jobs, jp_cost}.
-  - `+ability-loadout` «Слоти навичок з різних джобів» · entities/state · 📎.
+  - `+ability-loadout` «Слоти навичок з різних джобів» · entities/state · 🌳.
   - `+monster-capture` «Зловити ворога й зробити союзником» · entities/interact · 🥉.
   - `+pet-breeding` «Схрещування петів з успадкуванням рис» · entities/state · 🥈.
   - `+item-dream` «Міні-данж усередині предмета, що підсилює його» · levels/generation · 🥉.
-  - `+shared-bank` «Сховище, спільне для всіх персонажів» · game-logic/save · 🌱.
+  - `+shared-bank` «Сховище, спільне для всіх персонажів» · game-logic/save · ☘️.
   - `+game-modifiers` «Перемикачі правил забігу» · game-logic/difficulty · 🥉.
-  - `+town-hub` «Місто-хаб між походами» · levels/progression · 📎.
+  - `+town-hub` «Місто-хаб між походами» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+feature:job-change` — зміна класу посеред гри з переносом навичок.

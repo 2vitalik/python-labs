@@ -115,19 +115,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Гекс-поле корпусу з правилом «гекс перед модулем — поза корпусом» — 🥉 (сусідство гексів + орієнтація модуля).
-- Живлення від сусіднього генератора (`adjacent_count` → стан `powered`) — 📎.
-- Вантаж і гармати конкурують за клітини; цінність уцілілого = рахунок — 📎.
-- Щит, що накриває гекси навколо й має свій запас міцності — 📎 (`coverage-area`).
-- Збір дропу наведенням курсора — 🌱.
-- Швидкість = кількість двигунів, дедлайн із двома порогами бонусу — 🌱.
+- Живлення від сусіднього генератора (`adjacent_count` → стан `powered`) — 🌳.
+- Вантаж і гармати конкурують за клітини; цінність уцілілого = рахунок — 🌳.
+- Щит, що накриває гекси навколо й має свій запас міцності — 🌳 (`coverage-area`).
+- Збір дропу наведенням курсора — ☘️.
+- Швидкість = кількість двигунів, дедлайн із двома порогами бонусу — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement` · `cursor-place` · `hp-damage` · `projectile-shot` · `coverage-area` (щит) · `multi-cell-size` · `orientation-state` (напрям ракетниці/лазера) · `round-currency` (гайки) · `drop-on-death` · `item-pickup` · `time-bonus` · `explode-area` (вибухівка) · `level-unlock` · `level-select` · `shop-between-levels`.
 - **Нема** → пропозиції карток:
-  - `+adjacency-power` «Живлення від сусіда» · entities/state · 📎 · слот {source: entity} — модуль працює/посилюється, якщо поруч джерело.
+  - `+adjacency-power` «Живлення від сусіда» · entities/state · 🌳 · слот {source: entity} — модуль працює/посилюється, якщо поруч джерело.
   - `+outward-facing-slot` «Розміщення лише поглядом назовні» · entities/legality · 🥉 · слот {edge: hull} — гекс перед модулем має бути поза корпусом.
-  - `+cargo-occupies-cells` «Захищуваний вантаж займає клітини» · game-logic/win · 📎.
-  - `+explosive-cargo`, `+thrust-speed`, `+hover-collect`, `+reputation-unlock`, `+weapon-jam`, `+disable-chain`, `+cargo-production`, `+hex-grid-render`, `+stars-rating` — дрібні, 🌱–📎.
+  - `+cargo-occupies-cells` «Захищуваний вантаж займає клітини» · game-logic/win · 🌳.
+  - `+explosive-cargo`, `+thrust-speed`, `+hover-collect`, `+reputation-unlock`, `+weapon-jam`, `+disable-chain`, `+cargo-production`, `+hex-grid-render`, `+stars-rating` — дрібні, ☘️–🌳.
 
 ## Пропозиції до словників
 - `+cond:faces_void` — клітина в напрямку погляду сутності — поза полем/корпусом (зброя назовні; Space Run, сусідні «бортові» TD).

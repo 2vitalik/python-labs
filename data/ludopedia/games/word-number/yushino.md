@@ -105,9 +105,9 @@ date: 2026-11-09
 - **Осі варіацій:** правило «слова» (словник / сума / рівність / рекурентність) · модуль (10 / інший) · правило для коротких рядів (±1 / заборона) · напрямок читання (лише вперед / обидва) · обмін (вільний / з кулдауном).
 
 ## Цікавинки для курсу
-- Валідатор послідовності: `all(s[i] == (s[i-1] + s[i-2]) % 10)` + правило пари ±1 mod 10 — 🌱.
-- Перевірка ходу: знайти всі максимальні ряди, що зачепили нові плитки, у двох напрямках; кожен — валідний — 📎.
-- Рахунок нових і змінених послідовностей з преміями за цифру й за ряд — 📎.
+- Валідатор послідовності: `all(s[i] == (s[i-1] + s[i-2]) % 10)` + правило пари ±1 mod 10 — ☘️.
+- Перевірка ходу: знайти всі максимальні ряди, що зачепили нові плитки, у двох напрямках; кожен — валідний — 🌳.
+- Рахунок нових і змінених послідовностей з преміями за цифру й за ряд — 🌳.
 - Генератор ходів: для заданого початку a, b рух однозначний (третя цифра визначена), тож перебір — по якорях і довжинах, а не по перестановках руки — 🥉.
 - Coach: оцінка ходу відносно найкращого можливого — 🥇 (той самий генератор + рахунок).
 - Асинхронні партії зі списком «твій хід», нагадуваннями й тайм-аутом — 🥈.
@@ -116,12 +116,12 @@ date: 2026-11-09
 - Є: `async-multiplayer` ↔ партії днями · `online-multiplayer` ↔ сервер · `hot-seat` + `pass-device` ↔ один пристрій · `turn-enforcement` · `event-points` ↔ номінали · `leftover-penalty` ↔ перерахунок рук · `pass-turn` · `rating-system` + `leaderboard` ↔ Ratings · `popup-text` ↔ бульбашка очок · `game-screen` / `end-screen` / `help-window` / `settings-window`.
 - **Нема** → пропозиції карток:
   - `+tile-rack`, `+tile-bag-draw`, `+premium-squares`, `+bingo-bonus`, `+tile-exchange`, `+line-placement`, `+cross-word-scoring` — див. `scrabble.md`; `+wild-number` — бланк-цифра; `+async-match-list` — див. інші асинхронні ігри сімʼї; `+word-strength` — див. `scrabble.md`.
-  - `+recurrence-sequence` «Ряд за рекурентним правилом (Фібоначчі mod 10)» · entities/legality · 🌱 · слоти {rule: fib, mod: 10, pair_rule: step1}.
-  - `+exchange-cooldown` «Обмін не два ходи поспіль і не при малому мішку» · game-logic/opponent · 🌱.
-  - `+turn-reminder` «Нагадати супернику про хід» · game-logic/opponent · 🌱.
-  - `+auto-resign` «Авто-поразка за неактивність» · game-logic/opponent · 📎.
-  - `+in-game-chat` «Чат у партії» · game-logic/opponent · 📎.
-  - `+rank-badges` «Бейджі рангу в таблиці» · interface/results · 🌱.
+  - `+recurrence-sequence` «Ряд за рекурентним правилом (Фібоначчі mod 10)» · entities/legality · ☘️ · слоти {rule: fib, mod: 10, pair_rule: step1}.
+  - `+exchange-cooldown` «Обмін не два ходи поспіль і не при малому мішку» · game-logic/opponent · ☘️.
+  - `+turn-reminder` «Нагадати супернику про хід» · game-logic/opponent · ☘️.
+  - `+auto-resign` «Авто-поразка за неактивність» · game-logic/opponent · 🌳.
+  - `+in-game-chat` «Чат у партії» · game-logic/opponent · 🌳.
+  - `+rank-badges` «Бейджі рангу в таблиці» · interface/results · ☘️.
 
 ## Пропозиції до словників
 - `+cond:sequence_rule` — лінія чисел задовольняє правило (кожне = (a+b) mod 10; пара — ±1 mod 10).

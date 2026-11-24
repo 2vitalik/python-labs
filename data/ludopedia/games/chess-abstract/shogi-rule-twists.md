@@ -104,20 +104,20 @@ date: 2026-11-09
   - бік фігури при дропі: завжди неперетворена (шогі) / на вибір (Kyoto).
 
 ## Цікавинки для курсу
-- Перевертання після кожного ходу: генератор ходів бере патерн поточного боку, після ходу — `transform` у пару — 🌱 (поверх шогі).
-- Дроп з вибором боку + підсвітка обох наборів легальних клітин — 📎.
+- Перевертання після кожного ходу: генератор ходів бере патерн поточного боку, після ходу — `transform` у пару — ☘️ (поверх шогі).
+- Дроп з вибором боку + підсвітка обох наборів легальних клітин — 🌳.
 - Позичений патерн (Annan): патерн фігури = функція від клітини позаду; атаки й шах рахуються так само — 🥈 (легальність залежить від сусідів і змінюється від чужих ходів).
 - Вихід з шаху взяттям «опори» шахуючої фігури — 🥉 (перевірка шаху після кожного кандидата).
 - Розвʼязувач Kyoto 5×5 (retrograde / proof-number search) — 👑.
-- `flip-preview` / `effective-move-hint` — UI, без якого правила не видно — 📎.
+- `flip-preview` / `effective-move-hint` — UI, без якого правила не видно — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ 9 типів Kyoto / 14 Annan · `piece-capture` · `piece-drop` + `pocket` ↔ рука · `pawn-promotion` ↔ зона Annan (у Kyoto — замінено) · `no-move-into-check` + `check-stalemate` + `checkmate` · `repetition-draw` ↔ 3 повторення · `legal-move-highlight` + `selection-highlight` + `drag-drop-piece` + `cell-click` · `move-timer` · `ai-opponent` + `online-multiplayer` + `rating-system` · `move-notation` · `rule-variants` ↔ вибір варіанта / розстановки · `game-screen` / `end-screen` / `help-window` · `state-as-data` + `unit-tests`.
 - **Нема** → пропозиції карток:
-  - `+flip-every-move` «Фігура перевертається на парний тип після кожного ходу» · entities/state · 📎 · слоти {pairs, except: king} (родич: The Duke).
-  - `+double-sided-drop` «Дроп з вибором боку» · entities/legality · 📎.
+  - `+flip-every-move` «Фігура перевертається на парний тип після кожного ходу» · entities/state · 🌳 · слоти {pairs, except: king} (родич: The Duke).
+  - `+double-sided-drop` «Дроп з вибором боку» · entities/legality · 🌳.
   - `+borrowed-movement` «Фігура ходить патерном сусіда позаду» · entities/legality · 🥈 · слоти {source: behind|front|any_defender}.
-  - `+dead-square-allowed` «Можна стати туди, звідки нема ходу» · entities/legality · 🌱 — перемикач до правила шогі.
+  - `+dead-square-allowed` «Можна стати туди, звідки нема ходу» · entities/legality · ☘️ — перемикач до правила шогі.
   - `+capture-supporter-escape` «Зняти шах, узявши опору шахуючої» · game-logic/constraints · 🥉.
   - `+promotion-zone` (див. shogi) — у Annan без змін.
 

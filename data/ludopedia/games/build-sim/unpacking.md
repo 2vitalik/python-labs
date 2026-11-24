@@ -89,22 +89,22 @@ date: 2026-11-09
 - Осі варіацій: **хто задає правило місця** (гра, явно / гра, приховано / гравець) · **поле** (полиці-відрізки / сітка інвентаря / вільне) · **перевірка** (одразу / наприкінці / ніколи).
 
 ## Цікавинки для курсу
-- Черга речей у коробці + «рука» + перестановка покладеного — 🌱.
-- Поверхня як відрізок із колізією ширин і стосування (річ на річ) — 📎.
-- Таблиця «річ → дозволені зони» як дані + перевірка в кінці з підсвіткою — 📎.
+- Черга речей у коробці + «рука» + перестановка покладеного — ☘️.
+- Поверхня як відрізок із колізією ширин і стосування (річ на річ) — 🌳.
+- Таблиця «річ → дозволені зони» як дані + перевірка в кінці з підсвіткою — 🌳.
 - Кілька кімнат-сцен з перемиканням і спільним станом рівня — 🥉.
-- Режим «Allow items anywhere» — один прапорець, що вимикає правило перемоги — 🌱 (вчить відокремлювати правила від двіжка).
+- Режим «Allow items anywhere» — один прапорець, що вимикає правило перемоги — ☘️ (вчить відокремлювати правила від двіжка).
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` · `cell-click` + `hover-highlight` · `multi-cell-size` (річ займає кілька «клітин» полиці) · `completion-detection` + `satisfy-constraints` · `conflict-highlight` (червоний контур) · `sequential-levels` · `achievements-window` · `controls-remap` · `field-scaling` (зум) · `volume-control` · `music-toggle` · `sound-effects`.
 - **Нема** → пропозиції карток:
-  - `+unpack-queue` «Коробка-черга речей» · entities/spawn · 🌱.
-  - `+surface-slots` «Полиці-відрізки з колізією» · entities/legality · 📎.
-  - `+stack-on-item` «Річ на річ» · entities/legality · 📎.
-  - `+allowed-zone-per-item` «Дозволені місця речі» · game-logic/constraints · 📎 · слот {zones}.
+  - `+unpack-queue` «Коробка-черга речей» · entities/spawn · ☘️.
+  - `+surface-slots` «Полиці-відрізки з колізією» · entities/legality · 🌳.
+  - `+stack-on-item` «Річ на річ» · entities/legality · 🌳.
+  - `+allowed-zone-per-item` «Дозволені місця речі» · game-logic/constraints · 🌳 · слот {zones}.
   - `+room-switch` «Перемикання кімнат-сцен» · levels · 🥉.
-  - `+validate-on-finish` «Перевірка лише в кінці» · game-logic/win · 🌱.
-  - `+allow-anywhere-mode` «Вимкнути перевірку» · game-logic/difficulty · 🌱.
+  - `+validate-on-finish` «Перевірка лише в кінці» · game-logic/win · ☘️.
+  - `+allow-anywhere-mode` «Вимкнути перевірку» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+cond:allowed_spot` — сутність стоїть у дозволеній для неї зоні (Unpacking, A Little to the Left).

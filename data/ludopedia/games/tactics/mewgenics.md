@@ -137,27 +137,27 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Таблиця реакцій терену: вода→трава→квітка, лід на воді → ковзанка, вогонь → вода, вогонь поширюється займистим — 🥈 (автомат клітин зі стихіями).
 - Статус-комбо: Wet + Ice = Freeze, Wet + Electric = ланцюг у звʼязній воді (flood fill) — 🥉.
-- Ініціатива від Speed з чергою раунду — 📎.
-- Відкидання на N з окремою шкодою від зіткнення і Chain Knockback — 📎.
-- Exhaustion: з 10-го ходу шкода росте на 1 — 🌱 (антизатягування).
+- Ініціатива від Speed з чергою раунду — 🌳.
+- Відкидання на N з окремою шкодою від зіткнення і Chain Knockback — 🌳.
+- Exhaustion: з 10-го ходу шкода росте на 1 — ☘️ (антизатягування).
 - Генетика: кошеня = суміш статів/умінь батьків + шанс мутації, інбридинг → вади — 🥈.
-- Статистика дому з меблів як модифікатори ймовірностей (Comfort, Stimulation, Mutation, Appeal) — 📎.
+- Статистика дому з меблів як модифікатори ймовірностей (Comfort, Stimulation, Mutation, Appeal) — 🌳.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ knockback · `hp-damage` · `melee-vs-ranged` ↔ reach/range · `line-of-sight-attack` ↔ Magic Dart / Lobbed Shot · `impassable-cells` ↔ камені · `floor-types` ↔ вода, трава, вогонь, колючки · `cell-transform` ↔ перетворення терену · `inertia-slide` ↔ Frictionless Ice · `environment-death` ↔ ями · `chain-detonation` / `explode-area` ↔ бочки · `status-effects` / `temporary-modes` ↔ Wet, Frozen, Burning, Bleed, Petrified · `orientation-state` ↔ орієнтація й backstab · `unit-xp-skills` · `inventory-items` · `permadeath` · `destroy-all-enemies` · `timeout-punisher` ↔ Exhaustion · `run-relics` ↔ предмети забігу · `world-map` / `map-window` · `placement-screen` · `character-select` · `codex-window` (?) · `achievements-window` · `reachable-highlight` / `threat-range` / `hover-highlight`.
 - **Нема** → пропозиції карток:
-  - `+speed-initiative` «Черга ходів юнітів за швидкістю» · game-logic/turns · 📎.
-  - `+backstab-facing` «Удар ззаду за орієнтацією» · entities/combat · 📎 · {mult: 1.25}.
-  - `+knockback-collision` «Відкидання на N зі шкодою від зіткнення» · entities/combat · 📎.
+  - `+speed-initiative` «Черга ходів юнітів за швидкістю» · game-logic/turns · 🌳.
+  - `+backstab-facing` «Удар ззаду за орієнтацією» · entities/combat · 🌳 · {mult: 1.25}.
+  - `+knockback-collision` «Відкидання на N зі шкодою від зіткнення» · entities/combat · 🌳.
   - `+terrain-reaction-chain` «Перетворення терену стихіями» · entities/terrain · 🥈 · {table}.
   - `+element-status-combo` «Комбо статусів: мокрий + лід / струм» · entities/state · 🥉.
-  - `+weather-modifiers` «Погода бою як глобальні правила» · world/levels · 📎.
-  - `+downed-state` «0 HP = недієздатний, добивання N ударами» · entities/death · 🌱.
+  - `+weather-modifiers` «Погода бою як глобальні правила» · world/levels · 🌳.
+  - `+downed-state` «0 HP = недієздатний, добивання N ударами» · entities/death · ☘️.
   - `+breeding-genetics` «Розведення: успадкування статів, інбридинг» · game-logic/progression · 🥈.
-  - `+mutations` «Випадкові мутації-обміни статів» · entities/state · 📎.
-  - `+house-stats` «Меблі змінюють ймовірності в домі» · game-logic/economy · 📎.
-  - `+class-by-equipment` «Клас задається предметом» · entities/state · 🌱.
-  - `+aging-retirement` «Старіння, пенсія і смерть від віку» · game-logic/progression · 📎.
+  - `+mutations` «Випадкові мутації-обміни статів» · entities/state · 🌳.
+  - `+house-stats` «Меблі змінюють ймовірності в домі» · game-logic/economy · 🌳.
+  - `+class-by-equipment` «Клас задається предметом» · entities/state · ☘️.
+  - `+aging-retirement` «Старіння, пенсія і смерть від віку» · game-logic/progression · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:round_start` — початок раунду (погода, черга за Speed).

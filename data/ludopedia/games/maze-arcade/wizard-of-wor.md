@@ -90,25 +90,25 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Невидимий ворог + радар: дві проєкції одного стану (поле з туманом, мінікарта повна) — 🥉.
-- Бонусний ворог, що тікає до виходу, з нагородою-множником на наступний рівень — 📎.
-- Бічні двері-тор, що закриваються після проходу (cooldown) — 📎.
+- Бонусний ворог, що тікає до виходу, з нагородою-множником на наступний рівень — 🌳.
+- Бічні двері-тор, що закриваються після проходу (cooldown) — 🌳.
 - Бос, що телепортується і стріляє — 🥉.
-- Дружній вогонь з очками за суперника в кооп-грі — 📎.
-- Рівень без стін (The Pit) як «екзамен» на ту саму логіку — 🌱.
+- Дружній вогонь з очками за суперника в кооп-грі — 🌳.
+- Рівень без стін (The Pit) як «екзамен» на ту саму логіку — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` · `projectile-shot` · `shoot-forward` · `destroy-all-enemies` · `touch-death` · `player-death` · `chase-player` · `minimap-radar` (радар) · `spawn-points` · `speed-per-type` · `progress-acceleration` · `sequential-levels` · `event-points` · `status-panel` · `score-records` · `game-screen` · `splash-screen`.
 - **Нема** → пропозиції карток:
-  - `+wrap-edges` «Тор по краях» · entities/move · 🌱 (Snake, Pac-Man).
-  - `+door-cooldown` «Прохід закривається на час після використання» · entities/legality · 📎 (споріднено з `teleport-cooldown`).
+  - `+wrap-edges` «Тор по краях» · entities/move · ☘️ (Snake, Pac-Man).
+  - `+door-cooldown` «Прохід закривається на час після використання» · entities/legality · 🌳 (споріднено з `teleport-cooldown`).
   - `+invisible-enemy` «Ворог видимий лише поруч / на радарі» · entities/state · 🥉 · слот {reveal: near|line|never}.
-  - `+escape-bonus-enemy` «Бонусний ворог тікає до виходу» · entities/spawn · 📎.
-  - `+double-score-next` «Множник очок на наступний рівень» · game-logic/score · 🌱.
-  - `+friendly-fire` «Гравці можуть уразити одне одного» · entities/combat · 📎 · слот {points}.
-  - `+entry-cage` «Клітка старту з таймером виходу» · entities/spawn · 🌱.
-  - `+speed-by-remaining` «Темп росте, коли ворогів меншає» · game-logic/waves · 📎 (Space Invaders).
-  - `+open-arena-level` «Особливий рівень без стін» · levels/progression · 🌱.
-  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · 🌱.
+  - `+escape-bonus-enemy` «Бонусний ворог тікає до виходу» · entities/spawn · 🌳.
+  - `+double-score-next` «Множник очок на наступний рівень» · game-logic/score · ☘️.
+  - `+friendly-fire` «Гравці можуть уразити одне одного» · entities/combat · 🌳 · слот {points}.
+  - `+entry-cage` «Клітка старту з таймером виходу» · entities/spawn · ☘️.
+  - `+speed-by-remaining` «Темп росте, коли ворогів меншає» · game-logic/waves · 🌳 (Space Invaders).
+  - `+open-arena-level` «Особливий рівень без стін» · levels/progression · ☘️.
+  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:all_gone` — усі монстри знищені (Worluk); `+trigger:line_of_sight` / `+cond:line_of_sight` — невидимий монстр проявляється на лінії; `+cond:in_range` — проявлення поруч; `+trigger:timer` — телепорт Чарівника, закриття дверей; `+trigger:counter`.

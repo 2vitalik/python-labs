@@ -108,10 +108,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Виклик фігури лише на клітину в полі зору лідера (лінії ферзя до перешкод) — 🥉.
-- Лучниця-ферзь: взяття на відстані без руху — 🌱 поверх `piece-capture`.
-- Undo Tokens як валюта, що конкурує із золотом — 📎.
+- Лучниця-ферзь: взяття на відстані без руху — ☘️ поверх `piece-capture`.
+- Undo Tokens як валюта, що конкурує із золотом — 🌳.
 - Показ небезпечних клітин і «підказка найкращого ходу» (minimax на малій дошці) — 🥇.
-- Невразлива фігура Dark Square і бос, що зникає без атаки — 🌱 кожна.
+- Невразлива фігура Dark Square і бос, що зникає без атаки — ☘️ кожна.
 - Опублікувати свою перемогу як челендж (той самий seed іншим гравцям) — 🥈.
 
 ## Мапа на каталог
@@ -119,17 +119,17 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+deck-draw` «Рука карт фігур і заклинань» · entities/state · 🥉.
   - `+summon-in-sight` «Виклик фігури лише в полі зору лідера» · entities/legality · 🥉.
-  - `+undo-tokens` «Undo як колекційний ресурс» · game-logic/history · 📎.
+  - `+undo-tokens` «Undo як колекційний ресурс» · game-logic/history · 🌳.
   - `+hint-best-move` «Підказка найкращого ходу» · game-logic/opponent · 🥇.
-  - `+ranged-capture` «Взяття на відстані без переміщення» · entities/combat · 🌱.
-  - `+uncapturable-piece` «Фігура, яку не можна взяти» · entities/legality · 🌱.
-  - `+piece-level-up` «Іменована фігура з апгрейдами між кімнатами» · entities/state · 📎.
-  - `+transform-piece` «Заклинання змінює тип фігури» · entities/state · 🌱.
-  - `+freeze-spell` «Заморозити ворожу фігуру на хід» · entities/state · 🌱.
-  - `+risk-runes` «Руни: складність ↑ — нагорода ↑» · game-logic/difficulty · 📎.
+  - `+ranged-capture` «Взяття на відстані без переміщення» · entities/combat · ☘️.
+  - `+uncapturable-piece` «Фігура, яку не можна взяти» · entities/legality · ☘️.
+  - `+piece-level-up` «Іменована фігура з апгрейдами між кімнатами» · entities/state · 🌳.
+  - `+transform-piece` «Заклинання змінює тип фігури» · entities/state · ☘️.
+  - `+freeze-spell` «Заморозити ворожу фігуру на хід» · entities/state · ☘️.
+  - `+risk-runes` «Руни: складність ↑ — нагорода ↑» · game-logic/difficulty · 🌳.
   - `+boss-fight` «Бос із власною поведінкою» · game-logic/waves · 🥉.
   - `+posted-challenges` «Перемога як челендж для інших» · interface/results · 🥈.
-  - `+psych-questionnaire` «Запитання гравцю між рівнями як частина сюжету» · interface/menus · 🌱.
+  - `+psych-questionnaire` «Запитання гравцю між рівнями як частина сюжету» · interface/menus · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:cast` — гравець зіграв карту фігури/заклинання (відмінне від руху).

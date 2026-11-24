@@ -97,27 +97,27 @@ date: 2026-11-09
 - Осі варіацій: **хто цілиться** (вежа сама / пріоритет зі списку / програма IF/ELSE); **мова** (візуальні блоки / текст); **перевірка** (одразу бій / репетиція → живий бій).
 
 ## Цікавинки для курсу
-- Селектор цілі: з множини ворогів у дальності обрати найдальшого / найменш просунутого вздовж маршруту — 📎.
+- Селектор цілі: з множини ворогів у дальності обрати найдальшого / найменш просунутого вздовж маршруту — 🌳.
 - Лінія видимості з барʼєрами й висотою на сітці — 🥉.
 - Контролер вежі як дерево блоків (дія → ціль → фільтр → набій) з бюджетом блоків — 🥈.
 - Детермінований прогін з перемоткою (зберігати стан на кожен тік) — 🥈.
 - «Чому цей тік»: журнал кроків рішення з причиною для кожного блоку — 🥇.
-- Нагороди-цілі на debrief (реле ціле, у бюджеті, без допомоги) — 🌱.
+- Нагороди-цілі на debrief (реле ціле, у бюджеті, без допомоги) — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement` · `tower-range` · `line-of-sight-attack` · `height-levels` · `enemy-reached-base` · `spawn-schedule` · `sensor-predicates` · `step-execution` · `rewind` · `undo-redo` (редактор програми) · `replay-window` · `codex-window` (Machine cards) · `tutorial-window` · `end-screen` · `game-screen` · `keyboard-controls` · `threat-range` (покриття).
 - **Нема** → пропозиції карток:
   - `+visual-rule-blocks` «Правило з візуальних блоків без синтаксису» · game-logic/program · 🥉.
   - `+per-tower-controller` «Кожна вежа має власну програму» · game-logic/program · 🥉.
-  - `+target-priority-selector` «Вибір цілі за пріоритетом (найдальший, найближчий…)» · entities/combat · 📎.
-  - `+program-blueprints` «Зберегти програму як шаблон, локальні копії» · game-logic/program · 📎.
-  - `+block-budget` «Ліміт блоків програми й заліза» · game-logic/constraints · 🌱.
+  - `+target-priority-selector` «Вибір цілі за пріоритетом (найдальший, найближчий…)» · entities/combat · 🌳.
+  - `+program-blueprints` «Зберегти програму як шаблон, локальні копії» · game-logic/program · 🌳.
+  - `+block-budget` «Ліміт блоків програми й заліза» · game-logic/constraints · ☘️.
   - `+deterministic-rehearsal` «Детермінований прогін з перемоткою» · game-logic/history · 🥈.
   - `+causal-inspection` «Пояснення рішення агента на кожен тік» · interface/results · 🥇.
-  - `+lab-vs-live-run` «Безпечна репетиція, потім залікова спроба» · game-logic/win · 📎.
-  - `+optional-objectives` «Нагороди-цілі на підсумку місії» · game-logic/score · 🌱.
-  - `+placement-zones` «Ставити лише в позначених зонах» · entities/legality · 🌱.
-  - `+sight-checks` «Підрахунок вільних ліній видимості з точки» · entities/combat · 📎.
+  - `+lab-vs-live-run` «Безпечна репетиція, потім залікова спроба» · game-logic/win · 🌳.
+  - `+optional-objectives` «Нагороди-цілі на підсумку місії» · game-logic/score · ☘️.
+  - `+placement-zones` «Ставити лише в позначених зонах» · entities/legality · ☘️.
+  - `+sight-checks` «Підрахунок вільних ліній видимості з точки» · entities/combat · 🌳.
 
 ## Пропозиції до словників
 - `+role:base` — ціль оборони з цілісністю (реле, база TD).

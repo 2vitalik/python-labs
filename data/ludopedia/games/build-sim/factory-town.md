@@ -136,27 +136,27 @@ date: 2026-11-09
 - Осі: **рельєф і транспорт** — плоско (Factorio) / вниз даром, вгору дорожче (Factory Town) / повна 3D-фізика (Minecraft) · **хто везе** — працівник за списком / пасивний шлях / вагон за логікою · **затор при повній цілі** — стоп (Sorter) / обхід (Pusher, Bypass).
 
 ## Цікавинки для курсу
-- Жолоб: потік лише вниз схилом за картою висот — 📎 (порівняння висот + конвеєр).
-- Sorter vs Pusher: одна дія, два режими поведінки при повній цілі — 🌱.
+- Жолоб: потік лише вниз схилом за картою висот — 🌳 (порівняння висот + конвеєр).
+- Sorter vs Pusher: одна дія, два режими поведінки при повній цілі — ☘️.
 - Splitter з Output Ratio і Overflow Hold/Bypass — 🥉 (балансування потоків).
 - Логічні блоки як граф із 1/0 і числами: тумблер, булеві, лічильник, таймер, засувка-тригер, Delta — 🥈.
 - Працівник зі списком задач Pick Up / Drop Off і Hold Until Full — 🥉.
 - Щастя за 11 категоріями з межею на категорію, що росте з рівнем дому; рівень населення, який не падає — 🥉.
-- Місто як звʼязна компонента доріг навколо Town Center (BFS) — 📎.
+- Місто як звʼязна компонента доріг навколо Town Center (BFS) — 🌳.
 
 ## Мапа на каталог
 - Є: `row-conveyor` (конвеєри) · `orientation-state` (напрям шляхів) · `height-levels` (рельєф) · `multi-cell-size` · `cursor-place` · `hover-highlight` · `button-toggle` (тумблер → ворота) · `coverage-area` (AoE міста, радіус ринку) · `round-currency` · `sequential-levels` · `save-game` · `game-loop` · `state-as-data`.
 - **Нема** → пропозиції карток:
-  - `+gravity-chute` «Жолоб: предмет котиться лише рівно або вниз» · entities/move · 📎.
+  - `+gravity-chute` «Жолоб: предмет котиться лише рівно або вниз» · entities/move · 🌳.
   - `+worker-task-list` «Агент виконує список задач взяти/віддати» · entities/move · 🥉.
   - `+satisfaction-categories` «Щастя за категоріями з межами» · game-logic/economy · 🥉.
-  - `+population-ratchet` «Поріг населення, що не падає назад» · game-logic/economy · 🌱.
-  - `+house-level-xp` «Будинок росте з XP спожитого» · entities/state · 📎.
-  - `+town-specialty` «Спеціальність міста: шанс подвоєння за рівнем» · game-logic/economy · 🌱.
-  - `+tech-level-by-output` «Рівень технологій за виробленим, не витраченим» · game-logic/economy · 🌱.
-  - `+road-network-range` «Радіус дії вздовж дорожньої мережі» · entities/state · 📎.
+  - `+population-ratchet` «Поріг населення, що не падає назад» · game-logic/economy · ☘️.
+  - `+house-level-xp` «Будинок росте з XP спожитого» · entities/state · 🌳.
+  - `+town-specialty` «Спеціальність міста: шанс подвоєння за рівнем» · game-logic/economy · ☘️.
+  - `+tech-level-by-output` «Рівень технологій за виробленим, не витраченим» · game-logic/economy · ☘️.
+  - `+road-network-range` «Радіус дії вздовж дорожньої мережі» · entities/state · 🌳.
   - `+rail-cart-logistics` «Вагонетки з фільтрами й зупинками під логікою» · entities/move · 🥉.
-  - `+terrain-sculpt` «Скульптинг рельєфу» · levels/editor · 📎.
+  - `+terrain-sculpt` «Скульптинг рельєфу» · levels/editor · 🌳.
   - Повтори: `+item-filter-sort`, `+splitter-balance`, `+overflow-gate`, `+inserter-transfer`, `+logic-gates`, `+logic-circuit-wiring`, `+container-level-sensor`, `+delay-line`, `+fluid-network`, `+tech-tree`, `+blueprint-ghost`.
 
 ## Пропозиції до словників

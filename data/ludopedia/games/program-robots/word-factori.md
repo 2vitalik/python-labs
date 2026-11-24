@@ -95,21 +95,21 @@ date: 2026-11-09
 - Осі варіацій: **поле** (сітка з клітинами-машинами / вільний граф з лініями); **операції над формою** (поворот, відбиття — група D4; згин і злиття — специфічні); **ціль** (одна літера / слово / слово дня / своє слово).
 
 ## Цікавинки для курсу
-- Гліф як мала сітка штрихів: поворот на 90° і віддзеркалення — 📎; злиття накладанням з розпізнаванням символу — 🥉.
+- Гліф як мала сітка штрихів: поворот на 90° і віддзеркалення — 🌳; злиття накладанням з розпізнаванням символу — 🥉.
 - Граф потоку даних (джерела → перетворювачі → кошики) з кроковою симуляцією й чергами на лініях — 🥈.
-- Книга рецептів: кілька шляхів до одного символу, відкриття нового рецепта — 📎.
+- Книга рецептів: кілька шляхів до одного символу, відкриття нового рецепта — 🌳.
 - Три метрики й гістограма серед усіх гравців — 🥉.
-- «Своє слово» як генератор рівня з будь-якого тексту — 📎.
+- «Своє слово» як генератор рівня з будь-якого тексту — 🌳.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` (будівлі) · `piece-rotate-flip` (поворот/відбиття гліфа) · `tile-merge` (злиття форм) · `sequential-levels` / `level-unlock` / `level-select` · `main-menu` · `game-screen` · `end-screen` · `help-window` · `settings-window` · `daily-puzzle` (слово дня) · `theme-select` (темна тема).
 - **Нема** → пропозиції карток:
   - `+dataflow-graph` «Граф перетворювачів, зʼєднаних лініями» · game-logic/program · 🥈.
-  - `+glyph-transform-ops` «Згин, поворот, відбиття форми» · entities/state · 📎; `+glyph-merge` «Злиття форм у символ» · entities/interact · 🥉.
-  - `+recipe-discovery` + `+recipe-book` «Відкриття рецептів і журнал» · interface/menus · 📎.
-  - `+solution-metrics` / `+metric-histograms` «Метрики розвʼязку й розподіл спільноти» · interface/results · 🥉; `+overflow-metric` · 🌱.
-  - `+type-your-own-level` «Рівень з власного слова» · levels/generation · 📎; `+shared-words` · levels/bank · 📎; `+sticker-collection` · 🌱.
-  - `+restricted-building-palette` · game-logic/difficulty · 🌱; `+result-preview-known` · interface/hud · 🌱; `+secret-levels-key` · levels/progression · 🌱.
+  - `+glyph-transform-ops` «Згин, поворот, відбиття форми» · entities/state · 🌳; `+glyph-merge` «Злиття форм у символ» · entities/interact · 🥉.
+  - `+recipe-discovery` + `+recipe-book` «Відкриття рецептів і журнал» · interface/menus · 🌳.
+  - `+solution-metrics` / `+metric-histograms` «Метрики розвʼязку й розподіл спільноти» · interface/results · 🥉; `+overflow-metric` · ☘️.
+  - `+type-your-own-level` «Рівень з власного слова» · levels/generation · 🌳; `+shared-words` · levels/bank · 🌳; `+sticker-collection` · ☘️.
+  - `+restricted-building-palette` · game-logic/difficulty · ☘️; `+result-preview-known` · interface/hud · ☘️; `+secret-levels-key` · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+role:building` — будівля-перетворювач на полі (фабрика); `+role:token` — літера як дані, що течуть лініями.

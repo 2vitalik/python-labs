@@ -105,24 +105,24 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Ходець, що йде сам і розвертається від стін, + курсор, який змінює клітини — 🥉 (непряме керування: real-time ввід мишею по клітинах).
-- Таймерний блок: твердий на N секунд після кліку — 📎 (стан клітини з тривалістю).
-- Switch-блоки: клік перемикає всю групу кольору — 📎 (повтор `+button-toggle`).
-- Липкий і «дихаючий» блоки — 🌱 кожен; гарні «дані» в таблиці типів клітин.
-- Вибір героя-швидкості як складність без зміни рівнів — 🌱.
+- Таймерний блок: твердий на N секунд після кліку — 🌳 (стан клітини з тривалістю).
+- Switch-блоки: клік перемикає всю групу кольору — 🌳 (повтор `+button-toggle`).
+- Липкий і «дихаючий» блоки — ☘️ кожен; гарні «дані» в таблиці типів клітин.
+- Вибір героя-швидкості як складність без зміни рівнів — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `move-auto` (герой іде сам, ввід лише розвертає) · `gravity-fall` · `touch-death` · `environment-death` · `player-death` · `time-out` · `time-bonus` · `reach-exit` (Луїджі) · `item-pickup` · `event-points` · `speed-per-type` (Пітч/Маріо/Йоші) · `level-unlock` · `sequential-levels` · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+auto-walker-guide` (як Troddlers) — вести автоходця до виходу.
-  - `+click-solidify-block` «Клік робить контур твердим» · entities/interact · 📎 · слот {duration: forever|timed|toggle}.
-  - `+click-turn-walker` «Клік розвертає ходця» · interface/input · 🌱.
-  - `+click-defeat-enemy` «Клік прибирає ворога» · entities/combat · 🌱.
+  - `+click-solidify-block` «Клік робить контур твердим» · entities/interact · 🌳 · слот {duration: forever|timed|toggle}.
+  - `+click-turn-walker` «Клік розвертає ходця» · interface/input · ☘️.
+  - `+click-defeat-enemy` «Клік прибирає ворога» · entities/combat · ☘️.
   - `+button-toggle` (повтор) — switch-блоки кольору.
-  - `+sticky-block` «Липка клітина тримає всіх» · entities/interact · 🌱.
-  - `+periodic-block` «Блок, що циклічно росте/зникає» · entities/state · 📎 — родич `+toggle-spikes`.
+  - `+sticky-block` «Липка клітина тримає всіх» · entities/interact · ☘️.
+  - `+periodic-block` «Блок, що циклічно росте/зникає» · entities/state · 🌳 — родич `+toggle-spikes`.
   - `+turn-when-blocked` (повтор Chip's Challenge) · слот {turn: reverse}.
   - `+extra-life-threshold` (100 монет, 4 зірки), `+extra-life-pickup` (1-Up) — повтори.
-  - `+bonus-hit-minigame` «Бонус: клікай по цілі на час» · game-logic/score · 🌱.
+  - `+bonus-hit-minigame` «Бонус: клікай по цілі на час» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:toggle_block(cell)` (повтор Solomon's Key) — Flip-Flop; `+effect:set_state(block, solid, duration)` — таймерний блок.

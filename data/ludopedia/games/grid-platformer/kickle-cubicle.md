@@ -91,21 +91,21 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Ворог → кубик → ковзання → суходіл: ланцюг із 3 трансформацій однієї сутності — 🥉.
-- Кубик засипає воду (`set_cell`) — рельєф, що будується гравцем — 📎.
-- Ковзний кубик як снаряд: збиває ворогів і гравця на шляху — 📎 (родич `+crush-by-slide`).
-- Крижаний стовп «поставити/прибрати перед собою» — 🌱.
-- Розвертання ковзного кубика пружинами — 📎 (сімʼя `+turn-when-blocked`).
+- Кубик засипає воду (`set_cell`) — рельєф, що будується гравцем — 🌳.
+- Ковзний кубик як снаряд: збиває ворогів і гравця на шляху — 🌳 (родич `+crush-by-slide`).
+- Крижаний стовп «поставити/прибрати перед собою» — ☘️.
+- Розвертання ковзного кубика пружинами — 🌳 (сімʼя `+turn-when-blocked`).
 - Перевірка «рівень ще розвʼязний» (не вистачає ворогів-кубиків на міст) — 🥇.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `inertia-slide` (кубик) · `push-object` (копняк) · `collect-all` (мішки) · `touch-death` · `player-death` · `time-out` · `enemy-patrol` / `chase-player` (?) · `spawn-points` (?) · `cell-transform` (вода → суходіл) · `sequential-levels` · `level-select` · `status-panel` · `goal-counter` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+freeze-into-block` «Ворог → блок» · entities/interact · 🥉 (є з Toki Tori).
-  - `+bomb-kick` «Штовхнути ногою, ковзає до упору» · entities/legality · 📎 — тут для кубика.
-  - `+kick-in-place` «Поштовх без кроку» · entities/legality · 🌱.
-  - `+crush-by-slide` «Розчавити ковзним обʼєктом» · entities/combat · 📎.
-  - `+create-destroy-block` «Створити/прибрати блок перед собою» · entities/interact · 📎 — крижаний стовп.
-  - `+fill-hole-with-block` «Блок засипає воду/яму» · entities/interact · 📎 — Kickle, Chip's Challenge, Sokoban-варіанти.
+  - `+bomb-kick` «Штовхнути ногою, ковзає до упору» · entities/legality · 🌳 — тут для кубика.
+  - `+kick-in-place` «Поштовх без кроку» · entities/legality · ☘️.
+  - `+crush-by-slide` «Розчавити ковзним обʼєктом» · entities/combat · 🌳.
+  - `+create-destroy-block` «Створити/прибрати блок перед собою» · entities/interact · 🌳 — крижаний стовп.
+  - `+fill-hole-with-block` «Блок засипає воду/яму» · entities/interact · 🌳 — Kickle, Chip's Challenge, Sokoban-варіанти.
   - `+boss-fight` «Бій з босом у кінці світу» · game-logic/waves · 🥉.
 
 ## Пропозиції до словників

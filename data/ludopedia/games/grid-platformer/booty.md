@@ -116,22 +116,22 @@ date: 2026-11-23
 ## Цікавинки для курсу
 - Граф кімнат з нумерованими дверима й ключами + «лише один ключ у руках» — 🥉 (стан = кімната + ключ; гарне завдання на BFS по станах).
 - Розвʼязувач порядку збору ключів: досяжність з обмеженням «один ключ» і односторонніми дверима — 🥇.
-- Скарб-пастка: підбір запускає таймер вибуху — 📎.
-- Двері-телепорт, що можуть вивести в повітря чи в море — 📎.
-- Підлога, що зникає, і люк — 🌱 кожна.
-- Фінальний відлік 45 с після «зібрано все» + цикл з прискоренням — 📎.
+- Скарб-пастка: підбір запускає таймер вибуху — 🌳.
+- Двері-телепорт, що можуть вивести в повітря чи в море — 🌳.
+- Підлога, що зникає, і люк — ☘️ кожна.
+- Фінальний відлік 45 с після «зібрано все» + цикл з прискоренням — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `keyboard-controls` · `controls-remap` · `gravity-fall` · `ladder-climb` · `carrier-platform` (ліфти, платформи) · `key-and-door` · `item-pickup` · `collect-all` · `enemy-patrol` · `touch-death` · `environment-death` (море, люк, вибух) · `player-death` (3 життя) · `time-out` (45 с) · `progress-acceleration` · `event-points` · `game-pause` · `music-toggle` · `cheat-codes` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+flip-screen-rooms` — уже пропонована в корпусі (Manic Miner, JSW).
-  - `+numbered-key-door` «Двері з номером, ключ із тим самим номером» · entities/interact · 🌱 · дитина `key-and-door`, слот {match: color|number}.
-  - `+single-key-carry` «У руках лише один ключ» · entities/state · 📎 · родич `inventory-limit` з місткістю 1.
-  - `+booby-trapped-pickup` «Предмет-пастка вибухає після взяття» · entities/interact · 📎 · слот {fuse}.
-  - `+door-to-room-landing` «Двері переносять в іншу кімнату, місце приземлення може вбити» · entities/move · 📎.
-  - `+final-key-countdown` «Після збору всього — таймер на фінальний предмет» · game-logic/win · 🌱.
+  - `+numbered-key-door` «Двері з номером, ключ із тим самим номером» · entities/interact · ☘️ · дитина `key-and-door`, слот {match: color|number}.
+  - `+single-key-carry` «У руках лише один ключ» · entities/state · 🌳 · родич `inventory-limit` з місткістю 1.
+  - `+booby-trapped-pickup` «Предмет-пастка вибухає після взяття» · entities/interact · 🌳 · слот {fuse}.
+  - `+door-to-room-landing` «Двері переносять в іншу кімнату, місце приземлення може вбити» · entities/move · 🌳.
+  - `+final-key-countdown` «Після збору всього — таймер на фінальний предмет» · game-logic/win · ☘️.
   - `+trapdoor-fake-floor`, `+crumbling-floor` — уже пропоновані в корпусі.
-  - `+hidden-minigame` «Прихована міні-гра» · interface/menus · 🌱.
+  - `+hidden-minigame` «Прихована міні-гра» · interface/menus · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:picked_timer` — відкладений наслідок взяття предмета (скарб-пастка вибухає за ~1 с); зараз — `picked` + `timer`.

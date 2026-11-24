@@ -90,18 +90,18 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Гекс-сітка: координати (axial/cube), 6 сусідів, лінії в трьох напрямках — 🥉.
-- Перевірка `{n}` / `-n-` на кільці з 6 сусідів (циклічна звʼязність) і на лінії — 📎.
-- Помилка не вбиває: лічильник помилок замість поразки — 🌱.
+- Перевірка `{n}` / `-n-` на кільці з 6 сусідів (циклічна звʼязність) і на лінії — 🌳.
+- Помилка не вбиває: лічильник помилок замість поразки — ☘️.
 - Солвер обмежень (числа + лінії + {}/-) через перебір/ILP; перевірка «нема вгадувань» — 🥇.
 - Генератор пазлів із seed-ом: генеруй розкладку, додавай/прибирай підказки, доки солвер розвʼязує без вгадувань — 👑 (якість «як ручна»).
-- Рівень як текстовий формат (SixCells `.hexcells`) і обмін — 📎.
+- Рівень як текстовий формат (SixCells `.hexcells`) і обмін — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `satisfy-constraints` · `completion-detection` · `level-bank` + `level-select` + `level-unlock` ↔ 36 рівнів групами · `unique-puzzle-generation` + `level-solver` ↔ генератор Infinite · `in-game-editor` + `level-exchange` + `import-open-formats` + `level-from-txt` ↔ SixCells і користувацькі рівні · `game-screen` · `background-music`.
 - **Нема** → пропозиції карток:
-  - `+line-sum-clue` «Підказка на лінії: скільки цілей у рядку/діагоналі» · game-logic/constraints · 📎 · слот {directions: 2|3}.
-  - `+contiguity-clue` «Позначка {n}/-n-: цілі підряд чи розірвано» · game-logic/constraints · 📎.
-  - `+mistake-counter` «Помилка рахується, а не вбиває» · game-logic/lose · 🌱 (протилежність `wrong-mark-lose`).
+  - `+line-sum-clue` «Підказка на лінії: скільки цілей у рядку/діагоналі» · game-logic/constraints · 🌳 · слот {directions: 2|3}.
+  - `+contiguity-clue` «Позначка {n}/-n-: цілі підряд чи розірвано» · game-logic/constraints · 🌳.
+  - `+mistake-counter` «Помилка рахується, а не вбиває» · game-logic/lose · ☘️ (протилежність `wrong-mark-lose`).
   - `+seeded-generator` «Генератор із seed-ом (повторити пазл)» · levels/generation · 🥉.
 
 ## Пропозиції до словників

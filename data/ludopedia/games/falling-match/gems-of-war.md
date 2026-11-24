@@ -101,24 +101,24 @@ date: 2026-11-09
 - **Осі варіацій**: куди йде мана (резервуари героя / перший боєць кольору / спільні AP загону) · хто б'є і кого (перший → першого / найсильніший кольору) · розмір загону (1 / 3 / 4) · ворог (AI / асинхронний PvP) · мета (кампанія / колекція-гача).
 
 ## Цікавинки для курсу
-- Маршрутизація ресурсу за порядком загону: «перший, кому треба й хто не повний» — 🌱.
-- Черепи б'ють лідера, загиблий — наступний стає першим (черга бійців) — 📎.
-- Mana Surge з формулою шансу зі спадною віддачею — 🌱.
-- Статуси, що змінюють дошку (Curse перетворює гем на череп щоходу) — 📎.
-- Explode 3×3 з частковою маною — 🌱.
+- Маршрутизація ресурсу за порядком загону: «перший, кому треба й хто не повний» — ☘️.
+- Черепи б'ють лідера, загиблий — наступний стає першим (черга бійців) — 🌳.
+- Mana Surge з формулою шансу зі спадною віддачею — ☘️.
+- Статуси, що змінюють дошку (Curse перетворює гем на череп щоходу) — 🌳.
+- Explode 3×3 з частковою маною — ☘️.
 - AI, що обирає свап з урахуванням, кому піде мана і чи лишиться супернику 4+ — 🥇.
 - Countdown-плитки MPQ: ворожа загроза як лічильник на гемі, що його можна зняти збігом — 🥉.
 
 ## Мапа на каталог
 - Є: `line-match-clear` · `gravity-fall` · `chain-reaction` · `cell-click` · `drag-drop-piece` · `hp-damage` · `status-effects` · `ai-opponent` · `turn-enforcement` · `explode-area` (3×3) · `cell-transform` (Curse, закляття перетворення) · `unit-xp-skills` · `character-select` · `world-map` · `map-window` · `round-currency` · `shop-window` · `inventory-items` · `online-multiplayer` · `async-multiplayer` (PvP проти збережених загонів) · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+team-loadout` (спільна з P&D) · entities/state · 📎.
+  - `+team-loadout` (спільна з P&D) · entities/state · 🌳.
   - `+mana-pool-spells`, `+extra-turn-on-big-match`, `+shared-board-duel`, `+special-tiles`, `+armor-absorb` (спільні з PQ).
-  - `+lead-unit-takes-hits` «Урон іде першому в черзі, загиблий звільняє місце» · entities/state · 📎.
-  - `+mana-routing-by-order` «Ресурс кольору — першому за порядком, кому треба» · game-logic/economy · 🌱.
-  - `+mana-surge-chance` «Випадкове подвоєння з шансом від прокачки» · game-logic/score · 🌱.
-  - `+gacha-draw` (спільна з P&D) · game-logic/economy · 📎.
-  - `+passive-traits` «Пасивні властивості бійця» · entities/state · 📎.
+  - `+lead-unit-takes-hits` «Урон іде першому в черзі, загиблий звільняє місце» · entities/state · 🌳.
+  - `+mana-routing-by-order` «Ресурс кольору — першому за порядком, кому треба» · game-logic/economy · ☘️.
+  - `+mana-surge-chance` «Випадкове подвоєння з шансом від прокачки» · game-logic/score · ☘️.
+  - `+gacha-draw` (спільна з P&D) · game-logic/economy · 🌳.
+  - `+passive-traits` «Пасивні властивості бійця» · entities/state · 🌳.
   - `+tile-countdown-threat` «Ворожа плитка з лічильником ходів» (MPQ) · entities/state · 🥉 (родич `+countdown-tile` Bejeweled).
 
 ## Пропозиції до словників

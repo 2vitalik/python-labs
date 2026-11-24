@@ -106,27 +106,27 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - «Правила як заклинання»: заклинання = дані {теги, заряди, дальність, ефект}, апгрейд = патч цих даних — 🥈 (data-driven двіжок ефектів).
 - Синергія тегів: навичка підписується на події заклинань з тегом — 🥉 (event bus).
-- Типи шкоди й опори у відсотках, від’ємні = вразливість — 📎.
+- Типи шкоди й опори у відсотках, від’ємні = вразливість — 🌳.
 - Line of sight на сітці (Брезенхем/тіньове лиття) для цілі заклинання; прірва — не блокує зір — 🥉.
-- Chain Lightning: ланцюг до випадкового ворога в радіусі, без повторів — 📎.
+- Chain Lightning: ланцюг до випадкового ворога в радіусі, без повторів — 🌳.
 - Превʼю рифтів: генерація кількох наступних рівнів наперед і вибір — 🥉.
-- Лігвище-спавнер, яке треба пріоритетно знищити — 🌱.
+- Лігвище-спавнер, яке треба пріоритетно знищити — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `move-by-input` · `hp-damage` · `destroy-all-enemies` · `dungeon-generation` · `sequential-levels` · `player-death` · `projectile-shot` (болти, промені) · `blast-wave` (вогняна куля, землетрус) · `chase-bfs` · `melee-vs-ranged` · `item-pickup` + `inventory-items` (зілля) · `temporary-modes` (бафи/дебафи) · `impassable-cells` · `spawn-schedule` (лігвища) · `cell-transform` (стіна → підлога) · `shop-catalog` + `shop-preview` (книга заклинань за SP) · `cell-click` · `hover-highlight` · `game-screen` · `gui-render` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+spell-charges` «Заклинання із зарядами, поповнення на рівні» · entities/state · 📎 · слоти {charges, refill}.
-  - `+sp-progression` «Очки навичок замість досвіду» · game-logic/economy · 🌱.
+  - `+spell-charges` «Заклинання із зарядами, поповнення на рівні» · entities/state · 🌳 · слоти {charges, refill}.
+  - `+sp-progression` «Очки навичок замість досвіду» · game-logic/economy · ☘️.
   - `+spell-upgrades` «Апгрейди як патч параметрів дії» · game-logic/economy · 🥉.
   - `+tag-synergy` «Навички підсилюють дії з тегом» · game-logic/economy · 🥉 · слот {tags}.
-  - `+damage-types-resist` «Типи шкоди й опори у %» · entities/combat · 📎.
+  - `+damage-types-resist` «Типи шкоди й опори у %» · entities/combat · 🌳.
   - `+summon-minions` «Призов союзників на час» · entities/spawn · 🥉 · слот {duration}.
   - `+line-of-sight-cast` «Дія лише по клітинах у полі зору» · entities/legality · 🥉.
-  - `+chasm-cells` «Прірва: не пройти, але видно й можна стріляти» · entities/legality · 🌱.
+  - `+chasm-cells` «Прірва: не пройти, але видно й можна стріляти» · entities/legality · ☘️.
   - `+rift-choice-preview` «Вибір наступного рівня з превʼю» · levels/progression · 🥉.
-  - `+lair-spawner` «Руйнівний спавнер ворогів» · entities/spawn · 🌱.
-  - `+shrine-upgrade` «Клітина, що модифікує дію з тегом» · entities/interact · 📎.
-  - `+monster-manual` «Повний опис ворога наведенням» (з Magic Tower) · interface/hud · 📎.
+  - `+lair-spawner` «Руйнівний спавнер ворогів» · entities/spawn · ☘️.
+  - `+shrine-upgrade` «Клітина, що модифікує дію з тегом» · entities/interact · 🌳.
+  - `+monster-manual` «Повний опис ворога наведенням» (з Magic Tower) · interface/hud · 🌳.
   - `+permadeath` (з Rogue).
   - `+card:rules-as-spells` — ідея всієї гри: механіки як каталог дій-даних.
 

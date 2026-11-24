@@ -92,21 +92,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Ланцюг як список з позиціями вздовж параметричної кривої — 🥉.
-- Вставка кулі в список у точці влучання з розсуванням — 📎.
+- Вставка кулі в список у точці влучання з розсуванням — 🌳.
 - Розрив і стягування сегментів з перевіркою стику (магніт за кольором) — 🥈 (кілька сегментів, швидкості, каскад).
-- Перетин променя з кулями на кривій (куди влучить постріл) — 📎.
-- Бонуси Backwards/Slow/Accuracy/Explosion як тимчасові режими — 🌱.
-- Квота-бар, після якої спавн зупиняється — 🌱.
+- Перетин променя з кулями на кривій (куди влучить постріл) — 🌳.
+- Бонуси Backwards/Slow/Accuracy/Explosion як тимчасові режими — ☘️.
+- Квота-бар, після якої спавн зупиняється — ☘️.
 
 ## Мапа на каталог
 - Є: `projectile-shot` · `chain-reaction` · `combo-multiplier` · `event-points` · `time-bonus` (Ace Time) · `extra-life-threshold` (50 000) · `collect-quota` (Zuma-бар) · `enemy-reached-base` (куля в черепі) · `temporary-modes` (Slow, Backwards) · `explode-area` (Explosion) · `sequential-levels` · `level-select` · `mode-select` · `score-records`.
 - **Нема** → пропозиції карток:
   - `+curve-track-chain` «Ланцюг куль їде кривою» · entities/move · 🥉 · слоти {speed, track}.
-  - `+insert-into-chain` «Постріл вставляє елемент у послідовність» · entities/interact · 📎.
+  - `+insert-into-chain` «Постріл вставляє елемент у послідовність» · entities/interact · 🌳.
   - `+gap-retraction` «Розрив стягується, якщо кінці одного кольору» · entities/interact · 🥈.
-  - `+gap-shot` «Бонус за постріл крізь розрив» · game-logic/score · 🌱.
-  - `+swap-ammo` «Поміняти поточний і запасний снаряд» · interface/input · 🌱.
-  - `+powerup-balls` «Бонус спрацьовує, коли його куля у вибуху» · entities/interact · 📎.
+  - `+gap-shot` «Бонус за постріл крізь розрив» · game-logic/score · ☘️.
+  - `+swap-ammo` «Поміняти поточний і запасний снаряд» · interface/input · ☘️.
+  - `+powerup-balls` «Бонус спрацьовує, коли його куля у вибуху» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+effect:insert` — вставити сутність у послідовність/ланцюг між сусідами (зсуваючи решту).

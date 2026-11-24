@@ -114,12 +114,12 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Рівень як дані: форма поля + шари клітин + цілі + ліміт ходів у файлі — 🥉 (парсер + валідатор + 3 типи цілей).
-- Таксономія цілей з HUD-лічильниками й мікс-цілями — 📎 за тип, 🥉 за 3+.
+- Таксономія цілей з HUD-лічильниками й мікс-цілями — 🌳 за тип, 🥉 за 3+.
 - Спецкукерки з розпізнаванням форми (4 / L-T / 2×2 / 5) і таблиця комбінацій двох спецкукерок — 🥈 (матриця взаємодій як дані).
-- Шоколад, що розростається, якщо за хід не знищено жодного — 📎 (стан «за цей хід»).
-- Блокери з шарами (желе, безе) і накладки-замки — 📎.
-- Інгредієнти, що падають до клітин-виходів крізь каскади — 📎.
-- Sugar Crush — конвертація залишку ходів у бонусні спрацювання — 🌱.
+- Шоколад, що розростається, якщо за хід не знищено жодного — 🌳 (стан «за цей хід»).
+- Блокери з шарами (желе, безе) і накладки-замки — 🌳.
+- Інгредієнти, що падають до клітин-виходів крізь каскади — 🌳.
+- Sugar Crush — конвертація залишку ходів у бонусні спрацювання — ☘️.
 - Мета-шар: зірки, життя з таймером реального часу, saga-мапа зі збереженням — 🥉 (час між сесіями).
 
 ## Мапа на каталог
@@ -127,19 +127,19 @@ date: 2026-11-02
 - **Нема** → пропозиції карток:
   - `+match-3-swap` · `+chain-reaction` · `+cascade-refill` · `+special-tiles` · `+no-moves-detection` · `+hint-move` · `+countdown-tile` — спільні з Bejeweled.
   - `+special-combos` «Комбінації двох спецплиток» · entities/interact · 🥈 · слот {table}.
-  - `+color-clear-special` · entities/interact · 🌱 (спільна з Magical Drop/Columns).
+  - `+color-clear-special` · entities/interact · ☘️ (спільна з Magical Drop/Columns).
   - `+level-goals` «Ціль рівня з таксономії» · game-logic/win · 🥉 · слот {kinds: score|clear-layer|bring-down|order|mixed}.
-  - `+move-limit` «Ліміт ходів на рівень» · game-logic/lose · 🌱 · слот {moves} (спільна з Flood).
-  - `+layered-blocker` «Блокер із шарами» · entities/state · 📎 · слот {layers: 1..5}.
-  - `+spreading-blocker` «Блокер, що розростається» · entities/spawn · 📎 · слот {rule: if_none_destroyed}.
-  - `+lock-overlay` «Замок-накладка на плитці» · entities/legality · 🌱.
-  - `+ingredient-drop` «Довести обʼєкт до клітини-виходу» · game-logic/win · 📎.
-  - `+star-thresholds` «1–3 зірки за порогами очок» · game-logic/score · 🌱.
-  - `+end-bonus-conversion` «Залишок ресурсу → бонусні дії» · game-logic/score · 🌱 (Sugar Crush).
-  - `+pre-level-boosters` «Бустери перед рівнем» · game-logic/economy · 📎.
-  - `+stamina-energy` · game-logic/economy · 📎 (спільна з P&D; тут — життя з таймером).
-  - `+saga-map` «Лінійна мапа рівнів з епізодами» · levels/progression · 📎.
-  - `+buy-extra-moves` «Продовжити за валюту» · game-logic/economy · 🌱.
+  - `+move-limit` «Ліміт ходів на рівень» · game-logic/lose · ☘️ · слот {moves} (спільна з Flood).
+  - `+layered-blocker` «Блокер із шарами» · entities/state · 🌳 · слот {layers: 1..5}.
+  - `+spreading-blocker` «Блокер, що розростається» · entities/spawn · 🌳 · слот {rule: if_none_destroyed}.
+  - `+lock-overlay` «Замок-накладка на плитці» · entities/legality · ☘️.
+  - `+ingredient-drop` «Довести обʼєкт до клітини-виходу» · game-logic/win · 🌳.
+  - `+star-thresholds` «1–3 зірки за порогами очок» · game-logic/score · ☘️.
+  - `+end-bonus-conversion` «Залишок ресурсу → бонусні дії» · game-logic/score · ☘️ (Sugar Crush).
+  - `+pre-level-boosters` «Бустери перед рівнем» · game-logic/economy · 🌳.
+  - `+stamina-energy` · game-logic/economy · 🌳 (спільна з P&D; тут — життя з таймером).
+  - `+saga-map` «Лінійна мапа рівнів з епізодами» · levels/progression · 🌳.
+  - `+buy-extra-moves` «Продовжити за валюту» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:settled` · `+trigger:counter` · `+trigger:turn_end` — 🔥 підтверджую (каскад скінчився → ходи блокерів; ціль/ходи; лічильник бомби).

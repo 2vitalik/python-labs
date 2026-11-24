@@ -90,21 +90,21 @@ date: 2026-11-09
 - **Осі варіацій:** суперники (стіл / кімната / весь світ синхронно) · рахунок (довжина / вартість літер / множники плиток у Snap Attack) · спецплитки (Qu / диграф / або-або / префікс / суфікс) · таймер раунду.
 
 ## Цікавинки для курсу
-- Шлях по 8-сусідах з перевіркою «плитка вже в шляху» — 📎.
+- Шлях по 8-сусідах з перевіркою «плитка вже в шляху» — 🌳.
 - Спецплитки з позиційними обмеженнями (префікс/суфікс) і варіантним читанням (either/or) у DFS-солвері — 🥉.
 - Солвер «усі слова поля» з trie для показу після раунду — 🥇.
 - Синхронні раунди для всіх клієнтів за серверним годинником + перцентиль у результатах — 🥈.
-- Очки як сума вартостей літер — 🌱.
+- Очки як сума вартостей літер — ☘️.
 
 ## Мапа на каталог
 - Є: `word-validation` · `time-out` ↔ кінець раунду · `event-points` ↔ вартість літер · `online-multiplayer` · `simultaneous-versus` ↔ усі на тому самому полі · `leaderboard` · `rating-system` ↔ ранг/перцентиль · `profile-stats` · `path-drawing` ↔ drag по плитках · `path-cut` (?) · `completion-detection` · `achievements-window` · `game-screen` · `end-screen` · `help-window` · `stats-window`.
 - **Нема** → пропозиції карток:
   - `+path-trace-word`, `+multi-letter-face`, `+found-words-list` — див. `boggle.md`.
-  - `+letter-value-scoring` «Очки слова = сума вартостей літер» · game-logic/score · 🌱.
-  - `+either-or-tile` «Плитка з двома альтернативними літерами» · entities/state · 📎.
-  - `+affix-tile` «Плитка лише на початку / в кінці слова» · entities/legality · 📎.
+  - `+letter-value-scoring` «Очки слова = сума вартостей літер» · game-logic/score · ☘️.
+  - `+either-or-tile` «Плитка з двома альтернативними літерами» · entities/state · 🌳.
+  - `+affix-tile` «Плитка лише на початку / в кінці слова» · entities/legality · 🌳.
   - `+synced-global-rounds` «Безперервні раунди на одному полі для всіх онлайн» · game-logic/opponent · 🥈.
-  - `+percentile-rank` «Перцентиль серед усіх гравців раунду» · interface/results · 📎.
+  - `+percentile-rank` «Перцентиль серед усіх гравців раунду» · interface/results · 🌳.
 
 ## Пропозиції до словників
 - `+cond:at_word_start` / `+cond:at_word_end` — елемент стоїть першим / останнім у слові (префікс/суфікс-плитки).

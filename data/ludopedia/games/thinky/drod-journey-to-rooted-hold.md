@@ -123,28 +123,28 @@ date: 2026-11-23
 
 ## Цікавинки для курсу
 - Бомба + запал: вогонь іде лінією клітин, вибух радіусом 3 підриває інші бомби ланцюгом, стрілки гасять вибух у забороненому напрямку — 🥉.
-- Сіп: ворог, що ходить лише по стінах і дверях, а на підлогу виходить тільки для вбивства — 📎.
+- Сіп: ворог, що ходить лише по стінах і дверях, а на підлогу виходить тільки для вбивства — 🌳.
 - Slayer із «wisp»: шлях до цілі будується по клітині за хід, ворог іде по ньому і зрізає кути — 🥈.
 - Грязь і смола: одна механіка маси, різна вразливість (краї / кути) — 🥉 за аналіз форми маси.
 - Halph: непряма команда «відчини ці двері» → NPC шукає сферу, що їх відчиняє, іде, бʼє, вертається — 🥈.
-- Тунель: телепорт до найближчого тунелю в напрямку кроку вздовж ряду — 🌱.
-- Голем → купа каміння: смерть ворога лишає непрохідну клітину, і куди бити — частина задачі — 📎.
+- Тунель: телепорт до найближчого тунелю в напрямку кроку вздовж ряду — ☘️.
+- Голем → купа каміння: смерть ворога лишає непрохідну клітину, і куди бити — частина задачі — 🌳.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `keyboard-controls` · `chase-greedy` (тарган, голем, вубба) · `chase-bfs` (мозок) · `impassable-cells` · `destroy-all-enemies` · `touch-death` · `environment-death` (вибух) · `explode-area` + `chain-reaction` (бомби) · `body-queue` (гримуча змія) · `key-and-door` + `button-toggle` (сфери, Halph) · `one-way-cell` (стрілки) · `spawn-schedule` (грязьова мати) · `sequential-levels` · `in-game-editor` · `level-exchange` (CaravelNet) · `replay` (демо) · `minimap-radar` · `help-window` · `checkpoint`.
 - **Нема** → пропозиції карток:
-  - `+wall-dweller` «Ворог, що ходить лише по стінах» · entities/move · 📎 — сіп.
-  - `+rock-pile-remains` «Убитий ворог лишає непрохідну клітину» · entities/death · 📎 — голем.
-  - `+invulnerable-blocker` «Невразливий ворог, що не вбиває, а перекриває прохід» · entities/move · 🌱 — вубба.
-  - `+tail-weak-point` «Довгий ворог вразливий лише в хвіст» · entities/combat · 📎 — гримуча змія.
+  - `+wall-dweller` «Ворог, що ходить лише по стінах» · entities/move · 🌳 — сіп.
+  - `+rock-pile-remains` «Убитий ворог лишає непрохідну клітину» · entities/death · 🌳 — голем.
+  - `+invulnerable-blocker` «Невразливий ворог, що не вбиває, а перекриває прохід» · entities/move · ☘️ — вубба.
+  - `+tail-weak-point` «Довгий ворог вразливий лише в хвіст» · entities/combat · 🌳 — гримуча змія.
   - `+corner-cut-blob` «Маса ріжеться лише на кутах» · entities/state · 🥉 — грязь (дитина `+blob-growth` з drod).
-  - `+diagonal-block-cell` «Клітина без діагоналей» · entities/legality · 🌱.
-  - `+fuse-line` «Запал: вогонь іде лінією клітин до бомби» · entities/combat · 📎.
-  - `+tunnel-jump` «Тунель переносить до наступного в напрямку» · entities/interact · 🌱 (дитина `teleport`).
+  - `+diagonal-block-cell` «Клітина без діагоналей» · entities/legality · ☘️.
+  - `+fuse-line` «Запал: вогонь іде лінією клітин до бомби» · entities/combat · 🌳.
+  - `+tunnel-jump` «Тунель переносить до наступного в напрямку» · entities/interact · ☘️ (дитина `teleport`).
   - `+wisp-pathfinder` «Шлях до цілі росте по клітині за хід» · entities/move · 🥈.
   - `+npc-door-errand` «Доручення NPC: відчинити двері через їхній перемикач» · entities/move · 🥈.
   - `+scripted-npc` «Персонаж зі скриптом дій і умов» · code/architecture · 🥈.
-  - `+threat-clock` «Годинник до наступної події за лічильником» · interface/hud · 🌱.
+  - `+threat-clock` «Годинник до наступної події за лічильником» · interface/hud · ☘️.
   - Повтори корпусу: `+sword-cell`, `+rotate-as-move`, `+room-memory`, `+movement-order`, `+clear-unlocks` (з drod), `+decoy-bait`, `+secret-area`.
 
 ## Пропозиції до словників

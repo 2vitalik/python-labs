@@ -105,22 +105,22 @@ Tetris від Capcom з персонажами Disney (Міккі, Мінні, �
 
 ## Цікавинки для курсу
 - Атака фігурами в черзі суперника + гасіння контратакою з перетворенням на квадрат, що росте до 5×5 — 🥈 (дві черги, стан «чия фігура», ріст розміру).
-- Спільна черга, з якої наповнюються дві власні черги next, — 📎 (чесний рандом для обох).
+- Спільна черга, з якої наповнюються дві власні черги next, — 🌳 (чесний рандом для обох).
 - Magic Meter: ущільнення стеку (кожна клітина падає), «випадіння» стовпця, стирання вище лінії, рух лінії від складності й All Clear — 🥉.
 - Кік-система «сума зсувів точок зіткнення в рамці 5×5 → одне правило» — 🥈 (геометрія, порівняння з SRS).
 - Signal Tetris: фарбування сигнального ряду кольорами блоків зчищених рядів і бонусні ряди за збіг зі зразком — 🥉.
-- Harmony: зчищення лише синхронно в обох гравців — 📎.
+- Harmony: зчищення лише синхронно в обох гравців — 🌳.
 
 ## Мапа на каталог
 - Є: `gravity-fall`, `multi-cell-size` (пентаміно, квадрати до 5×5), `keyboard-controls`, `next-queue`; `garbage-attack` ↔ Updown і магічні фігури; `simultaneous-versus`; `ai-opponent`; `event-points`; `character-select`; `difficulty-levels`; `mode-select`.
 - Уже пропоновані: `+line-clear`, `+ghost-piece`, `+hard-drop`, `+garbage-offset` (тут гасіння магічних фігур), `+all-clear-bonus` (тут знижує лінію метра), `+rising-rows` (Towering), `+clear-all-goal` (мішені Target), `+story-chapters`.
 - **Нема** → пропозиції карток:
   - `+giant-piece-attack` «Атака — зайві великі фігури в черзі суперника» · game-logic/opponent · 🥉 · слот {pieces: pentomino..5×5}.
-  - `+attack-piece-growth` «Контратакований блок росте» · game-logic/opponent · 📎 · слот {max: 5×5}.
+  - `+attack-piece-growth` «Контратакований блок росте» · game-logic/opponent · 🌳 · слот {max: 5×5}.
   - `+meter-board-wipe` «Метр заповнено → ущільнення і стирання вище лінії» · game-logic/score · 🥉 · слоти {start_line: 4, min: 2, rise: 2}.
-  - `+shared-next-queue` «Спільна черга фігур для двох гравців» · game-logic/opponent · 📎.
+  - `+shared-next-queue` «Спільна черга фігур для двох гравців» · game-logic/opponent · 🌳.
   - `+signal-row-match` «Сигнальний ряд під полем зі зразком» · game-logic/score · 🥉 · слот {colors: 2|3}.
-  - `+sync-clear-coop` «Ряд зникає лише разом із рядом партнера» · game-logic/opponent · 📎.
+  - `+sync-clear-coop` «Ряд зникає лише разом із рядом партнера» · game-logic/opponent · 🌳.
   - `+bbox-kick-rules` «Кік за сумою зсувів у рамці» · entities/legality · 🥈 — альтернатива `+srs-wall-kicks`.
 
 ## Пропозиції до словників

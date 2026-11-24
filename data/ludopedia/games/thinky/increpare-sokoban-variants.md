@@ -100,16 +100,16 @@ Explodoban (`[ action Player | Crate ] -> [ action Player | > Crate ]`):
 - **Осі варіацій:** що рухає ящик — дотик / вибух навколо / «відгук» усіх ящиків; хто ще рухається — ніхто / усі ящики назустріч / усі в тому ж напрямку; чи блокує невдалий зсув увесь хід — так (поштовхнутий) / ні (решта).
 
 ## Цікавинки для курсу
-- Scalesoban: «дія тут — протидія скрізь» (усі стаціонарні ящики назустріч) з розвʼязанням конфлікту зустрічних — 📎.
-- Explodoban: вибух-хрест, що відкидає сусідів на 1, без ланцюга — 🌱; з ланцюгом і радіусом — 📎.
+- Scalesoban: «дія тут — протидія скрізь» (усі стаціонарні ящики назустріч) з розвʼязанням конфлікту зустрічних — 🌳.
+- Explodoban: вибух-хрест, що відкидає сусідів на 1, без ланцюга — ☘️; з ланцюгом і радіусом — 🌳.
 - Обидві ігри + Sokoban на одному рушії «правило → заміна» — студент перемикає варіант прапорцем — 🥉.
 - Розвʼязувач BFS для Scalesoban: хід змінює весь стан, deadlock-евристики Sokoban уже не працюють — 🥈.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls`; `push-object` ↔ Scalesoban; `impassable-cells`; `all-on-targets`; `explode-area` + `blast-wave` ↔ вибух хрестом (тут штовхає, не руйнує); `sequential-levels`, `save-progress`, `undo-unlimited`, `restart-level`, `level-from-txt`, `sound-effects`.
 - **Нема** → пропозиції карток:
-  - `+counter-move-all` «Поштовх зсуває всі інші обʼєкти назустріч» · entities/move · 📎.
-  - `+push-only-by-blast` «Обʼєкт рухається лише від вибуху поруч» · entities/legality · 🌱 · слот {radius: 1, chain: false}.
+  - `+counter-move-all` «Поштовх зсуває всі інші обʼєкти назустріч» · entities/move · 🌳.
+  - `+push-only-by-blast` «Обʼєкт рухається лише від вибуху поруч» · entities/legality · ☘️ · слот {radius: 1, chain: false}.
   - `+rule-minimal-variant` «Варіант гри заміною одного правила» · game-logic/constraints · 🥉 (уже запропоновано в `increpare-micro-puzzles.md`).
 
 ## Пропозиції до словників

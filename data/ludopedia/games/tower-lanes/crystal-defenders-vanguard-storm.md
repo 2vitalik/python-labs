@@ -103,25 +103,25 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Хід з таймером перестановки: real-time вікно планування + детерміноване виконання — 🥉.
-- Зона розстановки = права половина, перестановка drag-ом з обміном — 📎.
-- Порядок фази виконання (атаки юнітів → крок ворогів → удар у клітину праворуч) — 📎; гарне завдання на явні фази тіку.
+- Зона розстановки = права половина, перестановка drag-ом з обміном — 🌳.
+- Порядок фази виконання (атаки юнітів → крок ворогів → удар у клітину праворуч) — 🌳; гарне завдання на явні фази тіку.
 - Форми атаки класів (клітина / лінія / група) + летючі й стійкі до фізики вороги — 🥉 (матриця «клас × тип ворога»).
-- «Падіння» юніта до кінця хвилі й автопідйом — 🌱.
-- Вибір 1 з 2 підкріплень між хвилями — 🌱.
+- «Падіння» юніта до кінця хвилі й автопідйом — ☘️.
+- Вибір 1 з 2 підкріплень між хвилями — ☘️.
 
 ## Мапа на каталог
 - Є: `enemy-waves` · `enemy-reached-base` ↔ правий край · `hp-damage` · `melee-vs-ranged` ↔ класи · `tower-range` ↔ форма дії класу (слот shape) · `drag-drop-piece` ↔ перестановка · `move-timer` ↔ таймер фази перестановки · `world-map` · `sequential-levels`.
 - **Нема** → пропозиції карток:
   - `+lane-grid` — уже пропонувалась (PvZ, Clash Royale).
-  - `+half-field-placement` «Зона розстановки — частина поля» · entities/legality · 🌱 · слот {zone}.
-  - `+reposition-each-turn` «Перестановка своїх фігур щоходу з таймером» · interface/input · 📎 · слот {seconds}.
-  - `+reinforcement-pick` «Вибір 1 з N нових юнітів між хвилями» · game-logic/waves · 🌱 · слот {n}.
-  - `+wave-level-up` «Рівень загону = номер хвилі» · entities/state · 🌱.
-  - `+revive-after-wave` «Полеглий юніт встає після хвилі» · entities/death · 🌱.
-  - `+blocker-unit` «Юніт зупиняє ворога» · entities/combat · 📎.
-  - `+heal-ally` «Лікування союзників у радіусі» · entities/combat · 🌱.
-  - `+flying-enemy-type` / `+physical-resist` «Тип ворога обмежує, хто може його бити» · entities/combat · 📎.
-  - `+class-unlock-draft` «Новий клас у пул кожні N хвиль» · game-logic/waves · 🌱.
+  - `+half-field-placement` «Зона розстановки — частина поля» · entities/legality · ☘️ · слот {zone}.
+  - `+reposition-each-turn` «Перестановка своїх фігур щоходу з таймером» · interface/input · 🌳 · слот {seconds}.
+  - `+reinforcement-pick` «Вибір 1 з N нових юнітів між хвилями» · game-logic/waves · ☘️ · слот {n}.
+  - `+wave-level-up` «Рівень загону = номер хвилі» · entities/state · ☘️.
+  - `+revive-after-wave` «Полеглий юніт встає після хвилі» · entities/death · ☘️.
+  - `+blocker-unit` «Юніт зупиняє ворога» · entities/combat · 🌳.
+  - `+heal-ally` «Лікування союзників у радіусі» · entities/combat · ☘️.
+  - `+flying-enemy-type` / `+physical-resist` «Тип ворога обмежує, хто може його бити» · entities/combat · 🌳.
+  - `+class-unlock-draft` «Новий клас у пул кожні N хвиль» · game-logic/waves · ☘️.
   - `+loadout-select` — уже пропонувалась (PvZ, Random Dice).
 
 ## Пропозиції до словників

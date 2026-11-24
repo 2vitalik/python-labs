@@ -91,9 +91,9 @@ date: 2026-11-09
 - **Осі варіацій:** що в лотку (лише числа / числа й знаки) · порядок операцій (пріоритет / зліва направо) · діапазон чисел · відгук (миттєво зелене/червоне / лише в кінці) · форма сітки (решітка «через рядок» / вільний кросворд).
 
 ## Цікавинки для курсу
-- Парсинг і перевірка рівності з пріоритетом × ÷ (і варіант «зліва направо») — 🌱.
-- Сітка-кросворд: розбити поле на рядки/стовпці-рівняння з перетинами — 📎.
-- Лоток з точним набором плиток, drag-n-drop, зелене/червоне на рівнянні — 📎.
+- Парсинг і перевірка рівності з пріоритетом × ÷ (і варіант «зліва направо») — ☘️.
+- Сітка-кросворд: розбити поле на рядки/стовпці-рівняння з перетинами — 🌳.
+- Лоток з точним набором плиток, drag-n-drop, зелене/червоне на рівнянні — 🌳.
 - Солвер: розставити k плиток лотка перебором з відсіканням по заповнених рівняннях — 🥉.
 - Генератор: випадкова правильна сітка рівнянь → прибрати клітини → перевірити унікальність розвʼязку — 🥇.
 - Оцінка складності за технікою розвʼязання (скільки клітин виводяться «в лоб») — 🥇.
@@ -101,11 +101,11 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `drag-drop-piece` ↔ плитка в клітину · `pocket` ↔ лоток · `satisfy-constraints` / `completion-detection` ↔ всі рівності правильні · `markup-validity` / `conflict-highlight` ↔ червоне рівняння · `difficulty-levels` · `daily-puzzle` · `streak-stats` · `achievements-window` · `leaderboard` · `undo-step` · `save-autosave` · `unique-puzzle-generation` · `difficulty-rating` · `level-solver` · `rule-variants` / `field-size-picker` ↔ свої пазли в Steam · `theme-select` · `game-screen` · `end-screen` · `settings-window` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+equation-grid` «Сітка рівнянь, що перетинаються, як кросворд» · game-logic/constraints · 📎 · слоти {ops, precedence: standard|ltr}.
-  - `+tile-tray-exact` «Лоток рівно з потрібних плиток, кожна раз» · entities/legality · 🌱.
-  - `+operator-precedence` «Обчислення виразу з пріоритетом операцій» · game-logic/constraints · 🌱.
-  - `+coin-hint` «Підказка за внутрішню валюту» · game-logic/difficulty · 🌱.
-  - `+streak-protection` «Захист серії від пропуску дня» · interface/results · 🌱.
+  - `+equation-grid` «Сітка рівнянь, що перетинаються, як кросворд» · game-logic/constraints · 🌳 · слоти {ops, precedence: standard|ltr}.
+  - `+tile-tray-exact` «Лоток рівно з потрібних плиток, кожна раз» · entities/legality · ☘️.
+  - `+operator-precedence` «Обчислення виразу з пріоритетом операцій» · game-logic/constraints · ☘️.
+  - `+coin-hint` «Підказка за внутрішню валюту» · game-logic/difficulty · ☘️.
+  - `+streak-protection` «Захист серії від пропуску дня» · interface/results · ☘️.
 
 ## Пропозиції до словників
 - `+cond:equation_true` — заповнений рядок/стовпець утворює правильну рівність (Crossmath, Nerdle, Mathable).

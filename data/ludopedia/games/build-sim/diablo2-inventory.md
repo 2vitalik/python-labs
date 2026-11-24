@@ -100,22 +100,22 @@ date: 2026-11-09
 - Осі «ефект з інвентаря»: лише екіпіроване діє / несене теж діє (обереги D2) / сусідство (Backpack Hero).
 
 ## Цікавинки для курсу
-- Прямокутні предмети в сітці + перша вільна позиція при підбиранні — 📎.
-- Обмін «покласти на інший предмет → той на курсор» — 🌱.
-- Стеки з максимумом і переповненням у новий стек — 🌱.
+- Прямокутні предмети в сітці + перша вільна позиція при підбиранні — 🌳.
+- Обмін «покласти на інший предмет → той на курсор» — ☘️.
+- Стеки з максимумом і переповненням у новий стек — ☘️.
 - Куб: контейнер-сітка всередині сітки + рецепти трансмутації як таблиця даних — 🥉.
-- Гнізда й рунні слова (порядок вставки має значення) — 📎.
-- Обереги: бонус лише з певної зони — 🌱.
+- Гнізда й рунні слова (порядок вставки має значення) — 🌳.
+- Обереги: бонус лише з певної зони — ☘️.
 
 ## Мапа на каталог
 - Є: `inventory` + `inventory-items` + `inventory-limit` · `multi-cell-size` · `drag-drop-piece` · `item-pickup` · `item-identification` · `timed-despawn` (лут на землі) · `drop-on-death` (золото) · `shop-catalog` + `shop-buyback` + `shop-window` · `round-currency` · `save-game` · `hover-highlight`.
 - **Нема** → пропозиції карток:
   - `+bag-in-bag` «Предмет-контейнер зі своєю сіткою» · entities/state · 🥉.
-  - `+item-sockets` «Гнізда й вставки, порядок дає бонус» · entities/state · 📎.
-  - `+belt-columns` «Пояс-колонки з гарячими клавішами й автозаповненням» · interface/input · 🌱.
-  - `+equipment-slots` «Лялька-слоти за типом предмета» · entities/state · 🌱.
-  - `+shared-stash` «Сховище між персонажами» · game-logic/save · 🌱.
-  - `+item-rarity-tiers` «Якість предмета: normal → unique, колір назви» · entities/state · 📎.
+  - `+item-sockets` «Гнізда й вставки, порядок дає бонус» · entities/state · 🌳.
+  - `+belt-columns` «Пояс-колонки з гарячими клавішами й автозаповненням» · interface/input · ☘️.
+  - `+equipment-slots` «Лялька-слоти за типом предмета» · entities/state · ☘️.
+  - `+shared-stash` «Сховище між персонажами» · game-logic/save · ☘️.
+  - `+item-rarity-tiers` «Якість предмета: normal → unique, колір назви» · entities/state · 🌳.
   - Повтори: `+recipe-combine` (backpack-battles), `+passive-carry-item`, `+stack-inventory` (Dizzy), `+shaped-items`.
 
 ## Пропозиції до словників

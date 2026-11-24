@@ -121,25 +121,25 @@ date: 2026-11-09
 - **Осі варіацій**: межі областей (паркани на ребрах / подвійні тайли) · зони дошки (одна / ліс + гора) · житло (кімнати ростуть / печери облаштовують) · приховане (картки в руці / усе відкрите) · бойова гілка (нема / зброя + експедиції).
 
 ## Цікавинки для курсу
-- Подвійний тайл на дві сусідні клітини однієї зони з правилом суміжності до своєї системи — 📎.
-- Дві зони дошки з різними допустимими тайлами й «вхід до печери» як точка старту лісу — 🌱.
+- Подвійний тайл на дві сусідні клітини однієї зони з правилом суміжності до своєї системи — 🌳.
+- Дві зони дошки з різними допустимими тайлами й «вхід до печери» як точка старту лісу — ☘️.
 - Ємність пасовищ і стаєнь, собаки лише з вівцями, розміщення тварин як задача пакування — 🥉.
-- Експедиції: вибір N предметів з таблиці за порогом сили, кожен раз, +1 сила — 🌱.
-- Порядок ходу озброєних гномів за силою зброї (з винятком за рубін) — 🌱.
-- Фінальний рахунок із −2 за відсутній вид і −1 за порожню клітину — 🌱.
+- Експедиції: вибір N предметів з таблиці за порогом сили, кожен раз, +1 сила — ☘️.
+- Порядок ходу озброєних гномів за силою зброї (з винятком за рубін) — ☘️.
+- Фінальний рахунок із −2 за відсутній вид і −1 за порожню клітину — ☘️.
 - AI для Caverna — 👑.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hover-highlight` · `legal-move-highlight` · `connectivity-check` (печерна система) · `inventory-limit` (ємність) · `event-points` · `leftover-penalty` · `turn-enforcement` · `hot-seat` · `ai-opponent` · `online-multiplayer` · `async-multiplayer` · `match-setup` · `end-screen` · `help-window` · `save-game` · `multi-cell-size` (подвійний тайл).
 - Уже в корпусі: `+worker-placement`, `+pasture-capacity`, `+stable-doubles-capacity`, `+one-type-per-pasture`, `+animal-breeding`, `+feeding-phase`, `+begging-penalty`, `+unused-cell-penalty`, `+orthogonal-growth`, `+harvest-schedule` (Agricola); `+domino-tile` (Kingdomino).
 - **Нема** → пропозиції карток:
-  - `+two-zone-board` «Особиста дошка з зонами, що приймають різні тайли» · entities/legality · 🌱.
-  - `+missing-category-penalty` «Мінус за кожну відсутню категорію» · game-logic/score · 🌱.
-  - `+furnishing-on-cell` «Поліпшення кладеться лише на клітину певного типу» · entities/legality · 🌱.
-  - `+weapon-strength-order` «Черговість робітників за параметром» · game-logic/turns · 🌱.
-  - `+loot-by-strength` «Вибір N нагород з таблиці за порогом сили» · game-logic/economy · 🌱.
-  - `+accumulating-action-space` «Поле дії накопичує ресурс, доки не взяли» · game-logic/economy · 🌱.
-  - `+premium-currency-single-tile` «Рідкісна валюта знімає обмеження форми (одинарний тайл замість подвійного)» · game-logic/economy · 🌱.
+  - `+two-zone-board` «Особиста дошка з зонами, що приймають різні тайли» · entities/legality · ☘️.
+  - `+missing-category-penalty` «Мінус за кожну відсутню категорію» · game-logic/score · ☘️.
+  - `+furnishing-on-cell` «Поліпшення кладеться лише на клітину певного типу» · entities/legality · ☘️.
+  - `+weapon-strength-order` «Черговість робітників за параметром» · game-logic/turns · ☘️.
+  - `+loot-by-strength` «Вибір N нагород з таблиці за порогом сили» · game-logic/economy · ☘️.
+  - `+accumulating-action-space` «Поле дії накопичує ресурс, доки не взяли» · game-logic/economy · ☘️.
+  - `+premium-currency-single-tile` «Рідкісна валюта знімає обмеження форми (одинарний тайл замість подвійного)» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:harvest` — подія за розкладом раундів (як в Agricola).

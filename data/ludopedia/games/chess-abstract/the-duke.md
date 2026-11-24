@@ -121,10 +121,10 @@ date: 2026-11-09
 - **Осі варіацій**: де записано патерн (вид фігури / сам предмет — The Duke) · коли патерн міняється (ніколи / після кожного ходу / за карткою) · як фігура входить на дошку (уся на старті / з мішка наосліп / з руки) · дія без руху (Strike, Command — так / ні).
 
 ## Цікавинки для курсу
-- Сітка руху як дані: 5×5 (і більше) матриця іконок на кожен бік, генератор ходів читає матрицю — 📎; дзеркалення для другого гравця — 🌱.
+- Сітка руху як дані: 5×5 (і більше) матриця іконок на кожен бік, генератор ходів читає матрицю — 🌳; дзеркалення для другого гравця — ☘️.
 - Вісім типів іконок з різною логікою шляху (пряма, стрибок, ковзання, ковзання з пропуском, удар здалеку, наказ) — 🥉.
-- Переворот після кожної дії (крім плитки, переміщеної Command-ом) — 🌱.
-- Мішок + виставлення поруч із Герцогом + «треба поставити навіть під удар» — 📎.
+- Переворот після кожної дії (крім плитки, переміщеної Command-ом) — ☘️.
+- Мішок + виставлення поруч із Герцогом + «треба поставити навіть під удар» — 🌳.
 - Легальність «не підставляй Герцога» = перевірка всіх відповідей суперника — 🥇 (як `no-move-into-check`).
 - Dread (заморозка аурою) і Defense (захист з напрямку) — 🥉 кожна.
 - Дракон: нейтральна сутність з власним «проміжним» ходом і випадковим вибором — 🥈.
@@ -134,8 +134,8 @@ date: 2026-11-09
 - Є: `piece-move-patterns` ↔ сітки іконок · `piece-capture` · `legal-move-highlight`, `selection-highlight`, `last-move-highlight`, `hover-highlight` · `no-move-into-check` ↔ не підставляти Герцога · `impassable-cells` ↔ Mountain · `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-minimax` · `cell-click`, `drag-drop-piece` · `codex-window` ↔ довідка плиток · `match-setup`, `rule-variants` · `game-screen`, `main-menu`, `end-screen`, `help-window` · `state-as-data`, `unit-tests`.
 - Наявні пропозиції корпусу: `+flip-every-move` (див. [shogi-rule-twists](shogi-rule-twists.md), там уже названо The Duke) · `+tile-bag-draw` · `+summon-adjacent` (тут — лише поруч із Герцогом) · `+capture-in-place` (Strike) · `+king-capture-win` · `+capture-the-flag` (Trophy Hunters) · `+draft-pick` (Dynastic Dispute) · `+tile-draft-three-keep-one` (Divination) · `+move-or-build` (хід: дія або виставлення).
 - **Нема** → пропозиції карток:
-  - `+icon-move-grid` «Патерн ходу як сітка іконок на самій фігурі» · entities/legality · 📎 · слоти {icons: [move, jump, slide, jump_slide, strike, command], size: 5×5}.
-  - `+command-move` «Фігура пересуває свою сусідню між позначеними клітинами» · entities/legality · 📎.
+  - `+icon-move-grid` «Патерн ходу як сітка іконок на самій фігурі» · entities/legality · 🌳 · слоти {icons: [move, jump, slide, jump_slide, strike, command], size: 5×5}.
+  - `+command-move` «Фігура пересуває свою сусідню між позначеними клітинами» · entities/legality · 🌳.
   - `+freeze-aura` «Клітини навколо фігури заморожують будь-кого до ходу власника» · entities/state · 🥉 · слоти {immune: [duke, same_aura]}.
   - `+defense-direction` «Фігуру не взяти з позначених напрямків» · entities/combat · 🥉.
   - `+neutral-monster-turn` «Нейтральна фігура ходить сама між ходами гравців» · game-logic/opponent · 🥈 · слоти {states: [calm, enraged], target: random}.

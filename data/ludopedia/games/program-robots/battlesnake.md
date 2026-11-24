@@ -129,8 +129,8 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Рушій Battlesnake на Python як конвеєр стадій (рух → голод → небезпеки → їжа → вибування) з JSON-станом — 🥈: стадії = функції, режими = інший список стадій.
 - Вибування «спершу зібрати, потім застосувати» з голова-в-голову за довжиною — 🥉: класична пастка порядку перевірок.
-- Хвіст безпечний лише тоді, коли змійка не їла (подвоєний сегмент) — 📎.
-- Бот-сервер на FastAPI з `/move` і локальний матч через CLI — 📎.
+- Хвіст безпечний лише тоді, коли змійка не їла (подвоєний сегмент) — 🌳.
+- Бот-сервер на FastAPI з `/move` і локальний матч через CLI — 🌳.
 - Бот flood fill + minimax/paranoid на 2–4 змійки з бюджетом 500 мс (ітеративне поглиблення) — 🥇.
 - Royale-звуження з випадкової сторони і Snail-стеки, що тануть — 🥉.
 - Ліга групи з TrueSkill (μ − 3σ) — 🥈.
@@ -140,13 +140,13 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+http-webhook-bot` «Бот — HTTP-сервер, що відповідає на запити рушія» · code/architecture · 🥉.
   - `+turn-time-limit`, `+simultaneous-hidden-orders`, `+local-referee` — з [bot-arenas](bot-arenas.md).
-  - `+head-to-head-length-wins` «Зіткнення голів: виживає довша, рівні — обидві» · entities/combat · 📎.
-  - `+collect-then-apply-eliminations` «Вибування рахуються на знімку й застосовуються разом» · game-logic · 📎.
-  - `+default-move-on-timeout` «Без відповіді — повтор попереднього ходу» · game-logic/opponent · 🌱.
-  - `+shrinking-hazard-zone` «Зона безпеки звужується з випадкової сторони» · game-logic/waves · 📎.
+  - `+head-to-head-length-wins` «Зіткнення голів: виживає довша, рівні — обидві» · entities/combat · 🌳.
+  - `+collect-then-apply-eliminations` «Вибування рахуються на знімку й застосовуються разом» · game-logic · 🌳.
+  - `+default-move-on-timeout` «Без відповіді — повтор попереднього ходу» · game-logic/opponent · ☘️.
+  - `+shrinking-hazard-zone` «Зона безпеки звужується з випадкової сторони» · game-logic/waves · 🌳.
   - `+hazard-stack-decay` «Слід лишає стек шкоди, що тане щотіку» · entities/state · 🥉.
-  - `+food-min-and-chance` «Спавн: добрати до мінімуму, інакше з шансом» · entities/spawn · 🌱.
-  - `+shout-message` «Коротке повідомлення суперникам на наступний хід» · interface/hud · 🌱.
+  - `+food-min-and-chance` «Спавн: добрати до мінімуму, інакше з шансом» · entities/spawn · ☘️.
+  - `+shout-message` «Коротке повідомлення суперникам на наступний хід» · interface/hud · ☘️.
   - `+rule-stage-pipeline` «Правила як упорядкований список стадій; режим = інший список» · code/architecture · 🥈.
 
 ## Пропозиції до словників

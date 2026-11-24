@@ -84,17 +84,17 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Генерація поля чанками за координатами (seed + хеш чанка → детермінована розкладка) — 🥈: лінива генерація, словник чанків.
 - Числа на межі чанків: сусід може бути в ще не згенерованому чанку — генерувати сусідів наперед — 🥉.
-- Defuser як нагорода й рятівник від вгадування — 📎.
-- Survival зі спадним рахунком — 🌱; Blitz «N чанків на час» — 🌱.
+- Defuser як нагорода й рятівник від вгадування — 🌳.
+- Survival зі спадним рахунком — ☘️; Blitz «N чанків на час» — ☘️.
 - Камера по нескінченному полю + рендер лише видимого — 🥉.
 
 ## Мапа на каталог
 - Є: `infinite-field` ↔ нескінченне поле · `cell-click` · `chord-click` · `neighbor-count-clue` · `mode-select` ↔ 5 режимів · `time-out` ↔ Time Trial · `event-points` ↔ очки · `field-size-picker` ↔ Classic до 128×128 · `game-settings` · `controls-remap` ↔ обмін кнопок · `theme-select` · `achievements-window` · `player-camera` + `field-scaling` ↔ рух полем · `game-screen` · `end-screen` · `settings-window`.
 - **Нема** → пропозиції карток:
   - `+chunk-generation` «Ліниве генерування поля чанками» · levels/generation · 🥈 — дитина `infinite-field` для двовимірного поля.
-  - `+defuser-token` «Жетон безпечного відкриття» · entities/state · 📎.
-  - `+score-decay` «Рахунок тане з часом» · game-logic/score · 🌱.
-  - `+chunk-race` «Розвʼязати N блоків на час» · game-logic/win · 🌱.
+  - `+defuser-token` «Жетон безпечного відкриття» · entities/state · 🌳.
+  - `+score-decay` «Рахунок тане з часом» · game-logic/score · ☘️.
+  - `+chunk-race` «Розвʼязати N блоків на час» · game-logic/win · ☘️.
   - `+flood-reveal` — повтор пропозиції з minesweeper.
 
 ## Пропозиції до словників

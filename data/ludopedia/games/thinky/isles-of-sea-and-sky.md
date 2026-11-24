@@ -109,8 +109,8 @@ date: 2026-11-02
 - Осі варіацій: **куди йде блок** — на ціль / у яму (засипати) / у воду (міст) / за течією; **як світ гейтить пазли** — лінійно / зірками-квотою / здібностями / ключами.
 
 ## Цікавинки для курсу
-- Блок у яму → підлога: «блоки як будматеріал», а не ціль — 📎.
-- Зоряні ворота з квотою + глобальний лічильник зірок — 🌱.
+- Блок у яму → підлога: «блоки як будматеріал», а не ціль — 🌳.
+- Зоряні ворота з квотою + глобальний лічильник зірок — ☘️.
 - Відкритий світ екранів із постійним станом і reset лише поточного екрана — 🥈.
 - Здібності, що відкривають раніше нездоланні клітини (гейтинг) — 🥉.
 - Перегрів блоків і ланцюгові бомби — 🥉.
@@ -119,10 +119,10 @@ date: 2026-11-02
 ## Мапа на каталог
 - Є: `move-4dir` · `push-object` · `inertia-slide` (лід, котики) · `floor-types` (лід, вода, гарячі плитки, ріки) · `key-and-door` · `collect-quota` (зірки) · `item-pickup` · `inventory-items` (здібності) · `chain-detonation` · `cell-transform` (валун → голем, яма → підлога) · `impassable-cells` · `environment-death` (?) · `sequential-levels` (заміщено відкритим світом) · `save-autosave` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+fill-hole` «Обʼєкт засипає яму» · entities/interact · 📎 (також A Monster's Expedition).
+  - `+fill-hole` «Обʼєкт засипає яму» · entities/interact · 🌳 (також A Monster's Expedition).
   - `+undo-redo` (є з Sokoban) · `+reset-zone` (є з A Monster's Expedition) · `+open-world-puzzles` (є з A Monster's Expedition) · `+fast-travel-points` (черепаха).
   - `+ability-gating` «Здібність відкриває старі перешкоди» · levels/progression · 🥉.
-  - `+quota-gate` «Ворота за квотою зібраного» · entities/interact · 🌱 (дитина `collect-quota`).
+  - `+quota-gate` «Ворота за квотою зібраного» · entities/interact · ☘️ (дитина `collect-quota`).
   - `+water-level-toggle` «Глобальний рівень води» · entities/interact · 🥉.
   - `+persistent-unlock` «Зміни світу, що переживають reset» · levels/progression · 🥉.
 

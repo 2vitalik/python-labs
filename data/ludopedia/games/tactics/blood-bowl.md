@@ -106,24 +106,24 @@ date: 2026-11-02
   - **мета**: знищити / доставити обʼєкт у зону (Blood Bowl — гра з мʼячем на сітці).
 
 ## Цікавинки для курсу
-- Turnover: будь-який провал закінчує хід — проста подія, що робить порядок дій головним рішенням — 🌱.
-- Блок: кількість кубиків із ST і асистів + хто обирає грань — 📎 (підрахунок асистів по сусідах).
-- Зони захоплення з кидком на вихід і штрафом за кожну ворожу зону на клітині призначення — 📎.
+- Turnover: будь-який провал закінчує хід — проста подія, що робить порядок дій головним рішенням — ☘️.
+- Блок: кількість кубиків із ST і асистів + хто обирає грань — 🌳 (підрахунок асистів по сусідах).
+- Зони захоплення з кидком на вихід і штрафом за кожну ворожу зону на клітині призначення — 🌳.
 - Ймовірність успіху всього плану (ланцюг кидків з перекидами) як підказка в UI — 🥉.
-- Розліт мʼяча (d8 напрямок) і ланцюг ловів/відскоків — 📎.
-- Штовхання з ланцюгом і виштовхуванням за край у натовп — 📎 (є `push-object`).
+- Розліт мʼяча (d8 напрямок) і ланцюг ловів/відскоків — 🌳.
+- Штовхання з ланцюгом і виштовхуванням за край у натовп — 🌳 (є `push-object`).
 - Ліга: травми, SPP і навички між матчами — 🥈 (персистентний ростер).
 
 ## Мапа на каталог
 - Є: `hp-damage` (опосередковано — броня/травма) · `push-object` ↔ Push Back · `hot-seat` · `ai-opponent` · `turn-enforcement` · `move-timer` ↔ таймер ходу · `event-points` ↔ SPP · `save-progress` ↔ ліга · `replay` · `legal-move-highlight` + `hover-highlight` · `game-screen`/`main-menu`/`end-screen`/`help-window`.
 - **Нема** → пропозиції карток:
   - `+zone-of-control` (з Wesnoth) — тут слот {effect: roll_to_leave}.
-  - `+turnover` «Провал завершує хід» · game-logic/opponent · 🌱.
-  - `+dice-pool-choice` «Пул кубиків із вибором грані» · entities/combat · 📎 · слот {dice: 1–3, chooser}.
-  - `+risk-reroll` «Перекид невдачі із запасу» · game-logic/difficulty · 📎 · слот {per_turn: 1, pool}.
-  - `+ball-scatter` «Розліт обʼєкта» · entities/move · 📎 · слот {dir: d8, dist}.
-  - `+armor-injury-roll` «Броня → травма двома кидками» · entities/combat · 📎.
-  - `+go-for-it` «Ризикований додатковий крок» · entities/move · 🌱 · слот {extra: 2, fail_on: 1}.
+  - `+turnover` «Провал завершує хід» · game-logic/opponent · ☘️.
+  - `+dice-pool-choice` «Пул кубиків із вибором грані» · entities/combat · 🌳 · слот {dice: 1–3, chooser}.
+  - `+risk-reroll` «Перекид невдачі із запасу» · game-logic/difficulty · 🌳 · слот {per_turn: 1, pool}.
+  - `+ball-scatter` «Розліт обʼєкта» · entities/move · 🌳 · слот {dir: d8, dist}.
+  - `+armor-injury-roll` «Броня → травма двома кидками» · entities/combat · 🌳.
+  - `+go-for-it` «Ризикований додатковий крок» · entities/move · ☘️ · слот {extra: 2, fail_on: 1}.
   - `+pilot-xp-skills` (з Into the Breach) — SPP і навички.
   - `+deployment-phase` (з FFT) — розстановка з обмеженнями.
   - `+turn-limit-score` (з Polytopia) — 2×8 ходів, рахунок.

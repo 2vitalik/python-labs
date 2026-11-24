@@ -96,8 +96,8 @@ Standalone-автобатлер Valve (ранній доступ — черве�
 
 ## Цікавинки для курсу
 - Пазл-челендж на двіжку автобатлера: дана дошка й запас — розстав, щоб виграти бій — 🥈 (детермінований автобій + перевірка результату).
-- Урон = кількість живих героїв переможця — 🌱.
-- Лорд — юніт-командир, обраний один раз за матч — 📎.
+- Урон = кількість живих героїв переможця — ☘️.
+- Лорд — юніт-командир, обраний один раз за матч — 🌳.
 - Duos: два гравці з одним HP і XP — 🥉 (спільний стан, два вводи).
 - Продовження матчу на іншому пристрої — 🥇 (серверний стан сесії).
 
@@ -105,12 +105,12 @@ Standalone-автобатлер Valve (ранній доступ — черве�
 - Є: `round-currency` · `shop-catalog` + `shop-buyback` · `tile-merge` ↔ 3 → 1 · `inventory-items` + `inventory-limit` ↔ предмети, запас · `drag-drop-piece` · `hp-damage` · `chase-greedy` + `melee-vs-ranged` ↔ автобій · `ai-opponent` + `ai-greedy` + `difficulty-levels` ↔ офлайн AI · `online-multiplayer` · `rating-system` · `mode-select` · `move-timer` ↔ таймер підготовки · `replay-window` · `lobby-window` · `level-bank` ↔ челенджі City Crawl.
 - **Нема** → пропозиції карток:
   - `+auto-battle`, `+bench-and-board`, `+star-up-merge`, `+trait-synergy`, `+shared-unit-pool`, `+interest-economy` — уже пропоновані сімʼєю (DAC, TFT).
-  - `+commander-unit` «Юніт-командир, обраний раз за матч» · entities/state · 📎.
+  - `+commander-unit` «Юніт-командир, обраний раз за матч» · entities/state · 🌳.
   - `+shared-hp-duo` «Спільні HP і ресурс пари» · game-logic/opponent · 🥉.
-  - `+survivor-count-damage` «Урон = кількість живих юнітів переможця» · game-logic/lose · 🌱.
+  - `+survivor-count-damage` «Урон = кількість живих юнітів переможця» · game-logic/lose · ☘️.
   - `+puzzle-board-challenges` «Пазл-челенджі на двіжку основної гри» · levels/bank · 🥈.
   - `+cross-device-session` «Продовжити партію на іншому пристрої» · code/architecture · 🥇.
-  - `+seasonal-rotation` «Сезонна ротація пулу предметів» · game-logic/economy · 🌱.
+  - `+seasonal-rotation` «Сезонна ротація пулу предметів» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:round_lost`, `+effect:reroll`, `+effect:interest`, `+effect:sell`, `+role:unit`, `+role:bench`, `+ui:synergy-panel`, `+ui:shop-bar`, `+ui:player-list` — підтвердження з DAC/TFT.

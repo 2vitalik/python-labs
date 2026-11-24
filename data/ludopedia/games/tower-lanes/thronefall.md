@@ -90,19 +90,19 @@ date: 2026-11-09
 - **Осі варіацій:** місця будівель (вільні / слоти) · хто кличе хвилю (таймер / гравець) · економіка (пасивний дохід / дохід лише вцілілих) · герой (нема / бʼється сам).
 
 ## Цікавинки для курсу
-- Цикл день/ніч як машина станів фаз — 🌱.
-- Фіксовані слоти з типом і ціною (замість вільної сітки) — 🌱.
-- Дохід лише від вцілілих будівель + відновлення після ночі — 📎.
+- Цикл день/ніч як машина станів фаз — ☘️.
+- Фіксовані слоти з типом і ціною (замість вільної сітки) — ☘️.
+- Дохід лише від вцілілих будівель + відновлення після ночі — 🌳.
 - Король як аватар у TD + загони, що тримають позицію — 🥉.
-- Мутатори як модифікатори правил з множником рахунку — 📎.
+- Мутатори як модифікатори правил з множником рахунку — 🌳.
 
 ## Мапа на каталог
 - Є: `tower-placement` · `tower-range` · `round-currency` · `enemy-waves` · `spawn-points` · `last-line-defense` / `enemy-reached-base` (Castle Center) · `hp-damage` · `melee-vs-ranged` · `chase-greedy` (вороги) · `respawn` · `level-select` · `level-unlock` · `difficulty-levels` / `rule-variants` (мутатори) · `run-relics` (перки) · `leaderboard` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+day-night-cycle` (Knight Lore) — підтвердження.
-  - `+fixed-build-slots` «Будівлі лише на заданих місцях свого типу» · levels · 🌱.
-  - `+economy-buildings-income` · 🌱; `+survival-income` «Дохід лише від вцілілих» · 📎; `+restore-after-wave` · 📎.
-  - `+player-calls-wave` «Гравець сам запускає наступну хвилю» · game-logic · 🌱; `+hero-in-td` · 🥉; `+building-upgrade-branch` · 📎; `+mutators-score-multiplier` · 📎.
+  - `+fixed-build-slots` «Будівлі лише на заданих місцях свого типу» · levels · ☘️.
+  - `+economy-buildings-income` · ☘️; `+survival-income` «Дохід лише від вцілілих» · 🌳; `+restore-after-wave` · 🌳.
+  - `+player-calls-wave` «Гравець сам запускає наступну хвилю» · game-logic · ☘️; `+hero-in-td` · 🥉; `+building-upgrade-branch` · 🌳; `+mutators-score-multiplier` · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:phase_start`, `+effect:place` — уже в 🔥, тут вжито.

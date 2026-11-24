@@ -114,18 +114,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Одночасний хід усіх сутностей у покроковій BD: розвʼязання конфліктів, коли гравець і камінь цілять в одну клітину — 🥈.
-- Вибір «прокачати одне з двох або взяти нове» між рівнями — 📎.
-- Стіна, що піднімається за гравцем і скидається за N ходів — 🌱.
+- Вибір «прокачати одне з двох або взяти нове» між рівнями — 🌳.
+- Стіна, що піднімається за гравцем і скидається за N ходів — ☘️.
 - Світловий радіус зі стакуванням тривалості й яскравості — 🥉.
-- Сутність, що риє за патерном (світлова зірка), — 📎.
-- Тумблер безсмертя як фіча доступності — 🌱.
+- Сутність, що риє за патерном (світлова зірка), — 🌳.
+- Тумблер безсмертя як фіча доступності — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `gravity-fall` · `dig-terrain` · `push-object` (камінь, міна) · `item-pickup` · `key-and-door` (ключі → портал) · `reach-exit` · `explode-area` (міни) · `teleport` · `hp-damage` (сердечка) · `environment-death` (камінь, власний фаєрбол) · `projectile-shot` + `shoot-cooldown` (фаєрбол) · `inventory-items` · `dungeon-generation` · `sequential-levels` · `keyboard-controls` + `controls-remap` · `status-panel`.
 - **Нема** → пропозиції карток:
   - Повтори з корпусу: `+simultaneous-turns`, `+bump-attack`, `+skill-loadout`, `+choose-upgrade`, `+cooldown-ability`, `+light-radius`, `+popup-wall` (тут зі скиданням за таймером).
-  - `+pattern-digger` «Сутність їсть землю, рухаючись за патерном» · entities/move · 📎.
-  - `+invincibility-toggle` «Безсмертя вмикається будь-коли» · interface/settings · 🌱.
+  - `+pattern-digger` «Сутність їсть землю, рухаючись за патерном» · entities/move · 🌳.
+  - `+invincibility-toggle` «Безсмертя вмикається будь-коли» · interface/settings · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:smashed(a)` — на A впав камінь (повтор Earth Shaker, Emerald Mine).

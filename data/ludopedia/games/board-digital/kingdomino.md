@@ -94,27 +94,27 @@ date: 2026-11-02
 - **Осі варіацій**: межа (5×5 / 7×7 / без межі) · правило зʼєднання (хоча б одна сторона збігається / усі сторони / без збігу) · рахунок (площа×множник / площа / завдання) · порядок вибору (по колу / за цінністю взятого тайлу).
 
 ## Цікавинки для курсу
-- Підрахунок очок: області однієї місцевості (flood fill / union-find) × сума корон — 📎.
-- Межа 5×5 без фіксованого положення: перевірка, що bounding box усіх клітин ≤ 5×5 — 🌱, але красива ідея «рамка ковзає».
-- Черга ходів = номер обраного тайлу: драфт, що сам балансує сильних — 🌱.
+- Підрахунок очок: області однієї місцевості (flood fill / union-find) × сума корон — 🌳.
+- Межа 5×5 без фіксованого положення: перевірка, що bounding box усіх клітин ≤ 5×5 — ☘️, але красива ідея «рамка ковзає».
+- Черга ходів = номер обраного тайлу: драфт, що сам балансує сильних — ☘️.
 - Перевірка «чи є хоч одне легальне місце» (позиції × 4 орієнтації × збіг × рамка) для автоматичного скидання — 🥉.
-- Middle Kingdom/Harmony як окремі оцінювачі-плагіни — 🌱.
+- Middle Kingdom/Harmony як окремі оцінювачі-плагіни — ☘️.
 - AI: жадібний (максимізувати приріст очок) — 🥉; з урахуванням черговості драфту й майбутніх місць — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hover-highlight` · `legal-move-highlight` · `turn-enforcement` · `hot-seat` · `ai-opponent` / `ai-greedy` · `event-points` · `game-settings` · `field-size-picker` (5×5 / 7×7) · `leaderboard` · `daily-puzzle`.
 - **Нема** → пропозиції карток:
-  - `+domino-tile` «Двоклітинний тайл з різними половинами» · entities/state · 📎 — родич `multi-cell-size`.
+  - `+domino-tile` «Двоклітинний тайл з різними половинами» · entities/state · 🌳 — родич `multi-cell-size`.
   - `+tile-rotate` — як у Dorfromantik; тут 4 орієнтації доміно.
   - `+connected-placement` — як у Sagrada; тут ортогонально, без «першого на краю».
   - `+edge-matching` — як у Dorfromantik/Carcassonne; тут «хоча б одна сторона», замок — джокер.
-  - `+bounded-grid-growth` «Поле росте, але в межах рамки N×N» · entities/legality · 🌱 · слоти {n: 5|7}.
-  - `+draft-order-by-value` «Хто взяв цінніше — обирає пізніше» · game-logic/opponent · 🌱.
-  - `+area-times-multiplier` «Очки = площа × множник області» · game-logic/score · 📎.
-  - `+connected-group-scoring` «Очки за звʼязні групи однакового типу» · game-logic/score · 📎 — Kingdomino, Cartographers, Isle of Cats.
+  - `+bounded-grid-growth` «Поле росте, але в межах рамки N×N» · entities/legality · ☘️ · слоти {n: 5|7}.
+  - `+draft-order-by-value` «Хто взяв цінніше — обирає пізніше» · game-logic/opponent · ☘️.
+  - `+area-times-multiplier` «Очки = площа × множник області» · game-logic/score · 🌳.
+  - `+connected-group-scoring` «Очки за звʼязні групи однакового типу» · game-logic/score · 🌳 — Kingdomino, Cartographers, Isle of Cats.
   - `+leftover-penalty` — тут неявний: діра в 5×5 знімає Harmony.
-  - `+discard-unplayable` «Тайл без легального місця скидається» · game-logic/constraints · 🌱.
-  - `+center-bonus` «Бонус за стартову клітину в центрі» · game-logic/score · 🌱.
+  - `+discard-unplayable` «Тайл без легального місця скидається» · game-logic/constraints · ☘️.
+  - `+center-bonus` «Бонус за стартову клітину в центрі» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:round_end` — нова лінія доміно; `+effect:draft` · `+effect:place` · `+effect:rotate` · `+cond:fits` — як у сусідах по теці.

@@ -101,25 +101,25 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Видимість = обʼєднання легальних ходів своїх фігур, перерахунок щоходу, туман-оверлей — 🥉 (поверх готового генератора ходів).
-- Генератор «псевдолегальних» ходів без перевірки шаху + перемога взяттям короля — 📎 (Dark — простіше за класичні шахи!).
+- Генератор «псевдолегальних» ходів без перевірки шаху + перемога взяттям короля — 🌳 (Dark — простіше за класичні шахи!).
 - Суддя-сервер Kriegspiel: спроба → «No» / виконання / оголошення взяття з клітиною і шаху з напрямком — 🥈.
-- Класифікація напрямку шаху (вертикаль, горизонталь, довга/коротка діагональ відносно короля, кінь) — 📎.
+- Класифікація напрямку шаху (вертикаль, горизонталь, довга/коротка діагональ відносно короля, кінь) — 🌳.
 - Дві/три проєкції одного стану (суддя бачить усе, гравець — свою) і чесний клієнт, який не отримує чужих фігур — 🥉 (архітектура «сервер знає, клієнт бачить»).
-- «Привиди»-здогадки на своїй дошці — 🌱; AI, що підтримує множину можливих позицій суперника (belief state) — 👑.
-- Розкриття всієї партії після кінця (replay з повною інформацією) — 📎.
+- «Привиди»-здогадки на своїй дошці — ☘️; AI, що підтримує множину можливих позицій суперника (belief state) — 👑.
+- Розкриття всієї партії після кінця (replay з повною інформацією) — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `legal-move-highlight` (у Dark = видимість) · `no-move-into-check` + `check-stalemate` + `checkmate` (Kriegspiel) · `drag-drop-piece` + `cell-click` · `turn-enforcement` · `move-timer` · `ai-opponent` · `replay` · `sound-warnings` (шах) · `game-screen` / `end-screen` / `main-menu` / `settings-window` / `help-window`.
 - **Нема** → пропозиції карток:
   - `+visibility-by-moves` «Туман: видно лише досяжні клітини» · interface/render · 🥉 · слот {pawn_forward: hidden|occupied-flag}.
-  - `+capture-king-win` «Перемога взяттям короля, без правила шаху» · game-logic/win · 📎.
+  - `+capture-king-win` «Перемога взяттям короля, без правила шаху» · game-logic/win · 🌳.
   - `+referee-announcements` «Суддя: публічні оголошення подій» · game-logic/opponent · 🥈 · слот {ruleset: english|rand|icc}.
-  - `+illegal-try-feedback` «Нелегальна спроба — приватне «ні», хід не втрачено» · entities/legality · 📎.
-  - `+check-direction-announce` «Оголошення напрямку шаху» · game-logic/constraints · 📎.
-  - `+pawn-try-query` «Запит «Any?» і примусова спроба взяття» · game-logic/opponent · 📎.
-  - `+hidden-promotion` «Перетворення, невидиме супернику» · entities/state · 🌱.
-  - `+opponent-guess-board` «Нотатки-привиди ворожих фігур» · interface/hud · 🌱.
-  - `+post-game-reveal` «Повне розкриття після кінця» · interface/results · 🌱.
+  - `+illegal-try-feedback` «Нелегальна спроба — приватне «ні», хід не втрачено» · entities/legality · 🌳.
+  - `+check-direction-announce` «Оголошення напрямку шаху» · game-logic/constraints · 🌳.
+  - `+pawn-try-query` «Запит «Any?» і примусова спроба взяття» · game-logic/opponent · 🌳.
+  - `+hidden-promotion` «Перетворення, невидиме супернику» · entities/state · ☘️.
+  - `+opponent-guess-board` «Нотатки-привиди ворожих фігур» · interface/hud · ☘️.
+  - `+post-game-reveal` «Повне розкриття після кінця» · interface/results · ☘️.
   - `+dual-board-view` — див. Battleship (тут три проєкції: суддя + два гравці).
 
 ## Пропозиції до словників

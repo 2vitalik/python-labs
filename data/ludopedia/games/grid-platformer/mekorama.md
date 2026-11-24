@@ -104,11 +104,11 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Тап-до-руху: BFS по прохідних верхах блоків у 3D-сітці з правилами сходів — 🥉 (графи на вокселях).
-- Слайдер на рейці, що везе ботів — 📎 (обʼєкт із пасажирами).
+- Слайдер на рейці, що везе ботів — 🌳 (обʼєкт із пасажирами).
 - Мотор + шестерні: обертання групи приєднаних блоків на 90° і перерахунок прохідності — 🥈.
-- R/L-бот «вперед, при упорі поворот» — 🌱 (класичний `turn-when-blocked`).
+- R/L-бот «вперед, при упорі поворот» — ☘️ (класичний `turn-when-blocked`).
 - Рівень як QR-код: серіалізація 16³ вокселів у компактний рядок — 🥉.
-- Модифікатори прохідності (око/заппер під блоком) — 📎 (властивість клітини від сусіда знизу).
+- Модифікатори прохідності (око/заппер під блоком) — 🌳 (властивість клітини від сусіда знизу).
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ тап ціль · `gravity-fall` · `push-object` ↔ рухомий блок · `reach-exit` ↔ win-блок · `enemy-patrol` + `turn-when-blocked` ↔ R/L-боти · `carrier-platform` ↔ слайдер, бот-на-боті · `height-levels` ↔ сходи · `drag-drop-piece` ↔ перетягування механізмів (наближено) · `in-game-editor`, `editor-palette`, `editor-playtest`, `level-exchange`, `level-bank` · `player-camera`.
@@ -116,11 +116,11 @@ date: 2026-11-09
   - `+tap-to-walk` (як у Monument Valley) · `+rotate-structure` · `+slide-structure` · `+rotate-view-to-solve` (як у Captain Toad).
   - `+physics-body-avatar` «Аватар — фізичне тіло на клітинному полі» · entities/move · 🥈.
   - `+motor-gear` «Мотор крутить приєднані частини» · entities/move · 🥈.
-  - `+rolling-ball` «Куля котиться й відбивається до зупинки» · entities/move · 📎.
+  - `+rolling-ball` «Куля котиться й відбивається до зупинки» · entities/move · 🌳.
   - `+level-as-qr` «Рівень як QR-код» · levels/format · 🥉.
-  - `+walkability-modifier` «Блок під блоком змінює прохідність» · entities/legality · 📎.
-  - `+ride-on-bot` «Їхати на іншому боті» · entities/move · 📎.
-  - `+paid-hint` «Підказка за покупку» · game-logic/economy · 🌱.
+  - `+walkability-modifier` «Блок під блоком змінює прохідність» · entities/legality · 🌳.
+  - `+ride-on-bot` «Їхати на іншому боті» · entities/move · 🌳.
+  - `+paid-hint` «Підказка за покупку» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+effect:walk_path(a, cell)` — сутність сама йде побудованим шляхом до клітини (не `move` на 1).

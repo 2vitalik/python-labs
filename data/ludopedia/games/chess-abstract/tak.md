@@ -96,23 +96,23 @@ date: 2026-11-09
 - **Осі варіацій**: стос (нема / контроль верхом / ліміт висоти) · рух стосу (цілим / розкладом слідом) · типи каменів (лише плоский / стіна / капстоун) · мета (дорога / підрахунок верхів / обидва).
 
 ## Цікавинки для курсу
-- Клітина як стос (список), контроль за верхом, порядок при перенесенні — 🌱.
+- Клітина як стос (список), контроль за верхом, порядок при перенесенні — ☘️.
 - Хід «підняти k і розкласти слідом»: генерація всіх розкладів (композиції k) з упором у стіни/капстоуни — 🥉.
-- Капстоун сплющує стіну лише останнім кроком і лише сам — 📎 (тонкий випадок легальності).
-- Перевірка дороги BFS між протилежними краями, з урахуванням стін і чужих верхів — 📎; «Dragon clause» — 🌱.
-- Плоска перемога: два тригери кінця (повна дошка / порожній запас) + підрахунок з комі — 🌱.
+- Капстоун сплющує стіну лише останнім кроком і лише сам — 🌳 (тонкий випадок легальності).
+- Перевірка дороги BFS між протилежними краями, з урахуванням стін і чужих верхів — 🌳; «Dragon clause» — ☘️.
+- Плоска перемога: два тригери кінця (повна дошка / порожній запас) + підрахунок з комі — ☘️.
 - AI: великий фактор розгалуження через розклади стосів; minimax з оцінкою «довжина дороги» — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns`, `move-4dir` ↔ рух лише ортогонально · `cell-click`, `drag-drop-piece`, `selection-highlight`, `legal-move-highlight` · `hot-seat`, `turn-enforcement`, `move-timer` · `ai-opponent`, `ai-minimax` · `connectivity-check`, `reachability-check` ↔ дорога · `completion-detection` ↔ дошка повна · `field-size-picker` · `move-notation` ↔ PTN · `replay`, `online-multiplayer`, `rating-system` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `state-as-data`, `unit-tests`.
 - **Нема** → пропозиції карток:
-  - `+stack-control` «Стос, яким керує верхній» · entities/stacks · 📎 (див. lasca: `+piece-stack-capture`).
+  - `+stack-control` «Стос, яким керує верхній» · entities/stacks · 🌳 (див. lasca: `+piece-stack-capture`).
   - `+stack-spread-move` «Рознести стос слідом по прямій» · movement · 🥉 · слоти {carry_limit, min_drop: 1}.
   - `+carry-limit` «Ліміт перенесення = розмір дошки» — слот попередньої.
-  - `+standing-stone` «Камінь-стіна: блокує, але не рахується» · entities · 🌱.
-  - `+capstone-flatten` «Особлива фігура сплющує стіну» · entities/interaction · 📎.
-  - `+first-move-opponent-piece` «Перший хід — чужим каменем» · game-logic/balance · 🌱.
-  - `+flat-count-win` «Запасна перемога підрахунком верхів» · scoring · 🌱.
+  - `+standing-stone` «Камінь-стіна: блокує, але не рахується» · entities · ☘️.
+  - `+capstone-flatten` «Особлива фігура сплющує стіну» · entities/interaction · 🌳.
+  - `+first-move-opponent-piece` «Перший хід — чужим каменем» · game-logic/balance · ☘️.
+  - `+flat-count-win` «Запасна перемога підрахунком верхів» · scoring · ☘️.
   - `+connect-sides-win`, `+place-stone` (див. hex.md), `+komi` (див. go.md).
 
 ## Пропозиції до словників

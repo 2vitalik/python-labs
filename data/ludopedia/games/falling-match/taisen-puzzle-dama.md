@@ -93,21 +93,21 @@ Konami-варіант Puyo Puyo: зверху падають пари куль �
   - **ліміт сміття за раз**: 30 (Puyo) / 24 (Puzzle-dama).
 
 ## Цікавинки для курсу
-- Два стани кулі (велика/мала) і перетворення сусідів після лопання — ланцюг, що підживлюється сміттям — 📎.
-- Біла/чорна кулі як «ауру» на сусідів після приземлення — 🌱.
-- Їдка куля: рух у напрямку з поїданням до упору й перетворенням — 📎.
-- Черга атаки з лімітом 24 за раз і переносом залишку — 🌱.
-- Візерунок атаки за персонажем (таблиця стовпців/кольорів) — 🌱.
+- Два стани кулі (велика/мала) і перетворення сусідів після лопання — ланцюг, що підживлюється сміттям — 🌳.
+- Біла/чорна кулі як «ауру» на сусідів після приземлення — ☘️.
+- Їдка куля: рух у напрямку з поїданням до упору й перетворенням — 🌳.
+- Черга атаки з лімітом 24 за раз і переносом залишку — ☘️.
+- Візерунок атаки за персонажем (таблиця стовпців/кольорів) — ☘️.
 - CPU-суперник, що шукає ходи з перетворенням малих куль — 🥈.
 
 ## Мапа на каталог
 - Є: `gravity-fall`; `multi-cell-size` ↔ пара; `keyboard-controls`; `chain-reaction` + `combo-multiplier` ↔ ланцюг; `ai-opponent` + `simultaneous-versus` ↔ дуель; `garbage-attack` ↔ кулі атаки; `difficulty-levels`; `character-select`; `mode-select`; `game-screen`; `end-screen`.
 - **Нема** → пропозиції карток:
   - `+connected-group-pop` {min: 3, adjacency: 4}; `+cascade-gravity`; `+eater-piece` (Cosmo Gang) — тут {dir: facing, eats: small, ends: transform}; `+special-tiles` — уже в корпусі.
-  - `+garbage-adjacent-convert` «Сміття стає звичайною плиткою від сусіднього збігу» · entities/interact · 🌱 — пара до `+garbage-adjacent-clear`.
-  - `+convert-adjacent-on-land` «Спецплитка при приземленні перетворює сусідів (покращує/погіршує)» · entities/interact · 🌱.
-  - `+garbage-queue-cap` «Ліміт сміття за раз, залишок — наступним ходом» · game-logic/opponent · 🌱 · слот {cap: 24}.
-  - `+handicap-levels` «Гандикап для гравців у versus» · game-logic/opponent · 🌱 · слот {levels: 7}.
+  - `+garbage-adjacent-convert` «Сміття стає звичайною плиткою від сусіднього збігу» · entities/interact · ☘️ — пара до `+garbage-adjacent-clear`.
+  - `+convert-adjacent-on-land` «Спецплитка при приземленні перетворює сусідів (покращує/погіршує)» · entities/interact · ☘️.
+  - `+garbage-queue-cap` «Ліміт сміття за раз, залишок — наступним ходом» · game-logic/opponent · ☘️ · слот {cap: 24}.
+  - `+handicap-levels` «Гандикап для гравців у versus» · game-logic/opponent · ☘️ · слот {levels: 7}.
 
 ## Пропозиції до словників
 - `+cond:adjacent_cleared` — поруч (по сторонах) щойно лопнула група (Puyo-сміття, Puzzle-dama).

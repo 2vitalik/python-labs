@@ -127,9 +127,9 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Заборона закрити шлях + перерахунок маршруту кожного ворога з його клітини — 🥇 (BFS перед кожною посадкою й після продажу).
 - Вейпоінти: шлях як конкатенація BFS між послідовними точками — 🥈.
-- Правила світів (вхід на чверті шляху, бос задом наперед, ×2 ворогів з ½ HP, одноразове воскресіння) — 📎 кожне; набір модифікаторів як конфіг — 🥉.
-- Плоска броня проти частих/важких пострілів + Scarab, що «облазить» — 📎.
-- Ghoul (реген без шкоди), Boar (прискорення від шкоди) — 🌱/📎: стан з таймером «від останнього удару».
+- Правила світів (вхід на чверті шляху, бос задом наперед, ×2 ворогів з ½ HP, одноразове воскресіння) — 🌳 кожне; набір модифікаторів як конфіг — 🥉.
+- Плоска броня проти частих/важких пострілів + Scarab, що «облазить» — 🌳.
+- Ghoul (реген без шкоди), Boar (прискорення від шкоди) — ☘️/🌳: стан з таймером «від останнього удару».
 - PvP-економіка «відправ ворога — отримай дохід назавжди» — 🥈 (два поля, синхронізація, баланс).
 
 ## Мапа на каталог
@@ -137,10 +137,10 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+maze-by-towers`, `+path-recompute`, `+send-units-to-opponent`, `+income-economy`, `+waypoint-route`, `+split-on-death` — уже пропоновані сімʼєю (DTD, Fieldrunners, Legion TD, Element TD 2).
   - `+world-rule-modifiers` «Правило світу» · game-logic/waves · 🥉 · слоти {entry_offset, reverse_boss, wave_mult, revive_once}.
-  - `+armor-flat` «Плоска броня» · entities/combat · 📎 · слот {armor}.
-  - `+tower-branch-upgrade` «Гілка апгрейда на рівні N» · game-logic/economy · 📎 · слот {tier, options}.
-  - `+reverse-path-boss` / `+mid-path-entry` «Нестандартна точка входу хвилі» · entities/spawn · 🌱.
-  - `+revive-once`, `+regen-when-unhit`, `+enrage-on-damage`, `+gold-thief` — малі поведінки ворогів · entities/state · 🌱–📎.
+  - `+armor-flat` «Плоска броня» · entities/combat · 🌳 · слот {armor}.
+  - `+tower-branch-upgrade` «Гілка апгрейда на рівні N» · game-logic/economy · 🌳 · слот {tier, options}.
+  - `+reverse-path-boss` / `+mid-path-entry` «Нестандартна точка входу хвилі» · entities/spawn · ☘️.
+  - `+revive-once`, `+regen-when-unhit`, `+enrage-on-damage`, `+gold-thief` — малі поведінки ворогів · entities/state · ☘️–🌳.
   - `+random-map-generation` «Випадкова TD-мапа з входом/виходом/вейпоінтами» · levels/generation · 🥈.
 
 ## Пропозиції до словників

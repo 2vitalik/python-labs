@@ -78,13 +78,13 @@ Real-time стратегія з елементами TD: удень збирає
 
 ## Цікавинки для курсу
 - Стійкість блоків: «опора знизу» як граф, від якого рахуємо, що впаде після руйнування — 🥉 (BFS від землі по деталях).
-- Обвал як зброя: падаючі деталі бʼють усіх під собою — 📎.
-- Матеріали з різною міцністю й ціною (дерево/камінь) — 🌱.
+- Обвал як зброя: падаючі деталі бʼють усіх під собою — 🌳.
+- Матеріали з різною міцністю й ціною (дерево/камінь) — ☘️.
 
 ## Мапа на каталог
 - Є: `destructible-blocks` ↔ деталі кришаться; `height-levels` ↔ висота стрільців; `enemy-waves`, `hp-damage`, `melee-vs-ranged`, `tower-range`; `game-pause` ↔ будування в паузі; `difficulty-levels`; `in-game-editor` + `level-exchange` ↔ редактор і Workshop; `rewind` ≈ точки перемотки.
 - Уже в корпусі як `+`: `+day-night-cycle`, `+structural-support`, `+crush-by-falling`, `+tower-on-wall`, `+blueprints`, `+workshop-sharing`.
-- **Нема**: `+piece-palette-categories` «Палітра деталей за категоріями» · interface/input · 🌱; `+material-tiers` «Матеріали з різною міцністю й ціною» · game-logic/economy · 🌱; `+build-in-paused-time` «Будування в зупиненому часі» · game-logic/difficulty · 🌱.
+- **Нема**: `+piece-palette-categories` «Палітра деталей за категоріями» · interface/input · ☘️; `+material-tiers` «Матеріали з різною міцністю й ціною» · game-logic/economy · ☘️; `+build-in-paused-time` «Будування в зупиненому часі» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:support_lost` — деталь утратила опору; `+effect:collapse` — ланцюгове падіння всього, що трималось на зруйнованій деталі.

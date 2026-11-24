@@ -118,10 +118,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Тік = біт: метроном + вікно влучання + калібрування затримки — 🥉 (аудіосинхронізація).
-- Ворог як автомат «рух у такт + реакція на удар» (кажан, скелет, зомбі-тор, череп-розпад) — 📎 кожен, 🥉 за родину.
-- Утримання для вірма (head→tail) — 🌱.
-- Броненосець: 3 удари всередині одного біта з масками «які з трьох потрібні» — 📎.
-- Пастки на смугах (стрілка, портали за кольором, «?» маскування) — 📎.
+- Ворог як автомат «рух у такт + реакція на удар» (кажан, скелет, зомбі-тор, череп-розпад) — 🌳 кожен, 🥉 за родину.
+- Утримання для вірма (head→tail) — ☘️.
+- Броненосець: 3 удари всередині одного біта з масками «які з трьох потрібні» — 🌳.
+- Пастки на смугах (стрілка, портали за кольором, «?» маскування) — 🌳.
 - Remix: згенерувати бітмап, зберігши ритм і змінивши ворогів/смуги, з перевіркою прохідності — 🥇.
 - Редактор бітмапів із шарами обʼєктів і номером біта — 🥈.
 
@@ -129,15 +129,15 @@ date: 2026-11-09
 - Є: `hp-damage` ↔ HP Каденс і удари по ворогах; `enemy-waves` + `last-line-defense` + `enemy-reached-base` ↔ ворог пройшов рядок дії; `pattern-automaton` + `speed-per-type` ↔ поведінки ворогів; `teleport-pair` ↔ портали; `combo-multiplier` + `event-points` ↔ очки; `difficulty-levels`; `daily-puzzle` ↔ Daily Challenge; `in-game-editor` + `level-exchange` ↔ редактор і Workshop; `level-select`, `leaderboard`, `background-music`, `game-screen`, `end-screen`, `mode-select`.
 - Уже в корпусі як `+`: `+lane-grid`, `+beat-tick`, `+missed-beat`, `+boss-fight`, `+practice-mode`, `+workshop-sharing`.
 - **Нема** → пропозиції карток:
-  - `+lane-switch-on-hit` «Ворог після удару перескакує в іншу смугу» · entities/move · 📎 · слот {after_hits, dir: facing|back}.
-  - `+hold-note` «Утримати ввід від голови до хвоста» · interface/input · 🌱.
-  - `+multi-hit-enemy` «Ворог потребує N влучань (у т. ч. в одному біті)» · entities/combat · 🌱.
-  - `+split-on-death` «Знищений ворог розпадається на кількох» · entities/spawn · 📎.
-  - `+off-beat-movement` «Рух на офбіт / рідше за біт» · entities/move · 🌱.
-  - `+lane-redirect-trap` «Пастка переводить ворога в іншу смугу» · entities/interact · 🌱.
-  - `+masked-enemy` «Ворог під маскою, поведінка та сама» · interface/render · 🌱.
+  - `+lane-switch-on-hit` «Ворог після удару перескакує в іншу смугу» · entities/move · 🌳 · слот {after_hits, dir: facing|back}.
+  - `+hold-note` «Утримати ввід від голови до хвоста» · interface/input · ☘️.
+  - `+multi-hit-enemy` «Ворог потребує N влучань (у т. ч. в одному біті)» · entities/combat · ☘️.
+  - `+split-on-death` «Знищений ворог розпадається на кількох» · entities/spawn · 🌳.
+  - `+off-beat-movement` «Рух на офбіт / рідше за біт» · entities/move · ☘️.
+  - `+lane-redirect-trap` «Пастка переводить ворога в іншу смугу» · entities/interact · ☘️.
+  - `+masked-enemy` «Ворог під маскою, поведінка та сама» · interface/render · ☘️.
   - `+remix-generator` «Перегенерувати рівень, зберігши ритм» · levels/generation · 🥇.
-  - `+latency-calibration` «Калібрування аудіо/ввідної затримки» · interface/settings · 📎.
+  - `+latency-calibration` «Калібрування аудіо/ввідної затримки» · interface/settings · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:beat` — настав біт (повтор із Crypt); `+trigger:missed_beat` — ввід поза вікном; `+trigger:song_end` — пісня скінчилась.

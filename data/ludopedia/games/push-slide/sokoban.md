@@ -100,22 +100,22 @@ date: 2026-11-02
 - Родичі: Adventures of Lolo (блоки + вороги), Chip's Challenge (блоки у воду), Kwirk, Pushmo, Baba Is You (штовхання слів-правил).
 
 ## Цікавинки для курсу
-- Базове штовхання з перевіркою «за ящиком вільно» і заборона ланцюга — 🌱 (одна функція руху).
-- Undo/redo на стеку станів або ходів (LURD — мінімальний журнал: великий літера = поштовх, тож undo знає, чи тягнути ящик назад) — 📎.
+- Базове штовхання з перевіркою «за ящиком вільно» і заборона ланцюга — ☘️ (одна функція руху).
+- Undo/redo на стеку станів або ходів (LURD — мінімальний журнал: великий літера = поштовх, тож undo знає, чи тягнути ящик назад) — 🌳.
 - Парсер XSB + RLE з валідацією (ящиків = цілей, один комірник, рівень замкнений стінами — flood fill від комірника) — 🥉.
 - Клік по клітині → BFS-шлях комірника без поштовхів — 🥉; клік «ящик → ціль» з BFS у просторі (ящик, бік комірника) — 🥈.
 - Статичні dead squares (BFS «тягнення» від цілей: що не досяжне — мертве) + freeze deadlock — 🥈.
 - Повний розвʼязувач (BFS/A* по станах, хеш станів, нормалізація позиції комірника до області досяжності, евристика — мінімальне паросполучення ящиків і цілей) — 🥇; оптимальний за поштовхами на Microban — 👑-рівень на великих рівнях.
-- Reverse mode як окремий набір правил двіжка (pull замість push) — 📎.
+- Reverse mode як окремий набір правил двіжка (pull замість push) — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ стрілки; `cell-click` ↔ клік-перехід; `push-object` ↔ поштовх; `impassable-cells` ↔ стіни; `all-on-targets` + `goal-counter` ↔ перемога й лічильник «ящиків на цілях»; `deadlock-detection` + `unsolvable-states` ↔ deadlock; `reachability-check` ↔ досяжна область комірника; `level-solver` ↔ солвери; `level-from-txt` + `import-open-formats` + `level-metadata` ↔ XSB/RLE з назвою й автором; `level-bank` + `level-select` ↔ колекції; `in-game-editor` + `level-exchange` ↔ редактор і обмін; `replay` ↔ програвання LURD; `movement-animation` ↔ анімація кроку; `theme-select` ↔ скіни.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo/redo ходів у грі» · game-logic/flow · 📎 · слот {depth: 1|N|∞} — у каталозі лише `editor-undo` для редактора.
-  - `+move-push-counters` «Лічильники ходів і поштовхів» · game-logic/score · 🌱 — дві метрики оптимальності.
+  - `+undo-redo` «Undo/redo ходів у грі» · game-logic/flow · 🌳 · слот {depth: 1|N|∞} — у каталозі лише `editor-undo` для редактора.
+  - `+move-push-counters` «Лічильники ходів і поштовхів» · game-logic/score · ☘️ — дві метрики оптимальності.
   - `+box-path-click` «Ящик до клітини одним кліком» · interface/input · 🥈 — пошук серії поштовхів.
-  - `+reverse-mode` «Зворотний режим: тягнення від розвʼязку» · entities/legality · 📎.
-  - `+pull-object` «Тягнення» · entities/legality · 📎 · слот {mode: push|pull|both} — Pukoban, reverse mode.
+  - `+reverse-mode` «Зворотний режим: тягнення від розвʼязку» · entities/legality · 🌳.
+  - `+pull-object` «Тягнення» · entities/legality · 🌳 · слот {mode: push|pull|both} — Pukoban, reverse mode.
 
 ## Пропозиції до словників
 - `+trigger:input` — ввід напрямку (основний тригер усіх покрокових ігор); `+trigger:all_on` — усі ящики на цілях.

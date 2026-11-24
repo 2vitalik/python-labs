@@ -95,21 +95,21 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Гравітація за типом: кожен обʼєкт має свій напрямок падіння й свою вісь штовхання — 🥉.
-- «Вбиває лише з розгону» — стан руху як умова контакту — 📎.
+- «Вбиває лише з розгону» — стан руху як умова контакту — 🌳.
 - Два щити з перемиканням, спільне поле, жертва одного — 🥉 (камера, черга, «живі» актори).
-- Силові поля з віссю проходу, що руйнуються при проході — 🌱.
-- H/V-бомби: вибух по осі, що залежить від типу — 📎 поверх `blast-wave`.
-- Невидимі стіни + мапа зі шматків — 📎 (інформаційний шар окремо від поля).
+- Силові поля з віссю проходу, що руйнуються при проході — ☘️.
+- H/V-бомби: вибух по осі, що залежить від типу — 🌳 поверх `blast-wave`.
+- Невидимі стіни + мапа зі шматків — 🌳 (інформаційний шар окремо від поля).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `gravity-fall` (риби) · `push-object` · `inertia-slide` ↔ ляльки · `collect-all` ↔ маски · `reach-exit` · `environment-death` ↔ риба/курка згори · `player-death` (два «життя»-щити) · `impassable-cells` · `teleport-pair` · `blast-wave` ↔ H/V-бомби (по одній осі) · `minimap-radar` ↔ шматки мапи · `player-camera` · `goal-counter` · `replay` · `sequential-levels` · `in-game-editor` ↔ XOR Designer.
 - **Нема** → пропозиції карток:
   - `+directional-gravity` «Гравітація за типом обʼєкта» · entities/move · 🥉 · слот {dir per type}.
-  - `+directional-gate` «Прохід лише по осі» · entities/legality · 🌱 · слот {axis; one_use}.
+  - `+directional-gate` «Прохід лише по осі» · entities/legality · ☘️ · слот {axis; one_use}.
   - `+party-switch` «Кілька аватарів з перемиканням» · entities/move · 🥉 · слот {count}.
-  - `+move-limit` «Ліміт ходів» · game-logic/lose · 🌱 · слот {limit}.
-  - `+lights-off` «Невидимі стіни за перемикачем» · interface/render · 📎.
-  - `+momentum-kill` «Смерть лише від обʼєкта в русі» · entities/death · 📎 · слот {min_distance}.
+  - `+move-limit` «Ліміт ходів» · game-logic/lose · ☘️ · слот {limit}.
+  - `+lights-off` «Невидимі стіни за перемикачем» · interface/render · 🌳.
+  - `+momentum-kill` «Смерть лише від обʼєкта в русі» · entities/death · 🌳 · слот {min_distance}.
 
 ## Пропозиції до словників
 - `+axis:actors` — `party`: два підконтрольні щити по черзі; `+axis:control` — `direct`.

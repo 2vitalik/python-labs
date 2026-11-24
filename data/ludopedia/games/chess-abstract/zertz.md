@@ -90,19 +90,19 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Поле як множина клітин, що зменшується: «вільне кільце» = порожнє + на краю + знімається без зсуву (перевірка геометрії сусідів) — 🥉.
 - Ізоляція: BFS по компонентах після зняття, захоплення острова лише без порожніх — 🥉.
-- Обовʼязкові стрибки з продовженням серії і вибором — 📎.
-- Спільний пул кульок трьох кольорів + перемога «квота кольору або набір» — 🌱.
-- Особливі випадки: пул порожній, поле заповнене, повтор — 🌱.
+- Обовʼязкові стрибки з продовженням серії і вибором — 🌳.
+- Спільний пул кульок трьох кольорів + перемога «квота кольору або набір» — ☘️.
+- Особливі випадки: пул порожній, поле заповнене, повтор — ☘️.
 - AI з жертвами: оцінка форсованих серій і «темпу» — глибокий пошук по обовʼязкових ходах — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-capture` ↔ взяття стрибком · `connectivity-check` ↔ острови · `repetition-draw` · `pocket` ↔ взяті за кольорами · `legal-move-highlight`, `selection-highlight`, `last-move-highlight` · `hot-seat`, `turn-enforcement`, `move-timer`, `online-multiplayer` · `ai-opponent`, `ai-minimax` · `cell-click`, `hover-highlight`, `drag-drop-piece` · `field-size-picker` ↔ 37/+11/+24 · `move-notation`, `replay`, `state-as-data`, `unit-tests` · `mode-select`, `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` (див. hex.md), `+forced-capture`, `+multi-jump` (див. lasca.md, checkers.md), `+board-layouts` (див. ataxx.md).
-  - `+shared-pool` «Спільні фігури нікому не належать» · entities/state · 🌱.
+  - `+shared-pool` «Спільні фігури нікому не належать» · entities/state · ☘️.
   - `+shrinking-board` «Поле зменшується: клітина знімається після ходу» · entities/state · 🥉 · слоти {rule: free-edge|any}.
   - `+island-capture` «Захоплення відрізаного острова» · entities/combat · 🥉.
-  - `+color-set-win` «Перемога квотою кольору або набором» · game-logic/win · 🌱 · слоти {quotas: [4,5,6], set: 3}.
+  - `+color-set-win` «Перемога квотою кольору або набором» · game-logic/win · ☘️ · слоти {quotas: [4,5,6], set: 3}.
 
 ## Пропозиції до словників
 - `+effect:remove_cell` — клітина зникає з поля назавжди (ZÈRTZ; у словнику є `set_cell`, але тут — зміна топології).

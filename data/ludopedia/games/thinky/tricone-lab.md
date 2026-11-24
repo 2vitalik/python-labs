@@ -97,20 +97,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Поле-граф камер зі злиттям вершин після зламаної стінки — 🥉 (union-find).
-- Каталізатор із рецептом: перевірка «чи приєднано весь набір» → продукт — 📎.
-- Заряджена камера, що розбирає сполуку на складники, — 📎.
+- Каталізатор із рецептом: перевірка «чи приєднано весь набір» → продукт — 🌳.
+- Заряджена камера, що розбирає сполуку на складники, — 🌳.
 - Редактор з плейтестом і обміном мапами — 🥈.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` + `path-drawing` ↔ лінії; `destructible-blocks` ↔ стінки; `connectivity-check` ↔ «в одній камері»; `undo-redo` + `redo` + `restart-level`; `level-select` + `level-unlock`; `in-game-editor` + `editor-palette` + `editor-erase` + `editor-playtest` + `level-exchange`; `save-progress`.
 - Уже пропонована: `+cloner-element` (Sandspiel).
 - **Нема** → пропозиції карток:
-  - `+catalyst-recipe` «Каталізатор + повний рецепт → сполука» · entities/interact · 📎.
+  - `+catalyst-recipe` «Каталізатор + повний рецепт → сполука» · entities/interact · 🌳.
   - `+compartment-graph` «Поле з камер, стінки — ребра» · entities/legality · 🥉.
-  - `+charge-zone-decompose` «Заряджена зона розбирає сполуки» · entities/state · 📎.
-  - `+anti-catalyst-grab` «Ворог забирає потрібні вузли» · entities/interact · 📎.
-  - `+mobility-markers` «Ліміт переміщень на кожному елементі» · entities/legality · 🌱.
-  - `+describe-button` «Показати формулу/рецепт вибраного елемента» · interface/hud · 🌱.
+  - `+charge-zone-decompose` «Заряджена зона розбирає сполуки» · entities/state · 🌳.
+  - `+anti-catalyst-grab` «Ворог забирає потрібні вузли» · entities/interact · 🌳.
+  - `+mobility-markers` «Ліміт переміщень на кожному елементі» · entities/legality · ☘️.
+  - `+describe-button` «Показати формулу/рецепт вибраного елемента» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+card:catalyst-recipe`, `+card:compartment-graph`, `+card:charge-zone-decompose`, `+card:anti-catalyst-grab`, `+card:mobility-markers` — механік нема в каталозі.

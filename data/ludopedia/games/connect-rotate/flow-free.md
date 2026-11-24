@@ -96,25 +96,25 @@ date: 2026-11-02
 - Осі варіацій: **покриття: все поле / не обовʼязково** · **перетин: заборонено / мости / на гексах** · **топологія: квадрат / гекс / тор (Warps) / довільні клітини** · **перетин чужої труби: блок / розрізає**.
 
 ## Цікавинки для курсу
-- Малювання шляху drag-ом з квантуванням до клітин і відкатом назад по своєму шляху — 📎.
-- Розрізання чужої труби при перетині (стан кожного кольору — список клітин) — 📎.
-- Перевірка розвʼязку: усі пари зʼєднані + 100 % покриття + лічильники flows/moves/pipe% — 🌱.
+- Малювання шляху drag-ом з квантуванням до клітин і відкатом назад по своєму шляху — 🌳.
+- Розрізання чужої труби при перетині (стан кожного кольору — список клітин) — 🌳.
+- Перевірка розвʼязку: усі пари зʼєднані + 100 % покриття + лічильники flows/moves/pipe% — ☘️.
 - Мости як клітина з двома незалежними каналами — 🥉 (два шари в одній клітині).
 - Розвʼязувач Numberlink (backtracking з відсіканням «мертвих» областей) — 🥇; генерація з єдиним розвʼязком — 👑.
-- Time Trial: серія згенерованих/банкових полів на таймер — 🌱.
+- Time Trial: серія згенерованих/банкових полів на таймер — ☘️.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` (найближче до drag-вводу) · `swipe-gestures` · `hover-highlight` · `satisfy-constraints` · `completion-detection` · `level-bank` · `level-select` · `level-unlock` · `time-out` (Time Trial) · `difficulty-levels` (розмір поля) · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+path-drawing` «Малювання шляху drag-ом по клітинах» · interface/input · 📎 · слоти {backtrack: true, diagonal: false}.
-  - `+path-cut` «Новий шлях розрізає чужий» · entities/legality · 📎.
-  - `+fill-all-cells` «Покрити всі клітини» · game-logic/win · 🌱.
-  - `+perfect-rating` «Оцінка perfect за мінімум ходів» · game-logic/score · 🌱 — ⭐, коли moves = flows.
-  - `+hint-reveal` «Підказка відкриває частину розвʼязку» · game-logic/difficulty · 📎 · слот {reveal: one_flow}.
+  - `+path-drawing` «Малювання шляху drag-ом по клітинах» · interface/input · 🌳 · слоти {backtrack: true, diagonal: false}.
+  - `+path-cut` «Новий шлях розрізає чужий» · entities/legality · 🌳.
+  - `+fill-all-cells` «Покрити всі клітини» · game-logic/win · ☘️.
+  - `+perfect-rating` «Оцінка perfect за мінімум ходів» · game-logic/score · ☘️ — ⭐, коли moves = flows.
+  - `+hint-reveal` «Підказка відкриває частину розвʼязку» · game-logic/difficulty · 🌳 · слот {reveal: one_flow}.
   - `+bridge-cell` «Клітина-міст з двома каналами» · entities/interact · 🥉.
-  - `+wrap-edges` «Обгортання країв (тор)» · entities/move · 📎.
-  - `+undo-redo` «Undo ходів гравця» · game-logic · 📎.
-  - `+time-trial` «Серія пазлів на таймер» · game-logic/difficulty · 🌱.
+  - `+wrap-edges` «Обгортання країв (тор)» · entities/move · 🌳.
+  - `+undo-redo` «Undo ходів гравця» · game-logic · 🌳.
+  - `+time-trial` «Серія пазлів на таймер» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+role:terminal` — фіксований кінець шляху (точка Flow, вузол LYNE); від `source` відрізняється тим, що симетричний.

@@ -105,7 +105,7 @@ date: 2026-11-19
 - Родичі за оглядами: [Snakebird](../thinky/snakebird.md), [Stephen's Sausage Roll](../thinky/stephens-sausage-roll.md), [Baba Is You](../thinky/baba-is-you.md), [An Architect's Adventure](../push-slide/an-architects-adventure.md), [Bonfire Peaks](../thinky/bonfire-peaks.md); бічні блочні пазли — [BoxBoy!](boxboy.md), [Block Dude](block-dude.md).
 
 ## Цікавинки для курсу
-- Ваги й розчавлення: порівняння ваги того, що впало, з вагою жертви — 📎.
+- Ваги й розчавлення: порівняння ваги того, що впало, з вагою жертви — 🌳.
 - Злиття тіл при дотику (обʼєднання множин клітин) і рух поліоміно-тіла з гравітацією — 🥉.
 - Розрізання тіла односторонньою платформою (розбиття поліоміно за межею) — 🥈.
 - Гравітація як властивість кожної сутності + промінь, що її перевертає — 🥈.
@@ -119,7 +119,7 @@ date: 2026-11-19
   - `+carry-object` (є в корпусі) — нести куб у руках.
   - `+multi-player-sync` (є в корпусі, Parabox) — кілька істот ходять синхронно.
   - `+shifting-gravity` (є в корпусі) — промені перевертають гравітацію сутності.
-  - `+weight-compare` «Вага тіла = кількість злитих частин; розчавлює лише важче» · entities/interact · 📎.
+  - `+weight-compare` «Вага тіла = кількість злитих частин; розчавлює лише важче» · entities/interact · 🌳.
   - `+split-by-one-way` «Одностороння платформа розрізає тіло» · entities/interact · 🥈.
   - `+secret-area` (є в корпусі) — приховані «misery»-світи.
   - `+meta-shape-puzzle` «Фінальний пазл: скласти фігуру з усіх елементів світу» · levels/progression · 🥇.

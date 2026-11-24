@@ -108,24 +108,24 @@ date: 2026-11-09
   - **захист героя**: нема / броня / **випадковий блок-метр з нагородою** (PvZH).
 
 ## Цікавинки для курсу
-- Асиметричні фази ходу (одна сторона ставить наосліп, інша відповідає, потім трюки) — 📎 (машина станів фаз).
-- Смуги з типами + місткість (2 на смугу, 1 Team-Up, вода лише Amphibious) як правило легальності ходу — 🌱.
-- Бій зліва направо, зомбі першим у смузі; удар у порожню смугу — по героєві — 🌱.
-- Блок-метр: випадковий приріст 1–3 з 8, макс. 3 блоки, нагорода-суперсила — 🌱.
+- Асиметричні фази ходу (одна сторона ставить наосліп, інша відповідає, потім трюки) — 🌳 (машина станів фаз).
+- Смуги з типами + місткість (2 на смугу, 1 Team-Up, вода лише Amphibious) як правило легальності ходу — ☘️.
+- Бій зліва направо, зомбі першим у смузі; удар у порожню смугу — по героєві — ☘️.
+- Блок-метр: випадковий приріст 1–3 з 8, макс. 3 блоки, нагорода-суперсила — ☘️.
 - Трейти як прапорці бійця (Strikethrough, Deadly, Frenzy, Armored…) і порядок їх обробки — 🥉.
-- Редактор колоди з обмеженнями (40 карт, ≤4 копії, класи героя) — 📎.
+- Редактор колоди з обмеженнями (40 карт, ≤4 копії, класи героя) — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `round-currency` ↔ сонце/мізки · `cursor-place` + `drag-drop-piece` ↔ карта на смугу · `pocket` ↔ рука · `inventory-limit` ↔ рука 10 · `piece-capture` ↔ знищення бійця · `status-effects` ↔ трейти-стани · `explode-area` ↔ Splash · `ai-opponent` · `online-multiplayer` · `rating-system` · `mode-select` · `character-select` ↔ вибір героя · `tutorial-window` · `shop-window` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+lane-grid` (з PvZ), `+deck-draw` (з Clash Royale), `+ramping-energy` (з Marvel Snap), `+deck-builder`, `+card-collection`.
-  - `+lane-types` «Смуги з типами (висота/вода/земля)» · entities/legality · 🌱.
-  - `+amphibious-lane` «Смуга лише для бійців з трейтом» · entities/legality · 🌱.
-  - `+team-up-stack` «Дві карти в одній смузі за трейтом» · entities/legality · 🌱 · слоти {capacity: 2, team_up_max: 1}.
-  - `+asymmetric-phases` «Фази ходу різні для сторін» · game-logic/opponent · 📎.
-  - `+hidden-play-reveal` «Gravestone: карта лежить прихованою до фази» · entities/state · 📎.
-  - `+left-to-right-resolve` «Бій смугами зліва направо, атакувальник першим» · entities/combat · 🌱.
-  - `+block-meter` «Випадковий блок-метр героя з нагородою» · entities/state · 🌱 · слоти {size: 8, step: 1..3, max_blocks: 3}.
+  - `+lane-types` «Смуги з типами (висота/вода/земля)» · entities/legality · ☘️.
+  - `+amphibious-lane` «Смуга лише для бійців з трейтом» · entities/legality · ☘️.
+  - `+team-up-stack` «Дві карти в одній смузі за трейтом» · entities/legality · ☘️ · слоти {capacity: 2, team_up_max: 1}.
+  - `+asymmetric-phases` «Фази ходу різні для сторін» · game-logic/opponent · 🌳.
+  - `+hidden-play-reveal` «Gravestone: карта лежить прихованою до фази» · entities/state · 🌳.
+  - `+left-to-right-resolve` «Бій смугами зліва направо, атакувальник першим» · entities/combat · ☘️.
+  - `+block-meter` «Випадковий блок-метр героя з нагородою» · entities/state · ☘️ · слоти {size: 8, step: 1..3, max_blocks: 3}.
   - `+superpower-cards`, `+card-traits`, `+class-pair-hero`, `+card-rarity`, `+daily-challenge`.
 
 ## Пропозиції до словників

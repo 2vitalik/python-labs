@@ -94,21 +94,21 @@ date: 2026-11-09
 - **Осі варіацій**: що падає — камінь (BD) / монітор (SILO 7); падаючий обʼєкт — лише загроза (BD) / ресурс, який можна переробити (SILO 7); таймер — фон (BD) / головна тема з візуальною тривогою (SILO 7).
 
 ## Цікавинки для курсу
-- RECYCLER: перший скинутий монітор запускає 20-секундне вікно, у ньому кожен монітор → комірка — 📎.
-- Квота + люк + відлік з бонусом за залишок часу — 🌱.
-- Рестарт сектора за ціну життя (R) — 🌱.
+- RECYCLER: перший скинутий монітор запускає 20-секундне вікно, у ньому кожен монітор → комірка — 🌳.
+- Квота + люк + відлік з бонусом за залишок часу — ☘️.
+- Рестарт сектора за ціну життя (R) — ☘️.
 - Стос моніторів, що падає разом після прибирання опори (порядок обходу при падінні) — 🥉.
-- Червона пульсація й трясіння в останні секунди — 🌱.
-- Режим Continue/Practice з найвищого сектора — 📎.
+- Червона пульсація й трясіння в останні секунди — ☘️.
+- Режим Continue/Practice з найвищого сектора — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ стрілки; `dig-terrain` ↔ земля; `push-object` ↔ монітори вбік; `gravity-fall` ↔ монітори; `collect-quota` + `reach-exit` ↔ комірки й люк; `time-out` + `time-bonus` ↔ відлік і бонус; `touch-death` + `player-death` ↔ життя; `enemy-patrol` ↔ світлячки й метелики; `restart-level` ↔ R; `sequential-levels` ↔ 40 секторів; `level-select` ↔ заявлений вибір рівня; `score-records` ↔ найкращий забіг; `movement-animation` ↔ плавний рух; `event-effects` + `sound-warnings` ↔ пульсація й трясіння; `tutorial-window` ↔ пояснення; `game-pause`, `volume-control`, `language-picker`.
 - Повтори з корпусу: `+timing-window` (вікно переробника).
 - **Нема** → пропозиції карток:
-  - `+recycler-conversion` «Переробник: загрозливий обʼєкт → ресурс у часовому вікні» · entities/interact · 📎 · слоти {window: 20, from: monitor, to: fuel_cell}.
-  - `+retry-costs-life` «Рестарт рівня коштує життя» · game-logic/lose · 🌱.
-  - `+progression-gates` «Ворота між блоками рівнів» · levels/progression · 🌱 (?).
-  - `+practice-continue` «Продовжити з найвищого рівня як тренування» · levels/progression · 📎.
+  - `+recycler-conversion` «Переробник: загрозливий обʼєкт → ресурс у часовому вікні» · entities/interact · 🌳 · слоти {window: 20, from: monitor, to: fuel_cell}.
+  - `+retry-costs-life` «Рестарт рівня коштує життя» · game-logic/lose · ☘️.
+  - `+progression-gates` «Ворота між блоками рівнів» · levels/progression · ☘️ (?).
+  - `+practice-continue` «Продовжити з найвищого рівня як тренування» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+effect:convert` — обʼєкт одного виду → ресурс іншого (повтор з корпусу).

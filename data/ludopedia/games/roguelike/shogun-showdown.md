@@ -128,26 +128,26 @@ date: 2026-11-09
 - **Осі варіацій**: поле (лінія / сітка); коли бʼють атаки (одразу / з черги за командою / за таймером); що обмежує атаки (кулдаун / мана / колода); видимість намірів (усі / частина / нема).
 
 ## Цікавинки для курсу
-- Черга з 3 тайлів, що спрацьовує знизу вгору, з «безкоштовними» тайлами — 📎.
-- Кулдаун як заряд, що скидається після спрацювання (навіть на промах) — 🌱.
-- Одновимірне поле з напрямком погляду: розворот як дія, перевертання ворога як атака — 🌱 (найпростіше поле в корпусі з повноцінною тактикою).
+- Черга з 3 тайлів, що спрацьовує знизу вгору, з «безкоштовними» тайлами — 🌳.
+- Кулдаун як заряд, що скидається після спрацювання (навіть на промах) — ☘️.
+- Одновимірне поле з напрямком погляду: розворот як дія, перевертання ворога як атака — ☘️ (найпростіше поле в корпусі з повноцінною тактикою).
 - Наміри ворогів + реакції (Quick атакує, щойно ти поклав тайл) — 🥉.
-- Зіткнення від поштовху, дружній вогонь, вибух на смерть — 📎.
+- Зіткнення від поштовху, дружній вогонь, вибух на смерть — 🌳.
 - Тайли як дані (шкода, кулдаун, патерн, ефект) + конструктор апгрейдів — 🥉.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `orientation-state` (погляд ліворуч/праворуч) · `telegraphed-intents`, `telegraph-marker` · `hp-damage` · `projectile-shot` (стріли, сюрікени) · `melee-vs-ranged` · `status-effects` (отрута, лід, прокляття, щит) · `explode-area` (Explosive, Blazing Suisei) · `swap-on-contact` (Wanderer) · `pull-object` (гак) · `enemy-waves` · `destroy-all-enemies` · `round-currency` · `shop-between-levels`, `shop-catalog`, `shop-sales` · `in-round-upgrades` · `run-relics` (навички) · `world-map`, `map-window` · `character-select` · `difficulty-levels` (Дні), `level-unlock` · `permadeath` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+one-lane-battlefield` «Поле — одна лінія з напрямком погляду» · entities/movement · 🌱.
-  - `+attack-queue` «Черга до N дій, розрядка за командою» · game-logic/turns · 📎 · слоти {size, order}.
-  - `+tile-cooldown` «Атака доступна, коли заряд повний; скидається після вжитку» · entities/state · 🌱.
-  - `+facing-attacks` «Атака бʼє за напрямком погляду; розворот — дія» · entities/combat · 🌱.
-  - `+collision-damage` «Поштовх у зайняту клітину — шкода обом» · entities/combat · 🌱.
-  - `+friendly-fire` «Атака ворога зачіпає союзників» · entities/combat · 🌱.
-  - `+elite-traits` «Випадкові елітні риси ворогів» · entities/ai · 📎.
-  - `+hp-as-currency` «Платити здоровʼям у крамниці» · game-logic/economy · 🌱.
-  - `+combo-kill-rewards` «Бонус за кілька вбивств однією дією» · game-logic/score · 🌱.
-  - `+meta-unlocks` «Відкриття між забігами незалежно від результату» · game-logic/progression · 🌱.
+  - `+one-lane-battlefield` «Поле — одна лінія з напрямком погляду» · entities/movement · ☘️.
+  - `+attack-queue` «Черга до N дій, розрядка за командою» · game-logic/turns · 🌳 · слоти {size, order}.
+  - `+tile-cooldown` «Атака доступна, коли заряд повний; скидається після вжитку» · entities/state · ☘️.
+  - `+facing-attacks` «Атака бʼє за напрямком погляду; розворот — дія» · entities/combat · ☘️.
+  - `+collision-damage` «Поштовх у зайняту клітину — шкода обом» · entities/combat · ☘️.
+  - `+friendly-fire` «Атака ворога зачіпає союзників» · entities/combat · ☘️.
+  - `+elite-traits` «Випадкові елітні риси ворогів» · entities/ai · 🌳.
+  - `+hp-as-currency` «Платити здоровʼям у крамниці» · game-logic/economy · ☘️.
+  - `+combo-kill-rewards` «Бонус за кілька вбивств однією дією» · game-logic/score · ☘️.
+  - `+meta-unlocks` «Відкриття між забігами незалежно від результату» · game-logic/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:enqueue(tile)` — покласти дію в чергу без виконання.

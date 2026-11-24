@@ -100,24 +100,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Спільний інтерфейс атаки для двох різних правил (адаптер «очки атаки → сміття за правилами одержувача») — 🥉: чисте ООП-завдання на поліморфізм поля.
-- Attack Gauge: атака відпускається лише фігурою без очищення — 📎.
+- Attack Gauge: атака відпускається лише фігурою без очищення — 🌳.
 - Swap: два стани гри, перемикання за таймером, каскад неактивного поля продовжує тікати — 🥈 (два ігрові цикли, один ввід).
 - Fusion: тетраміно тоне крізь пуйо й роздавлює їх, два типи «зникнення» на одній сітці — 🥇 (конфлікт двох гравітацій).
-- Big Bang: відносна шкода «на скільки ти повільніший за лідера» — 🌱.
-- Party-предмети як бафф/дебафф — 📎.
+- Big Bang: відносна шкода «на скільки ти повільніший за лідера» — ☘️.
+- Party-предмети як бафф/дебафф — 🌳.
 
 ## Мапа на каталог
 - Є: `garbage-attack` (між різними правилами) · `simultaneous-versus` · `online-multiplayer` · `ai-opponent` · `rule-variants` (вибір правил кожним гравцем) · `mode-select` · `character-select` (дропсет) · `inventory-items` (Party) · `temporary-modes` (Fever/Lucky Attack) · `time-out` (Party, Ultra) · `progress-acceleration` (Marathon, Endless) · `shop-window` · `theme-select` · `score-records` · `end-screen` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+cross-ruleset-garbage` «Сміття між різними правилами: форму визначає одержувач» · game-logic/opponent · 🥉.
-  - `+attack-gauge-hold` «Атака накопичується й відпускається фігурою без очищення» · game-logic/opponent · 📎.
+  - `+attack-gauge-hold` «Атака накопичується й відпускається фігурою без очищення» · game-logic/opponent · 🌳.
   - `+timed-ruleset-swap` «Перемикання між двома полями з різними правилами за таймером» · game-logic/constraints · 🥈.
-  - `+swap-combo-carryover` «Комбо переживає перемикання полів» · game-logic/score · 📎.
+  - `+swap-combo-carryover` «Комбо переживає перемикання полів» · game-logic/score · 🌳.
   - `+mixed-ruleset-field` «Два типи фігур з різними правилами на одному полі» · entities/interact · 🥇.
   - `+piece-crush-stack` «Фігура тоне крізь стос, роздавлюючи його» · entities/interact · 🥉.
-  - `+active-chaining` «Можна ходити, поки триває каскад» · entities/legality · 📎 (спільна з Zoo Keeper).
-  - `+mixed-dropset` «Черга з різнотипних фігур за таблицею персонажа» · entities/spawn · 🌱.
-  - `+relative-speed-damage` «Шкода за відставання від лідера в раунді» · game-logic/opponent · 🌱.
+  - `+active-chaining` «Можна ходити, поки триває каскад» · entities/legality · 🌳 (спільна з Zoo Keeper).
+  - `+mixed-dropset` «Черга з різнотипних фігур за таблицею персонажа» · entities/spawn · ☘️.
+  - `+relative-speed-damage` «Шкода за відставання від лідера в раунді» · game-logic/opponent · ☘️.
 
 ## Пропозиції до словників
 - `+effect:swap_ruleset` — змінити активні правила/поле гравця (Swap).

@@ -104,9 +104,9 @@ date: 2026-11-09
 - Родичі в корпусі: [nagel-schreckenberg](nagel-schreckenberg.md) (частинки-машини зі швидкістю в стані клітини), [bml-traffic](bml-traffic.md) (два типи частинок, що рухаються по черзі), [terraria-liquids](terraria-liquids.md) і [oxygen-not-included-cells](oxygen-not-included-cells.md) (ігрові рідини клітинами — без збереження імпульсу), [game-of-life](game-of-life.md).
 
 ## Цікавинки для курсу
-- HPP на 4 бітах: зіткнення + перенесення, тор, вправа «заповнений квадрат у центрі» — 🌱 (видно квадратні хвилі).
-- FHP на гекс-сітці (зсув парних/непарних рядів) + випадковий ±60° і трійки — 📎.
-- Таблиця пошуку на 64/128 входів, згенерована з правил, і property-тест «кількість і імпульс зберігаються для кожного входу» — 📎.
+- HPP на 4 бітах: зіткнення + перенесення, тор, вправа «заповнений квадрат у центрі» — ☘️ (видно квадратні хвилі).
+- FHP на гекс-сітці (зсув парних/непарних рядів) + випадковий ±60° і трійки — 🌳.
+- Таблиця пошуку на 64/128 входів, згенерована з правил, і property-тест «кількість і імпульс зберігаються для кожного входу» — 🌳.
 - Усереднення в блоки й стрілки швидкості: побачити рідину замість шуму — 🥉.
 - Перешкода (циліндр) у потоці й вихрова доріжка за нею — 🥈 (треба великий розмір і усереднення).
 - Порівняння HPP і FHP на однаковому старті: виміряти анізотропію (форма фронту) — 🥈.
@@ -116,12 +116,12 @@ date: 2026-11-09
 - Є: `game-loop` + `game-pause` · `state-as-data` · `rule-variants` + `game-settings` (HPP / FHP-I / II / III) · `field-size-picker` · `field-scaling` · `wrap-edges` (тор) · `cell-click` + `editor-draw-tools` (стінки) · `gui-render` · `logic-render-split` · `unit-tests` + `property-tests` (збереження).
 - Перевикористано з корпусу: `+cellular-automaton-rule`, `+step-run-speed`, `+random-soup`, `+hex-grid-render`, `+fluid-particles`.
 - **Нема** → пропозиції карток:
-  - `+particle-bitfield-cell` «Стан клітини — біти частинок за напрямками» · entities/state · 📎 · слоти {directions, rest}.
-  - `+collision-lookup-table` «Зіткнення у вузлі як таблиця 2ⁿ входів» · game-logic · 📎.
-  - `+random-collision-choice` «Кілька виходів зіткнення — вибір випадково / почергово» · game-logic · 🌱.
-  - `+conserved-quantities` «Правило зберігає кількість і імпульс; тест на це» · code/tests · 📎.
+  - `+particle-bitfield-cell` «Стан клітини — біти частинок за напрямками» · entities/state · 🌳 · слоти {directions, rest}.
+  - `+collision-lookup-table` «Зіткнення у вузлі як таблиця 2ⁿ входів» · game-logic · 🌳.
+  - `+random-collision-choice` «Кілька виходів зіткнення — вибір випадково / почергово» · game-logic · ☘️.
+  - `+conserved-quantities` «Правило зберігає кількість і імпульс; тест на це» · code/tests · 🌳.
   - `+macro-averaging` «Усереднення мікростану в густину й швидкість» · interface/render · 🥉.
-  - `+two-phase-tick` «Тік = зіткнення, потім перенесення» · code/architecture · 🌱 · `+rest-particle` «Нерухома частинка, що бере участь у зіткненнях» · entities/state · 🌱.
+  - `+two-phase-tick` «Тік = зіткнення, потім перенесення» · code/architecture · ☘️ · `+rest-particle` «Нерухома частинка, що бере участь у зіткненнях» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+cond:bits_at_site` — точний набір зайнятих напрямків у вузлі (лобова пара, трійка 120°).

@@ -102,8 +102,8 @@ date: 2026-11-02
 - **Осі варіацій**: ціна помилки (нічого / штраф часу / програш / нічого не видно) · колір (1 / кілька) · геометрія підказки (1 ряд / 2 ряди — Mega) · розмірність (2D / 3D куб) · композиція (один пазл / мозаїка з Clip-пазлів).
 
 ## Цікавинки для курсу
-- Перевірка ряду за списком серій (run-length encoding) — 🌱; підсвітка виконаних підказок — 📎.
-- Протяжка drag по рядку з фіксацією напрямку й стану першої клітинки — 📎.
+- Перевірка ряду за списком серій (run-length encoding) — ☘️; підсвітка виконаних підказок — 🌳.
+- Протяжка drag по рядку з фіксацією напрямку й стану першої клітинки — 🌳.
 - Режими помилок: штраф 2/4/8 хв + таймер / без перевірки / «паперовий» програш — 🥉 як налаштування гри.
 - Лінійний розвʼязувач (перетин усіх розміщень серій у ряду, ітерація рядки↔стовпці) — 🥈; повний з перебором — 🥇.
 - Картинка → пазл: генерація підказок з піксель-арту + перевірка унікальності — 👑.
@@ -112,16 +112,16 @@ date: 2026-11-02
 ## Мапа на каталог
 - Є: `markup-validity` ↔ ряд ≠ підказці · `completion-detection`, `satisfy-constraints` · `cell-click` · `wrong-mark-lose` ↔ «like paper» · `time-out` ↔ 30 хв · `difficulty-levels` ↔ розмір · `level-bank`, `level-select` · `unique-puzzle-generation`, `level-solver` · `in-game-editor`, `level-exchange` ↔ My Picross · `daily-puzzle` ↔ Daily Picross · `score-records` ↔ найкращий час.
 - **Нема** → пропозиції карток:
-  - `+run-length-clues` «Підказки довжин серій» · game-logic/constraints · 🌱.
-  - `+cross-mark` «Хрестик "точно порожньо"» · interface/input · 🌱.
-  - `+drag-paint-line` «Протяжка станом по рядку/стовпцю» · interface/input · 📎.
-  - `+clue-greying` «Виконані підказки сіріють» · interface/hud · 📎.
-  - `+auto-cross-line` «Автохрестики в завершеному ряду» · interface/input · 📎.
-  - `+mistake-time-penalty` «Штраф часу, що зростає з помилками» · game-logic/lose · 📎 · слот {penalties: [2,4,8]}.
-  - `+picture-reveal` «Малюнок-нагорода після розвʼязання» · interface/graphics · 🌱.
+  - `+run-length-clues` «Підказки довжин серій» · game-logic/constraints · ☘️.
+  - `+cross-mark` «Хрестик "точно порожньо"» · interface/input · ☘️.
+  - `+drag-paint-line` «Протяжка станом по рядку/стовпцю» · interface/input · 🌳.
+  - `+clue-greying` «Виконані підказки сіріють» · interface/hud · 🌳.
+  - `+auto-cross-line` «Автохрестики в завершеному ряду» · interface/input · 🌳.
+  - `+mistake-time-penalty` «Штраф часу, що зростає з помилками» · game-logic/lose · 🌳 · слот {penalties: [2,4,8]}.
+  - `+picture-reveal` «Малюнок-нагорода після розвʼязання» · interface/graphics · ☘️.
   - `+mega-clue` «Підказка на два ряди» · game-logic/constraints · 🥇.
   - `+color-runs` «Кольорові серії» · game-logic/constraints · 🥉.
-  - `+clip-composite` «Велика картина з малих пазлів» · levels/progression · 📎.
+  - `+clip-composite` «Велика картина з малих пазлів» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+role:clue-outside` — підказка поза полем, привʼязана до ряду (спільна з sudoku-variants).

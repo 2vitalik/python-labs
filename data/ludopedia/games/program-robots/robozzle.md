@@ -93,21 +93,21 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Інтерпретатор зі стеком викликів, умовними командами й хвостовою рекурсією — 🥈 (стек явно, захист від нескінченності).
-- Колір-умова на кожній команді — «if» без синтаксису — 📎.
+- Колір-умова на кожній команді — «if» без синтаксису — 🌳.
 - Paint як памʼять програми на полі (робот залишає мітки для себе) — 🥉.
 - Редактор з обовʼязковим розвʼязком автора перед публікацією — 🥉.
-- Банк пазлів з голосуванням складності й лайками — 📎.
-- Скорборд найкоротших розвʼязків (метрика «кількість команд») — 🌱.
+- Банк пазлів з голосуванням складності й лайками — 🌳.
+- Скорборд найкоротших розвʼязків (метрика «кількість команд») — ☘️.
 
 ## Мапа на каталог
 - Є: `collect-all` (зірки) · `environment-death` (падіння в порожнечу) · `level-bank` · `level-rating` · `in-game-editor` + `editor-playtest` · `score-records` / `leaderboard` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+command-program`, `+user-procedures`, `+recursion-loop`, `+conditional-color`, `+command-slots-limit`, `+step-execution`, `+code-editor-window` — спільні з Lightbot/Karel.
-  - `+paint-cell-command` «Команда фарбує клітину» · entities/interact · 📎.
+  - `+paint-cell-command` «Команда фарбує клітину» · entities/interact · 🌳.
   - `+call-stack` «Стек викликів з поверненням» · game-logic · 🥈 · слот {max_depth}.
   - `+solvable-proof-on-submit` «Публікація лише з розвʼязком автора» · levels/editor · 🥉.
-  - `+difficulty-vote` «Голос гравців за складність» · levels/bank · 📎.
-  - `+shortest-solution-board` «Рекорд найкоротшої програми» · game-logic/score · 🌱.
+  - `+difficulty-vote` «Голос гравців за складність» · levels/bank · 🌳.
+  - `+shortest-solution-board` «Рекорд найкоротшої програми» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:exec(cmd)`, `+trigger:program_end` — спільні для сімʼї.

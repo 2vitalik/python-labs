@@ -98,10 +98,10 @@ date: 2026-11-09
 - Осі варіацій: **що робить гравець з колією** — малює (Trainyard) / кладе з ліміту (Railbound) / крутить (Infinity Loop) / міняє й крутить (Railway Islands) · **стрілка** — перемикається кожним проходом / після N проходів / вручну · **потягів** — один / кілька кольорових.
 
 ## Цікавинки для курсу
-- Гекс-сітка з 6 портами на гекс, поворот на 60° як циклічний зсув маски портів — 📎.
-- Обмін двох гексів кліком + поворот колесом — 🌱.
+- Гекс-сітка з 6 портами на гекс, поворот на 60° як циклічний зсув маски портів — 🌳.
+- Обмін двох гексів кліком + поворот колесом — ☘️.
 - Симуляція потяга по портах з детекцією обриву (аварія) і збором вантажу — 🥉.
-- Стрілка з лічильником проходів (знак N) — 📎: стан на клітині, що змінює маршрут.
+- Стрілка з лічильником проходів (знак N) — 🌳: стан на клітині, що змінює маршрут.
 - Кілька кольорових потягів одночасно, зіткнення — 🥈.
 - Розвʼязувач: перебір перестановок і поворотів гексів з відсіканням по портах — 🥇.
 - Редактор островів з палітрою й плейтестом — 🥈.
@@ -110,10 +110,10 @@ date: 2026-11-09
 - Є: `tile-rotate` + `pipe-connectors` ↔ гекси з колією; `cell-click`, `selection-highlight`, `hover-highlight`; `impassable-cells` ↔ скелі; `item-pickup` + `collect-all` ↔ вантажі; `reach-exit` ↔ вихідний тунель; `move-auto` ↔ потяг їде сам; `goal-counter` ↔ смуга вантажів; `restart-level`; `sequential-levels`, `level-unlock`, `level-select`; `in-game-editor`, `editor-palette`, `editor-playtest`, `level-exchange` ↔ Workshop; `save-autosave`; `field-scaling` ↔ зум і панорама; `movement-animation`; `game-screen`, `main-menu`, `editor-window`, `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+tile-swap` (Klocki) — обмін двох плиток; підтвердження.
-  - `+switch-pass-counter` «Стрілка перемикається після N проходів» · entities/state · 📎 · слот {n}.
-  - `+crash-keeps-layout` «Провал симуляції не скидає розкладку» · game-logic/history · 🌱.
+  - `+switch-pass-counter` «Стрілка перемикається після N проходів» · entities/state · 🌳 · слот {n}.
+  - `+crash-keeps-layout` «Провал симуляції не скидає розкладку» · game-logic/history · ☘️.
   - `+run-simulation`, `+junction-toggle`, `+train-crash`, `+speed-control`, `+hex-grid-render`, `+bridge-cell` — підтвердження наявних пропозицій.
-  - `+multi-train` «Кілька потягів в одній симуляції» · entities/move · 🥈; `+color-matched-cargo` «Потяг бере лише вантаж свого кольору» · entities/interact · 🌱.
+  - `+multi-train` «Кілька потягів в одній симуляції» · entities/move · 🥈; `+color-matched-cargo` «Потяг бере лише вантаж свого кольору» · entities/interact · ☘️.
 
 ## Пропозиції до словників
 - `+effect:toggle_junction` — перемкнути гілку стрілки (підтвердження: Trainyard, Train Valley).

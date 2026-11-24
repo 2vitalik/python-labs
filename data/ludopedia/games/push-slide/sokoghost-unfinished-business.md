@@ -106,8 +106,8 @@ date: 2026-11-19
   - **рахунок**: нема / ходи / залишок «нечесних» ходів (тут).
 
 ## Цікавинки для курсу
-- Прохід крізь тверде за очки: рух у стіну дозволено, поки є haunt; стан «в стіні» + заборона застрягти — 📎.
-- Зірки за залишком ресурсу з порогами в даних рівня (`hauntCount3Stars`…) — 🌱.
+- Прохід крізь тверде за очки: рух у стіну дозволено, поки є haunt; стан «в стіні» + заборона застрягти — 🌳.
+- Зірки за залишком ресурсу з порогами в даних рівня (`hauntCount3Stars`…) — ☘️.
 - Вселитися в ящик: аватар і ящик зчеплені, правила руху ящика змінюються — 🥉.
 - Лазер-випромінювач → приймач → дріт → двері; ящик обриває промінь — 🥉 (трасування променя + граф живлення).
 - Рівень як JSON (розміри, клітини, сутності, дроти, haunt-пороги) і читання його грою — 🥉 (картка `level-from-txt`, але JSON).
@@ -116,7 +116,7 @@ date: 2026-11-19
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls`; `push-object`; `all-on-targets` ↔ поставки на цілях; `impassable-cells` ↔ стіни для ящиків, ланцюги; `beam-tracing` ↔ лазер; `button-toggle` ↔ плита → ворота; `one-way-cell` ↔ одностороння стіна; `carrier-platform` ↔ конвеєр; `move-counter`; `undo-redo` + `redo`; `restart-level`; `level-select` + `level-unlock`; `movement-animation`.
 - **Нема** → пропозиції карток:
-  - `+haunt-pass-through` «Прохід крізь стіни за ліміт очок» · entities/legality · 📎 · слот {budget: int, stuck: block}.
+  - `+haunt-pass-through` «Прохід крізь стіни за ліміт очок» · entities/legality · 🌳 · слот {budget: int, stuck: block}.
   - `+possess-unit` (є в корпусі) — тут вселитися в ящик.
   - `+push-chain`, `+laser-blocking`, `+pressure-plate`, `+wire-power`, `+exit-unlocks-on-goal`, `+stars-rating`, `+branching-campaign` (є в корпусі).
 

@@ -90,19 +90,19 @@ date: 2026-11-09
 - Родичі: `ricochet-robots`, `ice-sliding-puzzles`, `pengo`, `quell`, `thinky/patricks-parabox` (вкладені пазли).
 
 ## Цікавинки для курсу
-- Ковзання до упору кількох фігур із зупинкою об стіну, фігуру й діру — 📎.
-- Типізовані цілі: колір пінгвіна = колір кола, морж — у воду — 🌱.
+- Ковзання до упору кількох фігур із зупинкою об стіну, фігуру й діру — 🌳.
+- Типізовані цілі: колір пінгвіна = колір кола, морж — у воду — ☘️.
 - Предмет, що підміняє правило руху (push/pull/bounce/swap) як стратегія в коді — 🥈.
-- Undo, що переживає рестарт (рестарт — теж запис у стеку) — 📎.
+- Undo, що переживає рестарт (рестарт — теж запис у стеку) — 🌳.
 - Журнал механік зі списком потрібних для пазла записів — 🥉.
 
 ## Мапа на каталог
 - Є: `inertia-slide` ↔ ковзання до упору; `impassable-cells` ↔ стіни; `push-object` + `pull-object` ↔ дії предметів; `item-pickup` ↔ «pick up items»; `all-on-targets` ↔ тварини на своїх цілях; `undo-redo` + `redo` + `restart-level` ↔ undo/redo крізь рестарти; `skip-level` ↔ налаштування пропуску (тут без ліміту); `in-game-editor` + `level-exchange` ↔ редактор і Workshop; `world-map` ↔ відкритий світ пазлів; `codex-window` ↔ журнал; `controls-remap`, `save-progress`, `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+typed-targets` «Цілі свого типу для кожного виду» · game-logic/win · 🌱.
+  - `+typed-targets` «Цілі свого типу для кожного виду» · game-logic/win · ☘️.
   - `+rule-changing-items` «Предмет змінює правило руху фігури» · entities/state · 🥈 · слот {verb: push|pull|bounce|swap|stop|steal|explode}.
-  - `+tiered-hints` «Підказки рівнями: від натяку до розвʼязку» · game-logic/difficulty · 📎.
-  - `+undo-through-reset` «Рестарт як скасовний хід» · game-logic/history · 🌱 — дитина `undo-redo`.
+  - `+tiered-hints` «Підказки рівнями: від натяку до розвʼязку» · game-logic/difficulty · 🌳.
+  - `+undo-through-reset` «Рестарт як скасовний хід» · game-logic/history · ☘️ — дитина `undo-redo`.
 
 ## Пропозиції до словників
 - `+window:journal-window` — журнал відкритих механік із вимогами поточного пазла.

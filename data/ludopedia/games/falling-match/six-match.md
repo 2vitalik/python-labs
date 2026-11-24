@@ -105,25 +105,25 @@ Mr Swap-With-Coins стоїть на полі монет: кожен крок у
 - **Осі варіацій**: хто міняє плитки (курсор / **аватар, що крокує крізь них**) · ліміт (нема / ходи на рівень / **ходи до наступного збігу**) · глухий кут (перемішування / **бомба з підказки** / cash-in).
 
 ## Цікавинки для курсу
-- Аватар-«дірка»: крок = swap з монетою — 🌱.
-- Ліміт «збіг за 6 ходів», що скидається після кожного збігу, — 🌱.
+- Аватар-«дірка»: крок = swap з монетою — ☘️.
+- Ліміт «збіг за 6 ходів», що скидається після кожного збігу, — ☘️.
 - Вичерпний пошук «чи є збіг за ≤6 кроків» (BFS по станах аватара й поля) для підказки і виявлення глухого кута — 🥇.
-- Покерна рука з карт за збіги — окрема оцінка комбінацій — 📎.
-- Блок-штамп, що лишає фішки, і діаманти, які треба довести до низу, — 📎.
-- Cash-in: добровільне завершення з конвертацією поля в очки — 🌱.
+- Покерна рука з карт за збіги — окрема оцінка комбінацій — 🌳.
+- Блок-штамп, що лишає фішки, і діаманти, які треба довести до низу, — 🌳.
+- Cash-in: добровільне завершення з конвертацією поля в очки — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `keyboard-controls` · `swipe-gestures` · `swap-on-contact` ↔ крок = обмін · `line-match-clear` · `move-limit` ↔ 6 ходів · `gravity-fall` · `push-object` ↔ клітка · `explode-area` ↔ бомба · `unsolvable-states` + `level-solver` ↔ ШІ підказок · `progress-acceleration` ↔ тури · `event-points` · `score-records` · `leaderboard` · `save-autosave` · `undo-redo` (Puzzle) · `mode-select` · `main-menu` · `pause-menu` · `confirm-dialog` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+edge-spawn`, `+wildcard-tile`, `+ingredient-drop`, `+cash-out` — підтверджую (уже пропоновані: 2048/Threes, Triple Town, Candy Crush).
-  - `+poker-hand-bonus` «Збіг дає карту, комбінація карт — бонус» · game-logic/score · 📎.
-  - `+stamp-block` «Блок лишає фішки на клітинах, де зупинився» · entities/interact · 🌱.
-  - `+dice-coin` «Плитка-кубик зі значенням, що росте з туром» · entities/state · 🌱.
-  - `+self-matching-tile` «Плитка, що зникає без пари» · entities/interact · 🌱.
-  - `+help-charges` «Обмежені підказки; без шляху — рятівний бонус» · game-logic/assist · 📎.
-  - `+death-rewind` «Після смерті — відкат до автосейва за ресурс» · game-logic/death · 🌱.
-  - `+move-during-cascade` «Хід під час падіння (ninja matching)» · entities/move · 📎.
-  - `+clear-board-goal` «Мета — очистити поле» · game-logic/win · 🌱.
+  - `+poker-hand-bonus` «Збіг дає карту, комбінація карт — бонус» · game-logic/score · 🌳.
+  - `+stamp-block` «Блок лишає фішки на клітинах, де зупинився» · entities/interact · ☘️.
+  - `+dice-coin` «Плитка-кубик зі значенням, що росте з туром» · entities/state · ☘️.
+  - `+self-matching-tile` «Плитка, що зникає без пари» · entities/interact · ☘️.
+  - `+help-charges` «Обмежені підказки; без шляху — рятівний бонус» · game-logic/assist · 🌳.
+  - `+death-rewind` «Після смерті — відкат до автосейва за ресурс» · game-logic/death · ☘️.
+  - `+move-during-cascade` «Хід під час падіння (ninja matching)» · entities/move · 🌳.
+  - `+clear-board-goal` «Мета — очистити поле» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+card:poker-hand-bonus` — кожен збіг кладе карту в руку; покерна комбінація карт дає очки (Six Match).

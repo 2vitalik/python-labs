@@ -99,11 +99,11 @@ Kara — навчальне середовище SwissEduc (ETH Zürich): сон
 ## Цікавинки для курсу
 - Інтерпретатор скінченного автомата з таблицею «стан × сенсори → дії + стан» і «байдуже» — 🥈.
 - Графічний редактор автомата (діаграма + таблиця) — 🥇.
-- Штовхання гриба як обмеження на рух — 📎 (картка `push-object` є).
-- Світ-тор — 🌱.
+- Штовхання гриба як обмеження на рух — 🌳 (картка `push-object` є).
+- Світ-тор — ☘️.
 - TuringKara: 2D-машина Тюрінга, виконання і перевірка — 🥈.
 - MultiKara: кілька акторів і барʼєр/монітор — 🥇.
-- Окремі файли світу й програми (рівень ≠ розвʼязок) — 📎.
+- Окремі файли світу й програми (рівень ≠ розвʼязок) — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` (рух + повороти) · `impassable-cells` (дерева) · `push-object` (гриби) · `item-pickup` (листки) · `in-game-editor` + `editor-palette` + `editor-erase` + `editor-playtest` (редактор світу) · `level-exchange` (файли) · `state-as-data` · `game-screen` · `help-window`.
@@ -111,8 +111,8 @@ Kara — навчальне середовище SwissEduc (ETH Zürich): сон
   - `+command-program`, `+sensor-predicates`, `+runtime-error-stop`, `+step-execution`, `+code-editor-window` — спільні з Karel.
   - `+fsm-program` «Програма як скінченний автомат» · game-logic · 🥈 · слоти {states, sensors}.
   - `+transition-table` «Таблиця переходів з “байдуже”» · interface/input · 🥉.
-  - `+torus-wrap` (спільна з The Farmer Was Replaced) · entities/move · 🌱.
-  - `+put-item` «Актор кладе предмет на клітину» · entities/interact · 🌱.
+  - `+torus-wrap` (спільна з The Farmer Was Replaced) · entities/move · ☘️.
+  - `+put-item` «Актор кладе предмет на клітину» · entities/interact · ☘️.
   - `+tape-2d-turing` «Машина Тюрінга на 2D-аркуші» · game-logic · 🥈.
   - `+multi-agent-sync` «Синхронізація кількох акторів (барʼєр, монітор)» · game-logic · 🥇.
 

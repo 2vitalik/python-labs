@@ -124,23 +124,23 @@ date: 2026-11-09
 - Очки дій з ціною за позу і режим прицілу + перенесення залишку в interrupt — 🥉.
 - Слух: хвиля шуму з радіусом, що проходить крізь стіни (BFS з послабленням) і будить ворогів — 🥈.
 - Перемикання real-time ↔ покроковий бій за подією «побачили» — 🥉.
-- Навички, що ростуть від вживання (лічильник на кожну дію) — 📎.
-- Пілот у броні-костюмі: сутність усередині сутності, вразливе місце — голова — 📎.
+- Навички, що ростуть від вживання (лічильник на кожну дію) — 🌳.
+- Пілот у броні-костюмі: сутність усередині сутності, вразливе місце — голова — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `destructible-blocks` (майже все руйнується) · `line-of-sight-attack` · `blast-wave` (гранати, вибух руйнує) · `melee-vs-ranged` · `height-levels` (поверхи) · `inventory-items` + `inventory-limit` (вага) · `unit-xp-skills` · `status-effects` (кровотеча, сліпота, непритомність) · `fog-of-war` · `difficulty-levels` · `save-game` + `save-autosave` + `save-multi-slot` · `ai-opponent` · `world-map` · `character-select` · `player-camera`.
 - **Нема** → пропозиції карток:
   - `+action-points` «Очки дій із ціною кожної дії» — спільна з [xcom](xcom.md).
   - `+interrupt-turn` «Позачергова дія залишком AP» · game-logic/turns · 🥉.
-  - `+stance-system` «Пози (біг/крок/присід/лежачи): ціна, шум, укриття» · entities/state · 📎.
+  - `+stance-system` «Пози (біг/крок/присід/лежачи): ціна, шум, укриття» · entities/state · 🌳.
   - `+aimed-shot-ap` / `+body-part-targeting` — прицілювання за AP, постріл у частину тіла.
   - `+noise-lure` «Шум із радіусом, вороги йдуть на звук» · entities/ai · 🥈.
   - `+shoot-through-walls` «Стрільба крізь руйнівні перешкоди» · entities/combat · 🥈.
   - `+ricochet-ballistics` «Траєкторія, пробиття, рикошет» · entities/combat · 🥇.
-  - `+ragdoll-knockback` «Відкидання тіла від влучання» · render/fx · 📎.
+  - `+ragdoll-knockback` «Відкидання тіла від влучання» · render/fx · 🌳.
   - `+realtime-to-turn-switch` «Real-time до контакту, далі покроково» · game-logic/turns · 🥉.
-  - `+skill-by-use` «Навичка росте від вживання» · entities/state · 📎.
-  - `+power-armor` «Броня-костюм з пілотом усередині» · entities/state · 📎.
+  - `+skill-by-use` «Навичка росте від вживання» · entities/state · 🌳.
+  - `+power-armor` «Броня-костюм з пілотом усередині» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:sighted` — сторону помітили (вмикання бою, тривога; Silent Storm, XCOM).

@@ -124,24 +124,24 @@ date: 2026-11-09
 - Пошук кварцу за евклідовою відстанню з ціною за кожен запит (бінарний пошук / трилатерація) — 👑.
 - Грибне сортування штовханням: два однакові один на одному → збір; дірки засипати `place` — 🥈.
 - Відновлення піраміди піском з правилом опори «вапняк або 3×3» — 🥉.
-- Карта скарбу як рядок `NNEDS…` і заборона сходити зі шляху — 📎.
+- Карта скарбу як рядок `NNEDS…` і заборона сходити зі шляху — 🌳.
 - Звʼязність жил (вугілля — 8-сусідство, залізо — 4-сусідство) і flood fill для видобутку — 🥉.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `wrap-edges` · `dig-terrain` · `height-levels` · `gravity-fall` (пісок, гриби) · `push-object` (гриби) · `fill-hole` (`place` у дірку) · `neighbor-count-clue` (сажа) · `chain-detonation` / `explode-area` (динаміт) · `inventory-items` · `round-currency` · `in-round-upgrades` · `collect-quota` · `leaderboard` · `code-editor-window` · `step-execution` · `sensor-predicates` · `user-procedures`.
 - **Нема** → пропозиції карток:
   - `+voxel-column-world` «Сітка колонок з глибиною z» · entities/legality · 🥈.
-  - `+hardness-dig-time` «Час копання = твердість / сила бура» · entities/state · 📎.
+  - `+hardness-dig-time` «Час копання = твердість / сила бура» · entities/state · 🌳.
   - `+stability-cave-in` «Каскадний обвал за різницею висот» · entities/interact · 🥈.
   - `+ore-veins` «Жили й пласти з різною звʼязністю» · levels/generation · 🥉.
-  - `+prospect-direction` «Сенсор: напрям до найближчого ресурсу за ціну» · game-logic/program · 📎.
+  - `+prospect-direction` «Сенсор: напрям до найближчого ресурсу за ціну» · game-logic/program · 🌳.
   - `+prospect-distance-trilateration` «Сенсор відстані, пошук перетином сфер» · game-logic/program · 👑.
-  - `+stack-match-harvest` «Два однакові блоки один на одному збираються» · entities/legality · 📎.
+  - `+stack-match-harvest` «Два однакові блоки один на одному збираються» · entities/legality · 🌳.
   - `+minesweeper-layer` «Шар-сапер: числа під шаром зарядів» · game-logic/constraints · 🥈.
   - `+structure-restoration` «Відновити ерозовану споруду до шаблону» · game-logic/win · 🥉.
-  - `+path-string-follow` «Пройти шлях за рядком напрямків, не сходячи» · game-logic/win · 📎.
-  - `+hover-height` «Висота польоту над колонкою» · entities/move · 🌱.
-  - `+jump-to-feature` «Один стрибок за запуск до потрібного ресурсу» · game-logic/program · 🌱.
+  - `+path-string-follow` «Пройти шлях за рядком напрямків, не сходячи» · game-logic/win · 🌳.
+  - `+hover-height` «Висота польоту над колонкою» · entities/move · ☘️.
+  - `+jump-to-feature` «Один стрибок за запуск до потрібного ресурсу» · game-logic/program · ☘️.
   - `+tech-tree-unlock-language`, `+tick-cost-model`, `+multi-drone-spawn`, `+real-language-code` — спільні з базовою грою.
   - `+simulation-leaderboard-run` «Рекорд = симуляція з фіксованим стартом, середнє за 2 години» · interface/results · 🥈.
 

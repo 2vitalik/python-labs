@@ -102,9 +102,9 @@ date: 2026-11-02
 - Рій з однією програмою: N акторів, кожен зі своїм PC і памʼяттю, крок у спільному тіку — 🥇 (паралельне виконання + конфлікти за клітини).
 - Асемблерна мова з `jump`-мітками і стрілками в UI — 🥈.
 - `nearest` — пошук найближчого обʼєкта виду (BFS/манхеттен) як вбудована команда — 🥉.
-- Перевірка розвʼязку на 25 випадкових наборах — 📎.
-- Метрики size/speed з окремими бейджами — 📎.
-- Шредер-«злив» і принтер-«джерело» — 🌱.
+- Перевірка розвʼязку на 25 випадкових наборах — 🌳.
+- Метрики size/speed з окремими бейджами — 🌳.
+- Шредер-«злив» і принтер-«джерело» — ☘️.
 - `shout/listen` як примітив синхронізації — 🥉.
 
 ## Мапа на каталог
@@ -112,14 +112,14 @@ date: 2026-11-02
 - **Нема** → пропозиції карток:
   - `+swarm-same-program` «Багато акторів виконують одну програму» · entities/move · 🥇 · слоти {actors: N, sync: tick}.
   - `+command-program` · entities/move · 🥉 (спільна з Karel/Lightbot).
-  - `+sensor-predicates` · entities/state · 📎 — тут 8 напрямків + «тут».
-  - `+worker-memory` «Комірки памʼяті актора» · entities/state · 📎.
+  - `+sensor-predicates` · entities/state · 🌳 — тут 8 напрямків + «тут».
+  - `+worker-memory` «Комірки памʼяті актора» · entities/state · 🌳.
   - `+jump-labels` «Мітки й переходи замість циклів» · game-logic · 🥉.
-  - `+runtime-error-stop` · game-logic/lose · 📎; `+goal-state-check` · game-logic/win · 📎.
+  - `+runtime-error-stop` · game-logic/lose · 🌳; `+goal-state-check` · game-logic/win · 🌳.
   - `+random-test-cases` «Перевірка розвʼязку на N випадкових варіантах» · levels/solvability · 🥉.
-  - `+solution-metrics` «Розмір і швидкість розвʼязку з цілями» · game-logic/score · 📎.
+  - `+solution-metrics` «Розмір і швидкість розвʼязку з цілями» · game-logic/score · 🌳.
   - `+step-execution` · interface/input · 🥉; `+code-editor-window` · interface/menus · 🥉.
-  - `+shredder-sink` «Клітина-злив знищує предмет» · entities/interact · 🌱; `+printer-source` «Клітина-джерело предметів» · entities/spawn · 🌱.
+  - `+shredder-sink` «Клітина-злив знищує предмет» · entities/interact · ☘️; `+printer-source` «Клітина-джерело предметів» · entities/spawn · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:exec(cmd)`, `+trigger:program_end` — спільні для сімʼї.

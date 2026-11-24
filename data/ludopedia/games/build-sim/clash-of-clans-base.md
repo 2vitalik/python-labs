@@ -106,26 +106,26 @@ date: 2026-11-02
 - **Осі варіацій**: хто атакує (AI хвилі / жива людина асинхронно) · пріоритет цілі військ (найближча / тип / найслабша) · чи блокують стіни (повністю / шлях зі штрафом / перестрибуються) · видимість пасток (приховані / видимі) · розмір будівлі (1×1 / N×N).
 
 ## Цікавинки для курсу
-- Розміщення N×N будівель із перевіркою меж і перетинів — 📎 (картка `multi-cell-size` є, тут без руху).
+- Розміщення N×N будівель із перевіркою меж і перетинів — 🌳 (картка `multi-cell-size` є, тут без руху).
 - Пріоритет цілі для різних військ («найближча з типу X, інакше будь-яка») — 🥉 — сімʼя поведінок одним параметром.
 - Пошук шляху з «вагою» стін: пройти обхід чи пробити стіну — 🥇 (A*, де стіна = прохідна з ціною, а не непрохідна).
-- Кільце радіуса зі сліпою зоною (мортира) і сектор (Air Sweeper) — 📎 (геометрія відстані + кут).
-- Приховані пастки з радіусом спрацювання й типом цілі — 📎.
+- Кільце радіуса зі сліпою зоною (мортира) і сектор (Air Sweeper) — 🌳 (геометрія відстані + кут).
+- Приховані пастки з радіусом спрацювання й типом цілі — 🌳.
 - Зона висадки = поле мінус «розмиті» будівлі (дилатація маски на 1 клітину) — 🥉.
 - Replay бою з детермінованої симуляції (зберегти лише висадки + seed) — 🥈 (картка `replay`).
 
 ## Мапа на каталог
 - Є: `multi-cell-size` · `impassable-cells` (стіни для наземних) · `drag-drop-piece` · `cell-click` · `hover-highlight` · `chase-greedy` (найближча ціль) · `chase-bfs` (шлях крізь лабіринт) · `hp-damage` · `projectile-shot` · `blast-wave` (сплеш/бомби) · `round-currency` · `shop-window` · `in-round-upgrades` (заклинання/герої) · `replay` · `leaderboard` · `time-out` (3 хв) · `event-points` (зірки) · `player-camera` · `field-scaling`.
 - **Нема** → пропозиції карток:
-  - `+range-blind-spot` «Радіус дії з мінімумом (сліпа зона)» · entities/combat · 📎 · слоти {r_min, r_max} — дитина `+coverage-area`.
+  - `+range-blind-spot` «Радіус дії з мінімумом (сліпа зона)» · entities/combat · 🌳 · слоти {r_min, r_max} — дитина `+coverage-area`.
   - `+target-preference` «Пріоритет цілі за типом» · entities/move · 🥉 · слот {prefer: any|defense|resource|wall} — дитина `chase-player`.
   - `+wall-path-cost` «Шлях зі штрафом за руйнування перешкод» · entities/move · 🥇 — дитина `chase-bfs`.
-  - `+hidden-trap` «Прихована пастка з радіусом спрацювання» · entities/interact · 📎 · слоти {trigger_r, target_type, once}.
+  - `+hidden-trap` «Прихована пастка з радіусом спрацювання» · entities/interact · 🌳 · слоти {trigger_r, target_type, once}.
   - `+deploy-zone` «Зона висадки як дилатація забудови» · game-logic · 🥉 (дитина `+build-zone`).
-  - `+destruction-stars` «Зірки за % руйнування + ключова ціль» · game-logic/score · 🌱.
-  - `+layout-slots` «Кілька збережених розстановок» · game-logic/save · 📎.
+  - `+destruction-stars` «Зірки за % руйнування + ключова ціль» · game-logic/score · ☘️.
+  - `+layout-slots` «Кілька збережених розстановок» · game-logic/save · 🌳.
   - `+async-pvp` «Атака на знімок чужої бази під AI» · game-logic/opponent · 🥈.
-  - `+facing-arc` «Сектор дії за орієнтацією» · entities/combat · 📎 (Air Sweeper).
+  - `+facing-arc` «Сектор дії за орієнтацією» · entities/combat · 🌳 (Air Sweeper).
   - `+coverage-area`, `+build-zone`, `+drag-build-line` (ряд стін), `+context-tile-rules` (зʼєднання стін) — повторно.
 
 ## Пропозиції до словників

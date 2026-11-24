@@ -152,27 +152,27 @@ date: 2026-11-09
 - **Осі варіацій:** здоровʼя (HP / самоцвіти-ресурс / життя); батіг (вічна зброя / витратний предмет на два призначення); гравітація рівня (нема / лише гравцю / «збоку»); вороги (за кольором-швидкістю / за поведінкою).
 
 ## Цікавинки для курсу
-- Самоцвіти як здоровʼя й валюта одночасно; монстр, що вдарив, гине — 🌱.
-- Витратний батіг «зброя або кайло» — дилема ресурсу — 📎.
-- Монстри, що зʼїдають предмети і гинуть у ламких стінах (заманювання) — 📎.
-- Розтікання лави / ріст дерев за таймером — 📎 (клітинний автомат на одному правилі).
+- Самоцвіти як здоровʼя й валюта одночасно; монстр, що вдарив, гине — ☘️.
+- Витратний батіг «зброя або кайло» — дилема ресурсу — 🌳.
+- Монстри, що зʼїдають предмети і гинуть у ламких стінах (заманювання) — 🌳.
+- Розтікання лави / ріст дерев за таймером — 🌳 (клітинний автомат на одному правилі).
 - Групи стін, які відкриває/закриває заклинання групи — 🥉 (звʼязок «switch → множина клітин»).
 - Невидимі стіни, тригери прихованих міток, «зникнення стін» — 🥉 (шар прихованого типу клітини).
-- Пояснення предмета лише при першій зустрічі — 🌱 (просто, але хороший UX-прийом).
+- Пояснення предмета лише при першій зустрічі — ☘️ (просто, але хороший UX-прийом).
 
 ## Мапа на каталог
 - Є: `move-8dir` · `chase-greedy` · `hp-damage` (самоцвіти як HP) · `item-pickup` · `inventory` + `inventory-items` (батоги, телепорти, ключі) · `key-and-door` · `destructible-blocks` · `impassable-cells` · `teleport-random-exit` · `teleport` (тунелі) · `spawner-entity` (генератор) · `temporary-modes` (сповільнення/заморозка) · `explode-area` (бомба) · `push-object` (валун) · `gravity-fall` + `ladder-climb` (мотузки) · `environment-death` (яма, лава) · `sequential-levels` · `dungeon-generation` (випадкові рівні) · `save-multi-slot` · `difficulty-levels` · `cheat-codes` · `event-points` · `score-records` + `leaderboard` · `console-render` · `status-panel` · `message-log`.
 - **Нема** → пропозиції карток:
-  - `+gems-as-health` «Ресурс = здоровʼя» · entities/state · 🌱 · слот {loss_per_enemy}.
-  - `+whip-adjacent-attack` «Витратна атака по всіх сусідах» · entities/combat · 📎 · слот {radius}.
-  - `+monster-steals-item` «Ворог зʼїдає предмет на полі» · entities/interact · 🌱.
-  - `+lure-into-breakable` «Ворог гине разом з ламкою стіною» · entities/interact · 🌱.
-  - `+spreading-terrain` «Клітина розростається в сусідні» · entities/state · 📎 · слот {rate}.
+  - `+gems-as-health` «Ресурс = здоровʼя» · entities/state · ☘️ · слот {loss_per_enemy}.
+  - `+whip-adjacent-attack` «Витратна атака по всіх сусідах» · entities/combat · 🌳 · слот {radius}.
+  - `+monster-steals-item` «Ворог зʼїдає предмет на полі» · entities/interact · ☘️.
+  - `+lure-into-breakable` «Ворог гине разом з ламкою стіною» · entities/interact · ☘️.
+  - `+spreading-terrain` «Клітина розростається в сусідні» · entities/state · 🌳 · слот {rate}.
   - `+trigger-reveals-hidden` «Тригер перетворює приховані мітки» · entities/interact · 🥉.
-  - `+spell-opens-walls` «Заклинання відкриває групу стін» · entities/interact · 📎 (дитина `button-toggle`).
-  - `+bonus-letter-sequence` «Літери по порядку → бонус» · game-logic/score · 🌱.
-  - `+first-touch-message` «Пояснення при першій зустрічі» · interface/hud · 🌱.
-  - `+sideways-gravity-level` «Рівень з гравітацією лише для гравця» · levels/progression · 📎.
+  - `+spell-opens-walls` «Заклинання відкриває групу стін» · entities/interact · 🌳 (дитина `button-toggle`).
+  - `+bonus-letter-sequence` «Літери по порядку → бонус» · game-logic/score · ☘️.
+  - `+first-touch-message` «Пояснення при першій зустрічі» · interface/hud · ☘️.
+  - `+sideways-gravity-level` «Рівень з гравітацією лише для гравця» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+effect:spread` — клітина займає сусідні порожні (лава, дерева, слиз у ZZT).

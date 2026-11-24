@@ -94,16 +94,16 @@ date: 2026-11-09
 - **Осі варіацій**: що означає кружечок (тупик / розгалуження) · рахунок погляду (в один бік / в чотири, як Kuromasu) · заборона 2×2 (обидва кольори / лише один) · чи потрібна звʼязність білих.
 
 ## Цікавинки для курсу
-- Перевірка 2×2 для обох кольорів і звʼязності (BFS) — 🌱.
-- Ступінь вершини в білій мережі: «тупик ⇔ кружечок» — 📎; одна функція `white_neighbors(cell)` для двох правил.
-- Підрахунок погляду з мису в напрямку єдиного сусіда — 🌱.
+- Перевірка 2×2 для обох кольорів і звʼязності (BFS) — ☘️.
+- Ступінь вершини в білій мережі: «тупик ⇔ кружечок» — 🌳; одна функція `white_neighbors(cell)` для двох правил.
+- Підрахунок погляду з мису в напрямку єдиного сусіда — ☘️.
 - Повний валідатор з кодами pzpr — 🥉; розвʼязувач (пропагація 2×2 + мис + BFS-звʼязність з відкатом) — 🥇.
 
 ## Мапа на каталог
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints`, `connectivity-check` ↔ біла мережа · `cell-click`, `conflict-highlight` · `level-bank` (Janko) · `in-game-editor`, `import-open-formats` (puzz.link).
 - Перевикористано: `+cell-shade-toggle`, `+no-2x2-check` (Nurikabe), `+dot-mark`, `+input-scheme-toggle`, `+undo-redo`, `+visibility-count-clue` (Kuromasu; слот direction: one).
 - **Нема** → пропозиції карток:
-  - `+dead-end-clue` «Підказка = тупик мережі» · game-logic/constraints · 📎 · слот {where: circles-only|exact} — Nurimisaki, Kurodoko-варіанти pzpr.
+  - `+dead-end-clue` «Підказка = тупик мережі» · game-logic/constraints · 🌳 · слот {where: circles-only|exact} — Nurimisaki, Kurodoko-варіанти pzpr.
 
 ## Пропозиції до словників
 - `+trigger:pattern(block2x2)` — повтор з Nurikabe.

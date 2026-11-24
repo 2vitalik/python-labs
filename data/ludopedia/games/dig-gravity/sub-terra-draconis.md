@@ -119,19 +119,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Чотири стихійні блоки з різною фізикою поштовху (вибух / ковзання / ланцюг / схованка) — 🥉.
-- Конвертер кольору ключа: обʼєкт-предмет, що змінює властивість, проходячи крізь клітину — 📎.
+- Конвертер кольору ключа: обʼєкт-предмет, що змінює властивість, проходячи крізь клітину — 🌳.
 - Перемикач гравітації для всіх падаючих обʼєктів — 🥉.
 - Кнопки голема: режими «штовхає / завмер / повторює за гравцем» — 🥈 (mimic-рух).
-- Прапор-чекпоінт, після якого таймер стоїть до першого руху — 🌱.
-- Greed-квота як необовʼязковий «hard mode» поверх тієї ж мапи — 🌱.
+- Прапор-чекпоінт, після якого таймер стоїть до першого руху — ☘️.
+- Greed-квота як необовʼязковий «hard mode» поверх тієї ж мапи — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `dig-terrain` · `gravity-fall` · `item-pickup` · `collect-quota` · `reach-exit` · `key-and-door` · `thief` (ельфи) · `carrier-platform` (конвеєр) · `cell-transform` (конвертер) · `inertia-slide` (лід) · `explode-area` (вогняний блок, голем) · `spawner-entity` (реплікатор, клон-стіна) · `checkpoint` (прапор) · `time-out` · `world-map` · `in-game-editor` + `level-exchange` · `leaderboard` · `keyboard-controls` + `controls-remap` · `tutorial-window`.
 - **Нема** → пропозиції карток:
   - Повтори з корпусу: `+shifting-gravity` {by: switch}, `+fire-breath` (тут — лише сусідня клітина), `+push-chain` (повітряні блоки), `+color-converter`, `+mimic-copy` (голем), `+buoyant-rise` (кулі), `+hint-tile` (світлячок).
-  - `+flying-avatar` «Аватар не підкоряється гравітації, обʼєкти — так» · entities/move · 🌱.
+  - `+flying-avatar` «Аватар не підкоряється гравітації, обʼєкти — так» · entities/move · ☘️.
   - `+four-element-blocks` «Блоки чотирьох стихій з різною реакцією на поштовх» · entities/interact · 🥉 · слоти {fire: explode, ice: slide, air: chain, earth: holds_gem}.
-  - `+optional-greed-quota` «Друга, вища квота — необовʼязкова ціль рівня» · game-logic/goals · 🌱.
+  - `+optional-greed-quota` «Друга, вища квота — необовʼязкова ціль рівня» · game-logic/goals · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:smashed(a)` — на A впав обʼєкт (повтор корпусу).

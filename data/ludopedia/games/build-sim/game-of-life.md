@@ -99,22 +99,22 @@ date: 2026-11-02
 - Ігрові нащадки: Immigration/QuadLife (кольори-власники, народжена клітина бере колір більшості — основа для PvP-автомата), Advent of Code-задачі на автомати, Noita/falling-sand (→ `dig-gravity`).
 
 ## Цікавинки для курсу
-- Крок B3/S23 з подвійним буфером і сусідами на торі — 🌱 (класика першої лаби; пастка — оновлення на місці).
-- Рядок правила `B/S` як дані + пресети HighLife/Seeds/Day&Night — 📎 (парсер + таблиця 2×9).
+- Крок B3/S23 з подвійним буфером і сусідами на торі — ☘️ (класика першої лаби; пастка — оновлення на місці).
+- Рядок правила `B/S` як дані + пресети HighLife/Seeds/Day&Night — 🌳 (парсер + таблиця 2×9).
 - Парсер/експорт RLE з бібліотекою патернів — 🥉 (формат з повторами, коментарями, перевіркою розміру).
 - Нескінченне поле через множину живих клітин + камера/зум — 🥉 (розріджене зберігання, межі вʼюпорта).
 - Rewind/історія поколінь і детектор періоду (хеш стану → «осцилятор p=3», «стабілізувався») — 🥈.
-- Generations (Brian's Brain) — багатостанові клітини — 📎 поверх базового.
+- Generations (Brian's Brain) — багатостанові клітини — 🌳 поверх базового.
 - HashLife (квадродерево з мемоізацією, суперкрок 2ⁿ) — 👑 (дослідницький алгоритм).
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` (малювання) · `game-loop` + `game-pause` (run/pause) · `state-as-data` (поле = множина клітин) · `level-from-txt` + `import-open-formats` (RLE/Plaintext) + `map-validation` (битий RLE) + `level-metadata` (`#N/#O/#C`) · `in-game-editor` + `editor-palette` + `editor-draw-tools` + `editor-erase` · `field-scaling` (зум) · `game-settings` + `field-size-picker` · `console-render`/`gui-render`/`logic-render-split` · `unit-tests` + `fixture-level-tests` (блінкер через 2 покоління = він сам).
 - **Нема** → пропозиції карток:
-  - `+cellular-automaton-rule` «Крок клітинного автомата» · game-logic · 🌱 · слоти {birth, survive, neighbourhood} — синхронне оновлення всіх клітин за кількістю сусідів.
-  - `+rule-string` «Правило рядком B/S» · game-logic · 📎 · слот {presets} — парсер `B36/S23`.
-  - `+toroidal-wrap` «Поле-тор» · levels · 🌱 — краї склеєні (також Snake, Pac-Man тунель).
-  - `+step-run-speed` «Крок / запуск / швидкість» · interface/input · 🌱 — керування часом симуляції.
-  - `+pattern-library` «Бібліотека патернів» · levels/bank · 📎 — вставка готових конфігурацій.
+  - `+cellular-automaton-rule` «Крок клітинного автомата» · game-logic · ☘️ · слоти {birth, survive, neighbourhood} — синхронне оновлення всіх клітин за кількістю сусідів.
+  - `+rule-string` «Правило рядком B/S» · game-logic · 🌳 · слот {presets} — парсер `B36/S23`.
+  - `+toroidal-wrap` «Поле-тор» · levels · ☘️ — краї склеєні (також Snake, Pac-Man тунель).
+  - `+step-run-speed` «Крок / запуск / швидкість» · interface/input · ☘️ — керування часом симуляції.
+  - `+pattern-library` «Бібліотека патернів» · levels/bank · 🌳 — вставка готових конфігурацій.
   - `+rewind-history` «Перемотка назад» · game-logic · 🥉 — історія станів (з `state-as-data`).
 
 ## Пропозиції до словників

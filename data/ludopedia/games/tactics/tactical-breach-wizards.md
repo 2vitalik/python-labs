@@ -100,26 +100,26 @@ date: 2026-11-09
 - **Осі варіацій**: невдача — кубик (XCOM) / детерміновано + rewind (TBW) · передбачення — оголошені наміри (ITB) / провидець показує майбутнє · вибуття — HP / вікно / край.
 
 ## Цікавинки для курсу
-- Відкидання + вікно як миттєве вибуття (дефенестрація) — 🌱 поверх `push-object` + `environment-death`.
-- Безкоштовна перемотка до кінця ходу (стек знімків стану) — 📎.
+- Відкидання + вікно як миттєве вибуття (дефенестрація) — ☘️ поверх `push-object` + `environment-death`.
+- Безкоштовна перемотка до кінця ходу (стек знімків стану) — 🌳.
 - «Провидець»: симуляція наступного ходу ворогів на копії стану й показ привидами — 🥇.
-- Лікування через смерть (некромедик): kill → revive з повним HP — 🌱, але цікава зміна правила.
-- Додаткові цілі рівня (ворог у вікно, усе за 2 ходи) → косметичні нагороди — 📎.
-- Складність як набір окремих перемикачів — 📎.
+- Лікування через смерть (некромедик): kill → revive з повним HP — ☘️, але цікава зміна правила.
+- Додаткові цілі рівня (ворог у вікно, усе за 2 ходи) → косметичні нагороди — 🌳.
+- Складність як набір окремих перемикачів — 🌳.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ відкидання · `environment-death` ↔ вікно · `hp-damage` · `impassable-cells` · `melee-vs-ranged` · `line-of-sight-attack` · `status-effects` · `telegraphed-intents` ↔ передбачення · `threat-range` · `legal-move-highlight` · `hover-highlight` · `undo-redo` / `undo-unlimited` ↔ rewind у ході · `destroy-all-enemies` (додаткова ціль) · `unit-xp-skills` · `level-select` · `sequential-levels` · `difficulty-levels` · `game-settings` · `in-game-editor` / `editor-window`.
 - **Нема** → пропозиції карток:
-  - `+reset-turn` «Відкат дій у межах ходу» · game-logic/history · 📎.
-  - `+collision-damage` «Шкода від зіткнення при відкиданні» · entities/combat · 📎.
-  - `+window-defenestration` «Клітина-вікно: відкинутий вибуває» · entities/death · 🌱.
+  - `+reset-turn` «Відкат дій у межах ходу» · game-logic/history · 🌳.
+  - `+collision-damage` «Шкода від зіткнення при відкиданні» · entities/combat · 🌳.
+  - `+window-defenestration` «Клітина-вікно: відкинутий вибуває» · entities/death · ☘️.
   - `+foresight-preview` «Симуляція ходу ворога наперед» · game-logic/opponent · 🥇.
-  - `+bonus-objectives` «Додаткові цілі рівня» · game-logic/win · 📎.
-  - `+kill-to-revive` «Воскресіння повним HP через смерть» · entities/death · 🌱.
-  - `+door-breach-opening` «Бій починається з прориву дверей» · levels/progression · 🌱.
+  - `+bonus-objectives` «Додаткові цілі рівня» · game-logic/win · 🌳.
+  - `+kill-to-revive` «Воскресіння повним HP через смерть» · entities/death · ☘️.
+  - `+door-breach-opening` «Бій починається з прориву дверей» · levels/progression · ☘️.
   - `+ability-perks` «Перки вміння з його прокачкою» · entities/state · 🥉.
-  - `+cosmetic-unlock-by-objectives` «Косметика за додаткові цілі» · levels/progression · 🌱.
-  - `+custom-difficulty-variables` «Складність окремими перемикачами» · game-logic/difficulty · 📎.
+  - `+cosmetic-unlock-by-objectives` «Косметика за додаткові цілі» · levels/progression · ☘️.
+  - `+custom-difficulty-variables` «Складність окремими перемикачами» · game-logic/difficulty · 🌳.
 
 ## Пропозиції до словників
 - `+effect:bump` — зіткнення при відкиданні в зайняте (як у Into the Breach, Fights in Tight Spaces).

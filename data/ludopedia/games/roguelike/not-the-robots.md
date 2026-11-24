@@ -91,20 +91,20 @@ date: 2026-11-09
 - **Осі варіацій**: ресурс, що є укриттям — їжа (тут) / світло / патрони; квота — % поля / число; здібності — заряд за час / за дію (тут — за їжу).
 
 ## Цікавинки для курсу
-- «Зʼїж своє укриття»: ресурс = сховок, прогрес = ризик — 🌱 (одна взаємодія, ціле рішення).
-- Лінія погляду сентрі з урахуванням меблів — 📎 (Bresenham + оновлення при зʼїданні).
-- Заряд здібностей лише їжею — 🌱.
-- Сліпий ящик: щоб відкрити, викинь поточну здібність — 🌱.
-- Плитки-перемикачі в заданому порядку як друга ціль — 🌱.
+- «Зʼїж своє укриття»: ресурс = сховок, прогрес = ризик — ☘️ (одна взаємодія, ціле рішення).
+- Лінія погляду сентрі з урахуванням меблів — 🌳 (Bresenham + оновлення при зʼїданні).
+- Заряд здібностей лише їжею — ☘️.
+- Сліпий ящик: щоб відкрити, викинь поточну здібність — ☘️.
+- Плитки-перемикачі в заданому порядку як друга ціль — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` (?) · `keyboard-controls` · `enemy-patrol` · `line-of-sight-attack` · `touch-death` · `environment-death` · `collect-quota` · `reach-exit` · `destructible-blocks` (меблі, пробиті стіни) · `inventory-items` · `inventory-limit` (слоти) · `item-pickup` · `temporary-modes` (невидимість) · `permadeath` · `dungeon-generation` · `sequential-levels` · `difficulty-levels` · `event-points` · `combo-multiplier` (множник) · `controls-remap`.
 - **Нема** → пропозиції карток:
-  - `+eat-your-cover` «Зібране було укриттям» · game-logic/win · 🌱.
-  - `+charge-by-eating` «Здібність заряджається збором» · entities/state · 🌱.
-  - `+blind-swap-box` «Сліпий обмін предмета» · game-logic/economy · 🌱.
-  - `+sequence-floor-switches` «Плитки в заданому порядку» · entities/interact · 🌱.
-  - `+tag-all-enemies` «Позначити всіх ворогів» · game-logic/win · 🌱.
+  - `+eat-your-cover` «Зібране було укриттям» · game-logic/win · ☘️.
+  - `+charge-by-eating` «Здібність заряджається збором» · entities/state · ☘️.
+  - `+blind-swap-box` «Сліпий обмін предмета» · game-logic/economy · ☘️.
+  - `+sequence-floor-switches` «Плитки в заданому порядку» · entities/interact · ☘️.
+  - `+tag-all-enemies` «Позначити всіх ворогів» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:spotted(a)` — ворог побачив гравця (стелс), відмінне від `line_of_sight`, бо враховує укриття/стан.

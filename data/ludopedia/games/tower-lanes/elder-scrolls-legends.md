@@ -109,24 +109,24 @@ date: 2026-11-09
 - **Осі варіацій**: кількість смуг — 1 / 2 / 3–7 · смуга — без правил / з правилом (Cover, Graveyard) · здоровʼя — суцільне / з порогами-рунами, що дають карти · атака — будь-яку ціль / лише в смузі / навпроти.
 
 ## Цікавинки для курсу
-- Руни: пороги здоровʼя, на кожному — добір карти і можлива безкоштовна гра в чужий хід — 📎 (переривання черги).
-- Тіньова смуга: Cover на хід для новоприбулих, знімається атакою; Guard не може мати Cover — 🌱.
-- Guard у межах смуги: атака героя дозволена лише без ворожого Guard у цій смузі — 🌱.
-- Ward, що поглинає перший удар разом із Lethal і Drain — порядок застосування ефектів — 📎.
-- Breakthrough: надлишок шкоди йде героєві — 🌱.
-- Перстень магіки як компенсація ходу другим — 🌱.
-- Збір колоди: 50–70, ≤ 3 копії, Unique ×1, атрибути класу — валідація колоди 📎.
+- Руни: пороги здоровʼя, на кожному — добір карти і можлива безкоштовна гра в чужий хід — 🌳 (переривання черги).
+- Тіньова смуга: Cover на хід для новоприбулих, знімається атакою; Guard не може мати Cover — ☘️.
+- Guard у межах смуги: атака героя дозволена лише без ворожого Guard у цій смузі — ☘️.
+- Ward, що поглинає перший удар разом із Lethal і Drain — порядок застосування ефектів — 🌳.
+- Breakthrough: надлишок шкоди йде героєві — ☘️.
+- Перстень магіки як компенсація ходу другим — ☘️.
+- Збір колоди: 50–70, ≤ 3 копії, Unique ×1, атрибути класу — валідація колоди 🌳.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` ↔ карта в смугу · `pocket` ↔ рука · `hp-damage` · `piece-capture` ↔ загибель істоти · `legal-move-highlight` ↔ дозволені цілі · `status-effects` ↔ Cover, Shackle, Ward · `ai-opponent`, `online-multiplayer`, `rating-system` · `mode-select` · `tutorial-window` ↔ історія · `puzzle-select` ↔ режим пазлів · `shop-window` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+lane-grid`, `+deck-draw`, `+deck-builder`, `+card-collection`, `+card-keywords`, `+ramping-energy`, `+mulligan-redraw`, `+second-player-compensation`, `+retaliation`, `+taunt-targeting`, `+zone-capacity`, `+location-modifiers`, `+draft-mode`, `+rarity-copy-limit`, `+story-choices` — уже в корпусі.
-  - `+damage-threshold-draw` «Пороги здоровʼя (руни): за кожен — добір карти» · game-logic/economy · 📎.
-  - `+free-play-on-draw` «Карта, взята в особливу мить, грається безкоштовно в чужий хід» · game-logic/opponent · 📎.
-  - `+untargetable-on-entry` «Укриття на хід для щойно виставленої фігури» · entities/state · 🌱.
-  - `+summoning-sickness` «Виставлена фігура атакує лише з наступного ходу (Charge — виняток)» · entities/legality · 🌱.
-  - `+excess-damage-through` «Надлишок шкоди переходить на героя» · entities/combat · 🌱.
-  - `+card-level-choice` «Карта на рівні гравця обирає одну з двох версій» · game-logic/economy · 🌱.
+  - `+damage-threshold-draw` «Пороги здоровʼя (руни): за кожен — добір карти» · game-logic/economy · 🌳.
+  - `+free-play-on-draw` «Карта, взята в особливу мить, грається безкоштовно в чужий хід» · game-logic/opponent · 🌳.
+  - `+untargetable-on-entry` «Укриття на хід для щойно виставленої фігури» · entities/state · ☘️.
+  - `+summoning-sickness` «Виставлена фігура атакує лише з наступного ходу (Charge — виняток)» · entities/legality · ☘️.
+  - `+excess-damage-through` «Надлишок шкоди переходить на героя» · entities/combat · ☘️.
+  - `+card-level-choice` «Карта на рівні гравця обирає одну з двох версій» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:card_played` — повтор; `+trigger:rune_broken(side)` — здоровʼя перетнуло поріг руни.

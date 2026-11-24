@@ -88,17 +88,17 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Ріст обʼєкта від типу клітини + витрата терену (сніг → трава) — 🥉: дві взаємодії в одному поштовху.
 - Стекування за правилом «менше на більше» з перевіркою готового сніговика — 🥉.
-- Скочування верхньої кулі зі стосу — 📎.
+- Скочування верхньої кулі зі стосу — 🌳.
 - Кімнати-пазли всередині ходильного хабу з відкриттям сусідів — 🥉.
 - Розвʼязувач кімнати (BFS по станам: позиції й розміри куль + маска снігу) — 🥇; маска снігу робить простір станів показово великим.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` + `swipe-gestures` ↔ ввід; `push-object` ↔ кулі; `floor-types` ↔ сніг/трава; `cell-transform` ↔ сніг → трава (тут змінюється і клітина, і обʼєкт); `impassable-cells` ↔ живопліт; `sequential-levels` + `level-unlock` + `save-progress` ↔ сад; `movement-animation` ↔ перекочування; `background-music` ↔ саундтрек Priscilla Snow.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎.
-  - `+grow-on-terrain` «Обʼєкт росте, проходячи терен» · entities/state · 📎 · слот {max_size: 3}.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳.
+  - `+grow-on-terrain` «Обʼєкт росте, проходячи терен» · entities/state · 🌳 · слот {max_size: 3}.
   - `+stack-by-size` «Стекування менше на більше» · entities/legality · 🥉.
-  - `+terrain-consumed` «Терен витрачається при використанні» · entities/interact · 📎 — дитина `cell-transform`.
+  - `+terrain-consumed` «Терен витрачається при використанні» · entities/interact · 🌳 — дитина `cell-transform`.
   - `+world-map` «Ходильний хаб із кімнатами-рівнями» · levels/progression · 🥉.
 
 ## Пропозиції до словників

@@ -105,8 +105,8 @@ date: 2026-11-09
   - **стихії на клітинах**: нема / клітина змінює тип і реагує на іншу стихію (TS, DOS).
 
 ## Цікавинки для курсу
-- Pincer + follow-up: перевірити, чи союзник на протилежній від атакувальника клітині відносно цілі, і запустити його атаку — 📎.
-- Бонус удару зі спини й згори (напрям погляду + висота) — 📎.
+- Pincer + follow-up: перевірити, чи союзник на протилежній від атакувальника клітині відносно цілі, і запустити його атаку — 🌳.
+- Бонус удару зі спини й згори (напрям погляду + висота) — 🌳.
 - Ланцюг стихій: лід → (вогонь) → вода → (блискавка) уражує всю звʼязну водойму — 🥉 (заливка BFS по типу клітини).
 - Вітер-поштовх з падінням з урвища — 🥉.
 - Черга ходів за Speed з показом майбутнього порядку — 🥉 (симуляція черги наперед).
@@ -115,16 +115,16 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ лучники й маги · `height-levels` ↔ висоти діорами · `orientation-state` ↔ напрям погляду · `legal-move-highlight` / `threat-range` / `hover-highlight` · `cell-transform` + `floor-types` ↔ вогонь/лід/вода · `push-object` + `environment-death` ↔ вітер з урвища · `chain-reaction` ↔ стихійне комбо · `status-effects` · `unit-xp-skills` · `inventory-items` · `shop-between-levels` ↔ табір · `destroy-all-enemies` · `player-death` ↔ падіння Serenoa (?) · `placement-screen` · `character-select` · `world-map` · `difficulty-levels` · `save-multi-slot`.
 - **Нема** → пропозиції карток:
-  - `+pincer-follow-up` «Затиск з двох боків → додаткова атака» · entities/combat · 📎 · слот {needs: physical}.
-  - `+back-attack-bonus` «Удар зі спини» · entities/combat · 📎 (родич `+facing-hit-bonus` з FFT).
-  - `+height-attack-bonus` «Бонус атаки згори» · entities/combat · 🌱.
+  - `+pincer-follow-up` «Затиск з двох боків → додаткова атака» · entities/combat · 🌳 · слот {needs: physical}.
+  - `+back-attack-bonus` «Удар зі спини» · entities/combat · 🌳 (родич `+facing-hit-bonus` з FFT).
+  - `+height-attack-bonus` «Бонус атаки згори» · entities/combat · ☘️.
   - `+speed-turn-order` «Черга ходів юнітів за швидкістю» · game-logic/opponent · 🥉.
-  - `+tactical-points` «Очки на навички, що накопичуються щоходу» · entities/combat · 📎.
-  - `+quietus-team-skill` «Разова командна дія за очки стилю» · entities/combat · 📎.
+  - `+tactical-points` «Очки на навички, що накопичуються щоходу» · entities/combat · 🌳.
+  - `+quietus-team-skill` «Разова командна дія за очки стилю» · entities/combat · 🌳.
   - `+elemental-terrain-combo` «Стихії міняють клітини і реагують між собою» · entities/legality · 🥉.
   - `+party-vote` «Голосування загону з переконанням» · interface/menus · 🥉.
-  - `+branching-campaign` «Кампанія з гілками за рішеннями» · progression · 📎.
-  - `+ladder-build` «Поставити драбину на висоту» · entities/legality · 🌱.
+  - `+branching-campaign` «Кампанія з гілками за рішеннями» · progression · 🌳.
+  - `+ladder-build` «Поставити драбину на висоту» · entities/legality · ☘️.
 
 ## Пропозиції до словників
 - `+cond:behind(a, b)` — A стоїть за спиною B (з напряму погляду B).

@@ -149,9 +149,9 @@ date: 2026-11-09
 - Поширення струму по графу провідних клітин з напрямленими дротами, реле й містками, обмеження 32 кроки — 🥈.
 - Self-test: опублікувати рівень можна лише після власного проходження без інструментів (доказ розвʼязності) — 🥉.
 - Тварини з простими правилами (шукати / тікати / спати) як рухомі «кнопки»: собака, що біжить за тобою, натискає вимикач — 🥉.
-- Перевірка «у сімʼї є вільний шлях до виходу» в редакторі — BFS — 📎.
-- Туман видимості з `visionBlocking` і перемикач туману в повторі — 📎.
-- Повтор грабунку як послідовність ходів (security tape) — 📎.
+- Перевірка «у сімʼї є вільний шлях до виходу» в редакторі — BFS — 🌳.
+- Туман видимості з `visionBlocking` і перемикач туману в повторі — 🌳.
+- Повтор грабунку як послідовність ходів (security tape) — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `impassable-cells` · `interaction-table` (transitions.txt) · `cell-transform` · `destructible-blocks` (стіни, вікна) · `button-toggle` (вимикачі) · `touch-death` (пітбуль, яма) · `environment-death` (струм) · `chase-player` (пітбуль, чихуахуа) · `inventory` / `inventory-items` / `inventory-limit` (рюкзак) · `round-currency` · `shop-catalog` / `shop-buyback` (інструменти, продаж) · `in-game-editor` / `editor-palette` / `editor-undo` / `editor-playtest` · `async-multiplayer` · `replay` · `fog-of-war` · `reach-exit` (сейф) · `permadeath` · `player-death` · `time-out` (копи) · `keyboard-controls` · `cell-click`.
@@ -159,16 +159,16 @@ date: 2026-11-09
   - `+self-test-required` «Опублікувати рівень лише після власного проходження» · levels/editor · 🥉.
   - `+power-grid` (як у корпусі) + `+electric-signal` — струм по провідних клітинах, реле, місток · entities/state · 🥈.
   - `+trapdoor-fake-floor` (як у корпусі) — люк, що відкривається від струму.
-  - `+flee-from-player` «Сутність тікає від гравця, коли бачить» · entities/move · 📎.
-  - `+family-exit-path` «Перевірка шляху до виходу для NPC у редакторі» · levels/solvability · 📎.
+  - `+flee-from-player` «Сутність тікає від гравця, коли бачить» · entities/move · 🌳.
+  - `+family-exit-path` «Перевірка шляху до виходу для NPC у редакторі» · levels/solvability · 🌳.
   - `+single-use-tool` (як у корпусі) — інструмент витрачається на клітині.
-  - `+robbery-list` «Список чужих рівнів з лічильниками спроб і смертей» · levels/bank · 🌱.
-  - `+security-tape` «Повтор чужої спроби пройти твій рівень» · interface/results · 📎.
-  - `+blueprint-preview` «План рівня перед входом без туману» · interface/menus · 🌱.
-  - `+chill-lockout` «Тимчасова заборона повертатися на рівень» · game-logic/opponent · 🌱.
-  - `+idle-death` «Бездіяльність N хвилин = смерть» · game-logic/lose · 🌱.
-  - `+bounty-economy` «Нагорода за голову кривдника» · game-logic/economy · 📎.
-  - `+gallery-auction` «Аукціон зі спадною ціною» · game-logic/economy · 📎.
+  - `+robbery-list` «Список чужих рівнів з лічильниками спроб і смертей» · levels/bank · ☘️.
+  - `+security-tape` «Повтор чужої спроби пройти твій рівень» · interface/results · 🌳.
+  - `+blueprint-preview` «План рівня перед входом без туману» · interface/menus · ☘️.
+  - `+chill-lockout` «Тимчасова заборона повертатися на рівень» · game-logic/opponent · ☘️.
+  - `+idle-death` «Бездіяльність N хвилин = смерть» · game-logic/lose · ☘️.
+  - `+bounty-economy` «Нагорода за голову кривдника» · game-logic/economy · 🌳.
+  - `+gallery-auction` «Аукціон зі спадною ціною» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+cond:powered(cell)` — клітина під струмом (уже пропонували в корпусі); `+cond:path_exists_empty(a, exit)` — шлях без перешкод для NPC.

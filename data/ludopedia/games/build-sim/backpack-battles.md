@@ -112,9 +112,9 @@ date: 2026-11-09
   - **крафт:** вибором у меню / суміжністю після бою.
 
 ## Цікавинки для курсу
-- Розкладка поліоміно в сітці рюкзака з обертанням і сховищем — 📎.
+- Розкладка поліоміно в сітці рюкзака з обертанням і сховищем — 🌳.
 - Позначки ★/♦: ефект предмета залежить від тегу предмета в конкретних відносних клітинах — 🥉 (синергії як шаблони навколо форми, що обертаються разом із предметом).
-- Рецепти суміжністю після бою (злиття A + B → C) — 📎.
+- Рецепти суміжністю після бою (злиття A + B → C) — 🌳.
 - Автобій на кулдаунах + витривалість + стеки статусів (Heat/Cold як множник швидкості) — 🥈 (подієва симуляція з таймерами).
 - Крамниця: 5 слотів, рерол 1→2 золота, резерв, 10% знижка, рідкість за раундом — 🥉.
 - Асинхронний PvP проти «привидів»-білдів — 🥈 (серіалізація стану рюкзака й підбір за рангом).
@@ -123,15 +123,15 @@ date: 2026-11-09
 - Є: `inventory` + `inventory-limit` + `multi-cell-size` + `polyomino-placement` + `orientation-state` (предмети-форми, обертання) · `drag-drop-piece` · `hover-highlight` · `hp-damage` · `status-effects` · `round-currency` · `shop-between-levels` + `shop-catalog` + `shop-sales` + `shop-buyback` · `in-round-upgrades` (підклас) · `async-multiplayer` + `online-multiplayer` · `rating-system` · `rule-variants` (custom rules) · `character-select` · `lobby-window` · `match-setup`.
 - **Нема** → пропозиції карток:
   - `+shaped-items` · `+adjacency-buff` · `+bag-expansion` — як у `backpack-hero`.
-  - `+recipe-combine` «Рецепт суміжністю» · entities/interact · 📎 · слоти {inputs, output, when: after_battle}.
-  - `+shop-reroll` «Рерол вітрини» · game-logic/economy · 🌱 · слоти {cost, step}.
-  - `+shop-lock` «Резерв товару» · game-logic/economy · 🌱.
-  - `+rarity-by-round` «Таблиця рідкості за раундом» · game-logic/economy · 🌱.
-  - `+item-cooldown` «Предмет спрацьовує за кулдауном» · entities/combat · 📎.
-  - `+stamina-cost` «Витривалість на спрацювання» · entities/state · 🌱.
-  - `+fatigue-timer` «Наростаюча шкода обом після межі часу» · game-logic · 🌱.
+  - `+recipe-combine` «Рецепт суміжністю» · entities/interact · 🌳 · слоти {inputs, output, when: after_battle}.
+  - `+shop-reroll` «Рерол вітрини» · game-logic/economy · ☘️ · слоти {cost, step}.
+  - `+shop-lock` «Резерв товару» · game-logic/economy · ☘️.
+  - `+rarity-by-round` «Таблиця рідкості за раундом» · game-logic/economy · ☘️.
+  - `+item-cooldown` «Предмет спрацьовує за кулдауном» · entities/combat · 🌳.
+  - `+stamina-cost` «Витривалість на спрацювання» · entities/state · ☘️.
+  - `+fatigue-timer` «Наростаюча шкода обом після межі часу» · game-logic · ☘️.
   - `+ghost-opponent` «Суперник — збережений білд іншого гравця» · players · 🥈.
-  - `+storage-zone` «Сховище неактивних предметів» · entities/state · 🌱.
+  - `+storage-zone` «Сховище неактивних предметів» · entities/state · ☘️.
   - `+auto-battle` «Бій без керування» · game-logic · 🥉.
 
 ## Пропозиції до словників

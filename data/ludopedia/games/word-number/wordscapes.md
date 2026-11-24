@@ -120,26 +120,26 @@ Daily Puzzle:
 - **Осі варіацій:** ввід (колесо — повний граф / сітка — 8-сусідство / клавіатура) · ціль (заповнити кросворд / знайти N слів / набрати очки) · бонусні слова (монети / нема) · хінти (безкоштовні / платні монетами / від команди).
 
 ## Цікавинки для курсу
-- Колесо літер: шлях свайпу по колу (кожна літера раз, повернення назад скасовує) — 📎.
-- Перевірка слова: у сітці / у словнику (бонус) / відхилено — з урахуванням «вже знайдено» і «перше проходження» — 🌱.
+- Колесо літер: шлях свайпу по колу (кожна літера раз, повернення назад скасовує) — 🌳.
+- Перевірка слова: у сітці / у словнику (бонус) / відхилено — з урахуванням «вже знайдено» і «перше проходження» — ☘️.
 - Генератор рівня: з набору літер знайти всі слова словника й скласти з частини з них звʼязний кросворд — 🥇.
-- Хінти трьох видів (випадкова клітина, кілька випадкових, обрана) з ціною в монетах — 📎.
+- Хінти трьох видів (випадкова клітина, кілька випадкових, обрана) з ціною в монетах — 🌳.
 - Daily Puzzle з метеликом, що перескакує в нову клітину після вилову, і місячною шкалою — 🥉.
-- Brilliance-таблиця зі скиданням щомісяця — 📎.
+- Brilliance-таблиця зі скиданням щомісяця — 🌳.
 
 ## Мапа на каталог
 - Є: `swipe-gestures` + `path-drawing` ↔ свайп по колесу; `word-validation` ↔ словник і бонусні слова; `completion-detection` + `collect-all` ↔ усі слова сітки; `sequential-levels` + `level-unlock` ↔ 6000 рівнів; `daily-puzzle` ↔ Daily Puzzle; `leaderboard` ↔ Brilliance; `shop-window` ↔ монети; `theme-select` ↔ фони-пейзажі; `language-picker` ↔ 5 мов; `game-screen`, `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+letter-wheel` «Колесо літер: шлях по повному графу, кожна літера раз» · interface/input · 📎.
-  - `+bonus-words` «Слова поза ціллю дають валюту» · game-logic/score · 🌱 · слот {only_first_play}.
-  - `+targeted-reveal` «Хінт: відкрити обрану клітину» · game-logic/history · 🌱.
-  - `+coin-wallet` «Валюта між рівнями» · game-logic/economy · 📎.
-  - `+brilliance-score` «Незмінна сума очок для рейтингу» · interface/results · 🌱.
-  - `+monthly-reset-leaderboard` «Таблиця зі скиданням за календарем» · interface/results · 📎.
-  - `+daily-collectible-meter` «Збирати предмети в щоденних пазлах → шкала нагород місяця» · levels/bank · 📎.
-  - `+endless-after-campaign` «Після кампанії — нескінченні рівні» · levels/progression · 🌱.
+  - `+letter-wheel` «Колесо літер: шлях по повному графу, кожна літера раз» · interface/input · 🌳.
+  - `+bonus-words` «Слова поза ціллю дають валюту» · game-logic/score · ☘️ · слот {only_first_play}.
+  - `+targeted-reveal` «Хінт: відкрити обрану клітину» · game-logic/history · ☘️.
+  - `+coin-wallet` «Валюта між рівнями» · game-logic/economy · 🌳.
+  - `+brilliance-score` «Незмінна сума очок для рейтингу» · interface/results · ☘️.
+  - `+monthly-reset-leaderboard` «Таблиця зі скиданням за календарем» · interface/results · 🌳.
+  - `+daily-collectible-meter` «Збирати предмети в щоденних пазлах → шкала нагород місяця» · levels/bank · 🌳.
+  - `+endless-after-campaign` «Після кампанії — нескінченні рівні» · levels/progression · ☘️.
   - `+team-hint-request` «Попросити хінт у команди» · game-logic/opponent · 🥉.
-  - `+level-gated-features` «Фічі відкриваються на рівні N» · levels/progression · 🌱.
+  - `+level-gated-features` «Фічі відкриваються на рівні N» · levels/progression · ☘️.
   - `+meta-minigame` «Окрема мінігра-нагорода (Mt. Fortune)» · game-logic/economy · 🥉.
   - `+shuffle-board`, `+paid-hint`, `+reveal-letter`, `+tournaments`, `+team-play`, `+daily-goals` — уже пропоновані іншими файлами корпусу.
 

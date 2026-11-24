@@ -106,21 +106,21 @@ Sokoban-подібна головоломка з видом згори (DDI / Ps
   - **помилка**: undo (сучасні) / життя й continue (X-It).
 
 ## Цікавинки для курсу
-- Яма засипається блоком, гравець у яму падає — 📎 (картка `fill-hole` є).
-- Лід, на якому блок ковзає до першої клітини без льоду — 🌱 (варіант `inertia-slide` з іншою умовою зупинки).
-- Типи блоків з вагою й властивостями як таблиця параметрів — 📎.
-- Життя + continue + пропуск рівня ціною життя — 🌱.
-- Пароль рівня як прогресія — 🌱.
+- Яма засипається блоком, гравець у яму падає — 🌳 (картка `fill-hole` є).
+- Лід, на якому блок ковзає до першої клітини без льоду — ☘️ (варіант `inertia-slide` з іншою умовою зупинки).
+- Типи блоків з вагою й властивостями як таблиця параметрів — 🌳.
+- Життя + continue + пропуск рівня ціною життя — ☘️.
+- Пароль рівня як прогресія — ☘️.
 - Вибухівка з таймером дії — 🥉 (картка `bomb-fuse`).
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls`; `push-object`; `impassable-cells` ↔ стовпи, нерухомі блоки; `fill-hole` ↔ блок у ямі; `inertia-slide` + `floor-types` ↔ лід; `teleport`; `key-and-door`; `bomb-fuse`; `button-toggle` ↔ перемикачі (?); `reach-exit`; `time-out`; `environment-death` + `player-death` ↔ падіння в яму; `skip-level`; `level-password`; `sequential-levels`; `game-pause`; `music-toggle`; `score-records`.
 - **Нема** → пропозиції карток:
   - `+bonus-stage` (уже пропонована) — бонус-етап між рівнями.
-  - `+lives-and-continues` «Життя на рівні + обмежені continue на гру» · game-logic/lose · 🌱 · слоти {lives: 3, continues: 5}.
-  - `+tractor-beam` «Предмет-промінь рухає обʼєкт на відстані» · entities/interact · 📎 — механіка не перевірена.
-  - `+ice-pass-through` «Лід: обʼєкт ковзає, доки не мине лід» · entities/move · 🌱 — дитина `inertia-slide`.
-  - `+block-types` «Типи блоків з вагою й властивостями» · entities/state · 📎 · слот {types}.
+  - `+lives-and-continues` «Життя на рівні + обмежені continue на гру» · game-logic/lose · ☘️ · слоти {lives: 3, continues: 5}.
+  - `+tractor-beam` «Предмет-промінь рухає обʼєкт на відстані» · entities/interact · 🌳 — механіка не перевірена.
+  - `+ice-pass-through` «Лід: обʼєкт ковзає, доки не мине лід» · entities/move · ☘️ — дитина `inertia-slide`.
+  - `+block-types` «Типи блоків з вагою й властивостями» · entities/state · 🌳 · слот {types}.
 
 ## Пропозиції до словників
 - Нових слів у реченнях не знадобилось: `lives`, `terrain`, `level-password`, `game-over-continue` уже є у словниках (⏳).

@@ -103,20 +103,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Heightmap у вершинах з каскадним підтягуванням сусідів (схил ≤1) — 🥉 (BFS-хвиля, як «пісочна купа» навпаки).
-- Будинок росте від розміру пласкої площі навколо — 📎 (перевірка квадрата навколо клітини).
+- Будинок росте від розміру пласкої площі навколо — 🌳 (перевірка квадрата навколо клітини).
 - Поселенці з режимами (поселитися / до магніту / злитися / битися) — 🥉 (FSM для натовпу).
-- Мана-економіка з лінійкою сил, що відкриваються за порогом — 📎.
-- Повінь: глобальний рівень води і перерахунок суші — 🌱.
+- Мана-економіка з лінійкою сил, що відкриваються за порогом — 🌳.
+- Повінь: глобальний рівень води і перерахунок суші — ☘️.
 
 ## Мапа на каталог
 - Є: `height-levels` (висоти клітин) · `cell-transform` (поселення ↔ рівень) · `spawner-entity` (будинок випускає людей) · `round-currency` (мана) · `in-round-upgrades` (сили за порогом мани) · `random-walk` (блукання) · `chase-greedy` (лицар іде на ворога) · `piece-capture` (захоплення будинку (?)) · `map-window` + `minimap-radar` · `level-password` · `sequential-levels` · `rule-variants` (Custom game) · `online-multiplayer` · `ai-opponent`.
 - **Нема** → пропозиції карток:
   - `+vertex-heightmap` «Висоти у вершинах з підтягуванням сусідів» · entities/legality · 🥉 · слот {max_slope}.
-  - `+flat-area-building` «Розмір будови = пласка площа навколо» · entities/state · 📎 · слот {levels}.
-  - `+god-powers` «Сили за ману з лінійкою відкриття» · game-logic/economy · 📎.
-  - `+rally-magnet` «Точка збору для автономних одиниць» · entities/move · 🌱.
+  - `+flat-area-building` «Розмір будови = пласка площа навколо» · entities/state · 🌳 · слот {levels}.
+  - `+god-powers` «Сили за ману з лінійкою відкриття» · game-logic/economy · 🌳.
+  - `+rally-magnet` «Точка збору для автономних одиниць» · entities/move · ☘️.
   - `+follower-modes` «Глобальний режим поведінки натовпу» · entities/move · 🥉.
-  - `+world-code-progression` «Наступний рівень і його код — за результатом» · levels/progression · 📎 (?).
+  - `+world-code-progression` «Наступний рівень і його код — за результатом» · levels/progression · 🌳 (?).
 
 ## Пропозиції до словників
 - `+card:vertex-heightmap`, `+card:flat-area-building`, `+card:god-powers`, `+card:rally-magnet`, `+card:follower-modes` — див. вище.

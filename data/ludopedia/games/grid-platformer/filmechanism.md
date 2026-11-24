@@ -103,9 +103,9 @@ date: 2026-11-23
 
 ## Цікавинки для курсу
 - Знімок стану рівня без героя й відновлення поверх поточного положення героя — 🥉 (розділити стан на «світ» і «героя», глибоке копіювання).
-- Кілька плівок-слотів зі знімками й вибір, який відновити — 📎.
-- Двері з числом: кнопка рахує вантажі, двері відчиняються при рівно n — 📎.
-- Падна підлога й одноразова пружина як ресурс, що повертається знімком — 🌱 кожна.
+- Кілька плівок-слотів зі знімками й вибір, який відновити — 🌳.
+- Двері з числом: кнопка рахує вантажі, двері відчиняються при рівно n — 🌳.
+- Падна підлога й одноразова пружина як ресурс, що повертається знімком — ☘️ кожна.
 - Rewind до будь-якої миті (стек станів на кожен тік) поряд із RESTORE — 🥈 (два різні механізми історії в одній грі).
 - Розвʼязувач: BFS по (позиція REC, стан світу, знімки) з дією RESTORE як ребром — 🥇.
 
@@ -113,12 +113,12 @@ date: 2026-11-23
 - Є: `move-by-input` · `keyboard-controls` · `gravity-fall` · `push-object` · `item-pickup` (плівка, ключ) · `key-and-door` · `reach-exit` (прапорець) · `touch-death` (шипи) · `environment-death` (блок з шипами) · `restart-level` · `rewind` · `sequential-levels` · `in-game-editor` · `editor-window` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+level-snapshot-restore` — уже пропонована в корпусі (Chronescher): знімок рівня й відновлення без руху героя.
-  - `+film-record-slots` «Знімок зберігає предмет на полі; кілька слотів» · game-logic/history · 📎.
-  - `+weight-count-door` «Двері відчиняються при рівно n вантажах на кнопці» · entities/interact · 📎 · слот {n}; родич `+pressure-plate`.
-  - `+falling-spike-block` «Блок з шипами падає згори» · entities/move · 🌱.
+  - `+film-record-slots` «Знімок зберігає предмет на полі; кілька слотів» · game-logic/history · 🌳.
+  - `+weight-count-door` «Двері відчиняються при рівно n вантажах на кнопці» · entities/interact · 🌳 · слот {n}; родич `+pressure-plate`.
+  - `+falling-spike-block` «Блок з шипами падає згори» · entities/move · ☘️.
   - `+crumbling-floor`, `+spring-jump`, `+pressure-plate`, `+tiered-hints`, `+multiple-endings` — уже пропоновані в корпусі.
   - `+level-sharing-online` «Публікація своїх етапів онлайн» · levels/editor · 🥉.
-  - `+world-transition` «Заставка між світами з Skip» · interface/menus · 🌱.
+  - `+world-transition` «Заставка між світами з Skip» · interface/menus · ☘️.
 
 ## Пропозиції до словників
 - `+effect:restore_snapshot` — повтор (Chronescher): стан етапу = знімок, герой лишається.

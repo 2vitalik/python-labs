@@ -106,17 +106,17 @@ date: 2026-11-02
 - Crazyhouse-дропи: кишеня, зміна кольору, заборони на ряд — 🥈.
 - Atomic-вибух 3×3 з винятком для пішаків і перевіркою «не підірви свого короля» — 🥈.
 - Antichess: обовʼязкове взяття — фільтр легальних ходів — 🥉.
-- King of the Hill / Racing Kings / Three-check — нова умова перемоги поверх шахів — 🌱/📎 кожна.
+- King of the Hill / Racing Kings / Three-check — нова умова перемоги поверх шахів — ☘️/🌳 кожна.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `no-move-into-check` · `check-stalemate` · `checkmate` · `reach-exit` ↔ King of the Hill / Racing Kings · `destroy-all-enemies` ↔ Horde-чорні · `blast-wave` ↔ Atomic (лише частково: тут 3×3, не хрест) · `move-timer` · `ai-opponent` · `legal-move-highlight` · `drag-drop-piece` · `game-settings` ↔ вибір варіанта.
 - **Нема** → пропозиції карток:
   - `+piece-drop` «Дроп взятої фігури» · entities/legality · 🥈 · слоти {restrictions} — Crazyhouse, шогі.
-  - `+forced-capture` «Обовʼязкове взяття» · entities/legality · 📎 — Antichess, шашки.
+  - `+forced-capture` «Обовʼязкове взяття» · entities/legality · 🌳 — Antichess, шашки.
   - `+explosion-capture` «Взяття-вибух» · entities/combat · 🥉 · слоти {radius, spare} — Atomic.
   - `+random-setup` «Випадкова стартова позиція з обмеженнями» · levels/generation · 🥉 — Chess960.
   - `+rule-variants` «Варіанти правил як параметр» · game-logic/constraints · 🥇 — набір умов перемоги/взяття за перемикачем.
-  - `+check-counter` «Лічильник шахів» · game-logic/win · 🌱 — Three-check.
+  - `+check-counter` «Лічильник шахів» · game-logic/win · ☘️ — Three-check.
   - (`+castling`, `+pawn-promotion` — див. chess.md.)
 
 ## Пропозиції до словників

@@ -117,25 +117,25 @@ date: 2026-11-23
 ## Цікавинки для курсу
 - Джокер = найсильніша валідна літера: пошук у словнику найкращої заміни для 1–3 джокерів з відсіканням — 🥈 (автори переписали розвʼязувач з «зависає» до мілісекунд).
 - Мерехтливі плитки: слово валідне лише якщо валідні всі 2ⁿ комбінації граней, разом із джокерами — 🥇.
-- Заряд заклинань літерами слова + «голодування» заряду (примусова літера в превʼю) — 📎.
-- Дерево/пластик/frozen: одна подача рахує атаку й захист за матеріалом плиток — 🌱.
+- Заряд заклинань літерами слова + «голодування» заряду (примусова літера в превʼю) — 🌳.
+- Дерево/пластик/frozen: одна подача рахує атаку й захист за матеріалом плиток — ☘️.
 - Статус-плитки з таймером ходу: горіння → вугілля, gunk блокує доповнення, кислота випадає донизу й ранить — 🥉 (взаємодія статусів з гравітацією дошки).
-- Заборона сусідства yuri/yaoi у слові й плитки-числа з клавіатури телефона — 📎.
+- Заборона сусідства yuri/yaoi у слові й плитки-числа з клавіатури телефона — 🌳.
 - Таємна плитка: вивести літеру з того, які слова гра приймає (не подаючи їх) — 🥉.
 
 ## Мапа на каталог
 - Є: `word-validation` ↔ словник; `hp-damage` ↔ HP обох сторін; `status-effects` ↔ статуси плиток; `telegraphed-intents` ↔ намір ворога; `gravity-fall` + `next-queue` ↔ падіння й превʼю; `drag-drop-piece` + `cell-click` ↔ ввід; `inventory-items` + `inventory-limit` ↔ до 4 заклинань; `run-relics` ↔ набір заклинань забігу; `sequential-levels` ↔ акти й бої; `character-select`, `difficulty-levels`, `difficulty-select`; `daily-puzzle`, `seed-share`, `leaderboard`; `stats-window`, `codex-window` ↔ Phonebook; `achievements-window`; `save-autosave`; `permadeath` ↔ смерть = новий забіг; `bomb-fuse` ↔ бомби; `move-timer` ↔ таймер Addict-а.
 - **Нема** → пропозиції карток:
   - `+word-as-attack`, `+letter-weight-damage`, `+status-tile`, `+wildcard-tile`, `+burning-tile`, `+multi-letter-face` — уже пропоновані корпусом.
-  - `+attack-defense-tiles` «Матеріал плитки визначає атаку чи захист» · entities/state · 🌱.
+  - `+attack-defense-tiles` «Матеріал плитки визначає атаку чи захист» · entities/state · ☘️.
   - `+best-wildcard-solve` «Джокер стає найсильнішою валідною літерою» · game-logic/constraints · 🥈.
-  - `+keypad-number-tile` «Плитка-цифра = одна з літер клавіші телефона» · entities/state · 📎.
+  - `+keypad-number-tile` «Плитка-цифра = одна з літер клавіші телефона» · entities/state · 🌳.
   - `+shimmer-tile` «Плитка з двома гранями: валідні всі комбінації» · game-logic/constraints · 🥇.
-  - `+adjacency-ban-in-word` «Два типи плиток не можуть стояти поруч у слові» · game-logic/constraints · 🌱.
-  - `+letter-charged-spells` «Заклинання заряджаються літерами зіграних слів» · game-logic/economy · 📎 · слот {charge_letter, max}.
-  - `+charge-starvation` «Бракує заряду — потрібна літера примусово в черзі» · entities/spawn · 📎.
-  - `+word-parry` «Слово з умовою скасовує атаку ворога» · entities/combat · 🌱.
-  - `+enemy-shadow-variant` «Перефарбований ворог з іншим трюком, шанс 1/3» · entities/spawn · 🌱.
+  - `+adjacency-ban-in-word` «Два типи плиток не можуть стояти поруч у слові» · game-logic/constraints · ☘️.
+  - `+letter-charged-spells` «Заклинання заряджаються літерами зіграних слів» · game-logic/economy · 🌳 · слот {charge_letter, max}.
+  - `+charge-starvation` «Бракує заряду — потрібна літера примусово в черзі» · entities/spawn · 🌳.
+  - `+word-parry` «Слово з умовою скасовує атаку ворога» · entities/combat · ☘️.
+  - `+enemy-shadow-variant` «Перефарбований ворог з іншим трюком, шанс 1/3» · entities/spawn · ☘️.
   - `+mystery-tile-deduction` «Прихована літера, яку вгадують перевіркою слів» · entities/state · 🥉.
 
 ## Пропозиції до словників

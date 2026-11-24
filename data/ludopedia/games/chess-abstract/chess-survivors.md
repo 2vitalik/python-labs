@@ -105,20 +105,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Орда шахових фігур, кожна жадібно йде до героя своїм патерном (BFS по ходах коня, промені тури) — 🥉.
-- Автозброя з cooldown-ами, що атакує в кінці ходу: черга подій на тік — 📎.
+- Автозброя з cooldown-ами, що атакує в кінці ходу: черга подій на тік — 🌳.
 - Level-up вибір з 3 карток, вага рідкості й «не пропонувати те, що вже на максимумі» — 🥉.
-- Хвилі з густиною, що росте від номера ходу (`spawn-schedule` + `progress-acceleration`) — 📎.
+- Хвилі з густиною, що росте від номера ходу (`spawn-schedule` + `progress-acceleration`) — 🌳.
 - Самонавідний снаряд з відскоками на сітці (Bouncy Ball) — 🥉.
-- Gambit-рівні як стос модифікаторів складності (HP/шкода ворогів ×k) — 🌱.
+- Gambit-рівні як стос модифікаторів складності (HP/шкода ворогів ×k) — ☘️.
 
 ## Мапа на каталог
 - Є в каталозі: `piece-move-patterns` ↔ вороги-фігури й хід героя · `chase-player` ↔ орда · `enemy-waves`, `progress-acceleration` · `hp-damage`, `status-effects` ↔ заморозка · `in-round-upgrades` ↔ level-up · `run-relics` ↔ реліквії скринь · `unit-xp-skills` ↔ досвід · `permadeath` · `sequential-levels` ↔ три світи · `difficulty-levels` ↔ Gambit · `character-select` · `keyboard-controls`, `cell-click` · `game-screen`, `main-menu`, `end-screen`, `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+auto-attack-abilities` «Автозброя з cooldown» · entities/combat · 🥉 · слоти {trigger: turn|move, cooldown, count, area}.
   - `+xp-level-up-choice` «Level-up: вибір 1 з N апгрейдів» · game-logic/economy · 🥉 · слоти {n, rarity}.
-  - `+survive-turns` «Вижити N ходів» · game-logic/win · 🌱 · слоти {turns}.
-  - `+elite-enemies` «Елітний варіант ворога» · entities/enemies · 📎 — більший, більше HP/шкоди.
-  - `+enemy-buff-items` «Предмет, що посилює ворогів за нагороду» · game-logic/economy · 📎.
+  - `+survive-turns` «Вижити N ходів» · game-logic/win · ☘️ · слоти {turns}.
+  - `+elite-enemies` «Елітний варіант ворога» · entities/enemies · 🌳 — більший, більше HP/шкоди.
+  - `+enemy-buff-items` «Предмет, що посилює ворогів за нагороду» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:level_up` — досвід досяг порогу рівня (зручніше, ніж `counter(xp, >=, n)` з порогом, що росте).

@@ -7,7 +7,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 YAML = ROOT.parent / "catalog" / "tasks.yaml"
-COIN = {"🌱": "wood", "📎": "tin", "🥉": "bronze", "🥈": "silver", "🥇": "gold", "👑": "crown"}
+COIN = {"☘️": "wood", "🌳": "tin", "🥉": "bronze", "🥈": "silver", "🥇": "gold", "👑": "crown"}
 
 
 def card(slug, body, zone, sub, parent):
@@ -21,7 +21,7 @@ def card(slug, body, zone, sub, parent):
         if " — " in line:
             line, desc = (s.strip() for s in line.split(" — ", 1))
         coin = next((COIN[c] for c in COIN if line.startswith(c)), "")
-        line = re.sub(r"\[[^\]]*\]|#[\w-]+|⭐|🔁\d*|[🌱📎🥉🥈🥇👑]×?[\d.]*", " ", line)
+        line = re.sub(r"\[[^\]]*\]|#[\w-]+|⭐|🔁\d*|(?:☘️|[🌳🥉🥈🥇👑])×?[\d.]*", " ", line)
         status = "draft" if "✍" in line else "active"
         title = " ".join(line.replace("✍️", "").replace("✍", "").split())
         slots = []

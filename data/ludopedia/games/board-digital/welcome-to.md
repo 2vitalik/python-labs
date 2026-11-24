@@ -101,26 +101,26 @@ date: 2026-11-09
 - **Осі варіацій**: що вписують (число / фігуру / маршрут) · обмеження послідовності (зростання / сума / без повторів) · джерело чисел (карти-пари / кубики / спільна колода) · штраф за неможливість (хрестик / пропуск) · спільні цілі (перший отримує більше / усі однаково).
 
 ## Цікавинки для курсу
-- Вулиця як масив з дірками і перевірка «строго зростає з урахуванням порожніх» — 🌱.
-- Квартали між парканами: розбиття масиву на сегменти й підрахунок завершених — 📎.
-- Треки-апгрейди: кожна дія змінює вартість майбутніх очок (таблиця «закреслено → ціна») — 📎.
-- Bis і агенція як модифікатори легальності (дубль сусіда, ±2) — 📎.
+- Вулиця як масив з дірками і перевірка «строго зростає з урахуванням порожніх» — ☘️.
+- Квартали між парканами: розбиття масиву на сегменти й підрахунок завершених — 🌳.
+- Треки-апгрейди: кожна дія змінює вартість майбутніх очок (таблиця «закреслено → ціна») — 🌳.
+- Bis і агенція як модифікатори легальності (дубль сусіда, ±2) — 🌳.
 - Спільні плани «перший отримує більше» при одночасних ходах — синхронізація ходу — 🥉.
-- Детектор «жоден із трьох номерів не лягає» → відмова — 🌱.
+- Детектор «жоден із трьох номерів не лягає» → відмова — ☘️.
 - AI-порадник: куди вписати 7, щоб лишити місце для майбутніх чисел (розподіл 81 карти) — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` · `legal-move-highlight` · `simultaneous-versus` ↔ усі грають ті самі карти · `online-multiplayer` · `event-points` · `completion-detection` ↔ квартал/план · `match-setup` · `rule-variants` ↔ просунутий/експерт · `score-records` · `game-screen`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
   - `+simultaneous-turns` · `+public-objectives` · `+first-to-achieve-bonus` · `+majority-bonus` — як в інших іграх сімʼї.
-  - `+flip-and-write` «Відкрити карти — усі вписують» · game-logic/opponent · 📎.
-  - `+pair-choice-market` «Вибір з N пар "значення + дія"» · game-logic/economy · 🌱 · слоти {pairs: 3}.
-  - `+ascending-sequence-rule` «Значення в ряду строго зростають, дірки дозволені» · entities/legality · 🌱.
-  - `+gap-fill-later` · `+fence-split-segments` «Паркани ділять ряд на сегменти» · game-logic/constraints · 📎.
-  - `+segment-size-scoring` · `+upgrade-track` · `+escalating-track-score` — очки за треками · game-logic/score · 📎.
-  - `+number-modifier` (±2) · `+duplicate-neighbor` (bis) · 🌱.
-  - `+strike-penalty-track` «Хрестики відмов, N → кінець» · game-logic/lose · 🌱.
-  - `+multi-end-trigger` · `+deck-reshuffle` · `+tiebreak-chain` — по 🌱.
+  - `+flip-and-write` «Відкрити карти — усі вписують» · game-logic/opponent · 🌳.
+  - `+pair-choice-market` «Вибір з N пар "значення + дія"» · game-logic/economy · ☘️ · слоти {pairs: 3}.
+  - `+ascending-sequence-rule` «Значення в ряду строго зростають, дірки дозволені» · entities/legality · ☘️.
+  - `+gap-fill-later` · `+fence-split-segments` «Паркани ділять ряд на сегменти» · game-logic/constraints · 🌳.
+  - `+segment-size-scoring` · `+upgrade-track` · `+escalating-track-score` — очки за треками · game-logic/score · 🌳.
+  - `+number-modifier` (±2) · `+duplicate-neighbor` (bis) · ☘️.
+  - `+strike-penalty-track` «Хрестики відмов, N → кінець» · game-logic/lose · ☘️.
+  - `+multi-end-trigger` · `+deck-reshuffle` · `+tiebreak-chain` — по ☘️.
 
 ## Пропозиції до словників
 - `+cond:ascending` — значення в ряду строго зростають (з урахуванням порожніх клітин).

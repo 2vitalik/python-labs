@@ -101,19 +101,19 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Буст у бою: рівень сили 1–5 за Psi, кожен рівень відкриває атаку, відкликання скидає рівень і повертає частину Psi — 🥉.
 - Дві прогресії однієї сутності: тимчасова (у бою) і постійна (XP, навички, спорядження) — 🥈.
-- Зона атаки-«бублик» із мертвою зоною (рейнджер) — 📎.
-- Взаємодія статусів: вогонь знімає холод — 📎 (таблиця несумісностей ефектів).
-- Швидкість 1/4–16× і накази на паузі — 🌱 (масштаб тіку).
-- Список хвиль наперед і «Send NEXT» — 🌱.
+- Зона атаки-«бублик» із мертвою зоною (рейнджер) — 🌳.
+- Взаємодія статусів: вогонь знімає холод — 🌳 (таблиця несумісностей ефектів).
+- Швидкість 1/4–16× і накази на паузі — ☘️ (масштаб тіку).
+- Список хвиль наперед і «Send NEXT» — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement` ↔ виклик героя на клітину · `tower-range` ↔ радіуси класів · `enemy-waves` · `spawn-points` ↔ портали · `hp-damage` · `melee-vs-ranged` ↔ класи · `status-effects` ↔ кровотеча, отрута, холод · `round-currency` ↔ Psi · `unit-xp-skills` ↔ XP і дерева навичок · `shop-between-levels` + `shop-catalog` ↔ міста · `world-map` · `difficulty-levels` · `game-pause` · `sequential-levels` · `level-select` · `in-game-editor` + `level-exchange` ↔ редактор і Workshop · `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+boost-in-battle` «Апгрейд сутності за валюту бою з відкриттям тиру атаки» · game-logic/economy · 🥉 · слот {max_level: 5}.
-  - `+recall-refund` «Відкликати юніт із частковим поверненням і скиданням рівня» · game-logic/economy · 📎.
-  - `+donut-range` «Зона атаки з мертвою зоною всередині» · entities/combat · 📎 (дитина `tower-range`).
-  - `+wave-preview-list` «Список наступних хвиль: тип, кількість, рівень» · interface/hud · 🌱.
-  - `+new-game-plus` «Друге проходження з новим контентом» · levels/progression · 🌱.
+  - `+recall-refund` «Відкликати юніт із частковим поверненням і скиданням рівня» · game-logic/economy · 🌳.
+  - `+donut-range` «Зона атаки з мертвою зоною всередині» · entities/combat · 🌳 (дитина `tower-range`).
+  - `+wave-preview-list` «Список наступних хвиль: тип, кількість, рівень» · interface/hud · ☘️.
+  - `+new-game-plus` «Друге проходження з новим контентом» · levels/progression · ☘️.
   - уже вживані: `+party-formation`, `+summon-creature`, `+xp-level-up`, `+equipment-slots`, `+mana-pool-spells`, `+call-wave-early`, `+speed-control`, `+stars-rating`.
 
 ## Пропозиції до словників

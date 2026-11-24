@@ -102,23 +102,23 @@ date: 2026-11-09
 - **Осі варіацій:** звідки літери (одразу на плитках / з кольору після умови) · що чистить (ряд сам / лише слово) · подія «колір → літера» (повний ряд / група ≥ N / обидва) · тиск (стек / таймер).
 
 ## Цікавинки для курсу
-- Двофазне поле: колір → літера як зміна стану клітини за шаблоном (`pattern(row_full)`, група ≥ N) — 📎.
-- Flood fill групи одного кольору по тапу — 🌱.
-- Слово-шлях по 8-сусідах + словник + очищення сусідів — 📎.
+- Двофазне поле: колір → літера як зміна стану клітини за шаблоном (`pattern(row_full)`, група ≥ N) — 🌳.
+- Flood fill групи одного кольору по тапу — ☘️.
+- Слово-шлях по 8-сусідах + словник + очищення сусідів — 🌳.
 - Співіснування real-time фігури й курсорного вводу на одному тачі — 🥈.
-- Комбо-множник з таймером бездіяльності — 🌱.
+- Комбо-множник з таймером бездіяльності — ☘️.
 - Павер-апи з лоадаутом і розблокуванням цілями — 🥉.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `piece-rotate-flip` · `swipe-gestures` · `cell-click` ↔ тап по групі · `word-validation` · `combo-multiplier` · `progress-acceleration` · `time-out` ↔ Zen · `explode-area` ↔ бомба · `leaderboard` · `mode-select` · `difficulty-levels` · `tutorial-window` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+path-trace-word`, `+long-word-blast` — див. [boggle.md](boggle.md), [spelltower.md](spelltower.md).
-  - `+color-group-to-letters` «Група одного кольору за тапом стає літерами» · entities/state · 📎 · слоти {min_group}.
-  - `+full-row-to-letters` «Повний ряд перетворюється, а не зникає» · entities/state · 🌱.
-  - `+manual-row-clear` «Ряди не чистяться самі — лише дією гравця» · entities/interact · 🌱.
+  - `+color-group-to-letters` «Група одного кольору за тапом стає літерами» · entities/state · 🌳 · слоти {min_group}.
+  - `+full-row-to-letters` «Повний ряд перетворюється, а не зникає» · entities/state · ☘️.
+  - `+manual-row-clear` «Ряди не чистяться самі — лише дією гравця» · entities/interact · ☘️.
   - `+equip-loadout` — див. [bookworm-adventures.md](bookworm-adventures.md); тут — до 3 павер-апів на гру.
-  - `+challenge-unlocks` «Багатосесійні цілі відкривають предмети» · levels/progression · 📎.
-  - `+min-word-length-mode` «Мінімальна довжина слова як складність» · game-logic/difficulty · 🌱.
+  - `+challenge-unlocks` «Багатосесійні цілі відкривають предмети» · levels/progression · 🌳.
+  - `+min-word-length-mode` «Мінімальна довжина слова як складність» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+cond:path_adjacent8` — шлях по 8-сусідах без повторів; `+cond:length` — довжина слова ≥ N (обидва — як у spelltower.md; у реченнях тут — `custom`).

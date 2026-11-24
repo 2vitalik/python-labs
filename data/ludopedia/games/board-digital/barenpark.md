@@ -97,23 +97,23 @@ date: 2026-11-09
 - **Осі варіацій**: звідки нова плитка (купівля / іконка під плиткою / драфт) · поле (фіксоване / росте модулями) · що дає заповнення (статуя з убутною ціною / бонус ряду / нічого) · штраф за незаповнене (нема / −1 за клітину).
 
 ## Цікавинки для курсу
-- Перевірка розміщення поліоміно з ямою, межами парку й ортогональним сусідством — 📎.
-- «Покриття іконки → нагорода» як таблиця реакцій на клітини під плиткою — 📎.
+- Перевірка розміщення поліоміно з ямою, межами парку й ортогональним сусідством — 🌳.
+- «Покриття іконки → нагорода» як таблиця реакцій на клітини під плиткою — 🌳.
 - Поле, що росте модулями 4×4 з правилом «повний край, не ближче за вхід» — 🥉.
-- Убутні номінали (стоси згори вниз, статуї 16 → 1) як спільна гонка — 🌱.
+- Убутні номінали (стоси згори вниз, статуї 16 → 1) як спільна гонка — ☘️.
 - Досягнення-гонка з 10 умовами (кластери, прямі, річка з 3 плиток) — 🥉 (розпізнавання шаблонів за видами плиток).
 - AI, що зважує «очки зараз» проти «іконки → майбутні плитки» — 🥇.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` · `piece-rotate-flip` · `drag-drop-piece`, `hover-highlight`, `legal-move-highlight` · `impassable-cells` ↔ яма · `pass-turn` · `hot-seat`, `turn-enforcement`, `ai-opponent` · `event-points` · `completion-detection` ↔ заповнена ділянка · `rule-variants`, `game-settings` · `game-screen`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
-  - `+cover-icon-reward` «Накрита іконка дає нагороду» · entities/interact · 📎 · слоти {icon → reward}.
+  - `+cover-icon-reward` «Накрита іконка дає нагороду» · entities/interact · 🌳 · слоти {icon → reward}.
   - `+growing-board` «Поле росте модулями» · levels/generation · 🥉 · слоти {module: 4×4, max: 4, attach: full-edge}.
   - `+square-detection` · `+first-to-achieve-bonus` (як у Patchwork, Odin) — заповнена ділянка → статуя, перші дорожчі.
-  - `+depleting-tile-values` «Номінал плитки зменшується зі стосом» · game-logic/score · 🌱.
-  - `+achievement-race` «Спільні досягнення 1-го/2-го/3-го» · game-logic/score · 📎.
-  - `+last-round-trigger` «Хтось закінчив — решта мають ще хід» · game-logic/opponent · 🌱.
-  - `+supply-tiebreak` «Нічию розвʼязує запас» · game-logic/score · 🌱.
+  - `+depleting-tile-values` «Номінал плитки зменшується зі стосом» · game-logic/score · ☘️.
+  - `+achievement-race` «Спільні досягнення 1-го/2-го/3-го» · game-logic/score · 🌳.
+  - `+last-round-trigger` «Хтось закінчив — решта мають ще хід» · game-logic/opponent · ☘️.
+  - `+supply-tiebreak` «Нічию розвʼязує запас» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:covered` — плитка накрила клітину з іконкою (Bärenpark, A Feast for Odin-доходи, Isle of Cats-мапи скарбів).

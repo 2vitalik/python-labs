@@ -88,14 +88,14 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Інтерпретатор: машини-агенти на торі, модуль клітини як інструкція — 🥉.
-- Стекова машина з лімітом глибини 20 — 📎.
+- Стекова машина з лімітом глибини 20 — 🌳.
 - Чотири метрики й гістограма спільноти — 🥉.
 - Запис відео рішення з симуляції — 🥈.
 
 ## Мапа на каталог
 - Є: `wrap-edges` · `cursor-place` · `level-select` · `sequential-levels` · `leaderboard` · `game-screen` · `+stack-machine` · `+instruction-on-track-cells` · `+io-test-streams` · `+stack-height-limit` · `+solution-metrics` · `+metric-histograms` · `+solution-video-record` · `+multi-agent-sync` (уже в корпусі).
 - **Нема** → пропозиції карток:
-  - `+resizable-board-metric` «Розмір дошки — метрика рішення» · game-logic/score · 🌱.
+  - `+resizable-board-metric` «Розмір дошки — метрика рішення» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:stack_push`, `+effect:stack_pop`, `+cond:stack_top` — стек як памʼять сутності (уже пропоновані в сімʼї; підтвердження).

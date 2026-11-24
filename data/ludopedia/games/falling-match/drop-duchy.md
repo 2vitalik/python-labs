@@ -105,9 +105,9 @@ date: 2026-11-23
 
 ## Цікавинки для курсу
 - Падіння тетроміно з резервом, трьома наступними й затримкою фіксації — 🥉 (класика, але повна).
-- Повний ряд як «розвідка»: підрахунок ресурсів за типом плиток без очищення — 🌱.
-- Ефекти будівель за сусідством і радіусом (Farm міняє поля на ниви, Watchtower рахує поля/ниви, Alarm Tower — вирівнювання з ворогами) — 📎 кожен; рушій ефектів-плагінів — 🥈.
-- Бій загонів: віднімання сил, трикутник типів ×1.5, злиття з типом більшої групи, порядок ходів — 📎; розвʼязувач «найкращий порядок бою» — 🥇.
+- Повний ряд як «розвідка»: підрахунок ресурсів за типом плиток без очищення — ☘️.
+- Ефекти будівель за сусідством і радіусом (Farm міняє поля на ниви, Watchtower рахує поля/ниви, Alarm Tower — вирівнювання з ворогами) — 🌳 кожен; рушій ефектів-плагінів — 🥈.
+- Бій загонів: віднімання сил, трикутник типів ×1.5, злиття з типом більшої групи, порядок ходів — 🌳; розвʼязувач «найкращий порядок бою» — 🥇.
 - Колода з апгрейдом/продажем і вибором 1 з 3 — 🥉.
 - Розгалужена процедурна мапа з вузлами й компромісом «мирно, але бос сильніший» — 🥈.
 
@@ -115,10 +115,10 @@ date: 2026-11-23
 - Є: `gravity-fall`, `polyomino-placement`, `next-queue` ↔ три наступні; `move-by-input`, `keyboard-controls`; `cell-transform` ↔ Farm, Wood Clearer; `round-currency` ↔ ресурси раунду; `shop-between-levels` ↔ ринки й гільдії; `shop-buyback` ↔ продаж карток; `difficulty-levels`; `world-map` + `map-window`; `character-select` ↔ фракції; `game-screen`; `save-progress`.
 - Повтори з корпусу: `+hold-piece`, `+lock-delay`, `+terrain-bonus`, `+adjacency-buff`, `+deck-builder`, `+deck-draw`, `+run-meta-carry`, `+meta-unlocks`, `+mission-goals`, `+boss-fight`, `+branching-campaign`, `+weapon-triangle`, `+damage-preview`, `+ascension-levels`.
 - **Нема** → пропозиції карток:
-  - `+row-explore-yield` «Повний ряд не зникає, а дає ресурс за кожну плитку» · entities/interact · 🌱.
-  - `+group-merge-combat` «Бій груп: віднімання сил, перевага типу ×k, злиття бере тип більшої» · entities/combat · 📎.
-  - `+enemy-pieces-player-placed` «Ворожі будівлі приходять фігурами, і ставить їх сам гравець» · entities/spawn · 📎.
-  - `+peaceful-node-tradeoff` «Мирний вузол мапи: спокійний раунд за сильнішого боса» · levels/progression · 🌱.
+  - `+row-explore-yield` «Повний ряд не зникає, а дає ресурс за кожну плитку» · entities/interact · ☘️.
+  - `+group-merge-combat` «Бій груп: віднімання сил, перевага типу ×k, злиття бере тип більшої» · entities/combat · 🌳.
+  - `+enemy-pieces-player-placed` «Ворожі будівлі приходять фігурами, і ставить їх сам гравець» · entities/spawn · 🌳.
+  - `+peaceful-node-tradeoff` «Мирний вузол мапи: спокійний раунд за сильнішого боса» · levels/progression · ☘️.
   - `+card-upgrade`, `+card-reroll`, `+fall-speed-setting`, `+undo-step` (undo у падаючій грі).
 
 ## Пропозиції до словників

@@ -109,24 +109,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Автоформа замку: блок дивиться на сусідів і висоту, щоб стати стіною/вежею — 🥉 (контекстні плитки + висота).
-- Дальність вежі = база + висота стовпчика — 🌱.
-- Родючість клітин як множник урожаю ферми N×N — 📎.
-- Сезонний цикл, де зима «стирає» незібране — 📎 (стан поля за календарем).
-- Пожежа, що поширюється на сусідні будівлі — 📎 (клітинний автомат на будівлях).
+- Дальність вежі = база + висота стовпчика — ☘️.
+- Родючість клітин як множник урожаю ферми N×N — 🌳.
+- Сезонний цикл, де зима «стирає» незібране — 🌳 (стан поля за календарем).
+- Пожежа, що поширюється на сусідні будівлі — 🌳 (клітинний автомат на будівлях).
 - Пул селян як робоча сила, що сама розходиться на вакансії — 🥉.
-- Вікінг із пріоритетом цілі «селянин → запас → підпал» — 📎.
+- Вікінг із пріоритетом цілі «селянин → запас → підпал» — 🌳.
 
 ## Мапа на каталог
 - Є: `cursor-place` · `multi-cell-size` ↔ будівлі N×N · `impassable-cells` ↔ вода/скелі · `coverage-area` ↔ церква/таверна · `height-levels` ↔ стовпчики блоків · `tower-placement` + `tower-range` ↔ вежі лучників · `enemy-waves` + `spawn-schedule` ↔ набіги · `hp-damage` · `chase-greedy` ↔ вікінги до найближчої цілі · `projectile-shot` ↔ стріли · `round-currency` ↔ золото · `in-game-editor` + `level-exchange` ↔ редактор + Workshop · `save-autosave` · `field-scaling` · `player-camera` · `hover-highlight` · `cell-click`.
 - **Нема** → пропозиції карток:
-  - `+fertility-yield` «Родючість клітин множить вихід будівлі» · entities/state · 📎 · слот {fertility_levels}.
-  - `+seasonal-wipe` «Сезон стирає частину стану поля» · game-logic · 📎.
+  - `+fertility-yield` «Родючість клітин множить вихід будівлі» · entities/state · 🌳 · слот {fertility_levels}.
+  - `+seasonal-wipe` «Сезон стирає частину стану поля» · game-logic · 🌳.
   - `+stacked-castle-blocks` «Блоки, що за сусідами й висотою стають стіною/вежею» · entities/state · 🥉 — дитина `+context-tile-rules`.
-  - `+height-range-bonus` «Дальність вежі росте з висотою» · entities/combat · 🌱 — дитина `tower-range`.
-  - `+disaster-events` «Випадкові лиха: блискавка, чума, пожежа» · game-logic/waves · 📎.
+  - `+height-range-bonus` «Дальність вежі росте з висотою» · entities/combat · ☘️ — дитина `tower-range`.
+  - `+disaster-events` «Випадкові лиха: блискавка, чума, пожежа» · game-logic/waves · 🌳.
   - `+worker-pool` «Спільний пул робочої сили, що розходиться по вакансіях» · game-logic/economy · 🥉.
-  - `+tax-happiness-tradeoff` «Податок проти щастя» · game-logic/economy · 🌱.
-  - `+sustainable-forestry` «Видобуток з відновленням (садити після рубки)» · entities/state · 🌱.
+  - `+tax-happiness-tradeoff` «Податок проти щастя» · game-logic/economy · ☘️.
+  - `+sustainable-forestry` «Видобуток з відновленням (садити після рубки)» · entities/state · ☘️.
   - `+context-tile-rules` — повторно (Townscaper, CoC).
 
 ## Пропозиції до словників

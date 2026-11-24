@@ -103,11 +103,11 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Рука як шлях від бази з бюджетом довжини: крок уперед — сегмент, крок назад — повернення (стек позицій) — 🥉.
-- Дві долоні на двох наборах клавіш у спільному світі, одна — перешкода чи штовхач для іншої — 📎.
+- Дві долоні на двох наборах клавіш у спільному світі, одна — перешкода чи штовхач для іншої — 🌳.
 - Двері, що зачиняються на руці, відрізають її, а долоня стає ящиком — 🥈 (порядок подій: відпущено кнопку → двері → перевірка клітини → відрізання → перетворення).
-- Кнопки двох типів (утримання / перемикач) з парними дверима — 📎.
+- Кнопки двох типів (утримання / перемикач) з парними дверима — 🌳.
 - Undo через знімки трьох шарів плиток і шляхів обох рук — 🥉.
-- Speedrun-таймер на всю гру з паузою в меню — 🌱.
+- Speedrun-таймер на всю гру з паузою в меню — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `move-by-input` + `keyboard-controls` ↔ дві долоні; `push-object` ↔ ящики й відрізані долоні; `impassable-cells` ↔ стіни, зачинені двері; `button-toggle` ↔ кнопки й двері; `undo-unlimited`, `restart-level`, `skip-level`; `level-select` + `sequential-levels` + `save-progress` ↔ огляд рівнів з галочками; `controls-remap`, `volume-control`, `sound-effects`, `background-music`; `movement-animation`, `particles` ↔ анімація рук і фінальний феєрверк; `main-menu`, `pause-menu`, `game-screen`, `end-screen`, `settings-window`.
@@ -115,12 +115,12 @@ date: 2026-11-19
   - `+stretch-limb-path` (вже пропонована GRAB-O) — кінцівка тягнеться клітинками від бази.
   - `+length-budget` «Бюджет довжини; крок назад повертає» · entities/legality · 🥉 · слот {length: N per arm}.
   - `+cut-body` (вже пропонована Would You Love Me If I Was a Snake?) — тут ріжуть двері.
-  - `+severed-hand-box` «Відрізана частина стає обʼєктом-ящиком» · entities/interact · 📎.
-  - `+door-hold-open` «Кнопка утримання: двері відчинені, поки на ній щось є» · entities/interact · 🌱 (дитина `button-toggle`).
-  - `+meet-goal` «Перемога — два аватари зустрілись» · game-logic/win · 🌱.
-  - `+dual-keyset-control` «Два аватари на двох наборах клавіш одночасно» · interface/input · 📎.
-  - `+shared-keyboard-coop` «Кооп на одній клавіатурі: кожен бере свій аватар» · game-logic/opponent · 🌱.
-  - `+speedrun-timer` «Таймер усієї гри для спідрану» · interface/hud · 🌱.
+  - `+severed-hand-box` «Відрізана частина стає обʼєктом-ящиком» · entities/interact · 🌳.
+  - `+door-hold-open` «Кнопка утримання: двері відчинені, поки на ній щось є» · entities/interact · ☘️ (дитина `button-toggle`).
+  - `+meet-goal` «Перемога — два аватари зустрілись» · game-logic/win · ☘️.
+  - `+dual-keyset-control` «Два аватари на двох наборах клавіш одночасно» · interface/input · 🌳.
+  - `+shared-keyboard-coop` «Кооп на одній клавіатурі: кожен бере свій аватар» · game-logic/opponent · ☘️.
+  - `+speedrun-timer` «Таймер усієї гри для спідрану» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+effect:extend_path` — кінцівка подовжується на клітину слідом за долонею.

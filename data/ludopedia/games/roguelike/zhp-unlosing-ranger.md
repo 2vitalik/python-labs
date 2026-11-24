@@ -90,21 +90,21 @@ date: 2026-11-09
 - Осі варіацій: **що дає програний забіг** (нічого / частину луту / рівні в загальну суму / слабкість-травму); **модифікація героя** (слоти / сітка-тіло з підсилювачами).
 
 ## Цікавинки для курсу
-- Total Level: рівень кожного забігу, і програного, сумується в постійний бонус — 🌱.
-- Травма від причини смерті: тег атаки → слабкість у наступному забігу — 📎.
-- Підняти й кинути ворога (1 хід, з ношею не бʼєш) — 📎.
+- Total Level: рівень кожного забігу, і програного, сумується в постійний бонус — ☘️.
+- Травма від причини смерті: тег атаки → слабкість у наступному забігу — 🌳.
+- Підняти й кинути ворога (1 хід, з ношею не бʼєш) — 🌳.
 - Сітка-тіло: частини в панелі, підсилювачі лише на заповнені — 🥉 (якщо частини мають форму — 🥈).
-- «Спів» техніки: заряд на хід, застосування пізніше, комбо з кількох — 📎.
+- «Спів» техніки: заряд на хід, застосування пізніше, комбо з кількох — 🌳.
 
 ## Мапа на каталог
 - Є: `dungeon-generation` · `stairs-levels` · `hp-damage` · `inventory` + `inventory-limit` (місткість росте) · `item-pickup` · `player-death` · `teleport-random-exit` (гармата).
 - **Нема** → пропозиції карток:
-  - `+level-reset-on-entry` + `+total-level-meta` «Рівень з 1-го, сума рівнів забігів — постійний бонус» · entities/state · 🌱.
-  - `+trauma-weakness` «Причина смерті → слабкість наступного забігу» · entities/state · 📎.
-  - `+throw-enemy` + `+carry-object` «Підняти сусіда й кинути» · entities/interact · 📎.
+  - `+level-reset-on-entry` + `+total-level-meta` «Рівень з 1-го, сума рівнів забігів — постійний бонус» · entities/state · ☘️.
+  - `+trauma-weakness` «Причина смерті → слабкість наступного забігу» · entities/state · 🌳.
+  - `+throw-enemy` + `+carry-object` «Підняти сусіда й кинути» · entities/interact · 🌳.
   - `+body-mod-grid` «Сітка-тіло для частин і підсилювачів» · entities/state · 🥉.
-  - `+equipment-slots` + `+equipment-appearance` + `+equipment-durability` + `+enemy-trait-parts` · entities/state · 📎.
-  - `+chant-charge` + `+combo-technique` «Зарядити техніку на хід, застосувати пізніше» · entities/combat · 📎.
+  - `+equipment-slots` + `+equipment-appearance` + `+equipment-durability` + `+enemy-trait-parts` · entities/state · 🌳.
+  - `+chant-charge` + `+combo-technique` «Зарядити техніку на хід, застосувати пізніше» · entities/combat · 🌳.
   - `+equip-loadout` · `+bag-expansion` · `+town-hub` — хабові.
 
 ## Пропозиції до словників

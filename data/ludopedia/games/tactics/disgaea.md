@@ -109,20 +109,20 @@ date: 2026-11-02
 - Підняти й кинути (стоси, дальність кидка, висота) — 🥈.
 - Черга дій з Execute і командні атаки за сусідством — 🥉.
 - Item World: процедурні поверхи всередині предмета, кожен поверх підвищує рівень предмета — 🥇 (генерація + звʼязок «прохід ↔ стат»).
-- Bonus gauge: шкала за стиль гри з нагородою наприкінці — 📎.
-- Захоплення ворога кидком на базову панель з шансом — 📎.
+- Bonus gauge: шкала за стиль гри з нагородою наприкінці — 🌳.
+- Захоплення ворога кидком на базову панель з шансом — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `legal-move-highlight` · `melee-vs-ranged` · `destroy-all-enemies` · `floor-types` (кольорові панелі як типи підлоги з ефектами) · `chain-detonation` (ланцюг Geo) · `cell-transform` (перефарбування) · `interaction-table` (колір × символ) · `combo-multiplier` (ланцюг/командна атака) · `event-points` (бонус-шкала) · `shop-between-levels` + `shop-window` · `dungeon-generation` (Item World) · `sequential-levels` · `level-select` · `save-multi-slot` · `game-screen` · `main-menu`.
 - **Нема** → пропозиції карток:
   - `+geo-panels` «Кольорові панелі з ефектом від символу» · entities/interact · 🥉 · слоти {colors, effects}.
   - `+lift-throw` «Підняти й кинути юніт» · entities/interact · 🥈 · слот {range, stack}.
-  - `+base-panel-deploy` «Вихід з бази з лімітом юнітів» · entities/spawn · 🌱 · слот {max_on_map: 10}.
-  - `+team-attack` «Спільна атака сусідів» · entities/combat · 📎.
-  - `+bonus-gauge` «Шкала бонусу за стиль» · game-logic/score · 📎.
+  - `+base-panel-deploy` «Вихід з бази з лімітом юнітів» · entities/spawn · ☘️ · слот {max_on_map: 10}.
+  - `+team-attack` «Спільна атака сусідів» · entities/combat · 🌳.
+  - `+bonus-gauge` «Шкала бонусу за стиль» · game-logic/score · 🌳.
   - `+item-world` «Рівні всередині предмета» · levels/generation · 🥇.
   - `+action-queue` «Черга дій з виконанням» · game-logic/opponent · 🥉.
-  - `+capture-by-throw` «Захоплення ворога на базі» · entities/interact · 📎.
+  - `+capture-by-throw` «Захоплення ворога на базі» · entities/interact · 🌳.
   - `+vote-assembly` «Голосування за відкриття» · game-logic/economy · 🥉.
 
 ## Пропозиції до словників

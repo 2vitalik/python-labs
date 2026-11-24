@@ -97,24 +97,24 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Шлях від лівого до правого краю через порти плиток (BFS від усіх сірників) + підсвітка «звідки / куди дістає» — 🥉.
 - Згоряння шляху → гравітація → поповнення згори: каскад як у match-3, але за звʼязністю — 🥉.
-- Розгалуження: вогонь по всіх гілках одночасно, кілька ракет за раз і бонус 5+ — 📎.
-- Три режими на одному ядрі (таймер / падіння по одній з керуванням / ліміт підпалів) — 📎 за режим.
-- Монети → апгрейд ракети 1–10; годинник заморожує таймер; предмет, що зникає за 3 запуски, — 🌱 за кожен.
+- Розгалуження: вогонь по всіх гілках одночасно, кілька ракет за раз і бонус 5+ — 🌳.
+- Три режими на одному ядрі (таймер / падіння по одній з керуванням / ліміт підпалів) — 🌳 за режим.
+- Монети → апгрейд ракети 1–10; годинник заморожує таймер; предмет, що зникає за 3 запуски, — ☘️ за кожен.
 
 ## Мапа на каталог
 - Є: `tile-rotate` · `pipe-connectors` · `cell-click` · `drag-drop-piece` (Arcade) · `gravity-fall` · `explode-area` (бомба) · `item-pickup` · `collect-quota` (квота ракет) · `time-out` · `event-points` · `highlights` (жовтий/червоний/білий) · `mode-select` · `difficulty-levels` · `sequential-levels` · `game-screen` · `end-screen` · `main-menu`.
 - **Нема** → пропозиції карток:
   - `+edge-to-edge-path` «Шлях від краю до краю через порти» · game-logic/win · 🥉.
-  - `+burn-path-clear` «Зʼєднаний шлях зникає цілком» · entities/interact · 📎.
-  - `+refill-from-top` «Поповнення поля згори випадковими плитками» · entities/spawn · 🌱.
-  - `+branching-multi-launch` «Розгалуження → кілька цілей одним потоком» · game-logic · 📎.
-  - `+multi-launch-bonus` «Бонус за N цілей одним ходом» · game-logic/score · 🌱.
-  - `+upgrade-by-coins` «N монет → апгрейд цілі» · game-logic/economy · 🌱.
-  - `+timer-freeze-pickup` «Предмет зупиняє таймер» · entities/state · 🌱.
-  - `+limited-ignitions` «Обмежений запас запусків» · game-logic/lose · 🌱.
-  - `+expiring-pickup` «Предмет зникає за N ходів» · entities/death · 🌱.
-  - `+falling-tile-steer` «Падаюча плитка з керуванням» · entities/move · 📎.
-  - `+rank-title` «Звання за рахунком» · game-logic/score · 🌱.
+  - `+burn-path-clear` «Зʼєднаний шлях зникає цілком» · entities/interact · 🌳.
+  - `+refill-from-top` «Поповнення поля згори випадковими плитками» · entities/spawn · ☘️.
+  - `+branching-multi-launch` «Розгалуження → кілька цілей одним потоком» · game-logic · 🌳.
+  - `+multi-launch-bonus` «Бонус за N цілей одним ходом» · game-logic/score · ☘️.
+  - `+upgrade-by-coins` «N монет → апгрейд цілі» · game-logic/economy · ☘️.
+  - `+timer-freeze-pickup` «Предмет зупиняє таймер» · entities/state · ☘️.
+  - `+limited-ignitions` «Обмежений запас запусків» · game-logic/lose · ☘️.
+  - `+expiring-pickup` «Предмет зникає за N ходів» · entities/death · ☘️.
+  - `+falling-tile-steer` «Падаюча плитка з керуванням» · entities/move · 🌳.
+  - `+rank-title` «Звання за рахунком» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:ignite(path)` — підпалити зʼєднаний ланцюг від джерела; вогонь іде по ньому й знищує (Rocket Mania).

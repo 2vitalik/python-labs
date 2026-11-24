@@ -98,21 +98,21 @@ date: 2026-11-09
 - **Осі варіацій:** ширина сигналу (біт / ціле / вектор каналів) · обчислення (вентилі / комбінатори-операції / процесор з кодом) · звʼязок (дріт / бездротово через радар) · такт (подія / тік).
 
 ## Цікавинки для курсу
-- Вектор-сигнал: словник `канал → int`, сумування відправників, два кольори — 📎.
+- Вектор-сигнал: словник `канал → int`, сумування відправників, два кольори — 🌳.
 - Arithmetic/decider як чисті функції над словником з Each/Everything/Anything — 🥉 (семантика порожньої мережі — пастка).
 - Симуляція графа комбінаторів по тіках із затримкою і зворотним звʼязком (памʼять, лічильник) — 🥈.
-- int32 з загортанням у Python (`(x + 2**31) % 2**32 − 2**31`) — 🌱.
-- Будівля з режимами pulse/hold і enable-умовою — 📎.
+- int32 з загортанням у Python (`(x + 2**31) % 2**32 − 2**31`) — ☘️.
+- Будівля з режимами pulse/hold і enable-умовою — 🌳.
 - Візуалізація мережі: дроти двох кольорів над клітинною мапою — 🥉.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` (дроти) · `sensor-predicates` (умови enable) · `fsm-program` (памʼять з фідбеку) · `button-toggle` (power switch) · `game-pause` · `in-game-editor` · `gui-render`.
 - **Нема** → пропозиції карток:
   - `+signal-vector-bus` «Сигнал — вектор цілих по каналах, відправники сумуються» · game-logic/program · 🥉.
-  - `+two-color-wires` «Два незалежні шари мереж на тих самих вузлах» · entities · 📎.
-  - `+signal-sum-on-wire` · 🌱; `+combinator-ops` «Комбінатор: операція вхід→вихід» · 📎; `+quantifier-signals` «Each/Everything/Anything» · 🥉.
-  - `+read-mode-entity` «Будівля читає свій вміст у мережу (pulse/hold)» · 📎; `+enable-condition` «Будівля працює, поки умова істинна» · 🌱.
-  - `+feedback-loop-memory` · 🥈; `+pulse-vs-hold` · 🌱; `+int-overflow-wrap` · 🌱.
+  - `+two-color-wires` «Два незалежні шари мереж на тих самих вузлах» · entities · 🌳.
+  - `+signal-sum-on-wire` · ☘️; `+combinator-ops` «Комбінатор: операція вхід→вихід» · 🌳; `+quantifier-signals` «Each/Everything/Anything» · 🥉.
+  - `+read-mode-entity` «Будівля читає свій вміст у мережу (pulse/hold)» · 🌳; `+enable-condition` «Будівля працює, поки умова істинна» · ☘️.
+  - `+feedback-loop-memory` · 🥈; `+pulse-vs-hold` · ☘️; `+int-overflow-wrap` · ☘️.
   - `+signal-channels` (як у Levelhead) і `+logic-gates` (як у редстоуні) — підтвердження.
 
 ## Пропозиції до словників

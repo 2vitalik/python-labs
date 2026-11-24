@@ -97,9 +97,9 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Трасування променя після кожного ходу з таблицею «грань × напрям → відбити / поглинути / знищити» — 🥉.
-- Хід = рух **або** поворот фігури з орієнтацією — 📎 (`orientation-state` в чистому вигляді).
-- Знищення «чужими руками»: промінь не розрізняє кольорів — 🌱 як правило, але цікаве для AI.
-- Дільник променя (дерево трасування замість лінії) — 📎.
+- Хід = рух **або** поворот фігури з орієнтацією — 🌳 (`orientation-state` в чистому вигляді).
+- Знищення «чужими руками»: промінь не розрізняє кольорів — ☘️ як правило, але цікаве для AI.
+- Дільник променя (дерево трасування замість лінії) — 🌳.
 - AI: minimax з оцінкою «наскільки фараон під загрозою» — 🥇 (генерація ходів + симуляція променя).
 - Трикратний повтор як нічия — 🥈 (хеш позиції; є картка-пропозиція з шахів).
 
@@ -107,16 +107,16 @@ date: 2026-11-02
 - Є: `piece-move-patterns` (король-подібний рух на 8) · `legal-move-highlight` · `turn-enforcement` · `hot-seat` · `ai-opponent`, `ai-minimax` · `move-timer` (онлайн) · `orientation-state` (фігура з гранями) · `game-screen`, `main-menu`, `end-screen`, `settings-window`.
 - **Нема** → пропозиції карток:
   - `+beam-tracing` «Трасування променя» · entities/combat · 🥉 — з Deflektor/LaserTank.
-  - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 📎.
-  - `+rotate-as-move` «Поворот як хід» · entities/move · 📎 — з чесс-сімʼї.
-  - `+swap-on-contact` «Обмін місцями при вході» · entities/interact · 📎 — скарабей.
-  - `+beam-capture` «Знищення променем за гранню» · entities/combat · 📎 · слот {friendly_fire: true}.
-  - `+restricted-squares` «Клітини лише для однієї сторони» · entities/legality · 🌱.
-  - `+mandatory-action` «Обовʼязкова дія наприкінці ходу» · game-logic/opponent · 🌱 (постріл).
+  - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 🌳.
+  - `+rotate-as-move` «Поворот як хід» · entities/move · 🌳 — з чесс-сімʼї.
+  - `+swap-on-contact` «Обмін місцями при вході» · entities/interact · 🌳 — скарабей.
+  - `+beam-capture` «Знищення променем за гранню» · entities/combat · 🌳 · слот {friendly_fire: true}.
+  - `+restricted-squares` «Клітини лише для однієї сторони» · entities/legality · ☘️.
+  - `+mandatory-action` «Обовʼязкова дія наприкінці ходу» · game-logic/opponent · ☘️ (постріл).
   - `+repetition-draw` «Нічия повторенням» · game-logic/constraints · 🥈 — з шахів.
   - `+rating-system` «Рейтинг гравців» · interface/results · 🥈 — Elo.
-  - `+beam-splitter` «Дільник променя» · entities/interact · 📎.
-  - `+setup-presets` «Набір стартових розстановок» · levels · 🌱.
+  - `+beam-splitter` «Дільник променя» · entities/interact · 🌳.
+  - `+setup-presets` «Набір стартових розстановок» · levels · ☘️.
 
 ## Пропозиції до словників
 - `+role:piece` ⏳ підтверджується; `+role:source` — сфінкс/лазер як джерело променя.

@@ -113,18 +113,18 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Обмін ініціативою за кожну дію і бій на «пас-пас» — 🥉 (машина станів пріоритету, як у MTG).
 - Три незалежні дошки з окремими лічильниками мани й ресурсом героїв-кольорів — 🥉.
-- Вежа → Ancient: друга фаза цілі в тій самій смузі, дві умови перемоги — 📎.
-- Таємна / основна / бічна крамниці з колодою предметів і «притримати за 1 золото» — 📎.
-- Стрілки атаки й випадкове розміщення крипів — 🌱 (і причина, чому Foundry їх прибрав).
-- Siege (надлишок у вежу) і Piercing (ігнор броні) — 🌱.
+- Вежа → Ancient: друга фаза цілі в тій самій смузі, дві умови перемоги — 🌳.
+- Таємна / основна / бічна крамниці з колодою предметів і «притримати за 1 золото» — 🌳.
+- Стрілки атаки й випадкове розміщення крипів — ☘️ (і причина, чому Foundry їх прибрав).
+- Siege (надлишок у вежу) і Piercing (ігнор броні) — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `respawn` (фонтан) · `round-currency` (золото, мана) · `shop-catalog` · `shop-window` · `spawn-random-cell` (крипи) · `pocket` (рука) · `move-timer` (запас часу) · `online-multiplayer` · `ai-opponent` · `mode-select` · `tutorial-window`.
 - **Нема** → пропозиції карток:
   - `+initiative-pass` «Ініціатива переходить за кожну дію» · game-logic/opponent · 🥉 — з `+pass-pass-resolve` (два паси поспіль → розвʼязка).
-  - `+combat-arrows` «Стрілка цілі атаки» · entities/combat · 📎 · слот {dir: across|diagonal}.
+  - `+combat-arrows` «Стрілка цілі атаки» · entities/combat · 🌳 · слот {dir: across|diagonal}.
   - `+three-boards` «Кілька незалежних дошок у партії» · entities/legality · 🥉 · слот {boards: 3}.
-  - `+per-lane-mana`, `+tower-then-ancient`, `+two-of-three-lanes`, `+color-requirement`, `+hero-fountain-respawn`, `+item-deck`, `+secret-shop-hold`, `+signature-spell`, `+siege-overflow`, `+piercing-armor`, `+blind-deployment`, `+card-market` — 🌱–📎.
+  - `+per-lane-mana`, `+tower-then-ancient`, `+two-of-three-lanes`, `+color-requirement`, `+hero-fountain-respawn`, `+item-deck`, `+secret-shop-hold`, `+signature-spell`, `+siege-overflow`, `+piercing-armor`, `+blind-deployment`, `+card-market` — ☘️–🌳.
   - `+lane-grid`, `+deck-draw`, `+deck-builder`, `+draft-mode`, `+card-collection` — як у сусідніх файлах сімʼї.
 
 ## Пропозиції до словників

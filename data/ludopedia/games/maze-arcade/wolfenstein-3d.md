@@ -116,28 +116,28 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Рейкаст по сітці DDA: 2D-мапа → псевдо-3D, перпендикулярна відстань проти «риб'ячого ока» — 🥈 (математика й рендер, але класичний туторіал).
-- Двері в клітині зі станами open/opening/closing/closed і автозакриттям, що не зачиняє на гравцеві — 📎.
-- Pushwall: одна стіна за раз, перевірка вільної клітини позаду, лічильник таємниць — 🌱.
+- Двері в клітині зі станами open/opening/closing/closed і автозакриттям, що не зачиняє на гравцеві — 🌳.
+- Pushwall: одна стіна за раз, перевірка вільної клітини позаду, лічильник таємниць — ☘️.
 - Зони підлоги, зʼєднані відчиненими дверима, — звук іде лише по зʼєднаних зонах — 🥉 (union/flood по графу зон).
-- Use на клітину попереду: одна кнопка, поведінка за типом тайла — 🌱.
-- Статистика рівня: % вбитих / таємниць / скарбів і par-час — 🌱.
-- Мапа з двох шарів (стіни + обʼєкти) у txt/масиві 64×64 — 📎.
+- Use на клітину попереду: одна кнопка, поведінка за типом тайла — ☘️.
+- Статистика рівня: % вбитих / таємниць / скарбів і par-час — ☘️.
+- Мапа з двох шарів (стіни + обʼєкти) у txt/масиві 64×64 — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `orientation-state` · `impassable-cells` · `key-and-door` · `hp-damage` · `item-pickup` · `inventory` · `projectile-shot` (умовно, постріли hitscan) · `line-of-sight-attack` · `melee-vs-ranged` (ніж/пес) · `chase-player` · `enemy-patrol` · `reach-exit` · `sequential-levels` · `event-points` · `extra-life-threshold` · `player-death` · `difficulty-levels` · `save-game` · `end-screen` · `status-panel` · `gui-render` · `player-camera` · `time-bonus` (par).
 - **Нема** → пропозиції карток:
   - `+grid-raycast` «Псевдо-3D рейкаст по сітці (DDA)» · interface/render · 🥈 · слоти {fov, textures}.
-  - `+sliding-door` «Двері в клітині, що відʼїжджають» · entities/state · 📎.
-  - `+auto-close-door` «Автозакриття дверей, якщо проріз вільний» · entities/state · 🌱 · слот {ticks}.
-  - `+secret-pushwall` «Таємна стіна, що зсувається на N клітин» · entities/interaction · 🌱 · слот {n}.
-  - `+use-key-front-tile` «Кнопка Use діє на клітину попереду» · interface/input · 🌱.
+  - `+sliding-door` «Двері в клітині, що відʼїжджають» · entities/state · 🌳.
+  - `+auto-close-door` «Автозакриття дверей, якщо проріз вільний» · entities/state · ☘️ · слот {ticks}.
+  - `+secret-pushwall` «Таємна стіна, що зсувається на N клітин» · entities/interaction · ☘️ · слот {n}.
+  - `+use-key-front-tile` «Кнопка Use діє на клітину попереду» · interface/input · ☘️.
   - `+sound-areas` «Зони, зʼєднані відчиненими дверима, для звуку» · entities/ai · 🥉.
-  - `+ambush-flag` «Ворог реагує лише на погляд» · entities/ai · 🌱.
-  - `+blocking-decor` «Декор займає клітину / не займає» · entities/collision · 🌱.
-  - `+level-ratios` «% вбитих / таємниць / скарбів наприкінці» · game-logic/score · 🌱.
-  - `+par-time` «Еталонний час рівня з бонусом» · game-logic/score · 🌱.
-  - `+secret-exit` «Альтернативний вихід на таємний рівень» · levels/progression · 🌱.
-  - `+restart-with-pistol` «Смерть → рівень заново з базовим спорядженням» · game-logic/death · 🌱.
+  - `+ambush-flag` «Ворог реагує лише на погляд» · entities/ai · ☘️.
+  - `+blocking-decor` «Декор займає клітину / не займає» · entities/collision · ☘️.
+  - `+level-ratios` «% вбитих / таємниць / скарбів наприкінці» · game-logic/score · ☘️.
+  - `+par-time` «Еталонний час рівня з бонусом» · game-logic/score · ☘️.
+  - `+secret-exit` «Альтернативний вихід на таємний рівень» · levels/progression · ☘️.
+  - `+restart-with-pistol` «Смерть → рівень заново з базовим спорядженням» · game-logic/death · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:use(tile)` — гравець натиснув Use на клітину попереду (Wolf3D, DOOM, Grimrock-кнопки).

@@ -92,23 +92,23 @@ date: 2026-11-02
 - Осі варіацій: **тригер посадки: сусідство / наїзд на клітину / кнопка** · **місткість: 1 / N місць / кілька вагонів** · **що вирішує, хто сяде: перший сусід / колір / порядок** · **колія: одна без перетинів / з мостами / з телепортами**.
 
 ## Цікавинки для курсу
-- Шлях-колія drag-ом з відкатом (backtrack) і забороною самоперетину — 📎 (картка `+path-drawing`).
-- Посадка/висадка за **сусідством** під час руху: перевірка 4 сусідів кожного вагона на кожному кроці — 📎.
+- Шлях-колія drag-ом з відкатом (backtrack) і забороною самоперетину — 🌳 (картка `+path-drawing`).
+- Посадка/висадка за **сусідством** під час руху: перевірка 4 сусідів кожного вагона на кожному кроці — 🌳.
 - Обмежена місткість + кольори будинків → маршрут як задача «підбери й довези» — 🥉 (модель стану вагонів).
 - Розвʼязувач рівня: DFS по шляхах із симуляцією посадок (простір шляхів величезний) — 🥇.
-- Слизькі місця: стан вагона змінюється після пасажира — 🌱.
-- Червоточини, що переносять малювання шляху (не гравця) — 📎.
+- Слизькі місця: стан вагона змінюється після пасажира — ☘️.
+- Червоточини, що переносять малювання шляху (не гравця) — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click`, `hover-highlight` (ввід) · `reach-exit` (вихід) · `collect-all` (усі прибульці) · `satisfy-constraints`, `completion-detection` · `teleport-pair` (червоточини) · `impassable-cells` · `level-select`, `level-unlock`, `sequential-levels`, `save-progress` · `game-screen`, `main-menu`, `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+path-drawing` «Малювання шляху drag-ом по клітинах» · interface/input · 📎 — уже з Flow Free; тут слот {self_cross: false}.
-  - `+path-cut` «Відкат шляху до клітини» · entities/legality · 📎 — з Flow Free.
-  - `+undo-redo` «Undo ходів гравця» · game-logic · 📎.
+  - `+path-drawing` «Малювання шляху drag-ом по клітинах» · interface/input · 🌳 — уже з Flow Free; тут слот {self_cross: false}.
+  - `+path-cut` «Відкат шляху до клітини» · entities/legality · 🌳 — з Flow Free.
+  - `+undo-redo` «Undo ходів гравця» · game-logic · 🌳.
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉.
-  - `+adjacent-transfer` «Посадка/висадка за сусідством» · entities/interact · 📎 · слоти {neighborhood: 4|8, priority: first|color}.
-  - `+carriage-capacity` «Місткість носія» · entities/state · 🌱 · слот {seats} (дитина `inventory-limit` для сутності, не гравця).
-  - `+seat-taint` «Місце псується після пасажира» · entities/state · 🌱.
+  - `+adjacent-transfer` «Посадка/висадка за сусідством» · entities/interact · 🌳 · слоти {neighborhood: 4|8, priority: first|color}.
+  - `+carriage-capacity` «Місткість носія» · entities/state · ☘️ · слот {seats} (дитина `inventory-limit` для сутності, не гравця).
+  - `+seat-taint` «Місце псується після пасажира» · entities/state · ☘️.
   - `+run-simulation` «План → запуск симуляції» · game-logic · 🥉 · слоти {auto_start, step, speed} — спільне з Railbound.
 
 ## Пропозиції до словників

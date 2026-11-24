@@ -115,7 +115,7 @@ date: 2026-11-09
 - Сенсор → провід → штовхач: мінімальна сигнальна логіка на клітинах — 🥈.
 - Зварювання сусідів у звʼязну групу (union-find) і перевірка форми продукту з точністю до зсуву — 🥈.
 - Гравітація для груп кубиків: група падає, якщо жоден кубик не має опори — 🥉.
-- Три метрики + гістограма спільноти — 📎 / 🥉.
+- Три метрики + гістограма спільноти — 🌳 / 🥉.
 - 2D-зріз гри (вид збоку або згори) як учбовий проєкт замість 3D — 🥉.
 
 ## Мапа на каталог
@@ -124,9 +124,9 @@ date: 2026-11-09
   - `+block-placement-program` «Програма = розстановка механізмів» · game-logic/program · 🥈.
   - `+sensor-signal-wire` «Сенсор і провід передають сигнал» · entities/interact · 🥈; `+signal-actuator` «Виконавець діє за сигналом» · 🥉.
   - `+weld-adjacent` «Зварювання сусідніх блоків назавжди» · entities/interact · 🥉.
-  - `+block-rotator` · entities/move · 🥉; `+vertical-lifter` · entities/move · 📎; `+retractable-blocker` · entities/state · 📎; `+laser-cutter` · entities/interact · 📎.
+  - `+block-rotator` · entities/move · 🥉; `+vertical-lifter` · entities/move · 🌳; `+retractable-blocker` · entities/state · 🌳; `+laser-cutter` · entities/interact · 🌳.
   - `+input-respawn`, `+molecule-match-output`, `+collision-halt`, `+solution-metrics`, `+metric-histograms` (запропоновано в Opus Magnum/SpaceChem).
-  - `+sandbox-mode` · 📎; `+first-person-builder` · interface/render · 👑 (3D); `+audio-logs` · 🌱.
+  - `+sandbox-mode` · 🌳; `+first-person-builder` · interface/render · 👑 (3D); `+audio-logs` · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:signal(sensor)` — сенсор подав сигнал (подія сигнальної мережі).

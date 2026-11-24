@@ -112,29 +112,29 @@ date: 2026-11-09
   - **позиція**: фасінг (FFT) / overwhelm без фасінгу (BB).
 
 ## Цікавинки для курсу
-- Вільний удар при виході з ZoC з утриманням на місці — 📎 (подія на `leave` і переривання руху).
-- Спільна черга ініціативи, що перераховується з AP і втоми щораунду — 📎.
-- AP + втома: два ресурси на кожну дію, втома відновлюється частково — 🌱.
+- Вільний удар при виході з ZoC з утриманням на місці — 🌳 (подія на `leave` і переривання руху).
+- Спільна черга ініціативи, що перераховується з AP і втоми щораунду — 🌳.
+- AP + втома: два ресурси на кожну дію, втома відновлюється частково — ☘️.
 - Мораль як автомат станів (впевнений → вагається → тікає) з тригерами від подій поруч і ланцюговою панікою — 🥉.
-- Броня двома пулами (голова/тіло), що поглинає першою — 🌱.
-- Overwhelm: бонус за кожного попереднього атакувальника тієї ж цілі — 🌱.
+- Броня двома пулами (голова/тіло), що поглинає першою — ☘️.
+- Overwhelm: бонус за кожного попереднього атакувальника тієї ж цілі — ☘️.
 - Світова мапа з контрактами, зарплатою й їжею — 🥈.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ стрільці без ZoC і без пострілів у ZoC · `impassable-cells`, `floor-types` ↔ болото, ліс · `height-levels` ↔ висота з бонусами · `status-effects` ↔ оглушення, вагання · `permadeath` · `unit-xp-skills` ↔ рівні й перки · `inventory-items` · `shop-between-levels` ↔ крамниці міст · `world-map` · `difficulty-levels` · `save-game` · `fog-of-war` ↔ дальність огляду · `threat-range`, `reachable-highlight`, `path-preview` · `message-log`.
 - **Нема** → пропозиції карток:
   - `+zone-of-control` (уже в корпусі) зі слотом {effect: free_attack, hold_on_hit}.
-  - `+reaction-attack` «Атака-реакція» · entities/combat · 📎 — вільний удар, spearwall, riposte.
+  - `+reaction-attack` «Атака-реакція» · entities/combat · 🌳 — вільний удар, spearwall, riposte.
   - `+action-points`, `+hit-chance`, `+retaliation`, `+injury-table` — як у корпусі.
-  - `+fatigue-pool` «Втома» · entities/state · 🌱 · слот {max_by_armor, recover}.
-  - `+initiative-queue` «Спільна черга ініціативи» · game-logic/opponent · 📎.
+  - `+fatigue-pool` «Втома» · entities/state · ☘️ · слот {max_by_armor, recover}.
+  - `+initiative-queue` «Спільна черга ініціативи» · game-logic/opponent · 🌳.
   - `+morale-states` «Мораль і втеча» · entities/state · 🥉 · слот {states, triggers, spread}.
-  - `+overwhelm-bonus` «Бонус за повторну атаку цілі» · entities/combat · 🌱.
-  - `+head-body-hitzones` «Зони влучання» · entities/combat · 🌱.
-  - `+armor-pools` «Броня як окремий пул» · entities/state · 🌱.
-  - `+shieldwall-stack` «Стіна щитів» · entities/combat · 🌱 — бонус за сусідів у тому ж стані.
-  - `+ironman-save` «Ironman» · game-logic/save · 🌱.
-  - `+mercenary-wages` «Утримання загону» · game-logic/economy · 📎.
+  - `+overwhelm-bonus` «Бонус за повторну атаку цілі» · entities/combat · ☘️.
+  - `+head-body-hitzones` «Зони влучання» · entities/combat · ☘️.
+  - `+armor-pools` «Броня як окремий пул» · entities/state · ☘️.
+  - `+shieldwall-stack` «Стіна щитів» · entities/combat · ☘️ — бонус за сусідів у тому ж стані.
+  - `+ironman-save` «Ironman» · game-logic/save · ☘️.
+  - `+mercenary-wages` «Утримання загону» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:leave_zone` / `+trigger:enter_zone` — вихід із / вхід у зону іншої сутності (ZoC, spearwall).

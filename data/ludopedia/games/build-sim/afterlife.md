@@ -131,31 +131,31 @@ date: 2026-11-09
   - **маршрут:** коротший краще / довший краще — та сама метрика з різним знаком.
 
 ## Цікавинки для курсу
-- Два дзеркальні поля з однаковими спорудами й інвертованими знаками оцінок — 📎 (одна функція, параметр «царство»).
+- Два дзеркальні поля з однаковими спорудами й інвертованими знаками оцінок — 🌳 (одна функція, параметр «царство»).
 - Vibes: сума аур із радіусом і знаком над сіткою, що гальмує або пришвидшує ріст — 🥉.
 - Ефективність клітини як сума 4 балів → оцінка A–F — 🥉.
 - Маршрут душі: Ворота → дорога → ≤ 3 клітини по прямій → зона свого кольору, SUMA-порядок доль — 🥇 (пошук шляху з обмеженням і чергою цілей).
-- Тенети як комбінаторика 4 × 2 × 2 = 16 вірувань, що визначають маршрут — 📎.
+- Тенети як комбінаторика 4 × 2 × 2 = 16 вірувань, що визначають маршрут — 🌳.
 - Річний цикл: дохід за душі × SOUL Rate, утримання дороги 4^⌊log W⌋, дві схеми позик — 🥉.
-- Bad Things і будівлі-«ліки» з радіусом захисту, привʼязані до 5 чуттів — 📎.
+- Bad Things і будівлі-«ліки» з радіусом захисту, привʼязані до 5 чуттів — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `multi-cell-size` (споруди до 7×7) · `coverage-area` (vibes і радіус захисту дарів) · `connectivity-check` (дороги, колія до порталу) · `round-currency` (Pennies) · `cell-transform` (еволюція, покинуте → скеля) · `spawn-random-cell` (Bad Things) · `difficulty-levels` · `game-pause` · `save-game` · `map-window` · `tutorial-window` · `cheat-codes` · `level-select` (сценарії).
 - **Нема** → пропозиції карток:
-  - `+realm-mirror` «Два поля з інвертованими правилами» · game-logic · 📎.
+  - `+realm-mirror` «Два поля з інвертованими правилами» · game-logic · 🌳.
   - `+zone-evolution` «Клітина росте стадіями за ефективністю» · entities/state · 🥉 · слоти {stages, threshold}.
   - `+vibes-aura` «Аура ± з радіусом над сіткою» · game-logic · 🥉 · слоти {strength, radius, sign}.
-  - `+adjacency-score` «Очки за типи сусідів» · game-logic/score · 📎.
-  - `+walk-distance-score` «Оцінка за довжиною шляху» · game-logic · 📎.
+  - `+adjacency-score` «Очки за типи сусідів» · game-logic/score · 🌳.
+  - `+walk-distance-score` «Оцінка за довжиною шляху» · game-logic · 🌳.
   - `+soul-routing` «Агенти самі йдуть до цілей свого типу» · entities/move · 🥇.
   - `+worker-economy` «Персонал: імпорт vs свій, безробіття → бунт» · game-logic/economy · 🥉.
-  - `+balance-slider` «Слайдер балансу клітини» · interface/input · 🌱.
-  - `+lock-growth` «Замкнути стадію клітини за плату» · game-logic · 🌱.
-  - `+bank-loan` «Позика з терміном» · game-logic/economy · 📎.
-  - `+disasters` · `+disaster-protection-radius` «Будівля-щит від своєї катастрофи» · entities/spawn · 📎.
-  - `+population-milestone-reward` «Дар за поріг населення» · game-logic · 🌱.
-  - `+planet-influence` «Купити вплив на джерело агентів» · game-logic · 📎.
-  - `+overflow-buffer` «Буфер переповнення, що вибухає» · entities/state · 🌱.
+  - `+balance-slider` «Слайдер балансу клітини» · interface/input · ☘️.
+  - `+lock-growth` «Замкнути стадію клітини за плату» · game-logic · ☘️.
+  - `+bank-loan` «Позика з терміном» · game-logic/economy · 🌳.
+  - `+disasters` · `+disaster-protection-radius` «Будівля-щит від своєї катастрофи» · entities/spawn · 🌳.
+  - `+population-milestone-reward` «Дар за поріг населення» · game-logic · ☘️.
+  - `+planet-influence` «Купити вплив на джерело агентів» · game-logic · 🌳.
+  - `+overflow-buffer` «Буфер переповнення, що вибухає» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+cond:field` — значення поля над сіткою в клітині (vibes, заряд) порівняно з порогом.

@@ -115,29 +115,29 @@ date: 2026-11-09
 - **Осі варіацій:** звʼязок мапи й слова (війська = ліміт довжини / без ліміту) · набір літер (спільний / окремий) · нічия (швидкість / мовний тайбрейк) · підкріплення (за територію / за очки).
 
 ## Цікавинки для курсу
-- Граф територій: сусідство, перевірка «атакувати можна лише сусіда», перемога = всі вершини — 🌱.
+- Граф територій: сусідство, перевірка «атакувати можна лише сусіда», перемога = всі вершини — ☘️.
 - Сварка: найдорожче слово ≤ k літер з 8 плиток по словнику (перебір підмножин або індекс анаграм) — 🥉.
 - AI-генерали з профілями: обмеження словника, затримка відповіді, свідомі помилки, тактика вибору цілі — 🥈.
-- Наслідки бою: перевести n−1, звести до 1, полонені для андердога — 📎.
-- Шкала скарбу і бонусний солдат, слово глядача з анаграмним бонусом — 📎.
+- Наслідки бою: перевести n−1, звести до 1, полонені для андердога — 🌳.
+- Шкала скарбу і бонусний солдат, слово глядача з анаграмним бонусом — 🌳.
 - Тайбрейк за часом подачі (мітка часу, сервер в онлайні) — 🥉.
 
 ## Мапа на каталог
 - Є: `ai-opponent` ↔ 9 генералів; `turn-enforcement` ↔ черга ходів; `word-validation` ↔ словник Collins; `event-points` ↔ таблиця вартостей літер; `move-timer` ↔ таймерні сварки; `online-multiplayer`; `mode-select` + `match-setup`; `sequential-levels` ↔ Domination; `leaderboard`, `achievements-window`, `tutorial-window`, `game-screen`, `end-screen`, `map-window`.
 - **Нема** → пропозиції карток:
   - `+word-duel` «Двобій словами на однакових літерах» · game-logic/opponent · 🥉.
-  - `+troops-cap-word-length` «Розмір армії = макс. довжина слова» · game-logic/constraints · 🌱.
-  - `+shared-letter-rack` «Обом гравцям ті самі плитки» · entities/state · 🌱.
-  - `+speed-tiebreak` «Нічию вирішує швидкість подачі» · game-logic/opponent · 📎.
-  - `+territory-reinforcements` «Підкріплення за території в кінці ходу» · game-logic/economy · 📎.
-  - `+troop-transfer` «Перекинути війська на сусідню свою територію» · entities/move · 🌱.
-  - `+prisoners-capture` «Переможець-андердог забирає солдатів» · game-logic/economy · 📎.
-  - `+treasure-meter` «Шкала дій → бонусний юніт» · game-logic/economy · 📎.
+  - `+troops-cap-word-length` «Розмір армії = макс. довжина слова» · game-logic/constraints · ☘️.
+  - `+shared-letter-rack` «Обом гравцям ті самі плитки» · entities/state · ☘️.
+  - `+speed-tiebreak` «Нічию вирішує швидкість подачі» · game-logic/opponent · 🌳.
+  - `+territory-reinforcements` «Підкріплення за території в кінці ходу» · game-logic/economy · 🌳.
+  - `+troop-transfer` «Перекинути війська на сусідню свою територію» · entities/move · ☘️.
+  - `+prisoners-capture` «Переможець-андердог забирає солдатів» · game-logic/economy · 🌳.
+  - `+treasure-meter` «Шкала дій → бонусний юніт» · game-logic/economy · 🌳.
   - `+spectator-word` «Глядач грає на чужих літерах за бонус» · game-logic/opponent · 🥉.
-  - `+anagram-bonus` «Бонус за використання всіх літер» · game-logic/score · 🌱.
+  - `+anagram-bonus` «Бонус за використання всіх літер» · game-logic/score · ☘️.
   - `+ai-personalities` «AI з характерами й профілями» · game-logic/opponent · 🥈.
-  - `+medal-rank` «Медаль за партію» · interface/results · 🌱.
-  - `+ai-takeover-on-quit` «AI замінює гравця, що вийшов» · game-logic/opponent · 📎.
+  - `+medal-rank` «Медаль за партію» · interface/results · ☘️.
+  - `+ai-takeover-on-quit` «AI замінює гравця, що вийшов» · game-logic/opponent · 🌳.
   - `+territory-capture`, `+letter-value-scoring` — уже пропоновані іншими файлами.
 
 ## Пропозиції до словників

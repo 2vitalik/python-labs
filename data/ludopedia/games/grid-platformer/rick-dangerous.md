@@ -106,22 +106,22 @@ date: 2026-11-09
 - Осі: **видимість пастки** (видно / прихована / фейкова); **на кого діє пастка** (лише гравець / усі); **вибух** (лише руйнує / відкидає блоки); **набої** (фіксовано / поповнюються ящиками).
 
 ## Цікавинки для курсу
-- Прихована клітина-тригер, що запускає шкоду в інших клітинах (таблиця тригер → ефект) — 📎.
-- Пастка вбиває і ворогів: заманити ворога на тригер — 🌱.
-- Вибух відкидає блоки, які вбивають гравця — 📎.
-- Дія = кнопка + напрямок (одна кнопка — три дії) — 🌱.
-- Обмежені набої з поповненням ящиками — 🌱.
-- Валун, що женеться за гравцем через екран — 📎.
+- Прихована клітина-тригер, що запускає шкоду в інших клітинах (таблиця тригер → ефект) — 🌳.
+- Пастка вбиває і ворогів: заманити ворога на тригер — ☘️.
+- Вибух відкидає блоки, які вбивають гравця — 🌳.
+- Дія = кнопка + напрямок (одна кнопка — три дії) — ☘️.
+- Обмежені набої з поповненням ящиками — ☘️.
+- Валун, що женеться за гравцем через екран — 🌳.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `ladder-climb` · `projectile-shot` · `bomb-fuse`, `explode-area`, `destructible-blocks` · `push-object` (палиця, ?) · `touch-death`, `environment-death`, `player-death` · `item-pickup`, `inventory-items` · `chase-player`, `enemy-patrol` · `respawn`, `checkpoint` (?) · `event-points` · `sequential-levels` · `status-panel`, `game-screen`, `game-pause` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+hidden-trigger-trap` «Прихована клітина-тригер запускає пастку в інших клітинах» · entities/interact · 📎 · слот {trigger, cells, effect}.
-  - `+trap-kills-enemies` «Пастки діють на всіх сутностей» · entities/interact · 🌱.
-  - `+blast-flings-blocks` «Вибух відкидає блоки як снаряди» · entities/combat · 📎.
-  - `+fire-plus-direction` «Дія = вогонь + напрямок» · interface/input · 🌱.
-  - `+limited-ammo-refill` «Ліміт набоїв з поповненням підбиранням» · entities/state · 🌱.
-  - `+rolling-boulder-chase` «Валун котиться за гравцем» · entities/move · 📎.
+  - `+hidden-trigger-trap` «Прихована клітина-тригер запускає пастку в інших клітинах» · entities/interact · 🌳 · слот {trigger, cells, effect}.
+  - `+trap-kills-enemies` «Пастки діють на всіх сутностей» · entities/interact · ☘️.
+  - `+blast-flings-blocks` «Вибух відкидає блоки як снаряди» · entities/combat · 🌳.
+  - `+fire-plus-direction` «Дія = вогонь + напрямок» · interface/input · ☘️.
+  - `+limited-ammo-refill` «Ліміт набоїв з поповненням підбиранням» · entities/state · ☘️.
+  - `+rolling-boulder-chase` «Валун котиться за гравцем» · entities/move · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:enter_hidden(a, cell)` — сутність стала на приховану клітину-тригер (Rick Dangerous, Prince of Persia, Spelunky).

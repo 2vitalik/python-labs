@@ -101,27 +101,27 @@ date: 2026-11-09
   - **наслідок шкоди**: HP / **два пороги: відкинути (disrupt) або знищити**.
 
 ## Цікавинки для курсу
-- Скоринг клітин з правилом «спільна клітина = 0» і переможцем ходу за більшістю — 🌱.
-- Правило ряду призову «лише в стовпчику, де вже є твоя мініатюра» — 🌱 (перевірка стовпчика + стеку).
-- Масовий наказ shift/strike на всю армію двічі за хід — 📎 (розвʼязання по клітинах у порядку гравця).
-- Пул кубиків = сума Power у клітині + ручний розподіл шкоди між ворогами — 📎.
-- Два пороги шкоди: Defense → disrupt з переставлянням у порожню клітину, Life → знищення — 📎.
-- Очки призову = сума кубиків ініціативи + 2 за кожну свою втрату (catch-up) — 🌱.
-- Best-of-turns: гра — серія міні-раундів до 6 перемог — 🌱.
+- Скоринг клітин з правилом «спільна клітина = 0» і переможцем ходу за більшістю — ☘️.
+- Правило ряду призову «лише в стовпчику, де вже є твоя мініатюра» — ☘️ (перевірка стовпчика + стеку).
+- Масовий наказ shift/strike на всю армію двічі за хід — 🌳 (розвʼязання по клітинах у порядку гравця).
+- Пул кубиків = сума Power у клітині + ручний розподіл шкоди між ворогами — 🌳.
+- Два пороги шкоди: Defense → disrupt з переставлянням у порожню клітину, Life → знищення — 🌳.
+- Очки призову = сума кубиків ініціативи + 2 за кожну свою втрату (catch-up) — ☘️.
+- Best-of-turns: гра — серія міні-раундів до 6 перемог — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ shift на 1 ортогонально · `spawn-points` ↔ портал і ряд призову · `hp-damage` ↔ Defense/Life · `event-points` ↔ +1 за знищену мініатюру · `hot-seat`, `turn-enforcement`, `match-setup`, `codex-window`.
 - **Нема** → пропозиції карток:
-  - `+key-cell-scoring` «Очки за утримання клітин» · game-logic/score · 🌱 · слот {cell_values}.
-  - `+contested-cell-null` «Спірна клітина не рахується» · game-logic/score · 🌱.
-  - `+territory-capture` (спільна з territory-іграми) · `+round-win-track` «Перемога за кількістю виграних раундів» · game-logic/win · 🌱 · слот {target: 6}.
-  - `+spawn-row-column-rule` «Призов лише в стовпчик зі своєю фігурою» · entities/spawn · 🌱.
-  - `+initiative-spawn-points` / `+catch-up-spawn-bonus` «Очки призову з кубиків + бонус за втрати» · game-logic/economy · 🌱.
-  - `+cell-stacking-limit` «Ліміт фігур у клітині» · entities/legality · 🌱 · слот {per_side: 4, total: 8}.
-  - `+mass-shift-or-strike` «Один наказ для всієї армії» · game-logic/opponent · 📎.
-  - `+cell-melee-pool` + `+damage-allocation` «Пул клітини і розподіл шкоди» · entities/combat · 📎.
-  - `+disrupt-vs-destroy` «Два пороги шкоди» · entities/combat · 📎.
-  - `+deathblow` «Знищений бʼє у відповідь (лише у фазах першого)» · entities/combat · 🌱.
+  - `+key-cell-scoring` «Очки за утримання клітин» · game-logic/score · ☘️ · слот {cell_values}.
+  - `+contested-cell-null` «Спірна клітина не рахується» · game-logic/score · ☘️.
+  - `+territory-capture` (спільна з territory-іграми) · `+round-win-track` «Перемога за кількістю виграних раундів» · game-logic/win · ☘️ · слот {target: 6}.
+  - `+spawn-row-column-rule` «Призов лише в стовпчик зі своєю фігурою» · entities/spawn · ☘️.
+  - `+initiative-spawn-points` / `+catch-up-spawn-bonus` «Очки призову з кубиків + бонус за втрати» · game-logic/economy · ☘️.
+  - `+cell-stacking-limit` «Ліміт фігур у клітині» · entities/legality · ☘️ · слот {per_side: 4, total: 8}.
+  - `+mass-shift-or-strike` «Один наказ для всієї армії» · game-logic/opponent · 🌳.
+  - `+cell-melee-pool` + `+damage-allocation` «Пул клітини і розподіл шкоди» · entities/combat · 🌳.
+  - `+disrupt-vs-destroy` «Два пороги шкоди» · entities/combat · 🌳.
+  - `+deathblow` «Знищений бʼє у відповідь (лише у фазах першого)» · entities/combat · ☘️.
   - `+combat-dice-symbols` · `+blade-face-abilities` «грань-тригер здібності» · `+aspect-cost` · `+graveyard-resource` · `+warband-limit` · `+initiative-roll` · `+summon-creature`.
 
 ## Пропозиції до словників

@@ -89,10 +89,10 @@ date: 2026-11-09
 - **Осі варіацій**: асиметрія ролей (одна гра — дві різні дії) · джерело хаосу (кубик / мішок / суперник) · що рахується (лінія N в ряд / паліндром / група) · симетрія матчу (обмін ролями / одночасні дошки зі спільним потоком).
 
 ## Цікавинки для курсу
-- Підрахунок усіх паліндромних відрізків у рядку з урахуванням порожніх — 🌱 (класична задача на рядки; оптимізація — 📎).
-- Хід «тура» по спільних фішках + пас — 🌱.
-- Мішок з відомим складом і лічильник кольорів, що лишились — 🌱.
-- Дві ролі з різними наборами дій і обмін ними між раундами — 📎.
+- Підрахунок усіх паліндромних відрізків у рядку з урахуванням порожніх — ☘️ (класична задача на рядки; оптимізація — 🌳).
+- Хід «тура» по спільних фішках + пас — ☘️.
+- Мішок з відомим складом і лічильник кольорів, що лишились — ☘️.
+- Дві ролі з різними наборами дій і обмін ними між раундами — 🌳.
 - AI для Порядку (жадібний: максимум приросту очок) і для Хаосу (мінімум), повний — expectimax з вузлами кольору — 🥇.
 - Одночасні дві партії зі спільним випадковим потоком (Abstract Play) — 🥈.
 
@@ -100,8 +100,8 @@ date: 2026-11-09
 - Є: `cursor-place` ↔ Хаос ставить фішку · `piece-move-patterns` ↔ хід Порядку як тура · `cell-click`, `drag-drop-piece` · `legal-move-highlight`, `selection-highlight`, `last-move-highlight` · `pass-turn` ↔ пас Порядку · `next-queue` ↔ витягнута фішка · `remaining-counter` ↔ скільки лишилось кожного кольору · `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-greedy`, `ai-minimax` · `simultaneous-versus` ↔ дві дошки Abstract Play · `async-multiplayer` · `field-size-picker`, `match-setup` · `game-screen`, `main-menu`, `end-screen`, `help-window` · `state-as-data`, `unit-tests`.
 - Наявні пропозиції корпусу: `+tile-bag-draw` · `+asymmetric-roles` (тут два гравці, ролі міняються) · `+side-swap-match` (матч з обміном сторін) · `+ai-expectimax` (див. [einstein-wurfelt-nicht](einstein-wurfelt-nicht.md)).
 - **Нема** → пропозиції карток:
-  - `+palindrome-scoring` «Очки за кожен паліндромний відрізок у рядках і стовпцях» · game-logic/score · 📎 · слоти {min_len: 2, overlaps: counted}.
-  - `+shared-random-stream` «Обидва гравці отримують ту саму послідовність випадкових фішок» · game-logic/opponent · 📎 — Abstract Play Entropy, родич `simultaneous-versus`.
+  - `+palindrome-scoring` «Очки за кожен паліндромний відрізок у рядках і стовпцях» · game-logic/score · 🌳 · слоти {min_len: 2, overlaps: counted}.
+  - `+shared-random-stream` «Обидва гравці отримують ту саму послідовність випадкових фішок» · game-logic/opponent · 🌳 — Abstract Play Entropy, родич `simultaneous-versus`.
 
 ## Пропозиції до словників
 - `+effect:draw_tile` — підтверджую (isle-of-skye, the-duke): витягти фішку з мішка.

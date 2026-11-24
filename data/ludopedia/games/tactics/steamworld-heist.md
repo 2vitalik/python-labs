@@ -108,11 +108,11 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Ручний приціл з трасуванням променя і відбиттями від стін сітки — 🥉 (DDA/відрізки + відбиття за нормаллю).
-- Рух+дія або спринт без дії — два радіуси BFS на одній сітці — 📎.
-- Теги зброї як дані (`no_ricochet`, `pierces_cover`, `no_shoot_after_move`, `friendly_fire`) — 🌱 (`state-as-data`).
-- Руйноване укриття з HP, яке поглинає кулю — 📎.
-- Аура «натхнення» в радіусі клітин — 🌱.
-- Капелюх як колекційний предмет за влучання в зону голови (хітбокс частини тіла) — 📎.
+- Рух+дія або спринт без дії — два радіуси BFS на одній сітці — 🌳.
+- Теги зброї як дані (`no_ricochet`, `pierces_cover`, `no_shoot_after_move`, `friendly_fire`) — ☘️ (`state-as-data`).
+- Руйноване укриття з HP, яке поглинає кулю — 🌳.
+- Аура «натхнення» в радіусі клітин — ☘️.
+- Капелюх як колекційний предмет за влучання в зону голови (хітбокс частини тіла) — 🌳.
 - Процедурний корабель з кімнат-модулів — 🥈.
 
 ## Мапа на каталог
@@ -120,19 +120,19 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+manual-aim` «Ручне прицілювання під кутом» · entities/combat · 🥉.
   - `+ricochet-ballistics` (повтор з Hard West) — тут базова, не здібність.
-  - `+laser-sight` «Лінія прицілу з відбиттями» · interface/hud · 📎.
-  - `+move-or-sprint` «Рух+дія або далекий рух без дії» · entities/legality · 📎.
-  - `+no-shoot-after-move` «Зброя, що не стріляє після руху» · entities/legality · 🌱.
+  - `+laser-sight` «Лінія прицілу з відбиттями» · interface/hud · 🌳.
+  - `+move-or-sprint` «Рух+дія або далекий рух без дії» · entities/legality · 🌳.
+  - `+no-shoot-after-move` «Зброя, що не стріляє після руху» · entities/legality · ☘️.
   - `+cover-system` / `+flanking` (повтор з XCOM) — тут flanking = бонус у спину.
-  - `+destructible-cover` «Укриття з HP» · entities/combat · 📎.
-  - `+hat-shot-collectible` «Збитий з ворога предмет-колекція» · entities/interact · 🌱.
-  - `+loot-swag-bags` «Здобич на рівні видається після місії» · game-logic/economy · 🌱.
-  - `+free-action-items` «Предмет як вільна дія» · entities/state · 🌱.
-  - `+once-per-mission-items` «Заряди предмета на місію» · entities/state · 🌱.
-  - `+pierce-flags` «Куля пробиває укриття / бійців» · entities/combat · 🌱.
-  - `+friendly-fire` «Вибух шкодить своїм» · entities/combat · 🌱.
-  - `+adjacency-aura` «Аура бонусу в радіусі клітин» · entities/state · 🌱.
-  - `+new-game-plus` «Нова гра зі збереженим прогресом» · levels/progression · 🌱.
+  - `+destructible-cover` «Укриття з HP» · entities/combat · 🌳.
+  - `+hat-shot-collectible` «Збитий з ворога предмет-колекція» · entities/interact · ☘️.
+  - `+loot-swag-bags` «Здобич на рівні видається після місії» · game-logic/economy · ☘️.
+  - `+free-action-items` «Предмет як вільна дія» · entities/state · ☘️.
+  - `+once-per-mission-items` «Заряди предмета на місію» · entities/state · ☘️.
+  - `+pierce-flags` «Куля пробиває укриття / бійців» · entities/combat · ☘️.
+  - `+friendly-fire` «Вибух шкодить своїм» · entities/combat · ☘️.
+  - `+adjacency-aura` «Аура бонусу в радіусі клітин» · entities/state · ☘️.
+  - `+new-game-plus` «Нова гра зі збереженим прогресом» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:aimed(shot, angle)` — гравець задав кут пострілу (відрізняти від `input(target_cell)`).

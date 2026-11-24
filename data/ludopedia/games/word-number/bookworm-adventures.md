@@ -112,25 +112,25 @@ date: 2026-11-09
 - **Осі варіацій:** сусідство (обовʼязкове / ні) · результат слова (очки / шкода / лікування) · відповідь світу (вогонь / хід ворога / шкала real-time) · підсилення (самоцвіт на полі / зілля / пасивний скарб / компаньйон за таймером).
 
 ## Цікавинки для курсу
-- Таблиця ваги літер → шкода слова з порогом появи самоцвіту — 🌱 (одна функція й таблиця).
-- Самоцвіти з ефектами в слові (лікування, підпал, ослаблення, множник) — 📎.
+- Таблиця ваги літер → шкода слова з порогом появи самоцвіту — ☘️ (одна функція й таблиця).
+- Самоцвіти з ефектами в слові (лікування, підпал, ослаблення, множник) — 🌳.
 - Хід ворога зі списку атак: шкода, статус, самолікування, псування плиток — 🥉 (стани на плитках і на героях, комбіновані атаки).
-- Scramble як хід зі штрафом «ворог б'є безкарно» — 🌱.
-- Скарби-модифікатори за літерами/темою слова + ліміт екіпіровки — 📎.
-- Arena: real-time шкала атаки поверх покрокової гри — 📎.
+- Scramble як хід зі штрафом «ворог б'є безкарно» — ☘️.
+- Скарби-модифікатори за літерами/темою слова + ліміт екіпіровки — 🌳.
+- Arena: real-time шкала атаки поверх покрокової гри — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ вибір плиток · `word-validation` ↔ слово в словнику · `hp-damage` ↔ HP Лекса й ворогів · `status-effects` / `temporary-modes` ↔ debuff, підпал, ослаблення · `inventory-items` / `inventory-limit` ↔ зілля з лімітом · `sequential-levels` / `level-unlock` ↔ глави й режими · `save-progress` · `codex-window` ↔ Tome of Knowledge · `mode-select` ↔ міні-ігри · `popup-text` ↔ шкода · `game-screen` · `main-menu` · `end-screen` · `help-window` · `settings-window` · `event-effects`.
 - **Нема** → пропозиції карток:
   - `+word-as-attack`, `+status-tile`, `+board-shuffle-penalty` — див. bookworm.md.
-  - `+letter-weight-damage` «Шкода/очки з ваги літер слова» · game-logic/score · 🌱 · слоти {weights, length_bonus}.
-  - `+gem-tile-effects` «Плитки-самоцвіти з ефектом у слові» · entities/interact · 📎 · слоти {gem: effect, threshold}.
+  - `+letter-weight-damage` «Шкода/очки з ваги літер слова» · game-logic/score · ☘️ · слоти {weights, length_bonus}.
+  - `+gem-tile-effects` «Плитки-самоцвіти з ефектом у слові» · entities/interact · 🌳 · слоти {gem: effect, threshold}.
   - `+enemy-attack-list` «Ворог обирає атаку з видимого списку» · entities/combat · 🥉.
-  - `+equip-loadout` «Екіпіровка обмеженої кількості пасивних бонусів перед рівнем» · game-logic/economy · 📎 · слоти {slots}.
-  - `+periodic-companion` «Помічник з ефектом кожні N ходів» · entities/state · 🌱 · слоти {every}.
-  - `+attack-timer-bar` «Шкала real-time атаки ворога в покроковій грі» · game-logic/opponent · 📎.
-  - `+minigame-rewards` «Міні-ігри як джерело предметів» · levels/progression · 📎.
-  - `+theme-word-bonus` «Бонус за слова теми/з літер» · game-logic/score · 📎.
+  - `+equip-loadout` «Екіпіровка обмеженої кількості пасивних бонусів перед рівнем» · game-logic/economy · 🌳 · слоти {slots}.
+  - `+periodic-companion` «Помічник з ефектом кожні N ходів» · entities/state · ☘️ · слоти {every}.
+  - `+attack-timer-bar` «Шкала real-time атаки ворога в покроковій грі» · game-logic/opponent · 🌳.
+  - `+minigame-rewards` «Міні-ігри як джерело предметів» · levels/progression · 🌳.
+  - `+theme-word-bonus` «Бонус за слова теми/з літер» · game-logic/score · 🌳.
 
 ## Пропозиції до словників
 - `+cond:word_weight` — вага слова (довжина × рідкість) порівняно з порогом (самоцвіти тут, бонус-плитки в bookworm.md).

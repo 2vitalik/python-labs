@@ -102,25 +102,25 @@ date: 2026-11-09
   - **ресурс підсилення**: TP, що росте (Triangle Strategy) / Willpower, що лише витрачається й повертається вбивствами (TBS).
 
 ## Цікавинки для курсу
-- Strength = HP = шкода: дві смуги, два види атаки, вибір «броня чи сила» — 📎.
-- Почергові ходи сторін по одному юніту з кільцевими чергами різної довжини + Pillage — 📎.
-- Willpower з межею Exertion на одну дію (і на шкоду, і на рух) — 🌱.
-- Ріг: спільний пул за вбивства, що роздається будь-кому — 🌱.
+- Strength = HP = шкода: дві смуги, два види атаки, вибір «броня чи сила» — 🌳.
+- Почергові ходи сторін по одному юніту з кільцевими чергами різної довжини + Pillage — 🌳.
+- Willpower з межею Exertion на одну дію (і на шкоду, і на рух) — ☘️.
+- Ріг: спільний пул за вбивства, що роздається будь-кому — ☘️.
 - Варл 2×2: рух, суміжність і досяжність для багатоклітинного юніта — 🥉.
-- Караван: щоденне споживання припасів, морал → стартовий Willpower у бою — 📎.
+- Караван: щоденне споживання припасів, морал → стартовий Willpower у бою — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `multi-cell-size` ↔ варл 2×2 · `legal-move-highlight` + `reachable-highlight` ↔ сині/жовті клітини · `hover-highlight` · `unit-xp-skills` ↔ підвищення за вбивства й Renown · `inventory-items` ↔ предмет героя · `ai-opponent` · `destroy-all-enemies` · `round-currency` + `shop-between-levels` ↔ Renown і торговець · `world-map` · `sequential-levels` ↔ глави · `save-progress` · `online-multiplayer` ↔ Factions · `difficulty-levels` · `placement-screen` · `character-select`.
 - **Нема** → пропозиції карток:
-  - `+strength-is-hp` «HP = сила атаки» · entities/combat · 📎 · слот {formula: str − armor}.
-  - `+armor-break` «Атака по броні окремо від HP» · entities/combat · 📎.
-  - `+willpower-boost` «Ресурс підсилення з межею на дію» · entities/combat · 🌱 · слот {cap: exertion}.
-  - `+alternating-side-turns` «Сторони ходять по одному юніту почергово» · game-logic/opponent · 📎.
-  - `+pillage-mode` «Останній юніт сторони — суперник ходить усіма» · game-logic/opponent · 🌱.
-  - `+kill-reward-pool` «Спільний пул за вбивства (ріг)» · entities/combat · 🌱.
-  - `+injury-days` «Травма на кілька днів кампанії замість смерті» · progression · 🌱.
+  - `+strength-is-hp` «HP = сила атаки» · entities/combat · 🌳 · слот {formula: str − armor}.
+  - `+armor-break` «Атака по броні окремо від HP» · entities/combat · 🌳.
+  - `+willpower-boost` «Ресурс підсилення з межею на дію» · entities/combat · ☘️ · слот {cap: exertion}.
+  - `+alternating-side-turns` «Сторони ходять по одному юніту почергово» · game-logic/opponent · 🌳.
+  - `+pillage-mode` «Останній юніт сторони — суперник ходить усіма» · game-logic/opponent · ☘️.
+  - `+kill-reward-pool` «Спільний пул за вбивства (ріг)» · entities/combat · ☘️.
+  - `+injury-days` «Травма на кілька днів кампанії замість смерті» · progression · ☘️.
   - `+caravan-supplies` «Караван: припаси, морал, люди» · progression · 🥉.
-  - `+story-choices` «Рішення в подіях змінюють ресурси й сюжет» · interface/menus · 📎.
+  - `+story-choices` «Рішення в подіях змінюють ресурси й сюжет» · interface/menus · 🌳.
 
 ## Пропозиції до словників
 - `+effect:break_armor(t, n)` — зменшити броню цілі на N, не чіпаючи HP.

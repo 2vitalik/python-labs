@@ -113,7 +113,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Теплообмін голосуванням: flood fill звʼязних груп по неізольованих сторонах + більшість + нічия → neutral + зовнішнє як нескінченний голос — 🥉.
-- Демон і скло як провідники без голосу; часткова ізоляція сторін — 📎 (параметр сторони клітини).
+- Демон і скло як провідники без голосу; часткова ізоляція сторін — 🌳 (параметр сторони клітини).
 - Липкі сторони: злиття в тверде тіло й рух багатоклітинного тіла з перевіркою всього фронту — 🥈.
 - Рівні-блоки: розвʼязаний рівень змінює стан і стає ящиком хабу; збереження стану всіх рівнів у дереві світів — 🥈.
 - Вкладеність із температурою входу (outside = блок-вхід) і вихід на боці входу — 🥇.
@@ -124,15 +124,15 @@ date: 2026-11-09
 - Є: `move-4dir` + `keyboard-controls` ↔ кроки; `push-object` ↔ поштовх блоків; `impassable-cells` ↔ межа, шпильки; `stick-together` ↔ липкі сторони; `all-on-targets` ↔ блок на цілі; `undo-redo` + `redo` + `restart-level` ↔ undo/redo/R; `level-unlock` ↔ групи рівнів за розвʼязаними блоками; `hover-highlight` ↔ вміст поршня під курсором; `settings-window` + `game-settings` + `theme-select` ↔ Visual; `language-picker` ↔ 5 мов.
 - **Нема** → пропозиції карток:
   - `+heat-diffusion` (вже пропонована) · слот {rule: majority, tie: neutral, outside: infinite}.
-  - `+insulated-side` «Сторона клітини не пропускає тепло/сигнал» · entities/state · 📎 · слот {sides}.
+  - `+insulated-side` «Сторона клітини не пропускає тепло/сигнал» · entities/state · 🌳 · слот {sides}.
   - `+recursive-boxes`, `+enter-box` (вже пропоновані Parabox) — тут блок-рівень, вихід на боці входу.
   - `+levels-as-blocks` «Розвʼязаний рівень стає ящиком у хабі» · levels/progression · 🥈.
   - `+hub-world` (вже пропонована) — хаб, що сам є пазлом.
   - `+piston-extend` (вже пропонована) · слот {trigger: temperature}.
   - `+multi-step-turn` «Хід = крок + каскад реакцій із порядком» · game-logic/turns · 🥇 · слот {order: nearest-support}.
   - `+reset-persistent-objects` «Частина обʼєктів переживає рестарт» · game-logic/history · 🥈.
-  - `+hint-levels` «Спрощений рівень-підказка до кожного рівня» · levels/progression · 📎.
-  - `+optional-extra-levels` «Додаткові складні рівні поза обовʼязковими» · levels/progression · 🌱.
+  - `+hint-levels` «Спрощений рівень-підказка до кожного рівня» · levels/progression · 🌳.
+  - `+optional-extra-levels` «Додаткові складні рівні поза обовʼязковими» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+cond:majority` — більшість групи має значення (температура; нічия окремо).

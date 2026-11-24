@@ -100,19 +100,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Ракета як рухомий контейнер міні-поля: кілька незалежних полів сапера в одному кадрі — 🥈.
-- Частка розвʼязаного → пропорційні шкода й нагорода — 📎.
-- Вибух з ймовірнісним відкриттям сусідніх полів (50 %) проти гарантованого (100 %) і повага до прапорців — 📎.
+- Частка розвʼязаного → пропорційні шкода й нагорода — 🌳.
+- Вибух з ймовірнісним відкриттям сусідніх полів (50 %) проти гарантованого (100 %) і повага до прапорців — 🌳.
 - Розщеплена увага: економіка атаки/ремонту поза полем, звукові сигнали замість погляду — 🥉.
-- Custom як набір параметрів (типи, швидкість, інтервал, HP) з кодом для обміну — 📎.
-- Глобальна швидкість 0.5–3× і fast-forward утриманням для real-time циклу — 🌱.
+- Custom як набір параметрів (типи, швидкість, інтервал, HP) з кодом для обміну — 🌳.
+- Глобальна швидкість 0.5–3× і fast-forward утриманням для real-time циклу — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `chord-click` · `neighbor-count-clue` ↔ поля ракет; `explode-area` ↔ вибух ракети й Radius Blast; `hp-damage` ↔ HP човна й корабля; `round-currency` ↔ валюта; `spawn-schedule` ↔ інтервал ракет; `sequential-levels` + `level-select` ↔ Story; `mode-select`; `in-game-editor` + `editor-window` + `level-exchange` ↔ Custom; `game-settings` + `controls-remap`; `game-screen` · `main-menu` · `end-screen`.
 - Корпус уже пропонує: `+fast-forward`, `+speed-control`.
 - **Нема** → пропозиції карток:
   - `+minigrid-projectile` «Снаряд несе власне міні-поле пазла» · entities/combat · 🥈 · слот {grid: by_type}.
-  - `+partial-solve-reward` «Частковий розвʼязок — пропорційний ефект» · game-logic/score · 📎.
-  - `+probabilistic-reveal` «Вибух відкриває клітини з шансом» · game-logic/constraints · 📎 · слот {p: 50|100, skip_flags: bool}.
+  - `+partial-solve-reward` «Частковий розвʼязок — пропорційний ефект» · game-logic/score · 🌳.
+  - `+probabilistic-reveal` «Вибух відкриває клітини з шансом» · game-logic/constraints · 🌳 · слот {p: 50|100, skip_flags: bool}.
   - `+attention-split-actions` «Дії поза полем у real-time забирають увагу» · design · 🥉.
 
 ## Пропозиції до словників

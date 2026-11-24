@@ -90,21 +90,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Хаб і кімнати: два масштаби з перемиканням виду і збереженим станом кімнат — 🥉.
-- Hallmonster: прихований таймер кімнати, після якого спавниться невбивний переслідувач — 📎.
-- Труп із фазами розкладу, смертельний дотиком; стріла відкочує фазу — 📎: скінченний автомат стану.
-- Заборона повторного входу в щойно покинуту кімнату — 🌱.
-- Скарб-пастка, що викликає нових ворогів при взятті — 🌱.
+- Hallmonster: прихований таймер кімнати, після якого спавниться невбивний переслідувач — 🌳.
+- Труп із фазами розкладу, смертельний дотиком; стріла відкочує фазу — 🌳: скінченний автомат стану.
+- Заборона повторного входу в щойно покинуту кімнату — ☘️.
+- Скарб-пастка, що викликає нових ворогів при взятті — ☘️.
 - Монстри з різною ухильністю від снарядів — 🥉: передбачення траєкторії.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `projectile-shot` · `shoot-forward` · `touch-death` · `player-death` · `chase-player` · `enemy-patrol` (Hallmonsters) · `timeout-punisher` (Hallmonster за затримку) · `timed-despawn` (трупи) · `time-bonus` (множник за швидкість) · `event-points` · `collect-all` (усі скарби рівня) · `sequential-levels` · `progress-acceleration` · `status-panel` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+hub-and-rooms-zoom` «Хаб-карта з кімнатами, вхід = зум» · interface/render · 🥉.
-  - `+invincible-chaser` «Невбивний переслідувач» · entities/move · 🌱 (Evil Otto, Hallmonster).
-  - `+lethal-corpse-decay` «Смертельний труп із фазами розкладу» · entities/death · 📎 · слот {phases}.
-  - `+room-reentry-ban` «Не можна одразу повернутись у кімнату» · entities/legality · 🌱.
-  - `+trapped-treasure` «Предмет-пастка спавнить ворогів» · entities/spawn · 🌱.
-  - `+moving-walls` «Стіни кімнати рухаються/зникають» · entities/move · 📎.
+  - `+invincible-chaser` «Невбивний переслідувач» · entities/move · ☘️ (Evil Otto, Hallmonster).
+  - `+lethal-corpse-decay` «Смертельний труп із фазами розкладу» · entities/death · 🌳 · слот {phases}.
+  - `+room-reentry-ban` «Не можна одразу повернутись у кімнату» · entities/legality · ☘️.
+  - `+trapped-treasure` «Предмет-пастка спавнить ворогів» · entities/spawn · ☘️.
+  - `+moving-walls` «Стіни кімнати рухаються/зникають» · entities/move · 🌳.
 
 ## Пропозиції до словників
 - `+effect:decay` — сутність переходить у наступну фазу розпаду (труп).

@@ -93,22 +93,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Тетраміно як тверді тіла (pymunk/Box2D) з падінням зі стека — 🥉 (готовий солвер, але склеювання форм і стабільність).
-- Детекція «вежа стабільна N секунд над лінією» — 📎.
-- Три режими на одному двіжку (гонка, квота з життями, щільність під лінією) — 📎.
+- Детекція «вежа стабільна N секунд над лінією» — 🌳.
+- Три режими на одному двіжку (гонка, квота з життями, щільність під лінією) — 🌳.
 - Система заклять світла/темрява з вибором цілі — 🥉.
-- Тимчасові події фізики (більші, слизькі, швидші фігури) — 🌱.
+- Тимчасові події фізики (більші, слизькі, швидші фігури) — ☘️.
 - Онлайн до 4 гравців із синхронізацією фізики — 👑 (детермінізм фізики між клієнтами).
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `piece-rotate-flip` · `keyboard-controls` · `simultaneous-versus` · `online-multiplayer` · `ai-opponent` · `mode-select` · `character-select` · `event-effects` (події фізики) · `leaderboard` · `score-records` · `sequential-levels` (випробування) · `game-pause` · `end-screen` · `next-queue`.
 - **Нема** → пропозиції карток:
   - `+rigid-body-stacking` «Складання фізичних фігур» · entities/move · 🥉.
-  - `+no-line-clear` «Ряди не очищаються» · game-logic/rules · 🌱 (варіант-перемикач для Tetris-подібних).
-  - `+fall-off-penalty` «Штраф за фігуру, що впала з поля» · game-logic/score · 🌱.
-  - `+race-to-height` «Гонка до висоти» · game-logic/win · 📎 · слоти {height, hold_time}.
+  - `+no-line-clear` «Ряди не очищаються» · game-logic/rules · ☘️ (варіант-перемикач для Tetris-подібних).
+  - `+fall-off-penalty` «Штраф за фігуру, що впала з поля» · game-logic/score · ☘️.
+  - `+race-to-height` «Гонка до висоти» · game-logic/win · 🌳 · слоти {height, hold_time}.
   - `+spell-light-dark` «Закляття: на себе або на суперника» · game-logic/opponent · 🥉.
-  - `+half-cell-nudge` «Рух з кроком у пів клітини» · entities/move · 🌱.
-  - `+below-line-puzzle` «Максимум фігур під лінією» · game-logic/win · 🌱.
+  - `+half-cell-nudge` «Рух з кроком у пів клітини» · entities/move · ☘️.
+  - `+below-line-puzzle` «Максимум фігур під лінією» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:fell_off(a, where)` — сутність впала за межу поля/платформи (≠ `edge`: тут через фізику, не рух гравця).

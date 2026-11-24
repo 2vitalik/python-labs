@@ -104,7 +104,7 @@ date: 2026-11-09
 - Біт, що перемикається кожною кулькою, + рампи як «дроти» — 🥉 (лічильник/дільник частоти).
 - Гір-біти, зчеплені шестернями: неруйнівне читання, write-0 / write-1 з гаджета з трьох гір-бітів — 🥈.
 - Тригер-бункер як цикл: результат унизу керує тим, що випаде згори — 🥉.
-- Формат задачі «стартова розстановка + доступні деталі + required output» і перевірка лотка — 📎.
+- Формат задачі «стартова розстановка + доступні деталі + required output» і перевірка лотка — 🌳.
 - Симулятор дошки: падіння по діагоналі, стани деталей, лоток — 🥉; з фізикою (matter.js) — 🥈.
 - Доведення Тюрінг-повноти на нескінченній дошці (Pitt 2021) — 👑.
 
@@ -112,11 +112,11 @@ date: 2026-11-09
 - Є: `gravity-fall` (кульки падають) · `cell-click` / `drag-drop-piece` (розстановка в симуляторі) · `button-toggle` (біт/гір-біт як перемикач стану) · `sequential-levels` / `level-unlock` / `level-bank` (книжка задач) · `tutorial-window` (уроки) · `game-screen` · `field-scaling` (розміри дошки ttsim) · `state-string` (стан у URL) · `restart-level`.
 - **Нема** → пропозиції карток:
   - `+marble-logic-board` «Кулькова логіка на похилій дошці» · game-logic/program · 🥈.
-  - `+bit-toggle-on-pass` «Біт перемикається кожним проходом» · entities/state · 📎; `+gear-linked-bits` «Зчеплені біти одного стану» · entities/state · 🥉.
-  - `+ramp-direction-piece` · `+crossover-piece` · `+interceptor-halt` — деталі маршруту й зупинки · entities/interact · 🌱 кожна.
+  - `+bit-toggle-on-pass` «Біт перемикається кожним проходом» · entities/state · 🌳; `+gear-linked-bits` «Зчеплені біти одного стану» · entities/state · 🥉.
+  - `+ramp-direction-piece` · `+crossover-piece` · `+interceptor-halt` — деталі маршруту й зупинки · entities/interact · ☘️ кожна.
   - `+trigger-hopper-loop` «Вихід унизу запускає наступну кульку згори» · game-logic/program · 🥉.
-  - `+required-output-sequence` «Ціль — послідовність кольорів на виході» · game-logic/win · 📎; `+starting-setup-and-parts` «Стартова розстановка й запас деталей» · levels/format · 📎.
-  - `+part-unlock-progression` · levels/progression · 🌱; `+no-free-fall-rule` · entities/legality · 🌱; `+fewer-parts-challenge` · game-logic/score · 🌱; `+schematic-physical-view` · interface/render · 📎.
+  - `+required-output-sequence` «Ціль — послідовність кольорів на виході» · game-logic/win · 🌳; `+starting-setup-and-parts` «Стартова розстановка й запас деталей» · levels/format · 🌳.
+  - `+part-unlock-progression` · levels/progression · ☘️; `+no-free-fall-rule` · entities/legality · ☘️; `+fewer-parts-challenge` · game-logic/score · ☘️; `+schematic-physical-view` · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+role:token` — кулька/токен як носій даних у машині (≠ `object`).

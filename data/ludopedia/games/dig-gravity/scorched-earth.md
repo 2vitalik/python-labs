@@ -122,22 +122,22 @@ date: 2026-11-09
 - **Осі варіацій**: рельєф після вибуху — «дірка висить / осідає стовпцями / сиплеться піском»; земля як зброя — «лише руйнує / ще й насипає / тече рідиною»; межі — «стіна / відбиття / тор / безодня»; хід — «по черзі / одночасно (wego) / real-time».
 
 ## Цікавинки для курсу
-- Осідання землі стовпцями після вибуху: «кожен піксель падає, доки під ним порожньо» — 📎 (heightmap) або 🥉 (довільна маска з печерами).
+- Осідання землі стовпцями після вибуху: «кожен піксель падає, доки під ним порожньо» — 🌳 (heightmap) або 🥉 (довільна маска з печерами).
 - Земляна зброя: вибух з продуктом `into: dirt` + перевірка «танк засипаний» → самопошкодження — 🥉.
 - Liquid Dirt: рідина, що стікає й заповнює ями — 🥈 (клітинний автомат рідини на рельєфі).
-- Roller: снаряд котиться вниз схилом до западини — 📎.
-- Типи стін (блок / відбиття з втратою / пружина / тор) як одна функція `edge` — 📎.
+- Roller: снаряд котиться вниз схилом до западини — 🌳.
+- Типи стін (блок / відбиття з втратою / пружина / тор) як одна функція `edge` — 🌳.
 - AI-«характери»: Moron → Tosser (пристрілювання бінпошуком) → Spoiler (точна балістика з вітром) — 🥉/🥈.
 - Магазин між раундами з відсотками на залишок і ринковими цінами — 🥉.
 
 ## Мапа на каталог
 - Є: `projectile-shot` ↔ снаряд · `explode-area` ↔ кругові вибухи · `gravity-fall` ↔ падіння танків і землі · `hp-damage` ↔ енергія танка · `wrap-edges` ↔ Wraparound · `shop-between-levels` / `shop-catalog` / `shop-buyback` / `shop-window` · `inventory` / `inventory-items` / `inventory-limit` (99) · `hot-seat` · `ai-opponent` / `ai-random` (Moron) · `turn-enforcement` · `score-records` · `save-game` · `game-settings` / `settings-elements` · `keyboard-controls` · `status-panel` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+falling-dirt` «Земля без опори осідає (з імовірністю)» · entities/move · 📎 · слоти {suspend_pct}.
+  - `+falling-dirt` «Земля без опори осідає (з імовірністю)» · entities/move · 🌳 · слоти {suspend_pct}.
   - `+dirt-weapons` «Снаряд насипає/виймає землю» · entities/combat · 🥉 · слоти {shape: circle|wedge|tunnel, into: dirt|empty}.
   - `+liquid-dirt-flow` «Рідка земля заповнює ями» · entities/move · 🥈.
   - `+angle-power-aim` «Постріл за кутом і силою з балістикою й вітром» · entities/combat · 🥉 · слоти {gravity, wind, viscosity}.
-  - `+wall-types` «Поведінка снаряда на межі поля» · entities/move · 📎 · слоти {concrete, padded, rubber, spring, wrap}.
+  - `+wall-types` «Поведінка снаряда на межі поля» · entities/move · 🌳 · слоти {concrete, padded, rubber, spring, wrap}.
   - `+ai-personality-types` «Набір AI-характерів різної точності» · game-logic/opponent · 🥈.
   - Також: `+destructible-terrain`, `+roll-downhill`, `+bury-tank`, `+wind`, `+homing-guidance`, `+parachute-fall-damage`, `+interest-on-cash`, `+free-market-prices`.
 

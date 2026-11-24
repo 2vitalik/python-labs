@@ -103,23 +103,23 @@ date: 2026-11-09
 - **Осі варіацій**: хто обирає патерн (карта / фігура / вільно); скільки карт на хід (1 / 2 з 3 / вся рука); що загрожує (клітина в кінці ходу / дотик / намір ворога); колода (фіксований розмір / росте).
 
 ## Цікавинки для курсу
-- Хід картою з патерном фігури: та сама функція `piece_moves`, але фігуру вибирає роздача — 🌱.
-- «Шкода там, де закінчив хід»: позначки загроз як агрегована мапа — 📎.
-- Рука 3 / зіграти 2 / скинути решту — 🌱.
+- Хід картою з патерном фігури: та сама функція `piece_moves`, але фігуру вибирає роздача — ☘️.
+- «Шкода там, де закінчив хід»: позначки загроз як агрегована мапа — 🌳.
+- Рука 3 / зіграти 2 / скинути решту — ☘️.
 - Апгрейди як властивості на карті (щит, удар по сусідах, кантрип) — 🥉 (композиція ефектів).
-- Герої = інші колоди й одне правило-виняток (перетворення пішака, ланцюг коней, Ward) — 📎.
-- Золото, що падає з кожним ходом, — 🌱.
+- Герої = інші колоди й одне правило-виняток (перетворення пішака, ланцюг коней, Ward) — 🌳.
+- Золото, що падає з кожним ходом, — ☘️.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `pawn-promotion` · `telegraphed-intents`, `telegraph-marker` (позначки), `threat-range` · `reachable-highlight` · `hover-highlight` · `cell-click` · `hp-damage` · `status-effects` (Blight, щит, Ward) · `destroy-all-enemies` · `sequential-levels` · `time-bonus` (золото за швидкість) · `round-currency` · `shop-between-levels` · `character-select` · `difficulty-levels` (Chains) · `permadeath`.
 - **Нема** → пропозиції карток:
-  - `+move-cards` «Хід задає зіграна карта з патерном» · entities/movement · 📎 · слоти {hand, plays}.
-  - `+hand-draw-play-two` «Добір N, зіграти M, решту скинути» · game-logic/turns · 🌱.
-  - `+end-turn-square-damage` «Шкода за позначками клітини, де закінчив хід» · entities/combat · 🌱.
-  - `+blight-spread` «Вороги лишають шкідливу підлогу» · entities/state · 📎.
+  - `+move-cards` «Хід задає зіграна карта з патерном» · entities/movement · 🌳 · слоти {hand, plays}.
+  - `+hand-draw-play-two` «Добір N, зіграти M, решту скинути» · game-logic/turns · ☘️.
+  - `+end-turn-square-damage` «Шкода за позначками клітини, де закінчив хід» · entities/combat · ☘️.
+  - `+blight-spread` «Вороги лишають шкідливу підлогу» · entities/state · 🌳.
   - `+card-upgrade` «Властивості на картці колоди» · game-logic/progression · 🥉.
-  - `+fixed-deck-size` «Колода незмінного розміру, змінюються лише карти» · game-logic/progression · 🌱.
-  - `+ascension-chains` «Рівні ускладнення після перемоги» · game-logic/progression · 🌱.
+  - `+fixed-deck-size` «Колода незмінного розміру, змінюються лише карти» · game-logic/progression · ☘️.
+  - `+ascension-chains` «Рівні ускладнення після перемоги» · game-logic/progression · ☘️.
 
 ## Пропозиції до словників
 - `+role:card` — карта як сутність колоди (також у Onitama).

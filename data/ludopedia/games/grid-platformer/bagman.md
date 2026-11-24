@@ -92,24 +92,24 @@ date: 2026-11-23
 - Осі варіацій: **як позбутися ворога** — оглушити інструментом / скинути предмет згори / впіймати в яму (Lode Runner) · **ноша** — без ваги / уповільнює (Bagman) · **мета** — зібрати все / донести до точки здачі (Bagman).
 
 ## Цікавинки для курсу
-- «Нести предмет» зі штрафом швидкості й здачею в ціль — 📎.
+- «Нести предмет» зі штрафом швидкості й здачею в ціль — 🌳.
 - Скинути предмет на ворога, що нижче на тій самій драбині, — 🥉 (перевірка вертикальної лінії й стану ворога).
-- Контекстна одна кнопка (взяти/покласти/схопитися/їхати) — 📎.
+- Контекстна одна кнопка (взяти/покласти/схопитися/їхати) — 🌳.
 - Вагонетка-загроза, що стає транспортом, якщо сісти згори, + поручні — 🥉.
 - Кілька екранів одного рівня з переходами між ними, вороги поза кадром — 🥈.
-- Очки за кожен горизонтальний крок — 🌱.
+- Очки за кожен горизонтальний крок — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir`, `keyboard-controls` · `ladder-climb` · `gravity-fall` · `chase-player` · `touch-death`, `player-death` · `carrier-platform` (ліфт, вагонетка) · `item-pickup` · `collect-quota` (мішки в тачку) · `destructible-blocks` (стіна під кирку) · `event-points`, `time-bonus`, `score-records` · `attract-demo` · `sound-effects`.
 - **Нема** → пропозиції карток:
-  - `+carry-object` «Нести один предмет» · entities/interact · 📎; `+carry-slows` «Ноша уповільнює» · entities/move · 🌱.
-  - `+deposit-target` «Здати предмет у точку» · game-logic/win · 🌱.
-  - `+drop-on-enemy` «Скинути предмет на ворога знизу» · entities/combat · 📎.
-  - `+stun-tool` «Інструмент оглушує ворога» · entities/combat · 🌱.
-  - `+moving-hazard` «Вагонетка: рухома загроза, що стає транспортом» · entities/move · 📎.
-  - `+hang-from-beam` «Повиснути на поручні» · entities/move · 📎.
-  - `+flip-screen-rooms` «Рівень з кількох екранів» · levels · 📎.
-  - `+speech-synth` «Голос персонажа» · audio · 🌱; `+alternating-players` «Двоє гравців по черзі» · game-logic/opponent · 🌱.
+  - `+carry-object` «Нести один предмет» · entities/interact · 🌳; `+carry-slows` «Ноша уповільнює» · entities/move · ☘️.
+  - `+deposit-target` «Здати предмет у точку» · game-logic/win · ☘️.
+  - `+drop-on-enemy` «Скинути предмет на ворога знизу» · entities/combat · 🌳.
+  - `+stun-tool` «Інструмент оглушує ворога» · entities/combat · ☘️.
+  - `+moving-hazard` «Вагонетка: рухома загроза, що стає транспортом» · entities/move · 🌳.
+  - `+hang-from-beam` «Повиснути на поручні» · entities/move · 🌳.
+  - `+flip-screen-rooms` «Рівень з кількох екранів» · levels · 🌳.
+  - `+speech-synth` «Голос персонажа» · audio · ☘️; `+alternating-players` «Двоє гравців по черзі» · game-logic/opponent · ☘️.
 
 ## Пропозиції до словників
 - `+effect:drop` — покласти/скинути ношу (пара до `carry`); `+effect:deposit(a, target)` — здати ношу в ціль.

@@ -111,25 +111,25 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Адʼюдикатор одночасних наказів (сила = 1 + валідні підтримки, standoff, зрізання підтримки, ротації, заборона обміну без конвою) — 👑 (класична задача розвʼязання циклічних залежностей; відомі парадокси конвоїв).
 - Простіша версія без конвоїв: Move/Hold/Support на графі з standoff — 🥈.
-- Граф регіонів з типами юнітів і двома узбережжями — 📎.
-- Відступи з забороною «туди, звідки атакували» і «в порожній після standoff» — 📎.
-- Зимове коригування: юнітів = центрів, будування лише в домашніх — 🌱.
-- Нотація наказів (`A Par–Bur`, `S`, `C`) як парсер — 🌱 (і гарний приклад `move-notation`).
+- Граф регіонів з типами юнітів і двома узбережжями — 🌳.
+- Відступи з забороною «туди, звідки атакували» і «в порожній після standoff» — 🌳.
+- Зимове коригування: юнітів = центрів, будування лише в домашніх — ☘️.
+- Нотація наказів (`A Par–Bur`, `S`, `C`) як парсер — ☘️ (і гарний приклад `move-notation`).
 - AI-гравець для Gunboat (без переговорів) — 🥇.
 
 ## Мапа на каталог
 - Є: `move-notation` ↔ запис наказів · `async-multiplayer` ↔ гра поштою/e-mail · `online-multiplayer` ↔ сайти-адʼюдикатори · `ai-opponent` ↔ цифрові версії й CICERO · `turn-enforcement` ↔ дедлайни фаз · `lobby-window`, `match-setup`, `replay-window` · `impassable-cells` ↔ море для армій / суходіл для флотів.
 - **Нема** → пропозиції карток:
-  - `+node-graph-board` «Поле-граф регіонів» · entities/legality · 📎 (спільна з Tannhäuser).
+  - `+node-graph-board` «Поле-граф регіонів» · entities/legality · 🌳 (спільна з Tannhäuser).
   - `+simultaneous-hidden-orders` / `+simultaneous-turns` «Прихований наказ кожному юніту, одночасне виконання» · game-logic/opponent · 🥈.
   - `+support-rule` «Сила = 1 + підтримки» · entities/combat · 🥉.
-  - `+standoff-bounce` «Рівні сили — ніхто не входить» · entities/combat · 📎.
-  - `+cut-support` «Атака зрізає підтримку» · entities/combat · 📎.
-  - `+dislodge-retreat` «Вибитий відступає або гине» · entities/combat · 📎 · слот {forbidden: attacker_origin, standoff_vacant}.
-  - `+self-dislodge-ban` · `+convoy-chain` «конвой по ланцюгу флотів» · 🥉 · `+unit-terrain-type` «армія/флот: де можна стояти» · 🌱 · `+split-coast` · 🌱.
-  - `+supply-center-builds` «Юнітів = центрів, будування в домашніх» · game-logic/economy · 🌱.
+  - `+standoff-bounce` «Рівні сили — ніхто не входить» · entities/combat · 🌳.
+  - `+cut-support` «Атака зрізає підтримку» · entities/combat · 🌳.
+  - `+dislodge-retreat` «Вибитий відступає або гине» · entities/combat · 🌳 · слот {forbidden: attacker_origin, standoff_vacant}.
+  - `+self-dislodge-ban` · `+convoy-chain` «конвой по ланцюгу флотів» · 🥉 · `+unit-terrain-type` «армія/флот: де можна стояти» · ☘️ · `+split-coast` · ☘️.
+  - `+supply-center-builds` «Юнітів = центрів, будування в домашніх» · game-logic/economy · ☘️.
   - `+territory-capture` · `+majority-win-threshold` «18 з 34» · `+player-elimination` · `+draw-by-agreement` · `+turn-limit-objectives`.
-  - `+negotiation-phase` / `+non-binding-deals` «переговори без примусу» · game-logic/opponent · 🌱.
+  - `+negotiation-phase` / `+non-binding-deals` «переговори без примусу» · game-logic/opponent · ☘️.
   - `+misorder-hold` · `+seasonal-phases` · `+gunboat-variant` · `+order-deadlines`.
 
 ## Пропозиції до словників

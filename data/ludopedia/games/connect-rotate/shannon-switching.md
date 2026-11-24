@@ -90,26 +90,26 @@ date: 2026-11-02
 - Осі варіацій: **що займають: ребра / вершини (Hex)** · **ролі: асиметричні Short/Cut / симетричні (Bridg-It)** · **поле: довільний граф / сітка / площина з координатами** · **гравців: 2 / 1 (Untangle)** · **мета: звʼязність / площинність**.
 
 ## Цікавинки для курсу
-- Перевірка «A і B звʼязані зафарбованими» і «чи ще існує шлях через вільні» — два BFS/DSU після кожного ходу — 📎.
+- Перевірка «A і B звʼязані зафарбованими» і «чи ще існує шлях через вільні» — два BFS/DSU після кожного ходу — 🌳.
 - Bridg-It на сітці: модель «міст займає свій слот і блокує перехресний» (дві сітки, одна множина слотів) — 🥉.
 - Непереможний AI для Short за теоремою Lehman: знайти два ребро-неперетинні кістякові дерева і відповідати на кожен розріз — 👑 (матроїди; для Bridg-It-сітки дерева можна задати вручну — 🥇).
-- Untangle: перевірка перетину двох відрізків (векторний добуток) і підрахунок усіх перетинів — 📎; підсвітка ребер, що перетинаються — 🌱.
+- Untangle: перевірка перетину двох відрізків (векторний добуток) і підрахунок усіх перетинів — 🌳; підсвітка ребер, що перетинаються — ☘️.
 - Генерація розвʼязного Untangle: випадкові прямі → вершини в перетинах → ребра між сусідніми перетинами → перемішати вершини по колу — 🥉.
-- Game ID / seed для відтворення партії — 📎.
+- Game ID / seed для відтворення партії — 🌳.
 
 ## Мапа на каталог
 - Є: `hot-seat` · `turn-enforcement` · `ai-opponent` / `ai-greedy` · `cell-click` (клік по ребру) · `drag-drop-piece` (тягнути вершину) · `hover-highlight` · `game-screen` · `end-screen` · `completion-detection` · `satisfy-constraints` (Untangle) · `unique-puzzle-generation` (генерація гарантовано площинного графа — не унікальність, а розвʼязність) · `level-solver` (Solve) · `game-settings` · `field-size-picker` (кількість точок) · `save-game` · `sequential-levels` (Planarity).
 - **Нема** → пропозиції карток:
   - `+connectivity-check` «Звʼязність мережі» · game-logic/constraints · 🥉 · слот {goal: terminals_connected|cut}.
-  - `+edge-claim` «Захоплення ребра графа» · entities/legality · 📎.
-  - `+edge-delete` «Видалення ребра суперником» · entities/legality · 🌱.
+  - `+edge-claim` «Захоплення ребра графа» · entities/legality · 🌳.
+  - `+edge-delete` «Видалення ребра суперником» · entities/legality · ☘️.
   - `+spanning-tree-strategy` «Ідеальна стратегія через два кістякові дерева» · game-logic/opponent · 👑.
-  - `+crossing-detection` «Перетини відрізків» · game-logic/constraints · 📎.
-  - `+vertex-drag` «Перетягування вершини з вільними координатами» · interface/input · 📎.
+  - `+crossing-detection` «Перетини відрізків» · game-logic/constraints · 🌳.
+  - `+vertex-drag` «Перетягування вершини з вільними координатами» · interface/input · 🌳.
   - `+graph-generation-planar` «Генерація площинного графа і перемішування» · levels/generation · 🥉.
-  - `+seed-and-game-id` «Game ID / seed для відтворення» · levels/format · 📎.
-  - `+undo-redo` «Undo/redo ходів гравця» · game-logic · 📎.
-  - `+auto-solve` «Показати розвʼязок (Solve), відкочується undo» · game-logic/difficulty · 🌱.
+  - `+seed-and-game-id` «Game ID / seed для відтворення» · levels/format · 🌳.
+  - `+undo-redo` «Undo/redo ходів гравця» · game-logic · 🌳.
+  - `+auto-solve` «Показати розвʼязок (Solve), відкочується undo» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+role:terminal` — фіксовані кінці (A, B; з Flow Free); `+role:node` / `+role:link` — вершина і ребро графа як сутності поля `graph`.

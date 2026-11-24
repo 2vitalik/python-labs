@@ -106,8 +106,8 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Сигнал як токен, що біжить напрямленим графом плиток, і кожна плитка грає ноту — 🥉 (симуляція + звук).
-- Вентиль «І» за збігом двох сигналів в один момент — 📎.
-- Ворота-лічильник «пропустити після N кіл» і затримка — 📎 кожне.
+- Вентиль «І» за збігом двох сигналів в один момент — 🌳.
+- Ворота-лічильник «пропустити після N кіл» і затримка — 🌳 кожне.
 - Валідатор порядку секцій (перевірка послідовності подій) — 🥉.
 - Виявлення нескінченної петлі в графі вузлів (мета альфи) — 🥉.
 - Секвенсор пісочниці: 4 доріжки, ноти автоматично з гами — 🥈.
@@ -117,16 +117,16 @@ date: 2026-11-19
 - Є: `cell-click` ↔ розстановка плиток · `in-game-editor` + `editor-palette` ↔ пісочниця · `sequential-levels` + `world-map` ↔ 5 зон / ~60 рівнів на оверворлді · `tutorial-window` ↔ навчання · `settings-window` + `volume-control` ↔ гучність, скидання прогресу · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+signal-propagation` · `+logic-gates` · `+delay-line` (повтори).
-  - `+coincidence-gate` «Плитка спрацьовує від двох сигналів одночасно» · game-logic · 📎.
-  - `+loop-count-gate` «Ворота пропускають після N кіл сигналу» · entities/state · 📎 · слот {n}.
-  - `+pulse-generator` «Генератор імпульсів із видимим блокуванням» · entities/spawn · 🌱.
+  - `+coincidence-gate` «Плитка спрацьовує від двох сигналів одночасно» · game-logic · 🌳.
+  - `+loop-count-gate` «Ворота пропускають після N кіл сигналу» · entities/state · 🌳 · слот {n}.
+  - `+pulse-generator` «Генератор імпульсів із видимим блокуванням» · entities/spawn · ☘️.
   - `+order-validator` «Перевірка порядку подій» · game-logic/win · 🥉.
-  - `+instant-line` «Миттєве зʼєднання поряд із тактовим» · entities/move · 🌱.
+  - `+instant-line` «Миттєве зʼєднання поряд із тактовим» · entities/move · ☘️.
   - `+procedural-music` (повтор) — схема = мелодія.
-  - `+scale-locked-notes` «Плитки самі беруть ноти з гами» · interface/sound · 📎.
+  - `+scale-locked-notes` «Плитки самі беруть ноти з гами» · interface/sound · 🌳.
   - `+multitrack-sequencer` «Секвенсор до N доріжок» · interface/sound · 🥈 · слот {tracks: 4}.
   - `+sandbox-mode` · `+workshop-sharing` · `+tooltips` · `+loop-detection` (повтори).
-  - `+live-edit-while-running` «Правка схеми під час виконання» · game-logic/program · 📎.
+  - `+live-edit-while-running` «Правка схеми під час виконання» · game-logic/program · 🌳.
 
 ## Пропозиції до словників
 - `+role:token` — сигнал чи імпульс як рухома сутність без волі (повтор із Turing Tumble).

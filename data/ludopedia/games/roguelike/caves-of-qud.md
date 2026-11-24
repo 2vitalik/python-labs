@@ -125,7 +125,7 @@ date: 2026-11-02
 - Температура кожного обʼєкта з дрейфом до 25° і порогами 350° / 0° / −100° / 10000° — 🥈 (просте поле чисел + події перетину порогів).
 - Дуга електрики: N стрибків по провідних сусідах, калюжі першими — 🥇 (пошук на графі з пріоритетами й випадковістю, легко зламати союзників).
 - Вогонь, що перекидається на траву й олію — 🥉 (клітинний автомат поширення).
-- Репутація як таблиця порогів → ставлення NPC — 📎.
+- Репутація як таблиця порогів → ставлення NPC — 🌳.
 - Precognition: точка збереження стану й відмотка — 🥉 (`state-as-data` у дії).
 - Зона/парасанг/карта світу як три масштаби з «загубитись» при переході — 🥈.
 
@@ -138,12 +138,12 @@ date: 2026-11-02
   - `+electric-arc` «Дуга по провідних сусідах з пріоритетом» · entities/combat · 🥇 · слоти {arcs, priority}.
   - `+fire-spread`, `+gas-diffusion` — як у Brogue.
   - `+mutation-tree` «Мутації-правила з очками й рівнями» · entities/state · 🥉.
-  - `+cybernetic-slots` «Імпланти за частинами тіла з ліміт-очками» · entities/state · 📎.
-  - `+faction-reputation` «Репутація з фракціями й пороги ворожості» · game-logic/opponent · 📎.
+  - `+cybernetic-slots` «Імпланти за частинами тіла з ліміт-очками» · entities/state · 🌳.
+  - `+faction-reputation` «Репутація з фракціями й пороги ворожості» · game-logic/opponent · 🌳.
   - `+world-map-travel` «Карта світу з переходом у зони» · levels/generation · 🥉.
   - `+procedural-history` «Генерована історія світу» · levels/generation · 👑.
-  - `+legendary-variant` «Посилена іменна версія звичайного ворога» · entities/spawn · 🌱.
-  - `+dig-walls` «Прокопування стін» · entities/legality · 📎.
+  - `+legendary-variant` «Посилена іменна версія звичайного ворога» · entities/spawn · ☘️.
+  - `+dig-walls` «Прокопування стін» · entities/legality · 🌳.
   - `+rewind-checkpoint` «Відмотка до збереженої точки як вміння» · entities/state · 🥉.
   - `+tinkering-craft` «Розібрати предмет на ресурси, зібрати за схемою» · game-logic/economy · 🥉.
   - `+permadeath`, `+hunger-clock`, `+item-identification`, `+auto-explore` — як у Rogue/Brogue.

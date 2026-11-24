@@ -94,19 +94,19 @@ date: 2026-11-02
 - «Рівно один раз» як умова: смажити кожну грань один раз, повтор = провал — 🥉.
 - Танкове керування + інструмент у сусідній клітині, що замітає дугу при повороті — 🥈.
 - Висоти й опора (падіння з уступу, ковбаска на ковбасці) — 🥈.
-- Повернення на старт як друга фаза перемоги — 🌱.
+- Повернення на старт як друга фаза перемоги — ☘️.
 - Розвʼязувач/оцінка складності (є MIT-роботи про обчислювальну складність варіантів механік) — 👑 для дослідницьких студентів.
 
 ## Мапа на каталог
 - Є: `move-by-input` + `keyboard-controls` ↔ крок/поворот; `push-object` ↔ поштовх ковбасок; `multi-cell-size` ↔ 1×2; `orientation-state` ↔ «Обʼєкт перекочується, боки різні (Sausage Roll)» — картка прямо названа на честь гри; `impassable-cells` ↔ гриль для Стівена, уступи; `environment-death` ↔ вода; `sequential-levels` + `level-unlock` + `save-progress` ↔ розділи світу; `movement-animation` ↔ перекочування.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎.
-  - `+tank-controls` «Уперед/назад + поворот» · interface/input · 📎.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳.
+  - `+tank-controls` «Уперед/назад + поворот» · interface/input · 🌳.
   - `+rotating-tool-sweep` «Інструмент у сусідній клітині замітає дугу при повороті» · entities/interact · 🥈 — і DROD.
   - `+face-cooking` «Кожна грань обробляється рівно раз» · game-logic/win · 🥉 · слот {faces: 2|4}.
   - `+height-levels` «Висоти клітин, уступи, драбини» · entities/legality · 🥈.
   - `+skewer-carry` «Наколоти обʼєкт і нести» · entities/interact · 🥉 — споріднено з `stick-together`.
-  - `+return-to-start` «Після мети повернутися на старт» · game-logic/win · 🌱.
+  - `+return-to-start` «Після мети повернутися на старт» · game-logic/win · ☘️.
   - `+world-map` «Ходильний світ-хаб» · levels/progression · 🥉.
 
 ## Пропозиції до словників

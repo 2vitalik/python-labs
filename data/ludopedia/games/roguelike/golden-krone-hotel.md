@@ -118,28 +118,28 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Сонячні промені за годинником: напрям від часу доби, промінь з вікна до першої стіни — 🥉 (трасування з рухомим джерелом).
-- Дві форми героя з різними правилами (регенерація vs розпад HP, магія vs сила) і шкала, що сама перемикає — 📎.
-- Калюжі крові, що висихають, як ресурс лікування на мапі — 🌱.
-- Стелс від освітлення: ворог без нічного зору не бачить тебе в тіні — 📎.
-- Ідентифікація «одне з трьох»: обмежена невизначеність замість сліпого вгадування — 🌱.
-- Розбити скло, щоб впустити сонце на ворогів-вампірів — 🌱.
-- Без інвентаря: автопідбір і автоекіпірування — 🌱.
+- Дві форми героя з різними правилами (регенерація vs розпад HP, магія vs сила) і шкала, що сама перемикає — 🌳.
+- Калюжі крові, що висихають, як ресурс лікування на мапі — ☘️.
+- Стелс від освітлення: ворог без нічного зору не бачить тебе в тіні — 🌳.
+- Ідентифікація «одне з трьох»: обмежена невизначеність замість сліпого вгадування — ☘️.
+- Розбити скло, щоб впустити сонце на ворогів-вампірів — ☘️.
+- Без інвентаря: автопідбір і автоекіпірування — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `move-8dir` (опція) · `hp-damage` · `item-pickup` · `item-identification` · `status-effects` · `temporary-modes` · `unit-xp-skills` · `melee-vs-ranged` · `projectile-shot` + `line-of-sight-attack` (заклинання лише по прямій) · `chase-bfs` · `destructible-blocks` (скло) · `floor-types` + `environment-death` (сонце, вода) · `dungeon-generation` · `stairs-levels` · `shop-catalog` · `permadeath` · `leaderboard` · `difficulty-levels` · `character-select` · `daily-puzzle` (weekly) · `controls-remap` · `console-render` + `gui-render`.
 - **Нема** → пропозиції карток:
-  - `+dual-form` «Дві форми героя з різними правилами» · entities/state · 📎 · слоти {forms, switch}.
-  - `+form-meter` «Шкала, що з часом перемикає форму» · entities/state · 🌱.
+  - `+dual-form` «Дві форми героя з різними правилами» · entities/state · 🌳 · слоти {forms, switch}.
+  - `+form-meter` «Шкала, що з часом перемикає форму» · entities/state · ☘️.
   - `+sunlight-beams` «Сонячні промені з вікон за годинником» · entities/visibility · 🥉 · слоти {schedule, dirs}.
-  - `+day-night-clock` «Годинник доби змінює правила» · game-logic/time · 📎.
-  - `+dynamic-lighting`, `+stealth-by-light` «Невидимий у тіні для ворогів без нічного зору» · entities/visibility · 📎.
-  - `+blood-pool-heal` «Калюжі-ресурс, що висихають» · entities/interact · 🌱.
-  - `+hp-decay` «HP падає з часом» · entities/state · 🌱.
-  - `+auto-equip` «Без інвентаря: автопідбір і автоекіпірування» · entities/interact · 🌱.
-  - `+potion-of-three` «Невідоме зілля — одне з трьох» · entities/interact · 🌱.
-  - `+break-window` «Розбите скло пропускає світло» · entities/interact · 🌱.
-  - `+branch-levels` «Гілки, вибрані випадково з набору» · game-logic/levels · 📎.
-  - `+morgue-file` «Текстовий звіт забігу» · game-logic/saves · 🌱.
+  - `+day-night-clock` «Годинник доби змінює правила» · game-logic/time · 🌳.
+  - `+dynamic-lighting`, `+stealth-by-light` «Невидимий у тіні для ворогів без нічного зору» · entities/visibility · 🌳.
+  - `+blood-pool-heal` «Калюжі-ресурс, що висихають» · entities/interact · ☘️.
+  - `+hp-decay` «HP падає з часом» · entities/state · ☘️.
+  - `+auto-equip` «Без інвентаря: автопідбір і автоекіпірування» · entities/interact · ☘️.
+  - `+potion-of-three` «Невідоме зілля — одне з трьох» · entities/interact · ☘️.
+  - `+break-window` «Розбите скло пропускає світло» · entities/interact · ☘️.
+  - `+branch-levels` «Гілки, вибрані випадково з набору» · game-logic/levels · 🌳.
+  - `+morgue-file` «Текстовий звіт забігу» · game-logic/saves · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:form_meter_full` — шкала форми заповнилась.

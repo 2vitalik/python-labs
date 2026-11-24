@@ -101,19 +101,19 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Знімок стану без героя: `snapshot = state − hero`; відновлення накладає знімок і лишає героя — 🥉 (розділення стану на «світ» і «героя»).
-- Портал-закладка: одна точка повернення, телепорт на неї — 🌱.
+- Портал-закладка: одна точка повернення, телепорт на неї — ☘️.
 - Сусідство за ракурсом: для кожного з 2–4 положень камери будувати граф «що з чим зійшлося на екрані» — 🥈 (проєкція 3D-сітки на 2D і пошук збігів ребер).
-- Undo/redo поверх здібностей (портал і якір теж ідуть у стек) — 📎.
-- Мапа біомів із замками й опційними вузлами — 📎.
+- Undo/redo поверх здібностей (портал і якір теж ідуть у стек) — 🌳.
+- Мапа біомів із замками й опційними вузлами — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click`, `keyboard-controls` ↔ ввід · `reach-exit` ↔ ціль · `push-object` ↔ блок · `button-toggle` ↔ тригер-плити · `gravity-fall` ↔ падіння з відкритої платформи · `teleport` ↔ повернення в портал · `undo-redo`, `redo`, `restart-level` ↔ E/R/T · `world-map`, `level-unlock`, `sequential-levels`, `map-window` · `achievements-window`, `settings-window`, `language-picker`, `volume-control`, `game-screen`.
 - **Нема** → пропозиції карток:
   - `+level-snapshot-restore` «Знімок рівня й відновлення без руху героя» · game-logic/history · 🥉.
-  - `+placeable-portal` «Гравець ставить портал і повертається до нього» · entities/interact · 📎.
-  - `+per-level-abilities` «Набір здібностей задає рівень» · levels/format · 🌱.
-  - `+story-panels` «Панелі історії відкриваються проходженням» · interface/menus · 🌱.
-  - `+seasonal-event-levels` «Сезонні рівні на обмежений час» · levels/bank · 📎.
+  - `+placeable-portal` «Гравець ставить портал і повертається до нього» · entities/interact · 🌳.
+  - `+per-level-abilities` «Набір здібностей задає рівень» · levels/format · ☘️.
+  - `+story-panels` «Панелі історії відкриваються проходженням» · interface/menus · ☘️.
+  - `+seasonal-event-levels` «Сезонні рівні на обмежений час» · levels/bank · 🌳.
   - `+perspective-alignment`, `+rotate-view-to-solve`, `+camera-orbit`, `+optional-challenges`, `+multiple-endings`, `+colorblind-palette` — уже пропоновані в корпусі.
 
 ## Пропозиції до словників

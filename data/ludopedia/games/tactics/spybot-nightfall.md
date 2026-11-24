@@ -121,9 +121,9 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Тіло-черга з max size, що росте при русі й ріжеться з хвоста атакою — 🥉 (поверх `body-queue`, деталі з власним тілом і повторними клітинами).
-- Досяжність за `move` кроків з дірками й тілами (BFS) + підсвітка — 📎 (як `legal-move-highlight`).
+- Досяжність за `move` кроків з дірками й тілами (BFS) + підсвітка — 🌳 (як `legal-move-highlight`).
 - Команди-модифікатори параметрів (speed ±, max size ±, плата власними секторами, size_req) — 🥉: таблиця команд як дані.
-- Bit-Man: редагування поля (видалити/створити клітину) — 📎; тактично — відрізати ворогові шлях.
+- Bit-Man: редагування поля (видалити/створити клітину) — 🌳; тактично — відрізати ворогові шлях.
 - AI «йди до найближчої програми й бий найсильнішим» на BFS — 🥈.
 - Netmap-граф вузлів з відкриттям за рівнем + магазин програм — 🥉.
 
@@ -131,14 +131,14 @@ date: 2026-11-02
 - Є: `body-queue` ↔ тіло програми · `hp-damage` (розмір як HP) · `move-4dir` · `impassable-cells` (дірки, чужі тіла) · `legal-move-highlight` · `hover-highlight` · `item-pickup` (кредити, дані) · `round-currency` · `shop-between-levels` + `shop-catalog` + `shop-preview` · `destroy-all-enemies` · `collect-all` (дані) · `ai-opponent` / `ai-greedy` / `chase-bfs` · `sequential-levels` / `level-unlock` · `save-progress` · `game-screen` · `end-screen` · `shop-window`.
 - **Нема** → пропозиції карток:
   - `+body-as-hp` «Довжина тіла = здоровʼя» · entities/state · 🥉 · слот {max_size} — дитина `hp-damage`.
-  - `+grow-on-move` «Тіло росте при русі до максимуму» · entities/move · 📎 — дитина `body-queue`.
-  - `+tail-damage` «Шкода зрізає з хвоста» · entities/combat · 📎 · слот {from: tail|head}.
-  - `+deployment-phase` «Розстановка на зони перед боєм» · game-logic/opponent · 🌱 (вже пропонували в tactics).
-  - `+movement-points` «Очки руху на хід» · entities/move · 🌱 (є в tactics).
-  - `+grid-edit` «Сутність створює/видаляє клітини поля» · entities/interact · 📎.
-  - `+self-cost-ability` «Здібність коштує власного HP» · entities/combat · 🌱.
-  - `+size-requirement` «Команда доступна від розміру N» · entities/legality · 🌱.
-  - `+speed-debuff` / `+max-size-buff` «Зміна параметрів цілі» · entities/state · 📎 — сімʼя модифікаторів.
+  - `+grow-on-move` «Тіло росте при русі до максимуму» · entities/move · 🌳 — дитина `body-queue`.
+  - `+tail-damage` «Шкода зрізає з хвоста» · entities/combat · 🌳 · слот {from: tail|head}.
+  - `+deployment-phase` «Розстановка на зони перед боєм» · game-logic/opponent · ☘️ (вже пропонували в tactics).
+  - `+movement-points` «Очки руху на хід» · entities/move · ☘️ (є в tactics).
+  - `+grid-edit` «Сутність створює/видаляє клітини поля» · entities/interact · 🌳.
+  - `+self-cost-ability` «Здібність коштує власного HP» · entities/combat · ☘️.
+  - `+size-requirement` «Команда доступна від розміру N» · entities/legality · ☘️.
+  - `+speed-debuff` / `+max-size-buff` «Зміна параметрів цілі» · entities/state · 🌳 — сімʼя модифікаторів.
   - `+world-map` «Граф вузлів-рівнів» · levels/progression · 🥉 (є в корпусі).
 
 ## Пропозиції до словників

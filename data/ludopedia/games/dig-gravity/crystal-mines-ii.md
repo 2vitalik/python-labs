@@ -118,20 +118,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Перемикач гравітації: та сама фізика падіння в 4 напрямках, скан залежить від напрямку — 🥉.
-- Блоки з міцністю (кількість влучань / вибухів, імунітети за типом) — 📎: таблиця «тип × зброя».
-- Труба: обʼєкт, штовхнутий збоку, ковзає наскрізь і може перетворитися — 📎.
-- Сплячий демон-брила — 🌱: стан «спить», перехід від дотику/пострілу.
+- Блоки з міцністю (кількість влучань / вибухів, імунітети за типом) — 🌳: таблиця «тип × зброя».
+- Труба: обʼєкт, штовхнутий збоку, ковзає наскрізь і може перетворитися — 🌳.
+- Сплячий демон-брила — ☘️: стан «спить», перехід від дотику/пострілу.
 - NES: бруд і лава ростуть і перетворюють сусідів за таблицею — 🥈: клітинний автомат із кількома правилами.
-- Очки за спосіб вбивства (падіння ×2–4 проти пострілу) — 🌱.
+- Очки за спосіб вбивства (падіння ×2–4 проти пострілу) — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `gravity-fall` · `push-object` · `collect-quota` ↔ сума вартостей · `reach-exit` · `time-out` + `time-bonus` · `shoot-forward` ↔ енергетичний заряд · `destructible-blocks` · `explode-area` ↔ TNT · `chain-detonation` (NES вибухові брили) · `touch-death` · `environment-death` · `player-death` · `temporary-modes` ↔ щити й захисти · `status-effects` ↔ радіація · `inventory-items` ↔ TNT · `item-pickup` · `cell-transform` ↔ труби-перетворювачі · `level-password` · `sequential-levels` · `event-points` · `status-panel` + `goal-counter` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+shifting-gravity` (з Bone Cruncher) — тут {by: switch}.
-  - `+dormant-enemy` «Ворог прикидається обʼєктом» · entities/state · 🌱 — прокидається від дотику/пострілу.
-  - `+pipe-transport` «Труба проводить обʼєкт» · entities/move · 📎 · слот {transform?}.
-  - `+kill-method-bonus` «Очки за спосіб знищення» · game-logic/score · 🌱.
-  - `+multi-hit-block` «Блок з міцністю» · entities/interact · 📎 · слоти {hits, immune_to} — дитина `destructible-blocks`.
+  - `+dormant-enemy` «Ворог прикидається обʼєктом» · entities/state · ☘️ — прокидається від дотику/пострілу.
+  - `+pipe-transport` «Труба проводить обʼєкт» · entities/move · 🌳 · слот {transform?}.
+  - `+kill-method-bonus` «Очки за спосіб знищення» · game-logic/score · ☘️.
+  - `+multi-hit-block` «Блок з міцністю» · entities/interact · 🌳 · слоти {hits, immune_to} — дитина `destructible-blocks`.
   - `+blob-growth` (з BD) ↔ бруд і лава NES · `+self-destruct` (з Bone Cruncher).
 
 ## Пропозиції до словників

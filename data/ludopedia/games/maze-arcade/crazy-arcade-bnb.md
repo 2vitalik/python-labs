@@ -128,20 +128,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Бульбашка-пастка: стан «у пастці» з таймером, дотик союзника знімає, дотик ворога добиває — 🥉 (командна логіка і стани).
-- Hot potato «Time Bomb»: носій має передати бомбу дотиком за 5 с, інакше пастка і новий носій — 🌱.
-- Їжак після смерті — роль-помічник, що лопає кулі й рятує будь-кого — 📎.
+- Hot potato «Time Bomb»: носій має передати бомбу дотиком за 5 с, інакше пастка і новий носій — ☘️.
+- Їжак після смерті — роль-помічник, що лопає кулі й рятує будь-кого — 🌳.
 - Маунти з власною швидкістю й здібностями (танк стріляє кулями, акула ковтає 3 кулі й випльовує) — 🥉.
-- Предмети-модифікатори куль: штовхати (shoes) і кидати (gloves) — 📎 кожен.
-- Невидимість для команди суперника (ghost) — 📎: рендер залежить від того, хто дивиться.
+- Предмети-модифікатори куль: штовхати (shoes) і кидати (gloves) — 🌳 кожен.
+- Невидимість для команди суперника (ghost) — 🌳: рендер залежить від того, хто дивиться.
 - Регіон = набір предметів + ціль: правила як дані карти — 🥈.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `bomb-fuse` ↔ куля · `blast-wave` ↔ струмені хрестом · `destructible-blocks` · `in-round-upgrades` ↔ liquid/balloon/skates · `item-pickup` · `inventory-items` ↔ предмети з ручним використанням · `temporary-modes` ↔ Superman, life potion · `touch-death` ↔ дотик ворога до бульбашки · `respawn` ↔ Combo · `time-out` ↔ Combo/Time Bomb · `destroy-all-enemies` ↔ Normal · `online-multiplayer` · `rating-system` ↔ ladder · `lobby-window` · `match-setup` · `character-select` · `shop-window` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
   - `+trap-rescue-or-pop` «Влучений у пастці: союзник рятує, ворог або таймер добиває» · entities/state · 🥉 · слот {ttl}.
-  - `+post-death-role` «Вибулий грає далі в іншій ролі (їжак-помічник)» · game-logic/opponent · 📎.
-  - `+hot-potato` «Передай бомбу дотиком за N с» · game-logic/opponent · 🌱 · слот {fuse: 5}.
-  - `+invisible-to-enemy-team` «Сутність не видна команді суперника» · interface/render · 📎.
+  - `+post-death-role` «Вибулий грає далі в іншій ролі (їжак-помічник)» · game-logic/opponent · 🌳.
+  - `+hot-potato` «Передай бомбу дотиком за N с» · game-logic/opponent · ☘️ · слот {fuse: 5}.
+  - `+invisible-to-enemy-team` «Сутність не видна команді суперника» · interface/render · 🌳.
   - З корпусу: `+team-play`, `+bomb-kick`, `+bomb-throw` (`bomberman`), `+rideable-mount` (`bomberman-multiplayer-variants`), `+character-classes` (`gauntlet`), `+xp-level-up`, `+king-capture-win` (лідер), `+boss-fight`, `+territory-capture` (Treasure Island).
 
 ## Пропозиції до словників

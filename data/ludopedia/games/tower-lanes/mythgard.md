@@ -123,10 +123,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Загроза «своя ±1 смуга» з примусовим блоком (спершу мініони, Defender першим, Lurker останнім, Agile ігнорує) — 🥉: вибір легальних цілей як фільтр.
-- Цикл карти: раз за хід → +1 max мана, +1 гем кольору, карта у випадкове місце колоди, кожна — раз за гру — 📎.
-- Двокомпонентна ціна (мана + геми кольорів) — 📎.
-- Зачарування смуги, що переживає мініона: стан живе на клітині, а не на фігурі — 🌱.
-- Артефакти як «броня гравця»: пряма шкода з'їдає Durability найновішого — 📎.
+- Цикл карти: раз за хід → +1 max мана, +1 гем кольору, карта у випадкове місце колоди, кожна — раз за гру — 🌳.
+- Двокомпонентна ціна (мана + геми кольорів) — 🌳.
+- Зачарування смуги, що переживає мініона: стан живе на клітині, а не на фігурі — ☘️.
+- Артефакти як «броня гравця»: пряма шкода з'їдає Durability найновішого — 🌳.
 - Набір 30+ ключових слів як тригери й модифікатори шкоди (Armor/Piercing/Overrun/Deadly/Alpha Strike) — порядок застосування — 🥈.
 - 2v2 зі спільною середньою смугою — 🥇 (два гравці на одному боці, спільний слот).
 
@@ -134,15 +134,15 @@ date: 2026-11-09
 - Є: `drag-drop-piece` ↔ карта на смугу · `pocket` ↔ рука · `hp-damage` ↔ Strength/Health · `legal-move-highlight` / `threat-range` ↔ червоні й зелені смуги · `status-effects` ↔ Blight/Stunned/Regen · `ai-opponent` (Brawl) · `online-multiplayer`, `rating-system` (RP), `move-timer` · `mode-select`, `tutorial-window`, `replay`.
 - **Нема** → пропозиції карток:
   - `+lane-grid`, `+deck-draw`, `+deck-builder`, `+card-collection`, `+card-keywords`, `+mana-pool-spells`, `+taunt-targeting`, `+retaliation`, `+draft-mode` — уже в корпусі.
-  - `+card-cycling` «Скинути карту в колоду → +1 max ресурсу й колір» · game-logic/economy · 📎.
-  - `+three-lane-threat` «Мініон загрожує смузі навпроти і двом сусіднім» · entities/combat · 🌱.
-  - `+persistent-lane-enchant` «Бонус живе на смузі, не на мініоні» · entities/state · 🌱.
-  - `+artifact-durability` «Пряма шкода гравцю з'їдає міцність найновішого артефакту» · entities/state · 📎.
-  - `+go-second-compensation` «Бонус гравцю, що ходить другим (Pursuit)» · game-logic/opponent · 🌱.
-  - `+deck-passive-path` «Пасивне правило, обране в колоді» · game-logic/economy · 🌱; `+hero-power-once` «Активна здібність гравця раз за хід» · 🌱.
+  - `+card-cycling` «Скинути карту в колоду → +1 max ресурсу й колір» · game-logic/economy · 🌳.
+  - `+three-lane-threat` «Мініон загрожує смузі навпроти і двом сусіднім» · entities/combat · ☘️.
+  - `+persistent-lane-enchant` «Бонус живе на смузі, не на мініоні» · entities/state · ☘️.
+  - `+artifact-durability` «Пряма шкода гравцю з'їдає міцність найновішого артефакту» · entities/state · 🌳.
+  - `+go-second-compensation` «Бонус гравцю, що ходить другим (Pursuit)» · game-logic/opponent · ☘️.
+  - `+deck-passive-path` «Пасивне правило, обране в колоді» · game-logic/economy · ☘️; `+hero-power-once` «Активна здібність гравця раз за хід» · ☘️.
   - `+unit-action-budget` «Дії юніта за хід: Standard / Rush / Move / Swift / Utility» · entities/state · 🥉.
   - `+shared-middle-lane` «Спільна смуга двох союзників у 2v2» · game-logic/opponent · 🥇.
-  - `+rarity-copy-limit` «Ліміт копій у колоді за рідкістю» · 🌱; `+deck-tracker` «Трекер побачених/зіграних карт» · interface/hud · 📎; `+cross-play` · 🥈.
+  - `+rarity-copy-limit` «Ліміт копій у колоді за рідкістю» · ☘️; `+deck-tracker` «Трекер побачених/зіграних карт» · interface/hud · 🌳; `+cross-play` · 🥈.
 
 ## Пропозиції до словників
 - `+effect:draw_card` — взяти карту з колоди (`draw` у коді зайнятий нічиєю).

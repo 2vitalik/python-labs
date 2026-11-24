@@ -93,24 +93,24 @@ date: 2026-11-09
 - **Осі варіацій**: мета рівня (очки / квота кожного виду / одного виду) · ввід під час каскаду (блок / паралельно) · підказка (кнопка / ресурс-бінокль) · час (тече завжди / зупиняється на перемішуванні) · спецплитка (вибух / цикл кольору → очистити вид).
 
 ## Цікавинки для курсу
-- Квота по кожному виду з лічильниками й прогресією «квота ↑, час ↓» — 🌱.
+- Квота по кожному виду з лічильниками й прогресією «квота ↑, час ↓» — ☘️.
 - Паралельні каскади: ввід не блокується, кілька незалежних осідань одночасно — 🥈 (анімації як черга подій по стовпцях).
-- Відкат свапу без збігу з анімацією «туди-назад» — 🌱.
-- Детекція «нема ходів» + перемішування під тикаючим таймером — 📎.
-- Special Panel: плитка циклить вид, дотик фіксує й чистить усі цього виду — 📎.
-- Квест-челенджі з випадковою ціллю (лічильник довільної події) — 📎.
+- Відкат свапу без збігу з анімацією «туди-назад» — ☘️.
+- Детекція «нема ходів» + перемішування під тикаючим таймером — 🌳.
+- Special Panel: плитка циклить вид, дотик фіксує й чистить усі цього виду — 🌳.
+- Квест-челенджі з випадковою ціллю (лічильник довільної події) — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` (DS) · `gravity-fall` · `spawn-random-cell` · `line-match-clear` · `chain-reaction` · `collect-quota` · `goal-counter` (лічильники під тваринами) · `time-out` · `progress-acceleration` · `no-moves-left` (тут — не програш, а перемішування) · `event-points` · `combo-multiplier` · `score-records` · `mode-select` · `difficulty-levels` · `hot-seat` (два гравці на одному екрані; найближча) · `online-multiplayer` (бездротова DS; найближча) · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+match-3-swap` (спільна з Bejeweled) · entities/interact · 📎.
-  - `+cascade-refill` (спільна з Bejeweled/PQ) · entities/spawn · 📎.
+  - `+match-3-swap` (спільна з Bejeweled) · entities/interact · 🌳.
+  - `+cascade-refill` (спільна з Bejeweled/PQ) · entities/spawn · 🌳.
   - `+active-chaining` «Ввід під час каскаду» · entities/legality · 🥈 (спільна з PPT Fusion).
-  - `+per-type-quota` «Квота окремо для кожного типу плитки» · game-logic/win · 🌱 · слоти {start, step}.
-  - `+shuffle-keeps-clock` «Перемішування не зупиняє таймер» · game-logic/legality · 🌱.
-  - `+hint-move` (спільна з Bejeweled; тут — витратний ресурс) · interface/hud · 📎.
-  - `+color-cycling-wildcard` «Плитка циклить вид, дотик фіксує» · entities/interact · 📎.
-  - `+curator-challenges` «Стадія з випадковим челенджем-лічильником» · levels/progression · 📎.
+  - `+per-type-quota` «Квота окремо для кожного типу плитки» · game-logic/win · ☘️ · слоти {start, step}.
+  - `+shuffle-keeps-clock` «Перемішування не зупиняє таймер» · game-logic/legality · ☘️.
+  - `+hint-move` (спільна з Bejeweled; тут — витратний ресурс) · interface/hud · 🌳.
+  - `+color-cycling-wildcard` «Плитка циклить вид, дотик фіксує» · entities/interact · 🌳.
+  - `+curator-challenges` «Стадія з випадковим челенджем-лічильником» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+effect:reshuffle` — перемішати/скинути поле (повтор із Bejeweled, PQ).

@@ -109,17 +109,17 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Укриття на ребрах клітин + фланг (чи перетинає лінія від стрільця ребро укриття) — 🥈: геометрія ребер на сітці.
-- Дві дії з синьою/жовтою зоною досяжності — 📎 (два BFS з порогом).
+- Дві дії з синьою/жовтою зоною досяжності — 🌳 (два BFS з порогом).
 - Overwatch: подія «ворог рухається в зоні огляду» перериває його рух — 🥉 (переривання ходу іншої сторони).
-- Шанс влучання як сума модифікаторів з розкладкою в UI — 📎.
-- Руйнування укриття вибухом (`set_cell`) — 🌱.
+- Шанс влучання як сума модифікаторів з розкладкою в UI — 🌳.
+- Руйнування укриття вибухом (`set_cell`) — ☘️.
 - Лінія видимості й туман війни зі спільним баченням загону — 🥉 (Bresenham/raycast).
-- Приховування з червоними клітинами огляду ворога — 📎.
+- Приховування з червоними клітинами огляду ворога — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `projectile-shot` ↔ постріл · `blast-wave` ↔ граната (кругла область) · `melee-vs-ranged` ↔ меч Ranger · `legal-move-highlight` + `hover-highlight` · `ai-opponent` · `inventory-items` ↔ гранати/аптечки · `difficulty-levels` · `save-autosave`/`save-multi-slot` · `shop-between-levels` ↔ інженерія бази · `in-round-upgrades` ↔ перки · `destroy-all-enemies` · `time-out` ↔ таймер місії · `player-death` · `field-scaling` + `player-camera` · `game-screen`/`main-menu`/`pause-menu`/`settings-window`/`end-screen`.
 - **Нема** → пропозиції карток:
-  - `+action-points` «Очки дії за хід» · game-logic/opponent · 📎 · слот {ap: 2, ends_turn: [shoot, overwatch]}.
+  - `+action-points` «Очки дії за хід» · game-logic/opponent · 🌳 · слот {ap: 2, ends_turn: [shoot, overwatch]}.
   - `+cover-system` «Укриття половинне/повне» · entities/combat · 🥈 · слот {half: 20, full: 40}.
   - `+flanking` «Обхід укриття» · entities/combat · 🥉 — дитина `+cover-system`.
   - `+overwatch` «Реакційний постріл по руху» · entities/combat · 🥉 · слот {aim_mult: 0.7}.
@@ -127,7 +127,7 @@ date: 2026-11-02
   - `+line-of-sight-attack` (з Adventures of Lolo) — постріл лише по видимій цілі.
   - `+destructible-blocks` (з Bomberman) — укриття руйнується.
   - `+fog-of-war` (з Wesnoth) — спільне бачення загону.
-  - `+concealment` «Приховування до виявлення» · game-logic/opponent · 📎 · слот {detect_radius}.
+  - `+concealment` «Приховування до виявлення» · game-logic/opponent · 🌳 · слот {detect_radius}.
   - `+turn-limit-lose` (з Wesnoth) — таймер місії.
   - `+pilot-xp-skills` (з Into the Breach) — звання й перки.
   - `+status-effects` (з Wesnoth) — паніка, кровотеча, отрута, підпал, оглушення.

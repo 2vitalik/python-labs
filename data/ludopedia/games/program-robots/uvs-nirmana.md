@@ -108,18 +108,18 @@ Eternal Solitaire (за мотивами оваре; правила з гайд�
 ## Цікавинки для курсу
 - Покрокова симуляція кольорових потоків трубами з клапанами й мультиплексорами — 🥈.
 - Матриця керування «рядки-сигнали × стовпчики-деталі» з реле й драйверами на перетинах — 🥉: окремий шар керування від шару «сантехніки».
-- Ряди входів і виходів у часі та порівняння з еталоном — 📎.
-- Метрики ширина / висота / flux і гістограми — 📎.
+- Ряди входів і виходів у часі та порівняння з еталоном — 🌳.
+- Метрики ширина / висота / flux і гістограми — 🌳.
 - Eternal Solitaire: сівба по кільцю, каскад із квадратами, правило двох порожніх ходів — 🥉; пошук найкращої партії — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` / `cursor-place` ↔ розстановка деталей · `pipe-connectors` ↔ порти труб і деталей · `step-execution` ↔ PLAY / STEP / STOP · `sequential-levels` / `level-select` ↔ місток · `leaderboard` · `save-multi-slot` ↔ слоти дизайнів · `in-game-editor` / `level-exchange` ↔ власні пазли · `game-settings` ↔ доступність · `help-window` ↔ ? · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+signal-matrix` «Матриця керування: рядки-сигнали × стовпчики-деталі» · game-logic/program · 🥉 · слоти {rows, cells: relay|driver}.
-  - `+flow-valve` «Клапан пропускає потік за сигналом» · entities/interact · 📎.
-  - `+mux-demux-routing` «Перемикач входу чи виходу за сигналом» · entities/interact · 📎.
-  - `+expected-output-diff` «Ряд виходу поруч з еталоном» · interface/hud · 📎.
-  - `+special-tools-per-level` «1–2 особливі інструменти пазла» · levels · 🌱.
+  - `+flow-valve` «Клапан пропускає потік за сигналом» · entities/interact · 🌳.
+  - `+mux-demux-routing` «Перемикач входу чи виходу за сигналом» · entities/interact · 🌳.
+  - `+expected-output-diff` «Ряд виходу поруч з еталоном» · interface/hud · 🌳.
+  - `+special-tools-per-level` «1–2 особливі інструменти пазла» · levels · ☘️.
   - Повтори: `+flow-propagation` (Pipe Mania), `+io-test-streams`, `+sensor-signal-wire` (Infinifactory), `+color-mixing`, `+solution-metrics`, `+metric-histograms`, `+gif-export`, `+solitaire-minigame`, `+sowing` (оваре).
 
 ## Пропозиції до словників

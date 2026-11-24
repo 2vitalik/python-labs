@@ -108,21 +108,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Бейджі як модифікатори генератора ходів і обробника взяття (Atomic, Petrify, Reflecting) — правило як підключаваний обʼєкт — 🥈.
-- Три умови перемоги матчу (мат / усі не-королі / очки за N ходів) одночасно — 📎.
+- Три умови перемоги матчу (мат / усі не-королі / очки за N ходів) одночасно — 🌳.
 - Магазин Balatro-типу: асортимент, реролл, заморозка товару, пак замість раунду — 🥉.
 - AI, що не ламається від змінених правил (форум: AI міняє цінні фігури на пішаків під Petrify) — оцінка позиції через реальні правила — 🥇.
-- Undo з лімітом на раунд — 🌱.
-- Бос з модифікатором (два королі, перетасована розстановка) — 📎.
+- Undo з лімітом на раунд — ☘️.
+- Бос з модифікатором (два королі, перетасована розстановка) — 🌳.
 
 ## Мапа на каталог
 - Є в каталозі: `piece-move-patterns`, `piece-capture`, `pawn-promotion`, `check-stalemate`, `checkmate`, `no-move-into-check` · `rule-variants` ↔ бейджі-правила · `run-relics` ↔ бейджі · `shop-between-levels`, `shop-catalog`, `round-currency` · `in-round-upgrades` ↔ монети · `undo-step` ↔ 3 undo · `explode-area` ↔ Atomic · `status-effects` ↔ заморозка/камінь · `ai-opponent`, `difficulty-levels` · `sequential-levels`, `keep-playing-after-win` ↔ Endless · `event-points` ↔ перемога очками · `destroy-all-enemies` ↔ «взяти всіх» · `hover-highlight`, `drag-drop-piece` · `in-game-editor` ↔ sandbox · `game-screen`, `main-menu`, `shop-window`, `end-screen`, `difficulty-select`, `mode-select`, `placement-screen`.
 - **Нема** → пропозиції карток:
   - `+rule-badges` «Бейджі: модифікатори правил на забіг» · game-logic/rules · 🥈 · слоти {slots, stack}.
-  - `+consumable-items` «Витратні монети-ефекти в матчі» · game-logic/economy · 📎.
-  - `+boss-rule-modifier` «Бос-раунд з особливим правилом» · game-logic/opponent · 📎.
-  - `+shop-freeze-reroll` «Заморозка товару й реролл асортименту» · game-logic/economy · 📎.
-  - `+skip-round-reward` «Пропустити раунд за пак без магазину» · game-logic/economy · 🌱.
-  - `+army-setup-board` «Розстановка своєї армії перед раундом» · interface/input · 📎.
+  - `+consumable-items` «Витратні монети-ефекти в матчі» · game-logic/economy · 🌳.
+  - `+boss-rule-modifier` «Бос-раунд з особливим правилом» · game-logic/opponent · 🌳.
+  - `+shop-freeze-reroll` «Заморозка товару й реролл асортименту» · game-logic/economy · 🌳.
+  - `+skip-round-reward` «Пропустити раунд за пак без магазину» · game-logic/economy · ☘️.
+  - `+army-setup-board` «Розстановка своєї армії перед раундом» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+effect:demote(a)` — фігура понижується до базової (до пішака).

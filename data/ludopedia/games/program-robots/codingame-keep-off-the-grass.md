@@ -87,7 +87,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Симулятор ходу за 7 фазами з одночасним застосуванням і правилом «BUILD скасовує MOVE/SPAWN» — 🥉.
-- Переробник: зона 1+4 клітин, «не більше разу за хід», спільні клітини, трава вбиває — 📎.
+- Переробник: зона 1+4 клітин, «не більше разу за хід», спільні клітини, трава вбиває — 🌳.
 - Бот «Вороного»: поділ поля на ближчі до себе/суперника клітини й фронт, куди слати роботів — 🥈.
 - Оцінка переробника: скільки матерії дасть до виснаження проти скількох клітин відрізає й знищить — 🥈.
 - Автошлях з tie-break «ближче до центру» та «найближча досяжна, якщо ціль недосяжна» — 🥉.
@@ -97,14 +97,14 @@ date: 2026-11-09
 - Є: `move-4dir` · `impassable-cells` (трава) · `round-currency` (матерія) · `spawn-points` (спавн на своїй клітині) · `coverage-area` (зона переробника) · `piece-capture` (анігіляція) · `chase-bfs` (автошлях) · `move-timer` · `replay` · `leaderboard` · `hover-highlight` (історія клітини).
 - **Нема** → пропозиції карток:
   - `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+league-boss-promotion`, `+local-referee`, `+symmetric-map-generation` — з [bot-arenas](bot-arenas.md); `+auto-pathfind-command` — з [codingame-hypersonic](codingame-hypersonic.md).
-  - `+stack-units-in-cell` «Купа своїх юнітів у клітині як число» · entities/state · 📎.
-  - `+one-for-one-annihilation` «Ворожі юніти в клітині знищуються 1:1» · entities/combat · 🌱.
-  - `+territory-by-presence` «Клітина стає твоєю, коли ти на ній у кінці ходу» · game-logic/win · 🌱.
-  - `+shrinking-field` «Поле зменшується в ході гри» · levels · 📎.
-  - `+cell-depletion` «Клітина має запас, вичерпалась — змінює тип» · entities/state · 📎.
-  - `+harvester-adjacent` «Будівля видобуває з себе й сусідів» · game-logic/economy · 📎.
-  - `+build-cancels-move` «Пріоритет дій у фазах: будівництво скасовує рух у клітину» · game-logic · 📎.
-  - `+stalemate-end` «Кінець, коли N ходів нічого не змінюється» · game-logic/win · 🌱.
+  - `+stack-units-in-cell` «Купа своїх юнітів у клітині як число» · entities/state · 🌳.
+  - `+one-for-one-annihilation` «Ворожі юніти в клітині знищуються 1:1» · entities/combat · ☘️.
+  - `+territory-by-presence` «Клітина стає твоєю, коли ти на ній у кінці ходу» · game-logic/win · ☘️.
+  - `+shrinking-field` «Поле зменшується в ході гри» · levels · 🌳.
+  - `+cell-depletion` «Клітина має запас, вичерпалась — змінює тип» · entities/state · 🌳.
+  - `+harvester-adjacent` «Будівля видобуває з себе й сусідів» · game-logic/economy · 🌳.
+  - `+build-cancels-move` «Пріоритет дій у фазах: будівництво скасовує рух у клітину» · game-logic · 🌳.
+  - `+stalemate-end` «Кінець, коли N ходів нічого не змінюється» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:timeout(bot)` — підтвердження; `+trigger:depleted(cell)` — запас клітини вичерпано.

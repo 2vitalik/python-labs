@@ -111,23 +111,23 @@ date: 2026-11-09
 - **Осі варіацій**: що летить знизу (блок-добудова — Quarth / кулька-колір — Puzzle Bobble / типізований зʼєднувач — Puzzle Link) · коли тип визначено (заздалегідь / першою влученою мішенню) · куди осідають мішені після зникнення (вниз / угору до стелі) · наступ поля (автоматичний / ручний ↓ у PL2).
 
 ## Цікавинки для курсу
-- Зʼєднувач, тип якого задає перша влучена мішень, і активний тип персонажа до зчищення або стирання — 🌱.
+- Зʼєднувач, тип якого задає перша влучена мішень, і активний тип персонажа до зчищення або стирання — ☘️.
 - Звʼязування груп: union-find над мішенями і зʼєднувачами; зчистити всі групи, яких торкається одна труба — 🥉.
-- Гравітація вгору (дзеркальний `fall`) з каскадом після підйому — 📎.
-- Скрол поля вниз з паузою на час каскаду + deadline і звукове попередження — 📎.
+- Гравітація вгору (дзеркальний `fall`) з каскадом після підйому — 🌳.
+- Скрол поля вниз з паузою на час каскаду + deadline і звукове попередження — 🌳.
 - Clear All: детектор «нерозвʼязно» й undo на одне зчищення — 🥈 (детектор — 🥇, якщо чесний пошук).
 - Battle: ряди сміття за ланцюг між двома полями — 🥈.
-- Колекція карток за швидкість раунду + міні-гра з анте (PL2) — 📎.
+- Колекція карток за швидкість раунду + міні-гра з анте (PL2) — 🌳.
 
 ## Мапа на каталог
 - Є: `projectile-shot` + `shoot-forward` ↔ зʼєднувач угору · `move-by-input` + `keyboard-controls` ↔ рух персонажа (джойстик) · `chain-reaction` ↔ ланцюг після підйому · `event-points` · `progress-acceleration` (Hard, рівні Endless) · `completion-detection` ↔ Clear All · `difficulty-levels` + `difficulty-select` · `level-select` + `level-unlock` + `sequential-levels` ↔ стадії й раунди · `undo-step` ↔ Undo в Clear · `time-bonus` (найближча: картка за швидкість) · `sound-warnings` ↔ сигнал біля deadline · `score-records` + `leaderboard` ↔ топ-5 з ініціалами · `save-progress` · `game-pause` · `game-over-continue` · `mode-select` · `attract-demo` · `garbage-attack` + `simultaneous-versus` + `hot-seat` (найближча: кабель) ↔ Battle · `ai-opponent` ↔ Card Mode проти CPU · `tutorial-window` (PL2) · `theme-select` (скіни мішеней PL2).
 - **Нема** → пропозиції карток:
-  - `+typed-connector-shot` «Постріл, що бере тип першої влученої сутності» · entities/combat · 🌱.
+  - `+typed-connector-shot` «Постріл, що бере тип першої влученої сутності» · entities/combat · ☘️.
   - `+link-separate-groups` «Зʼєднати ≥2 окремі групи одного типу — вони зникають» · entities/interact · 🥉.
-  - `+gravity-up` «Осідання вгору, до стелі» · entities/move · 🌱.
+  - `+gravity-up` «Осідання вгору, до стелі» · entities/move · ☘️.
   - `+descending-pattern` (повтор Quarth) — поле сповзає вниз рядами.
-  - `+manual-advance` «Гравець сам підганяє поле заради очок» · game-logic/waves · 🌱.
-  - `+clear-all-of-type` «Power-up стирає всі мішені типу» · entities/interact · 🌱.
+  - `+manual-advance` «Гравець сам підганяє поле заради очок» · game-logic/waves · ☘️.
+  - `+clear-all-of-type` «Power-up стирає всі мішені типу» · entities/interact · ☘️.
   - `+card-collection` (повтор) — колекційні картки за раунди.
 
 ## Пропозиції до словників

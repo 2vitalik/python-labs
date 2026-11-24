@@ -80,8 +80,8 @@ date: 2026-11-09
 - **Осі варіацій**: кількість блоків у лінії (2 / більше) · що міряє підказка (сума між / кількість між / сума зовні) · дані числа всередині (так / ні).
 
 ## Цікавинки для курсу
-- Перевірка лінії: рівно 2 блоки, перестановка решти, сума між — 🌱.
-- Генерація всіх розкладів лінії для суми s (позиції блоків × підмножини чисел) — 📎.
+- Перевірка лінії: рівно 2 блоки, перестановка решти, сума між — ☘️.
+- Генерація всіх розкладів лінії для суми s (позиції блоків × підмножини чисел) — 🌳.
 - Розвʼязувач: перетин кандидатів рядків і стовпців + backtracking — 🥇.
 - Генератор з єдиним розвʼязком і частиною підказок — 👑.
 
@@ -89,7 +89,7 @@ date: 2026-11-09
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `line-sum-clue` ↔ сума на лінії · `cell-click`, `keyboard-controls`, `pencil-marks`, `conflict-highlight` · `level-bank`, `level-rating` · `import-open-formats`, `in-game-editor`.
 - Перевикористано: `+latin-square`, `+empty-cells-in-latin` (з Easy as ABC), `+cell-shade-toggle`, `+undo-redo`, `+seed-share`.
 - **Нема** → пропозиції карток:
-  - `+sum-between-clue` «Сума між двома блоками лінії» · game-logic/constraints · 🌱 — Doppelblock; сестра `line-sum-clue`.
+  - `+sum-between-clue` «Сума між двома блоками лінії» · game-logic/constraints · ☘️ — Doppelblock; сестра `line-sum-clue`.
 
 ## Пропозиції до словників
 - `+cond:sum_between` — сума значень між двома маркерами лінії = N.

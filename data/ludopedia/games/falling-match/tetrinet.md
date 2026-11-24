@@ -107,20 +107,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Спецблоки в стеку + інвентар-черга + застосування до поля за номером — 🥉 (предмет живе в клітині, переходить у чергу, діє на чужу модель поля).
-- Набір 9 ефектів на полі (add/clear line, nuke, gravity, quake, switch, bomb) — 📎 за кожні 2–3 ефекти; `g` з подальшою очисткою — каскад.
-- Таблиці ймовірностей сервера як конфіг партії (сума 100) — 🌱.
-- Кілька полів одного движка на екрані (своє + 5 малих) — 📎.
+- Набір 9 ефектів на полі (add/clear line, nuke, gravity, quake, switch, bomb) — 🌳 за кожні 2–3 ефекти; `g` з подальшою очисткою — каскад.
+- Таблиці ймовірностей сервера як конфіг партії (сума 100) — ☘️.
+- Кілька полів одного движка на екрані (своє + 5 малих) — 🌳.
 - Клієнт–сервер з лобі-чатом і синхронізацією полів — 🥇.
 
 ## Мапа на каталог
 - Є: `gravity-fall`, `multi-cell-size`, `keyboard-controls`, `progress-acceleration`, `inventory` + `inventory-items` + `inventory-limit` (черга спецблоків, ємність), `garbage-attack`, `simultaneous-versus`, `online-multiplayer`, `lobby-window` (partyline), `explode-area` (`o`), `swap-on-contact` (близько до `s`, але обмін полями), `next-queue`, `score-records` (winlist).
 - **Нема** → пропозиції карток:
-  - `+special-blocks-in-stack` «Клітини-предмети в стеку, що беруться очисткою ряду» · entities/interact · 📎 · слоти {every_lines, count}.
+  - `+special-blocks-in-stack` «Клітини-предмети в стеку, що беруться очисткою ряду» · entities/interact · 🌳 · слоти {every_lines, count}.
   - `+targeted-item-use` «Застосувати предмет до вибраного гравця» · game-logic/opponent · 🥉.
-  - `+field-swap` «Обмін полями з суперником» · game-logic/opponent · 🌱.
-  - `+server-rules-config` «Сервер задає правила партії» · game-logic/opponent · 📎.
-  - `+team-play` «Команди у FFA» · game-logic/opponent · 📎.
-  - `+winlist` «Таблиця переможців сервера» · interface/results · 🌱.
+  - `+field-swap` «Обмін полями з суперником» · game-logic/opponent · ☘️.
+  - `+server-rules-config` «Сервер задає правила партії» · game-logic/opponent · 🌳.
+  - `+team-play` «Команди у FFA» · game-logic/opponent · 🌳.
+  - `+winlist` «Таблиця переможців сервера» · interface/results · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:item_used` — гравець застосував предмет з інвентаря (точка всіх ефектів спецблоків).

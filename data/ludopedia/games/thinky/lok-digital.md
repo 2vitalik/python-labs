@@ -103,22 +103,22 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Слово як команда: словник `{слово: ефект}` + перевірка шляху на сітці — 🥉 (дані + валідатор шляху).
-- Читання «крізь» чорні клітини й дірки (сусідство в стиснутому ряду) — 📎.
+- Читання «крізь» чорні клітини й дірки (сусідство в стиснутому ряду) — 🌳.
 - Ефекти з вибором цілі (режим «обери клітину» після ходу) — 🥉: двофазний хід у UI.
-- TA: масове зачорнення за класом літери — 🌱.
+- TA: масове зачорнення за класом літери — ☘️.
 - Розвʼязувач рівня перебором послідовностей слів і виборів — 🥇 (дерево станів, відсікання).
 - Генератор daily-рівнів з гарантованим розвʼязком — 👑 (`unique-puzzle-generation`).
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` ↔ виділення літер; `satisfy-constraints` + `completion-detection` ↔ усі чорні; `markup-validity` ↔ перевірка слова; `sequential-levels` + `level-unlock` + `level-select` ↔ світи; `daily-puzzle` + `leaderboard` ↔ daily; `in-game-editor` ↔ редактор PC; `help-window` ↔ книжка слів; `settings-window`; `save-progress`.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎 — як у Baba Is You.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳 — як у Baba Is You.
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — як у Baba Is You.
   - `+word-as-command` «Слово-команда з ефектом» · game-logic/rules · 🥉 · слот {effects: list}.
-  - `+word-path-select` «Виділення слова шляхом по сітці» · interface/input · 📎 · слот {shape: straight|bend|free}.
-  - `+letter-wildcard` «Вільна літера-заповнювач (X)» · game-logic/rules · 🌱.
+  - `+word-path-select` «Виділення слова шляхом по сітці» · interface/input · 🌳 · слот {shape: straight|bend|free}.
+  - `+letter-wildcard` «Вільна літера-заповнювач (X)» · game-logic/rules · ☘️.
   - `+post-word-action` «Хід із вибором цілі після дії» · interface/input · 🥉 — двофазний хід.
-  - `+color-by-letter-flood` «Ефект на всі клітини класу» · entities/interact · 🌱 — TA.
+  - `+color-by-letter-flood` «Ефект на всі клітини класу» · entities/interact · ☘️ — TA.
   - `+rule-teaching-by-example` «Навчання правилу без тексту» · support/docs · 🥉 — перший рівень світу як приклад.
   - `+hint-solution-steps` «Підказка — наступний крок розвʼязку» · levels/solvability · 🥈 (потребує розвʼязувача).
 

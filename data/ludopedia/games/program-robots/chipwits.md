@@ -122,9 +122,9 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Інтерпретатор IBOL: панель-сітка з 60 чипів, у кожного оператор, аргумент і дроти T/F, світлофор і LOOP — 🥈.
 - Три сенсори різного радіуса: LOOK по променю з далекоміром, SMELL — уся кімната, FEEL — сусідня клітина — 🥉.
-- Три типізовані стеки з обмеженням 256 і числами по колу 0…7 — 📎.
-- Бюджет циклів і пального за таблицею вартостей операторів; ZAP vs PICK UP як економічний вибір — 📎.
-- Серія місій і середній рахунок як «юніт-тести» програми робота — 🌱.
+- Три типізовані стеки з обмеженням 256 і числами по колу 0…7 — 🌳.
+- Бюджет циклів і пального за таблицею вартостей операторів; ZAP vs PICK UP як економічний вибір — 🌳.
+- Серія місій і середній рахунок як «юніт-тести» програми робота — ☘️.
 - Розпізнавання знака-стрілки з трьох обʼєктів у ряд (Mystery Matrix) — 🥉.
 - Повернення в Octopus Garden через Move-стек (записати шлях, пройти навпаки) — 🥈.
 
@@ -132,18 +132,18 @@ date: 2026-11-09
 - Є: `command-program` · `user-procedures` (підпанелі A–G) · `sensor-predicates` (LOOK / SMELL / FEEL) · `step-execution` (Debug, черевик) · `code-editor-window` (Майстерня) · `drag-drop-piece` (чипи) · `impassable-cells` · `orientation-state` · `move-8dir` (поворот на 45°) · `item-pickup` · `event-points` (таблиця за середовищем) · `hunger-clock` (пальне, пиріг і кава) · `hp-damage` (шкода 1400) · `touch-death` (бомба) · `keyboard-controls` (KEYPRESS) · `level-select` (меню середовищ) · `save-multi-slot` (16 ЧіпВітів) · `stats-window` · `score-records` · `sound-effects` · `leaderboard` (ремейк).
 - **Нема** → пропозиції карток:
   - `+flowchart-chip-grid` «Програма — сітка чипів, потік — розташуванням і дротами» · game-logic/program · 🥈.
-  - `+true-false-wires` «Кожна перевірка має два виходи T/F» · game-logic/program · 📎.
-  - `+typed-stacks` «Окремі стеки для ходів, речей і чисел» · game-logic/program · 📎.
-  - `+cycle-budget` «Місія триває N циклів, оператори коштують цикли» · game-logic/program · 🌱.
-  - `+action-energy-cost` «Кожна дія витрачає пальне» · entities/state · 🌱.
-  - `+series-average-score` «Серія запусків і середній рахунок» · game-logic/score · 🌱.
-  - `+room-by-room-view` «Показ поточної кімнати, перехід дверима» · interface/render · 📎.
-  - `+signpost-arrow-pattern` «Три обʼєкти в ряд вказують шлях» · levels/design · 📎.
-  - `+regenerating-pickup` «Предмет відроджується, коли гравець далеко» · entities/spawn · 🌱.
-  - `+keypress-override` «Програма питає людину: натиснута клавіша?» · game-logic/program · 🌱.
-  - `+range-finder-register` «Сенсор пише відстань у регістр для програми» · game-logic/program · 🌱.
-  - `+value-wrap-0-7` «Числа програми — 3 біти по колу» · game-logic/program · 🌱.
-  - `+negative-points-for-killing` «Середовище карає за атаку» · game-logic/score · 🌱.
+  - `+true-false-wires` «Кожна перевірка має два виходи T/F» · game-logic/program · 🌳.
+  - `+typed-stacks` «Окремі стеки для ходів, речей і чисел» · game-logic/program · 🌳.
+  - `+cycle-budget` «Місія триває N циклів, оператори коштують цикли» · game-logic/program · ☘️.
+  - `+action-energy-cost` «Кожна дія витрачає пальне» · entities/state · ☘️.
+  - `+series-average-score` «Серія запусків і середній рахунок» · game-logic/score · ☘️.
+  - `+room-by-room-view` «Показ поточної кімнати, перехід дверима» · interface/render · 🌳.
+  - `+signpost-arrow-pattern` «Три обʼєкти в ряд вказують шлях» · levels/design · 🌳.
+  - `+regenerating-pickup` «Предмет відроджується, коли гравець далеко» · entities/spawn · ☘️.
+  - `+keypress-override` «Програма питає людину: натиснута клавіша?» · game-logic/program · ☘️.
+  - `+range-finder-register` «Сенсор пише відстань у регістр для програми» · game-logic/program · ☘️.
+  - `+value-wrap-0-7` «Числа програми — 3 біти по колу» · game-logic/program · ☘️.
+  - `+negative-points-for-killing` «Середовище карає за атаку» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:jump(to)` — перехід дротом T/F на інший чип (підтвердження з family).

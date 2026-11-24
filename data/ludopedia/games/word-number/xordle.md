@@ -100,22 +100,22 @@ date: 2026-11-09
 - **Осі варіацій:** кількість відповідей (1 / 2 на одному полі / 4–8 на окремих) · злиття фідбеку (максимум / сума / по полях) · звʼязок відповідей (без спільних літер / одна спільна позиція / тема) · старт (порожньо / стартове слово / кілька стартових) · що після першої знахідки (злитий фідбек лишається / перемикання на друге слово).
 
 ## Цікавинки для курсу
-- Злитий фідбек: два Wordle-порівняння з дублікатами + максимум по позиції — 🌱; валідатор пари «без спільних літер» / «рівно одна спільна позиція» — 🌱.
-- Перемикання фідбеку після першої знахідки й перерахунок клавіатури — 📎.
+- Злитий фідбек: два Wordle-порівняння з дублікатами + максимум по позиції — ☘️; валідатор пари «без спільних літер» / «рівно одна спільна позиція» — ☘️.
+- Перемикання фідбеку після першої знахідки й перерахунок клавіатури — 🌳.
 - Розвʼязувач: множина кандидатів — **пари** слів (A, B) без спільних літер, сумісні з усіма злитими рядками; лічильник лишених розвʼязків («instant puzzle» = 1 після стартового рядка) — 🥈.
-- Редактор пазла з валідацією й кодуванням стану в URL (base64 JSON) — 📎.
+- Редактор пазла з валідацією й кодуванням стану в URL (base64 JSON) — 🌳.
 - Watch Mode: запис спроб і програвання чужих розвʼязків наживо/повтором — 🥉 (потрібен сервер).
-- Hard mode «підказка по літері за спробу» — 🌱.
+- Hard mode «підказка по літері за спробу» — ☘️.
 
 ## Мапа на каталог
 - Є: `daily-puzzle` · `keyboard-controls` · `cell-click` ↔ екранна клавіатура · `word-validation` · `completion-detection` ↔ обидва слова введено · `mode-select` ↔ Daily/Unlimited/Custom · `puzzle-select` ↔ Calendar · `stats-window` + `streak-stats` + `profile-stats` · `share-result` · `save-progress` · `replay` + `replay-window` ↔ Watch Mode · `theme-select` ↔ high contrast · `controls-remap` ↔ розкладки · `in-game-editor` ↔ Create · `level-exchange` ↔ посилання й подання пазлів · `state-string` ↔ пазл у base64-рядку · `event-effects` ↔ «juice»-анімації рядків · `game-screen` · `help-window` · `settings-window` · `about-window`.
 - **Нема** → пропозиції карток:
   - `+letter-feedback`, `+keyboard-state`, `+hard-mode`, `+watch-others-solutions`, `+challenge-link` — є в корпусі (Wordle, Fibble, Crosswordle).
-  - `+dual-target-merged-feedback` «Одна спроба проти двох відповідей, фідбек — максимум по позиції» · game-logic/constraints · 🌱.
-  - `+disjoint-answers` «Відповіді без спільних літер — підказка належить рівно одній» · levels/generation · 🌱.
-  - `+crossover-letter` «Рівно одна спільна літера на позиції, окремий колір» · game-logic/constraints · 🌱.
-  - `+bonus-guess-on-last` «Знахідка на останній спробі дає бонусну» · game-logic/win · 🌱.
-  - `+feedback-switch-after-solve` «Після першої відповіді фідбек — лише проти другої» · game-logic/constraints · 📎.
+  - `+dual-target-merged-feedback` «Одна спроба проти двох відповідей, фідбек — максимум по позиції» · game-logic/constraints · ☘️.
+  - `+disjoint-answers` «Відповіді без спільних літер — підказка належить рівно одній» · levels/generation · ☘️.
+  - `+crossover-letter` «Рівно одна спільна літера на позиції, окремий колір» · game-logic/constraints · ☘️.
+  - `+bonus-guess-on-last` «Знахідка на останній спробі дає бонусну» · game-logic/win · ☘️.
+  - `+feedback-switch-after-solve` «Після першої відповіді фідбек — лише проти другої» · game-logic/constraints · 🌳.
 
 ## Пропозиції до словників
 - `+cond:disjoint` — дві множини (літери слів) не перетинаються.

@@ -105,8 +105,8 @@ date: 2026-11-02
 - Бюджет живлення на графі кімнат з умовою звʼязності з кристалом — 🥈 (BFS/компонента звʼязності + перерахунок при вимкненні).
 - Спавн лише з темних кімнат: гравець малює карту спавну світлом — 🥉 (spawner = функція стану кімнати).
 - Фаза «нести кристал»: глобальний перемикач стану рівня (усі правила спавну/живлення міняються) + повільний носій — 🥉.
-- Генератори з доходом «за двері», а не «за секунду» — 📎.
-- Слоти major/minor у кімнаті: TD без вільної розстановки — 📎.
+- Генератори з доходом «за двері», а не «за секунду» — 🌳.
+- Слоти major/minor у кімнаті: TD без вільної розстановки — 🌳.
 
 ## Мапа на каталог
 - Є: `dungeon-generation` (граф кімнат) · `enemy-waves` · `spawn-points` (темні кімнати) · `hp-damage` · `inventory-items` · `round-currency` (3 ресурси + Dust) · `shop-catalog` (торговець) · `in-round-upgrades` (рівні героїв, дослідження) · `reach-exit` · `sequential-levels` · `player-death` · `game-pause` · `temporary-modes` (вміння героїв) · `chase-bfs` (монстри йдуть до кристала) · `cell-click`.
@@ -114,13 +114,13 @@ date: 2026-11-02
   - `+door-turn` «Хід = відчинити двері» · game-logic/waves · 🥈 · слоти {income_per_door, wave_chance}.
   - `+room-power-grid` «Живлення звʼязних кімнат з бюджету» · game-logic/economy · 🥈 · слот {budget}.
   - `+dark-room-spawn` «Спавн у неживлених зонах» · entities/spawn · 🥉.
-  - `+module-slots` «Будівництво лише на слотах кімнати (major/minor)» · game-logic/economy · 📎.
+  - `+module-slots` «Будівництво лише на слотах кімнати (major/minor)» · game-logic/economy · 🌳.
   - `+carry-objective` «Нести обʼєкт до виходу, носій уповільнений» · game-logic/win · 🥉.
-  - `+per-turn-income` «Генератори дають ресурс за хід» · game-logic/economy · 📎.
-  - `+research-unlock` «Дослідження відкриває нові типи будівель» · game-logic/economy · 📎.
-  - `+hero-skills` «Активні вміння з cooldown» · entities/state · 📎.
-  - `+recruit-ally` «Найняти NPC у загін» · entities/interact · 📎.
-  - `+wave-clear-heal` «Кінець хвилі лікує загін» · entities/state · 🌱.
+  - `+per-turn-income` «Генератори дають ресурс за хід» · game-logic/economy · 🌳.
+  - `+research-unlock` «Дослідження відкриває нові типи будівель» · game-logic/economy · 🌳.
+  - `+hero-skills` «Активні вміння з cooldown» · entities/state · 🌳.
+  - `+recruit-ally` «Найняти NPC у загін» · entities/interact · 🌳.
+  - `+wave-clear-heal` «Кінець хвилі лікує загін» · entities/state · ☘️.
   - `+permadeath` — як у Rogue.
 
 ## Пропозиції до словників

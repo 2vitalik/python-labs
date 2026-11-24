@@ -104,20 +104,20 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Парсер картинки: 4-звʼязні групи однакового кольору → граф компонентів — 🥉.
 - Подієвий симулятор вентилів з лічильником активних входів (AND як «скільки ще бракує») — 🥈.
-- Cross і Bundle: перетин без злиття й шина за кольором — 📎.
-- Латч на фронтах і годинник з періодом — 📎.
+- Cross і Bundle: перетин без злиття й шина за кольором — 🌳.
+- Латч на фронтах і годинник з періодом — 🌳.
 - VMem: памʼять, що читається зміною адреси й пишеться стабільною адресою — 🥈.
 - Асемблер з інструкціями гравця → памʼять схеми — 🥇.
-- Blueprint: фрагмент полотна як base64-рядок — 🌱.
+- Blueprint: фрагмент полотна як base64-рядок — ☘️.
 
 ## Мапа на каталог
 - Є: `in-game-editor` (уся гра — редактор) · `editor-palette` (чорнила) · `editor-draw-tools` (Array) · `cell-click` · `state-string` (blueprint-рядки) · `level-exchange` (обмін схемами) · `mode-indicator` (редагування / симуляція) · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+pixel-circuit-drawing` «Схема — малюнок; колір пікселя = тип компонента» · interface/input · 🥉.
-  - `+trace-bundle` «Шина: кілька каналів за кольором дроту» · game-logic/program · 📎.
+  - `+trace-bundle` «Шина: кілька каналів за кольором дроту» · game-logic/program · 🌳.
   - `+virtual-memory-bus` «Памʼять, підключена до латчів адреси й даних» · game-logic/program · 🥈.
-  - `+decoration-state-layers` «Шари декору On/Off за станом компонента» · interface/graphics · 📎.
-  - `+mode-sandbox-only` «Гра без рівнів — лише пісочниця» · levels/progression · 🌱.
+  - `+decoration-state-layers` «Шари декору On/Off за станом компонента» · interface/graphics · 🌳.
+  - `+mode-sandbox-only` «Гра без рівнів — лише пісочниця» · levels/progression · ☘️.
   - `+logic-gates`, `+signal-propagation`, `+crossing-bridge`, `+custom-assembly-language`, `+self-built-cpu-runs-program` — підтвердження.
 
 ## Пропозиції до словників

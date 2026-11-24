@@ -99,21 +99,21 @@ date: 2026-11-09
   - **Пат**: нічия · поразка (RBC) · перемога (Duck).
 
 ## Цікавинки для курсу
-- Генератор армії під бюджет цінності з перебором кандидатів — 📎 (сума цінностей + rejection sampling).
-- Обмеження розстановки (ферзь не в передньому ряду, слони де завгодно) як фільтр генератора — 🌱.
-- Ранг як динамічна складність: перемога → сильніша армія AI — 🌱 поверх генератора.
-- Пат = поразка, нема нічиєї повторенням і нестачею матеріалу — 🌱 (прибрати правила з рушія).
-- Daily / weekly дошка з фіксованим seed — 📎.
+- Генератор армії під бюджет цінності з перебором кандидатів — 🌳 (сума цінностей + rejection sampling).
+- Обмеження розстановки (ферзь не в передньому ряду, слони де завгодно) як фільтр генератора — ☘️.
+- Ранг як динамічна складність: перемога → сильніша армія AI — ☘️ поверх генератора.
+- Пат = поразка, нема нічиєї повторенням і нестачею матеріалу — ☘️ (прибрати правила з рушія).
+- Daily / weekly дошка з фіксованим seed — 🌳.
 - Оцінка «справедливості» випадкової дошки не лише сумою цінностей (мобільність, безпека короля) — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `no-move-into-check` · `check-stalemate` · `checkmate` · `legal-move-highlight` · `cell-click` · `ai-opponent` · `hot-seat` ↔ Versus · `daily-puzzle` ↔ Daily Challenge (фіксований seed) · `difficulty-levels` ↔ ранг · `weighted-spawn` ↔ випадковий вибір фігур (?) · `mode-select` · `shop-window` · `theme-select` · `pocket` ↔ узяті фігури.
 - **Нема** → пропозиції карток:
-  - `+random-army` «Випадкова армія під бюджет цінності» · levels/generation · 📎 · слоти {values: Q9 R5 P1…, slots, tries: 10000, banned: queen@front}.
-  - `+rank-scaled-handicap` «Гандикап сторін від рангу гравця» · game-logic/difficulty · 🌱 · слоти {rank: 0–100, even: 50}.
-  - `+stalemate-loss` «Пат = поразка запатованого» · game-logic/lose · 🌱 (родич `+stalemate-win` з chess-rule-twists).
-  - `+no-draws` «Без нічиїх (повторення, нестача матеріалу)» · game-logic/win · 🌱.
-  - `+weekly-challenge` «Задача тижня» · levels/bank · 📎 — родич `daily-puzzle`.
+  - `+random-army` «Випадкова армія під бюджет цінності» · levels/generation · 🌳 · слоти {values: Q9 R5 P1…, slots, tries: 10000, banned: queen@front}.
+  - `+rank-scaled-handicap` «Гандикап сторін від рангу гравця» · game-logic/difficulty · ☘️ · слоти {rank: 0–100, even: 50}.
+  - `+stalemate-loss` «Пат = поразка запатованого» · game-logic/lose · ☘️ (родич `+stalemate-win` з chess-rule-twists).
+  - `+no-draws` «Без нічиїх (повторення, нестача матеріалу)» · game-logic/win · ☘️.
+  - `+weekly-challenge` «Задача тижня» · levels/bank · 🌳 — родич `daily-puzzle`.
 
 ## Пропозиції до словників
 - `+effect:generate_army(side, budget)` — згенерувати склад і розстановку армії під бюджет (RBC; родич `random-setup` Chess960).

@@ -122,27 +122,27 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Рух за ціною ландшафту за класом (Dijkstra з лімітом Mov) + підсвітка руху/атаки — 🥉; з ворожою зоною загрози — 🥈.
 - Прогноз бою (детермінована формула шкоди + шанси) до натискання «Attack» — 🥉.
-- Трикутник зброї як матриця переваг — 🌱 (таблиця 3×3), разом з ефективністю зброї проти класу — 📎.
-- Rescue/Drop: юніт несе іншого, характеристики ріжуться навпіл — 📎.
-- Permadeath + рівні з випадковим ростом за growth% — 📎.
-- Фази ходу трьох сторін (гравець → ворог → NPC) — 🌱.
+- Трикутник зброї як матриця переваг — ☘️ (таблиця 3×3), разом з ефективністю зброї проти класу — 🌳.
+- Rescue/Drop: юніт несе іншого, характеристики ріжуться навпіл — 🌳.
+- Permadeath + рівні з випадковим ростом за growth% — 🌳.
+- Фази ходу трьох сторін (гравець → ворог → NPC) — ☘️.
 - ШІ ворога: «атакуй досяжного з найбільшою шкодою / найлегшого для вбивства» — 🥈.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (класи як патерни руху/дальності) · `legal-move-highlight` · `hover-highlight` · `melee-vs-ranged` (луки/маги без контри впритул) · `hp-damage` · `player-death` · `inventory-items` + `inventory-limit` (5 слотів) · `key-and-door` (скрині, двері, злодій) · `item-pickup` (села, скрині) · `destroy-all-enemies` (Rout) · `reach-exit` (Seize/Arrive) · `sequential-levels` · `save-multi-slot` · `save-progress` · `shop-window` · `game-screen` · `main-menu` · `settings-window` · `ai-greedy` · `mode-indicator` (фаза).
 - **Нема** → пропозиції карток:
-  - `+weapon-triangle` «Трикутник переваг» · entities/combat · 🌱 · слот {matrix}.
+  - `+weapon-triangle` «Трикутник переваг» · entities/combat · ☘️ · слот {matrix}.
   - `+terrain-move-cost` «Ціна руху за ландшафтом і класом» · entities/move · 🥉.
-  - `+terrain-bonus` «Бонус захисту/ухилу від клітини» · entities/combat · 🌱.
+  - `+terrain-bonus` «Бонус захисту/ухилу від клітини» · entities/combat · ☘️.
   - `+battle-forecast` «Прогноз бою» · interface/hud · 🥉.
-  - `+permadeath` «Смерть назавжди в кампанії» · game-logic/lose · 🌱.
-  - `+rescue-carry` «Нести союзника» · entities/interact · 📎.
-  - `+trade-items` «Обмін між сусідами» · entities/state · 📎.
-  - `+recruit-talk` «Вербування розмовою» · entities/interact · 📎.
+  - `+permadeath` «Смерть назавжди в кампанії» · game-logic/lose · ☘️.
+  - `+rescue-carry` «Нести союзника» · entities/interact · 🌳.
+  - `+trade-items` «Обмін між сусідами» · entities/state · 🌳.
+  - `+recruit-talk` «Вербування розмовою» · entities/interact · 🌳.
   - `+support-adjacency` «Бонус від сусідства пари» · entities/state · 🥉.
-  - `+weapon-durability` «Міцність зброї» · entities/state · 🌱.
-  - `+level-up-growth` «Рівні з випадковим ростом» · entities/state · 📎.
-  - `+class-promotion` «Підвищення класу предметом» · entities/state · 📎.
+  - `+weapon-durability` «Міцність зброї» · entities/state · ☘️.
+  - `+level-up-growth` «Рівні з випадковим ростом» · entities/state · 🌳.
+  - `+class-promotion` «Підвищення класу предметом» · entities/state · 🌳.
   - `+fog-of-war` «Туман війни за радіусом зору» · interface/render · 🥉.
 
 ## Пропозиції до словників

@@ -97,8 +97,8 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дуга зору 180° на графі з радіусом 6 і блокувальними дверима — 🥉.
-- Шум: d6 + модифікатор швидкості проти відстані шляхом (BFS) — 📎.
-- Таємний журнал руху і перевірка легальності після розкриття — 📎.
+- Шум: d6 + модифікатор швидкості проти відстані шляхом (BFS) — 🌳.
+- Таємний журнал руху і перевірка легальності після розкриття — 🌳.
 - Маршрут варти з карт і повернення найкоротшим шляхом після погоні — 🥉.
 - AI-варта, що веде множину можливих позицій послушниць — 🥇.
 
@@ -107,11 +107,11 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+hidden-movement`, `+team-vs-one`, `+last-seen-marker`, `+belief-set-tracking` — уже запропоновано (Scotland Yard, Specter Ops).
   - `+vision-cone` «Дуга зору перед сутністю з радіусом» · entities/combat · 🥉.
-  - `+noise-roll-hearing` «Шум: кидок + модифікатор проти відстані» · entities/state · 📎.
-  - `+movement-speed-noise-tradeoff` «Швидше = голосніше» · entities/move · 🌱.
-  - `+patrol-route-cards` «Маршрут ворога з колоди карт» · entities/move · 📎.
-  - `+secret-objective` «Таємна ціль гравця з карти» · game-logic/win · 🌱.
-  - `+one-shot-blessing` «Разова перевага в руці» · entities/state · 🌱.
+  - `+noise-roll-hearing` «Шум: кидок + модифікатор проти відстані» · entities/state · 🌳.
+  - `+movement-speed-noise-tradeoff` «Швидше = голосніше» · entities/move · ☘️.
+  - `+patrol-route-cards` «Маршрут ворога з колоди карт» · entities/move · 🌳.
+  - `+secret-objective` «Таємна ціль гравця з карти» · game-logic/win · ☘️.
+  - `+one-shot-blessing` «Разова перевага в руці» · entities/state · ☘️.
   - `+capture-quota-win` — уже запропоновано (Geister).
 
 ## Пропозиції до словників

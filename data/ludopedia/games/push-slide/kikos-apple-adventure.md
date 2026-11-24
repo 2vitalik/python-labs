@@ -93,18 +93,18 @@ date: 2026-11-23
   - **ціна смерті**: рестарт / undo після смерті (Kiko).
 
 ## Цікавинки для курсу
-- Пліт: ковзання до упору з пасажирами (Kiko + яблука) — 📎.
-- Акула: лінія бачення на пліт і два наслідки залежно від того, хто на плоту — 📎.
-- Вир-портал для трьох видів сутностей — 🌱.
+- Пліт: ковзання до упору з пасажирами (Kiko + яблука) — 🌳.
+- Акула: лінія бачення на пліт і два наслідки залежно від того, хто на плоту — 🌳.
+- Вир-портал для трьох видів сутностей — ☘️.
 - Бабак-злодій і нора, яку можна закрити обʼєктом — 🥉 (правила взаємодії з (?) — треба дослідити).
-- Undo, що відкочує й смерть (стек станів з подією «програв») — 🌱.
+- Undo, що відкочує й смерть (стек станів з подією «програв») — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls`; `push-object` ↔ яблука; `impassable-cells` ↔ вода; `inertia-slide` + `carrier-platform` ↔ пліт; `teleport-pair` ↔ вири; `line-of-sight-attack` ↔ акули; `thief` + `dig-hole` ↔ бабаки; `player-death`; `undo-unlimited`, `restart-level`, `skip-level`; `world-map`; `achievements-window`; `save-autosave`.
 - **Нема** → пропозиції карток:
-  - `+raft-slide` «Носій, що ковзає водою до упору з усім, що на ньому» · entities/move · 📎 · слот {stops: land|block}.
-  - `+lure-enemy` «Гравець як приманка: відвести ворога в кут» · entities/move · 🌱 — акули на Kiko.
-  - `+undo-after-death` «Undo відкочує смерть» · game-logic/history · 🌱; `+fast-travel`, `+apple-counter`.
+  - `+raft-slide` «Носій, що ковзає водою до упору з усім, що на ньому» · entities/move · 🌳 · слот {stops: land|block}.
+  - `+lure-enemy` «Гравець як приманка: відвести ворога в кут» · entities/move · ☘️ — акули на Kiko.
+  - `+undo-after-death` «Undo відкочує смерть» · game-logic/history · ☘️; `+fast-travel`, `+apple-counter`.
 
 ## Пропозиції до словників
 - `+card:raft-slide` · `+card:lure-enemy` — див. «Мапа на каталог».

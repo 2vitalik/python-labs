@@ -92,19 +92,19 @@ date: 2026-11-09
 - **Осі варіацій:** розмір (8×8 / 10×10) · ліміт стосу (5 / без) · очки (висота / вартість літер / премії) · заборона «накрити все слово» · правило S-множини.
 
 ## Цікавинки для курсу
-- Поле як `list[list[list[str]]]` (стос на клітині) і рендер верхньої літери + висоти — 🌱.
-- Перевірка ходу: одна лінія, суцільність, ліміт 5, заборона тієї самої літери і «накрити все» — 📎.
+- Поле як `list[list[list[str]]]` (стос на клітині) і рендер верхньої літери + висоти — ☘️.
+- Перевірка ходу: одна лінія, суцільність, ліміт 5, заборона тієї самої літери і «накрити все» — 🌳.
 - Збір усіх утворених слів (головне + перпендикулярні) і рахунок 2/1 з бонусами — 🥉.
 - AI: перебір ходів з урахуванням надбудов (комбінаторно більше за Scrabble) — 🥇.
-- Кінець гри і штраф за залишок — 🌱.
+- Кінець гри і штраф за залишок — ☘️.
 
 ## Мапа на каталог
 - Є: `height-levels` ↔ стос як висота клітини · `word-validation` · `turn-enforcement` · `hot-seat` · `ai-opponent` · `pass-turn` · `event-points` ↔ 2/1 за плитку · `leftover-penalty` ↔ −5 за плитку · `score-records` · `drag-drop-piece` · `legal-move-highlight` · `game-screen` · `end-screen` · `help-window` · `settings-window`.
 - **Нема** → пропозиції карток:
   - `+tile-rack`, `+tile-bag-draw`, `+line-placement`, `+cross-word-scoring`, `+bingo-bonus`, `+tile-exchange` — див. `scrabble.md`.
-  - `+stack-overwrite` «Плитка лягає поверх, змінюючи літеру клітини» · entities/legality · 📎 · слоти {max_height}.
-  - `+stack-height-scoring` «Очки слова за висотою стосів» · game-logic/score · 🌱.
-  - `+stack-limit` «Ліміт висоти стосу» · entities/legality · 🌱.
+  - `+stack-overwrite` «Плитка лягає поверх, змінюючи літеру клітини» · entities/legality · 🌳 · слоти {max_height}.
+  - `+stack-height-scoring` «Очки слова за висотою стосів» · game-logic/score · ☘️.
+  - `+stack-limit` «Ліміт висоти стосу» · entities/legality · ☘️.
 
 ## Пропозиції до словників
 - `+cond:stack_height` — висота стосу клітини порівняно з N (Upwords; висоти в тактиках).

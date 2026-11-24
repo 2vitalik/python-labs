@@ -90,9 +90,9 @@ date: 2026-11-02
 - **Осі варіацій**: квота (1/2/3/змінна) · заборона дотику (4 / 8 / нема) · які розбиття (рядки+стовпці+області / лише області) · форма поля (квадрат / гекс / тор) (?).
 
 ## Цікавинки для курсу
-- Підрахунок зірок у трьох розбиттях (рядки, стовпці, області) — 🌱; одна функція `count_in(zone)`.
-- 8-сусідство «не торкаються» — 🌱 (картка `+no-adjacent-check`, слот 8).
-- Автокрапки навколо зірки й у заповнених зонах — 📎 (допомога інтерфейсу як інкрементне правило).
+- Підрахунок зірок у трьох розбиттях (рядки, стовпці, області) — ☘️; одна функція `count_in(zone)`.
+- 8-сусідство «не торкаються» — ☘️ (картка `+no-adjacent-check`, слот 8).
+- Автокрапки навколо зірки й у заповнених зонах — 🌳 (допомога інтерфейсу як інкрементне правило).
 - Генератор областей (розбити сітку на n звʼязних шматків) + розстановка зірок + перевірка унікальності — 👑.
 - Розвʼязувач: квоти як задача точного покриття / SAT з кардинальністю — 🥇.
 - Режим 1★ як задача n ферзів з областями (backtracking) — 🥉.
@@ -101,8 +101,8 @@ date: 2026-11-02
 - Є: `markup-validity` ↔ дотик/переповнення · `completion-detection`, `satisfy-constraints` · `cell-click` · `unique-puzzle-generation`, `level-solver`, `difficulty-levels`, `difficulty-rating` ↔ книги за складністю · `level-bank` · `daily-puzzle` ↔ NYT · `import-open-formats` ↔ puzz.link URL.
 - Перевикористано: `+undo-redo`, `+dot-mark`, `+irregular-regions` (з sudoku-variants), `+no-adjacent-check`, `+input-scheme-toggle` (з Hitori).
 - **Нема** → пропозиції карток:
-  - `+region-quota` «Рівно N обʼєктів у кожній зоні» · game-logic/constraints · 🌱 · слот {n, zones: rows|cols|regions}.
-  - `+auto-dot-neighbors` «Автомітки неможливих клітинок» · interface/input · 📎 · слот {rules: neighbors|full-zone}.
+  - `+region-quota` «Рівно N обʼєктів у кожній зоні» · game-logic/constraints · ☘️ · слот {n, zones: rows|cols|regions}.
+  - `+auto-dot-neighbors` «Автомітки неможливих клітинок» · interface/input · 🌳 · слот {rules: neighbors|full-zone}.
 
 ## Пропозиції до словників
 - `+cond:count_in` — кількість сутностей виду в зоні (рядок/стовпець/область) порівняно з N; уточнення глобального `count`.

@@ -115,23 +115,23 @@ date: 2026-11-09
   - **технології:** усе з початку / за роком (SC2000).
 
 ## Цікавинки для курсу
-- Другий шар поля під поверхнею з власною мережею — 📎.
+- Другий шар поля під поверхнею з власною мережею — 🌳.
 - Висота клітини 0–31: тунелі лише з похилої, депо лише на рівній, вода нижче рівня моря — 🥉.
 - Водогін: джерела різної сили залежно від сусідства з водою + сезонний попит і запас у баштах — 🥉.
-- Станції зі строком служби й автозаміною — 🌱.
-- Інструменти за роком (таблиця винаходів) — 🌱.
-- Нагороди за пороги населення (2 000 / 10 000 / 30 000 / 60 000 / 120 000) — 🌱.
+- Станції зі строком служби й автозаміною — ☘️.
+- Інструменти за роком (таблиця винаходів) — ☘️.
+- Нагороди за пороги населення (2 000 / 10 000 / 30 000 / 60 000 / 120 000) — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `multi-cell-size` · `height-levels` (32 висоти) · `connectivity-check` (струм, вода, транспорт) · `coverage-area` · `round-currency` · `spawn-random-cell` (катастрофи) · `cell-transform` (ріст/занепад, вода нижче рівня моря) · `difficulty-levels` · `game-pause` · `save-game` · `map-window` + `minimap-radar` (мала мапа на кнопці) · `in-game-editor` + `editor-window` (рельєф) · `level-select` (сценарії) · `help-window` (Shift+клік).
 - З `simcity-1989`: `+zone-growth`, `+power-grid`, `+disasters`.
 - **Нема** → пропозиції карток:
-  - `+zone-density` «Легка/щільна зона» · game-logic · 🌱.
-  - `+underground-layer` «Підземний шар із мережами» · field · 📎.
+  - `+zone-density` «Легка/щільна зона» · game-logic · ☘️.
+  - `+underground-layer` «Підземний шар із мережами» · field · 🌳.
   - `+water-network` «Водогін: джерела, запас, сезон» · game-logic · 🥉.
-  - `+terraform-altitude` «Змінити висоту клітини» · entities/interact · 📎.
-  - `+plant-lifespan` «Споруда зі строком служби» · entities/state · 🌱.
-  - `+tech-by-year` «Інструменти відкриваються роками» · game-logic · 🌱.
+  - `+terraform-altitude` «Змінити висоту клітини» · entities/interact · 🌳.
+  - `+plant-lifespan` «Споруда зі строком служби» · entities/state · ☘️.
+  - `+tech-by-year` «Інструменти відкриваються роками» · game-logic · ☘️.
   - `+population-milestone-reward` · `+arcology` · `+ordinances` · `+bonds` · `+tax-per-zone` · `+newspaper-feedback` · `+neighbor-cities` · `+climate-model` · `+transit-stations` — за назвою.
 
 ## Пропозиції до словників

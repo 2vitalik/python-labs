@@ -103,22 +103,22 @@ date: 2026-11-09
 - **Осі варіацій**: інвентар — «лічильник / слоти / сітка фігур / пісочниця пікселів (тут)»; автоматизація — «нема / дрони з ролями (тут) / програма команд»; скидання — «нема / забіг роглайту / престиж-валюта (тут)».
 
 ## Цікавинки для курсу
-- Інвентар-пісочниця: руда падає пікселями в колонку, місткість = площа — 📎 (falling sand в одному стовпці + перевірка заповненості).
+- Інвентар-пісочниця: руда падає пікселями в колонку, місткість = площа — 🌳 (falling sand в одному стовпці + перевірка заповненості).
 - Дрони з трьома ролями (найближча руда / найдорожча / тунель) — 🥉: вибір цілі й BFS-тунель.
-- Світло як туман війни з радіусом-апгрейдом — 📎.
-- Магазин з рівнями апгрейдів, ростом ціни й купівлею ×5 / max — 🌱.
-- Престиж: скинути прогрес за валюту, тири за порогами 16/64/256 — 📎.
-- Вибух радіусом, що ламає тисячі блоків за раз, і chance-дроп руди з каменю — 🌱.
+- Світло як туман війни з радіусом-апгрейдом — 🌳.
+- Магазин з рівнями апгрейдів, ростом ціни й купівлею ×5 / max — ☘️.
+- Престиж: скинути прогрес за валюту, тири за порогами 16/64/256 — 🌳.
+- Вибух радіусом, що ламає тисячі блоків за раз, і chance-дроп руди з каменю — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` ↔ рух шахтаря · `dig-terrain` + `destructible-blocks` + `hp-damage` ↔ бур і твердість блоків · `explode-area` ↔ вибухівка й Depth Charge · `teleport-cooldown` ↔ Warp Relay · `inventory-limit` ↔ колонка STORAGE · `round-currency` ↔ € · `in-round-upgrades` + `shop-window` + `shop-preview` ↔ магазин з описом ефекту · `stairs-levels` ↔ глибини · `fog-of-war` ↔ світло · `player-camera` · `keyboard-controls` ↔ Z/X/C, Shift/Ctrl · `cell-click` ↔ ціль курсором · `save-progress` ↔ Steam Cloud.
 - **Нема** → пропозиції карток:
-  - `+sand-inventory` «Інвентар — falling-sand контейнер» · entities/state · 📎.
+  - `+sand-inventory` «Інвентар — falling-sand контейнер» · entities/state · 🌳.
   - `+auto-drone-miner` «Автономний дрон-збирач» · entities/move · 🥉; `+drone-roles` «Ролі дронів з різною ціллю» · entities/move · 🥉.
-  - `+ore-yield-multiplier` «Блок дає N одиниць ресурсу» · game-logic/economy · 🌱.
-  - `+prestige-reset` «Скидання прогресу за постійну валюту» · game-logic/economy · 📎; `+meta-tier-unlock` «Тири дерева за порогами очок» · levels/progression · 🌱.
-  - `+bulk-buy` «Купити ×N / максимум» · game-logic/economy · 🌱; `+remote-deposit` «Здача ресурсу без повернення на базу» · game-logic/economy · 🌱.
-  - `+cave-generation` «Печери шумом / random walk» · levels/generation · 🥉; `+idle-automation` «Гра йде сама» · game-logic/economy · 📎.
+  - `+ore-yield-multiplier` «Блок дає N одиниць ресурсу» · game-logic/economy · ☘️.
+  - `+prestige-reset` «Скидання прогресу за постійну валюту» · game-logic/economy · 🌳; `+meta-tier-unlock` «Тири дерева за порогами очок» · levels/progression · ☘️.
+  - `+bulk-buy` «Купити ×N / максимум» · game-logic/economy · ☘️; `+remote-deposit` «Здача ресурсу без повернення на базу» · game-logic/economy · ☘️.
+  - `+cave-generation` «Печери шумом / random walk» · levels/generation · 🥉; `+idle-automation` «Гра йде сама» · game-logic/economy · 🌳.
   - `+core-deposit`, `+sell-cargo`, `+depth-goal`, `+light-radius` (вже пропоновані).
 
 ## Пропозиції до словників

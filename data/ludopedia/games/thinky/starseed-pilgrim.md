@@ -103,20 +103,20 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Ріст рослини за правилом кольору: клітинний автомат на одну рослину з чергою росту — 🥉.
 - Ріст, залежний від сусідів (галуження фіолетового при 1–3 порожніх сусідах) — 🥉.
-- Темрява, що розповзається по блоках від джерела (BFS по таймеру) — 📎.
-- Інверсія світу: тверде ↔ порожнє одним проходом по сітці — 🌱.
-- Черга насіння з випадковими кольорами, нове — в кінець — 🌱.
-- Хаб з постійним станом між забігами — 📎.
+- Темрява, що розповзається по блоках від джерела (BFS по таймеру) — 🌳.
+- Інверсія світу: тверде ↔ порожнє одним проходом по сітці — ☘️.
+- Черга насіння з випадковими кольорами, нове — в кінець — ☘️.
+- Хаб з постійним станом між забігами — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `keyboard-controls`; `gravity-fall`; `dig-terrain` · `destructible-blocks` ↔ копання; `inventory-items` ↔ насіння; `blob-growth` ↔ випадковий ріст рослини; `explode-area` ↔ червоний блок; `key-and-door` · `collect-quota` ↔ ключі й потрійний замок; `player-camera`; `environment-death` ↔ завелике падіння → додому; `save-progress`.
 - **Нема** → пропозиції карток:
   - `+plant-seed-growth` «Посаджене насіння росте блоками за патерном типу» · entities/spawn · 🥉 · слоти {pattern, speed, rng}.
-  - `+seed-queue` «Черга насіння: нове — в кінець» · entities/state · 🌱.
-  - `+world-inversion` «Інверсія світу: тверде ↔ порожнє» · entities/interact · 📎.
+  - `+seed-queue` «Черга насіння: нове — в кінець» · entities/state · ☘️.
+  - `+world-inversion` «Інверсія світу: тверде ↔ порожнє» · entities/interact · 🌳.
   - `+spreading-terrain` (уже в корпусі) — темрява по блоках.
-  - `+jump-booster-block` «Блок-пружина» · entities/move · 🌱; `+no-jump-surface` «Поверхня, з якої не стрибнеш» · entities/legality · 🌱.
-  - `+hub-world` «Хаб із постійним станом» · levels/progression · 📎; `+carry-over-between-worlds` «Ресурс переноситься між світами» · levels/progression · 🌱.
+  - `+jump-booster-block` «Блок-пружина» · entities/move · ☘️; `+no-jump-surface` «Поверхня, з якої не стрибнеш» · entities/legality · ☘️.
+  - `+hub-world` «Хаб із постійним станом» · levels/progression · 🌳; `+carry-over-between-worlds` «Ресурс переноситься між світами» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:grow_pattern` — рослина додає клітину за патерном свого типу (зараз `custom`).

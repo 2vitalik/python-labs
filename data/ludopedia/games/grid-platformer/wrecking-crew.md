@@ -101,26 +101,26 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Бомба знищує всю **звʼязану групу** руйнівних обʼєктів — flood fill / BFS + ланцюг бомб — 🥉.
 - Пазл порядку руйнування без стрибка: перевірка «чи досяжні всі стіни після цього удару» — 🥇 (досяжність на графі, що змінюється).
-- Двері, що відсилають ворога у фоновий шар — 📎 (стан сутності «у фоні» = вимкнені колізії).
-- Приз за порядок підриву + формула `(phase + swings) mod 8` — 🌱, кумедний приклад детермінованого «рандому».
-- Вогняна куля-покарання за затримку — 📎 (таймер бездіяльності в зоні).
+- Двері, що відсилають ворога у фоновий шар — 🌳 (стан сутності «у фоні» = вимкнені колізії).
+- Приз за порядок підриву + формула `(phase + swings) mod 8` — ☘️, кумедний приклад детермінованого «рандому».
+- Вогняна куля-покарання за затримку — 🌳 (таймер бездіяльності в зоні).
 - Design mode з палітрою й тестом — 🥈 (повний редактор + збереження фаз у файл).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `gravity-fall` · `impassable-cells` · `chase-player` / `chase-greedy` (Gotcha Wrench) · `touch-death` · `player-death` · `event-points` · `combo-multiplier` (ланцюг бомб) · `score-records` · `level-select` · `sequential-levels` · `hot-seat` · `in-game-editor` + `editor-palette` + `editor-erase` + `editor-playtest` · `save-game` (фази редактора) · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+ladder-climb` (повтор) — драбини й стіни-драбини.
-  - `+hammer-break` «Руйнування перед собою за N ударів» · entities/interact · 🌱 · слот {hits}.
+  - `+hammer-break` «Руйнування перед собою за N ударів» · entities/interact · ☘️ · слот {hits}.
   - `+bomb-flood-destroy` «Вибух знищує звʼязану групу» · entities/combat · 🥉 · слот {connect: 4|8, kinds}.
   - `+chain-reaction` (повтор) — бомба підриває бомби групи.
-  - `+door-banish-enemy` «Двері відсилають ворога у фон» · entities/interact · 📎.
-  - `+drum-trap` «Падаючий обʼєкт-пастка накриває ворога» · entities/interact · 📎.
+  - `+door-banish-enemy` «Двері відсилають ворога у фон» · entities/interact · 🌳.
+  - `+drum-trap` «Падаючий обʼєкт-пастка накриває ворога» · entities/interact · 🌳.
   - `+timeout-punisher` (повтор Bomberman) — вогняна куля за затримку.
-  - `+knock-off-platform` «Скинути на нижню опору без смерті» · entities/move · 📎.
-  - `+ordered-hit-bonus` «Приз за дії в заданому порядку» · game-logic/score · 🌱.
+  - `+knock-off-platform` «Скинути на нижню опору без смерті» · entities/move · 🌳.
+  - `+ordered-hit-bonus` «Приз за дії в заданому порядку» · game-logic/score · ☘️.
   - `+letter-collection` (повтор) — M-A-R-I-O → життя.
   - `+wrap-edges` (повтор) — горизонтальне кільце.
-  - `+bonus-stage-search` «Бонус-етап: знайти приз раніше суперника» · game-logic/score · 📎.
+  - `+bonus-stage-search` «Бонус-етап: знайти приз раніше суперника» · game-logic/score · 🌳.
   - `+self-softlock` «Гравець може зробити рівень непрохідним (abort)» · levels/solvability · 🥉 — родич `unsolvable-states`.
 
 ## Пропозиції до словників

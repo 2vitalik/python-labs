@@ -134,10 +134,10 @@ date: 2026-11-02
   - `+controller-level-unlocks` «Рівень бази відкриває споруди» · game-logic/economy · 🥉.
   - `+persistent-world-offline` «Світ живе без гравця» · game-logic · 👑 (сервер).
   - `+room-graph-world` «Світ з кімнат-сіток» · levels · 🥉.
-  - `+structure-decay-repair` «Споруди гниють, треба ремонт» · entities/state · 📎.
-  - `+source-regen` «Джерело відновлюється за таймером» · entities/spawn · 🌱.
-  - `+safe-mode` «Тимчасова невразливість бази» · game-logic · 🌱.
-  - `+memory-persistence` «Памʼять агента між тіками» · code/architecture · 📎.
+  - `+structure-decay-repair` «Споруди гниють, треба ремонт» · entities/state · 🌳.
+  - `+source-regen` «Джерело відновлюється за таймером» · entities/spawn · ☘️.
+  - `+safe-mode` «Тимчасова невразливість бази» · game-logic · ☘️.
+  - `+memory-persistence` «Памʼять агента між тіками» · code/architecture · 🌳.
   - `+cost-matrix-pathfinding` «Пошук шляху з вагами клітин» · entities/move · 🥇 (дитина `chase-bfs`).
   - `+private-server-mods` · `+simulation-room` · `+command-program` · `+code-editor-window` · `+user-procedures` · `+swarm-separate-programs` (з інших файлів сімʼї).
 

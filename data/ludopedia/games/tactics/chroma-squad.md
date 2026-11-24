@@ -104,23 +104,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Team Acrobatics: досяжність = клітини руху до союзника в стійці + радіус його кидка — 🥉 (BFS у два етапи).
-- Спільна атака: хто з союзників у стійці стоїть поруч із ціллю — долучається — 📎.
-- Аудиторія як рахунок за стиль: трюки +, вибитий герой −, фінішер ± залежно від того, чи добив — 📎.
-- Director's Instructions — додаткові умови епізоду з бонусом — 🌱 за кожну, 📎 за систему перевірок.
-- Морф як тимчасова трансформація з відновленням HP і новими вміннями — 🌱.
+- Спільна атака: хто з союзників у стійці стоїть поруч із ціллю — долучається — 🌳.
+- Аудиторія як рахунок за стиль: трюки +, вибитий герой −, фінішер ± залежно від того, чи добив — 🌳.
+- Director's Instructions — додаткові умови епізоду з бонусом — ☘️ за кожну, 🌳 за систему перевірок.
+- Морф як тимчасова трансформація з відновленням HP і новими вміннями — ☘️.
 - Цикл «епізод → аудиторія → гроші → апгрейд → наступний епізод» із сезонним планом спонсорів — 🥈.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ ближній і дальній фінішер · `status-effects` ↔ оглушення · `temporary-modes` ↔ стійка Teamwork · `unit-xp-skills` ↔ дерева навичок · `ai-opponent` · `destroy-all-enemies` · `event-points` ↔ аудиторія · `shop-between-levels` · `character-select` ↔ кастинг акторів · `objective-text` ↔ вказівки режисера · `popup-text` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+team-jump`, `+bonus-objectives`, `+form-change`, `+crafting-recipes`, `+equip-loadout`, `+skill-tree`, `+multiple-endings` — уже в корпусі.
-  - `+team-attack` «Союзники в стійці бʼють разом» · entities/combat · 📎 · слот {need: adjacent_to_target}.
-  - `+team-finisher` «Спільна спецатака всього загону» · entities/combat · 📎 · слот {members: 5}.
-  - `+audience-meter` «Рахунок за стиль, а не лише перемогу» · game-logic/score · 🌱.
-  - `+studio-upgrades` «Постійні бонуси за гроші між рівнями» · game-logic/economy · 🌱 — родич `shop-between-levels`.
-  - `+season-quota-lose` «Квота за сезон, інакше програш» · game-logic/lose · 🌱.
-  - `+mecha-duel` «Окремий режим боєм гігантів» · game-logic/opponent · 📎.
-  - `+pull-to-self` «Притягнути ворога до себе» · entities/combat · 🌱.
+  - `+team-attack` «Союзники в стійці бʼють разом» · entities/combat · 🌳 · слот {need: adjacent_to_target}.
+  - `+team-finisher` «Спільна спецатака всього загону» · entities/combat · 🌳 · слот {members: 5}.
+  - `+audience-meter` «Рахунок за стиль, а не лише перемогу» · game-logic/score · ☘️.
+  - `+studio-upgrades` «Постійні бонуси за гроші між рівнями» · game-logic/economy · ☘️ — родич `shop-between-levels`.
+  - `+season-quota-lose` «Квота за сезон, інакше програш» · game-logic/lose · ☘️.
+  - `+mecha-duel` «Окремий режим боєм гігантів» · game-logic/opponent · 🌳.
+  - `+pull-to-self` «Притягнути ворога до себе» · entities/combat · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:season_end` — кінець сезону епізодів (перевірка цілей спонсорів).

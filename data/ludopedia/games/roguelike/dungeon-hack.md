@@ -127,23 +127,23 @@ date: 2026-11-09
 - Осі варіацій: **підземелля** (ручне / генероване / генероване з налаштувань і seed-а) · **смерть** (перезавантаження / стирання сейвів за опцією) · **загін** (4–6 / один) · **ключі** (на рівні / на попередніх рівнях / вимкнено).
 
 ## Цікавинки для курсу
-- Вікно опцій генератора: глибина, щільність монстрів, їжа, вода, пастки → параметри генерації + пресети — 📎.
-- Seed як «код підземелля» для обміну: вхід генератора = seed + опції — 🌱.
+- Вікно опцій генератора: глибина, щільність монстрів, їжа, вода, пастки → параметри генерації + пресети — 🌳.
+- Seed як «код підземелля» для обміну: вхід генератора = seed + опції — ☘️.
 - «Ключ завжди раніше замка» (зокрема на попередніх рівнях): генерація головоломки з гарантією розвʼязності — 🥇.
-- Ідентифікація за виглядом: вигляд перемішано щогри, впізнав одне — впізнав клас — 🌱.
-- Особливі зони рівня (темна, повільна, голодна, водна) як модифікатори правил на ділянці — 📎.
-- Лаз лише для малих рас: прохідність клітини залежить від атрибута героя — 🌱.
+- Ідентифікація за виглядом: вигляд перемішано щогри, впізнав одне — впізнав клас — ☘️.
+- Особливі зони рівня (темна, повільна, голодна, водна) як модифікатори правил на ділянці — 🌳.
+- Лаз лише для малих рас: прохідність клітини залежить від атрибута героя — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `orientation-state` · `impassable-cells` · `key-and-door` · `button-toggle` (кнопки, важелі, ланцюги) · `teleport` · `hp-damage` · `inventory` / `inventory-items` / `inventory-limit` · `item-pickup` · `item-identification` · `hunger-clock` · `status-effects` (параліч, отрута) · `unit-xp-skills` · `melee-vs-ranged` · `projectile-shot` (кидок, луки, жезли) · `chase-player` · `respawn` (монстри) · `stairs-levels` · `dungeon-generation` · `seed-share` · `difficulty-levels` · `permadeath` · `save-game` · `score-records` · `map-window` (автомапа) · `gui-render` · `player-camera` · `drag-drop-piece` (предмети).
 - Вже пропоновані: `+first-person-grid` · `+birth-options` (Angband) · `+rule-system-import` · `+spell-memorize-rest` · `+illusory-wall` · `+class-race-matrix` (EoB) · `+spinner-tile` · `+dark-zone` · `+level-drain` · `+curse-item` · `+auto-map-notes`.
 - **Нема** → пропозиції карток:
-  - `+healing-vending-machine` «Автомат: монета → повне здоровʼя» · game-logic/economy · 🌱.
+  - `+healing-vending-machine` «Автомат: монета → повне здоровʼя» · game-logic/economy · ☘️.
   - `+key-before-lock` «Генератор кладе ключ раніше за його замок» · levels/generation · 🥇.
   - `+multi-level-puzzle` «Ключ на одному рівні, замок на іншому» · levels/generation · 🥈.
-  - `+gatekeeper-level` «Рівень із сильнішим брамником» · levels/progression · 🌱.
-  - `+slow-zone` «Ділянка, що сповільнює рух» · entities/interact · 🌱.
-  - `+water-level` «Рівень під водою зі штрафом без закляття» · entities/interact · 🌱.
+  - `+gatekeeper-level` «Рівень із сильнішим брамником» · levels/progression · ☘️.
+  - `+slow-zone` «Ділянка, що сповільнює рух» · entities/interact · ☘️.
+  - `+water-level` «Рівень під водою зі штрафом без закляття» · entities/interact · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:rest(party)` (як у EoB) — відпочинок героя.

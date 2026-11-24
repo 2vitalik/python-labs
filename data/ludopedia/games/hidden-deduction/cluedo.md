@@ -107,28 +107,28 @@ date: 2026-11-02
 - **Осі варіацій**: спростування «перший, хто може (класика) / усі одночасно таємно (Ultimate Detective)»; рух «кубики по сітці / телепорт між кімнатами (Clue Cards) (?)»; обвинувачення «будь-де / лише з центру (2008)»; блокнот «паперовий / автоматичні факти / автоматичні висновки».
 
 ## Цікавинки для курсу
-- Конверт + роздача + приватні руки: три видимості однієї колоди (нічий / мій / показаний мені) — 📎.
+- Конверт + роздача + приватні руки: три видимості однієї колоди (нічий / мій / показаний мені) — 🌳.
 - Хід за кубиком по сітці з забороною повторних клітин і зайнятих — BFS на N кроків для підсвітки досяжного — 🥉.
 - Цикл «припущення → спростування по колу → таємний показ» як машина станів із приватними повідомленнями — 🥉.
 - Автоблокнот: таблиця 21×N із фактами; рівень вище — **виводи** (якщо q не спростував — у q немає жодної з трьох карт; якщо показав — у q є хоч одна з трьох) — 🥈.
 - AI-детектив, що розвʼязує обмеження «у гравця q є одна з {a, b, c}» перебором розподілів карт — 🥇.
-- Hotseat із приватною рукою і блокнотом (завіса) — 📎.
-- Вибулий гравець, що лишається в грі як джерело відповідей — 🌱, але гарний приклад «ролі після поразки».
+- Hotseat із приватною рукою і блокнотом (завіса) — 🌳.
+- Вибулий гравець, що лишається в грі як джерело відповідей — ☘️, але гарний приклад «ролі після поразки».
 
 ## Мапа на каталог
 - Є: `move-4dir` (крок фішки) · `impassable-cells` (стіни, центр) · `teleport-pair` (таємні ходи) · `cell-click` + `legal-move-highlight` + `hover-highlight` · `hot-seat` + `turn-enforcement` · `ai-opponent` / `ai-random` / `ai-greedy` · `pencil-marks` (позначки в блокноті) · `game-screen` / `main-menu` / `end-screen` / `settings-window` / `help-window` / `confirm-dialog` / `leaderboard` · `sound-effects` · `event-effects`.
 - **Нема** → пропозиції карток:
-  - `+dice-move-steps` «Рух на результат кубиків» · entities/move · 📎 · слот {dice: 2d6, revisit: false}.
-  - `+room-zone-entry` «Кімната-зона: вхід через двері зупиняє рух» · entities/legality · 📎.
-  - `+solution-envelope` «Прихована відповідь із кількох категорій» · levels/generation · 🌱 · слот {categories}.
-  - `+hidden-hand-cards` «Приватна рука карт» · entities/state · 📎.
+  - `+dice-move-steps` «Рух на результат кубиків» · entities/move · 🌳 · слот {dice: 2d6, revisit: false}.
+  - `+room-zone-entry` «Кімната-зона: вхід через двері зупиняє рух» · entities/legality · 🌳.
+  - `+solution-envelope` «Прихована відповідь із кількох категорій» · levels/generation · ☘️ · слот {categories}.
+  - `+hidden-hand-cards` «Приватна рука карт» · entities/state · 🌳.
   - `+suggestion-disprove` «Припущення і спростування по колу» · game-logic/opponent · 🥉.
-  - `+summon-to-room` «Припущення переносить фігуру суперника» · entities/interact · 🌱.
-  - `+one-shot-accusation` «Одна спроба відповіді, помилка — вибування» · game-logic/lose · 🌱.
-  - `+eliminated-still-answers` «Вибулий лишається відповідачем» · game-logic/opponent · 🌱.
+  - `+summon-to-room` «Припущення переносить фігуру суперника» · entities/interact · ☘️.
+  - `+one-shot-accusation` «Одна спроба відповіді, помилка — вибування» · game-logic/lose · ☘️.
+  - `+eliminated-still-answers` «Вибулий лишається відповідачем» · game-logic/opponent · ☘️.
   - `+auto-notebook` «Автоблокнот дедукції» · interface/hud · 🥈 · слот {level: facts|inferences}.
-  - `+door-blocking` «Фішка блокує двері» · entities/legality · 🌱.
-  - `+simultaneous-secret-answer` «Усі відповідають одночасно і таємно» · game-logic/opponent · 📎.
+  - `+door-blocking` «Фішка блокує двері» · entities/legality · ☘️.
+  - `+simultaneous-secret-answer` «Усі відповідають одночасно і таємно» · game-logic/opponent · 🌳.
   - `+constraint-deduction-ai` «AI-дедукція за обмеженнями на руки» · game-logic/opponent · 🥇.
 
 ## Пропозиції до словників

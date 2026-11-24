@@ -72,7 +72,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Ядро го без підрахунку: flood fill групи й дихань, зняття — 🥉 (той самий код, що для го, але гра закінчена).
-- Підсвітка «група в атарі» як навчальний HUD — 📎.
+- Підсвітка «група в атарі» як навчальний HUD — 🌳.
 - AI, що бачить драбину (ladder) на кілька ходів — 🥈.
 - Розвʼязувач малих дошок (5×5 і менше) повним перебором — 🥇.
 
@@ -80,8 +80,8 @@ date: 2026-11-09
 - Є: `piece-capture` (частково: тут оточенням) · `turn-enforcement`, `hot-seat`, `ai-opponent` · `cell-click`, `hover-highlight`, `last-move-highlight` · `pass-turn` (?) · `field-size-picker` · `game-screen`, `end-screen`.
 - **Нема** → пропозиції карток:
   - `+liberty-capture` — див. go.md.
-  - `+first-capture-win` «Перемога першим взяттям» · game-logic/win · 🌱.
-  - `+capture-quota` «Перемога за квотою взять» · game-logic/win · 🌱 · слоти {quota}.
+  - `+first-capture-win` «Перемога першим взяттям» · game-logic/win · ☘️.
+  - `+capture-quota` «Перемога за квотою взять» · game-logic/win · ☘️ · слоти {quota}.
 
 ## Пропозиції до словників
 - `+cond:liberties`, `+effect:capture_group` — підтверджую з go.md (у `vocab/` ще нема).

@@ -106,25 +106,25 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Туман рангів: дві проєкції одного стану (своя армія з рангами / чужа — спинки + розкриті) — 🥉.
-- Таблиця бою з винятками (шпигун-атакує-маршала, сапер-бомба, рівні гинуть обидві) — 📎, добрий кандидат на `interaction-table`.
-- Розвідник «як тура» з перевіркою проміжних клітин і озер — 📎.
+- Таблиця бою з винятками (шпигун-атакує-маршала, сапер-бомба, рівні гинуть обидві) — 🌳, добрий кандидат на `interaction-table`.
+- Розвідник «як тура» з перевіркою проміжних клітин і озер — 🌳.
 - Фаза розстановки в зоні 4×10 з лотком, «Випадково» і збереженими пресетами — 🥉.
 - Two-square rule: історія ходів фігури і заборона повтору — 🥉.
 - AI з моделлю переконань («ця фігура не рухалась → ймовірно бомба/прапор») — 🥇; рівня DeepNash — 👑.
-- Hotseat із завісою між ходами — 📎.
+- Hotseat із завісою між ходами — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (1 клітина / розвідник) · `piece-capture` (бій) · `impassable-cells` (озера) · `legal-move-highlight` · `drag-drop-piece` + `cell-click` · `hot-seat` + `turn-enforcement` · `ai-opponent` / `ai-random` / `ai-greedy` · `no-moves-left` (поразка без ходів) · `save-game` · `replay` · `sound-effects` · `game-screen` / `end-screen` / `main-menu` / `settings-window` / `help-window`.
 - **Нема** → пропозиції карток:
   - `+hidden-rank-reveal` «Прихований ранг, розкриття в бою» · entities/state · 🥉 · слот {reveal: both|result-only}.
-  - `+rank-combat` «Бій за рангом» · entities/combat · 📎 · слот {tie: both-die|defender-wins}.
-  - `+bomb-defuse` «Нерухома пастка і фігура-знешкоджувач» · entities/combat · 🌱.
-  - `+spy-assassin` «Слабка фігура вбиває найсильнішу лише атакуючи» · entities/combat · 🌱.
-  - `+any-distance-slide` «Хід на будь-яку відстань по прямій» · entities/move · 📎 (розвідник; тура в шахах — `piece-move-patterns`).
-  - `+capture-flag` «Захопити прапор» · game-logic/win · 🌱.
+  - `+rank-combat` «Бій за рангом» · entities/combat · 🌳 · слот {tie: both-die|defender-wins}.
+  - `+bomb-defuse` «Нерухома пастка і фігура-знешкоджувач» · entities/combat · ☘️.
+  - `+spy-assassin` «Слабка фігура вбиває найсильнішу лише атакуючи» · entities/combat · ☘️.
+  - `+any-distance-slide` «Хід на будь-яку відстань по прямій» · entities/move · 🌳 (розвідник; тура в шахах — `piece-move-patterns`).
+  - `+capture-flag` «Захопити прапор» · game-logic/win · ☘️.
   - `+repetition-limit` «Заборона повтору ходів» · game-logic/constraints · 🥉 · слот {max: 3}.
-  - `+setup-zone-placement` «Розстановка у своїй зоні перед грою» · entities/legality · 📎.
-  - `+setup-presets` «Збережені розстановки» · game-logic/save · 📎.
+  - `+setup-zone-placement` «Розстановка у своїй зоні перед грою» · entities/legality · 🌳.
+  - `+setup-presets` «Збережені розстановки» · game-logic/save · 🌳.
   - `+dual-board-view` — див. Battleship.
 
 ## Пропозиції до словників

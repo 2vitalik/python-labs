@@ -100,12 +100,12 @@ date: 2026-11-02
 - Рекурсивний рендер «ящик у ящику» до глибини N — 🥈 (графіка, обмеження глибини).
 - Клон як посилання на спільну сітку (aliasing) — 🥈: добре пояснює посилання vs копію в Python.
 - Самовкладення і виявлення циклу (∞/ε) — 👑 як повна механіка; 🥇 за просте «виявити цикл і заблокувати хід».
-- Кілька синхронних гравців — 📎.
+- Кілька синхронних гравців — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ крок; `push-object` ↔ ланцюг ящиків; `impassable-cells` ↔ стіни; `all-on-targets` ↔ цілі ящиків і гравця; `sequential-levels` + `level-unlock` + `level-select` + `save-progress` ↔ хаб; `movement-animation` ↔ анімація shrink/grow; `player-camera` + `field-scaling` ↔ зум на поточну сітку.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳.
   - `+recursive-boxes` «Ящик містить сітку-рівень» · entities/state · 🥇 — батько сімʼї нижче.
   - `+enter-box` «Вхід у ящик / вихід за край» · entities/move · 🥈 — дитина `recursive-boxes`.
   - `+box-eat` «Ящик поглинає перешкоду» · entities/legality · 🥉.
@@ -113,7 +113,7 @@ date: 2026-11-02
   - `+infinity-box` «Нескінченний вихід (∞)» · entities/state · 👑.
   - `+epsilon-box` «Нескінченний вхід (ε)» · entities/state · 👑.
   - `+flip-box` «Дзеркальна сітка» · entities/state · 🥉.
-  - `+multi-player-sync` «Кілька аватарів ходять одночасно» · entities/move · 📎 — і в Baba Is You (кілька YOU).
+  - `+multi-player-sync` «Кілька аватарів ходять одночасно» · entities/move · 🌳 — і в Baba Is You (кілька YOU).
   - `+world-map` «Мапа/хаб із вузлами-рівнями» · levels/progression · 🥉.
 
 ## Пропозиції до словників

@@ -114,29 +114,29 @@ date: 2026-11-09
 - Осі варіацій: **по яких поверхнях ходить герой** (підлога / підлога і стеля / будь-яка, як у гравітаційних іграх); **форма вибуху** (хрест Bomberman / ромб диму / радіус); **таймер** (лічильник / персонаж, що замуровує вихід).
 
 ## Цікавинки для курсу
-- Ходьба по стелі після стрибка під неї: два стани опори на одній сітці — 📎.
+- Ходьба по стелі після стрибка під неї: два стани опори на одній сітці — 🌳.
 - Дим ромбом з обрізанням стінами і посиленням перекриття — 🥉 (BFS на відстань r з перешкодами).
-- Одна граната на екрані, поки дим не розвіявся — 🌱.
-- Серце з клітки руйнує блок шляху — ланцюг «зламав клітку → відкрився вихід» — 📎.
+- Одна граната на екрані, поки дим не розвіявся — ☘️.
+- Серце з клітки руйнує блок шляху — ланцюг «зламав клітку → відкрився вихід» — 🌳.
 - Яйця з таймером кольору → вилуплення; Monsta-втікач і Monsta-слідопит по пройденому шляху — 🥉.
-- Бонус «пацифіста» (нікого не вбив — 20000 і життя) проти бонусу «всіх» — 🌱.
-- Mighta як фізичний таймер: камені поступово замуровують вихід — 📎.
+- Бонус «пацифіста» (нікого не вбив — 20000 і життя) проти бонусу «всіх» — ☘️.
+- Mighta як фізичний таймер: камені поступово замуровують вихід — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `gravity-fall` · `bomb-fuse` (одна граната, запал) · `explode-area` (ромб) · `environment-death` (дим, розчавлення) · `touch-death` · `player-death` · `destructible-blocks` (лід, клітки, пляшки) · `enemy-patrol` · `chase-player` + `visited-trail` (Oikake по сліду) · `temporary-modes` (Super Chack'n) · `speed-per-type` · `item-pickup` · `time-out` (Mighta) · `reach-exit` · `event-points` · `sequential-levels` · `hot-seat` (2 гравці по черзі) · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+egg-hatch-timer` «Яйце змінює колір і вилуплює ворога; знищене — ворога нема» · entities/spawn · 📎 (`spawner-entity` — генератор без ліку, тут — одноразово).
-  - `+sealing-exit-timer` «Таймер-персонаж поступово замуровує вихід» · game-logic/lose · 📎 (`timeout-punisher` спавнить ворогів — не те).
-  - `+ceiling-walk` «Ходьба по стелі» · entities/move · 📎.
-  - `+self-damage-blast` «Власний вибух шкодить гравцеві» · entities/combat · 🌱.
-  - `+one-bomb-limit` «Нова бомба лише після зникнення диму» · entities/combat · 🌱 (родич слота max_bombs у `bomb-fuse`).
-  - `+freed-heart-opens-block` «Визволена сутність руйнує перешкоду» · entities/interact · 📎.
-  - `+multi-kill-fruit` «Бонус-предмет за кількох ворогів одним вибухом, дорожчий за більше вбитих» · game-logic/score · 🌱 (`escalating-kill-points` — серія в часі, тут — одним вибухом).
-  - `+pacifist-bonus` «Бонус за раунд без жодного вбивства» · game-logic/score · 🌱.
-  - `+flee-from-bomb` «Ворог тікає від загрози» · entities/move · 📎.
+  - `+egg-hatch-timer` «Яйце змінює колір і вилуплює ворога; знищене — ворога нема» · entities/spawn · 🌳 (`spawner-entity` — генератор без ліку, тут — одноразово).
+  - `+sealing-exit-timer` «Таймер-персонаж поступово замуровує вихід» · game-logic/lose · 🌳 (`timeout-punisher` спавнить ворогів — не те).
+  - `+ceiling-walk` «Ходьба по стелі» · entities/move · 🌳.
+  - `+self-damage-blast` «Власний вибух шкодить гравцеві» · entities/combat · ☘️.
+  - `+one-bomb-limit` «Нова бомба лише після зникнення диму» · entities/combat · ☘️ (родич слота max_bombs у `bomb-fuse`).
+  - `+freed-heart-opens-block` «Визволена сутність руйнує перешкоду» · entities/interact · 🌳.
+  - `+multi-kill-fruit` «Бонус-предмет за кількох ворогів одним вибухом, дорожчий за більше вбитих» · game-logic/score · ☘️ (`escalating-kill-points` — серія в часі, тут — одним вибухом).
+  - `+pacifist-bonus` «Бонус за раунд без жодного вбивства» · game-logic/score · ☘️.
+  - `+flee-from-bomb` «Ворог тікає від загрози» · entities/move · 🌳.
   - `+water-release` «Розбита посудина дає воду, що стікає» · entities/interact · 🥉.
-  - `+crush-moving-block` «Рухомий блок розчавлює» · entities/death · 🌱.
-  - `+leftover-enemies-carry-over` «Недобиті вороги переходять у наступний раунд» · game-logic/difficulty · 🌱.
+  - `+crush-moving-block` «Рухомий блок розчавлює» · entities/death · ☘️.
+  - `+leftover-enemies-carry-over` «Недобиті вороги переходять у наступний раунд» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:multi_kill(n)` — один вибух/удар знищив ≥ n ворогів (фрукти, Super Heart).

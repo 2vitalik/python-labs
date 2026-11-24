@@ -109,23 +109,23 @@ Flip-screen платформер-пригода: BLOB має зібрати й �
 - Осі: **інвентар** (1 предмет / N з вибором / FIFO-черга); **транспорт** (ходьба / пад з доками / ліфти / телепорти з кодами); **рандомізація** (нема / розклад предметів при сталій мапі).
 
 ## Цікавинки для курсу
-- FIFO-інвентар на 4: порядок підбору = порядок віддачі — 🌱 (deque).
-- Телепорти з адресою-словом: таблиця «код → будка» — 🌱.
-- Ховер-пад, з якого можна зійти лише в доці (стан «у транспорті» з обмеженнями дій) — 📎.
-- Тимчасовий міст як витратний ресурс — 📎.
+- FIFO-інвентар на 4: порядок підбору = порядок віддачі — ☘️ (deque).
+- Телепорти з адресою-словом: таблиця «код → будка» — ☘️.
+- Ховер-пад, з якого можна зійти лише в доці (стан «у транспорті» з обмеженнями дій) — 🌳.
+- Тимчасовий міст як витратний ресурс — 🌳.
 - Рандомізація набору потрібних предметів при сталій мапі (гра щоразу інша) — 🥉 (гарантувати прохідність).
-- Пакет, що поповнює найнижчий ресурс — 🌱.
+- Пакет, що поповнює найнижчий ресурс — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `item-pickup` · `inventory-items` · `inventory-limit` (4) · `key-and-door` · `teleport` · `projectile-shot` (лазер) · `touch-death` · `hp-damage` (енергія) · `player-death` · `timed-despawn` (мости) · `destructible-blocks` (слабка підлога) · `carrier-platform` (ховер-пад, труби) · `event-points` · `score-records` · `time-out` · `game-pause` · `controls-remap` · `status-panel` · `game-screen` · `keyboard-controls`.
 - Уже в корпусі з `+`: `+flip-screen-rooms` · `+place-bridge` · `+random-setup`.
 - **Нема** → пропозиції карток:
-  - `+fifo-inventory` «Інвентар-черга FIFO» · entities/state · 🌱.
-  - `+teleport-code-word` «Телепорт за словом-адресою» · entities/interact · 🌱.
-  - `+trade-exchange` «Обмінник: предмет → інший предмет» · game-logic/economy · 📎.
-  - `+vehicle-dock` «Транспорт: сісти/зійти лише в доці, обмеження дій» · entities/move · 📎.
-  - `+weak-floor-smash` «Підлога ламається від падіння з висоти» · entities/interact · 🌱.
-  - `+lowest-stat-refill` «Бонус поповнює найнижчий ресурс» · entities/state · 🌱.
+  - `+fifo-inventory` «Інвентар-черга FIFO» · entities/state · ☘️.
+  - `+teleport-code-word` «Телепорт за словом-адресою» · entities/interact · ☘️.
+  - `+trade-exchange` «Обмінник: предмет → інший предмет» · game-logic/economy · 🌳.
+  - `+vehicle-dock` «Транспорт: сісти/зійти лише в доці, обмеження дій» · entities/move · 🌳.
+  - `+weak-floor-smash` «Підлога ламається від падіння з висоти» · entities/interact · ☘️.
+  - `+lowest-stat-refill` «Бонус поповнює найнижчий ресурс» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+cond:inventory_full` — усі слоти зайняті (FIFO-витіснення).

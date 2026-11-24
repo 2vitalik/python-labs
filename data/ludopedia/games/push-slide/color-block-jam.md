@@ -151,22 +151,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Рух поліоміно за пальцем з перевіркою колізій усіма клітинами фігури — 🥉.
-- Вихід крізь двері: колір + «чи вміщується» фігура в отвір + напрям виходу — 📎.
+- Вихід крізь двері: колір + «чи вміщується» фігура в отвір + напрям виходу — 🌳.
 - Подієва шина «блок вийшов» → десяток підписників (лічильники, перемикачі, стрибаючі двері) — 🥈 (гарний урок patterns Observer/таблиця реакцій).
-- Шаровий і двоколірний блок (стек кольорів, swap) — 🌱.
-- Приховані вмісти (ящики, елеватор, приховані блоки) — 📎.
+- Шаровий і двоколірний блок (стек кольорів, swap) — ☘️.
+- Приховані вмісти (ящики, елеватор, приховані блоки) — 🌳.
 - Життя з відновленням за реальним часом, бустери, монети — 🥉 (економіка поза полем).
 - Перевірка «блок без можливих дверей» як ранній програш — 🥈 (аналіз досяжності з урахуванням майбутніх змін).
 
 ## Мапа на каталог
 - Є: `multi-cell-size` ↔ блоки-поліоміно; `impassable-cells` ↔ стіни; `drag-drop-piece` ↔ перетягування; `time-out` ↔ таймер; `key-and-door` ↔ Locked Door і ключові блоки; `button-toggle` ↔ Button Doors; `hidden-under-block` ↔ Crate / Moveable Crate; `move-limit` ↔ Dynamite; `collect-all` ↔ вивести всі блоки; `sequential-levels`; `round-currency` ↔ монети; `shop-window`; `leaderboard`; `game-settings` + `sound-effects` + `music-toggle`; `avatar-picker` ↔ профіль; `save-progress`.
 - **Нема** → пропозиції карток:
-  - `+color-exit-door` «Блок виходить крізь двері свого кольору (і розміру)» · entities/interact · 📎.
+  - `+color-exit-door` «Блок виходить крізь двері свого кольору (і розміру)» · entities/interact · 🌳.
   - `+exit-triggered-toggle` «Перешкоди перемикаються/стрибають після кожного виходу блока» · entities/state · 🥉 · слот {kind: toggle|jump|shift|resize}.
-  - `+clear-countdown-lock` «Замок знімається після N прибраних обʼєктів» (лід, крижані двері, плющ, Turn Based Arrow) · entities/state · 🌱.
+  - `+clear-countdown-lock` «Замок знімається після N прибраних обʼєктів» (лід, крижані двері, плющ, Turn Based Arrow) · entities/state · ☘️.
   - `+multi-hit-block` (уже пропонована) ↔ Layer; `+color-filter` (уже пропонована) ↔ Colorful Path.
-  - `+linked-blocks` «Зчеплені блоки, що розʼєднуються умовою» · entities/legality · 📎.
-  - `+time-pickup` «Обʼєкт додає час до таймера» · game-logic/score · 🌱.
+  - `+linked-blocks` «Зчеплені блоки, що розʼєднуються умовою» · entities/legality · 🌳.
+  - `+time-pickup` «Обʼєкт додає час до таймера» · game-logic/score · ☘️.
   - `+booster-items`, `+lives-energy`, `+rewarded-ad`, `+daily-quests`, `+collection-album`, `+reward-wheel` — мобільна мета-економіка.
 
 ## Пропозиції до словників

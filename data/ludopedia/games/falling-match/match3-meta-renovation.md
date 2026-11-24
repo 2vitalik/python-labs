@@ -118,24 +118,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Мета-шар «зірка за рівень → задачі зони → скриня → нова зона» як дані (JSON зон і задач) — 🥉.
-- Вибір варіанта декору й збереження вибору між сесіями — 📎.
-- Спецплитка, що активується дотиком без збігу (витрачає хід) — 🌱.
-- Propeller: пошук цілі (випадкова / пріоритетна — ціль рівня) і політ над полем — 📎.
+- Вибір варіанта декору й збереження вибору між сесіями — 🌳.
+- Спецплитка, що активується дотиком без збігу (витрачає хід) — ☘️.
+- Propeller: пошук цілі (випадкова / пріоритетна — ціль рівня) і політ над полем — 🌳.
 - Комбо light ball + X: перетворити всі плитки найчастішого кольору на спецплитку і підірвати ланцюгом — 🥉.
-- Життя, що відновлюються за реальним часом, + бонус-Pass, що збільшує максимум — 📎.
+- Життя, що відновлюються за реальним часом, + бонус-Pass, що збільшує максимум — 🌳.
 - Мініігра іншого жанру (pin-pull) кожні N рівнів — 🥈 (друга механіка в тій самій оболонці).
 
 ## Мапа на каталог
 - Є: `swipe-gestures` · `cell-click` · `gravity-fall` · `spawn-random-cell` · `chain-reaction` · `explode-area` (TNT) · `chain-detonation` · `move-limit` · `collect-quota` (цілі рівня) · `goal-counter` · `sequential-levels` · `level-unlock` · `world-map` (зони як вузли прогресу) · `inventory-items` (бустери) · `round-currency` (монети — найближча) · `shop-window` · `save-progress` · `online-multiplayer` (команди, події) · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+match-3-swap` · `+special-tiles` · `+special-combos` · `+stamina-energy` · `+pre-level-boosters` — як у Candy Crush.
-  - `+tap-activate-special` «Спецплитка спрацьовує дотиком, без збігу» · entities/interact · 🌱.
-  - `+seeking-special` «Спецплитка сама летить до цілі» · entities/move · 📎 · слот {target: random|goal}.
-  - `+stars-for-tasks` «Зірки за рівні — валюта задач мета-шару» · game-logic/economy · 📎.
+  - `+tap-activate-special` «Спецплитка спрацьовує дотиком, без збігу» · entities/interact · ☘️.
+  - `+seeking-special` «Спецплитка сама летить до цілі» · entities/move · 🌳 · слот {target: random|goal}.
+  - `+stars-for-tasks` «Зірки за рівні — валюта задач мета-шару» · game-logic/economy · 🌳.
   - `+task-list-meta` «Список задач зони зі скринею за завершення» · levels/progression · 🥉.
-  - `+decor-variant-choice` «Вибір варіанта декору в задачі» · levels/progression · 📎.
-  - `+area-chest` «Скриня за завершену зону» · game-logic/economy · 🌱.
-  - `+story-chapters` «Сюжетні глави відкриваються прогресом» · levels/progression · 📎.
+  - `+decor-variant-choice` «Вибір варіанта декору в задачі» · levels/progression · 🌳.
+  - `+area-chest` «Скриня за завершену зону» · game-logic/economy · ☘️.
+  - `+story-chapters` «Сюжетні глави відкриваються прогресом» · levels/progression · 🌳.
   - `+team-lives-request` «Запит життів у команди» · game-logic/opponent · 🥈 (сервер).
   - `+minigame-interlude` «Мінігра іншого жанру кожні N рівнів» · levels/progression · 🥈.
 

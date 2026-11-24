@@ -121,7 +121,7 @@ date: 2026-11-02
 - Пакети як сутності: найкоротший шлях у графі мережі + черга пріоритетів споживачів — 🥇.
 - Вежа з обмеженням «не стріляє вгору» і прямою видимістю по висотах — 🥉.
 - Антикрипер: дві рідини, що взаємно гасяться — 🥉 (той самий двіжок, знак глибини).
-- Колектор із радіусом збору, перекриття ділить урожай — 📎 (`coverage-area`).
+- Колектор із радіусом збору, перекриття ділить урожай — 🌳 (`coverage-area`).
 
 ## Мапа на каталог
 - Є: `spawn-schedule` + `spawn-points` ↔ емітери · `impassable-cells` ↔ висока стіна для рідини · `round-currency` ↔ енергія · `projectile-shot` + `shoot-cooldown` ↔ бластер · `blast-wave` ↔ мортира · `hp-damage` ↔ споруди під рідиною · `game-pause` · `player-camera` + `minimap-radar` (CW3) · `level-select` / `level-unlock` / `sequential-levels` · `in-game-editor` (CW3) · `score-records` + `time-bonus` · `game-loop`.
@@ -130,12 +130,12 @@ date: 2026-11-02
   - `+mass-equalize-flow` (є в корпусі, ONI) — рідина-ворог; `+height-levels` (є) — висота клітин.
   - `+power-graph` (є), `+fluid-network` (є), `+coverage-area` (є) — мережа й радіус збору.
   - `+packet-delivery` «Ресурс летить мережею пакетами до споживача» · entities/move · 🥇.
-  - `+build-by-packets` «Споруда будується, отримавши N одиниць» · entities/spawn · 📎.
+  - `+build-by-packets` «Споруда будується, отримавши N одиниць» · entities/spawn · 🌳.
   - `+ammo-feed` (є в корпусі, Mindustry) — вежа стріляє, лише отримавши амуніцію.
   - `+line-of-sight-height` «Пряма видимість з урахуванням висот» · entities/combat · 🥉.
-  - `+relocate-building` «Перенести споруду (недоступна в дорозі)» · entities/move · 📎.
+  - `+relocate-building` «Перенести споруду (недоступна в дорозі)» · entities/move · 🌳.
   - `+annihilate-opposites` «Дві рідини гасять одна одну» · entities/interact · 🥉.
-  - `+terraform-cell` «Змінити висоту клітини» · entities/interact · 📎.
+  - `+terraform-cell` «Змінити висоту клітини» · entities/interact · 🌳.
   - `+connect-goals-win` «Перемога — зʼєднати цілі мережею» · game-logic/win · 🥉.
 
 ## Пропозиції до словників

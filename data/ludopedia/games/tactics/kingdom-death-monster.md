@@ -107,28 +107,28 @@ date: 2026-11-09
   - **позиція**: без напрямку / фасінг зі сліпою зоною (KDM, [FFT](final-fantasy-tactics.md)).
 
 ## Цікавинки для курсу
-- Колода ШІ = здоровʼя: рана знімає карту поведінки — 📎 (колода, стос, перетасування).
+- Колода ШІ = здоровʼя: рана знімає карту поведінки — 🌳 (колода, стос, перетасування).
 - Колода локацій ударів з реакціями Reflex/Failure і пасткою — 🥉 (ланцюг подій, що перериває атаку).
 - Сліпа зона великого монстра з напрямком і поворотом до цілі — 🥉 (геометрія багатоклітинної основи на сітці).
-- Броня й травми по 5 локаціях тіла з таблицею тяжких травм — 📎.
+- Броня й травми по 5 локаціях тіла з таблицею тяжких травм — 🌳.
 - Сітка спорядження 3×3 з кольоровими звʼязками сусідів — 🥉 (перевірка сусідства в інвентарі).
 - Таймлайн кампанії: події за роками, поселення як мета-прогресія — 🥈.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ броня й травми · `status-effects` ↔ збиття, травми, розлади · `permadeath` ↔ загиблі вцілілі · `inventory-items` ↔ сховище · `shop-between-levels` ↔ крафт у поселенні · `world-map` ↔ доріжка полювання · `sequential-levels` ↔ роки кампанії · `save-progress`.
 - **Нема** → пропозиції карток:
-  - `+monster-ai-deck` «Колода поведінки ворога» · game-logic/opponent · 📎 · слот {cards, deck_as_hp: bool}.
+  - `+monster-ai-deck` «Колода поведінки ворога» · game-logic/opponent · 🌳 · слот {cards, deck_as_hp: bool}.
   - `+hit-location-deck` «Колода частин тіла» · entities/combat · 🥉 · слот {reactions: reflex|failure|trap}.
-  - `+facing-hit-bonus` «Бонус за удар зі спини» · entities/combat · 📎 — як у FFT.
-  - `+body-part-armor` «Броня по частинах тіла» · entities/state · 📎 · слот {parts: 5}.
-  - `+injury-table` «Таблиця тяжких травм» · entities/state · 🌱.
-  - `+survival-reactions` «Ресурс реакцій» · entities/state · 📎 · слот {dodge, encourage, surge}.
-  - `+knockdown` «Збиття з ніг» · entities/state · 🌱.
+  - `+facing-hit-bonus` «Бонус за удар зі спини» · entities/combat · 🌳 — як у FFT.
+  - `+body-part-armor` «Броня по частинах тіла» · entities/state · 🌳 · слот {parts: 5}.
+  - `+injury-table` «Таблиця тяжких травм» · entities/state · ☘️.
+  - `+survival-reactions` «Ресурс реакцій» · entities/state · 🌳 · слот {dodge, encourage, surge}.
+  - `+knockdown` «Збиття з ніг» · entities/state · ☘️.
   - `+settlement-timeline` «Таймлайн подій кампанії» · levels/progression · 🥉.
   - `+gear-grid-adjacency` «Сітка спорядження зі звʼязками» · entities/state · 🥉 — родич Backpack Hero.
-  - `+crafting-from-loot` «Крафт з трофеїв» · game-logic/economy · 📎.
-  - `+hunt-track` «Доріжка наближення» · levels/progression · 🌱.
-  - `+sanity-meter` «Безумство / мозок» · entities/state · 🌱.
+  - `+crafting-from-loot` «Крафт з трофеїв» · game-logic/economy · 🌳.
+  - `+hunt-track` «Доріжка наближення» · levels/progression · ☘️.
+  - `+sanity-meter` «Безумство / мозок» · entities/state · ☘️.
   - `+deck-draw`, `+death-countdown` — як в інших тактиках корпусу.
 
 ## Пропозиції до словників

@@ -105,21 +105,21 @@ date: 2026-11-02
 - **Осі варіацій**: геометрія доменів (рядок/стовпець/блок/діагональ/нерегулярні) · джерело підказок (givens / суми / нерівності / зовнішні) · що перевіряє плеєр (нічого / правила / розвʼязок) · ціна помилки (нічого / лічильник / програш / штраф часу).
 
 ## Цікавинки для курсу
-- Перевірка валідності: конфлікти в 27 домах + підсвітка — 🌱 (картка `markup-validity` є).
+- Перевірка валідності: конфлікти в 27 домах + підсвітка — ☘️ (картка `markup-validity` є).
 - Два види нотаток (кут/центр) + мультивиділення + режими вводу — 🥉 (стан клітинки з трьох шарів, UX режимів).
-- Підсвітка «peer»-клітинок і однакових цифр — 📎.
+- Підсвітка «peer»-клітинок і однакових цифр — 🌳.
 - Розвʼязувач backtracking / Dancing Links — 🥈; розвʼязувач **людськими техніками** (single → pairs → pointing → X-wing) з поясненням кроку = кнопка hint — 🥇.
 - Генерація з єдиним розвʼязком + оцінка складності за найважчою потрібною технікою — 👑 (`unique-puzzle-generation` + `difficulty-rating`).
-- Ліміт 3 помилки + звірка з розвʼязком + daily з календарем — 📎.
+- Ліміт 3 помилки + звірка з розвʼязком + daily з календарем — 🌳.
 
 ## Мапа на каталог
 - Є: `markup-validity` ↔ конфлікти рядка/стовпця/блока · `completion-detection` + `satisfy-constraints` ↔ перемога · `pencil-marks` ↔ кутові/центральні нотатки · `cell-click`, `hover-highlight`, `keyboard-controls` ↔ ввід · `difficulty-levels` + `difficulty-rating` ↔ рівні за технікою · `unique-puzzle-generation` ↔ генератор · `level-solver` ↔ hint/solve · `daily-puzzle`, `level-bank` ↔ daily/банк · `import-open-formats` ↔ рядок з 81 символу, Tatham Game ID · `wrong-mark-lose` ↔ 3 помилки · `score-records`, `profile-stats` ↔ статистика · `save-autosave` ↔ продовжити · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+digit-highlight` «Підсвітка однакових цифр і peer-клітинок» · interface/input · 📎.
+  - `+digit-highlight` «Підсвітка однакових цифр і peer-клітинок» · interface/input · 🌳.
   - `+auto-candidates` «Автозаповнення нотаток і авто-видалення» · interface/input · 🥉.
   - `+technique-hint` «Підказка з назвою техніки» · levels/solvability · 🥇 · слот {techniques: list}.
-  - `+multi-select` «Мультивиділення клітинок» · interface/input · 📎.
-  - `+cell-coloring` «Кольорова розмітка клітинок» · interface/input · 🌱.
+  - `+multi-select` «Мультивиділення клітинок» · interface/input · 🌳.
+  - `+cell-coloring` «Кольорова розмітка клітинок» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+ui:number-pad` — екранна панель цифр 1–9 (часто з лічильником, скільки лишилось поставити).

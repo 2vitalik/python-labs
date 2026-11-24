@@ -118,28 +118,28 @@ date: 2026-11-09
   - **кубики**: сума 2d6 проти порогу + крити на дублях / пул з успіхами / символи.
 
 ## Цікавинки для курсу
-- Бойовий диск: стан персонажа = індекс у списку рядків статів, шкода й лікування рухають індекс — 🌱 (і чудово показує «стан як дані»).
-- Pushing: другий маркер дії поспіль → 1 шкоди; маркери знімаються лише після ходу без дії — 📎 (таймер відпочинку на сутності).
-- Ліміт дій = бюджет/100 (2–10) — темп залежить від розміру армії — 🌱.
-- Breakaway + зупинка руху біля ворога (zone of control на 8 сусідів) — 📎.
+- Бойовий диск: стан персонажа = індекс у списку рядків статів, шкода й лікування рухають індекс — ☘️ (і чудово показує «стан як дані»).
+- Pushing: другий маркер дії поспіль → 1 шкоди; маркери знімаються лише після ходу без дії — 🌳 (таймер відпочинку на сутності).
+- Ліміт дій = бюджет/100 (2–10) — темп залежить від розміру армії — ☘️.
+- Breakaway + зупинка руху біля ворога (zone of control на 8 сусідів) — 🌳.
 - Лінія вогню з 3 причинами блокування і 2 причинами hindered — 🥉 (Брезенгем + висота).
-- Knockback: відкидання на кількість кліків з шкодою від упору й падіння — 📎.
-- Перемога за очками KO на кінець таймера + 2d6-тайбрейк — 🌱.
+- Knockback: відкидання на кількість кліків з шкодою від упору й падіння — 🌳.
+- Перемога за очками KO на кінець таймера + 2d6-тайбрейк — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ кліки диска · `melee-vs-ranged` ↔ CLOSE / RANGE · `line-of-sight-attack` ↔ лінія вогню · `impassable-cells` ↔ blocking і стіни · `floor-types` ↔ hindering / water / obscuring · `height-levels` ↔ elevated · `move-8dir` · `item-pickup` + `inventory-items` ↔ обʼєкти · `hot-seat`, `turn-enforcement` · `destroy-all-enemies` + `time-out` ↔ дві умови кінця · `match-setup`, `reachable-highlight`, `threat-range`, `selection-highlight`.
 - **Нема** → пропозиції карток:
-  - `+combat-dial` «Бойовий диск: стати за кліком» · entities/state · 🌱 · слот {clicks, ko_marker} — HP як індекс у таблиці станів.
-  - `+wound-track-stats` «Шкода міняє всі стати» · entities/state · 🌱 (спільна з Tannhäuser).
-  - `+army-points-draft` «Команда за бюджетом очок» · interface/menus · 📎 · слот {budget, uniques}.
-  - `+action-total-budget` «Ліміт дій на хід з бюджету» · game-logic/opponent · 🌱 · слот {per_points: 100, min: 2, max: 10}.
-  - `+action-tokens-push` «Маркери дій і шкода за повтор» · entities/state · 📎 · слот {max_tokens: 2, push_damage: 1}.
-  - `+breakaway-roll` «Кидок на відрив від ворога» · entities/move · 🌱 · слот {success: 4-6}.
-  - `+zone-of-control` «Рух зупиняється біля ворога» · entities/move · 🌱.
-  - `+two-d6-vs-defense` «2d6 + атака ≥ захист» · entities/combat · 🌱; `+critical-hit-miss` «дубль 6 / дубль 1» · 🌱.
-  - `+knockback` «Відкидання з шкодою від упору» · entities/combat · 📎.
-  - `+multi-target-bolts` «Кількість цілей атаки» · entities/combat · 🌱.
-  - `+color-coded-powers` «Кольоровий код сили біля стату» · entities/state · 📎 · слот {legend}.
+  - `+combat-dial` «Бойовий диск: стати за кліком» · entities/state · ☘️ · слот {clicks, ko_marker} — HP як індекс у таблиці станів.
+  - `+wound-track-stats` «Шкода міняє всі стати» · entities/state · ☘️ (спільна з Tannhäuser).
+  - `+army-points-draft` «Команда за бюджетом очок» · interface/menus · 🌳 · слот {budget, uniques}.
+  - `+action-total-budget` «Ліміт дій на хід з бюджету» · game-logic/opponent · ☘️ · слот {per_points: 100, min: 2, max: 10}.
+  - `+action-tokens-push` «Маркери дій і шкода за повтор» · entities/state · 🌳 · слот {max_tokens: 2, push_damage: 1}.
+  - `+breakaway-roll` «Кидок на відрив від ворога» · entities/move · ☘️ · слот {success: 4-6}.
+  - `+zone-of-control` «Рух зупиняється біля ворога» · entities/move · ☘️.
+  - `+two-d6-vs-defense` «2d6 + атака ≥ захист» · entities/combat · ☘️; `+critical-hit-miss` «дубль 6 / дубль 1» · ☘️.
+  - `+knockback` «Відкидання з шкодою від упору» · entities/combat · 🌳.
+  - `+multi-target-bolts` «Кількість цілей атаки» · entities/combat · ☘️.
+  - `+color-coded-powers` «Кольоровий код сили біля стату» · entities/state · 🌳 · слот {legend}.
   - `+keyword-themed-team` · `+team-abilities` · `+throwable-objects` · `+ko-points-victory` · `+tiebreak-chain` · `+initiative-roll` · `+sideline-reserve`.
 
 ## Пропозиції до словників

@@ -125,7 +125,7 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+timeline-branching` «Хід у минуле відгалужує нову лінію-дошку» · game-logic/history · 🥈 · слоти {placement: toward-creator}.
   - `+multi-board-turn` «Хід на кількох дошках за один хід» · game-logic/opponent · 🥈.
-  - `+submit-turn` «Хід складається з дій і підтверджується кнопкою» · game-logic/opponent · 🌱.
+  - `+submit-turn` «Хід складається з дій і підтверджується кнопкою» · game-logic/opponent · ☘️.
   - `+multi-axis-moves` «Патерни фігур у N вимірах» · entities/legality · 🥈 · слоти {axes: 2..4}.
   - `+present-line` «Хто ходить визначає найлівіша активна дошка» · game-logic/opponent · 🥇.
   - `+active-timeline-limit` «Не більше на одну активну лінію, ніж у суперника» · game-logic/constraints · 🥉.

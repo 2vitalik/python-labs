@@ -149,24 +149,24 @@ Hit-маркери піхоти (7.4):
 
 ## Цікавинки для курсу
 - Поперемінна активація: цикл «дія активного → вікно реакції суперника → наступна дія», кінець ходу на двох пасах поспіль — 🥉 (подієвий цикл з перериваннями, а не фази).
-- Два пули ресурсу: 7 ОД юніта + спільні CAP на доповнення ОД, командні дії й модифікацію кидка — 📎.
-- AV/DV: `FP + 2d6` проти фронтальної або флангової DR залежно від того, чи стрілець у секторі цілі; +4 — знищення — 📎.
-- Випадкові hit-маркери з купки, кожен — свій набір модифікаторів і число ралі — 📎 (таблиця станів як дані).
+- Два пули ресурсу: 7 ОД юніта + спільні CAP на доповнення ОД, командні дії й модифікацію кидка — 🌳.
+- AV/DV: `FP + 2d6` проти фронтальної або флангової DR залежно від того, чи стрілець у секторі цілі; +4 — знищення — 🌳.
+- Випадкові hit-маркери з купки, кожен — свій набір модифікаторів і число ралі — 🌳 (таблиця станів як дані).
 - Сектор вогню з 3 передніх гексів + сліпі гекси за пагорбами — 🥉.
-- Групи: перевірка звʼязності юнітів у тому самому або суміжних гексах (BFS) + спільний пул — 📎.
-- Контроль гекса «останній, хто стояв сам» — 🌱.
+- Групи: перевірка звʼязності юнітів у тому самому або суміжних гексах (BFS) + спільний пул — 🌳.
+- Контроль гекса «останній, хто стояв сам» — ☘️.
 
 ## Мапа на каталог
 - Є: `line-of-sight-attack` ↔ вогонь лише по видимих · `melee-vs-ranged` ↔ ближній бій у спільному гексі · `height-levels` ↔ рівні пагорбів · `floor-types` ↔ терен з ОД і DM · `impassable-cells` ↔ крутий схил для техніки · `hot-seat` · `sequential-levels` ↔ навчальні сценарії · `placement-screen` ↔ розстановка · `help-window` ↔ таблиці · `status-panel` ↔ треки ОД/CAP/VP.
 - **Нема** → пропозиції карток:
   - `+alternating-activation` (Tannhäuser) — тут з вікном реакції після кожної дії.
-  - `+action-points` (25 тактик) · `+command-points` — спільний пул CAP · entities/state · 🌱.
+  - `+action-points` (25 тактик) · `+command-points` — спільний пул CAP · entities/state · ☘️.
   - `+interrupt-reaction`, `+opportunity-fire` — опортуністична дія свіжого юніта.
   - `+facing-arcs`, `+armor-by-facing` — фронтальна/флангова DR; `+height-attack-bonus` — ±1 за висоту.
-  - `+opposed-roll-threshold` «AV ≥ DV, +4 — знищення» · entities/combat · 🌱.
-  - `+random-hit-counters` «Влучання — випадковий маркер стану» · entities/state · 📎 · слот {pool: foot|vehicle, secret: bool}.
+  - `+opposed-roll-threshold` «AV ≥ DV, +4 — знищення» · entities/combat · ☘️.
+  - `+random-hit-counters` «Влучання — випадковий маркер стану» · entities/state · 🌳 · слот {pool: foot|vehicle, secret: bool}.
   - `+rally-roll` — зняти маркер кидком ≥ числа; `+fire-groups`, `+move-group` — групові дії.
-  - `+armor-piercing-split` «Червона/синя FP проти червоної/синьої DR — ½» · entities/combat · 🌱.
+  - `+armor-piercing-split` «Червона/синя FP проти червоної/синьої DR — ½» · entities/combat · ☘️.
   - `+close-combat-same-hex`, `+hidden-setup-tokens`, `+smoke-screen`, `+entrenchment`, `+minefield`, `+indirect-fire-spotter`.
   - `+deck-draw`, `+card-colors` — три кольори карток з різним таймінгом; `+reroll-spend` — CAP на ±2 до кидка; `+turn-limit-objectives`; `+variable-action-points`; `+solitaire-rules`.
 

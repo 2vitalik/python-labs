@@ -133,24 +133,24 @@ date: 2026-11-02
 - Є: `move-4dir` · `impassable-cells` (вода, острови, слід) · `realtime-ai` (Tron-змійка — саме так описана картка) · `ai-minimax` (UTTT) · `ai-greedy` (базові боти) · `chase-bfs` (пошук шляху мурах) · `move-timer` (ліміт часу ходу) · `replay` · `leaderboard` · `level-from-txt` (карти Ants) · `maze-generation`/генерація карт · `hp-damage` (OoC) · `piece-capture` · `spawn-points` (мурашники) · `collect-quota` (Halite III).
 - **Нема** → пропозиції карток:
   - `+text-io-protocol` «Бот спілкується з суддею рядками stdin/stdout» · code/architecture · 🥈.
-  - `+turn-time-limit` «Ліміт часу на хід з вибуванням» · game-logic/opponent · 📎 (сусід `move-timer`).
+  - `+turn-time-limit` «Ліміт часу на хід з вибуванням» · game-logic/opponent · 🌳 (сусід `move-timer`).
   - `+simultaneous-hidden-orders` (з RoboRally) — накази всіх застосовуються разом.
-  - `+trail-wall` «Слід стає стіною» · entities/move · 📎 (сусід `body-queue`).
+  - `+trail-wall` «Слід стає стіною» · entities/move · 🌳 (сусід `body-queue`).
   - `+torus-wrap` (з The Farmer) — поле-тор.
   - `+fog-of-war-vision` «Туман з радіусом огляду юнітів» · interface/render · 🥉.
   - `+focus-battle-resolution` «Бій за кількістю ворогів у радіусі» · entities/combat · 🥈.
   - `+strength-production-territory` «Клітини з силою й виробництвом» · game-logic/economy · 🥈.
   - `+overkill-damage` «Шкода всім сусідам одночасно» · entities/combat · 🥉.
-  - `+merge-same-owner` «Свої в одній клітині зливаються» · entities/interact · 📎.
+  - `+merge-same-owner` «Свої в одній клітині зливаються» · entities/interact · 🌳.
   - `+nested-board-constraint` «Хід визначає поле суперника» · entities/legality · 🥉.
   - `+enemy-tracking-from-orders` «Виведення позиції ворога з його наказів» · game-logic/opponent · 🥇.
-  - `+sonar-sector-query` «Запит так/ні про сектор» · entities/interact · 📎.
+  - `+sonar-sector-query` «Запит так/ні про сектор» · entities/interact · 🌳.
   - `+bytecode-limit` «Бюджет інструкцій на хід» · game-logic · 🥈.
   - `+shared-memory-comm` «Спільна памʼять/масив команди» · game-logic · 🥉.
   - `+league-boss-promotion` «Ліги з босом-ботом» · interface/results · 🥉.
   - `+rating-trueskill` «Рейтинг за серією матчів» · interface/results · 🥈.
   - `+local-referee` «Суддя-рушій з запуском ботів» · code/architecture · 🥇.
-  - `+cutoff-rules` «Достроковий кінець за домінуванням» · game-logic · 📎.
+  - `+cutoff-rules` «Достроковий кінець за домінуванням» · game-logic · 🌳.
   - `+swarm-same-program` (з 7 Billion Humans) — один код на всіх мурах.
   - `+symmetric-map-generation` «Симетрична карта для чесного старту» · levels/generation · 🥉.
 

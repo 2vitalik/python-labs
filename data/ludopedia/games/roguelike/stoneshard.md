@@ -137,26 +137,26 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Удар = шкода загальному HP + випадковій частині тіла; стадії 50/25/0 % з **гістерезисом** стабілізації (60/35/10 %, зникнення на 90 %) — 🥉.
-- Біль як % від стелі з невидимим лімітом; Pain Shock — «спотикання» на випадкову клітину під час руху — 📎.
+- Біль як % від стелі з невидимим лімітом; Pain Shock — «спотикання» на випадкову клітину під час руху — 🌳.
 - Психіка: дві шкали × три зважені компоненти (50/35/15 %), стан = квадрант × ситуація (12 станів) через невидимий лічильник прогресу — 🥈 (машина станів таблицею).
-- Атака з нагоди: 50 % при виході з сусідства ворога ближнього бою, 25 % з Disengage — 🌱.
-- Set Aflame: підпал клітини на 2 ходи (15 % по цілі, гарантовано на порожній), невдача скорочує перезарядку — 📎.
+- Атака з нагоди: 50 % при виході з сусідства ворога ближнього бою, 25 % з Disengage — ☘️.
+- Set Aflame: підпал клітини на 2 ходи (15 % по цілі, гарантовано на порожній), невдача скорочує перезарядку — 🌳.
 - Караван-база: переїзд на відвідану клітину мапи за фураж (відстань, біоми), перезарядка — 🥉.
-- Збереження лише сном у ліжку — 🌱.
+- Збереження лише сном у ліжку — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `status-effects` (кровотеча, знерухомлення, бафи психіки) · `hunger-clock` · `inventory` + `inventory-items` + `inventory-limit` (склад у слотах) · `item-pickup` · `dungeon-generation` · `fog-of-war` (глобальна мапа) · `map-window` · `shop-catalog` + `round-currency` (крони) · `permadeath` (Ironman) · `unit-xp-skills` (досвід за вбивства) · `destructible-blocks` (ящики, двері, бочки) · `character-select`.
 - **Нема** → пропозиції карток:
   - `+body-part-targeting` «Удар влучає в частину тіла» · entities/combat · 🥉 · слот {pick: random|aimed}; `+limb-disable` «Тяжка травма вимикає функцію частини» · entities/state · 🥉.
   - `+injury-stages` «Стадії травм із гістерезисом стабілізації» · entities/state · 🥉 · слоти {thresholds, stabilize}.
-  - `+pain-meter` «Біль як окрема шкала з ефектами» · entities/state · 📎; `+intoxication-meter` · 📎; `+fatigue-pool` · 📎.
+  - `+pain-meter` «Біль як окрема шкала з ефектами» · entities/state · 🌳; `+intoxication-meter` · 🌳; `+fatigue-pool` · 🌳.
   - `+morale-states`, `+sanity-meter`, `+psyche-quadrant-states` «Стан психіки за квадрантом двох шкал і ситуацією» · entities/state · 🥈.
-  - `+attack-of-opportunity` «Удар, коли виходиш із сусідства» · entities/combat · 🌱 · слот {chance}.
-  - `+fumble-crit-roll` «Послідовність кидків: влучання → fumble → крит» · entities/combat · 📎; `+block-power-pool` · 📎; `+damage-type-resistances` · 🥉.
-  - `+tile-ignite` «Підпал клітини на N ходів» · entities/interact · 📎; `+dash-charge` «Ривок до клітини з дальністю, що падає від сусідів» · entities/move · 🌱.
-  - `+stealth-alertness` «Стани тривоги ворога: не помітив → підозрює → ворожий» · entities/move · 🥉; `+noise-lure` · 📎.
-  - `+mobile-base-caravan` «Пересувна база на мапі світу» · levels/progression · 🥉; `+follower-perks` · 📎.
-  - `+save-at-bed` «Збереження лише в ліжку» · game-logic/save · 🌱; `+rest-mode` «Прискорений відпочинок» · game-logic/save · 🌱; `+classless-skill-trees` · 🥉.
+  - `+attack-of-opportunity` «Удар, коли виходиш із сусідства» · entities/combat · ☘️ · слот {chance}.
+  - `+fumble-crit-roll` «Послідовність кидків: влучання → fumble → крит» · entities/combat · 🌳; `+block-power-pool` · 🌳; `+damage-type-resistances` · 🥉.
+  - `+tile-ignite` «Підпал клітини на N ходів» · entities/interact · 🌳; `+dash-charge` «Ривок до клітини з дальністю, що падає від сусідів» · entities/move · ☘️.
+  - `+stealth-alertness` «Стани тривоги ворога: не помітив → підозрює → ворожий» · entities/move · 🥉; `+noise-lure` · 🌳.
+  - `+mobile-base-caravan` «Пересувна база на мапі світу» · levels/progression · 🥉; `+follower-perks` · 🌳.
+  - `+save-at-bed` «Збереження лише в ліжку» · game-logic/save · ☘️; `+rest-mode` «Прискорений відпочинок» · game-logic/save · ☘️; `+classless-skill-trees` · 🥉.
 
 ## Пропозиції до словників
 - `+role:body-part` — частина тіла з власним HP, захистом і травмою.

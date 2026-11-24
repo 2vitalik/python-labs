@@ -122,18 +122,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Парсер нотації Бетци → генератор ходів (атоми, модифікатори, ліміт) — 🥈.
-- Колорбаунд-фігура: перевірка «ходить лише по полях одного кольору» і поправка рокіровки — 📎.
-- Напрямлені патерни (f/b) з дзеркаленням для чорних — 🌱.
-- Вікно вибору армії наосліп для двох — 📎.
+- Колорбаунд-фігура: перевірка «ходить лише по полях одного кольору» і поправка рокіровки — 🌳.
+- Напрямлені патерни (f/b) з дзеркаленням для чорних — ☘️.
+- Вікно вибору армії наосліп для двох — 🌳.
 - Самогра AI проти AI на сотнях партій і таблиця «армія × армія» з % перемог — 🥇 (оцінка балансу, довірчий інтервал).
 - Оцінка цінності фігури за мобільністю (середня кількість ходів з усіх клітин) — 🥉.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ 16 нових патернів · `piece-capture` · `legal-move-highlight` · `no-move-into-check` · `check-stalemate` · `checkmate` · `castling` ↔ поправка Clobberers · `en-passant` · `pawn-promotion` ↔ у фігури обох армій · `repetition-draw` · `move-notation` · `hot-seat` · `ai-opponent` / `ai-minimax` · `drag-drop-piece` · `cell-click` · `character-select` ↔ вибір армії · `match-setup` · `rule-variants` · `codex-window` ↔ довідник фігур · `game-screen` · `end-screen` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+asymmetric-armies` «Сторони з різними наборами фігур рівної сили» · entities/legality · 📎 · слоти {armies: [FIDE, Clobberers, Nutty, Rookies], pick: random|blind}.
+  - `+asymmetric-armies` «Сторони з різними наборами фігур рівної сили» · entities/legality · 🌳 · слоти {armies: [FIDE, Clobberers, Nutty, Rookies], pick: random|blind}.
   - `+piece-notation-dsl` «Фігура з рядка нотації (Betza)» · code/architecture · 🥈 · слоти {atoms: W F D A N H, mods: f b l r, limit}.
-  - `+colorbound-piece` «Фігура лише на полях одного кольору» · entities/legality · 🌱.
+  - `+colorbound-piece` «Фігура лише на полях одного кольору» · entities/legality · ☘️.
   - `+self-play-balance` «Баланс сторін самогрою AI» · game-logic/opponent · 🥇 · слоти {games, engine}.
   - `+army-select`, `+compound-piece` — див. [chess-2-sequel.md](chess-2-sequel.md), [capablanca-chess.md](capablanca-chess.md).
 

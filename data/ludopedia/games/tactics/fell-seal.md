@@ -105,22 +105,22 @@ date: 2026-11-09
 - Осі варіацій: **ціна навички** (MP / HP / заряди / накопичувальний MP); **наслідок нокауту** (нічого / травма / лічильник / смерть).
 
 ## Цікавинки для курсу
-- Складність як набір незалежних прапорців (`enemy_items`, `enemy_revive`, `permadeath`, `stat_mult`) — 🌱, гарна вправа на конфіг.
-- Травма як стан між боями (`injured`, якщо нокаут у попередньому) — 🌱.
-- Lich: навичка, що платить HP замість MP — 🌱 (параметризувати ціну ресурсом).
-- Слоти «основний клас + підклас + пасиви + контратака» — 📎.
+- Складність як набір незалежних прапорців (`enemy_items`, `enemy_revive`, `permadeath`, `stat_mult`) — ☘️, гарна вправа на конфіг.
+- Травма як стан між боями (`injured`, якщо нокаут у попередньому) — ☘️.
+- Lich: навичка, що платить HP замість MP — ☘️ (параметризувати ціну ресурсом).
+- Слоти «основний клас + підклас + пасиви + контратака» — 🌳.
 - Відкриття класів за передумовами (граф класів) — 🥉.
-- Накопичувальний MP (старт із частини, +N щоходу) — 🌱 (?).
+- Накопичувальний MP (старт із частини, +N щоходу) — ☘️ (?).
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `height-levels` · `status-effects` · `unit-xp-skills` · `inventory-items` · `shop-between-levels`/`shop-catalog` · `world-map`/`map-window` · `difficulty-levels` · `permadeath` (опція) · `character-select` ↔ створення бійця · `save-multi-slot`.
 - **Нема** → пропозиції карток:
-  - `+subclass-slots` «Основний клас + підклас + пасиви» · entities/state · 📎 · слоти {sets: 2, passives: 2, counter: 1}.
-  - `+injury-penalty` «Травма після нокауту» · entities/death · 🌱.
-  - `+custom-difficulty` «Перемикачі складності» · settings · 🌱.
-  - `+hp-as-mana` «Навичка за HP» · entities/combat · 🌱.
-  - `+item-crafting` · `+mission-dispatch` «Відправка юнітів на місії поза боєм» · levels/progression · 📎.
-  - `+monster-recruit` «Найм монстрів» · `+appearance-editor` «Редактор вигляду героя» · interface · 📎.
+  - `+subclass-slots` «Основний клас + підклас + пасиви» · entities/state · 🌳 · слоти {sets: 2, passives: 2, counter: 1}.
+  - `+injury-penalty` «Травма після нокауту» · entities/death · ☘️.
+  - `+custom-difficulty` «Перемикачі складності» · settings · ☘️.
+  - `+hp-as-mana` «Навичка за HP» · entities/combat · ☘️.
+  - `+item-crafting` · `+mission-dispatch` «Відправка юнітів на місії поза боєм» · levels/progression · 🌳.
+  - `+monster-recruit` «Найм монстрів» · `+appearance-editor` «Редактор вигляду героя» · interface · 🌳.
   - `+job-system`, `+deployment-phase`, `+facing-hit-bonus` — як у FFT.
 
 ## Пропозиції до словників

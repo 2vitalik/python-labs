@@ -91,21 +91,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Застібка: слід, що стає постійним лише після замикання клітки, і відкат по сліду — 🥉: стан ребер + перевірка замкненості периметра.
-- Whippersnapper — ворог, що стирає незавершений прогрес гравця — 📎.
+- Whippersnapper — ворог, що стирає незавершений прогрес гравця — 🌳.
 - Чотири лабіринти з виходами-порталами і збереженим станом кожного — 🥉: кілька полів і перемикання між ними.
-- Делюкс-енерджайзер з циклом «вила ↔ німб» і різним ефектом залежно від моменту — 📎.
-- Енерджайзер-клітка: сила вмикається не дотиком, а обведенням — 🌱 поверх заливки.
+- Делюкс-енерджайзер з циклом «вила ↔ німб» і різним ефектом залежно від моменту — 🌳.
+- Енерджайзер-клітка: сила вмикається не дотиком, а обведенням — ☘️ поверх заливки.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `path-cut` (повернення по сліду стирає його) · `visited-trail` (застебнуті відрізки) · `touch-death` · `player-death` · `chase-player` · `temporary-modes` (диявол) · `event-points` · `extra-life-threshold` · `sequential-levels` · `progress-acceleration` · `mode-indicator` · `status-panel` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+line-paint-box-fill` «Обвести клітку — залити» · entities/interact · 🥉 (є в Amidar).
-  - `+trail-eraser-enemy` «Ворог стирає незавершений слід» · entities/move · 📎.
+  - `+trail-eraser-enemy` «Ворог стирає незавершений слід» · entities/move · 🌳.
   - `+multi-screen-maze-exits` «Рівень із кількох екранів-лабіринтів, звʼязаних виходами» · levels/progression · 🥉 · слот {screens: 4}.
-  - `+corner-power-up` «Сила в кутах» · entities/state · 🌱.
-  - `+alternating-power-item` «Предмет із циклом ефектів» · entities/state · 📎.
-  - `+enemy-removal-power` «Бонус прибирає ворога з поля» · entities/interact · 🌱.
-  - `+prize-in-box` «Приз у клітці, яку треба обвести» · entities/interact · 🌱.
+  - `+corner-power-up` «Сила в кутах» · entities/state · ☘️.
+  - `+alternating-power-item` «Предмет із циклом ефектів» · entities/state · 🌳.
+  - `+enemy-removal-power` «Бонус прибирає ворога з поля» · entities/interact · ☘️.
+  - `+prize-in-box` «Приз у клітці, яку треба обвести» · entities/interact · ☘️.
 
 ## Пропозиції до словників
 - `+effect:leave_trail` — рух лишає позначку на відрізку/клітині (застібка).

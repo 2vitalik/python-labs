@@ -97,18 +97,18 @@ date: 2026-11-09
 - Pull: фігура позаду лягає на стартову клітину рухомої; «камікадзе», коли рухома йде за край — 🥉.
 - Шах як «чи може суперник виштовхнути короля» — генерація всіх динамо-ходів суперника — 🥇 (як `check-stalemate`, але з новою моделлю загрози).
 - Заборона рятуватися від шаху динамо-ходом + заборона ходу, що скасовує попередній — 🥈 (історія ходів у легальності).
-- Нотація `Ra1a5/Ba5E` — парсер і генератор — 📎.
-- Перетворення пішака, якого заштовхав суперник: хто обирає фігуру — перемикач правил — 🌱.
+- Нотація `Ra1a5/Ba5E` — парсер і генератор — 🌳.
+- Перетворення пішака, якого заштовхав суперник: хто обирає фігуру — перемикач правил — ☘️.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `push-object` ↔ push · `pull-object` ↔ pull · `no-move-into-check` + `check-stalemate` + `checkmate` · `pawn-promotion` (зокрема заштовханого) · `castling` (з умовою «не ходили самі») · `en-passant` ↔ варіант для крайнього пішака · `move-notation` ↔ `/` і `E` · `legal-move-highlight` + `selection-highlight` + `cell-click` + `drag-drop-piece` · `hot-seat` + `turn-enforcement` · `game-screen` / `end-screen` / `help-window` · `state-as-data` + `unit-tests`.
 - **Нема** → пропозиції карток:
   - `+push-off-capture` (див. abalone) — тут фігура однієї штовхальної дії, а не більшість.
-  - `+no-capture-rule` «Взяття нема: ворожа клітина = поштовх» · entities/combat · 🌱 · слот {replace_with: push|pull|block}.
-  - `+push-own-piece` «Штовхати можна й свої» · entities/legality · 🌱.
-  - `+stationary-push` «Поштовх без руху штовхача» · entities/legality · 📎.
-  - `+pull-off-kamikaze` «Pull за край знімає обох» · entities/combat · 📎.
-  - `+no-immediate-undo` «Не можна просто скасувати попередній хід» · game-logic/constraints · 📎 · слот {depth: 1}.
+  - `+no-capture-rule` «Взяття нема: ворожа клітина = поштовх» · entities/combat · ☘️ · слот {replace_with: push|pull|block}.
+  - `+push-own-piece` «Штовхати можна й свої» · entities/legality · ☘️.
+  - `+stationary-push` «Поштовх без руху штовхача» · entities/legality · 🌳.
+  - `+pull-off-kamikaze` «Pull за край знімає обох» · entities/combat · 🌳.
+  - `+no-immediate-undo` «Не можна просто скасувати попередній хід» · game-logic/constraints · 🌳 · слот {depth: 1}.
   - `+edge-threat-check` «Шах = загроза виштовхнути короля» · game-logic/constraints · 🥇.
   - `+move-opponent-piece` (див. chess-rule-twists) — динамо-хід рухає ворожу фігуру.
 

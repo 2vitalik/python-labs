@@ -108,23 +108,23 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Тіло як `deque`: push голови, pop хвоста, без pop при рості — 🥉: класичне завдання на структуру даних, картка `body-queue` + `std-collections`.
-- Заборона розвороту на 180° і буфер вводу (два натискання за один тік) — 📎: дрібниця, яку всі ламають.
-- Спавн їжі у вільну клітину, коли змійка займає 90 % поля — 📎: вибір зі списку вільних замість «кидати, доки не влучиш».
-- Обгортання як режим (стіна/тор) — 🌱: `wrap` одним прапорцем.
-- Бонус-предмет з таймером зникнення і очками за залишок часу — 🌱.
+- Заборона розвороту на 180° і буфер вводу (два натискання за один тік) — 🌳: дрібниця, яку всі ламають.
+- Спавн їжі у вільну клітину, коли змійка займає 90 % поля — 🌳: вибір зі списку вільних замість «кидати, доки не влучиш».
+- Обгортання як режим (стіна/тор) — ☘️: `wrap` одним прапорцем.
+- Бонус-предмет з таймером зникнення і очками за залишок часу — ☘️.
 - AI-змійка (BFS до їжі + перевірка, що з цільової клітини видно хвіст) — 🥇: алгоритмічно нетривіально, бо жадібний шлях замикає сам себе.
 - Буст за масу з гранулами-слідом (Slither.io) — 🥉: ресурс = довжина, витрата лишає здобич суперникам.
 
 ## Мапа на каталог
 - Є: `move-auto` (рух сам, ввід змінює напрям) · `body-queue` · `std-collections` (deque) · `spawn-random-cell` · `item-pickup` · `touch-death` · `progress-acceleration` (темп з довжиною) · `impassable-cells` (лабіринти) · `timed-despawn` (бонус-жук) · `event-points` · `score-records` · `sequential-levels` (Nibbles) · `difficulty-levels` · `player-death` · `game-pause` · `ai-opponent` · `swipe-gestures` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
-  - `+no-reverse-turn` «Заборона розвороту назад» · entities/legality · 🌱 — з буфером вводу.
-  - `+wrap-edges` «Тор: вихід за край з протилежного» · entities/move · 🌱 · слот {axes: x|y|both}.
-  - `+self-collision` «Зіткнення з власним тілом» · entities/death · 🌱 · слот {result: death|cut_tail|ignore}.
-  - `+relative-turn-controls` «Відносне керування ліво/право» · interface/input · 🌱.
-  - `+boost-for-mass` «Прискорення за рахунок довжини» · entities/state · 📎 · слот {cost_per_tick}.
-  - `+death-drops-loot` «Смерть розсипає здобич» · entities/death · 📎 — тіло → гранули (Slither.io).
-  - `+simultaneous-versus` «Двоє на одній клавіатурі одночасно» · game-logic/opponent · 📎 — на відміну від `hot-seat` (по черзі).
+  - `+no-reverse-turn` «Заборона розвороту назад» · entities/legality · ☘️ — з буфером вводу.
+  - `+wrap-edges` «Тор: вихід за край з протилежного» · entities/move · ☘️ · слот {axes: x|y|both}.
+  - `+self-collision` «Зіткнення з власним тілом» · entities/death · ☘️ · слот {result: death|cut_tail|ignore}.
+  - `+relative-turn-controls` «Відносне керування ліво/право» · interface/input · ☘️.
+  - `+boost-for-mass` «Прискорення за рахунок довжини» · entities/state · 🌳 · слот {cost_per_tick}.
+  - `+death-drops-loot` «Смерть розсипає здобич» · entities/death · 🌳 — тіло → гранули (Slither.io).
+  - `+simultaneous-versus` «Двоє на одній клавіатурі одночасно» · game-logic/opponent · 🌳 — на відміну від `hot-seat` (по черзі).
 
 ## Пропозиції до словників
 - `+trigger:self_contact` — голова торкнулась власного тіла; через `contact(head, body)` нечитко, бо `body` — частина тієї ж сутності.

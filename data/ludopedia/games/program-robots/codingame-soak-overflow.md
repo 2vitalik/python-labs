@@ -96,10 +96,10 @@ date: 2026-11-09
 - Осі варіацій: **укриття** (за напрямком пострілу / в радіусі / шанс влучання); **територія** (Вороного за відстанню / зафарбовані клітини / присутність); **кінець** (перевага N / час / знищення); **дружній вогонь** (бомби — так, постріли — ні).
 
 ## Цікавинки для курсу
-- Формула шкоди: дальність × (укриття − hunker), з вибором найкращого укриття по двох осях — 📎.
+- Формула шкоди: дальність × (укриття − hunker), з вибором найкращого укриття по двох осях — 🌳.
 - Діаграма Вороного на сітці з «вагою» поранених агентів і підрахунок очок — 🥉.
 - Рух із розвʼязанням конфліктів: одна клітина / обмін / ланцюг скасувань — 🥉.
-- Кидок бомби: перебір клітин у радіусі 4, вигода = мокрі вороги − свої в 3×3 — 📎.
+- Кидок бомби: перебір клітин у радіусі 4, вигода = мокрі вороги − свої в 3×3 — 🌳.
 - Позиціювання загону під укриття з оцінкою «мене не дістануть, я дістаю» — 🥈.
 - Повний симулятор ходу для пошуку (MCTS / beam search) по 3–5 агентах на обидва боки — 🥇.
 
@@ -107,16 +107,16 @@ date: 2026-11-09
 - Є: `move-4dir` · `impassable-cells` (укриття) · `chase-bfs` (автошлях до цілі) · `hp-damage` (вологість до 100) · `shoot-cooldown` · `explode-area` (бомба 3×3) · `move-timer` · `replay` · `leaderboard` · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+league-boss-promotion`, `+local-referee`, `+symmetric-map-generation` — з [bot-arenas](bot-arenas.md); `+auto-pathfind-command` — з [codingame-hypersonic](codingame-hypersonic.md).
-  - `+unit-classes-stats` «Класи юнітів — набір чисел (сила, дальність, перезарядка, боєзапас)» · entities/state · 🌱.
-  - `+range-falloff-damage` «Повна шкода до дальності D, половина до 2D, далі промах» · entities/combat · 🌱.
-  - `+directional-cover` «Укриття діє лише проти пострілу з протилежного боку» · entities/combat · 📎.
-  - `+hunker-damage-reduction` «Дія-захист: −25 % шкоди цього ходу» · entities/combat · 🌱.
-  - `+friendly-fire-splash` «Площинна атака бʼє і своїх» · entities/combat · 🌱.
+  - `+unit-classes-stats` «Класи юнітів — набір чисел (сила, дальність, перезарядка, боєзапас)» · entities/state · ☘️.
+  - `+range-falloff-damage` «Повна шкода до дальності D, половина до 2D, далі промах» · entities/combat · ☘️.
+  - `+directional-cover` «Укриття діє лише проти пострілу з протилежного боку» · entities/combat · 🌳.
+  - `+hunker-damage-reduction` «Дія-захист: −25 % шкоди цього ходу» · entities/combat · ☘️.
+  - `+friendly-fire-splash` «Площинна атака бʼє і своїх» · entities/combat · ☘️.
   - `+territory-by-distance` «Клітина належить власнику найближчого юніта (Вороного)» · game-logic/score · 🥉.
-  - `+wounded-weight-distance` «Поранений юніт контролює менше: відстань ×2» · game-logic/score · 🌱.
-  - `+move-conflict-cancel` «Конфліктні кроки скасовуються ланцюгом» · entities/move · 📎.
-  - `+point-lead-victory` «Достроковий кінець при перевазі N очок» · game-logic/win · 🌱.
-  - `+tutorial-league-objectives` «Навчальні ліги з окремою ціллю й ботом-босом» · interface/menus · 📎.
+  - `+wounded-weight-distance` «Поранений юніт контролює менше: відстань ×2» · game-logic/score · ☘️.
+  - `+move-conflict-cancel` «Конфліктні кроки скасовуються ланцюгом» · entities/move · 🌳.
+  - `+point-lead-victory` «Достроковий кінець при перевазі N очок» · game-logic/win · ☘️.
+  - `+tutorial-league-objectives` «Навчальні ліги з окремою ціллю й ботом-босом» · interface/menus · 🌳.
 
 ## Пропозиції до словників
 - `+cond:cover_between(target, shooter)` — між ціллю і стрільцем є укриття, що захищає ціль (Soak Overflow, XCOM).

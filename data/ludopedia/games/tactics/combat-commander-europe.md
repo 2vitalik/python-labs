@@ -125,25 +125,25 @@ date: 2026-11-09
   - **ціль**: знищити / ПО з відкритих і секретних цілей.
 
 ## Цікавинки для курсу
-- Колода як генератор випадковості: кидок = відкрити карту, тригери на картах, перетасування на Time Advance — 📎.
-- Трек часу з раптовою смертю: «гра закінчиться десь між ходом N і M» — 🌱.
+- Колода як генератор випадковості: кидок = відкрити карту, тригери на картах, перетасування на Time Advance — 🌳.
+- Трек часу з раптовою смертю: «гра закінчиться десь між ходом N і M» — ☘️.
 - Op Fire як реакція з руки на кожну витрату MP у чужому русі — 🥉 (стек реакцій, хто відповідає першим).
-- Вогневі групи — ланцюг сусідніх гексів, кожен бачить ціль — 📎 (перевірка звʼязності + лінія бачення для кожного).
-- Лідер активує всіх у радіусі Command і бафає свій гекс — 🌱.
-- Порівняння Attack (FP + кидок) проти Defense (Morale + Cover + кидок) з трьома результатами й особливим випадком рухомої цілі — 🌱.
-- Ціль з секретною фішкою і подвоєннями ПО — 🌱; AI для гри з рукою й реакціями — 🥇.
+- Вогневі групи — ланцюг сусідніх гексів, кожен бачить ціль — 🌳 (перевірка звʼязності + лінія бачення для кожного).
+- Лідер активує всіх у радіусі Command і бафає свій гекс — ☘️.
+- Порівняння Attack (FP + кидок) проти Defense (Morale + Cover + кидок) з трьома результатами й особливим випадком рухомої цілі — ☘️.
+- Ціль з секретною фішкою і подвоєннями ПО — ☘️; AI для гри з рукою й реакціями — 🥇.
 
 ## Мапа на каталог
 - Є: `line-of-sight-attack` ↔ вогонь лише з лінією бачення · `melee-vs-ranged` ↔ вогонь і ближній бій · `floor-types` ↔ таблиця місцевості · `impassable-cells` ↔ пожежа, вода, урвище · `height-levels` ↔ пагорби ±1 FP · `explode-area` ↔ артилерійський удар на 7 гексів · `hot-seat` · `placement-screen` · `help-window` ↔ аркуші націй.
 - **Нема** → пропозиції карток:
-  - `+card-driven-orders` «Наказ лише з карти руки» · game-logic/opponent · 📎 · слот {order_cap, discard_limit, hand_by_posture}.
-  - `+cards-as-dice` «Кидок = відкрити карту колоди» · game-logic/random · 📎 · слот {dice_per_card: 2}; `+dice-triggers` — тригери на картах (Event!, Jammed!, Sniper!, Time!); `+random-event-deck`.
-  - `+time-track-turns` (корпус) + `+sudden-death-roll` «Кінець гри кидком після порогу» · game-logic/win · 🌱.
-  - `+opportunity-fire` — реакція на рух; `+fire-groups` «Вогнева група з ланцюга сусідніх гексів» · entities/combat · 📎.
-  - `+command-radius` «Лідер активує всіх у радіусі» · entities/state · 🌱.
+  - `+card-driven-orders` «Наказ лише з карти руки» · game-logic/opponent · 🌳 · слот {order_cap, discard_limit, hand_by_posture}.
+  - `+cards-as-dice` «Кидок = відкрити карту колоди» · game-logic/random · 🌳 · слот {dice_per_card: 2}; `+dice-triggers` — тригери на картах (Event!, Jammed!, Sniper!, Time!); `+random-event-deck`.
+  - `+time-track-turns` (корпус) + `+sudden-death-roll` «Кінець гри кидком після порогу» · game-logic/win · ☘️.
+  - `+opportunity-fire` — реакція на рух; `+fire-groups` «Вогнева група з ланцюга сусідніх гексів» · entities/combat · 🌳.
+  - `+command-radius` «Лідер активує всіх у радіусі» · entities/state · ☘️.
   - `+morale-states`, `+suppression-pin`, `+rout-rally` (Steel Panthers) — придушений → зламаний → знищений, ралі наказом.
-  - `+reroll-token` «Жетон перекидання, що переходить супернику» · game-logic/random · 🌱.
-  - `+secret-objective`, `+public-objectives` (корпус) — відкриті й секретні фішки цілей; `+exit-points` — ПО за вихід за край; `+surrender-track` «Трек втрат до капітуляції» · game-logic/lose · 🌱.
+  - `+reroll-token` «Жетон перекидання, що переходить супернику» · game-logic/random · ☘️.
+  - `+secret-objective`, `+public-objectives` (корпус) — відкриті й секретні фішки цілей; `+exit-points` — ПО за вихід за край; `+surrender-track` «Трек втрат до капітуляції» · game-logic/lose · ☘️.
   - `+artillery-request`, `+smoke-screen`, `+minefield`, `+fortifications`, `+asymmetric-sides` (колоди націй), `+hex-grid-render`, `+deck-draw`, `+hand-limit`.
 
 ## Пропозиції до словників

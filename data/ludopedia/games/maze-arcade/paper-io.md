@@ -90,10 +90,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Замкнення контуру й заливка області, що «всередині» сліду + своєї землі (flood fill з зовнішнього краю) — 🥈.
-- Три стани клітини з власником (нічия / земля / хвіст) і перефарбування чужої — 📎.
-- Вразливий хвіст: смерть того, чий хвіст, а не того, хто наїхав — 📎.
+- Три стани клітини з власником (нічия / земля / хвіст) і перефарбування чужої — 🌳.
+- Вразливий хвіст: смерть того, чий хвіст, а не того, хто наїхав — 🌳.
 - Боти, що вирішують «скільки відійти від дому» за відстанню до ворогів — 🥇 (ризик vs винагорода в real-time AI).
-- Живий рейтинг відсотків на HUD — 🌱.
+- Живий рейтинг відсотків на HUD — ☘️.
 
 ## Мапа на каталог
 - Є: `move-auto` · `move-4dir` · `touch-death` · `player-death` · `ai-opponent` + `realtime-ai` · `spawn-random-cell` · `swipe-gestures` · `keyboard-controls` · `player-camera` · `leaderboard` · `avatar-picker` + `theme-select` (скіни) · `game-screen` · `end-screen` · `main-menu` · `event-points`.
@@ -102,8 +102,8 @@ date: 2026-11-09
   - `+region-fill`, `+percent-goal` (запропоновано в `xonix`).
   - `+self-collision` (запропоновано в `snake`).
   - `+free-angle-steering` (запропоновано в `achtung-die-kurve`) — Paper.io 2.
-  - `+death-drops-territory` «Смерть знищує всю територію власника» · entities/death · 📎.
-  - `+skin-unlocks` «Скіни за завдання й вбивства» · levels/progression · 🌱.
+  - `+death-drops-territory` «Смерть знищує всю територію власника» · entities/death · 🌳.
+  - `+skin-unlocks` «Скіни за завдання й вбивства» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:leave_trail`, `+effect:clear_trail` — підтверджую (Tron, Xonix, Blockade, Kurve).

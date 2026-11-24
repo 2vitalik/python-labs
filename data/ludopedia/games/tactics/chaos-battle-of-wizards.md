@@ -105,28 +105,28 @@ date: 2026-11-02
 - Ілюзія vs Disbelieve: гарантований виклик, що може бути викритий, — 🥈 (прихований прапорець + ціна перевірки, блеф з AI).
 - Глобальний баланс закону/хаосу, що змінює шанси всіх наступних заклять, — 🥉.
 - Таємний вибір → каст по черзі → рух: трифазний раунд на N гравців — 🥉.
-- Поширення вогню/слизу по сусідніх клітинах з шансом — 📎 (клітинний автомат).
-- Смерть лідера знищує всю його армію — 🌱.
-- Трупи → Raise Dead → нежить, імунна до звичайних атак, — 📎.
-- Скакуни, на яких сідає маг (контейнер-фігура), — 📎.
+- Поширення вогню/слизу по сусідніх клітинах з шансом — 🌳 (клітинний автомат).
+- Смерть лідера знищує всю його армію — ☘️.
+- Трупи → Raise Dead → нежить, імунна до звичайних атак, — 🌳.
+- Скакуни, на яких сідає маг (контейнер-фігура), — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (наземні / літаючі) · `move-8dir` · `melee-vs-ranged` · `projectile-shot` (дальні атаки, блискавка) · `piece-capture` (переможець займає клітину) · `hot-seat` · `ai-opponent` · `difficulty-levels` (рівень AI) · `impassable-cells` (стіни) · `spawn-points` (виклик біля мага) · `temporary-modes` (замки, що зникають) · `inventory-items` (закляття-зброя) · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+summon-creature` «Виклик істоти поруч із лідером» · entities/spawn · 📎.
-  - `+cast-chance` «Шанс успіху дії» · entities/state · 📎 · слот {chance%} — родич `+hit-chance`.
+  - `+summon-creature` «Виклик істоти поруч із лідером» · entities/spawn · 🌳.
+  - `+cast-chance` «Шанс успіху дії» · entities/state · 🌳 · слот {chance%} — родич `+hit-chance`.
   - `+world-alignment` «Глобальний баланс, що змінює шанси» · game-logic/economy · 🥉.
   - `+illusion-disbelieve` «Ілюзія і викриття» · entities/state · 🥈.
-  - `+secret-spell-select` «Таємний вибір дії до розкриття» · game-logic/opponent · 📎.
-  - `+engagement` «Зачеплення в ближньому бою» · entities/combat · 📎 · слот {escape: manoeuvre}.
-  - `+spreading-terrain` «Місцевість, що шириться» · entities/interact · 📎 · слот {chance}.
-  - `+corpse-raise` «Труп → нежить» · entities/spawn · 📎.
+  - `+secret-spell-select` «Таємний вибір дії до розкриття» · game-logic/opponent · 🌳.
+  - `+engagement` «Зачеплення в ближньому бою» · entities/combat · 🌳 · слот {escape: manoeuvre}.
+  - `+spreading-terrain` «Місцевість, що шириться» · entities/interact · 🌳 · слот {chance}.
+  - `+corpse-raise` «Труп → нежить» · entities/spawn · 🌳.
   - `+mount-ride` «Осідлати фігуру» · entities/interact · 🥉.
-  - `+leader-death-lose` «Смерть лідера прибирає армію» · game-logic/lose · 🌱 (є в tactics).
-  - `+subversion` «Переманити фігуру» · entities/state · 📎 (родич `set_side`).
+  - `+leader-death-lose` «Смерть лідера прибирає армію» · game-logic/lose · ☘️ (є в tactics).
+  - `+subversion` «Переманити фігуру» · entities/state · 🌳 (родич `set_side`).
   - `+hit-chance` · `+line-of-sight-attack` · `+spell-once` — наявні пропозиції корпусу.
-  - `+undead-immunity` «Імунітет до звичайних атак» · entities/combat · 🌱.
-  - `+flying-move` «Політ через фігури в межах дальності» · entities/legality · 🌱.
+  - `+undead-immunity` «Імунітет до звичайних атак» · entities/combat · ☘️.
+  - `+flying-move` «Політ через фігури в межах дальності» · entities/legality · ☘️.
 
 ## Пропозиції до словників
 - `+cond:prob` — шанс касту, бою, переманювання; `+cond:alignment` — вирівнювання закляття відносно світу.

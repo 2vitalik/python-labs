@@ -82,9 +82,9 @@ date: 2026-11-09
 - Родичі: Adventures of Lolo (вороги, що бачать по прямій, як інструмент і загроза), Bomberman (вибух руйнує блоки), Baba Is You (правила-рецепти), Sokoban.
 
 ## Цікавинки для курсу
-- Рецепти: мультимножина бобів на клітині → тип монстра — 📎 (словник рецептів).
-- Roller, що реагує на лінію погляду й котиться до упору — 📎.
-- Вибух, що руйнує тріснуті блоки й вбиває героя в зоні — 📎.
+- Рецепти: мультимножина бобів на клітині → тип монстра — 🌳 (словник рецептів).
+- Roller, що реагує на лінію погляду й котиться до упору — 🌳.
+- Вибух, що руйнує тріснуті блоки й вбиває героя в зоні — 🌳.
 - Монстр-інструмент, який водночас загрожує гравцю: планування черговості — 🥉.
 - Редактор рівнів з палітрою бобів і монстрів — 🥉.
 
@@ -92,9 +92,9 @@ date: 2026-11-09
 - Є: `move-4dir`, `keyboard-controls`, `push-object` (?); `line-of-sight-attack` + `chase-player` ↔ roller; `explode-area` ↔ bomb; `destructible-blocks` ↔ тріснуті блоки; `touch-death`, `player-death`; `reach-exit` ↔ goal tile; `sequential-levels`; `in-game-editor`, `level-exchange` ↔ Workshop; `controls-remap`; `achievements-window`; `save-progress`.
 - **Нема** → пропозиції карток:
   - `+recipe-spawn` «Сутність з'являється з набору інгредієнтів за рецептом» · entities/spawn · 🥉 · слот {recipes}.
-  - `+wand-cast` «Постріл-активація по лінії» · entities/interact · 📎.
+  - `+wand-cast` «Постріл-активація по лінії» · entities/interact · 🌳.
   - `+helper-hazard-monsters` «Створені гравцем істоти допомагають і загрожують» · entities/interact · 🥉.
-  - `+colorblind-shapes` «Кольори дубльовано формами» · interface/settings · 🌱.
+  - `+colorblind-shapes` «Кольори дубльовано формами» · interface/settings · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:cast` — гравець активував заклинання/паличку на клітину.

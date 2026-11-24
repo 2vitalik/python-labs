@@ -86,22 +86,22 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Звʼязність мережі від джерела (flood fill по портах-бітмасках) з підсвіткою — 🥉.
-- Аватар, що ходить **по портах** тих самих плиток, які крутить: поворот змінює і мету, і власну прохідність — 📎.
+- Аватар, що ходить **по портах** тих самих плиток, які крутить: поворот змінює і мету, і власну прохідність — 🌳.
 - Вороги, що рухаються лише по зʼєднаних коридорах: твій поворот відкриває/закриває їм дорогу — 🥉.
-- Генерація: розвʼязне дерево → випадкові повороти (рандом лише на старті) — 📎.
-- Життя за пороги очок (10k, 30k, 50k…) — 🌱.
-- Числові клітини-бонуси (100×N) — 🌱.
+- Генерація: розвʼязне дерево → випадкові повороти (рандом лише на старті) — 🌳.
+- Життя за пороги очок (10k, 30k, 50k…) — ☘️.
+- Числові клітини-бонуси (100×N) — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir`, `keyboard-controls` · `time-out`, `time-bonus` (швидше — більше) · `event-points` (числові клітини) · `player-death` (1+4), `touch-death` (полумʼя) · `sequential-levels`, `difficulty-levels` (8 рівнів) · `hot-seat` · `game-screen`, `status-panel`.
 - **Нема** → пропозиції карток:
-  - `+tile-rotate` «Обертання плитки на місці» · entities/state · 🌱 — з Infinity Loop.
-  - `+pipe-connectors` «Плитка-зʼєднувач з портами» · entities/state · 🌱 — з Pipe Mania.
+  - `+tile-rotate` «Обертання плитки на місці» · entities/state · ☘️ — з Infinity Loop.
+  - `+pipe-connectors` «Плитка-зʼєднувач з портами» · entities/state · ☘️ — з Pipe Mania.
   - `+connectivity-check` «Звʼязність мережі» · game-logic/constraints · 🥉 · слот {goal: from_source}.
-  - `+lit-from-source` «Підсвітка підключених до джерела» · interface/hud · 📎.
+  - `+lit-from-source` «Підсвітка підключених до джерела» · interface/hud · 🌳.
   - `+path-bound-enemy` «Ворог ходить лише зʼєднаними коридорами» · entities/move · 🥉.
-  - `+rotate-under-avatar` «Аватар повертає плитку, на якій стоїть» · entities/interact · 📎.
-  - `+extra-life-threshold` «Життя за пороги очок» · game-logic/score · 🌱 · слот {thresholds}.
+  - `+rotate-under-avatar` «Аватар повертає плитку, на якій стоїть» · entities/interact · 🌳.
+  - `+extra-life-threshold` «Життя за пороги очок» · game-logic/score · ☘️ · слот {thresholds}.
 
 ## Пропозиції до словників
 - `+role:source` / `+role:conduit` — Джерело і сегменти (третя гра сімʼї → ⏳).

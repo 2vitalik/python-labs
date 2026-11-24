@@ -104,25 +104,25 @@ date: 2026-11-09
 - **Осі варіацій**: спільна атака — ланцюг тактик за позицією (DT) / трикутник ([Persona 5 Tactica](persona-5-tactica.md)) / лінія огляду ([Metal Slug Tactics](metal-slug-tactics.md)) · черга — за моралю (DT) / за стороною / за швидкістю · напрямок — автоматичний / вибір після руху (DT).
 
 ## Цікавинки для курсу
-- Черга ходів за моралю, яку можна збивати тактикою Fear — 📎.
-- Вибір напрямку після руху як частина ходу (захист і змога підтримати) — 🌱.
+- Черга ходів за моралю, яку можна збивати тактикою Fear — 🌳.
+- Вибір напрямку після руху як частина ходу (захист і змога підтримати) — ☘️.
 - Ланцюг тактик: зібрати всіх союзників, що можуть долучитися до удару по цілі, і множити ефект за довжиною — 🥉.
-- Tactics Link: відкладена тактика, що спрацьовує в ланцюгу з будь-якої відстані й ламається від дії ворога — 📎.
-- Полон лише комбо достатньої довжини з порогом за рангом — 🌱.
+- Tactics Link: відкладена тактика, що спрацьовує в ланцюгу з будь-якої відстані й ламається від дії ворога — 🌳.
+- Полон лише комбо достатньої довжини з порогом за рангом — ☘️.
 - Дві фази «мапа міст → бій на сітці» — 🥈 (окремий стратегічний шар).
 
 ## Мапа на каталог
 - Є: `reachable-highlight` · `ai-opponent` · `unit-xp-skills` (досвід, нові тактики) · `map-window` (стратегічна мапа) · `tutorial-window` · `save-game`; вікно `dialogue-window` — з `vocab/windows.md`.
 - **Нема** → пропозиції карток:
   - `+combo-chain` «Ланцюг тактик союзників з множником» · entities/combat · 🥉 · слот {mult: per_link}.
-  - `+tactic-target-square` «Ціль тактики — клітина в зоні досяжності» · entities/combat · 🌱.
-  - `+tactics-link` «Відкладена тактика союзника з будь-якої відстані» · entities/combat · 📎.
-  - `+morale-initiative` «Черга ходів за моралю» · game-logic/turns · 📎.
-  - `+facing-choice-after-move` «Вибір напрямку після руху» · entities/state · 🌱.
-  - `+trump-event` «Випадкова подія за командою стратега» · game-logic/events · 🌱.
-  - `+engineer-structures` «Юніт будує споруди, що лікують/бʼють» · entities/spawn · 📎.
+  - `+tactic-target-square` «Ціль тактики — клітина в зоні досяжності» · entities/combat · ☘️.
+  - `+tactics-link` «Відкладена тактика союзника з будь-якої відстані» · entities/combat · 🌳.
+  - `+morale-initiative` «Черга ходів за моралю» · game-logic/turns · 🌳.
+  - `+facing-choice-after-move` «Вибір напрямку після руху» · entities/state · ☘️.
+  - `+trump-event` «Випадкова подія за командою стратега» · game-logic/events · ☘️.
+  - `+engineer-structures` «Юніт будує споруди, що лікують/бʼють» · entities/spawn · 🌳.
   - `+strategic-layer` «Мапа міст між боями» · levels/progression · 🥈.
-  - `+spy-envoy` «Посланці: вербування, шпигунство» · game-logic/economy · 📎.
+  - `+spy-envoy` «Посланці: вербування, шпигунство» · game-logic/economy · 🌳.
   - `+armor-by-facing` / `+support-adjacent` / `+subdue-capture` / `+recruit-talk` / `+leader-death-lose` / `+terrain-move-cost` / `+branching-campaign` / `+auto-battle` / `+critical-hit` / `+day-limit` / `+morale-damage` — уже в корпусі або дрібні.
 
 ## Пропозиції до словників

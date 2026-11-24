@@ -119,30 +119,30 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Сітка з підсіток, що з'являється при екіпіруванні предмета — 🥉.
 - Кейс «більший усередині» + білий/чорний список вмісту + ліміт вкладеності — 🥉.
-- Захищений контейнер: одна сітка переживає смерть, решта — на тіло — 📎.
+- Захищений контейнер: одна сітка переживає смерть, решта — на тіло — 🌳.
 - Розмір предмета від складових (приклад, обвіс) — 🥉.
-- Сортувальний стіл як безлімітний буфер, що не закривається, поки нема місця — 🌱.
+- Сортувальний стіл як безлімітний буфер, що не закривається, поки нема місця — ☘️.
 - Автосортування з закріпленими предметами (bin packing з фіксованими клітинами) — 🥇.
-- Страховка: повернення, якщо інший гравець не виніс предмет — 📎.
+- Страховка: повернення, якщо інший гравець не виніс предмет — 🌳.
 
 ## Мапа на каталог
 - Є: `inventory` + `inventory-items` + `inventory-limit` · `multi-cell-size` · `piece-rotate-flip` (R) · `drag-drop-piece` · `item-pickup` · `item-identification` (силует до огляду) · `drop-on-death` (усе лишається на тілі) · `shop-catalog` + `shop-window` · `round-currency` (рублі) · `hover-highlight` · `online-multiplayer` · `save-game`.
 - **Нема** → пропозиції карток:
   - `+grid-from-equipment` «Сітка інвентаря дається надягнутим предметом» · entities/state · 🥉.
-  - `+sub-grid-layout` «Сітка контейнера з окремих підсіток» · entities/state · 📎.
-  - `+bigger-inside` «Внутрішня сітка більша за зовнішній розмір» · entities/state · 📎.
-  - `+container-whitelist` «Контейнер приймає лише дозволене» · entities/legality · 🌱.
-  - `+secure-container` «Сітка, що переживає смерть» · entities/death · 🌱.
-  - `+insurance-return` «Повернення застрахованого, якщо не винесли» · game-logic/economy · 📎.
+  - `+sub-grid-layout` «Сітка контейнера з окремих підсіток» · entities/state · 🌳.
+  - `+bigger-inside` «Внутрішня сітка більша за зовнішній розмір» · entities/state · 🌳.
+  - `+container-whitelist` «Контейнер приймає лише дозволене» · entities/legality · ☘️.
+  - `+secure-container` «Сітка, що переживає смерть» · entities/death · ☘️.
+  - `+insurance-return` «Повернення застрахованого, якщо не винесли» · game-logic/economy · 🌳.
   - `+attachment-resize` «Розмір предмета від складових» · entities/state · 🥉.
-  - `+sorting-table` «Безлімітний тимчасовий буфер» · interface/input · 🌱.
+  - `+sorting-table` «Безлімітний тимчасовий буфер» · interface/input · ☘️.
   - `+auto-sort-pin` «Автосортування із закріпленими предметами» · interface/input · 🥇.
-  - `+weight-encumbrance` «Вага сповільнює» · entities/state · 🌱.
-  - `+quick-slots` «Швидкі слоти 4–0 з певних контейнерів» · interface/input · 🌱.
-  - `+reload-from-rig` «Перезарядка лише з певних сіток» · entities/state · 📎.
-  - `+found-in-raid-tag` «Мітка походження предмета» · entities/state · 🌱.
-  - `+extraction-zone` «Вийти через зону евакуації до таймера» · game-logic/win · 🌱.
-  - `+stash-upgrade` «Схрон росте апгрейдами» · game-logic/economy · 🌱.
+  - `+weight-encumbrance` «Вага сповільнює» · entities/state · ☘️.
+  - `+quick-slots` «Швидкі слоти 4–0 з певних контейнерів» · interface/input · ☘️.
+  - `+reload-from-rig` «Перезарядка лише з певних сіток» · entities/state · 🌳.
+  - `+found-in-raid-tag` «Мітка походження предмета» · entities/state · ☘️.
+  - `+extraction-zone` «Вийти через зону евакуації до таймера» · game-logic/win · ☘️.
+  - `+stash-upgrade` «Схрон росте апгрейдами» · game-logic/economy · ☘️.
   - `+player-market` «Барахолка між гравцями» · game-logic/economy · 🥈.
   - Повтори: `+equipment-slots`, `+bag-in-bag`, `+typed-slots`, `+stack-inventory`.
 

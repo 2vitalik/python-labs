@@ -115,28 +115,28 @@ date: 2026-11-09
 - **Осі варіацій**: захист — укриття ([XCOM](xcom.md)) / укриття + пройдена відстань (MST) / позиція відносно атакувальника · спільна атака — sync усіх, хто бачить (MST) / формація трьох ([Persona 5 Tactica](persona-5-tactica.md)) / союзник з протилежного боку ([Triangle Strategy](triangle-strategy.md)) · ресурс спецдій — мана/SP / адреналін від руху (MST) / перезарядка.
 
 ## Цікавинки для курсу
-- Dodge від пройденої відстані: довжина шляху цього ходу → знижка шкоди — 🌱; з градієнтом на зоні руху — 📎.
+- Dodge від пройденої відстані: довжина шляху цього ходу → знижка шкоди — ☘️; з градієнтом на зоні руху — 🌳.
 - SYNC: після атаки знайти всіх союзників з лінією огляду на ціль і виконати їхні постріли — 🥉 (LOS на сітці з висотами).
-- Адреналін як валюта від руху й атак + пасиви, що міняють ціну — 📎.
-- Атака лише на тій самій висоті — 🌱; винятки-зброя — слот.
-- Танк з одним баком пального на рух і всі гармати — 📎.
+- Адреналін як валюта від руху й атак + пасиви, що міняють ціну — 🌳.
+- Атака лише на тій самій висоті — ☘️; винятки-зброя — слот.
+- Танк з одним баком пального на рух і всі гармати — 🌳.
 - Роглайт-петля «база → регіон з вузлами → бос → смерть → база з розблокуваннями» — 🥈.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` (Clark, Ralf) · `line-of-sight-attack` (sync) · `height-levels` · `destructible-blocks` (укриття) · `explode-area` (укриття, гранати) · `reachable-highlight` · `path-preview` · `ai-opponent` · `destroy-all-enemies` · `respawn` (ревайв) · `character-select` · `shop-between-levels` · `in-round-upgrades` (рівень героя в забігу) · `run-relics` (моди й тактичні ресурси) · `map-window` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+dodge-from-distance` «Захист від пройденої відстані» · entities/state · 🌱 · слот {per_tile: n}.
+  - `+dodge-from-distance` «Захист від пройденої відстані» · entities/state · ☘️ · слот {per_tile: n}.
   - `+sync-attack` «Союзники з лінією огляду атакують разом» · entities/combat · 🥉.
-  - `+adrenaline-resource` «Ресурс спецдій від руху й атак» · game-logic/economy · 📎.
-  - `+move-then-act` «Спершу рух, після дії рух заборонено» · game-logic/turns · 🌱.
-  - `+same-height-attack` «Атака лише на своїй висоті» · entities/combat · 🌱.
-  - `+cover-explodes` «Зруйноване укриття вибухає» · entities/interact · 🌱.
-  - `+vehicle-eject` «Техніка з пальним; вихід до знищення» · entities/state · 📎.
-  - `+support-strike-call` «Виклик авіаудару/артилерії» · entities/spawn · 📎.
-  - `+revive-tokens` «Ревайви з обмеженого запасу на забіг» · game-logic/lose · 🌱.
-  - `+bonus-action-on-kill` «Додаткова дія за вбивство» · game-logic/turns · 🌱.
-  - `+escape-target` «Знищити ціль до втечі за край» · game-logic/win · 🌱.
-  - `+collapsing-floor` «Підлога зникає — рухайся» · entities/legality · 📎.
+  - `+adrenaline-resource` «Ресурс спецдій від руху й атак» · game-logic/economy · 🌳.
+  - `+move-then-act` «Спершу рух, після дії рух заборонено» · game-logic/turns · ☘️.
+  - `+same-height-attack` «Атака лише на своїй висоті» · entities/combat · ☘️.
+  - `+cover-explodes` «Зруйноване укриття вибухає» · entities/interact · ☘️.
+  - `+vehicle-eject` «Техніка з пальним; вихід до знищення» · entities/state · 🌳.
+  - `+support-strike-call` «Виклик авіаудару/артилерії» · entities/spawn · 🌳.
+  - `+revive-tokens` «Ревайви з обмеженого запасу на забіг» · game-logic/lose · ☘️.
+  - `+bonus-action-on-kill` «Додаткова дія за вбивство» · game-logic/turns · ☘️.
+  - `+escape-target` «Знищити ціль до втечі за край» · game-logic/win · ☘️.
+  - `+collapsing-floor` «Підлога зникає — рухайся» · entities/legality · 🌳.
   - `+node-map-run` «Мапа забігу з вузлами-місіями» · levels/progression · 🥉.
   - `+decoy-summon` / `+delayed-damage-mine` / `+weapon-mods` / `+secondary-ammo` — вміння й лоадаут.
   - `+cover-system` / `+fuel-ammo` / `+turn-limit-survive` / `+bonus-objectives` / `+run-meta-carry` — уже пропоновані корпусом.

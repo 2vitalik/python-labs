@@ -88,21 +88,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Найкращий шлях виду: DFS по DAG «сусід з більшим номером» від кожної карти потрібного виду, оцінка з бонусами; DAG → DP з мемоізацією — 🥉.
-- Право на підрахунок: суми рук за видами з правилом 1/8 — 🌱.
-- Валідатор викладання на необмеженій сітці (словник координат, ортогональне сусідство) — 🌱.
-- Відкриті скиди кожного гравця й добір з будь-якого — 🌱; підсвітка шляхів карти під курсором — 📎.
+- Право на підрахунок: суми рук за видами з правилом 1/8 — ☘️.
+- Валідатор викладання на необмеженій сітці (словник координат, ортогональне сусідство) — ☘️.
+- Відкриті скиди кожного гравця й добір з будь-якого — ☘️; підсвітка шляхів карти під курсором — 🌳.
 - AI з оцінкою «що скинути, щоб не дати супернику шлях і право» — 🥈.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hover-highlight` · `legal-move-highlight` · `turn-enforcement` · `hot-seat` · `pass-device` · `ai-opponent` · `field-scaling` · `event-points` · `end-screen` · `help-window` · `match-setup`.
 - **Нема** → пропозиції карток:
   - `+deck-draw` · `+connected-placement` · `+unbounded-field` · `+hand-limit` — уже в корпусі.
-  - `+personal-discard-pile` «Особистий відкритий скид» · game-logic/economy · 🌱.
-  - `+draw-from-any-discard` «Добір з верху будь-якого скиду» · game-logic/economy · 🌱.
+  - `+personal-discard-pile` «Особистий відкритий скид» · game-logic/economy · ☘️.
+  - `+draw-from-any-discard` «Добір з верху будь-якого скиду» · game-logic/economy · ☘️.
   - `+ascending-path-scoring` «Шлях сусідніх клітин зі зростаючими значеннями й однаковими кінцями» · game-logic/score · 🥉 · слоти {strict: true, min_len: 2, ends: same_kind}.
-  - `+hand-majority-right-to-score` «Право на підрахунок — за більшою сумою в руці» · game-logic/score · 🌱.
-  - `+low-cancels-high` «Найменша карта суперника обнуляє твою найбільшу» · game-logic/score · 🌱.
-  - `+same-suit-path-bonus` «Подвійні очки за однорідний шлях ≥4» · game-logic/score · 🌱.
+  - `+hand-majority-right-to-score` «Право на підрахунок — за більшою сумою в руці» · game-logic/score · ☘️.
+  - `+low-cancels-high` «Найменша карта суперника обнуляє твою найбільшу» · game-logic/score · ☘️.
+  - `+same-suit-path-bonus` «Подвійні очки за однорідний шлях ≥4» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:deck_empty` — колода вичерпана (Arboretum; у сімʼї вже 1 раз).

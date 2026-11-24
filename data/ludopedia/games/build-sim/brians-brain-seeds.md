@@ -79,16 +79,16 @@ date: 2026-11-09
 - Поза корпусом: моделі збудливих середовищ (Greenberg–Hastings), Star Wars-правило з Generations (?).
 
 ## Цікавинки для курсу
-- Seeds поверх готового Life-двіжка — 🌱 (змінити таблицю B/S).
-- Brain: третій стан + «не рахується в сусідах» — 🌱 (масив int замість bool).
-- Узагальнений двіжок Generations (N станів, рядок правила) — 📎.
+- Seeds поверх готового Life-двіжка — ☘️ (змінити таблицю B/S).
+- Brain: третій стан + «не рахується в сусідах» — ☘️ (масив int замість bool).
+- Узагальнений двіжок Generations (N станів, рядок правила) — 🌳.
 - Детектор корабля: знайти патерн, що повторився зі зсувом (період, швидкість) — 🥉 (хеш нормалізованого стану).
 - Пошук нових кораблів/осциляторів перебором малих стартів — 🥈.
 
 ## Мапа на каталог
 - Є: `cell-click` · `editor-palette` / `editor-draw-tools` / `editor-erase` / `in-game-editor` · `game-loop` + `game-pause` · `state-as-data` · `level-from-txt` + `import-open-formats` (RLE) · `rule-variants` (B/S, Generations) · `field-scaling` · `logic-render-split` · `unit-tests`.
 - **Нема** → пропозиції карток:
-  - `+refractory-state` «Стан відпочинку після спрацювання: не рахується й блокує народження» · game-logic · 🌱 · слоти {duration}.
+  - `+refractory-state` «Стан відпочинку після спрацювання: не рахується й блокує народження» · game-logic · ☘️ · слоти {duration}.
   - Перевикористано: `+cellular-automaton-rule`, `+multi-state-cell`, `+rule-string`, `+step-run-speed`, `+pattern-library`, `+random-soup`.
 
 ## Пропозиції до словників

@@ -116,7 +116,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Копняк із ланцюговим відкиданням: юніт летить по лінії, влучає в іншого, той летить далі — 🥈 (рекурсія руху, порядок обробки, шкода обом).
-- Оглушення = −2 ОД при атаці за 2 ОД: одне число робить «пропустити атаку» без окремого стану — 📎.
+- Оглушення = −2 ОД при атаці за 2 ОД: одне число робить «пропустити атаку» без окремого стану — 🌳.
 - Дерево падає лінією й відкриває огляд: обʼєкт поля стає снарядом і змінює видимість — 🥉.
 - Арка на колонах: знищення опори валить залежну частину — 🥉 (граф опор).
 - Overwatch однією кнопкою для всіх + атаки з нагоди: реакції поза своїм ходом — 🥉.
@@ -126,13 +126,13 @@ date: 2026-11-09
 - Є: `hp-damage` · `push-object` (копняк, вихор) · `pull-object` (гак) · `destructible-blocks` (дерева, колони) · `chain-reaction` (ланцюг від копняка) · `melee-vs-ranged` · `unit-xp-skills` · `inventory-items` + `inventory-limit` · `round-currency` · `ai-opponent` · `difficulty-levels` · `map-window` · вікна.
 - **Нема** → пропозиції карток:
   - `+knockback` «Відкидання до перешкоди» · entities/combat · 🥉 · слот {distance: 1|to_obstacle}.
-  - `+collision-stun-ap-drain` «Зіткнення оглушує: −ОД наступного ходу» · entities/combat · 📎 · слот {ap_loss}.
+  - `+collision-stun-ap-drain` «Зіткнення оглушує: −ОД наступного ходу» · entities/combat · 🌳 · слот {ap_loss}.
   - `+felling-tree` «Повалене дерево — лінійна атака» · entities/interact · 🥉.
   - `+collapse-structure` «Обвал без опори» · entities/interact · 🥉.
-  - `+attack-of-opportunity` «Атака з нагоди при підході» · entities/combat · 📎.
-  - `+auto-resolve-battle` «Автоперемога над слабшим» · game-logic/opponent · 🌱.
-  - `+hero-recruit-timer` «Нові герої для найму кожні N днів» · game-logic/economy · 🌱.
-  - `+battle-grade-reward` «Оцінка бою → ресурси» · game-logic/score · 🌱.
+  - `+attack-of-opportunity` «Атака з нагоди при підході» · entities/combat · 🌳.
+  - `+auto-resolve-battle` «Автоперемога над слабшим» · game-logic/opponent · ☘️.
+  - `+hero-recruit-timer` «Нові герої для найму кожні N днів» · game-logic/economy · ☘️.
+  - `+battle-grade-reward` «Оцінка бою → ресурси» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:knockback` — ціль відлітає по лінії удару до перешкоди (копняк, вихор); відрізняється від `push` тим, що ініціатор не рухається, а відстань — до упору.

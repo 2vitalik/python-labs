@@ -89,9 +89,9 @@ date: 2026-11-09
 - **Осі варіацій**: скільки чисел на область (1 / 2 / N) · що задають числа (площу / межі інтервалу / суму) · строгість (строго між / включно) · форма областей (довільна / прямокутники).
 
 ## Цікавинки для курсу
-- Розбиття поля за ребрами → області (flood fill по клітинках з урахуванням меж) — 🌱.
-- Перевірка «два числа + площа строго між» з окремим кодом на кожну ваду — 🌱.
-- Межа з тупиком: ступінь вершин графа меж — 📎.
+- Розбиття поля за ребрами → області (flood fill по клітинках з урахуванням меж) — ☘️.
+- Перевірка «два числа + площа строго між» з окремим кодом на кожну ваду — ☘️.
+- Межа з тупиком: ступінь вершин графа меж — 🌳.
 - Граф допустимих пар чисел (різниця ≥ 2, досяжність) + паросполучення — 🥉.
 - Розвʼязувач розбиття з відкатом — 🥇.
 
@@ -99,8 +99,8 @@ date: 2026-11-09
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `edge-marking` ↔ межі · `conflict-highlight` · `level-bank` (Janko) · `in-game-editor`, `import-open-formats` (puzz.link).
 - Перевикористано: `+undo-redo`, `+region-size-check` (Fillomino), `+input-scheme-toggle`, `+sum-between-clue` (Doppelblock — родинна ідея «між»).
 - **Нема** → пропозиції карток:
-  - `+two-clues-per-region` «Область містить рівно N підказок» · game-logic/constraints · 🌱 · слот {n: 1|2} — Araf (2), Shikaku/Fillomino (1).
-  - `+wildcard-clue` «Підказка "?" — будь-яке значення» · game-logic/constraints · 🌱 — Araf, багато жанрів pzpr.
+  - `+two-clues-per-region` «Область містить рівно N підказок» · game-logic/constraints · ☘️ · слот {n: 1|2} — Araf (2), Shikaku/Fillomino (1).
+  - `+wildcard-clue` «Підказка "?" — будь-яке значення» · game-logic/constraints · ☘️ — Araf, багато жанрів pzpr.
 
 ## Пропозиції до словників
 - `+cond:region_size` — повтор з Fillomino/Shikaku.

@@ -112,25 +112,25 @@ date: 2026-11-02
 - Каскад падіння з 10 типами доміно як **таблиця реакцій** «тип × що вдарило» — 🥈 (симуляція подій у часі, черга подій).
 - «Тригер має впасти останнім» + детектор зіткнень — 🥉 (стан кінця симуляції як умова перемоги).
 - Розщеплювач/висхідний/кувальник — нелінійний каскад (дві хвилі, рух угору, котіння) — 🥇 разом із точним таймінгом затримки.
-- Фаза «будуй» → фаза «запуск» з одним входом гравця — 📎 (два режими гри в одному рівні).
+- Фаза «будуй» → фаза «запуск» з одним входом гравця — 🌳 (два режими гри в одному рівні).
 - Жетон повтору = знімок стану перед поштовхом — 🥉 (`state-as-data`, відновлення).
-- Рівень 100 з прихованими типами — 🌱 (той самий рівень, інший рендер).
+- Рівень 100 з прихованими типами — ☘️ (той самий рівень, інший рендер).
 
 ## Мапа на каталог
 - Є: `move-4dir` (полиці + драбини) · `gravity-fall` (мураха, доміно в діри) · `impassable-cells` · `reach-exit` · `time-out` (м'який) · `player-death` · `environment-death` (висота, накрило доміно) · `sequential-levels` · `game-pause` · `level-from-txt` (Domino-Chain) · `replay` (запис зіткнення) · `event-effects`.
 - **Нема** → пропозиції карток:
   - `+chain-reaction` (повтор корпусу) — каскад, де подія одного обʼєкта запускає сусіда.
   - `+domino-topple-chain` «Доміно-ланцюг із типами» · entities/interact · 🥈 · слоти {types: standard|stopper|delay|splitter|exploder|bridger|vanish|tumbler|ascender|trigger}.
-  - `+single-push-rule` «Один запуск, далі лише симуляція» · game-logic/win · 📎.
+  - `+single-push-rule` «Один запуск, далі лише симуляція» · game-logic/win · 🌳.
   - `+last-to-fall-goal` «Ціль має спрацювати останньою» · game-logic/win · 🥉.
-  - `+carry-one` «Нести один обʼєкт і поставити» · entities/interact · 📎 · слот {capacity: 1}.
+  - `+carry-one` «Нести один обʼєкт і поставити» · entities/interact · 🌳 · слот {capacity: 1}.
   - `+ladder-climb` (повтор: Catrap, Lode Runner) — драбини між полицями.
   - `+retry-token` «Жетон повтору зі знімка перед запуском» · game-logic/save · 🥉.
   - `+level-password` (повтор) — код рівня.
-  - `+crash-fail` «Зіткнення в каскаді = провал» · game-logic/lose · 📎.
-  - `+hidden-type-level` «Рівень зі схованими типами обʼєктів» · interface/render · 🌱.
-  - `+time-out-hint` «Підказка лише після вичерпання часу» · game-logic/difficulty · 🌱.
-  - `+no-place-zone` «Клітини, куди не можна ставити (перед дверима)» · entities/legality · 🌱 · слот {except: vanish}.
+  - `+crash-fail` «Зіткнення в каскаді = провал» · game-logic/lose · 🌳.
+  - `+hidden-type-level` «Рівень зі схованими типами обʼєктів» · interface/render · ☘️.
+  - `+time-out-hint` «Підказка лише після вичерпання часу» · game-logic/difficulty · ☘️.
+  - `+no-place-zone` «Клітини, куди не можна ставити (перед дверима)» · entities/legality · ☘️ · слот {except: vanish}.
 
 ## Пропозиції до словників
 - `+trigger:toppled(a, dir)` — доміно почало/завершило падіння в бік; основа каскаду.

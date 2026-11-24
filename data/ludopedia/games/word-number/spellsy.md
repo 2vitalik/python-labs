@@ -98,17 +98,17 @@ date: 2026-11-19
 ## Цікавинки для курсу
 - Слово як конвеєр дій: кожна літера — команда (удар / вибух / поштовх), виконання по черзі з анімацією — 🥉 (Command + черга).
 - Undo на рівні дій: удар памʼятає стан плитки й відроджує знищену, поштовх повертає назад — 🥉.
-- Вибух 3×3 з ланцюгом без повторних детонацій (множина вже вибухлих) — 📎.
-- Штовхач «до упору» з перевіркою меж і зайнятих клітин — 🌱.
-- Зірки за кількістю слів проти авторського розвʼязку — 🌱.
+- Вибух 3×3 з ланцюгом без повторних детонацій (множина вже вибухлих) — 🌳.
+- Штовхач «до упору» з перевіркою меж і зайнятих клітин — ☘️.
+- Зірки за кількістю слів проти авторського розвʼязку — ☘️.
 - Підказка з фоновим розвʼязувачем: DFS по шляхах з відсіканням префіксів словника, хеш стану поля, евристика «спершу бомби, штовхачі, міцні», скасування потоку на кожен новий хід — 🥇.
-- Відкриття світів за порогом пройдених рівнів (4 / 8 / 16 / 25) — 🌱.
+- Відкриття світів за порогом пройдених рівнів (4 / 8 / 16 / 25) — ☘️.
 
 ## Мапа на каталог
 - Є: `word-validation` ↔ 3+ літери й словник · `path-drawing` + `path-cut` ↔ drag-шлях з відкатом · `cell-click` ↔ режим тапу · `keyboard-controls` + `controls-remap` · `destructible-blocks` ↔ плитки зникають · `push-object` + `inertia-slide` ↔ штовхач до упору · `explode-area` (3×3) + `chain-detonation` ↔ бомби · `undo-unlimited` + `undo-step` + `restart-level` · `level-solver` + `unsolvable-states` ↔ підказки й «радить undo» · `completion-detection` ↔ порожнє поле · `sequential-levels` + `level-unlock` + `level-select` + `puzzle-select` ↔ мапа світів · `save-progress` · `game-settings` + `settings-window` + `volume-control` + `background-music` + `field-scaling` (масштаб) · `achievements-window` · `game-screen` · `main-menu` · `end-screen` · `splash-screen`.
 - **Нема** → пропозиції карток:
   - `+path-trace-word`, `+word-reuse-ban`, `+stars-rating`, `+hint-solution-steps`, `+multi-hit-block`, `+found-words-list`, `+clear-all-goal` — уже є в корпусі; тут: підказка в 3 кроки, міцність {1, 2, 3}, зірки {3: ≤ еталону, 2: +1 слово, 1: інакше}.
-  - `+tile-power-on-use` «Літера в слові запускає силу своєї плитки» · entities/interact · 📎 · слоти {power: hit|push|explode, order: selection}.
+  - `+tile-power-on-use` «Літера в слові запускає силу своєї плитки» · entities/interact · 🌳 · слоти {power: hit|push|explode, order: selection}.
 
 ## Пропозиції до словників
 - `+cond:path_adjacent8` — шлях по 8-сусідах без повторів (Boggle, SpellTower, Spellsy).

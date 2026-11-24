@@ -125,22 +125,22 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Вбивство лише середовищем: у гравця нема `damage`, рахуються тільки `push`/`pull` у лаву чи шипи — 🥉 (таблиця «ворог × клітина» з винятками: летючий, нештовхуваний).
 - Гак: тягнення по лінії до гравця з вибором точки зупинки і перекидом за спину — 🥉 (трасування лінії + вибір клітини на ній).
-- Кинутий щит лишається на полі й вимикає bash до повернення — 📎 (стан інвентаря, що залежить від предмета на сітці).
-- Стрибок з оглушенням сусідів і перезарядкою в один хід — 📎.
+- Кинутий щит лишається на полі й вимикає bash до повернення — 🌳 (стан інвентаря, що залежить від предмета на сітці).
+- Стрибок з оглушенням сусідів і перезарядкою в один хід — 🌳.
 - Бомба → тріснуті плитки → лава під гравцем: середовище змінюється подіями — 🥉.
-- Odyssey: поріг черепів для спуску, що росте — 🌱.
+- Odyssey: поріг черепів для спуску, що росте — ☘️.
 
 ## Мапа на каталог
 - Є: `push-object` (bash, кидок) · `pull-object` (гак) · `environment-death` (лава, шипи) · `hp-damage` (серця) · `melee-vs-ranged` (Wardog / Кентавр) · `line-of-sight-attack` (Кентавр, Мінотавр, Сатир) · `projectile-shot` (щит, бомби, бочки) · `status-effects` (оглушення) · `threat-range` (danger zones) · `destroy-all-enemies` · `sequential-levels` · `difficulty-levels` · `daily-puzzle` · `event-points` (черепи) · `leaderboard` · вікна.
 - **Нема** → пропозиції карток:
   - `+environment-kill-only` «Вбити лише середовищем» · entities/combat · 🥉 · слот {hazards: list} — ENYO, Auro.
   - `+hook-pull` «Гак: тягнення по лінії» · entities/legality · 🥉 · слот {stop: adjacent|chosen|behind} — дитина `pull-object`, але на відстань.
-  - `+thrown-weapon-retrieve` «Кинута зброя лежить на полі до повернення» · entities/state · 📎 — щит ENYO, спис Hoplite.
-  - `+stun-leap` «Стрибок, що оглушує сусідів» · entities/combat · 📎 · слот {cooldown: 1}.
-  - `+wall-anchor-hook` «Гак до кільця — рух самого гравця» · entities/move · 🌱.
-  - `+cracking-floor` «Плитка тріскає і стає ямою/лавою» · entities/interact · 📎.
-  - `+one-retry` «Одна повторна спроба рівня за забіг» · game-logic/lose · 🌱.
-  - `+score-threshold-descent` «Спуск лише після порогу очок» · levels/progression · 🌱.
+  - `+thrown-weapon-retrieve` «Кинута зброя лежить на полі до повернення» · entities/state · 🌳 — щит ENYO, спис Hoplite.
+  - `+stun-leap` «Стрибок, що оглушує сусідів» · entities/combat · 🌳 · слот {cooldown: 1}.
+  - `+wall-anchor-hook` «Гак до кільця — рух самого гравця» · entities/move · ☘️.
+  - `+cracking-floor` «Плитка тріскає і стає ямою/лавою» · entities/interact · 🌳.
+  - `+one-retry` «Одна повторна спроба рівня за забіг» · game-logic/lose · ☘️.
+  - `+score-threshold-descent` «Спуск лише після порогу очок» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+card:environment-kill-only` — гравець не має шкоди, вороги гинуть лише від клітин (лава, шипи, вода).

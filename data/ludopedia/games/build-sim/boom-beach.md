@@ -91,21 +91,21 @@ date: 2026-11-09
 - **Осі варіацій** відносно CoC: фронт висадки (будь-який край / пляж) · вплив на бій після висадки (нема / пул енергії з ударами й ракетою) · умова перемоги (зірки за % / тільки ключова ціль) · стіни (є / нема).
 
 ## Цікавинки для курсу
-- Ракета-маяк: глобальна команда «усі до точки», після досягнення — повернення до власного AI — 📎.
-- Пул енергії, що поповнюється знищеннями, + зростаюча ціна повторного удару — 🌱.
-- Ключова ціль = вся база (бінарна перемога) — 🌱.
-- Friendly fire від області удару — 🌱.
-- Мапа-архіпелаг з радаром-туманом над окремими «рівнями»-базами — 📎.
+- Ракета-маяк: глобальна команда «усі до точки», після досягнення — повернення до власного AI — 🌳.
+- Пул енергії, що поповнюється знищеннями, + зростаюча ціна повторного удару — ☘️.
+- Ключова ціль = вся база (бінарна перемога) — ☘️.
+- Friendly fire від області удару — ☘️.
+- Мапа-архіпелаг з радаром-туманом над окремими «рівнями»-базами — 🌳.
 
 ## Мапа на каталог
 - Є: `multi-cell-size` · `cursor-place` + `drag-drop-piece` ↔ розстановка · `cell-click` · `chase-greedy` ↔ найближча ціль · `hp-damage` · `projectile-shot` · `explode-area` ↔ артилерія · `tower-placement` + `tower-range` · `round-currency` · `in-round-upgrades` ↔ удари канонерки · `fog-of-war` + `map-window` + `world-map` ↔ архіпелаг · `online-multiplayer` · `simultaneous-versus` ↔ Warships · `replay` · `leaderboard` · `player-camera` · `field-scaling`.
 - **Нема** → пропозиції карток:
-  - `+flare-redirect` «Маяк: група йде до точки, потім знову сама» · entities/move · 📎.
-  - `+support-energy-pool` «Пул енергії на удари підтримки» · game-logic/economy · 🌱 · слоти {start, regen_per_kill, cost_growth}.
-  - `+energy-from-kills` «Енергія за знищення» · game-logic/economy · 🌱.
-  - `+key-target-win` «Знищити ключову ціль = перемога, інакше нуль» · game-logic/win · 🌱.
-  - `+friendly-fire` «Удар по області шкодить своїм» · entities/combat · 🌱.
-  - `+shared-raid-target` «Спільна ціль клану, кожен — одна атака» · game-logic/opponent · 📎.
+  - `+flare-redirect` «Маяк: група йде до точки, потім знову сама» · entities/move · 🌳.
+  - `+support-energy-pool` «Пул енергії на удари підтримки» · game-logic/economy · ☘️ · слоти {start, regen_per_kill, cost_growth}.
+  - `+energy-from-kills` «Енергія за знищення» · game-logic/economy · ☘️.
+  - `+key-target-win` «Знищити ключову ціль = перемога, інакше нуль» · game-logic/win · ☘️.
+  - `+friendly-fire` «Удар по області шкодить своїм» · entities/combat · ☘️.
+  - `+shared-raid-target` «Спільна ціль клану, кожен — одна атака» · game-logic/opponent · 🌳.
   - `+deploy-zone`, `+async-pvp`, `+hidden-trap` — повторно (CoC).
 
 ## Пропозиції до словників

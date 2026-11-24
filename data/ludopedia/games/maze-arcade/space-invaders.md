@@ -94,24 +94,24 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Строй як одна сутність із сіткою учасників: рух, межі за крайніми живими, крок униз — 🥉.
-- Прискорення від кількості живих (апаратний ефект як геймдизайн) — 📎.
+- Прискорення від кількості живих (апаратний ефект як геймдизайн) — 🌳.
 - Укриття, що руйнується по шматочку (маска клітин/пікселів) — 🥉 у консолі (клітина з HP), 🥈 у GUI з піксельною маскою.
-- Три типи бомб: прицільна vs за таблицею колон, стріляє лише нижній у колоні — 📎.
-- НЛО з таблицею очок і лічильником пострілів (детерміновано, «23-й постріл») — 🌱, але гарний урок, що «випадкове» буває таблицею.
-- Нова хвиля стартує нижче за таблицею — 🌱.
+- Три типи бомб: прицільна vs за таблицею колон, стріляє лише нижній у колоні — 🌳.
+- НЛО з таблицею очок і лічильником пострілів (детерміновано, «23-й постріл») — ☘️, але гарний урок, що «випадкове» буває таблицею.
+- Нова хвиля стартує нижче за таблицею — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` (ліворуч/праворуч) · `projectile-shot` · `shoot-forward` · `projectile-collision` · `enemy-waves` · `destroy-all-enemies` (хвиля) · `enemy-reached-base` · `player-death` · `event-points` · `progress-acceleration` · `score-records` · `status-panel` · `hot-seat` (по черзі) · `game-screen` · `splash-screen` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+swarm-formation` «Строй рухається як одне ціле» · entities/move · 🥉 · слоти {rows, cols, step}.
-  - `+descend-and-reverse` «Біля краю/перешкоди — крок униз і розворот» · entities/move · 📎 (також Centipede).
-  - `+speed-by-remaining` «Темп росте, коли ворогів меншає» · game-logic/waves · 📎.
+  - `+descend-and-reverse` «Біля краю/перешкоди — крок униз і розворот» · entities/move · 🌳 (також Centipede).
+  - `+speed-by-remaining` «Темп росте, коли ворогів меншає» · game-logic/waves · 🌳.
   - `+erodible-shield` «Укриття руйнується по шматочку» · entities/combat · 🥉 · слот {hp|mask}.
-  - `+bottom-shooter-only` «Стріляє лише нижній у колоні» · entities/combat · 📎.
-  - `+mystery-bonus-ship` «Бонусний ворог-перелітник» · entities/spawn · 📎 · слот {score_table}.
-  - `+one-shot-on-screen` «Новий постріл лише після зникнення попереднього» · entities/combat · 🌱 (дитина `shoot-modes`).
-  - `+wave-start-lower` «Кожна хвиля стартує ближче» · game-logic/waves · 🌱.
-  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · 🌱.
+  - `+bottom-shooter-only` «Стріляє лише нижній у колоні» · entities/combat · 🌳.
+  - `+mystery-bonus-ship` «Бонусний ворог-перелітник» · entities/spawn · 🌳 · слот {score_table}.
+  - `+one-shot-on-screen` «Новий постріл лише після зникнення попереднього» · entities/combat · ☘️ (дитина `shoot-modes`).
+  - `+wave-start-lower` «Кожна хвиля стартує ближче» · game-logic/waves · ☘️.
+  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:edge` — крайній живий прибулець торкнувся межі (строй розвертається).

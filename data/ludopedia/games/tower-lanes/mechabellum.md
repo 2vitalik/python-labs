@@ -110,28 +110,28 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Одночасна розстановка наосліп + автобій на сітці (детермінований симулятор, однаковий для обох) — 🥇.
 - Таблиця контр (тип атаки × тип цілі: земля/повітря, чаф, гігант) як дані — 🥉 (`interaction-table`).
-- Армія зберігається між раундами й воскресає на тих самих клітинах — 📎 (стан = список розстановок).
-- Технології на тип юніта з ціною, що росте з кожною покупкою — 🌱.
-- XP-ділення (добивання ½, решта — учасникам) і ранг ×N — 📎.
-- Однакова пропозиція карток обом гравцям щораунду — 🌱.
+- Армія зберігається між раундами й воскресає на тих самих клітинах — 🌳 (стан = список розстановок).
+- Технології на тип юніта з ціною, що росте з кожною покупкою — ☘️.
+- XP-ділення (добивання ½, решта — учасникам) і ранг ×N — 🌳.
+- Однакова пропозиція карток обом гравцям щораунду — ☘️.
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ supply · `drag-drop-piece` ↔ розстановка · `hp-damage` · `melee-vs-ranged` ↔ ближній/дальній, земля/повітря · `projectile-shot` · `blast-wave` ↔ сплеск · `speed-per-type` · `chase-greedy` ↔ рух до цілі в бою · `in-round-upgrades` ↔ технології, ранги · `shop-catalog` ↔ панель юнітів · `shop-buyback` ↔ Field Recovery · `move-timer` ↔ таймер розстановки · `ai-opponent` (Survival) · `leaderboard` · `replay` · `enemy-waves` (Survival).
 - **Нема** → пропозиції карток:
   - `+auto-battle` (є, TFT) · `+deployment-phase` (є, tactics) · `+tower-range` (спільна) · `+cost-escalation` (є) · `+interest-economy` (є, тут — «позика» Rapid Resupply).
   - `+blind-simultaneous-deploy` «Обидва розставляють одночасно, не бачачи нового» · game-logic/opponent · 🥈.
-  - `+persistent-army` «Армія зберігається і воскресає на тих самих місцях щораунду» · game-logic/waves · 📎.
-  - `+unit-rotate-facing` «Поворот загону при розстановці» · interface/input · 🌱.
+  - `+persistent-army` «Армія зберігається і воскресає на тих самих місцях щораунду» · game-logic/waves · 🌳.
+  - `+unit-rotate-facing` «Поворот загону при розстановці» · interface/input · ☘️.
   - `+unit-counters` «Таблиця контр тип×тип» · entities/combat · 🥉.
-  - `+tech-per-unit-type` «Технологія діє на всі юніти типу (≤4)» · game-logic/economy · 📎.
-  - `+rank-up-by-xp` «Ранг відкривається досвідом, купується валютою» · entities/state · 📎.
-  - `+shared-card-offer` «Однакові картки обом гравцям» · game-logic/opponent · 🌱.
-  - `+specialist-start` «Стартовий модифікатор з балансом HP» · game-logic/difficulty · 🌱.
-  - `+player-hp-race` «HP гравця падає за програні раунди» · game-logic/lose · 🌱.
-  - `+core-building-debuff` «Знищена вежа накладає дебаф на армію» · entities/state · 📎.
-  - `+equipment-slots` «Обладнання на юніт з лімітом слотів» · entities/state · 📎.
-  - `+waypoint-beacon` «Маршрут юніту двома точками» · entities/move · 🌱.
-  - `+squad-unit` «Загін з N тіл як одна покупка» · entities/state · 📎.
+  - `+tech-per-unit-type` «Технологія діє на всі юніти типу (≤4)» · game-logic/economy · 🌳.
+  - `+rank-up-by-xp` «Ранг відкривається досвідом, купується валютою» · entities/state · 🌳.
+  - `+shared-card-offer` «Однакові картки обом гравцям» · game-logic/opponent · ☘️.
+  - `+specialist-start` «Стартовий модифікатор з балансом HP» · game-logic/difficulty · ☘️.
+  - `+player-hp-race` «HP гравця падає за програні раунди» · game-logic/lose · ☘️.
+  - `+core-building-debuff` «Знищена вежа накладає дебаф на армію» · entities/state · 🌳.
+  - `+equipment-slots` «Обладнання на юніт з лімітом слотів» · entities/state · 🌳.
+  - `+waypoint-beacon` «Маршрут юніту двома точками» · entities/move · ☘️.
+  - `+squad-unit` «Загін з N тіл як одна покупка» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:phase_start` (🔥) — розстановка/бій; `+trigger:round_end` — раунд завершено.

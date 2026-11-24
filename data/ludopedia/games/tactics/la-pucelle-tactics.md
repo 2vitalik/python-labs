@@ -108,8 +108,8 @@ date: 2026-11-09
 - Самоперетин потоку від 15 панелей + «усе всередині петлі» — 🥈 (детекція перетину + заливка області).
 - Ланцюг Miracle через портали в петлі з множником n-ї петлі — 🥈.
 - Злиття однакових потоків у рівень 2 і адитивні кольори — 🥉.
-- Очищення порталу: сила проти HP, інакше часткова шкода — 🌱.
-- Індекс темряви від «поганих» дій → секретний генерований світ — 📎.
+- Очищення порталу: сила проти HP, інакше часткова шкода — ☘️.
+- Індекс темряви від «поганих» дій → секретний генерований світ — 🌳.
 
 ## Мапа на каталог
 - Є: `beam-tracing` · `mirror-reflect` (юніти й Change Up) · `chain-reaction` (ланцюг Miracle) · `combo-multiplier` (n-та петля) · `event-points` (бонус) · `spawner-entity` (портал) · `spawn-random-cell` · `hp-damage` · `ai-opponent` · `status-effects` · `shop-between-levels` · `shop-window` · `dungeon-generation` · `sequential-levels` · `game-screen`.
@@ -117,14 +117,14 @@ date: 2026-11-09
   - `+beam-color-mix` · `+crossing-detection` · `+recruit-ally` · `+support-adjacent` — уже в корпусі.
   - `+facing-redirect` «Фасинг юніта повертає потік» · entities/move · 🥉 — спільне з [hoshigami](hoshigami.md).
   - `+loop-area-attack` «Удар по всьому всередині петлі» · entities/combat · 🥈 · слот {min_len: 15}.
-  - `+beam-merge-level` «Злиття однакових променів у рівень» · entities/interact · 📎.
-  - `+purify-portal` «Закрити джерело силою проти HP» · entities/combat · 🌱.
-  - `+corruption-index` «Індекс поганих дій відкриває секрет» · game-logic/score · 📎.
-  - `+item-leveling` «Предмет росте від дій» · entities/state · 📎.
-  - `+item-synthesis` «Синтез предметів» · game-logic/economy · 📎.
-  - `+shop-survey` «Опитування магазину змінює асортимент» · game-logic/economy · 📎.
-  - `+monster-training` «Тренування завербованих між мапами» · entities/state · 📎.
-  - `+multiple-endings` «Кілька кінцівок епізоду» · levels/progression · 🌱.
+  - `+beam-merge-level` «Злиття однакових променів у рівень» · entities/interact · 🌳.
+  - `+purify-portal` «Закрити джерело силою проти HP» · entities/combat · ☘️.
+  - `+corruption-index` «Індекс поганих дій відкриває секрет» · game-logic/score · 🌳.
+  - `+item-leveling` «Предмет росте від дій» · entities/state · 🌳.
+  - `+item-synthesis` «Синтез предметів» · game-logic/economy · 🌳.
+  - `+shop-survey` «Опитування магазину змінює асортимент» · game-logic/economy · 🌳.
+  - `+monster-training` «Тренування завербованих між мапами» · entities/state · 🌳.
+  - `+multiple-endings` «Кілька кінцівок епізоду» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:emit_beam` — джерело пускає промінь до перешкоди (уже пропоновано).

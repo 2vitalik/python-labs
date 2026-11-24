@@ -113,27 +113,27 @@ Card Thief / Mini Rogue (?):
 
 ## Цікавинки для курсу
 - Scoundrel повністю: колода → кімнати по 4, пропуск без повтору, зношування зброї порогом — 🥉 (вся гра — один файл, ідеальний консольний роглайк).
-- Зброя, що бʼє лише слабших за останнього вбитого (монотонний стек) — 📎.
-- Ряд-кімната «розіграй 3, четверта лишається» — 🌱 (черга з переносом).
-- Сітка закритих плиток із ворогом-ключником і дверима (Dungelot) — 📎; з блокуванням сусідніх плиток монстром — 🥉.
+- Зброя, що бʼє лише слабших за останнього вбитого (монотонний стек) — 🌳.
+- Ряд-кімната «розіграй 3, четверта лишається» — ☘️ (черга з переносом).
+- Сітка закритих плиток із ворогом-ключником і дверима (Dungelot) — 🌳; з блокуванням сусідніх плиток монстром — 🥉.
 - Розвʼязувач Scoundrel: «чи виграшна ця колода» — перебір порядку розіграшу з мемоізацією — 🥇.
 - Drag-and-drop розіграш у слоти (рука/рюкзак/герой) — 🥉 (GUI з цілями скидання).
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hp-damage` · `item-pickup` · `inventory-limit` (руки + рюкзак) · `key-and-door` · `reach-exit` · `player-death` · `round-currency` · `score-records` · `sequential-levels` (поверхи Dungelot) · `shop-catalog` · `event-points` · `mines-after-first-click` (близько: вміст фіксується при генерації поверху (?)).
 - **Нема** → пропозиції карток:
-  - `+deck-as-dungeon` «Данж — це колода» · levels/generation · 📎 · слот {deck}.
-  - `+room-of-cards` «Кімната з N карт, одна переходить далі» · game-logic/waves · 🌱 · слоти {n, carry}.
-  - `+flip-reveal` «Перевернути закриту карту/плитку» · interface/input · 🌱.
-  - `+weapon-degrade` «Зброя слабшає/обмежується після вбивства» · entities/combat · 📎.
-  - `+skip-room` «Пропустити кімнату з обмеженням» · game-logic/difficulty · 🌱.
-  - `+hand-slots` «Слоти рук і рюкзака для карт» · entities/state · 📎.
-  - `+ability-deck` «Колода здібностей на забіг» · game-logic/economy · 📎.
-  - `+stealth-points` «Скритність як ресурс проходу повз ворогів» · entities/state · 📎.
-  - `+key-holder-enemy` «Ключ у конкретного ворога» · entities/interact · 🌱.
-  - `+dice-encounter` «Подія кімнати визначається кидком» · game-logic/score · 🌱.
-  - `+card-layout-path` «Шлях по розкладці карт (ромб, ряди)» · levels/progression · 📎.
-  - `+adjacent-lock` «Відкритий ворог блокує сусідні плитки» · entities/legality · 📎.
+  - `+deck-as-dungeon` «Данж — це колода» · levels/generation · 🌳 · слот {deck}.
+  - `+room-of-cards` «Кімната з N карт, одна переходить далі» · game-logic/waves · ☘️ · слоти {n, carry}.
+  - `+flip-reveal` «Перевернути закриту карту/плитку» · interface/input · ☘️.
+  - `+weapon-degrade` «Зброя слабшає/обмежується після вбивства» · entities/combat · 🌳.
+  - `+skip-room` «Пропустити кімнату з обмеженням» · game-logic/difficulty · ☘️.
+  - `+hand-slots` «Слоти рук і рюкзака для карт» · entities/state · 🌳.
+  - `+ability-deck` «Колода здібностей на забіг» · game-logic/economy · 🌳.
+  - `+stealth-points` «Скритність як ресурс проходу повз ворогів» · entities/state · 🌳.
+  - `+key-holder-enemy` «Ключ у конкретного ворога» · entities/interact · ☘️.
+  - `+dice-encounter` «Подія кімнати визначається кидком» · game-logic/score · ☘️.
+  - `+card-layout-path` «Шлях по розкладці карт (ромб, ряди)» · levels/progression · 🌳.
+  - `+adjacent-lock` «Відкритий ворог блокує сусідні плитки» · entities/legality · 🌳.
   - `+permadeath` — як у Rogue.
 
 ## Пропозиції до словників

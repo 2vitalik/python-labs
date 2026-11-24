@@ -128,26 +128,26 @@ Taiji (плитки):
 - Поліоміно-тайлінг регіону з поворотом і від'ємними фігурами — 🥇 (exact cover / backtracking).
 - Y-елімінатор: «скасуй рівно один символ» — 🥇 (перебір, який символ анулювати).
 - Taiji: регіони кольору + точки/квіти/діаманти — 🥉 (звʼязні компоненти + лічильники).
-- Симетрична лінія (дві лінії одним вводом) — 📎.
+- Симетрична лінія (дві лінії одним вводом) — 🌳.
 - Генератор панелей з унікальним розвʼязком (Witness Challenge) — 👑.
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ перемикання плиток Taiji; `satisfy-constraints` + `completion-detection` + `markup-validity` ↔ перевірка панелі; `move-4dir` + `keyboard-controls` ↔ ходьба світом; `hover-highlight` ↔ фокус панелі; `level-unlock` ↔ кабелі; `save-progress`; `settings-window`; `game-screen`.
 - **Нема** → пропозиції карток:
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — тут «мапа» = сам острів (як у Baba Is You).
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎 — як у Baba Is You (тут неявне).
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳 — як у Baba Is You (тут неявне).
   - `+rule-teaching-by-example` «Навчання правилу без тексту» · support/docs · 🥉 (спільна з LOK, Gorogoa).
   - `+region-constraints` «Обмеження на регіони, відрізані лінією чи кольором» · game-logic/constraints · 🥈.
   - `+path-draw` «Провести лінію по ребрах решітки від старту до виходу» · interface/input · 🥉.
   - `+polyomino-fit` «Регіон точно складається з фігур» · game-logic/constraints · 🥇 · слот {rotate: yes|no, negative: yes|no}.
-  - `+pair-by-color` «Пари за кольором у регіоні (зірки/діаманти)» · game-logic/constraints · 📎.
+  - `+pair-by-color` «Пари за кольором у регіоні (зірки/діаманти)» · game-logic/constraints · 🌳.
   - `+element-eliminator` «Символ, що анулює інший» · game-logic/constraints · 🥇.
-  - `+symmetry-path` «Дзеркальна друга лінія» · interface/input · 📎.
-  - `+edge-count-clue` «Скільки ребер клітини пройдено (трикутники)» · game-logic/constraints · 📎.
+  - `+symmetry-path` «Дзеркальна друга лінія» · interface/input · 🌳.
+  - `+edge-count-clue` «Скільки ребер клітини пройдено (трикутники)» · game-logic/constraints · 🌳.
   - `+environment-clue` «Відповідь закодована в довкіллі» · levels/format · 🥉.
-  - `+panel-chain-unlock` «Розвʼязана панель живить наступну» · levels/progression · 🌱.
-  - `+tile-toggle` «Перемкнути плитку біла/чорна» · interface/input · 🌱.
-  - `+walk-on-panel` «Панель, по якій ходиш ногами» · interface/input · 📎.
+  - `+panel-chain-unlock` «Розвʼязана панель живить наступну» · levels/progression · ☘️.
+  - `+tile-toggle` «Перемкнути плитку біла/чорна» · interface/input · ☘️.
+  - `+walk-on-panel` «Панель, по якій ходиш ногами» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:input(path|toggle)`, `+trigger:all_constraints_met`, `+trigger:constraint_broken` (обидва ⏳ з 🔥).

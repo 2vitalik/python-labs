@@ -117,10 +117,10 @@ Cogmind — ядро-робот, що піднімається з глибин �
 - Тіло як інвентар: 4 категорії слотів, attach/detach з ціною часу і ресурсів — 🥉.
 - Влучання у деталь, зважене за покриттям, з переливом надлишку шкоди — 🥈 (зважений випадковий вибір + ланцюг шкоди).
 - Бюджет енергія/тепло/маса за хід: генерація, upkeep, відведення, перевантаження — 🥈.
-- Salvage: шанс уцілілих деталей залежить від стану й типу зброї — 📎.
+- Salvage: шанс уцілілих деталей залежить від стану й типу зброї — 🌳.
 - Хакінг термінала з % успіху і trace-лічильником виявлення — 🥉 (мінігра-автомат станів).
 - Екосистема нейтральних роботів (прибиральник, збирач деталей, відбудовник стін) — 🥇 (кілька ШІ з власними цілями на одному полі).
-- Еволюція: +2 слоти на поверх з вибором категорії — 🌱.
+- Еволюція: +2 слоти на поверх з вибором категорії — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `move-by-input` · `dungeon-generation` · `hp-damage` (integrity ядра й деталей) · `inventory` + `inventory-items` + `inventory-limit` · `item-pickup` · `projectile-shot` · `melee-vs-ranged` · `blast-wave` (вибухи) · `chase-bfs` · `enemy-patrol` · `sequential-levels` · `player-death` · `speed-per-type` (тип шасі) · `cell-transform` (руйнування стін) · `impassable-cells` · `console-render` + `gui-render` · `status-panel` · `keyboard-controls` · `cell-click` · `hover-highlight` · `minimap-radar` · `game-screen` · `settings-window` · `help-window`.
@@ -128,19 +128,19 @@ Cogmind — ядро-робот, що піднімається з глибин �
   - `+parts-on-body` «Деталі на тілі як інвентар і HP» · entities/state · 🥈.
   - `+slot-categories` «Слоти за категоріями (живлення/рух/утиліта/зброя)» · entities/state · 🥉 · слот {counts}.
   - `+coverage-hit-table` «Ціль удару зважено за покриттям частин» · entities/combat · 🥈.
-  - `+part-destroyed-overflow` «Надлишок шкоди переходить на інші частини» · entities/combat · 📎.
-  - `+salvage-drop` «Уламки ворога: шанс уцілілих деталей» · entities/death · 📎 · слот {modifier}.
-  - `+core-evolution` «Еволюція: нові слоти на кожному поверсі» · levels/progression · 🌱.
+  - `+part-destroyed-overflow` «Надлишок шкоди переходить на інші частини» · entities/combat · 🌳.
+  - `+salvage-drop` «Уламки ворога: шанс уцілілих деталей» · entities/death · 🌳 · слот {modifier}.
+  - `+core-evolution` «Еволюція: нові слоти на кожному поверсі» · levels/progression · ☘️.
   - `+heat-budget` «Тепло: генерація, відведення, пороги збоїв» · entities/state · 🥉.
-  - `+mass-vs-propulsion` «Маса проти підтримки шасі → швидкість» · entities/move · 📎.
-  - `+energy-matter` «Два ресурси за хід: енергія й матерія» · game-logic/economy · 📎.
+  - `+mass-vs-propulsion` «Маса проти підтримки шасі → швидкість» · entities/move · 🌳.
+  - `+energy-matter` «Два ресурси за хід: енергія й матерія» · game-logic/economy · 🌳.
   - `+terminal-hacking` «Хакінг термінала з % успіху» · entities/interact · 🥉.
-  - `+trace-detection` «Лічильник виявлення під час дії» · game-logic/lose · 📎.
+  - `+trace-detection` «Лічильник виявлення під час дії» · game-logic/lose · 🌳.
   - `+ally-orders` «Накази союзникам» · entities/move · 🥉.
   - `+robot-ecosystem` «Нейтральні роботи з власними завданнями» · entities/move · 🥇.
-  - `+destructible-terrain` «Руйнівні стіни, відбудова» · entities/interact · 📎.
-  - `+system-corruption` «Корупція → випадкові збої» · entities/state · 📎.
-  - `+item-labels` «Мітки на мапі за клавішею» · interface/hud · 🌱.
+  - `+destructible-terrain` «Руйнівні стіни, відбудова» · entities/interact · 🌳.
+  - `+system-corruption` «Корупція → випадкові збої» · entities/state · 🌳.
+  - `+item-labels` «Мітки на мапі за клавішею» · interface/hud · ☘️.
   - `+permadeath` (з Rogue).
 
 ## Пропозиції до словників

@@ -111,29 +111,29 @@ date: 2026-11-09
 - **Осі варіацій**: роль кубика (рух / ресурс / номер дії і клітини) · модифікатор (нема / робітник ±1 / перекидання) · бонус регіону (фіксований / спадає з фазою) · черга ходу (по колу / трек мосту).
 
 ## Цікавинки для курсу
-- Кубик як адреса: одне значення одночасно вибирає депо, клітину маєтку і товар — 🌱.
-- Список легальних дій для пари кубиків з урахуванням N робітників (±k по колу) — 📎.
-- Розміщення на гекс-полі: колір + цифра + сусідство з покладеним — 📎.
-- Регіони одного кольору: заповнення і підрахунок за розміром, бонус за фазою — 📎 (flood fill на гексах).
+- Кубик як адреса: одне значення одночасно вибирає депо, клітину маєтку і товар — ☘️.
+- Список легальних дій для пари кубиків з урахуванням N робітників (±k по колу) — 🌳.
+- Розміщення на гекс-полі: колір + цифра + сусідство з покладеним — 🌳.
+- Регіони одного кольору: заповнення і підрахунок за розміром, бонус за фазою — 🌳 (flood fill на гексах).
 - Ланцюги ефектів (замок → додаткова дія, ратуша → ще плитка, корабель → товари + міст) як черга подій — 🥉.
 - 26 (?) монастирів як модифікатори правил — 🥈 (система «перків», що змінюють інші правила).
-- Міст-трек зі стопками як порядок ходу — 📎.
+- Міст-трек зі стопками як порядок ходу — 🌳.
 - AI, що оцінює 2 кубики + робітників + чорне депо на кілька раундів уперед — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight`, `legal-move-highlight` · `event-points` · `round-currency` ↔ срібло · `completion-detection` ↔ регіон/колір заповнено · `hot-seat`, `turn-enforcement`, `ai-opponent`, `online-multiplayer` · `save-game` · `rule-variants`, `game-settings` · `game-screen`, `end-screen`, `help-window`, `tutorial-window`, `match-setup`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` · `+connected-placement` · `+first-to-achieve-bonus` · `+tile-action` · `+set-collection-scoring` — як в інших файлах сімʼї.
-  - `+dice-as-actions` «Кубик = одна дія, значення — параметр» · game-logic/opponent · 📎.
-  - `+die-modifier-tokens` «Жетони ±1 до кубика» · game-logic/economy · 🌱.
-  - `+tile-depot-by-die` «Склади з номерами, вибір за кубиком» · game-logic/economy · 🌱.
-  - `+region-complete-bonus` «Очки за заповнений регіон за розміром» · game-logic/score · 📎.
-  - `+phase-decaying-bonus` «Бонус, що спадає з фазою гри» · game-logic/score · 🌱 · слот {10, 8, 6, 4, 2}.
-  - `+color-set-complete` «Перший/другий заповнив усі клітини кольору» · game-logic/score · 🌱.
+  - `+dice-as-actions` «Кубик = одна дія, значення — параметр» · game-logic/opponent · 🌳.
+  - `+die-modifier-tokens` «Жетони ±1 до кубика» · game-logic/economy · ☘️.
+  - `+tile-depot-by-die` «Склади з номерами, вибір за кубиком» · game-logic/economy · ☘️.
+  - `+region-complete-bonus` «Очки за заповнений регіон за розміром» · game-logic/score · 🌳.
+  - `+phase-decaying-bonus` «Бонус, що спадає з фазою гри» · game-logic/score · ☘️ · слот {10, 8, 6, 4, 2}.
+  - `+color-set-complete` «Перший/другий заповнив усі клітини кольору» · game-logic/score · ☘️.
   - `+extra-action-chain` «Ефект плитки дає ще дію (каскад)» · game-logic/opponent · 🥉.
-  - `+turn-order-track` «Порядок ходу за треком зі стопками» · game-logic/opponent · 📎.
-  - `+storage-limit` «Обмежений склад (≤3 види товарів)» · game-logic/economy · 🌱.
-  - `+phase-rounds` «Фази × раунди з поповненням ринку» · game-logic/opponent · 🌱 · слот {5 × 5}.
+  - `+turn-order-track` «Порядок ходу за треком зі стопками» · game-logic/opponent · 🌳.
+  - `+storage-limit` «Обмежений склад (≤3 види товарів)» · game-logic/economy · ☘️.
+  - `+phase-rounds` «Фази × раунди з поповненням ринку» · game-logic/opponent · ☘️ · слот {5 × 5}.
 
 ## Пропозиції до словників
 - `+trigger:area_complete` — регіон заповнено (як у Bärenpark, Project L).

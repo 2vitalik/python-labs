@@ -96,19 +96,19 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Тіло змії як масив слотів-веж: кожен сегмент стріляє сам — 🥉.
 - Злиття сусідніх однакових сегментів у тілі з каскадом (новий Tier може злитися з наступним) — 🥉 (2048 у лінію).
-- Опорна вежа з аурою на N сусідів — 📎.
-- Яйце з HP і смуги ворогів з попередженням про появу — 📎.
+- Опорна вежа з аурою на N сусідів — 🌳.
+- Яйце з HP і смуги ворогів з попередженням про появу — 🌳.
 - Бос з Rage Meter: убиті поплічники наповнюють шкалу, на максимумі бос атакує — 🥉.
 
 ## Мапа на каталог
 - Є: `move-auto` ↔ рух до курсора; `body-queue` ↔ тіло; `self-collision` ↔ відскок від себе; `item-pickup` + `inventory-limit` ↔ орби й ліміт сегментів; `tile-merge` ↔ злиття однакових; `enemy-waves` ↔ хвилі; `enemy-reached-base` + `hp-damage` ↔ HP яйця; `status-effects` ↔ уповільнення; `drop-on-death` ↔ валюта з ворогів; `run-relics` + `in-round-upgrades` ↔ драфт; `level-select` + `difficulty-levels` ↔ світи й складність.
 - **Нема** → пропозиції карток:
   - `+body-turrets` «Сегменти тіла — вежі» · entities/combat · 🥉.
-  - `+merge-tiers` «Злиття в старший рівень до межі» · entities/legality · 📎 · слот {max_tier: 4} — дитина `tile-merge`.
-  - `+support-aura` «Опорна вежа підсилює сусідів» · entities/state · 📎 · слот {targets: n}.
+  - `+merge-tiers` «Злиття в старший рівень до межі» · entities/legality · 🌳 · слот {max_tier: 4} — дитина `tile-merge`.
+  - `+support-aura` «Опорна вежа підсилює сусідів» · entities/state · 🌳 · слот {targets: n}.
   - `+hybrid-merge` «Злиття різних типів за рецептом» · entities/legality · 🥉.
-  - `+boss-rage-meter` «Шкала люті боса від убитих поплічників» · entities/state · 📎.
-  - `+spawn-warning` «Попередження про появу на смузі» · interface/hud · 🌱.
+  - `+boss-rage-meter` «Шкала люті боса від убитих поплічників» · entities/state · 🌳.
+  - `+spawn-warning` «Попередження про появу на смузі» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:breach` — ворог дійшов до бази (тут — до яйця); уже ×3 🔥.

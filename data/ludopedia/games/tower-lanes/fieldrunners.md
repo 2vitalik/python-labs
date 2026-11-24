@@ -98,8 +98,8 @@ date: 2026-11-02
 - Перерахунок шляху BFS на сітці після кожної вежі для кожного ворога з його клітини — 🥇 (класичний алгоритм у живій грі).
 - Заборона повного перекриття: перед посадкою перевірити досяжність виходу з усіх входів — 🥈 (`reachability-check` у реальному часі).
 - Вежа: радіус, вибір цілі (перший / найближчий / найслабший), cooldown — 🥉.
-- Апгрейд/продаж з поверненням частини вартості — 📎.
-- Повітряні вороги поза лабіринтом — 🌱 (той самий двіжок, інший рух).
+- Апгрейд/продаж з поверненням частини вартості — 🌳.
+- Повітряні вороги поза лабіринтом — ☘️ (той самий двіжок, інший рух).
 
 ## Мапа на каталог
 - Є: `enemy-waves` + `spawn-schedule` · `enemy-reached-base` ↔ вихід і життя · `chase-bfs` ↔ найкоротший шлях · `reachability-check` ↔ заборона блокування · `round-currency` ↔ гроші за вбивства · `in-round-upgrades` ↔ апгрейди веж · `shop-buyback` ↔ продаж вежі · `shop-catalog` ↔ панель веж з цінами · `projectile-shot` + `shoot-cooldown` · `blast-wave` ↔ сплеск ракет/мортири · `temporary-modes` ↔ сповільнення · `hp-damage` · `melee-vs-ranged` ↔ наземні/повітряні цілі · `speed-per-type` · `goal-counter` + `status-panel` · `difficulty-levels` · `level-select` · `game-pause`.
@@ -108,8 +108,8 @@ date: 2026-11-02
   - `+maze-by-towers` «Лабіринт із веж» · levels/solvability · 🥇 — вежі = стіни, шлях ворога росте.
   - `+path-recompute` «Перерахунок шляху після зміни поля» · entities/move · 🥈 (дитина `chase-bfs`).
   - `+tower-range` «Радіус і вибір цілі» · entities/combat · 🥉 · слот {target: first|nearest|weakest}.
-  - `+flying-ignores-maze` «Повітряні ігнорують перешкоди» · entities/move · 🌱.
-  - `+call-wave-early` «Хвиля раніше за бонус» · game-logic/waves · 🌱.
+  - `+flying-ignores-maze` «Повітряні ігнорують перешкоди» · entities/move · ☘️.
+  - `+call-wave-early` «Хвиля раніше за бонус» · game-logic/waves · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:path_changed` — змінилась прохідність поля (поставили/продали вежу).

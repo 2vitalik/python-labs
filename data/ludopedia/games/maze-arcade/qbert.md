@@ -102,22 +102,22 @@ Q*bert стрибає по діагоналі з куба на куб ізоме
 - Вісь «хто розфарбовує назад»: ворог-маляр (Slick/Sam), час, сам гравець.
 
 ## Цікавинки для курсу
-- Ізометрична трикутна сітка 28 кубів і діагональні ходи як 4 напрямки — 📎: координати (r, c), перевірка «чи на піраміді».
+- Ізометрична трикутна сітка 28 кубів і діагональні ходи як 4 напрямки — 🌳: координати (r, c), перевірка «чи на піраміді».
 - Правило фарбування як параметр рівня (1-крок / 2-крок / toggle / відкат на I / цикл з 3) — 🥉: одна функція `next_color(color, rule)`, 5 таблиць переходів.
 - Coily + диск: жадібна погоня, яку можна виманити за край — 🥉: показує, чому жадібний переслідувач вразливий.
-- Ворог-«антималяр» Slick/Sam: перевірка завершення стає динамічною — 📎.
+- Ворог-«антималяр» Slick/Sam: перевірка завершення стає динамічною — 🌳.
 - Ugg/Wrongway на бічних гранях — другий шар позицій на тій самій піраміді, зіткнення між шарами — 🥈.
-- Freeze-куля: глобальний тимчасовий стан усіх ворогів — 📎 (`temporary-modes`).
+- Freeze-куля: глобальний тимчасовий стан усіх ворогів — 🌳 (`temporary-modes`).
 
 ## Мапа на каталог
 - Є: `move-4dir` (діагоналі) · `touch-death` · `environment-death` (падіння з піраміди) · `player-death` · `chase-greedy` (Coily) · `random-walk` (кулі) · `spawn-points` (2-й ряд) · `spawn-schedule` · `teleport-one-way` (диск → вершина) · `temporary-modes` (freeze) · `event-points` · `time-bonus` (бонус раунду — радше «бонус за раунд») · `sequential-levels` · `progress-acceleration` · `status-panel` · `goal-counter` (цільовий колір) · `score-records` · `leaderboard` · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+paint-cell` «Фарбування клітини відвідуванням» · entities/interact · 📎 — Q*bert, Amidar.
+  - `+paint-cell` «Фарбування клітини відвідуванням» · entities/interact · 🌳 — Q*bert, Amidar.
   - `+paint-cycle-rules` «Правило зміни кольору як параметр» · entities/interact · 🥉 · слот {rule: once|twice|toggle|back-one|cycle3}.
-  - `+paint-revert-enemy` «Ворог стирає прогрес» · entities/interact · 📎.
+  - `+paint-revert-enemy` «Ворог стирає прогрес» · entities/interact · 🌳.
   - `+lure-off-edge` «Виманити переслідувача за край» · entities/move · 🥉 — Coily і диск.
   - `+edge-walker` «Ворог по іншому шару/грані» · entities/move · 🥈.
-  - `+freeze-all-enemies` «Заморозка всіх ворогів предметом» · entities/state · 📎 (дитина `temporary-modes`).
+  - `+freeze-all-enemies` «Заморозка всіх ворогів предметом» · entities/state · 🌳 (дитина `temporary-modes`).
   - `+iso-field` «Ізометричне/трикутне поле» · interface/render · 🥉.
 
 ## Пропозиції до словників

@@ -100,9 +100,9 @@ date: 2026-11-09
 - Є: `move-4dir` · `impassable-cells` · `bomb-fuse` (таймер 8, ліміт бомб) · `blast-wave` (хрест на N) · `chain-detonation` · `destructible-blocks` (ящики з дропом) · `in-round-upgrades` (радіус, бомби — саме так описана картка) · `item-pickup` · `event-points` (+1 за ящик) · `chase-bfs` (автошлях і втеча) · `realtime-ai` · `move-timer` · `replay` · `leaderboard` · `level-from-txt` (сітка рядками).
 - **Нема** → пропозиції карток:
   - `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+league-boss-promotion`, `+local-referee` — з [bot-arenas](bot-arenas.md), тут підтвердження.
-  - `+auto-pathfind-command` «Команда — ціль-клітина, шлях будує рушій» · entities/move · 📎 (є і в Keep Off the Grass).
-  - `+item-in-box` «Вміст ящика видно/задано типом клітини» · entities/spawn · 🌱.
-  - `+blast-stops-at-first` «Вибух зупиняється на першій перешкоді, руйнуючи її» · entities/combat · 📎 (слот blast-wave).
+  - `+auto-pathfind-command` «Команда — ціль-клітина, шлях будує рушій» · entities/move · 🌳 (є і в Keep Off the Grass).
+  - `+item-in-box` «Вміст ящика видно/задано типом клітини» · entities/spawn · ☘️.
+  - `+blast-stops-at-first` «Вибух зупиняється на першій перешкоді, руйнуючи її» · entities/combat · 🌳 (слот blast-wave).
 
 ## Пропозиції до словників
 - `+trigger:timeout(bot)` — вже просили з bot-arenas; тут друге підтвердження.

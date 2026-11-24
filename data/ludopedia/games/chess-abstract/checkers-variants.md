@@ -119,20 +119,20 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Варіант як dataclass-конфіг + один генератор ходів для 10+ правил, фікстури на кожен рядок матриці — 🥇.
 - Пріоритети вибору серії (максимум / вартість 1.5 / спершу дамка) як ключ сортування серій — 🥈.
-- Фук: зберегти «міг бити» з попереднього ходу й дати супернику зняти фігуру — 📎.
+- Фук: зберегти «міг бити» з попереднього ходу й дати супернику зняти фігуру — 🌳.
 - Дамка «стоп за збитою» vs далека: дві функції генерації стрибків — 🥉.
 - Dameo: рух шеренгою (знайти лінію ≥2 своїх, зсунути) + лише ортогональне взяття — 🥉.
-- Frisian: лічильник ходів дамки поспіль + нічийні лічильники ендшпілю — 📎.
+- Frisian: лічильник ходів дамки поспіль + нічийні лічильники ендшпілю — 🌳.
 
 ## Мапа на каталог
 - Є: `rule-variants` ↔ уся ідея файла · `piece-move-patterns`, `piece-capture`, `pawn-promotion` · `no-moves-left` · `repetition-draw` · `field-size-picker` ↔ 8/10/12 · `match-setup` ↔ вибір варіанта · `multi-select` ↔ шеренга Dameo · `legal-move-highlight`, `hot-seat`, `ai-opponent`, `ai-minimax` · `help-window`, `game-screen`, `main-menu`, `end-screen` · `state-as-data`, `unit-tests`, `fixture-level-tests`.
 - **Нема** → пропозиції карток:
   - `+forced-capture`, `+multi-jump`, `+max-capture-rule`, `+flying-piece` — див. checkers.md.
-  - `+huffing` «Фук: штраф за пропущене взяття» · game-logic/opponent · 📎.
+  - `+huffing` «Фук: штраф за пропущене взяття» · game-logic/opponent · 🌳.
   - `+capture-priority` «Пріоритет серій взяття» · entities/legality · 🥈 · слоти {order: count|value|king-first|kings-taken}.
-  - `+king-move-limit` «Ліміт ходів фігурою поспіль» · entities/legality · 🌱 · слоти {n: 3}.
+  - `+king-move-limit` «Ліміт ходів фігурою поспіль» · entities/legality · ☘️ · слоти {n: 3}.
   - `+phalanx-move` «Рух шеренгою» · entities/move · 🥉 — кілька фігур однією дією.
-  - `+stop-behind-king` «Дамка зупиняється за збитою» · entities/move · 📎.
+  - `+stop-behind-king` «Дамка зупиняється за збитою» · entities/move · 🌳.
 
 ## Пропозиції до словників
 - `+cond:can_capture`, `+cond:max_capture`, `+effect:jump_capture` — ще голоси за слова з checkers.md (ядро всіх варіантів).

@@ -106,20 +106,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Пролом стіни за ресурс: шлях на мапі як задача найкоротшого шляху з ціною пролому — 🥉 (Dijkstra з вагами стін).
-- Небезпека, що росте від зібраного скарбу: «push your luck» — 🌱.
-- Загони замість героїв: команда пакту = одна дія кількох ляльок — 📎.
-- Провали на нижній поверх і барикади як інші види переходів — 🌱.
-- Повернення на базу зі збереженням скарбу й поверненням у точку виходу — 📎.
+- Небезпека, що росте від зібраного скарбу: «push your luck» — ☘️.
+- Загони замість героїв: команда пакту = одна дія кількох ляльок — 🌳.
+- Провали на нижній поверх і барикади як інші види переходів — ☘️.
+- Повернення на базу зі збереженням скарбу й поверненням у точку виходу — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `orientation-state` · `destructible-blocks` (стіни, що ламаються) · `impassable-cells` · `hp-damage` · `inventory` · `item-pickup` · `key-and-door` (скрині з ключем) · `stairs-levels` · `fog-of-war` · `minimap-radar` · `map-window` · `unit-xp-skills` · `status-effects` · `player-death`.
 - **Нема** → пропозиції карток:
-  - `+wall-break-cost` «Пролом стіни за ресурс» · entities/interact · 📎 · слоти {cost, unbreakable}.
-  - `+danger-gauge` «Небезпека росте від зібраного» · game-logic/economy · 🌱 · слоти {per_item, threshold}.
-  - `+squad-command` «Команда загону = дія кількох юнітів» · entities/combat · 📎.
-  - `+barricade-jump` «Перестрибнути барикаду» · entities/move · 🌱.
-  - `+pit-drop` «Провал на нижній поверх» · entities/interact · 🌱.
-  - `+gear-synthesis` «Синтез спорядження» · game-logic/economy · 📎.
+  - `+wall-break-cost` «Пролом стіни за ресурс» · entities/interact · 🌳 · слоти {cost, unbreakable}.
+  - `+danger-gauge` «Небезпека росте від зібраного» · game-logic/economy · ☘️ · слоти {per_item, threshold}.
+  - `+squad-command` «Команда загону = дія кількох юнітів» · entities/combat · 🌳.
+  - `+barricade-jump` «Перестрибнути барикаду» · entities/move · ☘️.
+  - `+pit-drop` «Провал на нижній поверх» · entities/interact · ☘️.
+  - `+gear-synthesis` «Синтез спорядження» · game-logic/economy · 🌳.
   - Перевикористано: `+first-person-grid`, `+random-encounter`, `+party-formation`, `+return-to-town-item`, `+town-hub`.
 
 ## Пропозиції до словників

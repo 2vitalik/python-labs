@@ -127,28 +127,28 @@ date: 2026-11-09
   - **техніка**: без часткових пошкоджень (SL) / локації й бронювання за гранями (ASL, BattleTech).
 
 ## Цікавинки для курсу
-- Скінченний автомат ходу з 8 фаз × 2 гравці, хто що може в кожній фазі — 🌱.
-- IFT: сума FP → колонка «не більше суми», множники ×2/×½ з накопиченням, DRM терену й лідера → результат — 📎.
+- Скінченний автомат ходу з 8 фаз × 2 гравці, хто що може в кожній фазі — ☘️.
+- IFT: сума FP → колонка «не більше суми», множники ×2/×½ з накопиченням, DRM терену й лідера → результат — 🌳.
 - Лінія бачення від центру до центру гекса проти полігонів намальованої місцевості, висоти й «сліпі» гекси — 🥈 (перетин відрізка з багатокутниками, а не з гексами).
 - Захисний вогонь як переривання руху на кожному вході в гекс — 🥉 (рух стає кроковим процесом з подіями).
 - Втеча зламаних до найближчого лісу/будинку з обмеженням MF — 🥉 (BFS з цілями-типами клітин і уникненням ворога).
-- Кулемет із проникненням: один кидок на всі гекси вздовж лінії — 📎.
-- Приховування: умови появи й зникнення маркера, area fire по прихованих — 📎.
+- Кулемет із проникненням: один кидок на всі гекси вздовж лінії — 🌳.
+- Приховування: умови появи й зникнення маркера, area fire по прихованих — 🌳.
 - Програмоване навчання — рушій правил, що вмикає модулі за номером сценарію, — 🥉.
 
 ## Мапа на каталог
 - Є: `line-of-sight-attack` ↔ вогонь лише по видимих · `melee-vs-ranged` ↔ вогонь і ближній бій у різних фазах · `impassable-cells` ↔ камʼяні будинки для техніки, ріки · `floor-types` ↔ терен з DRM і вартістю руху · `height-levels` ↔ пагорби й поверхи · `hot-seat`, `online-multiplayer` (VSQL/VASL) · `sequential-levels` ↔ 12 сценаріїв-уроків · `placement-screen` ↔ розстановка · `help-window` ↔ таблиці.
 - **Нема** → пропозиції карток:
-  - `+phase-sequence` «Фазовий хід» · game-logic/opponent · 🌱 · слот {phases: 8, who_acts_per_phase}.
+  - `+phase-sequence` «Фазовий хід» · game-logic/opponent · ☘️ · слот {phases: 8, who_acts_per_phase}.
   - `+opportunity-fire` (Steel Panthers, Laser Squad) — тут: захисний вогонь по кожному входу в гекс.
-  - `+combat-results-table` (Ogre) — IFT; `+point-blank-long-range` «×2 впритул / ×½ далеко» · entities/combat · 🌱; `+terrain-defense` — DRM терену.
+  - `+combat-results-table` (Ogre) — IFT; `+point-blank-long-range` «×2 впритул / ×½ далеко» · entities/combat · ☘️; `+terrain-defense` — DRM терену.
   - `+morale-states` / `+rout-rally` (Steel Panthers) — добрий → зламаний → знищений; втеча й ралі з лідером; `+desperation-morale` — штраф −4, якщо стріляли.
   - `+leader-ratings` — модифікатор лідера на вогонь, мораль, ралі й рух стеку.
-  - `+mg-penetration` «Кулемет бʼє кілька гексів по лінії» · entities/combat · 📎 · слот {hexes}.
-  - `+weapon-breakdown` «Поломка зброї на високому кидку» · entities/state · 🌱 · слот {b_number, repair: 1, lose: 6}.
-  - `+portage-weight` «Вага зброї зʼїдає рух» · entities/state · 🌱; `+stack-limit` — ліміт стеку в гексі.
+  - `+mg-penetration` «Кулемет бʼє кілька гексів по лінії» · entities/combat · 🌳 · слот {hexes}.
+  - `+weapon-breakdown` «Поломка зброї на високому кидку» · entities/state · ☘️ · слот {b_number, repair: 1, lose: 6}.
+  - `+portage-weight` «Вага зброї зʼїдає рух» · entities/state · ☘️; `+stack-limit` — ліміт стеку в гексі.
   - `+odds-ratio` (Ogre) — ближній бій за співвідношенням; `+locked-melee` — рукопашна триває наступні ходи.
-  - `+concealment-counters` «Приховані юніти під маркером» · interface/render · 📎; `+thread-los` — лінія по намальованій місцевості.
+  - `+concealment-counters` «Приховані юніти під маркером» · interface/render · 🌳; `+thread-los` — лінія по намальованій місцевості.
   - `+smoke-screen`, `+minefield`, `+entrenchment`, `+modular-board` (геоморфні мапи), `+point-buy-army` (DYO), `+programmed-instruction`.
 
 ## Пропозиції до словників

@@ -107,29 +107,29 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дух-команди: разові бафи з тривалістю «наступна атака / 1 хід» за ресурс SP — 🥉.
-- Воля: лічильник 50–150, росте від подій і відмикає зброю — 📎.
+- Воля: лічильник 50–150, росте від подій і відмикає зброю — 🌳.
 - Вибір відповіді захисника (контра / блок / ухилення) з прогнозом — 🥉.
-- Рейтинг місцевості суша/повітря/море/космос як множник — 📎.
-- MAP-зброя з пропуском союзників — 📎.
-- Посадка на крейсер з ремонтом щоходу — 🌱.
-- Трансформація юніта з новою зброєю — 📎.
+- Рейтинг місцевості суша/повітря/море/космос як множник — 🌳.
+- MAP-зброя з пропуском союзників — 🌳.
+- Посадка на крейсер з ремонтом щоходу — ☘️.
+- Трансформація юніта з новою зброєю — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `impassable-cells` · `hp-damage` · `melee-vs-ranged` (melee/shooting) · `explode-area` (MAP-зброя) · `status-effects` (виснаження EN, броні) · `temporary-modes` (дух-команди на 1 хід) · `unit-xp-skills` · `reachable-highlight` · `threat-range` · `shop-between-levels` (апгрейди) · `sequential-levels` · `save-game` · `game-over-continue` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+combat-animation` · `+support-abilities` · `+branching-campaign` · `+enemy-phase-after-player` · `+hit-chance` · `+area-attack` — наявні пропозиції корпусу.
-  - `+morale-meter` «Воля: лічильник, що росте від бою» · entities/state · 📎.
+  - `+morale-meter` «Воля: лічильник, що росте від бою» · entities/state · 🌳.
   - `+spirit-commands` «Разові бафи пілота за SP» · entities/state · 🥉.
-  - `+will-gated-weapons` «Зброя доступна з порогу волі» · entities/combat · 📎.
-  - `+terrain-adaptation` «Рейтинг юніта для 4 типів місцевості» · entities/state · 📎.
-  - `+unit-size-modifiers` «Розмір дає бонуси/штрафи в бою» · entities/combat · 🌱.
+  - `+will-gated-weapons` «Зброя доступна з порогу волі» · entities/combat · 🌳.
+  - `+terrain-adaptation` «Рейтинг юніта для 4 типів місцевості» · entities/state · 🌳.
+  - `+unit-size-modifiers` «Розмір дає бонуси/штрафи в бою» · entities/combat · ☘️.
   - `+counter-choice` «Захисник обирає відповідь» · entities/combat · 🥉.
-  - `+transform-mode` «Юніт змінює форму» · entities/state · 📎.
-  - `+carrier-dock-repair` «Посадка на носій: ремонт» · entities/interact · 🌱.
-  - `+energy-ammo` «Зброя їсть EN або набої» · entities/combat · 🌱.
-  - `+combination-attack` «Спільна атака двох юнітів» · entities/combat · 📎.
-  - `+skill-point-routes` «Приховані очки за цілі відкривають маршрути» · levels/progression · 📎.
-  - `+unit-upgrade-money` «Апгрейд статків машини за гроші» · game-logic/economy · 📎.
+  - `+transform-mode` «Юніт змінює форму» · entities/state · 🌳.
+  - `+carrier-dock-repair` «Посадка на носій: ремонт» · entities/interact · ☘️.
+  - `+energy-ammo` «Зброя їсть EN або набої» · entities/combat · ☘️.
+  - `+combination-attack` «Спільна атака двох юнітів» · entities/combat · 🌳.
+  - `+skill-point-routes` «Приховані очки за цілі відкривають маршрути» · levels/progression · 🌳.
+  - `+unit-upgrade-money` «Апгрейд статків машини за гроші» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:battle_resolved` — завершилась сцена бою (досвід, воля, гроші).

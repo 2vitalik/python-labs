@@ -110,27 +110,27 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Спільна дошка двох бійців по черзі: збіги й каскади зараховуються тому, хто ходив — 🥉.
-- Додатковий хід за 4+ (зміна черги ходу як ефект) — 🌱.
+- Додатковий хід за 4+ (зміна черги ходу як ефект) — ☘️.
 - AI-супротивник для match-3: жадібний пошук найкращого свапу з урахуванням того, що лишиться супернику — 🥇.
-- Мана за кольорами + закляття з ціною і cooldown — 📎.
-- Броня поглинає урон перед HP — 🌱.
-- Перемішування дошки, коли нема ходів (детекція відсутності ходу) — 📎.
+- Мана за кольорами + закляття з ціною і cooldown — 🌳.
+- Броня поглинає урон перед HP — ☘️.
+- Перемішування дошки, коли нема ходів (детекція відсутності ходу) — 🌳.
 - Мапа світу з вузлами, вороги на дорогах — 🥉.
 
 ## Мапа на каталог
 - Є: `line-match-clear` · `gravity-fall` · `chain-reaction` · `drag-drop-piece` (стилус) · `cell-click` · `hp-damage` · `status-effects` (stun тощо) · `ai-opponent` · `turn-enforcement` · `event-points` · `unit-xp-skills` · `character-select` · `world-map` · `map-window` · `shop-between-levels` · `shop-window` · `inventory-items` (спорядження) · `save-game` · `hot-seat` (локальний versus; найближча) · `online-multiplayer` (Xbox Live) · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+shared-board-duel` «Двоє по черзі на одній match-3 дошці» · game-logic/opponent · 🥉.
-  - `+mana-pool-spells` «Кольори → мана → закляття» · entities/state · 📎.
-  - `+active-skill-cooldown` (спільна з Puzzle & Dragons) · entities/state · 📎.
-  - `+extra-turn-on-big-match` «Збіг 4+ дає додатковий хід» · game-logic/opponent · 🌱.
-  - `+cascade-refill` (спільна з Bejeweled/Candy Crush) · entities/spawn · 📎.
-  - `+no-moves-detection` (спільна з Bejeweled) · game-logic/legality · 📎.
-  - `+special-tiles` (wildcard, +5-череп) · entities/interact · 📎.
-  - `+armor-absorb` «Броня поглинає урон до HP» · entities/state · 🌱.
+  - `+mana-pool-spells` «Кольори → мана → закляття» · entities/state · 🌳.
+  - `+active-skill-cooldown` (спільна з Puzzle & Dragons) · entities/state · 🌳.
+  - `+extra-turn-on-big-match` «Збіг 4+ дає додатковий хід» · game-logic/opponent · ☘️.
+  - `+cascade-refill` (спільна з Bejeweled/Candy Crush) · entities/spawn · 🌳.
+  - `+no-moves-detection` (спільна з Bejeweled) · game-logic/legality · 🌳.
+  - `+special-tiles` (wildcard, +5-череп) · entities/interact · 🌳.
+  - `+armor-absorb` «Броня поглинає урон до HP» · entities/state · ☘️.
   - `+minigame-variants` «Ті самі правила дошки з іншою ціллю» · levels/progression · 🥉.
-  - `+capture-enemy-learn-skill` «Полонений ворог дає його закляття» · game-logic/economy · 📎.
-  - `+citadel-buildings` «База з будівлями за золото» · game-logic/economy · 📎.
+  - `+capture-enemy-learn-skill` «Полонений ворог дає його закляття» · game-logic/economy · 🌳.
+  - `+citadel-buildings` «База з будівлями за золото» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:spell_cast` — сторона застосувала закляття/здібність (для ланцюгів реакцій).

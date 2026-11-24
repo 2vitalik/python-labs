@@ -92,11 +92,11 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Фазова стан-машина «хід → падіння до спокою → пошук груп → зникнення → знову падіння» — 🥉.
-- Детектор безвиході: «лишився 1 блок типу» — 🌱; повний розвʼязувач рівня BFS/DFS по станах — 🥇.
+- Детектор безвиході: «лишився 1 блок типу» — ☘️; повний розвʼязувач рівня BFS/DFS по станах — 🥇.
 - Платформа-ліфт, що везе блоки, і взаємодія з гравітацією — 🥈.
-- Три однакові: синхронізація — гарний приклад, чому перевірка лише після `settled` — 📎.
+- Три однакові: синхронізація — гарний приклад, чому перевірка лише після `settled` — 🌳.
 - Рівні з текстового файлу + редактор (як у Wizznic) — 🥉.
-- Режим Gravnic (поворот гравітації всього поля) — 📎.
+- Режим Gravnic (поворот гравітації всього поля) — 🌳.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `cell-click` (курсор по клітинах) · `keyboard-controls` · `push-object` (зсув блоку, без ланцюга) · `impassable-cells` · `time-out` · `time-bonus` · `event-points` · `combo-multiplier` (ланцюг) · `player-death` (спроби) · `unsolvable-states` (безвихідь «сирота») · `sequential-levels` + `level-select` (гілки) · `level-from-txt` + `in-game-editor` (клони) · `game-pause`.
@@ -104,9 +104,9 @@ date: 2026-11-02
   - `+connected-group-pop` — ⏳ підтверджую; тут слоти {min: 2, adjacency: 4}.
   - `+chain-reaction` · `+cascade-gravity` — ⏳ підтверджую (Puyo, Dr. Mario).
   - `+carrier-platform` — ⏳ підтверджую (Frogger): ліфт, що везе блоки.
-  - `+clear-after-settle` «Збіг перевіряється лише в спокої» · game-logic/constraints · 🌱 — повз однаковий у падінні не зникає.
-  - `+grab-and-slide` «Курсор хапає обʼєкт і тягне на 1» · interface/input · 📎 (відмінно від аватара-штовхача).
-  - `+retry-menu` «Retry як ресурс» · levels/progression · 🌱.
+  - `+clear-after-settle` «Збіг перевіряється лише в спокої» · game-logic/constraints · ☘️ — повз однаковий у падінні не зникає.
+  - `+grab-and-slide` «Курсор хапає обʼєкт і тягне на 1» · interface/input · 🌳 (відмінно від аватара-штовхача).
+  - `+retry-menu` «Retry як ресурс» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:input` · `+trigger:settled` (з Puyo) · `+trigger:pattern` · `+trigger:counter` (таймер/спроби).

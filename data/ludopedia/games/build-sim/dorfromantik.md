@@ -93,24 +93,24 @@ date: 2026-11-02
 - Осі «квест групи»: досягти ≥N / рівно N / замкнути область.
 
 ## Цікавинки для курсу
-- Гекс-сітка з осьовими координатами, поворот плитки на 60° як циклічний зсув 6 ребер — 📎.
-- Перевірка легальності ребер (мʼякі/жорсткі типи) + підсвітка під курсором — 📎.
+- Гекс-сітка з осьовими координатами, поворот плитки на 60° як циклічний зсув 6 ребер — 🌳.
+- Перевірка легальності ребер (мʼякі/жорсткі типи) + підсвітка під курсором — 🌳.
 - Групи через union-find по ребрах, квест «група досягла N» — 🥉.
-- Стос як ресурс-таймер: +плитки за квести й ідеальні розміщення — 🌱 (економіка «живеш, поки заробляєш ходи»).
-- Ідеальна плитка: всі 6 сусідів існують і збіглися — 🌱.
+- Стос як ресурс-таймер: +плитки за квести й ідеальні розміщення — ☘️ (економіка «живеш, поки заробляєш ходи»).
+- Ідеальна плитка: всі 6 сусідів існують і збіглися — ☘️.
 - Генерація стосу, щоб квести були здійсненні (рандом із «підкрученими» ймовірностями) — 🥈 (?).
-- «Monthly»/seed-режим: однаковий стос для всіх + таблиця — 📎.
+- «Monthly»/seed-режим: однаковий стос для всіх + таблиця — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` + `drag-drop-piece` (привид плитки) · `event-points` (очки за ребра й квести) · `score-records` + `leaderboard` · `daily-puzzle` (≈ Monthly) · `level-unlock` (біоми) · `save-game` + `save-autosave` · `game-settings` · `field-scaling` (зум) · `goal-counter` (прогрес квесту).
 - **Нема** → пропозиції карток:
-  - `+edge-matching` «Збіг країв плиток» · entities/legality · 📎 · слоти {edge_types, hard_types} — Carcassonne, Dorfromantik.
-  - `+tile-rotate` «Поворот плитки перед розміщенням» · interface/input · 🌱 · слот {step: 90|60}.
-  - `+tile-stack-resource` «Стос плиток як ресурс» · game-logic/economy · 🌱.
+  - `+edge-matching` «Збіг країв плиток» · entities/legality · 🌳 · слоти {edge_types, hard_types} — Carcassonne, Dorfromantik.
+  - `+tile-rotate` «Поворот плитки перед розміщенням» · interface/input · ☘️ · слот {step: 90|60}.
+  - `+tile-stack-resource` «Стос плиток як ресурс» · game-logic/economy · ☘️.
   - `+group-quest` «Квест на розмір групи» · game-logic/win · 🥉 · слоти {op: >=|==|closed} — union-find.
-  - `+perfect-placement-bonus` «Бонус за повний збіг» · game-logic/score · 🌱.
-  - `+hard-edge-constraint` «Жорсткі краї мусять зʼєднатися» · entities/legality · 📎.
-  - `+tile-preview-queue` «Видно N наступних плиток» · interface/hud · 🌱 (близько до `next-piece-preview`).
+  - `+perfect-placement-bonus` «Бонус за повний збіг» · game-logic/score · ☘️.
+  - `+hard-edge-constraint` «Жорсткі краї мусять зʼєднатися» · entities/legality · 🌳.
+  - `+tile-preview-queue` «Видно N наступних плиток» · interface/hud · ☘️ (близько до `next-piece-preview`).
 
 ## Пропозиції до словників
 - `+trigger:input`, `+trigger:counter` (група = N, стос = 0), `+trigger:pattern` (`region_closed`).

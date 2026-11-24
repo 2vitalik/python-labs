@@ -82,9 +82,9 @@ date: 2026-11-09
 - **Осі варіацій**: хто бʼє (обидві сторони / лише сильна) · ціль сильної сторони (з'їсти всіх / лишитись без ходів) · ціль слабкої (оточити / вишикувати) · сусідство (4 / 8).
 
 ## Цікавинки для курсу
-- Два різні генератори ходів для двох сторін (лише взяття / лише крок у порожню) — 🌱.
-- Перевірка «три фігури на одному рядку або стовпці» після кожного ходу — 🌱.
-- Перемога через відсутність ходів (`no_moves` = виграш, а не програш) — 🌱.
+- Два різні генератори ходів для двох сторін (лише взяття / лише крок у порожню) — ☘️.
+- Перевірка «три фігури на одному рядку або стовпці» після кожного ходу — ☘️.
+- Перемога через відсутність ходів (`no_moves` = виграш, а не програш) — ☘️.
 - Minimax / alpha-beta для обох сторін; оцінка — «розкиданість» мушкетерів і число сусідніх ворогів — 🥉.
 - Повний розвʼязок гри перебором станів з мемоізацією (позиції 3 мушкетерів × підмножина ворогів) — 🥇.
 
@@ -92,8 +92,8 @@ date: 2026-11-09
 - Є: `piece-move-patterns` ↔ два різні патерни сторін · `piece-capture` ↔ взяття мушкетером · `move-4dir` ↔ ортогональне сусідство · `no-moves-left` ↔ детектор «нема кого бити» (з оберненим наслідком) · `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-minimax`, `level-solver` · `cell-click`, `drag-drop-piece`, `legal-move-highlight`, `selection-highlight`, `last-move-highlight`, `remaining-counter`, `mode-indicator` ↔ чия сторона ходить · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `state-as-data`, `unit-tests`.
 - **Нема** → пропозиції карток:
   - `+asymmetric-sides` (див. [bagh-chal](bagh-chal.md)), `+stalemate-win` «Пат = перемога запатованого» (див. [duck-chess](duck-chess.md)), `+side-swap-match` (див. [hnefatafl](hnefatafl.md)).
-  - `+capture-only-move` «Фігура ходить лише взяттям» · entities/legality · 🌱 — Three Musketeers, Peg Solitaire.
-  - `+align-opponent-win` «Перемога — вишикувати фігури суперника в лінію» · game-logic/win · 🌱 · слоти {k: 3, lines: rows|cols|diag}.
+  - `+capture-only-move` «Фігура ходить лише взяттям» · entities/legality · ☘️ — Three Musketeers, Peg Solitaire.
+  - `+align-opponent-win` «Перемога — вишикувати фігури суперника в лінію» · game-logic/win · ☘️ · слоти {k: 3, lines: rows|cols|diag}.
 
 ## Пропозиції до словників
 - `+trigger:aligned` — усі фігури виду на одній прямій (рядок / стовпець / діагональ).

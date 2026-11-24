@@ -117,27 +117,27 @@ date: 2026-11-09
 - **Осі варіацій**: смерть — HP / ring out / брама суперника · армія — фіксований загін / малювання за ресурс з наростаючою ціною · поле — стале / стискається вогнем від країв · аватар — поза полем / на полі й уразливий (Tiny).
 
 ## Цікавинки для курсу
-- Ring out: будь-що за краєм гине, навіть літун; поштовх у браму — бонус шкоди — 🌱.
-- Малювання юнітів за ресурс, що дорожчає з кожним новим — 📎 (крива вартості).
-- Поле, що стискається вогнем від країв після N раундів — 📎.
+- Ring out: будь-що за краєм гине, навіть літун; поштовх у браму — бонус шкоди — ☘️.
+- Малювання юнітів за ресурс, що дорожчає з кожним новим — 🌳 (крива вартості).
+- Поле, що стискається вогнем від країв після N раундів — 🌳.
 - Звір-бомба: вибух при смерті з поверненням ресурсу; «Bloated → Double Bloated → вибух» як лічильник станів — 🥉.
 - Відкладена шкода Danse Macabre, яку знімає дія, поштовх або Halo — 🥉 (умова через історію ходу).
-- Hand Actions майстра поверх ходу юнітів — 📎.
-- Нудьга як штраф за повтор ростеру між боями — 🌱.
+- Hand Actions майстра поверх ходу юнітів — 🌳.
+- Нудьга як штраф за повтор ростеру між боями — ☘️.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ штовх · `environment-death` ↔ край сторінки, апокаліптичний вогонь · `hp-damage` · `melee-vs-ranged` · `explode-area` / `chain-detonation` ↔ горщики, Exploders · `status-effects` / `temporary-modes` ↔ nap, Bloated, Heretic, Halo, Danse Macabre · `round-currency` ↔ Living Ink · `item-pickup` ↔ калюжі чорнила · `ai-opponent` · `hot-seat` · `world-map` / `map-window` ↔ Journey · `codex-window` ↔ бестіарій · `tutorial-window` ↔ Academy · `difficulty-levels` · `permadeath` ↔ загибель звірів (воскресіння за пера) · `reachable-highlight` / `threat-range` / `hover-highlight`.
 - **Нема** → пропозиції карток:
-  - `+ring-out` «Виштовхнутий за край гине» · entities/death · 🌱.
-  - `+summon-for-ink` «Виклик юніта за ресурс на полі» · game-logic/economy · 📎.
-  - `+escalating-summon-cost` «Кожен виклик дорожчає» · game-logic/economy · 🌱.
-  - `+shrinking-arena` «Поле стискається від країв після N раундів» · world/levels · 📎 · {start_round}.
-  - `+avatar-protect` «Командир-аватар на полі: смерть = поразка» · game-logic/lose · 🌱.
-  - `+hand-actions` «Окремі дії гравця поверх юнітів» · game-logic/turns · 📎.
-  - `+nap-state` «Сон: юніт пропускає хід, будиться вмінням» · entities/state · 🌱.
-  - `+boredom-fatigue` «Штраф за повторне використання юніта між боями» · game-logic/economy · 🌱.
-  - `+explode-on-death` «Вибух при смерті» · entities/combat · 🌱.
-  - `+delayed-doom-status` «Відкладена шкода, що знімається дією» · entities/state · 📎.
+  - `+ring-out` «Виштовхнутий за край гине» · entities/death · ☘️.
+  - `+summon-for-ink` «Виклик юніта за ресурс на полі» · game-logic/economy · 🌳.
+  - `+escalating-summon-cost` «Кожен виклик дорожчає» · game-logic/economy · ☘️.
+  - `+shrinking-arena` «Поле стискається від країв після N раундів» · world/levels · 🌳 · {start_round}.
+  - `+avatar-protect` «Командир-аватар на полі: смерть = поразка» · game-logic/lose · ☘️.
+  - `+hand-actions` «Окремі дії гравця поверх юнітів» · game-logic/turns · 🌳.
+  - `+nap-state` «Сон: юніт пропускає хід, будиться вмінням» · entities/state · ☘️.
+  - `+boredom-fatigue` «Штраф за повторне використання юніта між боями» · game-logic/economy · ☘️.
+  - `+explode-on-death` «Вибух при смерті» · entities/combat · ☘️.
+  - `+delayed-doom-status` «Відкладена шкода, що знімається дією» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:chapter_end` — кінець розділу/раунду (Danse Macabre).

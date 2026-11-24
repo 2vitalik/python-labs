@@ -89,8 +89,8 @@ date: 2026-11-09
 - Ігрові нащадки поширення вогню в корпусі: [simcity-1989](simcity-1989.md), [terra-nil](terra-nil.md), [noita](../dig-gravity/noita.md), [brogue](../roguelike/brogue.md); SOC-сусід — [abelian-sandpile](abelian-sandpile.md).
 
 ## Цікавинки для курсу
-- Тристановий автомат з `random()` на клітину й подвійним буфером — 🌱.
-- Порівняти сусідство фон Неймана й Мура (ті самі p, f — інша картина) — 🌱.
+- Тристановий автомат з `random()` на клітину й подвійним буфером — ☘️.
+- Порівняти сусідство фон Неймана й Мура (ті самі p, f — інша картина) — ☘️.
 - Розміри кластерів flood fill-ом / union-find і гістограма в лог-лог — 🥉.
 - Перколяційний експеримент: 100 запусків на густину, крива «дійшов до краю», пошук порогу ≈ 59 % — 🥉.
 - Ефективна реалізація малого f: не кидати монетку на кожну клітину, а пропускати геометрично розподілену кількість — 🥈.
@@ -99,7 +99,7 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `game-loop` + `game-pause` · `state-as-data` · `game-settings` + `settings-elements` (p, f) + `field-size-picker` · `rule-variants` (сусідство, перколяція) · `connectivity-check` (кластери BFS) · `logic-render-split` · `gui-render` · `unit-tests`.
 - **Нема** → пропозиції карток:
-  - `+stochastic-cell-rule` «Перехід клітини з імовірністю» · game-logic · 🌱 · слоти {p_per_state}.
+  - `+stochastic-cell-rule` «Перехід клітини з імовірністю» · game-logic · ☘️ · слоти {p_per_state}.
   - `+percolation-threshold` «Пошук порогу перколяції серією запусків» · game-logic · 🥉 · слоти {density_step, runs}.
   - `+cluster-stats` «Розміри звʼязних кластерів і гістограма» · interface/results · 🥉 · слоти {neighbourhood}.
   - Перевикористано: `+fire-spread`, `+cellular-automaton-rule`, `+multi-state-cell`, `+step-run-speed`.

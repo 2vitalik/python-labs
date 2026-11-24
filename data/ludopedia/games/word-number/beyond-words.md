@@ -107,10 +107,10 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Валідація ходу Scrabble: одна лінія, дотик до наявних, усі утворені перехресні слова в словнику — 🥈.
-- Рахунок «база × множник» з конвеєром модифікаторів (+Mult, ×Mult, retrigger; порядок важить — досягнення «рівно 5! = 120») — 📎.
-- Дошка як маска клітин: силуети й кілька незвʼязаних підполів — 📎.
-- Слова лишаються між раундами — простір як ресурс; бомба-стікер із запалом звільняє місце — 📎.
-- Вірус, що поширюється сусідами й згодом знищує плитки — 📎.
+- Рахунок «база × множник» з конвеєром модифікаторів (+Mult, ×Mult, retrigger; порядок важить — досягнення «рівно 5! = 120») — 🌳.
+- Дошка як маска клітин: силуети й кілька незвʼязаних підполів — 🌳.
+- Слова лишаються між раундами — простір як ресурс; бомба-стікер із запалом звільняє місце — 🌳.
+- Вірус, що поширюється сусідами й згодом знищує плитки — 🌳.
 - Бос як декоратор правил раунду (інверсія, ліміт довжини, перемішування) — 🥉.
 - Мапа кампанії з вузлами й окремою економікою всередині рівня — 🥉.
 
@@ -118,15 +118,15 @@ date: 2026-11-19
 - Є: `word-validation` · `move-limit` ↔ Moves на раунд · `run-relics` ↔ карти сили й перки · `shop-between-levels` + `shop-catalog` + `round-currency` ↔ магазин і монети · `world-map` ↔ мапа кампанії · `seed-share` ↔ seeded runs · `explode-area` + `bomb-fuse` ↔ стікер Bomb · `achievements-window` · `game-screen` · `end-screen` · `shop-window` · `codex-window` · `tutorial-window`.
 - **Нема** → пропозиції карток:
   - Уже в корпусі: `+tile-bag-draw`, `+tile-rack`, `+tile-exchange` (скидання), `+line-placement`, `+cross-word-scoring` («Play 5 words at once»), `+premium-squares`, `+letter-value-scoring`, `+target-score-rounds`, `+multi-board`, `+shaped-board`, `+deck-builder`, `+special-letter-tiles` (стікери), `+wildcard-tile`, `+boss-fight`, `+shop-reroll`.
-  - `+base-times-mult` «Рахунок = база × множник з плиток і карт» · game-logic/score · 📎 · слоти {add_mult, x_mult, retrigger}.
-  - `+board-carries-over` «Слова лишаються на полі між раундами» · game-logic/economy · 🌱.
-  - `+virus-tile` «Мутація, що поширюється сусідніми плитками» · entities/state · 📎.
-  - `+tile-retrigger` «Плитка спрацьовує ще раз» · game-logic/score · 🌱.
-  - `+word-length-levels` «Рівень бази для кожної довжини слова» · game-logic/score · 🌱 (як «руки» Balatro).
-  - `+round-trophies` «Трофеї за пройдені раунди 3 / 6 / 9» · levels/progression · 🌱.
-  - `+negative-score-mode` «Режим, де ціль — мінусовий рахунок» · game-logic/score · 📎.
-  - `+mystery-pack` «Пак із випадковим вмістом у магазині» · game-logic/economy · 🌱.
-  - `+timed-board-half-score` «Таймова дошка: кінець часу — половина очок» · game-logic/score · 🌱.
+  - `+base-times-mult` «Рахунок = база × множник з плиток і карт» · game-logic/score · 🌳 · слоти {add_mult, x_mult, retrigger}.
+  - `+board-carries-over` «Слова лишаються на полі між раундами» · game-logic/economy · ☘️.
+  - `+virus-tile` «Мутація, що поширюється сусідніми плитками» · entities/state · 🌳.
+  - `+tile-retrigger` «Плитка спрацьовує ще раз» · game-logic/score · ☘️.
+  - `+word-length-levels` «Рівень бази для кожної довжини слова» · game-logic/score · ☘️ (як «руки» Balatro).
+  - `+round-trophies` «Трофеї за пройдені раунди 3 / 6 / 9» · levels/progression · ☘️.
+  - `+negative-score-mode` «Режим, де ціль — мінусовий рахунок» · game-logic/score · 🌳.
+  - `+mystery-pack` «Пак із випадковим вмістом у магазині» · game-logic/economy · ☘️.
+  - `+timed-board-half-score` «Таймова дошка: кінець часу — половина очок» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:round_start` — початок раунду (добір до повної руки).

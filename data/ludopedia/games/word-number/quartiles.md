@@ -94,22 +94,22 @@ date: 2026-11-09
 - **Осі варіацій:** одиниця плитки (літера / склад / слово) · суміжність (шлях по сусідах / будь-які плитки) · очки (за літери / за плитки експоненційно) · ціль (усі слова / поріг рангу / спецслова-розбиття).
 
 ## Цікавинки для курсу
-- Очки 2^(n−1) за кількість плиток і бонус за повне розбиття — 🌱.
+- Очки 2^(n−1) за кількість плиток і бонус за повне розбиття — ☘️.
 - Розбиття 20 фрагментів на 5 квартилів як точне покриття; генератор, де кожна плитка в рівно одному квартилі — 🥈.
-- Перебір усіх слів з 1–4 плиток зі словника (перестановки ≤ 20·19·18·17) для списку відповідей і кількості «лишилось» — 📎.
-- Якорення знайдених груп і shuffle лише решти — 🌱.
-- Reveal зі штрафом для серії: стан «пазл зарахований / ні» — 🌱.
+- Перебір усіх слів з 1–4 плиток зі словника (перестановки ≤ 20·19·18·17) для списку відповідей і кількості «лишилось» — 🌳.
+- Якорення знайдених груп і shuffle лише решти — ☘️.
+- Reveal зі штрафом для серії: стан «пазл зарахований / ні» — ☘️.
 
 ## Мапа на каталог
 - Є: `daily-puzzle` · `word-validation` · `cell-click` ↔ тап по плитці · `drag-drop-piece` ↔ перестановка в слові · `selection-highlight` · `keep-playing-after-win` ↔ після Expert · `remaining-counter` ↔ скільки слів лишилось · `goal-counter` ↔ до наступного рангу · `streak-stats` · `stats-window` · `leaderboard` · `tutorial-window` · `puzzle-select` · `save-progress` · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+fragment-tiles` «Плитки-фрагменти з кількох літер» · entities/state · 🌱.
-  - `+tile-count-scoring` «Очки за кількість плиток у слові (1/2/4/8)» · game-logic/score · 🌱 · слоти {table}.
-  - `+full-set-bonus` «Бонус за знаходження всіх спецслів» · game-logic/score · 🌱.
-  - `+rank-thresholds` «Ранги за порогами очок у пазлі» · game-logic/win · 🌱 · слоти {thresholds}.
+  - `+fragment-tiles` «Плитки-фрагменти з кількох літер» · entities/state · ☘️.
+  - `+tile-count-scoring` «Очки за кількість плиток у слові (1/2/4/8)» · game-logic/score · ☘️ · слоти {table}.
+  - `+full-set-bonus` «Бонус за знаходження всіх спецслів» · game-logic/score · ☘️.
+  - `+rank-thresholds` «Ранги за порогами очок у пазлі» · game-logic/win · ☘️ · слоти {thresholds}.
   - `+found-words-list` — див. [squaredle.md](squaredle.md); `+shuffle-board` — див. [nyt-connections.md](nyt-connections.md).
-  - `+found-group-anchor` «Знайдена група фіксується рядом поля» · interface/hud · 🌱.
-  - `+reveal-solution` — див. [nyt-digits.md](nyt-digits.md); `+reveal-voids-streak` «Reveal до порогу не зараховує пазл» · interface/results · 🌱.
+  - `+found-group-anchor` «Знайдена група фіксується рядом поля» · interface/hud · ☘️.
+  - `+reveal-solution` — див. [nyt-digits.md](nyt-digits.md); `+reveal-voids-streak` «Reveal до порогу не зараховує пазл» · interface/results · ☘️.
 
 ## Пропозиції до словників
 - `+cond:in_puzzle_list` — слово є в кураторському списку відповідей пазла (вужче за словник).

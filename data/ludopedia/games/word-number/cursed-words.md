@@ -143,23 +143,23 @@ date: 2026-11-19
 ## Цікавинки для курсу
 - «Куди можна далі» як поліморфна функція типу плитки: сусід / будь-куди / хід шахової фігури / тор — 🥉.
 - Перевірка слова з джокерами «?» і позиційними числами, коли гра сама підбирає справжнє слово (шаблон по trie) — 🥈.
-- Конвеєр підрахунку «пін → стікери → штампи → бос» зі слотами, порядок яких змінює результат (Chain of Responsibility) — 📎.
-- Покерні комбінації серед плиток слова, позиції не важливі, карти можна ділити між комбінаціями — 📎.
+- Конвеєр підрахунку «пін → стікери → штампи → бос» зі слотами, порядок яких змінює результат (Chain of Responsibility) — 🌳.
+- Покерні комбінації серед плиток слова, позиції не важливі, карти можна ділити між комбінаціями — 🌳.
 - Cursedle: відгук Wordle на 2D-сітці з кольором «поруч із розвʼязком» — 🥉.
-- Боси як плагіни правил з параметром етапу (розмір сітки, довжина слова, scatter) — 🥉 за систему, кожен бос 🌱.
-- Генерація сітки за частотами літер + scatter особливих плиток зі шансами (1 % джокер, 9 % масть; предмети 1 / 9 / 90 %) — 📎.
+- Боси як плагіни правил з параметром етапу (розмір сітки, довжина слова, scatter) — 🥉 за систему, кожен бос ☘️.
+- Генерація сітки за частотами літер + scatter особливих плиток зі шансами (1 % джокер, 9 % масть; предмети 1 / 9 / 90 %) — 🌳.
 
 ## Мапа на каталог
 - Є: `word-validation` ↔ словник 4 мов · `path-drawing` ↔ шлях слова мишею · `round-currency` ↔ $ · `shop-between-levels` + `shop-window` ↔ магазин після зустрічі · `shop-buyback` ↔ продаж предметів · `run-relics` ↔ стікери, штампи, пін · `in-round-upgrades` ↔ рівні стікерів · `sequential-levels` ↔ 5 етапів · `difficulty-levels` ↔ корони · `daily-puzzle` ↔ Cursedle · `piece-move-patterns` + `piece-capture` + `en-passant` ↔ шахові прокляття · `wrap-edges` ↔ Hungry Snake · `weighted-spawn` ↔ частоти літер і рідкості предметів · `character-select` · `achievements-window` · `game-screen` · `end-screen` · `language-picker`.
 - **Нема** → пропозиції карток:
   - `+path-trace-word`, `+letter-value-scoring`, `+target-score-rounds`, `+boss-fight`, `+wildcard-tile`, `+poker-hand-eval`, `+shop-reroll`, `+ascension-levels`, `+meta-unlocks`, `+special-letter-tiles`, `+letter-feedback` — уже пропоновані корпусом (Boggle, Wordatro, Balatro-подібні).
   - `+chess-move-path` «Наступна клітина шляху — ходом шахової фігури» · game-logic/constraints · 🥉 · слоти {pieces: p,h,b,r,q,k; take: on}.
-  - `+positional-wildcard` «Джокер лише на N-й позиції слова» · game-logic/constraints · 🌱 · слот {range: 1–8, fractions: on}.
-  - `+scatter-tiles` «Розкидати особливі плитки на нову сітку» · levels/generation · 🌱 · слоти {kind, count}.
-  - `+effect-order-slots` «Слоти модифікаторів: порядок = черга застосування» · game-logic/score · 📎 · слот {slots: 5}.
-  - `+adjacency-feedback` «Відгук "не в розвʼязку, але поруч"» · game-logic/constraints · 📎.
-  - `+unused-turns-payout` «Невикористані спроби → гроші» · game-logic/economy · 🌱.
-  - `+challenge-runs` «Забіг-виклик з модифікатором правил і заданим набором» · game-logic/difficulty · 📎.
+  - `+positional-wildcard` «Джокер лише на N-й позиції слова» · game-logic/constraints · ☘️ · слот {range: 1–8, fractions: on}.
+  - `+scatter-tiles` «Розкидати особливі плитки на нову сітку» · levels/generation · ☘️ · слоти {kind, count}.
+  - `+effect-order-slots` «Слоти модифікаторів: порядок = черга застосування» · game-logic/score · 🌳 · слот {slots: 5}.
+  - `+adjacency-feedback` «Відгук "не в розвʼязку, але поруч"» · game-logic/constraints · 🌳.
+  - `+unused-turns-payout` «Невикористані спроби → гроші» · game-logic/economy · ☘️.
+  - `+challenge-runs` «Забіг-виклик з модифікатором правил і заданим набором» · game-logic/difficulty · 🌳.
 
 ## Пропозиції до словників
 - `+cond:chess_move` — клітина досяжна ходом фігури з попередньої плитки (Cursed Words; Knight Time — для всіх плиток).

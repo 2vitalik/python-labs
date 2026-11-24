@@ -122,7 +122,7 @@ Zachtronics-пазл про хакінг 1997 року: гравець пише 
 - Інтерпретатор EXA-асемблера (`COPY`, арифметика, `TEST/TJMP/FJMP`, мітки) — 🥉.
 - Мережа хостів-сіток з лінками і місткістю: `LINK` не проходить у повний хост — 🥈.
 - `REPL` — агент копіює себе з іншої мітки; дерево процесів, що росте експоненційно — 🥈.
-- Файл у руці з курсором `F`, `SEEK`, `TEST EOF` — модель «рука + стрічка» — 📎.
+- Файл у руці з курсором `F`, `SEEK`, `TEST EOF` — модель «рука + стрічка» — 🌳.
 - Канал `M` з global/local і блокуванням до читача — 🥇 (рандеву між довільними агентами).
 - Перевірка на 100 випадкових сценаріях + метрики cycles/size/activity — 🥉.
 - Цілі як дані (`requireMoveFile`, `requireDeleteFile`, таблиця I/O) — редактор пазлів через API — 🥈.
@@ -133,13 +133,13 @@ Zachtronics-пазл про хакінг 1997 року: гравець пише 
 - **Нема** → пропозиції карток:
   - `+swarm-separate-programs`, `+port-blocking-message`, `+io-test-streams`, `+random-test-cases`, `+solution-metrics`, `+metric-histograms`, `+solitaire-minigame`, `+sandbox-mode`, `+printed-manual`, `+runtime-error-stop` — уже пропоновані в сімʼї.
   - `+self-replicating-agent` «Агент копіює себе з іншої точки програми» · game-logic/program · 🥈.
-  - `+agent-kill` «Агент знищує іншого агента в тій самій зоні» · entities/combat · 📎.
+  - `+agent-kill` «Агент знищує іншого агента в тій самій зоні» · entities/combat · 🌳.
   - `+host-network-links` «Граф кімнат-сіток з нумерованими лінками» · levels/structure · 🥈.
-  - `+cell-capacity-host` «Зона з місткістю: не ввійти в повну» · entities/legality · 📎.
-  - `+held-file-cursor` «Предмет у руці — список значень з курсором» · entities/state · 📎.
+  - `+cell-capacity-host` «Зона з місткістю: не ввійти в повну» · entities/legality · 🌳.
+  - `+held-file-cursor` «Предмет у руці — список значень з курсором» · entities/state · 🌳.
   - `+local-global-channel` «Канал повідомлень з режимом local/global» · game-logic/program · 🥈.
-  - `+hardware-registers` «Регістри-пристрої: запис керує світом» · entities/interact · 📎.
-  - `+leave-no-trace` «Ціль: наприкінці не лишити своїх сутностей» · game-logic/win · 🌱.
+  - `+hardware-registers` «Регістри-пристрої: запис керує світом» · entities/interact · 🌳.
+  - `+leave-no-trace` «Ціль: наприкінці не лишити своїх сутностей» · game-logic/win · ☘️.
   - `+agent-battle` «Дві програми в спільній мережі за бали» · game-logic/opponent · 🥇.
   - `+puzzle-scripting-api` «Пазл описується скриптом з API» · levels/editor · 🥈.
 

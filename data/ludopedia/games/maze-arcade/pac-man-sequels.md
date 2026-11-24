@@ -122,32 +122,32 @@ Pac-Man 99:
 - **Осі варіацій:** камера (весь лабіринт / скрол / похилий вид); ухилення (лише маневр / стрибок / стрибок проти стрибунів); хто привиди (AI / люди з обмеженим оглядом); як суперники шкодять одне одному (спільне поле / сміття в чуже поле / ворота між полями).
 
 ## Цікавинки для курсу
-- Скрол лабіринту ширшого за екран — `player-camera` на клітинному полі — 🌱.
-- Бонус, що перетворює клітини на шляху і руйнує ціль, — 📎 (агент з таймером намірів).
-- Стрибок з «висотою», яку перевіряє зіткнення, і вороги-стрибуни, що його нейтралізують, — 📎.
+- Скрол лабіринту ширшого за екран — `player-camera` на клітинному полі — ☘️.
+- Бонус, що перетворює клітини на шляху і руйнує ціль, — 🌳 (агент з таймером намірів).
+- Стрибок з «висотою», яку перевіряє зіткнення, і вороги-стрибуни, що його нейтралізують, — 🌳.
 - Асиметрична інформація: двоє бачать одне поле по-різному (коло огляду для привидів) — 🥈 (два рендери одного стану).
-- «Хто впіймав — той Пекмен»: роль переходить переможцеві раунду — 📎.
+- «Хто впіймав — той Пекмен»: роль переходить переможцеві раунду — 🌳.
 - Джамери + вибір стратегії цілі — 🥈 (атаки між полями, черга сміття, вибір отримувача).
-- Сплячі привиди-потяг: збір сутностей у ланцюжок за ватажком — 📎.
+- Сплячі привиди-потяг: збір сутностей у ланцюжок за ватажком — 🌳.
 
 ## Мапа на каталог
 - Є: `move-auto` · `collect-all` · `touch-death` · `temporary-modes` · `player-camera` (Jr., Pac-Mania) · `wrap-edges` (Pac-Mania; у Jr. навмисно нема) · `fog-of-war` (Vs., для привидів) · `garbage-attack` + `simultaneous-versus` (99) · `online-multiplayer` · `hot-seat` (Vs.: кілька людей за одним TV) · `match-setup` · `mode-select`.
 - **Нема** → пропозиції карток:
-  - `+scrolling-maze` «Лабіринт ширший за екран» · interface/render · 🌱 (дитина `player-camera`).
-  - `+bonus-upgrades-dots` «Бонус змінює клітини на своєму шляху» · entities/interact · 📎.
-  - `+bonus-destroys-powerup` «Бонус знищує посилення, якщо не встигнути» · entities/interact · 📎.
-  - `+jump-over-enemy` «Стрибок над ворогом» · entities/move · 📎 · слот {duration}.
-  - `+jump-decay-timer` «Стрибок слабшає, якщо затягнути рівень» · game-logic/difficulty · 🌱.
-  - `+enemy-jump-classes` «Вороги, що стрибають у відповідь» · entities/move · 📎.
-  - `+colored-power-pellets` «Різні посилення: ×2 очок / швидкість» · entities/state · 🌱.
+  - `+scrolling-maze` «Лабіринт ширший за екран» · interface/render · ☘️ (дитина `player-camera`).
+  - `+bonus-upgrades-dots` «Бонус змінює клітини на своєму шляху» · entities/interact · 🌳.
+  - `+bonus-destroys-powerup` «Бонус знищує посилення, якщо не встигнути» · entities/interact · 🌳.
+  - `+jump-over-enemy` «Стрибок над ворогом» · entities/move · 🌳 · слот {duration}.
+  - `+jump-decay-timer` «Стрибок слабшає, якщо затягнути рівень» · game-logic/difficulty · ☘️.
+  - `+enemy-jump-classes` «Вороги, що стрибають у відповідь» · entities/move · 🌳.
+  - `+colored-power-pellets` «Різні посилення: ×2 очок / швидкість» · entities/state · ☘️.
   - `+asymmetric-roles` «Один гравець проти кількох з різними правилами» · game-logic/opponent · 🥈.
-  - `+catcher-swaps-role` «Хто впіймав — міняється роллю» · game-logic/opponent · 📎.
-  - `+limited-vision-radius` «Гравець бачить лише коло навколо своєї сутності» · interface/render · 📎 (дитина `fog-of-war`).
-  - `+neutral-ghost-tagging` «Нейтральна сутність переходить на бік того, хто торкнувся» · entities/interact · 📎.
+  - `+catcher-swaps-role` «Хто впіймав — міняється роллю» · game-logic/opponent · 🌳.
+  - `+limited-vision-radius` «Гравець бачить лише коло навколо своєї сутності» · interface/render · 🌳 (дитина `fog-of-war`).
+  - `+neutral-ghost-tagging` «Нейтральна сутність переходить на бік того, хто торкнувся» · entities/interact · 🌳.
   - `+jammer-attack` «Ворог-джамер у поле суперника» · game-logic/opponent · 🥈 (дитина `garbage-attack`).
-  - `+sleeping-ghost-train` «Сутності збираються в ланцюжок» · entities/move · 📎.
-  - `+attack-target-strategy` «Стратегія вибору цілі атак» · game-logic/opponent · 📎.
-  - `+powerup-choice-while-powered` «Обране посилення діє лише під енерджайзером» · entities/state · 🌱.
+  - `+sleeping-ghost-train` «Сутності збираються в ланцюжок» · entities/move · 🌳.
+  - `+attack-target-strategy` «Стратегія вибору цілі атак» · game-logic/opponent · 🌳.
+  - `+powerup-choice-while-powered` «Обране посилення діє лише під енерджайзером» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:jump` — сутність відірвалась від поля (стрибок як подія); `+cond:airborne` — у повітрі (чи можна замінити `state(a, airborne)` — питання куратору).

@@ -107,22 +107,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Order reader → диспенсери: подія замовлення запускає видачу рівно потрібної порції — 🥉 (подієва маршрутизація, а не безперервний потік).
-- Рука з напрямом прямо/ліворуч/праворуч і фільтром — 📎.
-- Асемблер, що чекає на повний набір частин рецепта — 📎 (мультимножина на вході).
+- Рука з напрямом прямо/ліворуч/праворуч і фільтром — 🌳.
+- Асемблер, що чекає на повний набір частин рецепта — 🌳 (мультимножина на вході).
 - Енергетичний бюджет: швидкість конвеєра й режим машини ↔ споживання, блекаут — 🥉.
 - Фаза побудови + запуск симуляції з «пробним замовленням» — 🥉.
-- Перевірка конфігурації перед запуском (червоні трикутники) — 🌱.
-- Оцінка рівня: обовʼязкова квота + опційні цілі — 🌱.
+- Перевірка конфігурації перед запуском (червоні трикутники) — ☘️.
+- Оцінка рівня: обовʼязкова квота + опційні цілі — ☘️.
 
 ## Мапа на каталог
 - Є: `row-conveyor` (конвеєр) · `orientation-state` (напрям руки/машини) · `impassable-cells` · `multi-cell-size` (?) · `cell-click` / `drag-drop-piece` / `hover-highlight` · `round-currency` (бюджет) · `collect-quota` (квота замовлень) · `time-out` (термін замовлення) · `sequential-levels` / `level-unlock` / `level-select` · `objective-text` · `status-panel` · `highlights` (трикутники) · `game-pause` · `save-progress` · `interaction-table` (машина × інгредієнт) · `cell-transform` (сире → готове).
 - **Нема** → пропозиції карток:
   - `+order-reader-routing` «Замовлення запускає видачу порції» · game-logic/program · 🥉 · слоти {recipe, amounts}.
   - `+power-budget-blackout` «Енергія від швидкості машин, блекаут» · game-logic/economy · 🥉.
-  - `+machine-power-mode` «Режим машини: швидко / звичайно / економно» · entities/state · 🌱.
-  - `+build-budget` «Бюджет на побудову рівня» · game-logic/economy · 🌱.
-  - `+optional-level-targets` «Обовʼязкова ціль + опційні» · game-logic/win · 🌱.
-  - `+simulate-order` «Пробний запуск однієї події» · game-logic/history · 📎.
+  - `+machine-power-mode` «Режим машини: швидко / звичайно / економно» · entities/state · ☘️.
+  - `+build-budget` «Бюджет на побудову рівня» · game-logic/economy · ☘️.
+  - `+optional-level-targets` «Обовʼязкова ціль + опційні» · game-logic/win · ☘️.
+  - `+simulate-order` «Пробний запуск однієї події» · game-logic/history · 🌳.
   - `+test-kitchen-blueprints` «Пісочниця → блюпринт у кампанію» · levels/editor · 🥉.
   - `+item-transfer-grabber`, `+filter-by-sample`, `+recipe-combine` — як у `plateup`.
 

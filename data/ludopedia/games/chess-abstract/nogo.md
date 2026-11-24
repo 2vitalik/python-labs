@@ -80,7 +80,7 @@ date: 2026-11-09
 - Інкрементальні дихання (union-find груп, лічильники) замість повного перерахунку — 🥈.
 - AI: MCTS з випадковими доігровками (BobNoGo — патч до рушія го Fuego) — 🥇.
 - Розвʼязувач малих дошок (3×3 … 3×N) з таблицею транспозицій і симетріями — 🥇; аналіз сум регіонів (теорія комбінаторних ігор) — 👑.
-- HUD «скільки легальних ходів у кожного» як підказка, хто виграє ендшпіль — 📎.
+- HUD «скільки легальних ходів у кожного» як підказка, хто виграє ендшпіль — 🌳.
 
 ## Мапа на каталог
 - Є: `cursor-place` ↔ камінь на вільний пункт · `no-moves-left` ↔ без ходу — поразка · `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-minimax`, `level-solver` · `connectivity-check` ↔ групи через BFS · `cell-click`, `hover-highlight`, `legal-move-highlight`, `last-move-highlight` · `field-size-picker` · `game-screen`, `main-menu`, `end-screen`, `help-window` · `undo-step`, `state-as-data`, `unit-tests`.

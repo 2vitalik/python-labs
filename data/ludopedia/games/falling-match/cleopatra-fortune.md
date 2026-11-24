@@ -103,24 +103,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Обведення: 4-звʼязна заливка від скарбу крізь не-камені; дійшла до відкритого верху колодязя → не замкнено; діагональні камені «тримають» стіну самі собою — 🥉 (flood fill + правильне визначення «зовні»).
-- Мумія-супутник: зникає лише в області, де є хоч один скарб — 📎 (умова на вміст області).
+- Мумія-супутник: зникає лише в області, де є хоч один скарб — 🌳 (умова на вміст області).
 - Порядок фаз «падіння → обведення → лінії → знову» з перезапуском після кожного очищення — 🥉 (стан-машина з пріоритетом перевірок).
-- Пірамідний камінь: стерти з поля тип, на який упав — 🌱.
-- Ланцюг ×2 за крок + бонус за ≥5 + стеля лічильника — 📎 (переповнення, counter stop).
+- Пірамідний камінь: стерти з поля тип, на який упав — ☘️.
+- Ланцюг ×2 за крок + бонус за ≥5 + стеля лічильника — 🌳 (переповнення, counter stop).
 - Mystery Mode: задане поле й послідовність, розвʼязувач порядку ходів для цілі «ланцюг N» — 🥇.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `multi-cell-size` (великі камені, труни, мумії 2 клітини) · `piece-rotate-flip` · `line-match-clear` (ряд одного типу) · `chain-reaction` · `combo-multiplier` (×2 за крок) · `event-points` · `progress-acceleration` (рівні 1–99) · `next-queue` · `score-records` · `simultaneous-versus` + `garbage-attack` · `end-screen` · `game-over-continue` · `mode-select` · `level-bank` (Mystery з позначками) · `rewind` · `save-game` (quick save) · `game-settings`.
 - **Нема** → пропозиції карток:
   - `+enclosure-clear` «Обведення стирає вміст області» · entities/interact · 🥉 · слоти {walls: stone+border, diagonal: yes, gaps: allowed}.
-  - `+companion-clear` «Блок зникає лише разом із блоком-напарником в області» · entities/interact · 📎 — мумія й скарб.
-  - `+clear-phase-order` «Кілька перевірок очищення з пріоритетом і перезапуском» · game-logic/score · 📎.
-  - `+color-clear-special` «Спецблок стирає всі блоки одного типу» · entities/interact · 🌱 — пірамідний камінь.
-  - `+all-clear-bonus` «Бонус за порожнє поле» · game-logic/score · 🌱 — perfect = рівень × 5000.
-  - `+split-on-landing` «Фігура розпадається на блоки після приземлення» · entities/move · 📎.
-  - `+chain-bonus-threshold` «Разовий бонус за ланцюг ≥ N» · game-logic/score · 🌱.
-  - `+portrait-reward` «Картинка-нагорода за подію» · interface/menus · 🌱.
-  - `+gauge-item-block` «Шкала за кольором кладе предмет у NEXT» · game-logic/economy · 📎 — Plus.
+  - `+companion-clear` «Блок зникає лише разом із блоком-напарником в області» · entities/interact · 🌳 — мумія й скарб.
+  - `+clear-phase-order` «Кілька перевірок очищення з пріоритетом і перезапуском» · game-logic/score · 🌳.
+  - `+color-clear-special` «Спецблок стирає всі блоки одного типу» · entities/interact · ☘️ — пірамідний камінь.
+  - `+all-clear-bonus` «Бонус за порожнє поле» · game-logic/score · ☘️ — perfect = рівень × 5000.
+  - `+split-on-landing` «Фігура розпадається на блоки після приземлення» · entities/move · 🌳.
+  - `+chain-bonus-threshold` «Разовий бонус за ланцюг ≥ N» · game-logic/score · ☘️.
+  - `+portrait-reward` «Картинка-нагорода за подію» · interface/menus · ☘️.
+  - `+gauge-item-block` «Шкала за кольором кладе предмет у NEXT» · game-logic/economy · 🌳 — Plus.
 
 ## Пропозиції до словників
 - `+cond:enclosed` — область навколо сутності повністю обведена стінами заданого типу (тут: камені + стінки колодязя, діагоналі замикають); підтверджую 🔥 (Hnefatafl, Rampart).

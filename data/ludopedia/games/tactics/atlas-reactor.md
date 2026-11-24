@@ -114,27 +114,27 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Фазова розвʼязка одночасних наказів: зібрати накази, відсортувати за фазою, у фазі застосувати всі разом — 🥈.
-- Відкидання скасовує запланований рух — один прапорець, що змінює всю тактику — 🌱.
-- «Мертвий доживає до кінця своєї дії» — розділення розрахунку і показу (логіка vs анімація) — 📎.
-- Таймер планування з тайм-банком — 🌱.
-- Камуфляж-клітини з групами (вороги в одній групі бачать одне одного) і статус Revealed — 📎.
-- Бюджет модів (≤10, ≤1 на здібність) як валідація лоадауту — 🌱.
+- Відкидання скасовує запланований рух — один прапорець, що змінює всю тактику — ☘️.
+- «Мертвий доживає до кінця своєї дії» — розділення розрахунку і показу (логіка vs анімація) — 🌳.
+- Таймер планування з тайм-банком — ☘️.
+- Камуфляж-клітини з групами (вороги в одній групі бачать одне одного) і статус Revealed — 🌳.
+- Бюджет модів (≤10, ≤1 на здібність) як валідація лоадауту — ☘️.
 
 ## Мапа на каталог
 - Є: `online-multiplayer` · `ai-opponent` (боти) · `lobby-window` · `match-setup` (кастом) · `rating-system` (ранкед) · `character-select` · `fog-of-war` (спільний огляд) · `line-of-sight-attack` · `path-preview` · `threat-range` (дуги атак) · `move-timer` (20 с) · `respawn` · `hp-damage` · `status-effects` · `item-pickup` + `spawn-points` (пади пауер-апів) · `shop-window` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+phase-resolution-order` «Розвʼязка одночасних наказів фазами за типом дії» · game-logic/turns · 🥈 · слот {phases: list}.
-  - `+knockback-cancels-move` «Відкинутий втрачає рух цього ходу» · entities/move · 🌱.
-  - `+dash-dodge` «Ривок до фази атаки як ухилення» · entities/move · 📎.
-  - `+sprint-no-action` «Без дії — довший рух» · game-logic/turns · 🌱.
-  - `+camouflage-brush` «Клітини-невидимки з групами огляду» · interface/render · 📎.
-  - `+shared-vision` / `+last-seen-ghost` «Спільний огляд команди і маркер останнього місця» · interface/render · 📎.
-  - `+energy-ultimate` «Ультимейт за енергію від влучань» · entities/state · 🌱.
-  - `+catalyst-once-per-match` «Три одноразові бонуси на матч, ≤1 за раунд» · game-logic/economy · 🌱.
-  - `+ability-mods-budget` «Моди здібностей з бюджетом» · interface/menus · 📎.
-  - `+kill-race-win` / `+overtime-sudden-death` «До N вбивств, ліміт раундів, овертайм» · game-logic/win · 🌱.
-  - `+time-bank` «Тайм-банк понад таймер ходу» · game-logic/opponent · 🌱.
-  - `+teammate-plan-preview` «Видно плани тіммейтів до розвʼязки» · interface/hud · 📎.
+  - `+knockback-cancels-move` «Відкинутий втрачає рух цього ходу» · entities/move · ☘️.
+  - `+dash-dodge` «Ривок до фази атаки як ухилення» · entities/move · 🌳.
+  - `+sprint-no-action` «Без дії — довший рух» · game-logic/turns · ☘️.
+  - `+camouflage-brush` «Клітини-невидимки з групами огляду» · interface/render · 🌳.
+  - `+shared-vision` / `+last-seen-ghost` «Спільний огляд команди і маркер останнього місця» · interface/render · 🌳.
+  - `+energy-ultimate` «Ультимейт за енергію від влучань» · entities/state · ☘️.
+  - `+catalyst-once-per-match` «Три одноразові бонуси на матч, ≤1 за раунд» · game-logic/economy · ☘️.
+  - `+ability-mods-budget` «Моди здібностей з бюджетом» · interface/menus · 🌳.
+  - `+kill-race-win` / `+overtime-sudden-death` «До N вбивств, ліміт раундів, овертайм» · game-logic/win · ☘️.
+  - `+time-bank` «Тайм-банк понад таймер ходу» · game-logic/opponent · ☘️.
+  - `+teammate-plan-preview` «Видно плани тіммейтів до розвʼязки» · interface/hud · 🌳.
   - `+simultaneous-turns` / `+knockback` / `+cover-system` / `+free-actions` / `+trap-delayed` / `+body-block` / `+cooldown-ability` / `+draft-mode` — уже в корпусі або дрібні.
 
 ## Пропозиції до словників

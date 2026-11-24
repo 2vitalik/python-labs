@@ -98,27 +98,27 @@ Strands:
 - **Осі варіацій:** що групуємо (слова / емодзі / числа) · розмір групи й кількість груп · бюджет помилок (4 / без ліміту + підказки) · фідбек близькості («One away» / нічого) · просторове обмеження (нема в Connections / шлях суміжності в Strands).
 
 ## Цікавинки для курсу
-- Connections: розбиття 16 на 4×4 з перевіркою четвірки, «One away», «Already guessed», ліміт помилок — 🌱 (усе з даних головоломки).
-- Shuffle і стиснення поля після кожної групи (переукладання) — 🌱.
-- Share-сітка кольорів у порядку спроб + серії — 📎.
+- Connections: розбиття 16 на 4×4 з перевіркою четвірки, «One away», «Already guessed», ліміт помилок — ☘️ (усе з даних головоломки).
+- Shuffle і стиснення поля після кожної групи (переукладання) — ☘️.
+- Share-сітка кольорів у порядку спроб + серії — 🌳.
 - Strands: трасування слова по 8-суміжних клітинах без повтору клітини — 🥉.
-- Лічильник підказки за нетемні слова (словник + «3 → 1 підказка») — 📎.
-- Перевірка спанграми (шлях торкається протилежних країв) — 🌱.
+- Лічильник підказки за нетемні слова (словник + «3 → 1 підказка») — 🌳.
+- Перевірка спанграми (шлях торкається протилежних країв) — ☘️.
 - Генератор Strands: покрити 6×8 непересічними шляхами-словами заданої теми — 👑 (дитина `unique-puzzle-generation`, задача точного покриття).
 
 ## Мапа на каталог
 - Є: `daily-puzzle` · `cell-click` ↔ виділення плиток · `completion-detection` ↔ 4 групи / всі слова · `profile-stats` · `level-bank` ↔ архів · `end-screen` · `game-screen` · `help-window` · `event-effects` ↔ злітання групи, трясіння на помилці.
 - **Нема** → пропозиції карток:
-  - `+group-partition` «Розбити набір на приховані групи» · game-logic/win · 📎 · слоти {groups: 4, size: 4}.
-  - `+mistake-limit` «Ліміт помилок» · game-logic/lose · 🌱 · слоти {mistakes: 4} (близька до `wrong-mark-lose`).
-  - `+near-miss-hint` «Підказка близькості (One away)» · game-logic/constraints · 🌱.
-  - `+shuffle-board` «Перемішати розкладку» · interface/input · 🌱.
-  - `+difficulty-tiers` «Кольорові рівні складності груп» · interface/hud · 🌱.
+  - `+group-partition` «Розбити набір на приховані групи» · game-logic/win · 🌳 · слоти {groups: 4, size: 4}.
+  - `+mistake-limit` «Ліміт помилок» · game-logic/lose · ☘️ · слоти {mistakes: 4} (близька до `wrong-mark-lose`).
+  - `+near-miss-hint` «Підказка близькості (One away)» · game-logic/constraints · ☘️.
+  - `+shuffle-board` «Перемішати розкладку» · interface/input · ☘️.
+  - `+difficulty-tiers` «Кольорові рівні складності груп» · interface/hud · ☘️.
   - `+share-result`, `+streak-stats` — див. wordle.md.
   - `+path-trace-word` «Слово трасуванням по суміжних клітинах» · interface/input · 🥉 · слоти {adjacency: 4|8} — Strands, Boggle.
   - `+exact-cover-words` «Слова покривають усе поле без перетинів» · game-logic/constraints · 🥉.
-  - `+hint-meter` «Підказка, зароблена побічними діями» · game-logic/difficulty · 📎 · слоти {cost: 3}.
-  - `+spanning-word` «Слово-перетин від краю до краю» · game-logic/constraints · 🌱.
+  - `+hint-meter` «Підказка, зароблена побічними діями» · game-logic/difficulty · 🌳 · слоти {cost: 3}.
+  - `+spanning-word` «Слово-перетин від краю до краю» · game-logic/constraints · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:input` — tap / submit / shuffle / drag-path / hint.

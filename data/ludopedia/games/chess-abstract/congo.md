@@ -112,18 +112,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Сім патернів тварин як дані (крок/стрибок, хід ≠ взяття) — 🥉.
-- Замок як зона, що обмежує одну фігуру — 🌱.
-- Утоплення з відкладеною смертю: стан «мокрий» з лічильником ходів, виняток для крокодила й мавпи — 📎.
+- Замок як зона, що обмежує одну фігуру — ☘️.
+- Утоплення з відкладеною смертю: стан «мокрий» з лічильником ходів, виняток для крокодила й мавпи — 🌳.
 - Мавпа: серія стрибків зі зміною напрямку, кожного ворога раз, зняття наприкінці — 🥉 (DFS по варіантах серії).
-- Лев бʼє лева «на льоту» через ріку — 🌱 поверх перевірки лінії.
+- Лев бʼє лева «на льоту» через ріку — ☘️ поверх перевірки лінії.
 - AI для Congo: оцінка без шаху (лева можна підставити) — 🥈.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `piece-capture` · `pawn-promotion` ↔ суперпішак · `legal-move-highlight` · `drag-drop-piece` · `cell-click` · `hot-seat` · `ai-opponent` · `floor-types` ↔ ріка · `environment-death` ↔ утоплення · `move-notation` · `game-screen` · `end-screen` · `help-window` · `codex-window` ↔ довідник тварин.
 - **Нема** → пропозиції карток:
-  - `+delayed-drowning` «Клітина вбиває, якщо лишився на ній довше одного ходу» · entities/death · 📎 · слоти {grace_turns: 1|2, immune: [crocodile]}.
-  - `+zone-bound-move` «Фігура не може покинути свою зону» · entities/legality · 🌱 — замок лева, палац сянці.
-  - `+river-board` «Ріка посеред дошки змінює ходи фігур» · entities/legality · 📎 — Congo, сянці, Jungle.
+  - `+delayed-drowning` «Клітина вбиває, якщо лишився на ній довше одного ходу» · entities/death · 🌳 · слоти {grace_turns: 1|2, immune: [crocodile]}.
+  - `+zone-bound-move` «Фігура не може покинути свою зону» · entities/legality · ☘️ — замок лева, палац сянці.
+  - `+river-board` «Ріка посеред дошки змінює ходи фігур» · entities/legality · 🌳 — Congo, сянці, Jungle.
   - `+king-capture-win`, `+palace-zone`, `+facing-kings`, `+multi-jump`, `+blockable-leap` — див. [chess-rule-twists.md](chess-rule-twists.md), [xiangqi.md](xiangqi.md), [checkers.md](checkers.md).
 
 ## Пропозиції до словників

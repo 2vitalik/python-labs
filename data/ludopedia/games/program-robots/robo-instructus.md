@@ -112,7 +112,7 @@ date: 2026-11-09
 - Метрики: час у tu, розмір у вузлах AST (без літералів), кількість виконаних операцій — 🥈.
 - Lock-step двох виконавців з різною тривалістю дій (світ іде на мінімум очікуваного) — 🥇.
 - Inline-значення стеку поруч із рядком коду — 🥉.
-- Плитка-дані з абсолютним напрямком і переклад у відносний за орієнтацією — 📎.
+- Плитка-дані з абсолютним напрямком і переклад у відносний за орієнтацією — 🌳.
 
 ## Мапа на каталог
 - Є: `command-program` ↔ програма робота; `user-procedures` ↔ власні функції; `sensor-predicates` ↔ `robo_scan`/`robo_use` у розгалуженнях; `step-execution` ↔ виконання з підсвіткою; `code-editor-window`; `reach-exit`; `sequential-levels`/`level-unlock`/`level-select`; `save-progress`; `tutorial-window`, `help-window`, `achievements-window`.
@@ -121,11 +121,11 @@ date: 2026-11-09
   - `+multi-stage-validation` «Одна програма на кількох варіантах рівня» · game-logic/win · 🥈.
   - `+hidden-test-stages` «Приховані варіанти проти хардкоду» · game-logic/win · 🥉.
   - `+solution-size-metrics` «Метрики розвʼязку: час, розмір AST, операції» · game-logic/score · 🥈.
-  - `+function-unlock-progression` «Нові команди відкриваються з рівнями» · levels/progression · 📎.
+  - `+function-unlock-progression` «Нові команди відкриваються з рівнями» · levels/progression · 🌳.
   - `+inline-stack-view` «Значення змінних поруч із кодом під час виконання» · interface/hud · 🥉.
   - `+concurrent-agents-lockstep` «Два коди одночасно в lock-step» · game-logic/program · 🥇.
-  - `+location-id-api` «Клітини як id, що їх можна зберегти й порівняти» · game-logic/program · 📎.
-  - `+fall-off-edge` «Крок за край — падіння» · entities/death · 🌱.
+  - `+location-id-api` «Клітини як id, що їх можна зберегти й порівняти» · game-logic/program · 🌳.
+  - `+fall-off-edge` «Крок за край — падіння» · entities/death · ☘️.
 
 ## Пропозиції до словників
 - `+feature:multi-stage-tests` — розвʼязок перевіряють на кількох варіантах рівня.

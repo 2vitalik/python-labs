@@ -95,19 +95,19 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Дві фази «план → симуляція» з поверненням у план при невдачі — 🥉 (стан як дані, reset).
 - Одночасний рух N вагонів по тіках і виявлення зіткнень (лоб у лоб, обмін клітинами) — 🥉.
-- Перевірка порядку прибуття (черга номерів) — 🌱.
-- Стрілка, що перемикається після кожного проїзду — 📎 (класичний «toggle junction» з Trainyard).
-- Форма рейки з траєкторії drag-у (пряма/поворот/стрілка) — 📎.
+- Перевірка порядку прибуття (черга номерів) — ☘️.
+- Стрілка, що перемикається після кожного проїзду — 🌳 (класичний «toggle junction» з Trainyard).
+- Форма рейки з траєкторії drag-у (пряма/поворот/стрілка) — 🌳.
 - Розвʼязувач з лімітом рейок: перебір розміщень + симуляція — 🥇.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece`/`cell-click`/`swipe-gestures` (ввід) · `teleport-pair` (тунелі) · `impassable-cells` · `reach-exit`, `satisfy-constraints`, `completion-detection` · `sequential-levels`, `level-unlock`, `level-select` · `in-game-editor`, `editor-playtest`, `level-exchange` (Workshop) · `save-progress` · `movement-animation` · `game-screen`, `main-menu`, `settings-window`, `end-screen`.
 - **Нема** → пропозиції карток:
   - `+run-simulation` «План → запуск симуляції» · game-logic · 🥉 — спільне з Cosmic Express.
-  - `+track-budget` «Ліміт елементів, які ставить гравець» · game-logic/constraints · 🌱 · слот {pieces}.
-  - `+ordered-arrival` «Прибуття в заданому порядку» · game-logic/win · 🌱 · слот {order: by_number}.
-  - `+collision-fail` «Зіткнення/сходження зупиняє симуляцію» · game-logic/lose · 📎.
-  - `+junction-toggle` «Стрілка перемикається після проїзду» · entities/interact · 📎.
+  - `+track-budget` «Ліміт елементів, які ставить гравець» · game-logic/constraints · ☘️ · слот {pieces}.
+  - `+ordered-arrival` «Прибуття в заданому порядку» · game-logic/win · ☘️ · слот {order: by_number}.
+  - `+collision-fail` «Зіткнення/сходження зупиняє симуляцію» · game-logic/lose · 🌳.
+  - `+junction-toggle` «Стрілка перемикається після проїзду» · entities/interact · 🌳.
   - `+button-toggle` «Кнопка/важіль перемикає стан цілей» · entities/interact · 🥉 — з Chip's Challenge.
   - `+path-cut` · `+undo-redo` · `+world-map` — уже запропоновані.
 

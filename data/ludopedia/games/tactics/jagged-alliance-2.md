@@ -111,10 +111,10 @@ date: 2026-11-09
   - **час**: тільки покроково / real-time поза боєм, покроково в бою (JA2).
 
 ## Цікавинки для курсу
-- AP-пул з ціною кожної дії і частковим переносом на наступний хід — 📎.
-- Три пози: ціна зміни, ціна руху, штраф по цілі від пози й дальності — 📎.
+- AP-пул з ціною кожної дії і частковим переносом на наступний хід — 🌳.
+- Три пози: ціна зміни, ціна руху, штраф по цілі від пози й дальності — 🌳.
 - Перехоплення ходу: зупинити рух сторони, віддати хід іншому юніту, повернути — 🥈 (стек ходів).
-- Прицілювання «+10 за AP» і модифікатори шансу (поза, дальність, ніч, шок) — 📎.
+- Прицілювання «+10 за AP» і модифікатори шансу (поза, дальність, ніч, шок) — 🌳.
 - Перемикання real-time ↔ покроково за умовою «бачать один одного» — 🥉.
 - Стратегічна сітка секторів: контроль, дохід шахт, міліція — 🥈.
 
@@ -122,20 +122,20 @@ date: 2026-11-09
 - Є: `hp-damage` · `projectile-shot` + `shoot-burst` ↔ одиночний і черга · `line-of-sight-attack` · `fog-of-war` · `height-levels` ↔ дахи · `orientation-state` ↔ напрям погляду · `destructible-blocks` + `explode-area` ↔ вибухи стін і бочок · `key-and-door` ↔ замкнені двері · `inventory` + `inventory-items` + `inventory-limit` + `item-pickup` · `status-effects` ↔ кровотеча, шок, втома · `unit-xp-skills` · `ai-opponent` + `realtime-ai` · `permadeath` · `world-map` + `map-window` ↔ сектори · `shop-window` + `round-currency` ↔ Bobby Ray's і гроші · `save-multi-slot` · `difficulty-levels` · `rule-variants` ↔ Realistic / Sci-Fi · `in-game-editor` ↔ UB · `message-log`.
 - **Нема** → пропозиції карток:
   - `+action-points` (з XCOM) — тут пул AP на всі дії.
-  - `+ap-carryover` «Невитрачені AP частково переходять» · entities/combat · 🌱.
-  - `+stance-system` «Пози стоячи/присід/лежачи» · entities/combat · 📎 · слот {stand, crouch, prone}.
+  - `+ap-carryover` «Невитрачені AP частково переходять» · entities/combat · ☘️.
+  - `+stance-system` «Пози стоячи/присід/лежачи» · entities/combat · 🌳 · слот {stand, crouch, prone}.
   - `+interrupt-turn` «Перехоплення ходу» · game-logic/opponent · 🥈.
-  - `+aimed-shot-ap` «Прицілювання за AP» · entities/combat · 🌱.
-  - `+body-part-targeting` «Ціль: голова / тулуб / ноги» · entities/combat · 📎.
+  - `+aimed-shot-ap` «Прицілювання за AP» · entities/combat · ☘️.
+  - `+body-part-targeting` «Ціль: голова / тулуб / ноги» · entities/combat · 🌳.
   - `+hit-chance` (з Wesnoth/XCOM).
   - `+realtime-to-turn-switch` «Real-time до контакту, далі покроково» · game-logic/loop · 🥉.
-  - `+breath-energy` «Дихання/енергія як другий пул» · entities/combat · 🌱.
-  - `+bleeding-bandage` «Кровотеча й перевʼязка» · entities/combat · 🌱.
-  - `+merc-hiring-contracts` «Найм на контракт з оплатою за час» · progression · 📎.
-  - `+militia-training` «Навчити міліцію для захисту сектора» · progression · 📎.
+  - `+breath-energy` «Дихання/енергія як другий пул» · entities/combat · ☘️.
+  - `+bleeding-bandage` «Кровотеча й перевʼязка» · entities/combat · ☘️.
+  - `+merc-hiring-contracts` «Найм на контракт з оплатою за час» · progression · 🌳.
+  - `+militia-training` «Навчити міліцію для захисту сектора» · progression · 🌳.
   - `+sector-control-income` «Контроль секторів дає дохід» · progression · 🥉.
-  - `+merc-morale-relations` «Морал і стосунки найманців» · progression · 📎.
-  - `+mod-support` «Моди: правила в зовнішніх файлах» · meta · 📎.
+  - `+merc-morale-relations` «Морал і стосунки найманців» · progression · 🌳.
+  - `+mod-support` «Моди: правила в зовнішніх файлах» · meta · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:spotted(a, b)` — B уперше потрапив у поле зору A (старт бою, перехоплення; родич `sighted` з XCOM).

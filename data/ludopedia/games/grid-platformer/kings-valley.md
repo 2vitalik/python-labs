@@ -113,24 +113,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Таблиця поведінки ворогів «колір → стеження, роззирання, швидкість, сходи, стрибок»: один клас мумії, 5 конфігурацій — 🥉.
-- Предмет у руці блокує стрибок; кнопка дії контекстна — 📎.
+- Предмет у руці блокує стрибок; кнопка дії контекстна — 🌳.
 - Кирка як ресурс поля: яма 2×1 + шматок стіни; нерозвʼязні стани від помилки — 🥉 (детектор нерозвʼязності — 🥇).
-- Меч-снаряд, що лежить там, де впав, і повертається у гру — 📎.
-- Ростуча стіна: тригер-точка спавнить смертельну стіну, яку лише прокопати — 📎.
-- Обертові двері: одностороння клітина, що міняє бік після проходу і не пускає ворогів — 📎.
-- Два виходи «назад / вперед» з відчиненням стрибком під перемикач — 🌱.
+- Меч-снаряд, що лежить там, де впав, і повертається у гру — 🌳.
+- Ростуча стіна: тригер-точка спавнить смертельну стіну, яку лише прокопати — 🌳.
+- Обертові двері: одностороння клітина, що міняє бік після проходу і не пускає ворогів — 🌳.
+- Два виходи «назад / вперед» з відчиненням стрибком під перемикач — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` (стіна) · `player-death` · `chase-player` · `speed-per-type` · `respawn` · `spawn-points` · `dig-terrain` · `destructible-blocks` · `cell-transform` · `impassable-cells` · `one-way-cell` (обертові двері) · `button-toggle` (перемикач дверей) · `projectile-shot` (меч) · `temporary-modes` (мумія прибрана на час) · `inventory-items` · `inventory-limit` (1) · `restart-level` · `sequential-levels` · `map-window` · `level-password` · `in-game-editor` (FD) · `game-pause` · `unsolvable-states` · `player-camera` (скрол парних стадій).
 - **Нема** → пропозиції карток:
-  - `+stairs-diagonal` «Діагональні сходи» · entities/move · 📎.
-  - `+jump-fixed-height` «Стрибок на N клітин угору/дугою» · entities/move · 📎.
-  - `+single-use-tool` «Одноразовий інструмент у руці» · entities/state · 📎.
-  - `+item-blocks-jump` «Предмет у руках забирає здатність» · entities/state · 🌱.
-  - `+growing-wall` «Стіна росте зі стелі після тригера» · entities/spawn · 📎.
+  - `+stairs-diagonal` «Діагональні сходи» · entities/move · 🌳.
+  - `+jump-fixed-height` «Стрибок на N клітин угору/дугою» · entities/move · 🌳.
+  - `+single-use-tool` «Одноразовий інструмент у руці» · entities/state · 🌳.
+  - `+item-blocks-jump` «Предмет у руках забирає здатність» · entities/state · ☘️.
+  - `+growing-wall` «Стіна росте зі стелі після тригера» · entities/spawn · 🌳.
   - `+enemy-behavior-table` «Вороги одного класу з таблицею параметрів» · entities/move · 🥉 · слоти {tracking, speed, stairs, jumps}.
-  - `+enemy-reset-on-bumps` «Ворог після N ударів у стіну повертається на старт» · entities/move · 🌱.
-  - `+exit-choice-back-forward` «Двоє дверей: назад і вперед» · levels/progression · 🌱.
+  - `+enemy-reset-on-bumps` «Ворог після N ударів у стіну повертається на старт» · entities/move · ☘️.
+  - `+exit-choice-back-forward` «Двоє дверей: назад і вперед» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:dig(cell, shape)` — прибрати блоки формою (2×1 униз + стіна поруч).

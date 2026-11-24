@@ -106,21 +106,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - HP по частинах з функціями: рука → зброя, ноги → рух, тіло → життя — 🥉.
-- Класи зброї розподіляють шкоду по-різному (в тіло / по всіх частинах / в одну) — 📎.
-- Сетап з обмеженням «вага ≤ потужність», надлишок → рух — 📎 (рюкзак-задача).
-- Відповідна атака лише зброєю підхожої дальності; ракети без відповіді — 📎.
-- Навички комп'ютера з шансом спрацювання — 🌱.
+- Класи зброї розподіляють шкоду по-різному (в тіло / по всіх частинах / в одну) — 🌳.
+- Сетап з обмеженням «вага ≤ потужність», надлишок → рух — 🌳 (рюкзак-задача).
+- Відповідна атака лише зброєю підхожої дальності; ракети без відповіді — 🌳.
+- Навички комп'ютера з шансом спрацювання — ☘️.
 - Тип ніг × місцевість = ціна руху — 🥉 (Дейкстра з вагами).
 
 ## Мапа на каталог
 - Є: `move-by-input` · `impassable-cells` · `hp-damage` · `melee-vs-ranged` · `reachable-highlight` · `threat-range` · `unit-xp-skills` (досвід Fight/Short/Long) · `inventory-items` / `inventory-limit` (слоти рюкзака) · `shop-between-levels` / `shop-catalog` · `destroy-all-enemies` · `sequential-levels` · `world-map` · `save-game` · `map-window` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+armor-per-part` · `+body-part-targeting` · `+limb-disable` · `+counterattack` · `+support-fire` · `+terrain-move-cost` · `+hit-chance` · `+pilot-xp-skills` · `+enemy-phase-after-player` — наявні пропозиції корпусу.
-  - `+loadout-weight` «Збірка юніта з обмеженням ваги» · game-logic/economy · 📎.
-  - `+arena-battles` «Арена за гроші між місіями» · game-logic/economy · 🌱.
-  - `+protect-target` «Захистити союзну ціль» · game-logic/win · 🌱.
-  - `+mission-briefing-forces` «Брифінг зі складом ворога» · interface/menus · 🌱.
-  - `+part-salvage` «Частини з поля й з ворогів» · game-logic/economy · 🌱.
+  - `+loadout-weight` «Збірка юніта з обмеженням ваги» · game-logic/economy · 🌳.
+  - `+arena-battles` «Арена за гроші між місіями» · game-logic/economy · ☘️.
+  - `+protect-target` «Захистити союзну ціль» · game-logic/win · ☘️.
+  - `+mission-briefing-forces` «Брифінг зі складом ворога» · interface/menus · ☘️.
+  - `+part-salvage` «Частини з поля й з ворогів» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:part_destroyed` — HP частини сутності вичерпано (рука, ноги, тіло).

@@ -120,7 +120,7 @@ date: 2026-11-09
 - Empowered: патерн ходу як обʼєднання патернів сусідів (перераховується щоходу) — 🥈.
 - Elephant: обмежена дистанція + rampage + невразливість на відстані > 2 — 🥈.
 - Two Kings: два royal, Whirlwind, додатковий king turn і перевірка шаху для обох — 🥈.
-- Midline Invasion + «нема ходів = поразка» — 📎 поверх шахового рушія.
+- Midline Invasion + «нема ходів = поразка» — 🌳 поверх шахового рушія.
 - AI, що враховує дуелі (очікувана цінність ставок) — 🥇.
 
 ## Мапа на каталог
@@ -130,13 +130,13 @@ date: 2026-11-09
   - `+sealed-bid-duel` «Дуель закритими ставками при взятті» · entities/combat · 🥉 · слоти {start: 3, max: 6, bid_max: 2, tie: attacker}.
   - `+reach-row-win` — підтверджую (корпус ×5): король на 5-й горизонталі.
   - `+castling` / `+en-passant` / `+move-count-draw` / `+insufficient-material` — підтверджую (chess.md).
-  - `+extra-king-turn` «Необовʼязковий додатковий хід певною фігурою» · game-logic/opponent · 📎.
-  - `+friendly-fire-capture` «Фігура може брати свої» · entities/combat · 🌱.
+  - `+extra-king-turn` «Необовʼязковий додатковий хід певною фігурою» · game-logic/opponent · 🌳.
+  - `+friendly-fire-capture` «Фігура може брати свої» · entities/combat · ☘️.
   - `+aura-move-sharing` «Сусіди ділять патерни ходу» · entities/legality · 🥈.
-  - `+area-attack` «Удар по всіх сусідах без руху» · entities/combat · 📎.
-  - `+uncapturable-piece` «Фігура, яку беруть лише певні (або ніхто)» · entities/combat · 🌱.
-  - `+teleport-move` «Хід на будь-яку порожню клітину» · entities/move · 🌱.
-  - `+double-blind-choice` «Одночасний прихований вибір обох гравців» · game-logic/opponent · 📎.
+  - `+area-attack` «Удар по всіх сусідах без руху» · entities/combat · 🌳.
+  - `+uncapturable-piece` «Фігура, яку беруть лише певні (або ніхто)» · entities/combat · ☘️.
+  - `+teleport-move` «Хід на будь-яку порожню клітину» · entities/move · ☘️.
+  - `+double-blind-choice` «Одночасний прихований вибір обох гравців» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:capture_attempt(a, b)` — спроба взяття, до її застосування (вікно реакції: дуель).

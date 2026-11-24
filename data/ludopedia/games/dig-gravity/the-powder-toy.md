@@ -118,22 +118,22 @@ date: 2026-11-02
 - Теплопровідність і фазові переходи (вода ↔ лід ↔ пара, лава ↔ камінь через ctype) — 🥈.
 - Поле тиску на грубій сітці 4×4 поверх пікселів (два масштаби) — 🥇.
 - Електрика: іскра з життям 4 і ctype, напівпровідники P/N — 🥇: логічні вентилі з клітинного автомата.
-- Штампи (копіювати/вставити фрагмент поля з поворотом) — 📎.
+- Штампи (копіювати/вставити фрагмент поля з поворотом) — 🌳.
 - Онлайн-сервер сейвів з голосами — 🥇 (поза межами одного курсу; локальна версія — 🥉).
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `cell-transform` (фазові переходи, реакції) · `interaction-table` (таблиця реакцій/властивостей) · `chain-detonation` · `game-pause` · `game-loop` · `state-as-data` (сейв — серіалізоване поле) · `in-game-editor` (вся гра — редактор) + `editor-palette` + `editor-draw-tools` (пензель, лінія, прямокутник) + `editor-erase` + `editor-undo` · `level-exchange` + `level-rating` (сервер сейвів) · `field-scaling` (лупа) · `particles` · `theme-select` (режими відображення) · `save-game`.
 - **Нема** → пропозиції карток:
   - `+falling-sand-cell` «Клітина-частинка: порошок/рідина/газ» · entities/move · 🥉 · слот {falldown: powder|liquid|gas}.
-  - `+density-displacement` «Важче тоне в легшому» · entities/move · 📎 · слот {weight}.
+  - `+density-displacement` «Важче тоне в легшому» · entities/move · 🌳 · слот {weight}.
   - `+heat-diffusion` «Температура і теплопровідність» · entities/state · 🥈.
-  - `+phase-transition` «Перехід стану за порогом» · entities/state · 📎 · слоти {low, high, into}.
+  - `+phase-transition` «Перехід стану за порогом» · entities/state · 🌳 · слоти {low, high, into}.
   - `+pressure-field` «Поле тиску/вітру на грубій сітці» · entities/move · 🥇.
   - `+electric-signal` «Сигнал провідниками з затримкою» · entities/interact · 🥈 — іскра з life і ctype.
-  - `+edge-mode` «Поведінка на краю поля» · entities/legality · 🌱 · слот {void|solid|loop}.
+  - `+edge-mode` «Поведінка на краю поля» · entities/legality · ☘️ · слот {void|solid|loop}.
   - `+newtonian-gravity` «Маса притягує» · entities/move · 🥇.
-  - `+stamps` «Штампи — фрагменти поля» · levels/editor · 📎.
-  - `+element-property-flags` (повтор з Rocks'n'Diamonds) · `+game-of-life-wall` (повтор) · `+frame-step` «Крок на один тік» · interface/input · 🌱 · `+view-modes` «Режими відображення полів» · interface/render · 📎.
+  - `+stamps` «Штампи — фрагменти поля» · levels/editor · 🌳.
+  - `+element-property-flags` (повтор з Rocks'n'Diamonds) · `+game-of-life-wall` (повтор) · `+frame-step` «Крок на один тік» · interface/input · ☘️ · `+view-modes` «Режими відображення полів» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:tick` ⏳ · `+trigger:adjacent8` ⏳ — реакції з сусідом у 8 напрямках.

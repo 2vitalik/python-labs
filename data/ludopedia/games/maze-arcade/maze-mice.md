@@ -89,10 +89,10 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Час, що йде лише під час руху гравця: усі сутності тікають від одного «годинника руху» — 🥉 (game-loop із умовним тіком).
 - Level-up з вибором з 3 варіантів і стекуванням рівнів здібності, ліміт слотів 4+4 — 🥉.
-- Сплячі вороги, що прокидаються від близькості — 📎.
-- Ворог-привид крізь стіни поряд зі звичайним по коридорах — 📎 (два режими руху одного класу).
-- Слід вогню, що б'є тих, хто йде слідом — 📎.
-- Велика точка, що при взятті перекидає себе в нове місце і сипле дрібні — 🌱.
+- Сплячі вороги, що прокидаються від близькості — 🌳.
+- Ворог-привид крізь стіни поряд зі звичайним по коридорах — 🌳 (два режими руху одного класу).
+- Слід вогню, що б'є тих, хто йде слідом — 🌳.
+- Велика точка, що при взятті перекидає себе в нове місце і сипле дрібні — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `chase-player` · `hp-damage` (25 за удар) · `item-pickup` · `spawn-random-cell` (нова велика точка) · `in-round-upgrades` · `inventory-limit` (4+4 слоти) · `temporary-modes` (ухилення) · `progress-acceleration` · `event-points` · `avatar-picker` · `save-progress` · `game-screen` · `end-screen`.
@@ -100,15 +100,15 @@ date: 2026-11-02
   - `+move-driven-time` «Час іде лише під час руху гравця» · code/architecture · 🥉.
   - `+xp-level-up` (вже Dragonsweeper) — XP → рівень.
   - `+upgrade-draft` «Вибір 1 з N апгрейдів при level-up» · game-logic/economy · 🥉 · слот {options: 3}.
-  - `+upgrade-stacking` «Повторний вибір = рівень +1» · game-logic/economy · 📎.
+  - `+upgrade-stacking` «Повторний вибір = рівень +1» · game-logic/economy · 🌳.
   - `+auto-weapons` «Зброя діє сама за cooldown» · entities/combat · 🥉.
   - `+wake-on-event` (вже Adventures of Lolo) — сплячий кіт прокидається.
-  - `+ghost-through-walls` «Ворог ігнорує стіни» · entities/move · 🌱.
-  - `+damage-trail` «Слід, що шкодить ворогам» · entities/combat · 📎.
-  - `+chain-damage` «Шкода перескакує між цілями» · entities/combat · 📎.
-  - `+big-pickup-respawn` «Великий предмет переноситься й сипле дрібні» · entities/spawn · 🌱.
+  - `+ghost-through-walls` «Ворог ігнорує стіни» · entities/move · ☘️.
+  - `+damage-trail` «Слід, що шкодить ворогам» · entities/combat · 🌳.
+  - `+chain-damage` «Шкода перескакує між цілями» · entities/combat · 🌳.
+  - `+big-pickup-respawn` «Великий предмет переноситься й сипле дрібні» · entities/spawn · ☘️.
   - `+run-meta-carry` (вже Into the Breach) — досвід ранів відкриває контент.
-  - `+character-start-kit` «Персонаж = стартова здібність» · interface/settings · 🌱.
+  - `+character-start-kit` «Персонаж = стартова здібність» · interface/settings · ☘️.
   - `+wrap-edges` (вже Pac-Man) — якщо підтвердиться.
 
 ## Пропозиції до словників

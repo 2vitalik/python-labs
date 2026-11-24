@@ -118,20 +118,20 @@ date: 2026-11-23
 - **Осі варіацій**: контроль атаки «обираєш ціль (XCOM) / лише рух, ціль сама (Pit People) / лише розстановка (автошахи)» · вибір цілі ШІ «найближча / найслабша / випадкова з кількох» · вербування «за гроші / розмова / полон останнього ворога».
 
 ## Цікавинки для курсу
-- Автоатака після руху: зібрати ворогів у зоні дальності й обрати одного випадково — 📎 (`in_range` + `random.choice`).
+- Автоатака після руху: зібрати ворогів у зоні дальності й обрати одного випадково — 🌳 (`in_range` + `random.choice`).
 - Превʼю «кого вдарю з цього гекса» при наведенні: та сама функція зони, викликана для гіпотетичної позиції — 🥉 (перевикористання логіки для UI).
 - Одночасний рух загону: конфлікти, коли двоє хочуть на один гекс — 🥉.
-- Полон: умова «останній ворог + сітка влучила + є клітка» → зміна сторони після бою — 📎.
-- Вага спорядження як штраф до руху й шкоди — 🌱.
-- Позначки AoE на гексах у фазі планування з дружнім вогнем — 📎.
+- Полон: умова «останній ворог + сітка влучила + є клітка» → зміна сторони після бою — 🌳.
+- Вага спорядження як штраф до руху й шкоди — ☘️.
+- Позначки AoE на гексах у фазі планування з дружнім вогнем — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ мечі / луки · `explode-area` ↔ мортира, вибухи · `status-effects` ↔ оглушення, сповільнення, сітка · `unit-xp-skills` ↔ рівні бійців · `inventory-items` ↔ зброя й шоломи · `shop-between-levels` + `shop-window` ↔ місто · `world-map` + `map-window` ↔ світова мапа · `fog-of-war` ↔ туман на мапі · `permadeath` · `difficulty-levels` · `online-multiplayer` · `hover-highlight` ↔ превʼю атаки · `telegraph-marker` ↔ позначки AoE · `destroy-all-enemies` · `ai-opponent` · `game-screen` · `main-menu` · `end-screen` · `character-select`.
 - **Нема** → пропозиції карток:
-  - `+auto-attack-random-target` «Після руху атака сама; з кількох цілей — випадкова» · entities/combat · 📎.
-  - `+capture-last-enemy` «Останнього ворога на полі можна забрати в полон» · game-logic/win · 📎.
-  - `+leader-buff` «Обраний лідер загону отримує баффи» · entities/combat · 🌱.
-  - `+party-presets` «Збережені склади загону» · interface/menus · 🌱.
+  - `+auto-attack-random-target` «Після руху атака сама; з кількох цілей — випадкова» · entities/combat · 🌳.
+  - `+capture-last-enemy` «Останнього ворога на полі можна забрати в полон» · game-logic/win · 🌳.
+  - `+leader-buff` «Обраний лідер загону отримує баффи» · entities/combat · ☘️.
+  - `+party-presets` «Збережені склади загону» · interface/menus · ☘️.
   - Повтори з корпусу: `+hex-grid-render`, `+auto-attack-in-range`, `+random-target`, `+move-then-attack`, `+simultaneous-movement`, `+net-disable`, `+recruit-defeated`, `+weight-speed`, `+armor-absorb`, `+armor-shred`, `+friendly-fire`, `+local-coop`, `+random-encounter`, `+town-hub`, `+weather-modifiers`.
 
 ## Пропозиції до словників

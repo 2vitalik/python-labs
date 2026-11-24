@@ -80,8 +80,8 @@ date: 2026-11-23
 - **Осі варіацій**: кількість кольорів (2 / 3 / більше) · що рахує число (чорні / колір підказки) · окіл (3×3 з собою / 8 без себе / хрест) · чи має підказка свій колір.
 
 ## Цікавинки для курсу
-- Окіл 3×3 з обрізанням краєм і підрахунок клітинок кольору центру — 🌱.
-- Рання перевірка «вже забагато / вже не вистачить» з урахуванням невідомих — 📎.
+- Окіл 3×3 з обрізанням краєм і підрахунок клітинок кольору центру — ☘️.
+- Рання перевірка «вже забагато / вже не вистачить» з урахуванням невідомих — 🌳.
 - Кандидати як 3-бітова маска на клітинку, поширення обмежень по перекритих околах — 🥉.
 - Розвʼязувач: CSP із трьома значеннями й обмеженнями «рівно n з околу» — 🥇.
 - Генератор: випадкова 3-кольорова розмальовка → вибір підказок до єдиного розвʼязку — 👑.
@@ -90,8 +90,8 @@ date: 2026-11-23
 - Є: `satisfy-constraints`, `markup-validity`, `completion-detection`; `cell-click`; `neighbor-count-clue` ↔ число про окіл (тут — лише свій колір); `pencil-marks` ↔ кандидати кольорів; `level-bank`, `level-rating` ↔ банк Janko; `level-solver`, `unique-puzzle-generation`.
 - Перевикористано: `+cell-coloring`, `+self-inclusive-neighborhood` (Fill-a-Pix).
 - **Нема** → пропозиції карток:
-  - `+same-color-count-clue` «Число рахує клітинки кольору самої підказки в околі» · game-logic/constraints · 🌱 · слот {colors: 2..k, neighborhood: 3x3|8|plus, include_self} — дитина `neighbor-count-clue`.
-  - `+three-color-candidates` «Кандидати кольорів у клітинці (бітмаска)» · interface/input · 📎 — аналог `pencil-marks` для кольорів.
+  - `+same-color-count-clue` «Число рахує клітинки кольору самої підказки в околі» · game-logic/constraints · ☘️ · слот {colors: 2..k, neighborhood: 3x3|8|plus, include_self} — дитина `neighbor-count-clue`.
+  - `+three-color-candidates` «Кандидати кольорів у клітинці (бітмаска)» · interface/input · 🌳 — аналог `pencil-marks` для кольорів.
 
 ## Пропозиції до словників
 - `+card:same-color-count-clue`, `+card:three-color-candidates` — див. мапу.

@@ -114,9 +114,9 @@ date: 2026-11-02
 - **Осі варіацій**: рандомайзер (чистий random / історичний / 7-bag / 35-bag TGM3 / 63-bag The New Tetris) · поворот (без кіків / ARS / SRS) · lock (миттєвий / step / move reset 15 / infinity) · гравітація після очистки (наївна / «sticky» — кластери падають / «cascade» — кожна клітина падає) · попередній перегляд (0 / 1 / 6) · сміття (нема / дірка в одному стовпці / рандом) · фігури (тетроміно / пентаміно / 3D).
 
 ## Цікавинки для курсу
-- 7-bag рандомайзер замість `random.choice` — 🌱; гарантія «I не пізніше 12 фігур» як тест — 📎.
-- Ghost-фігура: та сама перевірка колізій, що й hard drop — 🌱.
-- Hold з блокуванням до локу — 📎 (стан «використано»).
+- 7-bag рандомайзер замість `random.choice` — ☘️; гарантія «I не пізніше 12 фігур» як тест — 🌳.
+- Ghost-фігура: та сама перевірка колізій, що й hard drop — ☘️.
+- Hold з блокуванням до локу — 🌳 (стан «використано»).
 - Lock delay з move reset і лімітом 15 — 🥉 (таймер + лічильник + найнижчий ряд; легко зламати «вічну» фігуру).
 - SRS з таблицею кіків як даними — 🥈 (5 тестів × 8 переходів × 2 таблиці, оборотність повороту).
 - Детектор T-spin за трьома кутами + mini/proper + B2B/комбо — 🥈 (історія останнього руху, підрахунок кутів, стан серії).
@@ -126,17 +126,17 @@ date: 2026-11-02
 - Є: `gravity-fall` (падіння фігури) · `multi-cell-size` (фігура з 4 клітин) · `keyboard-controls` + `controls-remap` · `progress-acceleration` (гравітація з рівнем) · `event-points` (таблиця очок) · `combo-multiplier` (комбо, B2B) · `score-records` + `leaderboard` · `time-out` (Ultra) · `game-pause` · `end-screen` · `ai-opponent` (versus CPU).
 - **Нема** → пропозиції карток:
   - `+srs-wall-kicks` «Поворот із кіками» · entities/legality · 🥈 · слоти {table: srs|none|ars, tests: 5}.
-  - `+bag-randomizer` «Мішковий рандомайзер» · levels/generation · 🌱 · слот {bag_size: 7|14|35}.
-  - `+hold-piece` «Відкласти фігуру» · entities/state · 📎.
-  - `+next-queue` «Черга наступних» · interface/hud · 🌱 · слот {size: 1..6}.
-  - `+ghost-piece` «Тінь падіння» · interface/hud · 🌱.
+  - `+bag-randomizer` «Мішковий рандомайзер» · levels/generation · ☘️ · слот {bag_size: 7|14|35}.
+  - `+hold-piece` «Відкласти фігуру» · entities/state · 🌳.
+  - `+next-queue` «Черга наступних» · interface/hud · ☘️ · слот {size: 1..6}.
+  - `+ghost-piece` «Тінь падіння» · interface/hud · ☘️.
   - `+lock-delay` «Затримка фіксації» · entities/state · 🥉 · слоти {delay, mode: step|move|infinity, max_resets}.
-  - `+hard-drop` «Миттєве скидання» · interface/input · 🌱.
-  - `+line-clear` «Зчищення повних рядів з осіданням» · game-logic/score · 📎 · слот {gravity: naive|sticky|cascade}.
+  - `+hard-drop` «Миттєве скидання» · interface/input · ☘️.
+  - `+line-clear` «Зчищення повних рядів з осіданням» · game-logic/score · 🌳 · слот {gravity: naive|sticky|cascade}.
   - `+t-spin-detection` «Детектор T-spin» · game-logic/score · 🥈.
-  - `+back-to-back` «Серія складних дій» · game-logic/score · 📎.
+  - `+back-to-back` «Серія складних дій» · game-logic/score · 🌳.
   - `+garbage-attack` «Сміття супернику» · game-logic/opponent · 🥉 · слот {table}.
-  - `+garbage-offset` «Гасіння вхідного сміття» · game-logic/opponent · 📎.
+  - `+garbage-offset` «Гасіння вхідного сміття» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:landed` — фігура торкнулась опори (старт lock-таймера); `+trigger:locked` — фігура зафіксована в стеку (точка підрахунку рядів, спінів, сміття).

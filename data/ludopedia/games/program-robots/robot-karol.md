@@ -98,18 +98,18 @@ date: 2026-11-09
 - Осі варіацій: **поле** (2D / з висотою, яку робот змінює сам); **що кладе робот** (біпер у свою клітину / цеглину перед собою стопкою); **перешкоди** (стіни на ребрах / Quader у клітині); **мова** (німецька міні-мова / блоки / Python / Java).
 
 ## Цікавинки для курсу
-- Висотна мапа зі стопками і правилом кроку «перепад ≤ 1» — 📎.
+- Висотна мапа зі стопками і правилом кроку «перепад ≤ 1» — 🌳.
 - Робот змінює рельєф (кладе цеглину перед собою), а потім сам по ньому лізе: «збудуй сходи» — 🥉.
 - Ізометричний рендер стопок + перемикач 2D/3D над тією самою моделлю — 🥈.
 - Міні-мова з `wiederhole … *wiederhole` і власними `Bedingung` (умова з `wahr/falsch`) — 🥇.
 - Перемикання блоки ⇄ текст однієї програми (round-trip AST) — 🥇.
-- Перевірка цілі як порівняння стопок і марок з цільовим світом — 📎.
+- Перевірка цілі як порівняння стопок і марок з цільовим світом — 🌳.
 
 ## Мапа на каталог
 - Є: `command-program` · `user-procedures` · `sensor-predicates` · `step-execution` · `code-editor-window` · `height-levels` (стопки, крок ±1) · `impassable-cells` (Quader) · `inventory-items` (цеглини з «необмеженого запасу» (?)) · `in-game-editor` / `editor-palette` / `editor-playtest` · `level-exchange` (`.kdw`, посилання) · `puzzle-select` · `keyboard-controls` (ручне керування) · `sound-effects` (`Ton`) · `game-screen` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+runtime-error-stop`, `+goal-state-check` (вже пропоновано в Karel).
-  - `+stack-height-limit` «Ліміт висоти стопки, перевищення — помилка» · entities/legality · 🌱.
+  - `+stack-height-limit` «Ліміт висоти стопки, перевищення — помилка» · entities/legality · ☘️.
   - `+blocks-text-switch` «Програма блоками й текстом з перемиканням» · interface/input · 🥇.
   - `+structogram-view` «Програма як структурограма» · interface/render · 🥈.
   - `+view-2d-3d-toggle` «Те саме поле в 2D-плані та ізометрії» · interface/render · 🥈.

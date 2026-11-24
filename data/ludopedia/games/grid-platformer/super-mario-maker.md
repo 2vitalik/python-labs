@@ -127,22 +127,22 @@ date: 2026-11-02
 - Модифікатори як дані: таблиця «деталь × {wings, parachute, big, key, stack, into-block, on-track}» з дозволами — 🥈 (майже `interaction-table`).
 - Вкладення деталі в деталь (ворог у ?-блоці, гриб у трубі, Goomba пілотує клоун-кар) — 🥈 (дерево контейнерів).
 - Clear Check: не дати зберегти/викласти рівень, поки автор його не пройшов — 🥉 (простий аналог — `editor-map-check` з BFS 🥇).
-- Clear condition з параметром N як окремий шар перемоги — 📎.
+- Clear condition з параметром N як окремий шар перемоги — 🌳.
 - Миттєве перемикання редактор ↔ гра з поверненням у той самий стан — 🥉 (state-as-data).
 - Кліринг-рейт → автоматичний тир складності + Endless-режим з випадкових рівнів тиру — 🥉.
-- Код рівня з 9 символів (база 33) як ключ обміну — 📎.
+- Код рівня з 9 символів (база 33) як ключ обміну — 🌳.
 
 ## Мапа на каталог
 - Є: `in-game-editor` · `editor-palette` · `editor-erase` · `editor-undo` · `editor-playtest` · `editor-draw-tools` (малювання ground перетягуванням) · `editor-map-check` (Clear Check) · `level-exchange` · `level-metadata` (назва, опис, теги) · `level-rating` · `level-bank` (Coursebot) · `save-multi-slot` · `gravity-fall` · `item-pickup` · `touch-death` · `player-death` · `reach-exit` · `collect-quota` (clear condition «N монет») · `time-out` · `checkpoint` · `teleport-pair` (труби/двері) · `key-and-door` · `temporary-modes` (Star) · `enemy-patrol` · `theme-select` · `leaderboard` · `profile-stats` · `difficulty-levels` (Endless) · `game-screen` · `main-menu` · `pause-menu` · `end-screen` · `field-scaling` (зум).
 - **Нема** → пропозиції карток:
   - `+part-modifiers` «Модифікатори деталей (крила, парашут, великий, ключ)» · levels/editor · 🥈 · слот {modifiers: list}.
-  - `+part-variants` «Варіанти деталі (трусанути/меню)» · levels/editor · 📎.
+  - `+part-variants` «Варіанти деталі (трусанути/меню)» · levels/editor · 🌳.
   - `+container-part` «Деталь у деталі (блок, труба, гармата)» · entities/spawn · 🥈.
-  - `+clear-condition` «Додаткова умова перемоги з N» · game-logic/win · 📎.
-  - `+level-share-code` «Код рівня для обміну» · levels/editor · 📎 — родич `+seed-share`.
+  - `+clear-condition` «Додаткова умова перемоги з N» · game-logic/win · 🌳.
+  - `+level-share-code` «Код рівня для обміну» · levels/editor · 🌳 — родич `+seed-share`.
   - `+sub-area-link` «Підзона, звʼязана входом» · levels/format · 🥉.
-  - `+liquid-level` «Рівень рідини, що росте/спадає» · entities/interact · 📎.
-  - `+random-level-run` «Низка випадкових рівнів з життями» · levels/bank · 📎 (Endless/100 Mario).
+  - `+liquid-level` «Рівень рідини, що росте/спадає» · entities/interact · 🌳.
+  - `+random-level-run` «Низка випадкових рівнів з життями» · levels/bank · 🌳 (Endless/100 Mario).
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — World Maker.
   - `+ghost-run` «Привид найкращого проходження» · interface/results · 🥈.
 

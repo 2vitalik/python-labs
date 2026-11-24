@@ -102,9 +102,9 @@ date: 2026-11-09
 - **Осі варіацій**: хто видимий як (напряму / у відображенні / завжди) · повторне проходження (рахувати двічі / раз) · дзеркала дані / ставить гравець · загальні кількості дано / ні.
 
 ## Цікавинки для курсу
-- Трасування променя з краю через дзеркала `/` `\` до виходу — 🌱.
-- Підрахунок видимих з правилом «вампір до дзеркала, привид після, повтори рахуються» — 📎.
-- Перемикач вигляду (картинки ⇄ літери) і три стилі лічильника як налаштування з persist — 📎.
+- Трасування променя з краю через дзеркала `/` `\` до виходу — ☘️.
+- Підрахунок видимих з правилом «вампір до дзеркала, привид після, повтори рахуються» — 🌳.
+- Перемикач вигляду (картинки ⇄ літери) і три стилі лічильника як налаштування з persist — 🌳.
 - Розвʼязувач: кожен промінь — лінійне обмеження «сума видимостей = v» над змінними клітинок → перебір з пропагацією — 🥇.
 - Генератор: випадкові дзеркала + випадкова розстановка → підказки → перевірка єдиності — 🥇.
 
@@ -112,8 +112,8 @@ date: 2026-11-09
 - Є: `beam-tracing` ↔ промінь погляду · `mirror-reflect` ↔ дзеркала · `line-sum-clue` ↔ підказка краю · `markup-validity`, `completion-detection`, `satisfy-constraints` · `cell-click`, `keyboard-controls`, `pencil-marks` · `remaining-counter` ↔ лічильники видів · `unique-puzzle-generation`, `difficulty-levels`, `level-solver`, `field-size-picker`, `game-settings` · `undo-redo`, `seed-share`, `import-open-formats`.
 - Перевикористано: `+visibility-count-clue` (з Kuromasu), `+clue-done-mark` (зі Skyscrapers), `+solve-into-undo`.
 - **Нема** → пропозиції карток:
-  - `+reflection-visibility` «Видимість залежить від того, чи був промінь відбитий» · game-logic/constraints · 📎 · слот {visible: direct|mirror|always}.
-  - `+type-quota` «Загальна кількість кожного виду на полі» · game-logic/constraints · 🌱 — Undead, Star Battle-подібні квоти.
+  - `+reflection-visibility` «Видимість залежить від того, чи був промінь відбитий» · game-logic/constraints · 🌳 · слот {visible: direct|mirror|always}.
+  - `+type-quota` «Загальна кількість кожного виду на полі» · game-logic/constraints · ☘️ — Undead, Star Battle-подібні квоти.
 
 ## Пропозиції до словників
 - `+cond:view_count` — скільки видно з точки (повтор з Kuromasu/Skyscrapers).

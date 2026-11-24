@@ -87,8 +87,8 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Поліоміно-цифри з поворотами на необмеженій сітці — 🥉.
 - Шари з перевіркою «кожен квадрат має опору, дві різні плитки знизу» — 🥈 (3D-масив або словник рівнів + ідентифікатори плиток).
-- Зʼєднаність у межах рівня (торкання ребром) — 📎.
-- Рахунок `value × level` — 🌱.
+- Зʼєднаність у межах рівня (торкання ребром) — 🌳.
+- Рахунок `value × level` — ☘️.
 - Ізометричний рендер або перемикач шарів у консолі — 🥉.
 - AI, що максимізує очікуваний рахунок за рештою колоди (20 ходів, відомий склад) — 👑.
 
@@ -98,9 +98,9 @@ date: 2026-11-02
   - `+polyomino-placement` (як Blokus/Patchwork) · `+piece-rotate-flip` (тут лише поворот, без дзеркала).
   - `+named-resource-all-place` (як Tiny Towns) · `+simultaneous-turns` (як Cartographers).
   - `+stacking-support` «Кладка поверхом вище на повній опорі» · entities/legality · 🥈 · слоти {min_tiles_below: 2, overhang: false}.
-  - `+level-multiplier-scoring` «Очки = значення × рівень» · game-logic/score · 🌱.
+  - `+level-multiplier-scoring` «Очки = значення × рівень» · game-logic/score · ☘️.
   - `+connected-placement` (як Kingdomino/Sagrada) — тут у межах шару.
-  - `+card-deck-sequence` «Колода задає порядок фігур для всіх» · levels/generation · 🌱 · слот {deck: 2×(0–9)}.
+  - `+card-deck-sequence` «Колода задає порядок фігур для всіх» · levels/generation · ☘️ · слот {deck: 2×(0–9)}.
 
 ## Пропозиції до словників
 - `+cond:supported` — уже 🔥 у conditions; тут — під кожним квадратом плитки є квадрат на рівні нижче.

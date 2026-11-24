@@ -111,20 +111,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Перемикання режиму руху: вільний аватар ↔ аватар на графі ліній при дотику — 🥉: дві моделі руху з переходами.
-- Лабіринт-портал: клітинна міні-гра всередині іншої гри зі своїм таймером і поверненням — 📎.
-- Devour → метр → тимчасове перетворення на мех — 🌱: ресурс з убитих ворогів, що вмикає стан.
-- Валюта не губиться при смерті, але ворогів відроджує відпочинок — 🌱: явна політика смерті.
-- Етапи лабіринту з умовою «усі точки + N привидів» — 📎.
+- Лабіринт-портал: клітинна міні-гра всередині іншої гри зі своїм таймером і поверненням — 🌳.
+- Devour → метр → тимчасове перетворення на мех — ☘️: ресурс з убитих ворогів, що вмикає стан.
+- Валюта не губиться при смерті, але ворогів відроджує відпочинок — ☘️: явна політика смерті.
+- Етапи лабіринту з умовою «усі точки + N привидів» — 🌳.
 
 ## Мапа на каталог
 - Є: `move-auto` (рейка) · `move-4dir` (лабіринт) · `chase-player` · `temporary-modes` (вразливі привиди, GAIA) · `item-pickup` · `collect-all` (точки) · `hp-damage` · `checkpoint` · `save-progress` · `shop-catalog` · `round-currency` (ORA) · `unit-xp-skills` · `world-map`, `map-window` · `time-out` (лабіринт) · `inventory-items` · `achievements-window` · `+sleeping-enemy` (з `pac-man-championship-edition`).
 - **Нема** → пропозиції карток:
   - `+rail-mode-switch` «Дотик до рейки перемикає модель руху» · entities/move · 🥉.
-  - `+devour-downed-enemy` «Поглинути поваленого ворога за ресурс» · entities/interact · 🌱 · слот {fade_time}.
-  - `+meter-transform` «Шкала → тимчасове перетворення» · entities/state · 🌱 · слот {duration}.
-  - `+maze-portal-challenge` «Міні-гра-лабіринт за порталом» · levels/progression · 📎.
-  - `+currency-kept-on-death` «Валюта не губиться при смерті» · game-logic/economy · 🌱.
-  - `+fast-travel-item` «Швидкий перехід за куплений предмет» · levels/progression · 📎.
+  - `+devour-downed-enemy` «Поглинути поваленого ворога за ресурс» · entities/interact · ☘️ · слот {fade_time}.
+  - `+meter-transform` «Шкала → тимчасове перетворення» · entities/state · ☘️ · слот {duration}.
+  - `+maze-portal-challenge` «Міні-гра-лабіринт за порталом» · levels/progression · 🌳.
+  - `+currency-kept-on-death` «Валюта не губиться при смерті» · game-logic/economy · ☘️.
+  - `+fast-travel-item` «Швидкий перехід за куплений предмет» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:enter_rail` — сутність стала на лінію-рейку й перейшла на рух графом (Shadow Labyrinth D-Line).

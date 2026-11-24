@@ -119,25 +119,25 @@ date: 2026-11-09
   - **ціль**: медалі/банери за знищення / утримання гексів.
 
 ## Цікавинки для курсу
-- Секційні накази: рука карт обмежує, які фігури можна рухати — 📎 (колода + перевірка секції; гекс на межі в двох секціях).
-- Кубик із символами й «таблиця дальності» тип × відстань → кількість кубиків — 🌱.
-- Відступ за прапором з втратою фігурки за кожен заблокований гекс — 📎 (напрямок «до свого краю» на гексах).
+- Секційні накази: рука карт обмежує, які фігури можна рухати — 🌳 (колода + перевірка секції; гекс на межі в двох секціях).
+- Кубик із символами й «таблиця дальності» тип × відстань → кількість кубиків — ☘️.
+- Відступ за прапором з втратою фігурки за кожен заблокований гекс — 🌳 (напрямок «до свого краю» на гексах).
 - Лінія бачення по центрах гексів з правилом «по ребру — блокує лише з обох боків» — 🥉.
-- Take ground + armor overrun: ланцюг атак одного юніта з обмеженням «раз за хід» — 📎.
-- Найкращий захист з кількох джерел (місцевість ∪ перешкода), не сума — 🌱.
+- Take ground + armor overrun: ланцюг атак одного юніта з обмеженням «раз за хід» — 🌳.
+- Найкращий захист з кількох джерел (місцевість ∪ перешкода), не сума — ☘️.
 - AI, що оцінює руку карт і вибирає флангову атаку, — 🥈.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ ліміт руху за типом · `impassable-cells` ↔ річка, океан для відступу · `floor-types` ↔ ліс/село/пляж/океан · `melee-vs-ranged` ↔ обовʼязковий ближній бій і різні кубики за відстанню · `legal-move-highlight`, `threat-range` · `hot-seat`, `ai-opponent`, `online-multiplayer` · `sequential-levels` ↔ кампанії · `match-setup`, `mode-select`, `save-game`.
 - **Нема** → пропозиції карток:
-  - `+sector-orders` «Накази по секціях» · game-logic/opponent · 📎 · слот {sections: 3, n_units} — карта визначає, кого можна рухати.
-  - `+deck-draw` «Колода й рука» · game-logic/random · 🌱 · слот {hand_size, reshuffle}.
-  - `+dice-symbol-hits` «Кубики з символами» · entities/combat · 🌱 · слот {faces} — грань бʼє лише свій тип.
+  - `+sector-orders` «Накази по секціях» · game-logic/opponent · 🌳 · слот {sections: 3, n_units} — карта визначає, кого можна рухати.
+  - `+deck-draw` «Колода й рука» · game-logic/random · ☘️ · слот {hand_size, reshuffle}.
+  - `+dice-symbol-hits` «Кубики з символами» · entities/combat · ☘️ · слот {faces} — грань бʼє лише свій тип.
   - `+line-of-sight-fire` «Лінія бачення між гексами» · entities/combat · 🥉 · слот {edge_rule}.
-  - `+forced-retreat` «Примусовий відступ» · entities/combat · 📎 · слот {hexes_per_flag, blocked_cost}.
-  - `+terrain-dice-reduction` «Місцевість зменшує атаку» · entities/combat · 🌱 · слот {table, stack: best}.
-  - `+take-ground` «Зайняти звільнений гекс» · entities/combat · 🌱 · слот {overrun: 1}.
-  - `+medal-victory` «Медалі до цілі» · game-logic/win · 🌱 · слот {target, objectives}.
+  - `+forced-retreat` «Примусовий відступ» · entities/combat · 🌳 · слот {hexes_per_flag, blocked_cost}.
+  - `+terrain-dice-reduction` «Місцевість зменшує атаку» · entities/combat · ☘️ · слот {table, stack: best}.
+  - `+take-ground` «Зайняти звільнений гекс» · entities/combat · ☘️ · слот {overrun: 1}.
+  - `+medal-victory` «Медалі до цілі» · game-logic/win · ☘️ · слот {target, objectives}.
   - `+retaliation` / `+evade-retreat` / `+leader-attach` — C&C Ancients: battle back, ухилення легких, лідер, приєднаний до загону.
 
 ## Пропозиції до словників

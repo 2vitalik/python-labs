@@ -114,9 +114,9 @@ date: 2026-11-02
 - **Нема** → пропозиції карток:
   - `+castling` «Рокіровка» · entities/legality · 🥉 · слоти {conditions: text} — хід двох фігур з умовами «не ходили / шлях не під ударом».
   - `+en-passant` «Взяття на проході» · entities/legality · 🥉 — тимчасова клітина-привид на 1 півхід.
-  - `+pawn-promotion` «Перетворення пішака» · entities/state · 📎 · слоти {choices} — вибір фігури на останньому ряду.
+  - `+pawn-promotion` «Перетворення пішака» · entities/state · 🌳 · слоти {choices} — вибір фігури на останньому ряду.
   - `+repetition-draw` «Нічия повторенням» · game-logic/constraints · 🥈 · слоти {n: 3|5, auto} — хеш позиції в історії.
-  - `+move-count-draw` «Правило N ходів» · game-logic/constraints · 🌱 · слоти {n: 50|75}.
+  - `+move-count-draw` «Правило N ходів» · game-logic/constraints · ☘️ · слоти {n: 50|75}.
   - `+insufficient-material` «Недостатній матеріал / мертва позиція» · game-logic/constraints · 🥉.
   - `+premove` «Попередній хід» · interface/input · 🥉 — хід у черзі, виконується після ходу суперника.
   - `+move-notation` «Нотація ходів» · interface/hud · 🥈 · слоти {format: SAN|UCI|PGN} — список ходів і експорт.

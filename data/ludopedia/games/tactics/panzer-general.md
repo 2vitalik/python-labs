@@ -113,32 +113,32 @@ date: 2026-11-09
 - **Осі варіацій**: шкода — таблиця ([Advance Wars](advance-wars.md)) / атака × захист по типах цілі (PG) / CRT з шансами (Unity of Command) · логістика — нема / пальне і набої з поповненням на місці / лінії постачання · армія — одна битва / core army кампанії з досвідом.
 
 ## Цікавинки для курсу
-- Ініціатива + випадковість 0–2 визначає, хто стріляє першим (або одночасно) — 📎.
-- Окопування: росте щоходу на місці до межі ландшафту, падає від кожної атаки, нуль після руху — 🌱.
-- ZOC на гексах: вхід зупиняє рух; два юніти через гекс — стіна — 📎.
-- Підтримувальний вогонь сусідньої артилерії перед ударом — 📎.
+- Ініціатива + випадковість 0–2 визначає, хто стріляє першим (або одночасно) — 🌳.
+- Окопування: росте щоходу на місці до межі ландшафту, падає від кожної атаки, нуль після руху — ☘️.
+- ZOC на гексах: вхід зупиняє рух; два юніти через гекс — стіна — 🌳.
+- Підтримувальний вогонь сусідньої артилерії перед ударом — 🌳.
 - Престиж-економіка + core army з досвідом і overstrength між сценаріями — 🥈.
-- Major/minor victory за кількістю зекономлених ходів + гілка кампанії — 📎.
+- Major/minor victory за кількістю зекономлених ходів + гілка кампанії — 🌳.
 - Два шари на одному гексі (повітря/земля) з окремою ZOC — 🥉.
 
 ## Мапа на каталог
 - Є: `hp-damage` (сила 10) · `melee-vs-ranged` (артилерія) · `piece-move-patterns` · `legal-move-highlight` · `destroy-all-enemies` · `ai-opponent` · `hot-seat` (?) · `difficulty-levels` · `save-game` · `sequential-levels` (кампанія) · `shop-between-levels` + `round-currency` (престиж) · `fog-of-war` · `unit-xp-skills` · `game-settings`.
 - **Нема** → пропозиції карток:
   - `+zone-of-control` / `+terrain-move-cost` / `+terrain-defense` / `+fuel-ammo` / `+branching-campaign` / `+weather-modifiers` / `+damage-forecast` — уже в корпусі.
-  - `+entrenchment` «Окопування: росте на місці, падає від атак» · entities/state · 🌱.
-  - `+rugged-defense` «Окопаний захисник стріляє першим» · entities/combat · 📎.
-  - `+initiative-first-strike` «Хто бʼє першим: ініціатива + rng» · entities/combat · 📎.
-  - `+support-fire` «Сусідня артилерія стріляє по атакувальнику» · entities/combat · 📎.
-  - `+strength-points` «Сила юніта = HP і кількість атак» · entities/state · 🌱.
-  - `+overstrength` / `+elite-replacements` «Поповнення понад 10 і без втрати досвіду» · entities/state · 🌱.
-  - `+prestige-economy` «Престиж за перемоги й міста — валюта кампанії» · game-logic/economy · 📎.
+  - `+entrenchment` «Окопування: росте на місці, падає від атак» · entities/state · ☘️.
+  - `+rugged-defense` «Окопаний захисник стріляє першим» · entities/combat · 🌳.
+  - `+initiative-first-strike` «Хто бʼє першим: ініціатива + rng» · entities/combat · 🌳.
+  - `+support-fire` «Сусідня артилерія стріляє по атакувальнику» · entities/combat · 🌳.
+  - `+strength-points` «Сила юніта = HP і кількість атак» · entities/state · ☘️.
+  - `+overstrength` / `+elite-replacements` «Поповнення понад 10 і без втрати досвіду» · entities/state · ☘️.
+  - `+prestige-economy` «Престиж за перемоги й міста — валюта кампанії» · game-logic/economy · 🌳.
   - `+core-army-carryover` «Армія переходить між сценаріями» · game-logic/progress · 🥉.
-  - `+turn-limit-objectives` «Захопити всі цілі за N ходів» · game-logic/end · 🌱.
-  - `+victory-tiers` «Major/minor victory за швидкістю» · game-logic/end · 🌱.
+  - `+turn-limit-objectives` «Захопити всі цілі за N ходів» · game-logic/end · ☘️.
+  - `+victory-tiers` «Major/minor victory за швидкістю» · game-logic/end · ☘️.
   - `+air-ground-layers` «Повітряний і наземний шар на гексі» · entities/state · 🥉.
-  - `+mount-transport` «Сісти в транспорт: рух ↑, захист ↓» · entities/state · 📎.
-  - `+resupply-in-place` «Поповнення пального/набоїв, якщо не рухався» · entities/state · 🌱.
-  - `+surprise-contact` «Невидимий ворог обриває рух» · entities/ai · 📎.
+  - `+mount-transport` «Сісти в транспорт: рух ↑, захист ↓» · entities/state · 🌳.
+  - `+resupply-in-place` «Поповнення пального/набоїв, якщо не рухався» · entities/state · ☘️.
+  - `+surprise-contact` «Невидимий ворог обриває рух» · entities/ai · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:enter_zoc` — сутність увійшла в зону контролю ворога.

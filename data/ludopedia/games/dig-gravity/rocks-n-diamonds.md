@@ -125,23 +125,23 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Елемент як **запис властивостей** (diggable, pushable, falling, slippery, explosive, collectible, deadly) і загальний двіжок, що читає ці прапорці — 🥈: рефакторинг «класи → таблиця даних».
 - Custom Element: сторінки змін «тригер → перетворитись / вибухнути / замінити 3×3» з затримкою й випадковістю — 🥇: маленька мова правил, інтерпретатор у двіжку.
-- Group Element: заглушка «одне з N» з режимами random/loop/pingpong — 📎.
+- Group Element: заглушка «одне з N» з режимами random/loop/pingpong — 🌳.
 - Магнітофон з перемотуванням і перезаписом від будь-якого кадру — 🥇: детермінізм + ввід як дані.
 - Game of Life як стіна в рівні (автомат тікає раз на 0,5 с, гравець — клітина) — 🥉.
 - Два двіжки за перемикачем рівня (синхронний / асинхронний) — 🥇.
-- Конвеєри з перемикачем «ліво–стоп–право–стоп» за кольором — 📎.
+- Конвеєри з перемикачем «ліво–стоп–право–стоп» за кольором — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `gravity-fall` · `push-object` · `collect-quota` (самоцвіти з вагою 1/3/5/8) · `all-on-targets` (Sokoban) · `reach-exit` · `time-out` + `time-bonus` · `touch-death` · `environment-death` (кислота, камінь) · `player-death` · `chain-detonation` (динабомба — хрест 3+3) · `key-and-door` · `teleport` (через CE «Player Triggering Change») · `cell-transform` (магічна стіна, горіх) · `interaction-table` (довідник властивостей) · `impassable-cells` · `inventory-items` (динаміт, ключі) · `item-pickup` · `chase-player` (робот) · `row-conveyor` (конвеєри) · `sequential-levels` + `level-unlock` + `level-select` · `score-records` · `replay` · `state-as-data` · `in-game-editor` + `editor-palette` + `editor-draw-tools` · `level-exchange` · `player-camera` · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+custom-element-rules` «Елемент, заданий правилами змін» · entities/interact · 🥇 · слоти {trigger, delay, target, area} — міні-мова поведінки в редакторі.
-  - `+group-element` «Група-заглушка з вибором» · levels/editor · 📎 · слот {choice: random|loop|linear|pingpong}.
+  - `+group-element` «Група-заглушка з вибором» · levels/editor · 🌳 · слот {choice: random|loop|linear|pingpong}.
   - `+element-property-flags` «Поведінка з прапорців властивостей» · code/architecture · 🥈 — дитина `interaction-table`.
   - `+engine-per-level` «Набір правил на рівень» · game-logic · 🥇 — як MS/Lynx у Chip's Challenge.
   - `+tape-rerecord` «Реплей з перемотуванням і перезаписом» · interface/results · 🥇 — дитина `replay`.
-  - `+time-gate-wheel` «Ворота, відкриті на час» · entities/interact · 📎 · слот {seconds}.
+  - `+time-gate-wheel` «Ворота, відкриті на час» · entities/interact · 🌳 · слот {seconds}.
   - `+game-of-life-wall` «Клітинний автомат у рівні» · entities/spawn · 🥉 · слот {rule: life|biomaze}.
-  - `+wind-drift` «Обʼєкти дрейфують за вітром» · entities/move · 📎.
+  - `+wind-drift` «Обʼєкти дрейфують за вітром» · entities/move · 🌳.
   - `+dig-terrain`, `+roll-off-rounded`, `+explode-3x3`, `+wall-follower`, `+snap-action` — повтор з Boulder Dash.
 
 ## Пропозиції до словників

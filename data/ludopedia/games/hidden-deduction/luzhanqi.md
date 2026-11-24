@@ -109,21 +109,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Залізниця: пошук досяжних пунктів по прямій без перешкод, а для сапера — BFS по залізничному підграфу з поворотами — 🥉.
-- Поле-граф замість сітки: пункти, дороги, залізниці, діагоналі через табори як дані — 📎.
-- Табір як «безпечна зона» і штаб як «пастка, що заморожує» — дві прості умови з великим впливом на тактику — 🌱.
-- Таблиця бою з бомбою-камікадзе і міною, яку знешкоджує лише сапер — 📎 (кандидат на `interaction-table`).
+- Поле-граф замість сітки: пункти, дороги, залізниці, діагоналі через табори як дані — 🌳.
+- Табір як «безпечна зона» і штаб як «пастка, що заморожує» — дві прості умови з великим впливом на тактику — ☘️.
+- Таблиця бою з бомбою-камікадзе і міною, яку знешкоджує лише сапер — 🌳 (кандидат на `interaction-table`).
 - Режим судді: сервер вирішує бій і повідомляє кожному лише те, що той має знати — 🥉 (різні проєкції стану для гравців).
-- Розкриття штабу з прапором після загибелі маршала — тригер на смерть конкретної фігури — 🌱.
+- Розкриття штабу з прапором після загибелі маршала — тригер на смерть конкретної фігури — ☘️.
 - 4 гравці у двох командах: вибування з гри без кінця партії — 🥉.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (дорога/залізниця/сапер) · `piece-capture` (бій) · `impassable-cells` (гори) · `legal-move-highlight` · `cell-click` + `drag-drop-piece` · `hot-seat` + `turn-enforcement` · `placement-screen` · `pass-device` · `fog-of-war` (ворожі ранги) · `interaction-table` (таблиця бою) · `rule-variants` (Flying Bombs, Explosive Mines) · `online-multiplayer` · `ai-opponent` · `last-move-highlight` · `game-screen` / `end-screen` / `main-menu` / `help-window` / `settings-window` / `lobby-window` / `match-setup`.
 - **Нема** → пропозиції карток:
   - `+rail-line-movement` «Рух лінією на будь-яку відстань, з поворотами для спецфігури» · entities/move · 🥉 · слот {turns: none|any}.
-  - `+safe-camp-cells` «Клітини, де фігуру не можна атакувати» · entities/legality · 🌱.
-  - `+immobile-on-enter` «Клітина заморожує фігуру, що увійшла» · entities/legality · 🌱.
-  - `+mutual-destruction-piece` «Фігура, що в бою гине разом із суперником» · entities/combat · 🌱.
-  - `+commander-death-reveals-flag` «Загибель ключової фігури розкриває ціль» · game-logic/info · 🌱.
+  - `+safe-camp-cells` «Клітини, де фігуру не можна атакувати» · entities/legality · ☘️.
+  - `+immobile-on-enter` «Клітина заморожує фігуру, що увійшла» · entities/legality · ☘️.
+  - `+mutual-destruction-piece` «Фігура, що в бою гине разом із суперником» · entities/combat · ☘️.
+  - `+commander-death-reveals-flag` «Загибель ключової фігури розкриває ціль» · game-logic/info · ☘️.
   - `+referee-hidden-combat` «Суддя порівнює приховані ранги, гравцям — лише результат» · game-logic/info · 🥉.
   - `+team-play-2v2` «Команди і вибування без кінця партії» · game-logic/players · 🥉.
   - `+hidden-rank-reveal`, `+rank-combat`, `+capture-flag`, `+setup-zone-placement` — як у Stratego.

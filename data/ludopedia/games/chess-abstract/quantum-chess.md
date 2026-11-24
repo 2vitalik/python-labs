@@ -123,7 +123,7 @@ date: 2026-11-09
   - `+measurement-collapse` «Вимірювання при конфлікті клітини, колапс гілок» · entities/state · 🥇.
   - `+king-capture-win` — підтверджую (з chess-rule-twists).
   - `+castling` / `+en-passant` — підтверджую (з chess.md), тут з вимірюванням.
-  - `+probability-ring` «Індикатор частки фігури» · interface/render · 📎.
+  - `+probability-ring` «Індикатор частки фігури» · interface/render · 🌳.
   - `+branching-sandbox` «Пісочниця з undo-деревом ходів» · game-logic/history · 🥈.
   - `+seasonal-rules-ladder` «Сезонна драбина зі змінними правилами» · interface/results · 🥉.
 

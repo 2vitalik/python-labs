@@ -108,28 +108,28 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Симулятор Terminal: ромб, свої краї, розгортання, кадри руху за швидкістю, стрілянина в радіусі — 🥈.
 - Шлях до протилежного краю BFS з перерахунком після руйнування і зигзаг-тайбрейком — 🥉.
-- Самознищення застряглого юніта лише після 5 кроків — 📎.
-- Економіка «MP ×0.75 + рампа» і `project_future_MP` для планування атаки через N раундів — 📎.
+- Самознищення застряглого юніта лише після 5 кроків — 🌳.
+- Економіка «MP ×0.75 + рампа» і `project_future_MP` для планування атаки через N раундів — 🌳.
 - Бот, що симулює фазу дії для кількох варіантів розгортання й обирає найкращий — 🥇.
-- Реакція на прориви: ставити турель над клітиною, де пробили, — 🌱.
+- Реакція на прориви: ставити турель над клітиною, де пробили, — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement` · `tower-range` · `hp-damage` · `explode-area` (самознищення радіусом 1.5) · `chase-bfs` (шлях до краю) · `enemy-reached-base` (прорив) · `round-currency` (SP/MP) · `replay` · `leaderboard` · `state-as-data` · `game-loop` · `ai-greedy` (стартова стратегія).
 - **Нема** → пропозиції карток:
   - `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+local-referee` — з [bot-arenas](bot-arenas.md).
-  - `+diamond-board` «Поле-ромб у квадратних координатах» · levels/format · 🌱.
-  - `+edge-deploy-only` «Мобільні — лише з клітин свого краю» · entities/legality · 🌱.
-  - `+own-half-placement` «Будувати лише на своїй половині» · entities/legality · 🌱.
-  - `+decaying-currency` «Валюта тане на % щораунду» · game-logic/economy · 🌱.
-  - `+income-ramp` «Дохід росте кожні N раундів» · game-logic/economy · 🌱.
-  - `+structure-upgrade` «Апгрейд замінює характеристики структури» · game-logic/economy · 📎.
-  - `+removal-refund` «Зняти структуру з частковим поверненням» · game-logic/economy · 🌱.
-  - `+mobile-stacking` «Кілька мобільних юнітів в одній клітині» · entities/legality · 🌱.
-  - `+path-to-opposite-edge` «Юніт іде до протилежного краю, а не до точки» · entities/move · 📎.
-  - `+zigzag-tiebreak` «Рівні шляхи: чергувати горизонталь і вертикаль» · entities/move · 🌱.
-  - `+self-destruct-if-stuck` «Застряг після N кроків — вибух» · entities/combat · 📎.
-  - `+breach-damage-player` «Юніт на чужому краю знімає HP гравця» · game-logic/win · 🌱.
-  - `+action-frames-feed` «Бот отримує кожен кадр симуляції» · code/architecture · 📎.
+  - `+diamond-board` «Поле-ромб у квадратних координатах» · levels/format · ☘️.
+  - `+edge-deploy-only` «Мобільні — лише з клітин свого краю» · entities/legality · ☘️.
+  - `+own-half-placement` «Будувати лише на своїй половині» · entities/legality · ☘️.
+  - `+decaying-currency` «Валюта тане на % щораунду» · game-logic/economy · ☘️.
+  - `+income-ramp` «Дохід росте кожні N раундів» · game-logic/economy · ☘️.
+  - `+structure-upgrade` «Апгрейд замінює характеристики структури» · game-logic/economy · 🌳.
+  - `+removal-refund` «Зняти структуру з частковим поверненням» · game-logic/economy · ☘️.
+  - `+mobile-stacking` «Кілька мобільних юнітів в одній клітині» · entities/legality · ☘️.
+  - `+path-to-opposite-edge` «Юніт іде до протилежного краю, а не до точки» · entities/move · 🌳.
+  - `+zigzag-tiebreak` «Рівні шляхи: чергувати горизонталь і вертикаль» · entities/move · ☘️.
+  - `+self-destruct-if-stuck` «Застряг після N кроків — вибух» · entities/combat · 🌳.
+  - `+breach-damage-player` «Юніт на чужому краю знімає HP гравця» · game-logic/win · ☘️.
+  - `+action-frames-feed` «Бот отримує кожен кадр симуляції» · code/architecture · 🌳.
 
 ## Пропозиції до словників
 - `+cond:in_zone(a, zone)` — своя половина, свій край (спільне з robot-rumble).

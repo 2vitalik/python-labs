@@ -119,21 +119,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Лінія-повідець: слід героя від кульки як список клітин; відпускання — кулька проходить список назад і вбиває всіх на ньому — 🥉.
-- Чотири типи переслідування: вирівнювати бульшу відстань по осі / меншу / жадібно наближатись / тікати (стає A при Hurry Up) — 📎 (чудова вправа на AI в лабіринті).
-- Clipper перерізає лінію й оглушує — 📎.
+- Чотири типи переслідування: вирівнювати бульшу відстань по осі / меншу / жадібно наближатись / тікати (стає A при Hurry Up) — 🌳 (чудова вправа на AI в лабіринті).
+- Clipper перерізає лінію й оглушує — 🌳.
 - Ланцюг бонус-мішеней: велика перетворює всі малі на великі, порядок залежить від напрямку першого підбору — 🥉.
-- Hurry Up + останній ворог тікає + Dark Prince — три механізми проти затягування — 📎.
-- Лічильник 150 «спецочок» за вбивства й мішені відкриває предмет наступного раунду — 🌱.
-- Прихований персонаж: зона виводиться з цифр рахунку на старті, вікно 4–24 с — 📎.
+- Hurry Up + останній ворог тікає + Dark Prince — три механізми проти затягування — 🌳.
+- Лічильник 150 «спецочок» за вбивства й мішені відкриває предмет наступного раунду — ☘️.
+- Прихований персонаж: зона виводиться з цифр рахунку на старті, вікно 4–24 с — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `touch-death`, `player-death` · `destroy-all-enemies` ↔ раунд · `sequential-levels` ↔ 48 GAME · `chase-player`, `chase-greedy` ↔ типи A–C · `temporary-modes` ↔ Pac Attack · `in-round-upgrades` ↔ Speed / Ball Speed / Line Power · `item-pickup` · `hp-damage` ↔ Poppy Knight · `projectile-shot` ↔ popcorn, лазер, стріли · `event-points` · `escalating-kill-points` ↔ Pac Attack · `extra-life-threshold` ↔ Special Flag · `timeout-punisher` ↔ Dark Prince · `score-records`, `leaderboard` · `hot-seat` ↔ двоє по черзі.
 - **Нема** → пропозиції карток:
   - `+tether-line-sweep` «Слід від покладеного снаряда; відпустив — снаряд повертається слідом і бʼє все на ньому» · entities/combat · 🥉.
-  - `+line-cutter-enemy` «Ворог перерізає слід/лінію гравця» · entities/interact · 📎.
+  - `+line-cutter-enemy` «Ворог перерізає слід/лінію гравця» · entities/interact · 🌳.
   - `+target-chain-bonus` «Бонус-мішені змінюють вартість і множаться від підбору» · game-logic/score · 🥉.
-  - `+hidden-bonus-character` «Секретний бонус: зона й часове вікно» · game-logic/score · 📎.
-  - `+item-unlock-meter` «Лічильник спецочок відкриває предмет у наступному раунді» · game-logic/economy · 🌱.
+  - `+hidden-bonus-character` «Секретний бонус: зона й часове вікно» · game-logic/score · 🌳.
+  - `+item-unlock-meter` «Лічильник спецочок відкриває предмет у наступному раунді» · game-logic/economy · ☘️.
   - З корпусу: `+flee-player`, `+flee-last-enemy` (`dig-dug`), `+enrage-on-low-remaining` (`pac-man`), `+ghost-phase` (Puka), `+ricochet-shot` (popcorn), `+smart-bomb` (очищення екрана), `+multi-kill-bonus`, `+boss-fight`.
 
 ## Пропозиції до словників

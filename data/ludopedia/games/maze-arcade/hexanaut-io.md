@@ -111,23 +111,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Заливка петлі на гекс-сітці: flood fill з зовнішнього краю в гексових координатах — 🥈.
-- Стан «король»: поріг %, відлік 3 хв, зняття при падінні нижче порога, блокування респавну для всіх — 📎.
+- Стан «король»: поріг %, відлік 3 хв, зняття при падінні нижче порога, блокування респавну для всіх — 🌳.
 - Тотеми як захоплювані клітини з пасивним ефектом (аура сповільнення, авто-захоплення сусідів) — 🥉.
-- Лоб у лоб: результат залежить від того, чия земля під головою — 🌱.
-- Рівень за захоплене → швидкість: зворотний звʼязок «сильнішому — швидше» — 🌱.
+- Лоб у лоб: результат залежить від того, чия земля під головою — ☘️.
+- Рівень за захоплене → швидкість: зворотний звʼязок «сильнішому — швидше» — ☘️.
 - Набір одноразових PRO-предметів (ножиці, щит, стіна, граната захоплення) — 🥉 за кожен тип з власною геометрією.
 
 ## Мапа на каталог
 - Є: `move-auto` · `touch-death` + `player-death` · `respawn` + `spawn-random-cell` · `online-multiplayer` · `teleport` (брама) · `coverage-area` (аура тотема) · `item-pickup` + `inventory-items` (PRO) · `fog-of-war` + `minimap-radar` · `player-camera` · `leaderboard` · `profile-stats` · `rating-system` (ранги) · `streak-stats` · `avatar-picker` + `theme-select` · `shop-window` · `mode-select` · `game-settings` · `keyboard-controls` · `end-screen` · `main-menu` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+territory-capture`, `+trail-vulnerable` (`tron-light-cycles`), `+region-fill`, `+percent-goal` (`xonix`), `+pointer-steering` (`slither-io`).
-  - `+king-hold-timer` «Поріг % → король, утримати T хвилин» · game-logic/win · 📎 · слоти {percent, duration}.
-  - `+respawn-lock` «Респавн заборонено, поки виконано умову (є король)» · entities/death · 🌱.
+  - `+king-hold-timer` «Поріг % → король, утримати T хвилин» · game-logic/win · 🌳 · слоти {percent, duration}.
+  - `+respawn-lock` «Респавн заборонено, поки виконано умову (є король)» · entities/death · ☘️.
   - `+capture-totem` «Захоплюваний тотем з пасивним бонусом» · entities/interact · 🥉 · слот {effect}.
-  - `+level-speed-bonus` «Рівень за захоплене дає швидкість» · entities/state · 🌱.
-  - `+head-on-both-die` «Лоб у лоб — гинуть обидва, крім власної землі» · entities/combat · 🌱.
-  - `+team-shared-territory` «Спільна земля команди» · game-logic/multiplayer · 📎.
-  - `+airdrop-items` «Аірдропи з одноразовими предметами» · entities/spawn · 📎.
+  - `+level-speed-bonus` «Рівень за захоплене дає швидкість» · entities/state · ☘️.
+  - `+head-on-both-die` «Лоб у лоб — гинуть обидва, крім власної землі» · entities/combat · ☘️.
+  - `+team-shared-territory` «Спільна земля команди» · game-logic/multiplayer · 🌳.
+  - `+airdrop-items` «Аірдропи з одноразовими предметами» · entities/spawn · 🌳.
 
 ## Пропозиції до словників
 - `+effect:leave_trail`, `+trigger:return_home`, `+cond:in_own_zone`, `+role:trail` — підтверджую з `paper-io` / `splix-io` (ще одна гра).

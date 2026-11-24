@@ -141,25 +141,25 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Обʼєкт зі скриптом: мітки, вбудовані повідомлення `touch/shot/bombed/thud`, `#send` між обʼєктами — 🥇 (маленький інтерпретатор подій усередині гри).
 - Дублікатор, що копіює сусіда разом зі станом і програмою — 🥉.
-- Конвеєр, що обертає 8 сусідів по колу — 📎.
-- Мерехтлива стіна з променем і виштовхуванням гравця — 📎.
-- Слиз, що росте і лишає ламку стіну — 📎 (клітинний автомат на одному правилі).
+- Конвеєр, що обертає 8 сусідів по колу — 🌳.
+- Мерехтлива стіна з променем і виштовхуванням гравця — 🌳.
+- Слиз, що росте і лишає ламку стіну — 🌳 (клітинний автомат на одному правилі).
 - Сороконіжка: голова + сегменти як черга, розворот голови — 🥉.
-- Транспортер з пошуком зустрічного по лінії — 📎.
-- Темна дошка + смолоскип з радіусом і таймером — 📎.
+- Транспортер з пошуком зустрічного по лінії — 🌳.
+- Темна дошка + смолоскип з радіусом і таймером — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `projectile-shot` + `shoot-forward` + `projectile-collision` · `hp-damage` · `item-pickup` · `inventory` · `key-and-door` · `destructible-blocks` · `impassable-cells` · `push-object` (валуни, слайдери, штовхачі) · `teleport-one-way` (транспортер) · `teleport-pair` (пасажі) · `random-walk` + `chase-player` (лев, ведмідь) · `body-queue` (сороконіжка) · `temporary-modes` (енерджайзер) · `bomb-fuse` + `explode-area` · `mirror-reflect` (рикошет) · `blob-growth` (слиз) · `fog-of-war` (темні дошки) · `time-out` · `in-game-editor` + `editor-palette` · `level-exchange` · `command-program` + `sensor-predicates` (ZZT-OOP) · `save-game` · `game-pause` · `console-render` · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+object-scripting` «Обʼєкт з власною програмою подій» · game-logic/program · 🥇 · слоти {labels, commands}.
   - `+message-passing-objects` «Обʼєкти шлють повідомлення один одному» · game-logic/program · 🥈.
-  - `+board-edge-links` «Вихід за край → сусідній екран» · levels/progression · 🌱.
+  - `+board-edge-links` «Вихід за край → сусідній екран» · levels/progression · ☘️.
   - `+duplicator-clone` «Дублікатор копіює сусіда» · entities/spawn · 🥉.
-  - `+rotating-conveyor` «Конвеєр обертає сусідів по колу» · entities/move · 📎.
-  - `+ejection-ray` «Промінь виштовхує гравця» · entities/interact · 📎.
-  - `+axis-aligned-shooter` «Стріляє, коли гравець майже на лінії» · entities/combat · 🌱 · слот {tolerance}.
-  - `+shared-global-flags` «Прапорці, спільні для всіх рівнів» · game-logic/save · 🌱 · слот {n}.
-  - `+hyperlink-text-window` «Текст з пунктами вибору» · interface/menus · 📎.
+  - `+rotating-conveyor` «Конвеєр обертає сусідів по колу» · entities/move · 🌳.
+  - `+ejection-ray` «Промінь виштовхує гравця» · entities/interact · 🌳.
+  - `+axis-aligned-shooter` «Стріляє, коли гравець майже на лінії» · entities/combat · ☘️ · слот {tolerance}.
+  - `+shared-global-flags` «Прапорці, спільні для всіх рівнів» · game-logic/save · ☘️ · слот {n}.
+  - `+hyperlink-text-window` «Текст з пунктами вибору» · interface/menus · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:message` — сутність отримала повідомлення (мітку) від іншої або від рушія (touch, shot, bombed, thud, energize).

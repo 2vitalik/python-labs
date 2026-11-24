@@ -129,12 +129,12 @@ Piet — езотерична мова David Morgan-Mar, де програма �
 ## Мапа на каталог
 - Є: `step-execution` ↔ покроковий інтерпретатор; `inertia-slide` ↔ ковзання по білому; `turn-when-blocked` ↔ CC / DP при упорі; `code-editor-window` ↔ полотно IDE; `state-as-data` ↔ стан = (блок, DP, CC, стек).
 - **Нема** → пропозиції карток:
-  - `+color-transition-commands` «Команда = зміна кольору між блоками» · game-logic/program · 📎.
-  - `+direction-pointer-codel-chooser` «Два вказівники вибору виходу (напрямок + бік)» · game-logic/program · 📎.
-  - `+block-size-literal` «Число = площа блоку» · game-logic/program · 🌱.
-  - `+color-block-flood-fill` «Звʼязні плями кольору як одиниці коду» · levels/format · 📎.
-  - `+retry-then-halt` «Програма зупиняється після N невдалих спроб руху» · game-logic/program · 🌱.
-  - `+level-from-image` «Рівень / програма з растрового файла» · levels/format · 📎 (уже ×2).
+  - `+color-transition-commands` «Команда = зміна кольору між блоками» · game-logic/program · 🌳.
+  - `+direction-pointer-codel-chooser` «Два вказівники вибору виходу (напрямок + бік)» · game-logic/program · 🌳.
+  - `+block-size-literal` «Число = площа блоку» · game-logic/program · ☘️.
+  - `+color-block-flood-fill` «Звʼязні плями кольору як одиниці коду» · levels/format · 🌳.
+  - `+retry-then-halt` «Програма зупиняється після N невдалих спроб руху» · game-logic/program · ☘️.
+  - `+level-from-image` «Рівень / програма з растрового файла» · levels/format · 🌳 (уже ×2).
   - Уже пропоновані Befunge: `+instruction-grid-2d`, `+stack-machine`.
 
 ## Пропозиції до словників

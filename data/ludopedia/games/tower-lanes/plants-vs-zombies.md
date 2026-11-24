@@ -167,20 +167,20 @@ date: 2026-11-02
 - Смугова модель: кожен зомбі й снаряд знають свій ряд, колізії лише в межах ряду — 🥉 (просте поле, багато сутностей).
 - Насінини з відкатом і ціною + сонце від виробників — 🥉 (таймери, економіка, ввід «вибрав → поставив»).
 - Таблиця «зомбі × рослина» з винятками (Pole Vault ↔ Tall-nut, Balloon ↔ Cactus, Digger ↔ Split Pea, метал ↔ Magnet) — 🥈 (`interaction-table` як дані).
-- Апгрейд «поверх базової рослини» і Cob Cannon на 2 клітини — 📎 + 🥉.
-- Газонокосарка: разова очистка ряду як «друге життя смуги» — 🌱.
+- Апгрейд «поверх базової рослини» і Cob Cannon на 2 клітини — 🌳 + 🥉.
+- Газонокосарка: разова очистка ряду як «друге життя смуги» — ☘️.
 - I, Zombie — той самий двіжок з інверсією ролей — 🥈 (архітектурна перевірка `logic-render-split`).
-- Wall-nut Bowling: рикошет між рядами — 📎.
+- Wall-nut Bowling: рикошет між рядами — 🌳.
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ сонце · `enemy-waves` + `spawn-schedule` ↔ хвилі з прапорцями · `enemy-reached-base` ↔ зомбі в будинку · `projectile-shot` + `shoot-forward` / `shoot-spread` (Threepeater, Starfruit) / `shoot-cooldown` · `blast-wave` (Cherry Bomb, Jalapeno як ряд) · `hp-damage` ↔ HP рослин і броня · `temporary-modes` ↔ сповільнення/заморожування/сон грибів · `speed-per-type` · `melee-vs-ranged` ↔ хто чим бʼється · `spawn-points` ↔ надгробки · `item-pickup` ↔ сонце/монети · `shop-between-levels` + `shop-catalog` ↔ Crazy Dave · `goal-counter` ↔ прогрес хвиль · `sequential-levels` · `level-select` · `save-progress` · `game-pause` · `volume-control`.
 - **Нема** → пропозиції карток:
   - `+lane-grid` «Смугове поле» · entities/legality · 🥉 · слот {lanes: n} — ворог і снаряди живуть у ряду.
-  - `+placement-cooldown` «Відкат розміщення юніта» · game-logic/economy · 📎 · слот {cooldown: s}.
+  - `+placement-cooldown` «Відкат розміщення юніта» · game-logic/economy · 🌳 · слот {cooldown: s}.
   - `+loadout-select` «Вибір набору перед рівнем» · interface/menus (#window) · 🥉 · слот {slots: n}.
-  - `+last-line-defense` «Разова очистка смуги» · game-logic/lose · 🌱.
-  - `+upgrade-on-top` «Апгрейд поверх юніта» · game-logic/economy · 📎.
-  - `+seed-conveyor` «Конвеєр юнітів замість ресурсу» · game-logic/economy · 📎.
+  - `+last-line-defense` «Разова очистка смуги» · game-logic/lose · ☘️.
+  - `+upgrade-on-top` «Апгрейд поверх юніта» · game-logic/economy · 🌳.
+  - `+seed-conveyor` «Конвеєр юнітів замість ресурсу» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:lane_enter` — сутність увійшла в смугу/ряд (зомбі в ряд — рослини ряду активуються).

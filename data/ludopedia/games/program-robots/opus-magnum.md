@@ -115,7 +115,7 @@ date: 2026-11-02
 - Обертання молекули навколо основи руки на гекс-сітці (кубічні координати) — 🥈.
 - Гліфи як таблиця «рецептів» клітин, що перевіряються наприкінці такту — 🥉.
 - Звʼязки атомів: граф молекули, рух як ціле, звірка з шаблоном з точністю до положення — 🥈.
-- Три метрики + гістограма розподілу розвʼязків — 📎 (дані) / 🥉 (з графіком).
+- Три метрики + гістограма розподілу розвʼязків — 🌳 (дані) / 🥉 (з графіком).
 - Експорт анімації рішення в GIF — 🥉.
 
 ## Мапа на каталог
@@ -123,13 +123,13 @@ date: 2026-11-02
 - **Нема** → пропозиції карток:
   - `+swarm-separate-programs` «Кілька акторів з власними доріжками в спільному такті» · entities/move · 🥇.
   - `+instruction-timeline` «Програма як таймлайн тактів» · interface/input · 🥈.
-  - `+arm-grab-rotate` · entities/interact · 🥉; `+piston-extend` · entities/move · 📎; `+track-path` · entities/move · 📎.
+  - `+arm-grab-rotate` · entities/interact · 🥉; `+piston-extend` · entities/move · 🌳; `+track-path` · entities/move · 🌳.
   - `+glyph-transform` «Клітина-рецепт перетворює атоми» · entities/interact · 🥉 · слот {recipe}.
   - `+bond-unbond` «Склеювання/розклеювання сусідів» · entities/interact · 🥉.
   - `+molecule-match-output` «Вихід приймає точну фігуру» · game-logic/win · 🥉.
-  - `+input-respawn` «Джерело відновлюється, коли вільне» · entities/spawn · 🌱.
-  - `+collision-halt` «Зіткнення зупиняє симуляцію» · game-logic · 📎.
-  - `+solution-metrics` · 📎; `+metric-histograms` «Гістограма метрик спільноти» · interface/results · 🥉; `+gif-export` · interface/results · 🥉.
+  - `+input-respawn` «Джерело відновлюється, коли вільне» · entities/spawn · ☘️.
+  - `+collision-halt` «Зіткнення зупиняє симуляцію» · game-logic · 🌳.
+  - `+solution-metrics` · 🌳; `+metric-histograms` «Гістограма метрик спільноти» · interface/results · 🥉; `+gif-export` · interface/results · 🥉.
   - `+step-execution` · 🥉; `+code-editor-window` · 🥉; `+solitaire-minigame` · 🥉.
 
 ## Пропозиції до словників

@@ -108,30 +108,30 @@ date: 2026-11-09
 - **Осі варіацій**: HP — одна смужка / частини з бронею / броня + структура · ресурс залпу — AP / набої / нагрів · порядок — фази сторін / ініціатива за класом / таймлайн · напрям — нема / бік удару / торс окремо від ніг.
 
 ## Цікавинки для курсу
-- Ініціатива за ваговим класом + резерв (відкласти себе в пізнішу фазу) — 📎.
+- Ініціатива за ваговим класом + резерв (відкласти себе в пізнішу фазу) — 🌳.
 - Нагрів як спільний ресурс зброї: тепловідвід щоходу, пороги перегріву й вимкнення — 🥉.
 - Мех як набір частин з бронею і структурою, перенос шкоди по графу частин — 🥉 (граф як дані).
 - Таблиця локацій за дугою атаки (фронт/бік/тил) — 🥉 (кут між гексами → дуга).
-- Evasion-пипи від руху, що зриваються кожною атакою — 📎.
+- Evasion-пипи від руху, що зриваються кожною атакою — 🌳.
 - Стабільна шкода → unsteady → knockdown → прицільні постріли — 🥉.
-- Салвідж і переговори «гроші ↔ трофеї» — 📎.
+- Салвідж і переговори «гроші ↔ трофеї» — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` · `orientation-state` (напрям меха і торса) · `height-levels` · `floor-types` (ліс, вода) · `destructible-blocks` (Urban Warfare) · `status-effects` (shutdown, unsteady, guarded) · `unit-xp-skills` · `inventory` + `inventory-limit` (слоти й тоннаж мехлабу) · `interaction-table` (таблиця локацій) · `reinforcements` · `fog-of-war` · `reachable-highlight` · `path-preview` · `threat-range` · `destroy-all-enemies` · `ai-opponent` · `online-multiplayer` · `shop-catalog` (ринки систем) · `round-currency` · `save-multi-slot` · `map-window` · `placement-screen` · `character-select`.
 - **Нема** → пропозиції карток:
-  - `+initiative-by-weight` «Ініціатива за класом юніта + резерв» · game-logic/turns · 📎.
+  - `+initiative-by-weight` «Ініціатива за класом юніта + резерв» · game-logic/turns · 🌳.
   - `+heat-system` «Нагрів від дій, тепловідвід, перегрів» · entities/state · 🥉 · слоти {поріг, max}.
   - `+hit-locations` «Частини юніта з окремою бронею» · entities/combat · 🥉.
-  - `+damage-transfer` «Перенос шкоди по графу частин» · entities/combat · 📎.
+  - `+damage-transfer` «Перенос шкоди по графу частин» · entities/combat · 🌳.
   - `+facing-arcs` «Дуга атаки: фронт/бік/тил» · entities/combat · 🥉.
-  - `+evasion-pips` «Ухилення від руху, що зривається атаками» · entities/state · 📎.
-  - `+stability-knockdown` «Стабільна шкода і падіння» · entities/state · 📎.
-  - `+called-shot` «Прицільний постріл по частині» · entities/combat · 🌱.
+  - `+evasion-pips` «Ухилення від руху, що зривається атаками» · entities/state · 🌳.
+  - `+stability-knockdown` «Стабільна шкода і падіння» · entities/state · 🌳.
+  - `+called-shot` «Прицільний постріл по частині» · entities/combat · ☘️.
   - `+hit-chance` — спільна з XCOM.
-  - `+salvage` «Трофеї після бою за часткою» · progression/economy · 📎.
+  - `+salvage` «Трофеї після бою за часткою» · progression/economy · 🌳.
   - `+unit-loadout-editor` «Збірка юніта в слоти з лімітом ваги» · progression · 🥉.
-  - `+morale-abilities` «Спільна шкала моралі на вміння» · game-logic/economy · 🌱.
-  - `+sensor-lock` «Підсвітити ціль без лінії огляду» · entities/combat · 🌱.
+  - `+morale-abilities` «Спільна шкала моралі на вміння» · game-logic/economy · ☘️.
+  - `+sensor-lock` «Підсвітити ціль без лінії огляду» · entities/combat · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:attacked` — ціль атакували (зрив evasion) — повтор із корпусу tactics.

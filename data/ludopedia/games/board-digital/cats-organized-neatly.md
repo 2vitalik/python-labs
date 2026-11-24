@@ -85,18 +85,18 @@ date: 2026-11-09
 - Джерела: [Steam: Dogs](https://store.steampowered.com/app/1597730/Dogs_Organized_Neatly/) · [Steam: Birds](https://store.steampowered.com/app/2707110/Birds_Organized_Neatly/).
 
 ## Цікавинки для курсу
-- Фігура як множина клітин + поворот на 90° (x, y) → (y, −x) з нормалізацією — 🌱.
-- Перевірка «вміщається»: усі клітини фігури всередині маски й вільні — 🌱 (картка `polyomino-placement`).
-- Взяти → повернути → покласти однією мишею, привид фігури під курсором — 📎.
+- Фігура як множина клітин + поворот на 90° (x, y) → (y, −x) з нормалізацією — ☘️.
+- Перевірка «вміщається»: усі клітини фігури всередині маски й вільні — ☘️ (картка `polyomino-placement`).
+- Взяти → повернути → покласти однією мишею, привид фігури під курсором — 🌳.
 - Розвʼязувач точного покриття (backtracking або Algorithm X) і перевірка єдиності розвʼязку рівня — 🥇.
-- Рівень як текст: маска + список фігур — 🌱.
+- Рівень як текст: маска + список фігур — ☘️.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` ↔ коти на сітці; `piece-rotate-flip` (лише поворот) ↔ ПКМ; `multi-cell-size`; `cursor-place`; `completion-detection` + `satisfy-constraints` ↔ усі вмістились; `sequential-levels` + `level-select`; `game-screen`, `main-menu`, `achievements-window`; `background-music` (кото-кавʼярня), `sound-effects` (мяв), `volume-control`, `save-progress`.
 - **Нема** → пропозиції карток:
-  - `+exact-tiling` «Точне покриття маски набором фігур» · game-logic/win · 📎 (уточнення `+fill-all-cells`).
-  - `+collect-characters` «Колекція персонажів, що відкриваються рівнями» · levels/progression · 🌱.
-  - `+printable-edition` «Друкована версія рівнів і фігур» · support/docs · 🌱.
+  - `+exact-tiling` «Точне покриття маски набором фігур» · game-logic/win · 🌳 (уточнення `+fill-all-cells`).
+  - `+collect-characters` «Колекція персонажів, що відкриваються рівнями» · levels/progression · ☘️.
+  - `+printable-edition` «Друкована версія рівнів і фігур» · support/docs · ☘️.
   - `+fill-all-cells`, `+shaped-items` — наявні в корпусі теги.
 
 ## Пропозиції до словників

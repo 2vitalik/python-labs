@@ -124,24 +124,24 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Аватар без стрибка: рух вгору — лише через драбини, ліфти, труби; BFS по 3D-сітці — 🥉.
 - Обертання камери навколо діорами з кроком 45° як частина пошуку шляху — 🥈.
-- Boo завмирає, коли на нього дивишся (умова від напряму камери/героя) — 📎.
+- Boo завмирає, коли на нього дивишся (умова від напряму камери/героя) — 🌳.
 - Вороги з конусом огляду: помітив → погоня — 🥉.
-- Подвійна вишня: клон повторює ввід гравця — 📎.
-- Плита-ліфт, що рушає, коли на ній N персонажів — 🌱.
-- Допомога після 5 смертей у рівні (assist-грядка) — 🌱.
+- Подвійна вишня: клон повторює ввід гравця — 🌳.
+- Плита-ліфт, що рушає, коли на ній N персонажів — ☘️.
+- Допомога після 5 смертей у рівні (assist-грядка) — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `ladder-climb` · `item-pickup` · `key-and-door` · `teleport-pair` (труби) · `button-toggle` (P Switch, Pull Switch) · `carrier-platform` (Turning Floor, ліфти) · `timed-despawn` (Donut Block) · `destructible-blocks` · `projectile-shot` (ріпа) · `temporary-modes` (кирка, невразливість) · `touch-death` · `environment-death` · `player-death` · `respawn` · `enemy-patrol` · `chase-player` · `collect-all` (самоцвіти) · `reach-exit` (зірка) · `extra-life-threshold` (100 монет) · `level-select` · `sequential-levels` · `world-map` (книга) · `time-bonus` (цільовий час) · `game-screen` · `end-screen` · `pause-menu` · `player-camera` · `mode-indicator`.
 - **Нема** → пропозиції карток:
-  - `+no-jump-avatar` «Аватар без стрибка: вертикаль лише через обʼєкти» · entities/move · 🌱.
+  - `+no-jump-avatar` «Аватар без стрибка: вертикаль лише через обʼєкти» · entities/move · ☘️.
   - `+rotate-view-to-solve` «Обертання камери відкриває приховані проходи» · interface/render · 🥈.
-  - `+touch-move-platform` «Рух обʼєкта поля прямим дотиком гравця» · interface/input · 📎.
-  - `+freeze-when-watched` «Ворог завмирає, коли на нього дивляться» · entities/move · 📎.
-  - `+bonus-objective` «Додаткова ціль рівня після першого проходження» · game-logic/win · 🌱.
-  - `+hidden-object-hunt` «Знайти схований обʼєкт у рівні за час» · game-logic/win · 🌱.
-  - `+mirror-clone` «Клон повторює рухи гравця» · entities/move · 📎.
-  - `+assist-after-deaths` «Допомога після N смертей» · game-logic/difficulty · 🌱.
-  - `+coop-pointer` «Другий гравець — курсор-помічник» · game-logic/opponent · 📎.
+  - `+touch-move-platform` «Рух обʼєкта поля прямим дотиком гравця» · interface/input · 🌳.
+  - `+freeze-when-watched` «Ворог завмирає, коли на нього дивляться» · entities/move · 🌳.
+  - `+bonus-objective` «Додаткова ціль рівня після першого проходження» · game-logic/win · ☘️.
+  - `+hidden-object-hunt` «Знайти схований обʼєкт у рівні за час» · game-logic/win · ☘️.
+  - `+mirror-clone` «Клон повторює рухи гравця» · entities/move · 🌳.
+  - `+assist-after-deaths` «Допомога після N смертей» · game-logic/difficulty · ☘️.
+  - `+coop-pointer` «Другий гравець — курсор-помічник» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:watched_by(a, b)` — A у полі зору B / камери (Boo).

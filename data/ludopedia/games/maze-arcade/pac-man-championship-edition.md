@@ -117,23 +117,23 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Дві половини поля з окремими лічильниками: очистив одну → бонус на іншій → регенерація першої — 🥉: стан «зони» і генерація візерунка точок.
 - Потяг привидів: прокинутий привид іде слідом за Пекменом по його шляху (черга позицій, як тіло змійки) — 🥉, картка `body-queue` у новому ролі.
-- Динамічна складність: швидкість = f(рахунок), смерть відкочує — 📎, проста формула з великим ефектом.
+- Динамічна складність: швидкість = f(рахунок), смерть відкочує — 🌳, проста формула з великим ефектом.
 - Slow-motion при майже-зіткненні: глобальний множник часу, коли ворог у радіусі — 🥉 (окремий «часовий» шар над тіком).
-- Бомба як «паніка-кнопка» з ціною (швидкість, множник) — 📎.
-- Ланцюг зʼїдених привидів із зростаючою ціною й продовженням режиму — 📎.
-- Score attack на таймері замість рівнів — 🌱.
+- Бомба як «паніка-кнопка» з ціною (швидкість, множник) — 🌳.
+- Ланцюг зʼїдених привидів із зростаючою ціною й продовженням режиму — 🌳.
+- Score attack на таймері замість рівнів — ☘️.
 
 ## Мапа на каталог
 - Є: `move-auto` + `move-4dir` · `item-pickup` · `touch-death` · `temporary-modes` (frightened) · `spawn-points` + `respawn` (будиночок) · `body-queue` (потяг) · `chase-player` · `speed-per-type` · `combo-multiplier` · `event-points` · `extra-life-threshold` (20 000) · `progress-acceleration` (ранг швидкості) · `time-out` (таймер режиму) · `collect-quota` (Time Trial: квота фруктів) · `inventory-items` (бомби) · `score-records` + `leaderboard` + `replay` · `mode-select` · `game-settings` · `theme-select` · `difficulty-levels` · `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+half-maze-refresh` «Половина поля оновлюється після бонусу» · levels/generation · 🥉 · слот {zones: 2|n}.
-  - `+sleeping-enemy` «Сплячий ворог прокидається поруч» · entities/state · 📎 · слот {radius}.
+  - `+sleeping-enemy` «Сплячий ворог прокидається поруч» · entities/state · 🌳 · слот {radius}.
   - `+ghost-train` «Вороги вишиковуються ланцюгом за гравцем» · entities/move · 🥉 (дитина `body-queue`).
   - `+near-miss-slowmo` «Уповільнення часу при майже-зіткненні» · entities/state · 🥉 · слот {radius, factor}.
-  - `+panic-bomb` «Бомба-скидання ворогів з ціною» · entities/combat · 📎 · слот {stock}.
-  - `+score-driven-speed` «Швидкість гри за рахунком» · game-logic/waves · 📎 (поруч `progress-acceleration`).
-  - `+speed-drop-on-death` «Відкат складності після смерті» · game-logic/difficulty · 🌱.
-  - `+score-attack-timer` «Забіг на фіксований час» · game-logic/lose · 🌱 (поруч `time-out`).
+  - `+panic-bomb` «Бомба-скидання ворогів з ціною» · entities/combat · 🌳 · слот {stock}.
+  - `+score-driven-speed` «Швидкість гри за рахунком» · game-logic/waves · 🌳 (поруч `progress-acceleration`).
+  - `+speed-drop-on-death` «Відкат складності після смерті» · game-logic/difficulty · ☘️.
+  - `+score-attack-timer` «Забіг на фіксований час» · game-logic/lose · ☘️ (поруч `time-out`).
 
 ## Пропозиції до словників
 - `+effect:time_scale` — глобальний множник часу гри на N тіків (slow-motion DX); не `speed`, бо міняється темп усього світу, а не однієї сутності.

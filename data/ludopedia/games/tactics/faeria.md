@@ -100,27 +100,27 @@ date: 2026-11-09
 - Осі варіацій: поле — фіксоване / росте від гравців / росте від колоди · ресурс — щоходу +1 / колесо вибору / криниці · вимога кольору — від карт землі (Magic) / від землі на полі · рух — нема (Hearthstone) / сітка без землі (Duelyst) / лише по побудованій землі.
 
 ## Цікавинки для курсу
-- Поле, яке будують гравці: клади гекс лише поруч зі своїм — 📎 (сусідство на гекс-сітці).
-- Колесо: одна дія з трьох (мана / карта / земля) як ресурсний вибір ходу — 🌱.
-- Вимога «≥ N земель кольору» для карти — 🌱.
-- Океан і Drowning: перевірка на кінець свого ходу, Flying/Aquatic як винятки — 📎.
+- Поле, яке будують гравці: клади гекс лише поруч зі своїм — 🌳 (сусідство на гекс-сітці).
+- Колесо: одна дія з трьох (мана / карта / земля) як ресурсний вибір ходу — ☘️.
+- Вимога «≥ N земель кольору» для карти — ☘️.
+- Океан і Drowning: перевірка на кінець свого ходу, Flying/Aquatic як винятки — 🌳.
 - Ключові слова як прапорці правил (Jump, Dash, Taunt, Ranged по лінії, Protection) — 🥉 (система тегів-модифікаторів).
-- Криниці: дохід за сусідню свою істоту — 🌱.
-- Драфт Pandora до 3 поразок — 📎.
+- Криниці: дохід за сусідню свою істоту — ☘️.
+- Драфт Pandora до 3 поразок — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` (Ranged по прямій) · `floor-types` (типи землі, океан) · `cursor-place` (покласти землю) · `piece-move-patterns` (Jump, Charge, Flying) · `legal-move-highlight` · `reachable-highlight` · `status-effects` (Protection, Taunt, summoning sickness) · `inventory-items` (події) · `pocket` (рука) · `round-currency` (Faeria) · `ai-opponent` · `online-multiplayer` · `rating-system` · `shop-window` · `daily-puzzle` (?) · `mode-select` · `tutorial-window`.
 - **Нема** → пропозиції карток:
   - `+deckbuilding` «Збірка колоди з колекції» · progression · 🥉.
-  - `+card-hand-draw` «Колода, рука, взяти карту» · game-logic/random · 📎.
-  - `+land-placement` «Гравець добудовує поле гексами» · entities/interact · 📎.
-  - `+land-requirement` «Карта вимагає N земель кольору» · game-logic/legality · 🌱.
-  - `+resource-wells` «Дохід від точки за сусідню свою фігуру» · game-logic/economy · 🌱.
-  - `+summoning-sickness` «Нова фігура не діє цього ходу» · entities/state · 🌱.
+  - `+card-hand-draw` «Колода, рука, взяти карту» · game-logic/random · 🌳.
+  - `+land-placement` «Гравець добудовує поле гексами» · entities/interact · 🌳.
+  - `+land-requirement` «Карта вимагає N земель кольору» · game-logic/legality · ☘️.
+  - `+resource-wells` «Дохід від точки за сусідню свою фігуру» · game-logic/economy · ☘️.
+  - `+summoning-sickness` «Нова фігура не діє цього ходу» · entities/state · ☘️.
   - `+keyword-abilities` «Ключові слова як прапорці правил» · entities/state · 🥉.
-  - `+drowning-tiles` «Клітина вбиває в кінці ходу без прапорця» · entities/legality · 🌱.
-  - `+draft-mode` «Драфт колоди з випадкових пропозицій» · progression · 📎.
-  - `+choose-one-action-wheel` «Одна дія з колеса на хід» · game-logic/turns · 🌱.
+  - `+drowning-tiles` «Клітина вбиває в кінці ходу без прапорця» · entities/legality · ☘️.
+  - `+draft-mode` «Драфт колоди з випадкових пропозицій» · progression · 🌳.
+  - `+choose-one-action-wheel` «Одна дія з колеса на хід» · game-logic/turns · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:summoned` — карту щойно зіграно з руки (Gift); вужче за `spawned`, бо не рахує токени (?).

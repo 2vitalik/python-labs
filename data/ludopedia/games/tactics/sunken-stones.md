@@ -105,28 +105,28 @@ date: 2026-11-09
 - **Осі варіацій**: ціль ворогів — будь-хто / найближчий / **лише лідер** · ціна розстановки — один ресурс / різні ресурси за стихією (savvy, ammo, HP) · ризик-нагорода — проклятий скарб → шкала → бафф ворогам / рулетка.
 
 ## Цікавинки для курсу
-- Вороги атакують лише капітана — 🌱: тривіальний таргетинг, тактика переходить у блокування й контроль.
-- Шкала прокляття з перевіркою в кінці раунду → бафф усім ворогам — 📎.
-- Три стихії з різними ресурсами (savvy / ammo / HP) — 📎: один інтерфейс уміння, три гаманці.
-- Фази раунду Loot → Deploy → Enemy як скінченний автомат — 📎.
-- Submerge і Smoking (стан «поза боєм», 50 % промаху) — 🌱 поверх `status-effects`.
-- Walk the plank: звільнити слот заради кращого рекрута — 🌱.
+- Вороги атакують лише капітана — ☘️: тривіальний таргетинг, тактика переходить у блокування й контроль.
+- Шкала прокляття з перевіркою в кінці раунду → бафф усім ворогам — 🌳.
+- Три стихії з різними ресурсами (savvy / ammo / HP) — 🌳: один інтерфейс уміння, три гаманці.
+- Фази раунду Loot → Deploy → Enemy як скінченний автомат — 🌳.
+- Submerge і Smoking (стан «поза боєм», 50 % промаху) — ☘️ поверх `status-effects`.
+- Walk the plank: звільнити слот заради кращого рекрута — ☘️.
 
 ## Мапа на каталог
 - Є: `cursor-place` ↔ розстановка екіпажу · `hp-damage` · `status-effects` ↔ Smoking/Submerge/affliction · `impassable-cells` ↔ скелі · `round-currency` ↔ savvy · `character-select` · `message-log` ↔ історія змін статів · `game-screen` · `end-screen` · `tutorial-window`.
 - **Нема** → пропозиції карток:
-  - `+protect-vip` «Вороги цілять лише в лідера» · game-logic/opponent · 🌱.
-  - `+leader-death-lose` «Смерть лідера = поразка» · game-logic/lose · 🌱.
-  - `+deployment-phase` «Фаза розстановки в кожному раунді» · game-logic/opponent · 📎.
-  - `+knockback` «Відкидання цілі» · entities/legality · 📎.
-  - `+curse-meter` «Шкала ризику → бафф ворогам у кінці раунду» · game-logic/difficulty · 📎.
+  - `+protect-vip` «Вороги цілять лише в лідера» · game-logic/opponent · ☘️.
+  - `+leader-death-lose` «Смерть лідера = поразка» · game-logic/lose · ☘️.
+  - `+deployment-phase` «Фаза розстановки в кожному раунді» · game-logic/opponent · 🌳.
+  - `+knockback` «Відкидання цілі» · entities/legality · 🌳.
+  - `+curse-meter` «Шкала ризику → бафф ворогам у кінці раунду» · game-logic/difficulty · 🌳.
   - `+elemental-synergy` «Стихії з різними ресурсами й синергіями» · entities/state · 🥉.
-  - `+dismiss-for-recruit` «Звільнити члена загону за кращого рекрута» · game-logic/economy · 🌱.
-  - `+treasure-select` «Вибір нагороди з ризиком» · game-logic/economy · 🌱.
-  - `+penalty-roulette` «Випадковий штраф замість фіксованого» · game-logic/difficulty · 🌱.
-  - `+unlock-raffle` «Відкриття контенту лотереєю» · levels/progression · 🌱.
+  - `+dismiss-for-recruit` «Звільнити члена загону за кращого рекрута» · game-logic/economy · ☘️.
+  - `+treasure-select` «Вибір нагороди з ризиком» · game-logic/economy · ☘️.
+  - `+penalty-roulette` «Випадковий штраф замість фіксованого» · game-logic/difficulty · ☘️.
+  - `+unlock-raffle` «Відкриття контенту лотереєю» · levels/progression · ☘️.
   - `+boss-fight` «Бос наприкінці зони» · game-logic/waves · 🥉.
-  - `+zone-progression` «Зони забігу з вибором між ними» · levels/progression · 📎.
+  - `+zone-progression` «Зони забігу з вибором між ними» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+role:leader` — фігура-лідер: її смерть = поразка, на неї цілять вороги.

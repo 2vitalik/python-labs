@@ -146,30 +146,30 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Перемикач, що перемикається кожною кулькою (T-flip-flop): машина рахує в двійковому — 🥉 (граф компонентів зі станом + симуляція черги кульок).
 - Дроти з модифікаторами: запобіжник (одноразовий), таймер (затримка), лічильник (кожен N-й) — 🥈 (подієва модель з відкладеними імпульсами).
-- Таблиця злиття кольорів (домінантний чорний, рецесивний сталевий, основні/вторинні) — 📎 (таблиця як дані).
-- Нагрівач/холодильник «вдруге — знищує»: стан кульки як памʼять про пройдений шлях — 🌱.
-- Кошик зі слотами зліва направо: ціль задає не лише кольори, а й **порядок** приходу — 📎.
-- Очки як валюта на запасні кульки й бонус ефективності — 📎.
+- Таблиця злиття кольорів (домінантний чорний, рецесивний сталевий, основні/вторинні) — 🌳 (таблиця як дані).
+- Нагрівач/холодильник «вдруге — знищує»: стан кульки як памʼять про пройдений шлях — ☘️.
+- Кошик зі слотами зліва направо: ціль задає не лише кольори, а й **порядок** приходу — 🌳.
+- Очки як валюта на запасні кульки й бонус ефективності — 🌳.
 - Розвʼязувач: пошук послідовності «кулька × воронка» в детермінованій машині станів (без фізики) — 🥇.
 
 ## Мапа на каталог
 - Є: `drag-drop-piece` (кулька у воронку) · `gravity-fall` · `button-toggle` (тригер → бар'єр, мішень, перемикач) · `teleport-one-way` · `interaction-table` (компонент × кулька) · `event-points` (очки за компонент) · `score-records` + `leaderboard` · `level-select` + `level-bank` + `puzzle-select` · `save-multi-slot` · `restart-level` · `game-pause` · `help-window` · `settings-window` · `game-screen` · `end-screen` · `sound-effects`.
 - **Нема** → пропозиції карток:
   - `+marble-routing` «Кульки котяться графом доріжок зі станами» · game-logic · 🥉 · слоти {components}.
-  - `+junction-toggle` «Стрілка, що перемикає рух» · entities/interact · 📎 (як у Trainyard/Railbound) · слот {by: marble|signal}.
+  - `+junction-toggle` «Стрілка, що перемикає рух» · entities/interact · 🌳 (як у Trainyard/Railbound) · слот {by: marble|signal}.
   - `+signal-wire` «Сигнальний дріт тригер → компонент» · entities/interact · 🥈 · слоти {fuse, delay, count}.
-  - `+color-mixing` «Таблиця змішування кольорів» · entities/state · 📎.
-  - `+recolor-station` «Клітина-фарбувальник» · entities/state · 🌱.
-  - `+heat-twice-destroy` «Другий прохід знищує» · entities/state · 🌱.
-  - `+holding-tube-release` «Накопичувач на N, випускає разом» · entities/interact · 📎.
-  - `+marble-splitter` «Розщеплювач: одна кулька → дві» · entities/spawn · 🌱.
-  - `+glue-knock-free` «Клей: нова кулька вибиває стару» · entities/interact · 🌱.
-  - `+score-as-currency` «Очки як валюта» · game-logic/economy · 📎.
-  - `+overload-limit` «Ліміт одночасних обʼєктів, перевищив — скидання» · game-logic/lose · 🌱.
-  - `+ordered-bin-slots` «Ціль зі слотами в порядку» · game-logic/win · 🌱.
-  - `+efficiency-bonus` «Бонус за мінімум ресурсів» · game-logic/score · 🌱.
-  - `+bonus-puzzle-unlock` «Прихований бонус-рівень за додаткову умову» · levels/progression · 📎.
-  - `+speed-control` «Швидкість симуляції» · interface/input · 🌱.
+  - `+color-mixing` «Таблиця змішування кольорів» · entities/state · 🌳.
+  - `+recolor-station` «Клітина-фарбувальник» · entities/state · ☘️.
+  - `+heat-twice-destroy` «Другий прохід знищує» · entities/state · ☘️.
+  - `+holding-tube-release` «Накопичувач на N, випускає разом» · entities/interact · 🌳.
+  - `+marble-splitter` «Розщеплювач: одна кулька → дві» · entities/spawn · ☘️.
+  - `+glue-knock-free` «Клей: нова кулька вибиває стару» · entities/interact · ☘️.
+  - `+score-as-currency` «Очки як валюта» · game-logic/economy · 🌳.
+  - `+overload-limit` «Ліміт одночасних обʼєктів, перевищив — скидання» · game-logic/lose · ☘️.
+  - `+ordered-bin-slots` «Ціль зі слотами в порядку» · game-logic/win · ☘️.
+  - `+efficiency-bonus` «Бонус за мінімум ресурсів» · game-logic/score · ☘️.
+  - `+bonus-puzzle-unlock` «Прихований бонус-рівень за додаткову умову» · levels/progression · 🌳.
+  - `+speed-control` «Швидкість симуляції» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:signal(component)` — імпульс по дроту дійшов до компонента (тригер → перемикач, бар'єр, гармата, генератор).

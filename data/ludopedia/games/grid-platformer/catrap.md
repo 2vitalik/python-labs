@@ -86,19 +86,19 @@ date: 2026-11-02
 - Rewind як стек повних станів поля з безперервним відкатом і лічильником — 🥈 (state-as-data + історія).
 - Гравітація для всіх рухомих сутностей після кожного кроку з правильним порядком падіння — 🥉.
 - Перемикання між двома котами, які можуть ставати опорою один одному — 🥉.
-- Ворог-«ціль», що не рухається, але падає: ворог як обʼєкт пазла, а не загроза — 📎.
+- Ворог-«ціль», що не рухається, але падає: ворог як обʼєкт пазла, а не загроза — 🌳.
 - Редактор кімнат 10×8 з тестом — 🥈 (як у картки `in-game-editor`).
 
 ## Мапа на каталог
 - Є: `move-4dir` (ліво/право + драбина) · `gravity-fall` · `push-object` · `impassable-cells` · `destroy-all-enemies` · `touch-death` (?) · `level-select` · `in-game-editor` + `editor-palette` + `editor-erase` + `editor-playtest` · `game-screen` · `main-menu`.
 - **Нема** → пропозиції карток:
-  - `+ladder-climb` «Драбини» · entities/move · 📎 (спільна з Lode Runner, Toki Tori).
+  - `+ladder-climb` «Драбини» · entities/move · 🌳 (спільна з Lode Runner, Toki Tori).
   - `+rewind` «Безперервний відкат часу» · game-logic/save · 🥈 (як у Toki Tori).
   - `+undo-redo` «Undo/redo ходів» · game-logic/flow · 🥉.
   - `+party-switch` «Кілька аватарів з перемиканням» · entities/move · 🥉.
-  - `+destructible-blocks` «Руйновані блоки» · entities/interact · 🌱 — ґрунт зникає при вході.
+  - `+destructible-blocks` «Руйновані блоки» · entities/interact · ☘️ — ґрунт зникає при вході.
   - `+stack-climb` «Підйом на інші фігури» · entities/state · 🥉 — кіт стоїть на камені/іншому коті.
-  - `+move-counter-scrub` «Лічильник кроків як шкала перемотки» · interface/hud · 📎 — номер кроку видно, відкат крутить його назад.
+  - `+move-counter-scrub` «Лічильник кроків як шкала перемотки» · interface/hud · 🌳 — номер кроку видно, відкат крутить його назад.
 
 ## Пропозиції до словників
 - `+trigger:input` — натискання гравця (крок, відкат, перемикання).

@@ -94,18 +94,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Заряд поверхні дотиком і поширення по звʼязаному металу (flood fill по блоках) — 🥉.
-- Пунктирні блоки, ліфти, лампи як реакції на стан «заряджено» — 📎 кожна.
-- Кидок голови з таймером відʼєднання 10 с і вибухом — 📎.
+- Пунктирні блоки, ліфти, лампи як реакції на стан «заряджено» — 🌳 кожна.
+- Кидок голови з таймером відʼєднання 10 с і вибухом — 🌳.
 - Чекпойнт, який треба обійти, і варп-меню як елемент розвʼязку — 🥉.
 
 ## Мапа на каталог
 - Є: `move-by-input` + `keyboard-controls`; `gravity-fall`; `carrier-platform` ↔ ліфти; `touch-death` ↔ розряд лампи, вогонь; `player-death` + `respawn` + `checkpoint`; `item-pickup` + `collect-quota` ↔ 20 чипів; `key-and-door` ↔ двері, що відчиняються чипами; `pause-menu`; `theme-select` ↔ палітри; `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+conductive-surface` «Поверхня, якої торкається гравець, стає заряженою й живить механізми» · entities/state · 🥉.
-  - `+separation-timer` «Частина гравця окремо не довше N тіків» · entities/state · 📎 · слот {limit: 10 s}.
-  - `+warp-menu` «Перенесення на відкриті варпи з меню паузи» · levels/progression · 🌱.
+  - `+separation-timer` «Частина гравця окремо не довше N тіків» · entities/state · 🌳 · слот {limit: 10 s}.
+  - `+warp-menu` «Перенесення на відкриті варпи з меню паузи» · levels/progression · ☘️.
   - `+electric-signal`, `+throw-item`, `+flip-screen-rooms`, `+collectible-secrets` — уже пропоновані в корпусі.
-  - `+multiple-endings` «Кінцівка залежить від зібраного» · levels/progression · 🌱.
+  - `+multiple-endings` «Кінцівка залежить від зібраного» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+cond:powered` — сутність під струмом (вже пропонувалась іншими файлами; тут: блоки, ліфти, лампи).

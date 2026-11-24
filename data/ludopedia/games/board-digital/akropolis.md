@@ -96,29 +96,29 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Стос на гекс-полі: перевірка опори «усі три гекси на рівні h і під ними ≥2 різні тайли» — 🥉 (3D-стан поверх 2D-сітки).
-- П'ять умов району як п'ять предикатів над сусідством (група, ізоляція, край, оточення, завжди) — 🥉 за набір, кожен окремо 📎.
-- Найбільша звʼязна група з урахуванням лише верхніх гексів (flood fill по гекс-сусідству) — 📎.
-- Ціна = кількість пропущених у ряду + камені як валюта і очки одночасно — 🌱.
-- Гекс-координати (axial/cube), 6 поворотів тріади — 📎.
+- П'ять умов району як п'ять предикатів над сусідством (група, ізоляція, край, оточення, завжди) — 🥉 за набір, кожен окремо 🌳.
+- Найбільша звʼязна група з урахуванням лише верхніх гексів (flood fill по гекс-сусідству) — 🌳.
+- Ціна = кількість пропущених у ряду + камені як валюта і очки одночасно — ☘️.
+- Гекс-координати (axial/cube), 6 поворотів тріади — 🌳.
 - AI-жадібний: перебір (позиція × поворот × рівень × вибір тайла) з оцінкою приросту — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hover-highlight` · `legal-move-highlight` · `turn-enforcement` · `hot-seat` · `ai-opponent` · `round-currency` (камені) · `event-points` · `game-settings` (варіанти).
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` — див. hex.md; тут гекс-площина без меж + висоти.
-  - `+tri-hex-tile` «Тайл з трьох гексів трикутником» · entities/state · 📎 · слоти {rotations: 6} — гекс-родич `+domino-tile`.
+  - `+tri-hex-tile` «Тайл з трьох гексів трикутником» · entities/state · 🌳 · слоти {rotations: 6} — гекс-родич `+domino-tile`.
   - `+tile-rotate` · `+connected-placement` — як у Kingdomino; тут прибудова без збігу місцевості.
   - `+stacked-layers-scoring` — як у Odin/NMBR 9; тут «висота × множник кольору».
-  - `+skip-cost-market` «Ціна = кількість пропущених у ряду» · game-logic/economy · 🌱 · слоти {first_free: true}.
-  - `+cover-reward` «Нагорода за накриття клітини певного типу» · game-logic/economy · 🌱 — каменоломня → камінь.
+  - `+skip-cost-market` «Ціна = кількість пропущених у ряду» · game-logic/economy · ☘️ · слоти {first_free: true}.
+  - `+cover-reward` «Нагорода за накриття клітини певного типу» · game-logic/economy · ☘️ — каменоломня → камінь.
   - `+support-rule` «Новий шар лише на повній опорі, ≥2 тайли під» · entities/legality · 🥉 · слоти {min_under: 2}.
   - `+connected-group-scoring` — як у Kingdomino; тут лише найбільша група житла.
   - `+neighbor-difference-rule` — як у Sagrada; тут ринок не торкається ринку.
-  - `+edge-district-rule` «Клітина рахується лише на краю області» · game-logic/score · 🌱.
+  - `+edge-district-rule` «Клітина рахується лише на краю області» · game-logic/score · ☘️.
   - `+surround-reward` — як у Cartographers; тут храм оточений з 6 боків.
-  - `+plaza-multiplier` «Окремі клітини-множники для типу» · game-logic/score · 📎 — зірки площ.
-  - `+scoring-gate` «Тип не рахується без хоча б одного ключа» · game-logic/score · 🌱 — без площі колір = 0.
-  - `+leftover-currency-score` «Невитрачена валюта = очки й тай-брейк» · game-logic/score · 🌱.
+  - `+plaza-multiplier` «Окремі клітини-множники для типу» · game-logic/score · 🌳 — зірки площ.
+  - `+scoring-gate` «Тип не рахується без хоча б одного ключа» · game-logic/score · ☘️ — без площі колір = 0.
+  - `+leftover-currency-score` «Невитрачена валюта = очки й тай-брейк» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:round_end` · `+trigger:placed` — як у Kingdomino/Carcassonne; тут накриття каменоломень.

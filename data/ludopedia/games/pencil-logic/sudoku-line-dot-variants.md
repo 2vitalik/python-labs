@@ -136,13 +136,13 @@ date: 2026-11-09
 - КОЛИ `input(digit)` на лінії → ЯКЩО `not unique(line)` → ТО `constraint_broken(renban)`.
 - КОЛИ `input(digit)` на лінії → ЯКЩО `custom: «max − min > L − 1»` (`+cond:consecutive_set`) → ТО `constraint_broken(renban)` — конфлікт видно ще до заповнення лінії; на повній лінії без повторів умова `max − min = L − 1` рівносильна всьому правилу.
 - Висновки-«break-in» (Artisanal Sudoku): 2-клітинна ортогональна лінія = біла крапка Kropki (парна + непарна); 4-клітинна лінія з 1 — рівно 1–4; лінія довжини L ≥ 5 завжди містить середні цифри 10−L…L (5 → 5; 6 → 4, 5, 6; 7 → 3–7; 8 → усе, крім 1 або 9) — те саме «вікно», що в термометра, але без порядку.
-- Цікавинка: перевірка через множину (`len(set) = L` і `max − min = L − 1`) — 🌱; звуження кандидатів «вікном» на неповній лінії — 📎.
+- Цікавинка: перевірка через множину (`len(set) = L` і `max − min = L − 1`) — ☘️; звуження кандидатів «вікном» на неповній лінії — 🌳.
 - Родичі: Kropki біла крапка й Consecutive — та сама «послідовність» для пари; [sudoku-variants](sudoku-variants.md) — Renban у загальному каталозі модулів; Nabner — протилежний модуль у черзі (?).
 
 ## Цікавинки для курсу
-- Лінія як упорядкований список клітинок + предикат над сусідніми парами (`increasing`, `diff ≥ k`) — 🌱 на модуль, 📎 як спільний клас «pairwise-line».
-- Крапки на ребрах: зберігання (між клітинками) і рендер — 📎; негативне обмеження «усі дано» — 🌱 прапорець, але тест на всі пари без крапки цікавий.
-- Arrow з капсулою (двоцифрове число з двох клітинок) — 🌱; Overflowing («усі, крім однієї») — 📎.
+- Лінія як упорядкований список клітинок + предикат над сусідніми парами (`increasing`, `diff ≥ k`) — ☘️ на модуль, 🌳 як спільний клас «pairwise-line».
+- Крапки на ребрах: зберігання (між клітинками) і рендер — 🌳; негативне обмеження «усі дано» — ☘️ прапорець, але тест на всі пари без крапки цікавий.
+- Arrow з капсулою (двоцифрове число з двох клітинок) — ☘️; Overflowing («усі, крім однієї») — 🌳.
 - Звуження кандидатів за модулями (вікно термометра, «нема 5 на whisper», пари чорної крапки) у розвʼязувачі-пропагаторі — 🥉.
 - Повний розвʼязувач судоку з модулями як плагінами `check(grid)` + `prune(candidates)` — 🥇.
 - Генератор варіантного пазла з мінімумом givens і єдиним розвʼязком — 👑.
@@ -151,8 +151,8 @@ date: 2026-11-09
 - Є: `markup-validity`, `conflict-highlight` ↔ порушені лінії/крапки · `completion-detection`, `satisfy-constraints` · `pencil-marks`, `cell-click`, `keyboard-controls` ↔ SudokuPad · `line-sum-clue` ↔ сума на стрілці · `level-bank` ↔ GM/SudokuPad · `level-solver`, `in-game-editor`, `import-open-formats` ↔ URL пазлів.
 - Перевикористано з [sudoku-variants](sudoku-variants.md): `+line-constraints`, `+dot-constraints`, `+constraint-overlay`, `+multi-select`, `+cell-coloring`.
 - **Нема** → пропозиції карток:
-  - `+negative-constraint` «Відсутність підказки — теж підказка» · game-logic/constraints · 🌱 · слот {all_given: bool} — Kropki, Consecutive, XV.
-  - `+latin-square` «Латинський квадрат N×N без блоків» · game-logic/constraints · 🌱 — puzz.link Kropki, KenKen, Futoshiki.
+  - `+negative-constraint` «Відсутність підказки — теж підказка» · game-logic/constraints · ☘️ · слот {all_given: bool} — Kropki, Consecutive, XV.
+  - `+latin-square` «Латинський квадрат N×N без блоків» · game-logic/constraints · ☘️ — puzz.link Kropki, KenKen, Futoshiki.
 
 ## Пропозиції до словників
 - `+cond:increasing` — значення на упорядкованій лінії строго (або нестрого, слот `strict`) зростають.

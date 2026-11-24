@@ -105,20 +105,20 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Заливка через інвертований BFS: заливаєш «зовнішнє» від кута рамки, решта — твоє; власні клітини — стіни — 🥈.
 - Інші гравці як додаткові «зовнішні» насіння BFS — не можна обвести живого — 🥉: один рядок змінює гру.
-- Слід як список вершин (лише повороти) замість клітин; перевірка «точка на ламаній» — 📎.
+- Слід як список вершин (лише повороти) замість клітин; перевірка «точка на ламаній» — 🌳.
 - Лаг-відкат: історія подій гравця, відкат вбивств у вікні 600 мс / 5 клітин — 👑.
-- Пауза як ризик (заморожений гине навіть удома) — 🌱.
-- Черга одного наступного повороту — 🌱.
+- Пауза як ризик (заморожений гине навіть удома) — ☘️.
+- Черга одного наступного повороту — ☘️.
 
 ## Мапа на каталог
 - Є: `move-auto` · `move-4dir` · `no-reverse-turn` · `touch-death` · `player-death` · `self-collision` · `online-multiplayer` · `simultaneous-versus` · `spawn-random-cell` · `player-camera` + `minimap-radar` · `leaderboard` + `score-records` + `profile-stats` · `end-screen` · `main-menu` · `game-screen` · `avatar-picker` + `theme-select` (колір/візерунок) · `game-pause` (пауза-заморожування) · `keyboard-controls` · `event-points` · `undo-step` (лаг-відкат — лише як аналог).
 - **Нема** → пропозиції карток:
   - `+territory-capture`, `+trail-vulnerable`, `+region-fill`, `+death-drops-territory` (запропоновано в `tron-light-cycles`, `xonix`, `paper-io`).
   - `+lag-rewind` «Відкат подій на сервері за запізнілим вводом» · game-logic/history · 👑 · слоти {max_ms, max_tiles}.
-  - `+pause-vulnerable` «Пауза = вразливість» · game-logic/difficulty · 🌱.
+  - `+pause-vulnerable` «Пауза = вразливість» · game-logic/difficulty · ☘️.
   - `+no-encircle-player` «Не можна обвести іншого гравця» · entities/interact · 🥉.
-  - `+spectator-mode` «Режим глядача» · game-logic/opponent · 📎.
-  - `+kill-arena-mode` «Режим-арена: рейтинг за вбивствами» · game-logic/score · 🌱.
+  - `+spectator-mode` «Режим глядача» · game-logic/opponent · 🌳.
+  - `+kill-arena-mode` «Режим-арена: рейтинг за вбивствами» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+effect:leave_trail`, `+effect:clear_trail`, `+trigger:return_home`, `+cond:in_own_zone`, `+role:trail`, `+ui:live-ranking` — підтверджую з `paper-io` / `tron-light-cycles`.

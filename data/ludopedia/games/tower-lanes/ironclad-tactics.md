@@ -112,19 +112,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Чотирифазний хід Play → Act → Kill → Move з одночасним знищенням — 🥉 (порядок фаз прибирає перевагу ініціативи).
-- Автохід смугою + перемикач «стояти» + бульдозер, що штовхає назад — 📎.
-- VP за перетин поля й за утримання мортири — дві умови рахунку на одній мапі — 📎.
-- Наздоганяльний AP: суперник, проти якого набрали VP, отримує більше — 🌱.
-- Карта, що згорає після 5 ходів у руці, і замішування скиду — 🌱.
-- Ironclad як каркас зі слотами частин (зброя визначає форму атаки: пряма / навколо) — 📎.
+- Автохід смугою + перемикач «стояти» + бульдозер, що штовхає назад — 🌳.
+- VP за перетин поля й за утримання мортири — дві умови рахунку на одній мапі — 🌳.
+- Наздоганяльний AP: суперник, проти якого набрали VP, отримує більше — ☘️.
+- Карта, що згорає після 5 ходів у руці, і замішування скиду — ☘️.
+- Ironclad як каркас зі слотами частин (зброя визначає форму атаки: пряма / навколо) — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `line-of-sight-attack` (рушниця) · `push-object` (бульдозер) · `cursor-place` · `pocket` (рука) · `inventory-limit` (≤ 5) · `move-timer` · `ai-opponent` · `online-multiplayer` · `mode-select` · `level-unlock`.
 - **Нема** → пропозиції карток:
-  - `+comeback-ap` «Наздоганяльний ресурс» · game-logic/economy · 🌱 — суперник, проти якого набрали очки, отримує більше AP.
-  - `+card-expiry` «Карта згорає за N ходів у руці» · entities/state · 🌱 · слот {turns: 5}.
-  - `+halt-toggle` «Стоп/йти для автоматичного загону» · interface/input · 🌱.
-  - `+phase-cycle` (Play/Act/Kill/Move), `+hold-zone-points` (мортира), `+unit-parts-equip`, `+card-upgrade-by-use`, `+faction-deck-limit`, `+coop-campaign` — 🌱–📎.
+  - `+comeback-ap` «Наздоганяльний ресурс» · game-logic/economy · ☘️ — суперник, проти якого набрали очки, отримує більше AP.
+  - `+card-expiry` «Карта згорає за N ходів у руці» · entities/state · ☘️ · слот {turns: 5}.
+  - `+halt-toggle` «Стоп/йти для автоматичного загону» · interface/input · ☘️.
+  - `+phase-cycle` (Play/Act/Kill/Move), `+hold-zone-points` (мортира), `+unit-parts-equip`, `+card-upgrade-by-use`, `+faction-deck-limit`, `+coop-campaign` — ☘️–🌳.
   - `+lane-grid`, `+deck-draw`, `+deck-builder`, `+auto-march-units`, `+simultaneous-turns`, `+action-points`, `+reach-row-win` — як у сусідніх файлах сімʼї.
 
 ## Пропозиції до словників

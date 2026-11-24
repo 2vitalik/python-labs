@@ -113,7 +113,7 @@ date: 2026-11-09
 - Молекула як граф атомів зі звʼязками: захват, поворот на 90° навколо атома, рух цілою — 🥈.
 - Перевірка продукту «з точністю до ізоморфізму» (орієнтація не важлива) — 🥇 (ізоморфізм малих мічених графів).
 - Bond+ з пріоритетом бондерів і валентностями — 🥉.
-- Метрики + гістограми розвʼязків — 📎 (зібрати й показати розподіл).
+- Метрики + гістограми розвʼязків — 🌳 (зібрати й показати розподіл).
 - Планетний шар: реактори як вузли, труби як черги — 🥈.
 
 ## Мапа на каталог
@@ -121,18 +121,18 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+swarm-separate-programs` «Кілька виконавців з окремими програмами» · game-logic/program · 🥈.
   - `+instruction-on-track-cells` «Команди лежать на клітинах маршруту виконавця» · game-logic/program · 🥉.
-  - `+grab-drop-rotate` «Маніпулятор: схопити, відпустити, повернути» · entities/interact · 📎.
+  - `+grab-drop-rotate` «Маніпулятор: схопити, відпустити, повернути» · entities/interact · 🌳.
   - `+bond-unbond` «Утворення й розрив звʼязків на спецклітинах» · entities/interact · 🥉.
-  - `+bonder-priority` «Порядок спрацювання однакових спецклітин» · entities/interact · 📎.
-  - `+fusion-fission-nodes` «Злиття/поділ атомів за атомним номером» · entities/interact · 📎.
+  - `+bonder-priority` «Порядок спрацювання однакових спецклітин» · entities/interact · 🌳.
+  - `+fusion-fission-nodes` «Злиття/поділ атомів за атомним номером» · entities/interact · 🌳.
   - `+sync-barrier` «Барʼєр синхронізації потоків» · game-logic/program · 🥈.
-  - `+flip-flop-branch` «Тригер-перемикач гілок» · game-logic/program · 📎 · `+sense-branch` «Розгалуження за типом обʼєкта на сенсорі» · 🌱.
+  - `+flip-flop-branch` «Тригер-перемикач гілок» · game-logic/program · 🌳 · `+sense-branch` «Розгалуження за типом обʼєкта на сенсорі» · ☘️.
   - `+molecule-match-output` «Вихід приймає лише продукт-шаблон (з точністю до ізоморфізму)» · game-logic/win · 🥇.
-  - `+output-blocking` «Вихід блокує виконавця, доки зайнятий» · game-logic/program · 🌱.
-  - `+collision-halt` «Зіткнення зупиняє симуляцію» · game-logic/lose · 🌱.
+  - `+output-blocking` «Вихід блокує виконавця, доки зайнятий» · game-logic/program · ☘️.
+  - `+collision-halt` «Зіткнення зупиняє симуляцію» · game-logic/lose · ☘️.
   - `+reactor-pipeline-layer` «Мережа машин: вихід однієї — вхід іншої» · game-logic/program · 🥈.
-  - `+solution-metrics` · `+metric-histograms` · interface/results · 📎.
-  - `+defense-level-timer` «Програма мусить встигнути до атаки» · game-logic/lose · 🥉 · `+sandbox-mode` · 🌱.
+  - `+solution-metrics` · `+metric-histograms` · interface/results · 🌳.
+  - `+defense-level-timer` «Програма мусить встигнути до атаки» · game-logic/lose · 🥉 · `+sandbox-mode` · ☘️.
 
 ## Пропозиції до словників
 - `+effect:grab` / `+effect:release` — маніпулятор бере/відпускає обʼєкт (Opus Magnum, SpaceChem, Cargo-Bot).

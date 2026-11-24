@@ -93,9 +93,9 @@ date: 2026-11-09
 - **Осі варіацій «граф сусідства»:** розмірність (1D…4D); межі по кожній осі (відрізок / кільце); час як вісь (статичні міни / міни, що рухаються між кроками); форма поля (прямокутник / довільна маска).
 
 ## Цікавинки для курсу
-- N-вимірне поле і сусідство через `itertools.product([-1,0,1], repeat=n)` — 🌱 у коді, 📎 з рендером зрізами.
-- Замикання будь-якої осі (тор у 4D) — 🌱.
-- Delta-режим: число мінус прапорці — 🌱.
+- N-вимірне поле і сусідство через `itertools.product([-1,0,1], repeat=n)` — ☘️ у коді, 🌳 з рендером зрізами.
+- Замикання будь-якої осі (тор у 4D) — ☘️.
+- Delta-режим: число мінус прапорці — ☘️.
 - Рендер 4D-поля на 2D-екрані сіткою зрізів з підсвіткою сусідів у всіх зрізах — 🥉.
 - Міни, що рухаються між часовими кроками, і дедукція через кроки — 🥈 (генератор і перевірка розвʼязності складні).
 - Генерація без вгадування для 80-сусідства — 🥇.
@@ -103,15 +103,15 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `neighbor-count-clue` · `flood-reveal` · `flag-cycle` · `cell-click` · `hover-highlight` · `remaining-counter` · `no-guess-generation` · `mines-after-first-click` (≈ кнопка стартового ходу) · `wrap-edges` · `level-bank` · `save-autosave` · `field-size-picker`.
 - **Нема** → пропозиції карток:
-  - `+n-dimensional-neighborhood` «Сусідство в N вимірах» · game-logic/constraints · 📎.
+  - `+n-dimensional-neighborhood` «Сусідство в N вимірах» · game-logic/constraints · 🌳.
   - `+slice-view` «Багатовимірне поле як сітка 2D-зрізів» · interface/render · 🥉.
-  - `+delta-clue-mode` «Підказка мінус поставлені позначки» · game-logic/constraints · 🌱.
-  - `+per-axis-wrap` «Кожна вісь — відрізок або кільце» · entities/move · 🌱 (дитина `wrap-edges`).
-  - `+starting-move-button` «Кнопка безпечного старту» · game-logic/difficulty · 🌱.
-  - `+shaped-board` «Поле довільної форми-маски» · levels/format · 🌱.
+  - `+delta-clue-mode` «Підказка мінус поставлені позначки» · game-logic/constraints · ☘️.
+  - `+per-axis-wrap` «Кожна вісь — відрізок або кільце» · entities/move · ☘️ (дитина `wrap-edges`).
+  - `+starting-move-button` «Кнопка безпечного старту» · game-logic/difficulty · ☘️.
+  - `+shaped-board` «Поле довільної форми-маски» · levels/format · ☘️.
   - `+time-layer-board` «Поле як стос часових кроків» · levels/format · 🥈.
   - `+moving-mines-deduction` «Приховані сутності рухаються між кроками» · game-logic/constraints · 🥈.
-  - `+timeline-scrub` «Перемикання часового кроку» · interface/input · 🌱.
+  - `+timeline-scrub` «Перемикання часового кроку» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+axis:field=nd` — N-вимірна сітка (ширше за `3d`); `+axis:field=timeline` — поле × час як вісь (Timesweeper, 5D Chess).

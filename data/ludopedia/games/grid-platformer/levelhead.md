@@ -112,27 +112,27 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Канали сигналів: перемикачі «надсилають», деталі «слухають» номер — 🥉.
 - Relay з режимами Any/All: логічні вентилі з однієї деталі — 🥈.
-- Обʼєкт-мета, який треба донести, і використати як платформу/стрибок — 📎.
-- Eyeswitch + невидимість: сенсор лінії бачення, що ігнорує stealth — 📎.
-- Purge gate знімає тимчасові сили — 🌱.
+- Обʼєкт-мета, який треба донести, і використати як платформу/стрибок — 🌳.
+- Eyeswitch + невидимість: сенсор лінії бачення, що ігнорує stealth — 🌳.
+- Purge gate знімає тимчасові сили — ☘️.
 - Внутрішня валюта за гру, якою просувають рівні інших, + кураторська вітрина — 🥈.
-- Назва рівня з набору готових фраз (без модерації тексту) — 🌱.
+- Назва рівня з набору готових фраз (без модерації тексту) — ☘️.
 
 ## Мапа на каталог
 - Є: `in-game-editor` · `editor-palette` · `editor-playtest` · `level-exchange` (публікація) · `level-rating` · `level-bank` · `button-toggle` · `key-and-door` · `teleport-pair` (Rift) · `gravity-fall` · `carrier-platform` (шляхи) · `timed-despawn` (зникаючі платформи) · `temporary-modes` (сили) · `touch-death` · `player-death` · `checkpoint` · `reach-exit` · `event-points` (Jem) · `time-bonus` · `leaderboard` · `profile-stats` · `avatar-picker` · `game-screen` · `player-camera` · `online-multiplayer` (спільнота рівнів).
 - **Нема** → пропозиції карток:
-  - `+carry-goal-object` «Донести обʼєкт до цілі» · game-logic/win · 📎.
+  - `+carry-goal-object` «Донести обʼєкт до цілі» · game-logic/win · 🌳.
   - `+signal-channels` «Перемикачі й цілі звʼязані номером каналу» · entities/interact · 🥉.
   - `+relay-logic` «Реле Any/All: логіка з сигналів» · entities/interact · 🥈.
-  - `+throw-object-to-jump` «Кинутий униз обʼєкт підкидає гравця» · entities/move · 📎.
-  - `+stealth-sensor` «Сенсор бачення, якого обходить невидимість» · entities/interact · 📎.
-  - `+power-purge-gate` «Ворота, що знімають сили» · entities/state · 🌱.
+  - `+throw-object-to-jump` «Кинутий униз обʼєкт підкидає гравця» · entities/move · 🌳.
+  - `+stealth-sensor` «Сенсор бачення, якого обходить невидимість» · entities/interact · 🌳.
+  - `+power-purge-gate` «Ворота, що знімають сили» · entities/state · ☘️.
   - `+promote-currency` «Валюта за гру для просування рівнів» · levels/bank · 🥈.
-  - `+curated-showcase` «Кураторська вітрина найкращих рівнів» · levels/bank · 📎.
-  - `+preset-phrase-names` «Назва з готових фраз» · levels/editor · 🌱.
+  - `+curated-showcase` «Кураторська вітрина найкращих рівнів» · levels/bank · 🌳.
+  - `+preset-phrase-names` «Назва з готових фраз» · levels/editor · ☘️.
   - `+coop-editing` «Спільне редагування рівня» · levels/editor · 🥇.
-  - `+unlock-parts-by-par` «Деталі редактора відкриваються за par-час» · levels/progression · 🌱.
-  - `+camera-trigger` «Деталь, що за сигналом змінює камеру» · interface/render · 📎.
+  - `+unlock-parts-by-par` «Деталі редактора відкриваються за par-час» · levels/progression · ☘️.
+  - `+camera-trigger` «Деталь, що за сигналом змінює камеру» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:signal(channel)` — на каналі зʼявився/зник сигнал (Levelhead).

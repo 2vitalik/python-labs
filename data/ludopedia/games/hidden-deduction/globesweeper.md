@@ -81,18 +81,18 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Сітка на сфері як граф сусідства (поліедр Голдберга або ікосфера) — 🥈: побудова клітин і списків сусідів, 12 «дефектних» вершин.
-- Сусідство «по куту» для трьох сіток (6 / 8 / 12) як параметр одного двіжка сапера — 📎.
-- Обертання глобуса й вибір клітини променем з камери — 🥈 (3D-рендер) або 📎 (проєкція на 2D-карту).
+- Сусідство «по куту» для трьох сіток (6 / 8 / 12) як параметр одного двіжка сапера — 🌳.
+- Обертання глобуса й вибір клітини променем з камери — 🥈 (3D-рендер) або 🌳 (проєкція на 2D-карту).
 - Generator «guaranteed solvable» на довільному графі — 🥇.
-- Теми як нагорода за досягнення — 🌱.
+- Теми як нагорода за досягнення — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `neighbor-count-clue` ↔ число по кутових сусідах · `no-guess-generation` ↔ guaranteed solvable · `difficulty-levels` + `field-size-picker` + `game-settings` ↔ складність/розмір/сітка · `completion-detection` · `leaderboard` ↔ 120 таблиць · `profile-stats` ↔ Steam Stats · `achievements-window` · `theme-select` ↔ 14 тем · `save-progress` ↔ Steam Cloud · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+spherical-grid` «Сітка на поверхні сфери» · levels/generation · 🥈 · слоти {cell: hex|square|triangle, size}.
-  - `+corner-neighborhood` «Сусідство по куту для довільної сітки» · game-logic/constraints · 📎.
+  - `+corner-neighborhood` «Сусідство по куту для довільної сітки» · game-logic/constraints · 🌳.
   - `+camera-orbit` «Обертання 3D-поля камерою» · interface/render · 🥈.
-  - `+achievement-unlocks-theme` «Досягнення відкривають скіни» · interface/settings · 🌱.
+  - `+achievement-unlocks-theme` «Досягнення відкривають скіни» · interface/settings · ☘️.
   - `+flood-reveal` — повтор пропозиції з [minesweeper](minesweeper.md).
 
 ## Пропозиції до словників

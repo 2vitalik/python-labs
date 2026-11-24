@@ -102,19 +102,19 @@ date: 2026-11-09
 - Клас = набір правил над тією самою розміткою; перемикач перечитує лінії по-іншому — 🥈 (правила як дані, валідатор за активним набором).
 - Перекриття кімнат зі синхронними олівцями — 🥉.
 - Undo з історією в збереженні + rewind до останньої помилки — 🥈 (потрібен розвʼязок і стек станів).
-- Заряди проти брутфорсу — 📎 (лічильник, що карає за цифри поза розвʼязком).
+- Заряди проти брутфорсу — 🌳 (лічильник, що карає за цифри поза розвʼязком).
 - Бос із фазами й кнопками перемикання фаз — 🥉.
-- Попередження «бракує правила» і направляючий маркер — 📎 (аналіз, що гравцеві доступно).
+- Попередження «бракує правила» і направляючий маркер — 🌳 (аналіз, що гравцеві доступно).
 
 ## Мапа на каталог
 - Є: `markup-validity` · `completion-detection` · `satisfy-constraints` · `conflict-highlight` · `pencil-marks` · `cell-click` · `keyboard-controls` · `multi-select` (long press) · `undo-redo` · `save-multi-slot` · `save-autosave` · `tutorial-window` · `help-window` · `settings-window` · `controls-remap` · `achievements-window` · `field-scaling` (мапа, Reset View).
 - **Нема** → пропозиції карток:
   - `+ruleset-swap` «Той самий рівень за іншим набором правил» · game-logic/constraints · 🥈 · слот {sets: list}.
   - `+multi-phase-boss` «Бос-пазл із фазами» · levels/progression · 🥉.
-  - `+mistake-check` «Перевірка помилок проти розвʼязку з підтвердженням» · game-logic/constraints · 📎.
-  - `+brute-force-limit` «Обмеження перебору (заряди)» · game-logic/difficulty · 📎.
-  - `+guiding-marker` «Маркер наступного кроку» · interface/hud · 🌱.
-  - `+player-notes` «Нотатки гравця» · interface/input · 🌱.
+  - `+mistake-check` «Перевірка помилок проти розвʼязку з підтвердженням» · game-logic/constraints · 🌳.
+  - `+brute-force-limit` «Обмеження перебору (заряди)» · game-logic/difficulty · 🌳.
+  - `+guiding-marker` «Маркер наступного кроку» · interface/hud · ☘️.
+  - `+player-notes` «Нотатки гравця» · interface/input · ☘️.
   - `+fog-reveal` · `+overlapping-grids` · `+rule-discovery` · `+boss-puzzle` · `+rules-panel` · `+line-constraints` · `+killer-cage` · `+dot-constraints` — як у sudokuvania / sudoku-variants.
 
 ## Пропозиції до словників

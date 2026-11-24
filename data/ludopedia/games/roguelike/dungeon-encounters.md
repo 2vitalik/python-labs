@@ -89,27 +89,27 @@ date: 2026-11-02
 - Осі варіацій: **рендер** (спрайти / ASCII / лише коди) · **знання** (подія підписана / код, який вчиш) · **шкода** (HP одразу / через шари броні з порогом) · **рух** (будь-куди / по доріжках / здібності відкривають нові способи руху).
 
 ## Цікавинки для курсу
-- «Сітка — це весь UI»: поле з кодів подій замість графіки — 🌱 (ідеально для консольного рендера, `console-render`).
-- Таблиця «код → подія» як дані (dispatch по числу) — 📎.
-- Подвійна броня PD/MD, що блокує шкоду, поки >0 — 📎 (одна гілка, але змінює всю тактику).
+- «Сітка — це весь UI»: поле з кодів подій замість графіки — ☘️ (ідеально для консольного рендера, `console-render`).
+- Таблиця «код → подія» як дані (dispatch по числу) — 🌳.
+- Подвійна броня PD/MD, що блокує шкоду, поки >0 — 🌳 (одна гілка, але змінює всю тактику).
 - Здібності, що змінюють правила руху по сітці (через порожнечу, телепорт за координатами) — 🥉.
 - ATB-бій: шкали заповнюються за швидкістю, хто першим повний — діє — 🥉 (черга подій у часі).
-- Розкриття мапи кроком + очки за нові клітини — 🌱.
+- Розкриття мапи кроком + очки за нові клітини — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `hp-damage` · `item-pickup` · `shop-catalog` · `round-currency` · `sequential-levels` (поверхи) · `player-death` · `reach-exit` (сходи) · `temporary-modes` · `keyboard-controls` · `cell-click` (?) · `minimap-radar` · `player-camera`.
 - **Нема** → пропозиції карток:
-  - `+event-tile-codes` «Клітина з числовим кодом події» · entities/interact · 📎 · слот {table}.
-  - `+dual-armor` «Фізичний і магічний захист як шари перед HP» · entities/combat · 📎.
-  - `+ability-points-explore` «Очки за відкриті клітини» · entities/state · 🌱.
+  - `+event-tile-codes` «Клітина з числовим кодом події» · entities/interact · 🌳 · слот {table}.
+  - `+dual-armor` «Фізичний і магічний захист як шари перед HP» · entities/combat · 🌳.
+  - `+ability-points-explore` «Очки за відкриті клітини» · entities/state · ☘️.
   - `+movement-abilities` «Здібності, що міняють правила руху» · entities/move · 🥉.
-  - `+revealed-by-step` «Мапа зʼявляється під кроками» · interface/render · 🌱.
-  - `+reveal-battles-ability` «Показати приховані бої» · entities/state · 🌱.
-  - `+rescue-fallen` «Тіло полеглого треба забрати» · entities/interact · 📎.
+  - `+revealed-by-step` «Мапа зʼявляється під кроками» · interface/render · ☘️.
+  - `+reveal-battles-ability` «Показати приховані бої» · entities/state · ☘️.
+  - `+rescue-fallen` «Тіло полеглого треба забрати» · entities/interact · 🌳.
   - `+recruit-ally` — як у DotE.
   - `+atb-combat` «Бій зі шкалами активності» · entities/combat · 🥉 · слот {speed}.
-  - `+event-log` «Журнал знайдених подій» · interface/hud · 🌱.
-  - `+coordinate-warp` «Телепорт за координатами» · entities/interact · 📎.
+  - `+event-log` «Журнал знайдених подій» · interface/hud · ☘️.
+  - `+coordinate-warp` «Телепорт за координатами» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:revealed` (як у Rogue) · `+trigger:stepped(code)` — ступив на клітину з кодом (уточнення `enter`).

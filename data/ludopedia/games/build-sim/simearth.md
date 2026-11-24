@@ -109,25 +109,25 @@ Will Wright і Fred Haslam (Maxis, 1990) зробили «пісочницю п�
 - **Осі варіацій**: як вибирається тип клітини — таблиця клімату / сусіди (Life) / гравець; хто змінює клімат — гравець / самі мешканці (альбедо) / обидва; глобальні правила — константи / повзунки моделі.
 
 ## Цікавинки для курсу
-- Біом за таблицею «температура × опади» з відкатом непридатного біому — 📎.
+- Біом за таблицею «температура × опади» з відкатом непридатного біому — 🌳.
 - Daisyworld: альбедо клітин → температура → ріст → альбедо, петля зворотного звʼязку на сітці — 🥈.
 - Конкуренція в клітині «вищий клас перемагає» + дерево просування й мутацій — 🥉.
 - Кілька масивів на клітину й перемикачі шарів/оверлеїв для перегляду — 🥉.
-- Тераформер: поставлена сутність постійно змінює глобальний параметр, зупинити — лише подією — 📎.
-- Data Song: звук як візуалізація масиву — 🌱.
+- Тераформер: поставлена сутність постійно змінює глобальний параметр, зупинити — лише подією — 🌳.
+- Data Song: звук як візуалізація масиву — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `cursor-place` (Place Life, тераформери) · `hover-highlight` (Examine) · `cell-transform` · `round-currency` (енергія E.U.) · `rule-variants` (повзунки моделей) · `difficulty-levels` + `difficulty-select` · `map-window` + `minimap-radar` · `field-scaling` · `game-pause` · `save-game` · `help-window` · `tutorial-window` · `sound-effects` · `background-music` + `music-toggle` · `game-loop`.
 - **Нема** → пропозиції карток:
-  - `+biome-climate-table` «Тип клітини з таблиці двох полів» · entities/state · 📎 · слоти {rows, cols}.
+  - `+biome-climate-table` «Тип клітини з таблиці двох полів» · entities/state · 🌳 · слоти {rows, cols}.
   - `+albedo-feedback` «Клітини змінюють поле, що керує їхнім ростом» · entities/state · 🥈.
-  - `+species-competition` «Вищий за рангом витісняє з клітини» · entities/interact · 📎.
+  - `+species-competition` «Вищий за рангом витісняє з клітини» · entities/interact · 🌳.
   - `+evolution-tree` «Сутність просувається або мутує за деревом» · entities/state · 🥉.
-  - `+terraformer-emitter` «Поставлена сутність постійно змінює глобальний параметр» · entities/spawn · 📎.
-  - `+time-scale-shift` «Шкали часу з різною ціною тіку» · game-logic/progression · 📎.
-  - `+global-parameter-sliders` «Повзунки глобальної моделі» · interface/settings · 🌱.
+  - `+terraformer-emitter` «Поставлена сутність постійно змінює глобальний параметр» · entities/spawn · 🌳.
+  - `+time-scale-shift` «Шкали часу з різною ціною тіку» · game-logic/progression · 🌳.
+  - `+global-parameter-sliders` «Повзунки глобальної моделі» · interface/settings · ☘️.
   - `+plate-drift` «Поле течій зсуває блоки клітин» · entities/move · 🥈.
-  - `+data-sonification` «Масив поля як звук» · interface/sound · 🌱.
+  - `+data-sonification` «Масив поля як звук» · interface/sound · ☘️.
   - `+overlay-view`, `+disasters`, `+biome-terraform` — підтвердження (ONI, SimCity, Reus).
 
 ## Пропозиції до словників

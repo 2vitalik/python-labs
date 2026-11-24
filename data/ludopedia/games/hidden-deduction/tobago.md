@@ -107,22 +107,22 @@ date: 2026-11-09
   - відстань: сусідство / смуга 1–2 клітини / «найбільша область».
 
 ## Цікавинки для курсу
-- Множина можливих клітин як перетин предикатів (6 типів × орієнтир) з перевіркою «відсікає ≥ 1 і лишає ≥ 1» — 📎.
+- Множина можливих клітин як перетин предикатів (6 типів × орієнтир) з перевіркою «відсікає ≥ 1 і лишає ≥ 1» — 🌳.
 - Відстань на гексах, «поле зору» 1–2, найбільша звʼязна область кожного типу — 🥉.
 - Рух «відрізками по місцевості» — BFS по графу областей — 🥉.
-- Розподіл скарбу з чергою троянд і прихованими картами — 📎.
-- Статуї: промінь погляду до краю острова + поворот на 60° — 🌱.
+- Розподіл скарбу з чергою троянд і прихованими картами — 🌳.
+- Статуї: промінь погляду до краю острова + поворот на 60° — ☘️.
 - AI, що обирає умову, вигідну собі (відсікає й наближає до свого ATV) — 🥇.
 
 ## Мапа на каталог
 - Є: `hot-seat` / `turn-enforcement` · `cell-click` · `legal-move-highlight` / `reachable-highlight` · `satisfy-constraints` ↔ місце = усі умови мапи · `match-setup` · `pass-device` · `game-screen` / `end-screen` / `help-window`.
 - **Нема** → пропозиції карток:
-  - `+clue-must-narrow` «Нова підказка мусить звузити множину, але не до порожньої» · game-logic/constraints · 📎.
-  - `+public-candidate-markers` «Маркери можливих місць на полі, знімаються з кожною умовою» · game-logic/constraints · 📎.
-  - `+shared-clue-maps` «Гравці разом будують умову цілі» · game-logic/constraints · 📎.
+  - `+clue-must-narrow` «Нова підказка мусить звузити множину, але не до порожньої» · game-logic/constraints · 🌳.
+  - `+public-candidate-markers` «Маркери можливих місць на полі, знімаються з кожною умовою» · game-logic/constraints · 🌳.
+  - `+shared-clue-maps` «Гравці разом будують умову цілі» · game-logic/constraints · 🌳.
   - `+terrain-leg-movement` «Рух відрізками: будь-яка відстань у межах місцевості» · entities/move · 🥉.
-  - `+sequential-offer-distribution` «Відкрита карта по черзі власникам позначок: беру / пас» · game-logic/economy · 📎.
-  - `+rotating-statue-spawner` «Спавнер на кінці лінії погляду, повертається після події» · entities/spawn · 🌱.
+  - `+sequential-offer-distribution` «Відкрита карта по черзі власникам позначок: беру / пас» · game-logic/economy · 🌳.
+  - `+rotating-statue-spawner` «Спавнер на кінці лінії погляду, повертається після події» · entities/spawn · ☘️.
   - Також: `+modular-board`, `+largest-region-landmark`, `+distance-band-clue`, `+negative-clue`, `+claim-tokens`, `+curse-card`, `+amulet-powers`, `+deck-draw`, `+hand-limit`, `+money-race`, `+hex-grid-render`.
 
 ## Пропозиції до словників

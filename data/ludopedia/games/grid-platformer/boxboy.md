@@ -111,7 +111,7 @@ Qbby — квадрат на ніжках у чорно-білому бічно�
 - Ланцюг-«поліоміно», що росте від героя напрямками з лімітом N і перевіркою вільних клітин — 🥉.
 - Відчеплена форма падає як тверде тіло (перевірка опори для всієї фігури, не для клітини) — 🥈.
 - Стягування героя до кінця ланцюга (гак/змія) — переміщення аватара вздовж власного тіла — 🥉.
-- Два бюджети: на одночасний ланцюг і на весь рівень (корони гаснуть на нулі) — 📎.
+- Два бюджети: на одночасний ланцюг і на весь рівень (корони гаснуть на нулі) — 🌳.
 - Коробка як щит від лазера: промінь (ray-cast) зупиняється першою коробкою — 🥉.
 - Кооп з окремим лімітом коробок у кожного й двома ланцюгами, що взаємодіють — 🥇.
 
@@ -119,15 +119,15 @@ Qbby — квадрат на ніжках у чорно-білому бічно�
 - Є: `move-4dir` (ходьба+стрибок) · `gravity-fall` · `reach-exit` · `push-object` · `item-pickup` (корони) · `touch-death` · `environment-death` (яма, затиснення) · `checkpoint` + `respawn` · `sequential-levels` · `level-unlock` · `level-select` · `shop-between-levels` + `shop-catalog` + `shop-window` · `avatar-picker` (костюми) · `background-music` · `help-window` (Skill Book) · `multi-cell-size` (ланцюг як фігура) · `stick-together` (коробки злиплі в одне тіло).
 - **Нема** → пропозиції карток:
   - `+box-chain-extrude` «Видавити ланцюг клітин від героя» · entities/interact · 🥉 · слоти {max_boxes, shapes: square|rect}.
-  - `+box-budget-crowns` «Бюджет дій на рівень за бонус» · game-logic/score · 📎 — корони гаснуть після N коробок.
+  - `+box-budget-crowns` «Бюджет дій на рівень за бонус» · game-logic/score · 🌳 — корони гаснуть після N коробок.
   - `+retract-to-chain-end` «Стягнутись до кінця ланцюга» · entities/move · 🥉.
   - `+rigid-shape-fall` «Тверда фігура падає цілою» · entities/move · 🥈.
-  - `+shield-block` «Обʼєкт перекриває промінь» · entities/combat · 📎.
-  - `+carrier-platform` «Платформа, що везе» · entities/move · 📎 — крани.
+  - `+shield-block` «Обʼєкт перекриває промінь» · entities/combat · 🌳.
+  - `+carrier-platform` «Платформа, що везе» · entities/move · 🌳 — крани.
   - `+party-switch` «Кілька аватарів з перемиканням» · entities/move · 🥉 — соло-режим кооп-кампанії.
-  - `+hint-purchase` «Підказка за ігрову валюту» · game-logic/economy · 📎.
+  - `+hint-purchase` «Підказка за ігрову валюту» · game-logic/economy · 🌳.
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉.
-  - `+stamps-challenges` «Челенджі поза кампанією» · levels/progression · 📎 — Time/Score Attack.
+  - `+stamps-challenges` «Челенджі поза кампанією» · levels/progression · 🌳 — Time/Score Attack.
 
 ## Пропозиції до словників
 - `+effect:extrude(a, dir)` — додати клітину до тіла-ланцюга; `+effect:retract(a)` — стягнути ланцюг/героя до кінця; `+effect:detach(chain)` — відчепити (є `detach` ⏳ — уточнити, що для фігури).

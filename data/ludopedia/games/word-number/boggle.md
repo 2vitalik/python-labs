@@ -91,24 +91,24 @@ date: 2026-11-09
 - **Осі варіацій:** розмір (4×4 / 5×5 / 6×6) · суміжність (8 / 4 / гекс) · мін. довжина (3 / 4) · спільні слова (згорають / рахуються) · особливі клітини (Qu, диграфи, блокер, бонус) · таймер (3 / 4 хв / без).
 
 ## Цікавинки для курсу
-- Генерація поля: перемішати 16 кубиків і вибрати грань — 🌱.
-- Перевірка шляху: чи можна скласти слово на сітці без повтору клітин (DFS з backtracking) — 📎.
+- Генерація поля: перемішати 16 кубиків і вибрати грань — ☘️.
+- Перевірка шляху: чи можна скласти слово на сітці без повтору клітин (DFS з backtracking) — 🌳.
 - Солвер «усі слова поля»: DFS по сітці з префіксним деревом (trie) для відсічення — 🥇.
-- Скасування спільних слів між гравцями і таблиця очок за довжиною — 🌱.
+- Скасування спільних слів між гравцями і таблиця очок за довжиною — ☘️.
 - Генератор «цікавого» поля (мін. N слів, є довге слово) через солвер — 🥈.
-- Super Big: блокер-клітини як дірки в графі + диграфи на гранях — 📎.
+- Super Big: блокер-клітини як дірки в графі + диграфи на гранях — 🌳.
 
 ## Мапа на каталог
 - Є: `word-validation` ↔ словник і оскарження · `time-out` ↔ пісочний годинник · `event-points` ↔ таблиця за довжиною · `hot-seat` ↔ спільний стіл · `online-multiplayer` ↔ Hasbro CD-ROM · `spawn-random-cell` ↔ трясіння лотка · `level-solver` ↔ усі слова поля · `field-size-picker` ↔ 4/5/6 · `rule-variants` ↔ challenge cube, word stop · `difficulty-levels` · `leaderboard` · `score-records` · `completion-detection` · `game-screen` · `end-screen` · `settings-window` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+path-trace-word`, `+word-length-scoring` — див. `nyt-connections.md`, `bookworm.md`.
-  - `+dice-tray-shuffle` «Поле з кубиків: позиція + грань випадкові» · levels/generation · 🌱 · слоти {dice: list of faces}.
-  - `+shared-word-cancel` «Спільне з суперником не рахується» · game-logic/score · 🌱.
-  - `+blocker-die` «Клітина-блокер у графі слів» · entities/legality · 🌱.
-  - `+bonus-die` «Кубик, що дає бонус слову» · game-logic/score · 🌱.
-  - `+multi-letter-face` «Клітина з диграфом (Qu, Th)» · entities/state · 🌱.
-  - `+found-words-list` «Список знайдених слів з дублюванням-забороною» · interface/hud · 🌱.
-  - `+word-challenge` «Оскарження слова» · game-logic/opponent · 📎 (є і в `scrabble.md`).
+  - `+dice-tray-shuffle` «Поле з кубиків: позиція + грань випадкові» · levels/generation · ☘️ · слоти {dice: list of faces}.
+  - `+shared-word-cancel` «Спільне з суперником не рахується» · game-logic/score · ☘️.
+  - `+blocker-die` «Клітина-блокер у графі слів» · entities/legality · ☘️.
+  - `+bonus-die` «Кубик, що дає бонус слову» · game-logic/score · ☘️.
+  - `+multi-letter-face` «Клітина з диграфом (Qu, Th)» · entities/state · ☘️.
+  - `+found-words-list` «Список знайдених слів з дублюванням-забороною» · interface/hud · ☘️.
+  - `+word-challenge` «Оскарження слова» · game-logic/opponent · 🌳 (є і в `scrabble.md`).
 
 ## Пропозиції до словників
 - `+cond:path_adjacent8` — літери слова йдуть шляхом по 8-сусідах без повтору клітин (Boggle, SpellTower, Strands).

@@ -93,25 +93,25 @@ date: 2026-11-02
 - Осі варіацій: **що рухає фронт** (кожен хід / таймер / лише крок гравця) · **швидкість фронту** (стала / росте) · **напрям** (вправо / вниз / з усіх боків — «зона» в battle royale) · **що фронт робить** (вбиває / шкодить / лише зачиняє дорогу назад).
 
 ## Цікавинки для курсу
-- Примусовий скрол: стіна смерті +1 колонка за хід, поглинання сутностей лівіше — 📎 (одна змінна `x_wall` змінює всю гру).
+- Примусовий скрол: стіна смерті +1 колонка за хід, поглинання сутностей лівіше — 🌳 (одна змінна `x_wall` змінює всю гру).
 - Генерація колонками праворуч і викидання лівих — 🥉 (кільцевий буфер / deque колонок, `infinite-field`).
-- Світ за назвою як seed — 🌱 (хеш рядка → `random.seed`), гарний приклад відтворюваності.
-- Dimensional Vault: один предмет переживає смерть — 🌱 (мета-збереження поза забігом).
-- Бос, що зʼявляється за відстанню й переслідує, поки не готовий — 📎.
+- Світ за назвою як seed — ☘️ (хеш рядка → `random.seed`), гарний приклад відтворюваності.
+- Dimensional Vault: один предмет переживає смерть — ☘️ (мета-збереження поза забігом).
+- Бос, що зʼявляється за відстанню й переслідує, поки не готовий — 🌳.
 - «Чи можна ще встигнути»: оцінка, скільки ходів до краю, у `path-preview` — 🥉.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `infinite-field` · `hp-damage` · `inventory` + `inventory-items` + `inventory-limit` · `item-pickup` · `chase-player` · `random-walk` · `round-currency` · `shop-catalog` · `player-death` · `score-records` · `player-camera` · `keyboard-controls` · `progress-acceleration` (вороги сильнішають з відстанню (?)).
 - **Нема** → пропозиції карток:
-  - `+forced-scroll` «Камера/світ зсуваються щоходу» · levels/generation · 📎 · слот {per_turn}.
-  - `+death-wall` «Межа поглинання знищує все позаду» · game-logic/lose · 📎.
-  - `+seed-by-name` «Світ за текстовою назвою» · levels/generation · 🌱.
-  - `+vault-carryover` «Предмет переходить у наступний забіг» · game-logic/save · 🌱.
-  - `+perk-select` «Перки на старті забігу» · game-logic/economy · 📎.
-  - `+equipment-durability` «Міцність зброї/броні» · entities/state · 📎.
-  - `+recruit-ally` «Найняти NPC» · entities/interact · 📎 (як у DotE).
-  - `+roaming-boss` «Бос-переслідувач між рівнями» · entities/move · 📎.
-  - `+distance-score` «Рахунок = пройдена відстань» · game-logic/score · 🌱.
+  - `+forced-scroll` «Камера/світ зсуваються щоходу» · levels/generation · 🌳 · слот {per_turn}.
+  - `+death-wall` «Межа поглинання знищує все позаду» · game-logic/lose · 🌳.
+  - `+seed-by-name` «Світ за текстовою назвою» · levels/generation · ☘️.
+  - `+vault-carryover` «Предмет переходить у наступний забіг» · game-logic/save · ☘️.
+  - `+perk-select` «Перки на старті забігу» · game-logic/economy · 🌳.
+  - `+equipment-durability` «Міцність зброї/броні» · entities/state · 🌳.
+  - `+recruit-ally` «Найняти NPC» · entities/interact · 🌳 (як у DotE).
+  - `+roaming-boss` «Бос-переслідувач між рівнями» · entities/move · 🌳.
+  - `+distance-score` «Рахунок = пройдена відстань» · game-logic/score · ☘️.
   - `+permadeath`, `+hunger-clock` — як у Rogue.
 
 ## Пропозиції до словників

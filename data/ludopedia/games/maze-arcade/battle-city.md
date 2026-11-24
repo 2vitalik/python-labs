@@ -129,10 +129,10 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Снаряд як сутність із власним тіком + зіткнення снарядів між собою — 🥉 (окремий список сутностей, порядок оновлення, анігіляція).
 - Цегла з чвертями: руйнування частинами залежно від напрямку удару і сили танка — 🥈 (підклітинна сітка, логіка «з якого боку»).
-- Рельєф-матриця «прохідність танка × прохідність снаряда × видимість» (вода, кущі, лід, сталь) — 📎 (таблиця взаємодій як дані).
+- Рельєф-матриця «прохідність танка × прохідність снаряда × видимість» (вода, кущі, лід, сталь) — 🌳 (таблиця взаємодій як дані).
 - Ворожі хвилі: резерв 20, ≤ 4 на полі, точки появи, блимаючі 4/11/18 з бонусом — 🥉 (спавн за розкладом + стан носія бонуса).
 - Бонуси з таймером (заморозка, щит, сталь навколо бази з відбудовою цегли після) — 🥉 (тимчасові стани і відновлення клітин).
-- Рівні гармати (зірки), що скидаються після смерті — 📎.
+- Рівні гармати (зірки), що скидаються після смерті — 🌳.
 - Редактор рівнів Construction із запуском своєї мапи — 🥈 (палітра блоків + серіалізація).
 - AI ворога «випадково + тяжіння до бази» і приманка, що відводить гравця від бази, — 🥈, якщо зробити два профілі (blocker/raider).
 
@@ -140,15 +140,15 @@ date: 2026-11-09
 - Є: `move-4dir` · `projectile-shot` (снаряд) · `shoot-modes`/`shoot-forward`/`shoot-burst` (два снаряди з 2-ї зірки) · `projectile-collision` · `destructible-blocks` (цегла) · `impassable-cells` (сталь, вода) · `floor-types` (лід, кущі, вода) · `inertia-slide` (лід) · `hp-damage` (важкий танк 4 влучання) · `speed-per-type` · `random-walk` · `spawn-points` · `spawn-schedule` (≤4 на полі) · `spawn-animation` (зірка-поява) · `reinforcements` (+1 за знищеного, доки є резерв) · `temporary-modes` (шолом, годинник) · `item-pickup` · `respawn` · `player-death` · `enemy-reached-base` (влучання в орла) · `destroy-all-enemies` (20) · `goal-counter`/`remaining-counter` (іконки резерву) · `status-panel` · `event-points` · `score-records` · `sequential-levels` · `progress-acceleration` · `in-game-editor`/`editor-palette`/`editor-window` · `main-menu` · `game-screen` · `end-screen` · `game-pause`.
 - `+facing-icon` і `+drop-on-death` — картки вже є в `catalog/tasks.yaml` (з тегом battle-city), але ще не в автоген `catalog-cards.md`.
 - **Нема** → пропозиції карток:
-  - `+base-defense` «Захисти базу» · game-logic/lose · 🌱 — обʼєкт на полі, знищення якого = поразка (ширше за `enemy-reached-base`: база гине і від свого снаряда).
-  - `+cover-tiles` «Кущі ховають сутності» · entities/legality · 🌱 · слот {hides: tanks|shots|both}.
-  - `+shot-through-water` «Клітина пропускає снаряди, але не танки» · entities/legality · 🌱 — окремі маски прохідності для ходу й пострілу.
+  - `+base-defense` «Захисти базу» · game-logic/lose · ☘️ — обʼєкт на полі, знищення якого = поразка (ширше за `enemy-reached-base`: база гине і від свого снаряда).
+  - `+cover-tiles` «Кущі ховають сутності» · entities/legality · ☘️ · слот {hides: tanks|shots|both}.
+  - `+shot-through-water` «Клітина пропускає снаряди, але не танки» · entities/legality · ☘️ — окремі маски прохідності для ходу й пострілу.
   - `+subtile-destruction` «Блок руйнується частинами» · entities/interact · 🥈 · слоти {parts: 4, per_hit: 1|2}.
-  - `+power-tiers` «Рівні зброї, що скидаються після смерті» · entities/state · 📎 · слот {tiers: list}.
-  - `+screen-bomb` «Бонус знищує всіх ворогів на екрані» · entities/combat · 🌱.
-  - `+freeze-enemies` «Бонус заморожує ворогів» · entities/state · 🌱 · слот {duration}.
-  - `+fortify-base` «Тимчасове укріплення бази з відбудовою» · entities/interact · 📎 · слот {duration}.
-  - `+bonus-carrier` «Ворог-носій бонуса за номером появи» · entities/spawn · 📎 · слот {indices: 4,11,18}.
+  - `+power-tiers` «Рівні зброї, що скидаються після смерті» · entities/state · 🌳 · слот {tiers: list}.
+  - `+screen-bomb` «Бонус знищує всіх ворогів на екрані» · entities/combat · ☘️.
+  - `+freeze-enemies` «Бонус заморожує ворогів» · entities/state · ☘️ · слот {duration}.
+  - `+fortify-base` «Тимчасове укріплення бази з відбудовою» · entities/interact · 🌳 · слот {duration}.
+  - `+bonus-carrier` «Ворог-носій бонуса за номером появи» · entities/spawn · 🌳 · слот {indices: 4,11,18}.
   - `+decoy-ai` «Ворог-приманка відводить гравця від цілі» · entities/move · 🥈.
   - `+local-coop` «Двоє на одному полі одночасно» · game-logic/opponent · 🥉.
 

@@ -84,9 +84,9 @@ date: 2026-11-02
 - Осі варіацій: **сусідство: 4 / 8 / гекс** · **скільки ліній на колір: 1 (LYNE) / 1 на пару (Flow)** · **вузол-лічильник: 1 / N проходів** · **заповнення: обовʼязкове / ні** · **перетини: заборонені / мости / дозволені діагоналі**.
 
 ## Цікавинки для курсу
-- Шлях drag-ом по графу 8-сусідства з відкатом — 📎.
-- Заборона перетину діагональних ребер (перевірка двох діагоналей одного квадрата) — 🌱, але її легко забути.
-- Вузол «пройти рівно N разів» + «ребро лише раз» — 📎.
+- Шлях drag-ом по графу 8-сусідства з відкатом — 🌳.
+- Заборона перетину діагональних ребер (перевірка двох діагоналей одного квадрата) — ☘️, але її легко забути.
+- Вузол «пройти рівно N разів» + «ребро лише раз» — 🌳.
 - Перевірка розвʼязку: кожен вузол фігури відвіданий раз, сірі — N разів, лінії звʼязні від термінала до термінала — 🥉.
 - Розвʼязувач: кілька одночасних гамільтонових шляхів з бектрекінгом — 🥇.
 - Генератор щоденних пазлів з єдиним розвʼязком — 👑 (картка `unique-puzzle-generation`).
@@ -94,13 +94,13 @@ date: 2026-11-02
 ## Мапа на каталог
 - Є: `swipe-gestures`, `hover-highlight` · `satisfy-constraints`, `completion-detection`, `markup-validity` · `level-bank`, `level-select`, `level-unlock` · `daily-puzzle` · `unique-puzzle-generation` · `theme-select` (палітри), `language-picker` · `game-screen`, `main-menu`.
 - **Нема** → пропозиції карток:
-  - `+path-drawing` «Малювання шляху drag-ом» · interface/input · 📎 — з Flow Free; слот {diagonal: true}.
-  - `+path-cut` «Відкат шляху до вузла» · entities/legality · 📎.
-  - `+fill-all-cells` «Покрити все поле» · game-logic/win · 🌱 — з Flow Free.
+  - `+path-drawing` «Малювання шляху drag-ом» · interface/input · 🌳 — з Flow Free; слот {diagonal: true}.
+  - `+path-cut` «Відкат шляху до вузла» · entities/legality · 🌳.
+  - `+fill-all-cells` «Покрити все поле» · game-logic/win · ☘️ — з Flow Free.
   - `+visit-all-nodes` «Шлях через усі вузли свого типу рівно раз» · game-logic/constraints · 🥉 · слоти {per_type: 1}.
-  - `+multi-pass-node` «Вузол на N проходів» · entities/legality · 📎 · слот {n: 1..4}.
-  - `+no-crossing-lines` «Заборона перетину ліній, зокрема діагоналей» · entities/legality · 🌱.
-  - `+move-8dir-path` «Шлях у 8 напрямках» · entities/move · 🌱 (дитина `move-8dir` для шляху, не аватара).
+  - `+multi-pass-node` «Вузол на N проходів» · entities/legality · 🌳 · слот {n: 1..4}.
+  - `+no-crossing-lines` «Заборона перетину ліній, зокрема діагоналей» · entities/legality · ☘️.
+  - `+move-8dir-path` «Шлях у 8 напрямках» · entities/move · ☘️ (дитина `move-8dir` для шляху, не аватара).
 
 ## Пропозиції до словників
 - `+role:terminal` — кінцеві вузли з обідком (з Flow Free; друга гра); `+role:mark` ⏳ — вузли й лінії як розмітка.

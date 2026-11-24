@@ -134,22 +134,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Замкнена петля гасить портал: граф доріг на гекс-сітці, пошук відкритих кінців і циклів — 🥉.
-- Збіг шести країв плитки з сусідами (дорога/ріка/обидва) — 📎.
+- Збіг шести країв плитки з сусідами (дорога/ріка/обидва) — 🌳.
 - Окремі графи для піхоти (дороги), човнів (ріки) і летючих (прямо) — 🥉.
-- Висота клітини дає вежі дальність — 🌱.
+- Висота клітини дає вежі дальність — ☘️.
 - Стихійні реакції: два стани на цілі → третій ефект (ланцюговий стан, вибух) — 🥉.
 - Казарма з радіусом і точкою збору, ближні загони блокують дорогу — 🥉.
-- Вибір 1 з 3 щодня + лок талантів, що прибирає варіант з пулу — 🌱.
+- Вибір 1 з 3 щодня + лок талантів, що прибирає варіант з пулу — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement` ↔ вежі в слотах · `tower-range` · `enemy-waves`, `spawn-points` ↔ портали · `enemy-reached-base` ↔ замок · `round-currency` ↔ монети/камінь · `drop-on-death` ↔ камінь з ворога · `hp-damage` · `status-effects` ↔ burning, stun · `projectile-shot` · `explode-area` ↔ Toxical Explosion · `melee-vs-ranged` ↔ загони · `speed-per-type` ↔ піхота/човни/летючі · `spawner-entity` ↔ казарма · `respawn` ↔ відродження загону · `in-round-upgrades` · `level-unlock` · `difficulty-levels` · `leaderboard` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+tile-draw-place`, `+path-by-tiles`, `+hex-grid-render`, `+tile-connectors`, `+loop-detection`, `+wall-ignoring-enemy`, `+target-priority`, `+hero-in-td`, `+economy-buildings-income`, `+adjacency-bonus`, `+choose-upgrade`, `+talent-tree`, `+boss-fight`, `+fast-forward`, `+weather-modifiers` — уже в корпусі.
   - `+loop-closes-spawner` «Замкнена петля шляху гасить спавн» · game-logic/waves · 🥉.
-  - `+height-range-bonus` «Висота клітини збільшує дальність вежі» · entities/combat · 🌱.
+  - `+height-range-bonus` «Висота клітини збільшує дальність вежі» · entities/combat · ☘️.
   - `+element-reaction` «Два стани на цілі дають третій ефект» · entities/state · 🥉.
-  - `+rally-point` «Точка збору загону в радіусі будівлі» · entities/move · 📎.
-  - `+weekly-challenge` «Тижневий виклик з однаковими умовами й таблицею» · levels/bank · 📎.
+  - `+rally-point` «Точка збору загону в радіусі будівлі» · entities/move · 🌳.
+  - `+weekly-challenge` «Тижневий виклик з однаковими умовами й таблицею» · levels/bank · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:tile_placed` — гравець поклав плитку (Hexguardian, Isle of Arrows, Carcassonne).

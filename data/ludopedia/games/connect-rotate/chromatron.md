@@ -101,23 +101,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Трасування променя по сітці з 8 напрямками й відбиттям за кутом дзеркала (таблиця «кут × вхідний напрям → вихідний») — 🥉.
-- Колір як 3-бітна маска RGB: злиття = OR, фільтр = AND, комплементор = XOR 111 — 📎.
+- Колір як 3-бітна маска RGB: злиття = OR, фільтр = AND, комплементор = XOR 111 — 🌳.
 - Розщеплювач = промінь роздвоюється: обхід у ширину з чергою променів і захистом від нескінченних петель (visited по (клітина, напрям)) — 🥉.
-- Цілі з вимогою «N променів» — лічильник влучень на ціль — 🌱.
-- Розвʼязок як рядок (серіалізація розстановки пристроїв і їхніх кутів) — 📎.
+- Цілі з вимогою «N променів» — лічильник влучень на ціль — ☘️.
+- Розвʼязок як рядок (серіалізація розстановки пристроїв і їхніх кутів) — 🌳.
 - Розвʼязувач рівня перебором розстановок із лотка — 🥇.
 
 ## Мапа на каталог
 - Є: `beam-tracing` (промінь) · `mirror-reflect` (дзеркала) · `drag-drop-piece` (з лотка на поле) · `inventory` (лоток) · `orientation-state` (кут пристрою) · `impassable-cells` (стіни) · `completion-detection` / `satisfy-constraints` (усі цілі горять) · `sequential-levels` · `level-unlock` · `level-select` · `puzzle-select` · `restart-level` · `state-string` (розвʼязок як рядок) · `save-progress` · `game-screen` · `main-menu` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+tile-rotate-45` «Поворот кроком 45°» · entities/state · 🌱 — варіант `tile-rotate` з 8 положеннями.
-  - `+beam-color-mix` «Адитивне змішування кольорів променів» · entities/interact · 📎 · слоти {colors: RGB}.
+  - `+tile-rotate-45` «Поворот кроком 45°» · entities/state · ☘️ — варіант `tile-rotate` з 8 положеннями.
+  - `+beam-color-mix` «Адитивне змішування кольорів променів» · entities/interact · 🌳 · слоти {colors: RGB}.
   - `+beam-splitter` «Розщеплювач: один промінь → два, два → один» · entities/interact · 🥉.
-  - `+color-filter` «Фільтр кольору» · entities/interact · 🌱.
-  - `+color-complement` «Інверсія кольору» · entities/interact · 🌱.
-  - `+entangled-pair` «Повʼязані пристрої передають промінь» · entities/interact · 📎 (як `teleport-pair` для променя).
-  - `+fixed-vs-movable-piece` «Нерухомі й розставлювані пристрої» · entities/legality · 🌱.
-  - `+multi-beam-target` «Ціль потребує N променів/точного кольору» · game-logic/win · 🌱.
+  - `+color-filter` «Фільтр кольору» · entities/interact · ☘️.
+  - `+color-complement` «Інверсія кольору» · entities/interact · ☘️.
+  - `+entangled-pair` «Повʼязані пристрої передають промінь» · entities/interact · 🌳 (як `teleport-pair` для променя).
+  - `+fixed-vs-movable-piece` «Нерухомі й розставлювані пристрої» · entities/legality · ☘️.
+  - `+multi-beam-target` «Ціль потребує N променів/точного кольору» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:beam_hit(a)` — промінь торкнувся сутності.

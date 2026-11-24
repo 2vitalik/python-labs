@@ -107,20 +107,20 @@ Terraria-подібна бічна пісочниця Gaddy Games: торгов�
 ## Цікавинки для курсу
 - Перевірка конструкції: вага × відстань до опори проти міцності, обвал ланцюгом — 🥈.
 - Вода як рівень у клітині: падіння вниз, розтікання вбік, наповнення печер — 🥉.
-- Інфільтрація крізь проникні блоки (дах протікає) — 📎 поверх рідини.
-- Дощ, що поступово наповнює рельєф, і рів як оборона — 📎.
+- Інфільтрація крізь проникні блоки (дах протікає) — 🌳 поверх рідини.
+- Дощ, що поступово наповнює рельєф, і рів як оборона — 🌳.
 - Монстри з пошуком шляху, що ламають стіну, коли шляху нема, — 🥉 (A* з ціною руйнування).
-- Хвилі лише з видів, яких гравець уже вбив, — 🌱.
+- Хвилі лише з видів, яких гравець уже вбив, — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `dig-terrain` + `destructible-blocks` ↔ копання й руйнування стін · `cursor-place` ↔ блоки курсором · `gravity-fall` ↔ обвал і вода · `item-pickup` + `inventory` · `enemy-waves` ↔ ночі · `chase-bfs` ↔ пошук шляху монстрів · `tower-placement` ↔ турелі · `projectile-shot` · `hp-damage` · `difficulty-levels` · `mode-select` · `player-camera` · `online-multiplayer` ↔ кооп.
 - **Нема** → пропозиції карток:
   - `+structural-load` «Вага й важіль від опори: перевантажене падає» · entities/legality · 🥈 · слоти {weight, strength}.
-  - `+rain-fill` «Дощ додає воду в клітини згори» · entities/spawn · 🌱.
-  - `+seepage` «Рідина просочується крізь проникні блоки» · entities/interact · 📎.
+  - `+rain-fill` «Дощ додає воду в клітини згори» · entities/spawn · ☘️.
+  - `+seepage` «Рідина просочується крізь проникні блоки» · entities/interact · 🌳.
   - `+wall-breaker-ai` «Ворог ламає перешкоду, коли шляху нема» · entities/move · 🥉.
-  - `+kill-unlocks-wave-species` «У хвилях лише види, яких гравець уже вбив» · game-logic/waves · 🌱.
-  - `+random-daily-event` «Раз на день випадкова катастрофа» · game-logic/waves · 🌱.
+  - `+kill-unlocks-wave-species` «У хвилях лише види, яких гравець уже вбив» · game-logic/waves · ☘️.
+  - `+random-daily-event` «Раз на день випадкова катастрофа» · game-logic/waves · ☘️.
   - Повтори: `+water-level-cell` і `+flow-power` (Timberborn), `+day-night-cycle`, `+crafting-recipes` і `+procedural-world` (Mine Blocks), `+sandbox-mode`, `+plant-spread-conditions` (нова).
 
 ## Пропозиції до словників

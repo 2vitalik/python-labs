@@ -117,30 +117,30 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Жезл: підняти плитку → яма, покласти в яму → підлога; місткість 1 — 🥉 (поле стає змінним ресурсом).
-- Скло, що руйнується після сходження, і наслідок «вороги не пройдуть слідом» — 📎.
-- Міміки трьох типів: рух за вводом з дзеркаленням осей — 📎 за кожного, 🥉 за трійку.
+- Скло, що руйнується після сходження, і наслідок «вороги не пройдуть слідом» — 🌳.
+- Міміки трьох типів: рух за вводом з дзеркаленням осей — 🌳 за кожного, 🥉 за трійку.
 - Бомба → вибухова мережа, що детонує звʼязною компонентою (flood fill) — 🥉.
 - Перемикачі «всі натиснуті одночасно» + вороги як тягар на кнопці — 🥉.
 - Тіні: ланцюг-послідовник, смерть якого = смерть гравця — 🥉.
-- Watchers: бюджет дій жезла на кімнату — 📎.
-- Клеймо 6×6 як секретний код старту — 📎.
+- Watchers: бюджет дій жезла на кімнату — 🌳.
+- Клеймо 6×6 як секретний код старту — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `push-object` (статуї) · `impassable-cells` · `reach-exit` (сходи) · `touch-death` · `environment-death` (ями, блискавка, вибух) · `player-death` (ідоли як життя) · `item-pickup` (скрині) · `inventory-limit` (жезл на 1 плитку) · `chain-detonation` (вибухова мережа) · `sequential-levels` · `save-autosave` · `keyboard-controls`.
 - **Нема** → пропозиції карток:
   - `+lift-place-tile` «Підняти й покласти плитку підлоги» · entities/interact · 🥉 · слот {capacity: 1|stack}.
-  - `+crumble-floor` «Підлога руйнується, коли з неї зійшли» · entities/interact · 📎 (також люки DROD).
+  - `+crumble-floor` «Підлога руйнується, коли з неї зійшли» · entities/interact · 🌳 (також люки DROD).
   - `+turn-when-blocked` (є з Chip's) — пʼявка/опариш розвертаються, витрачаючи хід.
   - `+line-of-sight-attack` (є з Lolo) — Smile, Greeder.
-  - `+charge-on-sight` «Ривок до упору на погляд» · entities/move · 📎 — Beaver.
+  - `+charge-on-sight` «Ривок до упору на погляд» · entities/move · 🌳 — Beaver.
   - `+mimic-copy` «Двійник повторює ввід» · entities/move · 🥉 · слот {mirror: none|x|y|xy} (також DROD).
   - `+follower-chain` «Послідовники-ланцюг» · entities/move · 🥉 — тіні (схоже на `body-queue`, але з окремих сутностей).
-  - `+crush-by-push` «Розчавити ворога присунутим обʼєктом» · entities/combat · 📎.
-  - `+hold-all-switches` «Усі перемикачі одночасно» · entities/interact · 📎.
-  - `+lethal-cell` «Клітина, що вбиває будь-кого» · entities/death · 🌱.
-  - `+action-budget` «Ліміт дій інструментом у кімнаті» · game-logic/lose · 📎 — Watchers.
-  - `+extra-life-pickup` «Підбирання життя» · entities/interact · 🌱.
-  - `+secret-pattern-input` «Секретний патерн-код на старті» · game-logic/difficulty · 📎.
+  - `+crush-by-push` «Розчавити ворога присунутим обʼєктом» · entities/combat · 🌳.
+  - `+hold-all-switches` «Усі перемикачі одночасно» · entities/interact · 🌳.
+  - `+lethal-cell` «Клітина, що вбиває будь-кого» · entities/death · ☘️.
+  - `+action-budget` «Ліміт дій інструментом у кімнаті» · game-logic/lose · 🌳 — Watchers.
+  - `+extra-life-pickup` «Підбирання життя» · entities/interact · ☘️.
+  - `+secret-pattern-input` «Секретний патерн-код на старті» · game-logic/difficulty · 🌳.
 
 ## Пропозиції до словників
 - `+effect:lift_tile` / `+effect:place_tile` — забрати плитку в інвентар (клітина → Empty) / покласти з інвентаря (Empty → плитка); спеціалізація `set_cell` + `take`/`give`.

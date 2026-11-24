@@ -107,22 +107,22 @@ date: 2026-11-09
 - **Осі варіацій**: що лишає фігура (жорсткі клітини — Tetris / окремі блоки, що падають — Puyo / пісок — Sandtrix) · умова зникнення (повний ряд / група ≥N / одноколірна перетинка край–край) · фізика піску (вертикально / схилом / «fluid» з розтіканням) · ширина поля як складність.
 
 ## Цікавинки для курсу
-- Falling sand на сітці пікселів: падіння вниз, інакше по діагоналі; порядок обходу знизу вгору й випадковий бік — 📎.
-- Розсипання фігури: тетроміно → множина піщинок (кожна клітина фігури = k×k пікселів) — 🌱.
+- Falling sand на сітці пікселів: падіння вниз, інакше по діагоналі; порядок обходу знизу вгору й випадковий бік — 🌳.
+- Розсипання фігури: тетроміно → множина піщинок (кожна клітина фігури = k×k пікселів) — ☘️.
 - Перевірка «одноколірна область торкається обох стінок»: BFS/flood fill від пікселів лівої стінки по кольору, щокадру — 🥉 (варто union-find або перевірка лише після змін).
-- Комбо-вікно з таймером, що швидшає зі швидкістю гри, і стелею x10 — 🌱.
-- Мішок кольорів замість чистого random (як 7-bag Tetris) — 🌱.
-- Складність як «вужче поле + швидше» — 🌱; Custom-режим з параметрами симуляції — 📎.
+- Комбо-вікно з таймером, що швидшає зі швидкістю гри, і стелею x10 — ☘️.
+- Мішок кольорів замість чистого random (як 7-bag Tetris) — ☘️.
+- Складність як «вужче поле + швидше» — ☘️; Custom-режим з параметрами симуляції — 🌳.
 
 ## Мапа на каталог
 - Є: `gravity-fall` ↔ пісок і фігура · `cell-transform` (найближча: фігура → пісок) · `connectivity-check` ↔ одноколірна звʼязна область · `combo-multiplier` ↔ комбометр x10 · `event-points` ↔ 1 за піксель · `progress-acceleration` ↔ Endless · `time-out` ↔ High Score 3 хв · `difficulty-levels` + `difficulty-select` · `mode-select` · `next-queue` ↔ next-превʼю · `popup-text` ↔ індикатор очок · `score-records` · `game-pause` + `pause-menu` · `end-screen` (Retry/Menu) · `main-menu` · `settings-window` + `volume-control` + `background-music` · `theme-select` (16 тем) · `field-scaling` (Pixel-Perfect/Fit/Stretch) · `keyboard-controls` · `swipe-gestures` · `save-progress`.
 - **Нема** → пропозиції карток:
   - `+falling-sand-cell` (повтор TPT/Sandspiel) — пісок як клітина з правилом падіння.
-  - `+piece-to-sand` «Фігура розсипається на частинки після посадки» · entities/state · 📎.
+  - `+piece-to-sand` «Фігура розсипається на частинки після посадки» · entities/state · 🌳.
   - `+edge-to-edge-path-clear` (повтор Gunpey) — тут не траса, а одноколірна пляма.
   - `+bag-randomizer` (повтор Tetris) — мішок кольорів.
-  - `+combo-timer-meter` «Комбо триває, поки не спливло вікно» · game-logic/score · 🌱.
-  - `+colorblind-palette` · interface/settings · 🌱 · `+custom-game-mode` «Партія з власними параметрами» · interface/settings · 📎 · `+star-unlocks` «Зірки за рекорди відкривають теми й ефекти» · levels/progression · 🌱.
+  - `+combo-timer-meter` «Комбо триває, поки не спливло вікно» · game-logic/score · ☘️.
+  - `+colorblind-palette` · interface/settings · ☘️ · `+custom-game-mode` «Партія з власними параметрами» · interface/settings · 🌳 · `+star-unlocks` «Зірки за рекорди відкривають теми й ефекти» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:crumble` — сутність розпадається на окремі клітини-частинки, які далі живуть самі (Sandtrix; близько до розпаду пари Puyo) — не `transform`, бо з однієї сутності стає багато.

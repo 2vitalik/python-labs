@@ -130,25 +130,25 @@ VS:
 
 ## Цікавинки для курсу
 - Аватар, що піднімає стовпчик від свого рівня вгору й ставить в іншому місці — 🥉 (стан «несу стос», колізії з полем, гравітація для решти).
-- Збіг лише з каталізатором (бомба в лінії) — 📎 (одна умова поверх line-match).
-- Типи монстрів з різними правилами зникнення: лише діагональ, два удари, два удари у вікні часу — 📎 за тип, 🥉 за всі.
-- Діамант за 5+: знищити всіх монстрів свого кольору — 🌱.
+- Збіг лише з каталізатором (бомба в лінії) — 🌳 (одна умова поверх line-match).
+- Типи монстрів з різними правилами зникнення: лише діагональ, два удари, два удари у вікні часу — 🌳 за тип, 🥉 за всі.
+- Діамант за 5+: знищити всіх монстрів свого кольору — ☘️.
 - Фазовий таймер Birdo/Wario: ланцюги подовжують добру фазу, у злій — інший спавн і стеля опускається — 🥉 (машина станів + таймери).
-- Thwomp-стеля як рухома межа поля, що опускається й піднімається — 📎.
-- Удар ногою: обʼєкт ковзає до упору — 🌱.
+- Thwomp-стеля як рухома межа поля, що опускається й піднімається — 🌳.
+- Удар ногою: обʼєкт ковзає до упору — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `keyboard-controls` · `gravity-fall` · `inertia-slide` (удар ногою) · `line-match-clear` · `chain-reaction` · `spawn-schedule` · `spawner-entity` (Sprite / Bat) · `item-pickup` + `timed-despawn` (монети) · `garbage-attack` · `simultaneous-versus` · `ai-opponent` (SNES VS COM) · `difficulty-levels` · `mode-select` · `tutorial-window` · `game-over-continue` · `leaderboard` · `score-records` · `time-bonus` (золотий бонус тане з фазами Wario) · `sequential-levels` · `destroy-all-enemies` (раунд = прибрати всіх монстрів).
 - **Нема** → пропозиції карток:
   - `+carry-stack` «Аватар піднімає й переносить стовпчик» · entities/move · 🥉 · слот {lift: one|stack_above}.
-  - `+climb-stack` «Лізти на стос/стіну» · entities/move · 🌱 (родич `ladder-climb`, але без драбин).
-  - `+catalyst-match` «Збіг рахується лише з плиткою-каталізатором» · entities/interact · 📎 · слот {catalyst_kind}.
-  - `+diagonal-only-tile` «Плитка зникає лише в діагональній лінії» · entities/interact · 🌱.
-  - `+two-hit-tile` «Плитка на два удари, з вікном часу» · entities/state · 📎 · слот {window_ticks}.
-  - `+ceiling-descend` «Стеля опускається / піднімається» · game-logic/lose · 📎.
+  - `+climb-stack` «Лізти на стос/стіну» · entities/move · ☘️ (родич `ladder-climb`, але без драбин).
+  - `+catalyst-match` «Збіг рахується лише з плиткою-каталізатором» · entities/interact · 🌳 · слот {catalyst_kind}.
+  - `+diagonal-only-tile` «Плитка зникає лише в діагональній лінії» · entities/interact · ☘️.
+  - `+two-hit-tile` «Плитка на два удари, з вікном часу» · entities/state · 🌳 · слот {window_ticks}.
+  - `+ceiling-descend` «Стеля опускається / піднімається» · game-logic/lose · 🌳.
   - `+phase-timer-antagonist` «Фазовий таймер: добра / зла фаза зі своїм спавном» · game-logic/waves · 🥉.
   - `+color-clear-special` (як у Candy Crush / Magical Drop) — діамант.
-  - `+multi-direction-clear-bonus` «Бонус за лінії в кількох напрямках від однієї плитки» · game-logic/score · 🌱 («breakfast»).
+  - `+multi-direction-clear-bonus` «Бонус за лінії в кількох напрямках від однієї плитки» · game-logic/score · ☘️ («breakfast»).
 
 ## Пропозиції до словників
 - `+effect:lift_stack` — підняти стовпчик обʼєктів від клітини вгору як одне ціле (інакше — 3 речення `carry` + `custom`).

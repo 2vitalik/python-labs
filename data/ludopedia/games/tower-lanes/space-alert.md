@@ -117,30 +117,30 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дворежимна гра: real-time «запис програми» + детермінований покроковий програвач — 🥈.
-- Траєкторія загрози: трек зі смугами відстані й тригерами X/Y/Z на клітинах — 📎.
-- Затримка як зсув програми вправо з каскадом до порожнього слота — 🌱, але красива задача на масиви.
+- Траєкторія загрози: трек зі смугами відстані й тригерами X/Y/Z на клітинах — 🌳.
+- Затримка як зсув програми вправо з каскадом до порожнього слота — ☘️, але красива задача на масиви.
 - Енергетична мережа: центральний реактор → бокові → щити/лазери, блоки як ресурс — 🥉.
-- Вибір цілі: лазер — найближча у своїй зоні, імпульс — усі в радіусі, перехоплювачі — 3 по одній або 1 по всіх — 📎.
+- Вибір цілі: лазер — найближча у своїй зоні, імпульс — усі в радіусі, перехоплювачі — 3 по одній або 1 по всіх — 🌳.
 - Розклад подій «T+n у зоні» як скрипт місії, з якого генеруються колоди — 🥉.
 
 ## Мапа на каталог
 - Є: `command-program` ↔ 12 слотів дій · `hp-damage` ↔ HP загроз · `spawn-schedule` ↔ оголошення T+n · `difficulty-levels` ↔ білі/жовті колоди · `event-points` ↔ підрахунок · `match-setup`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
   - `+realtime-coop`, `+plan-then-execute`, `+instruction-timeline`, `+coop-shared-loss`, `+range-bands`, `+energy-allocation` — уже в корпусі.
-  - `+threat-trajectory` «Загроза повзе треком зі смугами відстані й діями на мітках» · game-logic/waves · 📎.
+  - `+threat-trajectory` «Загроза повзе треком зі смугами відстані й діями на мітках» · game-logic/waves · 🌳.
   - `+soundtrack-announcer` «Аудіотрек оголошує події за таймлайном» · interface/sound · 🥉.
-  - `+delay-shift-program` «Затримка зсуває решту програми на слот» · game-logic/program · 🌱.
-  - `+shield-absorb-blocks` «Щит з блоків поглинає шкоду по одному» · entities/combat · 🌱.
-  - `+zone-damage-tiles` «Шкода зоні — плитки з ефектами, 7-ма знищує» · entities/state · 📎.
-  - `+role-duties` «Ролі з обовʼязками (оголошувати, тримати колоди)» · game-logic/opponent · 🌱.
-  - `+comms-blackout` «Подія забороняє спілкування» · game-logic/opponent · 🌱.
-  - `+card-pass-transfer` «Передати карту партнеру за подією» · game-logic/economy · 🌱.
-  - `+internal-intruders` «Вороги всередині бази, шкода в обхід щитів» · entities/combat · 📎.
-  - `+malfunction-repair` «Несправність блокує систему до N ремонтів» · entities/state · 🌱.
-  - `+squad-escort` «Загін ходить за лідером» · entities/move · 📎.
-  - `+lift-congestion` «Перехід з одним користувачем за хід, інакше затримка» · entities/legality · 🌱.
-  - `+maintenance-check` «Періодична дія-обслуговування, пропуск карає всіх» · game-logic/lose · 🌱.
-  - `+nearest-target-in-zone` «Зброя бʼє найближчу ціль у своїй зоні» · entities/combat · 🌱.
+  - `+delay-shift-program` «Затримка зсуває решту програми на слот» · game-logic/program · ☘️.
+  - `+shield-absorb-blocks` «Щит з блоків поглинає шкоду по одному» · entities/combat · ☘️.
+  - `+zone-damage-tiles` «Шкода зоні — плитки з ефектами, 7-ма знищує» · entities/state · 🌳.
+  - `+role-duties` «Ролі з обовʼязками (оголошувати, тримати колоди)» · game-logic/opponent · ☘️.
+  - `+comms-blackout` «Подія забороняє спілкування» · game-logic/opponent · ☘️.
+  - `+card-pass-transfer` «Передати карту партнеру за подією» · game-logic/economy · ☘️.
+  - `+internal-intruders` «Вороги всередині бази, шкода в обхід щитів» · entities/combat · 🌳.
+  - `+malfunction-repair` «Несправність блокує систему до N ремонтів» · entities/state · ☘️.
+  - `+squad-escort` «Загін ходить за лідером» · entities/move · 🌳.
+  - `+lift-congestion` «Перехід з одним користувачем за хід, інакше затримка» · entities/legality · ☘️.
+  - `+maintenance-check` «Періодична дія-обслуговування, пропуск карає всіх» · game-logic/lose · ☘️.
+  - `+nearest-target-in-zone` «Зброя бʼє найближчу ціль у своїй зоні» · entities/combat · ☘️.
 
 ## Пропозиції до словників
 - `+role:lane`, `+role:card` — повтори з корпусу (`tower`, `source` і `phase_start` уже в словниках — ужито без пропозиції).

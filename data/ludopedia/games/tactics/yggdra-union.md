@@ -106,28 +106,28 @@ date: 2026-11-09
 - **Осі варіацій**: бюджет руху — на юніта / очки дії / спільний пул із картки · атак за хід — усі юніти / одна на сторону · хто вступає в бій — лише двоє / сусіди / формація за статтю лідера · ліміт ходів — лічильник / колода карток.
 
 ## Цікавинки для курсу
-- Спільний пул MOV з картки, розподілений між юнітами — 📎 (один лічильник, перевірка довжини шляху).
+- Спільний пул MOV з картки, розподілений між юнітами — 🌳 (один лічильник, перевірка довжини шляху).
 - Юніон-формація: союзники в клітинах X або + від лідера залежно від статі; ліміт 5 — 🥉 (шаблон навколо клітини + збирання ланцюжка «linked»).
 - Сутичка-симуляція: пари, удар-контрудар, мінус воїн за повторний бій меншого загону — 🥉.
-- Шкала навички «туди-сюди» від наказу Passive/Aggressive — 📎.
-- Колода як ліміт ходів: картки скінчились → поразка — 🌱.
-- Trick-режими як перемикачі правил (обмін форм, без критів) — 📎.
+- Шкала навички «туди-сюди» від наказу Passive/Aggressive — 🌳.
+- Колода як ліміт ходів: картки скінчились → поразка — ☘️.
+- Trick-режими як перемикачі правил (обмін форм, без критів) — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` (мораль) · `ai-opponent` · `status-effects` (навички карток) · `floor-types` (ландшафт і здатності класів) · `item-pickup` · `inventory-items` · `sequential-levels` · `save-game` · `save-autosave` · `undo-unlimited` (PC rewind) · `difficulty-levels` · `tutorial-window` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+card-per-turn` «Картка ходу задає параметри ходу» · game-logic/opponent · 📎 · слоти {POW, MOV, skill}.
-  - `+shared-move-pool` «Спільний бюджет руху на загін» · entities/move · 📎.
-  - `+one-attack-per-turn` «Одна атака на сторону за хід» · game-logic/opponent · 🌱.
+  - `+card-per-turn` «Картка ходу задає параметри ходу» · game-logic/opponent · 🌳 · слоти {POW, MOV, skill}.
+  - `+shared-move-pool` «Спільний бюджет руху на загін» · entities/move · 🌳.
+  - `+one-attack-per-turn` «Одна атака на сторону за хід» · game-logic/opponent · ☘️.
   - `+union-formation` «Учасники бою за формою навколо лідера» · entities/combat · 🥉 · слот {shape: X|plus, max: 5}.
   - `+clash-sim` «Бій загонів солдатиків» · entities/combat · 🥉.
-  - `+outnumber-attrition` «Повторний бій меншого загону з втратою воїна» · entities/combat · 📎.
-  - `+weapon-triangle` «Трикутник зброї» · entities/combat · 🌱 — як у Fire Emblem.
-  - `+skill-gauge-tug` «Шкала навички від наказу» · entities/state · 📎.
-  - `+deck-exhaustion-lose` «Колода скінчилась — поразка» · game-logic/lose · 🌱.
+  - `+outnumber-attrition` «Повторний бій меншого загону з втратою воїна» · entities/combat · 🌳.
+  - `+weapon-triangle` «Трикутник зброї» · entities/combat · ☘️ — як у Fire Emblem.
+  - `+skill-gauge-tug` «Шкала навички від наказу» · entities/state · 🌳.
+  - `+deck-exhaustion-lose` «Колода скінчилась — поразка» · game-logic/lose · ☘️.
   - `+day-night-cycle` · `+weapon-durability` · `+custom-rules` — уже пропоновані в корпусі.
-  - `+morale-carryover` «HP не відновлюється між рівнями» · entities/state · 🌱.
-  - `+staged-objectives` «Цілі відкриваються по черзі» · game-logic/win · 📎.
+  - `+morale-carryover` «HP не відновлюється між рівнями» · entities/state · ☘️.
+  - `+staged-objectives` «Цілі відкриваються по черзі» · game-logic/win · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:card_played` — гравець зіграв картку ходу (уже пропоновано в корпусі).

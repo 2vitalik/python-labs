@@ -109,7 +109,7 @@ date: 2026-11-02
 - Блок-сигнали: flood fill звʼязної колії між сигналами + «зайнято/вільно» — 🥈.
 - Path-резервування: бронювання шляху до безпечної точки, відмова при конфлікті — 🥇 (A* + атомарне захоплення ресурсу).
 - YAPF-штрафи: вартість шляху з червоними сигналами попереду (квадратична формула) — 🥈.
-- Аварія як наслідок відсутності сигналу — 📎 (детектор двох поїздів на відрізку).
+- Аварія як наслідок відсутності сигналу — 🌳 (детектор двох поїздів на відрізку).
 - Пре-сигнали entry/exit/combo: сигнал дивиться на стан інших сигналів — 🥈.
 - Autorail: drag мишею → гра підбирає відрізки за напрямком руху курсора — 🥉.
 
@@ -120,11 +120,11 @@ date: 2026-11-02
   - `+path-reservation` «Бронювання шляху до безпечної точки» · game-logic · 🥇 · слоти {safe_points}.
   - `+track-pieces-per-tile` «Кілька відрізків колії в клітині» · entities/move · 🥉.
   - `+pathfinder-penalties` «Вартість шляху зі штрафами» · entities/move · 🥈 · слоти {curve, slope, red_signal} — дитина `chase-bfs`.
-  - `+train-crash` «Зіткнення поїздів без сигналів» · entities/death · 📎.
-  - `+level-crossing` «Переїзд двох мереж» · entities/interact · 📎.
-  - `+depot-service` «Депо: купівля, сервіс, розворот» · game-logic/economy · 📎.
+  - `+train-crash` «Зіткнення поїздів без сигналів» · entities/death · 🌳.
+  - `+level-crossing` «Переїзд двох мереж» · entities/interact · 🌳.
+  - `+depot-service` «Депо: купівля, сервіс, розворот» · game-logic/economy · 🌳.
   - `+safe-waiting-position` «Точка, де дозволено чекати» · game-logic · 🥉 (частина `+path-reservation`).
-  - `+one-way-signal` «Сигнал, непрохідний ззаду» · entities/legality · 🌱.
+  - `+one-way-signal` «Сигнал, непрохідний ззаду» · entities/legality · ☘️.
   - `+presignal-logic` «Сигнал дивиться на інші сигнали» · game-logic · 🥈.
   - `+drag-build-line` «Тягни — будуй лінію з автопідбором форми» · interface/input · 🥉 (Autorail; також стіни CoC, фундаменти PA).
   - `+context-tile-rules` (Townscaper), `+entity-rotate`, `+coverage-area` (зона збору станції) — повторно.

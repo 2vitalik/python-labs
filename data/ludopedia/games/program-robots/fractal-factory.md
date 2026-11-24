@@ -104,25 +104,25 @@ date: 2026-11-23
 - **Осі варіацій:** тип самоподібності поля (зменшення / дублювання / дзеркало / розтяг / зсув / поворот) · роздільність блока (скільки разів можна ділити) · метрика (цикли / вартість) · хапалка (повертається / стрічка без повернення).
 
 ## Цікавинки для курсу
-- Рука-автомат зі станами Idle → Moving → Returning і пріоритетом за числом — 📎 (скінченний автомат + сортування черги).
+- Рука-автомат зі станами Idle → Moving → Returning і пріоритетом за числом — 🌳 (скінченний автомат + сортування черги).
 - Самоподібне поле: клітина-портал веде в те саме поле в масштабі ×k — 🥇 (рекурсивний рендер і перерахунок координат).
 - Блок як набір прямокутників, що ріжеться межами тайлів при масштабуванні — 🥈 (геометрія прямокутників, `SliceBlock`).
-- Межа роздільності: надто дрібний блок стає «веселковим» — 🌱 (поріг масштабу).
-- Дві метрики (цикли, вартість) з медалями-порогами й кількома слотами рішень — 📎.
-- Експорт рішення в JSON-рядок через буфер — 🌱.
+- Межа роздільності: надто дрібний блок стає «веселковим» — ☘️ (поріг масштабу).
+- Дві метрики (цикли, вартість) з медалями-порогами й кількома слотами рішень — 🌳.
+- Експорт рішення в JSON-рядок через буфер — ☘️.
 
 ## Мапа на каталог
 - Є: `cursor-place` · `cell-click` · `drag-drop-piece` · `keyboard-controls` · `controls-remap` · `undo-redo` · `redo` · `restart-level` · `game-pause` · `collect-quota` (квота на виході) · `level-select` · `level-unlock` · `world-map` (граф рівнів) · `save-multi-slot` · `save-progress` · `state-string` (рішення в буфер) · `field-scaling` (зум/панорама) · `volume-control` · `background-music` · `sound-effects` · `main-menu` · `settings-window` · `game-screen` · `end-screen` · `tutorial-window`.
 - **Нема** → пропозиції карток:
   - `+arm-grab-rotate` (Opus Magnum) і `+solution-metrics` — підтвердження.
-  - `+conveyor-arm` «Рука-стрічка без повернення» · entities/move · 📎.
-  - `+grabber-priority-number` «Число на машині задає порядок дії» · game-logic/program · 📎.
-  - `+button-enable-disable-reverse` «Кнопка вмикає/вимикає/розвертає машини» · entities/interact · 📎.
+  - `+conveyor-arm` «Рука-стрічка без повернення» · entities/move · 🌳.
+  - `+grabber-priority-number` «Число на машині задає порядок дії» · game-logic/program · 🌳.
+  - `+button-enable-disable-reverse` «Кнопка вмикає/вимикає/розвертає машини» · entities/interact · 🌳.
   - `+self-similar-field` «Поле містить свої зменшені копії» · interface/render · 🥇.
-  - `+portal-rescale` «Перехід у копію масштабує обʼєкт» · entities/state · 🥈; `+block-subdivision` · 🥈; `+resolution-floor` · 🌱.
+  - `+portal-rescale` «Перехід у копію масштабує обʼєкт» · entities/state · 🥈; `+block-subdivision` · 🥈; `+resolution-floor` · ☘️.
   - `+recursive-output` «Вихід, що діє в усіх копіях» · 🥉 (?).
-  - `+medal-thresholds` «Медаль за метрику ≤ порогу» · interface/results · 🌱; `+solution-slots` «Кілька іменованих рішень рівня» · 📎.
-  - `+placement-limit` «Ліміт кількості обʼєктів типу» · entities/legality · 🌱; `+speed-control` · 🌱; `+sprite-mods` · 📎.
+  - `+medal-thresholds` «Медаль за метрику ≤ порогу» · interface/results · ☘️; `+solution-slots` «Кілька іменованих рішень рівня» · 🌳.
+  - `+placement-limit` «Ліміт кількості обʼєктів типу» · entities/legality · ☘️; `+speed-control` · ☘️; `+sprite-mods` · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:cycle_end` — кінець циклу фабрики (підтвердження з Opus Magnum).

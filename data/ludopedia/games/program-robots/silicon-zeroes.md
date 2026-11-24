@@ -85,18 +85,18 @@ date: 2026-11-23
 ## Цікавинки для курсу
 - Dataflow-симулятор графа модулів зі значеннями «число / ? / nil» — 🥉.
 - Затримка стабілізації й тактування: коли можна записувати — 🥈.
-- Тест «початкова памʼять → очікувана» з лімітом тіків і власним форматом файлу — 📎.
+- Тест «початкова памʼять → очікувана» з лімітом тіків і власним форматом файлу — 🌳.
 - Декодер інструкцій + селектор опкодів = мінімальний процесор — 🥇.
-- Метрики «модулі / тіки» проти ideal — 🌱.
+- Метрики «модулі / тіки» проти ideal — ☘️.
 
 ## Мапа на каталог
 - Є: `cursor-place` · `drag-drop-piece` · `sequential-levels` · `level-unlock` · `world-map` (дошка пазлів) · `level-select` · `step-execution` · `rewind` (тест назад) · `leaderboard` · `achievements-window` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+wire-drawing`, `+signal-propagation`, `+io-test-streams`, `+solution-metrics`, `+metric-histograms` — підтвердження (Turing Complete, TIS-100).
-  - `+word-level-modules` «Модулі над словами, не бітами» · 🥉; `+instruction-decoder` · 📎.
-  - `+memory-test-spec` «Тест — знімок памʼяті до/після» · 📎; `+ideal-targets` · 🌱.
-  - `+unstable-nil-values` «Значення ? і nil поряд із числами» · 📎; `+propagation-delay` · 🥈; `+clock-period` · 📎.
-  - `+custom-puzzles` «Пазли гравців з текстових файлів» · 🥉; `+story-dialogue` · 🌱.
+  - `+word-level-modules` «Модулі над словами, не бітами» · 🥉; `+instruction-decoder` · 🌳.
+  - `+memory-test-spec` «Тест — знімок памʼяті до/після» · 🌳; `+ideal-targets` · ☘️.
+  - `+unstable-nil-values` «Значення ? і nil поряд із числами» · 🌳; `+propagation-delay` · 🥈; `+clock-period` · 🌳.
+  - `+custom-puzzles` «Пазли гравців з текстових файлів» · 🥉; `+story-dialogue` · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:inputs_changed(module)` — змінились входи модуля; `+cond:stable(module)` — модуль стабілізувався.

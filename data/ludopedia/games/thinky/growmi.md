@@ -111,28 +111,28 @@ Growmi пройшов крізь портал, що забрав усі його
 ## Цікавинки для курсу
 - Тіло, що росте від опори з бюджетом довжини, і крок назад як скорочення — 🥉.
 - Стиснути тіло до голови й потім застосувати гравітацію до всього — 🥈 (порядок: стиснення → перевірка опори → падіння).
-- Кольорові батареї, кнопки й ворота — 📎.
+- Кольорові батареї, кнопки й ворота — 🌳.
 - Світ із CSV-сітки кімнат, переходи через краї, мапа з маркером — 🥉.
-- Сили-ключі метроїдванії, що відкривають нові дії в старих кімнатах — 📎.
-- Квести мешканців: принеси предмет — отримай силу — 🌱.
+- Сили-ключі метроїдванії, що відкривають нові дії в старих кімнатах — 🌳.
+- Квести мешканців: принеси предмет — отримай силу — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `move-by-input` + `keyboard-controls`; `push-object` ↔ ящики й батареї; `gravity-fall`; `multi-cell-size` ↔ тіло на кілька клітин; `impassable-cells`; `touch-death` ↔ шипи; `button-toggle` ↔ батарея на кнопці й ворота; `undo-step`, `restart-level`; `world-map` + `map-window` ↔ сітка кімнат і мапа; `save-progress` + `save-autosave`; `main-menu`, `settings-window`, `game-screen`, `sound-effects`, `background-music`, `movement-animation`.
 - **Нема** → пропозиції карток:
   - `+stretchy-body` (вже пропонована Soliquid) — тіло тягнеться за рухом.
   - `+anchored-tether-body` «Тіло росте від закріпленого хвоста» · entities/move · 🥉 · слот {max_length: N}.
-  - `+shrink-to-head` «Стиснути тіло до голови» · entities/move · 📎.
-  - `+ability-unlock` «Сила-ключ відкриває нову дію» · levels/progression · 📎.
-  - `+sticky-surface` «Липка поверхня тримає тіло» · entities/interact · 📎.
-  - `+self-cross-bridge` «Клітина, де тіло може перетнути себе» · entities/legality · 📎.
-  - `+color-battery-gates` «Кольорові батареї на кнопках свого кольору» · entities/interact · 📎 (дитина `button-toggle`).
-  - `+orb-gate` «Ворота, що відкриває зібране / сила» · entities/interact · 🌱.
-  - `+progress-gate` «Ворота за кількість зірок» · levels/progression · 🌱.
-  - `+npc-fetch-quest` «Принеси предмет мешканцю — отримай нагороду» · levels/progression · 🌱.
-  - `+bonus-stars-ending` «Секретна кінцівка за бонусні зірки» · game-logic/win · 🌱.
+  - `+shrink-to-head` «Стиснути тіло до голови» · entities/move · 🌳.
+  - `+ability-unlock` «Сила-ключ відкриває нову дію» · levels/progression · 🌳.
+  - `+sticky-surface` «Липка поверхня тримає тіло» · entities/interact · 🌳.
+  - `+self-cross-bridge` «Клітина, де тіло може перетнути себе» · entities/legality · 🌳.
+  - `+color-battery-gates` «Кольорові батареї на кнопках свого кольору» · entities/interact · 🌳 (дитина `button-toggle`).
+  - `+orb-gate` «Ворота, що відкриває зібране / сила» · entities/interact · ☘️.
+  - `+progress-gate` «Ворота за кількість зірок» · levels/progression · ☘️.
+  - `+npc-fetch-quest` «Принеси предмет мешканцю — отримай нагороду» · levels/progression · ☘️.
+  - `+bonus-stars-ending` «Секретна кінцівка за бонусні зірки» · game-logic/win · ☘️.
   - `+room-grid-world` «Світ — сітка кімнат, перехід через край» · levels/progression · 🥉.
-  - `+hint-solution-overlay` «Підказка малює розвʼязок поверх кімнати» · interface/hud · 🌱.
-  - `+body-length-upgrade` «Нагорода — довше тіло» · entities/state · 🌱.
+  - `+hint-solution-overlay` «Підказка малює розвʼязок поверх кімнати» · interface/hud · ☘️.
+  - `+body-length-upgrade` «Нагорода — довше тіло» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+cond:anchored` — тіло чи кінцівка закріплені за опору (хвіст Growmi).

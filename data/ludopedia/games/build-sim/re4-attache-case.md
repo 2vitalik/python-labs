@@ -95,19 +95,19 @@ date: 2026-11-09
 - Осі «поза сіткою»: усе в сітці / ключі й скарби у вкладках (RE4) / окремий пояс (Diablo II).
 
 ## Цікавинки для курсу
-- Прямокутні предмети в сітці з поворотом на 90° і перевіркою накладання — 📎.
-- Діалог переповнення: що робити, коли новий предмет не влазить — 🌱.
-- Апгрейд сітки зі збереженням розкладки — 🌱.
-- Суміші трав за таблицею (G+G, G+R, G+Y, G+R+Y (?)) — 🌱.
+- Прямокутні предмети в сітці з поворотом на 90° і перевіркою накладання — 🌳.
+- Діалог переповнення: що робити, коли новий предмет не влазить — ☘️.
+- Апгрейд сітки зі збереженням розкладки — ☘️.
+- Суміші трав за таблицею (G+G, G+R, G+Y, G+R+Y (?)) — ☘️.
 - Автосортування кейса (щільне пакування прямокутників) — 🥇 (bin packing).
 
 ## Мапа на каталог
 - Є: `inventory` + `inventory-items` + `inventory-limit` · `multi-cell-size` · `piece-rotate-flip` (поворот 90°) · `polyomino-placement` (прямокутники як окремий випадок) · `drag-drop-piece` · `item-pickup` · `shop-catalog` + `shop-buyback` + `shop-window` · `round-currency` (песети) · `in-round-upgrades` (тюнінг зброї) · `hp-damage`.
 - **Нема** → пропозиції карток:
-  - `+pickup-overflow-choice` «Нема місця — обери, що викинути/використати» · entities/interact · 🌱.
-  - `+off-grid-tabs` «Предмети поза сіткою (ключі, скарби)» · entities/state · 🌱.
-  - `+gem-socket-value` «Камінь у гніздо скарбу підвищує ціну» · game-logic/economy · 🌱.
-  - `+case-charms` «Пасивні бонуси-обереги, слоти на кейсі» · entities/state · 📎.
+  - `+pickup-overflow-choice` «Нема місця — обери, що викинути/використати» · entities/interact · ☘️.
+  - `+off-grid-tabs` «Предмети поза сіткою (ключі, скарби)» · entities/state · ☘️.
+  - `+gem-socket-value` «Камінь у гніздо скарбу підвищує ціну» · game-logic/economy · ☘️.
+  - `+case-charms` «Пасивні бонуси-обереги, слоти на кейсі» · entities/state · 🌳.
   - Повтори: `+shaped-items`, `+bag-expansion` (backpack-*), `+item-combine`, `+attache-case-packing` (save-room).
 
 ## Пропозиції до словників

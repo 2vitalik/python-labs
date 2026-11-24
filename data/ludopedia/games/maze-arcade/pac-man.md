@@ -122,8 +122,8 @@ Frightened на 17-му і з 19-го — 0 с: енерджайзер лише 
 - Будиночок привидів: особисті лічильники точок + глобальний після смерті + таймер бездіяльності — 🥉.
 - Frightened з подвоєнням очок 200→1600 і очима, що повертаються додому, — 🥉 (стан, зміна цілі, респавн).
 - Cornering — буфер напрямку і зрізання повороту — 🥉 (відчуття керування, input buffering).
-- Cruise Elroy: ворог прискорюється, коли лишається мало точок, — 📎.
-- Таблиця рівнів як дані (швидкості, тривалості, фрукти) — 🌱 але дуже повчально для `state-as-data`.
+- Cruise Elroy: ворог прискорюється, коли лишається мало точок, — 🌳.
+- Таблиця рівнів як дані (швидкості, тривалості, фрукти) — ☘️ але дуже повчально для `state-as-data`.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `move-auto` (Пекмен біжить сам) · `impassable-cells` · `collect-all` (точки) · `item-pickup` · `touch-death` · `player-death` · `chase-player`/`chase-greedy` (вибір напрямку на перехресті) · `random-walk` (frightened без розвороту) · `temporary-modes` (енерджайзер) · `speed-per-type` · `spawn-points` (будиночок) · `respawn` (очі → дім) · `event-points` · `progress-acceleration` · `sequential-levels` · `status-panel` · `mode-indicator` (сині/блимають) · `score-records` · `game-screen` · `splash-screen` · `game-loop`.
@@ -131,15 +131,15 @@ Frightened на 17-му і з 19-го — 0 с: енерджайзер лише 
   - `+target-tile-ai` «Ворог цілиться у клітину-ціль» · entities/move · 🥈 · слоти {target: player|ahead(n)|vector|distance-switch|corner} — 4 привиди.
   - `+scatter-chase-schedule` «Розклад режимів ворогів» · entities/state · 🥉 · слот {schedule: list} — з розворотом при зміні.
   - `+ghost-house-release` «Випуск з дому за лічильником» · entities/spawn · 🥉 · слоти {dot_limit, idle_timer}.
-  - `+escalating-kill-points` «Очки за серію подвоюються» · game-logic/score · 📎 · слот {base, factor}.
-  - `+eyes-return-home` «Зʼїдений ворог повертається на базу» · entities/death · 📎.
-  - `+center-bonus-item` «Бонус у точці спавну після події» · entities/spawn · 🌱 (Lady Bug) — фрукт після 70/170 точок.
-  - `+wrap-edges` «Тор по краях» · entities/move · 🌱 (Snake) — тунель.
-  - `+speed-zones` «Зона змінює швидкість» · entities/state · 📎 — тунель.
-  - `+no-turn-zone` «Зона заборони повороту» · entities/legality · 🌱 — червоні зони.
-  - `+enrage-on-low-remaining` «Ворог лютішає під кінець рівня» · game-logic/waves · 📎 — Cruise Elroy.
+  - `+escalating-kill-points` «Очки за серію подвоюються» · game-logic/score · 🌳 · слот {base, factor}.
+  - `+eyes-return-home` «Зʼїдений ворог повертається на базу» · entities/death · 🌳.
+  - `+center-bonus-item` «Бонус у точці спавну після події» · entities/spawn · ☘️ (Lady Bug) — фрукт після 70/170 точок.
+  - `+wrap-edges` «Тор по краях» · entities/move · ☘️ (Snake) — тунель.
+  - `+speed-zones` «Зона змінює швидкість» · entities/state · 🌳 — тунель.
+  - `+no-turn-zone` «Зона заборони повороту» · entities/legality · ☘️ — червоні зони.
+  - `+enrage-on-low-remaining` «Ворог лютішає під кінець рівня» · game-logic/waves · 🌳 — Cruise Elroy.
   - `+cornering-assist` «Буфер напрямку і зрізання повороту» · entities/move · 🥉.
-  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · 🌱 · слот {at, every?}.
+  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · ☘️ · слот {at, every?}.
 
 ## Пропозиції до словників
 - `+trigger:counter` — кількість зʼїдених точок (вихід привидів, фрукт, Elroy).

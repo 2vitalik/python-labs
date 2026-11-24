@@ -121,26 +121,26 @@ date: 2026-11-09
 - Курсор-аватар ухиляється від куль, влучання списують час ходу — 🥈 (real-time шар поверх покрокового).
 - Матриця ворогів як «хрестики-нулики» N×N + рулетка, що призначає клітини — 🥉 (перевірка ліній + випадкове призначення).
 - Перемикання фаз Law/Chaos зі змінними патернами атак і спільним туманом, що перетікає — 🥉.
-- Graze: близький проліт кулі дає XP — 📎 (відстань до курсора ≤ порогу).
-- Таймер, що тече лише під час дій — 📎.
-- Rush Count з трейтами, що спрацьовують на конкретному номері серії — 📎.
-- Vitality як ціна дії + Trans-Soul (пожертвувати одного, щоб відновити іншого) — 📎.
+- Graze: близький проліт кулі дає XP — 🌳 (відстань до курсора ≤ порогу).
+- Таймер, що тече лише під час дій — 🌳.
+- Rush Count з трейтами, що спрацьовують на конкретному номері серії — 🌳.
+- Vitality як ціна дії + Trans-Soul (пожертвувати одного, щоб відновити іншого) — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `projectile-shot` (кулі) · `time-out` (60 с) · `permadeath` (Vitality 0) · `unit-xp-skills` · `item-pickup` · `inventory-items` · `drop-on-death` · `destructible-blocks` (обʼєкти) · `placement-screen` · `difficulty-levels` · `level-unlock` · `tutorial-window` · `game-screen` · `game-pause`.
 - **Нема** → пропозиції карток:
   - `+bullet-dodge-cursor` «Курсор ухиляється від куль» · entities/combat · 🥈.
-  - `+graze-reward` «Нагорода за близький проліт» · entities/combat · 📎 · слот {radius}.
-  - `+action-costs-time` «Час ходу тече лише від дій» · game-logic/lose · 📎.
-  - `+charge-attack` «Заряд атаки утриманням» · interface/input · 📎 · слот {levels: 3}.
+  - `+graze-reward` «Нагорода за близький проліт» · entities/combat · 🌳 · слот {radius}.
+  - `+action-costs-time` «Час ходу тече лише від дій» · game-logic/lose · 🌳.
+  - `+charge-attack` «Заряд атаки утриманням» · interface/input · 🌳 · слот {levels: 3}.
   - `+attack-pattern-by-class` «Патерн атаки класу за фазою» · entities/combat · 🥉.
-  - `+polarity-switch` «Перемикання фази поля» · entities/state · 📎.
-  - `+resource-transfer` «Ресурс перетікає між фазами» · game-logic/economy · 📎.
+  - `+polarity-switch` «Перемикання фази поля» · entities/state · 🌳.
+  - `+resource-transfer` «Ресурс перетікає між фазами» · game-logic/economy · 🌳.
   - `+line-win` «Лінія на матриці — перемога» · game-logic/win · 🥉 (уже в корпусі).
-  - `+enemy-roulette` «Рулетка призначає ворогів і клітини» · entities/spawn · 📎.
-  - `+unit-vitality-cost` «Кожна дія витрачає життя юніта» · entities/state · 📎.
-  - `+soul-transfer` «Пожертвувати юніта заради іншого» · entities/state · 📎.
-  - `+rush-count-triggers` «Ефекти на N-му ударі серії» · game-logic/score · 📎.
+  - `+enemy-roulette` «Рулетка призначає ворогів і клітини» · entities/spawn · 🌳.
+  - `+unit-vitality-cost` «Кожна дія витрачає життя юніта» · entities/state · 🌳.
+  - `+soul-transfer` «Пожертвувати юніта заради іншого» · entities/state · 🌳.
+  - `+rush-count-triggers` «Ефекти на N-му ударі серії» · game-logic/score · 🌳.
   - `+weapon-durability` · `+recruit-ally` · `+turn-limit-objectives` · `+elemental-resistance` — уже в корпусі.
 
 ## Пропозиції до словників

@@ -99,22 +99,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Таймлайн як пріоритетна черга: позиція = ініціатива, вставка/зсув подій — 🥉 (heap і стабільні рівності).
-- Поріг 50 AP: «дешевий хід — скоро знову», «дорогий — у кінець» — 📎.
+- Поріг 50 AP: «дешевий хід — скоро знову», «дорогий — у кінець» — 🌳.
 - Відкладені дії на таймлайні + переривання (хто раніше, той скасовує) — 🥈.
-- Затримка ворога вміннями як окремий ресурс бою — 📎.
-- Лікування лише жертвою з передачею риси — 🌱.
-- Мета-прогрес «Remembrances за виконані умови» між спробами — 📎.
+- Затримка ворога вміннями як окремий ресурс бою — 🌳.
+- Лікування лише жертвою з передачею риси — ☘️.
+- Мета-прогрес «Remembrances за виконані умови» між спробами — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` (Blademaster / Soulslinger) · `permadeath` · `unit-xp-skills` · `status-effects` · `telegraphed-intents` (відкладені атаки на таймлайні) · `reachable-highlight` · `path-preview` · `threat-range` · `destroy-all-enemies` · `ai-opponent` · `mode-indicator` · `codex-window` · `character-select`.
 - **Нема** → пропозиції карток:
   - `+initiative-timeline` «Таймлайн ініціативи» · game-logic/turns · 🥉 · слоти {шкала, швидкість}.
-  - `+ap-overspend-delay` «Ціна дії відсуває наступний хід» · game-logic/turns · 📎 · слот {поріг: 50}.
+  - `+ap-overspend-delay` «Ціна дії відсуває наступний хід» · game-logic/turns · 🌳 · слот {поріг: 50}.
   - `+delayed-action` «Відкладена дія на таймлайні» · entities/combat · 🥈.
   - `+interrupt-reaction` «Реакція/переривання поза своїм ходом» · entities/combat · 🥉 — спільна з D&D opportunity attack.
   - `+turn-order-manipulation` — спільна з Chimera Squad.
-  - `+sacrifice-heal` «Лікування жертвою союзника» · entities/state · 🌱.
-  - `+run-meta-unlocks` «Відкриття між спробами за умовами» · progression · 📎.
+  - `+sacrifice-heal` «Лікування жертвою союзника» · entities/state · ☘️.
+  - `+run-meta-unlocks` «Відкриття між спробами за умовами» · progression · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:timeline_turn` — таймлайн дійшов до юніта/події (вже пропонував Chimera Squad).

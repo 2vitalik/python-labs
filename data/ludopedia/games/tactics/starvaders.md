@@ -147,20 +147,20 @@ Chrono Tokens і забіг:
 
 ## Цікавинки для курсу
 - Шкода як Junk-карти в колоду замість HP, а програш — спільна шкала Doom забігу — 🥉.
-- Heat з перевищенням: понад ліміт грати можна, але карта згоряє до кінця бою й хід закінчується — 📎.
+- Heat з перевищенням: понад ліміт грати можна, але карта згоряє до кінця бою й хід закінчується — 🌳.
 - Спуск рядами + зона Doom у нижніх 3 рядах + ліміт ходів, після якого Doom дають усі, — 🥉.
 - Телеграф атак + штовхання ворогів одне в одного + friendly fire — 🥈 (перерахунок намірів після кожної дії).
-- Chrono Token — одна валюта на два вжитки (відкат ходу / переролл нагород), згорає між актами — 📎 (знімок стану бою).
-- Комбо-множник bounty ×1 → ×3 → ×5 за серію вбивств — 🌱.
+- Chrono Token — одна валюта на два вжитки (відкат ходу / переролл нагород), згорає між актами — 🌳 (знімок стану бою).
+- Комбо-множник bounty ×1 → ×3 → ×5 за серію вбивств — ☘️.
 - Три мехи — три економіки ходу на одному рушії карт — 🥈.
-- Карти як сутності поля: Stinger кидає власні карти на клітини й підбирає — 📎.
+- Карти як сутності поля: Stinger кидає власні карти на клітини й підбирає — 🌳.
 
 ## Мапа на каталог
 - Є: `telegraphed-intents` + `telegraph-marker` ↔ клітини майбутніх атак · `push-object` ↔ карти штовхання · `hp-damage` ↔ HP ворогів і босів · `projectile-shot` ↔ кулі Gunner · `explode-area` ↔ бомби · `chain-reaction` ↔ ланцюги підривів і перескоків (Plasma Fire!) · `combo-multiplier` ↔ bounty до ×5 · `enemy-reached-base` ↔ Doom у нижніх рядах · `status-effects` ↔ Shield, Shock, Frozen · `destructible-blocks` ↔ павутина · `run-relics` ↔ артефакти · `shop-between-levels` + `round-currency` ↔ Min's Workshop і зірки · `difficulty-levels` · `character-select` · `world-map` ↔ мапа місій · `game-screen` · `end-screen` · `mode-select`.
 - **Нема** → пропозиції карток:
-  - `+junk-cards` «Шкода додає мертві карти в колоду замість HP» · game-logic/lose · 📎 · слот {persist: battle | run}.
-  - `+card-burn` «Карта понад ліміт ресурсу згоряє до кінця бою» · game-logic/economy · 📎 — пара з `+overheat-meter`.
-  - `+card-throw-pickup` «Карта лягає на клітину поля й підбирається назад» · entities/interact · 📎.
+  - `+junk-cards` «Шкода додає мертві карти в колоду замість HP» · game-logic/lose · 🌳 · слот {persist: battle | run}.
+  - `+card-burn` «Карта понад ліміт ресурсу згоряє до кінця бою» · game-logic/economy · 🌳 — пара з `+overheat-meter`.
+  - `+card-throw-pickup` «Карта лягає на клітину поля й підбирається назад» · entities/interact · 🌳.
   - Повтори з корпусу: `+deck-builder`, `+deck-draw`, `+descending-pattern` (стрій сповзає рядами), `+doom-track` (шкала до поразки), `+overheat-meter`, `+reset-turn` (Into the Breach; тут — токенами), `+reroll-token`, `+energy-resource`, `+mana-pool-spells`, `+summon-creature`, `+possess-unit`, `+collision-damage`, `+friendly-fire`, `+boss-fight`, `+turn-limit`, `+card-upgrade`, `+meta-progression`.
 
 ## Пропозиції до словників

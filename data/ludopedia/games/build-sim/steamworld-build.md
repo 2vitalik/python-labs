@@ -157,21 +157,21 @@ date: 2026-11-19
 - Позначки «копати / прибрати» + вільні агенти беруть найближчу роботу — 🥉 (черга робіт і пошук шляху).
 - Нестабільність стелі: клітина далі ніж N від стіни, укріпленої стіни чи колони 5×5 → слабке місце, завал — 🥉 (поле відстаней BFS від опор).
 - Еволюція житла: усі потреби в покритті + ресурси → наступний клас — 🥈.
-- Гнізда, засідки при розкопуванні, охоронці й турелі — 📎 за кожне.
-- Потяг-торговець: 3 предмети, кожен — на одну будівлю — 📎.
-- Завдання на бригаду: «частина ракети добувається, коли поруч 6 шахтарів» — 🌱.
+- Гнізда, засідки при розкопуванні, охоронці й турелі — 🌳 за кожне.
+- Потяг-торговець: 3 предмети, кожен — на одну будівлю — 🌳.
+- Завдання на бригаду: «частина ракети добувається, коли поруч 6 шахтарів» — ☘️.
 
 ## Мапа на каталог
 - Є: `cursor-place` + `multi-cell-size` ↔ будівлі на сітці · `cell-click` + `hover-highlight` · `coverage-area` ↔ покриття сервісів · `dig-terrain` ↔ прокопування скелі · `floor-types` ↔ міст, Speed Vent · `teleport-pair` ↔ телепорти Crackling Depths · `hp-damage` ↔ завали й монстри · `spawner-entity` ↔ гнізда й квартали · `enemy-waves` ↔ регулярні атаки · `tower-placement` ↔ турелі Armoury · `round-currency` ↔ гроші · `shop-catalog` + `shop-window` ↔ потяг · `collect-quota` ↔ частини ракети · `minimap-radar` ↔ радар · `difficulty-levels` · `level-select` ↔ мапи.
 - **Нема** → пропозиції карток:
   - Повтори: `+road-connection-required`, `+road-tier` (Anno), `+house-evolution`, `+production-chain`, `+population-milestone-reward`, `+worker-assignment` (квартали), `+job-queue` (позначки), `+hauling-jobs` (старателі), `+two-layer-field` {layers: 1 + поверхи, link: ствол}, `+conveyor-belt`, `+sandbox-mode`, `+meta-unlocks` (памʼятки).
   - `+cave-in-support` «Нестабільна стеля: колони й укріплені стіни, інакше обвал» · entities/legality · 🥉 · слоти {pillar_area: 5×5, wall_reach: 1}.
-  - `+monster-nest` «Незнищенне гніздо шле атаки» · entities/spawn · 📎 · слот {period}.
-  - `+dig-ambush` «Розкопав ділянку — вилізли вороги» · entities/spawn · 🌱.
-  - `+extractor-on-vein` «Машина на жилі добуває сама» · game-logic/economy · 📎 · слоти {cost, rate}.
-  - `+visiting-trader` «Торговець приходить періодично з обмеженою пропозицією» · game-logic/economy · 📎 · слоти {period, offers: 3}.
-  - `+building-boost-item` «Предмет-підсилення на одну будівлю» · entities/state · 🌱.
-  - `+crew-size-task` «Завдання виконується, коли поруч N агентів» · game-logic · 🌱 · слот {n: 6}.
+  - `+monster-nest` «Незнищенне гніздо шле атаки» · entities/spawn · 🌳 · слот {period}.
+  - `+dig-ambush` «Розкопав ділянку — вилізли вороги» · entities/spawn · ☘️.
+  - `+extractor-on-vein` «Машина на жилі добуває сама» · game-logic/economy · 🌳 · слоти {cost, rate}.
+  - `+visiting-trader` «Торговець приходить періодично з обмеженою пропозицією» · game-logic/economy · 🌳 · слоти {period, offers: 3}.
+  - `+building-boost-item` «Предмет-підсилення на одну будівлю» · entities/state · ☘️.
+  - `+crew-size-task` «Завдання виконується, коли поруч N агентів» · game-logic · ☘️ · слот {n: 6}.
 
 ## Пропозиції до словників
 - `+cond:road_distance` — повтор з Anno 1800: дальність сервісу вздовж доріг, а не по прямій.

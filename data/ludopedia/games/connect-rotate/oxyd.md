@@ -160,26 +160,26 @@ date: 2026-11-09
 - Осі варіацій: **мета: пари Oxyd (memory) / кульки в ямки (meditation)** · **актор: одна кулька / дві кольорові / зграя малих** · **підлога: звичайна / лід / space / inverse / схил** · **хто відкриває Oxyd: кулька / промінь / boulder** · **кольори: фіксовані / перемішуються при смерті / bold-перемішування**.
 
 ## Цікавинки для курсу
-- Memory-пара на полі: стан CLOSED/OPEN/PAIR і правило «невідповідний закриває одиночний» — 🌱.
+- Memory-пара на полі: стан CLOSED/OPEN/PAIR і правило «невідповідний закриває одиночний» — ☘️.
 - Неперервна кулька з інерцією поверх клітинної мапи каменів (колізія круга з квадратами) — 🥈.
-- Типи підлоги як коефіцієнт тертя (лід, space без тертя, red, inverse) — 📎.
+- Типи підлоги як коефіцієнт тертя (лід, space без тертя, red, inverse) — 🌳.
 - Лазер із 4 напрямками + дзеркала, що повертаються від удару, + промінь відкриває Oxyd — 🥉.
-- Предмет під променем перетворюється на інший (таблиця трансформацій) — 📎.
+- Предмет під променем перетворюється на інший (таблиця трансформацій) — 🌳.
 - Chess-камінь (хід конем від удару) і puzzle-камені (звʼязна група рухається разом) — 🥉.
-- Перемішування кольорів пар після втрати всіх життів — 🌱.
+- Перемішування кольорів пар після втрати всіх життів — ☘️.
 
 ## Мапа на каталог
 - Є: `beam-tracing`, `mirror-reflect` ↔ лазер і дзеркала · `one-way-cell` ↔ oneway-камінь · `swap-on-contact` ↔ swap-камінь · `push-object`, `fill-hole` ↔ дерев'яний камінь і мости · `destructible-blocks`, `bomb-fuse` ↔ динаміт/бомби · `inventory`, `inventory-items`, `inventory-duration` (парасолька) · `item-pickup` · `key-and-door` · `floor-types` · `environment-death` (прірва, вода), `touch-death` (skull) · `player-death`, `respawn`, `checkpoint` (прапорці) · `party-switch` (Yin-Yang) · `restart-level`, `level-bank`, `level-select`, `level-rating`, `score-records`, `difficulty-levels`, `game-pause` · вікна `game-screen`, `main-menu`, `pause-menu`, `settings-window`, `help-window`, `language-picker`, `volume-control`, `theme-select` (тайлсет).
 - **Нема** → пропозиції карток:
   - `+marble-physics` «Кулька з інерцією на клітинній мапі» · entities/move · 🥈 · слоти {friction, max_speed}.
-  - `+memory-pair-open` «Відкрити пару однакових (Memory на полі)» · game-logic/win · 🌱 · слот {pairs}.
-  - `+pair-shuffle-on-death` «Перемішати кольори пар після поразки» · game-logic/lose · 🌱.
+  - `+memory-pair-open` «Відкрити пару однакових (Memory на полі)» · game-logic/win · ☘️ · слот {pairs}.
+  - `+pair-shuffle-on-death` «Перемішати кольори пар після поразки» · game-logic/lose · ☘️.
   - `+connected-block-move` «Звʼязна група блоків рухається як одне» · entities/move · 🥉.
-  - `+knight-move-stone` «Камінь ходить конем від удару» · entities/move · 📎.
-  - `+item-mail-pipe` «Поштова труба для предмета» · entities/interact · 📎.
-  - `+laser-transforms-item` «Промінь перетворює предмет» · entities/interact · 📎 · слот {table}.
+  - `+knight-move-stone` «Камінь ходить конем від удару» · entities/move · 🌳.
+  - `+item-mail-pipe` «Поштова труба для предмета» · entities/interact · 🌳.
+  - `+laser-transforms-item` «Промінь перетворює предмет» · entities/interact · 🌳 · слот {table}.
   - `+linked-machine-coop` «Кооператив двох машин по кабелю» · game-logic/opponent · 🥈.
-  - `+copy-protection-code` «Код з паперової книжки відкриває прохід» · interface/menus · 🌱.
+  - `+copy-protection-code` «Код з паперової книжки відкриває прохід» · interface/menus · ☘️.
 
 ## Пропозиції до словників
 - `+axis:physics` — значення `rolling` (кулька з інерцією й тертям поверх клітинної мапи); підтримую наявну пропозицію осі.

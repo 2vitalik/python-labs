@@ -114,20 +114,20 @@ date: 2026-11-09
 - Осі варіацій: генерація (ручна / процедурна) · ціна апгрейду (за вівтар / глобальна) · здібності (модифікатори формули / реакції на сусідство) · режим (вежа / один поверх-лабіринт).
 
 ## Цікавинки для курсу
-- Формула порогів атаки `ceil((mDEF·N + mHP)/N)` і список порогів на панелі — 🌱 (чиста функція, юніт-тести).
-- Проксимальні удари: шкода за «став поруч», маг-утікач телепортується — 📎 (тригер сусідства + вибір клітини відступу).
-- Привид, що переїжджає, якщо не вбитий з одного удару — 🌱.
-- Глобальна зростаюча ціна вівтарів — 🌱.
+- Формула порогів атаки `ceil((mDEF·N + mHP)/N)` і список порогів на панелі — ☘️ (чиста функція, юніт-тести).
+- Проксимальні удари: шкода за «став поруч», маг-утікач телепортується — 🌳 (тригер сусідства + вибір клітини відступу).
+- Привид, що переїжджає, якщо не вбитий з одного удару — ☘️.
+- Глобальна зростаюча ціна вівтарів — ☘️.
 - Процедурний поверх «Magic Tower», де маршрут проходить через монстрів, а ключів вистачає — 🥇 (генератор з перевіркою прохідності й бюджету ключів/HP).
-- Maze Mode: один поверх як пазл на 5 хвилин — 📎.
+- Maze Mode: один поверх як пазл на 5 хвилин — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `key-and-door` · `hp-damage` · `item-pickup` · `inventory-items` · `impassable-cells` · `round-currency` (золото) · `shop-catalog` · `stairs-levels` · `sequential-levels` · `dungeon-generation` · `difficulty-levels` · `player-death` · `cell-transform` (кирка, лава) · `teleport` (сувій) · `respawn` (привид) · `cell-click` · `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+deterministic-combat`, `+damage-preview`, `+critical-value`, `+rising-price-shop`, `+stat-gems`, `+monster-specials` — як у `magic-tower`.
-  - `+proximity-strike` «Ворог бʼє, коли герой став поруч» · entities/combat · 📎 · слоти {damage, retreat}.
-  - `+meta-currency-gates` «Друга валюта між зонами (Soul stones)» · game-logic/economy · 🌱.
-  - `+maze-mode-single-floor` «Режим: один поверх без сходів» · levels/generation · 📎.
+  - `+proximity-strike` «Ворог бʼє, коли герой став поруч» · entities/combat · 🌳 · слоти {damage, retreat}.
+  - `+meta-currency-gates` «Друга валюта між зонами (Soul stones)» · game-logic/economy · ☘️.
+  - `+maze-mode-single-floor` «Режим: один поверх без сходів» · levels/generation · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:adjacent_enter(a, b)` — A став сусідом B саме цим кроком (на відміну від `adjacent` як стану): проксимальні удари.

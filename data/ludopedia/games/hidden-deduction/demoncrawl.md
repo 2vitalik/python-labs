@@ -122,24 +122,24 @@ date: 2026-11-09
 - Осі варіацій: **ціна помилки** смерть / втрата життя / лічильник · **модифікатори** нема / одне правило на рівень / стек модів зі складністю · **прогрес** нема / в забігу (предмети) / мета (таланти) · **хто розміновує** гравець / автомат (Autosweeper).
 
 ## Цікавинки для курсу
-- Помилка = втрата життя в межах сили етапу, а не кінець — 🌱.
+- Помилка = втрата життя в межах сили етапу, а не кінець — ☘️.
 - Моди етапу як композиція правил (стек модифікаторів поверх сапера: Nightmare, Lofty, Withering, Horizontal) — 🥈.
-- Ефекти «до наступної помилки» й серії «N без помилок» як підписка на подію — 📎.
+- Ефекти «до наступної помилки» й серії «N без помилок» як підписка на подію — 🌳.
 - Інвентар предметів з типами (пасив / разовий / магія за ману / омен) — 🥉; 1000 предметів як дані + рушій ефектів — 🥇.
-- Незнайомці-NPC на полі з власною логікою (Gambler відкриває випадкову клітину) — 📎 кожен.
+- Незнайомці-NPC на полі з власною логікою (Gambler відкриває випадкову клітину) — 🌳 кожен.
 - Autosweeper: солвер сапера як «гравець», а людина — лише економіка — 🥉.
 - Мета-прогресія (токени, таланти, профілі) — 🥉.
 
 ## Мапа на каталог
 - Є: `cell-click` · `neighbor-count-clue` · `chord-click` ↔ powerchord · `hp-damage` ↔ життя і шкода помилки · `inventory` + `inventory-items` + `inventory-limit` + `item-pickup` · `round-currency` ↔ монети · `shop-catalog` + `shop-buyback` ↔ Nomad купує й продає · `run-relics` ↔ пасивні предмети забігу · `status-effects` ↔ омени, burning · `difficulty-levels` · `daily-puzzle` ↔ Hero Trial · `sequential-levels` + `world-map` ↔ квест з 10 етапів · `no-guess-generation` ↔ мод Trusty · `mines-after-first-click` (?) · `codex-window` · `achievements-window` · `leaderboard` · `online-multiplayer` ↔ Arena · `mode-select` · `tutorial-window` · `save-progress` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+mistake-damage` «Помилка коштує життя (сила етапу), а не гру» · game-logic/lose · 🌱.
+  - `+mistake-damage` «Помилка коштує життя (сила етапу), а не гру» · game-logic/lose · ☘️.
   - `+stage-mods` «Стек модифікаторів правил рівня зі складністю» · levels/generation · 🥈 · слоти {mods: list, difficulty: int}.
-  - `+mistake-free-streak` «Серія дій без помилки з нагородою» · game-logic/score · 📎.
+  - `+mistake-free-streak` «Серія дій без помилки з нагородою» · game-logic/score · 🌳.
   - `+mana-charged-items` «Магічні предмети за ману з перезарядкою» · entities/state · 🥉.
-  - `+armor-slots` «Броня за слотами тіла з ефектом на подію» · entities/state · 📎.
+  - `+armor-slots` «Броня за слотами тіла з ефектом на подію» · entities/state · 🌳.
   - `+stranger-npcs` «Незнайомці на полі: торгівля й послуги» · game-logic/economy · 🥉.
-  - `+omens` «Прокляття-предмети з негативним ефектом» · entities/state · 📎.
+  - `+omens` «Прокляття-предмети з негативним ефектом» · entities/state · 🌳.
   - `+meta-talents` «Таланти за токени між забігами» · levels/progression · 🥉.
   - `+autosweeper-mode` «Режим, де солвер грає замість гравця» · game-logic/opponent · 🥉.
 

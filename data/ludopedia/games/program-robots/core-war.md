@@ -119,7 +119,7 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Міні-MARS: кільцева памʼять, 5–6 опкодів (`DAT MOV ADD JMP JMZ SPL`), черга процесів, два воїни — 🥈 (інтерпретатор + планувальник).
 - Режими адресації й модифікатори як окрема таблиця «що читати/куди писати» — 🥉 / 🥈 за повний набір '94.
-- Справедливий round-robin: воїн з N процесами виконує кожен N-кратно рідше — 📎.
+- Справедливий round-robin: воїн з N процесами виконує кожен N-кратно рідше — 🌳.
 - Візуалізатор памʼяті: смуга клітин з кольором автора запису — 🥉.
 - Турнір «кожен з кожним» з очками й випаданням найслабшого (пагорб) — 🥉.
 - Еволюція воїнів генетичним алгоритмом (мутації інструкцій, фітнес = бої з пагорбом) — 🥇.
@@ -129,13 +129,13 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+self-modifying-playfield` «Програма переписує поле, на якому живе» · game-logic/program · 🥈 (спільна з Befunge).
   - `+shared-memory-battle` «Бій програм у спільній памʼяті» · game-logic/opponent · 🥈.
-  - `+relative-addressing` · game-logic/program · 📎; `+addressing-modes` «Режими адресації операндів» · game-logic/program · 🥉; `+instruction-modifiers` · 🥉.
-  - `+process-queue-split` «Розгалуження процесу в черзі» · game-logic/program · 🥉; `+round-robin-scheduler` · 📎.
-  - `+illegal-instruction-death` «Виконав DAT — загинув» · game-logic/lose · 🌱.
-  - `+random-load-distance` «Випадкове розміщення з мінімальною відстанню» · levels/generation · 🌱; `+cycle-limit-draw` · game-logic · 🌱.
-  - `+persistent-private-memory` «P-space між раундами» · game-logic/program · 📎.
+  - `+relative-addressing` · game-logic/program · 🌳; `+addressing-modes` «Режими адресації операндів» · game-logic/program · 🥉; `+instruction-modifiers` · 🥉.
+  - `+process-queue-split` «Розгалуження процесу в черзі» · game-logic/program · 🥉; `+round-robin-scheduler` · 🌳.
+  - `+illegal-instruction-death` «Виконав DAT — загинув» · game-logic/lose · ☘️.
+  - `+random-load-distance` «Випадкове розміщення з мінімальною відстанню» · levels/generation · ☘️; `+cycle-limit-draw` · game-logic · ☘️.
+  - `+persistent-private-memory` «P-space між раундами» · game-logic/program · 🌳.
   - `+hill-tournament` «Пагорб: новий учасник грає з усіма, слабший вибуває» · interface/results · 🥉.
-  - `+warrior-archetypes-rps` — «камінь-ножиці-папір» стратегій (текст, не код) · 🌱; `+core-visualizer` · interface/render · 🥉.
+  - `+warrior-archetypes-rps` — «камінь-ножиці-папір» стратегій (текст, не код) · ☘️; `+core-visualizer` · interface/render · 🥉.
 
 ## Пропозиції до словників
 - `+trigger:program_dead(side)` — у сторони не лишилось процесів (ширше за `all_gone`: подія для сторони, не виду).

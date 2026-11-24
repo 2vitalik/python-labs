@@ -87,9 +87,9 @@ date: 2026-11-09
 - **Осі варіацій:** доступність плитки (нічого зверху / ще й вільний бік) · чи видно нижні літери · мета (рахунок / повне очищення / ціль дня) · спільний стос у Battle vs власний.
 
 ## Цікавинки для курсу
-- Розкладка шарами й перевірка «на плитці нічого не лежить» — 🌱.
-- Відкриття плитки під узятою посеред складання слова (стан відкатується, якщо слово не прийнято) — 📎.
-- Рахунок за довжину й вартість літер — 🌱.
+- Розкладка шарами й перевірка «на плитці нічого не лежить» — ☘️.
+- Відкриття плитки під узятою посеред складання слова (стан відкатується, якщо слово не прийнято) — 🌳.
+- Рахунок за довжину й вартість літер — ☘️.
 - Перевірка розвʼязності: чи можна розібрати всю розкладку словами зі словника (пошук з поверненням) — 🥇.
 - Battle зі спільного стосу: AI, що бере слово з найбільшими очками й найменше відкриває супернику — 🥈.
 
@@ -97,10 +97,10 @@ date: 2026-11-09
 - Є: `cell-click` / `keyboard-controls` ↔ стилус і хрестовина · `word-validation` · `event-points` ↔ вартості літер · `undo-step` ↔ undo без redo · `daily-puzzle` · `level-unlock` / `sequential-levels` ↔ Temple Challenge · `ai-opponent` ↔ Battle · `turn-enforcement` · `online-multiplayer` · `achievements-window` ↔ 39 медальйонів · `mode-select` · `game-screen` · `end-screen`.
 - Вже запропоновано в `mahjong-solitaire.md`: `+free-tile-rule`.
 - **Нема** → пропозиції карток:
-  - `+layered-tile-stack` «Розкладка плиток у кілька шарів» · entities/legality · 📎 · слоти {layout: file}.
-  - `+word-from-free-tiles` «Слово лише з вільних плиток» · game-logic/constraints · 🌱.
-  - `+uncover-during-word` «Відкрита посеред слова плитка одразу доступна» · entities/state · 📎.
-  - `+shared-stack-versus` «Двоє по черзі беруть зі спільного стосу» · game-logic/opponent · 📎.
+  - `+layered-tile-stack` «Розкладка плиток у кілька шарів» · entities/legality · 🌳 · слоти {layout: file}.
+  - `+word-from-free-tiles` «Слово лише з вільних плиток» · game-logic/constraints · ☘️.
+  - `+uncover-during-word` «Відкрита посеред слова плитка одразу доступна» · entities/state · 🌳.
+  - `+shared-stack-versus` «Двоє по черзі беруть зі спільного стосу» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+cond:free_tile` — на плитці нічого не лежить (див. `mahjong-solitaire.md`).

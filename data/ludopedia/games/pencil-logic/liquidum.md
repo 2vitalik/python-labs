@@ -127,11 +127,11 @@ date: 2026-11-19
 - **Осі варіацій**: вміст клітини — ціла / 2 половинки · рідина — без фізики (нонограма) / рівень в акваріумі · обʼєкти над рідиною — нема / човни · підказка лінії — кількість / + серійність / «?» · глобальна підказка — сума / гістограма басейнів · правило-модифікатор — нема / Liar / Snake / Knight / Quad / Sudoku / Mirrors.
 
 ## Цікавинки для курсу
-- Акваріум як граф половинок без стінок і «вода не вище рівня кліку» (DFS із мінімальним рядком) — 📎.
+- Акваріум як граф половинок без стінок і «вода не вище рівня кліку» (DFS із мінімальним рядком) — 🌳.
 - Діагональна стінка ділить клітину на два трикутники з різними сусідами й вагою 0,5 у сумах ліній — 🥉.
-- Човен: ставиться лише над водою, сам не вода, рахується окремою підказкою — 🌱.
-- Гістограма акваріумів (скільки басейнів кожного обʼєму): компоненти звʼязності й підрахунок обʼємів — 📎.
-- Перевірка ходу проти збереженого розвʼязку: відмова й лічильник помилок, а з «Allow mistakes» — пропустити, але рахувати — 🌱.
+- Човен: ставиться лише над водою, сам не вода, рахується окремою підказкою — ☘️.
+- Гістограма акваріумів (скільки басейнів кожного обʼєму): компоненти звʼязності й підрахунок обʼємів — 🌳.
+- Перевірка ходу проти збереженого розвʼязку: відмова й лічильник помилок, а з «Allow mistakes» — пропустити, але рахувати — ☘️.
 - Правила-модифікатори Pandora як підключувані перевірки (Liar ±1, Snake, Knight, Quad, Sudoku, Mirrors) — 🥉 за набір.
 - Генератор Explorer: розвʼязувач стратегіями визначає єдиність і складність, рівні Easy…Insane — за набором дозволених правил — 🥇.
 
@@ -139,15 +139,15 @@ date: 2026-11-19
 - Є: `satisfy-constraints`, `completion-detection`; `markup-validity` ↔ статус «wrong»; `line-sum-clue` ↔ вода й човни на лінії; `neighbor-count-clue` ↔ cellhints 3×3; `cell-click`; `dot-mark` ↔ «?човен»; `hover-highlight` ↔ підсвітка рядка й стовпця; `conflict-highlight` ↔ «⚠ Over»; `undo-redo`, `restart-level`; `daily-puzzle`, `leaderboard`, `streak-stats`, `share-result`; `in-game-editor`, `level-exchange` ↔ Workshop; `unique-puzzle-generation`, `level-solver` ↔ перевірка єдиності; `difficulty-levels` ↔ Explorer; `rule-variants` ↔ Pandora; `level-select`, `level-unlock`; `theme-select` ↔ палітри й темний режим.
 - **Нема** → пропозиції карток:
   - `+water-level-check`, `+auto-flood-fill` (повтор: aquarium).
-  - `+half-cell-triangles` (повтор: shakashaka) «Діагональна стінка ділить клітину на два трикутники» · entities/state · 📎.
-  - `+boat-on-water` «Обʼєкт стоїть лише над рідиною й рахується окремо» · game-logic/constraints · 🌱.
-  - `+contiguity-clue` (повтор: hexcells) «{N} / -N-: одна серія чи кілька» · game-logic/constraints · 📎.
-  - `+basin-histogram-clue` «Підказка: скільки басейнів кожного обʼєму» · game-logic/constraints · 📎.
-  - `+mistake-counter` (повтор: hexcells) · `+allow-mistakes-toggle` «Відхиляти хибний хід чи пропускати й рахувати» · game-logic/lose · 🌱.
+  - `+half-cell-triangles` (повтор: shakashaka) «Діагональна стінка ділить клітину на два трикутники» · entities/state · 🌳.
+  - `+boat-on-water` «Обʼєкт стоїть лише над рідиною й рахується окремо» · game-logic/constraints · ☘️.
+  - `+contiguity-clue` (повтор: hexcells) «{N} / -N-: одна серія чи кілька» · game-logic/constraints · 🌳.
+  - `+basin-histogram-clue` «Підказка: скільки басейнів кожного обʼєму» · game-logic/constraints · 🌳.
+  - `+mistake-counter` (повтор: hexcells) · `+allow-mistakes-toggle` «Відхиляти хибний хід чи пропускати й рахувати» · game-logic/lose · ☘️.
   - `+auto-cross-line` (повтор: nonogram) — клік по виконаній підказці ставить X.
-  - `+liar-clue` (повтор) · `+snake-constraint` «Позначене — одна змійка без дотиків до себе» · game-logic/constraints · 📎 · `+knight-exclusion` «Дві позначки не на відстані ходу коня» · game-logic/constraints · 🌱.
-  - `+weekday-themes` «Щоденний пазл з темою за днем тижня» · levels/bank · 🌱 · `+weekly-marathon` «10 рівнів поспіль раз на тиждень» · levels/bank · 🌱.
-  - `+paint-overlay` «Вільне малювання поверх поля без впливу на перевірку» · interface/input · 🌱.
+  - `+liar-clue` (повтор) · `+snake-constraint` «Позначене — одна змійка без дотиків до себе» · game-logic/constraints · 🌳 · `+knight-exclusion` «Дві позначки не на відстані ходу коня» · game-logic/constraints · ☘️.
+  - `+weekday-themes` «Щоденний пазл з темою за днем тижня» · levels/bank · ☘️ · `+weekly-marathon` «10 рівнів поспіль раз на тиждень» · levels/bank · ☘️.
+  - `+paint-overlay` «Вільне малювання поверх поля без впливу на перевірку» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+cond:water_level` — рівень води в акваріумі спільний, під водою нема порожнечі (повтор із aquarium).

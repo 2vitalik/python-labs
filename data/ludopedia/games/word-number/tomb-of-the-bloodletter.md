@@ -96,25 +96,25 @@ date: 2026-11-23
 - **Осі варіацій:** де живуть сили (на плитці дошки / на картці / на клавіші) · як рахується спрацювання (раз на слово / за кожне входження / за позицію чи пару літер) · мапа (граф / слово-маршрут) · ціна сили (мана / шкода собі / голосні).
 
 ## Цікавинки для курсу
-- Ефект за кожне входження літери + умови позиції й послідовності — 📎: розбір слова як конвеєр правил.
-- Слово-маршрут: довжина L, літера → кімната з нагородою — 🌱.
-- Палаючі клавіші: вжити й отримати шкоду або дати вогню поширитись — 📎.
-- Розподіл колоди Magicks по 26 клавішах і перекидання за HP — 🌱.
-- Графік частоти літер за всі забіги — 🌱.
+- Ефект за кожне входження літери + умови позиції й послідовності — 🌳: розбір слова як конвеєр правил.
+- Слово-маршрут: довжина L, літера → кімната з нагородою — ☘️.
+- Палаючі клавіші: вжити й отримати шкоду або дати вогню поширитись — 🌳.
+- Розподіл колоди Magicks по 26 клавішах і перекидання за HP — ☘️.
+- Графік частоти літер за всі забіги — ☘️.
 
 ## Мапа на каталог
 - Є: `word-validation`; `keyboard-controls` + `cell-click` ↔ фізична й екранна клавіатура; `hp-damage`; `status-effects` ↔ горіння, чорнило; `run-relics` ↔ колода Magicks забігу; `inventory-items` ↔ інструменти; `in-round-upgrades` ↔ кімнати; `character-select`; `permadeath`; `sequential-levels` ↔ поверхи й зони; `stats-window`, `achievements-window`, `settings-window`, `game-screen`, `main-menu`.
 - **Нема** → пропозиції карток:
   - `+word-as-attack` (уже пропонована) — слово як хід бою.
-  - `+letter-bound-powers` «Сили привʼязані до літер клавіатури» · entities/state · 📎.
-  - `+word-position-bonus` «Ефект залежить від позиції літери в слові» · game-logic/score · 🌱.
-  - `+letter-sequence-combo` «Пара літер у порядку підсилює ефект» · game-logic/score · 📎.
-  - `+burning-key-spread` «Невжита палаюча клавіша поширює вогонь» · entities/state · 📎.
-  - `+disabled-letter`, `+forced-letter` — ворог вимикає літеру / вимагає зіграти літеру · entities/state · 🌱.
-  - `+word-built-map` «Маршрут поверху задається словом» · levels/generation · 🌱.
-  - `+self-damage-fury` «Шкода собі накопичує фурію» · entities/combat · 🌱.
-  - `+power-reroll-for-hp` «Перекинути сили ціною HP» · game-logic/economy · 🌱.
-  - `+word-length-cap` «Максимальна довжина слова персонажа» · game-logic/constraints · 🌱.
+  - `+letter-bound-powers` «Сили привʼязані до літер клавіатури» · entities/state · 🌳.
+  - `+word-position-bonus` «Ефект залежить від позиції літери в слові» · game-logic/score · ☘️.
+  - `+letter-sequence-combo` «Пара літер у порядку підсилює ефект» · game-logic/score · 🌳.
+  - `+burning-key-spread` «Невжита палаюча клавіша поширює вогонь» · entities/state · 🌳.
+  - `+disabled-letter`, `+forced-letter` — ворог вимикає літеру / вимагає зіграти літеру · entities/state · ☘️.
+  - `+word-built-map` «Маршрут поверху задається словом» · levels/generation · ☘️.
+  - `+self-damage-fury` «Шкода собі накопичує фурію» · entities/combat · ☘️.
+  - `+power-reroll-for-hp` «Перекинути сили ціною HP» · game-logic/economy · ☘️.
+  - `+word-length-cap` «Максимальна довжина слова персонажа» · game-logic/constraints · ☘️.
 
 ## Пропозиції до словників
 - `+cond:at_word_end` (уже пропонована Wordament) — літера в кінці слова; `+cond:vowel_count` — кількість голосних; `+cond:letter_follows` — літера йде після заданої.

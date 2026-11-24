@@ -107,21 +107,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Машина фаз Build → Battle з таймером кожної і своїм набором дозволених дій (переставити можна лише в Build) — 🥉.
-- Ремонт: HP споруди, «повністю знищена не лагодиться», хелпер, що лікує сусідів за таймером — 📎.
-- Бонус турелі від сусідніх стін (перевірка сусідства за напрямками) — 🌱.
+- Ремонт: HP споруди, «повністю знищена не лагодиться», хелпер, що лікує сусідів за таймером — 🌳.
+- Бонус турелі від сусідніх стін (перевірка сусідства за напрямками) — ☘️.
 - Вороги з ціллю: якщо стіна на шляху — атакувати стіну, інакше йти; без повного мейзингу — 🥈.
-- Перемога за таймер виживання + бос як альтернативна умова — 📎.
+- Перемога за таймер виживання + бос як альтернативна умова — 🌳.
 - Versus «відправ ворогів супернику» з двома мапами — 🥈.
 
 ## Мапа на каталог
 - Є: `tower-placement`, `tower-range`, `cursor-place` ↔ Build · `piece-rotate-flip` ↔ поворот сегмента стіни · `impassable-cells`, `destructible-blocks` ↔ стіни · `enemy-waves`, `spawn-points`, `enemy-reached-base` · `round-currency` ↔ Source · `shop-buyback` ↔ recycle · `hp-damage`, `melee-vs-ranged` · `move-by-input` ↔ Lock · `restart-level`, `sequential-levels`, `level-unlock`, `mode-select`, `minimap-radar` ↔ верхній екран.
 - **Нема** → пропозиції карток:
   - `+phase-cycle` (з Rampart) — Build/Battle з таймерами.
-  - `+repair-structure` «Ремонт споруди героєм або хелпером» · entities/state · 📎 · слоти {who, rate, destroyed_irreparable}.
-  - `+wall-adjacency-bonus` «Бонус споруди від сусідніх стін» · entities/state · 🌱.
-  - `+qte-action` «Дія через швидку міні-гру (QTE)» · interface/input · 📎.
-  - `+survive-timer` «Перемога — протриматися до кінця відліку» · game-logic/win · 🌱.
-  - `+gate-own-side` «Ворота: свої проходять, вороги — ні» · entities/legality · 🌱.
+  - `+repair-structure` «Ремонт споруди героєм або хелпером» · entities/state · 🌳 · слоти {who, rate, destroyed_irreparable}.
+  - `+wall-adjacency-bonus` «Бонус споруди від сусідніх стін» · entities/state · ☘️.
+  - `+qte-action` «Дія через швидку міні-гру (QTE)» · interface/input · 🌳.
+  - `+survive-timer` «Перемога — протриматися до кінця відліку» · game-logic/win · ☘️.
+  - `+gate-own-side` «Ворота: свої проходять, вороги — ні» · entities/legality · ☘️.
   - `+send-units-versus` «Відправити хвилю супернику» (з Legion TD) · game-logic/opponent · 🥉.
 
 ## Пропозиції до словників

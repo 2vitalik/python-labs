@@ -87,21 +87,21 @@ date: 2026-11-09
 - **Осі варіацій:** поле (рука без сітки / сітка Boggle) · ресурс спроб (energy / руки й скиди Balatro) · модифікатори (пасивні бонуси / особливі плитки / обидва) · словник (одна мова / кілька) · мета-прогресія (нема / розблокування).
 
 ## Цікавинки для курсу
-- Підрахунок слова «вартості × множник довжини» + конвеєр бонусів-модифікаторів — 📎: шаблон Strategy/Decorator для правил очок.
-- Цикл раунду з energy/reroll і ціллю, що зростає — 🌱.
-- Драфт бонусу з випадкової трійки між рівнями — 📎.
+- Підрахунок слова «вартості × множник довжини» + конвеєр бонусів-модифікаторів — 🌳: шаблон Strategy/Decorator для правил очок.
+- Цикл раунду з energy/reroll і ціллю, що зростає — ☘️.
+- Драфт бонусу з випадкової трійки між рівнями — 🌳.
 - Мішок літер з частотами і перевірка «рука взагалі дає хоч одне слово» — 🥈 (відгуки скаржаться на руки з самих голосних).
 - Словник кількома мовами з завантаженням списку — 🥉.
 
 ## Мапа на каталог
 - Є: `word-validation` · `event-points` ↔ вартості літер · `move-limit` ↔ energy · `run-relics` ↔ бонуси до кінця забігу · `sequential-levels` ↔ 10 рівнів · `daily-puzzle` · `seed-share` ↔ seeded run · `leaderboard` · `difficulty-levels` · `difficulty-select` · `mode-select` · `achievements-window` · `language-picker` · `game-screen` · `end-screen` · `main-menu` · `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+letter-value-scoring` «Очки слова = сума вартостей літер» · game-logic/score · 🌱 (Scrabble, Bookworm).
-  - `+length-multiplier` «Множник за довжину слова» · game-logic/score · 🌱.
-  - `+hand-reroll` «Перекинути руку за лічений ресурс» · game-logic/economy · 🌱.
-  - `+target-score-rounds` «Раунд: набрати ціль за N ходів» · game-logic/win · 🌱.
-  - `+special-letter-tiles` «Плитки з модифікатором (формат літери)» · entities/state · 📎.
-  - `+bonus-draft` «Вибір 1 з N бонусів між рівнями» · game-logic/economy · 📎.
+  - `+letter-value-scoring` «Очки слова = сума вартостей літер» · game-logic/score · ☘️ (Scrabble, Bookworm).
+  - `+length-multiplier` «Множник за довжину слова» · game-logic/score · ☘️.
+  - `+hand-reroll` «Перекинути руку за лічений ресурс» · game-logic/economy · ☘️.
+  - `+target-score-rounds` «Раунд: набрати ціль за N ходів» · game-logic/win · ☘️.
+  - `+special-letter-tiles` «Плитки з модифікатором (формат літери)» · entities/state · 🌳.
+  - `+bonus-draft` «Вибір 1 з N бонусів між рівнями» · game-logic/economy · 🌳.
   - `+stream-chat-vote` «Глядачі пропонують хід опитуванням» · interface/input · 🥈.
 
 ## Пропозиції до словників

@@ -94,33 +94,33 @@ date: 2026-11-02
 - **Осі варіацій**: поле (квадрат без меж / гекс з межами) · правило лінії (спільна ознака без повторів / просто колір) · рахунок (довжина лінії / промені однакових) · агрегат очок (сума / мінімум по кольорах) · бонус (повна лінія / стеля доріжки → додатковий хід).
 
 ## Цікавинки для курсу
-- Валідатор лінії Qwirkle: «одна спільна ознака + усі різні» для кожної зачепленої лінії, кілька плиток за хід — 📎.
-- Рахунок ходу: усі лінії через нові плитки, плитка на перетині рахується двічі — 📎.
-- Ingenious: промені з 5 вільних граней на гекс-сітці (axial-вектори) — 📎.
+- Валідатор лінії Qwirkle: «одна спільна ознака + усі різні» для кожної зачепленої лінії, кілька плиток за хід — 🌳.
+- Рахунок ходу: усі лінії через нові плитки, плитка на перетині рахується двічі — 🌳.
+- Ingenious: промені з 5 вільних граней на гекс-сітці (axial-вектори) — 🌳.
 - «Перемога за мінімумом» — заохочує баланс; AI має максимізувати min-колір, а не суму — 🥉 (жадібний), 🥇 (з урахуванням руки й блокування).
-- Стеля 18 + бонусний хід (ланцюг можливих бонусів) — 🌱.
-- Умовний обмін руки (нема плиток найслабшого кольору) — 🌱.
+- Стеля 18 + бонусний хід (ланцюг можливих бонусів) — ☘️.
+- Умовний обмін руки (нема плиток найслабшого кольору) — ☘️.
 - Генератор «чи є хоч один легальний хід» для кінця Ingenious — 🥉.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `hover-highlight` · `legal-move-highlight` · `turn-enforcement` · `hot-seat` · `ai-opponent` · `ai-greedy` · `event-points` · `completion-detection` · `no-moves-left` (кінець Ingenious) · `score-records` · `game-settings`.
 - **Нема** → пропозиції карток:
-  - `+hand-of-tiles` «Прихована рука з N плиток з добором» · game-logic/economy · 🌱 · слоти {size: 6}.
+  - `+hand-of-tiles` «Прихована рука з N плиток з добором» · game-logic/economy · ☘️ · слоти {size: 6}.
   - `+tile-bag-draw` · `+tile-exchange` — як у Scrabble/Mathable.
   - `+unbounded-field` — уже в корпусі; тут стіл без меж.
-  - `+line-placement-rule` «Усі плитки ходу — в одній лінії» · entities/legality · 🌱 — родич Scrabble.
-  - `+attribute-line-rule` «Лінія: спільна ознака, без повторів» · entities/legality · 📎 · слоти {attrs: [colour, shape], max: 6}.
+  - `+line-placement-rule` «Усі плитки ходу — в одній лінії» · entities/legality · ☘️ — родич Scrabble.
+  - `+attribute-line-rule` «Лінія: спільна ознака, без повторів» · entities/legality · 🌳 · слоти {attrs: [colour, shape], max: 6}.
   - `+line-run-scoring` — як у Take It Easy; тут довжина кожної зачепленої лінії.
-  - `+full-line-bonus` «Бонус за лінію максимальної довжини» · game-logic/score · 🌱 — Qwirkle +6.
-  - `+empty-hand-bonus` «Бонус за першу порожню руку» · game-logic/score · 🌱.
+  - `+full-line-bonus` «Бонус за лінію максимальної довжини» · game-logic/score · ☘️ — Qwirkle +6.
+  - `+empty-hand-bonus` «Бонус за першу порожню руку» · game-logic/score · ☘️.
   - `+hex-grid-render` — див. hex.md.
   - `+domino-tile` — як у Kingdomino; тут гекс-доміно.
-  - `+ray-scoring` «Очки = однакові символи по променях від граней» · game-logic/score · 📎 · слоти {directions: 5}.
-  - `+per-color-tracks` «Окремий рахунок на кожен колір» · game-logic/score · 🌱.
-  - `+weakest-track-wins` «Перемога за найслабшою доріжкою» · game-logic/win · 🌱 · тай-брейк лексикографічно.
-  - `+track-cap-bonus-turn` «Стеля доріжки → додатковий хід» · game-logic/score · 🌱 · слоти {cap: 18}.
-  - `+conditional-hand-swap` «Обмін руки лише за умови» · game-logic/economy · 🌱.
-  - `+start-symbols` «Надруковані стартові клітини, перший хід поруч» · entities/legality · 🌱 — родич `+start-cell-rule` (Blokus).
+  - `+ray-scoring` «Очки = однакові символи по променях від граней» · game-logic/score · 🌳 · слоти {directions: 5}.
+  - `+per-color-tracks` «Окремий рахунок на кожен колір» · game-logic/score · ☘️.
+  - `+weakest-track-wins` «Перемога за найслабшою доріжкою» · game-logic/win · ☘️ · тай-брейк лексикографічно.
+  - `+track-cap-bonus-turn` «Стеля доріжки → додатковий хід» · game-logic/score · ☘️ · слоти {cap: 18}.
+  - `+conditional-hand-swap` «Обмін руки лише за умови» · game-logic/economy · ☘️.
+  - `+start-symbols` «Надруковані стартові клітини, перший хід поруч» · entities/legality · ☘️ — родич `+start-cell-rule` (Blokus).
 
 ## Пропозиції до словників
 - `+trigger:placed` · `+trigger:counter(colour, ≥, 18)` — уже ⏳ `counter`.

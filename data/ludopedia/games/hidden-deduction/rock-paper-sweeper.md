@@ -98,26 +98,26 @@ date: 2026-11-09
   - **зміна стану**: вільна / платна (−2 combo, тут) / обмежена.
 
 ## Цікавинки для курсу
-- Циклічна домінація камінь > ножиці > папір як таблиця `beats[form] = symbol` — 🌱.
+- Циклічна домінація камінь > ножиці > папір як таблиця `beats[form] = symbol` — ☘️.
 - Підказка «скільки сусідів мають мій символ» + «?»-плитки: генератор і перевірка розвʼязності для трьох типів — 🥇.
-- Режим «surplus»: число мінус уже відкриті того ж символу — 📎.
-- Combo-очки зі штрафом за зміну форми й пільгою на дві зміни поспіль — 📎.
+- Режим «surplus»: число мінус уже відкриті того ж символу — 🌳.
+- Combo-очки зі штрафом за зміну форми й пільгою на дві зміни поспіль — 🌳.
 - Банк дошок як seed-и, перевірені офлайн (бо PICO-8 не потягне генерацію з гарантією) — 🥉.
-- Daily з блокуванням до півночі й текстом-результатом у буфер — 📎.
-- Нотатки R/P/S на закритих плитках — 🌱 (картка `pencil-marks`).
+- Daily з блокуванням до півночі й текстом-результатом у буфер — 🌳.
+- Нотатки R/P/S на закритих плитках — ☘️ (картка `pencil-marks`).
 
 ## Мапа на каталог
 - Є: `cell-click` + `keyboard-controls` · `selection-highlight` ↔ курсор кольору форми · `neighbor-count-clue` (варіант «того ж символу») · `no-guess-generation` + `level-solver` ↔ офлайн перевірка seed-ів · `daily-puzzle` · `level-bank` + `puzzle-select` ↔ 100 expert boards · `share-result` · `pencil-marks` ↔ нотатки R/P/S · `combo-multiplier` · `completion-detection` · `save-progress` ↔ cartdata · `mode-indicator` ↔ банер форми · `event-effects` ↔ тряска / відблиск · `sound-effects` · `main-menu` · `pause-menu` · `end-screen` · `help-window` · `about-window` · `game-settings`.
 - **Нема** → пропозиції карток:
   - `+form-safety` «Безпечність відкриття залежить від стану гравця» · game-logic/constraints · 🥉 · слот {forms: list}.
-  - `+cyclic-dominance` «Циклічна перемога типів (RPS)» · entities/interact · 🌱.
-  - `+same-symbol-clue` «Число = сусіди того ж символу» · game-logic/constraints · 📎 (дитина `neighbor-count-clue`).
-  - `+no-hint-tile` «Відкрита плитка без числа (?)» · game-logic/constraints · 🌱.
-  - `+surplus-display` «Показ залишку замість повного числа» · interface/hud · 📎.
-  - `+form-change-cost` «Зміна стану коштує очок» · game-logic/score · 🌱.
+  - `+cyclic-dominance` «Циклічна перемога типів (RPS)» · entities/interact · ☘️.
+  - `+same-symbol-clue` «Число = сусіди того ж символу» · game-logic/constraints · 🌳 (дитина `neighbor-count-clue`).
+  - `+no-hint-tile` «Відкрита плитка без числа (?)» · game-logic/constraints · ☘️.
+  - `+surplus-display` «Показ залишку замість повного числа» · interface/hud · 🌳.
+  - `+form-change-cost` «Зміна стану коштує очок» · game-logic/score · ☘️.
   - `+baked-seed-bank` «Банк перевірених seed-ів замість генерації на льоту» · levels/bank · 🥉.
-  - `+daily-lockout` «Daily — одна спроба на день, таймер до півночі» · levels/bank · 🌱.
-  - `+revealed-corners-start` «Старт із відкритими опорними клітинами» · levels/generation · 🌱.
+  - `+daily-lockout` «Daily — одна спроба на день, таймер до півночі» · levels/bank · ☘️.
+  - `+revealed-corners-start` «Старт із відкритими опорними клітинами» · levels/generation · ☘️.
 
 ## Пропозиції до словників
 - `+cond:beats` — символ A перемагає B у циклічній таблиці (RPS).

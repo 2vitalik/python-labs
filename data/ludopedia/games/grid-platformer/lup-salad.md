@@ -89,21 +89,21 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Аватар штовхає блоки на сітці з гравітацією й небезпекою обвалу на себе — 🥉.
 - Зникнення груп ≥3 одного кольору (flood fill) і повторна перевірка після осідання — 🥉.
-- Блок-джокер і блок-бомба кольору — 📎 кожен.
+- Блок-джокер і блок-бомба кольору — 🌳 кожен.
 - Склеєна група блоків, що рухається тільки цілою, — 🥉 (перевірка фронту всієї групи).
-- Reset з лічильником + підказка після N невдач — 🌱.
+- Reset з лічильником + підказка після N невдач — ☘️.
 - Розв'язувач стадії (BFS по позиції Salad і розкладці блоків з гравітацією) — 🥇.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `push-object` · `gravity-fall` · `line-match-clear` (групи ≥3; картка про лінії — найближча) · `environment-death` (розчавлення) · `impassable-cells` (сталь, фіксовані) · `restart-level` · `sequential-levels` · `game-pause` + `pause-menu` · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+push-only-sideways` «Штовхати лише сусіда збоку» · entities/legality · 🌱.
-  - `+forward-only-jump` «Стрибок лише вперед, не на місці» · entities/move · 🌱.
-  - `+wildcard-block` «Блок-джокер до будь-якого кольору» · entities/interact · 📎.
-  - `+color-bomb-block` «Бомба прибирає весь колір» · entities/interact · 📎.
-  - `+reset-counter` «Лічильник рестартів на екрані» · interface/hud · 🌱.
-  - `+hint-after-fails` «Підказка після кількох невдач» · game-logic/difficulty · 📎.
-  - `+clear-all-colored` «Прибрати всі блоки, крім незнищенних» · game-logic/win · 🌱.
+  - `+push-only-sideways` «Штовхати лише сусіда збоку» · entities/legality · ☘️.
+  - `+forward-only-jump` «Стрибок лише вперед, не на місці» · entities/move · ☘️.
+  - `+wildcard-block` «Блок-джокер до будь-якого кольору» · entities/interact · 🌳.
+  - `+color-bomb-block` «Бомба прибирає весь колір» · entities/interact · 🌳.
+  - `+reset-counter` «Лічильник рестартів на екрані» · interface/hud · ☘️.
+  - `+hint-after-fails` «Підказка після кількох невдач» · game-logic/difficulty · 🌳.
+  - `+clear-all-colored` «Прибрати всі блоки, крім незнищенних» · game-logic/win · ☘️.
   - `+glued-block-group` «Наперед склеєна група блоків рухається цілою» · entities/legality · 🥉 (`stick-together` — злипання при контакті, тут склеєно з початку).
 
 ## Пропозиції до словників

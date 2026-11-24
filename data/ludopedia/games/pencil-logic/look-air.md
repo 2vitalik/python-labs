@@ -91,17 +91,17 @@ date: 2026-11-09
 - **Осі варіацій**: форма груп (квадрат / прямокутник / будь-яка) · що забороняє погляд (однаковий розмір / будь-який) · хрест 5 чи 9 клітинок · чи потрібна звʼязність білих.
 
 ## Цікавинки для курсу
-- «Група = квадрат» через рамку групи: `w == h and w * h == area` — 🌱.
-- Хрест-лічильник із самою клітинкою — 🌱.
-- Перевірка погляду: від кожного квадрата лише вгору й ліворуч, бо відношення симетричне (так у коді pzpr) — 📎.
+- «Група = квадрат» через рамку групи: `w == h and w * h == area` — ☘️.
+- Хрест-лічильник із самою клітинкою — ☘️.
+- Перевірка погляду: від кожного квадрата лише вгору й ліворуч, бо відношення симетричне (так у коді pzpr) — 🌳.
 - Повний валідатор із підсвіткою пари квадратів — 🥉; розвʼязувач (розміщення квадратів + пропагація хрестів) — 🥇.
 
 ## Мапа на каталог
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `cell-click`, `dot-mark` · `neighbor-count-clue` ↔ хрест із 5 · `conflict-highlight` · `keyboard-controls` (числа в редакторі) · `in-game-editor`, `import-open-formats` · `undo-redo` · `level-bank` (Janko).
 - Перевикористано: `+cell-shade-toggle`, `+input-scheme-toggle` (Hitori, Nurimisaki).
 - **Нема** → пропозиції карток:
-  - `+group-shape-check` «Кожна група зафарбованих має задану форму» · game-logic/constraints · 🌱 · слот {shape: square|rectangle|any}.
-  - `+same-size-sight-ban` «Однакові обʼєкти не бачать один одного по прямій» · game-logic/constraints · 📎 · слот {key: size|any, blockers: other-objects} — Look-Air, Light Up.
+  - `+group-shape-check` «Кожна група зафарбованих має задану форму» · game-logic/constraints · ☘️ · слот {shape: square|rectangle|any}.
+  - `+same-size-sight-ban` «Однакові обʼєкти не бачать один одного по прямій» · game-logic/constraints · 🌳 · слот {key: size|any, blockers: other-objects} — Look-Air, Light Up.
 
 ## Пропозиції до словників
 - `+cond:is_square` — група клітинок утворює заповнений квадрат.

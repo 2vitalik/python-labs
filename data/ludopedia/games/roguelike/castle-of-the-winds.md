@@ -113,26 +113,26 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Drag-and-drop інвентар з вкладеними контейнерами — 🥈 (дерево контейнерів + перевірки + GUI).
-- Подвійна межа: вага (від STR) і обʼєм, скриня займає максимум — 📎.
-- Пояс як єдине місце, звідки працюють витратні предмети — 🌱.
-- Pack of Holding, що не вкладається в інший, — 🌱 (заборона циклу в дереві).
-- Кульове закляття: центр 100 %, сусіди 50 % — 🌱.
-- Мана в мінус з ризиком втратити CON — 🌱.
-- Асортимент і фінальний бос від ігрового часу + рейтинг за часом — 📎.
+- Подвійна межа: вага (від STR) і обʼєм, скриня займає максимум — 🌳.
+- Пояс як єдине місце, звідки працюють витратні предмети — ☘️.
+- Pack of Holding, що не вкладається в інший, — ☘️ (заборона циклу в дереві).
+- Кульове закляття: центр 100 %, сусіди 50 % — ☘️.
+- Мана в мінус з ризиком втратити CON — ☘️.
+- Асортимент і фінальний бос від ігрового часу + рейтинг за часом — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `gui-render` · `move-8dir` · `stairs-levels` · `dungeon-generation` · `inventory` + `inventory-items` + `inventory-limit` · `item-identification` · `status-effects` (сон) · `unit-xp-skills` (закляття за рівнем) · `explode-area` (куля 3×3) · `shop-catalog` + `shop-buyback` · `save-game` · `leaderboard` · `map-window`.
 - **Нема** → пропозиції карток:
   - `+drag-drop-inventory` «Перетягнути предмет між полем, контейнерами й слотами тіла» · interface/input · 🥈.
-  - `+weight-and-bulk` «Ліміт інвентаря двома величинами: вага й обʼєм» · entities/inventory · 📎 · слоти {max_weight, max_bulk}.
+  - `+weight-and-bulk` «Ліміт інвентаря двома величинами: вага й обʼєм» · entities/inventory · 🌳 · слоти {max_weight, max_bulk}.
   - `+nested-containers` «Контейнери в контейнерах із власними лімітами й забороною циклів» · entities/inventory · 🥉.
-  - `+belt-slots` «Швидкі слоти, з яких лише й можна використати витратне» · entities/inventory · 🌱.
-  - `+spell-per-level` «Одне нове закляття за рівень, без класів» · entities/state · 🌱.
-  - `+negative-mana` «Каст у борг з ризиком для стату» · entities/state · 🌱.
-  - `+hand-crafted-levels` «Заготовлені рівні серед процедурних» · levels/generation · 📎.
-  - `+rotating-stock` «Асортимент крамниці змінюється з часом» · game-logic/economy · 🌱.
-  - `+time-scaled-boss` «Сила фінального боса від витраченого часу» · game-logic/difficulty · 🌱.
-  - `+character-import` «Перенос героя в наступну частину» · game-logic/save · 🌱. Перевикористано: `+town-level`, `+word-of-recall`.
+  - `+belt-slots` «Швидкі слоти, з яких лише й можна використати витратне» · entities/inventory · ☘️.
+  - `+spell-per-level` «Одне нове закляття за рівень, без класів» · entities/state · ☘️.
+  - `+negative-mana` «Каст у борг з ризиком для стату» · entities/state · ☘️.
+  - `+hand-crafted-levels` «Заготовлені рівні серед процедурних» · levels/generation · 🌳.
+  - `+rotating-stock` «Асортимент крамниці змінюється з часом» · game-logic/economy · ☘️.
+  - `+time-scaled-boss` «Сила фінального боса від витраченого часу» · game-logic/difficulty · ☘️.
+  - `+character-import` «Перенос героя в наступну частину» · game-logic/save · ☘️. Перевикористано: `+town-level`, `+word-of-recall`.
 
 ## Пропозиції до словників
 - `+trigger:drop_on_slot` — гравець відпустив перетягнутий предмет над слотом/контейнером.

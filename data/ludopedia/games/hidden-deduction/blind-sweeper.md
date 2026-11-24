@@ -96,27 +96,27 @@ date: 2026-11-09
   - **навігація**: клік мишею / курсор стрілками / «стрибок до наступної закритої».
 
 ## Цікавинки для курсу
-- Сонифікація поля: тон кроку з рядка, панорама зі стовпця, число → нота — 📎.
+- Сонифікація поля: тон кроку з рядка, панорама зі стовпця, число → нота — 🌳.
 - «Тур сусідів»: послідовність 8 звуків з затримками, кожен на своїй позиції в 3D (HRTF) — 🥉.
 - Озвучення через TTS з чергою реплік і перериванням (Esc), режим «екранний читач» через aria-live — 🥉.
-- Рушій «чистих правил» без DOM (тестується під Node) окремо від звуку й рендеру — 📎 (картка `logic-render-split`).
-- Тач-модель «дотик — вибрати, ще дотик — підтвердити, утримання — довідка» — 🌱.
-- Blind mode як перемикач рендеру при тому ж стані — 🌱.
+- Рушій «чистих правил» без DOM (тестується під Node) окремо від звуку й рендеру — 🌳 (картка `logic-render-split`).
+- Тач-модель «дотик — вибрати, ще дотик — підтвердити, утримання — довідка» — ☘️.
+- Blind mode як перемикач рендеру при тому ж стані — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` (тач) · `keyboard-controls` · `selection-highlight` ↔ курсор · `mines-after-first-click` · `neighbor-count-clue` · `flood-reveal` · `remaining-counter` ↔ M · `field-size-picker` + `difficulty-levels` ↔ 4 розміри · `game-settings` + `volume-control` + `sound-volume` · `language-picker` ↔ EN/FR · `sound-effects` · `restart-level` · `help-window` · `settings-window` · `game-screen` · `confirm-dialog` ↔ подвійне R.
 - **Нема** → пропозиції карток:
   - `+speech-announce` «Голосове оголошення клітин і подій» · interface/sound · 🥉.
   - `+spatial-audio-neighbors` «Сусіди звучать з їхнього напрямку» · interface/sound · 🥉.
-  - `+sonified-numbers` «Число як висота ноти» · interface/sound · 📎.
-  - `+neighbor-tour` «Обхід 8 сусідів по колу з озвученням» · interface/input · 📎.
-  - `+blind-mode` «Режим без картинки при тому ж стані» · interface/settings · 🌱.
-  - `+screen-reader-output` «Оголошення через екранний читач (aria-live)» · interface/settings · 📎.
-  - `+verbosity-levels` «Детальність повідомлень: повно / коротко / лише звуки» · interface/settings · 🌱.
-  - `+jump-to-next-hidden` «Стрибок курсора до наступної закритої клітини» · interface/input · 🌱.
-  - `+edge-bump-sound` «Звук упору в край поля» · interface/sound · 🌱.
-  - `+post-game-mine-list` «Список мін по рядках після гри» · interface/results · 🌱.
-  - `+tap-select-then-confirm` «Тач: перший дотик вибирає, другий діє» · interface/input · 🌱.
+  - `+sonified-numbers` «Число як висота ноти» · interface/sound · 🌳.
+  - `+neighbor-tour` «Обхід 8 сусідів по колу з озвученням» · interface/input · 🌳.
+  - `+blind-mode` «Режим без картинки при тому ж стані» · interface/settings · ☘️.
+  - `+screen-reader-output` «Оголошення через екранний читач (aria-live)» · interface/settings · 🌳.
+  - `+verbosity-levels` «Детальність повідомлень: повно / коротко / лише звуки» · interface/settings · ☘️.
+  - `+jump-to-next-hidden` «Стрибок курсора до наступної закритої клітини» · interface/input · ☘️.
+  - `+edge-bump-sound` «Звук упору в край поля» · interface/sound · ☘️.
+  - `+post-game-mine-list` «Список мін по рядках після гри» · interface/results · ☘️.
+  - `+tap-select-then-confirm` «Тач: перший дотик вибирає, другий діє» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+effect:speak` — озвучити текст голосом (TTS), окремо від `message` (текст на екрані).

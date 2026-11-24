@@ -101,7 +101,7 @@ date: 2026-11-02
 - WFC як солвер сумісності модулів (звуження множин + пропагація + відкат) — 🥇: класичний алгоритм, гарно ділиться на кроки.
 - Генерація нерівної квадової сітки: гекс → трикутники → злиття в квади → релаксація — 🥇 (геометрія + граф суміжності).
 - Рецепт «сад лише в замкненому дворику» — 🥉: flood fill по плоскій ділянці з перевіркою, що межа — стіни.
-- Колір як другий шар правила (межа кольорів → огорожа) — 📎.
+- Колір як другий шар правила (межа кольорів → огорожа) — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` (додати/прибрати) · `hover-highlight` (привид блока під курсором) · `editor-palette` (кольори) · `editor-erase` · `editor-undo` (?) · `state-as-data` (місто = множина комірок + кольори) · `field-scaling` (камера, зум).
@@ -110,10 +110,10 @@ date: 2026-11-02
   - `+context-tile-rules` «Вигляд клітини за сусідами (автотайл)» · interface/graphics · 🥉 · слоти {mask: 4|8|corner} — дорослий родич `+sideload` (Factorio) і `+edge-matching` (Dorfromantik).
   - `+corner-marching-tiles` «Dual grid: модуль у куті за маскою комірок» · interface/render · 🥈.
   - `+wfc-solver` «Wave Function Collapse» · levels/generation · 🥇 · слоти {modules, priorities}.
-  - `+vertical-stack` «Стовпці висоти: блок поверх блока» · entities/state · 📎.
-  - `+block-color` «Колір як властивість блока і тригер правил» · entities/state · 🌱.
+  - `+vertical-stack` «Стовпці висоти: блок поверх блока» · entities/state · 🌳.
+  - `+block-color` «Колір як властивість блока і тригер правил» · entities/state · ☘️.
   - `+enclosure-recipe` «Особливий тайл у замкненій ділянці» · game-logic/constraints · 🥉 (flood fill).
-  - `+ambient-critters` «Декоративні агенти, що реагують на геометрію» · interface/graphics · 📎.
+  - `+ambient-critters` «Декоративні агенти, що реагують на геометрію» · interface/graphics · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:input` — клік/тап по грані; `+trigger:after` — каскад перерахунку після `set_cell`.

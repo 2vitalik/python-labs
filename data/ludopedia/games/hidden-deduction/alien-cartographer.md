@@ -119,23 +119,23 @@ date: 2026-11-09
 - Три сусідства на гекс-сітці (кільце 1, діагоналі, «через одну») і несиметрична перевірка «сусід з погляду кольору» — 🥉.
 - Поселення як звʼязні компоненти за кольоровим сусідством + перевірка «рівно одне ядро, ≥ 2 будівлі» — 🥉.
 - Валідатор розвʼязку: усі правила (дім, вежа, копальня, ринок, парк, фабрика, телепорт) як предикати над розміткою — 🥈.
-- Відкриття числа після правильної відповіді й лічильник помилок з рестартом на 4-й — 🌱.
-- Quick-wheel: утримання кнопки → радіальне меню вибору — 📎.
+- Відкриття числа після правильної відповіді й лічильник помилок з рестартом на 4-й — ☘️.
+- Quick-wheel: утримання кнопки → радіальне меню вибору — 🌳.
 - Розвʼязувач/генератор челенджів з єдиним розвʼязком (CSP із двома змінними на клітину) — 👑.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` / `selection-highlight` ↔ підсвітка поселення · `satisfy-constraints` + `completion-detection` · `neighbor-count-clue` ↔ числа дому/вежі · `connectivity-check` ↔ поселення · `restart-level` ↔ рестарт на 4-й помилці · `sequential-levels` + `level-select` ↔ кампанія · `unique-puzzle-generation` ↔ челенджі (?) · `in-game-editor` + `level-exchange` ↔ редактор і Workshop · `codex-window` · `tutorial-window` · `help-window` · `achievements-window` · `leaderboard` · `settings-window` · `volume-control` · `background-music`.
 - **Нема** → пропозиції карток:
   - `+per-color-neighbourhood` «Сусідство залежить від типу клітини» · game-logic/constraints · 🥉 · слоти {ring1, diag, jump2}.
-  - `+asymmetric-adjacency` «Несиметричне сусідство» · game-logic/constraints · 📎.
+  - `+asymmetric-adjacency` «Несиметричне сусідство» · game-logic/constraints · 🌳.
   - `+settlement-groups` «Групи-поселення з квотою типів (рівно 1 ядро)» · game-logic/constraints · 🥉.
-  - `+two-attribute-cell` «Клітина з двома прихованими ознаками (тип + колір)» · entities/state · 📎.
-  - `+reveal-number-on-correct` «Правильна відповідь відкриває число» · game-logic/constraints · 🌱.
-  - `+distinct-distance-clue` «Усі цілі на різних відстанях від підказки» · game-logic/constraints · 📎.
-  - `+between-pair-clue` «Підказка між парою різних цілей на лінії» · game-logic/constraints · 📎.
-  - `+line-same-color-clue` «Лінія між парою — один колір» · game-logic/constraints · 📎.
-  - `+exclusion-radius-clue` «У радіусі N нема цілей виду» · game-logic/constraints · 🌱.
-  - `+all-kinds-present` «Кожен вид мусить бути на полі» · game-logic/constraints · 🌱.
+  - `+two-attribute-cell` «Клітина з двома прихованими ознаками (тип + колір)» · entities/state · 🌳.
+  - `+reveal-number-on-correct` «Правильна відповідь відкриває число» · game-logic/constraints · ☘️.
+  - `+distinct-distance-clue` «Усі цілі на різних відстанях від підказки» · game-logic/constraints · 🌳.
+  - `+between-pair-clue` «Підказка між парою різних цілей на лінії» · game-logic/constraints · 🌳.
+  - `+line-same-color-clue` «Лінія між парою — один колір» · game-logic/constraints · 🌳.
+  - `+exclusion-radius-clue` «У радіусі N нема цілей виду» · game-logic/constraints · ☘️.
+  - `+all-kinds-present` «Кожен вид мусить бути на полі» · game-logic/constraints · ☘️.
   - Також: `+mistake-counter`, `+mistake-limit`, `+free-draw-notes`, `+radial-quick-select`, `+hex-grid-render`, `+colorblind-palette`, `+perfect-run`.
 
 ## Пропозиції до словників

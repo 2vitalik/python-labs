@@ -84,7 +84,7 @@ date: 2026-11-09
 - **Осі варіацій**: форма маски · напрямки стрибка (ортогональ / + діагональ / 3 осі трикутника) · ціль (1 кілочок / 1 у цілі / найменше лишилось) · метрика (стрибки / ходи-ланцюги).
 
 ## Цікавинки для курсу
-- Маска поля + генератор стрибків + undo-стек — 🌱.
+- Маска поля + генератор стрибків + undo-стек — ☘️.
 - Розвʼязувач DFS з мемоізацією і симетріями дошки (8 симетрій квадрата) — 🥈.
 - Pagoda function: ваги клітин, сума яких не зростає від стрибка, — доказ нерозвʼязності позиції, відсікання в розвʼязувачі — 🥇.
 - Розвʼязок через дуальність: шукати з кінця і зустріч посередині — 🥇.
@@ -94,9 +94,9 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ стрибок на 2 · `no-moves-left` ↔ кінець партії · `cell-click`, `drag-drop-piece`, `legal-move-highlight`, `selection-highlight`, `movement-animation` · `remaining-counter` ↔ кілочків лишилось · `move-counter` · `undo-step`, `undo-unlimited`, `restart-level` · `level-bank`, `level-select`, `puzzle-select` ↔ дошки й задачі · `level-solver` · `unsolvable-states` ↔ pagoda-відсікання · `state-string` ↔ позиція бітовою маскою · `game-screen`, `main-menu`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
-  - `+jump-capture` «Взяття стрибком через фігуру» · entities/combat · 📎 — на відміну від `piece-capture` бʼється не та клітина, куди стаєш (пег-солітер, шашки, Konane).
+  - `+jump-capture` «Взяття стрибком через фігуру» · entities/combat · 🌳 — на відміну від `piece-capture` бʼється не та клітина, куди стаєш (пег-солітер, шашки, Konane).
   - `+multi-jump` (див. `checkers.md`) — ланцюг стрибків одним кілочком як один хід.
-  - `+board-shape-mask` «Поле довільної форми (маска)» · field · 🌱 · слоти {shape} — хрест, трикутник, ромб.
+  - `+board-shape-mask` «Поле довільної форми (маска)» · field · ☘️ · слоти {shape} — хрест, трикутник, ромб.
   - `+pagoda-function` «Інваріант-доказ нерозвʼязності» · levels/solvability · 🥇.
   - `+reverse-solution` «Розвʼязок дуальної задачі навпаки» · levels/solvability · 🥈.
 

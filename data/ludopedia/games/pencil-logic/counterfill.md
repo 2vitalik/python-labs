@@ -91,15 +91,15 @@ date: 2026-11-23
 - Розвʼязувач, що перевіряє єдиність і показує, яке тлумачення символу дає один розвʼязок, — 🥈.
 - Генератор пазлів «рівно n ходів» з унікальним розвʼязком — 🥇.
 - «Фарба» поверх сітки: маска клітин, невідома частина поля, розвʼязок з невідомою формою — 🥈.
-- Лічильник ходів у HUD і перевірка точної довжини — 🌱.
+- Лічильник ходів у HUD і перевірка точної довжини — ☘️.
 
 ## Мапа на каталог
 - Є: `path-drawing` ↔ лінія по сусідніх клітинах; `move-limit` ↔ лічильник ходів (тут — рівно n, не «до нуля»); `visited-trail` ↔ лінія як слід; `satisfy-constraints`, `markup-validity`; `sequential-levels` ↔ розділи по порядку.
 - **Нема** → пропозиції карток:
-  - `+exact-path-length` «Шлях рівно з n кроків» · game-logic/constraints · 📎.
-  - `+obscured-rules` «Частину правил і легенди сховано, їх відновлюють» · game-logic/constraints · 🌱.
+  - `+exact-path-length` «Шлях рівно з n кроків» · game-logic/constraints · 🌳.
+  - `+obscured-rules` «Частину правил і легенди сховано, їх відновлюють» · game-logic/constraints · ☘️.
   - `+obscured-grid` «Частину поля закрито — форма невідома» · game-logic/constraints · 🥉.
-  - `+chapter-concepts` «Кожен розділ вводить один символ» · levels/progression · 🌱.
+  - `+chapter-concepts` «Кожен розділ вводить один символ» · levels/progression · ☘️.
   - `+checkpoint-cell`, `+edge-tick-clue`, `+rule-discovery`, `+pdf-puzzle-book`, `+no-validation` — повтори з корпусу.
 
 ## Пропозиції до словників

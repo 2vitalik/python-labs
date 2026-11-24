@@ -129,29 +129,29 @@ date: 2026-11-09
 - **Осі варіацій**: дія — з колоди (FiTS) / з набору вмінь (ITB) · ресурс — momentum + combo / AP · поштовх — 1 клітина з колізією / ланцюг / move без колізії · смерть — HP / ring out / friendly fire.
 
 ## Цікавинки для курсу
-- Push з колізією й ring out (4 шкоди об стіну, 4 обом об ворога, край = смерть) — 📎 поверх `push-object`.
+- Push з колізією й ring out (4 шкоди об стіну, 4 обом об ворога, край = смерть) — 🌳 поверх `push-object`.
 - Два ресурси: momentum (поновлюється) і combo (росте від влучань, падає від кожної клітини руху) з картами-порогами й finisher-ами — 🥉.
 - Фази ходу з «ціль узята на етапі руху ворога» + friendly fire в позначені клітини — 🥈 (наміри, що не перераховуються, коли агент тікає).
 - Reaction attack / turn-to-face / counter attack як три різні реакції ворогів на дію гравця — 🥉 (таблиця подій → реакцій).
 - Колода/рука/скидання з перетасовкою і картами-травмами — 🥉.
-- Повалений ворог (throw): не блокує, не ціль, встаючи ранить того, хто на ньому — 📎.
+- Повалений ворог (throw): не блокує, не ціль, встаючи ранить того, хто на ньому — 🌳.
 - Кінематографічний replay бою з журналу ходів — 🥈.
 
 ## Мапа на каталог
 - Є: `telegraphed-intents` + `telegraph-marker` ↔ наміри ворогів · `threat-range` · `hover-highlight` (порядок атак) · `legal-move-highlight` · `push-object` ↔ поштовх · `hp-damage` · `impassable-cells` (низькі/високі перешкоди) · `environment-death` ↔ ring out · `melee-vs-ranged` · `line-of-sight-attack` (постріл до першої перешкоди) · `status-effects` / `temporary-modes` (stun, downed, block) · `combo-multiplier` ↔ combo · `destroy-all-enemies` · `reinforcements` · `permadeath` (кінець забігу) · `run-relics` ↔ enhancements · `shop-between-levels` ↔ gym/medical · `world-map`/`map-window` ↔ мапа розділу · `replay` · `daily-puzzle` + `leaderboard` ↔ daily mission · `codex-window` ↔ компендіум.
 - **Нема** → пропозиції карток:
   - `+deck-draw` «Колода / рука / скидання» · entities/state · 🥉 · слоти {hand_size, reshuffle}.
-  - `+collision-damage` «Шкода від зіткнення при поштовху» · entities/combat · 📎 · {dmg: 4, both: true}.
-  - `+friendly-fire` «Атака ворога ранить ворогів» · entities/combat · 🌱.
-  - `+facing-hit-bonus` «Орієнтація й удар ззаду» · entities/state · 📎.
-  - `+momentum-energy` «Енергія на хід із регенерацією» · game-logic/economy · 🌱 · {capacity, regen}.
-  - `+combo-gated-cards` «Карти з порогом combo і finisher» · game-logic/score · 📎.
-  - `+counter-stance` «Стійка контратаки» · entities/combat · 📎.
+  - `+collision-damage` «Шкода від зіткнення при поштовху» · entities/combat · 🌳 · {dmg: 4, both: true}.
+  - `+friendly-fire` «Атака ворога ранить ворогів» · entities/combat · ☘️.
+  - `+facing-hit-bonus` «Орієнтація й удар ззаду» · entities/state · 🌳.
+  - `+momentum-energy` «Енергія на хід із регенерацією» · game-logic/economy · ☘️ · {capacity, regen}.
+  - `+combo-gated-cards` «Карти з порогом combo і finisher» · game-logic/score · 🌳.
+  - `+counter-stance` «Стійка контратаки» · entities/combat · 🌳.
   - `+reaction-attack` «Ворог бʼє у відповідь на дію гравця» · game-logic/opponent · 🥉 · {limit}.
-  - `+injury-cards` «Сміттєві карти від ворога» · entities/state · 🌱.
-  - `+card-upgrade-remove` «Апгрейд і видалення карт між боями» · game-logic/economy · 📎.
-  - `+bonus-objectives` «Додаткові цілі рівня з нагородою» · game-logic/win · 📎 · {list}.
-  - `+protect-vip` «Захистити / зберегти NPC» · game-logic/lose · 🌱.
+  - `+injury-cards` «Сміттєві карти від ворога» · entities/state · ☘️.
+  - `+card-upgrade-remove` «Апгрейд і видалення карт між боями» · game-logic/economy · 🌳.
+  - `+bonus-objectives` «Додаткові цілі рівня з нагородою» · game-logic/win · 🌳 · {list}.
+  - `+protect-vip` «Захистити / зберегти NPC» · game-logic/lose · ☘️.
 
 ## Пропозиції до словників
 - `+effect:draw_card` — добрати N карт у руку (не плутати з `draw` = нічия).

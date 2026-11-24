@@ -94,23 +94,23 @@ date: 2026-11-09
 - **Осі варіацій**: куди кладуть фігури (одне велике поле / багато маленьких пазлів) · фігури після заповнення (лишаються / повертаються) · звідки нові (купівля / нагорода за пазл / апгрейд) · штраф (порожні клітини / вартість недоробленого).
 
 ## Цікавинки для курсу
-- «Повернення фігур + нагорода» як цикл двигуна: стан гравця = мультимножина фігур — 📎.
-- Перевірка «фігура лягає у виріз» з 8 орієнтаціями — 📎 (той самий код, що Blokus, але на маленькому полі).
+- «Повернення фігур + нагорода» як цикл двигуна: стан гравця = мультимножина фігур — 🌳.
+- Перевірка «фігура лягає у виріз» з 8 орієнтаціями — 🌳 (той самий код, що Blokus, але на маленькому полі).
 - Розвʼязник «чи можна заповнити пазл моїм запасом» — точне покриття з мультимножиною фігур — 🥈 (backtracking / DLX).
-- Хід як 3 дії з обмеженням «Master раз за хід» — 🌱.
-- Upgrade-драбина рівнів з підміною при порожньому резерві — 🌱.
+- Хід як 3 дії з обмеженням «Master раз за хід» — ☘️.
+- Upgrade-драбина рівнів з підміною при порожньому резерві — ☘️.
 - Соло-бот з колодою і «замками» — 🥉.
 - AI, що планує 3 дії й оцінює ризик недороблених пазлів наприкінці — 🥇.
 
 ## Мапа на каталог
 - Є: `polyomino-placement` · `piece-rotate-flip` · `drag-drop-piece`, `hover-highlight`, `legal-move-highlight` · `completion-detection` ↔ виріз заповнено · `hot-seat`, `turn-enforcement`, `ai-opponent` · `event-points` · `leftover-penalty` ↔ −очки недороблених · `rule-variants`, `game-settings` · `game-screen`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
-  - `+polyomino-engine-building` «Поліоміно-двигун: заповнене повертає фігури й дає нову» · game-logic/economy · 📎.
-  - `+piece-upgrade-ladder` «Обмін фігури на рівень вище» · game-logic/economy · 🌱 · слот {step: +1}.
-  - `+action-points-turn` «Хід = N дій з меню» · game-logic/opponent · 🌱 · слот {n: 3}.
-  - `+once-per-turn-master-action` «Сильна дія раз за хід» · game-logic/opponent · 🌱.
-  - `+market-row-recycle` «Скинути весь відкритий ряд і відкрити новий» · game-logic/economy · 🌱.
-  - `+last-round-trigger` · `+supply-tiebreak` (як у Bärenpark) · `+hand-limit-puzzles` «≤N незавершених цілей одночасно» · 🌱.
+  - `+polyomino-engine-building` «Поліоміно-двигун: заповнене повертає фігури й дає нову» · game-logic/economy · 🌳.
+  - `+piece-upgrade-ladder` «Обмін фігури на рівень вище» · game-logic/economy · ☘️ · слот {step: +1}.
+  - `+action-points-turn` «Хід = N дій з меню» · game-logic/opponent · ☘️ · слот {n: 3}.
+  - `+once-per-turn-master-action` «Сильна дія раз за хід» · game-logic/opponent · ☘️.
+  - `+market-row-recycle` «Скинути весь відкритий ряд і відкрити новий» · game-logic/economy · ☘️.
+  - `+last-round-trigger` · `+supply-tiebreak` (як у Bärenpark) · `+hand-limit-puzzles` «≤N незавершених цілей одночасно» · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:area_complete` — виріз/ділянка заповнена повністю (як у Bärenpark).

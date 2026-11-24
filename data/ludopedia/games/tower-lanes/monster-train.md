@@ -100,9 +100,9 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Вертикальні смуги з підйомом ворогів після кожного ходу — 🥉 (стан = список поверхів, черга юнітів).
-- Місткість поверху + розмір юніта (рюкзак у кожній смузі) — 📎.
+- Місткість поверху + розмір юніта (рюкзак у кожній смузі) — 🌳.
 - Бій «передній проти переднього» з Sweep/Trample/Multistrike — 🥉.
-- Піра як ядро з HP і власною атакою — 🌱.
+- Піра як ядро з HP і власною атакою — ☘️.
 - Колода з двох кланів + слоти апгрейду карт — 🥉.
 - Hell Rush: синхронний забіг 8 гравців з однаковим seed — 🥈.
 
@@ -110,12 +110,12 @@ date: 2026-11-09
 - Є: `enemy-waves` + `spawn-schedule` ↔ хвилі знизу · `enemy-reached-base` ↔ ворог у кімнаті Піри · `hp-damage` · `status-effects` ↔ ключові слова · `run-relics` ↔ артефакти · `round-currency` ↔ ember · `shop-catalog` + `shop-between-levels` ↔ торговці · `inventory-limit` ↔ capacity поверху · `telegraphed-intents` ↔ превʼю хвилі · `map-window` · `character-select` · `difficulty-select` · `daily-puzzle` · `leaderboard` · `online-multiplayer` ↔ Hell Rush · `permadeath`.
 - **Нема** → пропозиції карток:
   - `+floor-ascend` «Вороги піднімаються поверхами після ходу» · entities/move · 🥉.
-  - `+floor-capacity` «Місткість смуги під розміри юнітів» · entities/legality · 📎 · слот {capacity}.
-  - `+champion-upgrade` «Чемпіон з гілками апгрейдів» · game-logic/economy · 📎.
-  - `+dual-clan-deck` «Колода з двох пулів-кланів» · game-logic/economy · 📎.
-  - `+card-upgrade-slots` «Карта зі слотами апгрейдів» · game-logic/economy · 📎.
-  - `+pyre-core` «Ядро-база з HP і атакою» · game-logic/lose · 🌱.
-  - `+front-unit-combat` «Бій передніх у черзі» · entities/combat · 📎.
+  - `+floor-capacity` «Місткість смуги під розміри юнітів» · entities/legality · 🌳 · слот {capacity}.
+  - `+champion-upgrade` «Чемпіон з гілками апгрейдів» · game-logic/economy · 🌳.
+  - `+dual-clan-deck` «Колода з двох пулів-кланів» · game-logic/economy · 🌳.
+  - `+card-upgrade-slots` «Карта зі слотами апгрейдів» · game-logic/economy · 🌳.
+  - `+pyre-core` «Ядро-база з HP і атакою» · game-logic/lose · ☘️.
+  - `+front-unit-combat` «Бій передніх у черзі» · entities/combat · 🌳.
 
 ## Пропозиції до словників
 - `+role:card` — карта руки/колоди; `+role:floor` — поверх-смуга з місткістю; `+role:unit` — бойовий юніт загону.

@@ -109,10 +109,10 @@ date: 2026-11-09
 - Осі варіацій: **рух** (8 напрямків / поворот + крок / рух із моментом); **шкала** (одна / дві шкали з пересадкою); **пошкодження** (єдине HP / HP за модулями з утратою функцій); **час** (хід = хід / годинник тривалостей / тактичні ходи).
 
 ## Цікавинки для курсу
-- «Черепашачий» рух: стан = позиція + напрям, команди «поворот / крок / біг» — 📎.
+- «Черепашачий» рух: стан = позиція + напрям, команди «поворот / крок / біг» — 🌳.
 - Дві шкали одного світу з пересадкою в меху — 🥈 (два набори правил руху й бою, спільний стан пілота).
 - Модульне HP: удар у модуль, утрата функції (ноги на половині → нема руху) — 🥉.
-- Режими шасі × місцевість: таблиця «режим × тип клітини → вартість/заборона» — 📎.
+- Режими шасі × місцевість: таблиця «режим × тип клітини → вартість/заборона» — 🌳.
 - Годинник тривалостей: черга дій за часом завершення, перезарядка зброї в кліках — 🥈.
 - Генератор сюжету з епізодів зі змінними (ворог, фракція, таємниця, складність до 75) — 🥇.
 - Конструктор мехи з правилами валідності (одне тіло, кабіна, руки лише в руках) — 🥈.
@@ -120,15 +120,15 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `move-8dir` · `keyboard-controls` · `hp-damage` · `inventory` + `inventory-items` · `unit-xp-skills` · `height-levels` (пагорби, глибина) · `projectile-shot` · `shoot-burst` (BV) · `shoot-cooldown` (перезарядка) · `melee-vs-ranged` · `fog-of-war` · `message-log` · `status-panel` · `shop-catalog` · `round-currency` · `save-multi-slot` · `dungeon-generation` (шахти, випадкові мапи) · `in-game-editor` (Edit Map) · `main-menu`.
 - **Нема** → пропозиції карток:
-  - `+turtle-movement` «Поворот + крок вперед» · entities/move · 📎 · слот {turn_step: 45|90}.
+  - `+turtle-movement` «Поворот + крок вперед» · entities/move · 🌳 · слот {turn_step: 45|90}.
   - `+dual-scale` + `+mecha-board-eject` «Дві шкали світу; сісти в техніку / катапультуватись» · entities/state · 🥈.
-  - `+move-modes` + `+terrain-move-cost` «Режим руху × місцевість» · entities/legality · 📎 · слоти {modes, cost_table}.
-  - `+speed-attack-penalty` «Повна швидкість — штраф до влучання» · entities/combat · 🌱.
+  - `+move-modes` + `+terrain-move-cost` «Режим руху × місцевість» · entities/legality · 🌳 · слоти {modes, cost_table}.
+  - `+speed-attack-penalty` «Повна швидкість — штраф до влучання» · entities/combat · ☘️.
   - `+clock-action-time` «Годинник: кожна дія має тривалість» · game-logic/opponent · 🥈.
   - `+body-part-targeting` + `+limb-disable` «Прицільний постріл у модуль; утрата функції» · entities/combat · 🥉.
   - `+mecha-design` «Конструктор із правилами валідності» · entities/state · 🥈.
   - `+procedural-plot` «Сюжет із випадкових епізодів» · levels/generation · 🥇.
-  - `+npc-reaction` + `+faction-reputation` «Реакція NPC і фракцій» · game-logic/economy · 📎.
+  - `+npc-reaction` + `+faction-reputation` «Реакція NPC і фракцій» · game-logic/economy · 🌳.
   - `+talent-prereq` · `+salvage-parts` · `+xp-for-dodge` · `+recruit-ally` · `+data-driven-content` — дрібніші.
 
 ## Пропозиції до словників

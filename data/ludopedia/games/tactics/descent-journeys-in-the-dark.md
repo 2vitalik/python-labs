@@ -105,10 +105,10 @@ date: 2026-11-09
 - **Осі варіацій**: противник — людина-оверлорд / застосунок / колода AI (Gloomhaven) · ресурс оверлорда — загроза (1-ша) / рука карток (2-га) · мета — убити боса (1-ша) / цілі квесту для обох сторін (2-га) · смерть — воскресіння з мінусом очок / нокаут і «встати».
 
 ## Цікавинки для курсу
-- Синій кубик з промахом X і дальністю: одна кидка вирішує влучання, дальність і шкоду — 📎.
+- Синій кубик з промахом X і дальністю: одна кидка вирішує влучання, дальність і шкоду — 🌳.
 - Сплески як валюта: «купити» ефект зброї або зняти втому — 🥉 (вибір після кидка).
-- Втома: добровільні бонус-кроки до межі, примусова втома понад межу → шкода — 📎.
-- Нокаут → жетон, «встати» кидком або союзник піднімає — 📎.
+- Втома: добровільні бонус-кроки до межі, примусова втома понад межу → шкода — 🌳.
+- Нокаут → жетон, «встати» кидком або союзник піднімає — 🌳.
 - Активація груп монстрів (міньйони + майстер), «2 дії, одна атака» — 🥉.
 - Великий монстр, що «стискається» для руху й «розгортається» — 🥈 (пошук розміщення).
 - Застосунок-оверлорд замість гравця — 🥇 (AI сторони-майстра).
@@ -117,14 +117,14 @@ date: 2026-11-09
 - Є: `move-8dir` (?) · `impassable-cells` · `hp-damage` · `melee-vs-ranged` · `status-effects` (отрута, хвороба, оглушення, знерухомлення) · `multi-cell-size` (великі монстри) · `item-pickup` / `inventory-items` (картки пошуку, спорядження) · `spawn-points` / `reinforcements` · `shop-between-levels` · `unit-xp-skills` (XP на картки класу) · `hot-seat` · `ai-opponent` (застосунок) · `sequential-levels` · `save-progress` · `world-map` · `character-select` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+game-master` · `+asymmetric-sides` · `+modular-board` · `+combat-dice-symbols` · `+fatigue-pool` · `+branching-campaign` — наявні пропозиції корпусу.
-  - `+dice-range-check` «Дальність на кубиках проти відстані» · entities/combat · 📎.
+  - `+dice-range-check` «Дальність на кубиках проти відстані» · entities/combat · 🌳.
   - `+surge-spend` «Сплески на кубиках як валюта ефектів» · entities/combat · 🥉.
-  - `+knockout-standup` «Нокаут і підйом кидком» · entities/state · 📎.
-  - `+threat-economy` «Загроза оверлорда від дій героїв» · game-logic/economy · 📎.
-  - `+deck-as-timer` «Колода ворога як таймер» · game-logic/turns · 📎.
+  - `+knockout-standup` «Нокаут і підйом кидком» · entities/state · 🌳.
+  - `+threat-economy` «Загроза оверлорда від дій героїв» · game-logic/economy · 🌳.
+  - `+deck-as-timer` «Колода ворога як таймер» · game-logic/turns · 🌳.
   - `+monster-groups` «Групи монстрів з ватажком, активація групою» · game-logic/opponent · 🥉.
-  - `+lieutenant-boss` «Сюжетний бос між квестами» · levels/progression · 🌱.
-  - `+search-tokens` «Жетон пошуку → картка» · entities/interact · 🌱.
+  - `+lieutenant-boss` «Сюжетний бос між квестами» · levels/progression · ☘️.
+  - `+search-tokens` «Жетон пошуку → картка» · entities/interact · ☘️.
   - `+companion-app-overlord` «Застосунок грає майстра» · game-logic/opponent · 🥇.
   - `+corner-los` «Видимість від кута до кута клітини» · entities/combat · 🥉.
 

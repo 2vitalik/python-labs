@@ -137,24 +137,24 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Два стеки undo на двох персонажів + глобальний мета-undo над ними — 🥈 (події ходу як дані, відкат лише своїх).
 - Колір часу: таблиця «коли для сутності йде час» (сірий/червоний/синій/пурпуровий/зелений/білий) — 🥇, бо взаємодія з обома стеками нетривіальна.
-- Сила проти ваги: числова таблиця WOODEN/IRON/STEEL і правило «Light слабшає в ланцюгу» — 📎.
+- Сила проти ваги: числова таблиця WOODEN/IRON/STEEL і правило «Light слабшає в ланцюгу» — 🌳.
 - Гравітація з різною швидкістю падіння й «зависанням» після стрибка — 🥉.
 - Кристали, що подовжують або замикають таймлайн, і поразка-парадокс — 🥈.
-- Реплей як рядок у буфері обміну (копія = чекпойнт) — 📎.
+- Реплей як рядок у буфері обміну (копія = чекпойнт) — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir`, `move-by-input`, `keyboard-controls`; `party-switch` ↔ Heavy/Light; `gravity-fall`, `ladder-climb`, `one-way-cell`, `impassable-cells`; `push-object`; `environment-death` ↔ шипи/вогонь/безодня; `destructible-blocks` ↔ дерево, скло; `reach-exit` + `all-on-targets` ↔ портали й цілі ящиків; `undo-redo`, `undo-unlimited`, `redo`, `restart-level` ↔ мета-undo; `replay`, `replay-window`; `level-select`, `level-unlock`, `sequential-levels`; `in-game-editor`, `editor-playtest`; `controls-remap`, `settings-window`, `main-menu`, `game-screen`, `sound-effects`, `background-music`, `save-progress`.
 - **Нема** → пропозиції карток:
   - `+per-character-timeline` «Окремий undo-стек на кожного персонажа» · game-logic/history · 🥈.
   - `+meta-undo` «Undo над undo: скасувати відмотку або рестарт» · game-logic/history · 🥉.
-  - `+timeline-length-limit` «Ліміт ходів таймлайна персонажа» · game-logic/history · 📎.
+  - `+timeline-length-limit` «Ліміт ходів таймлайна персонажа» · game-logic/history · 🌳.
   - `+time-crystal` «Предмет змінює довжину таймлайна» · entities/state · 🥉.
   - `+time-colour` «Колір часу: коли сутність живе і чи відмотується» · game-logic/history · 🥇.
-  - `+strength-vs-weight` «Сила того, хто штовхає, проти ваги обʼєкта» · entities/legality · 📎.
-  - `+jump-hang` «Стрибок на 1 із зависанням на хід» · entities/move · 🌱.
-  - `+sticky-top` «Хто стоїть на обʼєкті, їде з ним» · entities/move · 📎.
-  - `+break-and-rewind` «Зламаний персонаж — стан, який відмотується, не поразка» · entities/state · 📎.
-  - `+insight-level` «Легша версія пазла як підказка» · levels/progression · 🌱.
+  - `+strength-vs-weight` «Сила того, хто штовхає, проти ваги обʼєкта» · entities/legality · 🌳.
+  - `+jump-hang` «Стрибок на 1 із зависанням на хід» · entities/move · ☘️.
+  - `+sticky-top` «Хто стоїть на обʼєкті, їде з ним» · entities/move · 🌳.
+  - `+break-and-rewind` «Зламаний персонаж — стан, який відмотується, не поразка» · entities/state · 🌳.
+  - `+insight-level` «Легша версія пазла як підказка» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:rewind_actor(a)` — скасувати події останнього ходу таймлайна сутності (Entwined Time; не те саме, що `undo` гри).

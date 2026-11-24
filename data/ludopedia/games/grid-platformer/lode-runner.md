@@ -96,9 +96,9 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Копання вбік-вниз + таймер заростання з перевіркою «хто всередині» — 🥉: тимчасова зміна клітини з наслідком.
 - Клітинна гравітація з видами опор (цегла, драбина, перекладина, голова ворога) — 🥉.
-- Вартовий з інвентарем на 1 злиток, що кидає його в ямі — 📎.
-- Приховані драбини, що проявляються після «все зібрано» — 🌱.
-- Пастка-фальшпідлога — 🌱.
+- Вартовий з інвентарем на 1 злиток, що кидає його в ямі — 🌳.
+- Приховані драбини, що проявляються після «все зібрано» — ☘️.
+- Пастка-фальшпідлога — ☘️.
 - Game Generator: редактор сітки з тест-грою і збереженням у файл — 🥈 (`in-game-editor` + `editor-playtest`).
 - AI вартових по драбинах/перекладинах (граф руху з гравітацією) — 🥇, якщо BFS по такому графу.
 
@@ -106,13 +106,13 @@ date: 2026-11-02
 - Є: `move-4dir` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` (яма заросла) · `player-death` · `chase-player` · `respawn` (вартовий угорі) · `spawn-random-cell` · `timed-despawn` (яма) · `cell-transform` · `impassable-cells` (бетон) · `event-points` · `sequential-levels` · `level-select` · `in-game-editor` · `editor-palette` · `editor-playtest` · `game-pause` · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+dig-hole` «Копання ями вбік-вниз» · entities/interact · 🥉 · слот {sides: left|right|down}.
-  - `+hole-refill` «Яма заростає за таймером» · entities/interact · 📎 · слот {delay}.
-  - `+ladder-climb` «Драбини» · entities/move · 📎.
-  - `+hang-bar` «Перекладина: висіти й рухатись» · entities/move · 📎.
-  - `+trapdoor-fake-floor` «Фальшпідлога» · entities/legality · 🌱.
-  - `+reveal-exit-ladder` «Вихід проявляється після збору» · game-logic/win · 🌱.
-  - `+enemy-carries-item` «Ворог несе предмет» · entities/interact · 📎.
-  - `+stand-on-enemy` «Ворог як опора» · entities/move · 📎.
+  - `+hole-refill` «Яма заростає за таймером» · entities/interact · 🌳 · слот {delay}.
+  - `+ladder-climb` «Драбини» · entities/move · 🌳.
+  - `+hang-bar` «Перекладина: висіти й рухатись» · entities/move · 🌳.
+  - `+trapdoor-fake-floor` «Фальшпідлога» · entities/legality · ☘️.
+  - `+reveal-exit-ladder` «Вихід проявляється після збору» · game-logic/win · ☘️.
+  - `+enemy-carries-item` «Ворог несе предмет» · entities/interact · 🌳.
+  - `+stand-on-enemy` «Ворог як опора» · entities/move · 🌳.
 
 ## Пропозиції до словників
 - `+effect:dig(cell, side)` — прибрати цеглу збоку внизу (тимчасово).

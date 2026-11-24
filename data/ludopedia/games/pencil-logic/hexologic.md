@@ -86,21 +86,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Гексова сітка з трьома осями ліній і стрілками-сумами: індексація ліній в осьових координатах — 🥉.
-- Клік-перебір 0→1→2→3→0 + перевірка суми кожної лінії — 🌱.
-- Звʼязані гекси (зміна одного змінює всі того ж кольору) — 📎.
+- Клік-перебір 0→1→2→3→0 + перевірка суми кожної лінії — ☘️.
+- Звʼязані гекси (зміна одного змінює всі того ж кольору) — 🌳.
 - Похідний гекс = сума інших гексів (залежності між клітинами) — 🥉.
 - Генератор рівнів із перевіркою єдиності розвʼязку — 🥇 (є випадкові рівні; унікальність не підтверджено).
-- Easy/hard як вмикач підсвітки виконаних обмежень — 🌱.
+- Easy/hard як вмикач підсвітки виконаних обмежень — ☘️.
 
 ## Мапа на каталог
 - Є: `satisfy-constraints` · `line-sum-clue` (стрілка = сума лінії) · `completion-detection` · `cell-click` · `conflict-highlight` (тут — «зеленіє виконане») · `difficulty-levels` (easy/hard) · `sequential-levels` · `level-unlock` · `level-select` (стрічка-хаб) · `background-music` · `sound-effects`.
 - **Нема** → пропозиції карток:
-  - `+cycle-digit-click` «Клік перебирає значення по колу» · interface/input · 🌱 (є кандидатом з Sudo Sweep).
-  - `+linked-cells` «Звʼязані клітини з однаковим значенням» · game-logic/constraints · 📎.
+  - `+cycle-digit-click` «Клік перебирає значення по колу» · interface/input · ☘️ (є кандидатом з Sudo Sweep).
+  - `+linked-cells` «Звʼязані клітини з однаковим значенням» · game-logic/constraints · 🌳.
   - `+derived-sum-cell` «Клітина = сума інших клітин» · game-logic/constraints · 🥉.
-  - `+relation-cells` «Знаки = < > між групами клітин» · game-logic/constraints · 📎 (як Futoshiki, але між сумами).
+  - `+relation-cells` «Знаки = < > між групами клітин» · game-logic/constraints · 🌳 (як Futoshiki, але між сумами).
   - `+random-puzzle-mode` «Випадкові рівні поза кампанією» · levels/generation · 🥈.
-  - `+timed-special-stage` «Бонусні рівні з таймером у кінці світу» · levels/progression · 🌱.
+  - `+timed-special-stage` «Бонусні рівні з таймером у кінці світу» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:cycle_value` — значення клітини перебирається по колу за кліком (кандидат з Sudo Sweep; тут 0→1→2→3→0).

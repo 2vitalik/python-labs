@@ -96,8 +96,8 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Укус хвоста: розрізати чергу тіла й перетворити хвіст на багатоклітинний блок — 🥉.
 - Поштовх багатоклітинного блоку довільної форми ланцюгом — 🥉.
-- Промінь лазера до першої перешкоди з перекриттям тілом — 📎; діагональний синій промінь — 📎.
-- Кнопки з дротами: двері відкриті, поки натиснуто всі — 📎.
+- Промінь лазера до першої перешкоди з перекриттям тілом — 🌳; діагональний синій промінь — 🌳.
+- Кнопки з дротами: двері відкриті, поки натиснуто всі — 🌳.
 - Портал, крізь який тягнеться тіло змії (тіло в двох місцях одночасно) — 🥈.
 - Мета-рівень, що бере стани розвʼязку з інших рівнів — 🥇.
 
@@ -105,15 +105,15 @@ date: 2026-11-09
 - Є: `move-4dir`, `move-by-input`, `body-queue`, `keyboard-controls`; `push-object` + `multi-cell-size` ↔ блоки-тіла; `beam-tracing` ↔ лазери; `teleport-pair` ↔ портали; `button-toggle` + `key-and-door` ↔ кнопки й двері; `impassable-cells`; `reach-exit`; `level-select`, `world-map`, `level-unlock`, `save-progress`; `settings-window`, `game-screen`; `background-music`, `sound-effects`.
 - **Нема** → пропозиції карток:
   - `+bite-tail-into-block` «Укус себе відрізає хвіст, і він стає блоком» · entities/interact · 🥉.
-  - `+cut-body` «Розрізати тіло-чергу» · entities/move · 📎 (як у WOIM).
-  - `+pressure-plate` «Плита натиснута, поки на ній щось лежить» · entities/interact · 🌱.
-  - `+laser-blocking` «Тіло чи блок перекриває промінь» · entities/combat · 📎.
-  - `+power-up-colour-mode` «Предмет переводить гравця й обʼєкти в інший режим правил» · entities/state · 📎.
-  - `+diagonal-laser` «Промінь по діагоналі» · entities/combat · 🌱.
+  - `+cut-body` «Розрізати тіло-чергу» · entities/move · 🌳 (як у WOIM).
+  - `+pressure-plate` «Плита натиснута, поки на ній щось лежить» · entities/interact · ☘️.
+  - `+laser-blocking` «Тіло чи блок перекриває промінь» · entities/combat · 🌳.
+  - `+power-up-colour-mode` «Предмет переводить гравця й обʼєкти в інший режим правил» · entities/state · 🌳.
+  - `+diagonal-laser` «Промінь по діагоналі» · entities/combat · ☘️.
   - `+meta-level-quadrants` «Рівень, складений з окремих пазлів-квадрантів» · levels/progression · 🥉.
   - `+feeder-levels` «Розвʼязки рівнів-постачальників стають входом фінального» · levels/progression · 🥇.
-  - `+secret-levels` «Приховані рівні на мапі» · levels/progression · 🌱.
-  - `+level-preview` «Живе превʼю рівня на мапі» · interface/menus · 📎.
+  - `+secret-levels` «Приховані рівні на мапі» · levels/progression · ☘️.
+  - `+level-preview` «Живе превʼю рівня на мапі» · interface/menus · 🌳.
 
 ## Пропозиції до словників
 - `+effect:cut_body(a, at)` — розрізати тіло-чергу в точці; відрізане стає окремою сутністю (тут — блоком).

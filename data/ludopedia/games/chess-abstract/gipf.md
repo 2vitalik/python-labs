@@ -95,22 +95,22 @@ date: 2026-11-09
 - Осі варіацій: **вштовхування** (до порожньої точки / до краю з викиданням) · **що знімає ряд** (лише ряд / ряд + продовження) · **доля своїх** (у запас / вибувають) · **ціль** (запас суперника / GIPF-фішки).
 
 ## Цікавинки для курсу
-- Вштовхування з краю: знайти лінію за точкою входу, зсунути відрізок до першої порожньої, заборона повної лінії — 📎.
+- Вштовхування з краю: знайти лінію за точкою входу, зсунути відрізок до першої порожньої, заборона повної лінії — 🌳.
 - Гекс-поле з 37 точками + 24 точки входу як «рамка»: координати й напрямки ліній — 🥉.
 - Пошук рядів з 4 і їх продовжень у 3 напрямках, перетини, черговість гравців — 🥉.
-- Рециклінг: свої фішки повертаються в запас, чужі — вибувають; запас як ресурс і таймер партії — 🌱.
-- GIPF-фішка як стос із двох з правом «лишитись на полі» + перехід стандарт → турнір — 📎.
+- Рециклінг: свої фішки повертаються в запас, чужі — вибувають; запас як ресурс і таймер партії — ☘️.
+- GIPF-фішка як стос із двох з правом «лишитись на полі» + перехід стандарт → турнір — 🌳.
 - AI minimax: оцінка «запас + GIPF-фішки + контроль центру»; ходів лише ~42 (24 точки × 1–2 напрямки) — 🥇.
 
 ## Мапа на каталог
 - Є: `push-object` ↔ вштовхування ряду · `piece-capture` ↔ взяття чужих у ряду · `line-match-clear` ↔ ряд з 4 знімається · `pocket` ↔ запас і взяті поза полем · `hot-seat`, `turn-enforcement`, `move-timer`, `online-multiplayer` · `ai-opponent`, `ai-minimax` · `cell-click`, `hover-highlight`, `selection-highlight`, `last-move-highlight` · `move-notation`, `replay`, `state-as-data`, `unit-tests` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window`, `mode-select`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` (див. hex.md) — гекс-поле точок.
-  - `+edge-insert-push` «Вштовхування з краю» · entities/move · 📎 · слоти {overflow: block|eject}.
-  - `+row-extension-clear` «Ряд знімається з продовженнями» · entities/interact · 📎 · слоти {n: 4} — дитина `line-match-clear`.
-  - `+reserve-recycle` «Свої зняті — назад у запас» · game-logic/score · 🌱.
-  - `+reserve-empty-lose` «Скінчився запас — поразка» · game-logic/lose · 🌱.
-  - `+stacked-power-piece` «Подвійна фішка з особливою силою» · entities/state · 📎.
+  - `+edge-insert-push` «Вштовхування з краю» · entities/move · 🌳 · слоти {overflow: block|eject}.
+  - `+row-extension-clear` «Ряд знімається з продовженнями» · entities/interact · 🌳 · слоти {n: 4} — дитина `line-match-clear`.
+  - `+reserve-recycle` «Свої зняті — назад у запас» · game-logic/score · ☘️.
+  - `+reserve-empty-lose` «Скінчився запас — поразка» · game-logic/lose · ☘️.
+  - `+stacked-power-piece` «Подвійна фішка з особливою силою» · entities/state · 🌳.
   - `+line-win` (див. line-games.md), `+rule-variants` (див. lichess-variants.md), `+add-on-pieces` «Додаткові фішки-potentials» · 🥉.
 
 ## Пропозиції до словників

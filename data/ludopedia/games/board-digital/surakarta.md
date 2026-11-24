@@ -88,18 +88,18 @@ date: 2026-11-02
 - Граф контурів: представлення двох циклів із петлями як списку точок з повторами — 🥉 (нетривіальна модель поля, не просто сітка).
 - Перевірка взяття: прохід по циклу в обидва боки від фігури з лічильником петель до першої зайнятої точки — 🥉.
 - Анімація траєкторії по дугах-петлях — 🥉 (рендер кривих).
-- Кроки на 8 сусідів + 8-напрямкова підсвітка — 🌱.
+- Кроки на 8 сусідів + 8-напрямкова підсвітка — ☘️.
 - AI-мінімакс з оцінкою «фігури на перетинах контурів» — 🥇.
-- Рендер дошки консоллю: контури як кольорові лінії + петлі за межами — 📎.
+- Рендер дошки консоллю: контури як кольорові лінії + петлі за межами — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` · `move-8dir` · `piece-capture` · `legal-move-highlight` · `cell-click` · `drag-drop-piece` · `hover-highlight` · `turn-enforcement` · `hot-seat` · `ai-opponent` · `ai-minimax` · `destroy-all-enemies` · `no-moves-left` · `game-screen` · `end-screen` · `help-window` · `replay` · `state-as-data`.
 - **Нема** → пропозиції карток:
   - `+loop-circuit-capture` «Взяття лише через петлю контуру» · entities/combat · 🥉 · слоти {circuits: 2, min_loops: 1, own_blocks: bool}.
   - `+circuit-graph` «Контури-рейки поверх сітки» · entities/legality · 🥉 — додатковий граф руху, відмінний від сусідства.
-  - `+optional-capture` «Взяття необовʼязкове» (протилежність `+forced-capture` у шашках) · entities/legality · 🌱.
-  - `+agreed-end-majority` «Кінець за згодою, перемагає більшість» · game-logic/win · 🌱.
-  - `+match-scoring` «Матч із суми партій або до цілі» · game-logic/score · 🌱.
+  - `+optional-capture` «Взяття необовʼязкове» (протилежність `+forced-capture` у шашках) · entities/legality · ☘️.
+  - `+agreed-end-majority` «Кінець за згодою, перемагає більшість» · game-logic/win · ☘️.
+  - `+match-scoring` «Матч із суми партій або до цілі» · game-logic/score · ☘️.
   - `+rule-variants` (як шашки/лінійні ігри) — варіанти без діагоналей / 7×7.
 
 ## Пропозиції до словників

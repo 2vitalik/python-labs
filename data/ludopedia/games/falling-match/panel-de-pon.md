@@ -101,29 +101,29 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Курсор 2×1 і обмін без умови + стани панелі (swap/hover/fall/clear) як автомат — 🥉 (автомат станів на клітину).
-- Стек, що росте знизу, з неактивним рядом-превʼю і ручним підйомом — 📎.
+- Стек, що росте знизу, з неактивним рядом-превʼю і ручним підйомом — 🌳.
 - Розрізнення combo і chain через прапорець «впала після зчищення» — 🥉.
 - Skill-chain: ввід триває під час анімацій, ланцюг подовжується руками гравця — 🥈 (асинхронні таймери на панелях, а не глобальний «фаза каскаду»).
-- Стоп-час як нагорода, що відтерміновує поразку — 🌱.
+- Стоп-час як нагорода, що відтерміновує поразку — ☘️.
 - Сміттєві блоки, що розсипаються по ряду від сусіднього збігу й можуть продовжувати ланцюг — 🥈.
 - Puzzle-режим: зчистити поле за N обмінів + розвʼязувач перебором — 🥇.
-- Циліндричне поле (wrap по X) — 🌱 поверх наявного.
+- Циліндричне поле (wrap по X) — ☘️ поверх наявного.
 
 ## Мапа на каталог
 - Є: `keyboard-controls` · `gravity-fall` · `progress-acceleration` (швидкість 1–99) · `event-points` · `combo-multiplier` (combo, chain) · `time-out` (Timed) · `score-records` · `game-pause` · `end-screen` · `difficulty-levels` · `ai-opponent` (Vs. CPU) · `hot-seat` (2P одночасно; найближча картка) · `sequential-levels` (Stage Clear) · `satisfy-constraints` (Puzzle: поле порожнє за ліміт).
 - **Нема** → пропозиції карток:
-  - `+rising-stack` «Стек росте знизу» · game-logic/waves · 📎 · слоти {speed, preview_row: yes|no}.
-  - `+manual-row-add` · interface/input · 🌱 (спільна з Magical Drop) — ручний підйом.
-  - `+swap-cursor` «Курсор-обмін 2×1 без умови» · interface/input · 📎 (родич `+match-3-swap` з {revert: no, need_match: no}).
-  - `+line-match-clear` · entities/legality · 📎 · {directions: 4} (спільна).
+  - `+rising-stack` «Стек росте знизу» · game-logic/waves · 🌳 · слоти {speed, preview_row: yes|no}.
+  - `+manual-row-add` · interface/input · ☘️ (спільна з Magical Drop) — ручний підйом.
+  - `+swap-cursor` «Курсор-обмін 2×1 без умови» · interface/input · 🌳 (родич `+match-3-swap` з {revert: no, need_match: no}).
+  - `+line-match-clear` · entities/legality · 🌳 · {directions: 4} (спільна).
   - `+chain-reaction` · game-logic/score · 🥉 (спільна; тут chain ≠ combo).
-  - `+cascade-gravity` · entities/move · 📎 (спільна).
+  - `+cascade-gravity` · entities/move · 🌳 (спільна).
   - `+garbage-attack` · game-logic/opponent · 🥉 (спільна; тут блоки-прямокутники).
-  - `+garbage-adjacent-clear` · entities/interact · 🌱 (спільна з Puyo; тут — розсипання по ряду).
-  - `+stop-timer` «Стоп-час як нагорода» · game-logic/waves · 🌱 · слот {per_combo, per_chain}.
+  - `+garbage-adjacent-clear` · entities/interact · ☘️ (спільна з Puyo; тут — розсипання по ряду).
+  - `+stop-timer` «Стоп-час як нагорода» · game-logic/waves · ☘️ · слот {per_combo, per_chain}.
   - `+skill-chain` «Ланцюг, що триває під час анімацій» · game-logic/score · 🥈.
-  - `+move-limit-puzzle` «Зчистити за N ходів» · game-logic/win · 📎.
-  - `+level-password` · interface/menus · 🌱 (спільна з Chip's Challenge).
+  - `+move-limit-puzzle` «Зчистити за N ходів» · game-logic/win · 🌳.
+  - `+level-password` · interface/menus · ☘️ (спільна з Chip's Challenge).
 
 ## Пропозиції до словників
 - `+trigger:settled` — 🔥 підтверджую (кінець ланцюга); `+trigger:pattern` — ⏳ підтверджую.

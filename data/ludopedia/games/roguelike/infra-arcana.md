@@ -118,27 +118,27 @@ Zorbus:
 - Осі варіацій: **таймер-тиск** (голод — Rogue / шок і божевілля — IA / нема — Zorbus); **джерело досвіду** (вбивства / відкриття й спуск — IA / нема — TGGW); **сейв** (вільний / видаляється при завантаженні — Zorbus); **AI** (тупий переслідувач / тікає, кличе підмогу, бʼється з іншими — Zorbus); **світло** (статичне / динамічне з вимикачами — Zorbus).
 
 ## Цікавинки для курсу
-- Шок-метр: росте від побаченого й від затримки, скидається сходами, переповнення → фобія — 📎 (лічильник із двома джерелами й порогом).
-- Досвід за відкриття, не за вбивства — 🌱 (одна таблиця «бачено вперше»), але міняє всю стратегію.
+- Шок-метр: росте від побаченого й від затримки, скидається сходами, переповнення → фобія — 🌳 (лічильник із двома джерелами й порогом).
+- Досвід за відкриття, не за вбивства — ☘️ (одна таблиця «бачено вперше»), але міняє всю стратегію.
 - Стан «помітив / не помітив» для кожного ворога і підступний удар — 🥉.
 - Динамічне світло, що впливає на видимість для всіх істот, — 🥈 (FOV з освітленістю клітин).
 - Монстри, що бʼються між собою й кличуть підмогу, — 🥈 (фракції + відносини).
-- Сейв, що видаляється при завантаженні, — 🌱.
+- Сейв, що видаляється при завантаженні, — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` · `keyboard-controls` · `console-render` · `dungeon-generation` · `stairs-levels` · `hp-damage` · `status-effects` · `inventory-items` · `item-pickup` · `melee-vs-ranged` · `projectile-shot` · `explode-area` (динаміт) · `fog-of-war` · `line-of-sight-attack` · `chase-player` · `permadeath` · `player-death` · `message-log` · `unit-xp-skills`.
 - **Нема** → пропозиції карток:
-  - `+sanity-meter` «Шок/божевілля як таймер-тиск» · entities/state · 📎 · слоти {sources, reset_on, overflow_effect}.
+  - `+sanity-meter` «Шок/божевілля як таймер-тиск» · entities/state · 🌳 · слоти {sources, reset_on, overflow_effect}.
   - `+stealth-awareness` «Стан уваги ворога й підступний удар» · entities/state · 🥉.
-  - `+xp-from-discovery` «Досвід за перше бачене, не за вбивства» · entities/state · 🌱.
+  - `+xp-from-discovery` «Досвід за перше бачене, не за вбивства» · entities/state · ☘️.
   - `+light-and-darkness` «Освітленість клітин впливає на видимість» · interface/render · 🥈.
-  - `+wounds-need-treatment` «Рани, що не гояться без ліків» · entities/state · 📎.
-  - `+lethal-mana` «Ресурс заклинань, нуль якого вбиває» · entities/state · 🌱.
+  - `+wounds-need-treatment` «Рани, що не гояться без ліків» · entities/state · 🌳.
+  - `+lethal-mana` «Ресурс заклинань, нуль якого вбиває» · entities/state · ☘️.
   - `+monster-infighting` «Монстри ворожі між собою» · game-logic/opponent · 🥈.
-  - `+recruit-companion` «Завербувати істоту в союзники» · entities/interact · 📎.
-  - `+paid-training` «Сила за гроші замість XP» · game-logic/economy · 🌱.
-  - `+no-regen` «HP не відновлюються самі» · entities/state · 🌱.
-  - `+save-delete-on-load` «Сейв видаляється при завантаженні» · game-logic/save · 🌱.
+  - `+recruit-companion` «Завербувати істоту в союзники» · entities/interact · 🌳.
+  - `+paid-training` «Сила за гроші замість XP» · game-logic/economy · ☘️.
+  - `+no-regen` «HP не відновлюються самі» · entities/state · ☘️.
+  - `+save-delete-on-load` «Сейв видаляється при завантаженні» · game-logic/save · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:noticed(a, b)` — A помітив B (стелс).

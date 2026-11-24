@@ -122,29 +122,29 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Очки руху + ціна гекса за типом юніта = Dijkstra на гексах; підсвітка досяжних — 🥉 (гексові координати + пошук).
-- Зона контролю (вхід у сусідство ворога обнуляє рух) як модифікатор того ж Dijkstra — 📎.
+- Зона контролю (вхід у сусідство ворога обнуляє рух) як модифікатор того ж Dijkstra — 🌳.
 - Шанс влучання від місцевості цілі + раунди ударів + прогноз розподілу HP (`Damage Calculations`) — 🥈: точна ймовірність результату бою динамічним програмуванням.
-- Цикл дня/ночі з alignment як глобальний модифікатор шкоди — 🌱.
-- Економіка: села як захоплювані точки доходу + upkeep за рівні юнітів — 📎.
+- Цикл дня/ночі з alignment як глобальний модифікатор шкоди — ☘️.
+- Економіка: села як захоплювані точки доходу + upkeep за рівні юнітів — 🌳.
 - Туман і пелена з переривом руху при відкритті ворога — 🥉.
 - XP і рівні з деревом підвищень і переносом у кампанії — 🥉.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ рух за movetype · `impassable-cells` ↔ глибока вода/прірва для піших · `floor-types` ↔ місцевість із ціною руху й захистом · `hp-damage` · `melee-vs-ranged` ↔ відповідь лише тим самим діапазоном · `legal-move-highlight` + `hover-highlight` ↔ досяжні гекси і шлях · `ai-opponent` · `hot-seat` · `save-game`/`save-autosave` · `replay` · `in-game-editor` · `sequential-levels` ↔ кампанія · `round-currency` ↔ золото · `minimap-radar` · `field-scaling` · `game-screen`/`main-menu`/`settings-window`/`help-window`.
 - **Нема** → пропозиції карток:
-  - `+zone-of-control` «Зона контролю» · entities/legality · 📎 · слот {effect: stop|roll_to_leave} — Wesnoth, Blood Bowl.
+  - `+zone-of-control` «Зона контролю» · entities/legality · 🌳 · слот {effect: stop|roll_to_leave} — Wesnoth, Blood Bowl.
   - `+movement-points` «Очки руху з ціною клітини» · entities/move · 🥉 · слот {cost_by_type: table} — Dijkstra-досяжність.
-  - `+terrain-defense` «Захист від місцевості» · entities/combat · 📎 · слот {defense: table}.
-  - `+hit-chance` «Шанс влучання» · entities/combat · 📎 · слот {p_formula}.
-  - `+retaliation` «Відповідь на атаку» · entities/combat · 📎.
-  - `+day-night-cycle` «Цикл дня і ночі з модифікаторами» · game-logic/difficulty · 🌱 · слот {phases: 6}.
+  - `+terrain-defense` «Захист від місцевості» · entities/combat · 🌳 · слот {defense: table}.
+  - `+hit-chance` «Шанс влучання» · entities/combat · 🌳 · слот {p_formula}.
+  - `+retaliation` «Відповідь на атаку» · entities/combat · 🌳.
+  - `+day-night-cycle` «Цикл дня і ночі з модифікаторами» · game-logic/difficulty · ☘️ · слот {phases: 6}.
   - `+pilot-xp-skills` (вже запропоновано в Into the Breach) — XP за бій/вбивство, рівні, AMLA.
-  - `+recruit-from-base` «Найм на базі» · game-logic/economy · 📎 · слот {where: keep+castle}.
-  - `+capture-income` «Захоплювані точки доходу» · game-logic/economy · 📎 · слот {income, heal}.
+  - `+recruit-from-base` «Найм на базі» · game-logic/economy · 🌳 · слот {where: keep+castle}.
+  - `+capture-income` «Захоплювані точки доходу» · game-logic/economy · 🌳 · слот {income, heal}.
   - `+status-effects` «Статуси з тривалістю» · entities/state · 🥉 · слот {list} — poison, slow (дитина `temporary-modes`).
   - `+fog-of-war` «Туман війни» · interface/render · 🥉 · слот {mode: fog|shroud}.
-  - `+leader-death-lose` «Загибель лідера» · game-logic/lose · 🌱.
-  - `+turn-limit-lose` «Ліміт ходів» · game-logic/lose · 🌱 · слот {turns}.
+  - `+leader-death-lose` «Загибель лідера» · game-logic/lose · ☘️.
+  - `+turn-limit-lose` «Ліміт ходів» · game-logic/lose · ☘️ · слот {turns}.
   - `+damage-forecast` «Прогноз бою» · interface/hud · 🥈 — розподіл HP і шанс загибелі.
 
 ## Пропозиції до словників

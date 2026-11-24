@@ -132,12 +132,12 @@ Factorio без бою, руди й крафтових дерев: будівл�
 - Puzzle DLC — перехід у `thinky`: обмежене поле, задані джерела, ціль — точна форма.
 
 ## Цікавинки для курсу
-- Рядок-код форми (`CuCuCuCu`, `RbRb----`, шари через `:`) + парсер/валідатор (1–4 шари, ≥1 непорожня чверть на шар) — 🌱.
-- Операції над формою як чисті функції: cut / rotate CW / CCW / 180 / paint / paint-quad — 📎 (масив 4 чвертей × шари; ідеально під unit-тести).
+- Рядок-код форми (`CuCuCuCu`, `RbRb----`, шари через `:`) + парсер/валідатор (1–4 шари, ≥1 непорожня чверть на шар) — ☘️.
+- Операції над формою як чисті функції: cut / rotate CW / CCW / 180 / paint / paint-quad — 🌳 (масив 4 чвертей × шари; ідеально під unit-тести).
 - Стекер з «падінням» верхньої форми до найближчої чверті і обрізанням до 4 шарів — 🥉 (нетривіальний мінімум розриву по чвертях).
-- Змішування кольорів як бітове OR над RGB — 🌱 (таблиця 8×8 з однієї операції).
+- Змішування кольорів як бітове OR над RGB — ☘️ (таблиця 8×8 з однієї операції).
 - Конвеєр + засмічення: машина з двома виходами стоїть, якщо будь-який вихід зайнятий; затор біжить назад — 🥉.
-- Ціль рівня по кількості та по пропускній здатності (предмети/с за вікном часу) — 📎.
+- Ціль рівня по кількості та по пропускній здатності (предмети/с за вікном часу) — 🌳.
 - Шар дротів: сигнали-значення (форма/колір/0-1), гейти, фільтр, віртуальні процесори — 🥈.
 - Розвʼязувач «яка послідовність операцій дає цільову форму з родовищ» — 🥇 (пошук у просторі форм).
 
@@ -145,11 +145,11 @@ Factorio без бою, руди й крафтових дерев: будівл�
 - Є: `row-conveyor` · `multi-cell-size` (машини ширші за клітину) · `orientation-state` (напрям будівлі) · `path-drawing` (drag конвеєра) · `cell-click` + `hover-highlight` · `teleport-pair` (тунель) · `button-toggle` (важіль) · `impassable-cells` (блок у пазлі) · `collect-quota` (ціль HUB) · `sequential-levels` + `level-unlock` · `in-round-upgrades` + `round-currency` (форми = валюта апгрейдів) · `save-game` + `save-autosave` · `field-scaling` · `game-settings` · `in-game-editor` + `level-exchange` (Puzzle DLC) · `state-as-data` · `game-loop`.
 - Перевикористано: `+entity-rotate`, `+underground-link`, `+splitter-balance`, `+overflow-gate` (склад), `+item-filter-sort`, `+color-mixing`, `+blueprint-ghost`, `+logic-circuit-wiring`, `+overlay-view` (шар дротів), `+drag-build-line`.
 - **Нема** → пропозиції карток:
-  - `+shape-code-string` «Предмет як рядок-код структури» · code/architecture · 🌱 · слоти {alphabet, layers}.
-  - `+quadrant-shape-ops` «Операції над формою з чвертей: різати, крутити, фарбувати» · entities/state · 📎.
+  - `+shape-code-string` «Предмет як рядок-код структури» · code/architecture · ☘️ · слоти {alphabet, layers}.
+  - `+quadrant-shape-ops` «Операції над формою з чвертей: різати, крутити, фарбувати» · entities/state · 🌳.
   - `+layer-stack-drop` «Складання шарів з падінням до опори» · entities/state · 🥉.
-  - `+throughput-goal` «Ціль — N предметів за секунду» · game-logic/win · 📎.
-  - `+clog-on-full-output` «Машина стоїть, якщо вихід зайнятий» · entities/interact · 📎.
+  - `+throughput-goal` «Ціль — N предметів за секунду» · game-logic/win · 🌳.
+  - `+clog-on-full-output` «Машина стоїть, якщо вихід зайнятий» · entities/interact · 🌳.
 
 ## Пропозиції до словників
 - `+effect:paint_item(item, color)` — фарбування предмета (не клітини: `paint` у словнику — для клітин).

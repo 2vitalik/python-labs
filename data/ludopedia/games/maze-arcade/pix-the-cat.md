@@ -115,21 +115,21 @@ Pix рухається безперервно, гравець лише пове�
 - **Осі варіацій:** хвіст — вантаж для здачі / квота без здачі / тіло-перешкода · рух — безперервний / ковзання до стіни · перехід рівнів — ворота у вкладений рівень / окремий екран · кара за помилку — втрата хвоста й комбо / кінець забігу.
 
 ## Цікавинки для курсу
-- Хвіст-черга з каченят, що здаються в кола: змійка, яка не лише росте, а й розвантажується — 📎.
+- Хвіст-черга з каченят, що здаються в кола: змійка, яка не лише росте, а й розвантажується — 🌳.
 - Вкладені рівні з «зануренням» камери: наступний рівень намальований усередині клітини-воріт поточного — 🥈 (рекурсивний рендер і плавний зум).
-- Fever за серію без помилок: тимчасовий режим, який вмикає не предмет, а комбо — 📎.
+- Fever за серію без помилок: тимчасовий режим, який вмикає не предмет, а комбо — 🌳.
 - Laboratory: ковзання до стіни + підрахунок ходів + умова «збери все перед здачею» — 🥉 з BFS-розвʼязувачем на мінімум ходів 🥇.
 - Привид найкращого забігу (запис вводу по тіках і відтворення поверх гри) — 🥉.
-- Arena: яйця як набої з того самого підбирання — 📎.
+- Arena: яйця як набої з того самого підбирання — 🌳.
 
 ## Мапа на каталог
 - Є: `move-auto` · `body-queue` · `self-collision` + `no-moves-left` (пастка хвостом) · `item-pickup` · `collect-quota` (Nostalgia) · `enemy-patrol` · `temporary-modes` (Fever) · `combo-multiplier` · `teleport-pair` (портали) · `time-out` · `progress-acceleration` · `sequential-levels` · `inertia-slide` + `move-counter` (Laboratory) · `level-bank` + `puzzle-select` · `mode-select` · `level-unlock` · `projectile-shot` (Arena) · `score-records` + `leaderboard` · `achievements-window` · `game-screen` · `end-screen` · `background-music`.
 - **Нема** → пропозиції карток:
-  - `+deliver-tail-to-goal` «Здати хвіст-вантаж у клітини-цілі» · entities/interact · 📎 · слот {all_at_once: false}.
+  - `+deliver-tail-to-goal` «Здати хвіст-вантаж у клітини-цілі» · entities/interact · 🌳 · слот {all_at_once: false}.
   - `+nested-level-gate` «Ворота у вкладений наступний рівень» · levels/progression · 🥈 · слот {zoom: true}.
-  - `+fever-mode` «Fever за серію без помилок» · game-logic/score · 📎 · слот {threshold}.
+  - `+fever-mode` «Fever за серію без помилок» · game-logic/score · 🌳 · слот {threshold}.
   - `+score-driven-speed`, `+score-attack-timer` (є в Pac-Man CE) — тут швидкість від комбо.
-  - `+collect-before-deliver` «Здача лише після збору всього» · game-logic/lose · 🌱.
+  - `+collect-before-deliver` «Здача лише після збору всього» · game-logic/lose · ☘️.
   - `+ghost-run` «Привид найкращого забігу» · interface/results · 🥉.
   - `+bonus-objectives` (є пропозиція) — місії режимів.
   - `+player-elimination` (є пропозиція) — Arena до останнього.

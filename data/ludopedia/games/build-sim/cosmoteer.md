@@ -121,25 +121,25 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Екіпаж-носій: черга задач «джерело → споживач» по BFS коридорами; темп = довжина шляху — 🥈.
 - Розпад корабля: після знищення клітини — компоненти звʼязності (flood fill) стають окремими тілами — 🥉.
-- Двигунний відсік: бонус кожному прилеглому модулю — 📎.
+- Двигунний відсік: бонус кожному прилеглому модулю — 🌳.
 - Пожежа й тепло як клітинний автомат з шансом поширення і згасанням — 🥉.
-- Реактор S/M/L: «батарей за рейс» замість потужності — гра з логістикою — 🌱.
-- Дахові модулі блокують дуги одне одному — 📎.
-- Захоплення уламка через шлюз — зміна власника сутності — 🌱.
+- Реактор S/M/L: «батарей за рейс» замість потужності — гра з логістикою — ☘️.
+- Дахові модулі блокують дуги одне одному — 🌳.
+- Захоплення уламка через шлюз — зміна власника сутності — ☘️.
 
 ## Мапа на каталог
 - Є: `multi-cell-size` · `orientation-state` · `impassable-cells` · `cursor-place` + `drag-drop-piece` + `hover-highlight` (редактор) · `hp-damage` (модулі) · `explode-area` (реактори) · `chain-detonation` (вибухи складів/фабрик) · `chase-bfs` (шляхи екіпажу) · `round-currency` (кредити) · `shop-window` · `ai-opponent` · `online-multiplayer` · `save-game` · `game-pause` · `coverage-area` (щит).
 - **Нема** → пропозиції карток:
   - `+crew-hauling` «Агенти несуть ресурс від джерела до споживача» · entities/move · 🥈.
-  - `+power-battery-delivery` «Енергія як фізичні батареї» · entities/state · 📎.
+  - `+power-battery-delivery` «Енергія як фізичні батареї» · entities/state · 🌳.
   - `+connectivity-split` «Обʼєкт розпадається за компонентами звʼязності» · entities/state · 🥉.
-  - `+module-targeting` «Ціль — окремий модуль ворога» · entities/combat · 📎.
-  - `+fire-spread` «Вогонь поширюється з шансом і гаситься агентами» · entities/state · 📎.
-  - `+armor-vs-shield` «Броня (HP за ціну) проти щита (купол, енергія)» · entities/combat · 📎.
-  - `+roof-layer-block` «Верхній шар блокує дуги» · entities/legality · 📎.
-  - `+derelict-capture` «Захоплення уламка» · entities/interact · 🌱.
-  - `+escalating-salary` «Кожен найманий дорожчий» · game-logic/economy · 🌱.
-  - `+overclock-mode` «Режим форсажу частини» · entities/state · 🌱.
+  - `+module-targeting` «Ціль — окремий модуль ворога» · entities/combat · 🌳.
+  - `+fire-spread` «Вогонь поширюється з шансом і гаситься агентами» · entities/state · 🌳.
+  - `+armor-vs-shield` «Броня (HP за ціну) проти щита (купол, енергія)» · entities/combat · 🌳.
+  - `+roof-layer-block` «Верхній шар блокує дуги» · entities/legality · 🌳.
+  - `+derelict-capture` «Захоплення уламка» · entities/interact · ☘️.
+  - `+escalating-salary` «Кожен найманий дорожчий» · game-logic/economy · ☘️.
+  - `+overclock-mode` «Режим форсажу частини» · entities/state · ☘️.
   - `+thrust-from-layout` «Рух і поворот із розташування двигунів» · entities/move · 🥇.
   - Повтори: `+job-priority-grid`, `+ammo-feed`, `+adjacency-buff`, `+heat-diffusion`, `+blueprint-ghost`.
 

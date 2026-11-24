@@ -100,24 +100,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Лабіринт + інтерпретатор дерева блоків (послідовність, цикл, if, if-else) — 🥉.
-- Бюджет блоків з лічильником «лишилось» — 🌱.
-- Ліміт кроків як захист від нескінченного циклу (TIMEOUT) — 🌱.
-- Контекстні підказки за аналізом програми («цикл не використано») — 📎.
+- Бюджет блоків з лічильником «лишилось» — ☘️.
+- Ліміт кроків як захист від нескінченного циклу (TIMEOUT) — ☘️.
+- Контекстні підказки за аналізом програми («цикл не використано») — 🌳.
 - Згенерований текстовий код із блоків (blocks → JavaScript) — 🥈.
 - Генерація лабіринтів, де алгоритм «правої руки» працює (без островів) — 🥇.
-- Скіни з різними анімаціями аварії — 📎.
+- Скіни з різними анімаціями аварії — 🌳.
 
 ## Мапа на каталог
 - Є в каталозі: `command-program` ↔ програма з блоків; `sensor-predicates` ↔ «шлях попереду/ліворуч/праворуч»; `step-execution` ↔ підсвітка блоку; `code-editor-window` ↔ toolbox + робоча область; `drag-drop-piece` ↔ перетягування блоків; `impassable-cells` ↔ стіни; `reach-exit` ↔ фініш; `sequential-levels`/`level-unlock`; `game-screen`, `end-screen`, `help-window`, `tutorial-window`; `avatar-picker` ↔ вибір персонажа; `language-picker`.
 - **Нема** → пропозиції карток:
   - `+block-programming` «Програма з блоків-пазлів (Blockly)» · game-logic/program · 🥈.
-  - `+block-budget` «Ліміт блоків з лічильником» · game-logic/constraints · 🌱.
-  - `+repeat-until-goal` «Цикл "повторювати, доки не фініш"» · game-logic/program · 🌱.
-  - `+relative-turn-commands` «Відносні повороти ліво/право» · entities/move · 🌱.
-  - `+step-limit-timeout` «Ліміт кроків виконання → таймаут» · game-logic/program · 🌱.
-  - `+crash-animation` «Анімація аварії об стіну» · interface/graphics · 📎.
+  - `+block-budget` «Ліміт блоків з лічильником» · game-logic/constraints · ☘️.
+  - `+repeat-until-goal` «Цикл "повторювати, доки не фініш"» · game-logic/program · ☘️.
+  - `+relative-turn-commands` «Відносні повороти ліво/право» · entities/move · ☘️.
+  - `+step-limit-timeout` «Ліміт кроків виконання → таймаут» · game-logic/program · ☘️.
+  - `+crash-animation` «Анімація аварії об стіну» · interface/graphics · 🌳.
   - `+generated-code-view` «Показ коду, згенерованого з блоків» · interface/menus · 🥈.
-  - `+ideal-block-count` «М'яке обмеження: ідеальна кількість блоків» · game-logic/score · 🌱.
+  - `+ideal-block-count` «М'яке обмеження: ідеальна кількість блоків» · game-logic/score · ☘️.
 
 ## Пропозиції до словників
 - `+cond:path(dir)` — у відносному напрямку вільна клітина (isPathForward/Left/Right/Backward); коротше за `free(cell(dir))`.

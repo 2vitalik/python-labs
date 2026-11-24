@@ -106,23 +106,23 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Валідація кімнати: прямокутник ≥ мін. розміру + набір обовʼязкових обʼєктів + enclosed/indoors → список нестач — 🥉 (предикат над регіоном, дані з таблиці).
 - Сектори як flood fill від стін і дверей, з особливими станами «немає дверей» / «не замкнено» — 🥉.
-- Двері з таблицею доступу (тип дверей × роль агента × режим) — 📎 (`key-and-door` узагальнено).
+- Двері з таблицею доступу (тип дверей × роль агента × режим) — 🌳 (`key-and-door` узагальнено).
 - Погодинний розклад: категорія × година → активність → цільова кімната; агенти переходять при зміні години — 🥈 (планувальник + пошук шляху).
 - Мережі струму й води: звʼязність від джерела, ліміт потужності, вимикачі — 🥈 (з `+fluid-network`).
 - Черга робіт для робітників: план → доставка → будівництво — 🥈.
-- Лінки «пульт → двері/камери» з напрямком керування — 📎.
+- Лінки «пульт → двері/камери» з напрямком керування — 🌳.
 
 ## Мапа на каталог
 - Є: `multi-cell-size` (обʼєкти й фундаменти N×M) · `impassable-cells` (стіни) · `cell-click` · `drag-drop-piece` · `hover-highlight` · `key-and-door` (двері за ролями) · `round-currency` · `game-pause` · `save-game` · `game-loop` · `state-as-data` · `field-scaling` · `minimap-radar` (?) · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+room-requirements` «Кімната = регіон із вимогами» · game-logic/constraints · 🥉 · слоти {min_size, required_objects, enclosed, indoors} — Two Point, ONI, RimWorld.
-  - `+zone-paint` «Розфарбувати клітини як зону/кімнату» · interface/input · 🌱 — drag-прямокутник позначки.
+  - `+zone-paint` «Розфарбувати клітини як зону/кімнату» · interface/input · ☘️ — drag-прямокутник позначки.
   - `+sector-flood-fill` «Області, замкнені стінами й дверима» · game-logic · 🥉.
   - `+hourly-schedule` «Розклад за годинами для груп агентів» · game-logic · 🥈 · слоти {groups, activities}.
-  - `+door-access-rules` «Таблиця доступу дверей за роллю» · entities/interact · 📎 — дитина `key-and-door`.
-  - `+wire-link` «Логічне зʼєднання обʼєктів» · entities/interact · 📎 (пульт→серво; також Terraria-дроти).
+  - `+door-access-rules` «Таблиця доступу дверей за роллю» · entities/interact · 🌳 — дитина `key-and-door`.
+  - `+wire-link` «Логічне зʼєднання обʼєктів» · entities/interact · 🌳 (пульт→серво; також Terraria-дроти).
   - `+job-queue` «Черга робіт для агентів-будівельників» · game-logic · 🥈 (RimWorld, DF, ONI).
-  - `+room-grading` «Оцінка якості кімнати за обʼєктами» · game-logic/score · 📎.
+  - `+room-grading` «Оцінка якості кімнати за обʼєктами» · game-logic/score · 🌳.
   - `+fluid-network` (Factorio) — труби й кабелі; `+coverage-area` (камера CCTV, зона поста); `+drag-build-line`; `+entity-rotate` — повторно.
 
 ## Пропозиції до словників

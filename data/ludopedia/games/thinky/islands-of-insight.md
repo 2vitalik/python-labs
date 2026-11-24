@@ -104,18 +104,18 @@ date: 2026-11-09
 - Перевірка «клітина однакова в усіх розвʼязках» (underclued) — 🥇: потрібен перебір розвʼязків або SAT.
 - Генератор процедурних сіток з контролем складності й оновленням — 👑.
 - Правило симетрії Galaxies для області — 🥉.
-- Словник правил, що поповнюється, коли гравець їх зустрічає — 📎.
-- Дерево вмінь за валюту — 📎.
+- Словник правил, що поповнюється, коли гравець їх зустрічає — 🌳.
+- Дерево вмінь за валюту — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ фарбування; `satisfy-constraints`, `completion-detection`, `markup-validity`; `connectivity-check` ↔ море Nurikabe; `line-sum-clue` ↔ Viewpoint-числа (лічба по лініях); `unique-puzzle-generation` + `difficulty-rating` ↔ процедурні пазли; `codex-window` ↔ вкладка правил; `map-window`; `player-camera`; `save-progress`; `background-music`.
 - **Нема** → пропозиції карток:
   - `+underclued-grid` «Кілька розвʼязків: зараховується лише спільне» · game-logic/constraints · 🥇.
-  - `+rule-discovery` «Правило не пояснено — виводиться з простих прикладів» · levels/progression · 📎.
+  - `+rule-discovery` «Правило не пояснено — виводиться з простих прикладів» · levels/progression · 🌳.
   - `+open-world-puzzles` «Пазли розкидані у відкритому світі» · levels/progression · 🥉.
   - `+puzzle-refresh` «Розвʼязані пазли періодично замінюються новими» · levels/generation · 🥉.
   - `+glide-traversal` «Планер/вміння руху як ключ до нових місць» · entities/move · 🥉.
-  - `+skill-tree` «Дерево вмінь за валюту» · game-logic/economy · 📎.
+  - `+skill-tree` «Дерево вмінь за валюту» · game-logic/economy · 🌳.
   - `+memory-grid`, `+music-grid` — варіанти сітки: правила з памʼяті / звукова доріжка · 🥉.
   - `+perspective-alignment` «Стати в точку, з якої малюнок складається» · 🥈 (3D-камера).
   - `+symmetry-regions` «Область симетрична відносно центру» (Galaxies) · game-logic/constraints · 🥉.

@@ -113,8 +113,8 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Вибух із «вмістом» 3×3, заданим рівнем (Yam-Yam) — 🥉: дані рівня керують результатом вибуху.
-- Магічна стіна як цикл перетворень камінь → смарагд → алмаз → камінь — 📎.
-- Горіх-контейнер: розкрити можна лише падінням каменя, вибух знищує вміст — 📎.
+- Магічна стіна як цикл перетворень камінь → смарагд → алмаз → камінь — 🌳.
+- Горіх-контейнер: розкрити можна лише падінням каменя, вибух знищує вміст — 🌳.
 - Колесо-приманка: глобальна зміна цілі ворогів на час — 🥉.
 - Кооператив на одному екрані з рівнями «лише для двох» — 🥈: два вводи, спільна камера, умова виходу обох.
 - Синхронний тік (усе рухається разом) проти скану BD — 🥉, якщо студент порівняє обидва.
@@ -123,10 +123,10 @@ date: 2026-11-02
 - Є: `move-4dir` · `gravity-fall` · `push-object` · `collect-quota` (вага алмаза 3) · `reach-exit` · `time-out` + `time-bonus` · `touch-death` · `environment-death` (кислота, камінь, крапля) · `player-death` · `chain-detonation` · `key-and-door` · `cell-transform` (магічна стіна) · `inventory-items` (динаміт, ключі) · `item-pickup` · `chase-player` (робот) · `impassable-cells` · `event-points` · `sequential-levels` + `level-unlock` · `score-records` · `in-game-editor` (EM2) · `status-panel` + `goal-counter`.
 - **Нема** → пропозиції карток:
   - `+explosion-content` «Вибух у заданий вміст» · entities/combat · 🥉 · слот {content: 3×3 map} — Yam-Yam, жук.
-  - `+crack-open` «Контейнер розкривається ударом» · entities/interact · 📎 — горіх.
-  - `+acid-pool` «Басейн, що знищує падаюче» · entities/interact · 🌱.
+  - `+crack-open` «Контейнер розкривається ударом» · entities/interact · 🌳 — горіх.
+  - `+acid-pool` «Басейн, що знищує падаюче» · entities/interact · ☘️.
   - `+lure-switch` «Приманка змінює ціль ворогів на час» · entities/move · 🥉 · слот {duration}.
-  - `+pass-through-door` «Двері, крізь які проходять на клітину далі» · entities/legality · 📎 — дитина `key-and-door`.
+  - `+pass-through-door` «Двері, крізь які проходять на клітину далі» · entities/legality · 🌳 — дитина `key-and-door`.
   - `+shared-screen-coop` «Два гравці, одна камера» · game-logic/opponent · 🥈.
   - `+dig-terrain`, `+roll-off-rounded`, `+explode-3x3`, `+wall-follower`, `+expanding-wall` — повтор з Boulder Dash.
 

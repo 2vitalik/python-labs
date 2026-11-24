@@ -116,19 +116,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Палітра патернів з RLE, «привид» з поворотом Q/E і перевіркою «в радіусі своєї території, не на чужій» — 🥉.
-- Ціна за формулою base + mult · клітин і стадії відкриття за категорією й розміром — 🌱.
+- Ціна за формулою base + mult · клітин і стадії відкриття за категорією й розміром — ☘️.
 - Шар території: клейм відбитку + гало, клеймлення навколо живих, вигасання без утримання, «дозрівання» для доходу — 🥈.
-- Залізо з клітин, що вмирають біля жили, і приручення диких істот накриттям територією — 📎 кожне.
+- Залізо з клітин, що вмирають біля жили, і приручення диких істот накриттям територією — 🌳 кожне.
 - Детермінований тік + запис лише дій гравців → повтор і посилання-реплей; «may desync» при іншій логіці ботів — 🥈.
 - Евристичний бот (settle / expand frontier / defend with bomb) і пісочниця для ботів студентів з бюджетом обчислень — 🥇.
-- Виклики «N % до покоління T» з наборами-заборонами категорій — 📎.
+- Виклики «N % до покоління T» з наборами-заборонами категорій — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` + `cursor-place` ↔ розміщення · `piece-rotate-flip` ↔ Q/E · `keyboard-controls` · `game-loop` + `game-pause` · `round-currency` ↔ біомаса · `spawner-entity` ↔ турелі · `wrap-edges` ↔ тор · `ai-opponent` + `realtime-ai` ↔ боти · `online-multiplayer` + `lobby-window` · `mode-select` · `help-window` + `codex-window` ↔ вікі «Life forms» · `settings-window` · `achievements-window` ↔ Trophies · `end-screen` · `stats-window` · `code-editor-window` ↔ Bot Lab · `message-log` ↔ Events · `objective-text` · `status-panel` · `field-scaling` + `player-camera` · `replay` · `share-result` · `seed-share` · `state-as-data`.
 - **Нема** → пропозиції карток:
   - `+pattern-as-unit` «Патерн автомата як юніт/будівля з ціною, відбитком і стадією» · entities · 🥉 · слоти {category, cost_formula}.
-  - `+death-yield-mining` «Ресурс з клітин, що вмирають біля жили» · game-logic/economy · 📎.
-  - `+taming-by-territory` «Нейтральна сутність переходить до того, чия територія її накрила» · entities/interact · 📎.
+  - `+death-yield-mining` «Ресурс з клітин, що вмирають біля жили» · game-logic/economy · 🌳.
+  - `+taming-by-territory` «Нейтральна сутність переходить до того, чия територія її накрила» · entities/interact · 🌳.
   - `+bot-scripting` «Користувацькі боти: API, бюджет обчислень, журнал» · game-logic/opponent · 🥇.
   - `+deterministic-lockstep` «Детермінований тік: мультиплеєр і повтор через лише дії» · code/architecture · 🥈.
   - Перевикористано: `+cellular-automaton-rule`, `+pattern-library`, `+territory-capture`, `+territory-by-presence`.

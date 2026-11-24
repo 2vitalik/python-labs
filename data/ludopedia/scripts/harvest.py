@@ -47,7 +47,7 @@ def tokens(games, sec, known):
 
 def cards(games):
     rows = defaultdict(list)  # slug -> [(title, zone, coin, game)]
-    pat = re.compile(r"`\+([a-z0-9-]+)`\s*«([^»]*)»\s*·\s*([a-z-]+/[a-z-]+|[a-z-]+)\s*·\s*([🌱📎🥉🥈🥇👑]|без монетки|—)?")
+    pat = re.compile(r"`\+([a-z0-9-]+)`\s*«([^»]*)»\s*·\s*([a-z-]+/[a-z-]+|[a-z-]+)\s*·\s*(☘️|[🌳🥉🥈🥇👑]|без монетки|—)?")
     for g in games:
         for line in section(g["_body"], SEC["map"]).splitlines():
             for m in pat.finditer(line):

@@ -142,9 +142,9 @@ date: 2026-11-02
 - Позначка клітин → черга робіт → імпи беруть найближче досяжне завдання (BFS, пріоритети) — 🥇 (планувальник задач для рою).
 - Захоплення підлоги лише суміжно з власною + перефарбування чужої — 🥉 (flood-подібне зростання території).
 - Ефективність кімнати як сума балів 8 сусідів по периметру — 🥈 (обхід периметра зони, злиття сусідніх кімнат в одну).
-- Кімнати приваблюють види істот за вимогами (набір кімнат × розміри) — 📎 (таблиця правил).
+- Кімнати приваблюють види істот за вимогами (набір кімнат × розміри) — 🌳 (таблиця правил).
 - Рука зла: підняти/кинути лише на власну клітину, ляпас = прискорення ціною HP — 🥉.
-- Пастка-валун: котиться коридором до упору й вбиває всіх — 📎 (ковзання + `touch-death`).
+- Пастка-валун: котиться коридором до упору й вбиває всіх — 🌳 (ковзання + `touch-death`).
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` ↔ позначки · `impassable-cells` ↔ скеля/стіни · `floor-types` ↔ вода/лава/підлога · `enemy-waves` + `spawn-points` ↔ герої з воріт · `hp-damage` · `melee-vs-ranged` · `round-currency` ↔ золото · `temporary-modes` ↔ ляпас/Speed · `chase-bfs` ↔ герої до Серця, імпи до роботи · `destroy-all-enemies` ↔ перемога · `level-select`/`level-unlock` ↔ мапа регіонів · `save-game` · `game-pause` · `minimap-radar` · `player-camera` · `ai-opponent` ↔ суперники-Хранителі.
@@ -154,17 +154,17 @@ date: 2026-11-02
   - `+adjacent-to-owned-rule` (є в корпусі) — захоплення лише поруч із власним.
   - `+room-painting` «Кімната = зафарбовані власні клітини одного типу; сусідні зливаються» · entities/state · 🥉.
   - `+room-efficiency` «Ефективність кімнати від периметра (стіни, двері)» · game-logic/economy · 🥈 · слот {weights}.
-  - `+room-attracts-units` «Кімнати приваблюють види юнітів» · entities/spawn · 📎 · слот {requirements}.
+  - `+room-attracts-units` «Кімнати приваблюють види юнітів» · entities/spawn · 🌳 · слот {requirements}.
   - `+worker-job-queue` «Черга робіт для робітників з пріоритетами» · entities/move · 🥇.
-  - `+wall-fortify` «Робітник укріплює стіну поруч із власним» · entities/interact · 🌱.
+  - `+wall-fortify` «Робітник укріплює стіну поруч із власним» · entities/interact · ☘️.
   - `+hand-pickup-drop` «Рука бере юніта й кидає на дозволену клітину» · interface/input · 🥉.
-  - `+slap-boost` «Ляпас: швидше ціною HP» · entities/state · 🌱.
+  - `+slap-boost` «Ляпас: швидше ціною HP» · entities/state · ☘️.
   - `+unit-needs-upkeep` «Юніт має потреби: їжа, сон, платня; злий — іде» · entities/state · 🥈.
   - `+possess-unit` «Вселитись у юніта: пряме керування» · interface/input · 🥉.
-  - `+blueprint-build` «Креслення на клітині, робітник добудовує» · entities/spawn · 📎.
-  - `+convert-prisoner` «Полонений ворог переходить на твій бік» · entities/interact · 📎.
-  - `+sacrifice-recipe` «Жертва в храмі за рецептом» · entities/interact · 📎.
-  - `+research-unlock` «Дослідження відкриває кімнати/заклинання» · game-logic/economy · 📎.
+  - `+blueprint-build` «Креслення на клітині, робітник добудовує» · entities/spawn · 🌳.
+  - `+convert-prisoner` «Полонений ворог переходить на твій бік» · entities/interact · 🌳.
+  - `+sacrifice-recipe` «Жертва в храмі за рецептом» · entities/interact · 🌳.
+  - `+research-unlock` «Дослідження відкриває кімнати/заклинання» · game-logic/economy · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:payday` — періодична подія виплат (варіант `schedule`, але з економікою).

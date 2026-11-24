@@ -103,26 +103,26 @@ date: 2026-11-09
 - **Осі варіацій:** правила героя (навички від вживання / класи і рівні); магія (руни / заучування / мана); карта (малювати самому / автокарта); бій (real-time / покроковий у GBA).
 
 ## Цікавинки для курсу
-- Перенесення настільних правил (раса × клас × атрибути) у дані — 📎 (таблиці обмежень і модифікаторів).
-- Заучування заклинань на привалі: слоти за рівнем, витрата при касті — 📎.
-- Камʼяні ключі-портали: 7 типів ключа, кожен відкриває свій портал — 🌱.
-- Загін 2×2: передній ряд бʼє впритул, задній — заклинання і дальня зброя — 📎.
-- Плити, кнопки й ілюзорні стіни як «скриптовані» перемикачі рівня — 📎.
+- Перенесення настільних правил (раса × клас × атрибути) у дані — 🌳 (таблиці обмежень і модифікаторів).
+- Заучування заклинань на привалі: слоти за рівнем, витрата при касті — 🌳.
+- Камʼяні ключі-портали: 7 типів ключа, кожен відкриває свій портал — ☘️.
+- Загін 2×2: передній ряд бʼє впритул, задній — заклинання і дальня зброя — 🌳.
+- Плити, кнопки й ілюзорні стіни як «скриптовані» перемикачі рівня — 🌳.
 - Імпорт загону в наступну гру — 🥉 (серіалізація стану героїв між програмами).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `orientation-state` · `impassable-cells` · `key-and-door` · `button-toggle` (кнопки, плити) · `teleport-pair` (портали) · `hp-damage` · `inventory` · `inventory-items` · `inventory-limit` · `item-pickup` · `hunger-clock` · `status-effects` (отрута, параліч (?)) · `unit-xp-skills` · `melee-vs-ranged` · `projectile-shot` · `chase-player` · `stairs-levels` · `save-game` · `player-death` · `party-switch` (вибір героя для дії) · `character-select` · `drag-drop-piece` · `gui-render` · `player-camera`.
 - **Нема** → пропозиції карток (частина вже з DM/Grimrock):
   - `+first-person-grid`, `+party-formation`, `+two-hand-slots`, `+pressure-plate` — як у DM/Grimrock.
-  - `+rule-system-import` «Правила настільної RPG як дані» · game-logic/rules · 📎.
-  - `+class-race-matrix` «Дозволені пари раса × клас, мультиклас» · entities/state · 📎.
-  - `+spell-memorize-rest` «Заклинання заучуються на привалі, витрачаються на касті» · entities/state · 📎 · слоти {slots_per_level}.
-  - `+camp-menu` «Табір: відпочинок, заучування, збереження» · interface/menus · 🌱.
-  - `+stone-portal-keys` «Типізовані ключі до порталів-телепортів» · entities/interaction · 🌱.
+  - `+rule-system-import` «Правила настільної RPG як дані» · game-logic/rules · 🌳.
+  - `+class-race-matrix` «Дозволені пари раса × клас, мультиклас» · entities/state · 🌳.
+  - `+spell-memorize-rest` «Заклинання заучуються на привалі, витрачаються на касті» · entities/state · 🌳 · слоти {slots_per_level}.
+  - `+camp-menu` «Табір: відпочинок, заучування, збереження» · interface/menus · ☘️.
+  - `+stone-portal-keys` «Типізовані ключі до порталів-телепортів» · entities/interaction · ☘️.
   - `+party-import` «Перенесення загону в наступну гру» · persistence/save · 🥉.
-  - `+npc-recruit` «NPC приєднується до загону» · entities/party · 📎.
-  - `+illusory-wall` «Стіна, що проходиться» · entities/collision · 🌱.
-  - `+level-special-quest` «Прихований квест рівня з бонусом досвіду» · levels/progression · 🌱.
+  - `+npc-recruit` «NPC приєднується до загону» · entities/party · 🌳.
+  - `+illusory-wall` «Стіна, що проходиться» · entities/collision · ☘️.
+  - `+level-special-quest` «Прихований квест рівня з бонусом досвіду» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:rest(party)` — загін відпочиває (відновлення, заучування).

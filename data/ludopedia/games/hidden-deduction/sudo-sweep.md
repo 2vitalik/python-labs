@@ -84,19 +84,19 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Два поля з відображенням «клітина ↔ сектор» і спільна перевірка перемоги — 🥉.
-- Генерація: бектрекінг судоку → розкладка мін за цифрами — 📎.
-- Авто-акорд після кожного кліку (`flags == number`) — 🌱.
-- Цифра по колу ЛКМ/ПКМ без клавіатури — 🌱.
+- Генерація: бектрекінг судоку → розкладка мін за цифрами — 🌳.
+- Авто-акорд після кожного кліку (`flags == number`) — ☘️.
+- Цифра по колу ЛКМ/ПКМ без клавіатури — ☘️.
 - Генератор без 50/50: перевіряти спільний солвер двох пазлів — 👑 (автор визнає, що 50/50 лишились).
 
 ## Мапа на каталог
 - Є: `cell-click` · `chord-click` ↔ авто-акорд · `flood-reveal` · `neighbor-count-clue` · `markup-validity` ↔ судоку · `satisfy-constraints` + `completion-detection` ↔ подвійна перевірка · `difficulty-levels` + `field-size-picker` ↔ пресети · `dot-mark` ↔ «?» · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+linked-puzzles` «Два пазли, що розвʼязують один одного» · game-logic/constraints · 🥉.
-  - `+region-mine-count` «Регіон із заданою кількістю цілей» · game-logic/constraints · 🌱.
-  - `+auto-chord` «Акорд спрацьовує сам після кліку» · interface/input · 🌱.
-  - `+cycle-digit-click` «ЛКМ/ПКМ крутять значення клітини по колу» · interface/input · 🌱.
-  - `+elapsed-timer` «Секундомір від першого кліку» · interface/hud · 🌱.
+  - `+region-mine-count` «Регіон із заданою кількістю цілей» · game-logic/constraints · ☘️.
+  - `+auto-chord` «Акорд спрацьовує сам після кліку» · interface/input · ☘️.
+  - `+cycle-digit-click` «ЛКМ/ПКМ крутять значення клітини по колу» · interface/input · ☘️.
+  - `+elapsed-timer` «Секундомір від першого кліку» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+cond:count_in_region(zone, kind, op, n)` — кількість сутностей виду в регіоні/секторі.

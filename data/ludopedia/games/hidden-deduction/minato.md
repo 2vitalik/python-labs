@@ -100,22 +100,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Прокляття як модифікатори правил (сховати клітини, «шум» у числах, видалити 10 % клітин) поверх одного двіжка — 🥉.
-- Артефакт на зарядах з апгрейдом (активна здібність, що відкриває/замикає клітини) — 📎.
+- Артефакт на зарядах з апгрейдом (активна здібність, що відкриває/замикає клітини) — 🌳.
 - Реліквії як пасивні прапорці правил (Safe Start, Chord Nullifier, Flag Nullifier) — 🥉: система хуків на подіях.
-- Магазин з reroll і рідкістю предметів — 📎; клас, що відкривається за подвиг («8 rerollʼів») — 🌱.
-- Опція «вибухнула міна далі рахується в числах» — 🌱, гарний приклад налаштування правила.
+- Магазин з reroll і рідкістю предметів — 🌳; клас, що відкривається за подвиг («8 rerollʼів») — ☘️.
+- Опція «вибухнула міна далі рахується в числах» — ☘️, гарний приклад налаштування правила.
 - Мапа поверху з типами вузлів (челендж з умовою, вівтар-пастка, секрет) — 🥈.
 
 ## Мапа на каталог
 - Є: `cell-click` · `neighbor-count-clue` · `flood-reveal` (?) · `chord-click` ↔ акорд з урахуванням «замків» · `run-relics` ↔ реліквії · `inventory-items` ↔ consumables · `shop-between-levels` + `shop-catalog` ↔ магазин · `character-select` ↔ класи · `map-window` + `world-map` ↔ мапа поверху · `seed-share` ↔ seed у customize · `mode-select` + `difficulty-levels` ↔ Standard / Hard / no-flags · `player-death` ↔ серця · `fog-of-war` ↔ прокляття limited visibility · `leaderboard` · `achievements-window` · `tutorial-window` · `controls-remap` · `game-screen` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+rule-curse` «Прокляття: стадія з модифікатором правил» · game-logic/difficulty · 🥉 · слот {kind}.
-  - `+artifact-charges` «Активна здібність із зарядами й апгрейдом» · entities/state · 📎.
-  - `+shop-reroll` «Перекинути вітрину за плату» · game-logic/economy · 🌱.
-  - `+class-unlock-by-feat` «Клас відкривається за подвиг у забігу» · levels/progression · 🌱.
-  - `+challenge-stage` «Стадія з умовою: нагорода лише за виконання» · levels/progression · 📎.
-  - `+no-flags-mode` «Режим без прапорців» · game-logic/difficulty · 🌱.
-  - `+exploded-mine-counts` «Опція: підірвана міна лишається в числах» · game-logic/constraints · 🌱.
+  - `+artifact-charges` «Активна здібність із зарядами й апгрейдом» · entities/state · 🌳.
+  - `+shop-reroll` «Перекинути вітрину за плату» · game-logic/economy · ☘️.
+  - `+class-unlock-by-feat` «Клас відкривається за подвиг у забігу» · levels/progression · ☘️.
+  - `+challenge-stage` «Стадія з умовою: нагорода лише за виконання» · levels/progression · 🌳.
+  - `+no-flags-mode` «Режим без прапорців» · game-logic/difficulty · ☘️.
+  - `+exploded-mine-counts` «Опція: підірвана міна лишається в числах» · game-logic/constraints · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:stage_start` — початок стадії в забігу (момент накладання прокляття; ширше за `level_start`, бо стадія — частина поверху).

@@ -111,22 +111,22 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Валун провалюється на поверх нижче й стає стопом для льоду: два шари поля, зміна одного відкриває пазл іншого — 🥉 (два рівні + перерахунок графа зупинок).
-- Спінери + стоп-клітини: BFS по графу «клітина зупинки → клітина зупинки» — 📎.
-- Мережа телепортів-пар: граф кімнат, найкоротший шлях до лідера — 🌱.
-- Приховані перемикачі-пара зі скиданням (Vermilion): випадкова розстановка + перевірка сусідства — 📎.
-- Тренер з лінією зору: промінь до першої перешкоди щокроку — 🌱.
+- Спінери + стоп-клітини: BFS по графу «клітина зупинки → клітина зупинки» — 🌳.
+- Мережа телепортів-пар: граф кімнат, найкоротший шлях до лідера — ☘️.
+- Приховані перемикачі-пара зі скиданням (Vermilion): випадкова розстановка + перевірка сусідства — 🌳.
+- Тренер з лінією зору: промінь до першої перешкоди щокроку — ☘️.
 - Гейтинг світу здібностями: які клітини доступні з набором {Cut, Surf, Strength} — flood fill з масками — 🥉.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ крок; `push-object` ↔ валун; `inertia-slide` + `floor-types` ↔ лід; `stop-cell` ↔ стоп-клітина спінерів, валун-упор; `impassable-cells` ↔ скелі, дерева; `one-way-cell` ↔ уступи (?); `teleport` + `teleport-pair` ↔ плити Saffron; `button-toggle` ↔ статуї, кнопки під валун; `fill-hole` ↔ дірка засипана валуном; `stairs-levels` ↔ поверхи печер; `reach-exit` ↔ прохід; `inventory-items` ↔ Bag/HM; `line-of-sight-attack` ↔ тренер бачить; `player-camera` ↔ камера; `save-game` + `save-single-slot`.
 - **Нема** → пропозиції карток:
   - `+cross-floor-drop` «Обʼєкт провалюється на поверх нижче» · entities/interact · 🥉 · слоти {layer_map, keep_coords}.
-  - `+spinner-arrow` «Плитка примусового руху до стоп-клітини» · entities/move · 🌱 · слоти {dir}.
-  - `+hidden-switch-pair` «Прихований перемикач-пара зі скиданням» · entities/interact · 📎 · слоти {neighbor_rule}.
-  - `+invisible-floor` «Невидимий міст, зійшов — на старт» · entities/interact · 🌱.
-  - `+quiz-gate` «Ворота-вікторина: питання → прохід або штраф» · entities/interact · 🌱 · слоти {questions, penalty}.
-  - `+regrowing-obstacle` «Перешкода відновлюється після виходу з карти» · entities/state · 🌱.
-  - `+sight-line-ambush` «Ворог помічає на лінії зору й підходить» · entities/combat · 🌱 · слоти {range} (родич `line-of-sight-attack`).
+  - `+spinner-arrow` «Плитка примусового руху до стоп-клітини» · entities/move · ☘️ · слоти {dir}.
+  - `+hidden-switch-pair` «Прихований перемикач-пара зі скиданням» · entities/interact · 🌳 · слоти {neighbor_rule}.
+  - `+invisible-floor` «Невидимий міст, зійшов — на старт» · entities/interact · ☘️.
+  - `+quiz-gate` «Ворота-вікторина: питання → прохід або штраф» · entities/interact · ☘️ · слоти {questions, penalty}.
+  - `+regrowing-obstacle` «Перешкода відновлюється після виходу з карти» · entities/state · ☘️.
+  - `+sight-line-ambush` «Ворог помічає на лінії зору й підходить» · entities/combat · ☘️ · слоти {range} (родич `line-of-sight-attack`).
   - `+ability-gating` «Здібність відкриває тип клітин» · levels/progression · 🥉 · слоти {abilities, cell_types}.
   - Повтор корпусу: `+strength-gate`, `+room-memory`.
 

@@ -110,8 +110,8 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Автономні агенти «прямо, біля стіни праворуч» + стрілки на клітинах як непряме керування — 🥉.
-- Ліміт 3 стрілки з FIFO-витісненням найстарішої — 📎.
-- Знос стрілки: кіт у лоб зменшує її, другий удар знищує — 📎.
+- Ліміт 3 стрілки з FIFO-витісненням найстарішої — 🌳.
+- Знос стрілки: кіт у лоб зменшує її, другий удар знищує — 🌳.
 - Puzzle «розстав і запусти» з детермінованою симуляцією + перевірка розвʼязності в редакторі — 🥈.
 - Рулетка з 8 глобальних подій (помножити швидкість, переставити ракети, злива мишей) — 🥉.
 - Розвʼязувач пазла: перебір розстановок стрілок із симуляцією до стабільного стану — 🥇.
@@ -119,14 +119,14 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `move-auto` ↔ миші й коти · `turn-when-blocked` ↔ праворуч біля стіни · `cursor-place` ↔ стрілка під курсор · `timed-despawn` ↔ стрілки тануть · `speed-per-type` ↔ миші швидші · `spawn-points` ↔ люки · `environment-death` ↔ дірки · `all-on-targets` ↔ Puzzle · `collect-quota` ↔ «100 мишей» · `event-points` · `ai-opponent` + `realtime-ai` · `online-multiplayer` · `restart-level` · `level-bank` + `puzzle-select` · `in-game-editor` + `editor-map-check` + `level-exchange` · `mode-select` · `match-setup` · `lobby-window` · `game-screen` · `main-menu`.
 - **Нема** → пропозиції карток:
-  - `+direction-arrow-tile` «Стрілка на клітині розвертає того, хто став» · entities/interact · 📎 · слот {owner, lifetime, hp}.
-  - `+arrow-limit-fifo` «N поставлених одночасно, нова стирає найстарішу» · entities/legality · 🌱 · слот {n: 3}.
-  - `+arrow-wear` «Ворог зношує поставлений обʼєкт ударами» · entities/state · 📎 · слот {hits: 2}.
+  - `+direction-arrow-tile` «Стрілка на клітині розвертає того, хто став» · entities/interact · 🌳 · слот {owner, lifetime, hp}.
+  - `+arrow-limit-fifo` «N поставлених одночасно, нова стирає найстарішу» · entities/legality · ☘️ · слот {n: 3}.
+  - `+arrow-wear` «Ворог зношує поставлений обʼєкт ударами» · entities/state · 🌳 · слот {hits: 2}.
   - `+bonus-roulette` (повтор) — рулетка з 8 подій.
   - `+shared-field-versus` (повтор) — 4 гравці на одному полі.
-  - `+rocket-steal-share` «Ворог у базі забирає частку очок» · game-logic/score · 🌱 · слот {share: 1/3}.
+  - `+rocket-steal-share` «Ворог у базі забирає частку очок» · game-logic/score · ☘️ · слот {share: 1/3}.
   - `+place-then-run` «Розстав і запусти: ввід лише до старту симуляції» · game-logic/program · 🥉.
-  - `+taunt-button` «Дражнилка суперникові» · interface/input · 🌱.
+  - `+taunt-button` «Дражнилка суперникові» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+effect:steal_share` — забрати частку лічильника (кіт у ракеті → −⅓).

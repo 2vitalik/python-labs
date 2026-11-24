@@ -121,27 +121,27 @@ date: 2026-11-02
 - Родичі: Adventures of Lolo (ворог убиває по лінії погляду), Theseus and the Minotaur (два ходи ворога на один), Into the Breach (видимі наміри), Hoplite, шахові задачі; Helltaker (зважений бюджет ходів).
 
 ## Цікавинки для курсу
-- Поле-граф (вузли + ребра) замість сітки + рендер ліній — 📎; уся решта механік працює на «сусідах вузла».
+- Поле-граф (вузли + ребра) замість сітки + рендер ліній — 🌳; уся решта механік працює на «сусідах вузла».
 - Двофазний хід «гравець → усі вороги одночасно» з розвʼязанням зіткнень після фази — 🥉.
-- Типи ворогів як стан-машини (стоїть / патруль з розворотом / поворот / погоня) — 📎 кожен, 🥉 сімʼя.
+- Типи ворогів як стан-машини (стоїть / патруль з розворотом / поворот / погоня) — 🌳 кожен, 🥉 сімʼя.
 - Кидок-приманка: шум у вузлі змінює маршрути сусідніх ворогів — 🥉.
-- Перевдягання за кольором і укриття — `set_state` гравця, що вимикає перевірку ворога — 📎.
-- Бонус-цілі з зірками (портфель, без вбивств, ≤N ходів) і відкриття розділів за зірками — 📎.
+- Перевдягання за кольором і укриття — `set_state` гравця, що вимикає перевірку ворога — 🌳.
+- Бонус-цілі з зірками (портфель, без вбивств, ≤N ходів) і відкриття розділів за зірками — 🌳.
 - Розвʼязувач рівня з мінімумом ходів (BFS по стану «позиція 47 + стани всіх ворогів + предмети») — 🥈.
 
 ## Мапа на каталог
 - Є: `swipe-gestures` + `drag-drop-piece` ↔ свайп / drag на ПК; `piece-capture` ↔ вхід на вузол ворога; `touch-death` ↔ ворог на вузлі 47; `enemy-patrol` ↔ патрульні; `pattern-automaton` ↔ поворотні; `chase-player` ↔ собаки; `reach-exit` ↔ вихід; `key-and-door` + `item-pickup` ↔ ключі, предмети; `teleport-pair` ↔ люки; `projectile-shot` ↔ гвинтівка, спис; `telegraphed-intents` ↔ видимі напрямки ворогів; `level-select` + `level-unlock` ↔ коробки й рівні.
 - **Нема** → пропозиції карток:
-  - `+node-graph-field` «Поле-граф: вузли й лінії» · interface/render + entities/legality · 📎.
+  - `+node-graph-field` «Поле-граф: вузли й лінії» · interface/render + entities/legality · 🌳.
   - `+line-of-sight-attack` (вже пропонована Lolo) — охоронець/снайпер/змія убивають на лінії погляду.
   - `+enemy-phase-after-player` «Усі вороги ходять одночасно після гравця» · game-logic/opponent · 🥉.
   - `+noise-lure` «Приманка шумом» · entities/interact · 🥉 · слот {range}.
-  - `+disguise-pass` «Перевдягання: невидимість для свого кольору» · entities/state · 📎.
-  - `+hide-spot` «Клітина-укриття» · entities/interact · 🌱.
-  - `+bonus-objectives` «Бонус-цілі рівня» · game-logic/win · 📎 · слот {list}.
+  - `+disguise-pass` «Перевдягання: невидимість для свого кольору» · entities/state · 🌳.
+  - `+hide-spot` «Клітина-укриття» · entities/interact · ☘️.
+  - `+bonus-objectives` «Бонус-цілі рівня» · game-logic/win · 🌳 · слот {list}.
   - `+move-limit` (XOR, Helltaker) — тут як бонус «≤N ходів»; з Helltaker і XOR — третя гра.
-  - `+push-pull-pillar` «Колона: штовхати й тягти» · entities/legality · 📎 — Lara Croft GO; родич `+pull-object` Sokoban.
-  - `+crumbling-floor` «Плита, що тріскається від кроків» · entities/state · 📎 · слот {steps}.
+  - `+push-pull-pillar` «Колона: штовхати й тягти» · entities/legality · 🌳 — Lara Croft GO; родич `+pull-object` Sokoban.
+  - `+crumbling-floor` «Плита, що тріскається від кроків» · entities/state · 🌳 · слот {steps}.
 
 ## Пропозиції до словників
 - `+trigger:input` — свайп по лінії; `+trigger:turn_end` — фаза ворогів; `+trigger:line_of_sight` — снайпер/змія; `+trigger:adjacent` — 47 поруч з охоронцем.

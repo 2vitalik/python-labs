@@ -89,10 +89,10 @@ date: 2026-11-02
 - **Осі варіацій**: форма області (прямокутник / L / будь-яка / симетрична) · що несе число (площа / периметр / кількість) · скільки чисел на область (рівно 1 / ≥1) · ввід (межі / drag-прямокутник / заливка).
 
 ## Цікавинки для курсу
-- Ввід «перетягни прямокутник» з превʼю й очищенням внутрішніх меж — 📎 (картка `editor-draw-tools` — близький родич).
-- Перевірка «область — прямокутник» (bounding box = розмір компоненти) — 🌱.
-- Області з ребер через flood fill + «одне число, площа = N» — 📎 (є пропозиція `+region-size-check`).
-- Автозафарбування готового прямокутника — 🌱, гарний приклад позитивного фідбеку.
+- Ввід «перетягни прямокутник» з превʼю й очищенням внутрішніх меж — 🌳 (картка `editor-draw-tools` — близький родич).
+- Перевірка «область — прямокутник» (bounding box = розмір компоненти) — ☘️.
+- Області з ребер через flood fill + «одне число, площа = N» — 🌳 (є пропозиція `+region-size-check`).
+- Автозафарбування готового прямокутника — ☘️, гарний приклад позитивного фідбеку.
 - Розвʼязувач: кандидати для кожного числа + точне покриття (Algorithm X) — 🥇.
 - Генератор: випадково розрізати поле на прямокутники → поставити числа → перевірити унікальність; плюс Expansion factor — 👑.
 
@@ -100,9 +100,9 @@ date: 2026-11-02
 - Є: `markup-validity` ↔ коди помилок · `completion-detection`, `satisfy-constraints` · `cell-click` ↔ клік по ребру · `keyboard-controls` ↔ Return/Space/Escape · `editor-draw-tools` ↔ прямокутник drag-ом (той самий інструмент, але в грі) · `unique-puzzle-generation`, `level-solver`, `difficulty-levels`, `field-size-picker`, `game-settings` ↔ Custom · `import-open-formats` ↔ puzz.link URL.
 - Перевикористано: `+undo-redo`, `+seed-share`, `+edge-marking`, `+region-size-check`, `+solve-into-undo`.
 - **Нема** → пропозиції карток:
-  - `+drag-rectangle` «Ввід прямокутника перетягуванням» · interface/input · 📎 · слот {snap: corners|centres}.
-  - `+rect-shape-check` «Область має бути прямокутником» · game-logic/constraints · 🌱 · слот {shape: rect|square}.
-  - `+region-done-shade` «Зафарбувати правильно завершену область» · interface/hud · 🌱.
+  - `+drag-rectangle` «Ввід прямокутника перетягуванням» · interface/input · 🌳 · слот {snap: corners|centres}.
+  - `+rect-shape-check` «Область має бути прямокутником» · game-logic/constraints · ☘️ · слот {shape: rect|square}.
+  - `+region-done-shade` «Зафарбувати правильно завершену область» · interface/hud · ☘️.
   - `+grid-expansion-generation` «Генерація меншого поля з розтягуванням» · levels/generation · 🥈 · слот {factor}.
 
 ## Пропозиції до словників

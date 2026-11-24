@@ -112,27 +112,27 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Трасування постачання як BFS/Дейкстра з бюджетом очок від кількох джерел, рейки з нульовою ціною, бар'єр — лінія фронту — 🥈.
-- Деградація оточених за кількістю ходів поза постачанням (1 / 2 / 3+) — 🌱.
-- Кроки «активні / пригнічені» замість HP: хто бʼється, хто приймає втрати першим — 📎.
-- Шанси через логарифм відношення сил + сума зсувів + таблиця результатів (CRT) — 📎.
+- Деградація оточених за кількістю ходів поза постачанням (1 / 2 / 3+) — ☘️.
+- Кроки «активні / пригнічені» замість HP: хто бʼється, хто приймає втрати першим — 🌳.
+- Шанси через логарифм відношення сил + сума зсувів + таблиця результатів (CRT) — 🌳.
 - Прозорий прогноз бою (лист шансів) перед атакою — 🥉.
 - Лінія фронту: власність гексів, «замітання» сусідів за правилом більшості — 🥉.
-- Одне очко дії: атака або ривок, блокування AP після ZOC/річки — 🌱.
+- Одне очко дії: атака або ривок, блокування AP після ZOC/річки — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` (кроки) · `piece-move-patterns` · `legal-move-highlight` + `reachable-highlight` · `path-preview` (стрілка маршруту) · `ai-opponent` · `async-multiplayer` · `difficulty-levels` (?) · `sequential-levels` + `level-unlock` (кампанія) · `in-game-editor` · `replay` (History Mode) · `round-currency` (престиж) · `unit-xp-skills` · `reinforcements`.
 - **Нема** → пропозиції карток:
   - `+supply-lines` «Мережа постачання від джерел» · game-logic/economy · 🥈; `+supply-trace-rail` — рейки безкоштовні.
-  - `+out-of-supply-decay` «Ефекти за кількістю ходів без постачання» · entities/state · 🌱.
-  - `+suppressed-steps` / `+step-strength` «Сила кроками: активні й пригнічені» · entities/state · 📎.
-  - `+specialist-step` «Приєднаний спеціаліст із властивістю» · entities/state · 📎.
-  - `+action-point-or-extended-move` «Одне AP: атака або ривок» · game-logic/turns · 🌱.
-  - `+weak-unit-no-zoc` «Слабкий юніт без ZOC» · entities/state · 🌱.
+  - `+out-of-supply-decay` «Ефекти за кількістю ходів без постачання» · entities/state · ☘️.
+  - `+suppressed-steps` / `+step-strength` «Сила кроками: активні й пригнічені» · entities/state · 🌳.
+  - `+specialist-step` «Приєднаний спеціаліст із властивістю» · entities/state · 🌳.
+  - `+action-point-or-extended-move` «Одне AP: атака або ривок» · game-logic/turns · ☘️.
+  - `+weak-unit-no-zoc` «Слабкий юніт без ZOC» · entities/state · ☘️.
   - `+front-line-sweep` «Власність гексів і лінія фронту» · game-logic/territory · 🥉.
-  - `+combat-odds-shifts` + `+combat-results-table` «Шанси, зсуви, CRT» · entities/combat · 📎.
-  - `+retreat-overrun` «Відступ і прорив з таблиці» · entities/combat · 📎.
-  - `+theater-assets` «Обмежені засоби щоходу (авіаудар, мости)» · game-logic/economy · 📎.
-  - `+reorganize-disband` «Розформувати юніт у пул кроків» · entities/state · 🌱.
+  - `+combat-odds-shifts` + `+combat-results-table` «Шанси, зсуви, CRT» · entities/combat · 🌳.
+  - `+retreat-overrun` «Відступ і прорив з таблиці» · entities/combat · 🌳.
+  - `+theater-assets` «Обмежені засоби щоходу (авіаудар, мости)» · game-logic/economy · 🌳.
+  - `+reorganize-disband` «Розформувати юніт у пул кроків» · entities/state · ☘️.
   - `+entrenchment` / `+zone-of-control` / `+weather-modifiers` / `+prestige-economy` / `+victory-tiers` / `+damage-forecast` / `+encirclement-win` — уже в корпусі.
 
 ## Пропозиції до словників

@@ -102,7 +102,7 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Симулятор S1 за 8 фазами з cooldown, дорогами й нічним спалюванням — 🥈.
 - «Місто гине цілком»: звʼязні компоненти клітин, спільне паливо, знижка за сусідів — 🥉.
-- Нічне спалювання «спершу найменш ефективне, лише цілими одиницями» — 📎 (пастка на округлення).
+- Нічне спалювання «спершу найменш ефективне, лише цілими одиницями» — 🌳 (пастка на округлення).
 - Конфлікт ходів: двоє в одну клітину — обидва стоять, обмін місцями дозволено — 🥉.
 - Бот з плануванням «встигнути до ночі»: BFS до ресурсу, підрахунок палива на ніч, де ставити нову клітину — 🥇.
 - S3: виведення прихованої маски реліквії з приростів очок (дедукція з шуму) — 👑.
@@ -112,20 +112,20 @@ date: 2026-11-09
 - Є: `move-4dir` · `impassable-cells` (чужі міста, астероїди S3) · `round-currency` (паливо) · `inventory-limit` (вантаж 100/2000) · `spawn-points` (клітини міст) · `piece-capture` (зіткнення S3) · `fog-of-war` (S3) · `replay` · `leaderboard` · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+text-io-protocol`, `+turn-time-limit`, `+simultaneous-hidden-orders`, `+symmetric-map-generation`, `+local-referee` — з [bot-arenas](bot-arenas.md).
-  - `+day-night-cycle` «Цикл день/ніч з різними правилами фаз» · game-logic · 📎.
-  - `+upkeep-or-die` «Утримання паливом щоходу, нестача — загибель» · game-logic/economy · 📎.
-  - `+adjacency-discount` «Знижка утримання за сусідів свого типу» · game-logic/economy · 🌱.
-  - `+research-unlocks-resource` «Очки дослідження відкривають ресурси» · game-logic/economy · 🌱.
-  - `+cooldown-per-action` «Кожна дія додає cooldown; діяти можна при < 1» · entities/state · 📎.
-  - `+road-speedup` «Клітина з рівнем, що прискорює юнітів» · entities/move · 📎.
-  - `+resource-regrowth` «Ресурс відростає на % від залишку» · game-logic/economy · 🌱.
-  - `+unit-cap-by-buildings` «Ліміт юнітів = кількість будівель» · game-logic/economy · 🌱.
-  - `+move-conflict-cancel` «Двоє в одну клітину — обидва ходи скасовано» · entities/legality · 📎.
-  - `+adjacent-harvest` «Видобуток із сусідніх клітин і своєї» · game-logic/economy · 🌱.
+  - `+day-night-cycle` «Цикл день/ніч з різними правилами фаз» · game-logic · 🌳.
+  - `+upkeep-or-die` «Утримання паливом щоходу, нестача — загибель» · game-logic/economy · 🌳.
+  - `+adjacency-discount` «Знижка утримання за сусідів свого типу» · game-logic/economy · ☘️.
+  - `+research-unlocks-resource` «Очки дослідження відкривають ресурси» · game-logic/economy · ☘️.
+  - `+cooldown-per-action` «Кожна дія додає cooldown; діяти можна при < 1» · entities/state · 🌳.
+  - `+road-speedup` «Клітина з рівнем, що прискорює юнітів» · entities/move · 🌳.
+  - `+resource-regrowth` «Ресурс відростає на % від залишку» · game-logic/economy · ☘️.
+  - `+unit-cap-by-buildings` «Ліміт юнітів = кількість будівель» · game-logic/economy · ☘️.
+  - `+move-conflict-cancel` «Двоє в одну клітину — обидва ходи скасовано» · entities/legality · 🌳.
+  - `+adjacent-harvest` «Видобуток із сусідніх клітин і своєї» · game-logic/economy · ☘️.
   - `+hidden-random-params` «Правила з прихованими випадковими параметрами» · game-logic · 🥈.
-  - `+best-of-series` «Серія матчів на тій самій карті» · game-logic/win · 📎.
-  - `+energy-tiebreak-combat` «У клітині виживає сторона з більшою сумою енергії» · entities/combat · 📎.
-  - `+time-bank` «Ліміт на хід + спільний банк перевищень» · game-logic/opponent · 📎.
+  - `+best-of-series` «Серія матчів на тій самій карті» · game-logic/win · 🌳.
+  - `+energy-tiebreak-combat` «У клітині виживає сторона з більшою сумою енергії» · entities/combat · 🌳.
+  - `+time-bank` «Ліміт на хід + спільний банк перевищень» · game-logic/opponent · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:night_start` — початок нічної фази циклу; `+trigger:out_of_fuel(a)` — паливо вичерпано.

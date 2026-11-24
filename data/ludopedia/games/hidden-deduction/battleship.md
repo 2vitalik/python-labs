@@ -99,24 +99,24 @@ date: 2026-11-02
 - Родичі: Mastermind (дедукція за відгуком), Minesweeper (приховане поле, але без суперника), Stratego (приховані фігури, але вони рухаються).
 
 ## Цікавинки для курсу
-- Розстановка флоту з валідацією (прямо, в межах, без перекриття, опційно без дотику) + кнопка «Випадково» — 📎 (генерація з перевіркою через повторні спроби).
+- Розстановка флоту з валідацією (прямо, в межах, без перекриття, опційно без дотику) + кнопка «Випадково» — 🌳 (генерація з перевіркою через повторні спроби).
 - Дві сітки одного гравця: власна (з кораблями) і прицільна (лише відгуки) — 🥉: перший досвід «двох поглядів на один стан» і приховування інформації в рендері.
 - AI hunt/target з парністю — 🥉 (стан «полюю / добиваю» + черга сусідів).
 - AI щільності імовірностей — 🥇 (перебір усіх розміщень живих кораблів з урахуванням промахів/влучань; добре видно на теплокарті).
-- Salvo: постріли = живі кораблі, відгук пакетом — 📎.
+- Salvo: постріли = живі кораблі, відгук пакетом — 🌳.
 - Пазл Bimaru: лічильники рядів + «не торкатися навіть діагонально» + генератор з унікальним розвʼязком — 🥈 (розвʼязувач) / 👑 (генератор, NP-повна задача).
 
 ## Мапа на каталог
 - Є: `cell-click` (постріл) · `hot-seat` + `turn-enforcement` · `ai-opponent` / `ai-random` / `ai-greedy` (hunt/target — жадібний) · `destroy-all-enemies` (потопити флот) · `multi-cell-size` (кораблі 2–5 клітин) · `drag-drop-piece` (розстановка) · `difficulty-levels` + `field-size-picker` · `satisfy-constraints` + `completion-detection` + `unique-puzzle-generation` + `level-solver` (пазл) · `game-screen` / `end-screen` / `main-menu` / `settings-window` / `help-window` · `sound-effects`.
 - **Нема** → пропозиції карток:
-  - `+fleet-placement` «Розстановка флоту» · entities/legality · 📎 · слоти {fleet: list, touch: allow|deny} — ручна і випадкова.
-  - `+shot-feedback` «Постріл з відгуком» · game-logic/opponent · 🌱 · слот {feedback: hit-miss|name-ship} — клітина → мимо/влучив.
-  - `+sunk-announce` «Повідомлення про потоплення» · interface/hud · 🌱 — коли всі клітини обʼєкта влучені.
-  - `+salvo-shots` «Серія пострілів за живими кораблями» · game-logic/opponent · 📎.
+  - `+fleet-placement` «Розстановка флоту» · entities/legality · 🌳 · слоти {fleet: list, touch: allow|deny} — ручна і випадкова.
+  - `+shot-feedback` «Постріл з відгуком» · game-logic/opponent · ☘️ · слот {feedback: hit-miss|name-ship} — клітина → мимо/влучив.
+  - `+sunk-announce` «Повідомлення про потоплення» · interface/hud · ☘️ — коли всі клітини обʼєкта влучені.
+  - `+salvo-shots` «Серія пострілів за живими кораблями» · game-logic/opponent · 🌳.
   - `+hunt-target-ai` «AI полювання/добивання» · game-logic/opponent · 🥉 · слот {parity: bool} (дитина `ai-opponent`).
   - `+probability-density-ai` «AI за щільністю імовірностей» · game-logic/opponent · 🥇 (дитина `ai-opponent`).
   - `+line-sum-clue` «Підказка-лічильник лінії» (є як `+` у Hexcells, Voltorb Flip) — пазл Bimaru.
-  - `+no-touch-placement` «Обʼєкти не торкаються (вкл. діагональ)» · game-logic/constraints · 📎.
+  - `+no-touch-placement` «Обʼєкти не торкаються (вкл. діагональ)» · game-logic/constraints · 🌳.
   - `+dual-board-view` «Свій і прицільний вигляд» · interface/render · 🥉 — дві проєкції стану з різним приховуванням.
 
 ## Пропозиції до словників

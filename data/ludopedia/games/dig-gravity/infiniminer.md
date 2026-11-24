@@ -126,21 +126,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дві валюти: руда (будівельний ресурс, спільний банк команди) і гроші (очки, що зараховуються лише на поверхні) — 🥉, бо потрібні спільний стан команди й зона зарахування.
-- Класи як набори інструментів і лімітів (OreMax, WeightMax, перезарядка) — 📎.
+- Класи як набори інструментів і лімітів (OreMax, WeightMax, перезарядка) — 🌳.
 - Лава-автомат: униз у порожнечу, убік лише з опорою, за кроки серверного циклу з прапорцем «вже текла цього кроку» — 🥉.
-- Блок, прохідний лише для своєї команди, — 🌱.
-- Вибух кубом 5 × 5 × 5 з таблицею «що руйнується» і ланцюгом підривів — 📎.
+- Блок, прохідний лише для своєї команди, — ☘️.
+- Вибух кубом 5 × 5 × 5 з таблицею «що руйнується» і ланцюгом підривів — 🌳.
 - Радар-промені в конусі погляду до цінних блоків — 🥉.
 - Мережева синхронізація зміни блоків (сервер авторитетний, клієнт шле дію) — 🥇.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `keyboard-controls` · `gravity-fall` · `dig-terrain` ↔ кирка · `destructible-blocks` ↔ вибухи · `cursor-place` ↔ будівельна гармата · `impassable-cells` ↔ камінь, Metal · `ladder-climb` · `floor-types` ↔ Road, Jump · `explode-area` + `chain-detonation` ↔ Explosive · `environment-death` ↔ лава, Shock, падіння · `player-death` + `respawn` · `inventory-limit` ↔ OreMax/WeightMax · `round-currency` ↔ руда · `collect-quota` ↔ $10 000 команди · `online-multiplayer` · `minimap-radar` · `message-log` · `status-panel` · `game-settings` · `controls-remap` · `lobby-window` · `character-select` ↔ класи · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+team-force-field` «Блок прохідний лише для своєї команди» · entities/legality · 🌱 · слот {team}.
-  - `+jump-pad` «Плита, що підкидає» · entities/move · 🌱 · слот {power}.
+  - `+team-force-field` «Блок прохідний лише для своєї команди» · entities/legality · ☘️ · слот {team}.
+  - `+jump-pad` «Плита, що підкидає» · entities/move · ☘️ · слот {power}.
   - `+prospecting-radar` «Радар показує відстань до цінного блока в напрямку погляду» · interface/hud · 🥉 · слоти {range, cone}.
-  - `+build-cost-resource` «Кожен поставлений блок коштує ресурсу» · game-logic/economy · 🌱 · слот {cost_table}.
-  - `+surface-auto-deposit` «Здобич зараховується, коли носій повернувся в зону» · game-logic/economy · 📎 · родич `+core-deposit`.
+  - `+build-cost-resource` «Кожен поставлений блок коштує ресурсу» · game-logic/economy · ☘️ · слот {cost_table}.
+  - `+surface-auto-deposit` «Здобич зараховується, коли носій повернувся в зону» · game-logic/economy · 🌳 · родич `+core-deposit`.
   - `+remote-detonation` (повтор) — детонатор підриває всі свої заряди.
   - `+team-play`, `+character-classes`, `+first-person-view`, `+fall-damage`, `+ore-vein-generation`, `+procedural-world`, `+liquid-flow` — повтори з інших файлів.
 

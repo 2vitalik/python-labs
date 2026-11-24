@@ -98,25 +98,25 @@ date: 2026-11-02
 - **Осі варіацій**: ввід (обмін сусідів / обертання 2×2 / обертання трійки / drag-шлях / клік по групі) · легальність (лише зі збігом / будь-який хід) · кінець (нема ходів / час / ліміт ходів / ніколи) · поповнення (згори випадково / без поповнення — Puzzle) · спецкамені (нема / 3 / 4+ типи; комбінації двох спецкаменів).
 
 ## Цікавинки для курсу
-- Обмін сусідів з відкатом, якщо нема збігу — 🌱.
-- Пошук усіх ліній 3+ і «зріз» колонок з поповненням згори — 📎.
+- Обмін сусідів з відкатом, якщо нема збігу — ☘️.
+- Пошук усіх ліній 3+ і «зріз» колонок з поповненням згори — 🌳.
 - Каскад до стабілізації з лічильником кроку і множником — 🥉.
 - Детектор «нема ходів» (перебір усіх обмінів) + reshuffle з гарантією ходу й без готових збігів — 🥉.
 - Спецкамені з розпізнаванням форми збігу (4 / L-T / 5 / 6+) і ланцюгом детонацій — 🥈.
-- Hint як побічний продукт детектора ходів — 🌱.
-- Twist-обертання 2×2 + бомби з лічильником ходів — 📎.
+- Hint як побічний продукт детектора ходів — ☘️.
+- Twist-обертання 2×2 + бомби з лічильником ходів — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `drag-drop-piece` · `swipe-gestures` · `hover-highlight` · `gravity-fall` · `spawn-random-cell` (поповнення) · `no-moves-left` · `event-points` · `combo-multiplier` (каскад) · `time-out` (Lightning) · `time-bonus` (Time Gems) · `score-records` · `level-select` (Quest/Puzzle) · `game-pause` · `background-music` · `end-screen` · `particles` (іскри, вибухи).
 - **Нема** → пропозиції карток:
-  - `+match-3-swap` «Обмін сусідів зі збігом» · entities/legality · 📎 · слот {revert: yes|no}.
+  - `+match-3-swap` «Обмін сусідів зі збігом» · entities/legality · 🌳 · слот {revert: yes|no}.
   - `+chain-reaction` «Каскад збігів» · game-logic/score · 🥉 (спільна з Puyo/Dr. Mario).
-  - `+cascade-refill` «Осідання + поповнення згори» · entities/spawn · 📎.
+  - `+cascade-refill` «Осідання + поповнення згори» · entities/spawn · 🌳.
   - `+special-tiles` «Спецплитки з форми збігу» · entities/interact · 🥈 · слоти {shapes, effects}.
   - `+no-moves-detection` «Детектор нема ходів + reshuffle» · game-logic/constraints · 🥉.
-  - `+hint-move` «Підказка ходу» · interface/hud · 🌱.
-  - `+rotate-2x2` «Обертання блоку 2×2» · interface/input · 📎.
-  - `+countdown-tile` «Плитка з лічильником ходів» · entities/state · 📎 (бомби Twist, Candy Crush).
+  - `+hint-move` «Підказка ходу» · interface/hud · ☘️.
+  - `+rotate-2x2` «Обертання блоку 2×2» · interface/input · 🌳.
+  - `+countdown-tile` «Плитка з лічильником ходів» · entities/state · 🌳 (бомби Twist, Candy Crush).
 
 ## Пропозиції до словників
 - `+trigger:settled` — поле стабілізувалось (спільне з Puyo/Dr. Mario).

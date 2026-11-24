@@ -117,28 +117,28 @@ date: 2026-11-09
 - **Осі варіацій:** ресурс слова (вартість літери / край карти / довжина) · ворог (ціль очок / HP з intent) · модифікатори (реліквії / предмети за mana / McGuffin) · колода (мішок літер / deckbuilding із заміною) · спецлітери (wild / голосна ворога / штрафні).
 
 ## Цікавинки для курсу
-- Splay: одне слово дає два різні результати залежно від напрямку; вибір кращого — 📎 (порівняти дві суми і верхню карту).
+- Splay: одне слово дає два різні результати залежно від напрямку; вибір кращого — 🌳 (порівняти дві суми і верхню карту).
 - Верхня карта = здібність + fatigue: «одноразовість» здібностей через стос — 🥉.
-- Колода / скид / fatigue з перетасуванням і добором 4 — 📎: класичний цикл deckbuilder.
-- Intent ворога за списком дій + голосна, що зсуває intent — 📎.
-- Двостадійний ворог з переносом надлишку шкоди і станом stun — 🌱.
-- Штрафна карта, що шкодить, якщо її не зіграти, — 🌱.
+- Колода / скид / fatigue з перетасуванням і добором 4 — 🌳: класичний цикл deckbuilder.
+- Intent ворога за списком дій + голосна, що зсуває intent — 🌳.
+- Двостадійний ворог з переносом надлишку шкоди і станом stun — ☘️.
+- Штрафна карта, що шкодить, якщо її не зіграти, — ☘️.
 - Підказник «найкраще слово з руки + wild + голосна з урахуванням splay» — 🥈 (перебір по словнику з метрикою).
 
 ## Мапа на каталог
 - Є: `word-validation` · `hp-damage` ↔ HP гравця й ворога · `status-effects` ↔ hex/boon · `telegraphed-intents` · `telegraph-marker` ↔ intent-індикатор · `inventory-items` ↔ предмети · `run-relics` ↔ McGuffin · `in-round-upgrades` ↔ апгрейд карт між боями · `sequential-levels` ↔ 9 боїв · `character-select` · `permadeath` · `save-progress` · `achievements-window` · `game-screen` · `end-screen` · `main-menu` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+letter-deckbuilding` «Колода карт-літер з добором руки» · game-logic/economy · 📎.
-  - `+splay-direction` «Напрямок розкладу вирішує, які значки рахуються» · game-logic/score · 📎.
-  - `+top-card-ability` «Здібність лише крайньої карти комбінації» · game-logic/score · 🌱.
-  - `+fatigue-pile` «Зіграна карта вибуває до кінця бою (exhaust)» · entities/state · 🌱.
-  - `+wild-letter` «Літера на вибір / ресурс замість неї» · game-logic/constraints · 🌱.
-  - `+enemy-weak-vowel` «Безкоштовна голосна від ворога» · game-logic/opponent · 🌱.
-  - `+two-stage-enemy` «Ворог з двома стадіями і переносом шкоди» · entities/state · 🌱.
-  - `+penalty-letter-cards` «Штрафні карти в колоді» · game-logic/economy · 🌱.
-  - `+card-upgrade-flip` «Апгрейд карти = інший бік» · game-logic/economy · 🌱.
-  - `+reward-choice-two-sides` «Нагорода: обрати один з двох пакетів» · game-logic/economy · 🌱.
-  - `+double-sided-mcguffin` «Пасивка з вибором боку при отриманні» · game-logic/economy · 🌱.
+  - `+letter-deckbuilding` «Колода карт-літер з добором руки» · game-logic/economy · 🌳.
+  - `+splay-direction` «Напрямок розкладу вирішує, які значки рахуються» · game-logic/score · 🌳.
+  - `+top-card-ability` «Здібність лише крайньої карти комбінації» · game-logic/score · ☘️.
+  - `+fatigue-pile` «Зіграна карта вибуває до кінця бою (exhaust)» · entities/state · ☘️.
+  - `+wild-letter` «Літера на вибір / ресурс замість неї» · game-logic/constraints · ☘️.
+  - `+enemy-weak-vowel` «Безкоштовна голосна від ворога» · game-logic/opponent · ☘️.
+  - `+two-stage-enemy` «Ворог з двома стадіями і переносом шкоди» · entities/state · ☘️.
+  - `+penalty-letter-cards` «Штрафні карти в колоді» · game-logic/economy · ☘️.
+  - `+card-upgrade-flip` «Апгрейд карти = інший бік» · game-logic/economy · ☘️.
+  - `+reward-choice-two-sides` «Нагорода: обрати один з двох пакетів» · game-logic/economy · ☘️.
+  - `+double-sided-mcguffin` «Пасивка з вибором боку при отриманні» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+effect:draw_cards` — добрати N карт у руку (Paperback Adventures, Monster Train, Cobalt Core).

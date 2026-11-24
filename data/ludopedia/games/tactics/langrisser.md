@@ -104,24 +104,24 @@ date: 2026-11-09
   - **смерть ватажка**: гине лише він / розпадається його загін / гра програна.
 
 ## Цікавинки для курсу
-- Аура командира: бонус лише в радіусі (манхетенська відстань) — 📎.
-- Лікування +3 HP загонам, що стоять поруч з командиром на початку фази — 🌱.
-- Найм до N загонів одного типу за гроші з обмеженням класом — 📎 (вікно найму + бюджет).
-- Трикутник родів військ — 🌱 (таблиця модифікаторів).
-- HP загону = кількість солдатів, шкода залежить від HP — 🌱.
-- Повʼязані життя: загони зникають зі смертю ватажка — 🌱 (?).
+- Аура командира: бонус лише в радіусі (манхетенська відстань) — 🌳.
+- Лікування +3 HP загонам, що стоять поруч з командиром на початку фази — ☘️.
+- Найм до N загонів одного типу за гроші з обмеженням класом — 🌳 (вікно найму + бюджет).
+- Трикутник родів військ — ☘️ (таблиця модифікаторів).
+- HP загону = кількість солдатів, шкода залежить від HP — ☘️.
+- Повʼязані життя: загони зникають зі смертю ватажка — ☘️ (?).
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ лучники · `legal-move-highlight` · `threat-range` · `floor-types` ↔ терен · `unit-xp-skills` ↔ рівні командирів · `inventory-items` ↔ предмети командира · `round-currency` + `shop-between-levels` ↔ гроші й найм · `ai-opponent` · `destroy-all-enemies` · `player-death` + `permadeath` · `sequential-levels` ↔ сценарії · `placement-screen` · `save-game` · `turn-enforcement` ↔ кожен юніт раз за фазу.
 - **Нема** → пропозиції карток:
-  - `+commander-aura` «Бонус загонам у радіусі командира» · entities/combat · 📎 · слот {radius, atk, def}.
-  - `+hired-squads` «Найм загонів, закріплених за героєм» · progression · 📎 · слот {max: 8}.
-  - `+squad-hp-strength` «HP загону = сила атаки» · entities/combat · 🌱 (родич `+strength-is-hp` з Banner Saga).
-  - `+troop-type-triangle` «Трикутник родів військ» · entities/combat · 🌱 (родич `+weapon-triangle` з FE).
+  - `+commander-aura` «Бонус загонам у радіусі командира» · entities/combat · 🌳 · слот {radius, atk, def}.
+  - `+hired-squads` «Найм загонів, закріплених за героєм» · progression · 🌳 · слот {max: 8}.
+  - `+squad-hp-strength` «HP загону = сила атаки» · entities/combat · ☘️ (родич `+strength-is-hp` з Banner Saga).
+  - `+troop-type-triangle` «Трикутник родів військ» · entities/combat · ☘️ (родич `+weapon-triangle` з FE).
   - `+terrain-bonus` (з FE) — захист від терену.
   - `+class-promotion` (з FE) — промоція з вибором гілки.
-  - `+leader-death-lose` «Смерть головного героя = поразка» · game-logic/end · 🌱.
-  - `+commander-heal-adjacent` «Лікування поруч з командиром» · entities/combat · 🌱.
+  - `+leader-death-lose` «Смерть головного героя = поразка» · game-logic/end · ☘️.
+  - `+commander-heal-adjacent` «Лікування поруч з командиром» · entities/combat · ☘️.
 
 ## Пропозиції до словників
 - `+cond:in_aura(a, leader)` — A в радіусі командування ватажка (окремий випадок `in_range` з радіусом від класу).

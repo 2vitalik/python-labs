@@ -109,28 +109,28 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Режими як хуки `on_eat` / `on_edge` / `on_self_hit` над однією петлею + Blender, що компонує кілька хуків, — 🥈 (архітектура модифікаторів).
-- Twin: swap голови й хвоста через розворот черги — 🌱.
-- Portal: пара яблук-телепортів з перевіркою «чи є місце для нової пари» — 📎.
-- Minesweeper: міна з радіусом і відліком, поки голова в радіусі — 📎.
-- Yin Yang: дзеркальна друга змійка, керована тим самим вводом — 📎.
-- Sokoban: ящик-контейнер, що відкривається на цілі, — 📎.
-- Light: туман з радіусом, що пульсує після їжі, — 🌱.
+- Twin: swap голови й хвоста через розворот черги — ☘️.
+- Portal: пара яблук-телепортів з перевіркою «чи є місце для нової пари» — 🌳.
+- Minesweeper: міна з радіусом і відліком, поки голова в радіусі — 🌳.
+- Yin Yang: дзеркальна друга змійка, керована тим самим вводом — 🌳.
+- Sokoban: ящик-контейнер, що відкривається на цілі, — 🌳.
+- Light: туман з радіусом, що пульсує після їжі, — ☘️.
 - Dimension: два шари предметів і перемикання шару після їжі — 🥉.
 
 ## Мапа на каталог
 - Є: `move-auto` + `body-queue` + `self-collision`; `touch-death` + `player-death`; `spawn-random-cell` + `item-pickup`; `impassable-cells` ↔ Wall/Statue; `wrap-edges` ↔ No Borders/Peace; `teleport-pair` ↔ Portal; `push-object` ↔ Sokoban; `key-and-door` + `hidden-under-block` ↔ Key; `random-walk` ↔ Poison; `fog-of-war` ↔ Light; `collect-quota` / `collect-all` ↔ цілі 25…All; `rule-variants` ↔ Blender; `field-size-picker`, `game-settings`, `settings-window`; `daily-puzzle`; `keyboard-controls`, `swipe-gestures`.
 - **Нема** → пропозиції карток:
-  - `+eat-spawns-wall` «Кожна їжа ставить стіну» · entities/spawn · 🌱.
-  - `+body-gaps-passable` «Тіло з прохідними дірками» · entities/legality · 📎.
-  - `+head-tail-swap` «Голова й хвіст міняються, рух розвертається» · entities/move · 🌱.
-  - `+moving-food` «Їжа рухається і відбивається» · entities/move · 🌱.
+  - `+eat-spawns-wall` «Кожна їжа ставить стіну» · entities/spawn · ☘️.
+  - `+body-gaps-passable` «Тіло з прохідними дірками» · entities/legality · 🌳.
+  - `+head-tail-swap` «Голова й хвіст міняються, рух розвертається» · entities/move · ☘️.
+  - `+moving-food` «Їжа рухається і відбивається» · entities/move · ☘️.
   - `+mirrored-second-move` — уже пропонована: друга сутність повторює ввід дзеркально.
-  - `+crate-target-opens` «Ящик на цілі відкривається» · entities/interact · 📎.
-  - `+poison-random-steer` «Отрута — тимчасовий випадковий напрям» · entities/state · 🌱.
+  - `+crate-target-opens` «Ящик на цілі відкривається» · entities/interact · 🌳.
+  - `+poison-random-steer` «Отрута — тимчасовий випадковий напрям» · entities/state · ☘️.
   - `+dimension-phase` «Два шари предметів, сутність у одному з них» · field · 🥉.
-  - `+mine-radius-countdown` «Міна з радіусом і відліком» · entities/combat · 📎.
-  - `+body-to-wall` «Тіло стає стіною за подією» · entities/state · 🌱.
-  - `+light-radius-pulse` «Коло світла довкола аватара, що пульсує від подій» · interface/render · 📎.
+  - `+mine-radius-countdown` «Міна з радіусом і відліком» · entities/combat · 🌳.
+  - `+body-to-wall` «Тіло стає стіною за подією» · entities/state · ☘️.
+  - `+light-radius-pulse` «Коло світла довкола аватара, що пульсує від подій» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+card:head-tail-swap` — розворот змійки через обмін голови й хвоста.

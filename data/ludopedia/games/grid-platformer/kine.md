@@ -97,7 +97,7 @@ date: 2026-11-09
   - `+extend-retract-body` «Тіло висуває частину і відштовхується» · entities/move · 🥉.
   - `+lift-other-avatar` «Аватар підіймає/штовхає іншого аватара» · entities/interact · 🥉.
   - `+shape-shifting-body` «Тіло змінює форму між станами» · entities/state · 🥉.
-  - `+optional-side-levels` «Необовʼязкові побічні рівні» · levels/progression · 🌱.
+  - `+optional-side-levels` «Необовʼязкові побічні рівні» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:extend(a, part, n)` — висунути частину тіла на N клітин.

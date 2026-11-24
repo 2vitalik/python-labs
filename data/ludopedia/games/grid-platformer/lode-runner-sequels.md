@@ -73,18 +73,18 @@ date: 2026-11-09
 - Осі: **де складність** (у рівнях / у нових сутностях); **ціна збереження** (безкоштовно / −1 життя / нема); **чистий пазл** (з ворогами / без ворогів — ті самі правила копання як головоломка).
 
 ## Цікавинки для курсу
-- Сейв, відновлення якого коштує життя — 🌱 (одне правило поверх `save-game`).
+- Сейв, відновлення якого коштує життя — ☘️ (одне правило поверх `save-game`).
 - Режим «без ворогів»: Lode Runner як детермінований пазл, де можна шукати розвʼязок BFS по станам (поле + ями з таймерами) — 🥇.
-- Паролі рівнів поверх послідовної прогресії — 🌱.
+- Паролі рівнів поверх послідовної прогресії — ☘️.
 - Редактор персонажів і предметів (вокселі) поряд з редактором рівнів — 🥈.
 - Обмін рівнями й каталог чужих рівнів (World Levels) — 🥈.
 
 ## Мапа на каталог
 - Є: `sequential-levels` · `level-unlock` · `level-password` · `save-game` · `save-single-slot` (?) · `level-select` (1–10) · `mode-select` · `in-game-editor` · `editor-palette` · `level-exchange` · `leaderboard` · `avatar-picker` (персонажі Craft (?)).
 - **Нема** → пропозиції карток:
-  - `+save-costs-life` «Відновлення сейву коштує життя» · game-logic/progress · 🌱.
-  - `+completion-certificate` «Нагорода поза грою за проходження» · interface/menus · 🌱.
-  - `+puzzle-mode-no-enemies` «Той самий рушій без ворогів як пазл-режим» · game-logic/modes · 📎.
+  - `+save-costs-life` «Відновлення сейву коштує життя» · game-logic/progress · ☘️.
+  - `+completion-certificate` «Нагорода поза грою за проходження» · interface/menus · ☘️.
+  - `+puzzle-mode-no-enemies` «Той самий рушій без ворогів як пазл-режим» · game-logic/modes · 🌳.
   - `+voxel-asset-editor` «Редактор вигляду персонажів і предметів» · interface/editor · 🥈.
   - `+local-coop-versus`, `+dig-hole`, `+hole-refill` — як у lode-runner / lode-runner-the-legend-returns.
 

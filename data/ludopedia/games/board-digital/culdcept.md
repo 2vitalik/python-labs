@@ -111,10 +111,10 @@ date: 2026-11-09
 - Родичі: Monopoly (roll-and-move, мито, банкрутство; у корпусі нема); `catan.md` (кубик → дохід за положенням); `triple-triad.md` (картки з числами, захоплення бою); `tigris-and-euphrates.md` (стихійні ланцюги/конфлікти); `cartagena.md`, `hare-and-tortoise.md` — рух доріжкою.
 
 ## Цікавинки для курсу
-- Доріжка як граф із розгалуженнями: рух на N з вибором гілки — 📎.
+- Доріжка як граф із розгалуженнями: рух на N з вибором гілки — 🌳.
 - Мито = базова × рівень × ланцюг стихії (підрахунок звʼязних однакових земель в «області») — 🥉.
 - Бій ST/HP у два удари з першим ударом, предметами й бонусами місцевості/підтримки — 🥉.
-- Колода 50 з добором 1/хід, ліміт руки 6, редактор книги з обмеженням 4 копій — 📎.
+- Колода 50 з добором 1/хід, ліміт руки 6, редактор книги з обмеженням 4 копій — 🌳.
 - Економіка: загальна магія = земля + готівка + чари, продаж земель при мінусі, банкрутство з поверненням — 🥉.
 - Rewind до «чекпойнта форту» — список знімків стану на подіях проходу — 🥉.
 - AI септера: мито чи вторгнення (оцінка шансу бою з невідомим предметом суперника) — 🥇.
@@ -122,11 +122,11 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `hp-damage` ↔ ST/HP; `round-currency` ↔ магія G; `ai-opponent`, `hot-seat`, `online-multiplayer`; `teleport` ↔ телепорт-кола; `save-game`; вікна `main-menu`, `match-setup`, `character-select`, `game-screen`, `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+toll-on-landing` «Мито за зупинку на чужій клітині» · game-logic/economy · 📎 · слоти {base, level, chain}.
+  - `+toll-on-landing` «Мито за зупинку на чужій клітині» · game-logic/economy · 🌳 · слоти {base, level, chain}.
   - `+land-chain-multiplier` «Множник за кілька клітин однієї стихії» · game-logic/score · 🥉.
-  - `+land-level-upgrade` «Прокачка клітини до рівня N за ціну» · game-logic/economy · 📎.
-  - `+elemental-terrain-bonus` «Бонус HP, коли стихія істоти = стихії клітини» · entities/combat · 🌱.
-  - `+card-battle-items` «Одна карта-предмет на бік у бою, ціна ≤ готівки» · entities/combat · 📎.
+  - `+land-level-upgrade` «Прокачка клітини до рівня N за ціну» · game-logic/economy · 🌳.
+  - `+elemental-terrain-bonus` «Бонус HP, коли стихія істоти = стихії клітини» · entities/combat · ☘️.
+  - `+card-battle-items` «Одна карта-предмет на бік у бою, ціна ≤ готівки» · entities/combat · 🌳.
   - `+lap-bonus` · `+checkpoint-forts` · `+bankruptcy` · `+target-wealth-race` · `+checkpoint-rewind` — дрібні, теги.
   - `+roll-and-move`, `+territory-capture`, `+adjacency-buff`, `+deck-builder`, `+card-collection`, `+deck-draw`, `+hand-limit`, `+ring-board` — наявні в корпусі теги.
 

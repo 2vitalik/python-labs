@@ -125,9 +125,9 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Дві карти на хід: верх однієї + низ іншої, провідна задає ініціативу — 🥉 (вибір пари, валідатор).
-- Рука як таймер: скидання → відпочинок (−1 карта) → втрачені → виснаження — 📎 + прекрасна задача на математику ходів.
+- Рука як таймер: скидання → відпочинок (−1 карта) → втрачені → виснаження — 🌳 + прекрасна задача на математику ходів.
 - Колода модифікаторів замість кубика (null, ×2, rolling, shuffle, bless/curse, advantage = тягни 2) — 🥉.
-- Дошка стихій: infuse → strong → waning → inert, спожити для посилення — 📎.
+- Дошка стихій: infuse → strong → waning → inert, спожити для посилення — 🌳.
 - ШІ монстрів за правилом focus (найкоротший шлях до гекса атаки, тай-брейки) — 🥇 (BFS на гексах з LOS по кутах).
 - LOS «кут до кута» на гексах без торкання стін — 🥈.
 - Легасі: відкриті конверти, наклейки й постійні зміни світу як збереження кампанії — 🥉.
@@ -137,21 +137,21 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+deck-draw` «Колода / рука / скидання» · entities/state · 🥉.
   - `+two-card-turn` «Хід = верх однієї + низ іншої карти» · game-logic/opponent · 🥉.
-  - `+card-initiative` «Ініціатива з обраної карти щораунду» · game-logic/opponent · 📎.
-  - `+hand-as-stamina` «Рука як таймер сценарію» · game-logic/lose · 📎.
-  - `+rest-recover` «Відпочинок повертає скидання ціною карти» · entities/state · 📎.
-  - `+lost-cards` «Сильна дія = карта втрачена до кінця бою» · entities/state · 🌱.
+  - `+card-initiative` «Ініціатива з обраної карти щораунду» · game-logic/opponent · 🌳.
+  - `+hand-as-stamina` «Рука як таймер сценарію» · game-logic/lose · 🌳.
+  - `+rest-recover` «Відпочинок повертає скидання ціною карти» · entities/state · 🌳.
+  - `+lost-cards` «Сильна дія = карта втрачена до кінця бою» · entities/state · ☘️.
   - `+attack-modifier-deck` «Колода модифікаторів атаки» · entities/combat · 🥉 · {null, x2, rolling}.
-  - `+advantage-draw-two` «Перевага: тягни 2, бери кращу» · entities/combat · 🌱.
-  - `+element-infusion` «Стихії, що згасають» · game-logic/economy · 📎 · {elements: 6}.
-  - `+monster-ability-deck` «Спільна карта дій на тип монстрів» · game-logic/opponent · 📎.
+  - `+advantage-draw-two` «Перевага: тягни 2, бери кращу» · entities/combat · ☘️.
+  - `+element-infusion` «Стихії, що згасають» · game-logic/economy · 🌳 · {elements: 6}.
+  - `+monster-ability-deck` «Спільна карта дій на тип монстрів» · game-logic/opponent · 🌳.
   - `+monster-focus` «Вибір цілі монстром за правилом focus» · game-logic/opponent · 🥇.
-  - `+summon-creature` «Призвана істота з автоматичною поведінкою» · entities/spawn · 📎.
-  - `+retaliate-shield` «Щит і відплата» · entities/combat · 📎.
-  - `+room-reveal` «Кімната відкривається при вході в двері» · levels/generation · 📎.
+  - `+summon-creature` «Призвана істота з автоматичною поведінкою» · entities/spawn · 🌳.
+  - `+retaliate-shield` «Щит і відплата» · entities/combat · 🌳.
+  - `+room-reveal` «Кімната відкривається при вході в двері» · levels/generation · 🌳.
   - `+legacy-campaign` «Постійні зміни світу кампанії» · levels/progression · 🥉.
-  - `+retirement-perks` «Відставка й перки» · levels/progression · 📎.
-  - `+scenario-level-scaling` «Рівень сценарію від рівня партії» · game-logic/difficulty · 🌱.
+  - `+retirement-perks` «Відставка й перки» · levels/progression · 🌳.
+  - `+scenario-level-scaling` «Рівень сценарію від рівня партії» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:round_end` — кінець раунду (усі сходили): перетасовки, згасання стихій, short rest.

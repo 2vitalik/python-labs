@@ -99,23 +99,23 @@ Tetrobot — маленький робот у бічному платформе�
 - Осі: **матеріал** (необмежений / скінченний з рівня) · **форма будування** (по 1 блоку / тетроміно / довільна) · **фізика блоку** (тримається / падає / ковзає / горить).
 
 ## Цікавинки для курсу
-- Запас блоків як ресурс + видобуток з рівня — 📎.
+- Запас блоків як ресурс + видобуток з рівня — 🌳.
 - Режим будування на паузі з привидом тетроміно і перевіркою «вміщується» — 🥉.
-- Ламання лінії 8+ (пошук горизонтальних/вертикальних рядів) — 📎.
+- Ламання лінії 8+ (пошук горизонтальних/вертикальних рядів) — 🌳.
 - Типи блоків з різною фізикою (падає, обсипається від кроку, ковзає від удару) — 🥉 (таблиця взаємодій).
 - Перевірка розвʼязності з обмеженим матеріалом — 🥇.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `dig-terrain` ↔ бур · `destructible-blocks` · `inventory-items` + `inventory-limit` ↔ запас блоків · `polyomino-placement` + `piece-rotate-flip` ↔ тетроміно · `line-match-clear` ↔ лінія 8+ · `floor-types` ↔ типи блоків · `inertia-slide` ↔ лід · `chase-player` · `touch-death` · `reach-exit` · `in-game-editor`, `level-exchange`.
 - **Нема** → пропозиції карток:
-  - `+drill-to-inventory` «Видобути блок у запас» · entities/interact · 📎.
+  - `+drill-to-inventory` «Видобути блок у запас» · entities/interact · 🌳.
   - `+build-mode-pause` «Будування на паузі з привидом фігури» · interface/input · 🥉.
-  - `+bump-collect-from-below` «Удар знизу забирає блок» · entities/interact · 🌱.
-  - `+burnable-block` «Блок горить» · entities/state · 📎.
-  - `+collapse-on-step` «Блок обвалюється під ногами» · entities/state · 🌱.
-  - `+efficiency-stars` «Зірки за ефективність» · game-logic/score · 🌱.
-  - `+hidden-collectible-block` «Схована колекційна скриня рівня» · game-logic/win · 🌱.
-  - `+tool-upgrade-unlocks-material` «Апгрейд інструмента відкриває матеріал» · levels/progression · 📎.
+  - `+bump-collect-from-below` «Удар знизу забирає блок» · entities/interact · ☘️.
+  - `+burnable-block` «Блок горить» · entities/state · 🌳.
+  - `+collapse-on-step` «Блок обвалюється під ногами» · entities/state · ☘️.
+  - `+efficiency-stars` «Зірки за ефективність» · game-logic/score · ☘️.
+  - `+hidden-collectible-block` «Схована колекційна скриня рівня» · game-logic/win · ☘️.
+  - `+tool-upgrade-unlocks-material` «Апгрейд інструмента відкриває матеріал» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+effect:drill(cell)` — видобути блок у запас (не просто `disappear`, бо поповнює ресурс).

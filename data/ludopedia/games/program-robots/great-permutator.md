@@ -115,24 +115,24 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Симуляція конвеєрної сітки тактами з виявленням зіткнень двох ящиків — 🥉: черга руху й конфлікти за клітину.
-- Trigger як маршрутизатор зі станом (почергово L/R, клік задає початок) — 📎: один біт стану на блок.
-- Вихід як стек з еталоном: перевірка кожного ящика на льоту й «забутий ящик» наприкінці — 📎.
+- Trigger як маршрутизатор зі станом (почергово L/R, клік задає початок) — 🌳: один біт стану на блок.
+- Вихід як стек з еталоном: перевірка кожного ящика на льоту й «забутий ящик» наприкінці — 🌳.
 - Задача перестановки: з порядку на вході зробити заданий порядок на виході — 🥇: сортувальні мережі з обмеженим набором операцій.
 - Редактор рівня з конструктором входів/виходів, запасом блоків і порогом A+ — 🥉.
-- Метрики «клітини / такти» з порогом оцінки й світовим рекордом — 📎.
+- Метрики «клітини / такти» з порогом оцінки й світовим рекордом — 🌳.
 
 ## Мапа на каталог
 - Є: `row-conveyor` ↔ конвеєри · `path-drawing` ↔ стрічка перетягуванням · `tile-rotate` ↔ клік повертає конвеєр · `drag-drop-piece` ↔ блоки з пулу · `cursor-place` ↔ тріснуті клітини · `cell-click` ↔ перемикання виходу / блокування входу · `teleport-pair` ↔ IN/OUT · `cell-transform` ↔ Exchanger · `game-pause` · `undo-redo` · `objective-text` ↔ панель підказки · `sequential-levels` / `level-select` ↔ сторінки й бонус-набори · `level-rating` ↔ зірки складності · `leaderboard` / `score-records` · `in-game-editor` / `editor-palette` / `editor-playtest` / `level-exchange` ↔ редактор із Share · `game-settings` ↔ Options · `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+alternating-router` «Маршрутизатор, що почергово міняє вихід» · entities/interact · 📎 · слот {outputs: 2, start: left|right}.
-  - `+ordered-output` «Вихід приймає стос у заданому порядку» · game-logic/win · 📎.
-  - `+collision-halt` «Зіткнення зупиняє симуляцію» (Opus Magnum) · game-logic · 📎.
-  - `+solution-metrics` + `+metric-histograms` · interface/results · 📎 / 🥉.
-  - `+grade-threshold` «Оцінка A+ за порогом метрики» · game-logic/score · 🌱 · слот {limit: N клітин}.
-  - `+limited-blocks` «Обмежений запас деталей рівня» · game-logic/constraints · 🌱.
-  - `+item-destroyer` «Пристрій-знищувач предметів» · entities/interact · 🌱.
-  - `+randomizer-block` «Блок випадкового вибору» · entities/interact · 📎.
-  - `+input-lock-test` «Вимкнути вхід, щоб перевірити частину машини» · interface/input · 🌱.
+  - `+alternating-router` «Маршрутизатор, що почергово міняє вихід» · entities/interact · 🌳 · слот {outputs: 2, start: left|right}.
+  - `+ordered-output` «Вихід приймає стос у заданому порядку» · game-logic/win · 🌳.
+  - `+collision-halt` «Зіткнення зупиняє симуляцію» (Opus Magnum) · game-logic · 🌳.
+  - `+solution-metrics` + `+metric-histograms` · interface/results · 🌳 / 🥉.
+  - `+grade-threshold` «Оцінка A+ за порогом метрики» · game-logic/score · ☘️ · слот {limit: N клітин}.
+  - `+limited-blocks` «Обмежений запас деталей рівня» · game-logic/constraints · ☘️.
+  - `+item-destroyer` «Пристрій-знищувач предметів» · entities/interact · ☘️.
+  - `+randomizer-block` «Блок випадкового вибору» · entities/interact · 🌳.
+  - `+input-lock-test` «Вимкнути вхід, щоб перевірити частину машини» · interface/input · ☘️.
   - `+multi-port-device` «Пристрій на кілька клітин з портами входу й виходу» · entities/state · 🥉.
 
 ## Пропозиції до словників

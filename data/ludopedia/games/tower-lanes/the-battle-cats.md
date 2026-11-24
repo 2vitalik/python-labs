@@ -116,26 +116,26 @@ date: 2026-11-09
   - **дальність**: ближній/дальній / + мін. дальність (Long Distance) / + удар назад (Omni Strike).
 
 ## Цікавинки для курсу
-- Лінія 1D з дальностями: хто зупиняється й кого б'є (найближчий / усі в дальності) — 🌱; з Long Distance і Omni Strike — 📎.
-- Knockback за порогами HP (HP/N) з короткою невразливістю — 📎.
-- Економіка: дохід/с, стеля гаманця, апгрейд робітника з ціною «база × рівень» — 🌱.
-- Кулдаун на кожну іконку юніта + ціна — 🌱.
-- Заряд гармати бази (10 поділок) і різні голови гармати — 📎.
+- Лінія 1D з дальностями: хто зупиняється й кого б'є (найближчий / усі в дальності) — ☘️; з Long Distance і Omni Strike — 🌳.
+- Knockback за порогами HP (HP/N) з короткою невразливістю — 🌳.
+- Економіка: дохід/с, стеля гаманця, апгрейд робітника з ціною «база × рівень» — ☘️.
+- Кулдаун на кожну іконку юніта + ціна — ☘️.
+- Заряд гармати бази (10 поділок) і різні голови гармати — 🌳.
 - Трейти й контри (сильніший/стійкіший проти Red, Metal…) як матриця множників — 🥉.
-- Спавн ворогів за порогами HP ворожої бази (сценарій стадії) — 📎.
+- Спавн ворогів за порогами HP ворожої бази (сценарій стадії) — 🌳.
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ гроші в бою · `in-round-upgrades` ↔ Worker Cat · `placement-cooldown` ↔ кулдаун іконки · `enemy-reached-base` · `hp-damage` · `melee-vs-ranged` · `explode-area` ↔ Area/хвиля · `status-effects` ↔ freeze/slow/weaken/curse · `spawn-schedule` · `move-auto` · `speed-per-type` · `shoot-cooldown` ↔ частота атаки · `tower-range` ↔ дальність · `sequential-levels` + `level-select` + `level-unlock` + `world-map` · `shop-window` · `unit-xp-skills` · `save-progress` · `game-pause` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+lane-grid`, `+auto-march-units`, `+worker-economy` (з Swords & Soldiers), `+loadout-select` (з PvZ).
-  - `+base-hp-duel` «Дві бази з HP на краях лінії» · game-logic/win · 🌱.
-  - `+base-cannon` «Заряджувана гармата бази» · entities/combat · 📎 · слоти {bars: 10, head}.
-  - `+hp-threshold-knockback` «Відкидання за порогами HP» · entities/combat · 📎 · слот {knockbacks}.
-  - `+single-vs-area` «Найближчий проти всіх у дальності» · entities/combat · 🌱.
-  - `+long-distance-blindspot` «Мінімальна дальність — сліпа зона» · entities/combat · 🌱.
-  - `+omni-strike` «Удар вперед і назад» · entities/combat · 🌱.
+  - `+base-hp-duel` «Дві бази з HP на краях лінії» · game-logic/win · ☘️.
+  - `+base-cannon` «Заряджувана гармата бази» · entities/combat · 🌳 · слоти {bars: 10, head}.
+  - `+hp-threshold-knockback` «Відкидання за порогами HP» · entities/combat · 🌳 · слот {knockbacks}.
+  - `+single-vs-area` «Найближчий проти всіх у дальності» · entities/combat · ☘️.
+  - `+long-distance-blindspot` «Мінімальна дальність — сліпа зона» · entities/combat · ☘️.
+  - `+omni-strike` «Удар вперед і назад» · entities/combat · ☘️.
   - `+trait-counters` «Трейти ворогів і контр-юніти» · entities/combat · 🥉.
-  - `+base-damage-triggers` «Спавн за порогом HP ворожої бази» · entities/spawn · 🌱.
+  - `+base-damage-triggers` «Спавн за порогом HP ворожої бази» · entities/spawn · ☘️.
   - `+gacha-units`, `+unit-evolution`, `+treasure-buffs`, `+timed-score-rewards`, `+stage-energy`, `+cat-combos`.
 
 ## Пропозиції до словників

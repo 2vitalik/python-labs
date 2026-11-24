@@ -85,19 +85,19 @@ date: 2026-11-09
   - **видимість**: усе видно / невидимі роботи (челендж).
 
 ## Цікавинки для курсу
-- Будування драбини/ланцюга з лічильником ресурсу — `set_cell` + інвентар — 📎.
-- Ресурс на рівні відкриває інструмент — 🌱.
-- Масове спалення: прибрати всіх ворогів і зруйнувати шар поля — 📎.
-- Режим «невидимі роботи» — малювання без ворогів при повній логіці — 🌱.
+- Будування драбини/ланцюга з лічильником ресурсу — `set_cell` + інвентар — 🌳.
+- Ресурс на рівні відкриває інструмент — ☘️.
+- Масове спалення: прибрати всіх ворогів і зруйнувати шар поля — 🌳.
+- Режим «невидимі роботи» — малювання без ворогів при повній логіці — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall`, `ladder-climb` ↔ драбини й ланцюги; `collect-all` ↔ золото; `item-pickup` + `inventory-items` ↔ ресурси й інструменти; `chase-player` ↔ роботи (?); `destroy-all-enemies` ↔ BigFire; `cheat-codes` ↔ IDDQD/IDKFA; `difficulty-levels`; `in-game-editor` + `level-exchange` + `level-rating` ↔ редактор, Workshop, рейтинг авторів; `leaderboard` ↔ турніри; `mode-select`; `achievements-window`.
 - **Нема** → пропозиції карток:
-  - `+build-ladder` «Поставити драбину з запасу» · entities/interact · 📎; `+build-chain` — горизонтальний аналог.
-  - `+resource-unlocks-tool` «Знайдений ресурс відкриває інструмент» · entities/state · 🌱.
-  - `+mass-burn` «Одна дія знищує всіх ворогів» · entities/combat · 🌱.
-  - `+invisible-enemies` «Вороги невидимі (режим-челендж)» · interface/render · 🌱.
-  - `+monthly-tournament` «Періодичні турніри на рекорд» · interface/results · 📎.
+  - `+build-ladder` «Поставити драбину з запасу» · entities/interact · 🌳; `+build-chain` — горизонтальний аналог.
+  - `+resource-unlocks-tool` «Знайдений ресурс відкриває інструмент» · entities/state · ☘️.
+  - `+mass-burn` «Одна дія знищує всіх ворогів» · entities/combat · ☘️.
+  - `+invisible-enemies` «Вороги невидимі (режим-челендж)» · interface/render · ☘️.
+  - `+monthly-tournament` «Періодичні турніри на рекорд» · interface/results · 🌳.
 
 ## Пропозиції до словників
 - `+feature:tournaments` — місячні/річні змагання на рекорд за спільним набором рівнів.

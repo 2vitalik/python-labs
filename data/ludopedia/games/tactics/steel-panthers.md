@@ -112,34 +112,34 @@ date: 2026-11-09
 - **Осі варіацій**: броня — одна (PG) / за стороною (SP, Into the Breach — ні) / за стороною і частиною (башта/корпус) · реакція — нема (PG) / opportunity fire (SP, Laser Squad) / overwatch (XCOM) · мораль — нема / придушення-піннінг-втеча (SP) / паніка (XCOM).
 
 ## Цікавинки для курсу
-- Броня за стороною + поворот ворожого танка до загрози ближче 2 гексів — 📎 (кут між напрямком і вектором удару на гексах).
-- Придушення як лічильник із порогами pinned → retreat → rout і ралі лідером — 📎.
+- Броня за стороною + поворот ворожого танка до загрози ближче 2 гексів — 🌳 (кут між напрямком і вектором удару на гексах).
+- Придушення як лічильник із порогами pinned → retreat → rout і ралі лідером — 🌳.
 - Приховані юніти, що розкриваються пострілом/рухом, і зустрічний вогонь — 🥉.
-- Постріли за хід як функція екіпажу, досвіду і лідера — 🌱.
-- Рахунок за співвідношенням очок (10:1, 2:1, нічия) — 🌱.
+- Постріли за хід як функція екіпажу, досвіду і лідера — ☘️.
+- Рахунок за співвідношенням очок (10:1, 2:1, нічия) — ☘️.
 - Генератор битв: ландшафт за театром і роком, бюджет очок на закупівлю — 🥈.
-- Авіаудар і артилерія з затримкою та дружнім вогнем — 📎.
+- Авіаудар і артилерія з затримкою та дружнім вогнем — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `projectile-shot` · `line-of-sight-attack` · `fog-of-war` · `orientation-state` ↔ напрямок машини · `melee-vs-ranged` ↔ close assault · `destructible-blocks` ↔ будинки · `environment-death` ↔ міни · `ai-opponent` · `hot-seat` · `async-multiplayer` ↔ PBEM · `difficulty-levels` · `game-settings` · `sequential-levels` ↔ кампанії · `shop-between-levels` ↔ закупівля · `unit-xp-skills` · `in-game-editor` · `placement-screen` · `codex-window` · `time-out` ↔ ліміт ходів · `event-points` ↔ VP · `reinforcements` · `message-log`.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render`, `+morale-states`, `+friendly-fire`, `+core-army-carryover`, `+branching-campaign`, `+stack-units-in-cell` — уже в корпусі.
-  - `+armor-by-facing` «Броня за стороною удару» · entities/combat · 🌱 (з Laser Squad).
+  - `+armor-by-facing` «Броня за стороною удару» · entities/combat · ☘️ (з Laser Squad).
   - `+opportunity-fire` «Постріл по рухомому ворогу в чужий хід» · entities/combat · 🥉.
-  - `+shots-per-turn` «Кількість пострілів від екіпажу/досвіду/лідера» · entities/state · 🌱.
-  - `+suppression-pin` «Придушення → піннінг → відступ» · entities/state · 📎 · слот {thresholds}.
-  - `+rout-rally` «Тікає під AI, доки командир не збере» · entities/ai · 📎.
-  - `+leader-ratings` «Командир впливає на постріли й ралі» · entities/state · 📎.
-  - `+hidden-ambush` «Нерухомий юніт прихований до пострілу» · interface/render · 📎.
-  - `+spotting-by-movement` «Рух робить помітнішим» · interface/render · 🌱.
-  - `+indirect-fire` «Удар по гексу без лінії видимості, з затримкою» · entities/combat · 📎.
-  - `+smoke-screen` «Дим блокує огляд» · entities/state · 🌱.
-  - `+minefield` «Мінне поле і розмінування» · entities/interact · 🌱.
-  - `+objective-flags` «Прапори-цілі з очками» · game-logic/win · 🌱.
-  - `+victory-ratio` «Рівень перемоги за співвідношенням очок» · game-logic/win · 🌱.
+  - `+shots-per-turn` «Кількість пострілів від екіпажу/досвіду/лідера» · entities/state · ☘️.
+  - `+suppression-pin` «Придушення → піннінг → відступ» · entities/state · 🌳 · слот {thresholds}.
+  - `+rout-rally` «Тікає під AI, доки командир не збере» · entities/ai · 🌳.
+  - `+leader-ratings` «Командир впливає на постріли й ралі» · entities/state · 🌳.
+  - `+hidden-ambush` «Нерухомий юніт прихований до пострілу» · interface/render · 🌳.
+  - `+spotting-by-movement` «Рух робить помітнішим» · interface/render · ☘️.
+  - `+indirect-fire` «Удар по гексу без лінії видимості, з затримкою» · entities/combat · 🌳.
+  - `+smoke-screen` «Дим блокує огляд» · entities/state · ☘️.
+  - `+minefield` «Мінне поле і розмінування» · entities/interact · ☘️.
+  - `+objective-flags` «Прапори-цілі з очками» · game-logic/win · ☘️.
+  - `+victory-ratio` «Рівень перемоги за співвідношенням очок» · game-logic/win · ☘️.
   - `+battle-generator` «Генератор битви за театром/роком/типом» · levels/generation · 🥈.
-  - `+point-buy-army` «Закупівля армії на бюджет очок» · game-logic/economy · 📎.
-  - `+surrender` «Зламаний юніт здається від пострілу впритул» · entities/combat · 🌱.
+  - `+point-buy-army` «Закупівля армії на бюджет очок» · game-logic/economy · 🌳.
+  - `+surrender` «Зламаний юніт здається від пострілу впритул» · entities/combat · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:enemy_moved` — ворог рухається в полі зору (opportunity fire); `+trigger:spotted` — юніт помічено; `+trigger:attacked` — юніт під вогнем (придушення).

@@ -123,26 +123,26 @@ date: 2026-11-09
 - Осі варіацій: світ (меню-місто + лабіринт / місто-сітка / світ із секторів) · мапа (ручна / автомапа) · баф (заклинання / пісня з тривалістю) · ресурс відпочинку (немає / їжа) · смерть (стерти / лежить до рятувальників / повернення до сейву).
 
 ## Цікавинки для курсу
-- Спінер: клітина, що мовчки повертає загін — 🌱 (і чудовий тест «малюй мапу»).
-- Антимагічна клітина знімає бафи; перемикач «усі двері ↔ стіни» — 🌱 кожне.
-- Пісня барда: баф загону на N ходів з музикою — 🌱.
-- Світ із секторів 16×16 і координати A1…E4 — 📎 (адресація мап, перехід між сусідніми).
-- Стеки монстрів «кількість × тип» і масові удари по стеках — 📎.
-- Старіння: вік росте від часу/магії, після 80 — шанс смерті уві сні — 🌱.
+- Спінер: клітина, що мовчки повертає загін — ☘️ (і чудовий тест «малюй мапу»).
+- Антимагічна клітина знімає бафи; перемикач «усі двері ↔ стіни» — ☘️ кожне.
+- Пісня барда: баф загону на N ходів з музикою — ☘️.
+- Світ із секторів 16×16 і координати A1…E4 — 🌳 (адресація мап, перехід між сусідніми).
+- Стеки монстрів «кількість × тип» і масові удари по стеках — 🌳.
+- Старіння: вік росте від часу/магії, після 80 — шанс смерті уві сні — ☘️.
 - Ручна мапа: редактор-міліметрівка поруч із грою (стіни на ребрах) — 🥉.
 
 ## Мапа на каталог
 - Є: `move-4dir` (вперед/назад) · `orientation-state` · `impassable-cells` · `key-and-door` · `teleport` · `teleport-one-way` (односторонні портали) · `stairs-levels` · `fog-of-war` (темрява) · `hp-damage` · `status-effects` · `inventory-items` · `item-pickup` · `unit-xp-skills` · `round-currency` · `shop-catalog` · `shop-window` · `character-select` · `player-death` · `save-game` · `keyboard-controls` · `melee-vs-ranged` (BT2 дистанції).
 - **Нема** → пропозиції карток:
   - `+first-person-grid`, `+hand-drawn-map`, `+party-formation`, `+town-hub`, `+random-encounter` — як у `wizardry`.
-  - `+spinner-tile` «Клітина повертає в випадковий бік» · entities/move · 🌱.
-  - `+anti-magic-tile` «Клітина знімає активні бафи» · entities/state · 🌱.
-  - `+bard-song-buff` «Пісня: баф загону на час» · entities/state · 🌱 · слоти {effect, duration}.
-  - `+spell-code-entry` «Заклинання вводом коду» · interface/input · 🌱.
-  - `+monster-stacks` «Вороги стеками N × тип» · entities/combat · 📎.
-  - `+recruit-monster` «Монстр стає союзником» · entities/state · 📎.
-  - `+sector-world-map` «Світ — сітка областей 16×16» · levels/progression · 📎.
-  - `+food-per-rest` · `+character-aging` · `+search-after-battle` · `+encounter-options` (бій / втеча / хабар / здача) — по 🌱.
+  - `+spinner-tile` «Клітина повертає в випадковий бік» · entities/move · ☘️.
+  - `+anti-magic-tile` «Клітина знімає активні бафи» · entities/state · ☘️.
+  - `+bard-song-buff` «Пісня: баф загону на час» · entities/state · ☘️ · слоти {effect, duration}.
+  - `+spell-code-entry` «Заклинання вводом коду» · interface/input · ☘️.
+  - `+monster-stacks` «Вороги стеками N × тип» · entities/combat · 🌳.
+  - `+recruit-monster` «Монстр стає союзником» · entities/state · 🌳.
+  - `+sector-world-map` «Світ — сітка областей 16×16» · levels/progression · 🌳.
+  - `+food-per-rest` · `+character-aging` · `+search-after-battle` · `+encounter-options` (бій / втеча / хабар / здача) — по ☘️.
 
 ## Пропозиції до словників
 - `+trigger:rest(party)` — загін відпочиває (їжа, відновлення, вік).

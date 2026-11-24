@@ -100,24 +100,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Поле відстаней від курсора (BFS/хвиля в обхід стін) і крок кожної частинки «вниз по градієнту» — 🥉; на тисячі частинок щокадру і кілька команд — 🥈.
-- Частинка не гине, а переходить до нападника: збереження загальної кількості як інваріант гри — 📎.
+- Частинка не гине, а переходить до нападника: збереження загальної кількості як інваріант гри — 🌳.
 - Атака з HP, бокові множники, регенерація в групі — тактика «оточи» з'являється сама — 🥈.
 - Детерміноване ядро без float і rand для мережевої гри lockstep — 🥇.
-- Мапа з картинки: поріг яскравості → стіни, маски зон окремими зображеннями — 🌱.
-- CPU, що «ціляє в випадкову точку ворога», — 🌱; він же — гарний базовий суперник для порівняння з розумнішим.
+- Мапа з картинки: поріг яскравості → стіни, маски зон окремими зображеннями — ☘️.
+- CPU, що «ціляє в випадкову точку ворога», — ☘️; він же — гарний базовий суперник для порівняння з розумнішим.
 
 ## Мапа на каталог
 - Є: `move-auto` ↔ бійці · `chase-bfs` ↔ найкоротший шлях до курсора · `hp-damage` ↔ здоровʼя бійця · `impassable-cells` ↔ стіни · `floor-types` ↔ зони LW6 · `wrap-edges` ↔ polarity · `time-out` ↔ кінець часу · `ai-opponent` + `ai-random` + `realtime-ai` ↔ CPU · `online-multiplayer` · `keyboard-controls` · `game-pause` · `game-settings` + `settings-elements` + `settings-window` ↔ Rules/Advanced · `field-scaling` ↔ мінімум 160×100 · `main-menu` · `end-screen` · `logic-render-split` ↔ рендер читає стан, поки ядро рахує.
 - **Нема** → пропозиції карток:
   - `+distance-field-flow` «Поле відстаней від цілі + крок униз по градієнту для багатьох агентів» · entities/move · 🥉.
-  - `+swarm-cursor` «Курсор-магніт: увесь рій іде до нього» · interface/input · 📎.
-  - `+convert-on-defeat` «HP = 0 → юніт переходить до нападника» · entities/combat · 📎 (родич `convert-adjacent`).
-  - `+conserved-units` «Кількість юнітів стала; рахунок — частка» · game-logic/score · 🌱.
-  - `+side-attack-factor` «Множник шкоди за напрямком удару» · entities/combat · 📎.
-  - `+group-regen` «Регенерація, коли поруч свої» · entities/state · 📎.
-  - `+winner-help` «Допомога більшим/меншим командам» · game-logic/difficulty · 🌱.
-  - `+level-from-image` «Мапа з картинки за порогом яскравості» · levels/editor · 🌱.
-  - `+team-profiles` «Профіль команди: швидкість, агресія, вразливість» · entities/state · 📎; `+layer-depth-move` (LW6 шари) · 🥈; `+deathmatch-respawn` (LW6) · 🌱.
+  - `+swarm-cursor` «Курсор-магніт: увесь рій іде до нього» · interface/input · 🌳.
+  - `+convert-on-defeat` «HP = 0 → юніт переходить до нападника» · entities/combat · 🌳 (родич `convert-adjacent`).
+  - `+conserved-units` «Кількість юнітів стала; рахунок — частка» · game-logic/score · ☘️.
+  - `+side-attack-factor` «Множник шкоди за напрямком удару» · entities/combat · 🌳.
+  - `+group-regen` «Регенерація, коли поруч свої» · entities/state · 🌳.
+  - `+winner-help` «Допомога більшим/меншим командам» · game-logic/difficulty · ☘️.
+  - `+level-from-image` «Мапа з картинки за порогом яскравості» · levels/editor · ☘️.
+  - `+team-profiles` «Профіль команди: швидкість, агресія, вразливість» · entities/state · 🌳; `+layer-depth-move` (LW6 шари) · 🥈; `+deathmatch-respawn` (LW6) · ☘️.
 
 ## Пропозиції до словників
 - `+cond:closer(cell, target)` — клітина ближча до цілі за полем відстаней (Liquid War; також потоки ворогів TD).

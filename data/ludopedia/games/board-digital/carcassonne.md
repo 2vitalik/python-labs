@@ -106,8 +106,8 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Ділянки як union-find поверх тайлів із внутрішніми зʼєднаннями (дороги, міста, поля — три окремі графи; поле — вершини «пів-країв») — 🥇 (поле — найскладніша частина).
 - Перевірка завершеності дороги/міста (немає відкритих країв) і монастиря (8 сусідів) — 🥉.
-- Підсвітка легальних місць для тайла (усі вільні сусідні клітини × 4 повороти × збіг країв) — 📎; «заблоковані клітини» (жоден з тайлів, що лишились, не стане) — 🥉.
-- Більшість міплів зі спільною перемогою при рівності — 🌱.
+- Підсвітка легальних місць для тайла (усі вільні сусідні клітини × 4 повороти × збіг країв) — 🌳; «заблоковані клітини» (жоден з тайлів, що лишились, не стане) — 🥉.
+- Більшість міплів зі спільною перемогою при рівності — ☘️.
 - Фінальний підрахунок полів: поле → множина завершених міст, що його торкаються — 🥈.
 - AI: жадібний з оцінкою очок і ризику «не завершиться» — 🥇.
 
@@ -119,13 +119,13 @@ date: 2026-11-02
   - `+connected-placement` — як у Sagrada/Kingdomino; тут новий тайл мусить торкатися мапи.
   - `+feature-claim-worker` «Поставити робітника на ділянку» · entities/interact · 🥉 · слоти {only_new_tile: true, free_feature: true}.
   - `+feature-completion-scoring` «Очки при завершенні ділянки» · game-logic/score · 🥉 · слоти {road: 1, city: 2+2, cloister: 9}.
-  - `+majority-control` «Більшість фігур у спільній зоні» · game-logic/score · 📎 · слоти {tie: all_score} — родич `+majority-win` (Reversi/Ataxx).
-  - `+worker-return` «Робітник повертається після підрахунку» · game-logic/economy · 🌱.
-  - `+end-game-incomplete-scoring` «Незавершене рахується в кінці за зниженим тарифом» · game-logic/score · 🌱.
+  - `+majority-control` «Більшість фігур у спільній зоні» · game-logic/score · 🌳 · слоти {tie: all_score} — родич `+majority-win` (Reversi/Ataxx).
+  - `+worker-return` «Робітник повертається після підрахунку» · game-logic/economy · ☘️.
+  - `+end-game-incomplete-scoring` «Незавершене рахується в кінці за зниженим тарифом» · game-logic/score · ☘️.
   - `+discard-unplayable` — як у Kingdomino.
   - `+blocked-cell-detection` «Клітини, куди вже нічого не ляже» · levels/solvability · 🥉 — Tiles & Tactics.
-  - `+tile-supply-counter` «Список тайлів, що лишились» · interface/hud · 🌱.
-  - `+scripted-opening-tiles` «Спершу викладається заданий набір» · game-logic/waves · 🌱 — River.
+  - `+tile-supply-counter` «Список тайлів, що лишились» · interface/hud · ☘️.
+  - `+scripted-opening-tiles` «Спершу викладається заданий набір» · game-logic/waves · ☘️ — River.
 
 ## Пропозиції до словників
 - `+trigger:pattern(road_closed|city_closed|cloister_surrounded)` — розширення ⏳ `pattern` формами «ділянку замкнено».

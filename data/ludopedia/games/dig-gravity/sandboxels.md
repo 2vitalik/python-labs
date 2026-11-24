@@ -120,21 +120,21 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Інтерпретатор сітки поведінки (3×3 рядків → дії `M1/M2/DL/CR/CH/SW`) — 🥈: DSL замість if-ів.
-- Пріоритети руху M1 → M2 з випадковим вибором серед кількох позицій — 🌱.
-- Таблиця реакцій «A + B → C + D» з умовами шансу й температури — 📎.
+- Пріоритети руху M1 → M2 з випадковим вибором серед кількох позицій — ☘️.
+- Таблиця реакцій «A + B → C + D» з умовами шансу й температури — 🌳.
 - Теплообмін і переходи tempHigh/tempLow (лід ↔ вода ↔ пара) — 🥉.
-- Hardness/breakInto + інструмент Smash — 🌱.
-- Режими відображення (звичайний, термо, контури) з того самого стану — 📎.
+- Hardness/breakInto + інструмент Smash — ☘️.
+- Режими відображення (звичайний, термо, контури) з того самого стану — 🌳.
 - Менеджер модів: завантаження JS, що додає елементи в реєстр — 🥈.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `cell-transform` · `interaction-table` (реакції й сітки — дані) · `chain-detonation` + `explode-area` (`EX:r`) · `game-pause` · `game-loop` · `state-as-data` · `in-game-editor` + `editor-palette` + `editor-draw-tools` (лінія) + `editor-erase` · `save-game` + `save-multi-slot` · `level-exchange` · `theme-select` (режими вигляду) · `game-settings` · `keyboard-controls` · `cell-click` (клік/тап по полотну).
 - **Нема** → пропозиції карток:
   - `+behavior-grid-dsl` «Поведінка елемента 3×3-сіткою кодів» · entities/interact · 🥈 · слоти {codes, modifiers %, AND, :}.
-  - `+reaction-table` «Реакції пар елементів з умовами» · entities/interact · 📎 · слоти {elem1, elem2, chance, temp}.
-  - `+break-into` «Ламання з шансом hardness у breakInto» · entities/state · 🌱.
-  - `+hidden-elements` «Приховані елементи поза меню» · interface/menus · 🌱.
-  - `+tps-control` «Швидкість симуляції в тіках/с» · interface/input · 🌱 · `+replace-mode` «Малювати поверх» · levels/editor · 🌱 · `+secondary-element` «Другий елемент на іншій кнопці» · levels/editor · 🌱 · `+mod-manager` «Менеджер модів» · levels/editor · 🥈.
+  - `+reaction-table` «Реакції пар елементів з умовами» · entities/interact · 🌳 · слоти {elem1, elem2, chance, temp}.
+  - `+break-into` «Ламання з шансом hardness у breakInto» · entities/state · ☘️.
+  - `+hidden-elements` «Приховані елементи поза меню» · interface/menus · ☘️.
+  - `+tps-control` «Швидкість симуляції в тіках/с» · interface/input · ☘️ · `+replace-mode` «Малювати поверх» · levels/editor · ☘️ · `+secondary-element` «Другий елемент на іншій кнопці» · levels/editor · ☘️ · `+mod-manager` «Менеджер модів» · levels/editor · 🥈.
   - Повтори TPT: `+falling-sand-cell`, `+density-displacement`, `+heat-diffusion`, `+phase-transition`, `+electric-signal`, `+view-modes`, `+frame-step`.
 
 ## Пропозиції до словників

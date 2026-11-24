@@ -113,18 +113,18 @@ date: 2026-11-09
 - Осі «води»: радіус (колодязь) / ходок (водонос) / мережа (акведуки Caesar III, канави тут).
 
 ## Цікавинки для курсу
-- Roadblock як клітина-фільтр за видом агента — 🌱 (одна умова в `random-walk`).
+- Roadblock як клітина-фільтр за видом агента — ☘️ (одна умова в `random-walk`).
 - Блукаючий vs цільовий ходок на тому ж графі доріг — 🥉 (`random-walk` + BFS).
-- Пожежник зі скінченним запасом, що вертається по воду — 📎.
-- Розлив: клітини заплави за календарем стають водою, ферми «вимикаються» — 📎.
-- Зрошення: канави як граф від water lift, ферма зрошена, якщо в межах 2 клітин — 📎.
+- Пожежник зі скінченним запасом, що вертається по воду — 🌳.
+- Розлив: клітини заплави за календарем стають водою, ферми «вимикаються» — 🌳.
+- Зрошення: канави як граф від water lift, ферма зрошена, якщо в межах 2 клітин — 🌳.
 - Монумент: фазне будівництво з черги матеріалів і робітників — 🥈.
 
 ## Мапа на каталог
 - Є: `random-walk` + `chase-bfs` (два види ходоків) · `one-way-cell` (найближче до roadblock: прохід лише для частини — не точно) · `coverage-area` (колодязь) · `cell-transform` (дім, дорога → бруківка, будова → руїна) · `spawner-entity` · `multi-cell-size` · `impassable-cells` · `round-currency` · `enemy-waves` · `minimap-radar` · `objective-text` + `status-panel` · `sequential-levels` · `in-game-editor` · `save-game` · `game-pause`.
 - **Нема** → пропозиції карток:
-  - `+roadblock-filter` «Клітина спиняє лише агентів певного виду» · entities/legality · 🌱 · слоти {kinds}.
-  - `+seasonal-flood` «Клітини міняють тип за календарем» · entities/state · 📎 · слоти {cells, season, effect}.
+  - `+roadblock-filter` «Клітина спиняє лише агентів певного виду» · entities/legality · ☘️ · слоти {kinds}.
+  - `+seasonal-flood` «Клітини міняють тип за календарем» · entities/state · 🌳 · слоти {cells, season, effect}.
   - `+monument-construction` «Фазна будова з матеріалів і робітників» · game-logic/economy · 🥈.
   - `+walker-coverage`, `+house-evolution`, `+labor-pool`, `+risk-meter`, `+ratings-goal`, `+god-mood`, `+map-overlay`, `+influence-map`, `+drag-build-line` — уже пропоновані `caesar-3`, тут підтвердження.
 

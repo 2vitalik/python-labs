@@ -107,26 +107,26 @@ date: 2026-11-09
 - Родичі: [../maze-arcade/pac-man.md](../maze-arcade/pac-man.md) (рух по сітці, вороги з різною поведінкою), [bingo.md](bingo.md) (позначити клітини за правилом), [nyt-connections.md](nyt-connections.md) (групування за ознакою).
 
 ## Цікавинки для курсу
-- Правило рівня як предикат (`is_multiple(5)`, `is_prime`, `expr == 6`, `expr != 6`) + генерація сітки з потрібною часткою правильних клітин — 🌱 (чиста функція над числом).
-- П'ять поведінок Troggles: прямо з розворотом, утеча від гравця, переслідування, «їдець» вмісту, «переписувач» вмісту — 🥉 за сімʼю, кожна 📎.
-- Ворог, що змінює поле (Helper стирає, Worker дописує) — після кожного кроку перераховувати «скільки правильних лишилось» — 📎.
-- Безпечні клітини: зʼявляються й зникають випадково, Troggle на них гине — 📎.
-- Troggles їдять одне одного при зустрічі — 🌱 (прибирання дублікатів у клітині).
-- Наростання складності за рівнем (кількість Troggles, швидкість, діапазон чисел) — 🌱.
-- Модал «чому хибно» з поясненням правила — 🌱, але найцінніше для освітньої гри.
+- Правило рівня як предикат (`is_multiple(5)`, `is_prime`, `expr == 6`, `expr != 6`) + генерація сітки з потрібною часткою правильних клітин — ☘️ (чиста функція над числом).
+- П'ять поведінок Troggles: прямо з розворотом, утеча від гравця, переслідування, «їдець» вмісту, «переписувач» вмісту — 🥉 за сімʼю, кожна 🌳.
+- Ворог, що змінює поле (Helper стирає, Worker дописує) — після кожного кроку перераховувати «скільки правильних лишилось» — 🌳.
+- Безпечні клітини: зʼявляються й зникають випадково, Troggle на них гине — 🌳.
+- Troggles їдять одне одного при зустрічі — ☘️ (прибирання дублікатів у клітині).
+- Наростання складності за рівнем (кількість Troggles, швидкість, діапазон чисел) — ☘️.
+- Модал «чому хибно» з поясненням правила — ☘️, але найцінніше для освітньої гри.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ стрілки · `touch-death` + `player-death` ↔ Troggle · `wrong-mark-lose` ↔ хибна клітина · `collect-all` ↔ усі правильні · `chase-greedy` ↔ Smartie · `random-walk` ↔ Bashful · `turn-when-blocked` ↔ Reggie · `progress-acceleration` ↔ швидші й численніші Troggles · `extra-life-threshold` ↔ 1000 / 10 000 · `event-points` + `score-records` + `leaderboard` ↔ Hall of Fame · `sequential-levels` + `difficulty-levels` · `difficulty-select` + `mode-select` · `game-screen`, `end-screen`, `splash-screen`, `objective-text`.
 - **Нема** → пропозиції карток:
-  - `+rule-predicate-cells` «Зібрати лише клітини, що задовольняють правило» · game-logic/win · 🌱 · слот {rule}.
-  - `+flee-player` «Ворог тікає від гравця» · entities/move · 📎.
-  - `+content-eater-enemy` «Ворог стирає вміст клітин» · entities/interact · 📎.
-  - `+content-rewriter-enemy` «Ворог дописує / змінює вміст клітин» · entities/interact · 📎.
-  - `+safe-zone-cell` «Клітина-сховок: вороги не входять, зʼявляється й зникає» · entities/legality · 📎.
-  - `+enemy-eats-enemy` «Вороги знищують одне одного при зустрічі» · entities/interact · 🌱.
-  - `+intermission-cutscene` «Катсцена кожні N рівнів» · interface/menus · 🌱.
-  - `+hall-of-fame-message` «Рекорд з повідомленням гравця» · interface/results · 🌱.
-  - `+random-rule-mode` «Режим, що змішує типи правил» · game-logic/difficulty · 🌱.
+  - `+rule-predicate-cells` «Зібрати лише клітини, що задовольняють правило» · game-logic/win · ☘️ · слот {rule}.
+  - `+flee-player` «Ворог тікає від гравця» · entities/move · 🌳.
+  - `+content-eater-enemy` «Ворог стирає вміст клітин» · entities/interact · 🌳.
+  - `+content-rewriter-enemy` «Ворог дописує / змінює вміст клітин» · entities/interact · 🌳.
+  - `+safe-zone-cell` «Клітина-сховок: вороги не входять, зʼявляється й зникає» · entities/legality · 🌳.
+  - `+enemy-eats-enemy` «Вороги знищують одне одного при зустрічі» · entities/interact · ☘️.
+  - `+intermission-cutscene` «Катсцена кожні N рівнів» · interface/menus · ☘️.
+  - `+hall-of-fame-message` «Рекорд з повідомленням гравця» · interface/results · ☘️.
+  - `+random-rule-mode` «Режим, що змішує типи правил» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+cond:matches_rule` — вміст клітини задовольняє правило рівня (Munchers, Bingo-подібні).

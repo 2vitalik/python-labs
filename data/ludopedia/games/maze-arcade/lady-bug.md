@@ -92,21 +92,21 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Турнікет: стінка-стан, що повертається від руху аватара, і лабіринт змінюється для AI ворогів — 🥉: перерахунок шляху після зміни поля.
-- Предмети з циклом кольорів і різний ефект залежно від моменту взяття — 📎.
-- Слова-колекції SPECIAL/EXTRA як прогрес між рівнями — 📎 (+ `ui` слоти букв).
-- Рамка-таймер: таймер, вбудований у поле, що керує спавном — 🌱 логіка + 📎 рендер.
-- Череп, смертельний для всіх: пастка, якою можна вбити ворога — 🌱.
-- Множник ×2→×3→×5 від синіх сердець — 🌱.
+- Предмети з циклом кольорів і різний ефект залежно від моменту взяття — 🌳.
+- Слова-колекції SPECIAL/EXTRA як прогрес між рівнями — 🌳 (+ `ui` слоти букв).
+- Рамка-таймер: таймер, вбудований у поле, що керує спавном — ☘️ логіка + 🌳 рендер.
+- Череп, смертельний для всіх: пастка, якою можна вбити ворога — ☘️.
+- Множник ×2→×3→×5 від синіх сердець — ☘️.
 
 ## Мапа на каталог
 - Є: `move-4dir` · `collect-all` · `touch-death` · `player-death` · `chase-player` · `spawn-points` (центр) · `spawn-schedule` (коло рамки) · `temporary-modes` (заморожені комахи після овоча) · `combo-multiplier` (найближче до множника від сердець) · `event-points` · `impassable-cells` · `sequential-levels` · `progress-acceleration` · `status-panel` · `mode-indicator` (множник) · `score-records` · `leaderboard` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+turnstile-gate` «Турнікет, що повертається проходом» · entities/legality · 🥉 · слот {who: player|all}.
-  - `+color-cycling-items` «Предмет зі змінним кольором-ефектом» · entities/interact · 📎.
-  - `+word-spelling-bonus` «Зібрати слово з букв» · game-logic/score · 📎 · слот {words: text}.
-  - `+border-timer` «Таймер-рамка навколо поля» · interface/hud · 📎.
-  - `+lethal-to-all-hazard` «Пастка для всіх» · entities/death · 🌱.
-  - `+center-bonus-item` «Бонус у точці спавну після події» · entities/spawn · 🌱 (овоч, фрукт Pac-Man).
+  - `+color-cycling-items` «Предмет зі змінним кольором-ефектом» · entities/interact · 🌳.
+  - `+word-spelling-bonus` «Зібрати слово з букв» · game-logic/score · 🌳 · слот {words: text}.
+  - `+border-timer` «Таймер-рамка навколо поля» · interface/hud · 🌳.
+  - `+lethal-to-all-hazard` «Пастка для всіх» · entities/death · ☘️.
+  - `+center-bonus-item` «Бонус у точці спавну після події» · entities/spawn · ☘️ (овоч, фрукт Pac-Man).
 
 ## Пропозиції до словників
 - `+effect:rotate_gate` — повернути стінку-турнікет на 90° у бік проходу (`rotate(a, deg)` є, але не про стіну між клітинами).

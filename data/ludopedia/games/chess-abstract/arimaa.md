@@ -100,21 +100,21 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Бюджет кроків на хід із розподілом між фігурами + undo кроку до «Send» — 🥉: стан ходу окремо від стану позиції.
 - Push/pull слабшого як атомарна пара кроків з перевіркою сили — 🥉 (родич `push-object` + `pull`).
-- Заморожування: стан фігури, що перераховується після кожного кроку з сусідів (сильніший ворог vs союзник) — 📎.
-- Пастки з перевіркою «охоронця» після кожного кроку, включно з тим, що охоронець пішов — 📎.
+- Заморожування: стан фігури, що перераховується після кожного кроку з сусідів (сильніший ворог vs союзник) — 🌳.
+- Пастки з перевіркою «охоронця» після кожного кроку, включно з тим, що охоронець пішов — 🌳.
 - Правило «хід має змінити позицію» + третє повторення = поразка — 🥉 (хеш позицій, Zobrist).
 - AI: розгалуження ~17 000 ходів на позицію (через 4 кроки) робить minimax безнадійним — 👑: класичний приклад, чому brute-force не працює (?).
-- Фаза розстановки як окреме вікно з валідацією — 📎.
+- Фаза розстановки як окреме вікно з валідацією — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (усі — крок 1, кролик без «назад») · `move-4dir` · `push-object` ↔ push · `piece-capture` (лише через пастки) · `no-moves-left` ↔ іммобілізація · `hot-seat` · `turn-enforcement` · `move-timer` · `ai-opponent` / `ai-minimax` · `drag-drop-piece` · `legal-move-highlight` · `cell-click` · `game-screen` · `end-screen` · `help-window` · `replay` · `state-as-data`.
 - **Нема** → пропозиції карток:
   - `+step-budget` «Бюджет кроків на хід» · game-logic/opponent · 🥉 · слоти {steps: 4, partial_pass: yes} — хід як N атомарних кроків різних фігур.
   - `+push-pull-weaker` «Штовхнути/потягнути слабшого» · entities/legality · 🥉 · слоти {cost: 2, rank_rule: stronger} — Arimaa.
-  - `+freeze-adjacent` «Заморожування сусідством» · entities/state · 📎 — стан від сусідів, знімається союзником.
-  - `+trap-squares` «Клітини-пастки з охороною» · entities/interact · 📎 · слоти {guard: orthogonal_friend}.
-  - `+free-setup` «Вільна розстановка перед партією» · game-logic/opponent · 📎 · слоти {rows: 2}.
-  - `+repetition-loss` «Повторення = поразка» · game-logic/lose · 📎 — на відміну від `+repetition-draw` у шахах.
+  - `+freeze-adjacent` «Заморожування сусідством» · entities/state · 🌳 — стан від сусідів, знімається союзником.
+  - `+trap-squares` «Клітини-пастки з охороною» · entities/interact · 🌳 · слоти {guard: orthogonal_friend}.
+  - `+free-setup` «Вільна розстановка перед партією» · game-logic/opponent · 🌳 · слоти {rows: 2}.
+  - `+repetition-loss` «Повторення = поразка» · game-logic/lose · 🌳 — на відміну від `+repetition-draw` у шахах.
   - (`+reach-row-win`, `+move-notation`, `+rating-system` — уже запропоновані в quoridor/chess.)
 
 ## Пропозиції до словників

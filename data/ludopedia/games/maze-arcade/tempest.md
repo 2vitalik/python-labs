@@ -93,26 +93,26 @@ date: 2026-11-09
 - **Осі варіацій:** топологія смуг (відрізок / кільце); що буває на краю (ворог проходить / перекидається ободом / розщеплюється); бомба (нема / Superzapper 1 повний + 1 частковий).
 
 ## Цікавинки для курсу
-- Поле «N смуг × глибина» з кільцевою або відкритою топологією на тому ж коді — 📎.
-- Розщеплення танкера на два вороги, зокрема коли той дійшов до обода — 🌱.
-- Шип як слід, що вкорочується пострілами й убиває при варпі — 📎.
-- Superzapper з двома різними зарядами на рівень — 🌱.
-- Ввід ручкою: кутова дельта → крок по смугах — 🌱 (на клавіатурі — колесо миші).
-- Варп-фаза між рівнями як міні-гра ухилянь — 📎.
+- Поле «N смуг × глибина» з кільцевою або відкритою топологією на тому ж коді — 🌳.
+- Розщеплення танкера на два вороги, зокрема коли той дійшов до обода — ☘️.
+- Шип як слід, що вкорочується пострілами й убиває при варпі — 🌳.
+- Superzapper з двома різними зарядами на рівень — ☘️.
+- Ввід ручкою: кутова дельта → крок по смугах — ☘️ (на клавіатурі — колесо миші).
+- Варп-фаза між рівнями як міні-гра ухилянь — 🌳.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `wrap-edges` (замкнена труба) · `projectile-shot` + `shoot-forward` · `projectile-collision` · `touch-death` + `player-death` · `spawn-points` (далекий кінець) · `destroy-all-enemies` · `sequential-levels` + `progress-acceleration` · `level-select` (SkillStep) · `extra-life-threshold` · `event-points` · `score-records` + `leaderboard` · `attract-demo` · `difficulty-levels`.
 - **Нема** → пропозиції карток:
-  - `+lane-tube-field` «Поле: N смуг з глибиною, кільце або відрізок» · levels/field · 📎 · слоти {lanes, closed}.
-  - `+rotary-spinner-input` «Крутильна ручка: дельта кута → крок» · interface/input · 🌱.
-  - `+superzapper` «Розумна бомба з повним і частковим зарядом на рівень» · entities/combat · 🌱 · слот {charges}.
-  - `+splitting-enemy` «Ворог ділиться на два при влучанні або на краю» · entities/spawn · 🌱.
-  - `+spike-trail` «Ворог лишає шип у смузі; постріли вкорочують» · entities/interact · 📎.
-  - `+warp-through-hazards` «Перехід між рівнями — політ крізь лишені пастки» · levels/progression · 📎.
-  - `+capture-drag` «Ворог хапає й тягне гравця» · entities/combat · 🌱.
-  - `+lane-electrify` «Періодично смертельна смуга» · entities/hazard · 🌱.
-  - `+edge-jumper` «Ворог ходить ребрами між смугами» · entities/move · 🌱.
-  - `+invisible-levels` «Рівні без видимого поля» · levels/progression · 🌱.
+  - `+lane-tube-field` «Поле: N смуг з глибиною, кільце або відрізок» · levels/field · 🌳 · слоти {lanes, closed}.
+  - `+rotary-spinner-input` «Крутильна ручка: дельта кута → крок» · interface/input · ☘️.
+  - `+superzapper` «Розумна бомба з повним і частковим зарядом на рівень» · entities/combat · ☘️ · слот {charges}.
+  - `+splitting-enemy` «Ворог ділиться на два при влучанні або на краю» · entities/spawn · ☘️.
+  - `+spike-trail` «Ворог лишає шип у смузі; постріли вкорочують» · entities/interact · 🌳.
+  - `+warp-through-hazards` «Перехід між рівнями — політ крізь лишені пастки» · levels/progression · 🌳.
+  - `+capture-drag` «Ворог хапає й тягне гравця» · entities/combat · ☘️.
+  - `+lane-electrify` «Періодично смертельна смуга» · entities/hazard · ☘️.
+  - `+edge-jumper` «Ворог ходить ребрами між смугами» · entities/move · ☘️.
+  - `+invisible-levels` «Рівні без видимого поля» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+axis:field=tube` — смуги навколо осі з глибиною: позиція на ободі 1d + неперервна глибина (Tempest, Gyruss-подібні).

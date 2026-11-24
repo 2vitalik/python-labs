@@ -116,31 +116,31 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Гексова сітка з вершинами й ребрами: координати вершин і ребер, сусідство «вершина ↔ 3 гекси ↔ 3 ребра» — 🥈.
 - Найдовша дорога: найдовший шлях без повторення ребер у графі доріг, перерваний чужим поселенням — 🥇 (пошук із поверненням).
-- Видобуток за кидком 2d6 з імовірностями (крапки на жетонах) і блоком розбійника — 🌱.
-- Правило відстані (жодна сусідня вершина не зайнята) + звʼязність з власною мережею доріг — 📎.
-- Розбійник на 7: скидання половини понад 7, переміщення, випадкове пограбування — 📎.
+- Видобуток за кидком 2d6 з імовірностями (крапки на жетонах) і блоком розбійника — ☘️.
+- Правило відстані (жодна сусідня вершина не зайнята) + звʼязність з власною мережею доріг — 🌳.
+- Розбійник на 7: скидання половини понад 7, переміщення, випадкове пограбування — 🌳.
 - Обмін між гравцями з пропозиціями й контрпропозиціями + курси банку 4:1 / 3:1 / 2:1 — 🥉 (інтерфейс і правила обміну).
-- Генерація випадкової мапи зі збалансованими числами (наприклад, «6» і «8» не поруч) — 📎.
+- Генерація випадкової мапи зі збалансованими числами (наприклад, «6» і «8» не поруч) — 🌳.
 - AI, що оцінює вершини за сумою ймовірностей і різноманіттям ресурсів і веде обмін — 👑.
 
 ## Мапа на каталог
 - Є: `hot-seat` · `turn-enforcement` · `ai-opponent` · `online-multiplayer` · `rule-variants` (злиття фаз, мапа новачків / випадкова) · `match-setup` · `game-screen` · `end-screen` · `help-window` · `settings-window` · `leaderboard` · `cell-click` (вершина / ребро / гекс) · `legal-move-highlight`.
 - **Нема** → пропозиції карток:
   - `+vertex-edge-placement` «Фігури на вершинах і ребрах сітки» · entities/legality · 🥈 · слот {site: vertex|edge}.
-  - `+dice-production` «Кидок активує клітини з числом» · game-logic/economy · 🌱 · слот {dice: 2d6}.
-  - `+distance-rule` «Правило відстані між фігурами» · entities/legality · 🌱.
-  - `+upgrade-in-place` «Апгрейд фігури на місці» · entities/state · 🌱 — поселення → місто.
-  - `+build-cost-recipes` «Ціни будування комбінаціями ресурсів» · game-logic/economy · 🌱.
+  - `+dice-production` «Кидок активує клітини з числом» · game-logic/economy · ☘️ · слот {dice: 2d6}.
+  - `+distance-rule` «Правило відстані між фігурами» · entities/legality · ☘️.
+  - `+upgrade-in-place` «Апгрейд фігури на місці» · entities/state · ☘️ — поселення → місто.
+  - `+build-cost-recipes` «Ціни будування комбінаціями ресурсів» · game-logic/economy · ☘️.
   - `+trade-offer` «Обмін між гравцями з пропозиціями» · game-logic/economy · 🥉.
-  - `+maritime-trade-ratio` «Курс банку за позицією» · game-logic/economy · 🌱 — 4:1 / 3:1 / 2:1.
-  - `+blocker-piece` «Нейтральна фігура блокує клітину» · entities/interact · 🌱.
-  - `+steal-random-card` «Випадкова крадіжка карти» · entities/interact · 🌱.
-  - `+hand-limit-discard` «Скинути половину понад ліміт» · game-logic/economy · 🌱.
-  - `+hidden-victory-points` «Приховані очки» · game-logic/score · 🌱.
+  - `+maritime-trade-ratio` «Курс банку за позицією» · game-logic/economy · ☘️ — 4:1 / 3:1 / 2:1.
+  - `+blocker-piece` «Нейтральна фігура блокує клітину» · entities/interact · ☘️.
+  - `+steal-random-card` «Випадкова крадіжка карти» · entities/interact · ☘️.
+  - `+hand-limit-discard` «Скинути половину понад ліміт» · game-logic/economy · ☘️.
+  - `+hidden-victory-points` «Приховані очки» · game-logic/score · ☘️.
   - `+longest-path-scoring` «Найдовший шлях у графі» · game-logic/score · 🥇.
-  - `+title-steal-bonus` «Бонус-титул переходить до кращого» · game-logic/score · 🌱 — найдовша дорога, найбільша армія.
-  - `+snake-setup` «Змійка розстановки» · game-logic/opponent · 🌱.
-  - `+piece-supply-limit` · `+shortage-no-one-gets` · `+random-board-setup` — 🌱 кожна.
+  - `+title-steal-bonus` «Бонус-титул переходить до кращого» · game-logic/score · ☘️ — найдовша дорога, найбільша армія.
+  - `+snake-setup` «Змійка розстановки» · game-logic/opponent · ☘️.
+  - `+piece-supply-limit` · `+shortage-no-one-gets` · `+random-board-setup` — ☘️ кожна.
   - `+hex-grid-render` · `+connected-placement` · `+deck-draw` — уже в корпусі.
 
 ## Пропозиції до словників

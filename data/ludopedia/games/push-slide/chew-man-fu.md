@@ -117,21 +117,21 @@ date: 2026-11-09
 - Родичі: [pengo](pengo.md), [adventures-of-lolo](adventures-of-lolo.md), [kye](kye.md), Bomberman (`+bomb-kick`), Kickle Cubicle.
 
 ## Цікавинки для курсу
-- Штовхання + тягнення, у тому числі за ріг (куля йде шляхом гравця) — 📎.
+- Штовхання + тягнення, у тому числі за ріг (куля йде шляхом гравця) — 🌳.
 - Кидок кулі: ковзання до упору з ударом ворога «на проліт» і віддачею гравцю — 🥉.
-- Колір кулі = набір параметрів (сила, відскок, пробивність) — 🌱 як таблиця, 📎 з відскоком синьої.
-- Стіни з HP (ціла → тріснута → підлога) і предмети, що лагодять/руйнують усі стіни — 📎.
-- Плити того ж кольору як умова перемоги + прихована плита, що відкривається предметом — 🌱.
-- 100 с, після яких вороги стають вогняними кулями (`timeout-punisher`) — 🌱.
+- Колір кулі = набір параметрів (сила, відскок, пробивність) — ☘️ як таблиця, 🌳 з відскоком синьої.
+- Стіни з HP (ціла → тріснута → підлога) і предмети, що лагодять/руйнують усі стіни — 🌳.
+- Плити того ж кольору як умова перемоги + прихована плита, що відкривається предметом — ☘️.
+- 100 с, після яких вороги стають вогняними кулями (`timeout-punisher`) — ☘️.
 - Редактор раунду з лімітами на кількість сутностей і збереженням — 🥈.
 - Kick-Ball: футбол на тій самій фізиці кулі для двох — 🥉.
 
 ## Мапа на каталог
 - Є: `push-object` + `pull-object` ↔ штовхання/тягнення; `inertia-slide` ↔ кинута куля; `all-on-targets` ↔ кулі на плитах; `move-4dir` + `keyboard-controls`; `touch-death` + `player-death` ↔ дотик ворога; `respawn` ↔ вороги повертаються; `timeout-punisher` ↔ вогняні кулі після 100 с; `time-bonus` + `event-points`; `item-pickup` + `temporary-modes` ↔ предмети, Color Change; `level-password` + `level-select`; `in-game-editor` + `editor-window`; `mode-select`; `extra-life-threshold` ↔ діаманти → життя.
 - **Нема** → пропозиції карток:
-  - `+pull-around-corner` «Тягнення за ріг» · entities/legality · 📎 — розвиток `pull-object`.
-  - `+ball-stats-by-colour` «Параметри обʼєкта за кольором» · entities/state · 🌱 · слоти {power, bounce, pierce}.
-  - `+colour-matched-targets` «Ціль приймає лише свій колір» · game-logic/win · 🌱 — дитина `all-on-targets`.
+  - `+pull-around-corner` «Тягнення за ріг» · entities/legality · 🌳 — розвиток `pull-object`.
+  - `+ball-stats-by-colour` «Параметри обʼєкта за кольором» · entities/state · ☘️ · слоти {power, bounce, pierce}.
+  - `+colour-matched-targets` «Ціль приймає лише свій колір» · game-logic/win · ☘️ — дитина `all-on-targets`.
   - `+breakable-wall-hits` (вже пропонована) · слот {hits: 2}.
   - `+bait-lure` (Pâquerette) — рамен.
   - `+kickball-minigame` «Футбол-міні-гра на механіці гри» · game-logic/opponent · 🥉.

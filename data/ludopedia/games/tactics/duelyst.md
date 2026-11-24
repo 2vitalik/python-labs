@@ -112,10 +112,10 @@ date: 2026-11-09
 - **Осі варіацій**: поле — нема (Hearthstone) / лінії (Inscryption) / сітка 9×5 (Duelyst) / гекси (Faeria) · «життя» гравця — HP героя поза полем / генерал на полі · виклик — будь-де / поруч зі своїми / Airdrop · заміна карт — нема / 1 replace за хід.
 
 ## Цікавинки для курсу
-- Генерал = фігура й життя гравця: ризик vs вигода позиціонування — 🌱.
-- Виклик лише поруч зі своїми юнітами (8-сусідство) + Airdrop як виняток — 📎.
+- Генерал = фігура й життя гравця: ризик vs вигода позиціонування — ☘️.
+- Виклик лише поруч зі своїми юнітами (8-сусідство) + Airdrop як виняток — 🌳.
 - Атака з контратакою, Backstab без неї, Provoke як зона контролю — 🥉.
-- Мана-крива 2 → 9 і replace раз на хід, mulligan 2 — 📎.
+- Мана-крива 2 → 9 і replace раз на хід, mulligan 2 — 🌳.
 - Ключові слова як подієві тригери (Opening Gambit, Dying Wish, Deathwatch, Grow) — 🥈 (шина подій поверх двіжка).
 - Челенджі «виграй за хід» з фіксованого стану — 🥉 (рівні як дані + перевірка розвʼязку).
 - Онлайн-матч із таймером ходу 90 с — 🥇.
@@ -124,19 +124,19 @@ date: 2026-11-09
 - Є: `hp-damage` · `melee-vs-ranged` · `piece-capture` (юніт гине від атаки) · `legal-move-highlight` · `threat-range` · `hover-highlight` · `selection-highlight` · `drag-drop-piece` · `cell-click` · `move-timer` (90 с) · `turn-enforcement` · `ai-opponent` (практика) · `online-multiplayer` · `rating-system` · `lobby-window` · `match-setup` · `mode-select` · `puzzle-select` / `level-bank` (челенджі) · `tutorial-window` · `status-effects` · `round-currency` (мана) · `shop-window` · `profile-stats`.
 - **Нема** → пропозиції карток:
   - `+deck-draw` «Колода / рука / добір» · entities/state · 🥉 · {start: 5, max: 6, per_turn: 1}.
-  - `+mana-curve` «Мана росте щохід до ліміту» · game-logic/economy · 🌱 · {start: 2, max: 9}.
-  - `+summon-adjacent` «Виклик карти на клітину поруч зі своїми» · entities/spawn · 📎.
-  - `+card-replace` «Замінити карту раз за хід» · game-logic/economy · 🌱.
-  - `+mulligan` «Заміна стартової руки» · game-logic/economy · 🌱 · {count: 2}.
-  - `+leader-death-lose` «Смерть лідера = поразка» · game-logic/lose · 🌱.
-  - `+counterattack` «Ціль бʼє у відповідь» · entities/combat · 📎.
-  - `+zone-of-control` «Provoke: сусіди не рухаються» · entities/legality · 📎.
+  - `+mana-curve` «Мана росте щохід до ліміту» · game-logic/economy · ☘️ · {start: 2, max: 9}.
+  - `+summon-adjacent` «Виклик карти на клітину поруч зі своїми» · entities/spawn · 🌳.
+  - `+card-replace` «Замінити карту раз за хід» · game-logic/economy · ☘️.
+  - `+mulligan` «Заміна стартової руки» · game-logic/economy · ☘️ · {count: 2}.
+  - `+leader-death-lose` «Смерть лідера = поразка» · game-logic/lose · ☘️.
+  - `+counterattack` «Ціль бʼє у відповідь» · entities/combat · 🌳.
+  - `+zone-of-control` «Provoke: сусіди не рухаються» · entities/legality · 🌳.
   - `+card-keywords` «Ключові слова як тригери» · entities/state · 🥈.
   - `+deck-builder` «Збирання колоди з колекції» · interface/menus · 🥉 · {size: 40, copies: 3}.
   - `+draft-mode` «Драфт колоди перед серією» · game-logic/opponent · 🥉.
-  - `+mana-tiles` «Клітини-бонуси ресурсу на полі» · entities/interact · 🌱.
-  - `+artifact-durability` «Спорядження з міцністю» · entities/state · 📎 · {max: 3, durability: 3}.
-  - `+signature-spell-cooldown` «Вміння лідера з перезарядкою» · entities/state · 🌱.
+  - `+mana-tiles` «Клітини-бонуси ресурсу на полі» · entities/interact · ☘️.
+  - `+artifact-durability` «Спорядження з міцністю» · entities/state · 🌳 · {max: 3, durability: 3}.
+  - `+signature-spell-cooldown` «Вміння лідера з перезарядкою» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:summoned` — юніта викликали з руки (Opening Gambit; відрізняти від `spawned` будь-якої появи).

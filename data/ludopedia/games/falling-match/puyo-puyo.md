@@ -100,26 +100,26 @@ date: 2026-11-02
 - **Осі варіацій**: умова лопання (група ≥4 / лінія ≥4 / лінія ≥3) · сусідство (4 / 8 / діагоналі) · гравітація (кожна кулька окремо — cascade) · фігура (пара / L / 2×2) · сміття (зникає від сусіда / тверде / незнищенне) · захист (без offset / з offset) · антизатягування (margin time / нема).
 
 ## Цікавинки для курсу
-- Пошук звʼязаної групи одного кольору (flood fill, 4-сусідство) — 📎.
+- Пошук звʼязаної групи одного кольору (flood fill, 4-сусідство) — 🌳.
 - Цикл «падіння → групи → лопання → осідання» до стабілізації з лічильником кроків — 🥉 (стан-машина фаз + анімація по кроках).
-- Формула очок з chain power, бонусами кольору й групи — 📎 (дані-таблиці).
+- Формула очок з chain power, бонусами кольору й групи — 🌳 (дані-таблиці).
 - Сміття з дробовим залишком, offset і чергою з іконками — 🥉.
-- Margin time — сила атаки росте з часом — 🌱.
+- Margin time — сила атаки росте з часом — ☘️.
 - CPU-суперник, що будує ланцюг (перебір позицій пари на 1–2 ходи вперед з оцінкою ланцюга) — 🥇.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `multi-cell-size` (пара 1×2) · `keyboard-controls` · `event-points` · `combo-multiplier` (ланцюг) · `ai-opponent` + `ai-greedy` · `hot-seat` (тут — одночасно, не по черзі; найближча картка) · `time-bonus` (margin time — бонус за час навпаки) · `score-records` · `game-pause` · `end-screen`.
 - **Нема** → пропозиції карток:
-  - `+connected-group-pop` «Лопання звʼязаної групи» · entities/legality · 📎 · слоти {min: 4, adjacency: 4|8}.
+  - `+connected-group-pop` «Лопання звʼязаної групи» · entities/legality · 🌳 · слоти {min: 4, adjacency: 4|8}.
   - `+chain-reaction` «Ланцюгова реакція збігів» · game-logic/score · 🥉 — повтор пошуку після осідання, лічильник кроку.
-  - `+cascade-gravity` «Кожна клітина падає окремо» · entities/move · 📎 (на відміну від наївної гравітації Tetris).
-  - `+next-queue` «Черга наступних» · interface/hud · 🌱 (спільна з Tetris).
-  - `+garbage-attack` / `+garbage-offset` · game-logic/opponent · 🥉/📎 (спільні з Tetris).
-  - `+garbage-adjacent-clear` «Сміття зникає від сусіднього збігу» · entities/interact · 🌱.
-  - `+all-clear-bonus` «Бонус за порожнє поле» · game-logic/score · 🌱.
-  - `+margin-time` «Атака сильнішає з часом» · game-logic/opponent · 🌱 · слоти {start, step, factor}.
-  - `+double-rotation` «Розворот 180° у вузькому місці» · entities/legality · 🌱.
-  - `+nuisance-queue-icons` «Черга атаки іконками-номіналами» · interface/hud · 📎.
+  - `+cascade-gravity` «Кожна клітина падає окремо» · entities/move · 🌳 (на відміну від наївної гравітації Tetris).
+  - `+next-queue` «Черга наступних» · interface/hud · ☘️ (спільна з Tetris).
+  - `+garbage-attack` / `+garbage-offset` · game-logic/opponent · 🥉/🌳 (спільні з Tetris).
+  - `+garbage-adjacent-clear` «Сміття зникає від сусіднього збігу» · entities/interact · ☘️.
+  - `+all-clear-bonus` «Бонус за порожнє поле» · game-logic/score · ☘️.
+  - `+margin-time` «Атака сильнішає з часом» · game-logic/opponent · ☘️ · слоти {start, step, factor}.
+  - `+double-rotation` «Розворот 180° у вузькому місці» · entities/legality · ☘️.
+  - `+nuisance-queue-icons` «Черга атаки іконками-номіналами» · interface/hud · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:locked` — пара приземлилась (спільне з Tetris); `+trigger:settled` — поле стабілізувалось (нема падінь і груп) — кінець ланцюга, момент падіння сміття.

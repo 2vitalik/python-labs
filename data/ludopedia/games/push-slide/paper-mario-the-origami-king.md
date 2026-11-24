@@ -115,23 +115,23 @@ date: 2026-11-09
 - Родичі: `sliding-tile-permutation` (Sixteen, Loopover), `mazezam`, `arranger` (зсув свого ряду світу), `unstoppable-gorg` (кільця орбіт у TD).
 
 ## Цікавинки для курсу
-- Полярна сітка 4×12: Rotate як циклічний зсув рядка масиву, Slide як зсув «діаметра» з 8 клітин — 📎.
+- Полярна сітка 4×12: Rotate як циклічний зсув рядка масиву, Slide як зсув «діаметра» з 8 клітин — 🌳.
 - Перевірка «усі вороги в лініях 1×4 або квадратах 2×2» і бонус ×1,5 — 🥉 (покриття множини фігурами).
 - Розвʼязувач: BFS за ≤ N зсувів до розкладки, де всі вороги покриті фігурами атаки (та сама задача, що в Puzzle Solver) — 🥇.
-- Таймер фази + ліміт ходів + undo в межах фази + Buy Time за монети — 📎.
+- Таймер фази + ліміт ходів + undo в межах фази + Buy Time за монети — 🌳.
 - Бос-бій: шлях зі стрілок, що міняється зсувами кілець; «двічі на ту саму панель — кінець ходу» — 🥈.
-- Прихована динамічна складність Miss Points → знижки — 🌱.
+- Прихована динамічна складність Miss Points → знижки — ☘️.
 
 ## Мапа на каталог
 - Є: `row-conveyor` ↔ Slide (зсув цілого променя); `wrap-edges` ↔ кільце замкнене по колу; `move-timer` ↔ таймер розстановки; `move-limit` ↔ ліміт зсувів; `undo-redo` ↔ undo в межах фази; `hp-damage` ↔ HP Маріо й ворогів; `inventory-items` ↔ предмети й зброя; `round-currency` ↔ монети на Buy Time і Cheer; `item-pickup` ↔ серця й монети на полі боса; `enemy-waves` ↔ wave-бої; `path-preview` ↔ підсвічений шлях стрілок; `button-toggle` ↔ ON-перемикач Magic Circle.
 - **Нема** → пропозиції карток:
   - `+ring-board` (вже пропонована Oware, Ringfall) · слоти {rings: 4, sectors: 12}; `+ring-rotate` (вже пропонована Unstoppable Gorg).
   - `+lineup-bonus` «Розстановка ворогів під форму атаки дає множник» · game-logic/score · 🥉 · слот {mult: 1.5}.
-  - `+attack-shape` «Зброя бʼє фіксованою формою клітин (1×4, 2×2)» · entities/combat · 📎 · слот {shape}.
+  - `+attack-shape` «Зброя бʼє фіксованою формою клітин (1×4, 2×2)» · entities/combat · 🌳 · слот {shape}.
   - `+arrow-path-panels` «Шлях зі стрілок, що веде аватара; змінюється зсувами поля» · entities/move · 🥈.
   - `+weapon-durability` (вже пропонована Fire Emblem); `+timing-judgement-bonus` (Magical Beat) ↔ Action Command; `+timing-window` ↔ захист; `+hint-move` ↔ підказка розстановки.
-  - `+buy-time` «Купити секунди за валюту» · game-logic/economy · 🌱.
-  - `+pity-discount` «Прихований лічильник помилок → знижки/допомога» · game-logic/difficulty · 🌱.
+  - `+buy-time` «Купити секунди за валюту» · game-logic/economy · ☘️.
+  - `+pity-discount` «Прихований лічильник помилок → знижки/допомога» · game-logic/difficulty · ☘️.
 
 ## Пропозиції до словників
 - `+axis:field=polar` — полярна сітка «кільця × сектори» з центром (Origami King, Castle Panic, Frostpunk).

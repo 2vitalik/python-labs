@@ -111,10 +111,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Мінімальний движок: масив клітин, `update(cell, api)` з `get/set(dx, dy)` і біт `clock` проти подвійного оновлення — 🥉.
-- Клітина як 4 байти (вид + 2 регістри + clock) і рендер «без копії» — 📎 у Python (масив numpy), 🥈 з GPU.
-- Сейв поля як PNG: канали RGB = дані — 📎: картинка, яку можна і подивитись, і завантажити.
-- Cloner: запамʼятати перший сусідній вид і копіювати його — 🌱.
-- Ракета, що лишає слід із торкнутого виду — 📎.
+- Клітина як 4 байти (вид + 2 регістри + clock) і рендер «без копії» — 🌳 у Python (масив numpy), 🥈 з GPU.
+- Сейв поля як PNG: канали RGB = дані — 🌳: картинка, яку можна і подивитись, і завантажити.
+- Cloner: запамʼятати перший сусідній вид і копіювати його — ☘️.
+- Ракета, що лишає слід із торкнутого виду — 🌳.
 - Вітер як окреме поле, з яким частинки обмінюються щокадру — 🥇.
 - Галерея з голосами без акаунтів (лише GET/INSERT/vote) — 🥈 як вебчастина курсу.
 
@@ -122,11 +122,11 @@ date: 2026-11-09
 - Є: `gravity-fall` · `cell-transform` (лава → камінь, лід ↔ вода) · `spawner-entity` (Cloner) · `game-loop` · `state-as-data` (поле = масив байтів) · `logic-render-split` (WASM-симуляція / WebGL-рендер) · `in-game-editor` + `editor-palette` + `editor-erase` (уся гра — малювання) · `level-exchange` + `level-rating` (галерея з голосами) · `cell-click` (клік/тап по полотну).
 - **Нема** → пропозиції карток:
   - `+falling-sand-cell` (повтор TPT) · `+density-displacement` (повтор TPT) · `+pressure-field` (повтор TPT: тут вітер-рідина).
-  - `+cell-registers` «Клітина з двома байтами стану (ra, rb)» · entities/state · 📎.
-  - `+update-clock-bit` «Біт тіку проти подвійного оновлення при скані» · code/python · 🌱.
-  - `+relative-neighbor-api` «Правила бачать лише сусідів через get/set(dx, dy)» · entities/interact · 📎.
-  - `+image-as-save` «Сейв як PNG, дані в каналах кольору» · game-logic/history · 📎.
-  - `+cloner-element` «Клітина копіює сусідній вид» · entities/interact · 🌱 · `+burn-countdown` «Горіння з лічильником, потім зникнення» · entities/state · 🌱.
+  - `+cell-registers` «Клітина з двома байтами стану (ra, rb)» · entities/state · 🌳.
+  - `+update-clock-bit` «Біт тіку проти подвійного оновлення при скані» · code/python · ☘️.
+  - `+relative-neighbor-api` «Правила бачать лише сусідів через get/set(dx, dy)» · entities/interact · 🌳.
+  - `+image-as-save` «Сейв як PNG, дані в каналах кольору» · game-logic/history · 🌳.
+  - `+cloner-element` «Клітина копіює сусідній вид» · entities/interact · ☘️ · `+burn-countdown` «Горіння з лічильником, потім зникнення» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+cond:pressure(cell, op, p)` — поріг поля тиску (повтор TPT).

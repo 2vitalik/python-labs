@@ -121,25 +121,25 @@ date: 2026-11-09
 - **Осі варіацій**: колода — збирається з карт (StS) / виводиться з предметів (Card Hunter) / фіксована на героя (Gloomhaven) · хід — по одній карті з пасом (Card Hunter) / вся рука за хід (FiTS) · захист — реактивні карти в руці (Armor, Block) / ресурс блоку · перемога — зірки за вбивства + клітини-цілі / знищити всіх.
 
 ## Цікавинки для курсу
-- Колода як функція спорядження: предмет = список карт; зміна предмета перебудовує колоду — 📎 (дані → колода).
+- Колода як функція спорядження: предмет = список карт; зміна предмета перебудовує колоду — 🌳 (дані → колода).
 - Почергова гра по одній карті до двох пасів поспіль, перший, хто спасував, починає наступний раунд — 🥉 (нестандартна черговість).
 - Реактивні карти, що лежать у руці: Armor (кидок ≥ порогу, Keep) і Block (не ззаду) — 🥉 (обробник події «на тебе напали»).
-- Victory squares + зірки за вбивства як подвійна умова перемоги — 📎.
-- Attachments з лічильником раундів і лімітом 3 (витісняє найстаріший) — 📎 поверх `status-effects`.
+- Victory squares + зірки за вбивства як подвійна умова перемоги — 🌳.
+- Attachments з лічильником раундів і лімітом 3 (витісняє найстаріший) — 🌳 поверх `status-effects`.
 - Група міньйонів зі спільною рукою, добір падає з втратами — 🥉.
-- Типи тайлів за двома осями «прохідність × лінія бачення» (open/difficult/impassable/blocked) — 🌱.
+- Типи тайлів за двома осями «прохідність × лінія бачення» (open/difficult/impassable/blocked) — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `line-of-sight-attack` ↔ лінія бачення й blocked-тайли · `melee-vs-ranged` · `impassable-cells` · `floor-types` ↔ difficult-тайл · `status-effects` / `temporary-modes` ↔ attachments · `multi-cell-size` ↔ вороги 2×2 · `inventory` / `inventory-items` ↔ спорядження · `unit-xp-skills` ↔ XP → слоти · `shop-window` / `shop-between-levels` / `shop-catalog` / `shop-buyback` · `destroy-all-enemies` · `event-points` ↔ зірки · `time-out` · `pass-turn` · `ai-opponent` (Gary) · `online-multiplayer` / `rating-system` (PvP) · `difficulty-levels` ↔ складність модуля · `world-map` / `level-select` ↔ модулі · `character-select` · `pocket` ↔ рука.
 - **Нема** → пропозиції карток:
   - `+deck-draw` «Колода / рука / скидання з перетасовкою» · entities/state · 🥉 · слоти {draw_per_round, keep_limit}.
-  - `+equipment-cards` «Предмет додає карти в колоду» · entities/state · 📎 · {item → cards}.
+  - `+equipment-cards` «Предмет додає карти в колоду» · entities/state · 🌳 · {item → cards}.
   - `+reactive-cards` «Карти, що спрацьовують з руки на подію» · game-logic/opponent · 🥉 · {trigger, keep}.
-  - `+victory-squares` «Утримання клітин-цілей наприкінці раунду» · game-logic/win · 🌱.
-  - `+armor-roll` «Кидок кубика проти порогу броні» · entities/combat · 🌱 · {threshold, reduce}.
-  - `+attachments-limit` «Ліміт тривалих ефектів, найстаріший витісняється» · entities/state · 🌱 · {max: 3}.
-  - `+group-minions` «Група юнітів зі спільною рукою/діями» · entities/combat · 📎.
-  - `+alternate-card-play` «По одній дії по черзі до двох пасів» · game-logic/turns · 📎.
+  - `+victory-squares` «Утримання клітин-цілей наприкінці раунду» · game-logic/win · ☘️.
+  - `+armor-roll` «Кидок кубика проти порогу броні» · entities/combat · ☘️ · {threshold, reduce}.
+  - `+attachments-limit` «Ліміт тривалих ефектів, найстаріший витісняється» · entities/state · ☘️ · {max: 3}.
+  - `+group-minions` «Група юнітів зі спільною рукою/діями» · entities/combat · 🌳.
+  - `+alternate-card-play` «По одній дії по черзі до двох пасів» · game-logic/turns · 🌳.
 
 ## Пропозиції до словників
 - `+effect:draw_card` — добрати N карт у руку (не `draw` = нічия).

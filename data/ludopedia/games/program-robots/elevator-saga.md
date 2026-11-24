@@ -114,24 +114,24 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Подієва модель: `on(event, handler)` на обʼєктах ліфтів і поверхів, `init` один раз і `update(dt)` щокадру — 🥉.
-- Фізика 1D-ліфта з розгоном, гальмуванням і подією «от-от мину поверх» для рішення зупинитись — 📎.
-- Генератор пасажирів зі зваженим вестибюлем і цілями — 🌱 (картка `weighted-spawn`).
-- Умова рівня як функція `evaluate(world) → null | true | false` (ще граємо / виграв / програв) — 📎.
-- Метрики: ковзне середнє й максимум очікування, пропускна здатність, лічильник переміщень — 🌱.
+- Фізика 1D-ліфта з розгоном, гальмуванням і подією «от-от мину поверх» для рішення зупинитись — 🌳.
+- Генератор пасажирів зі зваженим вестибюлем і цілями — ☘️ (картка `weighted-spawn`).
+- Умова рівня як функція `evaluate(world) → null | true | false` (ще граємо / виграв / програв) — 🌳.
+- Метрики: ковзне середнє й максимум очікування, пропускна здатність, лічильник переміщень — ☘️.
 - Диспетчер для кількох ліфтів, що проходить челенджі #11–18 — 🥇.
-- Масштаб часу з фіксованими підкроками `dtMax` — однакова симуляція на різних швидкостях — 📎.
+- Масштаб часу з фіксованими підкроками `dtMax` — однакова симуляція на різних швидкостях — 🌳.
 
 ## Мапа на каталог
 - Є: `code-editor-window` ↔ редактор під полем; `sequential-levels` ↔ 19 челенджів; `collect-quota` ↔ перевезти N людей; `time-out` ↔ межа T с; `move-limit` ↔ межа M переміщень; `spawn-schedule` ↔ потік spawnRate; `weighted-spawn` ↔ вестибюль 1/2, дитина 1/41; `carrier-platform` ↔ ліфт везе пасажирів; `objective-text` ↔ «Challenge #N: …»; `status-panel` ↔ панель метрик; `help-window` ↔ документація; `confirm-dialog` ↔ Reset; `end-screen` ↔ Success / failed; `game-loop` ↔ кадр + підкроки; `game-pause` ↔ старт / пауза; `save-single-slot` ↔ код у localStorage.
 - **Нема** → пропозиції карток:
   - `+event-driven-program` «Програма — обробники подій симуляції» · game-logic/program · 🥉.
-  - `+destination-queue` «Черга цілей сутності з вставкою на початок» · game-logic/program · 📎.
-  - `+direction-indicator-boarding` «Індикатор напрямку вирішує, хто сідає» · entities/interact · 🌱.
-  - `+wait-time-metrics` «Середнє й максимальне очікування агентів» · game-logic/score · 🌱.
-  - `+challenge-evaluator` «Умова рівня — функція null / true / false» · game-logic/win · 📎.
-  - `+elevator-physics-1d` «Розгін і гальмування на лінії» · entities/move · 📎.
-  - `+carrier-capacity` «Місткість транспорту за кількістю й вагою» · entities/state · 🌱.
-  - `+url-hash-state` «Рівень і налаштування в URL» · interface/settings · 🌱.
+  - `+destination-queue` «Черга цілей сутності з вставкою на початок» · game-logic/program · 🌳.
+  - `+direction-indicator-boarding` «Індикатор напрямку вирішує, хто сідає» · entities/interact · ☘️.
+  - `+wait-time-metrics` «Середнє й максимальне очікування агентів» · game-logic/score · ☘️.
+  - `+challenge-evaluator` «Умова рівня — функція null / true / false» · game-logic/win · 🌳.
+  - `+elevator-physics-1d` «Розгін і гальмування на лінії» · entities/move · 🌳.
+  - `+carrier-capacity` «Місткість транспорту за кількістю й вагою» · entities/state · ☘️.
+  - `+url-hash-state` «Рівень і налаштування в URL» · interface/settings · ☘️.
   - Уже пропоновані: `+step-run-speed` (масштаб часу), `+solution-metrics`.
 
 ## Пропозиції до словників

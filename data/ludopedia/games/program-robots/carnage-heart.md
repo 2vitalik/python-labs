@@ -108,23 +108,23 @@ date: 2026-11-09
 - Радіоканали з кольорами для координації трьох юнітів — 🥉.
 - Бюджет «потужність двигуна / маса / тип корпусу» в редакторі юніта — 🥉.
 - Гекс-мапа загонів + автобій програм між ними — 🥇.
-- Нагрів зброї з червоною зоною й шкодою — 📎.
+- Нагрів зброї з червоною зоною й шкодою — 🌳.
 
 ## Мапа на каталог
 - Є: `command-program`, `sensor-predicates` ↔ радари/стани; `step-execution` ↔ чип за чипом зі швидкістю CPU; `code-editor-window` ↔ плата; `ai-opponent`; `hp-damage`; `projectile-shot`, `line-of-sight-attack`, `shoot-cooldown`; `time-out` ↔ 150 с; `round-currency`, `shop-window`; `map-window` ↔ стратегічна мапа; `hot-seat`/`match-setup` ↔ VS (?); `save-game`.
 - **Нема** → пропозиції карток:
   - `+flowchart-chip-grid` «Програма — блок-схема чипів на сітці з двома стрілками» · game-logic/program · 🥈.
-  - `+board-wraparound-flow` «Вихід за край плати → на старт» · game-logic/program · 🌱.
+  - `+board-wraparound-flow` «Вихід за край плати → на старт» · game-logic/program · ☘️.
   - `+radar-sweep-sensor` «Сенсор-сектор з кутом, шириною й дальністю» · game-logic/program · 🥉.
   - `+team-radio-channels` «Спільні канали-кольори команди» · game-logic/program · 🥉.
-  - `+counter-variables` «Змінні A–E з арифметикою в програмі юніта» · game-logic/program · 📎.
-  - `+random-branch-chip` «Випадкове розгалуження з шансом» · game-logic/program · 🌱.
+  - `+counter-variables` «Змінні A–E з арифметикою в програмі юніта» · game-logic/program · 🌳.
+  - `+random-branch-chip` «Випадкове розгалуження з шансом» · game-logic/program · ☘️.
   - `+hardware-budget-design` «Конструктор юніта з балансом маси й потужності» · entities/state · 🥈.
-  - `+heat-overheat` «Нагрів і шкода від перегріву» · entities/state · 📎.
+  - `+heat-overheat` «Нагрів і шкода від перегріву» · entities/state · 🌳.
   - `+fuel-ammo-supply` «Паливо й набої, поповнення на базі» · game-logic/economy · 🥉.
   - `+hex-strategy-layer` «Стратегічна гекс-мапа над боями» · levels/progression · 🥈.
   - `+base-production-lines` «Бази з лініями виробництва» · game-logic/economy · 🥉.
-  - `+tech-unlock-by-turn` «Техніка відкривається за номером ходу» · levels/progression · 📎.
+  - `+tech-unlock-by-turn` «Техніка відкривається за номером ходу» · levels/progression · 🌳.
   - `+auto-battle-programmed-units` «Бій без керування — лише програми» · game-logic/opponent · 🥈.
 
 ## Пропозиції до словників

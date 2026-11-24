@@ -93,21 +93,21 @@ date: 2026-11-09
 - **Осі варіацій:** звідки тиск (годинник HP / ліміт спроб / обидва) · що є атакою (green / yellow / розвʼязане слово) · вибір цілі (випадкова / лідер / найслабший) · кількість гравців (2–5 / до 99) · зміна слова (одне на всіх / свій ланцюг).
 
 ## Цікавинки для курсу
-- HP як годинник: −1 щосекунди, лікування за влучання, надлишок як щит — 🌱.
+- HP як годинник: −1 щосекунди, лікування за влучання, надлишок як щит — ☘️.
 - Обмін ударами між N полями Wordle на сервері (кого бити, скільки, черга подій) — 🥈.
-- Лобі з кодом, фаза READY і спільний відлік старту — 📎.
-- Набір «READY» як Wordle-спроба з живою підсвіткою — 🌱 (той самий фідбек як мікро-туторіал).
-- Мініатюри 98 чужих полів на canvas + тряска свого поля при ударі — 📎.
+- Лобі з кодом, фаза READY і спільний відлік старту — 🌳.
+- Набір «READY» як Wordle-спроба з живою підсвіткою — ☘️ (той самий фідбек як мікро-туторіал).
+- Мініатюри 98 чужих полів на canvas + тряска свого поля при ударі — 🌳.
 - Replay матчу з програвачем (−5 s / +5 s / швидкість) — 🥉.
 
 ## Мапа на каталог
 - Є: `online-multiplayer` · `simultaneous-versus` ↔ кожен на своєму полі, перемога виживанням · `hp-damage` ↔ HP, шкода й лікування · `word-validation` · `keyboard-controls` / `cell-click` · `mode-select` ↔ Blitz / Royale / Solo · `lobby-window` · `replay` / `replay-window` · `share-result` · `daily-puzzle` ↔ Solo Daily · `theme-select` ↔ Dark Mode · `event-effects` ↔ тряска поля · `main-menu` · `game-screen` · `end-screen` · `help-window` · `settings-window`.
 - Вже запропоновано: `+letter-feedback`, `+keyboard-state` (`wordle.md`); `+word-as-attack`, `+player-elimination`, `+last-standing-round`, `+spectate-after-death` (`babble-royale.md`).
 - **Нема** → пропозиції карток:
-  - `+hp-drain-clock` «HP тане щотіку, влучні дії лікують» · entities/state · 🌱 · слоти {drain: 1/s, heal: n}.
-  - `+lobby-code` «Приватне лобі за коротким кодом» · game-logic/opponent · 📎.
-  - `+ready-word-check` «Готовність — набрати слово READY» · interface/menus · 🌱.
-  - `+streamer-mode` «Режим стрімера: приховати коди й особисте» · interface/settings · 🌱.
+  - `+hp-drain-clock` «HP тане щотіку, влучні дії лікують» · entities/state · ☘️ · слоти {drain: 1/s, heal: n}.
+  - `+lobby-code` «Приватне лобі за коротким кодом» · game-logic/opponent · 🌳.
+  - `+ready-word-check` «Готовність — набрати слово READY» · interface/menus · ☘️.
+  - `+streamer-mode` «Режим стрімера: приховати коди й особисте» · interface/settings · ☘️.
 
 ## Пропозиції до словників
 - `+effect:eliminate` — гравець вибуває з матчу, решта грає далі (див. `babble-royale.md`).

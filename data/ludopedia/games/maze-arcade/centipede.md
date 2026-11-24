@@ -90,26 +90,26 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Розщеплення ланцюга: новий «голова» з хвоста, рекурсивні шматки — 🥉.
-- `descend-and-reverse` у сітці з грибами: що щільніше поле, то швидший спуск — 📎.
-- Збитий сегмент → гриб: гравець сам будує лабіринт — 🌱 (ефект `set_cell` наслідком смерті).
-- Отруєний гриб змінює поведінку ворога (пірнання) — 📎.
-- Спавн за щільністю (блоха, коли в зоні мало грибів) — 📎.
-- Відновлення поля після смерті з бонусом по одному грибу — 🌱 + анімація 📎.
-- Очки за павука від відстані — 🌱.
+- `descend-and-reverse` у сітці з грибами: що щільніше поле, то швидший спуск — 🌳.
+- Збитий сегмент → гриб: гравець сам будує лабіринт — ☘️ (ефект `set_cell` наслідком смерті).
+- Отруєний гриб змінює поведінку ворога (пірнання) — 🌳.
+- Спавн за щільністю (блоха, коли в зоні мало грибів) — 🌳.
+- Відновлення поля після смерті з бонусом по одному грибу — ☘️ + анімація 🌳.
+- Очки за павука від відстані — ☘️.
 
 ## Мапа на каталог
 - Є: `move-8dir` (рух у зоні) · `impassable-cells` (гриби для багатоніжки) · `projectile-shot` · `shoot-forward` · `body-queue` (тіло) · `cell-transform` (скорпіон труїть гриб) · `spawn-schedule` (голови з боку, павук) · `enemy-waves` · `touch-death` · `player-death` · `event-points` · `progress-acceleration` · `score-records` · `leaderboard` · `status-panel` · `hot-seat` · `game-screen` · `splash-screen`.
 - **Нема** → пропозиції карток:
-  - `+descend-and-reverse` «Біля перешкоди/краю — вниз і розворот» · entities/move · 📎 (Space Invaders).
+  - `+descend-and-reverse` «Біля перешкоди/краю — вниз і розворот» · entities/move · 🌳 (Space Invaders).
   - `+segment-split` «Ланцюг ділиться на два з новою головою» · entities/state · 🥉.
-  - `+destructible-blocks` «Руйнівні блоки» · entities/combat · 🌱 (Bomberman) — гриб з 4 HP.
-  - `+shot-leaves-obstacle` «Збитий ворог лишає перешкоду» · entities/death · 🌱.
-  - `+poison-cell` «Отруєна клітина змінює поведінку ворога» · entities/interact · 📎.
-  - `+density-triggered-spawn` «Спавн, коли перешкод замало» · entities/spawn · 📎 · слот {zone, min}.
-  - `+player-zone` «Гравець обмежений зоною поля» · entities/legality · 🌱.
-  - `+distance-score` «Очки від відстані до цілі» · game-logic/score · 🌱.
-  - `+restore-on-death` «Відновлення поля після смерті з бонусом» · game-logic/score · 📎.
-  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · 🌱 · слот {every: 12000}.
+  - `+destructible-blocks` «Руйнівні блоки» · entities/combat · ☘️ (Bomberman) — гриб з 4 HP.
+  - `+shot-leaves-obstacle` «Збитий ворог лишає перешкоду» · entities/death · ☘️.
+  - `+poison-cell` «Отруєна клітина змінює поведінку ворога» · entities/interact · 🌳.
+  - `+density-triggered-spawn` «Спавн, коли перешкод замало» · entities/spawn · 🌳 · слот {zone, min}.
+  - `+player-zone` «Гравець обмежений зоною поля» · entities/legality · ☘️.
+  - `+distance-score` «Очки від відстані до цілі» · game-logic/score · ☘️.
+  - `+restore-on-death` «Відновлення поля після смерті з бонусом» · game-logic/score · 🌳.
+  - `+extra-life-threshold` «Додаткове життя за очки» · game-logic/score · ☘️ · слот {every: 12000}.
 
 ## Пропозиції до словників
 - `+trigger:blocked` — голова вперлась у гриб; `+trigger:edge` — край поля; `+trigger:died` — смерть гравця запускає відновлення; `+trigger:counter` — кожні 12 000 очок.

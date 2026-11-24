@@ -76,15 +76,15 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Розділення логіки й рендеру: той самий шаховий двіжок, два фронтенди (2D і анімований) — 🥈 (картка `dual-frontends`).
-- Таблиця анімацій взяття за парою типів (6×6 → лише наявні пари, решта — загальна) — 📎.
+- Таблиця анімацій взяття за парою типів (6×6 → лише наявні пари, решта — загальна) — 🌳.
 - Черга подій двіжка → програвач анімацій, ввід блокується до кінця вставки — 🥉.
 - Бібліотека дебютів як словник «позиція → хід» перед пошуком AI — 🥉.
-- Режим AI проти AI як демо — 🌱.
+- Режим AI проти AI як демо — ☘️.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns`, `piece-capture`, `checkmate`, `check-stalemate` ↔ стандартні шахи · `movement-animation` ↔ кроки воїна · `death-animation` ↔ загибель жертви · `event-effects`, `sound-effects` · `gui-render`, `dual-frontends`, `logic-render-split` ↔ 2D/ізометрія · `ai-opponent`, `difficulty-levels` ↔ 10 рівнів · `hot-seat`, `online-multiplayer` ↔ null modem / LAN · `attract-demo` ↔ AI проти AI · `game-screen`, `main-menu`, `settings-window`, `tutorial-window`.
 - **Нема** → пропозиції карток:
-  - `+capture-cutscene` «Анімація-вставка на подію» · interface/graphics · 📎 · слоти {by_pair} — неінтерактивна сцена за типом подій, ввід заблоковано.
+  - `+capture-cutscene` «Анімація-вставка на подію» · interface/graphics · 🌳 · слоти {by_pair} — неінтерактивна сцена за типом подій, ввід заблоковано.
   - `+opening-book` «Бібліотека дебютів AI» · game-logic/opponent · 🥉 — ходи з книги до початку пошуку.
 
 ## Пропозиції до словників

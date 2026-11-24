@@ -99,23 +99,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Арбітр зі справжньою дошкою й двома приватними видами + модифікація ходів (обрізане ковзання, пішак на 1) — 🥉.
-- Зонд 3×3 і приватне розкриття, журнал повідомлень — 📎.
+- Зонд 3×3 і приватне розкриття, журнал повідомлень — 🌳.
 - Множина можливих дошок суперника: оновлення після зонда, взяття й власного ходу (фільтр переконань) — 🥇.
 - Вибір зонда, що максимізує очікувану інформацію (ентропія по множині дошок) — 🥇.
-- «Взяти короля замість мату» й прибраний шах — 🌱 (спрощує двигун, але міняє стратегію).
+- «Взяти короля замість мату» й прибраний шах — ☘️ (спрощує двигун, але міняє стратегію).
 - Бот для рейтингового сервера (reconchess API, ~10^139 інформаційних множин — «рівня го») — 👑.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` + `piece-capture` + `pawn-promotion` + `castling` ↔ шахове ядро; `move-timer` ↔ 15 хв + 5 с; `repetition-draw` ↔ правило 50 ходів; `ai-opponent` + `online-multiplayer` + `rating-system` + `lobby-window` ↔ сервер /challenge і рейтинг; `replay` ↔ перегляд партій; `message-log` ↔ повідомлення арбітра; `game-screen` / `end-screen` / `help-window`.
 - **Нема** → пропозиції карток:
-  - `+sense-window-3x3` «Зонд: приватне розкриття вікна N×N» · game-logic/info · 📎 · слот {size: 3}.
-  - `+sense-then-move-turn` «Хід = розвідка + дія» · game-logic/turns · 🌱.
+  - `+sense-window-3x3` «Зонд: приватне розкриття вікна N×N» · game-logic/info · 🌳 · слот {size: 3}.
+  - `+sense-then-move-turn` «Хід = розвідка + дія» · game-logic/turns · ☘️.
   - `+capture-king-win` (є пропозиція з Kriegspiel) — перемога взяттям короля.
-  - `+truncated-slide-capture` «Ковзна фігура зупиняється на першій невидимій перешкоді й бʼє її» · entities/legality · 📎.
-  - `+capture-square-notice` «Обом повідомляють клітину взяття без типу фігури» · game-logic/info · 🌱.
+  - `+truncated-slide-capture` «Ковзна фігура зупиняється на першій невидимій перешкоді й бʼє її» · entities/legality · 🌳.
+  - `+capture-square-notice` «Обом повідомляють клітину взяття без типу фігури» · game-logic/info · ☘️.
   - `+illegal-try-feedback` (є пропозиція з Kriegspiel) — тут зі втратою ходу.
-  - `+voluntary-pass` «Пас за бажанням як інструмент блефу» · game-logic/turns · 🌱.
-  - `+no-check-rule` «Шах не повідомляється й не забороняється» · entities/legality · 🌱.
+  - `+voluntary-pass` «Пас за бажанням як інструмент блефу» · game-logic/turns · ☘️.
+  - `+no-check-rule` «Шах не повідомляється й не забороняється» · entities/legality · ☘️.
   - `+belief-set-tracking` (Scotland Yard) — множина можливих дошок.
   - `+bot-api-arena` «API для ботів + рейтинговий сервер» · code/architecture · 🥈.
 

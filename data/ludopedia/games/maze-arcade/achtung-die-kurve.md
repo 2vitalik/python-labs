@@ -89,23 +89,23 @@ date: 2026-11-09
   - сили: нема / підбір на полі / лоадаут перед матчем.
 
 ## Цікавинки для курсу
-- Рух із кутом і сталою швидкістю, поворот з кутовою швидкістю — 📎: перехід від сітки до float-координат.
+- Рух із кутом і сталою швидкістю, поворот з кутовою швидкістю — 🌳: перехід від сітки до float-координат.
 - Колізія лінії в неперервному полі: перевірка пікселя попереду / відрізків — 🥉 (треба не вбити себе власним щойно намальованим хвостом).
-- Випадкові дірки в сліді — 🌱: таймер «малюю / не малюю».
-- До 8 гравців на одній клавіатурі, по 2 клавіші — 📎: обробка багатьох одночасних утримань, ghosting клавіатури.
-- Рахунок «+1 кожному живому за кожну смерть» і ціль (n−1)·10 — 🌱.
+- Випадкові дірки в сліді — ☘️: таймер «малюю / не малюю».
+- До 8 гравців на одній клавіатурі, по 2 клавіші — 🌳: обробка багатьох одночасних утримань, ghosting клавіатури.
+- Рахунок «+1 кожному живому за кожну смерть» і ціль (n−1)·10 — ☘️.
 - Суперсили, що діють на себе чи на всіх інших — 🥉.
 
 ## Мапа на каталог
 - Є: `move-auto` · `touch-death` · `spawn-random-cell` (старт) · `keyboard-controls` + `controls-remap` · `event-points` · `match-setup` · `game-screen` · `end-screen` · (Curve Fever) `online-multiplayer`, `rating-system`, `leaderboard`, `replay`, `item-pickup`, `temporary-modes`, `projectile-shot`.
 - **Нема** → пропозиції карток:
   - `+trail-wall` (запропоновано в `tron-light-cycles`).
-  - `+trail-gaps` «Випадкові дірки в сліді» · entities/move · 🌱 · слот {p, gap_len}.
+  - `+trail-gaps` «Випадкові дірки в сліді» · entities/move · ☘️ · слот {p, gap_len}.
   - `+relative-turn-controls` (запропоновано в `snake`).
-  - `+free-angle-steering` «Рух під довільним кутом поза сіткою» · entities/move · 📎.
-  - `+turn-radius-limit` «Мінімальний радіус повороту» · entities/move · 📎 · слот {omega}.
-  - `+survival-points` «Очко кожному живому за кожне вибування» · game-logic/score · 🌱.
-  - `+shared-keyboard-multiplayer` «Багато гравців на одній клавіатурі» · interface/input · 📎 · слот {players: 2–8}.
+  - `+free-angle-steering` «Рух під довільним кутом поза сіткою» · entities/move · 🌳.
+  - `+turn-radius-limit` «Мінімальний радіус повороту» · entities/move · 🌳 · слот {omega}.
+  - `+survival-points` «Очко кожному живому за кожне вибування» · game-logic/score · ☘️.
+  - `+shared-keyboard-multiplayer` «Багато гравців на одній клавіатурі» · interface/input · 🌳 · слот {players: 2–8}.
   - `+shared-field-versus` (запропоновано в `blockade`).
   - `+loadout-powerups` (запропоновано в `pac-man-256`) — сили перед матчем у Curve Fever Pro.
 

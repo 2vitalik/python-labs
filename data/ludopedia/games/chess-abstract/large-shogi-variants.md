@@ -139,10 +139,10 @@ Tenjiku — вогняний демон і генерали:
 - Левовий двокроковий хід як двоетапний ввід із проміжним станом (взяв — і ще хід) + igui + jitto — 🥈.
 - Правила обміну левів: заборона залежить від «захищеності» фігури й від попереднього ходу (counter-strike) — потрібна карта атак і памʼять попереднього ходу — 🥇.
 - Вогняний демон: активне спалення 8 сусідів + пасивне спалення ворога, що став поруч (правило-реакція на чужий хід) — 🥈.
-- Генерали-стрибуни: переліт по лінії лише через нижчих рангом і лише при взятті — 📎.
+- Генерали-стрибуни: переліт по лінії лише через нижчих рангом і лише при взятті — 🌳.
 - Кілька королівських фігур (принц як «запасний король») і перемога голим королем з винятками — 🥉.
 - Генерація ходів для 21–36 типів фігур з одного опису (Betza-нотація як дані) — 🥈.
-- Мертві фігури на останньому ряду і зона з відкладеним перетворенням — 📎.
+- Мертві фігури на останньому ряду і зона з відкладеним перетворенням — 🌳.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ 21/36 типів · `piece-capture` · `legal-move-highlight` · `pawn-promotion` ↔ перетворення майже всіх фігур · `move-timer`, `turn-enforcement`, `ai-opponent`, `online-multiplayer` · `cell-click`, `drag-drop-piece`, `last-move-highlight` · `move-notation` ↔ Hodges · `repetition-draw` ↔ повторення JCSA · `help-window`, `game-screen`, `end-screen`, `settings-window`, `theme-select` ↔ стиль фігур · `state-as-data`, `unit-tests`.
@@ -150,13 +150,13 @@ Tenjiku — вогняний демон і генерали:
   - `+promotion-zone` (див. shogi.md) — тут 4/5 рядів і повторне право лише взяттям.
   - `+king-capture-win` (є в сімʼї) — мети «мат» нема, ходити під шах можна.
   - `+multi-step-move` «Фігура робить 2 кроки за один хід, може бити на першому» · entities/move · 🥈 · слоти {steps, capture_each}.
-  - `+capture-in-place` «Взяття сусіда без руху (igui)» · entities/combat · 📎.
+  - `+capture-in-place` «Взяття сусіда без руху (igui)» · entities/combat · 🌳.
   - `+lion-trading-rule` «Заборона невигідного обміну ключових фігур» · entities/legality · 🥇 · слоти {protected, counter_strike}.
-  - `+royal-plurality` «Кілька королівських фігур; програш — коли втрачено всі» · game-logic/lose · 🌱.
-  - `+bare-king-win` «Перемога, коли в суперника лишився сам король» · game-logic/win · 🌱 · слоти {exceptions}.
-  - `+range-jump-capture` «Переліт по лінії через нижчих рангом лише при взятті» · entities/legality · 📎.
+  - `+royal-plurality` «Кілька королівських фігур; програш — коли втрачено всі» · game-logic/lose · ☘️.
+  - `+bare-king-win` «Перемога, коли в суперника лишився сам король» · game-logic/win · ☘️ · слоти {exceptions}.
+  - `+range-jump-capture` «Переліт по лінії через нижчих рангом лише при взятті» · entities/legality · 🌳.
   - `+burn-aura` «Фігура знімає ворожих сусідів після свого й чужого ходу» · entities/combat · 🥈.
-  - `+pass-by-shuffle` «Пас ходом туди-назад (jitto)» · game-logic/opponent · 🌱.
+  - `+pass-by-shuffle` «Пас ходом туди-назад (jitto)» · game-logic/opponent · ☘️.
   - `+handicap-setup` (див. shogi.md).
 
 ## Пропозиції до словників

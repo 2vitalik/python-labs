@@ -112,25 +112,25 @@ date: 2026-11-09
   - **поле**: друковане / модульні тайли (Descent) / **будований 3D-ландшафт** (Heroscape).
 
 ## Цікавинки для курсу
-- Таємні маркери наказів 1/2/3 + фальшивий: планування раунду наперед з блефом — 📎.
+- Таємні маркери наказів 1/2/3 + фальшивий: планування раунду наперед з блефом — 🌳.
 - Гекс-поле з висотою: ціна підйому, безкоштовний спуск, BFS по гексах з вагами — 🥉.
-- Бонус кубика за висоту й терен; розв'язок «черепи − щити» — 🌱.
-- Загін: одна карта рухає N фігурок, спершу всі ходять, потім усі б'ють — 📎.
+- Бонус кубика за висоту й терен; розв'язок «черепи − щити» — ☘️.
+- Загін: одна карта рухає N фігурок, спершу всі ходять, потім усі б'ють — 🌳.
 - Редактор ландшафту з плиток кількох розмірів і рівнів — 🥈.
-- Драфт армії за бюджетом очок з обмеженням унікальних — 📎.
+- Драфт армії за бюджетом очок з обмеженням унікальних — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ Life і рани · `melee-vs-ranged` ↔ Range 1 vs 4+ · `height-levels` · `floor-types` ↔ терени · `impassable-cells` ↔ глетчери · `line-of-sight-attack` · `hot-seat` · `destroy-all-enemies` · `match-setup` · `mode-select` ↔ базова/майстер.
 - **Нема** → пропозиції карток:
   - `+hex-grid-render` (з Memoir 44) — гексове поле.
   - `+terrain-builder` «Поле, зібране гравцем з плиток кількох рівнів» · levels/editor · 🥈.
-  - `+order-markers` «Таємні маркери черговості на картах» · game-logic/opponent · 📎 · слоти {markers: [1, 2, 3], decoy: true}.
-  - `+bluff-marker` «Фальшивий маркер» · game-logic/opponent · 🌱.
-  - `+initiative-roll` «Кидок на ініціативу щораунду» · game-logic/opponent · 🌱 · слот {die: d20}.
-  - `+opposed-dice-wounds` «Черепи мінус щити = рани» · entities/combat · 🌱.
-  - `+height-attack-bonus` «Вища позиція дає кубик» · entities/combat · 🌱.
-  - `+climb-cost` «Підйом коштує руху, спуск безкоштовний» · entities/legality · 📎.
-  - `+army-points-draft` «Армія за бюджетом очок» · levels/progression · 📎.
+  - `+order-markers` «Таємні маркери черговості на картах» · game-logic/opponent · 🌳 · слоти {markers: [1, 2, 3], decoy: true}.
+  - `+bluff-marker` «Фальшивий маркер» · game-logic/opponent · ☘️.
+  - `+initiative-roll` «Кидок на ініціативу щораунду» · game-logic/opponent · ☘️ · слот {die: d20}.
+  - `+opposed-dice-wounds` «Черепи мінус щити = рани» · entities/combat · ☘️.
+  - `+height-attack-bonus` «Вища позиція дає кубик» · entities/combat · ☘️.
+  - `+climb-cost` «Підйом коштує руху, спуск безкоштовний» · entities/legality · 🌳.
+  - `+army-points-draft` «Армія за бюджетом очок» · levels/progression · 🌳.
   - `+army-card-stats`, `+squad-vs-hero`, `+move-then-attack`, `+lost-turn`, `+counterstrike`, `+scenario-victory`, `+basic-advanced-rules`, `+terrain-move-cost` (з Civilization), `+combat-dice-symbols` (з Descent), `+modular-board`.
 
 ## Пропозиції до словників

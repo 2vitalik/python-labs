@@ -108,24 +108,24 @@ date: 2026-11-09
 - Осі варіацій: **поле** (рядок кімнати — Donsol / кільце — Ring of Pain / сітка — Card Crawl (?)) · **видимість** (уся кімната / лише сусіди) · **черговість бою** (герой завжди першим / за Speed) · **ухилення** (втеча з кімнати / підкрадання повз кожного).
 
 ## Цікавинки для курсу
-- Кільцеве поле: індекс по модулю, дві «активні» клітини — сусіди героя — 🌱.
-- Бій з ініціативою за Speed і мінімальною шкодою 1 — 🌱; парирування з шансом і оглушенням — 📎.
-- Підкрадання повз монстра як ризикований хід (шанс Stealth, провал = удар) — 🌱.
-- Прогноз відповіді ворога перед атакою (симуляція бою без застосування) — 📎.
-- Сети спорядження: бонус за N частин одного набору — 📎.
+- Кільцеве поле: індекс по модулю, дві «активні» клітини — сусіди героя — ☘️.
+- Бій з ініціативою за Speed і мінімальною шкодою 1 — ☘️; парирування з шансом і оглушенням — 🌳.
+- Підкрадання повз монстра як ризикований хід (шанс Stealth, провал = удар) — ☘️.
+- Прогноз відповіді ворога перед атакою (симуляція бою без застосування) — 🌳.
+- Сети спорядження: бонус за N частин одного набору — 🌳.
 - Граф данжів з основними, бічними й роздоріжними виходами та двома фіналами — 🥉.
 - Daily-сід + глобальний лідерборд — 🥉.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `item-pickup` · `inventory-items` · `inventory-limit` (15) · `status-effects` · `player-death` · `permadeath` · `dungeon-generation` · `sequential-levels` · `round-currency` (душі) · `shop-between-levels` · `shop-catalog` · `run-relics` · `chase-player` · `explode-area` · `projectile-shot` (стрільці) · `daily-puzzle` · `leaderboard` · `cell-click` · `wrap-edges` (кільце).
 - **Нема** → пропозиції карток:
-  - `+ring-field` «Поле-кільце, видно лише сусідів» · field/topology · 🌱.
-  - `+stealth-sneak` «Прослизнути повз ворога з шансом» · entities/combat · 🌱 · слот {stealth}.
-  - `+speed-initiative` «Першим бʼє швидший» · entities/combat · 🌱.
-  - `+combat-preview` «Прогноз втрат до бою» · interface/hud · 📎 (родич `+damage-preview` з [magic-tower](magic-tower.md)).
-  - `+item-set-bonus` «Бонус за набір предметів» · progression/items · 📎.
-  - `+reroll-for-currency` «Переграти пропозицію крамниці за валюту» · economy/shop · 🌱.
-  - `+branching-exits` «Кілька виходів у різні гілки» · levels/progress · 🌱.
+  - `+ring-field` «Поле-кільце, видно лише сусідів» · field/topology · ☘️.
+  - `+stealth-sneak` «Прослизнути повз ворога з шансом» · entities/combat · ☘️ · слот {stealth}.
+  - `+speed-initiative` «Першим бʼє швидший» · entities/combat · ☘️.
+  - `+combat-preview` «Прогноз втрат до бою» · interface/hud · 🌳 (родич `+damage-preview` з [magic-tower](magic-tower.md)).
+  - `+item-set-bonus` «Бонус за набір предметів» · progression/items · 🌳.
+  - `+reroll-for-currency` «Переграти пропозицію крамниці за валюту» · economy/shop · ☘️.
+  - `+branching-exits` «Кілька виходів у різні гілки» · levels/progress · ☘️.
 
 ## Пропозиції до словників
 - `+axis:field=ring` — поле-цикл (Ring of Pain); зараз лише `1d` + `wrap`.

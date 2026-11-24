@@ -113,24 +113,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Інфекція як каскад: заражена будівля стає генератором, мешканці йдуть до сусідніх — BFS-епідемія на графі будівель — 🥈.
-- Шум як приманка: подія створює коло, усі заражені всередині змінюють ціль — 📎.
+- Шум як приманка: подія створює коло, усі заражені всередині змінюють ціль — 🌳.
 - Енергомережа: Tesla-вежі з радіусом, будувати лише в покритті; брак — будівлі вимикаються — 🥉.
 - RTwP: пауза, на якій працюють будування й накази, — розділення «логіка тіку» / «ввід» — 🥉.
 - Тисячі ворогів з AI — потік (flow field) до штабу замість A* для кожного — 🥇.
-- Розклад орд за днями з попередженням напрямку + фінальна орда, що збирає всіх уцілілих — 📎.
-- Обмеження «≤2 ряди стін підряд» як правило легальності розміщення — 🌱.
+- Розклад орд за днями з попередженням напрямку + фінальна орда, що збирає всіх уцілілих — 🌳.
+- Обмеження «≤2 ряди стін підряд» як правило легальності розміщення — ☘️.
 
 ## Мапа на каталог
 - Є: `tower-placement`, `tower-range`, `cursor-place` · `multi-select` ↔ рамка юнітів · `impassable-cells`, `destructible-blocks` ↔ стіни · `coverage-area` ↔ Tesla-радіус · `enemy-waves`, `spawn-schedule` ↔ орди, `spawn-random-cell` ↔ випадкові атаки · `enemy-reached-base` ↔ штаб · `round-currency`, `in-round-upgrades` ↔ дослідження · `hp-damage`, `projectile-shot`, `explode-area`, `melee-vs-ranged`, `speed-per-type` · `chase-bfs`, `random-walk` ↔ блукання заражених · `fog-of-war`, `minimap-radar`, `game-pause` · `difficulty-levels`, `sequential-levels`, `map-window`, `leaderboard`.
 - **Нема** → пропозиції карток:
   - `+infection-spread` «Заражена будівля стає генератором ворогів» · entities/spawn · 🥈.
-  - `+noise-attraction` «Шум приваблює ворогів у радіусі» · entities/move · 📎.
+  - `+noise-attraction` «Шум приваблює ворогів у радіусі» · entities/move · 🌳.
   - `+power-grid` «Мережа енергії: будівництво лише в покритті, брак вимикає» · game-logic/economy · 🥉.
-  - `+housing-workers` «Житло + їжа → робітники, що потрібні будівлям» · game-logic/economy · 📎.
+  - `+housing-workers` «Житло + їжа → робітники, що потрібні будівлям» · game-logic/economy · 🌳.
   - `+real-time-pause` «Пауза з наказами (RTwP)» · game-logic/difficulty · 🥉.
-  - `+final-wave` «Фінальна хвиля збирає всіх уцілілих ворогів» · game-logic/waves · 🌱.
-  - `+wall-ring-defense` «Периметр стін: прорив = поразка» · game-logic/lose · 📎.
-  - `+target-priority` «Налаштування пріоритету цілей вежі/юніта» · entities/combat · 🌱.
+  - `+final-wave` «Фінальна хвиля збирає всіх уцілілих ворогів» · game-logic/waves · ☘️.
+  - `+wall-ring-defense` «Периметр стін: прорив = поразка» · game-logic/lose · 🌳.
+  - `+target-priority` «Налаштування пріоритету цілей вежі/юніта» · entities/combat · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:heard` — сутність почула шум у радіусі (зміна цілі).

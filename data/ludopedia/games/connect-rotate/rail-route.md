@@ -117,29 +117,29 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Маршрут «сигнал → ціль»: BFS по графу колії + бронювання сегментів + перевірка, що секція вільна — 🥉.
-- Черга маршрутів сигналу і perpetual-маршрут (відтворити щойно можливо) — 📎.
+- Черга маршрутів сигналу і perpetual-маршрут (відтворити щойно можливо) — 🌳.
 - Сенсор, що читає ціль поїзда й замовляє маршрут — правило «подія → команда» (міні-автоматизація) — 🥉.
-- Платформи з FIFO-впуском і чеканням перед станцією — 📎.
+- Платформи з FIFO-впуском і чеканням перед станцією — 🌳.
 - Розклад контрактів з періодом і перевіркою перекриття (жовте попередження) — 🥉.
-- Токени → дерево досліджень з порогами — 📎.
-- Зношення: стан елемента падає з трафіком, швидкість і час перекладу залежать від стану — 📎.
+- Токени → дерево досліджень з порогами — 🌳.
+- Зношення: стан елемента падає з трафіком, швидкість і час перекладу залежать від стану — 🌳.
 - Повна мережа з кількома поїздами в real-time без дедлоків (виявлення взаємного очікування) — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` + `hover-highlight` ↔ клік по сигналу й оранжеві цілі; `impassable-cells` ↔ забудова мапи; `round-currency` ↔ гроші; `spawn-schedule` ↔ поїзди за розкладом із sink; `game-pause`; `sequential-levels` + `level-select` + `mode-select` ↔ мапи й режими; `in-game-editor` + `level-exchange` ↔ редактор і Workshop; `leaderboard` + `score-records` + `time-bonus` ↔ рекорди й «швидше = більше»; `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+dispatch-waves` «Хвилі поїздів з нагородою між ними (Rush Hour)» · game-logic/waves · 📎 — `enemy-waves` про ворогів.
+  - `+dispatch-waves` «Хвилі поїздів з нагородою між ними (Rush Hour)» · game-logic/waves · 🌳 — `enemy-waves` про ворогів.
   - `+sensor-trigger` «Сенсор на колії: подія проїзду → команда сигналу» · entities/interact · 🥉 — `sensor-predicates` про умови в програмі.
   - `+block-signal`, `+path-reservation` (OpenTTD) — сегменти й бронювання.
   - `+route-by-click` «Маршрут кліком від сигналу до цілі» · entities/interact · 🥉.
-  - `+route-queue` «Черга маршрутів на сигналі, виконання щойно можливо» · entities/state · 📎.
-  - `+perpetual-route` «Маршрут, що відтворюється сам» · entities/state · 📎.
+  - `+route-queue` «Черга маршрутів на сигналі, виконання щойно можливо» · entities/state · 🌳.
+  - `+perpetual-route` «Маршрут, що відтворюється сам» · entities/state · 🌳.
   - `+timetable-contracts` «Рейси за розкладом з оплатою за вчасність» · game-logic/score · 🥉.
-  - `+research-tree` «Дерево досліджень за токени» · game-logic/economy · 📎.
-  - `+platform-wait-queue` «Чекання перед зайнятою платформою, FIFO» · entities/move · 📎.
+  - `+research-tree` «Дерево досліджень за токени» · game-logic/economy · 🌳.
+  - `+platform-wait-queue` «Чекання перед зайнятою платформою, FIFO» · entities/move · 🌳.
   - `+train-reverse`, `+shunting-couple` — розворот і зчеплення.
-  - `+infrastructure-wear` «Зношення від трафіку, ремонт» · entities/state · 📎.
-  - `+build-time` «Будівництво триває ігровий час» · game-logic/economy · 🌱.
+  - `+infrastructure-wear` «Зношення від трафіку, ремонт» · entities/state · 🌳.
+  - `+build-time` «Будівництво триває ігровий час» · game-logic/economy · ☘️.
   - `+online-coop` — кооператив.
 
 ## Пропозиції до словників

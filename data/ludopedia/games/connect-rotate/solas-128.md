@@ -109,24 +109,24 @@ date: 2026-11-09
 - Імпульс кожні 4 клітини: злиття на перетині лише за збігу фаз, тобто довжини шляхів обох променів до точки перетину мають давати однакову фазу за модулем періоду — 🥈 (геометрія + модульна арифметика в трасуванні).
 - Злиття двох променів у діагональний промінь нового кольору (8 напрямків замість 4) — 🥉.
 - Кімнати, де вихід однієї — вхід іншої: перерахунок ланцюжком після кожної зміни — 🥉.
-- Спільна клітина двох кімнат як «кишеня» для перенесення дзеркала — 📎.
-- Прапорці дзеркала `rotatable`/`movable` (4 комбінації) одним полем стану — 🌱.
-- Колір + форма-гліф у кожного променя й приймача — 📎 (доступність як вимога, а не опція).
-- Підказка «тільки місце, без орієнтації» з кулдауном — 📎.
+- Спільна клітина двох кімнат як «кишеня» для перенесення дзеркала — 🌳.
+- Прапорці дзеркала `rotatable`/`movable` (4 комбінації) одним полем стану — ☘️.
+- Колір + форма-гліф у кожного променя й приймача — 🌳 (доступність як вимога, а не опція).
+- Підказка «тільки місце, без орієнтації» з кулдауном — 🌳.
 
 ## Мапа на каталог
 - Є: `beam-tracing` · `mirror-reflect` · `tile-rotate` (поворот дзеркала) · `cursor-place` (переставлення) · `button-toggle` (підлогові іконки) · `completion-detection` · `level-unlock` · `background-music` · `sound-effects` · `game-screen` · `main-menu` · `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+pulse-on-beat` «Імпульси променя в такт» · entities/combat · 📎 · слот {period: 4}.
+  - `+pulse-on-beat` «Імпульси променя в такт» · entities/combat · 🌳 · слот {period: 4}.
   - `+pulse-collision-merge` «Злиття променів при збігу фаз» · entities/interact · 🥈.
   - `+interlocked-rooms` «Звʼязані кімнати: вихід → вхід сусідньої» · levels/progression · 🥉.
-  - `+shared-border-cell` «Спільна клітина двох рівнів» · levels/progression · 📎.
-  - `+color-gate` «Двері, що відчиняє промінь кольору» · entities/legality · 🌱.
-  - `+no-place-cells` «Клітини, куди не можна ставити» · entities/legality · 🌱.
-  - `+beam-triggered-mirror` «Дзеркало міняє стан від удару променя» · entities/state · 📎.
-  - `+corruption-block` «Зона, що блокує промінь» · entities/legality · 🌱.
-  - `+shape-color-glyph` «Колір дубльовано формою» · interface/hud · 🌱.
-  - `+hint-placement-only` «Підказка: де, але не як» · game-logic/difficulty · 📎; `+hint-cooldown` «Кулдаун підказки» · 🌱.
+  - `+shared-border-cell` «Спільна клітина двох рівнів» · levels/progression · 🌳.
+  - `+color-gate` «Двері, що відчиняє промінь кольору» · entities/legality · ☘️.
+  - `+no-place-cells` «Клітини, куди не можна ставити» · entities/legality · ☘️.
+  - `+beam-triggered-mirror` «Дзеркало міняє стан від удару променя» · entities/state · 🌳.
+  - `+corruption-block` «Зона, що блокує промінь» · entities/legality · ☘️.
+  - `+shape-color-glyph` «Колір дубльовано формою» · interface/hud · ☘️.
+  - `+hint-placement-only` «Підказка: де, але не як» · game-logic/difficulty · 🌳; `+hint-cooldown` «Кулдаун підказки» · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:beam_hit(a)` — промінь/імпульс влучив у сутність (вже просять Deflektor, Chromatron).

@@ -97,20 +97,20 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Рядна сума з модифікаторами (погода = 1, ріг ×2, Morale +1, Tight Bond ×n) і правильним порядком застосування — 🥉.
-- Пас і рука на весь матч: стратегія «віддати раунд, зберегти карти» — 📎 (правила), AI-суперник — 🥈.
-- Decoy / Spy / Muster / Medic — малі ефекти з руху карт між зонами (рука, колода, скид, стіл) — 📎.
+- Пас і рука на весь матч: стратегія «віддати раунд, зберегти карти» — 🌳 (правила), AI-суперник — 🥈.
+- Decoy / Spy / Muster / Medic — малі ефекти з руху карт між зонами (рука, колода, скид, стіл) — 🌳.
 - Конструктор колоди з лімітом провізії — 🥉.
 
 ## Мапа на каталог
 - Є: `pocket` ↔ рука · `inventory-limit` ↔ 10 карт · `pass-turn` ↔ пас · `ai-opponent` · `online-multiplayer` · `rating-system` ↔ ранги · `mode-select`.
 - **Нема** → пропозиції карток:
   - `+lane-grid`, `+deck-draw`, `+deck-builder`, `+card-collection` — уже пропоновані сімʼєю (Inscryption, Marvel Snap).
-  - `+best-of-three-rounds` «Матч з раундів до 2 перемог» · game-logic/win · 🌱.
-  - `+row-power-sum` «Сума сили ряду» · game-logic/score · 🌱.
-  - `+row-weather` «Ефект на весь ряд обох сторін» · entities/state · 📎.
-  - `+row-multiplier` «Множник ряду» · entities/state · 🌱.
-  - `+adjacent-bond` «Однойменні поруч підсилюють одна одну» · entities/state · 📎.
-  - `+mulligan-redraw` «Скинути N і добрати на старті» · game-logic/opponent · 🌱.
+  - `+best-of-three-rounds` «Матч з раундів до 2 перемог» · game-logic/win · ☘️.
+  - `+row-power-sum` «Сума сили ряду» · game-logic/score · ☘️.
+  - `+row-weather` «Ефект на весь ряд обох сторін» · entities/state · 🌳.
+  - `+row-multiplier` «Множник ряду» · entities/state · ☘️.
+  - `+adjacent-bond` «Однойменні поруч підсилюють одна одну» · entities/state · 🌳.
+  - `+mulligan-redraw` «Скинути N і добрати на старті» · game-logic/opponent · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:card_played`, `+effect:draw`, `+effect:discard`, `+role:card`, `+role:lane`, `+window:deck-builder` — підтвердження з Inscryption/Marvel Snap.

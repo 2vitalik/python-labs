@@ -89,25 +89,25 @@ date: 2026-11-23
 - Осі варіацій: **ресурс-обмеження** (площа / енергія / час — тут усі три); **висота** (одна площина / поверхи з ліфтами / вільний 3D); **прокладання** (по клітині / від якоря до якоря / автопошук шляху).
 
 ## Цікавинки для курсу
-- Бюджет енергії: кожна будівля має ціну, розстановка перевіряє залишок — 🌱.
+- Бюджет енергії: кожна будівля має ціну, розстановка перевіряє залишок — ☘️.
 - Конвеєр від якоря до якоря з автопошуком шляху навколо будівель — 🥉 (BFS / A* на сітці з поверхами).
-- Машина з рецептом: буфер входів, таймер переробки, вихід — 📎.
+- Машина з рецептом: буфер входів, таймер переробки, вихід — 🌳.
 - Розгалужувач з лімітом швидкості й потоки «шт./хв» у значках — 🥉 (балансування потоку).
-- Ліфти між поверхами: та сама сітка, ще одна координата — 📎.
-- Оцінка розвʼязку за трьома метриками + таблиця лідерів — 📎.
+- Ліфти між поверхами: та сама сітка, ще одна координата — 🌳.
+- Оцінка розвʼязку за трьома метриками + таблиця лідерів — 🌳.
 
 ## Мапа на каталог
 - Є: `row-conveyor` ↔ конвеєр; `height-levels` ↔ поверхи; `spawner-entity` ↔ джерела; `cell-transform` ↔ машина-рецепт (наближено); `teleport` ↔ квантовий транспортер (?); `collect-quota` ↔ «Deliver 50»; `time-out` ↔ ліміт часу; `cursor-place` + `piece-rotate-flip` + `drag-drop-piece` ↔ розстановка; `path-drawing` ↔ конвеєр між якорями; `undo-redo`; `sequential-levels` + `level-unlock` + `world-map` ↔ світи; `daily-puzzle` ↔ двотижневі виклики (наближено); `leaderboard`; `in-game-editor` + `level-exchange` ↔ редактор і Community Hub; `objective-text`; `help-window`; `game-pause`; `game-screen`.
 - **Нема** → пропозиції карток:
-  - `+energy-budget` «Будівлі списують бюджет енергії» · game-logic/economy · 🌱.
-  - `+build-zone-limit` «Ставити лише в зоні» · entities/legality · 🌱.
-  - `+recipe-machine` «Машина за рецептом» · entities/interact · 📎 · слот {inputs, output, time}.
-  - `+item-splitter` «Розгалужувач потоку» · entities/move · 📎 · слот {rate_limit}.
-  - `+item-elevator` «Ліфт між поверхами» · entities/move · 📎.
+  - `+energy-budget` «Будівлі списують бюджет енергії» · game-logic/economy · ☘️.
+  - `+build-zone-limit` «Ставити лише в зоні» · entities/legality · ☘️.
+  - `+recipe-machine` «Машина за рецептом» · entities/interact · 🌳 · слот {inputs, output, time}.
+  - `+item-splitter` «Розгалужувач потоку» · entities/move · 🌳 · слот {rate_limit}.
+  - `+item-elevator` «Ліфт між поверхами» · entities/move · 🌳.
   - `+fluid-pipes` «Труби для рідин і газів» · entities/move · 🥉.
   - `+belt-anchors-pathfinding` «Конвеєр від якоря до якоря з автошляхом» · interface/input · 🥉.
-  - `+production-rate-labels` «Значки шт./хв над будівлями» · interface/hud · 📎; `+production-calculator` · interface/menus · 📎.
-  - `+solution-slots` · game-logic/save · 🌱; `+no-constraints-mode` · game-logic/difficulty · 🌱; `+spoiler-gallery` «Галерея розвʼязків, розмита від спойлерів» · interface/results · 🌱; повтор `+solution-metrics`.
+  - `+production-rate-labels` «Значки шт./хв над будівлями» · interface/hud · 🌳; `+production-calculator` · interface/menus · 🌳.
+  - `+solution-slots` · game-logic/save · ☘️; `+no-constraints-mode` · game-logic/difficulty · ☘️; `+spoiler-gallery` «Галерея розвʼязків, розмита від спойлерів» · interface/results · ☘️; повтор `+solution-metrics`.
 
 ## Пропозиції до словників
 - `+effect:place` — поставити будівлю із запасу (є в 🔥, у ✅ ще нема); `+effect:craft(recipe)` — машина переробляє входи на виріб (зараз `transform`).

@@ -98,23 +98,23 @@ date: 2026-11-09
 - Осі «постачання»: склад у слоті / just-in-time від імпорту / ручна доставка.
 
 ## Цікавинки для курсу
-- Фіксований порядок кроків: авто проходить слоти лише по черзі, інакше застрягає — 🌱.
-- Дослідження, що заміняє вузол лінії ланцюжком під-вузлів — 📎 (зміна графа потоку).
+- Фіксований порядок кроків: авто проходить слоти лише по черзі, інакше застрягає — ☘️.
+- Дослідження, що заміняє вузол лінії ланцюжком під-вузлів — 🌳 (зміна графа потоку).
 - Пошук вузького місця: найповільніший слот задає темп усієї лінії — 🥉 (симуляція пропускної здатності).
-- Імпорт/експорт лише на стінах + ресурсні конвеєри з перетинами — 📎.
+- Імпорт/експорт лише на стінах + ресурсні конвеєри з перетинами — 🌳.
 - Дизайн = набір фіч; перший експорт просить назву й ціну; склад і продаж — 🥉.
-- Банкрутство з позикою — 🌱.
+- Банкрутство з позикою — ☘️.
 
 ## Мапа на каталог
 - Є: `row-conveyor` · `orientation-state` (напрям конвеєра) · `multi-cell-size` (?) · `impassable-cells` · `cell-click` / `drag-drop-piece` / `hover-highlight` · `round-currency` · `status-panel` · `game-pause` (?) · `save-game` · `in-round-upgrades` (дослідження) · `player-camera` / `field-scaling` (поворот, зум).
 - **Нема** → пропозиції карток:
-  - `+slot-split-research` «Дослідження дробить станцію на під-станції» · game-logic/economy · 📎.
-  - `+wall-import-export` «Вхід і вихід ресурсів лише на краю поля» · entities/legality · 🌱.
-  - `+fixed-step-order` «Обовʼязковий порядок станцій» · entities/legality · 🌱.
-  - `+resource-conveyor-feed` «Окремий шар конвеєрів постачання» · entities/move · 📎.
-  - `+product-naming-price` «Новий продукт: назва й ціна» · game-logic/economy · 🌱.
-  - `+finished-stock` «Склад готової продукції й продаж» · game-logic/economy · 📎.
-  - `+conveyor-crossing-cost` «Перетин ліній за доплату» · entities/legality · 🌱.
+  - `+slot-split-research` «Дослідження дробить станцію на під-станції» · game-logic/economy · 🌳.
+  - `+wall-import-export` «Вхід і вихід ресурсів лише на краю поля» · entities/legality · ☘️.
+  - `+fixed-step-order` «Обовʼязковий порядок станцій» · entities/legality · ☘️.
+  - `+resource-conveyor-feed` «Окремий шар конвеєрів постачання» · entities/move · 🌳.
+  - `+product-naming-price` «Новий продукт: назва й ціна» · game-logic/economy · ☘️.
+  - `+finished-stock` «Склад готової продукції й продаж» · game-logic/economy · 🌳.
+  - `+conveyor-crossing-cost` «Перетин ліній за доплату» · entities/legality · ☘️.
   - `+research-tree`, `+loan-interest` — як у `big-pharma`.
 
 ## Пропозиції до словників

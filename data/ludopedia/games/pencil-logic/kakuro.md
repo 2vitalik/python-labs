@@ -83,19 +83,19 @@ date: 2026-11-02
 - **Осі варіацій**: операція підказки (сума / добуток / будь-яка арифметика) · домен цифр (1–9 / з нулем / більші числа (?)) · форма групи (прямий прогін / довільна клітка) · чи є додаткове латинське обмеження (Killer — так, Kakuro — ні).
 
 ## Цікавинки для курсу
-- Таблиця розкладів «сума × довжина → набори різних цифр» (генерація рекурсією/бітмасками) — 📎.
+- Таблиця розкладів «сума × довжина → набори різних цифр» (генерація рекурсією/бітмасками) — 🌳.
 - Перевірка валідності прогонів (дубль, сума, рання «переповненість») з підсвіткою — 🥉 (`markup-validity` у двох напрямках).
 - Помічник комбінацій + автопрополювання кандидатів після вводу — 🥉.
 - Солвер: поширення обмежень по прогонах + бектрекінг; кандидати як бітмаски — 🥇.
 - Генератор: спершу заповнити білу сітку цифрами без повторів, потім обчислити суми й перевірити єдиність розвʼязку — 👑 (картка `unique-puzzle-generation`), окремо 🥈 генерація форми сітки (симетрична, прогони ≥2).
-- Парсер Kakuro-формату (блоки з «across\down») — 📎.
+- Парсер Kakuro-формату (блоки з «across\down») — 🌳.
 
 ## Мапа на каталог
 - Є: `satisfy-constraints` · `markup-validity` (дубль/сума) · `completion-detection` · `cell-click` · `keyboard-controls` · `pencil-marks` · `hover-highlight` (рядок/стовпець/підказки) · `unique-puzzle-generation` · `difficulty-levels` · `difficulty-rating` · `level-solver` · `daily-puzzle` · `field-size-picker` · `level-from-txt`.
 - **Нема** → пропозиції карток:
   - `+undo-redo` (уже є в корпусі).
-  - `+sum-clue` «Підказка-сума групи клітин» · game-logic/constraints · 📎 · слот {group: run|cage, op: sum|product} — Kakuro, Killer Sudoku, Keen; узагальнення `+killer-cage` (sudoku-variants).
-  - `+combination-helper` «Помічник розкладів суми» · interface/hud · 📎.
+  - `+sum-clue` «Підказка-сума групи клітин» · game-logic/constraints · 🌳 · слот {group: run|cage, op: sum|product} — Kakuro, Killer Sudoku, Keen; узагальнення `+killer-cage` (sudoku-variants).
+  - `+combination-helper` «Помічник розкладів суми» · interface/hud · 🌳.
   - `+auto-candidates` (є в sudoku) — автонотатки й автоприбирання (дитина `pencil-marks`).
   - `+seed-share` (уже пропоновано в tatham-collection) — ID пазла / Specific puzzle.
 

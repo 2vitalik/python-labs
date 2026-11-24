@@ -100,23 +100,23 @@ date: 2026-11-09
 - **Осі варіацій**: ресурс — золото з будівель / мана за таймером · загроза — з одного боку / з обох · розіграш — реальний час / покроково · прогрес — карти між хвилями / мета між забігами.
 
 ## Цікавинки для курсу
-- Двобічна 1D-оборона: хвиля з випадкового краю, ресурс ділиться між флангами — 🌱.
-- Розіграш карт у реальному часі: рука + ціна + таймер добору — 📎.
-- Чотири типи карт з різними цілями ефекту (гроші / місце на лінії / юніт / миттєве) — 📎.
+- Двобічна 1D-оборона: хвиля з випадкового краю, ресурс ділиться між флангами — ☘️.
+- Розіграш карт у реальному часі: рука + ціна + таймер добору — 🌳.
+- Чотири типи карт з різними цілями ефекту (гроші / місце на лінії / юніт / миттєве) — 🌳.
 - Декбілдинг між хвилями: додати / покращити / видалити карту — 🥉.
 - Події з вибором і скриптові хвилі, що ведуть до різних кінцівок (граф подій) — 🥉.
-- Драбина складності-модифікаторів (20 рівнів) — 📎.
+- Драбина складності-модифікаторів (20 рівнів) — 🌳.
 
 ## Мапа на каталог
 - Є: `round-currency` ↔ золото · `enemy-waves` / `spawn-schedule` · `enemy-reached-base` ↔ падіння міста · `hp-damage` · `melee-vs-ranged` · `move-auto` ↔ воїни самі · `run-relics` ↔ риси лідерів/радники (?) · `permadeath` ↔ кінець забігу · `character-select` · `difficulty-levels` · `codex-window` · `achievements-window` · `leaderboard` · `game-pause` (?).
 - **Нема** → пропозиції карток:
   - `+lane-grid`, `+deck-draw`, `+deck-builder` — уже в корпусі (Swords & Soldiers, Monster Train).
-  - `+realtime-card-play` «Карти граються в реальному часі, без ходів» · game-logic/economy · 📎.
-  - `+two-sided-lane` «Загроза з обох кінців лінії» · fields/topology · 🌱.
-  - `+card-types-economy-build-army-skill` «Типи карт з різною ціллю ефекту» · game-logic/economy · 📎.
-  - `+advisor-choice` / `+random-run-events` «Подія з вибором посеред забігу» · game-logic/events · 📎.
-  - `+scripted-wave-events` «Сюжетні події на фіксованих хвилях» · game-logic/waves · 🌱.
-  - `+pollution-difficulty-ladder` «Драбина складності з N рівнів-модифікаторів» · game-logic/difficulty · 📎.
+  - `+realtime-card-play` «Карти граються в реальному часі, без ходів» · game-logic/economy · 🌳.
+  - `+two-sided-lane` «Загроза з обох кінців лінії» · fields/topology · ☘️.
+  - `+card-types-economy-build-army-skill` «Типи карт з різною ціллю ефекту» · game-logic/economy · 🌳.
+  - `+advisor-choice` / `+random-run-events` «Подія з вибором посеред забігу» · game-logic/events · 🌳.
+  - `+scripted-wave-events` «Сюжетні події на фіксованих хвилях» · game-logic/waves · ☘️.
+  - `+pollution-difficulty-ladder` «Драбина складності з N рівнів-модифікаторів» · game-logic/difficulty · 🌳.
   - `+multiple-endings` «Кінцівка залежить від виборів» · levels/progression · 🥉.
 
 ## Пропозиції до словників

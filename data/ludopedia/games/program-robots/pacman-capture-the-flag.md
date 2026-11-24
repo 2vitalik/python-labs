@@ -95,8 +95,8 @@ date: 2026-11-09
 - Осі варіацій: **очки** (при поверненні / при поїданні); **видимість** (радіус + сонар / повна); **ролі** (за половиною / фіксовані); **смерть пакмена** (висипати ношу / втратити); **хід** (по черзі / одночасно).
 
 ## Цікавинки для курсу
-- Правила половин: перетворення привид ↔ пакмен, ноша й зарахування на межі — 🌱.
-- Висипання ноші BFS-ом на вільні клітини правильної половини — 📎.
+- Правила половин: перетворення привид ↔ пакмен, ноша й зарахування на межі — ☘️.
+- Висипання ноші BFS-ом на вільні клітини правильної половини — 🌳.
 - Фільтр частинок / баєсове відстеження ворога за шумною відстанню й видимістю — 🥈.
 - Захисник на лабіринтних відстанях (BFS-таблиця всіх пар) з перехопленням пакмена біля межі — 🥉.
 - Нападник: A* до їжі з «ціною небезпеки» від привидів і поверненням при ноші ≥ N — 🥈.
@@ -106,14 +106,14 @@ date: 2026-11-09
 - Є: `move-4dir` · `impassable-cells` · `item-pickup` (їжа, капсули) · `temporary-modes` (переляк 40 ходів) · `respawn` (на старті) · `touch-death` · `drop-on-death` (ноша висипається) · `fog-of-war` (радіус 5 від команди) · `chase-bfs` (лабіринтні відстані) · `ai-greedy` (baseline-агенти) · `move-timer` (1 с / 3 с) · `level-from-txt` (`.lay`) · `maze-generation` (`RANDOM<seed>`) · `seed-share` · `keyboard-controls` · `console-render` · `gui-render` · `replay` · `leaderboard` · `state-as-data` · `game-loop`.
 - **Нема** → пропозиції карток:
   - `+agent-program-interface` — з [minigrid](minigrid.md) / [wumpus-world](wumpus-world.md).
-  - `+home-away-role-switch` «Роль сутності залежить від половини поля» · entities/state · 📎.
-  - `+carry-and-deposit` «Підібране рахується лише після доставки на базу» · game-logic/score · 🌱.
-  - `+noisy-distance-sensor` «Відстань до прихованого ворога з рівномірним шумом» · interface/render · 📎.
-  - `+team-shared-vision` «Видно те, що бачить будь-хто з команди» · interface/render · 🌱.
-  - `+time-warning-forfeit` «Попередження за повільний хід, N попереджень = поразка» · game-logic/opponent · 🌱.
-  - `+round-robin-tournament` «Коло всіх з усіма на кількох мапах, 3/1/0» · interface/results · 📎.
-  - `+mirrored-halves` «Мапа з двох дзеркальних половин-баз» · levels/generation · 🌱.
-  - `+return-quota-win` «Перемога — донести всю чужу їжу, крім N» · game-logic/win · 🌱.
+  - `+home-away-role-switch` «Роль сутності залежить від половини поля» · entities/state · 🌳.
+  - `+carry-and-deposit` «Підібране рахується лише після доставки на базу» · game-logic/score · ☘️.
+  - `+noisy-distance-sensor` «Відстань до прихованого ворога з рівномірним шумом» · interface/render · 🌳.
+  - `+team-shared-vision` «Видно те, що бачить будь-хто з команди» · interface/render · ☘️.
+  - `+time-warning-forfeit` «Попередження за повільний хід, N попереджень = поразка» · game-logic/opponent · ☘️.
+  - `+round-robin-tournament` «Коло всіх з усіма на кількох мапах, 3/1/0» · interface/results · 🌳.
+  - `+mirrored-halves` «Мапа з двох дзеркальних половин-баз» · levels/generation · ☘️.
+  - `+return-quota-win` «Перемога — донести всю чужу їжу, крім N» · game-logic/win · ☘️.
 
 ## Пропозиції до словників
 - `+cond:on_home_side(a)` — агент на своїй половині (визначає роль).

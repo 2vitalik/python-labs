@@ -110,26 +110,26 @@ date: 2026-11-09
 - Родичі в корпусі: [shapez](shapez.md) (машини змінюють структуру предмета), [factorio-belts](factorio-belts.md), [mindustry](mindustry.md), [prison-architect-rooms](prison-architect-rooms.md) (менеджмент поверх сітки).
 
 ## Цікавинки для курсу
-- Предмет з числовим станом і машини ±1/±3/«встановити 2/10/18» — 🌱 (одне поле + конвеєр).
-- Ефекти з діапазонами активності й піком: обчислити, які ефекти увімкнені й з якою силою — 📎.
+- Предмет з числовим станом і машини ±1/±3/«встановити 2/10/18» — ☘️ (одне поле + конвеєр).
+- Ефекти з діапазонами активності й піком: обчислити, які ефекти увімкнені й з якою силою — 🌳.
 - Пошук найкоротшого ланцюга машин від концентрації X до Y, що оминає діапазони побічних — 🥉 (BFS по станах).
-- Центрифуга: обмін слотами ефектів між двома предметами — 📎.
+- Центрифуга: обмін слотами ефектів між двома предметами — 🌳.
 - Ринок з попитом, сезонами й насиченням (ціна падає з пропозицією) — 🥈 (економічна модель).
-- Рейтинг продукту за результатами (C → A/D−) з множником ціни — 📎.
+- Рейтинг продукту за результатами (C → A/D−) з множником ціни — 🌳.
 
 ## Мапа на каталог
 - Є: `row-conveyor` · `multi-cell-size` (машини різних форм) · `cell-click` + `hover-highlight` + `status-panel` (стан матеріалу) · `game-pause` · `round-currency` · `ai-opponent` (конкуренти) · `difficulty-levels` + `mode-select` (сценарії/Freebuild) · `save-game` · `level-unlock`.
 - Перевикористано: `+field-expansion` (купівля площі).
 - **Нема** → пропозиції карток:
-  - `+item-state-value` «Предмет несе число, машини його змінюють» · entities/state · 🌱 · слоти {min, max, ops}.
-  - `+active-range-effect` «Ефект активний лише в діапазоні значення» · entities/state · 📎 · слоти {lo, hi, peak}.
-  - `+effect-slot-swap` «Обмін слотами властивостей між двома предметами» · entities/interact · 📎.
-  - `+machine-op-cost` «Кожна обробка коштує гроші» · game-logic/economy · 🌱.
+  - `+item-state-value` «Предмет несе число, машини його змінюють» · entities/state · ☘️ · слоти {min, max, ops}.
+  - `+active-range-effect` «Ефект активний лише в діапазоні значення» · entities/state · 🌳 · слоти {lo, hi, peak}.
+  - `+effect-slot-swap` «Обмін слотами властивостей між двома предметами» · entities/interact · 🌳.
+  - `+machine-op-cost` «Кожна обробка коштує гроші» · game-logic/economy · ☘️.
   - `+market-saturation` «Попит, сезони, ціна падає з пропозицією» · game-logic/economy · 🥈.
-  - `+product-grade` «Буквений рейтинг продукту як множник ціни» · game-logic/score · 📎.
+  - `+product-grade` «Буквений рейтинг продукту як множник ціни» · game-logic/score · 🌳.
   - `+research-tree` «Дерево досліджень відкриває будівлі» · levels/progression · 🥉.
-  - `+ingredient-expedition` «Експедиція відкриває нову сировину» · game-logic/economy · 📎.
-  - `+loan-interest` «Позика з відсотками» · game-logic/economy · 🌱.
+  - `+ingredient-expedition` «Експедиція відкриває нову сировину» · game-logic/economy · 🌳.
+  - `+loan-interest` «Позика з відсотками» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+cond:value_in_range(item, prop, lo, hi)` — властивість предмета в діапазоні (ефект активний).

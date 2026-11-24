@@ -97,20 +97,20 @@ date: 2026-11-09
 - **Осі варіацій**: напрям хвиль — смуга / випадкова клітина / за типом землі з картою · попередження — нема / наступна хвиля видна / конвеєр на 2 ходи вперед · умова перемоги — знищити все / послаблюється страхом.
 
 ## Цікавинки для курсу
-- Конвеєр карт загарбників: одна карта проходить 3 слоти й 3 дії — 📎.
-- Блайт-каскад на графі з вибором сусіда гравцем — 📎.
-- Рівні терору: умова перемоги слабшає з накопиченим страхом — 🌱.
-- Вроджені сили з порогами елементів (мультимножина ≥ поріг) — 🌱.
-- Треки присутності: знятий диск відкриває більший дохід — 📎.
+- Конвеєр карт загарбників: одна карта проходить 3 слоти й 3 дії — 🌳.
+- Блайт-каскад на графі з вибором сусіда гравцем — 🌳.
+- Рівні терору: умова перемоги слабшає з накопиченим страхом — ☘️.
+- Вроджені сили з порогами елементів (мультимножина ≥ поріг) — ☘️.
+- Треки присутності: знятий диск відкриває більший дохід — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `spawn-schedule` ↔ Explore за картою · `telegraphed-intents` ↔ слоти Build/Ravage показують наступні дії · `difficulty-levels` ↔ супротивники · `character-select` ↔ духи · `tutorial-window`, `end-screen`, `help-window`.
 - **Нема** → пропозиції карток:
   - `+graph-board`, `+modular-board`, `+coop-shared-win`, `+coop-shared-loss`, `+blight-spread`, `+variable-player-powers`, `+power-cards`, `+retaliation`, `+deck-as-timer` — уже в корпусі.
-  - `+invader-card-pipeline` «Карта ворогів проходить слоти Explore → Build → Ravage» · game-logic/waves · 📎.
-  - `+fear-lowers-win-condition` «Накопичений страх послаблює умову перемоги» · game-logic/win · 🌱.
-  - `+blight-cascade` «Шкода в ураженій зоні перекидається на сусіда» · entities/state · 📎.
-  - `+elemental-thresholds`, `+fast-slow-phases`, `+presence-range-targeting`, `+presence-track-unlock`, `+draw-4-keep-1`, `+push-gather-pieces` — по 🌱–📎.
+  - `+invader-card-pipeline` «Карта ворогів проходить слоти Explore → Build → Ravage» · game-logic/waves · 🌳.
+  - `+fear-lowers-win-condition` «Накопичений страх послаблює умову перемоги» · game-logic/win · ☘️.
+  - `+blight-cascade` «Шкода в ураженій зоні перекидається на сусіда» · entities/state · 🌳.
+  - `+elemental-thresholds`, `+fast-slow-phases`, `+presence-range-targeting`, `+presence-track-unlock`, `+draw-4-keep-1`, `+push-gather-pieces` — по ☘️–🌳.
 
 ## Пропозиції до словників
 - `+role:card`, `+role:building`, `+trigger:round_end`, `+effect:spread`, `+effect:draw_card`, `+effect:discard` — повтори з корпусу.

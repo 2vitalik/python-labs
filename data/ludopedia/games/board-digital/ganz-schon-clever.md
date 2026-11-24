@@ -97,22 +97,22 @@ Roll-and-write: активний гравець кидає 6 кольорови�
 - **Осі варіацій**: доступ пасивних (нема / таця менших / будь-який) · правило області (будь-який порядок / зростання / поріг / множник / сума двох) · бонуси (нема / одиночні / ланцюгові).
 
 ## Цікавинки для курсу
-- «Менші за обраний — на тацю»: компроміс жадібності в 3 рядки коду — 🌱.
-- 5 областей = 5 валідаторів запису (порядок, поріг, зростання з reset після 6, множник, сума двох кубиків) — 📎 разом.
+- «Менші за обраний — на тацю»: компроміс жадібності в 3 рядки коду — ☘️.
+- 5 областей = 5 валідаторів запису (порядок, поріг, зростання з reset після 6, множник, сума двох кубиків) — 🌳 разом.
 - Ланцюг бонусів: заповнення клітинки → подія → інша клітинка → … (черга подій, захист від циклу) — 🥉.
-- Лис = мінімум областей: штовхає до балансу — 🌱.
-- Одночасний вибір пасивних з однієї таці (кубик не зникає) — 🌱.
+- Лис = мінімум областей: штовхає до балансу — ☘️.
+- Одночасний вибір пасивних з однієї таці (кубик не зникає) — ☘️.
 - AI-оцінка «який кубик узяти» з урахуванням таці й ланцюгів — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `legal-move-highlight` · `selection-highlight` · `turn-enforcement` · `hot-seat` · `simultaneous-versus` (пасивні) · `event-points` · `chain-reaction` (ланцюг бонусів) · `completion-detection` (повні ряди/стовпці) · `score-records` · стандартні вікна.
 - **Нема** → пропозиції карток:
-  - `+sub-lower-dice-tray` «Кубики менші за обраний відходять іншим» · game-logic/opponent · 🌱.
-  - `+passive-player-pick` «Пасивні гравці теж ходять з залишку активного» · game-logic/opponent · 🌱.
+  - `+sub-lower-dice-tray` «Кубики менші за обраний відходять іншим» · game-logic/opponent · ☘️.
+  - `+passive-player-pick` «Пасивні гравці теж ходять з залишку активного» · game-logic/opponent · ☘️.
   - `+bonus-chain-cascade` «Бонус клітинки заповнює іншу клітинку з бонусом» · game-logic/score · 🥉.
-  - `+wild-die` «Кубик-джокер для будь-якого кольору» · entities/state · 🌱.
-  - `+multi-area-sheet` «Аркуш з кількома областями з різними правилами» · entities/legality · 📎.
-  - `+threshold-track` «Доріжка з порогами ≥ N» · entities/legality · 🌱 · `+multiplier-cells` · `+sum-of-two-dice` · `+action-tokens-reroll` · `+extra-die-action` · `+round-start-bonus` · `+row-column-bonus`.
+  - `+wild-die` «Кубик-джокер для будь-якого кольору» · entities/state · ☘️.
+  - `+multi-area-sheet` «Аркуш з кількома областями з різними правилами» · entities/legality · 🌳.
+  - `+threshold-track` «Доріжка з порогами ≥ N» · entities/legality · ☘️ · `+multiplier-cells` · `+sum-of-two-dice` · `+action-tokens-reroll` · `+extra-die-action` · `+round-start-bonus` · `+row-column-bonus`.
   - `+dice-roll-pool` · `+roll-and-write` · `+ascending-sequence-rule` · `+min-color-score` · `+escalating-track-score` · `+tiebreak-chain` — як у сусідах по теці.
 
 ## Пропозиції до словників

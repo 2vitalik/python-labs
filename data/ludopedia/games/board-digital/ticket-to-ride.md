@@ -117,23 +117,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Мапа як граф з мультиребрами, довжиною й кольором; рендер ребра ланцюжком клітин між містами — 🥉 (структура даних + відмалювання).
-- Ринок 5 карт: заміна з колоди, правило локомотива «перша й єдина», скидання при ≥3 локомотивах — 📎.
-- Перевірка квитка: BFS / union-find лише по ребрах гравця — 📎.
+- Ринок 5 карт: заміна з колоди, правило локомотива «перша й єдина», скидання при ≥3 локомотивах — 🌳.
+- Перевірка квитка: BFS / union-find лише по ребрах гравця — 🌳.
 - Найдовший шлях без повторення ребер, з петлями: DFS-перебір по ребрах (у загальному випадку задача складна) — 🥇.
-- Тунель: доплата за відкритими 3 картами, відмова — повернення набору — 🌱.
+- Тунель: доплата за відкритими 3 картами, відмова — повернення набору — ☘️.
 - Станції: у пошуку шляху дозволено одне позичене чуже ребро на станцію, однакове для всіх квитків; оптимальний вибір — перебір — 🥈.
 - Бот: обрати квитки, прокласти найдешевші шляхи (Дейкстра за довжиною ребер), вирішити — брати карти чи блокувати — 🥈.
-- Тригер кінця «ще одне коло всім» — 🌱.
+- Тригер кінця «ще одне коло всім» — ☘️.
 
 ## Мапа на каталог
 - Є: `hot-seat` · `pass-device` ↔ pass-and-play · `ai-opponent` / `difficulty-levels` ↔ боти · `online-multiplayer` · `async-multiplayer` ↔ асинхронні партії iOS · `connectivity-check` ↔ квиток виконано · `event-points` ↔ таблиця очок за довжину · `rule-variants` ↔ версії й мапи · `pocket` ↔ рука · `main-menu`, `match-setup`, `lobby-window`, `tutorial-window`, `game-screen`, `end-screen`, `shop-window`, `achievements-window`, `leaderboard`.
 - **Нема** → пропозиції карток:
-  - `+claim-edge-by-set` «Захоплення ребра графа набором карт кольору» · entities/legality · 📎 · слоти {length, color|any}.
+  - `+claim-edge-by-set` «Захоплення ребра графа набором карт кольору» · entities/legality · 🌳 · слоти {length, color|any}.
   - `+longest-path-scoring` «Бонус за найдовший шлях без повтору ребер» · game-logic/score · 🥇 — уже пропоноване корпусом.
-  - `+parallel-edge-lock` «Подвійне ребро: одне на гравця, закрите при малій кількості гравців» · entities/legality · 🌱 · слот {min_players}.
-  - `+drafting-market` / `+market-wild-reset` «Відкритий ринок з доповненням і скиданням при N джокерах» · game-logic/economy · 📎 · слоти {size: 5, wild_reset: 3}.
-  - `+secret-objective` / `+draft-keep-at-least` «Таємні цілі: взяти N, лишити ≥K; невиконана — мінус» · game-logic/score · 📎.
-  - `+tunnel-risk-cost` · `+ferry-wild-quota` · `+station-borrow-edge` «Ризикова доплата / обовʼязкові джокери / позичене ребро» · entities/legality · 🌱 / 🌱 / 🥈.
+  - `+parallel-edge-lock` «Подвійне ребро: одне на гравця, закрите при малій кількості гравців» · entities/legality · ☘️ · слот {min_players}.
+  - `+drafting-market` / `+market-wild-reset` «Відкритий ринок з доповненням і скиданням при N джокерах» · game-logic/economy · 🌳 · слоти {size: 5, wild_reset: 3}.
+  - `+secret-objective` / `+draft-keep-at-least` «Таємні цілі: взяти N, лишити ≥K; невиконана — мінус» · game-logic/score · 🌳.
+  - `+tunnel-risk-cost` · `+ferry-wild-quota` · `+station-borrow-edge` «Ризикова доплата / обовʼязкові джокери / позичене ребро» · entities/legality · ☘️ / ☘️ / 🥈.
   - `+deck-draw`, `+wildcard-tile`, `+last-round-trigger`, `+tiebreak-chain`, `+discard-reshuffle` — уже пропоновані корпусом.
 
 ## Пропозиції до словників

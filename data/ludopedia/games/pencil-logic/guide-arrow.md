@@ -92,17 +92,17 @@ date: 2026-11-09
 - **Осі варіацій**: що каже стрілка (перший крок / відстань / кількість гілок) · одна ★ чи кілька · чи обовʼязкове дерево (без петель) · чи заборонене сусідство чорних.
 
 ## Цікавинки для курсу
-- «Чорні не сусідять» + BFS-звʼязність білих — 🌱.
-- Пошук циклу в ґратці білих (2×2 — найменший цикл) — 📎.
-- Обрізання листків дерева до кореня ★ (`buildGoalDirections`) — 📎: топологічний обхід замість BFS від цілі.
-- Те саме через BFS від ★ з батьківськими вказівниками — 🌱; порівняти два підходи — 📎.
+- «Чорні не сусідять» + BFS-звʼязність білих — ☘️.
+- Пошук циклу в ґратці білих (2×2 — найменший цикл) — 🌳.
+- Обрізання листків дерева до кореня ★ (`buildGoalDirections`) — 🌳: топологічний обхід замість BFS від цілі.
+- Те саме через BFS від ★ з батьківськими вказівниками — ☘️; порівняти два підходи — 🌳.
 - Розвʼязувач: зафарбування з пропагацією «стрілка ⇒ сусід білий» і перевіркою дерева — 🥈.
 
 ## Мапа на каталог
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `cell-click`, `keyboard-controls` (edit) · `connectivity-check` ↔ білі звʼязні · `conflict-highlight` · `in-game-editor`, `import-open-formats` · `level-bank` (Janko) · `undo-redo`.
 - Перевикористано: `+cell-shade-toggle`, `+no-adjacent-check` (Kuromasu), `+acyclic-check` (Nuri-Maze).
 - **Нема** → пропозиції карток:
-  - `+goal-direction-arrow` «Стрілка = перший крок єдиного шляху до цілі в дереві» · game-logic/constraints · 📎 · слот {graph: tree|shortest-path} — Guide Arrow; родич `+route-checkpoints` (Nuri-Maze).
+  - `+goal-direction-arrow` «Стрілка = перший крок єдиного шляху до цілі в дереві» · game-logic/constraints · 🌳 · слот {graph: tree|shortest-path} — Guide Arrow; родич `+route-checkpoints` (Nuri-Maze).
 
 ## Пропозиції до словників
 - `+cond:acyclic` — повтор (Nuri-Maze): білі клітинки без петель.

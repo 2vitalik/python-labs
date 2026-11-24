@@ -94,26 +94,26 @@ date: 2026-11-09
 - **Осі варіацій:** арена (порожня / зі стінами / з виходами); вогонь (у бік руху / окремий напрям); NPC (нема / рятувати / вороги їх псують); вороги (вразливі всі / є невразливі, що лише гальмуються).
 
 ## Цікавинки для курсу
-- Twin-stick: рух і приціл — два незалежні вектори вводу — 🌱.
-- Рятування людей зі зростаючим бонусом і скиданням при смерті (?) — 📎 (лічильник ланцюга).
-- Brain перетворює людину на ворога — 📎 (transform NPC → enemy, загроза бонусу).
-- Hulk невразливий, постріл лише відштовхує — 🌱 (ще одна гілка таблиці «снаряд × сутність»).
-- Генератори (Spheroid, Quark) — вороги, що народжують ворогів: пріоритет цілей — 📎.
+- Twin-stick: рух і приціл — два незалежні вектори вводу — ☘️.
+- Рятування людей зі зростаючим бонусом і скиданням при смерті (?) — 🌳 (лічильник ланцюга).
+- Brain перетворює людину на ворога — 🌳 (transform NPC → enemy, загроза бонусу).
+- Hulk невразливий, постріл лише відштовхує — ☘️ (ще одна гілка таблиці «снаряд × сутність»).
+- Генератори (Spheroid, Quark) — вороги, що народжують ворогів: пріоритет цілей — 🌳.
 - Прицілювання Enforcer-а з розкидом і криві снаряди; відбивні снаряди Tank — 🥉 (кілька моделей снарядів).
 - Сотня сутностей на екрані без лагів — 🥉 (ефективний цикл оновлення/колізій).
 
 ## Мапа на каталог
 - Є: `move-8dir` · `projectile-shot` · `shoot-forward` · `touch-death` · `environment-death` (Electrode) · `player-death` · `chase-greedy` (Grunt) · `random-walk` (Hulk, люди) · `realtime-ai` · `spawner-entity` (Spheroid, Quark) · `destroy-all-enemies` · `enemy-waves` · `event-points` · `extra-life-threshold` · `score-records` · `attract-demo` · `game-screen` · `status-panel`.
 - **Нема** → пропозиції карток:
-  - `+twin-stick-aim` «Рух і постріл окремими напрямками» · interface/input · 🌱.
-  - `+rescue-npc` «Врятувати NPC дотиком» · entities/interaction · 🌱.
-  - `+rescue-bonus-chain` «Бонус за кожного наступного врятованого зростає» · game-logic/score · 📎 · слоти {step, max}.
-  - `+invulnerable-enemy` «Ворог, якого не вбити, лише стримати» · entities/combat · 🌱.
-  - `+shot-knockback` «Постріл відштовхує ціль» · entities/combat · 🌱.
-  - `+npc-to-enemy-convert` «Ворог перетворює NPC на ворога» · entities/state · 📎.
-  - `+homing-zigzag-missile` «Самонавідний снаряд із зигзагом» · entities/combat · 📎.
-  - `+bouncing-shot` «Снаряд відбивається від країв» · entities/combat · 🌱.
-  - `+aim-jitter` «Прицілювання з випадковим розкидом» · entities/ai · 🌱 · слот {radius}.
+  - `+twin-stick-aim` «Рух і постріл окремими напрямками» · interface/input · ☘️.
+  - `+rescue-npc` «Врятувати NPC дотиком» · entities/interaction · ☘️.
+  - `+rescue-bonus-chain` «Бонус за кожного наступного врятованого зростає» · game-logic/score · 🌳 · слоти {step, max}.
+  - `+invulnerable-enemy` «Ворог, якого не вбити, лише стримати» · entities/combat · ☘️.
+  - `+shot-knockback` «Постріл відштовхує ціль» · entities/combat · ☘️.
+  - `+npc-to-enemy-convert` «Ворог перетворює NPC на ворога» · entities/state · 🌳.
+  - `+homing-zigzag-missile` «Самонавідний снаряд із зигзагом» · entities/combat · 🌳.
+  - `+bouncing-shot` «Снаряд відбивається від країв» · entities/combat · ☘️.
+  - `+aim-jitter` «Прицілювання з випадковим розкидом» · entities/ai · ☘️ · слот {radius}.
 
 ## Пропозиції до словників
 - `+trigger:rescued(a)` — NPC врятовано (Robotron, Choplifter (?)).

@@ -122,11 +122,11 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Колонки + ряд черги суперника = видимі наміри без окремого UI — 🥉.
-- Ваги як одна шкала «перетягування каната» замість двох HP — 🌱, зате вчить моделювати перемогу числом зі знаком.
+- Ваги як одна шкала «перетягування каната» замість двох HP — ☘️, зате вчить моделювати перемогу числом зі знаком.
 - Ціна кровʼю: вибір жертв як частина вводу (двокроковий ввід) — 🥉.
-- Сигіли як модифікатори атаки/смерті/гри (подієва система тригерів) — 🥈; Bifurcated/Trifurcated як зміна колонок удару — 📎 кожен.
-- Death card: збірка нової карти з частин трьох — 📎.
-- AI Leshy як сценарій черги за ходами (`spawn-schedule`) — 📎; справжній AI — 🥇.
+- Сигіли як модифікатори атаки/смерті/гри (подієва система тригерів) — 🥈; Bifurcated/Trifurcated як зміна колонок удару — 🌳 кожен.
+- Death card: збірка нової карти з частин трьох — 🌳.
+- AI Leshy як сценарій черги за ходами (`spawn-schedule`) — 🌳; справжній AI — 🥇.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ health карт · `piece-capture` (приблизно) ↔ знищення карти навпроти · `turn-enforcement` · `ai-opponent` ↔ Leshy · `telegraphed-intents` ↔ ряд черги · `round-currency` ↔ кістки · `inventory-items` + `inventory-limit` ↔ предмети, 3 слоти · `shop-catalog` ↔ торговець · `spawn-schedule` ↔ сценарій карт суперника · `event-points` ↔ зуби · `dungeon-generation` (як мапа вузлів) · `save-progress`.
@@ -134,10 +134,10 @@ date: 2026-11-02
   - `+lane-grid` — див. plants-vs-zombies.
   - `+opponent-queue-row` «Ряд черги суперника» · interface/hud · 🥉 — наступні юніти суперника видно на полі.
   - `+sacrifice-cost` «Ціна жертвою своїх юнітів» · game-logic/economy · 🥉.
-  - `+scale-tug-of-war` «Шкала перетягування» · game-logic/win · 🌱 · слот {threshold: 5}.
+  - `+scale-tug-of-war` «Шкала перетягування» · game-logic/win · ☘️ · слот {threshold: 5}.
   - `+card-sigils` «Модифікатори-здібності на юнітах» · entities/combat · 🥈 · слот {sigils: list}.
   - `+deck-draw` «Колода, добір, рука» · game-logic/economy · 🥉 · слот {side_deck}.
-  - `+death-card` «Юніт з частин трьох» · entities/state · 📎.
+  - `+death-card` «Юніт з частин трьох» · entities/state · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:card_played` — зіграно карту (Guardian, Rabbit Hole, Ant Spawner); `+trigger:attacked` — сутність стала ціллю (Bees Within, Sharp Quills, Loose Tail).

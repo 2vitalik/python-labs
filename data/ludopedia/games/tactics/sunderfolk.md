@@ -160,23 +160,23 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Телефон як приватна рука й довідник: сервер гри на ТВ + клієнти-телефони за QR — 🥇 (синхронізація стану, приватні дані на клієнті).
-- Фаза героїв без порядку: «хто першим обрав карту — той ходить», решта чекає — 📎.
-- Рух як бюджет гексів: крок, штовхнути ворога, помінятися з союзником — однаково 1 очко — 📎.
+- Фаза героїв без порядку: «хто першим обрав карту — той ходить», решта чекає — 🌳.
+- Рух як бюджет гексів: крок, штовхнути ворога, помінятися з союзником — однаково 1 очко — 🌳.
 - Fate Deck: колода модифікаторів атаки, яку герой збирає між місіями — 🥉.
 - Knockback по гексах з ланцюгом push / swap і шкодою по дорозі — 🥉.
-- Вогонь на гексах: створити й поглинути заради лікування — 📎.
-- Ультимейт з кулдауном і правилом «один на раунд на всю партію» — 🌱.
+- Вогонь на гексах: створити й поглинути заради лікування — 🌳.
+- Ультимейт з кулдауном і правилом «один на раунд на всю партію» — ☘️.
 - Місто-хаб: відбудова будівель відкриває крамниці, крафт і страви — 🥉.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `push-object` ↔ штовхнути ворога рухом · `pull-object` ↔ Long Haul, Gravity Nexus · `swap-on-contact` ↔ рух у гекс союзника = обмін · `teleport` · `status-effects` ↔ Shield, Strength, Haste, Slow, Root, Expose, Stun, Confusion · `melee-vs-ranged` · `explode-area` ↔ площинні атаки · `drop-on-death` ↔ трінкети з ворогів · `inventory-items` · `shop-between-levels` + `shop-window` ↔ Market · `unit-xp-skills` ↔ рівні й нові карти · `difficulty-levels` · `online-multiplayer` + `lobby-window` · `character-select` · `game-screen` · `main-menu` · `end-screen` · `settings-window`.
 - **Нема** → пропозиції карток:
   - `+phone-controller` «Телефон як контролер і приватна рука» · interface/input · 🥇.
-  - `+free-hero-order` «Герої ходять у будь-якому порядку в межах фази» · game-logic/opponent · 📎.
-  - `+move-budget-actions` «Штовхнути / помінятися коштує ті самі очки руху» · entities/move · 📎.
-  - `+terrain-absorb-heal` «Поглинути клітини-стихію заради лікування» · entities/interact · 📎.
-  - `+one-ultimate-per-round` «Одна ультимативна здібність на раунд на всю партію» · game-logic/opponent · 🌱.
-  - `+execute-threshold` «Страта: ціль з HP нижче порогу після удару гине» · entities/combat · 🌱 · слот {threshold: 8}.
+  - `+free-hero-order` «Герої ходять у будь-якому порядку в межах фази» · game-logic/opponent · 🌳.
+  - `+move-budget-actions` «Штовхнути / помінятися коштує ті самі очки руху» · entities/move · 🌳.
+  - `+terrain-absorb-heal` «Поглинути клітини-стихію заради лікування» · entities/interact · 🌳.
+  - `+one-ultimate-per-round` «Одна ультимативна здібність на раунд на всю партію» · game-logic/opponent · ☘️.
+  - `+execute-threshold` «Страта: ціль з HP нижче порогу після удару гине» · entities/combat · ☘️ · слот {threshold: 8}.
   - Повтори з корпусу: `+attack-modifier-deck` (Gloomhaven), `+character-classes`, `+local-coop`, `+shared-screen-coop`, `+knockback`, `+push-chain`, `+summon-creature` (приманки), `+mana-pool-spells`, `+taunt-targeting` (Provoke), `+retaliation` (Vanguard), `+cooldown-ability`, `+town-hub`, `+town-builder`.
 
 ## Пропозиції до словників

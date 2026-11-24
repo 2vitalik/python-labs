@@ -102,10 +102,10 @@ date: 2026-11-02
 - **Осі варіацій**: перестановка (swap сусідніх / ланцюг обмінів шляхом / обертання 2×2) · обмеження ходу (без ліміту / таймер руху / ліміт обмінів) · одиниця атаки (група / комбо) · поповнення (skyfall випадковий / без skyfall / задане) · розмір поля (5×4 / 6×5 / 7×6) · правила від команди (лідер-скіли).
 
 ## Цікавинки для курсу
-- Drag-шлях: куля «пливе», кожен перетин клітини — swap; таймер з першого обміну — 📎.
-- Пошук усіх ліній 3+, обʼєднання звʼязаних у комбо (flood fill по позначених) — 📎.
+- Drag-шлях: куля «пливе», кожен перетин клітини — swap; таймер з першого обміну — 🌳.
+- Пошук усіх ліній 3+, обʼєднання звʼязаних у комбо (flood fill по позначених) — 🌳.
 - Каскад skyfall із підрахунком комбо — 🥉.
-- Формула шкоди: колір × група × комбо × лідер × стихія як дані-таблиці — 📎.
+- Формула шкоди: колір × група × комбо × лідер × стихія як дані-таблиці — 🌳.
 - Вороги з лічильником ходів до атаки — `telegraphed-intents` 🥉.
 - Лідер-скіли як модифікатори правил (час, поле 7×6, множники) — 🥈.
 - Розвʼязувач «найкращий шлях за N обмінів» (beam search) — 👑.
@@ -116,14 +116,14 @@ date: 2026-11-02
   - `+drag-path-swap` «Перетягнути плитку шляхом, міняючись з кожною» · interface/input · 🥉 · слоти {diagonals: yes|no, max_swaps}.
   - `+line-match-clear` — ⏳ підтверджую (Dr. Mario, Magical Drop), тут {min: 3, merge_touching: yes}.
   - `+chain-reaction` · `+cascade-gravity` — ⏳ підтверджую.
-  - `+skyfall-refill` «Поповнення поля згори випадковими» · entities/spawn · 🌱 (match-3 загалом).
-  - `+move-timer-drag` «Таймер жесту з першої дії» · game-logic/opponent · 🌱.
+  - `+skyfall-refill` «Поповнення поля згори випадковими» · entities/spawn · ☘️ (match-3 загалом).
+  - `+move-timer-drag` «Таймер жесту з першої дії» · game-logic/opponent · ☘️.
   - `+team-loadout` «Склад команди перед рівнем» · game-logic/economy · 🥉.
   - `+leader-skill-rules` «Пасивні модифікатори правил від складу» · game-logic/difficulty · 🥈.
-  - `+active-skill-cooldown` «Активна навичка з перезарядкою в ходах» · entities/state · 📎.
+  - `+active-skill-cooldown` «Активна навичка з перезарядкою в ходах» · entities/state · 🌳.
   - `+board-hazards` «Ворожі ефекти на клітинах поля» · entities/interact · 🥉 (jammer, poison, lock, blind, tape, spinner).
-  - `+gacha-draw` «Випадкова винагорода за валюту» · game-logic/economy · 📎.
-  - `+stamina-energy` «Енергія на вхід, відновлюється в реальному часі» · game-logic/economy · 🌱 (≈ `+turn-limit-energy` з Triple Town).
+  - `+gacha-draw` «Випадкова винагорода за валюту» · game-logic/economy · 🌳.
+  - `+stamina-energy` «Енергія на вхід, відновлюється в реальному часі» · game-logic/economy · ☘️ (≈ `+turn-limit-energy` з Triple Town).
 
 ## Пропозиції до словників
 - `+trigger:input` (drag/release) · `+trigger:pattern` · `+trigger:settled` · `+trigger:turn_end` · `+trigger:counter` (CD ворога = 0).

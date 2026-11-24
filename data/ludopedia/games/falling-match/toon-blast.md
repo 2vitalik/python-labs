@@ -92,21 +92,21 @@ date: 2026-11-09
 - **Осі варіацій**: хід (тап групи / обмін / зсув) · як народжується спецплитка (розмір групи / форма лінії) · поповнення (нема / згори) · мета рівня (вичистити поле / квота кольору / перешкоди).
 
 ## Цікавинки для курсу
-- Flood fill групи по тапу + падіння + поповнення — 🌱 (якщо вже є SameGame).
-- Спецплитка за розміром групи (5 / 7 / 9) з превʼю на кубиках до тапу — 📎.
+- Flood fill групи по тапу + падіння + поповнення — ☘️ (якщо вже є SameGame).
+- Спецплитка за розміром групи (5 / 7 / 9) з превʼю на кубиках до тапу — 🌳.
 - Ланцюгова детонація спецплиток і таблиця комбінацій двох — 🥉.
-- Цілі рівня + ліміт ходів поверх SameGame-ядра (дані рівня у файлі) — 📎.
-- Скрині-віхи: кожні N рівнів і за накопичені зірки — 🌱.
+- Цілі рівня + ліміт ходів поверх SameGame-ядра (дані рівня у файлі) — 🌳.
+- Скрині-віхи: кожні N рівнів і за накопичені зірки — ☘️.
 
 ## Мапа на каталог
 - Є: `cell-click` · `gravity-fall` · `spawn-random-cell` · `chain-reaction` · `chain-detonation` · `explode-area` (Bomb) · `move-limit` · `collect-quota` · `goal-counter` · `sequential-levels` · `level-unlock` · `inventory-items` (бустери) · `round-currency` (монети) · `shop-window` · `end-screen`.
 - **Нема** → пропозиції карток:
   - `+connected-group-pop` (з SameGame) — тап по звʼязній групі.
-  - `+group-size-specials` «Спецплитка за розміром групи» · entities/spawn · 📎 · слот {thresholds: 5,7,9}.
+  - `+group-size-specials` «Спецплитка за розміром групи» · entities/spawn · 🌳 · слот {thresholds: 5,7,9}.
   - `+tap-activate-special` (з Royal Match) · `+special-combos` · `+star-thresholds` · `+stamina-energy` (з Candy Crush).
   - `+team-lives-request` (з Royal Match) — команди з 20 рівня.
-  - `+milestone-chest` «Скриня-віха кожні N рівнів / за N зірок» · game-logic/economy · 🌱.
-  - `+reshuffle-booster` «Бустер перемішування поля» · game-logic/economy · 🌱.
+  - `+milestone-chest` «Скриня-віха кожні N рівнів / за N зірок» · game-logic/economy · ☘️.
+  - `+reshuffle-booster` «Бустер перемішування поля» · game-logic/economy · ☘️.
 
 ## Пропозиції до словників
 - `+ui:special-preview` — іконка на плитках групи: яка спецплитка вийде, якщо тапнути (?).

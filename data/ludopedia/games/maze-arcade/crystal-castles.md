@@ -106,26 +106,26 @@ Pac-Man у тривимірному замку: Бентлі Беар бігає
 
 ## Цікавинки для курсу
 - Ізометричний рендер клітинного лабіринту з кількома висотами — 🥈 (порядок малювання + переходи між висотами).
-- Ворог-конкурент, що збирає ті самі самоцвіти, і рівень кінчається будь-як — 📎.
-- Вразливість ворога лише в стані «їсть» — 🌱.
+- Ворог-конкурент, що збирає ті самі самоцвіти, і рівень кінчається будь-як — 🌳.
+- Вразливість ворога лише в стані «їсть» — ☘️.
 - Дерево з BFS-погонею, оглушене стрибком через нього — 🥉 (BFS по ізографу + стан).
-- Тунелі за стінами: гравця не видно — 📎 (сортування глибини + прихований рух).
-- Секретні варпи стрибком у точці — 🌱.
-- Фінал з титулом за кількістю життів + бонус часу, що тане — 🌱.
+- Тунелі за стінами: гравця не видно — 🌳 (сортування глибини + прихований рух).
+- Секретні варпи стрибком у точці — ☘️.
+- Фінал з титулом за кількістю життів + бонус часу, що тане — ☘️.
 
 ## Мапа на каталог
 - Є: `collect-all` · `item-pickup` · `touch-death` · `player-death` · `chase-bfs` (дерева) · `random-walk` · `temporary-modes` (капелюх) · `carrier-platform` (ліфт) · `event-points` · `time-bonus` · `extra-life-threshold` (?) · `sequential-levels` · `score-records` · `attract-demo`.
 - **Нема** → пропозиції карток:
   - `+isometric-maze` «Лабіринт в ізометрії з висотами» · interface/render · 🥈.
-  - `+jump-stun-enemy` «Перестрибнути ворога — оглушити» · entities/combat · 📎.
-  - `+rival-collector` «Ворог збирає ті самі цілі» · entities/interact · 📎 — Gem Eaters.
-  - `+vulnerable-while-eating` «Ворог вразливий лише в стані дії» · entities/state · 🌱.
-  - `+hidden-passages` «Проходи й рампи за стінами» · entities/legality · 📎.
-  - `+secret-warp` «Сховані точки перескоку рівнів» · levels/progression · 🌱.
-  - `+guard-swarm` «Рій охороняє бонус, спавн за таймером» · entities/spawn · 📎.
-  - `+last-item-bonus` «Бонус за останній предмет рівня» · game-logic/score · 🌱.
-  - `+ending-rank` «Фінальний титул за результатом» · interface/menus · 🌱.
-  - `+trackball-input` «Трекбол як ввід руху» · interface/input · 📎.
+  - `+jump-stun-enemy` «Перестрибнути ворога — оглушити» · entities/combat · 🌳.
+  - `+rival-collector` «Ворог збирає ті самі цілі» · entities/interact · 🌳 — Gem Eaters.
+  - `+vulnerable-while-eating` «Ворог вразливий лише в стані дії» · entities/state · ☘️.
+  - `+hidden-passages` «Проходи й рампи за стінами» · entities/legality · 🌳.
+  - `+secret-warp` «Сховані точки перескоку рівнів» · levels/progression · ☘️.
+  - `+guard-swarm` «Рій охороняє бонус, спавн за таймером» · entities/spawn · 🌳.
+  - `+last-item-bonus` «Бонус за останній предмет рівня» · game-logic/score · ☘️.
+  - `+ending-rank` «Фінальний титул за результатом» · interface/menus · ☘️.
+  - `+trackball-input` «Трекбол як ввід руху» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:jump_over` — аватар перестрибнув сутність (Crystal Castles, Frogger-подібні).

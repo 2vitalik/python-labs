@@ -120,10 +120,10 @@ date: 2026-11-09
 - Осі: **хто дає інструмент** (лежить на полі, один у руках / запас на рівень / нескінченний); **сила руйнування** (ґрунт тимчасово / ґрунт назавжди / бедрок); **кого зачіпає ґрунт** (лише гравця / усіх — липкий ґрунт сповільнює обох).
 
 ## Цікавинки для курсу
-- Рука на один пристрій: підняти, застосувати, зникає; новий не взяти, доки не використав — 📎.
+- Рука на один пристрій: підняти, застосувати, зникає; новий не взяти, доки не використав — 🌳.
 - Ієрархія міцності клітин (ґрунт → бедрок) і пристрої різної сили: бластер / відбійник / мала / велика бомба — 🥉 (таблиця «інструмент × клітина → результат»).
-- Кирка-завал: спавн непрохідної купи як стіни проти ворогів — 🌱.
-- Липкий ґрунт і відро клею: модифікатор швидкості, однаковий для гравця й ворогів — 📎.
+- Кирка-завал: спавн непрохідної купи як стіни проти ворогів — ☘️.
+- Липкий ґрунт і відро клею: модифікатор швидкості, однаковий для гравця й ворогів — 🌳.
 - Нічний рівень: рендер лише в радіусі гравця — 🥉.
 - Дуо на одній клавіатурі (кооп і змагання) — 🥉.
 - Редактор з тайлсетом, днем/ніччю й музикою як властивостями рівня — 🥈.
@@ -132,11 +132,11 @@ date: 2026-11-09
 - Є: `move-4dir` · `ladder-climb` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` · `player-death` · `chase-player` · `respawn` · `cell-transform` · `timed-despawn` (яма) · `impassable-cells` (бедрок) · `destructible-blocks` · `explode-area` (бомби) · `floor-types` (липкий / фальш-ґрунт) · `speed-per-type` · `temporary-modes` (оглушений чернець) · `teleport` · `inventory-items` · `inventory-limit` (1) · `sequential-levels` · `world-map` (?) · `in-game-editor` · `editor-palette` · `editor-playtest` (?) · `theme-select` · `background-music` · `cheat-codes` · `status-panel`.
 - **Нема** → пропозиції карток:
   - `+dig-hole` «Копання ями вбік-вниз» · entities/interact · 🥉 (як у lode-runner).
-  - `+hole-refill` «Яма відновлюється за таймером» · entities/interact · 📎.
-  - `+trapdoor-fake-floor` «Фальшпідлога» · entities/legality · 🌱.
-  - `+single-use-tool` «Одноразовий пристрій у руці» · entities/state · 📎 · слоти {capacity: 1, tools}.
-  - `+ceiling-rockfall` «Завал зі стелі блокує ворогів» · entities/interact · 🌱.
-  - `+sticky-floor` «Липка підлога сповільнює всіх» · entities/interact · 🌱.
+  - `+hole-refill` «Яма відновлюється за таймером» · entities/interact · 🌳.
+  - `+trapdoor-fake-floor` «Фальшпідлога» · entities/legality · ☘️.
+  - `+single-use-tool` «Одноразовий пристрій у руці» · entities/state · 🌳 · слоти {capacity: 1, tools}.
+  - `+ceiling-rockfall` «Завал зі стелі блокує ворогів» · entities/interact · ☘️.
+  - `+sticky-floor` «Липка підлога сповільнює всіх» · entities/interact · ☘️.
   - `+darkness-light-radius` «Темрява, коло світла навколо гравця» · interface/render · 🥉 · слот {radius}.
   - `+local-coop-versus` «Два аватари на одному екрані: кооп / змагання» · game-logic/opponent · 🥉.
 

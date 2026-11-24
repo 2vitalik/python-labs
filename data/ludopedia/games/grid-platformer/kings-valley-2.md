@@ -127,24 +127,24 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Інструмент = форма копання (стіна 2×1, підлога 1×2, стіна 2×2, підлога 2×2) — 🥉: шаблон-маска клітин відносно гравця.
-- Одна кнопка — три дії залежно від того, що в руках — 🌱.
-- Бумеранг: снаряд із поверненням і ловом у польоті — 📎.
-- Rock Roll: ворог, який після зупинки стає платформою — 📎.
-- Драбина/підлога, що зношуються за 2 проходи — 📎 (лічильник на клітині).
-- Горизонтальний тор кількаекранної стадії з камерою — 📎.
+- Одна кнопка — три дії залежно від того, що в руках — ☘️.
+- Бумеранг: снаряд із поверненням і ловом у польоті — 🌳.
+- Rock Roll: ворог, який після зупинки стає платформою — 🌳.
+- Драбина/підлога, що зношуються за 2 проходи — 🌳 (лічильник на клітині).
+- Горизонтальний тор кількаекранної стадії з камерою — 🌳.
 - Редактор із записом рівня у файл і обміном — 🥈.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `ladder-climb` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` · `player-death` · `chase-player` · `enemy-patrol` · `speed-per-type` · `spawner-entity` (саркофаг) · `spawn-animation` (дим) · `dig-terrain` · `destructible-blocks` · `impassable-cells` · `cell-transform` · `timed-despawn` (?) · `one-way-cell` · `push-object` · `projectile-shot` · `temporary-modes` · `inventory-items` · `inventory-limit` · `wrap-edges` · `player-camera` · `extra-life-threshold` (+1 за стадію, не за очки — неточна відповідність) · `sequential-levels` · `level-password` · `cheat-codes` · `in-game-editor` · `editor-palette` (?) · `level-exchange` · `attract-demo`.
 - **Нема** → пропозиції карток:
-  - `+jump-fixed-height` «Стрибок на N клітин» · entities/move · 📎.
-  - `+single-use-tool` «Одноразовий інструмент у руці» · entities/state · 📎.
+  - `+jump-fixed-height` «Стрибок на N клітин» · entities/move · 🌳.
+  - `+single-use-tool` «Одноразовий інструмент у руці» · entities/state · 🌳.
   - `+dig-shape-per-tool` «Форма копання задана інструментом» · entities/interact · 🥉 · слоти {shape, target: wall|floor}.
-  - `+boomerang-return` «Снаряд повертається до власника» · entities/combat · 📎.
-  - `+enemy-as-platform` «Зупинений ворог — опора» · entities/move · 📎.
-  - `+vanish-after-n-uses` «Клітина зникає після N проходів» · entities/interact · 📎 · слот {n}.
-  - `+growing-wall` «Стіна росте зі стелі після тригера» · entities/spawn · 📎.
-  - `+secret-door-by-jump` «Прихований вхід проявляється дією в точці» · levels/progression · 🌱.
+  - `+boomerang-return` «Снаряд повертається до власника» · entities/combat · 🌳.
+  - `+enemy-as-platform` «Зупинений ворог — опора» · entities/move · 🌳.
+  - `+vanish-after-n-uses` «Клітина зникає після N проходів» · entities/interact · 🌳 · слот {n}.
+  - `+growing-wall` «Стіна росте зі стелі після тригера» · entities/spawn · 🌳.
+  - `+secret-door-by-jump` «Прихований вхід проявляється дією в точці» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+effect:dig(cell, shape)` — прибрати блоки маскою відносно гравця.

@@ -105,29 +105,29 @@ date: 2026-11-09
 - **Осі варіацій**: діагоналі — 1 / 5-10-5 / заборонені · реакції — нема / opportunity attack / будь-яка підготовлена дія · флангування — нема / +2 / advantage · рух і дія — фіксований порядок / вільне ділення / три дії (PF2).
 
 ## Цікавинки для курсу
-- Бюджет ходу «рух + дія + бонусна + реакція» як машина станів ходу — 📎.
+- Бюджет ходу «рух + дія + бонусна + реакція» як машина станів ходу — 🌳.
 - Opportunity attack: подія «вийшов з досяжності» між клітинами шляху, перевірка реакції — 🥉.
 - Шаблони площ на сітці: конус, лінія, сфера з точкою походження й блокуванням стінами — 🥈 (растеризація форм, line of effect).
-- Розміри істот 1×1…4×4 і рух через простір з різницею розмірів — 📎.
-- Advantage/disadvantage (2d20 max/min) замість купи модифікаторів — 🌱.
-- Death saves: лічильник 3 успіхи / 3 провали з особливими кидками — 🌱.
-- Флангування за протилежними сторонами простору — 📎.
+- Розміри істот 1×1…4×4 і рух через простір з різницею розмірів — 🌳.
+- Advantage/disadvantage (2d20 max/min) замість купи модифікаторів — ☘️.
+- Death saves: лічильник 3 успіхи / 3 провали з особливими кидками — ☘️.
+- Флангування за протилежними сторонами простору — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` (чистий шлях) · `explode-area` (шаблони) · `multi-cell-size` (Large–Gargantuan) · `floor-types` (складний ландшафт) · `impassable-cells` · `status-effects` (prone, grappled, unconscious) · `unit-xp-skills` · `inventory-items` · `reachable-highlight` · `threat-range` (досяжність) · `fog-of-war` (VTT) · `turn-enforcement` · `rule-variants` (опційні правила) · `hot-seat` (одна мапа на столі) · `online-multiplayer` (VTT).
 - **Нема** → пропозиції карток:
-  - `+initiative-order` «Порядок ініціативи кидком на весь бій» · game-logic/turns · 🌱.
-  - `+action-economy` «Бюджет ходу: рух, дія, бонусна дія, реакція» · game-logic/turns · 📎.
+  - `+initiative-order` «Порядок ініціативи кидком на весь бій» · game-logic/turns · ☘️.
+  - `+action-economy` «Бюджет ходу: рух, дія, бонусна дія, реакція» · game-logic/turns · 🌳.
   - `+opportunity-attack` «Атака при виході з досяжності» · entities/combat · 🥉.
-  - `+reach` «Досяжність ближньої атаки більше 1 клітини» · entities/combat · 🌱.
+  - `+reach` «Досяжність ближньої атаки більше 1 клітини» · entities/combat · ☘️.
   - `+area-templates` «Шаблони площ: конус, лінія, куб, сфера» · entities/combat · 🥈.
   - `+cover-system` / `+flanking` — спільні з XCOM.
-  - `+advantage-disadvantage` «Кинути двічі, взяти більше/менше» · game-logic/random · 🌱.
-  - `+dice-roll-vs-target` «Кидок d20 + мод проти AC/DC» · game-logic/random · 🌱.
-  - `+difficult-terrain` «Подвійна вартість руху» · entities/move · 🌱.
-  - `+grapple-shove` «Захоплення і поштовх зустрічною перевіркою» · entities/combat · 📎.
-  - `+death-saves` «Кидки проти смерті на 0 HP» · entities/state · 🌱.
-  - `+ready-action` «Підготовлена дія на тригер» · game-logic/turns · 📎.
+  - `+advantage-disadvantage` «Кинути двічі, взяти більше/менше» · game-logic/random · ☘️.
+  - `+dice-roll-vs-target` «Кидок d20 + мод проти AC/DC» · game-logic/random · ☘️.
+  - `+difficult-terrain` «Подвійна вартість руху» · entities/move · ☘️.
+  - `+grapple-shove` «Захоплення і поштовх зустрічною перевіркою» · entities/combat · 🌳.
+  - `+death-saves` «Кидки проти смерті на 0 HP» · entities/state · ☘️.
+  - `+ready-action` «Підготовлена дія на тригер» · game-logic/turns · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:leave_reach` — сутність вийшла з досяжності іншої (opportunity attack).

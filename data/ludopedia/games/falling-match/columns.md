@@ -91,23 +91,23 @@ date: 2026-11-02
 - **Осі варіацій**: фігура (1×3 цикл / пара з обертанням / тетроміно) · напрямки збігу (4 / 8) · гравітація після збігу (каскадна / наївна) · спецкамінь (нема / знищує колір / джокер) · ціль (виживання / прокопати до цілі / час / versus).
 
 ## Цікавинки для курсу
-- Цикл трьох кольорів замість обертання — 🌱 (найпростіший «поворот» у сімʼї).
-- Пошук ліній 3+ у 8 напрямках з одночасним зчищенням перетинів (множина клітин, не список ліній) — 📎.
+- Цикл трьох кольорів замість обертання — ☘️ (найпростіший «поворот» у сімʼї).
+- Пошук ліній 3+ у 8 напрямках з одночасним зчищенням перетинів (множина клітин, не список ліній) — 🌳.
 - Каскадна гравітація + ланцюг із множником — 🥉.
-- Magic Jewel: знищення кольору за клітиною під ним — 🌱.
-- Flash Columns: генерація стартових рядів без готових збігів + ціль-клітина на дні — 📎.
+- Magic Jewel: знищення кольору за клітиною під ним — ☘️.
+- Flash Columns: генерація стартових рядів без готових збігів + ціль-клітина на дні — 🌳.
 - Versus із підйомом поля суперника — 🥉.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `multi-cell-size` (стовпчик 1×3) · `keyboard-controls` · `progress-acceleration` · `event-points` · `combo-multiplier` (ланцюг) · `score-records` · `time-out` (Time Trial) · `game-pause` · `end-screen` · `difficulty-levels` (кількість кольорів, швидкість) · `hot-seat` (Doubles/2P — одночасно, найближча картка) · `ai-opponent` (Columns III (?)).
 - **Нема** → пропозиції карток:
-  - `+line-match-clear` · entities/legality · 📎 · слот {directions: 8} (спільна).
+  - `+line-match-clear` · entities/legality · 🌳 · слот {directions: 8} (спільна).
   - `+chain-reaction` · game-logic/score · 🥉 (спільна).
-  - `+cascade-gravity` · entities/move · 📎 (спільна з Puyo).
-  - `+next-queue` · interface/hud · 🌱 · слот {size: 1}.
-  - `+cycle-piece` «Цикл кольорів у фігурі замість обертання» · interface/input · 🌱.
-  - `+color-clear-special` «Спецплитка знищує весь колір» · entities/interact · 🌱 (спільна з Magical Drop; Candy Crush colour bomb).
-  - `+dig-to-target` «Прокопати до цільової клітини» · game-logic/win · 📎 (Flash Columns; родич Dr. Mario-вірусів).
+  - `+cascade-gravity` · entities/move · 🌳 (спільна з Puyo).
+  - `+next-queue` · interface/hud · ☘️ · слот {size: 1}.
+  - `+cycle-piece` «Цикл кольорів у фігурі замість обертання» · interface/input · ☘️.
+  - `+color-clear-special` «Спецплитка знищує весь колір» · entities/interact · ☘️ (спільна з Magical Drop; Candy Crush colour bomb).
+  - `+dig-to-target` «Прокопати до цільової клітини» · game-logic/win · 🌳 (Flash Columns; родич Dr. Mario-вірусів).
   - `+garbage-attack` · game-logic/opponent · 🥉 (тут — підйом дна).
 
 ## Пропозиції до словників

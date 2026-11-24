@@ -105,23 +105,23 @@ date: 2026-11-09
 - **Осі варіацій**: міна «миттєва смерть / шкода HP / ворог»; числа «правдиві / зсунуті на k / слизькі»; поле «статичне / цвіль росте / щупальця зʼявляються»; прогрес «один пазл / поверхи з босами й магазинами».
 
 ## Цікавинки для курсу
-- Сапер з HP замість миттєвої смерті + акорд + знаки — 📎.
+- Сапер з HP замість миттєвої смерті + акорд + знаки — 🌳.
 - Брехливі числа зі спільним зсувом k на офіс: гравець має вивести k разом із мінами — 🥈 (дедукція з невідомим параметром).
 - Цвіль як клітинний автомат, що росте і шкодить, — 🥉.
-- Мегакролик-міна радіусом r і зарахування всієї області до акорду — 📎.
+- Мегакролик-міна радіусом r і зарахування всієї області до акорду — 🌳.
 - Предмети з тригерами («на 12-й акорд», «фінальний хід — не акорд») як шина подій забігу — 🥈.
-- Торговий автомат із restock і «удар ногою» — 📎.
-- Сідовані Daily Shifts з модифікаторами — 📎.
+- Торговий автомат із restock і «удар ногою» — 🌳.
+- Сідовані Daily Shifts з модифікаторами — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` ↔ підмітання; `neighbor-count-clue` ↔ числа; `chord-click` ↔ акорд; `dot-mark` ↔ знак «обережно»; `hp-damage` ↔ кролик і цвіль; `inventory` + `inventory-items` ↔ візок; `round-currency` + `shop-catalog` ↔ $ і автомат; `run-relics` ↔ предмети забігу; `blob-growth` ↔ цвіль; `multi-cell-size` ↔ мегакролик; `stairs-levels` ↔ поверхи; `permadeath`; `daily-puzzle` ↔ Daily Shift; `seed-share` ↔ сіди; `difficulty-levels` ↔ ascension; `character-select`; `codex-window` ↔ Handbook; `achievements-window`; `game-settings` ↔ стилі чисел; `game-screen` / `end-screen` / `main-menu`.
 - **Нема** → пропозиції карток:
   - `+liar-clue` (14 Minesweeper Variants) — тут слот {offset: ±1|±2, scope: office}.
   - `+boss-fight`, `+ascension-levels`, `+run-meta-carry` — уже пропоновані в корпусі.
-  - `+key-abilities` «Нагорода боса — здібність, що змінює правила розвʼязання» · game-logic/progression · 📎.
-  - `+event-choice` «Подія з вибором варіантів і наслідками» · game-logic/progression · 🌱.
-  - `+first-sweep-opening` «Стартове відкриття ділянки, форма залежить від предметів» · levels/generation · 🌱.
-  - `+office-end-payout` «Виплата за завершене поле + бонус за чистоту» · game-logic/score · 🌱.
+  - `+key-abilities` «Нагорода боса — здібність, що змінює правила розвʼязання» · game-logic/progression · 🌳.
+  - `+event-choice` «Подія з вибором варіантів і наслідками» · game-logic/progression · ☘️.
+  - `+first-sweep-opening` «Стартове відкриття ділянки, форма залежить від предметів» · levels/generation · ☘️.
+  - `+office-end-payout` «Виплата за завершене поле + бонус за чистоту» · game-logic/score · ☘️.
   - `+offset-lie-numbers` «Брехливі числа зі спільним невідомим зсувом» · game-logic/constraints · 🥈.
 
 ## Пропозиції до словників

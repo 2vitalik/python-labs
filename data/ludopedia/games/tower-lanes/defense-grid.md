@@ -124,8 +124,8 @@ date: 2026-11-09
 - Ядро як рухомий предмет: стани «на станції / несуть / пливе / винесено», перехоплення в дорозі — 🥈 (машина станів предмета + кілька власників).
 - Двофазний шлях прибульця (до станції → до виходу) з перерахунком після кожної посадки — 🥈.
 - Лінія бачення по сітці з перешкодами-вежами (Gun, Inferno) проти балістики (Cannon, Meteor) — 🥉.
-- Tesla, що копить заряд, поки нема цілей — 📎 (стан + лічильник).
-- Відсотки на банк зі ставкою, що росте з банком — 📎 (дилема «будувати зараз чи копити»).
+- Tesla, що копить заряд, поки нема цілей — 🌳 (стан + лічильник).
+- Відсотки на банк зі ставкою, що росте з банком — 🌳 (дилема «будувати зараз чи копити»).
 - Чекпоінт-відкат усередині real-time рівня — 🥉 (знімок стану).
 
 ## Мапа на каталог
@@ -133,11 +133,11 @@ date: 2026-11-09
 - **Нема** → пропозиції карток:
   - `+core-carry` «Ворог краде й несе предмет» · entities/interact · 🥉 · слот {capacity}.
   - `+core-drift-home` «Втрачений предмет повертається сам» · entities/move · 🥉 · слоти {speed, can_intercept}.
-  - `+stealth-reveal` «Невидимі, доки не виявлені» · entities/state · 📎 · слот {reveal_radius}.
-  - `+shield-layer` «Щит поверх HP» · entities/combat · 📎.
-  - `+charge-while-idle` «Заряд, поки нема цілі» · entities/combat · 📎.
-  - `+min-range` «Мінімальна дальність» · entities/combat · 🌱.
-  - `+global-strike-cooldown` «Удар по зоні з перезарядкою» · entities/combat · 📎.
+  - `+stealth-reveal` «Невидимі, доки не виявлені» · entities/state · 🌳 · слот {reveal_radius}.
+  - `+shield-layer` «Щит поверх HP» · entities/combat · 🌳.
+  - `+charge-while-idle` «Заряд, поки нема цілі» · entities/combat · 🌳.
+  - `+min-range` «Мінімальна дальність» · entities/combat · ☘️.
+  - `+global-strike-cooldown` «Удар по зоні з перезарядкою» · entities/combat · 🌳.
   - `+checkpoint-rewind` «Відкат до чекпоінта» · game-logic/history · 🥉.
   - `+maze-by-towers`, `+path-recompute`, `+flying-ignores-maze`, `+interest-economy`, `+aura-buff` — див. desktop-tower-defense, fieldrunners.
 

@@ -117,20 +117,20 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Вибір 7 навичок з N як «конструктор класу»: дерева з порогами за рівнем — 🥉 (дані навичок як таблиця + валідація вибору).
 - Крафт: інструмент + рецепт + інгредієнти + рівень навички → продукт — 🥉 (база рецептів, пошук доступних).
-- Lutefisk God: лічильник пожертв із порогом нагороди — 🌱.
-- Квест-статуя з трьома шаблонами завдань — 📎 (генерація цілі та перевірка виконання).
-- Крадіжка в крамаря → виклик натовпу ворогів — 📎.
-- Артефакти з процедурними назвами й бонусами — 📎 (генератор назв + таблиця бонусів).
+- Lutefisk God: лічильник пожертв із порогом нагороди — ☘️.
+- Квест-статуя з трьома шаблонами завдань — 🌳 (генерація цілі та перевірка виконання).
+- Крадіжка в крамаря → виклик натовпу ворогів — 🌳.
+- Артефакти з процедурними назвами й бонусами — 🌳 (генератор назв + таблиця бонусів).
 
 ## Мапа на каталог
 - Є: `move-by-input` · `cell-click` · `dungeon-generation` · `stairs-levels` · `hp-damage` · `unit-xp-skills` (рівні й очки навичок) · `inventory` + `inventory-items` · `item-pickup` · `melee-vs-ranged` · `projectile-shot` · `status-effects` · `shop-catalog` · `round-currency` (zorkmids) · `thief` (кара за крадіжку — навпаки, гравець-злодій) · `permadeath` · `difficulty-levels` · `player-death` · `message-log` · `fog-of-war` · `save-game`.
 - **Нема** → пропозиції карток:
   - `+skill-loadout` «Клас як набір N навичок зі списку» · entities/state · 🥉 · слоти {n_slots, pool}.
   - `+crafting-recipes` «Крафт інструментом за рецептом» · entities/interact · 🥉 · слоти {tools, recipes}.
-  - `+sacrifice-altar` «Вівтар: пожертви до порога → нагорода» · entities/interact · 🌱.
-  - `+side-quest-giver` «Обʼєкт видає побічний квест із шаблонів» · game-logic/win · 📎.
-  - `+player-traps` «Пастки, які ставить гравець» · entities/combat · 📎.
-  - `+artifact-random-names` «Процедурні артефакти з назвою і бонусами» · entities/state · 📎.
+  - `+sacrifice-altar` «Вівтар: пожертви до порога → нагорода» · entities/interact · ☘️.
+  - `+side-quest-giver` «Обʼєкт видає побічний квест із шаблонів» · game-logic/win · 🌳.
+  - `+player-traps` «Пастки, які ставить гравець» · entities/combat · 🌳.
+  - `+artifact-random-names` «Процедурні артефакти з назвою і бонусами» · entities/state · 🌳.
   - `+monster-house` — уже пропоновано в Mystery Dungeon.
 
 ## Пропозиції до словників

@@ -101,10 +101,10 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Закляття як реакція матеріалів: вогонь по нафті, лава → укриття, кислота під опорою — 🥉 на готовому falling-sand.
-- Блискавка у воду: flood-fill по звʼязній рідині й шкода всім у ній — 📎.
+- Блискавка у воду: flood-fill по звʼязній рідині й шкода всім у ній — 🌳.
 - Рука з 4 карт, колода, мана — 🥉.
-- Модифікатор, що «перепікає» карту-ціль, — 📎.
-- Рельєф, що зберігається між матчами сезону, — 🌱 (серіалізація поля).
+- Модифікатор, що «перепікає» карту-ціль, — 🌳.
+- Рельєф, що зберігається між матчами сезону, — ☘️ (серіалізація поля).
 - Нейроеволюція суперників між матчами — 👑.
 - Детермінований lockstep для онлайн-дуелі — 🥇.
 
@@ -112,13 +112,13 @@ date: 2026-11-09
 - Є: `move-by-input` · `gravity-fall` · `projectile-shot` · `destructible-blocks` · `cell-transform` (лава → укриття, нафта → вогонь) · `interaction-table` · `environment-death` (втопити, спалити, засипати) · `ai-opponent` · `online-multiplayer` · `shop-between-levels` (бустери) · `in-game-editor` (мапи) · `keyboard-controls` · `particles`.
 - **Нема** → пропозиції карток:
   - Повтори з корпусу: `+falling-sand-cell`, `+fire-spread`, `+phase-transition`, `+deck-builder`, `+deck-draw`, `+mana-pool-spells`, `+summon-creature`, `+local-versus`.
-  - `+card-rebake-modifier` «Модифікатор змінює карту, якої торкнувся» · entities/state · 📎.
-  - `+electrified-pool` «Струм по всій звʼязній рідині» · entities/interact · 📎.
-  - `+persistent-terrain-damage` «Поле не відновлюється між матчами забігу» · game-logic/history · 🌱.
-  - `+double-elimination-season` «Сезон із турнірних сіток подвійного вибування» · game-logic/goals · 📎.
+  - `+card-rebake-modifier` «Модифікатор змінює карту, якої торкнувся» · entities/state · 🌳.
+  - `+electrified-pool` «Струм по всій звʼязній рідині» · entities/interact · 🌳.
+  - `+persistent-terrain-damage` «Поле не відновлюється між матчами забігу» · game-logic/history · ☘️.
+  - `+double-elimination-season` «Сезон із турнірних сіток подвійного вибування» · game-logic/goals · 🌳.
   - `+neuroevolution-ai` «Суперники — нейромережі, що еволюціонують між матчами» · ai · 👑.
   - `+lockstep-netcode` «Детермінований lockstep онлайн» · network · 🥇.
-  - `+ragdoll-body` «Тіло-регдол поверх клітинного світу» · entities/move · 🥈 · `+double-jump` «Подвійний стрибок» · entities/move · 🌱.
+  - `+ragdoll-body` «Тіло-регдол поверх клітинного світу» · entities/move · 🥈 · `+double-jump` «Подвійний стрибок» · entities/move · ☘️.
 
 ## Пропозиції до словників
 - `+cond:mana(a, op, n)` — вистачає мани (повтор корпусу).

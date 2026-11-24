@@ -125,24 +125,24 @@ date: 2026-11-09
   - **місцевість**: зірки захисту / щити −10 % і черепи +10 %.
 
 ## Цікавинки для курсу
-- Позиційні крити: у кожного типу свій предикат (сусід того ж типу, відстань від старту, не рухався, захист клітини, HP%) — 📎; таблиця предикатів = гарний тест на дизайн умов.
-- Командир-король на полі з поразкою при загибелі — 🌱.
-- Groove-шкала: заряд від подій і пасивно, з різною швидкістю — 🌱.
-- Будівлі з HP: захват через знищення в нейтраль, регенерація, підкріплення за рахунок будівлі — 📎.
-- Детермінований прогноз шкоди з контратакою — 📎.
+- Позиційні крити: у кожного типу свій предикат (сусід того ж типу, відстань від старту, не рухався, захист клітини, HP%) — 🌳; таблиця предикатів = гарний тест на дизайн умов.
+- Командир-король на полі з поразкою при загибелі — ☘️.
+- Groove-шкала: заряд від подій і пасивно, з різною швидкістю — ☘️.
+- Будівлі з HP: захват через знищення в нейтраль, регенерація, підкріплення за рахунок будівлі — 🌳.
+- Детермінований прогноз шкоди з контратакою — 🌳.
 - Туман з засідкою, що зупиняє рух, і псом, який бачить крізь ліс — 🥉.
 - Редактор кампаній з гілками місій — 🥈.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ рух за типом · `impassable-cells`, `floor-types` ↔ вода, гори, ліс · `hp-damage` · `melee-vs-ranged` ↔ контратака лише в межах дальності · `legal-move-highlight`, `threat-range`, `reachable-highlight` · `fog-of-war` · `round-currency` ↔ золото · `ai-opponent`, `hot-seat`, `online-multiplayer` · `in-game-editor`, `editor-playtest`, `level-exchange` · `sequential-levels`, `world-map` ↔ кампанія · `mode-select`, `codex-window`, `save-game`.
 - **Нема** → пропозиції карток:
-  - `+commander-unit` «Командир на полі» · entities/combat · 🌱 · слот {lose_on_death, groove}.
-  - `+groove-meter` «Шкала суперздібності» · entities/state · 🌱 · слот {rate, sources}.
-  - `+positional-crit` «Крит за позицією» · entities/combat · 📎 · слот {predicate, multiplier}.
+  - `+commander-unit` «Командир на полі» · entities/combat · ☘️ · слот {lose_on_death, groove}.
+  - `+groove-meter` «Шкала суперздібності» · entities/state · ☘️ · слот {rate, sources}.
+  - `+positional-crit` «Крит за позицією» · entities/combat · 🌳 · слот {predicate, multiplier}.
   - `+capture-income`, `+recruit-from-base`, `+retaliation`, `+leader-death-lose`, `+damage-forecast`, `+terrain-bonus`, `+summon-creature` — як у корпусі.
-  - `+structure-reinforce` «Підкріплення від будівлі» · game-logic/economy · 🌱.
-  - `+weather-modifiers` «Погода мапи» · game-logic/difficulty · 🌱.
-  - `+ambush-stop` «Засідка в тумані» · interface/render · 📎.
+  - `+structure-reinforce` «Підкріплення від будівлі» · game-logic/economy · ☘️.
+  - `+weather-modifiers` «Погода мапи» · game-logic/difficulty · ☘️.
+  - `+ambush-stop` «Засідка в тумані» · interface/render · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:attacked` — атака як подія (groove, контратака); `+trigger:sighted` — ворога виявлено в тумані (засідка).

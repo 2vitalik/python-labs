@@ -120,8 +120,8 @@ Muraphilic Monophobic Multiban (`[ > Player | pushable | pushable ] -> …`, `[ 
 ## Цікавинки для курсу
 - Sokoban як таблиця правил «шаблон → заміна» (PuzzleScript-мислення): студент змінює одне правило — 🥉 (рушій правил по сітці).
 - «Усі ящики ковзають у бік кроку» з правильним порядком обробки (від стіни назустріч) — 🥉.
-- Штовхання/тягнення залежно від осі — 🌱 (одна умова на напрямок).
-- Поштовх лише ряду ≥2 + стіни як штовхувані — 📎 (сканування ряду до порожньої клітини).
+- Штовхання/тягнення залежно від осі — ☘️ (одна умова на напрямок).
+- Поштовх лише ряду ≥2 + стіни як штовхувані — 🌳 (сканування ряду до порожньої клітини).
 - Розвʼязувач BFS для всіх трьох (той самий код, інша функція ходу) — 🥈: гарний приклад, що solver не залежить від правил.
 - Фаза руху PuzzleScript: рух, що впирається, скасовується, решта повторюється до стабілізації — 🥈.
 
@@ -129,10 +129,10 @@ Muraphilic Monophobic Multiban (`[ > Player | pushable | pushable ] -> …`, `[ 
 - Є: `move-4dir` + `keyboard-controls` ↔ стрілки; `push-object` ↔ вертикальний поштовх / ряд; `pull-object` ↔ горизонтальне тягнення; `inertia-slide` ↔ ящики до упору; `impassable-cells` ↔ стіни (крім Multiban); `all-on-targets` ↔ перемога; `sequential-levels` + `save-progress` ↔ рівні й continue; `undo-unlimited` + `restart-level` ↔ Z/R; `level-from-txt` ↔ текстові мапи PuzzleScript; `sound-effects`.
 - **Нема** → пропозиції карток:
   - `+move-all-with-player` «Усі ящики рухаються з кроком гравця» · entities/move · 🥉 · слот {mode: slide|step}.
-  - `+axis-dependent-push-pull` «Вісь визначає: штовхати чи тягнути» · entities/legality · 🌱.
-  - `+push-needs-two` «Штовхається лише ряд ≥N» · entities/legality · 📎 · слот {min: 2}.
-  - `+pushable-walls` «Стіни теж штовхаються» · entities/legality · 🌱.
-  - `+push-chain` «Ланцюговий поштовх ряду» · entities/legality · 📎 (уже пропонувалась іншими файлами).
+  - `+axis-dependent-push-pull` «Вісь визначає: штовхати чи тягнути» · entities/legality · ☘️.
+  - `+push-needs-two` «Штовхається лише ряд ≥N» · entities/legality · 🌳 · слот {min: 2}.
+  - `+pushable-walls` «Стіни теж штовхаються» · entities/legality · ☘️.
+  - `+push-chain` «Ланцюговий поштовх ряду» · entities/legality · 🌳 (уже пропонувалась іншими файлами).
   - `+rule-minimal-variant` «Варіант гри заміною одного правила» · game-logic/constraints · 🥉 — методична картка.
 
 ## Пропозиції до словників

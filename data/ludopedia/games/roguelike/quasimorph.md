@@ -127,23 +127,23 @@ date: 2026-11-09
 - Осі варіацій: **ціна смерті** (остаточна / втрата лише взятого / нема) · **хід** (1 дія / AP за режимом) · **загроза в часі** (нема / таймер місії / лічильник, що спавнить демонів) · **лінія зору** (вільна / двері блокують / крізь стіни для шпигуна).
 
 ## Цікавинки для курсу
-- Екстракція: інвентар місії відокремлено від складу; евакуація переносить, смерть обнуляє — 📎 (два інвентарі й одна транзакція).
-- Режими руху з різним AP і штрафом точності (крадькома / ходьба 2 / біг 3, −20 %) — 🌱.
-- Рана як податок на дію: перелом ноги — −HP за крок, поріз руки — −HP за дію — 🌱 (статус, що чіпляється до типу вводу).
-- Лічильник квазиморфозу: росте щохід і перетворює смерть людини на спавн демона — 📎.
-- Передрук клона: що лишається (ранг, навички) і що зникає (спорядження, імпланти) — 🌱 (поділ стану на постійний і ресурсний).
+- Екстракція: інвентар місії відокремлено від складу; евакуація переносить, смерть обнуляє — 🌳 (два інвентарі й одна транзакція).
+- Режими руху з різним AP і штрафом точності (крадькома / ходьба 2 / біг 3, −20 %) — ☘️.
+- Рана як податок на дію: перелом ноги — −HP за крок, поріз руки — −HP за дію — ☘️ (статус, що чіпляється до типу вводу).
+- Лічильник квазиморфозу: росте щохід і перетворює смерть людини на спавн демона — 🌳.
+- Передрук клона: що лишається (ранг, навички) і що зникає (спорядження, імпланти) — ☘️ (поділ стану на постійний і ресурсний).
 - Стрільба крізь стіни й двері + двері, що блокують зір — 🥉 (окремі правила проходу кулі й погляду).
 
 ## Мапа на каталог
 - Є: `cell-click` · `hp-damage` · `status-effects` (інфекція, горіння) · `hunger-clock` · `inventory` + `inventory-items` + `inventory-limit` · `item-pickup` · `drop-on-death` (ампутована кінцівка → аугмент) · `dungeon-generation` (процедурні місії) · `fog-of-war` · `projectile-shot` + `shoot-modes` · `explode-area` (бочки, гранати) · `destructible-blocks` (двері) · `unit-xp-skills` (ранги клона) · `character-select` · `shop-catalog` · `map-window` · `in-game-editor`.
 - **Нема** → пропозиції карток:
-  - `+action-points` «Очки дії на хід» · game-logic/opponent · 📎; `+movement-modes` «Режими руху з різною ціною й штрафами» · entities/move · 🌱.
-  - `+extraction-keep-loot` «Лут зараховується лише після евакуації» · game-logic/win · 📎; `+lose-carried-on-death` «Смерть забирає лише взяте» · game-logic/lose · 🌱; `+clone-reprint` · 🌱; `+run-meta-carry` · 📎.
-  - `+limb-wounds` «Рана частини тіла — штраф на тип дії» · entities/state · 🥉; `+amputation` · 📎; `+infection-timer` · 🌱.
-  - `+bionic-implants` · 🥉; `+weapon-durability` «Знос і ремонт з падінням максимуму» · entities/state · 📎; `+ammo-limit` · 🌱.
-  - `+escalation-counter` «Загроза росте щохід» · game-logic/waves · 📎 (родич `timeout-punisher`); `+corpse-spawns-enemy` · 📎; `+corpse-to-ally` · 📎.
-  - `+shoot-through-walls` «Куля проходить крізь стіну, погляд — ні» · entities/combat · 🥉; `+door-blocks-sight` · 🌱.
-  - `+faction-reputation` · 📎; `+home-ship-upgrades` «База-корабель з деревом апгрейдів» · game-logic/economy · 🥉.
+  - `+action-points` «Очки дії на хід» · game-logic/opponent · 🌳; `+movement-modes` «Режими руху з різною ціною й штрафами» · entities/move · ☘️.
+  - `+extraction-keep-loot` «Лут зараховується лише після евакуації» · game-logic/win · 🌳; `+lose-carried-on-death` «Смерть забирає лише взяте» · game-logic/lose · ☘️; `+clone-reprint` · ☘️; `+run-meta-carry` · 🌳.
+  - `+limb-wounds` «Рана частини тіла — штраф на тип дії» · entities/state · 🥉; `+amputation` · 🌳; `+infection-timer` · ☘️.
+  - `+bionic-implants` · 🥉; `+weapon-durability` «Знос і ремонт з падінням максимуму» · entities/state · 🌳; `+ammo-limit` · ☘️.
+  - `+escalation-counter` «Загроза росте щохід» · game-logic/waves · 🌳 (родич `timeout-punisher`); `+corpse-spawns-enemy` · 🌳; `+corpse-to-ally` · 🌳.
+  - `+shoot-through-walls` «Куля проходить крізь стіну, погляд — ні» · entities/combat · 🥉; `+door-blocks-sight` · ☘️.
+  - `+faction-reputation` · 🌳; `+home-ship-upgrades` «База-корабель з деревом апгрейдів» · game-logic/economy · 🥉.
 
 ## Пропозиції до словників
 - `+role:body-part` — частина тіла (органічна/роботизована) з раною, переломом, ампутацією.

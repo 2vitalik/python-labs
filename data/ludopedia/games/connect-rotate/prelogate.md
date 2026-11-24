@@ -111,23 +111,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Трасування променя по сітці з дзеркалами й сплітерами плюс захист від нескінченного циклу променя — 🥉 (BFS по станах «клітина × напрям»).
-- Адитивне змішування кольорів як OR трьох бітів RGB — 🌱.
+- Адитивне змішування кольорів як OR трьох бітів RGB — ☘️.
 - Вентиль на перетині двох променів і ітерація до нерухомої точки, лічильник тіків і виявлення осциляції — 🥈 (симуляція схеми зі зворотними звʼязками).
 - Багатокроковий рівень як прогін таблиці істинності: одна схема на всі кроки — 🥉.
-- Три метрики розвʼязку (пристрої, довжина, «∞», якщо промінь вилітає за край, тіки) і таблиця рекордів — 📎.
-- Розвʼязок як текстовий код для обміну — 📎 (картка `state-string`).
+- Три метрики розвʼязку (пристрої, довжина, «∞», якщо промінь вилітає за край, тіки) і таблиця рекордів — 🌳.
+- Розвʼязок як текстовий код для обміну — 🌳 (картка `state-string`).
 
 ## Мапа на каталог
 - Є: `beam-tracing` ↔ промені; `mirror-reflect` ↔ дзеркало; `impassable-cells` ↔ стіни; `cell-click` + `keyboard-controls` ↔ розстановка й гарячі клавіші; `undo-redo` + `redo` + `restart-level`; `satisfy-constraints` + `completion-detection` ↔ усі кроки; `sequential-levels` + `level-unlock` + `level-select` ↔ PLAY / LEVELS; `state-string` ↔ коди розвʼязків; `save-progress`; `leaderboard` ↔ таблиці Steam; `in-game-editor` ↔ прихований редактор; `game-screen`, `main-menu`, `pause-menu`, `end-screen`, `achievements-window`.
 - **Нема** → пропозиції карток:
-  - `+beam-splitter` «Сплітер: поворот + прохід» · entities/interact · 📎 (уже пропонувався в сімʼї).
-  - `+beam-color-mix` «Змішування кольорів променів» · entities/interact · 🌱 (є в сімʼї).
+  - `+beam-splitter` «Сплітер: поворот + прохід» · entities/interact · 🌳 (уже пропонувався в сімʼї).
+  - `+beam-color-mix` «Змішування кольорів променів» · entities/interact · ☘️ (є в сімʼї).
   - `+beam-logic-gate` «Вентиль на перетині променів» · entities/interact · 🥈 · слот {op: if|and|or|xor}.
   - `+multi-step-truth-table` «Рівень із кількома кроками-тестами» · game-logic/win · 🥉 · слот {steps}.
-  - `+solution-metrics` «Метрики розвʼязку» · interface/results · 📎 (є в Octopticom).
-  - `+solution-slots` «Кілька збережених розвʼязків рівня» · game-logic/save · 🌱.
+  - `+solution-metrics` «Метрики розвʼязку» · interface/results · 🌳 (є в Octopticom).
+  - `+solution-slots` «Кілька збережених розвʼязків рівня» · game-logic/save · ☘️.
   - `+oscillation-detect` «Схема не осідає → не зараховано» · game-logic/constraints · 🥉.
-  - `+view-toggle` «Перемикання 3D/2D без зміни логіки» · interface/render · 🌱.
+  - `+view-toggle` «Перемикання 3D/2D без зміни логіки» · interface/render · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:beam_hit` — промінь влучив у пристрій чи приймач (тут записано через `contact(beam, …)`).

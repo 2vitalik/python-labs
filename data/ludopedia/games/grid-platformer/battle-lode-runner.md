@@ -98,20 +98,20 @@ Hudson переносить правила [lode-runner](lode-runner.md) (біг
 
 ## Цікавинки для курсу
 - Battle поверх Lode Runner: яма як єдина зброя, заростання вбиває того, хто всередині, — 🥉 (той самий двіжок, n бігунів).
-- Escape: вороги-носії скидають злиток у ямі, потім драбина й гонка до верху — 📎.
-- Заразна отрута з інверсією керування — 📎.
+- Escape: вороги-носії скидають злиток у ямі, потім драбина й гонка до верху — 🌳.
+- Заразна отрута з інверсією керування — 🌳.
 - Боти, що копають ями під суперниками на графі руху з гравітацією — 🥇.
-- Виштовхування з верхівки драбини як легальний прийом — 🌱.
-- Редактор з трьома пресетами розміру й обмеженою пам'яттю на стадії — 📎.
+- Виштовхування з верхівки драбини як легальний прийом — ☘️.
+- Редактор з трьома пресетами розміру й обмеженою пам'яттю на стадії — 🌳.
 
 ## Мапа на каталог
 - Є: `dig-hole` · `hole-refill` · `ladder-climb` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` · `respawn` · `item-pickup` · `temporary-modes` (speed, отрута) · `ai-opponent` + `realtime-ai` (боти) · `mode-select` · `match-setup` · `level-password` · `save-game` · `sequential-levels` · `in-game-editor` · `editor-window`.
 - **Нема** → пропозиції карток:
-  - `+last-standing` «Останній живий перемагає» · game-logic/win · 🌱.
-  - `+team-versus` «Команди 2×2 за правилами free-for-all» · game-logic/opponent · 📎.
-  - `+contagious-status` «Стан передається дотиком» · entities/state · 📎.
+  - `+last-standing` «Останній живий перемагає» · game-logic/win · ☘️.
+  - `+team-versus` «Команди 2×2 за правилами free-for-all» · game-logic/opponent · 🌳.
+  - `+contagious-status` «Стан передається дотиком» · entities/state · 🌳.
   - `+enemy-carries-item` — як у lode-runner (тут — схований злиток Escape).
-  - `+ladder-top-push` «Ворог знизу виштовхує з драбини» · entities/move · 🌱.
+  - `+ladder-top-push` «Ворог знизу виштовхує з драбини» · entities/move · ☘️.
   - `+bot-fill-slots` «Боти займають порожні слоти» · game-logic/opponent · 🥉.
   - `+local-versus` «До 5 гравців одночасно на одному екрані (мультитап)» · game-logic/opponent · 🥉 — `hot-seat` у каталозі почерговий.
 

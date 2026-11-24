@@ -126,35 +126,35 @@ date: 2026-11-09
 - **Осі варіацій**: карта — одна дія (StS) / кілька режимів + «боком за 1» (MK) · ресурс посилення — мана-кубики спільного пулу + кристали · шкода — HP / карти-рани в колоді · кінець раунду — за часом / коли колода скінчилась.
 
 ## Цікавинки для курсу
-- Карта з кількома режимами + «боком за 1 будь-чого» + посилення маною кольору — 📎 (одна структура карти, три способи зіграти).
+- Карта з кількома режимами + «боком за 1 будь-чого» + посилення маною кольору — 🌳 (одна структура карти, три способи зіграти).
 - Рани як карти в колоді: шкода зменшує руку, а лікування — це видалення карти — 🥉.
 - Спільний пул мана-кубиків: 1 на хід, після ходу перекидається; золото — лише вдень, чорне — лише вночі — 🥉.
 - Бій у 4 фази з порогами: дистанційна/облога → повний-або-нічого блок → розподіл шкоди з бронею → атака; Fortified/Swift/Brutal/Poison/Paralyze/Summon — 🥈.
 - Відкриття гекс-тайлів зі збігом кутових символів і спавном ворогів на сайтах — 🥉.
-- Провокація: рух з одного сусіднього гекса ворога в інший — 📎 (зона контролю без ZOC-вартості).
+- Провокація: рух з одного сусіднього гекса ворога в інший — 🌳 (зона контролю без ZOC-вартості).
 - Відкат до моменту reveal (undo, що «замерзає», коли відкрито нову інформацію) — 🥈.
-- Кінцеві титули (Knowledge, Loot, Leader, Conqueror, Adventurer, Beating) — 📎.
+- Кінцеві титули (Knowledge, Loot, Leader, Conqueror, Adventurer, Beating) — 🌳.
 
 ## Мапа на каталог
 - Є: `hp-damage` ↔ броня-проти-атаки · `melee-vs-ranged` ↔ ranged/siege проти звичайної атаки · `impassable-cells` ↔ озеро · `floor-types` ↔ вартість терену день/ніч · `fog-of-war` / `hidden-under-block` ↔ невідкриті тайли й закриті жетони · `inventory` / `inventory-limit` ↔ кристали ≤ 3 на колір · `unit-xp-skills` ↔ рівні, скіли · `status-effects` ↔ поранені юніти, отрута, параліч · `round-currency` ↔ вплив і мана · `shop-catalog` ↔ вітрини offer · `event-points` / `score-records` ↔ слава · `destroy-all-enemies` (бій) · `reach-exit` ↔ відкрити місто · `chain-reaction` ↔ Summon · `undo-step` ↔ відкат до reveal · `ai-opponent` ↔ детерміновані вороги · `hot-seat` · `difficulty-levels` ↔ сценарії · `map-window` · `pocket` · `objective-text`.
 - **Нема** → пропозиції карток:
   - `+deck-building` «Колода росте картами з вітрини» · entities/state · 🥉.
   - `+deck-draw` «Колода / рука / скидання з перетасовкою» · entities/state · 🥉 · {hand_limit}.
-  - `+card-dual-use` «Карта з кількома режимами (рух/вплив/атака/блок)» · entities/state · 📎.
-  - `+sideways-play` «Будь-яка карта боком = 1 будь-чого» · game-logic/economy · 🌱.
+  - `+card-dual-use` «Карта з кількома режимами (рух/вплив/атака/блок)» · entities/state · 🌳.
+  - `+sideways-play` «Будь-яка карта боком = 1 будь-чого» · game-logic/economy · ☘️.
   - `+mana-dice-pool` «Спільний пул кубиків-ресурсів, перекидання після ходу» · game-logic/economy · 🥉 · {per_turn: 1}.
-  - `+day-night-cycle` «Раунди день/ніч змінюють вартості й ресурси» · game-logic/turns · 📎.
+  - `+day-night-cycle` «Раунди день/ніч змінюють вартості й ресурси» · game-logic/turns · 🌳.
   - `+tile-exploration` «Відкриття тайлів мапи з правилом стику» · world/levels · 🥉.
-  - `+wound-cards` «Шкода як мертві карти в руці» · entities/combat · 📎.
+  - `+wound-cards` «Шкода як мертві карти в руці» · entities/combat · 🌳.
   - `+combat-phases` «Бій у фіксованих фазах з порогами» · entities/combat · 🥈.
-  - `+elemental-resistance` «Стихії атак і опір (÷2)» · entities/combat · 📎.
-  - `+provoke-zone` «Рух повз ворога провокує атаку» · entities/combat · 📎.
-  - `+fame-level-track` «Трек слави з порогами рівнів» · game-logic/score · 🌱.
-  - `+reputation-track` «Репутація змінює ціни/доступ» · game-logic/economy · 🌱.
-  - `+unit-recruit` «Найм загонів з command-лімітом» · entities/state · 📎.
-  - `+round-end-by-deck` «Раунд закінчується, коли колода порожня» · game-logic/turns · 🌱.
+  - `+elemental-resistance` «Стихії атак і опір (÷2)» · entities/combat · 🌳.
+  - `+provoke-zone` «Рух повз ворога провокує атаку» · entities/combat · 🌳.
+  - `+fame-level-track` «Трек слави з порогами рівнів» · game-logic/score · ☘️.
+  - `+reputation-track` «Репутація змінює ціни/доступ» · game-logic/economy · ☘️.
+  - `+unit-recruit` «Найм загонів з command-лімітом» · entities/state · 🌳.
+  - `+round-end-by-deck` «Раунд закінчується, коли колода порожня» · game-logic/turns · ☘️.
   - `+revert-until-reveal` «Відкат дій до моменту відкриття інформації» · game-logic/undo · 🥈.
-  - `+end-titles-scoring` «Фінальні титули за категоріями» · game-logic/score · 📎.
+  - `+end-titles-scoring` «Фінальні титули за категоріями» · game-logic/score · 🌳.
 
 ## Пропозиції до словників
 - `+effect:draw_card` / `+effect:discard` — добір і скидання карт.

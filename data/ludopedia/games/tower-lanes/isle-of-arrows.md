@@ -88,19 +88,19 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Колода плиток із гарантованою квотою типів («на кожні X — N веж») — 🥉 (контрольований рандом, `shuffle bag`).
 - Дорога як граф-ланцюг плиток: стикування країв і перерахунок довжини маршруту — 🥈.
-- Бонус за сусідство (таверна → лучні вежі) — 📎.
-- Поле, що росте від прапорців — 📎.
-- Пропуск плитки за монети — 🌱.
-- Daily з однаковим seed для всіх — 📎 (`daily-puzzle`).
+- Бонус за сусідство (таверна → лучні вежі) — 🌳.
+- Поле, що росте від прапорців — 🌳.
+- Пропуск плитки за монети — ☘️.
+- Daily з однаковим seed для всіх — 🌳 (`daily-puzzle`).
 
 ## Мапа на каталог
 - Є: `enemy-waves` · `enemy-reached-base` · `round-currency` ↔ монети садів · `projectile-shot` + `shoot-cooldown` ↔ стріли · `daily-puzzle` ↔ Daily Defense · `shop-between-levels` ↔ бонуси між хвилями (?) · `spawn-random-cell` (лише як «випадкова плитка») · `goal-counter` + `status-panel`.
 - **Нема** → пропозиції карток:
   - `+tile-draw-place` «Тягни-і-клади плитку» · entities/spawn · 🥉 · слот {bag: guaranteed_quota}.
   - `+path-by-tiles` «Маршрут ворогів зі стикованих плиток» · entities/move · 🥈.
-  - `+adjacency-bonus` «Бонус сусідству» · game-logic/economy · 📎 · слот {radius}.
-  - `+island-expand` «Будівна площа росте» · levels/generation · 📎.
-  - `+skip-tile` «Пропуск за ресурс» · game-logic/economy · 🌱.
+  - `+adjacency-bonus` «Бонус сусідству» · game-logic/economy · 🌳 · слот {radius}.
+  - `+island-expand` «Будівна площа росте» · levels/generation · 🌳.
+  - `+skip-tile` «Пропуск за ресурс» · game-logic/economy · ☘️.
   - `+run-relics` «Реліквії забігу» · game-logic/economy · 🥉 (роглайк-мета).
   - `+tower-placement`, `+tower-range` — див. fieldrunners.
 

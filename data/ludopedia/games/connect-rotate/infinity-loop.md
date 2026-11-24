@@ -92,29 +92,29 @@ date: 2026-11-02
 - Осі варіацій: **мета: усі стики замкнені / одне дерево / одна мережа з джерелом / жодного стику (Dark)** · **сітка: квадрат / гекс / тор** · **хід: обертання / зсув ряду / обмін** · **підказки: барʼєри / заблоковані плитки / нічого**.
 
 ## Цікавинки для курсу
-- Плитка як 4-бітна маска портів, поворот = циклічний зсув бітів, перевірка стику з сусідом — 🌱.
-- Перевірка «усі конектори мають пару» (локальна) — 🌱; «одна мережа без циклів» (BFS/DFS від джерела + пошук циклу) — 🥉.
-- Підсвітка звʼязаних з джерелом після кожного ходу — 📎 (flood fill на графі портів).
+- Плитка як 4-бітна маска портів, поворот = циклічний зсув бітів, перевірка стику з сусідом — ☘️.
+- Перевірка «усі конектори мають пару» (локальна) — ☘️; «одна мережа без циклів» (BFS/DFS від джерела + пошук циклу) — 🥉.
+- Підсвітка звʼязаних з джерелом після кожного ходу — 🌳 (flood fill на графі портів).
 - Генерація: випадкове кістякове дерево на сітці (Prim/DFS) → розкласти плитки → перемішати поворотами — 🥈; з гарантією **єдиного** розвʼязку — 👑 (картка `unique-puzzle-generation`).
-- Тор + барʼєри як налаштування того самого генератора — 📎.
-- Інверсний режим (Dark mode) — та сама перевірка з протилежним знаком — 🌱.
+- Тор + барʼєри як налаштування того самого генератора — 🌳.
+- Інверсний режим (Dark mode) — та сама перевірка з протилежним знаком — ☘️.
 - Автосолвер обертань (propagation обмежень портів) — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` · `completion-detection` · `satisfy-constraints` · `unique-puzzle-generation` (Net) · `difficulty-levels` / `field-size-picker` / `game-settings` (Custom-налаштування Net) · `level-solver` (Solve) · `game-screen` · `help-window`.
 - **Нема** → пропозиції карток:
-  - `+tile-rotate` «Обертання плитки на місці» · entities/state · 🌱 · слоти {step: 90|60, dir: cw|ccw|both}.
-  - `+pipe-connectors` «Плитка-зʼєднувач з портами» · entities/state · 🌱.
+  - `+tile-rotate` «Обертання плитки на місці» · entities/state · ☘️ · слоти {step: 90|60, dir: cw|ccw|both}.
+  - `+pipe-connectors` «Плитка-зʼєднувач з портами» · entities/state · ☘️.
   - `+connectivity-check` «Звʼязність мережі» · game-logic/constraints · 🥉 · слоти {goal: all_matched|single_tree|from_source}.
-  - `+loop-detection` «Виявлення циклу» · game-logic/constraints · 📎.
-  - `+lit-from-source` «Підсвітка підключених до джерела» · interface/hud · 📎.
-  - `+lock-cell` «Замок на клітині» · interface/input · 🌱.
-  - `+wrap-edges` «Обгортання країв (тор)» · entities/move · 📎.
-  - `+edge-barrier` «Барʼєр на ребрі між клітинами» · entities/legality · 🌱.
-  - `+inverse-goal-mode` «Інверсна мета» · game-logic/win · 🌱.
-  - `+undo-redo` «Undo/redo ходів гравця» · game-logic · 📎 (у каталозі є лише `editor-undo`).
+  - `+loop-detection` «Виявлення циклу» · game-logic/constraints · 🌳.
+  - `+lit-from-source` «Підсвітка підключених до джерела» · interface/hud · 🌳.
+  - `+lock-cell` «Замок на клітині» · interface/input · ☘️.
+  - `+wrap-edges` «Обгортання країв (тор)» · entities/move · 🌳.
+  - `+edge-barrier` «Барʼєр на ребрі між клітинами» · entities/legality · ☘️.
+  - `+inverse-goal-mode` «Інверсна мета» · game-logic/win · ☘️.
+  - `+undo-redo` «Undo/redo ходів гравця» · game-logic · 🌳 (у каталозі є лише `editor-undo`).
   - `+endless-levels` «Нескінченні згенеровані рівні» · levels/generation · 🥉.
-  - `+jumble` «Перемішати незаблоковані» · interface/input · 🌱.
+  - `+jumble` «Перемішати незаблоковані» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+role:conduit` — плитка, що проводить зʼєднання (труба, лінія); `+role:source` — джерело, від якого рахується звʼязність.

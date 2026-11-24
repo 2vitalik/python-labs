@@ -119,23 +119,23 @@ date: 2026-11-02
 
 ## Цікавинки для курсу
 - Кімната як окремий міні-рівень з власним набором правил + скидання при виході — 🥉 (`+room-memory`).
-- Лід «ковзай до упору» + тріснутий лід з падінням на поверх нижче (два рівні карти) — 📎 / 🥉 з поверхами.
-- Strength-валун: штовхання, дозволене предметом/здібністю + засипання дірки — 📎.
-- Кристал-перемикач і два кольори барʼєрів (глобальний стан на кімнату) — 📎.
+- Лід «ковзай до упору» + тріснутий лід з падінням на поверх нижче (два рівні карти) — 🌳 / 🥉 з поверхами.
+- Strength-валун: штовхання, дозволене предметом/здібністю + засипання дірки — 🌳.
+- Кристал-перемикач і два кольори барʼєрів (глобальний стан на кімнату) — 🌳.
 - Затвор «відкрити, коли всі вороги / усі плити / усі смолоскипи» — одна механіка з трьома умовами — 🥉.
 - Покрокові монстри, що ходять тільки з гравцем (Lufia II) — 🥉; генерація 99-поверхового данжу — 🥇 (`dungeon-generation`).
-- Стовп із калюжі (Frost) — ситуативна сутність, створена здібністю — 📎.
+- Стовп із калюжі (Frost) — ситуативна сутність, створена здібністю — 🌳.
 
 ## Мапа на каталог
 - Є: `move-4dir` ↔ рух; `push-object` ↔ блоки/валуни; `inertia-slide` + `floor-types` ↔ лід, обертачі; `impassable-cells` ↔ стіни, барʼєри; `key-and-door` ↔ малі ключі; `inventory-items` + `item-pickup` ↔ предмети/HM; `cell-transform` ↔ калюжа → стовп, валун → засипана дірка; `reach-exit` ↔ прохід; `destroy-all-enemies` ↔ кімнати-арени; `dungeon-generation` ↔ Ancient Cave; `player-camera` ↔ екран/прокрутка; `checkpoint` + `save-game`.
 - **Нема** → пропозиції карток:
-  - `+push-once-block` «Блок, що зсувається лише раз» · entities/legality · 🌱 · слот {times, dirs}.
-  - `+remote-push` «Штовхання здалеку здібністю» · entities/interact · 📎 — Golden Sun Move.
-  - `+strength-gate` «Штовхання лише з дозволом» · entities/legality · 🌱 — валун + HM (родич `+permit-item`).
-  - `+crystal-switch` «Кристал перемикає два кольори барʼєрів» · entities/interact · 📎 (дитина `+button-toggle`).
+  - `+push-once-block` «Блок, що зсувається лише раз» · entities/legality · ☘️ · слот {times, dirs}.
+  - `+remote-push` «Штовхання здалеку здібністю» · entities/interact · 🌳 — Golden Sun Move.
+  - `+strength-gate` «Штовхання лише з дозволом» · entities/legality · ☘️ — валун + HM (родич `+permit-item`).
+  - `+crystal-switch` «Кристал перемикає два кольори барʼєрів» · entities/interact · 🌳 (дитина `+button-toggle`).
   - `+shutter-door` «Двері відкриваються умовою кімнати» · game-logic/win · 🥉 · слот {cond: enemies|switches|torches}.
   - `+turn-based-dungeon` «Монстри ходять лише разом з гравцем» · entities/move · 🥉.
-  - `+freeze-into-pillar` «Здібність робить з клітини обʼєкт» · entities/interact · 📎 — Frost: калюжа → стовп.
+  - `+freeze-into-pillar` «Здібність робить з клітини обʼєкт» · entities/interact · 🌳 — Frost: калюжа → стовп.
   - Повтор корпусу: `+room-memory`, `+reset-zone`, `+fill-hole`, `+button-toggle`, `+hold-all-switches`, `+crumbling-floor` (тріснутий лід), `+one-way-cell` (обертачі), `+ability-gating`, `+toggle-light-goal` (смолоскипи).
 
 ## Пропозиції до словників

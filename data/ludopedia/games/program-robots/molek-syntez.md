@@ -95,7 +95,7 @@ date: 2026-11-09
 - Неявний водень як валентність атома й вибір партнера для звʼязку за трьома ключами — 🥈.
 - Обертання молекули-графа навколо атома на гекс-сітці (кубічні координати) — 🥈.
 - Звірка молекули з ціллю як ізоморфізм графів з мітками — 🥇.
-- Гістограма метрик + GIF — 📎 / 🥉.
+- Гістограма метрик + GIF — 🌳 / 🥉.
 
 ## Мапа на каталог
 - Є: `command-program` · `step-execution` · `code-editor-window` · `stick-together` (звʼязки) · `cell-transform` (водень змінює атом) · `sequential-levels` / `level-unlock` / `level-select` · `leaderboard` · `replay` (GIF) · `game-screen` · `end-screen`.

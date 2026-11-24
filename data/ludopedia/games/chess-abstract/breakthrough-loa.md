@@ -94,19 +94,19 @@ date: 2026-11-02
   - **Мета**: дійти рядом (BT) · зʼєднати всі свої (LOA) · зʼєднати сторони (Hex) · знищити всіх.
 
 ## Цікавинки для курсу
-- Breakthrough цілком — 🌱 логіка + 📎 AI-жадібний: найпростіша «повна» настільна гра для першої лаби.
+- Breakthrough цілком — ☘️ логіка + 🌳 AI-жадібний: найпростіша «повна» настільна гра для першої лаби.
 - AI для Breakthrough (minimax/alpha-beta з оцінкою «просування + захист») — 🥇; розвʼязання 5×5 перебором — 👑 (?).
-- LOA: довжина кроку = кількість фішок на лінії, з перевіркою «не через чужі» — 📎.
-- LOA: перемога за звʼязністю (flood fill 8-сусідства) після кожного ходу + одночасне зʼєднання — 📎.
-- Параметризований розмір поля з автогенерацією стартової розстановки (BT) — 🌱.
+- LOA: довжина кроку = кількість фішок на лінії, з перевіркою «не через чужі» — 🌳.
+- LOA: перемога за звʼязністю (flood fill 8-сусідства) після кожного ходу + одночасне зʼєднання — 🌳.
+- Параметризований розмір поля з автогенерацією стартової розстановки (BT) — ☘️.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` (BT-пішак, LOA-крок) · `piece-capture` · `move-8dir` (LOA) · `destroy-all-enemies` (BT) · `hot-seat` · `turn-enforcement` · `move-timer` · `ai-opponent` / `ai-random` / `ai-greedy` / `ai-minimax` · `cell-click` + `legal-move-highlight` + `hover-highlight` + `drag-drop-piece` · `game-screen` · `end-screen` · `help-window` · `field-size-picker` · `replay` · `reachability-check` ↔ звʼязність групи.
 - **Нема** → пропозиції карток:
   - `+reach-row-win` (з quoridor/checkers) — Breakthrough.
-  - `+line-count-move` «Крок = кількість фішок на лінії» · entities/legality · 📎 — LOA.
-  - `+jump-own-only` «Перестрибувати лише свої» · entities/legality · 🌱 · слоти {over: own|any|none}.
-  - `+connect-all-win` «Зʼєднати всі свої фігури» · game-logic/win · 📎 · слоти {adjacency: 4|8, simultaneous: draw|mover} — LOA (≠ `+connect-sides-win` Hex).
+  - `+line-count-move` «Крок = кількість фішок на лінії» · entities/legality · 🌳 — LOA.
+  - `+jump-own-only` «Перестрибувати лише свої» · entities/legality · ☘️ · слоти {over: own|any|none}.
+  - `+connect-all-win` «Зʼєднати всі свої фігури» · game-logic/win · 🌳 · слоти {adjacency: 4|8, simultaneous: draw|mover} — LOA (≠ `+connect-sides-win` Hex).
   - `+move-notation` — запис партій.
 
 ## Пропозиції до словників

@@ -95,10 +95,10 @@ date: 2026-11-09
 - **Осі варіацій**: тип підказки на ребрі (порядок / різниця 1 / відношення ×2) · чи важлива відсутність підказки (Unequal — ні; Adjacent — так) · частка видимих знаків · дані цифри (є / нема).
 
 ## Цікавинки для курсу
-- Рендер підказок на ребрах між клітинками з напрямком знака — 📎.
-- Перевірка латинського квадрата + нерівностей — 🌱.
-- Згашування підказок кліком як особиста розмітка гравця — 🌱.
-- Кандидати M і «прибрати очевидні» H (рядок/стовпець + сусідні знаки) — 📎.
+- Рендер підказок на ребрах між клітинками з напрямком знака — 🌳.
+- Перевірка латинського квадрата + нерівностей — ☘️.
+- Згашування підказок кліком як особиста розмітка гравця — ☘️.
+- Кандидати M і «прибрати очевидні» H (рядок/стовпець + сусідні знаки) — 🌳.
 - Розвʼязувач: пропагація меж (min/max) по ланцюгах знаків + латинські виключення + backtracking на Recursive — 🥇.
 - Генератор: випадковий латинський квадрат → знаки на всіх ребрах → прибирання з перевіркою єдиності і рейтингом за дедукціями — 👑.
 
@@ -106,8 +106,8 @@ date: 2026-11-09
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `cell-click`, `keyboard-controls`, `pencil-marks` · `unique-puzzle-generation`, `difficulty-levels`, `difficulty-rating` ↔ рівні за дедукціями, `level-solver` · `field-size-picker`, `game-settings`, `rule-variants` ↔ Mode Unequal/Adjacent · `seed-share`, `save-game`, `undo-redo`, `import-open-formats`.
 - Перевикористано: `+latin-square` (KenKen) · `+auto-candidates` ↔ M · `+clue-done-mark` ↔ згашування знаків · `+solve-into-undo`.
 - **Нема** → пропозиції карток:
-  - `+edge-inequality-clue` «Підказка на ребрі між сусідами: порядок або різниця» · game-logic/constraints · 📎 · слот {kind: less|diff1|double} — Futoshiki, Adjacent, Kropki.
-  - `+absent-clue-is-info` «Усі підказки показані, тож відсутність — теж обмеження» · game-logic/constraints · 🌱 — Adjacent, Kropki з негативним обмеженням.
+  - `+edge-inequality-clue` «Підказка на ребрі між сусідами: порядок або різниця» · game-logic/constraints · 🌳 · слот {kind: less|diff1|double} — Futoshiki, Adjacent, Kropki.
+  - `+absent-clue-is-info` «Усі підказки показані, тож відсутність — теж обмеження» · game-logic/constraints · ☘️ — Adjacent, Kropki з негативним обмеженням.
 
 ## Пропозиції до словників
 - `+cond:less_than(a, b)` — значення A менше за B.

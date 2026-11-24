@@ -116,18 +116,18 @@ date: 2026-11-19
 - Маленький інтерпретатор: `wait for`, `if`, `jump to`, змінні `nearest` — 🥉.
 - Одна програма на кілька однакових ботів з окремими вказівниками інструкцій — 🥈.
 - Промінь лазера з перешкодами й таймер танення аерогелю — 🥉.
-- Ходок, що ламається й стає перешкодою, як ресурс розвʼязку — 📎.
-- Air bump: кидок обʼєкта в задану точку — 📎.
+- Ходок, що ламається й стає перешкодою, як ресурс розвʼязку — 🌳.
+- Air bump: кидок обʼєкта в задану точку — 🌳.
 
 ## Мапа на каталог
 - Є: `command-program` ↔ програма бота · `sensor-predicates` ↔ `if holding` / `if lasering` / `if X is on` · `step-execution` ↔ мітки поточних команд, пауза, прискорення · `code-editor-window` ↔ панель програми · `button-toggle` ↔ кнопки й перемикачі → мости, ліфти · `carrier-platform` ↔ ліфти, грабер несе Mija · `beam-tracing` ↔ промінь Laser Bot · `destructible-blocks` ↔ аерогель тане · `spawner-entity` ↔ Spawner Bot · `rewind` ↔ Z · `restart-level` ↔ R · `undo-redo` · `keyboard-controls` · `sequential-levels` ↔ розділи · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+avatar-plus-bots` «Аватар діє в реальному часі поруч із програмованими ботами» · game-logic/program · 🥇.
   - `+named-target-commands` «Команди з іменованою ціллю замість кроків» · game-logic/program · 🥉 · слот {targets: letter|kind|var}.
-  - `+wait-for-condition` «Команда чекає, доки обʼєкт стане on» · game-logic/program · 📎.
+  - `+wait-for-condition` «Команда чекає, доки обʼєкт стане on» · game-logic/program · 🌳.
   - `+nearest-variable` «Змінна = найближчий обʼєкт виду» · game-logic/program · 🥉.
-  - `+bot-breakdown` «Бот ламається й лишається перешкодою» · entities/state · 📎.
-  - `+edu-version` «Окрема безкоштовна версія для шкіл» · project · 🌱.
+  - `+bot-breakdown` «Бот ламається й лишається перешкодою» · entities/state · 🌳.
+  - `+edu-version` «Окрема безкоштовна версія для шкіл» · project · ☘️.
   - Повтори: `+jump-labels` (HRM), `+swarm-same-program` (7 Billion Humans), `+carry-object`, `+jump-pad`, `+hub-world`.
 
 ## Пропозиції до словників

@@ -88,23 +88,23 @@ date: 2026-11-09
 - **Осі варіацій**: де умова (вміст клешні / колір актора / колір клітини / сенсор) · поле (лінія стеків / 2D-сітка / висоти) · оцінка (зірки за розмір / за рухи / за час) · цикл (лише рекурсія / окремий repeat).
 
 ## Цікавинки для курсу
-- Модель «лінія стеків + кран з одним слотом» — 🌱.
+- Модель «лінія стеків + кран з одним слотом» — ☘️.
 - Інтерпретатор 4 програм зі стеком викликів, рекурсією і захистом від нескінченності (ліміт кроків) — 🥈.
-- Модифікатори-умови на кожній команді (колір / none / rainbow) — 📎.
-- Перевірка цілі після кожного кроку (перемога посеред нескінченного циклу) — 🌱.
+- Модифікатори-умови на кожній команді (колір / none / rainbow) — 🌳.
+- Перевірка цілі після кожного кроку (перемога посеред нескінченного циклу) — ☘️.
 - Зірки за розмір програми + пошук мінімальної програми перебором — 🥇.
 - Анімація крана й ящиків (опустити, підняти, переїхати) — 🥉.
 
 ## Мапа на каталог
 - Є в каталозі: `command-program` ↔ програма крана; `user-procedures` ↔ Prog 2–4 і рекурсія; `step-execution` ↔ підсвітка команди; `code-editor-window` ↔ слоти й toolbox; `drag-drop-piece` ↔ перетягування іконок; `sequential-levels`/`level-unlock`/`level-select`; `game-screen`, `end-screen`, `tutorial-window`; `save-progress`.
 - **Нема** → пропозиції карток:
-  - `+crane-stack-columns` «Кран над рядом стеків: бере/кладе верхній» · entities/interact · 🌱.
-  - `+conditional-held-item` «Команда виконується за вмістом клешні/руки» · game-logic/program · 📎.
+  - `+crane-stack-columns` «Кран над рядом стеків: бере/кладе верхній» · entities/interact · ☘️.
+  - `+conditional-held-item` «Команда виконується за вмістом клешні/руки» · game-logic/program · 🌳.
   - `+call-stack` «Стек викликів процедур» · game-logic/program · 🥉 (уже є у RoboZZle).
   - `+recursion-loop` «Цикл через самовиклик» · game-logic/program · 🥈 (Lightbot, RoboZZle).
-  - `+command-slots-limit` «Ліміт слотів програми» · game-logic/constraints · 📎.
-  - `+stars-by-program-size` «Зірки за довжину програми» · game-logic/score · 🌱.
-  - `+goal-state-preview` «Мініатюра цільового стану поля» · interface/hud · 🌱.
+  - `+command-slots-limit` «Ліміт слотів програми» · game-logic/constraints · 🌳.
+  - `+stars-by-program-size` «Зірки за довжину програми» · game-logic/score · ☘️.
+  - `+goal-state-preview` «Мініатюра цільового стану поля» · interface/hud · ☘️.
   - `+solution-video-record` «Запис розвʼязку у відео» · interface/results · 🥈.
 
 ## Пропозиції до словників

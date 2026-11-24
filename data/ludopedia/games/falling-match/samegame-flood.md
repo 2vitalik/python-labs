@@ -97,26 +97,26 @@ Flood:
 - Складність: Clickomania NP-повна вже для 2 стовпців × 5 кольорів і 5 стовпців × 3 кольорів, важка навіть для 2 кольорів (2015); Flood-It оптимум — NP-важкий (?).
 
 ## Цікавинки для курсу
-- Пошук звʼязної одноколірної групи (BFS/DFS, 4-сусідство) — 🌱; підсвітка групи під курсором з очками — 🌱.
-- Подвійна гравітація: падіння в стовпці + стискання порожніх стовпців уліво — 📎.
-- Детектор «нема груп ≥ 2» + квадратичний рахунок — 🌱.
-- Flood: заливка з кута, що поглинає сусідів, + лічильник ходів проти ліміту — 📎.
+- Пошук звʼязної одноколірної групи (BFS/DFS, 4-сусідство) — ☘️; підсвітка групи під курсором з очками — ☘️.
+- Подвійна гравітація: падіння в стовпці + стискання порожніх стовпців уліво — 🌳.
+- Детектор «нема груп ≥ 2» + квадратичний рахунок — ☘️.
+- Flood: заливка з кута, що поглинає сусідів, + лічильник ходів проти ліміту — 🌳.
 - Солвер Flood (жадібний за розміром області / BFS на малих полях) як джерело ліміту ходів — 🥇 (оптимум NP-важкий, треба евристика).
 - SameGame: генерація з гарантією розвʼязності (ensure solubility) — 🥇.
-- Undo/redo на стані поля + seed — 📎.
+- Undo/redo на стані поля + seed — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` (група під курсором) · `keyboard-controls` (курсор) · `gravity-fall` · `no-moves-left` (лише одиночні) · `event-points` · `score-records` · `reachability-check` (flood fill — та сама BFS) · `level-solver` (солвер Flood) · `difficulty-levels` · `field-size-picker` · `game-settings` · `satisfy-constraints` (Flood: поле одного кольору).
 - **Нема** → пропозиції карток:
-  - `+connected-group-pop` · entities/legality · 📎 · слоти {min: 2, adjacency: 4, trigger: click} (спільна з Puyo/Puzznic; тут — за кліком, не сама).
-  - `+column-collapse-left` «Порожні стовпці стискаються вбік» · entities/move · 🌱.
-  - `+group-score-quadratic` «Очки (n−k)² за групу» · game-logic/score · 🌱 · слот {k: 1|2}.
-  - `+all-clear-bonus` · game-logic/score · 🌱 (спільна з Puyo).
+  - `+connected-group-pop` · entities/legality · 🌳 · слоти {min: 2, adjacency: 4, trigger: click} (спільна з Puyo/Puzznic; тут — за кліком, не сама).
+  - `+column-collapse-left` «Порожні стовпці стискаються вбік» · entities/move · ☘️.
+  - `+group-score-quadratic` «Очки (n−k)² за групу» · game-logic/score · ☘️ · слот {k: 1|2}.
+  - `+all-clear-bonus` · game-logic/score · ☘️ (спільна з Puyo).
   - `+solvable-generation` «Генерація з гарантією розвʼязку» · levels/generation · 🥇 (родич `unique-puzzle-generation`, але без унікальності).
-  - `+flood-fill-region` «Заливка області з джерела» · entities/interact · 📎.
-  - `+move-limit` «Ліміт ходів» · game-logic/lose · 🌱 (спільна з Candy Crush).
+  - `+flood-fill-region` «Заливка області з джерела» · entities/interact · 🌳.
+  - `+move-limit` «Ліміт ходів» · game-logic/lose · ☘️ (спільна з Candy Crush).
   - `+solver-par` «Ліміт = розвʼязок солвера + запас» · levels/generation · 🥇.
-  - `+undo-redo` · interface/input · 📎 (спільна з 2048).
+  - `+undo-redo` · interface/input · 🌳 (спільна з 2048).
 
 ## Пропозиції до словників
 - `+trigger:input` — ⏳ підтверджую; `+trigger:no_moves` — ⏳ підтверджую (лише одиночні клітини).

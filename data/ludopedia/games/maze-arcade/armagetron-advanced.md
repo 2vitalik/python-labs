@@ -106,23 +106,23 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Прискорення від близькості до стіни (відстань до найближчого сегмента сліду) — 🥉: геометрія «точка — відрізок».
-- Rubber як запас «помилки» з регенерацією — 📎: два лічильники (витрата при упорі, відновлення).
-- Скінченні стіни: слід як черга сегментів з довжиною — 📎 (як `body-queue`).
+- Rubber як запас «помилки» з регенерацією — 🌳: два лічильники (витрата при упорі, відновлення).
+- Скінченні стіни: слід як черга сегментів з довжиною — 🌳 (як `body-queue`).
 - Захоплення зони перебуванням усередині з таймером — 🥉.
-- Сумо-зона, що стискається, і вибух за межами — 📎.
+- Сумо-зона, що стискається, і вибух за межами — 🌳.
 - Бот, що вчиться на власних смертях (запис оточення в момент загибелі) — 👑.
 
 ## Мапа на каталог
 - Є: `move-auto` · `no-reverse-turn` · `touch-death` · `player-death` · `realtime-ai` + `ai-opponent` · `online-multiplayer` + `lobby-window` · `simultaneous-versus` · `keyboard-controls` + `controls-remap` · `rule-variants` + `game-settings` (фізика сервера) · `player-camera` · `reach-exit` (win zone) · `respawn` + `spawn-points` · `leaderboard`.
 - **Нема** → пропозиції карток:
   - `+trail-wall`, `+grinding-boost` (запропоновано в `tron-light-cycles`).
-  - `+rubber-lag-buffer` «Запас похибки перед смертю» · entities/state · 📎 · слот {max, regen}.
-  - `+explosion-breach` «Вибух пробиває сусідні стіни» · entities/combat · 📎 · слот {radius}.
+  - `+rubber-lag-buffer` «Запас похибки перед смертю» · entities/state · 🌳 · слот {max, regen}.
+  - `+explosion-breach` «Вибух пробиває сусідні стіни» · entities/combat · 🌳 · слот {radius}.
   - `+zone-capture-hold` «Захоплення зони перебуванням» · game-logic/win · 🥉 · слот {time}.
-  - `+shrinking-zone` «Безпечна зона стискається» · game-logic/lose · 📎 (споріднене `shrinking-arena` з Bomberman).
+  - `+shrinking-zone` «Безпечна зона стискається» · game-logic/lose · 🌳 (споріднене `shrinking-arena` з Bomberman).
   - `+team-modes` «Командні режими» · game-logic/opponent · 🥈.
   - `+flag-capture` «Привези ворожий прапор» · game-logic/win · 🥉.
-  - `+finite-trail` «Слід скінченної довжини» · entities/move · 📎 · слот {length}.
+  - `+finite-trail` «Слід скінченної довжини» · entities/move · 🌳 · слот {length}.
   - `+bot-self-learning` «Бот вчиться на своїх смертях» · game-logic/opponent · 👑.
   - `+ball-zone-push` «Штовхни мʼяч-зону у ворота» · entities/interact · 🥉.
 

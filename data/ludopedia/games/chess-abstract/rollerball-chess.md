@@ -101,19 +101,19 @@ date: 2026-11-09
   - **Ціль**: мат · + король у ворожому таборі з умовою маршруту.
 
 ## Цікавинки для курсу
-- Поле напрямків: «вперед» = функція зони клітини, поворот на згинах — 📎.
+- Поле напрямків: «вперед» = функція зони клітини, поворот на згинах — 🌳.
 - Ковзна фігура з рівно одним відскоком (відбиття вектора на куті чи краї дірки) — 🥉.
-- Дошка-маска 7×7 з діркою 3×3 і два кільця — 🌱.
-- Стан king-out: перемога лише після обходу за годинниковою — 🌱.
+- Дошка-маска 7×7 з діркою 3×3 і два кільця — ☘️.
+- Стан king-out: перемога лише після обходу за годинниковою — ☘️.
 - Генератор ходів як заздалегідь побудований граф променів (як `cbRbGraph` у Jocly) — 🥉.
 - AI-суперник minimax на 40 клітинах із двома умовами перемоги — 🥇.
 
 ## Мапа на каталог
 - Є: `piece-move-patterns` ↔ ходи з напрямком зони · `piece-capture` · `legal-move-highlight` · `no-move-into-check` · `check-stalemate` · `checkmate` · `pawn-promotion` ↔ лише в R/B на клітинах ворожих пішаків · `repetition-draw` · `impassable-cells` ↔ центр 3×3 · `hot-seat` · `ai-opponent` (?) · `drag-drop-piece` · `cell-click` · `game-screen` · `end-screen` · `help-window` · `about-window` ↔ credits Jocly.
 - **Нема** → пропозиції карток:
-  - `+directional-track` «Трек: «вперед» задано зоною клітини» · entities/move · 📎 · слоти {zones: 4, backward_step: 1}.
+  - `+directional-track` «Трек: «вперед» задано зоною клітини» · entities/move · 🌳 · слоти {zones: 4, backward_step: 1}.
   - `+bounce-move` — підтверджую (Chip's Challenge, Jezzball): тут ковзна фігура з 1 відскоком · слот {max_rebounds: 1}.
-  - `+king-race-win` «Перемога — король на стартовій клітині ворожого короля» · game-logic/win · 🌱 · слот {route: clockwise}.
+  - `+king-race-win` «Перемога — король на стартовій клітині ворожого короля» · game-logic/win · ☘️ · слот {route: clockwise}.
   - `+ring-board` — підтверджую (wraparound-chess): тут квадратна дошка з діркою, 24 + 16 клітин.
   - `+move-count-draw`, `+insufficient-material` — див. chess.md (у Jocly є обидва).
 

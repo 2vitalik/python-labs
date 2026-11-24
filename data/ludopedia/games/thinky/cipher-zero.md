@@ -100,21 +100,21 @@ date: 2026-11-09
 - Зірка: перевірити, що область — дерево без 2×2, і порахувати тупики (BFS + ступені вершин) — 🥈.
 - Гліф-фігура: пошук місця, куди вкладається шаблон on/off (перебір зсувів і поворотів) — 🥉.
 - Поле з плиток різної форми як граф суміжності — 🥈.
-- Прапорці трьох кольорів, що не впливають на перевірку — 🌱.
-- Музика, що нарощує шари з прогресом — 📎.
+- Прапорці трьох кольорів, що не впливають на перевірку — ☘️.
+- Музика, що нарощує шари з прогресом — 🌳.
 
 ## Мапа на каталог
 - Є: `cell-click`, `keyboard-controls`; `satisfy-constraints`, `completion-detection`, `markup-validity` ↔ перевірка гліфів; `connectivity-check` ↔ дріт і зірка; `dot-mark` ↔ кольорові прапорці; `sequential-levels`, `level-unlock`, `level-select`, `world-map` ↔ ланцюжок рівнів на пейзажі; `save-progress`; `settings-window`, `controls-remap`, `game-screen`; `background-music`, `sound-effects`, `event-effects`.
 - **Нема** → пропозиції карток:
-  - `+tile-toggle` «Клітинка on/off як єдиний хід» · interface/input · 🌱.
-  - `+submit-check` «Явна кнопка перевірки замість автоперевірки» · game-logic/constraints · 🌱.
-  - `+per-rule-feedback` «Перевірка показує стан кожного правила» · game-logic/constraints · 📎.
+  - `+tile-toggle` «Клітинка on/off як єдиний хід» · interface/input · ☘️.
+  - `+submit-check` «Явна кнопка перевірки замість автоперевірки» · game-logic/constraints · ☘️.
+  - `+per-rule-feedback` «Перевірка показує стан кожного правила» · game-logic/constraints · 🌳.
   - `+tree-leaf-count` «Область — дерево з N тупиками» · game-logic/constraints · 🥈.
   - `+polyomino-fit` «Шаблон on/off має вкластися в поле» · game-logic/constraints · 🥉.
-  - `+wire-path-glyph` «Шлях між двома кінцями має бути увімкнений» · game-logic/constraints · 📎.
-  - `+symmetry-path` «Дзеркальний шлях» · game-logic/constraints · 📎.
+  - `+wire-path-glyph` «Шлях між двома кінцями має бути увімкнений» · game-logic/constraints · 🌳.
+  - `+symmetry-path` «Дзеркальний шлях» · game-logic/constraints · 🌳.
   - `+mixed-cell-shapes` «Поле з плиток різних форм (граф)» · levels/format · 🥈.
-  - `+reactive-music` «Музика реагує на прогрес і дії» · interface/sound · 📎.
+  - `+reactive-music` «Музика реагує на прогрес і дії» · interface/sound · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:submit` — гравець натиснув «перевірити» (CIPHER ZERO; на відміну від `all_constraints_met`, перевірка лише на запит).

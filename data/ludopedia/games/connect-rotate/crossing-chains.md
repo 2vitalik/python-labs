@@ -84,22 +84,22 @@ date: 2026-11-09
 - Осі варіацій: **перетин шляхів**: заборонено (Flow Free) / лише у позначених вузлах (LYNE) / де завгодно, якщо довжини рівні, а місце невідоме (Crossing Chains) · **обмеження ланцюга**: неспадні числа (Cardinal Chains) / рівність довжин у перетині.
 
 ## Цікавинки для курсу
-- Протягування ланцюга від голови зі стиранням хвоста при поверненні — 📎 (картки `path-drawing`, `path-cut`).
-- Перевірка перетину: довжина обох ланцюгів у спільному колі — 🌱.
-- Перевірка покриття всього поля — 🌱.
+- Протягування ланцюга від голови зі стиранням хвоста при поверненні — 🌳 (картки `path-drawing`, `path-cut`).
+- Перевірка перетину: довжина обох ланцюгів у спільному колі — ☘️.
+- Перевірка покриття всього поля — ☘️.
 - Розвʼязувач з невідомими точками перетину (перебір з відсіканням) — 🥇.
 - Генерація «Random»-пазлів з єдиним розвʼязком — 👑 (картка `unique-puzzle-generation`).
-- Підказка «один правильний хід» за збереженим розвʼязком — 📎.
+- Підказка «один правильний хід» за збереженим розвʼязком — 🌳.
 
 ## Мапа на каталог
 - Є: `path-drawing` + `path-cut` ↔ протягування й стирання; `satisfy-constraints` + `completion-detection`; `daily-puzzle`; `level-select` + `puzzle-select` + `sequential-levels`; `tutorial-window`; `theme-select`; `controls-remap` + `keyboard-controls` + `swipe-gestures`; `save-progress`; `game-screen`, `main-menu`, `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+fill-all-cells` «Покрити всі клітини шляхами» · game-logic/win · 🌱 (є в сімʼї).
-  - `+equal-length-crossing` «Перетин лише за рівних довжин» · game-logic/constraints · 📎.
+  - `+fill-all-cells` «Покрити всі клітини шляхами» · game-logic/win · ☘️ (є в сімʼї).
+  - `+equal-length-crossing` «Перетин лише за рівних довжин» · game-logic/constraints · 🌳.
   - `+hidden-crossings` «Точки перетину не позначені» · game-logic/constraints · 🥉 (дедукція місця перетину).
-  - `+hint-reveal` «Підказка відкриває один хід» · interface/hud · 🌱 (є в сімʼї).
+  - `+hint-reveal` «Підказка відкриває один хід» · interface/hud · ☘️ (є в сімʼї).
   - `+curated-random-puzzles` «Банк відібраних згенерованих пазлів» · levels/bank · 🥉.
-  - `+one-button-mode` «Керування однією кнопкою» · interface/input · 📎.
+  - `+one-button-mode` «Керування однією кнопкою» · interface/input · 🌳.
 
 ## Пропозиції до словників
 - `+cond:length_equal` — довжини двох ланцюгів у точці рівні (тут — `custom`).

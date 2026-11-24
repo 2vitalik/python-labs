@@ -112,26 +112,26 @@ date: 2026-11-19
 
 ## Цікавинки для курсу
 - Шаблон дій з поворотом і дзеркалом, що діє атомарно: спершу перевірити всі значки, потім виконати всі — 🥉.
-- Ланцюгове штовхання у 8 напрямках з руйнуванням об стіну й падінням у порожнечу — 📎.
-- Ціль-число: рівно N крапель у 8-сусідстві — 🌱.
+- Ланцюгове штовхання у 8 напрямках з руйнуванням об стіну й падінням у порожнечу — 🌳.
+- Ціль-число: рівно N крапель у 8-сусідстві — ☘️.
 - Рушій з лімітом ходів, лінія-промінь і клон, що будує візерунок із сусідства, — 🥉 за трійку.
-- Undo ланцюгом: одна дія = кілька подій (рух, падіння в наступному тіку), відкат до маркера — 📎.
+- Undo ланцюгом: одна дія = кілька подій (рух, падіння в наступному тіку), відкат до маркера — 🌳.
 - Розвʼязувач: стан = краплі + фігури + невикористані візерунки; гілки = позиція × 4 повороти × 2 дзеркала — 🥇.
 
 ## Мапа на каталог
 - Є: `cell-click` · `hover-highlight` ↔ клік по клітині, привид візерунка під курсором; `piece-rotate-flip` ↔ поворот і дзеркало перед застосуванням; `push-object` + `move-8dir` ↔ стрілки в 8 напрямках; `all-on-targets` ↔ цілі «на»; `neighbor-count-clue` ↔ ціль-число (тут ціль, не підказка); `completion-detection`; `undo-unlimited`; `level-select` + `puzzle-select` ↔ сітка 42 рівнів; `sequential-levels`; `save-autosave`; `movement-animation` ↔ плавне «наближення» обʼєктів; `game-settings` ↔ D-pad і spin delay; `pause-menu` · `main-menu` · `game-screen`.
 - **Нема** → пропозиції карток:
   - `+pattern-stamp` «Шаблон дій, прикладений до поля» · entities/interact · 🥉 · слоти {icons: move|add|remove|require|summon; transforms: rotate|flip}.
-  - `+single-use-patterns` «Кожен шаблон — один раз» · game-logic/economy · 🌱.
+  - `+single-use-patterns` «Кожен шаблон — один раз» · game-logic/economy · ☘️.
   - `+pattern-summon` (Tash-Kalar, є в корпусі) — значок-виклик ставить фігуру.
   - `+push-chain` (є в корпусі) — ряд крапель.
-  - `+crush-into-wall` «Обʼєкт, виштовхнутий у стіну, руйнується» · entities/interact · 🌱.
-  - `+void-fall` «Над порожнечею — падає й зникає» · entities/death · 🌱.
-  - `+limited-moves-piece` «Фігура з N ходами, потім перетворюється» · entities/state · 📎.
-  - `+line-fill-piece` «Фігура заливає промінь до перешкоди» · entities/spawn · 📎.
+  - `+crush-into-wall` «Обʼєкт, виштовхнутий у стіну, руйнується» · entities/interact · ☘️.
+  - `+void-fall` «Над порожнечею — падає й зникає» · entities/death · ☘️.
+  - `+limited-moves-piece` «Фігура з N ходами, потім перетворюється» · entities/state · 🌳.
+  - `+line-fill-piece` «Фігура заливає промінь до перешкоди» · entities/spawn · 🌳.
   - `+neighbour-clone` «Копія сусідства як новий шаблон» · entities/spawn · 🥉.
-  - `+number-goal` «Ціль: рівно N обʼєктів довкола» · game-logic/win · 🌱.
-  - `+in-field-ui` «Інструменти намальовано на полі» · interface/hud · 🌱.
+  - `+number-goal` «Ціль: рівно N обʼєктів довкола» · game-logic/win · ☘️.
+  - `+in-field-ui` «Інструменти намальовано на полі» · interface/hud · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:apply_pattern` / `+effect:apply_pattern` — прикласти шаблон: усі значки разом (тепер — `custom`).

@@ -144,28 +144,28 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Генератор баз з одного seed: `(місія − 1)·11 + база` → детермінований ГВЧ → мапа 64×32 за 30 кроків — 🥇.
 - Дроїд як набір частин зі здоровʼям кожної; поломка голови псує рендер — 🥉.
-- Розетка-заряд: рука стає зброєю, торкнешся предмета — знищиш — 🌱.
+- Розетка-заряд: рука стає зброєю, торкнешся предмета — знищиш — ☘️.
 - Дистанційна камера: окремий вʼюпорт, що рухається поза загоном і може вибухнути — 🥉.
-- Ланцюг навичок: наступна відкривається на 9 рівні попередньої; XP витрачаєш сам — 📎.
-- Таймер втечі після підриву генераторів + вимкнені розетки — 🌱.
+- Ланцюг навичок: наступна відкривається на 9 рівні попередньої; XP витрачаєш сам — 🌳.
+- Таймер втечі після підриву генераторів + вимкнені розетки — ☘️.
 - Вода як рідина: стікає в отвори на нижні поверхи й паралізує роботів — 🥈.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `orientation-state` · `impassable-cells` · `push-object` (стіни з кульками) · `button-toggle` (кнопки, важелі) · `key-and-door` (паролі й коди як ключі) · `hp-damage` · `inventory` / `inventory-items` / `inventory-limit` (вага) · `item-pickup` · `unit-xp-skills` · `melee-vs-ranged` (фронт / тил) · `projectile-shot` · `chase-player` · `round-currency` · `shop-catalog` / `shop-buyback` / `shop-window` · `ladder-climb` · `floor-types` (вода, вогонь, ґрати) · `player-death` · `save-game` · `seed-share` · `dungeon-generation` · `map-window` (Holamap) · `gui-render` · `player-camera`.
 - Вже пропоновані: `+first-person-grid` · `+party-formation` (як у DM) · `+drone-control` · `+body-parts-composition` · `+armor-per-part` · `+limb-disable` · `+breakdown-repair` · `+seeded-generator`.
 - **Нема** → пропозиції карток:
-  - `+skill-unlock-chain` «Навичка відкривається на N рівні попередньої» · entities/state · 📎.
-  - `+electric-socket-charge` «Розетка заряджає руку для пострілу; дотик заряду нищить предмет» · entities/interact · 🌱.
-  - `+raiser-wall-crush` «Стіна, що опускається сама, чавить і нищить предмети» · entities/interact · 📎.
-  - `+grate-trap` «Ступив — за спиною виросла стіна» · entities/interact · 🌱.
-  - `+combination-door` «Двері з кнопок: одна з 24 послідовностей» · entities/interact · 🌱.
-  - `+password-terminal` «Термінал з паролем із знайденої записки» · entities/interact · 🌱.
+  - `+skill-unlock-chain` «Навичка відкривається на N рівні попередньої» · entities/state · 🌳.
+  - `+electric-socket-charge` «Розетка заряджає руку для пострілу; дотик заряду нищить предмет» · entities/interact · ☘️.
+  - `+raiser-wall-crush` «Стіна, що опускається сама, чавить і нищить предмети» · entities/interact · 🌳.
+  - `+grate-trap` «Ступив — за спиною виросла стіна» · entities/interact · ☘️.
+  - `+combination-door` «Двері з кнопок: одна з 24 послідовностей» · entities/interact · ☘️.
+  - `+password-terminal` «Термінал з паролем із знайденої записки» · entities/interact · ☘️.
   - `+remote-camera` «Дистанційна камера з окремим вʼюпортом» · interface/render · 🥉.
-  - `+mine-drop-on-death` «Ворог лишає міну» · entities/spawn · 🌱.
+  - `+mine-drop-on-death` «Ворог лишає міну» · entities/spawn · ☘️.
   - `+water-flood-stun` «Вода стікає вниз і паралізує роботів» · entities/interact · 🥈.
-  - `+escape-countdown` (як у Sword of Fargoal) · `+probe-reveals-next` «Знахідка відкриває наступну ціль на мапі» · levels/progression · 🌱.
-  - `+mission-loop` «Після фіналу — нова місія з наступних seed-ів» · levels/progression · 🌱.
-  - `+encumbrance-slowdown` «Перевага ваги ділить швидкість загону» · entities/state · 🌱.
+  - `+escape-countdown` (як у Sword of Fargoal) · `+probe-reveals-next` «Знахідка відкриває наступну ціль на мапі» · levels/progression · ☘️.
+  - `+mission-loop` «Після фіналу — нова місія з наступних seed-ів» · levels/progression · ☘️.
+  - `+encumbrance-slowdown` «Перевага ваги ділить швидкість загону» · entities/state · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:generators_destroyed` — знищено всі генератори бази.

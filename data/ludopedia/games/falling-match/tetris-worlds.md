@@ -96,23 +96,23 @@ Tetris від THQ / Blue Planet (2001–2002) з ядром Guideline ([tetris](
 - Родичі: Tetris (`tetris`), Tetris Plus (`tetris-plus`, ціль у стеку), Bombliss (`bombliss`, вибухи замість рядів), Magical Tetris Challenge (`magical-tetris-challenge`).
 
 ## Цікавинки для курсу
-- Hot-Line: ціна ряду з таблиці висот — 🌱 (лише перевірка індексу ряду; але змінює всю стратегію).
+- Hot-Line: ціна ряду з таблиці висот — ☘️ (лише перевірка індексу ряду; але змінює всю стратегію).
 - Cascade: памʼять «яка фігура» в клітині + осідання шматків фігур як тіл + повторні зчищення з формулою кроку — 🥈.
 - Sticky: злипання за кольором (union-find), розпад багатоколірних фігур, Critical Mass ≥ 25, падіння непідпертих груп — 🥇.
 - Fusion: атоми, що переживають зчищення, і перевірка звʼязності з блоком синтезу BFS-ом — 🥉.
 - Square: детектор квадрата 4×4 саме з цілих тетроміно — 🥉.
-- Мішок 10 з 3 атомами як керований рандом — 🌱.
+- Мішок 10 з 3 атомами як керований рандом — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall`, `multi-cell-size`, `keyboard-controls`, `next-queue` (6); `chain-reaction` ↔ каскади; `stick-together` ↔ злипання кольорів у Sticky; `event-points` ↔ таблиці goal-очок; `time-out` ↔ Arcade 2 хв; `mode-select`; `sequential-levels` ↔ світи Story; `hot-seat`, `online-multiplayer`.
 - Уже пропоновані іншими: `+line-clear` (слот gravity: naive / sticky / cascade), `+hold-piece`, `+hard-drop`, `+srs-wall-kicks`, `+lock-delay` (infinity), `+cascade-gravity`, `+connected-group-pop` (n = 25), `+square-detection`, `+bag-randomizer` (мішок 10 з атомами), `+back-to-back`, `+t-spin-detection`.
 - **Нема** → пропозиції карток:
-  - `+hot-line-rows` «Очки лише за ряди на заданих висотах» · game-logic/score · 🌱 · слот {rows: {5:1, 10:2, 14:3, 17:4, 19:5, 20:6}}.
+  - `+hot-line-rows` «Очки лише за ряди на заданих висотах» · game-logic/score · ☘️ · слот {rows: {5:1, 10:2, 14:3, 17:4, 19:5, 20:6}}.
   - `+atom-fusion-connect` «Приєднати N особливих клітин до цілі» · game-logic/win · 🥉 · слоти {atoms_per_bag: 3/10, goal: 2L}.
-  - `+multicolor-piece-split` «Фігура розпадається за кольором на локу» · entities/state · 📎.
-  - `+floating-garbage-start` «Стартова кладка L+1 рядів» · levels/generation · 🌱.
-  - `+level-goal-points` «Рівень за goal-очками, а не рядами» · game-logic/waves · 🌱 · слот {k: 5|10}.
-  - `+rank-progression` «Ранг гравця 1–15 між партіями» · levels/progression · 🌱.
+  - `+multicolor-piece-split` «Фігура розпадається за кольором на локу» · entities/state · 🌳.
+  - `+floating-garbage-start` «Стартова кладка L+1 рядів» · levels/generation · ☘️.
+  - `+level-goal-points` «Рівень за goal-очками, а не рядами» · game-logic/waves · ☘️ · слот {k: 5|10}.
+  - `+rank-progression` «Ранг гравця 1–15 між партіями» · levels/progression · ☘️.
 
 ## Пропозиції до словників
 - `+cond:row_in` — ряд належить заданому набору висот (Hot-Line; також «ряд у зоні»).

@@ -119,11 +119,11 @@ I, Zombie:
 
 ## Цікавинки для курсу
 - Vasebreaker як «сапер на смугах»: відкриття клітини випускає або ресурс, або загрозу; темп задає гравець — 🥉 (сутність-контейнер + спавн з її клітини).
-- Пакет насінини з таймером зникнення — 🌱.
-- Plantern: розкриття вмісту в радіусі — 📎.
+- Пакет насінини з таймером зникнення — ☘️.
+- Plantern: розкриття вмісту в радіусі — 🌳.
 - I, Zombie — інверсія ролей на тому самому двіжку: зомбі стають юнітами гравця, рослини — ворогами без економіки — 🥈 (перевірка `logic-render-split` і даних-сторін).
-- Поразка «нема юнітів і нема грошей» — 🌱; соняшник як «гаманець» ворога (+200 за зʼїдений) — 📎.
-- Endless-серія з ростом складності (Gargantuar замість звичайного кожні 10) — 📎.
+- Поразка «нема юнітів і нема грошей» — ☘️; соняшник як «гаманець» ворога (+200 за зʼїдений) — 🌳.
+- Endless-серія з ростом складності (Gargantuar замість звичайного кожні 10) — 🌳.
 
 ## Мапа на каталог
 - Є: `enemy-reached-base` ↔ зомбі в будинку · `hp-damage` · `projectile-shot` + `shoot-forward` + `shoot-cooldown` · `timed-despawn` ↔ пакети насінин · `interaction-table` ↔ «зомбі × рослина» · `speed-per-type` · `melee-vs-ranged` · `explode-area` (Jack-in-the-Box, Cherry Bomb) · `destroy-all-enemies` (Vasebreaker) · `round-currency` (I, Zombie: сонце) · `cell-click` · `puzzle-select` · `level-unlock` · `streak-stats` · `achievements-window` · `progress-acceleration` (Endless) · `logic-render-split` (інверсія ролей).
@@ -131,8 +131,8 @@ I, Zombie:
   - `+lane-grid` — див. plants-vs-zombies.
   - `+hidden-container` «Контейнер з прихованим вмістом» · entities/spawn · 🥉 · слот {contents: [plant, zombie, sun], hint: green} — відкриття клітини дає ресурс або ворога.
   - `+reverse-td` «Реверс-TD: атака проти готової оборони» · game-logic/opponent · 🥈 — гравець купує атакувальників, AI — статична оборона.
-  - `+placement-line` «Лінія розміщення юнітів» · entities/legality · 🌱 · слот {col} — ставити можна лише за лінією.
-  - `+endless-streak` «Нескінченна серія з ростом складності» · game-logic/waves · 📎 · слот {reward_every: n}.
+  - `+placement-line` «Лінія розміщення юнітів» · entities/legality · ☘️ · слот {col} — ставити можна лише за лінією.
+  - `+endless-streak` «Нескінченна серія з ростом складності» · game-logic/waves · 🌳 · слот {reward_every: n}.
 
 ## Пропозиції до словників
 - `+trigger:lane_enter` · `+cond:lane_has` · `+effect:lane_clear` · `+role:lane` · `+ui:seed-bar` — повтор із plants-vs-zombies (для правила трьох).

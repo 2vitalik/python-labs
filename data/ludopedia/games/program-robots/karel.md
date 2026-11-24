@@ -101,22 +101,22 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Інтерпретатор міні-мови команд робота з `if/while/def` поверх клітинного поля — 🥇 (парсер/AST або вбудований Python із пісочницею).
 - Сенсори як чисті функції від стану світу + «error shutoff» при недопустимій дії — 🥉.
-- Перевірка цілі як порівняння двох станів світу (позиція, обʼєкти, стіни) — 📎.
+- Перевірка цілі як порівняння двох станів світу (позиція, обʼєкти, стіни) — 🌳.
 - Стіни на ребрах клітин, а не в клітинах — 🥉 (інша модель суміжності, ніж у Sokoban).
 - Покрокове виконання з підсвіткою рядка і reverse step через запис кадрів — 🥈.
-- Світ з кількома випадковими варіантами, на яких має пройти одна програма — 📎.
+- Світ з кількома випадковими варіантами, на яких має пройти одна програма — 🌳.
 - Редактор світу з ціллю (не лише початковий стан, а й кінцевий) і збереженням у JSON — 🥈.
 
 ## Мапа на каталог
 - Є: `impassable-cells` (стіни) · `inventory-items` (сумка біперів) · `item-pickup` (`pick_beeper`) · `reach-exit` (дім) · `collect-all` (зібрати всі біпери — частина задач) · `level-select` (меню світів) · `in-game-editor` + `editor-palette` + `editor-erase` + `editor-playtest` · `level-exchange` (JSON-світ) · `state-as-data` · `replay` (reverse step) · `game-screen` · `help-window`.
 - **Нема** → пропозиції карток:
   - `+command-program` «Програма команд для аватара» · entities/move · 🥉 · слоти {commands: list, mode: run|step} — рух не з клавіш, а з послідовності.
-  - `+sensor-predicates` «Сенсори робота» · entities/state · 📎 · слоти {sensors: front|left|right|here|bag|facing}.
+  - `+sensor-predicates` «Сенсори робота» · entities/state · 🌳 · слоти {sensors: front|left|right|here|bag|facing}.
   - `+user-procedures` «Власні процедури/функції в мові робота» · game-logic · 🥈 — визначення й виклик, рекурсія.
-  - `+runtime-error-stop` «Помилка виконання зупиняє програму» · game-logic/lose · 📎 — врізався / нема що брати.
-  - `+goal-state-check` «Кінцевий стан проти цілі» · game-logic/win · 📎.
+  - `+runtime-error-stop` «Помилка виконання зупиняє програму» · game-logic/lose · 🌳 — врізався / нема що брати.
+  - `+goal-state-check` «Кінцевий стан проти цілі» · game-logic/win · 🌳.
   - `+step-execution` «Run / Step / Pause / Reload з підсвіткою рядка» · interface/input · 🥉.
-  - `+random-world-variants` «Кілька стартових варіантів одного рівня» · levels/generation · 📎.
+  - `+random-world-variants` «Кілька стартових варіантів одного рівня» · levels/generation · 🌳.
   - `+code-editor-window` «Вікно редактора програми» · interface/menus (#window) · 🥉.
 
 ## Пропозиції до словників

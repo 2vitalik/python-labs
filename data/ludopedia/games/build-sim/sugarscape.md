@@ -116,8 +116,8 @@ date: 2026-11-09
 - Родичі в корпусі: [simant](simant.md) (колонія агентів з потребами), [rimworld-rooms](rimworld-rooms.md), [dwarf-fortress-tiles](dwarf-fortress-tiles.md) (агенти-колоністи), `wa-tor` (хижак/жертва на торі, пачка D002).
 
 ## Цікавинки для курсу
-- Базова модель G + M + R на торі 50×50 з мапою з файла — 📎 (зір по 4 напрямках, вибір найкращої клітини, випадковий порядок агентів).
-- Гістограма багатства, крива Лоренца і Джині — 📎 (сортування, накопичені суми).
+- Базова модель G + M + R на торі 50×50 з мапою з файла — 🌳 (зір по 4 напрямках, вибір найкращої клітини, випадковий порядок агентів).
+- Гістограма багатства, крива Лоренца і Джині — 🌳 (сортування, накопичені суми).
 - Сезони й забруднення з дифузією — 🥉 (окремі шари поля, дифузія з подвійним буфером).
 - Розмноження з фертильністю і спадком + культурні мітки й племена — 🥈 (родовід, кросовер, перевертання бітів).
 - Бій з перевіркою помсти — 🥈 (фільтр клітин за силою сусідів цілі).
@@ -127,11 +127,11 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `game-loop` + `game-pause` · `state-as-data` · `game-settings` (повзунки) · `rule-variants` (модулі правил) · `wrap-edges` (тор) · `spawn-random-cell` (стартова розстановка) · `respawn` (заміна R) · `hunger-clock` (метаболізм) · `level-from-txt` (`sugar-map.txt`) · `gui-render` · `logic-render-split` · `unit-tests` + `property-tests` (популяція стала з R; цукор клітини ≤ місткості).
 - **Нема** → пропозиції карток:
-  - `+agent-vision-harvest` «Агент дивиться на v клітин, іде в найкращу вільну, збирає» · entities/move · 📎 · слоти {vision, directions, score}.
-  - `+resource-regrowth` «Ресурс клітини відростає до місткості» · entities/state · 🌱 · слоти {rate, capacity, season}.
-  - `+gini-lorenz` «Нерівність: крива Лоренца й індекс Джині» · interface/results · 📎.
-  - `+culture-tags` «Бітові мітки культури: сусіди перевертають біт, плем'я за більшістю» · entities/state · 📎.
-  - `+random-agent-order` «Агенти ходять у випадковому порядку щотіку» · code/architecture · 🌱.
+  - `+agent-vision-harvest` «Агент дивиться на v клітин, іде в найкращу вільну, збирає» · entities/move · 🌳 · слоти {vision, directions, score}.
+  - `+resource-regrowth` «Ресурс клітини відростає до місткості» · entities/state · ☘️ · слоти {rate, capacity, season}.
+  - `+gini-lorenz` «Нерівність: крива Лоренца й індекс Джині» · interface/results · 🌳.
+  - `+culture-tags` «Бітові мітки культури: сусіди перевертають біт, плем'я за більшістю» · entities/state · 🌳.
+  - `+random-agent-order` «Агенти ходять у випадковому порядку щотіку» · code/architecture · ☘️.
   - `+agent-reproduction`, `+bit-string-immunity`, `+bilateral-trade`, `+pollution-diffusion`, `+color-by-attribute` — назви говорять самі.
   - Перевикористано: `+agent-needs` (RCT), `+metric-histograms`, `+step-run-speed`.
 

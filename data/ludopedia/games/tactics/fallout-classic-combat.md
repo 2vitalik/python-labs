@@ -106,21 +106,21 @@ date: 2026-11-09
 - **Осі варіацій**: актор — один герой + AI-напарники (Fallout) / загін (Fallout Tactics, JA2) · приціл — 8 зон зі штрафом-бонусом до крита (Fallout) / 3 зони (JA2) / вільне прицілювання (Phoenix Point) · шкода — DT-поріг + DR-% / лише броня-відсоток.
 
 ## Цікавинки для курсу
-- AP від стату + ціни дій і інвентаря в AP — 🌱.
-- Штраф до влучання = бонус до крита за зоною тіла — 📎 (рівновага ризику).
+- AP від стату + ціни дій і інвентаря в AP — ☘️.
+- Штраф до влучання = бонус до крита за зоною тіла — 🌳 (рівновага ризику).
 - Таблиця критів: зона × рівень (rng + бонус) → множник, прапори ефектів, перевірка стату — 🥉 (табличний движок ефектів).
-- DT/DR: поріг, потім відсоток — 🌱.
-- Черга-конус, де кожна куля влучає окремо і може вбити напарника — 📎.
+- DT/DR: поріг, потім відсоток — ☘️.
+- Черга-конус, де кожна куля влучає окремо і може вбити напарника — 🌳.
 - Перемикання real-time ↔ покроковий бій з чергою Sequence і сюрприз-ходом — 🥉.
-- Глобальний ліміт днів (150) над усією грою — 🌱.
+- Глобальний ліміт днів (150) над усією грою — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `projectile-shot` · `shoot-modes` ↔ single/aimed/burst · `shoot-burst` · `line-of-sight-attack` · `melee-vs-ranged` · `fog-of-war` ↔ поле зору · `inventory*` · `item-pickup` · `status-effects` ↔ покалічення, отрута, радіація · `unit-xp-skills` ↔ рівні й перки · `ai-opponent` / `realtime-ai` · `world-map` / `map-window` · `shop-window` ↔ бартер · `save-multi-slot` · `difficulty-levels` · `time-out` ↔ 150 днів · `player-death` · `message-log` · `hover-highlight`.
 - **Нема** → пропозиції карток:
   - `+action-points`, `+hit-chance`, `+body-part-targeting`, `+limb-disable`, `+critical-value`, `+armor-absorb`, `+friendly-fire`, `+realtime-to-turn-switch`, `+initiative-order`, `+surprise-attack`, `+hex-grid-render` — уже в корпусі.
-  - `+critical-failure` «Критичний промах: заклинило, впустив, влучив у себе» · entities/combat · 🌱.
-  - `+damage-threshold-resist` «Броня: поріг DT, потім відсоток DR» · entities/combat · 🌱.
-  - `+strength-requirement` «Брак Strength — штраф до влучання» · entities/state · 🌱.
+  - `+critical-failure` «Критичний промах: заклинило, впустив, влучив у себе» · entities/combat · ☘️.
+  - `+damage-threshold-resist` «Броня: поріг DT, потім відсоток DR» · entities/combat · ☘️.
+  - `+strength-requirement` «Брак Strength — штраф до влучання» · entities/state · ☘️.
   - `+ai-companions` «Напарники ходять самі за правилами поведінки» · game-logic/opponent · 🥉.
 
 ## Пропозиції до словників

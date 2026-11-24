@@ -111,9 +111,9 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Постріл як дистанційна дія: таблиця «обʼєкт × грань влучання → ефект» (зруйнувати / штовхнути / відбити / повернути / пройти / зупинити) — 🥈 (картка `interaction-table` у чистому вигляді).
 - Промінь з відбиттями від дзеркал + ворог, що бачить уздовж лінії (кришталь прозорий для пострілу, але не для погляду) — 🥉.
-- Поворот на місці як окремий хід (`facing` — частина стану) — 🌱.
+- Поворот на місці як окремий хід (`facing` — частина стану) — ☘️.
 - Ланцюг наслідків одного ходу: постріл → блок ковзає по льоду → падає в тунель → виходить з пари → тоне/стає мостом — 🥈 (черга подій до стабільного стану).
-- Тонкий лід (клітина міняє тип після проходу) і чорна діра (тунель без пари) — 📎.
+- Тонкий лід (клітина міняє тип після проходу) і чорна діра (тунель без пари) — 🌳.
 - Undo ∞ + запис/програвання ходів як доказ рекорду — 🥉.
 - Розвʼязувач (BFS по станам) і NP-повнота як тема доповіді — 👑.
 
@@ -121,18 +121,18 @@ date: 2026-11-02
 - Є: `move-4dir` · `impassable-cells` · `push-object` (лазером, не тілом) · `floor-types` (вода, лід, тонкий лід) · `inertia-slide` · `cell-transform` (блок у воді → міст, тонкий лід → вода) · `teleport-pair` (тунелі) · `row-conveyor` (найближче до tank mover) · `reach-exit` (прапор) · `environment-death` · `touch-death` (постріл гармати) · `projectile-shot` · `level-from-txt` (формат `.lvl` — бінарний (?)) · `in-game-editor` + `editor-palette` + `editor-playtest` · `level-exchange` · `level-metadata` (Title/Author/Hint/Difficulty) · `level-select` · `level-bank` · `level-rating` · `replay` · `score-records` · `leaderboard` · `theme-select` · `keyboard-controls` · `cell-click`.
 - **Нема** → пропозиції карток:
   - `+beam-tracing` «Трасування променя» · entities/combat · 🥉.
-  - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 📎.
-  - `+shot-push` «Постріл штовхає обʼєкт» · entities/combat · 📎.
-  - `+shot-rotate` «Постріл повертає обʼєкт» · entities/combat · 🌱.
-  - `+destructible-block` «Руйнівний блок» · entities/combat · 🌱.
-  - `+see-through-block` «Прозорий для пострілу, непрозорий для погляду» · entities/legality · 📎.
+  - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 🌳.
+  - `+shot-push` «Постріл штовхає обʼєкт» · entities/combat · 🌳.
+  - `+shot-rotate` «Постріл повертає обʼєкт» · entities/combat · ☘️.
+  - `+destructible-block` «Руйнівний блок» · entities/combat · ☘️.
+  - `+see-through-block` «Прозорий для пострілу, непрозорий для погляду» · entities/legality · 🌳.
   - `+line-of-fire-enemy` «Ворог стріляє по лінії» · entities/combat · 🥉 · слоти {range, blockers}.
-  - `+facing-turn` «Поворот на місці як хід» · entities/move · 🌱.
-  - `+undo-redo` «Undo ходів гравця» · game-logic · 📎.
-  - `+black-hole` «Телепорт без пари знищує» · entities/interact · 🌱 (дитина `teleport`).
-  - `+thin-ice` «Клітина руйнується після проходу» · entities/interact · 🌱.
-  - `+par-score` «Рахунок = кількість ходів/дій, менше краще» · game-logic/score · 🌱.
-  - `+solution-proof` «Рекорд/рівень приймається лише з записом розвʼязку» · levels/solvability · 📎.
+  - `+facing-turn` «Поворот на місці як хід» · entities/move · ☘️.
+  - `+undo-redo` «Undo ходів гравця» · game-logic · 🌳.
+  - `+black-hole` «Телепорт без пари знищує» · entities/interact · ☘️ (дитина `teleport`).
+  - `+thin-ice` «Клітина руйнується після проходу» · entities/interact · ☘️.
+  - `+par-score` «Рахунок = кількість ходів/дій, менше краще» · game-logic/score · ☘️.
+  - `+solution-proof` «Рекорд/рівень приймається лише з записом розвʼязку» · levels/solvability · 🌳.
 
 ## Пропозиції до словників
 - Вжито наявні ролі `projectile`, `terrain`, тригер `line_of_sight`, умову `facing`, ефекти `bounce` (відбиття від дзеркала), `rotate`, `face`, `slide`, `set_cell`, вікно `editor-window`.

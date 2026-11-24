@@ -107,26 +107,26 @@ date: 2026-11-02
 - Родичі: Reversi (той самий хід-постановка), Hex (зʼєднання замість лінії), Go (оточення).
 
 ## Цікавинки для курсу
-- Перевірка лінії від останнього ходу: 4 напрямки × «рахуй у обидва боки» — 🌱; для довільних m,n,k — 📎.
+- Перевірка лінії від останнього ходу: 4 напрямки × «рахуй у обидва боки» — ☘️; для довільних m,n,k — 🌳.
 - Minimax для 3×3 з повним перебором і таблицею симетрій — 🥉; Connect Four з alpha-beta + bitboard + таблиця транспозицій — 🥇.
 - Ultimate: два рівні стану (мале поле → клітина великого) + обмеження наступного поля — 🥉; MCTS-AI, бо нема простої оцінки — 🥇.
 - Renju-заборони: розпізнати «відкриту трійку» і «четвірку» з урахуванням того, що форма має бути реально досяжною — 🥈.
-- Pentago: поворот квадранта як перестановка 9 клітин + лінії в обох після повороту — 📎.
-- Гравітація в Connect Four та осідання в PopOut — 🌱.
-- 3D-поле Qubic: генерація всіх 76 ліній у кубі — 📎.
+- Pentago: поворот квадранта як перестановка 9 клітин + лінії в обох після повороту — 🌳.
+- Гравітація в Connect Four та осідання в PopOut — ☘️.
+- 3D-поле Qubic: генерація всіх 76 ліній у кубі — 🌳.
 
 ## Мапа на каталог
 - Є: `hot-seat`, `turn-enforcement`, `move-timer` · `ai-opponent`/`ai-random`/`ai-greedy`/`ai-minimax` · `cell-click`, `hover-highlight`, `legal-move-highlight` (Ultimate — дозволене поле) · `gravity-fall` ↔ Connect Four · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `difficulty-levels`, `field-size-picker` (m,n,k), `theme-select` · `profile-stats`, `replay`, `state-as-data`, `unit-tests`.
 - **Нема** → пропозиції карток:
   - `+place-stone` (див. reversi.md) — хід-постановка.
-  - `+line-win` «Лінія з N» · game-logic/win · 🌱 · слоти {n, exact: bool, dirs: 4|13} — перевірка від останнього ходу.
+  - `+line-win` «Лінія з N» · game-logic/win · ☘️ · слоти {n, exact: bool, dirs: 4|13} — перевірка від останнього ходу.
   - `+nested-boards` «Поле з полів» · entities/state · 🥉 · слоти {levels} — вигране мале поле стає клітиною великого.
-  - `+forced-board` «Хід визначає зону суперника» · entities/legality · 📎 — позиція всередині малого поля = індекс наступного поля.
+  - `+forced-board` «Хід визначає зону суперника» · entities/legality · 🌳 — позиція всередині малого поля = індекс наступного поля.
   - `+forbidden-patterns` «Заборонені форми» · entities/legality · 🥈 · слоти {shapes: [3x3, 4x4, overline], side} — renju.
   - `+swap-rule` (див. hex.md) — тут swap/swap2.
-  - `+column-drop` «Кидок у стовпець» · entities/move · 🌱 — дитина `gravity-fall`: хід — номер стовпця.
-  - `+pop-out` «Вибити знизу» · entities/move · 📎 — забрати свій нижній диск, стовпець осідає.
-  - `+quadrant-rotation` «Поворот частини поля» · entities/move · 📎 · слоти {region: 3x3, optional_if_symmetric}.
+  - `+column-drop` «Кидок у стовпець» · entities/move · ☘️ — дитина `gravity-fall`: хід — номер стовпця.
+  - `+pop-out` «Вибити знизу» · entities/move · 🌳 — забрати свій нижній диск, стовпець осідає.
+  - `+quadrant-rotation` «Поворот частини поля» · entities/move · 🌳 · слоти {region: 3x3, optional_if_symmetric}.
   - `+rule-variants` (див. lichess-variants.md) — варіанти сімʼї за перемикачем.
   - `+misere-win` (див. checkers.md) — misère/Notakto.
 

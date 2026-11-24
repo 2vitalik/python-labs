@@ -144,25 +144,25 @@ date: 2026-11-02
 - Парсер правил із сітки слів (рядки й стовпці, AND, NOT, пріоритет заперечення) — 🥇: граматика + повторний розбір після кожного ходу.
 - `X IS Y` — масова трансформація з блокуванням `X IS X` — 🥉.
 - Ланцюгове штовхання з PULL і SWAP в одному ході — 🥈: черга переміщень, конфлікти.
-- Undo ∞ через знімки стану (`state-as-data`) — 📎, але обовʼязкове, бо поразка = «застряг».
+- Undo ∞ через знімки стану (`state-as-data`) — 🌳, але обовʼязкове, бо поразка = «застряг».
 - Мапа світу як рівень із тими самими правилами (`LEVEL IS …`) — 👑 як ідея самовкладеності; для курсу — 🥉 за просту мапу з відкриттям сусідів.
-- MORE (розростання) і MAKE (генерація щоходу) — 📎 кожне.
+- MORE (розростання) і MAKE (генерація щоходу) — 🌳 кожне.
 
 ## Мапа на каталог
 - Є: `move-4dir` + `keyboard-controls` ↔ рух YOU; `push-object` ↔ PUSH (з ланцюгом); `impassable-cells` ↔ STOP і межа; `interaction-table` ↔ серце гри — таблиця «властивість × властивість», тут редагована; `teleport` + `teleport-random-exit` ↔ TELE; `touch-death` ↔ DEFEAT; `environment-death` ↔ SINK, HOT/MELT; `reach-exit` ↔ YOU на WIN; `enemy-patrol` ↔ MOVE (туди-сюди); `gravity-fall` ↔ FALL; `sequential-levels` + `level-unlock` + `level-select` ↔ мапа; `in-game-editor` + `editor-palette` + `editor-playtest` + `level-exchange` ↔ редактор 2021 з кодами; `save-progress` ↔ слоти; `state-as-data` ↔ undo; `movement-animation` + `idle-animation` ↔ «хитання» спрайтів; `game-pause` + `settings-window`.
 - **Нема** → пропозиції карток:
-  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 📎 · слот {depth: ∞} — як у Sokoban.
+  - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳 · слот {depth: ∞} — як у Sokoban.
   - `+rules-as-objects` «Правила як обʼєкти на полі» · game-logic/rules · 🥇 — правило існує, доки рядок слів складено.
   - `+rule-parser` «Розбір правил із сітки слів» · game-logic/rules · 🥇 · слот {grammar: is|is+has|is+cond} — дитина `rules-as-objects`.
   - `+property-flags` «Поведінка = набір властивостей типу» · entities/state · 🥈 — замість класу на кожен обʼєкт.
   - `+noun-transform` «Масове перетворення типу X → Y» · entities/state · 🥉.
   - `+conditional-rules` «Умовні правила ON/NEAR/FACING» · game-logic/rules · 🥈.
-  - `+pull-object` «Тягнення» · entities/legality · 📎 — вже запропоновано в Sokoban.
-  - `+swap-on-contact` «Обмін місцями при вході» · entities/interact · 📎.
-  - `+grow-spread` «Розростання в сусідні клітини (MORE)» · entities/spawn · 📎.
+  - `+pull-object` «Тягнення» · entities/legality · 🌳 — вже запропоновано в Sokoban.
+  - `+swap-on-contact` «Обмін місцями при вході» · entities/interact · 🌳.
+  - `+grow-spread` «Розростання в сусідні клітини (MORE)» · entities/spawn · 🌳.
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉.
   - `+level-as-object` «Рівень як обʼєкт на мапі, що підпадає під правила» · levels/progression · 👑.
-  - `+wait-turn` «Пропуск ходу» · interface/input · 🌱.
+  - `+wait-turn` «Пропуск ходу» · interface/input · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:overlap(a, b)` — спільна клітина **на кінець ходу** (відрізняється від `contact`, що спрацьовує при вході й може блокувати).

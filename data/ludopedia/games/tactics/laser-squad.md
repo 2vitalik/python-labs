@@ -110,24 +110,24 @@ date: 2026-11-09
 - **Осі варіацій**: ціна дії — фіксована (поворот, крок) / частка стартових AP (LS) / 2 дії (XCOM) · реакція — залишок ≥½ AP (LS) / overwatch-стан (XCOM) / порівняння реакцій (X-COM 1994) · огляд — сектор 90° / коло.
 
 ## Цікавинки для курсу
-- AP-економіка з поворотом як окремою дією і діагоналлю дорожчою — 📎 (Dijkstra з орієнтацією в стані).
+- AP-економіка з поворотом як окремою дією і діагоналлю дорожчою — 🌳 (Dijkstra з орієнтацією в стані).
 - Opportunity fire: подія «ворог увійшов у сектор огляду» перериває хід суперника — 🥉.
 - Сектор огляду 90° від напрямку погляду + туман — 🥉 (кут + raycast).
-- Граната з таймером у фазах (0/1/2) — 🌱.
-- Черга між двома точками, що влучає в усіх на лінії (дружній вогонь) — 📎 (Bresenham).
-- Броня за стороною удару — 🌱.
-- Відсоткові ціни дій від стартових AP — 🌱.
+- Граната з таймером у фазах (0/1/2) — ☘️.
+- Черга між двома точками, що влучає в усіх на лінії (дружній вогонь) — 🌳 (Bresenham).
+- Броня за стороною удару — ☘️.
+- Відсоткові ціни дій від стартових AP — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `projectile-shot` · `shoot-modes` ↔ aimed/snap/auto · `shoot-burst` ↔ черга · `line-of-sight-attack` · `fog-of-war` · `orientation-state` ↔ напрямок погляду · `destructible-blocks` · `explode-area` · `bomb-fuse` ↔ граната · `key-and-door` · `inventory` / `inventory-items` / `inventory-limit` ↔ вантаж · `item-pickup` · `ai-opponent` · `hot-seat` · `difficulty-levels` · `destroy-all-enemies` · `event-points` ↔ VP · `reinforcements` · `placement-screen` · `shop-between-levels` ↔ закупівля · `map-window` · `time-out`.
 - **Нема** → пропозиції карток:
   - `+action-points` — уже в корпусі.
-  - `+ap-percent-cost` «Ціна дії — частка стартових AP» · game-logic/opponent · 🌱.
+  - `+ap-percent-cost` «Ціна дії — частка стартових AP» · game-logic/opponent · ☘️.
   - `+opportunity-fire` «Постріл у чужий хід, якщо лишилось ≥½ AP» · entities/combat · 🥉 · слот {threshold: 0.5}.
   - `+vision-cone` «Сектор огляду від напрямку погляду» · interface/render · 🥉 · слот {angle: 90}.
-  - `+armor-by-facing` «Броня залежить від сторони удару» · entities/combat · 🌱.
-  - `+throw-catch` «Кинути предмет союзнику» · entities/interact · 📎.
-  - `+victory-points-race` «Перший до 100 VP» · game-logic/win · 🌱.
+  - `+armor-by-facing` «Броня залежить від сторони удару» · entities/combat · ☘️.
+  - `+throw-catch` «Кинути предмет союзнику» · entities/interact · 🌳.
+  - `+victory-points-race` «Перший до 100 VP» · game-logic/win · ☘️.
   - `+hit-chance`, `+morale-states`, `+stamina-energy`, `+weight-speed`, `+friendly-fire`, `+deployment-phase` — уже в корпусі.
 
 ## Пропозиції до словників

@@ -98,8 +98,8 @@ date: 2026-11-09
 - **Осі варіацій**: що рахує підказка (номер візиту / кількість візитів / кількість символів на візиті) · шлях чи петля · через усі клітинки чи лише через символи · один стан (візит) чи кілька (поверх).
 
 ## Цікавинки для курсу
-- Валідатор шляху: ступінь клітинок, один компонент, кінці лише S/G — 🌱.
-- Обхід шляху від S з лічильником візитів на межах (`haisuWalk`) — 📎: стан на областях, а не на клітинках.
+- Валідатор шляху: ступінь клітинок, один компонент, кінці лише S/G — ☘️.
+- Обхід шляху від S з лічильником візитів на межах (`haisuWalk`) — 🌳: стан на областях, а не на клітинках.
 - Гамільтонів шлях з обмеженнями — розвʼязувач бектрекінгом з відсіканням за візитами — 🥇.
 - Порівняти три правила одного файла (Haisu / Kaisu / Building Walk) як «той самий обхід, різний стан» — 🥉.
 
@@ -107,7 +107,7 @@ date: 2026-11-09
 - Є: `markup-validity`, `completion-detection`, `satisfy-constraints` · `path-drawing` ↔ drag лінії · `edge-marking` ↔ хрестики · `conflict-highlight` · `in-game-editor`, `import-open-formats` · `undo-redo`.
 - Перевикористано: `+irregular-regions`, `+hamiltonian-path-check` (Knight's tour), `+start-goal-path` (Building Walk), `+crossing-detection`.
 - **Нема** → пропозиції карток:
-  - `+region-visit-index` «Номер заходу шляху в область: клітинка N — на N-му візиті» · game-logic/constraints · 📎 · слот {count: index|total|symbols-per-visit} — Haisu, Kaisu, Janko-маленькі числа.
+  - `+region-visit-index` «Номер заходу шляху в область: клітинка N — на N-му візиті» · game-logic/constraints · 🌳 · слот {count: index|total|symbols-per-visit} — Haisu, Kaisu, Janko-маленькі числа.
 
 ## Пропозиції до словників
 - `+cond:visited` — повтор (Building Walk, Knight's tour): тут — номер поточного візиту області дорівнює N.

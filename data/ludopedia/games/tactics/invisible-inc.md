@@ -117,26 +117,26 @@ date: 2026-11-09
 - **Осі варіацій**: таймер тиску — голод / тривога / ворожий флот · зір — конус / радіус / лінія · знешкодження — KO з таймером / вбивство з ціною / обхід · другий шар — мейнфрейм (Incognita) / нема.
 
 ## Цікавинки для курсу
-- Тривога як «голод»: росте щоходу, по 5 поділок на рівень, ефекти рівнів 2/3/… і підказка «що буде далі» — 📎.
+- Тривога як «голод»: росте щоходу, по 5 поділок на рівень, ефекти рівнів 2/3/… і підказка «що буде далі» — 🌳.
 - Конус зору з периферією (noticed vs seen) і станами охоронця patrol → noticed → searching → alerted — 🥈 (FSM + видимість).
-- KO з таймером і «притиснути» (агент на тій самій клітині) — 🌱.
+- KO з таймером і «притиснути» (агент на тій самій клітині) — ☘️.
 - Другий шар поля (мейнфрейм): пристрої з вогнестінами, PWR, програми, приховані daemons — 🥉.
-- Підглядання за двері/ріг: часткове розкриття туману без дії — 📎.
-- Стратегічний бюджет часу кампанії (3 дні, переліт коштує годин) — 📎.
+- Підглядання за двері/ріг: часткове розкриття туману без дії — 🌳.
+- Стратегічний бюджет часу кампанії (3 дні, переліт коштує годин) — 🌳.
 
 ## Мапа на каталог
 - Є: `fog-of-war` · `enemy-patrol` · `chase-bfs` (пошук гравця) · `key-and-door` (замки/двері) · `reach-exit` (ліфт) · `permadeath` · `hp-damage` · `status-effects` / `temporary-modes` (KO, alerted) · `inventory` / `inventory-items` / `inventory-limit` · `round-currency` (credits, PWR) · `shop-between-levels` / `shop-catalog` · `in-round-upgrades` / `run-relics` (аугменти, програми) · `path-preview` · `threat-range` (конуси) · `legal-move-highlight` · `hover-highlight` · `button-toggle` (злам пристрою) · `reinforcements` / `spawn-schedule` (патрулі з тривогою) · `dungeon-generation` · `difficulty-levels` · `game-settings` · `map-window` · `character-select` · `mode-select` · `save-autosave`.
 - **Нема** → пропозиції карток:
   - `+vision-cone` «Конус зору з периферією» · entities/state · 🥉 · {angle, range, peripheral}.
-  - `+peek` «Підглянути за двері/ріг» · interface/render · 📎.
-  - `+alarm-clock` «Тривога росте щоходу» · game-logic/waves · 📎 · {ticks_per_level: 5, levels: 6}.
-  - `+action-points` «Очки дії на юніта» · game-logic/economy · 🌱.
-  - `+overwatch` «Реакційний постріл/засідка» · entities/combat · 📎.
-  - `+ko-and-pin` «Вирубити на N ходів і притиснути» · entities/state · 🌱.
+  - `+peek` «Підглянути за двері/ріг» · interface/render · 🌳.
+  - `+alarm-clock` «Тривога росте щоходу» · game-logic/waves · 🌳 · {ticks_per_level: 5, levels: 6}.
+  - `+action-points` «Очки дії на юніта» · game-logic/economy · ☘️.
+  - `+overwatch` «Реакційний постріл/засідка» · entities/combat · 🌳.
+  - `+ko-and-pin` «Вирубити на N ходів і притиснути» · entities/state · ☘️.
   - `+hacking-layer` «Мейнфрейм: пристрої з вогнестінами» · entities/interact · 🥉.
-  - `+noise-lure` «Шум приманює ворога» · entities/move · 📎.
-  - `+campaign-time-budget` «Бюджет часу кампанії» · levels/progression · 📎.
-  - `+meta-unlocks` «Відкриття агентів між забігами» · levels/progression · 📎.
+  - `+noise-lure` «Шум приманює ворога» · entities/move · 🌳.
+  - `+campaign-time-budget` «Бюджет часу кампанії» · levels/progression · 🌳.
+  - `+meta-unlocks` «Відкриття агентів між забігами» · levels/progression · 🌳.
 
 ## Пропозиції до словників
 - `+trigger:seen` / `+trigger:noticed` — агент потрапив у основний / периферійний зір (дві різні реакції).
