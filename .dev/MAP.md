@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T412** · тікетів: 411 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T414** · тікетів: 413 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -419,3 +419,5 @@
 | platform | [T409](platform/.t/T409-Q--game-lock-choices.md) | ❓ | game-lock-choices | Замок на начинку гри й деплой — вибори | 🔴 ⬜ |
 | tasks | [T410](tasks/.t/T410--base-bricks/plan.md) | ⚙️ | base-bricks | База гри: цеглинки — перевірка бази перед запуском, сторінка студентам і сторінка для себе — план | 🟢 ⬜ |
 | games | [T411](games/.t/T411--two-weeks-page/plan.md) | ⚙️ | two-weeks-page | Що змінилось за два тижні — сторінка студентам про систему опису гри (10.11 → 24.11) — план | 🟢 ⬜ |
+| tasks | [T412](tasks/.t/T412-C--base-before-launch.md) | 🔆 | base-before-launch | База перед запуском: що змінено, чому саме така і що лишилось вирішити | 🟢 ⬜ |
+| tasks | [T413](tasks/.t/T413-Q--base-launch-choices.md) | ❓ | base-launch-choices | База перед запуском — вибори | 🟢 ⬜ |
