@@ -1,9 +1,12 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
+import FoldName from '@core/components/FoldName.vue'
 import Icon from '@core/components/Icon.vue'
+import { isFolded } from '@core/fold.js'
 import { subStyle } from '../catalog.js'
 import { toggleMore } from '../coreMode.js'
+import { subFold } from '../taskFolds.js'
 import { useCardsMode } from '../taskFilter.js'
 import { isUnfolded, unfoldAll } from '../unfold.js'
 import { user } from '@core/user.js'
@@ -16,11 +19,13 @@ import TaskMoreRow from './TaskMoreRow.vue'
 // the first part of the list into the first column. The columns are separate stacks: an unfolded card lengthens only its own.
 // Under «Основа» the cards «за запитом» wait behind a word in the heading (T319, TaskMoreRow); a subcategory with nothing
 // in the core is its pale name alone, neighbours of the kind share a line (T407) — a click opens it in place.
-// `bare` — no ids on the subcategories: the catalog stands in a window over another page (T318)
-const props = defineProps({ zone: String, color: String, subs: Array, bare: Boolean })
+// `bare` — no ids on the subcategories: the catalog stands in a window over another page (T318) — and nothing folds there;
+// on the page a subcategory folds to its heading (T415), `off` — why not just now (FoldName)
+const props = defineProps({ zone: String, color: String, subs: Array, bare: Boolean, off: String })
 const admin = computed(() => user.value?.status === 'admin')
 const { s: mode } = useCardsMode()
 const scope = (s) => `${props.zone}/${s.key}`
+const shut = (s) => !props.bare && !props.off && isFolded(subFold(props.zone, s.key))
 const subId = (s) => (props.bare ? null : `sub-${props.zone}-${s.key}`)
 // the page's rows in the catalog's order: a subcategory with cards, or a run of the empty ones
 const rows = computed(() => {
@@ -62,11 +67,12 @@ function split(list, n) {
       </button>
     </div>
     <div v-for="s in r.empty ? [] : r.subs" :id="subId(s)" :key="s.key" class="task-group noflash mb-3" :style="subStyle(color, s.i)">
-      <div class="group-head d-flex flex-wrap align-items-center gap-1">
-        <span class="text-nowrap">{{ s.icon }} {{ s.title }}</span>
-        <span class="count">{{ s.list.length }}</span>
+      <div class="group-head d-flex flex-wrap align-items-center gap-1" :class="{ shut: shut(s) }">
+        <span v-if="bare" class="text-nowrap">{{ s.icon }} {{ s.title }} <span class="count">{{ s.list.length }}</span></span>
+        <FoldName v-else :k="subFold(zone, s.key)" all="підкатегорії" :off class="text-nowrap">{{ s.icon }} {{ s.title }} <span class="count">{{ s.list.length }}</span></FoldName>
+        <template v-if="!shut(s)">
         <TaskMoreRow chip :scope="scope(s)" :n="s.more" class="ms-1" />
-        <button type="button" class="iact ms-auto" :title="isUnfolded(scope(s)) ? 'згорнути всі' : 'розгорнути всі'"
+        <button type="button" class="iact ms-auto" :title="isUnfolded(scope(s)) ? 'згорнути всі картки' : 'розгорнути всі картки'"
                 @click="unfoldAll(scope(s), !isUnfolded(scope(s)))">
           <Icon :name="isUnfolded(scope(s)) ? 'fold' : 'unfold'" />
         </button>
@@ -76,9 +82,10 @@ function split(list, n) {
         <button v-if="admin" type="button" class="iact add" title="Нова картка в цій підкатегорії" @click="adding = s.key">
           <Icon name="plus" />
         </button>
+        </template>
       </div>
-      <TaskEdit v-if="adding === s.key" :task="blank(s)" class="mb-2" @done="adding = ''" />
-      <div v-if="s.list.length" class="d-flex gap-3 align-items-start">
+      <TaskEdit v-if="adding === s.key && !shut(s)" :task="blank(s)" class="mb-2" @done="adding = ''" />
+      <div v-if="s.list.length && !shut(s)" class="d-flex gap-3 align-items-start">
         <div v-for="(col, ci) in split(s.list, cols)" :key="ci" class="col-stack">
           <TaskCard v-for="t in col" :key="t.id" :task="t" />
         </div>
@@ -93,6 +100,7 @@ function split(list, n) {
 .task-group { padding-left: .5rem; border-left: 3px solid var(--sc); }
 .group-head { font-size: .85rem; font-weight: 600; color: var(--sc); margin-bottom: .25rem; }
 .group-head .iact { width: 1.35rem; height: 1.35rem; font-size: .95rem; }
+.group-head.shut { min-height: 1.35rem; margin-bottom: 0; }  /* folded, the heading keeps the height its buttons gave it */
 .group-head :deep(.pop-panel) { color: var(--bs-body-color); }  /* the idea's panel opens inside the coloured head */
 .count { font-weight: 400; opacity: .55; font-size: .85em; }
 .idea { padding: .05rem .4rem; border: 0; border-radius: .3rem; background: none; font-size: .75rem; font-weight: 400; color: var(--act-add); white-space: nowrap; }

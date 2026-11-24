@@ -13,6 +13,7 @@ import { getAsks } from '../api.js'
 import { loadCatalog } from '../catalog.js'
 import { loadMyGame } from '../myGame.js'
 import { useTaskFilter } from '../taskFilter.js'
+import { zoneShut } from '../taskFolds.js'
 import { canAccess, user } from '@core/user.js'
 import { toggleWide, wide } from '@core/wide.js'
 
@@ -33,7 +34,7 @@ const toc = computed(() => {
   const one = !!f.value.zone
   const zones = grouped.value.flatMap((z) => [
     ...(one ? [] : [{ id: `zone-${z.key}`, text: `${z.icon} ${z.title}`, depth: 2 }]),
-    ...z.subs.map((s) => ({ id: `sub-${z.key}-${s.key}`, text: `${s.icon} ${s.title}`, depth: one ? 2 : 3, quiet: !one })),
+    ...(!one && zoneShut(z.key, f.value.q) ? [] : z.subs.map((s) => ({ id: `sub-${z.key}-${s.key}`, text: `${s.icon} ${s.title}`, depth: one ? 2 : 3, quiet: !one }))),
   ])
   const both = guideToc.value.length && zones.length
   return low.value
