@@ -107,7 +107,7 @@ with TestClient(main.app) as c:
     c.put(f"/api/students/stud/claims/{claim.json()['id']}", json={"status": "accepted"})
     rate = {"wood": 1, "tin": 2, "bronze": 4, "silver": 8, "gold": 16, "crown": 32}
     g2 = row()
-    check("a verdict: one less waiting, the accepted in 🌱", g2["waiting"] == g["waiting"] - 1 and g2["wood_accepted"] > 0
+    check("a verdict: one less waiting, the accepted in ☘️", g2["waiting"] == g["waiting"] - 1 and g2["wood_accepted"] > 0
           and g2["wood_accepted"] == sum(rate[k] * n for k, n in g2["coins_accepted"].items())
           and g2["wood_claimed"] == sum(rate[k] * n for k, n in g2["coins"].items()), g2)
 

@@ -5,9 +5,11 @@ import re
 
 from zones import KINDS
 
-COIN_EMOJI = {"wood": "🌱", "tin": "📎", "bronze": "🥉", "silver": "🥈", "gold": "🥇", "crown": "👑"}
-EMOJI_COIN = {v: k for k, v in COIN_EMOJI.items()}
-COIN_RE = "|".join(COIN_EMOJI.values())
+# wood and tin are the keys of «деревʼяна» and «оловʼяна»; since T414 they are the leaf and the tree
+COIN_EMOJI = {"wood": "☘️", "tin": "🌳", "bronze": "🥉", "silver": "🥈", "gold": "🥇", "crown": "👑"}
+# read still: the two coins as students wrote them before T414, and the shamrock typed without its colour selector
+EMOJI_COIN = {v: k for k, v in COIN_EMOJI.items()} | {"🌱": "wood", "📎": "tin", "☘": "wood"}
+COIN_RE = "|".join(sorted(EMOJI_COIN, key=len, reverse=True))
 KIND_RE = rf"(?<!\S)@({'|'.join(KINDS)})(?!\S)"
 BLANK_RE = rf"(?<!\S)@({'|'.join(KINDS)}|)\(([^)\s]*)\)"
 

@@ -10,7 +10,7 @@ import GradeNext from './GradeNext.vue'
 import GradePace from './GradePace.vue'
 
 // a game in numbers (T284 §4): what is described — a tile each, the number over its word — and the wallet: a line per
-// kind of coin, claimed and accepted, their sum in 🌱 under them; the slot under the tiles is the editor's controls.
+// kind of coin, claimed and accepted, their sum in ☘️ under them; the slot under the tiles is the editor's controls.
 // The grade the coins give, its small print and the pace by deadlines (grading T394, T398) show to whom the API hands
 // the scale. «Заявлено» is everything the game claims, the cards asked for too — a claim waits for the teacher's word
 // either way; their line under the sums says how much of it is asked for (T386, T398).
@@ -52,9 +52,9 @@ const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
         <tr v-for="c in rows" :key="c"><td>{{ COINS[c] }} {{ COIN_NAMES[c] }}</td><td>{{ fmt(mine[c]) }}</td><td class="ok">{{ fmt(coins.accepted?.[c]) }}</td></tr>
       </tbody>
       <tfoot>
-        <tr title="кожна наступна монетка вдвічі дорожча: 📎 = 2 🌱, 🥉 = 4, 🥈 = 8, 🥇 = 16, 👑 = 32"><td>разом у 🌱</td><td>{{ fmt(sum.claimed) }}</td><td class="ok">{{ fmt(sum.accepted) }}</td></tr>
+        <tr title="кожна наступна монетка вдвічі дорожча: 🌳 = 2 ☘️, 🥉 = 4, 🥈 = 8, 🥇 = 16, 👑 = 32"><td>разом у ☘️</td><td>{{ fmt(sum.claimed) }}</td><td class="ok">{{ fmt(sum.accepted) }}</td></tr>
         <tr v-if="sum.asked" class="asked">
-          <td v-hint="'Картки поза основою каталогу: студент пояснює реченням, що саме в грі це робить. Рахуються як заявлені; зарахує викладач — запит або картку всім'" colspan="3">з них за запитом · {{ fmt(sum.asked) }} 🌱 — чекає викладача</td>
+          <td v-hint="'Картки поза основою каталогу: студент пояснює реченням, що саме в грі це робить. Рахуються як заявлені; зарахує викладач — запит або картку всім'" colspan="3">з них за запитом · {{ fmt(sum.asked) }} ☘️ — чекає викладача</td>
         </tr>
         <tr v-if="grade.claimed !== null" class="grade">
           <td v-hint="'Стільки вже дають заявлені монетки за шкалою зі сторінки «Бали», якщо все підтвердиться. Далі лише росте'">оцінка зараз<span v-if="vocab.grade.draft" class="draft"> · бачиш лише ти</span></td>

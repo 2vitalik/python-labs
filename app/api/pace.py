@@ -25,7 +25,7 @@ def every(coins: dict) -> dict:
 
 
 async def trail(game: Game, owner: User) -> list[dict]:
-    """A row per lab the pace counts: its deadline, has it passed, and what was claimed by then — 🌱 and gold cards, at today's prices."""
+    """A row per lab the pace counts: its deadline, has it passed, and what was claimed by then — ☘️ and gold cards, at today's prices."""
     claims = await Claim.find(Claim.game == game.id).to_list()
     tasks = await Task.find({"slug": {"$in": list({c.task for c in claims})}}).to_list()
     deadlines = await Deadline.find_all().to_list()

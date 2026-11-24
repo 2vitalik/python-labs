@@ -93,8 +93,8 @@ export default {
       { key: 'claims', type: 'number', title: 'Заявок у «Моїй грі»', short: '📋', fam: 'claims', get: (s) => s.game.claims },
       { key: 'waiting', type: 'number', title: 'Заявок чекають вердикту', short: '⏳', fam: 'claims', get: (s) => s.game.waiting },
       { key: 'coins', type: 'text', title: 'Монетки за заявками', short: '🪙', fam: 'coins', get: (s) => coins(s.game.coins) },
-      { key: 'wood', type: 'number', title: 'Заявлено, у 🌱', short: '🌱', fam: 'coins', get: (s) => s.game.wood_claimed },
-      { key: 'wood_ok', type: 'number', title: 'Зараховано, у 🌱', short: '🌱✓', fam: 'coins', get: (s) => s.game.wood_accepted },
+      { key: 'wood', type: 'number', title: 'Заявлено, у ☘️', short: '☘️', fam: 'coins', get: (s) => s.game.wood_claimed },
+      { key: 'wood_ok', type: 'number', title: 'Зараховано, у ☘️', short: '☘️✓', fam: 'coins', get: (s) => s.game.wood_accepted },
     ],
   },
 }

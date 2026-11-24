@@ -46,13 +46,13 @@ check("scale: a point of a band costs one coin of its kind", SCALE == [(0, 50), 
 check("grade: the points and between them", [grade(w) for w in (0, 10, 20, 50, 80, 140, 248, 424, 999)] == [50, 55, 60, 67.5, 75, 82.5, 93, 100, 100])
 check("gold: over 85 counts by the gold cards", [grade(200, n) for n in range(6)] == [85, 86.25, 87.5, 88.75, 90, 90])
 check("gold: up to 85 nothing is cut", grade(160, 0) == 85 and grade(100, 0) == 77.5)
-check("a wallet: 🌱 and gold cards", wood({"tin": 3, "gold": 2, "crown": 1}) == 70 and gold({"tin": 3, "gold": 2, "crown": 1}) == 3 and gold({}) == 0)
+check("a wallet: ☘️ and gold cards", wood({"tin": 3, "gold": 2, "crown": 1}) == 70 and gold({"tin": 3, "gold": 2, "crown": 1}) == 3 and gold({}) == 0)
 
 WOOD = {"wood": 1, "tin": 2, "bronze": 4, "silver": 8, "gold": 16, "crown": 32}
 
 
 def worth(*slugs):
-    """What these cards give together in 🌱 — at the catalog's prices of the day."""
+    """What these cards give together in ☘️ — at the catalog's prices of the day."""
     return sum(WOOD[t["coin"]] * t["amount"] for t in db.tasks.find({"slug": {"$in": list(slugs)}}))
 
 

@@ -15,7 +15,7 @@ const p = defineProps({ task: Object, can: Boolean })
 const open = ref(false)
 const amount = ref(1)
 watch(open, (on) => on && (amount.value = p.task.amount))
-// the form's hint «ціна — час …: 🌱 до пів години · 📎 близько години · …» — its words over the list, the times by the emoji
+// the form's hint «ціна — час …: ☘️ до пів години · 🌳 близько години · …» — its words over the list, the times by the emoji
 const [cap, times] = TIPS.coin.split(': ')
 const time = Object.fromEntries(times.split(' · ').map((s) => [s.slice(0, s.indexOf(' ')), s.slice(s.indexOf(' ') + 1)]))
 const coins = [{ key: '', icon: '—', title: 'без монетки' },

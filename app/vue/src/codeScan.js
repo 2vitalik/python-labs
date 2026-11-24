@@ -19,7 +19,7 @@ export function byLab(rows) {
   return labs.map((lab) => ({ lab, label: labLabel(lab), rows: rows.filter((r) => (r.lab || 0) === lab) }))
 }
 
-// {coin: amount} of the rows — the grade's woodOf turns it into 🌱
+// {coin: amount} of the rows — the grade's woodOf turns it into ☘️
 export const coinsOf = (rows) => rows.reduce((s, r) => ({ ...s, [r.coin]: (s[r.coin] || 0) + (r.amount ?? 1) }), {})
 
 // the answer of GET /api/my/scan + the game's claims → what the panel shows; `rank` — the order the panel first showed

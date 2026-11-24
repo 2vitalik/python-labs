@@ -30,8 +30,9 @@ export const aliasesOf = (task, ru = true) => {
 
 export const KLASSES = { avatar: 'аватарна', cursor: 'курсорна', figure: 'фігурна', puzzle: 'пазли-розмітки' }
 export const AXES = { field: 'Поле', time: 'Час', opponent: 'Суперник', info: 'Інформація', random: 'Випадковість', goal: 'Мета' }
-export const COINS = { wood: '🌱', tin: '📎', bronze: '🥉', silver: '🥈', gold: '🥇', crown: '👑' }
-export const COIN_NAMES = { wood: 'деревʼяна', tin: 'оловʼяна', bronze: 'бронзова', silver: 'срібна', gold: 'золота', crown: 'корона' }
+// wood and tin are the keys of «деревʼяна» and «оловʼяна»; since T414 they are the leaf and the tree
+export const COINS = { wood: '☘️', tin: '🌳', bronze: '🥉', silver: '🥈', gold: '🥇', crown: '👑' }
+export const COIN_NAMES = { wood: 'листочок', tin: 'деревце', bronze: 'бронзова', silver: 'срібна', gold: 'золота', crown: 'корона' }
 export const COIN_ORDER = ['crown', 'gold', 'silver', 'bronze', 'tin', 'wood']
 export const STATUSES = { draft: 'чернетка', active: 'активне', archived: 'архів' }
 export const CLAIM_STATUSES = { claimed: 'заявлено', accepted: 'зараховано', returned: 'повернуто' }

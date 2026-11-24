@@ -1,6 +1,6 @@
 """Coins → a grade, as the page «Бали» announces it (grading T395). Coins double from kind to kind, so a wallet is one
-number in the cheapest of them — 🌱. The scale is bands: within a band a grade point costs one coin of the band's kind
-(50–60 — 📎 … 96–100 — 👑), so every next band is twice as dear. Who sees the grade is the site's `GRADE_SCALE`."""
+number in the cheapest of them — ☘️. The scale is bands: within a band a grade point costs one coin of the band's kind
+(50–60 — 🌳 … 96–100 — 👑), so every next band is twice as dear. Who sees the grade is the site's `GRADE_SCALE`."""
 WOOD = {"wood": 1, "tin": 2, "bronze": 4, "silver": 8, "gold": 16, "crown": 32}
 BANDS = [(50, "tin"), (60, "bronze"), (75, "silver"), (90, "gold"), (96, "crown")]  # from this grade on a point costs one such coin
 TOP = 100
@@ -10,7 +10,7 @@ SINCE = 3  # the pace is measured from this lab's deadline on: the cards came to
 
 
 def points() -> list[tuple[int, int]]:
-    """The scale as (🌱, grade) points, straight lines between them."""
+    """The scale as (☘️, grade) points, straight lines between them."""
     out, w = [], 0
     for (g, coin), g1 in zip(BANDS, [g for g, _ in BANDS[1:]] + [TOP]):
         out.append((w, g))
@@ -22,7 +22,7 @@ SCALE = points()  # (0, 50) · (20, 60) · (80, 75) · (200, 90) · (296, 96) ·
 
 
 def wood(coins: dict) -> float:
-    """A wallet {coin: amount} in 🌱."""
+    """A wallet {coin: amount} in ☘️."""
     return round(sum(n * WOOD.get(c, 0) for c, n in coins.items()), 1)
 
 
@@ -32,7 +32,7 @@ def gold(coins: dict) -> int:
 
 
 def grade(w: float, golden: int = GOLD["cards"]) -> float:
-    """What 🌱 give by the scale; under 60 it is not a grade yet."""
+    """What ☘️ give by the scale; under 60 it is not a grade yet."""
     g = next((g0 + (g1 - g0) * (w - w0) / (w1 - w0) for (w0, g0), (w1, g1) in zip(SCALE, SCALE[1:]) if w < w1), TOP)
     over = GOLD["over"]
     return g if g <= over else over + (g - over) * min(golden, GOLD["cards"]) / GOLD["cards"]

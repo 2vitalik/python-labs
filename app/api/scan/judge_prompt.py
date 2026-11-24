@@ -26,7 +26,7 @@ def schema() -> dict:
 
 
 def texts(x) -> dict[str, str]:
-    """slug → «🌱 Назва #lab1 — опис» from the snapshot's nesting: zones, subzones, families with children."""
+    """slug → «☘️ Назва #lab1 — опис» from the snapshot's nesting: zones, subzones, families with children."""
     if isinstance(x, list):
         return {k: v for i in x for k, v in texts(i).items()}
     if isinstance(x, dict):

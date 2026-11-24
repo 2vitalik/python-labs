@@ -138,7 +138,7 @@ with TestClient(main.app) as c:
         c.put(f"/api/students/stud/claims/{cid}", json={"status": "accepted"})
     check("accepted: 4 of 12 take the dearest places → 3 + ½", coins("accepted").get("silver") == 3.5, coins("accepted"))
     me = next(r for r in c.get("/api/students").json() if r.get("game", {}).get("title") == "Сходинки")
-    check("the students' table: the same coins, 🌱 by them", me["game"]["coins"].get("silver") == 8
+    check("the students' table: the same coins, ☘️ by them", me["game"]["coins"].get("silver") == 8
           and me["game"]["coins_accepted"]["silver"] == 3.5 and me["game"]["wood_accepted"] == 28, me["game"])
 
     with tempfile.TemporaryDirectory() as tmp:

@@ -20,11 +20,11 @@ const rows = computed(() => {
     const part = r.lab / labs, row = { ...r, part: PARTS[labs]?.[r.lab - 1] || `${r.lab}/${labs}` }
     const share = row.part === 'усе' ? 'весь семестр' : `${row.part} семестру`
     if (r.past && !r.wood) return { ...row, had: '—', none: 'монеток ще не було' }  // the cards came to the site late — not a pace of nothing
-    if (r.past) return { ...row, had: fmt(r.wood), pace: gradeText(paceOf(r.wood, r.gold, r.lab)), hint: `${fmt(r.wood)} 🌱 на ${share}` }
+    if (r.past) return { ...row, had: fmt(r.wood), pace: gradeText(paceOf(r.wood, r.gold, r.lab)), hint: `${fmt(r.wood)} ☘️ на ${share}` }
     if (r.lab !== ahead) return row
     const next = nextWords(now, gold, part, true)
     return { ...row, ahead: true, had: fmt(now), pace: gradeText(paceOf(now, gold, r.lab)),
-             hint: `${fmt(now)} 🌱 на ${share}` + (next ? `\n${next}` : '') }
+             hint: `${fmt(now)} ☘️ на ${share}` + (next ? `\n${next}` : '') }
   })
 })
 </script>
@@ -35,7 +35,7 @@ const rows = computed(() => {
       <thead><tr>
         <th>дедлайн</th>
         <th v-hint="'Яку частку монеток семестру має гаманець «у темпі» на цей дедлайн'">частка</th>
-        <th v-hint="'Заявлено на момент дедлайну; у рядку найближчого дедлайну — зараз'">зібрано 🌱</th>
+        <th v-hint="'Заявлено на момент дедлайну; у рядку найближчого дедлайну — зараз'">зібрано ☘️</th>
         <th v-hint="'До якої оцінки веде такий темп: стільки ж монеток за кожну наступну лабу'">темп</th>
       </tr></thead>
       <tbody>

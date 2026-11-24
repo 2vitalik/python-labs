@@ -23,7 +23,7 @@ const how = computed(() => (s.why === 'defense' ? `Після захисту (в
 
 <template>
   <div class="ssum">
-    <span class="nums">знайдено {{ n.full }} · частково {{ n.part }} · ще не в грі {{ n.fresh + n.doubt }}<span v-if="wood" class="coins"> (+{{ wood }} 🌱)</span></span>
+    <span class="nums">знайдено {{ n.full }} · частково {{ n.part }} · ще не в грі {{ n.fresh + n.doubt }}<span v-if="wood" class="coins"> (+{{ wood }} ☘️)</span></span>
     <span v-if="s.quick" v-hint="tip" class="ms-auto">
       <button type="button" class="btn btn-sm btn-add" :disabled="!!off || s.busy" @click="s.add(view.fresh)"><Icon name="plus" /> Додати всі{{ n.fresh ? ` ${n.fresh}` : '' }}</button>
     </span>
