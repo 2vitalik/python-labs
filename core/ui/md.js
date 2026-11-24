@@ -6,8 +6,10 @@ import { ANCHOR, headingId } from './headings.js'
 import { iconHtml } from './iconHtml.js'
 
 // guide markdown: `{#id}` anchors, a link icon (+ a pencil for the editor) on headings, emoji callouts, ```field grids,
-// responsive tables, external links in new tabs, `<!-- drafts -->` marked
+// responsive tables — a short cell keeps its line (T415: «☘️ листочок», «+ 60 = 80 ☘️»; the long neighbour wraps instead) —
+// external links in new tabs, `<!-- drafts -->` marked
 const SPAN = /<span id="([\w-]+)" class="anchor"><\/span>\s*/
+const SHORT = 16  // characters of a table cell's text
 const isEmoji = (html) => /^<p>\s*\p{Extended_Pictographic}/u.test(html)
 
 let prefix = ''
@@ -32,6 +34,11 @@ const md = new Marked({
     },
     code({ text, lang }) {
       return lang === 'field' ? fieldHtml(text) : false
+    },
+    tablecell({ tokens, header, align }) {
+      const html = this.parser.parseInline(tokens), tag = header ? 'th' : 'td'
+      const short = !header && [...html.replace(/<[^>]+>/g, '')].length <= SHORT
+      return `<${tag}${align ? ` align="${align}"` : ''}${short ? ' class="text-nowrap"' : ''}>${html}</${tag}>\n`
     },
     link({ href, title, tokens }) {
       const text = this.parser.parseInline(tokens)
