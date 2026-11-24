@@ -9,7 +9,7 @@ entities:
   - title: Сонце
     role: resource
     description: "Падає з неба й від соняшника; клік — +25 сонць, не зібране зникає"
-    stats: [{key: value, label: сонць, value: "25"}, {key: duration, value: "80"}]
+    stats: [{key: duration, value: "80"}]
   - title: Панель насінин
     role: supply
     description: "Насінини рослин угорі екрана з ціною: обрав насінину, клікнув по вільній клітині — посадив; після посадки насінина якийсь час відкочується. У класиці перед рівнем обирають 6 насінин (слотів до 10)"
@@ -22,7 +22,6 @@ entities:
     role: ally
     description: "Стріляє горошиною вперед по своєму ряду, коли там є зомбі"
     stats: [{key: cost, label: ціна, value: "100", unit: сонць}, {key: hp, value: "6"}, {key: cooldown, value: "14"}]
-    claims: [{slug: coverage-area, params: {shape: line}}]
   - title: Горіх
     role: ally
     description: "Стіна з великим HP: зомбі довго його гризуть, поки стрільці бʼють"
@@ -102,6 +101,7 @@ rules:
     cond: [{kind: counter, name: хвиля, op: ">=", n: 5}]
     then: [{kind: win}, {kind: window, window: Кінець гри}]
     note: "відбито фінальну хвилю"
+    claims: [survive-waves]
 windows:
   - title: Головне меню
     task: main-menu

@@ -53,11 +53,10 @@ rules:
   - when: {kind: level_start}
     then: [{kind: spawn_at, entity: Пакман, where: "стартова клітина під будиночком"}, {kind: spawn_at, entity: Привид, where: "Будиночок привидів"}]
     note: "Blinky стартує над дверима будиночка, решта — всередині; READY! — і гра пішла"
-    claims: [spawn-points]
-  - when: {kind: contact, a: Пакман, b: Точка}
+  - when: {kind: enter, a: Пакман, b: Точка}
     then: [{kind: disappear, a: "@b"}, {kind: score, n: 10}]
-    claims: [event-points]
-  - when: {kind: contact, a: Пакман, b: Енерджайзер}
+    claims: [item-pickup, event-points]
+  - when: {kind: enter, a: Пакман, b: Енерджайзер}
     then:
       - {kind: disappear, a: "@b"}
       - {kind: score, n: 50}
@@ -65,7 +64,7 @@ rules:
       - {kind: face, a: Привид, dir: back}
       - {kind: multiplier, k: 1}
     note: "6 с на 1-му рівні, далі коротше, з 19-го — лише розворот; коли переляк мине, привид продовжує свій режим без розвороту, за 2 с до кінця блимає"
-    claims: [temporary-modes]
+    claims: [item-pickup, temporary-modes]
   - when: {kind: contact, a: Пакман, b: Привид}
     cond: [{kind: state, a: "@b", s: переляк}]
     then: [{kind: set_state, a: "@b", s: зʼїдений}, {kind: score, n: 200}, {kind: multiplier, k: 2}]
@@ -110,9 +109,10 @@ rules:
   - when: {kind: counter, name: "зʼїдено точок", op: "==", n: 70}
     then: [{kind: spawn_at, entity: Фрукт, where: "під будиночком"}]
     note: "і вдруге після 170-ї точки"
-  - when: {kind: contact, a: Пакман, b: Фрукт}
+  - when: {kind: enter, a: Пакман, b: Фрукт}
     then: [{kind: disappear, a: "@b"}, {kind: score, n: 100}]
     note: "вишні 100 на 1-му рівні, ключ 5000 з 13-го"
+    claims: [item-pickup]
   - when: {kind: counter, name: "очки", op: ">=", n: 10000}
     then: [{kind: lives, n: 1}]
     note: "один раз за гру (?); поріг — налаштування автомата: 10 000 / 15 000 / 20 000 / нема"
@@ -144,7 +144,7 @@ windows:
     description: "Лабіринт; згори 1UP і HIGH SCORE, знизу життя й фрукти останніх рівнів; READY! на старті"
     claims: [status-panel, mode-indicator]
   - title: Інтермісія
-    task: custom-window
+    task: cutscene
     description: "Короткий мультфільм з Пакманом і Blinky між рівнями"
   - title: Кінець гри
     task: end-screen

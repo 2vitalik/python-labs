@@ -77,18 +77,19 @@ rules:
   - when: {kind: contact, a: Ворог, b: Бомбермен}
     then: [{kind: lives, n: -1}, {kind: restart}]
     claims: [touch-death]
-  - when: {kind: contact, a: Бомбермен, b: Бонус-бомба}
+  - when: {kind: enter, a: Бомбермен, b: Бонус-бомба}
     then: [{kind: disappear, a: "@b"}, {kind: counter, name: "бомб одночасно", n: 1}]
-    claims: [in-round-upgrades]
-  - when: {kind: contact, a: Бомбермен, b: Бонус-вогонь}
+    claims: [item-pickup, in-round-upgrades]
+  - when: {kind: enter, a: Бомбермен, b: Бонус-вогонь}
     then: [{kind: disappear, a: "@b"}, {kind: counter, name: "дальність вогню", n: 1}]
+    claims: [item-pickup]
   - when: {kind: contact, a: Вогонь, b: Вихід}
     then: [{kind: spawn_at, entity: Ворог, where: "з дверей виходу"}]
     note: "кара за підрив дверей: кілька (?) сильніших ворогів, двері лишаються"
   - when: {kind: all_gone, a: Ворог}
     then: [{kind: set_state, a: Вихід, s: відкритий}, {kind: sound, text: "дзвін"}]
     claims: [destroy-all-enemies]
-  - when: {kind: contact, a: Бомбермен, b: Вихід}
+  - when: {kind: enter, a: Бомбермен, b: Вихід}
     cond: [{kind: state, a: "@b", s: відкритий}]
     then: [{kind: next_level}, {kind: lives, n: 1}]
     note: "50 етапів; після кожного 5-го — бонус-етап"
@@ -128,7 +129,7 @@ windows:
     items:
       - {title: Грати, window: Етап}
   - title: Етап
-    task: custom-window
+    task: level-intro
     description: "Заставка STAGE N перед кожним етапом, BONUS STAGE — після кожного 5-го"
   - title: Гра
     task: game-screen

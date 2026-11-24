@@ -10,7 +10,7 @@ entities:
   - title: Бігун
     role: player
     description: "Бігає, лазить драбинами, висить на перекладині, копає яму в цеглі зліва або справа знизу; стрибати й вилазити з ями не може; без опори падає, падіння з будь-якої висоти безпечне"
-    stats: [{key: lives, value: "5"}, {key: speed, value: "1"}]
+    stats: [{key: lives, value: "5"}]
     states: [біжить, на драбині, висить, падає]
   - title: Вартовий
     role: enemy
@@ -20,7 +20,6 @@ entities:
   - title: Золото
     role: pickup
     description: "Злиток: збирає бігун; вартовий може підняти й кинути у ямі"
-    stats: [{key: value, value: "250"}]
   - title: Цегла
     role: terrain
     description: "Підлога, яку можна прокопати збоку-знизу від бігуна; яма за кілька секунд заростає і вбиває того, хто в ній"
@@ -87,9 +86,10 @@ rules:
   - when: {kind: input, action: вниз, a: Бігун}
     cond: [{kind: state, a: "@a", s: висить}]
     then: [{kind: clear_state, a: "@a", s: висить}, {kind: fall, a: "@a"}]
-  - when: {kind: contact, a: Бігун, b: Золото}
+  - when: {kind: enter, a: Бігун, b: Золото}
     then: [{kind: disappear, a: "@b"}, {kind: counter, name: золота лишилось, n: -1}, {kind: score, n: 250}]
-  - when: {kind: contact, a: Вартовий, b: Золото}
+    claims: [item-pickup]
+  - when: {kind: enter, a: Вартовий, b: Золото}
     cond: [{kind: has, a: "@a", item: Золото, not: true}]
     then: [{kind: pickup, a: "@a", item: "@b"}]
     note: "злиток у вартового невидимий"
@@ -155,3 +155,4 @@ levels:
     mode: file
     count: "без ліміту (?)"
     claims: [editor-palette, editor-playtest]
+claims: [game-pause]

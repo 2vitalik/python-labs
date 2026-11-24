@@ -100,7 +100,7 @@ windows:
   - title: Сапер
     task: game-screen
     description: "Зверху — лічильник мін (міни − прапорці), смайлик, таймер секунд до 999"
-    claims: [goal-counter, status-panel, face-button]
+    claims: [goal-counter, face-button]
   - title: Кінець гри
     task: end-screen
     description: "Windows 7: поразка — Exit / Restart this game / Play again; перемога — час, рекорд, статистика"
@@ -109,7 +109,7 @@ windows:
       - {title: Restart this game, task: restart-level}
       - {title: Exit}
   - title: Новий рекорд
-    task: custom-window
+    task: name-entry
     description: "«You have the fastest time for … level. Please enter your name.»"
     items:
       - {title: OK, window: Рекорди}

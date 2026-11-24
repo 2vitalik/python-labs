@@ -10,7 +10,7 @@ entities:
   - title: Рокфорд
     role: player
     description: "Шукач алмазів: ходить у 4 напрямки (діагональ → горизонталь), прокопує пісок, штовхає камінь убік; кнопка + напрямок — взяти сусідню клітину, не рухаючись"
-    stats: [{key: lives, value: "3"}, {key: speed, value: "1"}]
+    stats: [{key: lives, value: "3"}]
   - title: Пісок
     role: terrain
     description: "Земля печери: Рокфорд проходить крізь неї, лишаючи порожнечу; камінь на піску лежить, вороги в пісок не заходять"
@@ -21,7 +21,6 @@ entities:
   - title: Алмаз
     role: pickup
     description: "Фізика як у каменя, падаючий теж вбиває; збирається навіть у падінні"
-    stats: [{key: value, value: "10"}]
     states: [лежить, падає]
   - title: Стіна
     role: static
@@ -33,11 +32,9 @@ entities:
   - title: Світлячок
     role: enemy
     description: "Ходить уздовж краю порожнечі, тримаючись лівого боку (старт — ліворуч); поруч із Рокфордом вибухає 3×3 у порожнечу"
-    stats: [{key: speed, value: "1"}]
   - title: Метелик
     role: enemy
     description: "Дзеркальний світлячку: тримається правого боку; вибухає 3×3 у 9 алмазів"
-    stats: [{key: speed, value: "1"}]
   - title: Амеба
     role: hazard
     description: "Росте у порожнечу й пісок у випадковий бік; завелика — стає камінням, задушена — алмазами"
@@ -60,9 +57,10 @@ rules:
     then: [{kind: push, a: "@b"}]
     note: "лише вбік, клітина за каменем вільна; шанс 1/8 на кожен тік спроби; вертикально камінь не штовхається"
     claims: [push-object]
-  - when: {kind: contact, a: Рокфорд, b: Алмаз}
+  - when: {kind: enter, a: Рокфорд, b: Алмаз}
     then: [{kind: disappear, a: "@b"}, {kind: counter, name: алмази, n: 1}, {kind: score, n: 10}]
     note: "після квоти алмаз дає 15 очок"
+    claims: [item-pickup]
   - when: {kind: tick}
     cond: [{kind: free, cell: under}]
     then: [{kind: fall, a: Камінь}, {kind: fall, a: Алмаз}]
@@ -96,7 +94,7 @@ rules:
     cond: [{kind: state, a: "@a", s: падає}, {kind: state, a: "@b", s: вичерпана, not: true}]
     then: [{kind: set_state, a: "@b", s: працює}, {kind: disappear, a: "@a"}, {kind: spawn_at, entity: Алмаз, where: "2 клітини нижче стіни, якщо вільно"}]
     note: "алмаз дзеркально стає каменем; час роботи — параметр печери"
-    claims: [cell-transform]
+    claims: [magic-wall-timer]
   - when: {kind: rng, p: 3}
     then: [{kind: grow, a: Амеба, n: 1}]
     note: "4/128 у випадкову сусідню порожнечу чи пісок; після повільної фази — 4/16"
@@ -133,7 +131,7 @@ windows:
       - {title: "Рівень 1–5", task: difficulty-levels}
       - {title: "Гравців 1 / 2", task: hot-seat}
   - title: Картка печери
-    task: custom-window
+    task: level-intro
     description: "«Player 1, 3 men, Cave A» перед стартом печери"
     items:
       - {title: Старт, window: Печера}
@@ -159,3 +157,4 @@ levels:
     count: "4"
     size: "один екран"
     description: "Бонусні логічні мініпечери на один екран — після печер D, H, L і P"
+claims: [game-pause]

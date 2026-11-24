@@ -4,7 +4,7 @@ field:
   topology: square
   view: top-down
   time: [realtime]
-  control: [click-cell]
+  control: [cursor, click-cell]
 entities:
   - title: Курсор
     role: player
@@ -14,7 +14,6 @@ entities:
     role: object
     icon: "🔵"
     description: "🔵 Летить сам по прямій, клітина за тік: від стіни — назад, від щита — на 90°"
-    stats: [{key: speed, value: "1"}]
   - title: Енергетична кулька
     role: pickup
     icon: "🟠"

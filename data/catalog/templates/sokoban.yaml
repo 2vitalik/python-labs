@@ -4,7 +4,7 @@ field:
   topology: square
   view: top-down
   time: [turn]
-  control: [direct, click-cell]
+  control: [direct, indirect]
   layers: [підлога, обʼєкти]
 entities:
   - title: Комірник

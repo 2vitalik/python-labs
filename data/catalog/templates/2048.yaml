@@ -92,7 +92,7 @@ windows:
       - {title: Try again, task: restart-level}
   - title: Як грати
     task: help-window
-    description: "В оригіналі — текст під полем: стрілки рухають усі плитки, дві однакові зливаються в одну"
+    description: "Як у клонах: окреме вікно з меню — стрілки рухають усі плитки, дві однакові зливаються в одну; «До гри» вертає назад. В оригіналі вікна нема — ті самі правила текстом під полем"
     items:
       - {title: До гри, window: Гра}
 levels:
@@ -105,4 +105,5 @@ claims:
   - swipe-gestures
   - movement-animation
   - score-records
+  - save-single-slot
   - save-autosave

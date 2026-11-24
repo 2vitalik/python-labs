@@ -50,7 +50,7 @@ rules:
   - when: {kind: enter, a: Гравець, b: Пастка}
     then: [{kind: set_state, a: "@a", s: загинув}, {kind: lose}, {kind: counter, name: смертей, n: 1}]
     note: "фатальний хід можна скасувати й грати далі; лічильник смертей лишається"
-    claims: [touch-death]
+    claims: [environment-death]
   - when: {kind: all_gone, a: Приз}
     cond: [{kind: state, a: Гравець, s: загинув, not: true}]
     then: [{kind: win}, {kind: message, text: "COMPLETED!"}]

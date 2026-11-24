@@ -50,6 +50,10 @@ rules:
     then: [{kind: face, a: "@a", dir: up}, {kind: move, a: "@a", dir: up}]
     note: "так само ↓ ← →: спершу розворот іконки, далі рух"
     claims: [move-4dir]
+  - when: {kind: contact, a: Танк гравця, b: Цегляна стіна}
+    then: [{kind: block}]
+    note: "так само Сталева стіна; ворожий танк теж не проїжджає — вперся й повертає (правило «вперся» нижче); куля не блокується — її правила нижче"
+    claims: [impassable-cells]
   - when: {kind: input, action: постріл, a: Танк гравця}
     then: [{kind: spawn, entity: Куля, cell: ahead}]
     note: "своя куля на полі одна (з другою зіркою — дві)"
@@ -63,7 +67,6 @@ rules:
   - when: {kind: contact, a: Куля, b: Сталева стіна}
     then: [{kind: disappear, a: "@a"}]
     note: "куля танка з трьома зірками руйнує й сталь"
-    claims: [impassable-cells]
   - when: {kind: contact, a: Куля, b: Куля}
     then: [{kind: disappear, a: "@both"}]
     note: "зустрічні кулі гасять одна одну"
@@ -89,7 +92,7 @@ rules:
     claims: [line-of-sight-attack]
   - when: {kind: blocked, a: Ворожий танк}
     then: [{kind: face, a: "@a", dir: random}]
-    claims: [random-walk]
+    claims: [{slug: turn-when-blocked, params: {turn: random}}]
   - when: {kind: timer, every: 20}
     cond: [{kind: counter, name: ворогів у запасі, op: ">", n: 0}]
     then: [{kind: spawn_at, entity: Ворожий танк, where: "по черзі в одній із 3 точок угорі"}, {kind: counter, name: ворогів у запасі, n: -1}]
@@ -99,14 +102,16 @@ rules:
     cond: [{kind: counter, name: ворогів у запасі, op: "==", n: 0}]
     then: [{kind: window, window: Підсумок}, {kind: next_level}]
     claims: [destroy-all-enemies]
-  - when: {kind: contact, a: Танк гравця, b: Шолом}
+  - when: {kind: enter, a: Танк гравця, b: Шолом}
     then: [{kind: disappear, a: "@b"}, {kind: set_state, a: "@a", s: зі щитом, dur: 200}, {kind: score, n: 500}]
-    claims: [temporary-modes]
-  - when: {kind: contact, a: Танк гравця, b: Годинник}
+    claims: [item-pickup, temporary-modes]
+  - when: {kind: enter, a: Танк гравця, b: Годинник}
     then: [{kind: disappear, a: "@b"}, {kind: stun, a: Ворожий танк, n: 200}, {kind: score, n: 500}]
-  - when: {kind: contact, a: Танк гравця, b: Зірка}
+    claims: [item-pickup]
+  - when: {kind: enter, a: Танк гравця, b: Зірка}
     then: [{kind: disappear, a: "@b"}, {kind: set_state, a: "@a", s: посилений}, {kind: score, n: 500}]
     note: "3 ступені: швидша куля → дві кулі → куля пробиває сталь"
+    claims: [item-pickup]
   - when: {kind: counter, name: життя, op: "==", n: 0}
     then: [{kind: lose}, {kind: window, window: Підсумок}]
     claims: [player-death]
@@ -157,3 +162,4 @@ levels:
     size: "13×13"
     description: "Construction: порожнє поле з орлом, курсором розставити цеглу, сталь, воду, ліс і лід; зібрана мапа грається з титулу; зберегти на касету — лише у Famicom-версії з Data Recorder (?)"
     claims: [in-game-editor]
+claims: [game-pause]

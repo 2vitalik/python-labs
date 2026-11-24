@@ -89,16 +89,15 @@ rules:
   - when: {kind: timer, every: 100}
     then: [{kind: spawn_at, entity: Муха, where: "порожній будиночок"}]
     note: "період (?) — у джерелах нема"
-  - when: {kind: contact, a: Жабка, b: Муха}
+  - when: {kind: enter, a: Жабка, b: Муха}
     then: [{kind: disappear, a: "@b"}, {kind: score, n: 200}]
-    claims: [event-points]
+    claims: [item-pickup, event-points]
   - when: {kind: all_on, a: Жабка, b: Будиночок}
     then: [{kind: score, n: 1000}, {kind: next_level}]
     note: "усі 5 будиночків зайняті"
   - when: {kind: counter, name: "рівень", op: ">", n: 1}
     then: [{kind: custom, text: "смуги швидшають, небезпек більше"}]
     note: "на скільки швидше з кожним рівнем — у джерелах числа нема; після 5-го рівня — коротке полегшення, далі знову важче"
-    claims: [progress-acceleration]
   - when: {kind: counter, name: "час", op: "==", n: 0}
     then: [{kind: lives, n: -1}, {kind: respawn, a: Жабка, where: "старт"}]
     note: "30 с на одну жабку"
@@ -137,4 +136,4 @@ levels:
     mode: hand
     count: "без ліміту"
     stats: [{key: будиночків, value: "5"}]
-    claims: [sequential-levels]
+    claims: [level-param-ramp]

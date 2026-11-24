@@ -132,7 +132,7 @@ rules:
   - when: {kind: input, action: постріл, a: Танк гравця}
     then: [{kind: spawn, entity: Куля, cell: ahead}]
     claims: [{slug: projectile-shot, status: accepted, verdict: "Куля летить окремою сутністю — як треба"}]
-  - when: {kind: contact, a: Танк гравця, b: Шолом}
+  - when: {kind: enter, a: Танк гравця, b: Шолом}
     then: [{kind: disappear, a: "@b"}, {kind: set_state, a: "@a", s: зі щитом, dur: 200}, {kind: score, n: 500}]
     claims: [{slug: temporary-modes, status: returned, verdict: "Щит не знімається, коли таймер вийшов"}]
   - when: {kind: contact, a: Куля, b: База}

@@ -40,7 +40,7 @@ rules:
   - when: {kind: enter, a: Гравець, b: Ключ}
     then: [{kind: disappear, a: "@b"}, {kind: counter, name: ключів, n: 1}, {kind: transform, a: Двері, into: Ефект відкриття}]
     note: "відчиняються двері цього ключа — одразу при зборі, як у прикладі курсу; інші способи: при підході з ключем або окремою дією «застосувати»"
-    claims: [key-and-door]
+    claims: [item-pickup, key-and-door]
   - when: {kind: all_gone, a: Ключ}
     then: [{kind: set_state, a: Вихід, s: відчинений}, {kind: message, text: "Вихід відчинено!"}]
   - when: {kind: contact, a: Гравець, b: Вихід}

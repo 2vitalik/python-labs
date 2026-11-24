@@ -40,7 +40,6 @@ rules:
   - when: {kind: level_start}
     then: [{kind: spawn, entity: Міна, cell: any}, {kind: spawn_at, entity: Сапер, where: "прохід унизу"}]
     note: "міни — у випадкові вільні клітини, з кожним рівнем їх більше"
-    claims: [spawn-random-cell]
   - when: {kind: input, action: "↑", a: Сапер}
     then: [{kind: move, a: "@a", dir: up}, {kind: set_cell, cell: behind, type: Слід}, {kind: set_value, a: "@a", v: "кількість мін у 4 сусідніх клітинах"}]
     note: "так само ↓ ← →; з 6-го рівня Слід не лишається"
@@ -51,7 +50,7 @@ rules:
   - when: {kind: enter, a: Сапер, b: Міна}
     then: [{kind: lose}, {kind: window, window: Кінець рівня}]
     note: "миттєва смерть, далі — повтор проходження"
-    claims: [touch-death, player-death]
+    claims: [environment-death]
   - when: {kind: enter, a: Сапер, b: Панночка}
     then: [{kind: pickup, a: "@a", item: "@b"}]
     note: "Сапер веде її з собою до виходу"
@@ -91,6 +90,7 @@ rules:
     note: "крок за кроком тим самим шляхом, яким ішов Сапер"
   - when: {kind: contact, a: Жук, b: Сапер}
     then: [{kind: lose}, {kind: window, window: Кінець рівня}]
+    claims: [touch-death]
 windows:
   - title: Головне меню
     task: main-menu
@@ -127,5 +127,6 @@ levels:
     description: "Слід за спиною більше не лишається — безпечний шлях назад треба памʼятати; що нового на 7-му і 8-му — (?); на 9-му — полонений Біл-черв'як: урятувати — пройти гру"
 claims:
   - sequential-levels
+  - random-placement
   - level-unlock
   - replay
