@@ -6,14 +6,14 @@ field:
   grid: [grid-square]
   view: [view-top-down, view-side]
   time: [time-turn, time-realtime, time-static]
-  control: [control-direct, control-click-cell]
+  control: [control-direct, control-click-cell, control-typed, control-cursor]
 entities:
   roles: [role-object, role-piece, role-player, role-static, role-pickup, role-terrain, role-enemy, role-hazard, role-mark, role-gate, role-zone]
   params: [stat-hp, stat-lives, stat-speed, stat-value, stat-count]
-  move: [move-4dir, random-walk]
+  move: [move-4dir, move-8dir, move-auto, random-walk]
   legality: [impassable-cells]
   interact: [item-pickup]
-  death: [touch-death]
+  death: [touch-death, environment-death]
 game-logic:
   win: [collect-all, reach-exit]
   lose: [player-death]
@@ -26,7 +26,6 @@ levels:
 interface:
   hud: [status-panel, goal-counter]
   menus: [main-menu, pause-menu, level-select, end-screen, game-screen, help-window, custom-window]
-  results: [profile-stats]
 code:
   labs: [lab1-field-output, lab2-grid-matrix, lab3-classes, lab4-package, lab5-score-server, lab1-read-key, lab2-cell-dict, lab3-base-class, lab4-type-hints, lab5-database, lab1-move-player, lab2-direction-tuples, lab3-init-str, lab4-closures, lab5-jinja-page, lab1-cell-check, lab2-save-text, lab3-underscores, lab4-decorator, lab5-level-api, lab1-game-loop, lab2-string-methods, lab3-eq-hash, lab4-with-files, lab5-routers-tests, lab1-own-functions, lab2-slices-comprehensions, lab3-container-methods, lab4-parametrize, lab5-deploy, lab1-data-types, lab2-unpacking, lab3-property, lab4-sequence-slices, lab5-player-profile, lab1-conditions, lab2-sets, lab3-mixins, lab1-loops, lab2-dict-tricks, lab3-classmethods, lab1-function-params, lab2-binary-save, lab1-scope]
   architecture: [logic-render-split]
