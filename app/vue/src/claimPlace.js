@@ -2,7 +2,8 @@ import { iconOf, kidsOf, kindOf } from './catalog.js'
 import { sentence } from './rules.js'
 import { HEADS, ZONES } from './sections.js'
 
-const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
+// by signs, not UTF-16 units: a cut through the middle of an emoji leaves half of it
+const cut = (s, n, signs = Array.from(s)) => (signs.length > n ? `${signs.slice(0, n - 1).join('')}…` : s)
 
 // what a claim is anchored to: { id — where «show me» jumps, text — the anchor in words }; null — a card about the game
 // as a whole: it lies in its category's section and has no anchor to name

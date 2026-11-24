@@ -103,6 +103,8 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
 .lnk:hover, .where:hover { color: var(--bs-body-color); }
 .end { display: inline-flex; align-items: baseline; gap: .4rem; margin-left: auto; }
 .where { max-width: 14rem; overflow: hidden; font-size: .74rem; text-overflow: ellipsis; white-space: nowrap; }
+/* on a phone the place gives way to the card's name: «Пра…» beside a whole «правило: …» names nothing */
+@media (max-width: 575.98px) { .where { max-width: 6.5rem; } }
 .where:hover { text-decoration: underline; }
 .verdict { font-size: .75rem; color: var(--bs-secondary-color); }
 .verdict.returned { color: var(--bs-danger-text-emphasis); }
