@@ -100,7 +100,7 @@ html.toc-bar { --stick-h: 2rem; }  /* TocBar's row under the menu */
 .inl { border-radius: .2rem; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .inl.block { display: block; }
 .inl.can:not(.open) { cursor: text; }
-.inl.can.pick { cursor: pointer; }
+.inl.can.pick, .inl.can.dbl:not(.open) { cursor: pointer; }  /* `dbl`: a click is the row's own, a double one changes the value */
 .inl.can:not(.open):hover, .inl.can.on { background-color: var(--inl-bg); box-shadow: 0 0 0 .2rem var(--inl-bg); }
 .inl.can.empty:not(.open):hover { background-color: transparent; box-shadow: none; }  /* the owner's «＋ опис» has a hover of its own */
 .inl.can:focus-visible { outline: 2px solid var(--bs-primary-border-subtle); outline-offset: .15rem; }

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 
 import InlineText from '@core/components/InlineText.vue'
 import { asked } from '../asked.js'
@@ -21,8 +21,9 @@ import TaskKidsMark from './TaskKidsMark.vue'
 import TaskMoreRow from './TaskMoreRow.vue'
 import TierBadge from './TierBadge.vue'
 
-// a card of the catalog: a click on the header unfolds it. Unfolded, the teacher changes the title and the price where they
-// read (T306) — elsewhere on the header a click folds it back; the pencil turns it into its form in place and back.
+// a card of the catalog: a click on the header unfolds it and folds it back — for the teacher as for a student (T415).
+// Unfolded, the teacher changes the price by a click on it and the title by a double click (T306); the pencil turns the
+// card into its form in place and back.
 // A card «за запитом» (T319) is pale in a dashed frame; in a family that is partly in the core its variants «за запитом»
 // wait behind a row under «Основа», as a subcategory's do, and are all the family shows under «За запитом» (T386)
 const props = defineProps({ task: Object })
@@ -42,10 +43,19 @@ const editing = ref(false)
 // greys the panel and lets the mouse through, so the release lands beside it
 let pressed = null
 const press = (e) => (pressed = e.target)
+// the teacher's click on the title of an open card may be the first of the two that change it: the card folds a moment
+// later, unless the second comes — so it does not shut and open again under the hand
+let folding = 0
+const stay = () => clearTimeout(folding)
 function fold(e) {
-  if (![pressed, e.target].some((el) => el?.closest('.pop-panel'))) open.value = !open.value
+  const panel = [pressed, e.target].some((el) => el?.closest('.pop-panel'))
+  const title = admin.value && e.target.closest('.inl.dbl')
   pressed = null
+  if (panel || (title && e.detail > 1)) return
+  if (title && open.value) folding = setTimeout(() => (open.value = false), 300)
+  else open.value = !open.value
 }
+onBeforeUnmount(stay)
 // a card of a closed feature that is in the game still has its tick: what is filled stays seen (T319)
 const inGame = computed(() => ctx.slugs.value.has(props.task.slug) && (addable(props.task) || closedHome(props.task)))
 // family shows the min‥max range of its children's coins instead of the card's reference coin
@@ -62,10 +72,10 @@ watch(order, (o) => { if (covers(scope.value)) open.value = o.open })
 <template>
   <TaskEdit v-if="editing" :task class="mb-1" @done="editing = false" />
   <div v-else class="border rounded mb-1 task" :class="{ stack: kids.length, ['st-' + task.status]: true, 'in-game': inGame, asked: isAsked }">
-    <div class="d-flex align-items-start gap-2 px-2 py-1" role="button" @mousedown="press" @click="fold">
+    <div class="d-flex align-items-start gap-2 px-2 py-1" role="button" @mousedown="press" @click="fold" @dblclick.capture="stay">
       <span class="title me-auto">
         <span v-if="task.icon" class="me-1">{{ task.icon }}</span>
-        <InlineText :value="task.title" :can="admin && open" required placeholder="Назва" :save="(title) => saveTask(task, { title })">
+        <InlineText :value="task.title" :can="admin && open" dbl required placeholder="Назва" :save="(title) => saveTask(task, { title })">
           <span v-html="hl(task.title, q)"></span>
         </InlineText>
         <span v-if="task.tags.includes('algo')" class="ms-1" title="алгоритмічне — золото">⭐</span>

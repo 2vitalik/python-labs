@@ -11,8 +11,9 @@ import GrowArea from './GrowArea.vue'
 // it too); `block` — a block of its own at rest. Slots: default — the value as it reads; `empty` — the owner's way in
 // while there is none. v-model:open — the page hides what would cover the field (a card under the mouse).
 // `fresh` (T310) — a new value typed where it will stand: the field is born open, and closed with nothing saved it says
-// `drop` — the page takes the unborn thing away
-const p = defineProps({ value: { type: String, default: '' }, save: Function, can: Boolean, multi: Boolean, block: Boolean, required: Boolean, placeholder: String, fresh: Boolean })
+// `drop` — the page takes the unborn thing away. `dbl` (T415) — the value stands on a row that has a click of its own
+// (a card's head folds by it): a single click is left to the row, a double one changes the value
+const p = defineProps({ value: { type: String, default: '' }, save: Function, can: Boolean, multi: Boolean, block: Boolean, required: Boolean, placeholder: String, fresh: Boolean, dbl: Boolean })
 const emit = defineEmits(['drop'])
 const open = defineModel('open', { type: Boolean, default: false })
 const draft = ref('')
@@ -45,6 +46,7 @@ async function edit(at = p.value.length) {
 }
 function start(e) {
   if (!p.can || e.target.closest('a')) return
+  if (p.dbl && e.type === 'click' && !open.value) return
   e.stopPropagation()  // a row that opens a panel on click must not open it too
   if (open.value || selecting(e)) return
   edit(e.clientX ? caretAt(e) : p.value.length)
@@ -86,8 +88,9 @@ function key(e) {
 </script>
 
 <template>
-  <component :is="block ? 'div' : 'span'" class="inl" :class="{ can, open, saved, block, empty: !value }" :role="can && !open ? 'button' : null"
-             :tabindex="can && !open ? 0 : null" :title="can && !open ? 'Клік — змінити' : null" @click="start" @keydown.enter.self.prevent="start" @keydown.space.self.prevent="start">
+  <component :is="block ? 'div' : 'span'" class="inl" :class="{ can, open, saved, block, dbl, empty: !value }" :role="can && !open ? 'button' : null"
+             :tabindex="can && !open ? 0 : null" :title="can && !open ? `${dbl ? 'Подвійний клік' : 'Клік'} — змінити` : null"
+             @click="start" @dblclick="start" @keydown.enter.self.prevent="start" @keydown.space.self.prevent="start">
     <template v-if="!open">
       <slot v-if="value || !can" :value>{{ value }}</slot>
       <slot v-else name="empty"><span class="inl-ph">{{ placeholder }}</span></slot>
