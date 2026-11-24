@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.getcwd())
+from bson import ObjectId  # noqa: E402
 from pymongo import MongoClient  # noqa: E402
 
 DB = os.environ["DB_NAME"]
@@ -73,6 +74,22 @@ with TestClient(main.app) as c:
     check("a card-task on the rule counts beside the rule's own", r.status_code == 200 and coins() == (wood0 + 1, tin0 + 1), f"{r.text} {coins()}")
     c.put(f"{RULES}/{rid}", json=touch)
     check("back to one effect: a plain rule again, the card-task stays", len(autos(RULE)) == 1 and not autos(COMPLEX) and coins() == (wood0 + 2, tin0), coins())
+    # the teacher's word on the rule's own coin
+    own = autos(RULE)[0]["id"]
+    mongo[DB].claims.update_one({"_id": ObjectId(own)}, {"$set": {"status": "accepted", "verdict": "є, працює"}})
+    c.put(f"{RULES}/{rid}", json=touch | {"note": "при дотику"})
+    check("a note alone keeps the teacher's word", autos(RULE)[0]["status"] == "accepted", autos(RULE))
+    c.put(f"{RULES}/{rid}", json=touch | {"cond": [scared], "then": [{"kind": "disappear", "a": "@b"}, {"kind": "score", "n": 200}]})
+    now = autos(COMPLEX)
+    check("the sentence grew complex: the same claim on the other card, waiting for a new word — the verdict stays to read",
+          [x["id"] for x in now] == [own] and (now[0]["status"], now[0]["verdict"]) == ("claimed", "є, працює"), now)
+    c.put(f"{RULES}/{rid}", json=touch)
+    check("…plain again: still the same claim", [x["id"] for x in autos(RULE)] == [own] and not autos(COMPLEX), autos(RULE))
+    mongo[DB].claims.update_one({"_id": ObjectId(own)}, {"$set": {"status": "accepted"}})
+    c.put(f"{RULES}/{rid}", json=touch | {"then": [{"kind": "lives", "n": -2}]})
+    check("another sentence of the same kind: the word is asked again", autos(RULE)[0]["status"] == "claimed", autos(RULE))
+    c.put(f"{RULES}/{rid}", json=touch)
+
     for slug in SELF:
         r = c.post(CLAIMS, json={"task": slug, "rule": rid} if slug in (RULE, COMPLEX) else {"task": slug, "part": hero})
         check(f"{slug} is not claimed by hand → 422", r.status_code == 422, r.text)

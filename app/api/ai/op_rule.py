@@ -12,7 +12,7 @@ from core.models.history import record
 from models.game import Game
 from models.rule import Rule
 from models.vocab import CONDITIONS, EFFECTS, SIDES, TRIGGERS, sentence
-from routes.my_rules import RuleIn, clean
+from routes.my_rules import RuleIn, clean, reworded
 
 
 def stored(rule: Rule) -> dict:
@@ -69,7 +69,7 @@ async def run(ctx: Ctx, it: dict, game: Game, actor: str) -> str:
     if three(cur) != three(raw["was"]):
         d["was"], raw["was"] = ctx.said(d["ref"]), cur
         return DRIFT
-    await record(law, c, actor=actor)
+    await reworded(law, await record(law, c, actor=actor), actor)
     raw.update(was=cur, now=c)
     it["state"], d["back"] = "added", True
     return ""
@@ -79,4 +79,4 @@ async def back(ctx: Ctx, it: dict, actor: str) -> None:
     law = ctx.laws.get(it["data"]["ref"])
     if not law or three(stored(law)) != three(it["raw"]["now"]):
         raise HTTPException(409, LATE)
-    await record(law, it["raw"]["was"], actor=actor)
+    await reworded(law, await record(law, it["raw"]["was"], actor=actor), actor)

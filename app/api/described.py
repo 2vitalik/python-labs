@@ -3,11 +3,20 @@ every state of an entity, every parameter the student named in a word of their o
 price and its steps live on them; auto_claims.sync keeps their claims in step with the description."""
 RULE, COMPLEX, STATE, OWN_STAT = "rule-own", "rule-complex", "entity-state", "stat-own"
 SELF = (RULE, COMPLEX, STATE, OWN_STAT)
+TWIN = {RULE: COMPLEX, COMPLEX: RULE}
 
 
 def is_complex(rule) -> bool:
     """Three and more conditions and effects together: a check and several changes in the code, not one line."""
     return len(rule.cond) + len(rule.then) >= 3
+
+
+def turned(claim, want: dict) -> str:
+    """The card a rule's own claim goes over to once the sentence grew complex or plain again: the claim itself stays,
+    with its place among the repeats; "" — it stays where it is."""
+    other = TWIN.get(claim.task, "")
+    stays = (claim.task, "", claim.rule) in want
+    return other if claim.auto and claim.rule and not stays and (other, "", claim.rule) in want else ""
 
 
 def wanted(parts: list, rules: list, cat: dict) -> list[tuple[tuple[str, str, str], dict]]:

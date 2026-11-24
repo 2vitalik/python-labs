@@ -49,6 +49,9 @@ async def sync(game: Game, actor: str) -> Counter:
             want[key].append(params)
     have, done = defaultdict(list), Counter()
     for c in await Claim.find(Claim.game == game.id).to_list():
+        if slug := described.turned(c, want):
+            await record(c, {"task": slug}, actor=actor)
+            done["updated"] += 1
         if c.auto or (c.task, c.part, c.rule) in want:
             have[(c.task, c.part, c.rule)].append(c)
     for key in dict.fromkeys([*have, *want]):

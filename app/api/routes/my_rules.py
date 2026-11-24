@@ -86,6 +86,15 @@ async def drop_rule(rule: Rule, actor: str) -> None:
     await record_delete(rule, actor=actor)
 
 
+async def reworded(rule: Rule, changes: dict, actor: str) -> None:
+    """The sentence says another thing: the teacher's word on the rule's own coin was about the old one — the coin waits
+    for a new word, the verdict stays to read. A note alone changes nothing."""
+    if {"when", "cond", "then"} & set(changes):
+        for claim in await Claim.find(Claim.game == rule.game, Claim.rule == str(rule.id)).to_list():
+            if claim.auto:
+                await record(claim, {"status": "claimed"}, actor=actor)
+
+
 async def get_rule(id: PydanticObjectId, game: Game) -> Rule:
     rule = await Rule.get(id)
     if not rule or rule.game != game.id:
@@ -108,7 +117,7 @@ async def create_rule(data: RuleIn, tasks: BackgroundTasks, game: Game = Depends
 async def update_rule(id: PydanticObjectId, data: RuleIn, game: Game = Depends(my_game),
                       user: User = Depends(author)):
     rule = await get_rule(id, game)
-    await record(rule, await clean(data, game), actor=user.email)
+    await reworded(rule, await record(rule, await clean(data, game), actor=user.email), user.email)
     await auto_claims.sync(game, user.email)  # a third word makes the sentence complex: its coin changes
     return rule.api()
 
