@@ -9,9 +9,10 @@ import { allOf, goldOf, gradeOf, gradeText, nextWords, woodOf } from '../grade.j
 import GradeNext from './GradeNext.vue'
 import GradePace from './GradePace.vue'
 
-// a game in numbers (T284 §4): what is described — a tile each, the number over its word — and the wallet: a line per
-// kind of coin, claimed and accepted, their sum in ☘️ under them; the slot under the tiles is the editor's controls.
-// The grade the coins give, its small print and the pace by deadlines (grading T394, T398) show to whom the API hands
+// a game in numbers (T284 §4). On top, side by side — one under another on a phone (T415): the wallet — a line per kind
+// of coin, claimed and accepted, their sum in ☘️ under them — and the pace by the labs' deadlines, a framed block each.
+// Under them what is described — a tile each, the number over its word — and the slot: the editor's controls.
+// The grade the coins give, its small print and the pace (grading T394, T398) show to whom the API hands
 // the scale. «Заявлено» is everything the game claims, the cards asked for too — a claim waits for the teacher's word
 // either way; their line under the sums says how much of it is asked for (T386, T398).
 // A tile per section that is shown (T319)
@@ -39,13 +40,9 @@ const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
 
 <template>
   <div class="totals">
-    <div class="left">
-      <div class="tiles">
-        <button v-for="t in tiles" :key="t.k" type="button" class="tile" :title="t.k === 'cards' ? 'усе заявлене — деревом' : 'до секції'" @click="$emit('go', t.k)"><b>{{ t.n }}</b><span>{{ t.word }}</span></button>
-      </div>
-      <slot />
-    </div>
-    <div v-if="rows.length || sum.asked" class="wallet-box group-box">
+    <div v-if="rows.length || sum.asked" class="money">
+    <div class="group-box">
+    <div class="group-cap">Гаманець</div>
     <table class="wallet">
       <thead><tr><th>монетки</th><th title="усе, що гра заявляє, разом із картками за запитом; картка рахується не більше разів, ніж дозволяє">заявлено</th><th title="після перевірки викладачем">зараховано</th></tr></thead>
       <tbody>
@@ -62,25 +59,32 @@ const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
         </tr>
       </tfoot>
     </table>
-    <template v-if="grade.claimed !== null">
-      <GradeNext :coins />
-      <GradePace v-if="coins.trail?.length" :coins />
-    </template>
+    <GradeNext v-if="grade.claimed !== null" :coins />
     </div>
+    <div v-if="grade.claimed !== null && coins.trail?.length" class="group-box">
+      <div class="group-cap">Темп за дедлайнами</div>
+      <GradePace :coins />
+    </div>
+    </div>
+    <div class="tiles">
+      <button v-for="t in tiles" :key="t.k" type="button" class="tile" :title="t.k === 'cards' ? 'усе заявлене — деревом' : 'до секції'" @click="$emit('go', t.k)"><b>{{ t.n }}</b><span>{{ t.word }}</span></button>
+    </div>
+    <slot />
   </div>
 </template>
 
 <style scoped>
-.totals { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .75rem 1.5rem; }
-.left { display: flex; flex-direction: column; gap: .6rem; min-width: 0; flex: 1 1 18rem; }
+.totals { display: flex; flex-direction: column; gap: .6rem; }
+/* the two blocks are of one height and as wide as their tables ask; a phone's width takes one a row */
+.money { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .15rem; }
+.money > .group-box { flex: 0 1 21rem; min-width: min(17rem, 100%); }
 .tiles { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tile { display: flex; flex-direction: column; align-items: center; min-width: 4.6rem; padding: .3rem .6rem .35rem; border: 1px solid var(--bs-border-color); border-radius: .5rem;
         background: none; color: inherit; line-height: 1.15; }
 .tile:hover { border-color: var(--bs-secondary-color); background: var(--bs-tertiary-bg); }
 .tile b { font-size: 1.35rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tile span { font-size: .72rem; color: var(--bs-secondary-color); }
-.wallet-box { flex: 0 0 auto; padding-top: .35rem; }
-.wallet { font-size: .8rem; font-variant-numeric: tabular-nums; }
+.wallet { width: 100%; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .wallet th { padding: 0 0 .15rem .9rem; font-size: .68rem; font-weight: 600; letter-spacing: .03em; color: var(--bs-secondary-color); text-align: end; }
 .wallet th:first-child, .wallet td:first-child { padding-left: 0; text-align: start; }
 .wallet td { padding: .05rem 0 .05rem .9rem; text-align: end; }

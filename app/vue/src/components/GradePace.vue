@@ -52,7 +52,7 @@ const rows = computed(() => {
 </template>
 
 <style scoped>
-.pace { margin-top: .45rem; padding-top: .35rem; border-top: 1px solid var(--bs-border-color); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.pace { font-size: .8rem; font-variant-numeric: tabular-nums; }
 table { width: 100%; }
 th { padding: 0 0 .15rem .9rem; font-size: .68rem; font-weight: 600; letter-spacing: .03em; color: var(--bs-secondary-color); text-align: end; }
 td { padding: .05rem 0 .05rem .9rem; text-align: end; white-space: nowrap; }
@@ -63,5 +63,5 @@ tbody tr + tr td { border-top: 1px dotted var(--bs-border-color); }
 .ahead td { font-weight: 600; }
 .ahead .when, .now { font-weight: 400; }
 .more { cursor: help; border-bottom: 1px dotted var(--bs-secondary-color); }
-.note { max-width: 19rem; margin-top: .3rem; font-size: .68rem; line-height: 1.3; color: var(--bs-secondary-color); }
+.note { margin-top: .3rem; font-size: .68rem; line-height: 1.3; color: var(--bs-secondary-color); }
 </style>

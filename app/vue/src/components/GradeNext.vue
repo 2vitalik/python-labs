@@ -26,7 +26,7 @@ const lines = computed(() => {
 </template>
 
 <style scoped>
-.next { display: flex; flex-wrap: wrap; gap: 0 .35rem; max-width: 19rem; margin-top: .2rem; font-size: .72rem; color: var(--bs-secondary-color); }
+.next { display: flex; flex-wrap: wrap; gap: 0 .35rem; margin-top: .2rem; font-size: .72rem; color: var(--bs-secondary-color); }
 .next span:not(:last-child)::after { content: '·'; margin-left: .35rem; }  /* the dot stays with what it follows when the line wraps */
 .next a { text-decoration: none; border-bottom: 1px dashed; }
 </style>
