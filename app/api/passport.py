@@ -1,5 +1,6 @@
 """A described game as the pages show it (the passport, T270 §14.5): its parts, claims and rules with the cards they name
 and what the claims are worth. A student's game (routes/student_games.py) and a base game's etalon (routes/etalon.py) alike."""
+from insides import head_of
 from models.game import Claim, Game, Part
 from models.rule import Rule
 from models.task import Task
@@ -34,7 +35,7 @@ def coins_of(claims: list[Claim], tasks: list[Task]) -> dict:
 
 def head(game: Game) -> dict:
     """The same shape with the game's head alone: for a reader its insides are locked for (insides.py)."""
-    return {"game": game.api(), "parts": [], "claims": [], "rules": [], "coins": coins_of([], []), "tasks": {}}
+    return {"game": head_of(game), "parts": [], "claims": [], "rules": [], "coins": coins_of([], []), "tasks": {}}
 
 
 async def passport(game: Game) -> dict:

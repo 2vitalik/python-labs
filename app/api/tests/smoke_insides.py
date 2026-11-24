@@ -87,6 +87,8 @@ with TestClient(main.app) as c:
     check("…and nothing came into the base", insides() == [0, 0, 0, 0], str(insides()))
     check("the catalog reads as before", all(c.get(p).status_code == 200 for p in ("/api/tasks", "/api/games", "/api/zones", "/api/templates", "/api/vocab")))
     check("…with no etalon and no grade scale in it", c.get("/api/games/sokoban/etalon").json() is None and c.get("/api/vocab").json()["grade"]["scale"] == [])
+    row = next(s for s in c.get("/api/students").json() if s["nick"] == "stud")["game"]
+    check("the list of students: a game's head alone, no counters", row["title"] == "Привиди 2" and set(row) == {"id", "owner", "created_at", "title", "base_game", "base_custom", "description"}, str(row))
     r = c.get("/api/students/stud/game").json()
     check("their own game page: the head alone", r["game"]["title"] == "Привиди 2" and r["mine"] and (r["parts"], r["claims"], r["rules"], r["videos"]) == ([], [], [], [])
           and "trail" not in r["coins"], str(r)[:200])
@@ -133,6 +135,8 @@ with TestClient(main.app) as c:
     check("…and the rest of the game", r.status_code == 200 and db.student_games.find_one({"owner": "stud@nure.ua"})["phases"] == ["хід", "перевірка"], r.text)
     r = c.get("/api/students/stud/game").json()
     check("…and sees the game whole, with what the teacher added", len(r["parts"]) == 2, str(len(r["parts"])))
+    row = next(s for s in c.get("/api/students").json() if s["nick"] == "stud")["game"]
+    check("…and the list of students has the counters", row.get("entities") == 2 and "phases" in row, str(row)[:200])
     check("…and the etalon and the grade scale", c.get("/api/games/sokoban/etalon").json()["parts"] and c.get("/api/vocab").json()["grade"]["scale"])
     settings.fake_user_email = ""
     c.get("/api/auth/logout")

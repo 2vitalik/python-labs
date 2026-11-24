@@ -18,6 +18,12 @@ def opened(user: User | None) -> bool:
     return user.status == Status.admin or user.test or settings.game_insides == "students"
 
 
+def head_of(game) -> dict:
+    """A game as a reader its insides are locked for gets it: whose it is and its head."""
+    whole = game.api()
+    return {k: whole[k] for k in ("id", "owner", "created_at", *HEAD)}
+
+
 def reads(user: User | None) -> bool:
     """A base game's sample is anyone's to read, a guest's too, once the insides are open to students."""
     return settings.game_insides == "students" or opened(user)

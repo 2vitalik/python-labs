@@ -45,9 +45,12 @@ async def game_summary(game: Game | None) -> dict:
     }
 
 
-async def games(users: list[User]) -> dict:
-    """Every row of the students' list carries the student's game."""
+async def games(users: list[User], viewer: User | None = None) -> dict:
+    """Every row of the students' list carries the student's game — its head alone for a viewer the insides are locked for
+    (T407); no viewer — the teacher's table."""
     found = {g.owner: g for g in await Game.find({"owner": {"$in": [u.email for u in users]}}).to_list()}
+    if viewer and not insides.opened(viewer):
+        return {u.email: {"game": insides.head_of(found[u.email]) if u.email in found else {}} for u in users}
     return {u.email: {"game": await game_summary(found.get(u.email))} for u in users}
 
 
