@@ -17,6 +17,7 @@ import RulesLegend from './RulesLegend.vue'
 import RulesMatrix from './RulesMatrix.vue'
 import RulesSwitch from './RulesSwitch.vue'
 import RulesTime from './RulesTime.vue'
+import RulesWorth from './RulesWorth.vue'
 
 // the body of «Правила» (T270 §4.2, T274 §6): the tick's order, then the rules grouped by what starts them — or one of the
 // tables: contacts, controls, time. add(prefill?) opens the new rule's form: prefill = { when?, cond?, then?, card? }.
@@ -64,6 +65,7 @@ watch(target, (id) => {
     <RulesControls v-else-if="view === 'controls'" @show="show" @add="add" />
     <RulesTime v-else-if="view === 'time'" @show="show" @add="add" />
     <div v-else class="vstack gap-2">
+      <RulesWorth />
       <RuleGroup v-for="{ g, list } in grouped" :key="g" :name="g" :rules="list"
                  @add="add({ when: { kind: firstWord(g) } })" />
     </div>

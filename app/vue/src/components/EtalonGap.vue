@@ -7,7 +7,7 @@ import { hide, isHidden } from '../advice.js'
 import { getEtalon } from '../api.js'
 import { games, taskIndex, zones } from '../catalog.js'
 import { useEd } from '../ed.js'
-import { addsTo } from '../taskMeta.js'
+import { addsTo, drawn } from '../taskMeta.js'
 import CoinBadge from './CoinBadge.vue'
 import PartLabel from './PartLabel.vue'
 import TaskAdd from './TaskAdd.vue'
@@ -30,7 +30,7 @@ const groups = computed(() => {
   const mine = new Set(ed.claims.map((c) => c.task))
   const lacking = [...new Set((etalon.value?.claims || []).map((c) => c.task))]
     .filter((s) => !mine.has(s) && !isHidden(ed.game.id, key(s)))
-    .map((s) => taskIndex.value[s]).filter((t) => t?.status === 'active')
+    .map((s) => taskIndex.value[s]).filter((t) => t?.status === 'active' && !drawn(t))  // a card that claims itself has no plus
   return Object.entries(zones.value).map(([id, z]) => ({ id, z, list: lacking.filter((t) => t.zone === id) })).filter((g) => g.list.length)
 })
 const count = computed(() => groups.value.reduce((n, g) => n + g.list.length, 0))

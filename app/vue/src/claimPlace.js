@@ -10,7 +10,8 @@ export function claimPlace(c, { parts, rules, info }) {
   const p = c.part && parts.find((x) => x.id === c.part)
   if (p) return { id: `p-${p.id}`, text: `${iconOf(p)} ${p.title}` }
   const r = c.rule && rules.find((x) => x.id === c.rule)
-  if (r) return { id: `r-${r.id}`, text: `правило: ${cut(sentence(r, parts).when, 28)}` }
+  const s = r && sentence(r, parts)  // КОЛИ alone names several rules alike: «кінець рівня» four times
+  if (r) return { id: `r-${r.id}`, text: `правило: ${cut(s.when, 24)} → ${cut(s.then, 20)}` }
   if (c.auto && c.task === 'moment-frames') return { id: 'moments', text: '🎞️ як це грається' }  // claimed by a drawn scenario (T276)
   const kind = kindOf(info(c.task))  // unanchored: a level card lives in «Рівні», a game card in its zone, the rest wait in their section's strip
   return kind === 'level' ? { id: 'levels', text: '🪜 рівні' } : kind === 'game' ? null : { id: `c-${c.id}`, text: 'ще без місця' }

@@ -38,7 +38,7 @@ watch(tree, (t) => emit('toc', t.map((z) => ({ id: idOf(z), text: `${z.icon} ${z
               :class="status === s ? 'btn-secondary' : 'btn-outline-secondary'" @click="status = s">
         {{ label }} <span class="opacity-75">{{ count(s) }}</span>
       </button>
-      <label v-if="autos" class="form-check form-switch small m-0 ms-auto align-self-center" title="Типи сутностей, параметри, властивості поля, типи вікон — заявляються самі, коли їх обирають; мапа рівня й ігрові моменти — коли їх намальовано">
+      <label v-if="autos" class="form-check form-switch small m-0 ms-auto align-self-center" title="Типи сутностей, параметри, властивості поля, типи вікон — заявляються самі, коли їх обирають; правила, стани й свої параметри — коли їх додано; мапа рівня й ігрові моменти — коли їх намальовано">
         <input v-model="auto" type="checkbox" class="form-check-input"> і ті, що заявились самі ({{ autos }})
       </label>
     </div>
