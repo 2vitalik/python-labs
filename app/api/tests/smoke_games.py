@@ -358,8 +358,9 @@ with TestClient(main.app) as c:
                                "stats": [{"key": "hp", "value": 3}, {"key": "лут", "value": "2"}]}).json()
     check("entity: its own icon", hero["icon"] == "🦸", hero)
     a = auto(hero["id"])
-    check("auto-claims: the role, and a catalog stat with its value (an own word claims nothing)",
-          set(a) == {"role-player", "stat-hp"} and a["stat-hp"]["params"] == {"value": "3"}, list(a))
+    check("auto-claims: the role, a catalog stat with its value, an own word — the card of own parameters (T417)",
+          set(a) == {"role-player", "stat-hp", "stat-own"} and a["stat-hp"]["params"] == {"value": "3"}
+          and a["stat-own"]["params"] == {"name": "лут"}, list(a))
     mongo[DB].claims.update_one({"_id": ObjectId(a["stat-hp"]["id"])}, {"$set": {"status": "accepted", "verdict": "так"}})
     c.put(f"{PARTS}/{hero['id']}", json={"title": "Герой", "role": "enemy", "stats": [{"key": "hp", "value": "5"}]})
     b = auto(hero["id"])

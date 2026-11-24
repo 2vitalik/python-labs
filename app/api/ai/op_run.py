@@ -22,7 +22,9 @@ async def step(ctx: context.Ctx, it: dict, game: Game, actor: str) -> str:
     """"" — written, or found so; else why not, the card brought up to the game."""
     d, raw = it["data"], it["raw"]
     if d["act"] == "replace":
-        return await op_rule.run(ctx, it, game, actor)
+        why = await op_rule.run(ctx, it, game, actor)
+        await auto_claims.sync(game, actor)  # the rule's own coin follows its sentence (described.py)
+        return why
     if d["ref"] not in (ctx.laws if d["what"] == "rule" else ctx.docs):
         it.update(state="exists", hint=GONE, made="")
         return ""
@@ -81,7 +83,7 @@ async def undo(draft: Draft, game: Game, user: User, keys: list[str]) -> dict:
             await op_write.write(game, ctx, d, cur, raw["was"], user.email)
         except HTTPException as e:
             raise HTTPException(409, e.detail)
-        await auto_claims.sync(game, user.email)
+    await auto_claims.sync(game, user.email)
     it["state"], d["back"] = "open", False
     await draft.save()
     return draft.api()

@@ -4,7 +4,7 @@ nowhere. The red card lists the rules and the claims — an auto one only when t
 the click removes only when that is still what goes. A change that is no removal may take an auto-claim along too (auto)."""
 from ai.context import Ctx
 from ai.op_read import DRIFT
-from auto_claims import wanted
+from auto_wants import wanted
 from models.game import Claim, Game
 from routes.my_parts import drop_part
 from routes.my_rules import drop_rule

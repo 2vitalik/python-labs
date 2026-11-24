@@ -4,6 +4,7 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
+import auto_claims
 from core.models.history import record
 from core.models.user import User
 from insides import insider
@@ -65,4 +66,5 @@ async def rename(game: Game, part: Part, old: str, new: str, actor: str) -> int:
 async def rename_state(id: PydanticObjectId, data: RenameIn, game: Game = Depends(my_game), user: User = Depends(author)):
     part = await get_part(id, game)
     rules = await rename(game, part, data.old, data.new, user.email)
+    await auto_claims.sync(game, user.email)  # the state's own claim names it (described.py)
     return {"part": part.api(), "rules": rules}

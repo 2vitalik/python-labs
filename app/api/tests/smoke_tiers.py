@@ -70,8 +70,9 @@ check("price: no steps — max_count as before", (worth(card_of(), 3), worth(car
 check("price: no claims — 0", worth(card_of(STEPS), 0) == 0)
 
 with TestClient(main.app) as c:
-    STEPPED = ["moment-frames", "level-map-drawn", "extra-level", "feature-demo"]  # the last two — grading T398
-    check("the repo's catalog has steps on the four repeatable cards only",
+    STEPPED = ["moment-frames", "level-map-drawn", "extra-level", "feature-demo",  # the last two — grading T398
+               "rule-own", "rule-complex", "entity-state", "stat-own", "custom-window"]  # what a description is worth by itself (T417)
+    check("the repo's catalog has steps on the repeatable cards only",
           not mongo[DB].tasks.find_one({"tiers": {"$ne": []}, "slug": {"$nin": STEPPED}}))
     mongo[DB].tasks.update_one({"slug": "extra-level"}, {"$set": {"tiers": [], "max_count": 5}})  # the smoke's card with a cap and no steps
     login(c, "admin@nure.ua", "admin")

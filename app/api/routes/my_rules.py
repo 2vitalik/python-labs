@@ -2,6 +2,7 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
+import auto_claims
 import uploads
 from bot import game_alerts
 from core.models.history import record, record_delete, record_new
@@ -98,6 +99,7 @@ async def create_rule(data: RuleIn, tasks: BackgroundTasks, game: Game = Depends
     rule = Rule(game=game.id, **await clean(data, game))
     await rule.insert()
     await record_new(rule, actor=user.email)
+    await auto_claims.sync(game, user.email)  # the rule's own coin (described.py)
     tasks.add_task(game_alerts.rule, user, rule, 0)
     return rule.api()
 
@@ -107,6 +109,7 @@ async def update_rule(id: PydanticObjectId, data: RuleIn, game: Game = Depends(m
                       user: User = Depends(author)):
     rule = await get_rule(id, game)
     await record(rule, await clean(data, game), actor=user.email)
+    await auto_claims.sync(game, user.email)  # a third word makes the sentence complex: its coin changes
     return rule.api()
 
 

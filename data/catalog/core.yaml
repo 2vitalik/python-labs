@@ -33,3 +33,5 @@ code:
   tests: [unit-tests, fixture-level-tests, first-test]
   git: [commit-history, project-readme, gitignore-clean]
   packaging: [single-command-run]
+support:
+  docs: [rule-own, rule-complex, entity-state, stat-own]
