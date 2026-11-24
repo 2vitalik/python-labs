@@ -73,7 +73,8 @@ const ed = reactive({
   showRules: false,
   info: (slug) => cards.value[slug] || taskIndex.value[slug],
   claimsOf: (id) => props.claims.filter((c) => c.part === id),
-  ruleClaims: (id) => props.claims.filter((c) => c.rule === id),
+  ruleClaims: (id) => props.claims.filter((c) => c.rule === id && !c.auto),
+  ruleOwn: (id) => props.claims.find((c) => c.rule === id && c.auto),
   changed: () => { error.value = ''; return props.reload?.() },
   open: (block, prefill) => open(block, prefill),
   catalog: (scope) => { catalog.value = scope; catalogOn.value = true },  // the catalog's cards of a place, in a window (T318)

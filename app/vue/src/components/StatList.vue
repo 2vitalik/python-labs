@@ -22,9 +22,10 @@ const draft = ref(null)  // { key, label, unit, own } — a new stat that waits 
 defineExpose({ begin: (d) => (draft.value = d) })
 const card = (s) => (p.free ? null : statOf(s.key))
 const sign = (s) => (p.free ? '' : `${card(s)?.icon || '•'} `)
-const claimOf = (s) => (card(s)?.slug ? p.auto.find((c) => c.task === card(s).slug) : null)
+const OWN = 'stat-own'  // a parameter in the student's own word claims this card, once a game (T417, described.py)
+const claimOf = (s) => p.auto.find((c) => (card(s)?.slug ? c.task === card(s).slug : c.task === OWN && c.params?.name === (s.label || s.key)))
 // with the tools on a row's card under the mouse would cover the row below
-const peek = (s) => (!p.tools && writing.value !== s.key && card(s)?.slug ? { kind: 'task', id: card(s).slug } : null)
+const peek = (s) => (!p.tools && !p.free && writing.value !== s.key ? { kind: 'task', id: card(s)?.slug || OWN } : null)
 const set = (key, patch) => p.save((list) => list.map((s) => (s.key === key ? { ...s, ...patch } : s)))
 const drop = (key) => p.save((list) => list.filter((s) => s.key !== key))
 const named = (label) => { draft.value.label = label }
@@ -39,7 +40,8 @@ async function add(value) {
   <div class="stats" :class="{ pills }">
     <div v-for="s in stats" :key="s.key" v-peek="peek(s)" class="stat" :title="card(s) || free ? null : 'свій параметр'">
       <span class="name">{{ sign(s) }}<template v-if="card(s)">{{ s.label || s.key }}<AskedTag v-if="can" :slug="card(s).slug" :claim="claimOf(s)" /></template>
-        <InlineText v-else :value="s.label || s.key" :can required placeholder="назва" :save="(label) => set(s.key, { key: label, label })" /></span>
+        <InlineText v-else :value="s.label || s.key" :can required placeholder="назва" :save="(label) => set(s.key, { key: label, label })"
+                    @update:open="(o) => (writing = o ? s.key : '')" /></span>
       <span class="val"><InlineText :value="String(s.value)" :can required class="v" :save="(value) => set(s.key, { value })"
                                     @update:open="(o) => (writing = o ? s.key : '')" /><span v-if="card(s)?.unit" class="unit">{{ s.unit }}</span>
         <InlineText v-else-if="s.unit || tools" :value="s.unit || ''" :can class="unit" placeholder="од." :save="(unit) => set(s.key, { unit })">

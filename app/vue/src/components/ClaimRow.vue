@@ -49,7 +49,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
             <span v-if="missing" class="need" title="картка чекає обовʼязкових параметрів">параметри?</span>
             <span v-if="noWhy" class="miss" title="картка за запитом чекає речення: що саме у грі це робить — клік по рядку">бракує пояснення</span>
             <span v-if="claim.note" class="note">{{ claim.note }}</span>
-            <span v-if="claim.auto" class="auto" title="тримається сама — з типу, параметра, властивості чи намальованого">авто</span>
+            <span v-if="claim.auto" class="auto" title="тримається сама — з типу, параметра, властивості, правила, стану чи намальованого">авто</span>
             <span v-if="claim.shots?.length" class="text-secondary" :title="`є доказ: ${claim.shots.length}`"><Icon name="image" /></span>
             <a v-if="claim.link" :href="claim.link" target="_blank" rel="noopener" class="lnk" title="код" @click.stop><Icon name="link" /></a>
             <span v-if="ask && claim.why" class="why" :title="claim.why">{{ claim.why }}</span>

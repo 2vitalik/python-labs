@@ -2,7 +2,8 @@ import { inject, provide } from 'vue'
 
 // the game being described, handed down to every piece of the editor (GameEditor.vue fills it, the pieces `useEd()`):
 //   game · parts · claims · rules — the data, reactive · field · entities · windows · levels · menus — the parts by kind
-//   info(slug) — the card behind a claim · claimsOf(partId) · ruleClaims(ruleId)
+//   info(slug) — the card behind a claim · claimsOf(partId) · ruleClaims(ruleId) — the cards claimed on a rule ·
+//   ruleOwn(ruleId) — the claim the rule made by itself, its own coin (T417)
 //   editable — the owner edits · judge — the teacher gives verdicts · nick
 //   has(id) — a feature of the page is shown (features.js, T319) · offers(id) — it may be offered to this user (not closed)
 //   filled(id) — it has data: shown whatever the switch · turn(id | ids, on) — turned on or off, saved with the game

@@ -1,6 +1,7 @@
 import { asked } from './asked.js'
 import { aliasesOf, COINS, kidsOf, kindOf, subzoneTitle, taskIndex, tasks, vocab, zones } from './catalog.js'
 import { homeOf } from './features.js'
+import { drawn } from './taskMeta.js'
 
 // rows for Picker.vue built from the catalog and the vocab: what may be picked where (T270 §5)
 
@@ -25,9 +26,10 @@ export function cardItem(t, taken) {
     group: home(t), desc: t.description || parent?.description, words: aliasesOf(t), taken: taken?.has(t.slug), task: t, tag: tag(asked(t)),
   }
 }
-// the cards of the given kinds one may claim (a family's parent is a heading — its children are the cards)
+// the cards of the given kinds one may claim (a family's parent is a heading — its children are the cards; a card that
+// claims itself is not picked)
 export const cardItems = (kinds, taken, filter = () => true) => coreFirst(
-  tasks.value.filter((t) => t.status !== 'archived' && kinds.includes(kindOf(t)) && !kidsOf.value[t.slug] && filter(t)).map((t) => cardItem(t, taken)))
+  tasks.value.filter((t) => t.status !== 'archived' && kinds.includes(kindOf(t)) && !kidsOf.value[t.slug] && !drawn(t) && filter(t)).map((t) => cardItem(t, taken)))
 export const windowTypeItems = () => coreFirst(cardItems(['window']).map((it) => ({ ...it, group: '' })))
 
 // the vocab's types and parameters come from cards too: a missing `core` is the core

@@ -3,16 +3,22 @@ import { nextTick, ref } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import InlineText from '@core/components/InlineText.vue'
+import { vPeek } from '@core/peek.js'
 import { renameState } from '../api.js'
 import { useEd } from '../ed.js'
+import JudgeMark from './JudgeMark.vue'
 
 // an entity's states, a pill each (T344). With `can` a click on a pill renames the state right in it — on the card and in
 // every rule that names it (my_states.py); «Повернути» takes both back. With `tools` (the card's pencil) every pill has its
 // minus, and «＋ стан» by the caption (T350, begin()) opens a pill being typed at the end: Enter makes it one and opens the
-// next, a comma adds several at once. A state taken away stays as a word in its rules, underlined there as unknown
+// next, a comma adds several at once. A state taken away stays as a word in its rules, underlined there as unknown.
+// A state is worth a coin by itself (T417): its card is under the mouse, the teacher's word in the pill
 const props = defineProps({ part: Object, can: Boolean, tools: Boolean })
 const ed = useEd()
 const adding = ref(false)
+const writing = ref(-1)  // the pill being renamed: the card under the mouse would cover it
+const claimOf = (st) => ed?.claimsOf(props.part.id).find((c) => c.auto && c.task === 'entity-state' && c.params?.name === st)
+const peek = (i) => (!props.tools && writing.value !== i ? { kind: 'task', id: 'entity-state' } : null)
 let again = false  // Enter goes on to the next pill; a click elsewhere just adds
 const set = (list) => ed.save.part(props.part.id, { states: list })
 
@@ -38,8 +44,8 @@ defineExpose({ begin: () => start(true) })
 
 <template>
   <span class="chips">
-    <span v-for="(st, i) in part.states" :key="i" class="state" :class="{ can }">
-      <InlineText :value="st" :can required placeholder="стан" :save="(name) => rename(i, name)" />
+    <span v-for="(st, i) in part.states" :key="i" v-peek="peek(i)" class="state" :class="{ can }">
+      <InlineText :value="st" :can required placeholder="стан" :save="(name) => rename(i, name)" @update:open="(o) => (writing = o ? i : -1)" /><JudgeMark :claim="claimOf(st)" />
       <Transition name="tool">
         <button v-if="tools" type="button" class="iact del mini" :title="`Прибрати стан «${st}»`" @click="set(part.states.filter((_, k) => k !== i))"><Icon name="minus" /></button>
       </Transition>

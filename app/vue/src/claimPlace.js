@@ -23,7 +23,7 @@ export function placesOf(slug, g) {
   const zone = ZONES.find((z) => z.zones.includes(t?.zone)) || ZONES[0]
   const section = `${HEADS[zone.id].icon} ${HEADS[zone.id].title}`
   const places = g.claims.filter((c) => c.task === slug).map((c) => ({
-    id: c.auto && c.part ? `p-${c.part}` : `c-${c.id}`,
+    id: c.auto && c.part ? `p-${c.part}` : c.auto && c.rule ? `r-${c.rule}` : `c-${c.id}`,
     text: claimPlace(c, { parts: g.parts, rules: g.rules, info: () => t })?.text || section,
   }))
   // repeats of a card in one place (T291 §13) read alike: the second and later ones say which they are

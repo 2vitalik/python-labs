@@ -21,9 +21,14 @@ const ADDS = {
   stat: 'питає, яким сутностям додати',
   fieldopt: 'вмикає в полі',
 }
-// what is drawn on the site claims itself (T291 §15, auto_claims.py): no plus — the card says where to draw
+// what is drawn on the site claims itself (T291 §15, auto_claims.py), and so does what a description is worth by itself
+// (T417, described.py): no plus — the card says where to draw or what to add
 const DRAWN = { 'moment-frames': 'заявляється сама: намалюй сценарій із трьох кадрів у секції «Розкадровка»',
-                'level-map-drawn': 'заявляється сама: намалюй рівень у його формі — «＋ намалювати рівень»' }
+                'level-map-drawn': 'заявляється сама: намалюй рівень у його формі — «＋ намалювати рівень»',
+                'rule-own': 'заявляється сама: додай правило в секції «Правила»',
+                'rule-complex': 'заявляється сама: правило з трьома й більше умовами та наслідками разом',
+                'entity-state': 'заявляється сама: додай стан на картці сутності — «＋ стан»',
+                'stat-own': 'заявляється сама: додай сутності параметр своїм словом — «＋ параметр»' }
 export const drawn = (task) => !!DRAWN[task.slug]
 export const addsTo = (task) => {
   if (drawn(task)) return DRAWN[task.slug]
