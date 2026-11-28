@@ -8,8 +8,9 @@ import { bandOf, needFor, wordOf } from '../defensePlan.js'
 import { allOf, goldOf, gradeText, paceOf, woodOf } from '../grade.js'
 
 // what the deadlines want of the plan (T423, the page «Бали» #pace): by the deadline of lab k the description is in pace
-// for its band's floor — k/4 of the floor's ☘️. A passed deadline shows what was claimed by it, the next one the wallet
-// now; under the mouse — where such a pace leads (grading T394, T398)
+// for its band's floor — k/4 of the floor's ☘️. A passed deadline shows what was claimed by it — a number, not a verdict:
+// misses are not shown yet (Vitalik, 2026-11-29); the next one — the wallet now and what it lacks; under the mouse — where
+// such a pace leads (grading T394, T398)
 const props = defineProps({ coins: Object, plan: String })
 const PARTS = { 4: ['¼', '½', '¾', 'усе'] }
 const fmt = (n) => String(+n.toFixed(1)).replace('.', ',')
@@ -36,7 +37,7 @@ const rows = computed(() => {
         <td>
           <template v-if="r.had !== undefined">
             <span v-hint="r.pace || null" :class="{ more: r.pace }" :tabindex="r.pace ? 0 : undefined"><span v-if="r.ahead" class="now">зараз </span><span v-else class="now">було </span>{{ fmt(r.had) }}</span>
-            <span v-if="r.ok" class="ok"> ✓</span><span v-else class="lack"> · ще {{ fmt(r.need - r.had) }}</span>
+            <span v-if="r.ok" class="ok"> ✓</span><span v-else-if="r.ahead" class="lack"> · ще {{ fmt(r.need - r.had) }}</span>
           </template>
         </td>
       </tr>
