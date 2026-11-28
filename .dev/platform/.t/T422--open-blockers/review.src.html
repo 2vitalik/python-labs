@@ -1,0 +1,611 @@
+<title>Відкриття гри студентам #422 рев’ю</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column — verdict and six words first, then the parts lane, blocker cards with grade scales, AI, order; the #421 look on system fonts. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6; --rule: #a59d92; --track: #e9e4dc;
+  --accent: #c94f18; --accent-soft: #fbe8dd;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --term: #22262b; --term-ink: #eceae6;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+    --accent: #ff7f45; --accent-soft: #3a2418;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+  --accent: #ff7f45; --accent-soft: #3a2418;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 940px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin: 0 0 6px; letter-spacing: -0.015em; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 52px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.chip { display: inline-block; font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--bad); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; margin-top: 14px; display: grid; gap: 10px; }
+.verdict .big { font: 800 1.5rem/1.25 var(--font-head); color: var(--bad); margin: 0; letter-spacing: -0.01em; }
+.verdict .then { font: 700 1.02rem/1.4 var(--font-head); margin: 0; }
+.verdict p { margin: 0; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--term); border-radius: 8px; overflow: hidden; }
+.cmd pre { margin: 0; padding: 10px 14px; font: 0.9rem/1.6 var(--font-mono); color: var(--term-ink); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.cmd button { font: 600 0.76rem var(--font-body); background: transparent; color: var(--term-ink); border: 0; border-left: 1px solid rgba(255,255,255,0.14); padding: 0 14px; cursor: pointer; opacity: 0.8; }
+.cmd button:hover, .cmd button:focus-visible { opacity: 1; background: rgba(255,255,255,0.08); outline: none; }
+.cmd button.ok { color: #7fe0a8; opacity: 1; }
+.envnote { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; font-size: 0.82rem; color: var(--muted); }
+.envnote b { color: var(--ink); font-family: var(--font-mono); font-size: 0.78rem; display: block; }
+.done { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.done div { background: var(--ok-soft); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.done div::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+
+/* six words */
+.asks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.asks li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.asks li.hot { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.asks .num { grid-row: 1 / span 2; font: 700 0.9rem/1.9rem var(--font-mono); width: 1.9rem; height: 1.9rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.asks .q { font-size: 0.95rem; }
+.asks .q b { font-family: var(--font-head); }
+.asks .tip { grid-column: 2; font-size: 0.86rem; color: var(--muted); }
+.asks .tip b { color: var(--info); }
+.asks .go { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 0.82rem; white-space: nowrap; }
+
+/* parts lane */
+.lane { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 660px; }
+.lane .node { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--rule); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; min-width: 0; }
+.lane .node.now { border-left-color: var(--ok); background: var(--ok-soft); }
+.lane .node.later { border-left-color: var(--warn); }
+.lane .node.no { border-style: dashed; border-left-style: solid; background: transparent; }
+.lane .node header { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.lane .node header b { font-family: var(--font-head); font-size: 0.98rem; }
+.lane .node small { color: var(--muted); font-size: 0.84rem; display: block; }
+.lane .env { font-family: var(--font-mono); font-size: 0.82rem; }
+.lane .down { color: var(--muted); padding: 1px 0 1px 22px; line-height: 1.3; }
+
+/* blocker cards */
+.blocks { display: grid; gap: 18px; margin-top: 12px; }
+.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 16px; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 12px; }
+.blk > header { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.blk .n { font: 700 0.95rem var(--font-mono); color: var(--surface); background: var(--ink); border-radius: 6px; padding: 1px 9px; }
+.blk h3 { flex: 1 1 14rem; min-width: 0; font-size: 1.12rem; }
+.blk p, .blk li { font-size: 0.92rem; }
+.blk p { margin: 0; }
+.blk ul { margin: 4px 0 0; padding-left: 18px; }
+.blk li { margin: 3px 0; }
+.lbl { display: block; font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.why { border-left: 3px solid var(--bad); padding: 2px 0 2px 12px; }
+.why .lbl { color: var(--bad); }
+.advice { background: var(--info-soft); border-radius: 10px; padding: 10px 14px; display: grid; gap: 6px; }
+.advice .lbl { color: var(--info); margin: 0; }
+.nots { list-style: none; padding: 0 !important; display: grid; gap: 6px; margin: 6px 0 0 !important; }
+.nots li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.nots li::before { content: "✗"; color: var(--bad); font-weight: 800; text-align: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: var(--code); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; }
+.tags b { font-family: var(--font-mono); }
+
+/* tables */
+.tw { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { text-align: left; font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 4px 10px 6px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { font-weight: 800; }
+tr.mark td { background: var(--bad-soft); }
+
+/* grade scales: --lo/--span set the range (50…100 by default), --v / --a / --b the values */
+.fig { background: var(--bg); border-radius: 10px; padding: 12px 14px 10px; display: grid; gap: 2px; min-width: 0; }
+.fig .cap { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+.fig .foot { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.srow { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0 14px; align-items: center; }
+.srow > .sl { font-size: 0.84rem; line-height: 1.35; }
+.srow > .sl small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.74rem; }
+.track { --lo: 50; --span: 50; position: relative; height: 46px; min-width: 0; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); background: var(--track); border-radius: 5px; }
+.track > * { position: absolute; }
+.track .th { top: 4px; bottom: 4px; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-left: 1px dashed var(--rule); }
+.track .th.ok { border-left: 2px dotted var(--ok); }
+.track .fill { top: 50%; height: 10px; transform: translateY(-50%); left: 0; width: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-radius: 5px 0 0 5px; background: var(--ok); }
+.track .fill.bad { background: var(--bad); } .track .fill.warn { background: var(--warn); }
+.track .over { top: 50%; height: 10px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.track .seg { top: 50%; height: 4px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: var(--accent); }
+.track .mk { top: 0; bottom: 0; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); color: var(--ink); }
+.track .mk::before { content: ""; position: absolute; left: -1px; top: 13px; bottom: 13px; width: 3px; border-radius: 2px; background: currentColor; }
+.track .mk > span { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 0.74rem/1 var(--font-mono); }
+.track .mk.up > span { bottom: calc(50% + 10px); }
+.track .mk.dn > span { top: calc(50% + 10px); }
+.track .mk.end::before { display: none; }
+.track:has(.dot) .mk::before { display: none; }
+.track .mk.end > span { left: 8px; top: 50%; transform: translateY(-50%); }
+.track .mk.l > span { transform: translateX(-6px); }
+.track .mk.r > span { transform: translateX(calc(-100% + 6px)); }
+.track .dot { top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); left: calc((var(--v) - var(--lo)) / var(--span) * 100%); background: var(--accent); }
+.track .dot.was { background: var(--surface); border: 2px solid var(--muted); box-sizing: border-box; }
+.track .dot.e { background: var(--info); } .track .dot.d { background: var(--surface); border: 2px dashed var(--info); box-sizing: border-box; }
+.mk.bad { color: var(--bad); } .mk.ok { color: var(--ok); } .mk.warn { color: var(--warn); } .mk.acc { color: var(--accent); } .mk.mut { color: var(--muted); } .mk.inf { color: var(--info); }
+.axis { position: relative; height: 18px; font: 0.72rem/1 var(--font-mono); color: var(--muted); --lo: 50; --span: 50; }
+.axis > span { position: absolute; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); transform: translateX(-50%); top: 4px; }
+.axis > span:first-child { transform: none; } .axis > span:last-child { transform: translateX(-100%); }
+.axis.top { height: 34px; }
+.axis.top > span { transform: none !important; padding-left: 5px; border-left: 1px dashed var(--rule); font-family: var(--font-body); white-space: nowrap; }
+.axis.top > span + span { top: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.legend i.ok { background: var(--ok); } .legend i.bad { background: var(--bad); } .legend i.warn { background: var(--warn); }
+.legend i.over { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.legend i.was { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+.legend i.now { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* blocker 4–6 pieces */
+.keep { color: var(--ok); font-weight: 700; } .hide { color: var(--bad); font-weight: 700; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.timeline > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; background: var(--bg); }
+.timeline b { display: block; font: 800 1rem var(--font-head); }
+.timeline .hard { border-color: var(--bad); background: var(--bad-soft); } .timeline .hard b { color: var(--bad); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.opts > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; min-width: 0; }
+.opts > div.pick { border: 2px solid var(--info); background: var(--info-soft); }
+.opts b.k { font: 800 1.05rem var(--font-mono); margin-right: 6px; }
+.labs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.labs > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; min-width: 0; display: grid; gap: 3px; align-content: start; }
+.labs b { font-family: var(--font-head); font-size: 0.92rem; }
+.labs .set { border-color: var(--ok); background: var(--ok-soft); }
+.labs .empty { border-style: dashed; border-color: var(--warn); }
+
+/* AI */
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.price > div { background: var(--bg); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.price b { display: block; font: 800 1.35rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+.chart { max-width: 440px; width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--font-body); fill: var(--ink); }
+.chart .mut { fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--rule); stroke-width: 1; }
+.chart .b-ok { fill: var(--ok); } .chart .b-bad { fill: var(--bad); }
+.chart .budget { stroke: var(--ink); stroke-width: 1.5; }
+.chart .cap { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .halo { fill: var(--surface); }
+.panel { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 460px; }
+.panel .bar { background: var(--code); padding: 6px 12px; font-size: 0.78rem; color: var(--muted); }
+.panel .msg { padding: 10px 12px; font-size: 0.9rem; border-left: 3px solid var(--warn); margin: 10px 12px; background: var(--warn-soft); border-radius: 0 6px 6px 0; }
+.alerts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
+.alerts span { border-radius: 6px; padding: 2px 9px; background: var(--code); font-family: var(--font-mono); }
+.alerts span.stop { background: var(--bad-soft); color: var(--bad); }
+.need { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: 6px; }
+.need li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.need li::before { content: "○"; color: var(--warn); font-weight: 800; text-align: center; }
+
+/* not now, order, checks */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 12px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px 14px; display: grid; gap: 8px; align-content: start; }
+.box.nn { border-style: dashed; }
+.box.yes { border-color: var(--ok); } .box.no { border-color: var(--warn); }
+.box h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box p, .box li { font-size: 0.9rem; margin: 0; }
+.box ul { margin: 0; padding-left: 18px; } .box li { margin: 4px 0; }
+.box dl { margin: 0; display: grid; gap: 6px; font-size: 0.88rem; }
+.box dt { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.box dd { margin: 0; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 700px; }
+.steps li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 12px; }
+.steps .k { display: grid; justify-items: center; grid-template-rows: auto 1fr; }
+.steps .k b { font: 700 0.95rem/2rem var(--font-mono); width: 2rem; height: 2rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.steps li.go .k b { background: var(--ok); }
+.steps li.later .k b { background: var(--surface); color: var(--muted); border: 2px dashed var(--rule); box-sizing: border-box; line-height: 1.75rem; }
+.steps .k i { width: 2px; background: var(--line); margin: 4px 0; }
+.steps li:last-child .k i { display: none; }
+.steps .body { padding: 4px 0 18px; font-size: 0.92rem; min-width: 0; }
+.steps .body b.t { font-family: var(--font-head); display: block; font-size: 1rem; }
+.steps .who { font: 600 0.72rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.rollback { border: 1px solid var(--bad); background: var(--bad-soft); border-radius: 12px; padding: 12px 16px; display: grid; gap: 8px; max-width: 700px; margin-top: 4px; }
+.rollback h3 { color: var(--bad); }
+.rollback p { margin: 0; font-size: 0.9rem; }
+.rollback .cmd { max-width: 420px; }
+footer { margin-top: 52px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 10px; border-top: 1px solid var(--line); padding: 6px 0; }
+  table.stack td { border: 0; padding: 0 4px; }
+  table.stack td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: 2px; }
+  table.stack td[data-l]::before { content: attr(data-l); display: block; font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .srow { grid-template-columns: minmax(0, 1fr); }
+  .srow > .sl { margin-top: 6px; }
+  .srow.ax > span:first-child { display: none; }
+  .asks li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .asks .go { grid-column: 2; grid-row: auto; justify-self: start; }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blk { padding: 12px 14px 14px; }
+  th, td { padding-left: 6px; padding-right: 6px; }
+  .cmd button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+<p class="kicker">T422 · 2026-11-28 · python · після деплою T421</p>
+<h1>Відкриття гри студентам #422 рев’ю</h1>
+<p class="sub">Що зупиняє відкриття редактора гри студентам, чим відкривати й у якому порядку. Повний розбір з доказами — <code>analysis.md</code> поруч зі звітом.</p>
+
+<section class="verdict" id="verdict">
+  <p class="big">Сьогодні не відкривати.</p>
+  <p class="then">Відкривати після однієї робочої сесії агента (S–M) і шести твоїх слів.</p>
+  <p>Три речі змінять числа, які студент побачить, і виправити їх потім можна лише забравши вже показане: «оцінка зараз», слова опису, драбина. <span class="sub">Ще одна — приватність чужої гри (рішення є, коду нема). Тексти «Бали» й «Здача» після відкриття казатимуть неправду.</span></p>
+  <p class="small">Відкривати можна частинами: кожна частина — свій рядок у <code>app/api/site.env</code>. Пропоную відкрити редактор, але поки без оцінки й без ШІ:</p>
+  <div class="cmd"><pre id="env3">{{c:0}}</pre><button type="button">копіювати</button></div>
+  <div class="envnote">
+    <span><b>GAME_INSIDES=students</b>редактор гри — відкрити</span>
+    <span><b>GRADE_SCALE=draft</b>оцінку й темп бачиш лише ти</span>
+    <span><b>AI_DESCRIBE=admin</b>ШІ — окремо, пізніше</span>
+  </div>
+  <div class="done">
+    <div>Push виправлення каталогу й <code>import --prune</code> на сервері — <b>ти зробив</b>; перевірено читанням сервера: 7 карток чисті.</div>
+    <div>Дедлайн лаби 3 — <b>30.11, 23:59</b> за Києвом, для всіх (поставлено з ноутбука на твоє слово).</div>
+    <div>Чужа гра — твоє слово «варто заховати… відео, гаманець і так далі» = T409 Q4 → <b>b</b>.</div>
+  </div>
+</section>
+
+<nav class="toc"><a href="#asks">Шість слів</a><a href="#parts">Частини</a><a href="#blockers">Блокери</a><a href="#ai">ШІ</a><a href="#notnow">Не зараз</a><a href="#order">Порядок</a><a href="#checked">Як перевірено</a></nav>
+
+<h2 id="asks">Шість слів, які потрібні від тебе</h2>
+<ol class="asks">
+  <li><span class="num">1</span><span class="q"><b>Слова опису</b> — T413 Q1 «a» + T418 Q3 «b»?</span><span class="tip"><b>порада:</b> так</span><a class="go" href="#b2">блокер 2 ↓</a></li>
+  <li><span class="num">2</span><span class="q"><b>Оцінка</b> — відкривати з <code>GRADE_SCALE=draft</code>?</span><span class="tip"><b>порада:</b> так</span><a class="go" href="#b1">блокер 1 ↓</a></li>
+  <li><span class="num">3</span><span class="q"><b>Драбина</b> — лишити ціни «a»?</span><span class="tip"><b>порада:</b> так; «e», якщо хочеш верх ближче до 78</span><a class="go" href="#b3">блокер 3 ↓</a></li>
+  <li class="hot"><span class="num">4</span><span class="q"><b>Демка до лаби 3</b> — a / b / c? <span class="chip bad">до 30.11</span></span><span class="tip"><b>порада:</b> a</span><a class="go" href="#b5">блокер 5 ↓</a></li>
+  <li><span class="num">5</span><span class="q"><b>Дедлайни</b> лаби 2 — 10.11, лаби 4 — 15.12?</span><span class="tip"><b>поставлю</b></span><a class="go" href="#b6">блокер 6 ↓</a></li>
+  <li><span class="num">6</span><span class="q"><b>ШІ окремо</b>, через кілька днів, з бюджетом $100 / $150?</span><span class="tip"><b>порада:</b> так</span><a class="go" href="#ai">ШІ ↓</a></li>
+</ol>
+
+<h2 id="parts">Що відкривається частинами</h2>
+<p class="sub">Кожна частина — свій рядок у <code>site.env</code>. Зараз відкриваємо лише верхню.</p>
+<ol class="lane">
+  <li><div class="node now"><header><b>Редактор гри</b><span class="chip ok">відкриваємо зараз</span></header>
+    <span class="env">GAME_INSIDES=admin → GAME_INSIDES=students</span>
+    <small>редактор, каталог із «＋», відео. Сьогодні все це під замком.</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node later"><header><b>«Оцінка зараз» і темп</b><span class="chip warn">пізніше — зі стелею захисту</span></header>
+    <span class="env">GRADE_SCALE=draft</span>
+    <small>Гаманець у ☘️ студент бачить, оцінку й темп — лише ти. Стеля в самому числі — коли буде відповідь на T331 Q9–Q13 (<a href="#b1">блокер 1</a>).</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node later"><header><b>ШІ «Описати словами»</b><span class="chip warn">через кілька днів після редактора</span></header>
+    <span class="env">AI_DESCRIBE=admin</span>
+    <small>Спершу побачити перші описи. Бракує ключа на сервері, запиту на справжній моделі, алертів, бюджету (<a href="#ai">ШІ</a>).</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node no"><header><b>Заявки з коду</b><span class="chip off">не зараз — лишити як є</span></header>
+    <span class="env">CODE_CLAIMS=admin</span>
+    <small>Скан і суддя біжать лише з ноутбука; доступ сервера — GitHub App (M); без відповідей T404 Q1, Q3, Q7 не вмикається.</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node no"><header><b>Монетки за зауваження</b><span class="chip off">не зараз — лишити як є</span></header>
+    <span class="env">REMARK_COINS=draft</span>
+    <small>Без відповідей T331 Q9–Q13 не вмикається; Q13 радить показати після 2–3 справжніх захистів.</small></div></li>
+</ol>
+
+<h2 id="blockers">Блокери</h2>
+<p class="sub">Перші три змінюють числа, які побачить студент. Шкали нижче — оцінка від 50 до 100.</p>
+<div class="blocks">
+
+<article class="blk" id="b1">
+  <header><span class="n">1</span><h3>«Оцінка зараз» завищена</h3><span class="chip bad">змінює числа</span></header>
+  <div><span class="lbl">що це</span>
+    <p>Число біля гаманця в «Моїй грі» — шкала «Балів» від усіх заявлених монеток. Під ним — «…якщо все підтвердиться. Далі лише росте». Але в число не входять правила курсу:</p>
+    <ul class="nots">
+      <li><span><b>стеля захисту</b>: 70+ — лише з асинхронним захистом, 80+ — лише з онлайн; зараз це лише рядок під числом;</span></li>
+      <li><span><b>мінус 3 за пропущений дедлайн</b> — лише рядок, у коді не рахується;</span></li>
+      <li><span><b>повернуте викладачем</b> рахується далі;</span></li>
+      <li><span><b>«за запитом»</b> — у числі одразу, до твого слова.</span></li>
+    </ul>
+  </div>
+  <div><span class="lbl">приклад</span><p>Студент А: повна класична гра з усіма темами лаб, 125,5 ☘️.</p></div>
+  <div class="tw"><table>
+    <thead><tr><th></th><th class="r">Бачить</th><th class="r">Мав би</th></tr></thead>
+    <tbody>
+      <tr><td>без онлайн-захисту</td><td class="r"><b>80</b></td><td class="r">≤ 79</td></tr>
+      <tr><td>без жодного захисту</td><td class="r">80</td><td class="r">≤ 69</td></tr>
+      <tr><td>без захисту й пропустив дедлайн 1</td><td class="r">80</td><td class="r"><b>66</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig" role="img" aria-label="Шкала оцінки 50–100: студент А бачить 80 у всіх трьох випадках, а мав би 79, 69 і 66">
+    <p class="cap">Те саме на шкалі: зелене — скільки мав би, штрихування — на скільки число завищене.</p>
+    <div class="srow ax"><span></span><div class="axis top"><span style="--v:70">70+ асинхронний захист</span><span style="--v:80">80+ онлайн-захист</span></div></div>
+    <div class="srow"><span class="sl">без онлайн-захисту</span><div class="track"><i class="th" style="--v:70"></i><i class="th" style="--v:80"></i><i class="fill" style="--v:79"></i><i class="over" style="--a:79;--b:80"></i><span class="mk up bad" style="--v:80"><span>бачить 80</span></span><span class="mk dn ok r" style="--v:79"><span>мав би ≤ 79</span></span></div></div>
+    <div class="srow"><span class="sl">без жодного захисту</span><div class="track"><i class="th" style="--v:70"></i><i class="th" style="--v:80"></i><i class="fill" style="--v:69"></i><i class="over" style="--a:69;--b:80"></i><span class="mk up bad" style="--v:80"><span>бачить 80</span></span><span class="mk dn ok" style="--v:69"><span>мав би ≤ 69</span></span></div></div>
+    <div class="srow"><span class="sl">без захисту й пропустив дедлайн 1</span><div class="track"><i class="th" style="--v:70"></i><i class="th" style="--v:80"></i><i class="fill" style="--v:66"></i><i class="over" style="--a:66;--b:80"></i><span class="mk up bad" style="--v:80"><span>бачить 80</span></span><span class="mk dn ok" style="--v:66"><span>мав би 66</span></span></div></div>
+    <div class="srow ax"><span></span><div class="axis"><span style="--v:50">50</span><span style="--v:60">60</span><span style="--v:70">70</span><span style="--v:80">80</span><span style="--v:90">90</span><span style="--v:100">100</span></div></div>
+    <div class="legend"><span><i class="ok"></i>мав би за правилами курсу</span><span><i class="over"></i>завищено</span></div>
+  </div>
+  <p class="small">За даними T384, мінус 3 зачепить третину-половину потоку <span class="sub">(дев-база, 108 студентів: дедлайн 1 — 24 «ні» + 20 пограничних, дедлайн 2 — 35 «ні» + 24 пограничних)</span>. <span class="sub">Ще приклад з розбору: студент Б заявив три запити 🥉, викладач повернув усі три — бачить досі 75, мало б 72.</span></p>
+  <div class="why"><span class="lbl">чому до відкриття</span><p>«80 · далі лише росте» студент читає як обіцянку. Додати стелю потім — число впаде з 80 до 69.</p></div>
+  <div class="advice"><span class="lbl">порада</span><p>Відкрити з <code>GRADE_SCALE=draft</code> (T409 Q3 «c»). Гаманець у ☘️ студент бачить, оцінку й темп — лише ти. Стелю в самому числі (S) — коли буде відповідь на правила захисту T331 Q9–Q13.</p></div>
+</article>
+
+<article class="blk" id="b2">
+  <header><span class="n">2</span><h3>Слова опису платять без поведінки</h3><span class="chip bad">змінює числа</span></header>
+  <div><span class="lbl">що це</span>
+    <p>33 слова бази (типи сутностей, параметри, властивості поля, типи вікон) заявляються самі, щойно студент обрав їх у формі. З T417 так само сам платить листочок за кожне правило, стан, свій параметр, нестандартне вікно. Ніхто цього не дивиться: авто-заявки не йдуть у чергу викладача, а студент не може їх прибрати.</p>
+  </div>
+  <div class="tags"><span><b>11</b> типів сутностей</span><span><b>5</b> параметрів</span><span><b>10</b> властивостей поля</span><span><b>7</b> типів вікон</span></div>
+  <div><span class="lbl">приклад</span><p>Гра без жодного рядка коду, проти чесної мінімальної гри:</p></div>
+  <div class="tw"><table>
+    <thead><tr><th>Що в описі</th><th class="r">☘️</th><th class="r">Оцінка</th></tr></thead>
+    <tbody>
+      <tr><td>лише слова: 11 сутностей-заглушок, числа, «Час», «Керування», 6 порожніх вікон</td><td class="r">40</td><td class="r">65</td></tr>
+      <tr class="mark"><td>+ 15 правил-заглушок, 5 станів, 2 свої параметри, 2 нестандартні вікна</td><td class="r">69</td><td class="r"><b>72</b></td></tr>
+      <tr><td>чесна мінімальна гра: герой, стіна, предмет, ворог, вихід; 3 вікна; 7 правил</td><td class="r">33</td><td class="r"><b>63</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig" role="img" aria-label="Шкала оцінки 50–100: чесна мінімальна гра 63, лише слова 65, слова із заглушками 72, те саме після варіанта a — 69">
+    <p class="cap">Пунктир — рівень чесної мінімальної гри. Опис без коду обганяє її на девʼять балів.</p>
+    <div class="srow"><span class="sl">чесна мінімальна гра<small>33 ☘️</small></span><div class="track"><i class="th ok" style="--v:63"></i><i class="fill" style="--v:63"></i><span class="mk end ok" style="--v:63"><span>63</span></span></div></div>
+    <div class="srow"><span class="sl">лише слова<small>40 ☘️</small></span><div class="track"><i class="th ok" style="--v:63"></i><i class="fill bad" style="--v:65"></i><span class="mk end bad" style="--v:65"><span>65</span></span></div></div>
+    <div class="srow"><span class="sl">слова + правила-заглушки, стани…<small>69 ☘️</small></span><div class="track"><i class="th ok" style="--v:63"></i><i class="fill bad" style="--v:72"></i><span class="mk end bad" style="--v:72"><span>72</span></span></div></div>
+    <div class="srow"><span class="sl">те саме з T413 Q1 «a»<small>56 ☘️</small></span><div class="track"><i class="th ok" style="--v:63"></i><i class="fill warn" style="--v:69"></i><span class="mk end warn" style="--v:69"><span>69</span></span></div></div>
+    <div class="srow ax"><span></span><div class="axis"><span style="--v:50">50</span><span style="--v:60">60</span><span style="--v:70">70</span><span style="--v:80">80</span><span style="--v:90">90</span><span style="--v:100">100</span></div></div>
+    <p class="foot">У правил і станів остання сходинка ціни — «×¼ без межі»: 100 правил-заглушок дають ще більше.</p>
+  </div>
+  <div><span class="lbl">що закриває T413 Q1 «a»</span>
+    <p>Слово платить, лише коли воно в ділі: тип і параметр — коли сутність є в правилі, тип вікна — зі знімком. Це прибирає ледачу накрутку словами. Правила-заглушки лишаються — з «a» той самий приклад дає 69. Жоден варіант тікетів їх не ловить; ловить їх захист.</p></div>
+  <div class="why"><span class="lbl">чому до відкриття</span><p>Увімкнути «a» після перших заявок — у тих, хто накидав слова, монетки посіріють, «заявлено» впаде. Це проти «база лише росте» (T412). Тікет: «єдине, що я вважаю небезпечним до відкриття»; <b>без твого слова агент нічого не робить</b>.</p></div>
+  <div class="advice"><span class="lbl">порада</span>
+    <p>T413 Q1 «a» + T418 Q3 «b» (стан платить, коли його називає правило) — S–M, одна сесія. З <code>GRADE_SCALE=draft</code> оцінки від заглушок ніхто не побачить; перевірка правил — на захисті.</p>
+    <p class="small">Якщо колись захочеш ловити й заглушки правил: стеля на самозаявлене в «оцінці зараз», доки ти не прийняв демку (S, моя пропозиція, у тікетах нема).</p></div>
+</article>
+
+<article class="blk" id="b3">
+  <header><span class="n">3</span><h3>Драбина балів вища на 2–4</h3><span class="chip bad">змінює числа</span></header>
+  <div><span class="lbl">що це</span>
+    <p>Драбина — скільки дає типова гра: шість сходинок на 17 еталонах. Листочок за правило й стан (T417) підняв верхні сходинки. 22.11 ти тримав верх на 78: «на 80 треба ще власні фішки».</p></div>
+  <div><span class="lbl">відтворено скриптом драбини</span></div>
+  <div class="tw"><table>
+    <thead><tr><th>Сходинка</th><th class="r">Було</th><th class="r">Стало</th></tr></thead>
+    <tbody>
+      <tr><td>обовʼязкове з тем лаб, гри майже нема</td><td class="r">61,5</td><td class="r">61,5</td></tr>
+      <tr><td>найпростіша гра з основи + обовʼязкове</td><td class="r">67,8</td><td class="r"><b>72,0</b></td></tr>
+      <tr><td>найпростіша гра + усі теми лаб</td><td class="r">75,0</td><td class="r"><b>77,1</b></td></tr>
+      <tr><td>повна класична гра + усі теми лаб</td><td class="r"><b>78,2</b></td><td class="r"><b>80,7</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig" role="img" aria-label="Драбина на шкалі 50–100: було 61,5, 67,8, 75,0, 78,2; стало 61,5, 72,0, 77,1, 80,7">
+    <p class="cap">Було й стало на одній шкалі. Пунктир — 78, твій верх 22.11, і 80.</p>
+    <div class="srow ax"><span></span><div class="axis top"><span style="--v:78">78 — твій верх 22.11</span><span style="--v:80">80</span></div></div>
+    <div class="srow"><span class="sl">обовʼязкове з тем лаб, гри майже нема</span><div class="track"><i class="th" style="--v:78"></i><i class="th" style="--v:80"></i><i class="dot" style="--v:61.5"></i><span class="mk up acc" style="--v:61.5"><span>61,5 = 61,5</span></span></div></div>
+    <div class="srow"><span class="sl">найпростіша гра з основи + обовʼязкове</span><div class="track"><i class="th" style="--v:78"></i><i class="th" style="--v:80"></i><i class="seg" style="--a:67.8;--b:72"></i><i class="dot was" style="--v:67.8"></i><i class="dot" style="--v:72"></i><span class="mk up mut r" style="--v:67.8"><span>було 67,8</span></span><span class="mk dn acc l" style="--v:72"><span>стало 72,0</span></span></div></div>
+    <div class="srow"><span class="sl">найпростіша гра + усі теми лаб</span><div class="track"><i class="th" style="--v:78"></i><i class="th" style="--v:80"></i><i class="seg" style="--a:75;--b:77.1"></i><i class="dot was" style="--v:75"></i><i class="dot" style="--v:77.1"></i><span class="mk up mut r" style="--v:75"><span>було 75,0</span></span><span class="mk dn acc l" style="--v:77.1"><span>стало 77,1</span></span></div></div>
+    <div class="srow"><span class="sl">повна класична гра + усі теми лаб</span><div class="track"><i class="th" style="--v:78"></i><i class="th" style="--v:80"></i><i class="seg" style="--a:78.2;--b:80.7"></i><i class="dot was" style="--v:78.2"></i><i class="dot" style="--v:80.7"></i><span class="mk up mut r" style="--v:78.2"><span>було 78,2</span></span><span class="mk dn acc l" style="--v:80.7"><span>стало 80,7</span></span></div></div>
+    <div class="srow ax"><span></span><div class="axis"><span style="--v:50">50</span><span style="--v:60">60</span><span style="--v:70">70</span><span style="--v:80">80</span><span style="--v:90">90</span><span style="--v:100">100</span></div></div>
+    <div class="legend"><span><i class="was"></i>було</span><span><i class="now"></i>стало</span></div>
+  </div>
+  <div class="fig" role="img" aria-label="Верхня сходинка зблизька, шкала 78–81: було 78,2; варіанти e 79,6, d 79,8, b і c 80,3, a 80,7">
+    <p class="cap">Верхня сходинка зблизька (78…81): варіанти T418 Q1. Жоден не повертає 78,2.</p>
+    <div class="srow"><span class="sl">повна класична гра + усі теми лаб</span><div class="track" style="--lo:78;--span:3"><i class="th" style="--v:80"></i><i class="dot was" style="--v:78.2"></i><i class="dot e" style="--v:79.6"></i><i class="dot d" style="--v:79.8"></i><i class="dot e" style="--v:80.3"></i><i class="dot" style="--v:80.7"></i><span class="mk up mut l" style="--v:78.2"><span>було 78,2</span></span><span class="mk up inf r" style="--v:79.6"><span>e 79,6</span></span><span class="mk dn inf" style="--v:79.8"><span>d 79,8</span></span><span class="mk up inf l" style="--v:80.3"><span>b · c 80,3</span></span><span class="mk dn acc r" style="--v:80.7"><span>a 80,7</span></span></div></div>
+    <div class="srow ax"><span></span><div class="axis" style="--lo:78;--span:3"><span style="--v:78">78</span><span style="--v:79">79</span><span style="--v:80">80</span><span style="--v:81">81</span></div></div>
+    <p class="foot">a — лишити (80,7) · b — тісніші сходинки ціни (80,3) · c — без надбавки за складне (80,3) · d — листочок лише правилу без картки (79,8) · e — пів ціни правилу й стану (79,6). «d» не відтворено скриптом (потрібен код).</p>
+  </div>
+  <div class="advice"><span class="lbl">порада</span>
+    <p>«a» — лишити ціни. Ти сам просив, щоб кожна дрібничка коштувала щонайменше листочок. Зсув +2–4 болить лише в оцінці; з <code>GRADE_SCALE=draft</code> її ніхто не бачить, а коли оцінка відкриється зі стелею захисту, 80,7 без онлайн-захисту й так стане 79. Якщо хочеш верх ближче до 78 — «e» (XS).</p></div>
+</article>
+
+<article class="blk" id="b4">
+  <header><span class="n">4</span><h3>Чужа гра — що сховати (рішення «b»)</h3><span class="chip warn">приватність · S</span></header>
+  <div><span class="lbl">що це</span><p>Що бачить на сторінці чужої гри інший студент. Рішення «b» є — твоє слово «варто заховати… відео, гаманець і так далі»; коду нема.</p></div>
+  <div class="tw"><table class="stack">
+    <thead><tr><th>Що</th><th>Зараз видно</th><th>За «b»</th></tr></thead>
+    <tbody>
+      <tr><td>назва, основа, значок, опис, сутності, вікна, правила</td><td data-l="зараз видно">так</td><td data-l="за «b»"><span class="keep">лишити</span> — це зразки</td></tr>
+      <tr><td>які картки заявлено</td><td data-l="зараз видно">так</td><td data-l="за «b»"><span class="keep">лишити</span></td></tr>
+      <tr><td>✓ / ↩ і твій рядок «чому повернуто»</td><td data-l="зараз видно">так</td><td data-l="за «b»"><span class="hide">сховати</span></td></tr>
+      <tr><td>докази заявки: посилання, код, знімки</td><td data-l="зараз видно">так</td><td data-l="за «b»"><span class="hide">сховати</span></td></tr>
+      <tr><td>гаманець: заявлено, зараховано, «за запитом»</td><td data-l="зараз видно">так</td><td data-l="за «b»"><span class="hide">сховати</span> — і з відповіді API: з нього оцінку рахує будь-хто за таблицею «Балів»</td></tr>
+      <tr><td>відео: демки, захисти, «вчасно», твоє слово</td><td data-l="зараз видно">так</td><td data-l="за «b»"><span class="hide">сховати</span></td></tr>
+      <tr><td>список «Ігри студентів»</td><td data-l="зараз видно">лічильники, обкладинка; у відповіді API — ще ☘️ і посилання на відео</td><td data-l="за «b»"><span class="keep">лишити</span> лічильники й обкладинку, <span class="hide">решту прибрати</span> з API</td></tr>
+    </tbody>
+  </table></div>
+  <div class="legend"><span><b class="keep">лишити</b> — бачать усі</span><span><b class="hide">сховати</b> — від інших читачів</span></div>
+  <div class="advice"><span class="lbl">порада</span><p>Зробити «b» у сесії агента (крок 2 <a href="#order">порядку</a>). Розмір — S. Тестовий студент на чужій сторінці теж не бачить схованого: він читач, не викладач.</p></div>
+</article>
+
+<article class="blk" id="b5">
+  <header><span class="n">5</span><h3>Демка до лаби 3 — терміново, до 30.11</h3><span class="chip bad">рішення до 30.11</span></header>
+  <div><span class="lbl">що це</span><p>Демка — «умова дедлайну лаби», дедлайн лаби 3 — 30.11. Але посилання на відео сайт приймає лише з відкритої гри. <b>До відкриття студентам демку до лаби 3 здати нікуди.</b></p></div>
+  <div class="timeline">
+    <div><b>28.11</b>сьогодні: гра під замком</div>
+    <div class="hard"><b>30.11, 23:59</b>дедлайн лаби 3; демка — його умова</div>
+    <div><b>після сесії агента</b>відкриття: посилання на відео вже можна здати</div>
+  </div>
+  <div><span class="lbl">що сказати студентам — вирішити до 30.11</span></div>
+  <div class="opts">
+    <div class="pick"><b class="k">a</b><span class="chip info">порада</span><br>записати демку зараз, посилання прийму після відкриття й зарахую як вчасне (XS: перенесення для демки лаби 3)</div>
+    <div><b class="k">b</b>демка рахується з лаби 4</div>
+    <div><b class="k">c</b>тимчасово приймати посилання іншим каналом (Telegram)</div>
+  </div>
+  <div class="advice"><span class="lbl">порада</span><p><b>a</b>: студентам нічого не губиться, і ти не міняєш правил.</p></div>
+</article>
+
+<article class="blk" id="b6">
+  <header><span class="n">6</span><h3>Дедлайни, темп і тексти</h3><span class="chip warn">дані й тексти · XS</span></header>
+  <div><span class="lbl">дедлайни на сервері</span></div>
+  <div class="labs">
+    <div class="set"><b>лаба 1</b><span class="chip ok">задано</span></div>
+    <div class="empty"><b>лаба 2</b><span class="chip warn">порожньо</span><span class="sub">«Бали»: 10.11</span></div>
+    <div class="set"><b>лаба 3</b><span class="chip ok">30.11, 23:59</span><span class="sub">поставлено сьогодні</span></div>
+    <div class="empty"><b>лаба 4</b><span class="chip warn">порожньо</span><span class="sub">«Бали»: 15.12</span></div>
+  </div>
+  <p>Без них темп і рядки відео працюють криво; задати пізніше — діє заднім числом, шкоди нема. <b>Скажи «так» — поставлю обидва.</b></p>
+  <div><span class="lbl">темп</span>
+    <p>Рахується з дедлайну лаби 3, бо «монетки зʼявились на сайті перед ним». Якщо відкривати після 30.11, рядок лаби 3 у всіх буде «монеток ще не було». <b>Порада:</b> <code>SINCE = 4</code> (XS). З <code>GRADE_SCALE=draft</code> темп і так бачиш лише ти — тоді не горить.</p></div>
+  <div><span class="lbl">тексти студентам</span></div>
+  <div class="tw"><table>
+    <thead><tr><th>Сторінка</th><th>Що не так</th></tr></thead>
+    <tbody>
+      <tr><td><b>«Бали»</b></td><td>кажуть «3 лаба — 24 листопада», а дедлайн — 30.11; нема про T417 (правило, стан платять самі); «🌳 — невелике правило» вже неточне</td></tr>
+      <tr><td><b>«Здача»</b></td><td>каже «механізм ще не відкрито»</td></tr>
+      <tr><td><b>«Таски»</b></td><td>«зона / підзона»</td></tr>
+    </tbody>
+  </table></div>
+  <div class="advice"><span class="lbl">порада</span><p>Тексти готую я, на сервер — на твоє слово (XS кожен).</p></div>
+</article>
+</div>
+
+<h2 id="ai">ШІ «Описати словами» — окремо, пізніше</h2>
+<p><b>Порада:</b> відкрити через кілька днів після редактора — спершу побачити перші описи (T409 Q3 «b»: <code>AI_DESCRIBE=admin</code> до того).</p>
+<div class="pair">
+  <div class="box"><h3>Чого бракує</h3>
+    <ul class="need">
+      <li><span><b>ключ на сервері</b> — кроки 0 і 3 T421;</span></li>
+      <li><span><b>один-два запити на справжній моделі</b> після нового словника T419 (≈ $0,5);</span></li>
+      <li><span><b>алерти</b>: на кожен запит два повідомлення в Telegram; без <code>/here … ai</code> вони підуть тобі в особисті;</span></li>
+      <li><span><b>бюджет</b> — нижче.</span></li>
+    </ul></div>
+  <div class="box"><h3>Ціна запиту <span class="chip off">виміряно, T397</span></h3>
+    <div class="price">
+      <div><b>≈ $0,12</b>коли інструкція ще в кеші</div>
+      <div><b>≈ $0,37</b>без кешу; поодинокий студент майже завжди платить другу</div>
+    </div>
+    <p class="small sub">Ігор на сервері ≈ 78.</p></div>
+</div>
+
+<div class="blk">
+  <header><h3>Скільки за місяць — три сценарії</h3><span class="chip off">розрахунок</span></header>
+  <svg class="chart" viewBox="0 0 400 270" role="img" aria-label="Стовпчики: спокійний місяць $22, типовий $72, дедлайн $270; лінії: бюджет сайту $100 і стеля Console $150">
+    <line class="grid" x1="56" x2="390" y1="201.0" y2="201.0"></line>
+    <line class="grid" x1="56" x2="390" y1="161.0" y2="161.0"></line>
+    <line class="grid" x1="56" x2="390" y1="121.0" y2="121.0"></line>
+    <line class="grid" x1="56" x2="390" y1="81.0" y2="81.0"></line>
+    <line class="grid" x1="56" x2="390" y1="41.0" y2="41.0"></line>
+    <text class="mut" x="50" y="245.0" font-size="11" text-anchor="end">$0</text>
+    <text class="mut" x="50" y="205.0" font-size="11" text-anchor="end">$50</text>
+    <text class="mut" x="50" y="165.0" font-size="11" text-anchor="end">$100</text>
+    <text class="mut" x="50" y="125.0" font-size="11" text-anchor="end">$150</text>
+    <text class="mut" x="50" y="85.0" font-size="11" text-anchor="end">$200</text>
+    <text class="mut" x="50" y="45.0" font-size="11" text-anchor="end">$250</text>
+    <rect class="b-ok" x="82" y="223.4" width="64" height="17.6" rx="4"><title>спокійний: 20 студентів × 3 запити ≈ $22</title></rect>
+    <rect class="b-ok" x="190" y="183.4" width="64" height="57.6" rx="4"><title>типовий: 40 × 6 ≈ $72</title></rect>
+    <rect class="b-bad" x="298" y="25.0" width="64" height="216.0" rx="4"><title>дедлайн: 60 × 15 ≈ $270</title></rect>
+    <line class="base" x1="56" x2="390" y1="241" y2="241"></line>
+    <line class="cap" x1="56" x2="390" y1="121.0" y2="121.0"></line>
+    <line class="budget" x1="56" x2="390" y1="161.0" y2="161.0"></line>
+    <rect class="halo" x="58" y="104.0" width="132" height="15" rx="2"></rect>
+    <text class="mut" x="62" y="116.0" font-size="12" font-weight="600">стеля Console $150</text>
+    <rect class="halo" x="58" y="144.0" width="132" height="15" rx="2"></rect>
+    <text x="62" y="156.0" font-size="12" font-weight="700">бюджет сайту $100</text>
+    <text x="114" y="217.4" font-size="13" font-weight="800" text-anchor="middle">$22</text>
+    <text x="222" y="177.4" font-size="13" font-weight="800" text-anchor="middle">$72</text>
+    <text x="330" y="19.0" font-size="13" font-weight="800" text-anchor="middle">$270</text>
+    <text x="114" y="260" font-size="12" text-anchor="middle">спокійний</text>
+    <text x="222" y="260" font-size="12" text-anchor="middle">типовий</text>
+    <text x="330" y="260" font-size="12" text-anchor="middle">дедлайн</text>
+  </svg>
+  <div class="tw"><table>
+    <thead><tr><th>Місяць</th><th>Хто й скільки</th><th class="r">≈ $</th></tr></thead>
+    <tbody>
+      <tr><td>спокійний</td><td>20 студентів × 3 запити</td><td class="r">22</td></tr>
+      <tr><td>типовий</td><td>40 × 6</td><td class="r">72</td></tr>
+      <tr class="mark"><td>дедлайн</td><td>60 × 15</td><td class="r">270</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small sub">Розрахунок; частки студентів — припущення, справжніх даних нема. Ліміти на студента (10 на день, 60 за семестр) теоретично дозволяють до ≈ $1 700 за семестр.</p>
+  <div class="advice"><span class="lbl">порада</span>
+    <p>З відкриттям ШІ — <code>AI_BUDGET_USD=100</code> у <code>site.env</code> (≈ 270 запитів без кешу), у Console — стеля workspace <b>$150</b> (Settings → Spend limits → Workspace limits) як запобіжник. Перший тиждень дивитись алерти; не вистачає — підняти до $150 і кеш на годину (T397 Q2 «b»).</p>
+    <p class="small">Чи йдуть $200 кредитів плану Ultra на цей workspace — не перевірено.</p></div>
+  <div><span class="lbl">коли бюджет сайту вичерпано</span></div>
+  <div class="panel" aria-label="Що бачить студент у панелі ШІ">
+    <div class="bar">панель «Описати словами» · усім до 1-го числа</div>
+    <div class="msg">На цей місяць бюджет ШІ-помічника вичерпано</div>
+  </div>
+  <div class="alerts"><span>алерт 50 %</span>→<span>80 %</span>→<span class="stop">100 %</span><span class="sub" style="background:none;font-family:var(--font-body)">редактор і заявки працюють далі</span></div>
+</div>
+
+<h2 id="notnow">Заявки з коду й монетки за зауваження — не зараз</h2>
+<div class="pair">
+  <div class="box nn"><h3>Заявки з коду <code>CODE_CLAIMS=admin</code></h3>
+    <dl>
+      <dt>що це</dt><dd>Сайт сам читає репозиторій студента й пропонує заявку одним кліком.</dd>
+      <dt>чого бракує</dt><dd>Скан і суддя біжать лише з ноутбука, на сервері сканів нема; доступ сервера до репозиторіїв — GitHub App (M); без відповідей T404 Q1, Q3, Q7 не вмикається.</dd>
+      <dt>чому не заважає</dt><dd>Теми лаб студент заявляє руками, а заявки з коду пізніше лише додадуться, темп порахує їх за датою коміту.</dd>
+    </dl></div>
+  <div class="box nn"><h3>Монетки за зауваження <code>REMARK_COINS=draft</code></h3>
+    <dl>
+      <dt>що це</dt><dd>Мала монетка за доробку після захисту. У гаманець і оцінку поки не входить узагалі.</dd>
+      <dt>чого бракує</dt><dd>Без відповідей T331 Q9–Q13 не вмикається; Q13 радить показати після 2–3 справжніх захистів.</dd>
+      <dt>чому не заважає</dt><dd>Гаманця не чіпає — але саме ці правила дадуть стелю для «оцінки зараз».</dd>
+    </dl></div>
+</div>
+<p><b>Порада:</b> обидва лишити як є.</p>
+
+<h2 id="order">Порядок відкриття</h2>
+<ol class="steps">
+  <li><div class="k"><b>1</b><i></i></div><div class="body"><span class="who">ти</span><b class="t">Твої слова</b><a href="#asks">шість питань вище</a></div></li>
+  <li><div class="k"><b>2</b><i></i></div><div class="body"><span class="who">агент · S–M</span><b class="t">Сесія агента</b>слова опису (T413 Q1 «a» + T418 Q3 «b»), чужа гра «b», темп, попередження при видаленні сутності (правила з зарахованими картками зникають мовчки), смоуки, погляд у браузері; push; тексти «Бали», «Здача», «Таски».</div></li>
+  <li><div class="k"><b>3</b><i></i></div><div class="body"><span class="who">сервер · S</span><b class="t">Прохід на сервері тестовим студентом</b>Safari, Firefox, телефон — ще жодного разу.</div></li>
+  <li class="go"><div class="k"><b>4</b><i></i></div><div class="body"><span class="who">ти</span><b class="t">Відкриття</b><a href="#verdict">три рядки вище</a> → push → дві хвилини → 👁 справжній студент, тестовий, журнал <code>errors</code>.</div></li>
+  <li class="later"><div class="k"><b>5</b><i></i></div><div class="body"><span class="who">потім, окремими словами</span><b class="t">Решта частин</b>ШІ; оцінка зі стелею захисту; заявки з коду; монетки за зауваження.</div></li>
+</ol>
+<div class="rollback">
+  <h3>Відкат — лише замком</h3>
+  <div class="cmd"><pre>GAME_INSIDES=admin</pre><button type="button">копіювати</button></div>
+  <p>і push, дві хвилини; заповнене студентами не зникає, лише ховається.</p>
+  <p><b>Відкат кодом після перших правил студентів — ні:</b> їхні ігри на старому коді впадуть.</p>
+</div>
+
+<h2 id="checked">Як перевірено</h2>
+<div class="pair">
+  <div class="box yes"><h3><span class="chip ok">перевірено</span></h3><ul>
+    <li><b>Розбір</b> — агент Opus, лише читання: 11 Q-тікетів, звіти T398, T401, T407, T410, T417, T419, код оцінки, темпу, ШІ, відео, сторінки студента. У жодному Q-тікеті нема твоїх відповідей.</li>
+    <li><b>Відтворено скриптом</b> на копії коду без баз: каталог (543 картки, основа 111), драбина 78,2 → 80,7 і варіанти b, c, e, 65 балів порожнього опису.</li>
+    <li><b>Звірено в коді:</b> повернуте рахується в «заявлено» (<code>passport.py</code>), темп з лаби 3 (<code>grading.py</code>), бюджет ШІ — 503 до кінця місяця (<code>ai/limits.py</code>), посилання на відео — лише з відкритої гри (<code>routes/my_videos.py</code>).</li>
+    <li><b>Прочитано з сервера:</b> дедлайни (до сьогодні — лише лаба 1), каталог після твого імпорту.</li>
+  </ul></div>
+  <div class="box no"><h3><span class="chip warn">не перевірено</span></h3><ul>
+    <li>Склад «чесної мінімальної гри» (26 ☘️ = 61,5) — з тікета T410, не перераховано; варіант «d» драбини — не відтворено (потрібен код).</li>
+    <li>Сценарії витрат ШІ — на припущеннях; справжніх частот запитів нема.</li>
+    <li>Відкритий режим на сервері ніхто не бачив; Safari, Firefox, телефон — жодного разу.</li>
+    <li>Тайм-аут проксі на сервері для довгих запитів ШІ (≥ 200 с) — не дивились.</li>
+  </ul></div>
+</div>
+
+<footer>Джерела: <code>report.md</code> T422 — вердикт, блокери, поради, питання, порядок; <code>analysis.md</code> — лише додаткові числа для карток: склад 33 слів, «з «a» — 56 ☘️», студент Б, частки T384. Сторінку зібрано <code>build_review.py</code>: рядки <code>site.env</code>, числа таблиць і назви тікетів звірено зі звітом.</footer>
+</div>
+
+<script>
+function selectText(pre) {
+  const r = document.createRange(); r.selectNodeContents(pre);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+  const pre = b.previousElementSibling;
+  const done = label => { b.textContent = label; b.classList.add("ok"); setTimeout(() => { b.textContent = "копіювати"; b.classList.remove("ok"); }, 1600); };
+  const fallback = () => { selectText(pre); done("виділено — ⌘C"); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(pre.textContent).then(() => done("скопійовано"), fallback);
+  else fallback();
+}));
+</script>

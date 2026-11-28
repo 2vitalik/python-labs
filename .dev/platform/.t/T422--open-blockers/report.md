@@ -1,6 +1,6 @@
 # T422 · Що зупиняє відкриття гри студентам — звіт
 
-`2026-11-28` · ⚙️ задача · [план](plan.md) · повний розбір з доказами — [analysis.md](analysis.md) · після [T421](../T421--deploy-ready/report.md)
+`2026-11-28` · ⚙️ задача · [план](plan.md) · сторінка [«Відкриття гри студентам #422 рев’ю»](https://claude.ai/artifact/1LkuExvZ9raZ4QShzFT8ZF) · повний розбір з доказами — [analysis.md](analysis.md) · після [T421](../T421--deploy-ready/report.md)
 
 ## Вердикт
 
