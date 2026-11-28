@@ -5,8 +5,10 @@ WOOD = {"wood": 1, "tin": 2, "bronze": 4, "silver": 8, "gold": 16, "crown": 32}
 BANDS = [(50, "tin"), (60, "bronze"), (75, "silver"), (90, "gold"), (96, "crown")]  # from this grade on a point costs one such coin
 TOP = 100
 GOLD = {"over": 85, "cards": 4}  # the part of a grade over 85 counts by the gold cards: none — nothing of it, four — all
-LABS = 4
-SINCE = 3  # the pace is measured from this lab's deadline on: the cards came to the site before it, not earlier (T398)  # the labs the term's coins are spread over: by the deadline of lab k a wallet «in pace» holds k/4 of them (pace.py)
+LABS = 4  # the labs the term's coins are spread over: by the deadline of lab k a wallet «in pace» holds k/4 of them (pace.py)
+SINCE = 3  # the pace is measured from this lab's deadline on: the cards came to the site before it, not earlier (T398)
+# how the student defends → the band of grades it opens, the page «Бали» #defense; a deadline wants k/4 of the band's floor (T423)
+DEFENSE = {"demo": (60, 69), "async": (70, 79), "online": (80, TOP)}
 
 
 def points() -> list[tuple[int, int]]:

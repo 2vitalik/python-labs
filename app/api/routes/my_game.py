@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 import auto_claims
 import features
+import grading
 import insides
 from bot import game_alerts
 from core.deps import active_user
@@ -29,6 +30,10 @@ class GameIn(BaseModel):
 
 class ExtrasIn(BaseModel):
     extras: list[str]
+
+
+class DefenseIn(BaseModel):
+    defense: str  # "" · demo · async · online
 
 
 MOMENTS_MAX = 20_000
@@ -163,4 +168,14 @@ async def set_extras(data: ExtrasIn, game: Game = Depends(my_game), user: User =
         raise HTTPException(422, f"Невідома можливість «{bad[0]}».")
     shut = set() if user.status == Status.admin else set(await features.closed()) - set(game.extras)
     await record(game, {"extras": [x for x in features.EXTRAS if x in data.extras and x not in shut]}, actor=user.email)
+    return game.api()
+
+
+@router.put("/defense", dependencies=[Depends(insides.insider)])
+async def set_defense(data: DefenseIn, game: Game = Depends(my_game), user: User = Depends(author)):
+    """How the student means to defend (T423): the grade's ceiling and what the deadlines want are shown for it. A plan,
+    changed any time — a deadline still counts for the band the description was in pace for on its day."""
+    if data.defense and data.defense not in grading.DEFENSE:
+        raise HTTPException(422, "Захист — лише демка, асинхронний або онлайн.")
+    await record(game, {"defense": data.defense}, actor=user.email)
     return game.api()

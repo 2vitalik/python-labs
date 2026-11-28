@@ -5,6 +5,7 @@ from pydantic import BaseModel
 import insides
 import options
 import pace
+import reader
 import videos
 from bot import game_alerts
 from core.config import settings
@@ -51,7 +52,10 @@ async def games(users: list[User], viewer: User | None = None) -> dict:
     found = {g.owner: g for g in await Game.find({"owner": {"$in": [u.email for u in users]}}).to_list()}
     if viewer and not insides.opened(viewer):
         return {u.email: {"game": insides.head_of(found[u.email]) if u.email in found else {}} for u in users}
-    return {u.email: {"game": await game_summary(found.get(u.email))} for u in users}
+    rows = {u.email: await game_summary(found.get(u.email)) for u in users}
+    if viewer and not options.is_admin(viewer):  # a fellow's row without the coins and the videos (T423); one's own stays whole
+        rows = {e: r if e == viewer.email else reader.summary(r) for e, r in rows.items()}
+    return {e: {"game": r} for e, r in rows.items()}
 
 
 students.EXTRAS.append(games)
@@ -72,10 +76,12 @@ async def student_game(nick: str, user: User = Depends(active_user)):
         return {"student": owner.person(), "game": None}  # the student is there, the game is yet to come
     if not insides.opened(user):
         return head(game) | {"student": owner.person(), "mine": game.owner == user.email, "videos": []}
-    p = await passport(game)
-    if options.is_admin(user) or (game.owner == user.email and settings.grade_scale == "open"):  # who sees the grade sees its pace
+    p, own, admin = await passport(game), game.owner == user.email, options.is_admin(user)
+    if not (own or admin):  # a fellow student reads the description, not the wallet, the verdicts, the proofs or the videos (T423)
+        return reader.game(p) | {"student": owner.person(), "mine": False}
+    if admin or settings.grade_scale == "open":  # who sees the grade sees its pace
         p["coins"]["trail"] = await pace.trail(game, owner)
-    return p | {"student": owner.person(), "mine": game.owner == user.email, "videos": await videos.rows(game, owner, p["claims"], p["tasks"])}
+    return p | {"student": owner.person(), "mine": own, "videos": await videos.rows(game, owner, p["claims"], p["tasks"])}
 
 
 class VerdictIn(BaseModel):

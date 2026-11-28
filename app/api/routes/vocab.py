@@ -23,5 +23,5 @@ async def get_vocab(user: User | None = Depends(viewer)):
     return vocab() | await options.described(cat) | {
         "kinds": KINDS, "insides": insides.reads(user), "features": {"all": list(features.EXTRAS), "closed": await features.closed(), "free": admin},
         "grade": {"wood": grading.WOOD, "scale": grading.SCALE if seen else [], "draft": settings.grade_scale != "open",
-                  "gold": grading.GOLD, "labs": grading.LABS},
+                  "gold": grading.GOLD, "labs": grading.LABS, "defense": grading.DEFENSE},
     }
