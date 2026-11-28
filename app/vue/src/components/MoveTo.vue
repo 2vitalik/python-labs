@@ -39,7 +39,7 @@ const unbind = computed(() => (now.value.part || now.value.rule) && kind.value !
 
 <template>
   <div class="move">
-    <div v-if="kind === 'game'" class="text-secondary small">Картка гри загалом живе в секції своєї зони — обирати нічого.</div>
+    <div v-if="kind === 'game'" class="text-secondary small">Картка гри загалом живе в секції своєї категорії — обирати нічого.</div>
     <template v-else-if="GROUP[kind]">
       <div class="grp">{{ GROUP[kind] }}</div>
       <div v-if="!places.length" class="text-secondary small px-2">{{ EMPTY[kind] }} ще нема — спершу додай</div>

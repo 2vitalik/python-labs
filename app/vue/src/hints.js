@@ -51,7 +51,7 @@ export function hints({ game, parts, rules, claims, videos, info, base, has, san
   const waiting = claims.filter((c) => isDraft(c, info(c.task)) && WAITS[kindOf(info(c.task))])
   if (waiting.length) {
     const c = waiting[0], kind = kindOf(info(c.task)), more = waiting.length > 1 ? ` (і ще ${waiting.length - 1})` : ''
-    const how = kind === 'rule' ? '«нове правило з цієї картки» або «Перемістити»' : '«Перемістити»'
+    const how = kind === 'rule' ? '«нове правило з цієї картки» або «привʼязати до наявного»' : '«Перемістити»'
     out.push({ to: `c-${c.id}`, text: `«${info(c.task)?.title || c.task}»${more} ще без місця — у секції «${WAITS[kind]}»: натисни на картку, далі ${how}.` })
   }
   const empty = claims.find((c) => !c.auto && missingParams(info(c.task), c.params).length)

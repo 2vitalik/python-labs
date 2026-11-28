@@ -7,7 +7,7 @@ import { FEATURES } from './features.js'
 export const ZONES = [
   { id: 'zone-game-logic', icon: '🎲', title: 'Логіка гри', zones: ['game-logic', 'entities', 'field', 'levels'], hint: 'Що гра вміє загалом, а правилом не скажеш: збереження, суперник-ШІ, скасування ходу, магазин, складність, чіти.' },
   { id: 'zone-interface', icon: '🕹️', title: 'Інтерфейс', zones: ['interface'], hint: 'Те, що не привʼязане до одного вікна: анімації, ефекти, звук і музика, рекорди й статистика.' },
-  { id: 'zone-code', icon: '💻', title: 'Код', zones: ['code'], table: true, hint: 'Архітектура, типи, тести, git, запуск — з посиланням на файл чи коміт.' },
+  { id: 'zone-code', icon: '💻', title: 'Код', zones: ['code'], table: true, hint: 'Завдання з тем лаб — «＋ картка» → «Завдання лаб». Ще архітектура, типи, тести, git, запуск — з посиланням на файл чи коміт.' },
   { id: 'zone-support', icon: '📣', title: 'Супровід', short: 'Відео', zones: ['support'], table: true, hint: 'Картками — сторінка гри, інструкція гравця, журнал розробки, трейлер; демки й захисти — у рядках вище.' },
 ]
 // the page's order is the catalog's order of categories (T278 §9)

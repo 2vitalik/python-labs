@@ -228,7 +228,7 @@ async function fromTemplate() {
     <template v-if="editable">
       <AddBar class="mb-2" @open="open" />
       <div v-if="empty && template && ed.has('etalon') && !ed.sandbox && !ed.teacher" class="alert alert-light border d-flex flex-wrap align-items-center gap-2 py-2 small">
-        <span>Порожньо. Почати з еталона <b>{{ base?.icon }} {{ base?.title }}</b> — {{ template.entities }} сутностей, {{ template.rules }} правил, {{ template.windows }} вікон, {{ template.claims }} карток — і далі викреслювати й додавати своє?</span>
+        <span>Порожньо. Почати з еталона <b>{{ base?.icon }} {{ base?.title }}</b> — {{ template.entities }} сутностей, {{ template.rules }} правил, {{ template.windows }} вікон, {{ template.claims }} карток — і далі викреслювати й додавати своє? <b>Чого нема у твоєму коді, те не зарахується</b> — і на дедлайн теж.</span>
         <button type="button" class="btn btn-sm btn-add ms-auto" @click="fromTemplate"><Icon name="plus" /> Почати з еталона</button>
       </div>
       <Hints v-if="!ed.teacher" :items="hints" class="mb-3" />
