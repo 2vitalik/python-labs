@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T423** · тікетів: 422 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T424** · тікетів: 423 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -430,3 +430,4 @@
 | games | [T420](games/.t/T420-Q--rule-words-choices.md) | ❓ | rule-words-choices | Слова правил — вибори | 🔴 ⬜ |
 | platform | [T421](platform/.t/T421--deploy-ready/plan.md) | ⚙️ | deploy-ready | Деплой python: перевірка готовності й кроки на 28.11 — план | 🟢 ⬜ |
 | platform | [T422](platform/.t/T422--open-blockers/plan.md) | ⚙️ | open-blockers | Що зупиняє відкриття гри студентам — розбір і порада — план | 🟢 ⬜ |
+| platform | [T423](platform/.t/T423--open-today/plan.md) | ⚙️ | open-today | Відкриття гри сьогодні — оцінка з планом захисту, правило дедлайну 3, чужа гра, дедлайни, тексти — план | 🟢 ⬜ |
