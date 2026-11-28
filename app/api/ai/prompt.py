@@ -8,6 +8,7 @@ from pathlib import Path
 from ai import schema
 from ai.source import CLAIMED, Source
 from models.vocab import CONDITIONS, EFFECTS, FIELD, LEVEL, OPTIONS, TRIGGERS
+from models.vocab_help import OFF
 from zones import ZONES, kind_of
 
 DIR = Path(__file__).parent
@@ -28,9 +29,12 @@ def arg(a: dict) -> str:
     return f"{a['name']}{'' if a['required'] else '?'}: {TYPES.get(t) or 'вибір ' + t[7:]}"
 
 
-def words(title: str, dic: dict) -> list[str]:
+def words(title: str, dic: dict, off: dict) -> list[str]:
+    """The offered words; the set-aside ones (T419) the model does not get, the server still takes them."""
     out, group = [f"## {title}"], None
     for kind, spec in dic.items():
+        if kind in off:
+            continue
         if spec["group"] != group:
             group = spec["group"]
             out += ["", f"### {group}"]
@@ -50,9 +54,9 @@ def prop(spec: dict, values: dict[str, str]) -> str:
 
 def vocab(src: Source) -> str:
     out = ["Аргумент — `імʼя: тип`; `?` — необовʼязковий. Значення аргументу «вибір <список>» — з «Списків вибору».", ""]
-    out += words("КОЛИ — тригери (`when.kind`)", TRIGGERS)
-    out += words("ЯКЩО — умови (`cond[].kind`; `not: true` — заперечення)", CONDITIONS)
-    out += words("ТО — ефекти (`then[].kind`)", EFFECTS)
+    out += words("КОЛИ — тригери (`when.kind`)", TRIGGERS, OFF["triggers"])
+    out += words("ЯКЩО — умови (`cond[].kind`; `not: true` — заперечення)", CONDITIONS, OFF["conditions"])
+    out += words("ТО — ефекти (`then[].kind`)", EFFECTS, OFF["effects"])
     out += ["## Списки вибору", ""] + [f"- `{k}`: " + ", ".join(f"`{v}` — {label}" for v, label in o.items()) for k, o in OPTIONS.items()]
     opts = src.opts("fieldopt")
     out += ["", "## Поле (`field`)", ""] + [prop(f, {v: opts[f"{f['key']}:{v}"].title for v in src.values(f["key"])})
