@@ -72,7 +72,7 @@ function key(e) {
         <div class="tiles">
           <button v-for="(it, n) in s.items" :key="it.key" type="button" tabindex="-1" class="tile"
                   :class="{ act: s.start + n === cursor, on: it.key === value, off: it.off }" @click="emit('pick', it)" @mousemove="hover = s.start + n">
-            <WordPic :spec="picOf(dic, it.key)" />
+            <WordPic :spec="picOf(dic, it.key)" :size="2.1" />
             <span class="lbl" v-html="mark(it.title, view.qs)" />
             <span v-if="it.why" class="why" v-html="mark(it.why, view.qs)" />
             <Icon v-if="it.key === value" name="done" class="tick text-success" />
@@ -91,12 +91,12 @@ function key(e) {
 .top { display: flex; align-items: center; gap: .75rem; }
 .top .form-control { flex: 1 1 auto; }
 .all { flex-shrink: 0; white-space: nowrap; }
-.list { height: min(25rem, 48vh); margin-inline: -.3rem; padding-inline: .3rem; overflow-y: auto; overscroll-behavior: contain; }
-.grp { position: sticky; top: 0; z-index: 1; padding: .35rem 0 .15rem; background: var(--bs-body-bg); font-size: .65rem; font-weight: 700;
+.list { height: min(28rem, calc(100vh - 21rem)); margin-inline: -.3rem; padding-inline: .3rem; overflow-y: auto; overscroll-behavior: contain; }
+.grp { position: sticky; top: 0; z-index: 1; padding: .2rem 0 .05rem; background: var(--bs-body-bg); font-size: .65rem; font-weight: 700;
        letter-spacing: .04em; text-transform: uppercase; color: var(--bs-secondary-color); }
 .grp.own { color: var(--bs-primary-text-emphasis); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .25rem; }
-.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: .2rem; min-height: 4.9rem; padding: .35rem .3rem .3rem;
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .15rem; }
+.tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: .1rem; padding: .2rem .25rem .2rem;
         border: 1px solid transparent; border-radius: .4rem; background: none; color: inherit; font-size: .76rem; line-height: 1.15; text-align: center; }
 .tile:hover { background: var(--bs-tertiary-bg); }
 .tile.on { border-color: var(--bs-success-border-subtle); background: var(--bs-success-bg-subtle); }
@@ -105,7 +105,7 @@ function key(e) {
 .lbl { display: -webkit-box; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .why { display: block; max-width: 100%; overflow: hidden; font-size: .66rem; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }
 .tick { position: absolute; top: .2rem; right: .25rem; }
-.more { display: block; margin: .5rem auto .3rem; padding: .15rem .6rem; border: 1px dashed var(--bs-border-color); border-radius: .4rem;
+.more { display: block; margin: .3rem auto .2rem; padding: .15rem .6rem; border: 1px dashed var(--bs-border-color); border-radius: .4rem;
         background: none; font-size: .8rem; color: var(--bs-link-color); }
 .none { padding: .5rem .1rem; font-size: .8rem; color: var(--bs-secondary-color); }
 @media (max-width: 575px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
