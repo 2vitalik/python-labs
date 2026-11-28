@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T420** · тікетів: 419 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T421** · тікетів: 420 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -427,3 +427,4 @@
 | grading | [T417](grading/.t/T417--describe-pays/plan.md) | ⚙️ | describe-pays | Опис платить сам — листочок за правило й стан, деревце за складне правило — план | 🟢 🟩 |
 | grading | [T418](grading/.t/T418-Q--describe-pays-choices.md) | ❓ | describe-pays-choices | Опис платить сам — вибори | 🔴 ⬜ |
 | games | [T419](games/.t/T419--rule-words/plan.md) | ⚙️ | rule-words | Слова правил: три полиці, плитки з піктограмами, синоніми, сторінка «Правила» — план | 🟢 ⬜ |
+| games | [T420](games/.t/T420-Q--rule-words-choices.md) | ❓ | rule-words-choices | Слова правил — вибори | 🟢 ⬜ |
