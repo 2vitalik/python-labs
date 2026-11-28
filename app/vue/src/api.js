@@ -24,6 +24,7 @@ export const getMyGame = () => request('/api/my/game')
 export const postMyGame = (data) => request('/api/my/game', 'POST', data)
 export const putMyGame = (data) => request('/api/my/game', 'PUT', data)
 export const putMyExtras = (extras) => request('/api/my/game/extras', 'PUT', { extras })  // the features turned on (T319)
+export const putMyDefense = (defense) => request('/api/my/game/defense', 'PUT', { defense })  // '' · demo · async · online (T423)
 export const putFeatures = (closed) => request('/api/features', 'PUT', { closed })  // the teacher: the features closed for students
 export const applyTemplate = (slug = '') => request('/api/my/game/template', 'POST', { slug })
 export const postPart = (data) => request('/api/my/game/parts', 'POST', data)
