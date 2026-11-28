@@ -12,8 +12,8 @@ import WalletBox from './WalletBox.vue'
 
 // a game in numbers (T284 §4, T423). On top, side by side and of one height — one under another on a phone: the wallet and
 // the grade the coins give with the way the student means to defend, its ceiling and what the deadlines want; under both
-// the grade's small print. They are the owner's business and the teacher's: a fellow student reads none of it (T409 Q4 «b»);
-// the grade shows to whom the API hands the scale (GRADE_SCALE). Under them what is described — a tile each, the number
+// the grade's small print. The grade is the owner's business and the teacher's, shown to whom the API hands the scale
+// (GRADE_SCALE); a fellow student reads none of it, the wallet neither (T409 Q4 «b»). Under them what is described — a tile each, the number
 // over its word — and the slot: the editor's controls
 const props = defineProps({ counts: Object, coins: Object })
 const ed = useEd()
@@ -29,6 +29,8 @@ const own = computed(() => ed.editable || ed.judge)
 const graded = computed(() => own.value && vocab.value.grade?.scale?.length > 0)
 const { plan, pick, saving } = usePlan(ed)
 const mine = computed(() => allOf(props.coins))
+// a base game's sample keeps its wallet — what a classic game is worth; a fellow's game comes with an empty one (T423)
+const wallet = computed(() => own.value || Object.keys(mine.value).length > 0)
 const g = computed(() => {
   const claimed = gradeOf(woodOf(mine.value), goldOf(mine.value)), accepted = gradeOf(woodOf(props.coins?.accepted), goldOf(props.coins?.accepted))
   return { claimed, accepted, cap: capOf(plan.value), cut: { claimed: capped(claimed, plan.value), accepted: capped(accepted, plan.value) } }
@@ -37,7 +39,7 @@ const g = computed(() => {
 
 <template>
   <div class="totals">
-    <template v-if="own">
+    <template v-if="wallet">
       <div class="money">
         <WalletBox :coins />
         <GradeBox v-if="graded" :coins :plan :saving :g :wood="woodOf(mine)" :gold="goldOf(mine)" :mine="ed.editable && !ed.teacher" @pick="pick" />
@@ -55,7 +57,7 @@ const g = computed(() => {
 .totals { display: flex; flex-direction: column; gap: .6rem; }
 /* the two blocks share the row and its height; a phone's width takes one a row */
 .money { display: flex; flex-wrap: wrap; gap: .6rem; }
-.money > * { flex: 1 1 21rem; min-width: min(17rem, 100%); }
+.money > * { flex: 1 1 21rem; min-width: min(17rem, 100%); max-width: 30rem; }
 .tiles { display: flex; flex-wrap: wrap; gap: .4rem; }
 .tile { display: flex; flex-direction: column; align-items: center; min-width: 4.6rem; padding: .3rem .6rem .35rem; border: 1px solid var(--bs-border-color); border-radius: .5rem;
         background: none; color: inherit; line-height: 1.15; }
