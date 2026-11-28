@@ -1,0 +1,238 @@
+<title>Система правил #419 рев’ю</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+<!--@ src/common.css -->
+<!--@ src/review.css -->
+<!--@ src/t417.css -->
+<!--@ src/t419.css -->
+</style>
+<div class="page">
+<header>
+  <p class="kicker">python-labs · T419 · 28.11.2026 · слова правил, вибір плитками, сторінка «Правила»</p>
+  <h1>Система правил #419 рев’ю</h1>
+  <p class="lead">Слова КОЛИ / ЯКЩО / ТО розкладено на три полиці, вибір слова — плитками з піктограмами й пошуком за синонімами, на сайті є сторінка «Правила». Нижче — відповіді на два твої питання, як це виглядає, що змінилось і що чекає твого слова.</p>
+</header>
+
+<section class="verdict">
+  <p><b>Зроблено в деві, закомічено, без push. Сервер не чіпано. Замок начинки гри закритий — студенти поки нічого з цього не бачать.</b></p>
+  <div class="qa">
+    <div>
+      <h3>«Чи робити для правил мінімум, як для можливостей?»</h3>
+      <p><b>Ні — замка й режимів нема.</b> За слова монеток не дають, тож ворота нічого не стережуть. Незворотне одне — <i>запропонувати</i> слово: прибрати потім не можна, додати — будь-коли. Тому пропонуємо менше.</p>
+      <div class="shelves"><i class="core" style="flex: 40">40 основних</i><i class="more" style="flex: 84">84 «ще»</i><i class="off" style="flex: 12">12</i></div>
+      <p class="note">основні: 12 подій · 7 умов · 21 ефект; 12 відкладених — двійники й нечіткі, старі правила з ними читаються.</p>
+    </div>
+    <div>
+      <h3>Основні закривають 79 % слів 17 еталонів</h3>
+      <div class="cov">
+        <span>події</span><span class="bar2"><i style="width: 88%"></i></span><b>88 %</b>
+        <span>умови</span><span class="bar2"><i style="width: 57%"></i></span><b>57 %</b>
+        <span>ефекти</span><span class="bar2"><i style="width: 80%"></i></span><b>80 %</b>
+        <span class="sep"></span>
+        <span>Snake</span><span class="bar2"><i style="width: 91%"></i></span><b>91 %</b>
+        <span>Maze</span><span class="bar2"><i style="width: 95%"></i></span><b>95 %</b>
+        <span>Sokoban</span><span class="bar2"><i style="width: 87%"></i></span><b>87 %</b>
+        <span>Pac-Man</span><span class="bar2"><i style="width: 86%"></i></span><b>86 %</b>
+        <span>Battle City</span><span class="bar2"><i style="width: 94%"></i></span><b>94 %</b>
+      </div>
+    </div>
+    <div>
+      <h3>«Як показувати зручніше?»</h3>
+      <p>🧩 <b>плитки з піктограмами</b> «було → стало» замість вузького списку;</p>
+      <p>🔎 <b>пошук із синонімами</b>: «кінець гри» → поразка, «смерть» → загинув, і плитка каже, чому знайшлась;</p>
+      <p>📖 <b>сторінка «Правила»</b> на сайті — схема речення, гра в шести правилах, звичаї, увесь словник.</p>
+    </div>
+  </div>
+  <div class="chips">
+    <span class="chip ok">смоуки словника й речень — зелені</span>
+    <span class="chip ok">9 сценаріїв у браузері — пройдено</span>
+    <span class="chip ok">тестувальник поправив 3 дрібниці фронту й 3 приклади</span>
+    <span class="chip warn">5 питань до тебе — T420, мовчання = «a»</span>
+  </div>
+</section>
+<nav class="toc">
+  <a href="#rule">Правило</a><a href="#shelves">Три полиці</a><a href="#off">Відкладені</a><a href="#ba">Було / стало</a><a href="#form">Форма</a><a href="#q">Питання</a><a href="#check">Як перевірено</a><a href="#next">Що далі</a>
+</nav>
+
+<h2 id="rule"><span class="num">2</span>Як влаштоване правило</h2>
+<div class="scheme">
+  <div class="when"><b>КОЛИ</b><span>одна подія: зіткнення, клавіша, минув час</span></div><i>→</i>
+  <div class="if"><b>ЯКЩО</b><span>нуль чи кілька умов; кожну можна заперечити «не»</span></div><i>→</i>
+  <div class="then"><b>ТО</b><span>один чи кілька ефектів: рух, зникнення, очки, перемога</span></div>
+</div>
+<div class="pair">
+  <div class="box"><h4>Звичаї — каже саме слово</h4><ul>
+    <li><b>«×» чи «стає на»</b>: «×» — крок ще не зроблено, можна не пустити (стіна, ящик, ворог); «стає на» — А вже на клітині Б (монета, вихід).</li>
+    <li><b>А і Б</b> у ЯКЩО й ТО — ті самі, що в КОЛИ; «зникає», «шкода», «штовхає» одразу показують на Б.</li>
+    <li><b>Лічильники</b>: «± життя» — це лічильник «життя»; сталі імена — життя · очки · час · ходи · рівень.</li>
+    <li><b>АБО</b> — два правила; <b>ІНАКШЕ</b> — друге правило з «не» в умові.</li>
+  </ul></div>
+  <div class="box"><h4>Сторінка <code>/rules</code></h4><ul>
+    <li>Будується зі словника — не старіє, коли слова міняються.</li>
+    <li>Під тим самим замком, що й начинка гри: студент без доступу бачить один рядок.</li>
+    <li>Посилання — з форми правила й шапки секції «Правила».</li>
+    <li>Внизу, лише викладачеві, — «Відкладені слова (12)».</li>
+  </ul></div>
+</div>
+<div class="gallery">
+  <figure><figcaption>Схема речення й шість правил простої гри</figcaption><img src="img/page-1.png" alt="Сторінка Правила: схема КОЛИ ЯКЩО ТО і шість правил"></figure>
+  <figure><figcaption>Як знайти слово й звичаї: «×» чи «стає на», А і Б, лічильники</figcaption><img src="img/page-2.png" alt="Як знайти слово, звичаї"></figure>
+  <figure><figcaption>АБО та ІНАКШЕ; початок словника</figcaption><img src="img/page-3.png" alt="АБО, ІНАКШЕ, словник"></figure>
+  <figure><figcaption>Словник: піктограма, підпис, форма речення, пояснення, приклад</figcaption><img src="img/page-4.png" alt="Словник подій"></figure>
+  <figure><figcaption>Пошук «смерть» у словнику</figcaption><img src="img/page-search.png" alt="Пошук смерть"></figure>
+  <figure><figcaption>Кінець словника й «Відкладені слова» для викладача</figcaption><img src="img/page-7.png" alt="Кінець словника"></figure>
+  <figure><figcaption>Темна тема</figcaption><img src="img/page-dark.png" alt="Темна тема"></figure>
+  <figure><figcaption>Студент, замок закритий: лише рядок</figcaption><img src="img/rules-locked.png" alt="Сторінка під замком"></figure>
+</div>
+<div class="gallery phones">
+  <figure><figcaption>Телефон 390 px</figcaption><img src="img/page-phone-1.png" alt="Телефон 1"></figure>
+  <figure><figcaption>&nbsp;</figcaption><img src="img/page-phone-2.png" alt="Телефон 2"></figure>
+  <figure><figcaption>&nbsp;</figcaption><img src="img/page-phone-3.png" alt="Телефон 3"></figure>
+  <figure><figcaption>&nbsp;</figcaption><img src="img/page-phone-4.png" alt="Телефон 4"></figure>
+</div>
+
+<h2 id="shelves"><span class="num">3</span>Три полиці — усі 136 слів</h2>
+<p class="sub">Дані — зі словника сервера (<code>models.vocab.vocab()</code>) у момент збирання сторінки. Під мишкою — ключ і пояснення.</p>
+<div class="legend"><span><span class="wc core">основне</span> перший екран панелі</span><span><span class="wc more">ще</span> «усі слова» або пошук</span><span><span class="wc off">відкладене</span> не пропонується</span></div>
+<!--@ src/gen-words.html -->
+<h3>Ті самі полиці в панелі — «усі слова», три аркуші</h3>
+<div class="sheets">
+  <figure><figcaption>КОЛИ</figcaption><div class="tallshot wide"><img src="img/sheet-when.png" alt="Усі слова КОЛИ"></div></figure>
+  <figure><figcaption>ЯКЩО</figcaption><div class="tallshot wide"><img src="img/sheet-if.png" alt="Усі слова ЯКЩО"></div></figure>
+  <figure><figcaption>ТО</figcaption><div class="tallshot wide"><img src="img/sheet-then.png" alt="Усі слова ТО"></div></figure>
+</div>
+
+<h2 id="off"><span class="num">4</span>Відкладені 12</h2>
+<p class="sub">Критерій — двійник або нечіткість, не рідкість. Форма й ШІ їх не пропонують; старе правило зі словом відкривається, слово видно з поміткою, зберігається без змін. Повернути — один рядок у <code>vocab_help.py</code>.</p>
+<div class="scroll"><table class="grid">
+  <tr><th>слот</th><th>слово</th><th>чим замінити</th><th>чому</th></tr>
+<!--@ src/gen-off.html -->
+</table></div>
+<div class="gallery">
+  <figure><figcaption>Старе правило з відкладеним «зʼявляється [у клітині]»: плитка пунктиром, у смужці — чим замінити</figcaption><img src="img/off-current.png" alt="Відкладене слово як поточне"></figure>
+</div>
+
+<h2 id="ba"><span class="num">5</span>Було / стало</h2>
+<h3>Вибір слова</h3>
+<div class="ba-shots">
+  <figure class="before"><figcaption>було · вузький список, ТО</figcaption><img src="img/old-then.png" alt="Старий список ефектів"></figure>
+  <figure class="after"><figcaption>стало · плитки, КОЛИ, перший екран</figcaption><img src="img/when-first.png" alt="Плитки КОЛИ"></figure>
+</div>
+<div class="gallery">
+  <figure><figcaption>ЯКЩО — перший екран</figcaption><img src="img/if-first.png" alt="Плитки ЯКЩО"></figure>
+  <figure><figcaption>ТО — перший екран</figcaption><img src="img/then-first.png" alt="Плитки ТО"></figure>
+  <figure><figcaption>Пошук «кінець гри» → «поразка», «синонім: кінець гри»</figcaption><img src="img/search-synonym.png" alt="Пошук за синонімом"></figure>
+  <figure><figcaption>Темна тема</figcaption><img src="img/dark-then.png" alt="Темна тема панелі"></figure>
+  <figure><figcaption>Телефон: два стовпці, дотик обирає</figcaption><img src="img/phone-when.png" alt="Телефон"></figure>
+  <figure><figcaption>було · список КОЛИ</figcaption><img src="img/old-when.png" alt="Старий список подій"></figure>
+</div>
+<h3>Підписи слів</h3>
+<p class="sub">Ключі слів не мінялись; підписи — так (таблиця — різниця <code>210c59b</code> → зараз, скриптом).</p>
+<div class="scroll"><table class="grid">
+  <tr><th>слот</th><th>було</th><th>стало</th></tr>
+<!--@ src/gen-labels.html -->
+</table></div>
+<h3>Речення — змінилось 36 із 265 речень еталонів</h3>
+<div class="sentence-ba">
+  <div><span class="was"><code>КОЛИ Гравець за краєм → ТО блок</code></span><span class="now"><code>КОЛИ Гравець за краєм → ТО не пускає</code></span></div>
+  <div><span class="was"><code>КОЛИ кожен тік → ЯКЩО попереду вільна → ТО Пакман рухається вперед</code></span><span class="now"><code>КОЛИ кожен тік → ЯКЩО попереду: вільно → ТО Пакман рухається вперед</code></span></div>
+  <div><span class="was"><code>ЯКЩО під ногами вільна → ТО Камінь падає</code></span><span class="now"><code>ЯКЩО під ногами: вільно → ТО Камінь падає</code></span></div>
+</div>
+<h3>Заготовки 14 карток каталогу — лише пропоновані слова</h3>
+<div class="scroll"><table class="grid">
+  <tr><th>картки</th><th>було</th><th>стало</th></tr>
+  <tr><td>Постріл, Режими стрільби, Стрільба чергою, Атака по лінії бачення, Спавн у випадковій клітині, Знищений ворог лишає предмет, Підкріплення</td><td class="was">spawn · destroyed</td><td><b>зʼявляється</b> (<code>spawn_at</code>) · <b>А загинув / знищений</b></td></tr>
+  <tr><td>Застосування предмета</td><td class="was">use</td><td><b>втрачає предмет</b> (<code>take</code>)</td></tr>
+  <tr><td>Аміба росте</td><td class="was">rng</td><td><b>кожен тік</b> + умова <b>з ймовірністю</b></td></tr>
+  <tr><td>Валідність розмітки</td><td class="was">paint</td><td><b>позначити / зафарбувати клітину</b> (<code>mark</code>)</td></tr>
+  <tr><td>Пас, коли нема ходів</td><td class="was">pass_turn</td><td><b>хід переходить</b></td></tr>
+  <tr><td>Бонус за час</td><td class="was">умова timer</td><td>умова <b>лічильник</b></td></tr>
+  <tr><td>картка з заливкою області</td><td class="was">fill</td><td><b>відкрити клітини</b></td></tr>
+</table></div>
+
+<h2 id="form"><span class="num">6</span>Форма правила — чотири правки</h2>
+<div class="gallery">
+  <figure><figcaption><b>Сторона за словом</b>: Гравець × Монета → «зникає» одразу показує на Монету (Б). <b>Речення наживо</b> — під формою одним рядком</figcaption><img src="img/form.png" alt="Форма правила цілком"></figure>
+  <figure><figcaption><b>Зміна КОЛИ</b> на «кожен тік»: сторони А / Б знято, «зникає» просить назвати хто — «Зберегти» неактивне, доки не названо</figcaption><img src="img/form-tick.png" alt="Зміна КОЛИ"></figure>
+  <figure><figcaption>Картка «Стрільба чергою» до слів — заповнює «зʼявляється» (<code>spawn_at</code>), не відкладене</figcaption><img src="img/form-card.png" alt="Заготовка картки"></figure>
+</div>
+<div class="box"><ul>
+  <li><b>Імена лічильників</b>: поле імені підказує «життя · очки · час · ходи · рівень», далі ті, що вже є в правилах гри.</li>
+  <li>Підказка карток вважає «×» і «стає на» рівними: картка з «×» підходить правилу зі «стає на».</li>
+</ul></div>
+
+<h2 id="finds"><span class="num">6½</span>Що поправив тестувальник</h2>
+<div class="finds">
+  <article class="find"><header><span class="id">a</span><b>Рядок із самих трикрапок «… … …» у смужці й словнику</b><span class="chip ok">виправлено</span></header>
+    <dl><dt>Що видно</dt><dd>У «лічильник досяг значення» форма речення — <code>{name} {op} {n}</code>, на екрані «… … …».</dd>
+      <dt>Як тепер</dt><dd>Форма без жодної літери не показується; решта рядка — як була.</dd>
+      <dt>Диф</dt><dd><!--diff src/diff/a.diff --></dd></dl></article>
+  <article class="find"><header><span class="id">b</span><b>Вигадані сутності на <code>/rules</code> вели мишку на картку, якої нема</b><span class="chip ok">виправлено</span></header>
+    <dl><dt>Що видно</dt><dd>Гравець, Стіна, Монета прикладів — рамки, як на сторінці гри: під мишкою «картка», клік — стрибок у нікуди.</dd>
+      <dt>Як тепер</dt><dd>На сторінці «Правила» рамки не реагують на мишку (перевірено: <code>pointer-events: none</code>).</dd>
+      <dt>Диф</dt><dd><!--diff src/diff/b.diff --></dd></dl></article>
+  <article class="find"><header><span class="id">c</span><b>«як влаштовані правила» зникало, коли відкрито нотатку</b><span class="chip ok">виправлено</span></header>
+    <dl><dt>Що видно</dt><dd>Посилання жило в одному рядку з кнопкою «＋ нотатка» і ховалось разом із нею.</dd>
+      <dt>Як тепер</dt><dd>Рядок лишається; ховається лише кнопка (знімок форми вище — нотатка відкрита, посилання є).</dd>
+      <dt>Диф</dt><dd><!--diff src/diff/c.diff --></dd></dl></article>
+  <article class="find"><header><span class="id">d</span><b>Три приклади слів читались незграбно</b><span class="chip ok">виправлено</span></header>
+    <dl><dt>Що видно</dt><dd>«кожні 4 тіків», «Жаба досяг», маджонг із сутністю «Пара».</dd>
+      <dt>Диф</dt><dd><!--diff src/diff/eg.diff --></dd></dl></article>
+  <article class="find"><header><span class="id">e</span><b>Два «зʼявляється» поруч</b><span class="chip ok">виправлено</span></header>
+    <dl><dt>Що видно</dt><dd>Відкладене <code>spawn</code> і нове <code>spawn_at</code> мали однаковий підпис «зʼявляється»; у старому правилі смужка казала «Бери «зʼявляється»» — про слово з тим самим іменем.</dd>
+      <dt>Як тепер</dt><dd>Відкладене слово підписане «зʼявляється в клітині (старе)»; речення правил від підпису не залежать.</dd></dl></article>
+  <article class="find kept"><header><span class="id">f</span><b>Відмінки в шаблонах речень</b><span class="chip warn">лишено — шаблони не міняємо</span></header>
+    <dl><dt>Що видно</dt><dd>«сума у ряд = 15», «у Гравець є Ключ», «зʼявляється 💎 у будь-яка» — назва варіанта стоїть у називному.</dd>
+      <dt>Чому лишено</dt><dd>Це <code>tpl</code> і варіанти сервера; правка зачепить речення всіх еталонів — окремим кроком.</dd></dl></article>
+</div>
+
+<h2 id="q"><span class="num">7</span>Питання (T420) — мовчання = «a»</h2>
+<div class="qs">
+  <div class="qrow"><b>Q1</b><span>Дванадцять відкладених слів</span><span class="def"><b>a</b> так і лишити · b — повернути названі (XS кожне)</span></div>
+  <div class="qrow"><b>Q2</b><span>Вісім пазлових умов на двох студентів</span><span class="def"><b>a</b> лишити в «ще» · b — відкласти теж (XS)</span></div>
+  <div class="qrow"><b>Q3</b><span>Справжнє злиття двійників (переписати еталони й демо)</span><span class="def"><b>a</b> після відкриття (S) · b — до · c — ніколи</span></div>
+  <div class="qrow"><b>Q4</b><span>Де ще посилання на «Правила»</span><span class="def"><b>a</b> досить двох · b — пункт у «Ще» (XS) · c — рядок у довідці «Гра»</span></div>
+  <div class="qrow"><b>Q5</b><span>Основні — за справжньою частотою</span><span class="def"><b>a</b> через 2–3 тижні після відкриття (XS–S) · b — не чіпати</span></div>
+</div>
+
+<h2 id="check"><span class="num">8</span>Як перевірено і чого не перевірено</h2>
+<div class="pair">
+  <div class="box ok"><h4>Смоуки й збірка</h4><ul>
+    <li>словник: 124 пропоновані, 12 відкладених, основні 12 / 7 / 21 — ok;</li>
+    <li>приклади: кожен показує своє слово так, як його читає сайт — 0 помилок;</li>
+    <li>речення 265 правил еталонів: 36 змінились, 0 несподіваних;</li>
+    <li>23 наявні смоуки (каталог, ШІ, оцінки) — у попередників, зелені;</li>
+    <li><code>vite build</code> після правок тестувальника — без помилок.</li>
+  </ul></div>
+  <div class="box warn"><h4>Не перевірено</h4><ul>
+    <li><b>справжня модель ШІ не викликалась</b> — а її словник змінився (відкладені прибрано з підказки);</li>
+    <li>Safari й Firefox — лише Chrome;</li>
+    <li>справжні студенти — ще ніхто не бачив.</li>
+  </ul></div>
+</div>
+<div class="box warn"><h4>Бюджет</h4><ul>
+  <li>На сесію лишалось 15 % тижневого Fable, тож задум, рішення й перевірка — головної сесії, а код, тексти слів, стенд і ця сторінка — трьох агентів Opus.</li>
+  <li><b>Зрізано глибину вичитки</b>: головна сесія сама прочитала пояснення й приклади лише подій (35 слів із 124); умови й ефекти вичитав автор і вибірково тестувальник (42 слова). Перемальовані в другому колі піктограми переглянуто не всі.</li>
+  <li>Ризик — незграбний приклад чи слабка картинка в рідкому слові. Це тексти й малюнки: правляться будь-коли, даних не зачіпають.</li>
+</ul></div>
+<h3>Сценарії в браузері (стенд, 1400×800 і 390 px)</h3>
+<div class="box">
+  <div class="res"><span>1</span><span>Нове правило «Гравець × Стіна → не пускає» мишкою і лише клавішами (Enter відкриває, пошук, стрілки, Enter бере, Esc закриває) <small>обидва збереглись; на сторінці гри «КОЛИ 🙂 Гравець × 🧱 Стіна ТО не пускає»</small></span><span class="chip ok">так</span></div>
+  <div class="res"><span>2</span><span>Синоніми: «кінець гри» → поразка, «монета» → стає на, «смерть» → загинув / поразка, «шанс» → з ймовірністю, «стіна» → не пускає, «отримує» → бере / отримує предмет; нісенітниця → «Нічого не знайшлось» <small>плитка каже «синонім: …» чи «в описі: …»; «монета» в ТО нічого не дає — монету знаходять у КОЛИ</small></span><span class="chip ok">так</span></div>
+  <div class="res"><span>3</span><span>«Усі слова» памʼятається після перезавантаження; основні на тих самих місцях; «з твоїх правил» — після основних; панель не зсувається під мишкою</span><span class="chip ok">так</span></div>
+  <div class="res"><span>4</span><span>Гравець × Монета → «зникає» одразу «Монета — той, що в КОЛИ (Б)»</span><span class="chip ok">так</span></div>
+  <div class="res"><span>5</span><span>КОЛИ → «кожен тік»: сторони знято, «Зберегти» неактивне, доки не названо хто; сервер прийняв</span><span class="chip ok">так</span></div>
+  <div class="res"><span>6</span><span>Правило з відкладеним <code>spawn</code>: відкривається, слово з поміткою «відкладене», збережено без змін; у новому рядку не пропонується</span><span class="chip ok">так</span></div>
+  <div class="res"><span>7</span><span>Картка «Стрільба чергою» заповнює «зʼявляється» (<code>spawn_at</code>)</span><span class="chip ok">так</span></div>
+  <div class="res"><span>8</span><span><code>/rules</code>: викладач бачить «Відкладені слова»; студент при закритому замку — рядок, при відкритому — сторінку; пошук, основні 40 / усі 124, телефон без горизонтальної прокрутки, темна тема; консоль чиста</span><span class="chip ok">так</span></div>
+  <div class="res"><span>9</span><span>Очима — тексти сторінки й 42 випадкових слів <small>три приклади поправлено; відмінки шаблонів — у знахідках</small></span><span class="chip ok">так</span></div>
+</div>
+
+<h2 id="next"><span class="num">9</span>Що далі</h2>
+<div class="three">
+  <div class="col keep"><h4>Деплой</h4><ul><li>Разом з усім: каталог (заготовки карток) імпортується кроком деплою з T408.</li></ul></div>
+  <div class="col fix"><h4>Твоє слово</h4><ul><li>Відповіді на T420 — мовчання = «a».</li><li>Погляд на сторінку «Правила» й панель у деві: <code>http://localhost:5030/rules</code>.</li></ul></div>
+  <div class="col later"><h4>Потім</h4><ul><li>Через 2–3 тижні після відкриття — основні за правилами студентів.</li><li>Злиття двійників — коли буде час (Q3).</li></ul></div>
+</div>
+<footer>T419 · коміти <code>5bf1176</code> … <code>11d7504</code>, <code>a731726</code> (T420) · правки тестувальника — наступним комітом · без push</footer>
+</div>

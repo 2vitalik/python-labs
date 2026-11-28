@@ -1,0 +1,77 @@
+/* Layout: one reading column on graph-paper ground; bricks are tiles in the site's own category colours. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --ink: #17212b; --muted: #57626e; --line: #dbe1e7; --code: #eaeef2; --grid: #e4e9ee;
+  --ent: #2e7d32; --ent-soft: #e3f2e4; --rule: #7b1fa2; --rule-soft: #f1e4f6; --win: #0277bd; --win-soft: #e1f1fa;
+  --field: #00796b; --field-soft: #dff2ef; --lvl: #d65a00; --lvl-soft: #fdebdc; --coin: #8a6d1a; --coin-soft: #f6efd6;
+  --kw-when: #1c6dd0; --kw-if: #b06d00; --kw-then: #2b8a4b;
+  --g-contact: #c8502b; --g-io: #2f73b3; --g-state: #1f8a7d; --g-life: #b3476c; --g-puzzle: #94720f; --g-other: #6a7684;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb; --bad: #b3302a; --bad-soft: #f9e3e1;
+  --ask: #6b7480; --state-soft: #cdeef5; --flash: #ffe37a; --wall: #3b4654; --board: #fbfcfd; --hero: #fff3c4;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12161a; --surface: #1a2026; --ink: #e6e9ec; --muted: #9da7b1; --line: #2e3740; --code: #151a1f; --grid: #1c232a;
+    --ent: #7fd487; --ent-soft: #17301b; --rule: #d59cf0; --rule-soft: #2c1b36; --win: #7cc4f2; --win-soft: #14293a;
+    --field: #62cdbd; --field-soft: #12302c; --lvl: #ffa25c; --lvl-soft: #3a2413; --coin: #e3c768; --coin-soft: #332b12;
+    --kw-when: #6ea8fe; --kw-if: #f0b955; --kw-then: #6fcf8f;
+    --g-contact: #f08c66; --g-io: #7db4ea; --g-state: #5fcabb; --g-life: #e88aab; --g-puzzle: #d9b24a; --g-other: #a3adb8;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14; --bad: #ff8277; --bad-soft: #3d1c1a;
+    --ask: #8d97a2; --state-soft: #1d4550; --flash: #6b5a12; --wall: #8a97a6; --board: #151b21; --hero: #4a4015; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12161a; --surface: #1a2026; --ink: #e6e9ec; --muted: #9da7b1; --line: #2e3740; --code: #151a1f; --grid: #1c232a;
+  --ent: #7fd487; --ent-soft: #17301b; --rule: #d59cf0; --rule-soft: #2c1b36; --win: #7cc4f2; --win-soft: #14293a;
+  --field: #62cdbd; --field-soft: #12302c; --lvl: #ffa25c; --lvl-soft: #3a2413; --coin: #e3c768; --coin-soft: #332b12;
+  --kw-when: #6ea8fe; --kw-if: #f0b955; --kw-then: #6fcf8f;
+    --g-contact: #f08c66; --g-io: #7db4ea; --g-state: #5fcabb; --g-life: #e88aab; --g-puzzle: #d9b24a; --g-other: #a3adb8;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14; --bad: #ff8277; --bad-soft: #3d1c1a;
+  --ask: #8d97a2; --state-soft: #1d4550; --flash: #6b5a12; --wall: #8a97a6; --board: #151b21; --hero: #4a4015; color-scheme: dark;
+}
+body { background: var(--bg) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 28px; color: var(--ink); font: 16px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.22; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 800; margin-top: 64px; }
+h3 { font-size: 1.12rem; font-weight: 700; margin-top: 26px; }
+h4 { font-size: 0.98rem; font-weight: 700; }
+p { margin: 8px 0 0; }
+a { color: var(--win); }
+code, pre { font-family: var(--font-mono); font-size: 0.86em; }
+code { background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.lead { color: var(--muted); max-width: 68ch; font-size: 1.05rem; }
+.sub { color: var(--muted); max-width: 72ch; }
+.kicker { font: 700 0.74rem var(--font-head); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 6px; }
+.scroll { overflow-x: auto; max-width: 100%; }
+.note { font-size: 0.86rem; color: var(--muted); }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.95rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.chip { display: inline-block; font-size: 0.76rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; background: var(--code); color: var(--muted); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.ent { background: var(--ent-soft); color: var(--ent); }
+.chip.rule { background: var(--rule-soft); color: var(--rule); }
+.chip.win { background: var(--win-soft); color: var(--win); }
+.chip.field { background: var(--field-soft); color: var(--field); }
+.chip.lvl { background: var(--lvl-soft); color: var(--lvl); }
+.chip.coin { background: var(--coin-soft); color: var(--coin); }
+footer { margin-top: 64px; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--line); padding-top: 12px; }
+:focus-visible { outline: 2px solid var(--win); outline-offset: 2px; }
+
+/* a rule as the site shows it: a keyword gutter, one clause per line */
+.sentence { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); gap: 2px 8px; align-items: baseline; font-size: 0.93rem; line-height: 1.45; }
+.kw { font-weight: 700; text-align: end; white-space: nowrap; }
+.kw.when { color: var(--kw-when); }
+.kw.if { color: var(--kw-if); }
+.kw.then { color: var(--kw-then); }
+.ent { display: inline-block; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; white-space: nowrap; line-height: 1.35; }
+.wallbit { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; background: var(--wall); vertical-align: -0.05em; }
+.num { font-variant-numeric: tabular-nums; }
+.free { font-style: italic; color: var(--muted); }
+.card-chip { display: inline-block; font-size: 0.78rem; font-weight: 600; background: var(--coin-soft); color: var(--ink); border-radius: 6px; padding: 1px 8px; white-space: nowrap; }
+.state { display: inline-block; background: var(--state-soft); border-radius: 999px; padding: 0 8px; line-height: 1.35; white-space: nowrap; }
+.wnd { display: inline-block; border: 1px solid var(--win); border-radius: 6px; padding: 0 6px; line-height: 1.35; white-space: nowrap; }

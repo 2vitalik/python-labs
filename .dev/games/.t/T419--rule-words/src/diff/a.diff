@@ -1,0 +1,16 @@
+#app/vue/src/components/GuideWord.vue
+ defineProps({ it: Object, dic: String, qs: Array })
++const said = (shape) => /\p{L}/u.test(shape || '')  // «… … …» (a counter's word) tells nothing
+ </script>
+       <div><b v-html="mark(it.title, qs)" /><span v-if="it.core" class="core" title="основне: на першому екрані панелі">основне</span></div>
+-      <div class="shape">{{ it.shape }}</div>
++      <div v-if="said(it.shape)" class="shape">{{ it.shape }}</div>
+       <div v-if="it.hint" class="small" v-html="mark(it.hint, qs)" />
+#app/vue/src/components/WordFoot.vue
+ defineProps({ item: Object, dic: String, qs: Array, now: Boolean })
++const said = (shape) => /\p{L}/u.test(shape || '')  // «… … …» (a counter's word) tells nothing
+ </script>
+       <span class="txt">
+-        <span class="name"><b v-html="mark(item.title, qs)" /><span class="shape"> · {{ item.shape }}</span><span v-if="now" class="now"> · зараз</span></span>
++        <span class="name"><b v-html="mark(item.title, qs)" /><span v-if="said(item.shape)" class="shape"> · {{ item.shape }}</span><span v-if="now" class="now"> · зараз</span></span>
+         <span v-if="item.off" class="line off">відкладене слово: {{ item.off }}</span>
