@@ -12,7 +12,7 @@ LABELS = {
     "props": "властивості", "stats": "параметри", "states": "стани", "when": "коли", "cond": "якщо", "then": "то",
     "note": "нотатка", "part": "де", "rule": "правило", "params": "параметри", "link": "посилання", "shots": "докази", "status": "стан",
     "verdict": "коментар викладача", "moments": "як це грається", "text": "текст",
-    "versions": "посилання", "need": "чи потрібне", "why": "чому", "extras": "можливості",
+    "versions": "посилання", "need": "чи потрібне", "why": "чому", "extras": "можливості", "defense": "план захисту",
 }
 OWN = {("claims", "task"): "картка", ("claims", "why"): "пояснення"}  # a claim's fields named apart from the same keys elsewhere
 HIDDEN = ("game", "owner", "order", "kind", "auto", "poured", "created_at", "slot")  # the plumbing: nobody typed these

@@ -47,6 +47,8 @@ with TestClient(main.app) as c:
     check("the plan: an unknown word is refused", c.put("/api/my/game/defense", json={"defense": "exam"}).status_code == 422)
     check("the plan: back to none", c.put("/api/my/game/defense", json={"defense": ""}).json().get("defense") == "")
     c.put("/api/my/game/defense", json={"defense": "async"})
+    plan = [f for r in c.get("/api/students/owner/game/history").json() for f in r["fields"] if f["key"] == "defense"]
+    check("the history words the plan", plan and plan[0] == {"key": "defense", "label": "план захисту", "old": None, "new": "асинхронний"}, plan[:2])
     login(c, "admin@nure.ua", "admin")
     c.put(f"/api/students/owner/claims/{ids[1]}", json={"status": "returned", "verdict": "нема циклу"})
     full = c.get("/api/students/owner/game").json()
