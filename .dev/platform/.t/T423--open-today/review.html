@@ -1,0 +1,574 @@
+<title>Відкриття гри сьогодні #423 рев’ю</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column — verdict and the four commands first, then before → after shots stacked, the deadline rule with its gates, a fellow's game, texts, audit, how checked, order; the look of the #421–#422 reviews on system fonts. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6; --rule: #a59d92; --track: #e9e4dc;
+  --accent: #c94f18; --accent-soft: #fbe8dd;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --term: #22262b; --term-ink: #eceae6;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+    --accent: #ff7f45; --accent-soft: #3a2418;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+  --accent: #ff7f45; --accent-soft: #3a2418;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 940px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin: 0 0 6px; letter-spacing: -0.015em; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 52px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.chip { display: inline-block; font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--bad); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; margin-top: 14px; display: grid; gap: 10px; }
+.verdict .big { font: 800 1.5rem/1.25 var(--font-head); color: var(--bad); margin: 0; letter-spacing: -0.01em; }
+.verdict .then { font: 700 1.02rem/1.4 var(--font-head); margin: 0; }
+.verdict p { margin: 0; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--term); border-radius: 8px; overflow: hidden; }
+.cmd pre { margin: 0; padding: 10px 14px; font: 0.9rem/1.6 var(--font-mono); color: var(--term-ink); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.cmd button { font: 600 0.76rem var(--font-body); background: transparent; color: var(--term-ink); border: 0; border-left: 1px solid rgba(255,255,255,0.14); padding: 0 14px; cursor: pointer; opacity: 0.8; }
+.cmd button:hover, .cmd button:focus-visible { opacity: 1; background: rgba(255,255,255,0.08); outline: none; }
+.cmd button.ok { color: #7fe0a8; opacity: 1; }
+.envnote { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; font-size: 0.82rem; color: var(--muted); }
+.envnote b { color: var(--ink); font-family: var(--font-mono); font-size: 0.78rem; display: block; }
+.done { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.done div { background: var(--ok-soft); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.done div::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+
+/* six words */
+.asks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.asks li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.asks li.hot { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.asks .num { grid-row: 1 / span 2; font: 700 0.9rem/1.9rem var(--font-mono); width: 1.9rem; height: 1.9rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.asks .q { font-size: 0.95rem; }
+.asks .q b { font-family: var(--font-head); }
+.asks .tip { grid-column: 2; font-size: 0.86rem; color: var(--muted); }
+.asks .tip b { color: var(--info); }
+.asks .go { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 0.82rem; white-space: nowrap; }
+
+/* parts lane */
+.lane { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 660px; }
+.lane .node { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--rule); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; min-width: 0; }
+.lane .node.now { border-left-color: var(--ok); background: var(--ok-soft); }
+.lane .node.later { border-left-color: var(--warn); }
+.lane .node.no { border-style: dashed; border-left-style: solid; background: transparent; }
+.lane .node header { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.lane .node header b { font-family: var(--font-head); font-size: 0.98rem; }
+.lane .node small { color: var(--muted); font-size: 0.84rem; display: block; }
+.lane .env { font-family: var(--font-mono); font-size: 0.82rem; }
+.lane .down { color: var(--muted); padding: 1px 0 1px 22px; line-height: 1.3; }
+
+/* blocker cards */
+.blocks { display: grid; gap: 18px; margin-top: 12px; }
+.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 16px; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 12px; }
+.blk > header { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.blk .n { font: 700 0.95rem var(--font-mono); color: var(--surface); background: var(--ink); border-radius: 6px; padding: 1px 9px; }
+.blk h3 { flex: 1 1 14rem; min-width: 0; font-size: 1.12rem; }
+.blk p, .blk li { font-size: 0.92rem; }
+.blk p { margin: 0; }
+.blk ul { margin: 4px 0 0; padding-left: 18px; }
+.blk li { margin: 3px 0; }
+.lbl { display: block; font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.why { border-left: 3px solid var(--bad); padding: 2px 0 2px 12px; }
+.why .lbl { color: var(--bad); }
+.advice { background: var(--info-soft); border-radius: 10px; padding: 10px 14px; display: grid; gap: 6px; }
+.advice .lbl { color: var(--info); margin: 0; }
+.nots { list-style: none; padding: 0 !important; display: grid; gap: 6px; margin: 6px 0 0 !important; }
+.nots li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.nots li::before { content: "✗"; color: var(--bad); font-weight: 800; text-align: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: var(--code); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; }
+.tags b { font-family: var(--font-mono); }
+
+/* tables */
+.tw { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { text-align: left; font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 4px 10px 6px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { font-weight: 800; }
+tr.mark td { background: var(--bad-soft); }
+
+/* grade scales: --lo/--span set the range (50…100 by default), --v / --a / --b the values */
+.fig { background: var(--bg); border-radius: 10px; padding: 12px 14px 10px; display: grid; gap: 2px; min-width: 0; }
+.fig .cap { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+.fig .foot { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.srow { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0 14px; align-items: center; }
+.srow > .sl { font-size: 0.84rem; line-height: 1.35; }
+.srow > .sl small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.74rem; }
+.track { --lo: 50; --span: 50; position: relative; height: 46px; min-width: 0; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); background: var(--track); border-radius: 5px; }
+.track > * { position: absolute; }
+.track .th { top: 4px; bottom: 4px; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-left: 1px dashed var(--rule); }
+.track .th.ok { border-left: 2px dotted var(--ok); }
+.track .fill { top: 50%; height: 10px; transform: translateY(-50%); left: 0; width: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-radius: 5px 0 0 5px; background: var(--ok); }
+.track .fill.bad { background: var(--bad); } .track .fill.warn { background: var(--warn); }
+.track .over { top: 50%; height: 10px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.track .seg { top: 50%; height: 4px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: var(--accent); }
+.track .mk { top: 0; bottom: 0; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); color: var(--ink); }
+.track .mk::before { content: ""; position: absolute; left: -1px; top: 13px; bottom: 13px; width: 3px; border-radius: 2px; background: currentColor; }
+.track .mk > span { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 0.74rem/1 var(--font-mono); }
+.track .mk.up > span { bottom: calc(50% + 10px); }
+.track .mk.dn > span { top: calc(50% + 10px); }
+.track .mk.end::before { display: none; }
+.track:has(.dot) .mk::before { display: none; }
+.track .mk.end > span { left: 8px; top: 50%; transform: translateY(-50%); }
+.track .mk.l > span { transform: translateX(-6px); }
+.track .mk.r > span { transform: translateX(calc(-100% + 6px)); }
+.track .dot { top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); left: calc((var(--v) - var(--lo)) / var(--span) * 100%); background: var(--accent); }
+.track .dot.was { background: var(--surface); border: 2px solid var(--muted); box-sizing: border-box; }
+.track .dot.e { background: var(--info); } .track .dot.d { background: var(--surface); border: 2px dashed var(--info); box-sizing: border-box; }
+.mk.bad { color: var(--bad); } .mk.ok { color: var(--ok); } .mk.warn { color: var(--warn); } .mk.acc { color: var(--accent); } .mk.mut { color: var(--muted); } .mk.inf { color: var(--info); }
+.axis { position: relative; height: 18px; font: 0.72rem/1 var(--font-mono); color: var(--muted); --lo: 50; --span: 50; }
+.axis > span { position: absolute; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); transform: translateX(-50%); top: 4px; }
+.axis > span:first-child { transform: none; } .axis > span:last-child { transform: translateX(-100%); }
+.axis.top { height: 34px; }
+.axis.top > span { transform: none !important; padding-left: 5px; border-left: 1px dashed var(--rule); font-family: var(--font-body); white-space: nowrap; }
+.axis.top > span + span { top: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.legend i.ok { background: var(--ok); } .legend i.bad { background: var(--bad); } .legend i.warn { background: var(--warn); }
+.legend i.over { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.legend i.was { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+.legend i.now { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* blocker 4–6 pieces */
+.keep { color: var(--ok); font-weight: 700; } .hide { color: var(--bad); font-weight: 700; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.timeline > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; background: var(--bg); }
+.timeline b { display: block; font: 800 1rem var(--font-head); }
+.timeline .hard { border-color: var(--bad); background: var(--bad-soft); } .timeline .hard b { color: var(--bad); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.opts > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; min-width: 0; }
+.opts > div.pick { border: 2px solid var(--info); background: var(--info-soft); }
+.opts b.k { font: 800 1.05rem var(--font-mono); margin-right: 6px; }
+.labs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.labs > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; min-width: 0; display: grid; gap: 3px; align-content: start; }
+.labs b { font-family: var(--font-head); font-size: 0.92rem; }
+.labs .set { border-color: var(--ok); background: var(--ok-soft); }
+.labs .empty { border-style: dashed; border-color: var(--warn); }
+
+/* AI */
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.price > div { background: var(--bg); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.price b { display: block; font: 800 1.35rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+.chart { max-width: 440px; width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--font-body); fill: var(--ink); }
+.chart .mut { fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--rule); stroke-width: 1; }
+.chart .b-ok { fill: var(--ok); } .chart .b-bad { fill: var(--bad); }
+.chart .budget { stroke: var(--ink); stroke-width: 1.5; }
+.chart .cap { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .halo { fill: var(--surface); }
+.panel { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 460px; }
+.panel .bar { background: var(--code); padding: 6px 12px; font-size: 0.78rem; color: var(--muted); }
+.panel .msg { padding: 10px 12px; font-size: 0.9rem; border-left: 3px solid var(--warn); margin: 10px 12px; background: var(--warn-soft); border-radius: 0 6px 6px 0; }
+.alerts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
+.alerts span { border-radius: 6px; padding: 2px 9px; background: var(--code); font-family: var(--font-mono); }
+.alerts span.stop { background: var(--bad-soft); color: var(--bad); }
+.need { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: 6px; }
+.need li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.need li::before { content: "○"; color: var(--warn); font-weight: 800; text-align: center; }
+
+/* not now, order, checks */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 12px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px 14px; display: grid; gap: 8px; align-content: start; }
+.box.nn { border-style: dashed; }
+.box.yes { border-color: var(--ok); } .box.no { border-color: var(--warn); }
+.box h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box p, .box li { font-size: 0.9rem; margin: 0; }
+.box ul { margin: 0; padding-left: 18px; } .box li { margin: 4px 0; }
+.box dl { margin: 0; display: grid; gap: 6px; font-size: 0.88rem; }
+.box dt { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.box dd { margin: 0; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 700px; }
+.steps li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 12px; }
+.steps .k { display: grid; justify-items: center; grid-template-rows: auto 1fr; }
+.steps .k b { font: 700 0.95rem/2rem var(--font-mono); width: 2rem; height: 2rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.steps li.go .k b { background: var(--ok); }
+.steps li.later .k b { background: var(--surface); color: var(--muted); border: 2px dashed var(--rule); box-sizing: border-box; line-height: 1.75rem; }
+.steps .k i { width: 2px; background: var(--line); margin: 4px 0; }
+.steps li:last-child .k i { display: none; }
+.steps .body { padding: 4px 0 18px; font-size: 0.92rem; min-width: 0; }
+.steps .body b.t { font-family: var(--font-head); display: block; font-size: 1rem; }
+.steps .who { font: 600 0.72rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.rollback { border: 1px solid var(--bad); background: var(--bad-soft); border-radius: 12px; padding: 12px 16px; display: grid; gap: 8px; max-width: 700px; margin-top: 4px; }
+.rollback h3 { color: var(--bad); }
+.rollback p { margin: 0; font-size: 0.9rem; }
+.rollback .cmd { max-width: 420px; }
+footer { margin-top: 52px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 10px; border-top: 1px solid var(--line); padding: 6px 0; }
+  table.stack td { border: 0; padding: 0 4px; }
+  table.stack td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: 2px; }
+  table.stack td[data-l]::before { content: attr(data-l); display: block; font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .srow { grid-template-columns: minmax(0, 1fr); }
+  .srow > .sl { margin-top: 6px; }
+  .srow.ax > span:first-child { display: none; }
+  .asks li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .asks .go { grid-column: 2; grid-row: auto; justify-self: start; }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blk { padding: 12px 14px 14px; }
+  th, td { padding-left: 6px; padding-right: 6px; }
+  .cmd button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* T423: a green verdict, stacked shots, the deadline gates on a ☘️ scale, the announcement; the three plans wear the guide's colours */
+:root { --plan-demo: #7a52c2; --plan-async: #2f6fcf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --plan-demo: #b392f0; --plan-async: #7fb0ff; } }
+:root[data-theme="dark"] { --plan-demo: #b392f0; --plan-async: #7fb0ff; }
+.verdict.go { border-left-color: var(--ok); }
+.verdict.go .big { color: var(--ok); }
+.shots { display: grid; gap: 10px; margin-top: 12px; }
+.shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; display: grid; gap: 8px; min-width: 0; }
+.shots img { display: block; width: 100%; max-width: 820px; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.shots .phone img { max-width: 360px; }
+.shots figcaption { font-size: 0.86rem; color: var(--muted); }
+.shots figcaption b { color: var(--ink); }
+.shots .was { border-style: dashed; }
+.down2 { text-align: center; color: var(--muted); font: 700 0.86rem var(--font-mono); letter-spacing: 0.04em; }
+.track.w, .axis.w { --lo: 0; --span: 140; }
+.track .th.g { border-left: 2px solid var(--rule); }
+.gates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gates > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); min-width: 0; display: grid; gap: 2px; }
+.gates b { font: 800 1.05rem var(--font-head); }
+.gates .n { font: 800 1.5rem/1.15 var(--font-head); font-variant-numeric: tabular-nums; }
+.gates small { color: var(--muted); font-size: 0.8rem; }
+.gates .d { border-top: 4px solid var(--plan-demo); } .gates .a { border-top: 4px solid var(--plan-async); } .gates .o { border-top: 4px solid var(--ok); }
+.track .th.d { border-left: 2px solid var(--plan-demo); } .track .th.a { border-left: 2px solid var(--plan-async); } .track .th.o { border-left: 2px solid var(--ok); }
+.ann pre { white-space: pre-wrap; }
+.lines { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.lines li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 2px 12px; font-size: 0.9rem; padding-top: 6px; border-top: 1px solid var(--line); }
+.lines li > b { font: 600 0.74rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.lines del { color: var(--bad); text-decoration-thickness: 1px; }
+.lines ins { color: var(--ok); text-decoration: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .gates { grid-template-columns: minmax(0, 1fr); }
+  .lines li { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="page">
+<p class="kicker">python-labs · T423 · 29.11.2026 · після T422</p>
+<h1>Відкриття гри сьогодні</h1>
+<p class="sub">Оцінка з планом захисту, правило дедлайну 3, чужа гра, дедлайни й тексти. Що зроблено і що лишилось тобі.</p>
+
+<section class="verdict go" id="verdict">
+  <p class="big">Можна деплоїти й відкривати сьогодні.</p>
+  <p class="then">Код закомічено, без push. Від тебе чотири команди. Слово на T424 — коли зручно: мовчання = мої поради, вони вже на сайті.</p>
+  <div class="cmd"><pre id="cmds">git push origin ods:main
+GO=1 ~/.venvs/python-labs/bin/python .dev/.drafts/T423/prod-deadlines.py
+GO=1 bash .dev/.drafts/T423/after-deploy.sh
+GO=1 bash .dev/.drafts/T423/open.sh && git push origin ods:main</pre><button type="button">копіювати</button></div>
+  <div class="envnote">
+    <span><b>git push</b>код на сервер; сайт ще закритий; дві хвилини</span>
+    <span><b>prod-deadlines.py</b>лаба 2 — 13.11, лаба 4 — 08.12 на сервері: мені авто-режим запис у прод не дав</span>
+    <span><b>after-deploy.sh</b>після деплою коду: «Бали», «Здача», «Таски», «Лаба 1–4» і три картки каталогу з деву на сервер</span>
+    <span><b>open.sh</b>GAME_INSIDES=students · AI_DESCRIBE=admin, коміт; потім push</span>
+  </div>
+  <div class="done">
+    <div>Вгорі «Моєї гри» — гаманець і <b>оцінка-орієнтир</b>: перемикач захисту, стеля, дедлайни, плашка</div>
+    <div>Правило дедлайну 3: опис <b>у темпі на нижню межу рівня</b> — 15 / 45 / 90 ☘️</div>
+    <div>Чужа гра — без ✓/↩, доказів, гаманця, відео й плану: в API і на сторінці</div>
+    <div>Дедлайни 13.11 · 30.11 · 08.12 — у дев-базі й у текстах</div>
+    <div>«Бали», «Здача», «Таски» — нові тексти на дев-сайті</div>
+    <div>Видалення сутності каже, скільки правил і зарахованих карток піде з нею</div>
+  </div>
+</section>
+
+<nav class="toc"><a href="#asks">Твої слова</a><a href="#top">Верх «Моєї гри»</a><a href="#rule">Правило дедлайну</a><a href="#fellow">Чужа гра</a><a href="#dates">Дедлайни</a><a href="#texts">Тексти</a><a href="#announce">Оголошення</a><a href="#audit">Аудит</a><a href="#checked">Як перевірено</a><a href="#order">Порядок</a></nav>
+
+<h2 id="asks">Твої слова — T424</h2>
+<p class="sub small">Усе вже працює за порадою. Мовчання = порада.</p>
+<ol class="asks">
+  <li class="hot"><span class="num">1</span><span class="q"><b>Правило дедлайну 3</b> — у темпі на нижню межу рівня: 15 / 45 / 90 ☘️?</span><span class="tip"><b>порада:</b> так; окремі ворота для 90+ (150 ☘️) — якщо хочеш, щоб 90 вимагало більше</span><a class="go" href="#rule">правило ↓</a></li>
+  <li class="hot"><span class="num">2</span><span class="q"><b>Дедлайн лаби 3</b> — 30.11 чи 01.12? <span class="chip warn">опис відкривається сьогодні</span></span><span class="tip"><b>твоє рішення:</b> 01.12 — одна команда з <code>LAB3=2026-12-01</code>, я правлю дати в текстах</span><a class="go" href="#dates">дати ↓</a></li>
+  <li><span class="num">3</span><span class="q"><b>Копія бази</b> одразу після дедлайну 3?</span><span class="tip"><b>порада:</b> так — щоб пізніші правки не зітерли картину дня дедлайну</span><a class="go" href="#rule">перевірка ↓</a></li>
+  <li><span class="num">4</span><span class="q"><b>«Почати з еталона»</b> до дедлайну — лишити з попередженням чи закрити?</span><span class="tip"><b>порада:</b> лишити; попередження вже є</span><a class="go" href="#audit">аудит ↓</a></li>
+  <li><span class="num">5</span><span class="q"><b>Рядки захисту</b> — усім чи за планом?</span><span class="tip"><b>порада:</b> як є; сірим для «лише демка» — XS–S</span><a class="go" href="#audit">аудит ↓</a></li>
+  <li><span class="num">6</span><span class="q"><b>«На 60» і демка</b> — демка потрібна всім?</span><span class="tip"><b>порада:</b> так, вона умова дедлайнів 3 і 4</span><a class="go" href="#audit">аудит ↓</a></li>
+  <li><span class="num">7</span><span class="q"><b>Перевірка дедлайну 3</b> — звіт і перевірка проти коду?</span><span class="tip"><b>порада:</b> так, після дедлайну</span><a class="go" href="#rule">перевірка ↓</a></li>
+  <li><span class="num">8</span><span class="q"><b>Оголошення студентам</b> — як є?</span><span class="tip"><b>порада:</b> так</span><a class="go" href="#announce">текст ↓</a></li>
+  <li><span class="num">9</span><span class="q"><b>Одне слово</b> замість «картка / заявка / завдання / таск»?</span><span class="tip"><b>порада:</b> так, після дедлайну 3</span><a class="go" href="#audit">аудит ↓</a></li>
+</ol>
+
+<h2 id="top">Верх «Моєї гри»: було → стало</h2>
+<p>Твої слова: «оцінку приблизно показувати, але всі ті нюанси окремо підсвітити»; перемикач захисту; стеля, але потенційна оцінка — повністю; два блоки однакової висоти.</p>
+<div class="shots">
+  <figure class="was">
+    <img src="img/before-top-1440.png" alt="Було: гаманець з рядком «оцінка зараз 88» і дрібним рядком про захисти; поруч окремий блок «Темп за дедлайнами»" loading="lazy">
+    <figcaption><b>Було.</b> «Оцінка зараз 88 · далі лише росте». Стеля захисту й мінус 3 — дрібним рядком під числом, темп — окремим блоком «на 90».</figcaption>
+  </figure>
+  <p class="down2">↓ стало</p>
+  <figure>
+    <img src="img/after-teacher-tanks-1440.png" alt="Стало: гаманець і блок «Оцінка — орієнтир» поруч, однієї висоти; перемикач захисту; смужка зі стіною на 70 і штрихуванням до 88; плашка з трьома пунктами" loading="lazy">
+    <figcaption><b>Демо-гра «Сталевий рій» очима викладача.</b> Захист не обрано, тож рахує як «лише демка»: з монеток 88, орієнтир 69. Решта заштрихована за червоною стіною на 70. Дедлайни — для «лише демка». Плашка: «з 69 один пропуск лишить 66, два — 63, три — 60».</figcaption>
+  </figure>
+  <figure>
+    <img src="img/after-own-sketch-online-1440.png" alt="Тестовий студент обрав «онлайн»: без стелі, орієнтир 64; дедлайн 3 — треба 90 ☘️, зараз 36, ще 54" loading="lazy">
+    <figcaption><b>Тестовий студент «Мишка і сир» обрав «онлайн».</b> Вибір зберігся в грі. Стелі нема, орієнтир 64. На дедлайн 3 для онлайну треба 90 ☘️, є 36 — «ще 54».</figcaption>
+  </figure>
+  <figure class="phone">
+    <img src="img/after-teacher-tanks-390.png" alt="Те саме на телефоні: блоки один під одним" loading="lazy">
+    <figcaption><b>Телефон.</b> Блоки один під одним, плашка під ними.</figcaption>
+  </figure>
+</div>
+
+<ul class="lines">
+  <li><b>гаманець</b><span>Монетки: заявлено / зараховано, разом у ☘️, «з них за запитом». Під таблицею — що означають колонки, внизу — ціни монеток.</span></li>
+  <li><b>перемикач</b><span>лише демка 60–69 · асинхронний 70–79 · онлайн 80–100. Студентів вибір зберігається одразу, в «Історії гри» — «план захисту». Ти бачиш вибір студента; клікнути інший можеш, але він не збережеться.</span></li>
+  <li><b>числа</b><span><b>з монеток</b> — що дає все заявлене, якби стелі не було; <b>орієнтир</b> — те саме під стелею. Дві колонки, як у гаманці: заявлено (якщо все підтвердиться) і зараховано.</span></li>
+  <li><b>смужка 50–100</b><span>Суцільна — перевірене, бліда — заявлене, штрихування — зароблене понад стелю, червона стіна — стеля.</span></li>
+  <li><b>дедлайни</b><span>Для обраного захисту: скільки ☘️ треба на дедлайн 3 і 4, скільки вже є, «ще N». Під мишкою — куди веде такий темп: те, що раніше було блоком «Темп».</span></li>
+  <li><b>плашка</b><span>Орієнтир, не оцінка: заявлене ще перевірятимуть. Мінус 3 за пропущений дедлайн — з числами для цього студента; пропуски поки не рахуються, облік згодом. Бали тестові.</span></li>
+  <li><b>хто бачить</b><span>Власник і викладач — усе. Інший студент — нічого з цього. Зразок гри (еталон) — лише гаманець, як і раніше.</span></li>
+</ul>
+
+<h2 id="rule">Правило дедлайну 3 — моя пропозиція</h2>
+<p>Ти питав: що вважати достатнім описом, якщо хтось іде на 60, а хтось на 90; чи визначатися з захистом наперед; як не дати «закрити дедлайн на 60, а потім піти на 90». 22.11 ти сам сказав: «на третій дедлайн треба вже монетки описати і гру описати… це і буде їхній темп». Правило розписує цей темп по рівнях.</p>
+<div class="advice"><span class="lbl">правило</span>
+  <p><b>На дедлайн опис гри має бути в темпі на нижню межу твого рівня:</b> на третій — ¾ ☘️ нижньої межі, на четвертий — усе. Рівень задає захист. <b>Передумати можна будь-коли</b>, але дедлайн зараховується на той рівень, на який вистачало опису в день дедлайну.</p>
+</div>
+<div class="gates" role="table" aria-label="Скільки ☘️ треба на дедлайни для кожного захисту">
+  <div class="d"><b>лише демка</b><small>рівень 60–69 · межа 60 = 20 ☘️</small><span class="n">15 ☘️</span><small>до 30.11 · ¾ · на 8.12 — 20 ☘️</small></div>
+  <div class="a"><b>асинхронний</b><small>рівень 70–79 · межа 70 = 60 ☘️</small><span class="n">45 ☘️</span><small>до 30.11 · ¾ · на 8.12 — 60 ☘️</small></div>
+  <div class="o"><b>онлайн</b><small>рівень 80–100 · межа 80 = 120 ☘️</small><span class="n">90 ☘️</span><small>до 30.11 · ¾ · на 8.12 — 120 ☘️</small></div>
+</div>
+
+<div class="fig" role="img" aria-label="Чотири приклади на шкалі ☘️ від 0 до 140 з воротами 15, 45 і 90 на 30 листопада">
+  <p class="cap">Приклади (вигадані) — скільки ☘️ заявлено до 30.11 і які ворота пройдено; шкала в ☘️. Ворота: 15 — лише демка, 45 — асинхронний, 90 — онлайн.</p>
+  <div class="srow ax"><span></span><div class="axis top w"><span style="--v:15">15 демка</span><span style="--v:45">45 асинхронний</span><span style="--v:90">90 онлайн</span></div></div>
+  <div class="srow"><span class="sl">А · 22 ☘️<small>є для «лише демка»</small></span><div class="track w"><i class="th d" style="--v:15"></i><i class="th a" style="--v:45"></i><i class="th o" style="--v:90"></i><i class="fill" style="--v:22"></i><span class="mk end ok" style="--v:22"><span>22</span></span></div></div>
+  <div class="srow"><span class="sl">Б · 50 ☘️<small>є для демки й асинхронного</small></span><div class="track w"><i class="th d" style="--v:15"></i><i class="th a" style="--v:45"></i><i class="th o" style="--v:90"></i><i class="fill" style="--v:50"></i><span class="mk end ok" style="--v:50"><span>50</span></span></div></div>
+  <div class="srow"><span class="sl">В · 95 ☘️<small>є для всіх трьох</small></span><div class="track w"><i class="th d" style="--v:15"></i><i class="th a" style="--v:45"></i><i class="th o" style="--v:90"></i><i class="fill" style="--v:95"></i><span class="mk end ok" style="--v:95"><span>95</span></span></div></div>
+  <div class="srow"><span class="sl">Г · хитрість: 16 → 130 ☘️<small>30.11 — «на демку», 8.12 — онлайн</small></span><div class="track w"><i class="th d" style="--v:15"></i><i class="th a" style="--v:45"></i><i class="th o" style="--v:90"></i><i class="fill warn" style="--v:16"></i><i class="seg" style="--a:16;--b:130"></i><span class="mk up warn" style="--v:16"><span>16</span></span><span class="mk up acc" style="--v:130"><span>130</span></span></div></div>
+  <div class="srow ax"><span></span><div class="axis w"><span style="--v:0">0</span><span style="--v:20">20</span><span style="--v:60">60</span><span style="--v:90">90</span><span style="--v:120">120</span><span style="--v:140">140</span></div></div>
+  <p class="foot">Г: дедлайн 4 для онлайну є (130 ≥ 120), а дедлайн 3 для онлайну пропущено — мінус 3. Хитрість коштує рівно один дедлайн; ніхто нічого не «закриває» і не обирає назавжди.</p>
+</div>
+
+<div class="pair">
+  <div class="box yes"><h3>Чому так</h3>
+    <ul>
+      <li>Межа фіксована й видна наперед — вгорі «Моєї гри» для обраного захисту, з «ще N».</li>
+      <li>Темп різний, але не нульовий: на онлайн до 30.11 треба 90 ☘️ — трохи менше, ніж найпростіша гра з основи з усіма темами лаб (≈ 97 ☘️ за драбиною T417).</li>
+      <li>Після дедлайну можна й далі додавати: кожна монетка йде в оцінку, дедлайн від цього не зникає.</li>
+      <li>Одна сутність, одне вікно, одне правило — кілька ☘️, менше за 15: не проходить навіть «лише демку».</li>
+    </ul></div>
+  <div class="box nn"><h3>Що відкинула</h3>
+    <ul>
+      <li><b>¾ від підсумкової гри</b> — карає за роботу після дедлайну: додав більше — дедлайн «зник»; межу не видно наперед.</li>
+      <li><b>Обрати рівень раз і назавжди</b> — потрібен замок і винятки; хитрість та сама, лише з іншого боку.</li>
+      <li><b>Окремі ворота для 90+</b> (150 ☘️ до 30.11) — можна додати одним рядком, якщо хочеш, щоб 90 вимагало більше: T424.</li>
+    </ul></div>
+</div>
+
+<div><span class="lbl">як перевіряти</span>
+  <ol class="small">
+    <li>30.11 о 23:59 сайт сам знає, що заявлено до дедлайну: у кожної заявки дата. Це й показує рядок «3 · 30 лист.» у блоці оцінки.</li>
+    <li>Одразу після дедлайну — копія бази на сервері: пізніші видалення й переписування не зітруть картину дня дедлайну. Заявка, видалена й створена знову, отримує нову дату.</li>
+    <li>Звіт по студентах (я, S): план, ☘️ на 30.11, на який рівень вистачало, демка вчасно, вердикт лаби 3 з репозиторію.</li>
+    <li>Перевірка заявленого проти коду на 30.11 (ШІ, M): заглушки й дублі не рахуються — так закривається й блокер 2 зі словами без поведінки.</li>
+  </ol>
+</div>
+
+<h2 id="fellow">Чужа гра — як ти погодився</h2>
+<p>Опис і картки інших — зразки, їх видно. Твоє слово, перевірки, докази, гаманець і відео — лише власникові й тобі. Тестовий студент на чужій сторінці — теж читач.</p>
+<div class="tw"><table class="stack">
+  <thead><tr><th>Що</th><th>Було</th><th>Стало для іншого студента</th></tr></thead>
+  <tbody>
+    <tr><td>назва, основа, значок, опис, сутності, вікна, правила, знімки частин</td><td data-l="було">видно</td><td data-l="стало"><span class="keep">видно</span> — це зразки</td></tr>
+    <tr><td>які картки заявлено, пояснення до запиту</td><td data-l="було">видно</td><td data-l="стало"><span class="keep">видно</span></td></tr>
+    <tr><td>✓ / ↩ і твій рядок «чому повернуто»</td><td data-l="було">видно</td><td data-l="стало"><span class="hide">сховано</span>: кожна заявка просто «заявлено»</td></tr>
+    <tr><td>докази: посилання на код, рядок на коміті, знімки-докази</td><td data-l="було">видно</td><td data-l="стало"><span class="hide">сховано</span></td></tr>
+    <tr><td>гаманець і оцінка</td><td data-l="було">гаманець видно, оцінку рахував будь-хто з API</td><td data-l="стало"><span class="hide">сховано</span>, з відповіді API теж</td></tr>
+    <tr><td>відео: демки, захисти, золоті</td><td data-l="було">видно з датами й «вчасно»</td><td data-l="стало"><span class="hide">сховано</span>, з відповіді API теж</td></tr>
+    <tr><td>план захисту</td><td data-l="було">—</td><td data-l="стало"><span class="hide">сховано</span></td></tr>
+    <tr><td>список «Ігри студентів»</td><td data-l="було">лічильники, обкладинка; в API ще ☘️, «чекають», посилання на відео</td><td data-l="стало">лічильники й обкладинка; <span class="hide">решту прибрано з API</span>; свій рядок — цілий</td></tr>
+  </tbody>
+</table></div>
+<p class="small sub">Перевірено смоуком на базі-чернетці: звичайний і тестовий студент, власник, викладач — 16 / 16. У браузері чужу гру очима студента не відкрити: у дев-базі ігри лише в тестових студентів, а їх студенти не бачать.</p>
+
+<h2 id="dates">Дедлайни</h2>
+<div class="labs">
+  <div class="set"><b>Лаба 1 · 27.10</b><span>сервер ✓ · дев ✓</span></div>
+  <div class="empty"><b>Лаба 2 · 13.11</b><span>дев ✓ · сервер — твоя команда</span><span class="sub small">«Бали» казали 10.11</span></div>
+  <div class="set"><b>Лаба 3 · 30.11</b><span>сервер ✓ · дев ✓ (був 24.11)</span><span class="sub small">01.12 — T424 Q2</span></div>
+  <div class="empty"><b>Лаба 4 · 08.12</b><span>дев ✓ · сервер — твоя команда</span><span class="sub small">«Бали» казали 15.12</span></div>
+</div>
+<p class="small">Усі — до 23:59 за Києвом, для всіх груп. Студенти своїх пропусків ніде не бачать: вердикти «Строків» — лише тобі, повідомлень за дедлайнами сайт не шле. Темп лишається від третього дедлайну: сайт відкривається до нього.</p>
+
+<h2 id="texts">Тексти — що саме змінено</h2>
+<p>На дев-сайті вже нові. На сервер — <code>after-deploy.sh</code> після деплою коду: тексти описують новий верх «Моєї гри».</p>
+<article class="blk">
+  <header><h3>«Бали»</h3><span class="chip info">91 рядок проти сервера</span></header>
+  <ul class="lines">
+    <li><b>монетки</b><span>☘️ «база й дрібниці» <ins>+ правило гри, стан сутності</ins>; 🌳 <del>«невелике правило чи вікно»</del> → <ins>«складне правило (три й більше умов і наслідків), вікно»</ins>; новий рядок <ins>«правило гри, стан сутності, свій параметр і вікно без типу платять самі»</ins>; виноска <ins>«🧪 Бали поки тестові… швидше вгору, ніж униз»</ins></span></li>
+    <li><b>оцінка</b><span><del>«Заповнені звіти (про це пізніше) 🚧»</del> → <ins>«Опис гри в «Моїй грі»»</ins></span></li>
+    <li><b>захисти</b><span><ins>«🧭 Як плануєш захищатись — обери вгорі «Моєї гри»…»</ins></span></li>
+    <li><b>новий розділ</b><span><ins>«🧭 Оцінка в «Моїй грі» — орієнтир»</ins>: два числа, дві колонки, перевірка, пропуски згодом, остаточна — наприкінці</span></li>
+    <li><b>темп</b><span>таблиця <del>«темп на оцінку 60…100»</del> → <ins>таблиця за захистом: 15 / 45 / 90 і 20 / 60 / 120 ☘️</ins>; нові пункти: передумати можна, одна сутність — ще не опис, рахується підтверджене, після дедлайну можна й далі</span></li>
+    <li><b>дедлайни</b><span>лаба 2 <del>10</del> → <ins>13 листопада</ins>, лаба 3 <del>24</del> → <ins>30 листопада</ins>, лаба 4 <del>15</del> → <ins>8 грудня</ins>; <ins>до 23:59 за Києвом</ins>; <ins>з третього — ще й відео-демка та опис гри в темпі</ins>; <ins>два — мінус 6, три — мінус 9</ins>; <ins>пропуски ще не показано — облік згодом</ins></span></li>
+    <li><b>на сервері</b><span>разом із цим уперше їде дев-версія T415: нова таблиця монеток і шкала з проміжними сумами. На сервері досі rev 83 зі старою таблицею; її рядків у дев-версії нема — нічого твого не губиться</span></li>
+  </ul>
+</article>
+<article class="blk">
+  <header><h3>«Здача»</h3><span class="chip info">19 рядків</span></header>
+  <ul class="lines">
+    <li><b>звіти</b><span><del>«＋ у звіт»</del>, <del>«🚧 Цей механізм ще не відкрито»</del> → <ins>звіт — це «Моя гра»</ins>: що описувати, як заявляти картки, <ins>завдання з тем лаб — «💻 Код» → «＋ картка» → «Завдання лаб»</ins>, монетки й орієнтир, <ins>«ШІ-помічник — після третього дедлайну»</ins>, що видно в чужих іграх</span></li>
+    <li><b>відео</b><span><del>«Посилання — у звітах»</del> → <ins>«у «Моїй грі», секція «📣 Відео» (з картками — «Супровід»)»</ins>; <ins>«демка — умова дедлайну: рахується перше посилання, додане до дедлайну»</ins></span></li>
+    <li><b>захисти</b><span><del>«(посилання — у звітах)»</del> → <ins>«(…секція «📣 Відео»)»</ins>; <ins>рядок про план захисту й дедлайн</ins></span></li>
+  </ul>
+</article>
+<article class="blk">
+  <header><h3>«Таски»</h3><span class="chip info">15 рядків</span></header>
+  <ul class="lines">
+    <li><b>вгорі</b><span><del>«🚧 Цей механізм ще не повністю працює»</del> → <ins>«зробив у грі → заявляєш картку в «Моїй грі» → перевірка → монетки; заявити можна й тут: «＋» на картці»</ins></span></li>
+    <li><b>категорії</b><span>список як у каталозі: <ins>🗺️ поле</ins> додано, <del>🗺️ рівні</del> → <ins>🪜 рівні</ins>, <del>❓ супровід</del> → <ins>📣 супровід</ins></span></li>
+    <li><b>чернетка</b><span><del>«зона / підзона»</del> → <ins>«категорія / підкатегорія»</ins> — студенти її не бачать</span></li>
+  </ul>
+</article>
+<article class="blk">
+  <header><h3>«Лаба 1» … «Лаба 4»</h3><span class="chip info">по 2 рядки</span></header>
+  <ul class="lines">
+    <li><b>оцінювання</b><span>під «Дивись у розділах Бали та Здача» — <ins>«📝 Зроблене з теми — заяви в «Моїй грі»: секція «💻 Код» → «＋ картка» → «Завдання лаб»»</ins></span></li>
+  </ul>
+</article>
+<article class="blk">
+  <header><h3>Каталог — три картки</h3><span class="chip info">T324 Q3 «a»</span></header>
+  <ul class="lines">
+    <li><b>в архів</b><span>☘️ «Відео-демка гри» — дубль рядка «Демка до лаби N»: посилання в картці дедлайн не закриває</span></li>
+    <li><b>посилання</b><span>«Канал/плейліст», «Трейлер гри»: <del>«— «Відео-демка гри»»</del> → <ins>«— рядок «Демка до лаби N» у «Моїй грі»»</ins></span></li>
+  </ul>
+</article>
+
+<h2 id="announce">Оголошення студентам</h2>
+<p>Чернетка в Telegram — коротко, рядок на думку. Числа ☘️ — з таблиці «Темп».</p>
+<div class="cmd ann"><pre id="ann">🎮 «Моя гра» відкрита: python.labs.in.ua/my/game
+📝 опис гри на сайті — це і є звіт: сутності, правила, вікна, картки з тасків і тем лаб
+🎬 демка до лаби 3 — там же, секція «Супровід»
+🧭 вгорі оберіть, як плануєте захищатись: лише демка · асинхронний · онлайн — побачите стелю оцінки й що треба на дедлайни
+⏰ дедлайн лаби 3 — 30 листопада, 23:59
+   до нього: тема лаби 3 в репозиторії, демка, опис гри в темпі на свій рівень
+   лише демка — 15 ☘️ · асинхронний — 45 ☘️ · онлайн — 90 ☘️
+🔄 план можна змінити, але дедлайн зараховується на той рівень, на який вистачало опису 30 листопада
+‼️ пропущений дедлайн — мінус 3 бали
+🧪 оцінка на сайті — орієнтир: заявлене ще перевірятимемо, бали поки тестові
+🤖 ШІ-помічник «Описати словами» відкриється після дедлайну 3 — до нього опис вручну
+📖 деталі — «Бали»: python.labs.in.ua/score#pace і «Здача»: python.labs.in.ua/howto</pre><button type="button">копіювати</button></div>
+
+<h2 id="delete">Видалення сутності</h2>
+<p>Блокер з T413 Q3: сутність забирала свої правила разом із зарахованими картками, а підтвердження казало лише «разом з її правилами й заявками». Тепер воно рахує:</p>
+<div class="panel"><div class="bar">Видалити сутність «Танк гравця»?</div><div class="msg">З нею зникнуть 14 правил і 31 заявка, з них зараховано 3 — разом із монетками</div></div>
+
+<h2 id="audit">Аудит опису гри очима студента</h2>
+<p>Агент Opus пройшов «Мою гру» тестовими студентами, тексти й каталог — лише читання, 15 знахідок. Кожну я звірила в коді перед правкою.</p>
+<div class="pair">
+  <div class="box yes"><h3>Виправлено сьогодні <span class="chip ok">9</span></h3>
+    <ul>
+      <li><b>Демку можна вставити у два місця</b> — картка «Відео-демка гри» дублювала рядок «Демка до лаби N», а дедлайн рахує лише рядок. Картку — в архів (T324 Q3 «a»), сусідні картки посилаються на рядок.</li>
+      <li><b>Де заявляти теми лаб — ніде не сказано.</b> Підказка «💻 Код», «Здача», сторінки «Лаба 1–4»: «＋ картка» → «Завдання лаб». Мій перший текст «Здачі» тут помилявся — виправлено.</li>
+      <li><b>«Почати з еталона» одним кліком дає ✓ дедлайну.</b> Попередження в пропозиції: «чого нема у твоєму коді, те не зарахується — і на дедлайн теж». Закрити — T424 Q4.</li>
+      <li><b>«Як це бачать інші →» показувала все</b> — тепер вигляд іншого студента з рядком, чого інші не бачать.</li>
+      <li><b>На чужій грі</b> — «запит», «бракує пояснення», «параметри?» власника: прибрано.</li>
+      <li><b>«Історія гри» писала <code>defense</code></b> — тепер «план захисту: асинхронний».</li>
+      <li><b>«Здача» звала секцію «Супровід»</b>, а в більшості вона «📣 Відео» — виправлено.</li>
+      <li><b>Підказка картки правила</b> називала «Перемістити», якого там нема, — тепер «привʼязати до наявного».</li>
+      <li><b>«Таски»</b>: категорії як у каталозі (поле, 🪜 рівні, 📣 супровід); «секції своєї зони» → «категорії».</li>
+    </ul></div>
+  <div class="box nn"><h3>Після відкриття <span class="chip off">6</span></h3>
+    <ul>
+      <li><b>Одна річ — чотири слова</b>: картка, заявка, завдання, таск (T424 Q9, S–M).</li>
+      <li><b>«Основа»</b> в трьох значеннях; «запит» і «за запитом».</li>
+      <li><b>Суперечності текстів</b>: рядки асинхронного захисту всім (T424 Q5); «на 60 без гри» поруч із демкою «повний гейм-плей» (Q6); «перший захист — після 2–3 лаби» проти «після лаби 3».</li>
+      <li><b>Англійські слова</b>: пункт меню «Week»; варіанти параметрів карток «square», «left», «random»… (6 карток).</li>
+      <li><b>Картка в галереї</b>: «2 правил · 1 вікон», а заявок — усі разом із авто, тоді як плитка гри рахує лише додані вручну.</li>
+      <li><b>Телефон</b>: «Гра» ховається в «Ще»; назви карток у «Правилах» обрізано до «Вич…»; тексти <code>/rules</code> — «зникає А», «Шашка досяг».</li>
+    </ul></div>
+</div>
+<p class="small sub">Подвійної оплати аудит більше не знайшов: повтор картки на тому самому місці сервер відкидає, картка «один раз» на кількох місцях рахується в гаманці раз, тип сутності платить раз на гру. Помилок у консолі, «undefined» чи «NaN» не було.</p>
+
+<h2 id="checked">Як перевірено</h2>
+<div class="pair">
+  <div class="box"><h3>Перевірено</h3>
+    <dl>
+      <dt>смоуки на базах-чернетках</dt><dd>новий <code>smoke_reader</code> 17 / 17: план захисту, звичайний і тестовий читач, власник, викладач, список, історія, <code>?as=reader</code>. Ще ігри 250 / 250, оцінка 19 / 19, замок 35 / 35, правка викладачем 23 / 23, відео 33 / 33, історія 38 / 38, пісочниця 32 / 32, запити 73 / 73, вигляди 2 / 2.</dd>
+      <dt>збірка</dt><dd><code>vite build</code> після кожного кроку — чиста.</dd>
+      <dt>очима</dt><dd>headless Chrome на дев-сайті 5030, записи заглушено: викладач на демо-грі (1440 і 390), тестовий студент — не обрано / онлайн / демка (план повернуто), зразок гри, видалення сутності, «Як це бачать інші», «Бали», «Здача», «Таски».</dd>
+      <dt>тексти й картки</dt><dd>дев-сайт; сервер — сухий прогін <code>after-deploy.sh</code>.</dd>
+    </dl></div>
+  <div class="box no"><h3>Не перевірено</h3>
+    <ul class="nots">
+      <li>Чужа гра очима справжнього студента в браузері: у дев-базі ігри лише в тестових студентів, а їх студенти не бачать. Перевірено смоуком API.</li>
+      <li>Сервер у відкритому режимі, Safari, Firefox, справжній телефон.</li>
+      <li>Темна тема нових блоків.</li>
+      <li>Правило дедлайну на справжніх даних: справжніх заявок ще нема, ворота виведено зі шкали.</li>
+    </ul></div>
+</div>
+
+<h2 id="order">Порядок</h2>
+<ol class="steps">
+  <li class="go"><span class="k"><b>1</b><i></i></span><div class="body"><b class="t">Код на сервер</b><span class="who">ти · ноутбук</span><br><code>git push origin ods:main</code> — дві хвилини; сайт ще закритий.</div></li>
+  <li class="go"><span class="k"><b>2</b><i></i></span><div class="body"><b class="t">Дедлайни лаб 2 і 4</b><span class="who">ти · ноутбук</span><br><code>GO=1 ~/.venvs/python-labs/bin/python .dev/.drafts/T423/prod-deadlines.py</code> — надрукує всі п’ять лаб; має бути «лаба 2: 2026-11-13T21:59», «лаба 4: 2026-12-08T21:59» (UTC = 23:59 за Києвом). Лабу 3 на 01.12 — додай <code>LAB3=2026-12-01</code>.</div></li>
+  <li class="go"><span class="k"><b>3</b><i></i></span><div class="body"><b class="t">Тексти й картки</b><span class="who">ти · ноутбук · після кроку 1</span><br><code>GO=1 bash .dev/.drafts/T423/after-deploy.sh</code> — сім сторінок і три картки; знімки ляжуть у <code>data/guide</code> і <code>data/catalog</code> — скажи «закоміть».</div></li>
+  <li class="go"><span class="k"><b>4</b><i></i></span><div class="body"><b class="t">Відкриття</b><span class="who">ти · ноутбук</span><br><code>GO=1 bash .dev/.drafts/T423/open.sh &amp;&amp; git push origin ods:main</code> — <code>GAME_INSIDES=students</code>, <code>AI_DESCRIBE=admin</code>; дві хвилини.</div></li>
+  <li><span class="k"><b>5</b><i></i></span><div class="body"><b class="t">Погляд</b><span class="who">ти · 3 хвилини</span><br>👁 справжній студент (лише перегляд), тестовий (усе), колекція <code>errors</code> бази сайту.</div></li>
+  <li><span class="k"><b>6</b><i></i></span><div class="body"><b class="t">Оголошення</b><span class="who">ти · Telegram</span><br>Текст — <a href="#announce">вище</a>.</div></li>
+  <li class="later"><span class="k"><b>7</b><i></i></span><div class="body"><b class="t">Одразу після дедлайну 3</b><span class="who">ти · сервер</span><br>Копія бази (T424 Q3), далі — звіт дедлайну й перевірка проти коду (Q7).</div></li>
+</ol>
+<div class="rollback"><h3>Відкат — лише замком</h3>
+  <p><code>GAME_INSIDES=admin</code>, коміт, push — дві хвилини. Заповнене студентами не зникає, лише ховається. Кодом назад після перших правил студентів — ні.</p></div>
+
+<footer>T423 · звіт <code>.dev/platform/.t/T423--open-today/report.md</code> · питання <code>.dev/platform/.t/T424-Q--open-today-choices.md</code> · коміти від <code>241e084</code> на гілці <code>ods</code>, без push · знімки — дев-сайт 29.11.2026.</footer>
+</div>
+
+<script>
+function selectText(pre) {
+  const r = document.createRange(); r.selectNodeContents(pre);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+  const pre = b.previousElementSibling;
+  const done = label => { b.textContent = label; b.classList.add("ok"); setTimeout(() => { b.textContent = "копіювати"; b.classList.remove("ok"); }, 1600); };
+  const fallback = () => { selectText(pre); done("виділено — ⌘C"); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(pre.textContent).then(() => done("скопійовано"), fallback);
+  else fallback();
+}));
+</script>
