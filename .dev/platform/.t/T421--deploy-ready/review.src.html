@@ -1,0 +1,377 @@
+<title>Деплой python #421 рев’ю</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column for a checklist kept open beside the terminal; same look as the #415 review page. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6;
+  --accent: #c94f18; --accent-soft: #fbe8dd; --brown: #b85a18;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --term: #22262b; --term-ink: #eceae6; --shot-bg: #ffffff; --scrim: rgba(20, 22, 25, 0.88); --scrim-ink: #e8e6e3;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+    --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #181b1f; --term: #0e1012; --term-ink: #e8e6e3; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+  --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #181b1f; --term: #0e1012; --term-ink: #e8e6e3; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.3rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.4rem; margin: 52px 0 10px; }
+h3 { font-size: 1.02rem; margin: 0; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--muted); }
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--ok); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; margin-top: 14px; }
+.verdict .big { font: 800 1.35rem/1.3 var(--font-head); color: var(--ok); margin: 0 0 4px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 14px 0 0; }
+.tile { background: var(--ok-soft); border-radius: 10px; padding: 10px 14px; min-width: 0; font-size: 0.88rem; }
+.tile b { display: block; font: 800 1.05rem/1.3 var(--font-head); color: var(--ok); }
+.tile.warn { background: var(--warn-soft); } .tile.warn b { color: var(--warn); }
+.chip { display: inline-block; font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.off { background: var(--code); color: var(--muted); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.where { display: inline-flex; gap: 4px; align-items: center; font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.where.pc { background: var(--info-soft); color: var(--info); }
+.where.srv { background: var(--accent-soft); color: var(--accent); }
+.where svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+nav.toc { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* the path: vertical lane of nodes, a side branch for the optional AI steps */
+.path { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 0; max-width: 620px; }
+.path li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
+.path .node { width: 100%; box-sizing: border-box; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; }
+.path .node.pc { border-left-color: var(--info); } .path .node.srv { border-left-color: var(--accent); } .path .node.eye { border-left-color: var(--ok); }
+.path .node b { font-family: var(--font-head); }
+.path .node small { display: block; color: var(--muted); }
+.path .down { color: var(--muted); padding: 2px 0 2px 22px; font-size: 1rem; line-height: 1.2; }
+.path .side { margin: 4px 0 4px 28px; border: 1px dashed var(--line); border-radius: 10px; padding: 6px 12px; font-size: 0.84rem; color: var(--muted); }
+.path .steps { font: 600 0.74rem var(--font-mono); color: var(--muted); }
+
+/* step cards */
+.part { font: 700 0.82rem var(--font-head); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 26px 0 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.steps-list { display: grid; gap: 12px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 14px; min-width: 0; display: grid; gap: 8px; }
+.step.done { border-color: var(--ok); background: var(--ok-soft); }
+.step.must { border-left: 5px solid var(--brown); }
+.step.opt { background: transparent; border-style: dashed; }
+.step > header { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; }
+.step .n { font: 700 0.95rem var(--font-mono); color: var(--surface); background: var(--brown); border-radius: 6px; padding: 1px 9px; }
+.step.opt .n { background: var(--muted); }
+.step h3 { flex: 1 1 12rem; min-width: 0; }
+.step label.tick { display: inline-flex; gap: 6px; align-items: center; font-size: 0.84rem; cursor: pointer; white-space: nowrap; }
+.step label.tick input { width: 18px; height: 18px; accent-color: var(--ok); }
+.step p { margin: 0; font-size: 0.9rem; }
+details.step > summary { cursor: pointer; list-style: none; }
+details.step > summary::-webkit-details-marker { display: none; }
+details.step > summary > header { display: flex; gap: 8px 10px; align-items: center; flex-wrap: wrap; }
+details.step:not([open]) > summary .hint::after { content: "розгорнути ▾"; }
+details.step[open] > summary .hint::after { content: "згорнути ▴"; }
+.hint { font-size: 0.78rem; color: var(--muted); }
+details.step[open] > summary { margin-bottom: 8px; }
+details.step > .body { display: grid; gap: 8px; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--term); border-radius: 8px; overflow: hidden; }
+.cmd pre { margin: 0; padding: 10px 12px; font: 0.84rem/1.5 var(--font-mono); color: var(--term-ink); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.cmd button { font: 600 0.76rem var(--font-body); background: transparent; color: var(--term-ink); border: 0; border-left: 1px solid rgba(255,255,255,0.14); padding: 0 12px; cursor: pointer; opacity: 0.8; }
+.cmd button:hover, .cmd button:focus-visible { opacity: 1; background: rgba(255,255,255,0.08); outline: none; }
+.cmd button.ok { color: #7fe0a8; opacity: 1; }
+.out { border-left: 3px solid var(--ok); background: var(--ok-soft); border-radius: 0 8px 8px 0; padding: 6px 12px; font-size: 0.86rem; min-width: 0; }
+.out > span { display: block; font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--ok); }
+.out pre { margin: 2px 0 0; font: 0.84rem/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.out.stop { border-left-color: var(--warn); background: var(--warn-soft); } .out.stop > span { color: var(--warn); }
+.look { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+
+/* trouble rows, before/after, checked */
+.trouble { display: grid; gap: 10px; }
+.trouble > div { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--bad); border-radius: 10px; padding: 10px 14px; display: grid; gap: 6px; min-width: 0; }
+.trouble b { font-family: var(--font-head); }
+.trouble p { margin: 0; font-size: 0.88rem; }
+.ba { display: grid; gap: 22px; margin-top: 12px; }
+.ba section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px 16px; min-width: 0; }
+.ba h3 { margin-bottom: 8px; }
+.swap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 14px; font-size: 0.88rem; margin: 0 0 10px; }
+.swap dt { color: var(--muted); padding: 4px 0; border-top: 1px solid var(--line); }
+.swap dt::before { content: "було · "; font-weight: 600; }
+.swap dd { margin: 0; padding: 4px 0; border-top: 1px solid var(--line); }
+.swap dd::before { content: "стало · "; font-weight: 600; color: var(--ok); }
+figure { margin: 10px 0 0; display: grid; gap: 6px; }
+figcaption { font-size: 0.84rem; color: var(--muted); }
+a.zoom { display: block; cursor: zoom-in; border-radius: 8px; max-width: 760px; }
+a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.zoom img { display: block; width: auto; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--shot-bg); }
+a.zoom.crop { position: relative; max-height: 640px; overflow: hidden; }
+a.zoom.crop::after { content: "ще нижче — клік, щоб побачити цілком"; position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 8px 8px; text-align: center; font-size: 0.78rem; color: var(--muted); background: linear-gradient(to bottom, transparent, var(--surface) 70%); }
+.zoombox { position: fixed; inset: 0; z-index: 50; background: var(--scrim); overflow: auto; cursor: zoom-out; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.zoombox img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--shot-bg); border-radius: 6px; }
+.zoombox p { color: var(--scrim-ink); text-align: center; font-size: 0.82rem; margin: 0 0 8px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 12px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px; }
+.box.yes { border-color: var(--ok); } .box.no { border-color: var(--warn); }
+.box h3 { margin-bottom: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box ul { margin: 0; padding-left: 18px; font-size: 0.9rem; } .box li { margin: 4px 0; }
+.nums { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; }
+.nums span { background: var(--ok-soft); border-radius: 8px; padding: 4px 10px; font-size: 0.84rem; }
+.nums b { font: 800 1.1rem var(--font-head); color: var(--ok); font-variant-numeric: tabular-nums; margin-right: 4px; }
+ul.later { margin: 0; padding-left: 18px; font-size: 0.9rem; } ul.later li { margin: 5px 0; }
+footer { margin-top: 52px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 600px) { .swap { grid-template-columns: 1fr; } .swap dd { border-top: 0; padding-top: 0; } .cmd button { padding: 0 9px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+<p class="kicker">T421 · 2026-11-28 · python, гілка ods → main</p>
+<h1>Деплой python #421 рев’ю</h1>
+<p class="sub">Інструкція поруч із терміналом: команда — кнопка «копіювати» — звірити «має надрукувати» — поставити галочку. Хвилин 15.</p>
+
+<div class="verdict">
+  <p class="big">Готово, можна їхати. Блокерів нема.</p>
+  <p>Сайт їде закритим для студентів (<code>GAME_INSIDES=admin</code>, <code>CODE_CLAIMS=admin</code>, <code>REMARK_COINS=draft</code> — у коді). Push — не перший крок: спершу копія бази на сервері, після push — три скрипти.</p>
+  <div class="tiles">
+    <div class="tile"><b>Push — так</b>але саме <code>git push origin ods:main</code>. Голий <code>git push</code> повезе сайт ods (155 комітів), <code>git push origin main</code> — стару гілку.</div>
+    <div class="tile"><b>База — міграцій нема</b>Копія до push (єдина дорога назад для даних) і три скрипти після: каталог, основа, авто-заявки.</div>
+    <div class="tile"><b>API-токен — один, необовʼязковий</b><code>ANTHROPIC_API_KEY</code>. Без нього «Описати словами» каже «ще не підключено», решта працює. Решта ключів на сервері вже є.</div>
+    <div class="tile warn"><b>Ще щось — лише для ШІ</b>Спершу запушити один рядок у <code>vps-infra</code> (незакомічений з 22.11). Нових юнітів, таймерів, пакетів нема.</div>
+  </div>
+</div>
+
+<nav class="toc"><a href="#path">Шлях</a><a href="#steps">Кроки</a><a href="#trouble">Якщо щось не так</a><a href="#students">Що побачать студенти</a><a href="#checked">Як перевірено</a><a href="#later">Не сьогодні</a></nav>
+
+<h2 id="path">Шлях одним малюнком</h2>
+<ol class="path">
+  <li><div class="node srv"><span class="where srv">сервер vv3</span> <span class="steps">кроки 1–2</span><br><b>стан → копія бази</b><small>без копії не їхати</small></div></li>
+  <li><div class="side">бічна гілка, можна пропустити: <b>ШІ</b> — рядок у <code>vps-infra</code> (крок 0, ноутбук) → ключ на сервері (крок 3)</div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node pc"><span class="where pc">ноутбук</span> <span class="steps">крок 4</span><br><b>push ods:main</b><small>хук збирає статику; впала збірка — на сервер нічого не їде</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node srv"><span class="where srv">сервер vv3</span> <span class="steps">крок 5</span><br><b>таймер: reset, uv sync, статика, рестарт</b><small>≈2 хв; таймер тікає щохвилини</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node srv"><span class="where srv">сервер vv3</span> <span class="steps">кроки 6–8 (9 — пізніше)</span><br><b>каталог → основа → авто-заявки</b><small>каталог — одразу, до першого погляду в «Мою гру»</small></div></li>
+  <li><div class="down">↓</div></li>
+  <li><div class="node eye"><span class="where srv">сервер, у браузері</span> <span class="steps">кроки 10–12, потім 13 на ноутбуці</span><br><b>погляд</b><small>3 хвилини: адмін, тестовий студент, справжній студент</small></div></li>
+</ol>
+
+<h2 id="steps">Кроки</h2>
+<p class="sub">Обовʼязкові — 1, 2, 4–8, 10–12. Кроки 0 і 3 — лише якщо хочеш ШІ на сервері вже сьогодні; можна іншим разом.</p>
+
+<div class="part"><span class="where pc">ноутбук</span> до push</div>
+<div class="steps-list">
+<details class="step opt">
+  <summary><header><span class="n">0</span><span class="where pc">ноутбук</span><h3>(ШІ) Рядок ключа в <code>vps-infra</code></h3><span class="chip off">можна пропустити</span><label class="tick"><input type="checkbox" id="d0"> зроблено</label><span class="hint"></span></header></summary>
+  <div class="body">
+    <div class="cmd"><pre>{{c:0:0}}</pre><button type="button">копіювати</button></div>
+    <div class="cmd"><pre>{{c:0:1}}</pre><button type="button">копіювати</button></div>
+    <div class="cmd"><pre>{{c:0:2}}</pre><button type="button">копіювати</button></div>
+  </div>
+</details>
+</div>
+
+<div class="part"><span class="where srv">сервер vv3</span> <code>ssh vv3</code>, до push</div>
+<div class="steps-list">
+<article class="step must">
+  <header><span class="n">1</span><span class="where srv">сервер vv3</span><h3>Стан</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d1"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:1}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має показати</span><code>deploy 4235a9c = origin/main = www</code>, таймер <code>active · enabled</code></div>
+</article>
+<article class="step must">
+  <header><span class="n">2</span><span class="where srv">сервер vv3</span><h3>Копія бази — без неї не їдь</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d2"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:2}}</pre><button type="button">копіювати</button></div>
+  <div class="out stop"><span>має надрукувати</span>шлях. Порожньо — зупинись і напиши мені.</div>
+  <div class="cmd"><pre>{{c:3:0}}</pre><button type="button">копіювати</button></div>
+  <div class="cmd"><pre>{{c:3:1}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має показати</span>файл у сотні кілобайт або більше, не нуль</div>
+</article>
+<details class="step opt">
+  <summary><header><span class="n">3</span><span class="where srv">сервер vv3</span><h3>(ШІ) Ключ — після кроку 0</h3><span class="chip off">можна пропустити</span><label class="tick"><input type="checkbox" id="d3"> зроблено</label><span class="hint"></span></header></summary>
+  <div class="body">
+    <div class="cmd"><pre>{{c:4:0}}</pre><button type="button">копіювати</button></div>
+    <div class="cmd"><pre>{{c:4:1}}</pre><button type="button">копіювати</button></div>
+    <p>Ключ питає прихованим вводом (Console → workspace python-labs, ключ prod — T393). Вставлений до push, він підхопиться сам: деплой перезапускає сайт. Вставиш після деплою — додай:</p>
+    <div class="cmd"><pre>sudo systemctl restart python-labs-web python-labs-bot</pre><button type="button">копіювати</button></div>
+  </div>
+</details>
+</div>
+
+<div class="part"><span class="where pc">ноутбук</span> push</div>
+<div class="steps-list">
+<article class="step must">
+  <header><span class="n">4</span><span class="where pc">ноутбук</span><h3>Push</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d4"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:5:0}}</pre><button type="button">копіювати</button></div>
+  <div class="cmd"><pre>{{c:5:1}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має надрукувати</span><code>www: build …</code>, <code>✓ built in …</code>, <code>www: origin/www ← …</code>, в кінці <code>4235a9c..&lt;новий&gt;  ods -&gt; main</code></div>
+  <p class="sub">Якщо збірка статики впаде — хук зупинить push, на сервер нічого не поїде.</p>
+</article>
+</div>
+
+<div class="part"><span class="where srv">сервер vv3</span> після push</div>
+<div class="steps-list">
+<article class="step must">
+  <header><span class="n">5</span><span class="where srv">сервер vv3</span><h3>Чи доїхало — почекати дві хвилини</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d5"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:6}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має показати</span><code>deploy &lt;новий&gt; = origin/main = www</code></div>
+  <p class="sub">Старий sha — почекай ще хвилину (таймер тікає щохвилини). Помилка — журнал мені:</p>
+  <div class="cmd"><pre>{{c:7}}</pre><button type="button">копіювати</button></div>
+</article>
+<article class="step must">
+  <header><span class="n">6</span><span class="where srv">сервер vv3</span><h3>Каталог — одразу, до першого погляду в «Мою гру»</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d6"> зроблено</label></header>
+  <p class="sub">Перший рядок оголошує <code>run</code> для кроків 6–9; вставити раз у тій самій сесії ssh.</p>
+  <div class="cmd"><pre>{{c:8:0}}</pre><button type="button">копіювати</button></div>
+  <div class="cmd"><pre>{{c:8:1}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має надрукувати (секунд 10–20)</span><pre>{{c:9}}</pre></div>
+</article>
+<article class="step must">
+  <header><span class="n">7</span><span class="where srv">сервер vv3</span><h3>Основа</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d7"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:10}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має надрукувати</span><code>tasks: основа 111 · змінено 0</code></div>
+</article>
+<article class="step must">
+  <header><span class="n">8</span><span class="where srv">сервер vv3</span><h3>Авто-заявки</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d8"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:11}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має надрукувати рядок на кшталт</span><code>ігор 78 · авто-заявок додано 2 · прийнято 2 · оновлено 0 · прибрано 0</code></div>
+  <p class="sub">Числа тут — від даних сервера, їх я лише оцінюю; будь-які числа без трасування — добре.</p>
+</article>
+<details class="step opt">
+  <summary><header><span class="n">9</span><span class="where srv">сервер vv3</span><h3>Ігротека, лише тобі</h3><span class="chip off">можна пізніше</span><label class="tick"><input type="checkbox" id="d9"> зроблено</label><span class="hint"></span></header></summary>
+  <div class="body">
+    <div class="cmd"><pre>{{c:12}}</pre><button type="button">копіювати</button></div>
+    <div class="out"><span>має надрукувати (пів хвилини)</span><code>ludo_games: додано 1955 · оновлено 0 · без змін 0 · видалено 0</code></div>
+  </div>
+</details>
+</div>
+
+<div class="part"><span class="where srv">сервер, у браузері</span> погляд, 3 хвилини</div>
+<div class="steps-list">
+<article class="step must">
+  <header><span class="n">10</span><h3>Свій акаунт → «Гра»</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d10"> зроблено</label></header>
+  <p>Твоя гра відкривається в новому редакторі (сутність, вікна, правило, гаманець). «Таски» — три режими «Основа · За запитом · Усі».</p>
+</article>
+<article class="step must">
+  <header><span class="n">11</span><h3>👁 у меню → тестовий студент</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d11"> зроблено</label></header>
+  <p>Створити сутність, правило, вікно.</p>
+</article>
+<article class="step must">
+  <header><span class="n">12</span><h3>«Студи» → 👁 на справжньому студентові → «Гра»</h3><span class="chip ok">обовʼязковий</span><label class="tick"><input type="checkbox" id="d12"> зроблено</label></header>
+  <p>Форма з трьох карток, як була; «Таски» — без «＋» і без режимів. Це бачать усі студенти.</p>
+</article>
+</div>
+
+<div class="part"><span class="where pc">ноутбук</span> після</div>
+<div class="steps-list">
+<article class="step">
+  <header><span class="n">13</span><span class="where pc">ноутбук</span><h3>Каталог сервера = git</h3><label class="tick"><input type="checkbox" id="d13"> зроблено</label></header>
+  <div class="cmd"><pre>{{c:13:0}}</pre><button type="button">копіювати</button></div>
+  <div class="cmd"><pre>{{c:13:1}}</pre><button type="button">копіювати</button></div>
+  <div class="out"><span>має бути</span>порожньо: каталог сервера дорівнює git</div>
+</article>
+</div>
+
+<h2 id="trouble">Якщо щось пішло не так</h2>
+<div class="trouble">
+  <div><b>Крок 5 показує помилку</b><p>Журнал мені в чат. Таймер коміт, що впав, сам удруге не пробує: після виправлення — це або новий push:</p><div class="cmd"><pre>sudo deploy python-labs --force</pre><button type="button">копіювати</button></div></div>
+  <div><b>Назад кодом</b><p>Примусовий push, лише на твоє рішення.</p><div class="cmd"><pre>git push -f origin 4235a9c:main</pre><button type="button">копіювати</button></div></div>
+  <div><b>Назад даними</b><div class="cmd"><pre>sudo vv db restore python-labs ~/python_labs-before-T421.gz --drop</pre><button type="button">копіювати</button></div></div>
+  <div><b>Числа кроку 6 інші</b><p>Значить, каталог на сервері хтось правив після 24.11 (тоді він байт-у-байт дорівнював git). Імпорт серверні правки перезаписує; вони лишаються в копії з кроку 2. Якщо ти правив каталог на сервері цього тижня — скажи до push.</p></div>
+</div>
+
+<h2 id="students">Що побачать студенти</h2>
+<p class="sub">Знімки — з репетиції на ноутбуці, дані вигадані. Клік — у повний розмір.</p>
+<div class="ba">
+  <section>
+    <h3>«Моя гра»</h3>
+    <dl class="swap"><dt>форма з трьох карток</dt><dd>та сама форма; нове лише значок гри (емодзі) у шапці</dd></dl>
+    <figure><a class="zoom" href="img/s5-lock-new-game-form.png"><img src="img/s5-lock-new-game-form.png" alt="Студент під замком: форма «Моя гра» з трьох карток — основа, назва, опис"></a><figcaption><span class="chip ok">студент</span> під замком: основа · назва · опис</figcaption></figure>
+    <figure><a class="zoom crop" href="img/s5-teacher-my-game.png"><img src="img/s5-teacher-my-game.png" alt="Адмін у новому редакторі гри: гаманець, сутності, правила, вікна"></a><figcaption><span class="chip warn">лише адмін і тестовий студент</span> новий редактор — студентам під замком</figcaption></figure>
+  </section>
+  <section>
+    <h3>«Таски»</h3>
+    <dl class="swap"><dt>209 активних карток</dt><dd>новий каталог: 498 активних карток, нові описи й ціни, без «＋»</dd></dl>
+    <figure><a class="zoom crop" href="img/s5-lock-tasks.png"><img src="img/s5-lock-tasks.png" alt="Таски очима студента: без режимів і без плюса"></a><figcaption><span class="chip ok">студент</span> без «＋» і без режимів</figcaption></figure>
+    <figure><a class="zoom crop" href="img/s5-teacher-tasks.png"><img src="img/s5-teacher-tasks.png" alt="Таски очима викладача: режими Основа, За запитом, Усі"></a><figcaption><span class="chip warn">викладач</span> три режими «Основа · За запитом · Усі»</figcaption></figure>
+  </section>
+  <section>
+    <h3>Монетки й решта</h3>
+    <dl class="swap"><dt>старі назви монеток</dt><dd>☘️ листочок і 🌳 деревце</dd></dl>
+    <p class="sub">Під замком і не видно: редактор гри, правила, ШІ, оцінка й темп, відео, заявки з коду. Тексти довідника («Бали») на сервері лишаються старі — зі старими назвами монеток, доки їх не залити.</p>
+  </section>
+</div>
+
+<h2 id="checked">Як перевірено</h2>
+<div class="nums"><span><b>52</b>файли смоуків, усі зелені</span><span><b>4 × 2</b>скрипти, другий раз — «без змін»</span><span><b>4</b>ролі на зібраній статиці</span><span><b>0</b><code>errors</code>, журнал старту чистий</span></div>
+<div class="pair">
+  <div class="box yes"><h3><span class="chip ok">перевірено</span></h3><ul>
+    <li><b>Репетиція на ноутбуці</b> (Opus, 30 хв; <code>.dev/.drafts/T421/reh/</code>, <code>reh3.md</code>): база старої форми з коду <code>4235a9c</code> → новий код на Python 3.12 без <code>.env</code> → чотири скрипти двічі → чотири ролі → 52 файли смоуків.</li>
+    <li><b>Статика</b>: push у голий клон — хук зібрав <code>www</code>; збірка <code>4235a9c</code> дала те саме дерево, що <code>origin/www</code>.</li>
+    <li><b>Вікно між кроками 5 і 6</b>: в адміна й тестового студента нова сутність дає 422 «Тип сутності — зі списку типів»; студентів не зачіпає. Тому каталог — одразу.</li>
+    <li><b>Аудит коду й сервера</b> (лише читання): <code>bin/www</code>, хук, <code>vv/bin/deploy</code>, <code>env.conf</code>, <code>site.env</code>, логи.</li>
+    <li><b>Аудит тікетів</b>: «не деплоїти, доки…» ніде нема.</li>
+    <li>Після репетиції <code>origin/main</code> — досі <code>4235a9c</code>.</li>
+  </ul></div>
+  <div class="box no"><h3><span class="chip warn">не перевірено</span></h3><ul>
+    <li><b>Сам сервер</b> — читання проду без твого слова не пущене. Здогадом: числа <code>auto_claims.py</code>; що каталог сервера = git на <code>4235a9c</code> (звірено 24.11); чи є на vv3 <code>mongodump</code>.</li>
+    <li>Команду <code>systemd-run …</code> на vv3 ще ніхто не запускав: виведена з коду <code>deploy</code> і відтворена на ноутбуці тим самим оточенням.</li>
+    <li>Google-вхід, бот, Caddy — лише твоїм поглядом у кроках 10–12.</li>
+  </ul></div>
+</div>
+<p class="sub">Числа проти T408: <code>додано 330</code> → 334, <code>основа 103</code> → 111, авто-заявок на твою гру <code>1</code> → імовірно 2 (правило тепер платить саме, T417). Правка каталогу <code>0eb43fe</code> чисел не змінила. У <code>.gitignore</code> незакомічений рядок «phone session test» — push не заважає.</p>
+
+<h2 id="later">Не сьогодні, на твоє слово</h2>
+<ul class="later">
+  <li><b>«Бали» на сервер</b> (T416 Q1): <code>bash .dev/.drafts/T415/score-to-server.sh</code> — сухий прогін, з <code>GO=1</code> заливає.</li>
+  <li><b>Драбина балів вища на 2–4</b> (T418 Q1): деплою не заважає; вирішити до відкриття.</li>
+  <li><b>Слова опису платять без поведінки</b> (T413 Q1): вирішити до відкриття студентам.</li>
+  <li><b>Сайт ods</b> — окремий деплой (<code>git push origin ods</code> плюс кроки T375); цей push його не чіпає.</li>
+  <li>Дедлайни на «Строках», теги опитувань, звіти по лабах, скан коду, пари — <code>.dev/.drafts/T407/a3-deploy.md</code>.</li>
+</ul>
+
+<footer><b>Бюджет:</b> Fable — 12 % тижня (скидання 30.11 ≈13:00), тому репетицію, обидва аудити й сторінку робили агенти Opus; зрізано одне — повну репетицію з даними сервера замінено репетицією на вигаданих даних (читання проду не дозволене без слова). Ризик: числа кроку 8 і стан каталогу сервера. Доробити можна за хвилину, якщо скажеш «читай прод».</footer>
+</div>
+
+<div class="zoombox" id="zoombox" hidden tabindex="-1"><p>клік або Esc — закрити</p><img id="zoomimg" alt=""></div>
+
+<script>
+const zoombox = document.getElementById("zoombox"), zoomimg = document.getElementById("zoomimg");
+document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const img = a.querySelector("img");
+  zoomimg.src = img.src; zoomimg.alt = img.alt;
+  zoombox.hidden = false; zoombox.scrollTop = 0; zoombox.focus();
+}));
+zoombox.addEventListener("click", () => { zoombox.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoombox.hidden = true; });
+
+function selectText(pre) {
+  const r = document.createRange(); r.selectNodeContents(pre);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+  const pre = b.previousElementSibling;
+  const done = label => { b.textContent = label; b.classList.add("ok"); setTimeout(() => { b.textContent = "копіювати"; b.classList.remove("ok"); }, 1600); };
+  const fallback = () => { selectText(pre); done("виділено — ⌘C"); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(pre.textContent).then(() => done("скопійовано"), fallback);
+  else fallback();
+}));
+document.querySelectorAll("label.tick").forEach(l => l.addEventListener("click", e => e.stopPropagation()));
+document.querySelectorAll("label.tick input").forEach(i => i.addEventListener("change", () => i.closest(".step").classList.toggle("done", i.checked)));
+</script>
