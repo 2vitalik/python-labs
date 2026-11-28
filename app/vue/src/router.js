@@ -86,6 +86,7 @@ const router = makeRouter([
   { path: '/polls/:id/edit', component: PollEditPage, meta: { title: 'Опитування', access: 'admin' } },
   { path: '/ideas', component: RefsPage, meta: { title: 'Знахідки', access: 'active' } },  // students too, not guests (T214)
   { path: '/refs', redirect: '/ideas' },
+  { path: '/rules', component: () => import('./pages/RulesGuide.vue'), meta: { title: 'Правила' } },  // how rules are built, the lock inside (T419)
   { path: '/games', component: GamesPage, meta: { title: 'Ігри' } },
   { path: '/games/history', component: CardHistoryPage, meta: { title: 'Історія ігор', kind: 'games', access: 'admin' } },
   { path: '/games/new', component: GameEditPage, meta: { title: 'Нова гра', access: 'admin' } },

@@ -263,6 +263,7 @@ async function fromTemplate() {
           <template #default="{ keep }">
             <button v-if="editable" type="button" class="btn btn-sm btn-add" @click="open('rule')"><Icon name="plus" /> правило</button>
             <GroupsFold v-if="!folded('rules')" :around="keep" />
+            <RouterLink to="/rules" target="_blank" class="small text-secondary" title="Як влаштовані правила — у новій вкладці">як влаштовані правила</RouterLink>
           </template>
         </SectionHead>
         <Clamp v-show="!folded('rules')" :on="short('rules')" @open="unclamp('rules')">
