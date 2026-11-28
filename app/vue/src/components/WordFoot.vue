@@ -6,6 +6,7 @@ import WordPic from './WordPic.vue'
 // the word picker's bottom strip (T419): the word under the mouse or the keys — its bigger picture, the sentence's shape,
 // a line of help and an example; a word put off says what to use instead. Its height is fixed: nothing in the panel moves
 defineProps({ item: Object, dic: String, qs: Array, now: Boolean })
+const said = (shape) => /\p{L}/u.test(shape || '')  // «… … …» (a counter's word) tells nothing
 </script>
 
 <template>
@@ -13,7 +14,7 @@ defineProps({ item: Object, dic: String, qs: Array, now: Boolean })
     <template v-if="item">
       <span class="pic"><WordPic :spec="picOf(dic, item.key)" :size="3.4" /></span>
       <span class="txt">
-        <span class="name"><b v-html="mark(item.title, qs)" /><span class="shape"> · {{ item.shape }}</span><span v-if="now" class="now"> · зараз</span></span>
+        <span class="name"><b v-html="mark(item.title, qs)" /><span v-if="said(item.shape)" class="shape"> · {{ item.shape }}</span><span v-if="now" class="now"> · зараз</span></span>
         <span v-if="item.off" class="line off">відкладене слово: {{ item.off }}</span>
         <span v-else-if="item.hint" class="line" v-html="mark(item.hint, qs)" />
         <span v-if="item.eg" class="line eg" v-html="mark(item.eg, qs)" />

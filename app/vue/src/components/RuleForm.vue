@@ -128,11 +128,9 @@ async function save() {
         </Tip>
       </div>
     </template>
-    <template v-if="!noting">
-      <span></span>
-      <div><button type="button" class="more-field" @click="addNote"><Icon name="plus" /> нотатка</button>
-        <a href="/rules" target="_blank" class="guide-link">як влаштовані правила</a></div>
-    </template>
+    <span></span>
+    <div><button v-if="!noting" type="button" class="more-field" @click="addNote"><Icon name="plus" /> нотатка</button>
+      <a href="/rules" target="_blank" class="guide-link" :class="{ alone: noting }">як влаштовані правила</a></div>
     <span></span>
     <div class="live" :title="live">{{ live }}</div>
     <span></span>
@@ -148,5 +146,6 @@ async function save() {
 .rule-form { row-gap: .35rem; }
 .more { --bs-btn-padding-y: .05rem; --bs-btn-font-size: .8rem; }
 .guide-link { margin-left: .8rem; font-size: .75rem; color: var(--bs-secondary-color); text-decoration: underline dotted; }
+.guide-link.alone { margin-left: 0; }
 .live { min-width: 0; overflow: hidden; font-size: .78rem; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }  /* one line: the form must not jump */
 </style>

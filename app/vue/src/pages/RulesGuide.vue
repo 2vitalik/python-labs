@@ -39,6 +39,8 @@ onMounted(loadCatalog)
 <style scoped>
 .rules-guide { max-width: 72rem; }
 .rules-guide h2 { margin: 1.6rem 0 .6rem; }
+/* the made-up game's entities have no cards here: no peek, no jump */
+.rules-guide :deep(.pc.ent) { pointer-events: none; }
 .six { display: grid; grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr)); gap: .5rem; }
 @media (max-width: 575px) { .six { grid-template-columns: 1fr; } }
 </style>
