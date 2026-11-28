@@ -127,7 +127,7 @@ with TestClient(main.app) as c:
     check("have: the example's entities, in their order, with states", [(e["title"], e["states"], e["stats"]) for e in h["entities"]]
           == [(e["title"], e["states"], e["stats"]) for e in want["entities"]], h["entities"])
     check("have: a role is its card's title", [e["role"] for e in h["entities"]] == [roles[r] for r in ("player", "static", "pickup", "gate")])
-    check("have: rules П1, П2 as the site says them", h["rules"] == [{"n": "П1", "text": "КОЛИ Гравець × Стіна → ТО блок"},
+    check("have: rules П1, П2 as the site says them", h["rules"] == [{"n": "П1", "text": "КОЛИ Гравець × Стіна → ТО не пускає"},
                                                                     {"n": "П2", "text": "КОЛИ Гравець стає на Монета → ТО зникає Монета · очки +1"}], h["rules"])
     check("have: windows, their types, the menu «Грати → Гра»", [(w["title"], w["items"]) for w in h["windows"]] == [(w["title"], w["items"]) for w in want["windows"]]
           and h["windows"][0]["type"] == "головне меню", h["windows"])
@@ -138,7 +138,7 @@ with TestClient(main.app) as c:
     text = prompt.have_text(h)
     print(text)
     check("have_text reads: the field, a role, states, a rule, a menu", "- поле: керування: клавіші = рух аватара" in text
-          and "  - Двері (двері / барʼєр) · стани: зачинені, відчинені" in text and "  - П1. КОЛИ Гравець × Стіна → ТО блок" in text
+          and "  - Двері (двері / барʼєр) · стани: зачинені, відчинені" in text and "  - П1. КОЛИ Гравець × Стіна → ТО не пускає" in text
           and "  - Головне меню (головне меню): Грати → Гра · Вийти" in text and "- рівні: —" in text, text)
 
     # the second example's answer

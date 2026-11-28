@@ -32,9 +32,9 @@ OFF = {
     },
 }
 
-SIDE_B = {  # the IF / THEN words whose «who» usually is the trigger's other side: the etalons' count (T419) + by sense
+SIDE_B = {  # the IF / THEN words whose «who» usually is the trigger's other side: by sense and the etalons' count (T419)
     "conditions": set(),
-    "effects": {"disappear", "damage", "push", "pull", "clear_state"},
+    "effects": {"disappear", "damage", "push", "pull"},
 }
 
 HELP = {

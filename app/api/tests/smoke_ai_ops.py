@@ -238,7 +238,7 @@ with TestClient(main.app) as c:
     card("L1", what="level", ref=lvl, gone=[], lost={})
     card("L2", title="Рівень 1", was="Рівень 1", now="Лабіринт")
     card("L3", was="Перший", now="Один-єдиний")
-    card("R1", what="rule", ref=p1, title="П1", was="КОЛИ Гравець × Стіна → ТО блок", made=f"r-{p1}",
+    card("R1", what="rule", ref=p1, title="П1", was="КОЛИ Гравець × Стіна → ТО не пускає", made=f"r-{p1}",
          gone=[{"ref": f"c-{walls}", "text": "картка «Непрохідні клітини»", "accepted": False}], lost={"claims": 1, "shots": 2})
     card("F1", what="field", ref=field, title="Поле", key="topology", label="Сітка", was="квадратна", now="гексагональна", made=f"p-{field}")
     card("F2", key="control", label="Керування", was="клавіші = рух аватара", now="клавіші = рух аватара, клік по клітині")
@@ -375,7 +375,7 @@ with TestClient(main.app) as c:
     # a replacement naming what the game has not yet: first that, then the rule
     d = cards(answer(rules=[rl("RN", {"kind": "contact", "a": "Летюча миша", "b": "Стіна"}, [{"kind": "block"}], "П1")]))
     rn_draft, rn, bat2 = d["id"], it("RN", group="op"), it("RN", group="entity")
-    check("the replacement needs the mentioned entity", rn["needs"] == [bat2["key"]] and rn["data"]["now"] == "КОЛИ Летюча миша × Стіна → ТО блок", rn)
+    check("the replacement needs the mentioned entity", rn["needs"] == [bat2["key"]] and rn["data"]["now"] == "КОЛИ Летюча миша × Стіна → ТО не пускає", rn)
     a = apply([rn["key"]])
     check("…alone first: «спершу додай», open, nothing written", a["skipped"] == ["«П1»: спершу додай: «Летюча миша»"]
           and it("RN", a["draft"], "op")["state"] == "open" and doc(p1, "rules")["when"]["a"] == player, a["skipped"])
@@ -389,7 +389,7 @@ with TestClient(main.app) as c:
     d = load(first)
     a = apply([it("R1")["key"]])
     check("removal, the rule changed since: skipped, `was` from the game", a["skipped"] == [f"«П1»: {DRIFT}"]
-          and it("R1", a["draft"])["data"]["was"] == "КОЛИ Летюча миша × Стіна → ТО блок" and doc(p1, "rules"), a["skipped"])
+          and it("R1", a["draft"])["data"]["was"] == "КОЛИ Летюча миша × Стіна → ТО не пускає" and doc(p1, "rules"), a["skipped"])
     a = apply([it("R1")["key"]])
     check("…clicked again: the rule goes with its claim", it("R1", a["draft"])["state"] == "added" and it("R1", a["draft"])["made"] == ""
           and not doc(p1, "rules") and not mongo[DB].claims.find_one({"_id": ObjectId(walls)}), a)
