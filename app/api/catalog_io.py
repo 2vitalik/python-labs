@@ -133,10 +133,15 @@ def task_rows() -> list[dict]:
     return rows
 
 
+def blank() -> dict:
+    """What the YAML does not say is empty, not «as it was in Mongo»: dump() drops empty fields, a line cannot say slots."""
+    return {"description": "", "kind": "", "icon": "", "opt": "", "tags": [], "games": [], "coin": "", "parent": "", "slots": [], "rule": {}}
+
+
 def to_row(slug, node, zone, sub, order) -> dict:
     if isinstance(node, str):
-        return parse_line(slug, node, zone, sub, order)
-    return {"slug": slug, "zone": zone, "subzone": sub, "order": order, "parent": "", "kind": "", "icon": "", "opt": "", "rule": {}} | node
+        return blank() | parse_line(slug, node, zone, sub, order)
+    return blank() | {"slug": slug, "zone": zone, "subzone": sub, "order": order} | node
 
 
 async def upsert(model, rows) -> None:
@@ -156,7 +161,8 @@ async def upsert(model, rows) -> None:
 
 
 async def import_():
-    await upsert(BaseGame, yaml.safe_load((CATALOG / "games.yaml").read_text()) or [])
+    games = yaml.safe_load((CATALOG / "games.yaml").read_text()) or []
+    await upsert(BaseGame, [{"icon": "", "klass": "", "axes": {}, "summary": "", "description": "", "examples": ""} | g for g in games])
     rows = task_rows()
     await upsert(Task, rows)
     if "--prune" in sys.argv:
