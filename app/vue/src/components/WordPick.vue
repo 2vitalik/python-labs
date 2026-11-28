@@ -3,16 +3,15 @@ import { computed, ref } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import Pop from '@core/components/Pop.vue'
-import { wordItems } from '../items.js'
 import { specOf } from '../rules.js'
-import Picker from '@core/components/Picker.vue'
+import WordGrid from './WordGrid.vue'
 
-// a word of the sentence (trigger · condition · effect): a button with the chosen word, the searchable list in a panel over the page
+// a word of the sentence (trigger · condition · effect): a button with the chosen word, the words as tiles in a wide panel
+// over the page (T419)
 const props = defineProps({ dic: String, placeholder: { type: String, default: 'слово…' } })
 const model = defineModel({ type: String, default: '' })
 const open = ref(false)
 const label = computed(() => specOf(props.dic, model.value)?.label)
-const items = computed(() => wordItems(props.dic).map((it) => ({ ...it, taken: it.key === model.value })))
 function pick(it) {
   model.value = it.key
   open.value = false
@@ -20,13 +19,13 @@ function pick(it) {
 </script>
 
 <template>
-  <Pop v-model="open" width="20rem">
+  <Pop v-model="open" width="44rem">
     <template #trigger="{ toggle }">
       <button type="button" class="btn btn-sm btn-outline-secondary word" :class="{ empty: !label }" @click="toggle">
         {{ label || placeholder }}<Icon name="down" class="chev" />
       </button>
     </template>
-    <Picker inline autofocus small :items placeholder="пошук слова…" @pick="pick" />
+    <WordGrid :dic :value="model" @pick="pick" />
   </Pop>
 </template>
 

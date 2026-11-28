@@ -11,11 +11,13 @@ const props = defineProps({ item: Object, dic: String, sides: Array, when: Objec
 defineEmits(['remove'])
 const spec = computed(() => specOf(props.dic, props.item.kind))
 // another word starts clean: the old one's arguments mean nothing to it. Its «хто» starts as side А of the trigger — the one
-// a condition or an effect is most often about (T278 §7)
+// a condition or an effect is most often about (T278 §7) — or side Б for a word that is usually about the other one (T419 `side`)
 function setWord(kind) {
   for (const k of Object.keys(props.item)) if (k !== 'not') delete props.item[k]
   props.item.kind = kind
-  if (props.sides?.includes('@a') && specOf(props.dic, kind)?.args.some((a) => a.name === 'a' && a.type === 'entity')) props.item.a = '@a'
+  const spec = specOf(props.dic, kind)
+  const side = spec?.side === 'b' && props.sides?.includes('@b') ? '@b' : '@a'
+  if (props.sides?.includes(side) && spec?.args.some((a) => a.name === 'a' && a.type === 'entity')) props.item.a = side
 }
 </script>
 

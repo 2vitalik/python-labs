@@ -1,11 +1,11 @@
 <script setup>
-import { computed, nextTick, reactive, ref } from 'vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { postClaim, postRule, putClaim, putRule } from '../api.js'
 import { useEd } from '../ed.js'
-import { sidesFor, specOf } from '../rules.js'
+import { sentence, sidesFor, specOf } from '../rules.js'
 import CardPicker from './CardPicker.vue'
 import RuleLine from './RuleLine.vue'
 import SaveCancel from '@core/components/SaveCancel.vue'
@@ -34,12 +34,22 @@ const complete = (dic, it) => specOf(dic, it.kind)?.args.every((a) => !a.require
 const ready = computed(() => complete('triggers', form.when) && form.then.length > 0 &&
   form.then.every((e) => complete('effects', e)) && form.cond.every((c) => complete('conditions', c)))
 // a card fits when its blank uses only this rule's words: the same trigger (if it names one), its effects among ours
+// — «×» and «стає на» count as one: which of them a game says is its own way (T419)
+const TOUCH = ['contact', 'enter']
+const sameWhen = (x, y) => x === y || (TOUCH.includes(x) && TOUCH.includes(y))
 function fits(task) {
   const when = task.rule?.when?.kind
   const then = (task.rule?.then || []).map((e) => e.kind)
   if (!when && !then.length) return false
-  return (!when || when === form.when.kind) && then.every((k) => form.then.some((e) => e.kind === k))
+  return (!when || sameWhen(when, form.when.kind)) && then.every((k) => form.then.some((e) => e.kind === k))
 }
+// another trigger takes away ЯКЩО / ТО's references to the sides it has not (T419)
+watch(() => form.when.kind, (kind) => {
+  const has = new Set((specOf('triggers', kind)?.args || []).filter((a) => a.type === 'entity').map((a) => `@${a.name}`))
+  if (has.has('@a') && has.has('@b')) has.add('@both')
+  for (const it of [...form.cond, ...form.then]) for (const [k, v] of Object.entries(it)) if (/^@(a|b|both)$/.test(v) && !has.has(v)) delete it[k]
+})
+const live = computed(() => { const s = sentence(form, ed.parts); return `КОЛИ ${s.when}${s.cond ? ` → ЯКЩО ${s.cond}` : ''} → ТО ${s.then}` })
 // a card picked before any word is written brings its blank — as a rule card picked from the catalog opens its rule
 function choose(task, params, why) {
   chosen.value = { slug: task.slug, params, why }
@@ -123,6 +133,8 @@ async function save() {
       <div><button type="button" class="more-field" @click="addNote"><Icon name="plus" /> нотатка</button></div>
     </template>
     <span></span>
+    <div class="live" :title="live">{{ live }}</div>
+    <span></span>
     <SaveCancel :disabled="!ready || busy" @save="save" @cancel="emit('cancel')" />
     <div v-if="error" class="text-danger small">{{ error }}</div>
     <template v-if="rule">
@@ -134,4 +146,5 @@ async function save() {
 <style scoped>
 .rule-form { row-gap: .35rem; }
 .more { --bs-btn-padding-y: .05rem; --bs-btn-font-size: .8rem; }
+.live { min-width: 0; overflow: hidden; font-size: .78rem; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }  /* one line: the form must not jump */
 </style>

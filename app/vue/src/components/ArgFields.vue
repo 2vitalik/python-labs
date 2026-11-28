@@ -21,8 +21,11 @@ const states = computed(() => {
   const own = ed.entities.find((p) => p.id === id)?.states
   return own?.length ? own : [...new Set(ed.entities.flatMap((p) => p.states || []))]
 })
+// the standing names first (T419: «± життя» is the counter «життя»), then those the game's rules and entities already use
 const counters = computed(() => [...new Set([
-  ...ed.entities.flatMap((p) => (p.stats || []).map((s) => s.label || statOf(s.key)?.label || s.key)), 'очки', 'час', 'рівень', 'комбо'])])
+  'життя', 'очки', 'час', 'ходи', 'рівень',
+  ...(ed.rules || []).flatMap((r) => [r.when, ...(r.cond || []), ...(r.then || [])]).map((it) => it?.name).filter(Boolean),
+  ...ed.entities.flatMap((p) => (p.stats || []).map((s) => s.label || statOf(s.key)?.label || s.key)), 'комбо'])])
 const hints = (name) => ({ s: states.value, name: counters.value, action: ACTIONS, phase: ed.game?.phases || [] })[name]
 const set = (a, e) => (props.item[a.name] = e.target.value)
 </script>

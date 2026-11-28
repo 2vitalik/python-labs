@@ -63,4 +63,8 @@ export const addItems = (offered, taken) => [
 
 // a word of a rule as a row; its sentence shape is the description: «А стає … на … тіків»
 const shape = (tpl) => tpl.replace(/[[\]]/g, '').replace(/\{a\}/g, 'А').replace(/\{b\}/g, 'Б').replace(/\{\w+(:\+)?\}/g, '…')
-export const wordItems = (dic) => Object.entries(vocab.value[dic] || {}).map(([key, w]) => ({ key, title: w.label, group: w.group, desc: shape(w.tpl) }))
+// T419: the shelf (`core`, `off` — put off, what to use instead), a line of help, an example, synonyms, the side «хто» starts at
+export const wordItems = (dic) => Object.entries(vocab.value[dic] || {}).map(([key, w]) => ({
+  key, title: w.label, group: w.group, desc: shape(w.tpl), shape: shape(w.tpl),
+  core: w.core, off: w.off, hint: w.hint, eg: w.eg, words: w.words, side: w.side,
+}))
