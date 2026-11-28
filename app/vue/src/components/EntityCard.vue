@@ -13,6 +13,7 @@ import { useEd } from '../ed.js'
 import { roleItems } from '../items.js'
 import { target } from '@core/jump.js'
 import { isShut, toggleCard } from '../looks.js'
+import { goneWith } from '../partGone.js'
 import { mentions } from '../rules.js'
 import { toolsOn } from '../tools.js'
 import AskedTag from './AskedTag.vue'
@@ -83,7 +84,7 @@ async function remove() {
         <CardFold :id="part.id" scope="entities" />
         <template v-if="ed.editable">
           <ToolsButton :id="part.id" :all="ed.entities.map((e) => e.id)" />
-          <DelButton :what="`сутність «${part.title}»`" note="разом з її правилами й заявками" @yes="remove" />
+          <DelButton :what="`сутність «${part.title}»`" :note="goneWith(ed, part)" @yes="remove" />
         </template>
       </span>
     </div>
