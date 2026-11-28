@@ -26,15 +26,20 @@ const props = defineProps({ claim: Object, where: Boolean })
 const ed = useEd()
 const open = ref(false)
 const info = computed(() => ed.info(props.claim.task))
-const ask = computed(() => asked(info.value) && props.claim.status !== 'accepted')
+// a fellow student reads the description, not its gaps or the teacher's queue (T423): the API hands every claim to them
+// as plainly claimed, so «запит», «бракує пояснення», «параметри?» are the owner's and the teacher's alone
+const own = computed(() => ed.editable || ed.judge)
+const ask = computed(() => own.value && asked(info.value) && props.claim.status !== 'accepted')
+const why = computed(() => asked(info.value) && props.claim.status !== 'accepted' && props.claim.why)
 const noWhy = computed(() => ask.value && needsWhy(info.value) && !props.claim.why?.trim())
 // only a card with repeats: a once-only one claimed on five entities would read «×0» on four
 const factor = computed(() => (repeatable(info.value) ? factorsOf(props.claim.task, info.value, ed.claims)[props.claim.id] ?? 1 : 1))
 const ptext = computed(() => paramsText(info.value, props.claim.params))
-const missing = computed(() => missingParams(info.value, props.claim.params).length > 0)
+const missing = computed(() => own.value && missingParams(info.value, props.claim.params).length > 0)
 const remove = () => deleteClaim(props.claim.id).then(() => ed.changed(), (e) => ed.fail(e.message))
 const place = computed(() => claimPlace(props.claim, { parts: ed.parts, rules: ed.rules, info: ed.info }))
-const hint = computed(() => (ed.editable ? 'Клік по рядку — твоя заявка: нотатка, посилання, скриншот, перенести' : 'Клік по рядку — заявка: нотатка, посилання, доказ'))
+const hint = computed(() => (ed.editable ? 'Клік по рядку — твоя заявка: нотатка, посилання, скриншот, перенести'
+  : own.value ? 'Клік по рядку — заявка: нотатка, посилання, доказ' : 'Клік по рядку — заявка й нотатка'))
 </script>
 
 <template>
@@ -52,7 +57,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
             <span v-if="claim.auto" class="auto" title="тримається сама — з типу, параметра, властивості, правила, стану чи намальованого">авто</span>
             <span v-if="claim.shots?.length" class="text-secondary" :title="`є доказ: ${claim.shots.length}`"><Icon name="image" /></span>
             <a v-if="claim.link" :href="claim.link" target="_blank" rel="noopener" class="lnk" title="код" @click.stop><Icon name="link" /></a>
-            <span v-if="ask && claim.why" class="why" :title="claim.why">{{ claim.why }}</span>
+            <span v-if="why" class="why" :title="claim.why">{{ claim.why }}</span>
             <span class="end">
               <span v-if="where && place" class="where" role="button" :title="place.full ? `показати: ${place.full}` : 'показати'" @click.stop="jump(place.id)">{{ place.text }}</span>
               <span v-if="claim.status === 'accepted'" class="text-success" title="зараховано"><Icon name="done" /></span>

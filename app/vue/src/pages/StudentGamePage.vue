@@ -32,7 +32,7 @@ const canEdit = computed(() => admin.value && data.value?.game && !data.value.mi
 const editor = computed(() => !!data.value?.game && editing.value === nick.value)
 const reload = async () => {
   const n = nick.value
-  const d = await getStudentGame(n)
+  const d = await getStudentGame(n, route.query.as === 'reader' ? 'reader' : '')
   if (n === nick.value) data.value = d  // paged on meanwhile: the answer is about the page before
 }
 
@@ -70,6 +70,7 @@ onMounted(async () => {
                     title="Хто що змінював у грі"><Icon name="clock" /> Історія</RouterLink>
       </GameHead>
       <Md v-if="data.game.description" :text="data.game.description" class="mb-3" />
+      <p v-if="data.mine && data.reader" class="small text-secondary"><Icon name="eye" /> Так твою гру бачать інші студенти: опис і картки — так, перевірки, докази, гаманець, оцінка й відео — ні.</p>
       <div v-if="editor" class="alert box d-flex flex-wrap align-items-center gap-2 py-2 small">
         <span><Icon name="pencil" /> Ти редагуєш гру студента <b>{{ data.student.name }}</b> — правки записуються від твого імені</span>
         <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" @click="setEditing('')">Вийти</button>

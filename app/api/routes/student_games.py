@@ -1,5 +1,5 @@
 from beanie import PydanticObjectId
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from pydantic import BaseModel
 
 import insides
@@ -69,7 +69,8 @@ async def visible_owner(nick: str, user: User) -> User:
 
 
 @router.get("/{nick}/game")
-async def student_game(nick: str, user: User = Depends(active_user)):
+async def student_game(nick: str, look: str = Query("", alias="as"), user: User = Depends(active_user)):
+    """`?as=reader` — the owner's «Як це бачать інші»: their own game the way a fellow student reads it (T423)."""
     owner = await visible_owner(nick, user)
     game = await Game.find_one(Game.owner == owner.email)
     if not game:
@@ -77,8 +78,8 @@ async def student_game(nick: str, user: User = Depends(active_user)):
     if not insides.opened(user):
         return head(game) | {"student": owner.person(), "mine": game.owner == user.email, "videos": []}
     p, own, admin = await passport(game), game.owner == user.email, options.is_admin(user)
-    if not (own or admin):  # a fellow student reads the description, not the wallet, the verdicts, the proofs or the videos (T423)
-        return reader.game(p) | {"student": owner.person(), "mine": False}
+    if not (own or admin) or look == "reader":  # a fellow student reads the description, not the wallet, the verdicts, the proofs or the videos (T423)
+        return reader.game(p) | {"student": owner.person(), "mine": own, "reader": True}
     if admin or settings.grade_scale == "open":  # who sees the grade sees its pace
         p["coins"]["trail"] = await pace.trail(game, owner)
     return p | {"student": owner.person(), "mine": own, "videos": await videos.rows(game, owner, p["claims"], p["tasks"])}

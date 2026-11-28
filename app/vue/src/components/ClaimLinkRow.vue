@@ -26,13 +26,15 @@ const props = defineProps({ claim: Object })
 const ed = useEd()
 const open = ref(false)
 const info = computed(() => ed.info(props.claim.task))
-const ask = computed(() => asked(info.value) && props.claim.status !== 'accepted')
+// «запит», «бракує пояснення», «параметри?» — the owner's and the teacher's; a fellow reads the description (T423)
+const own = computed(() => ed.editable || ed.judge)
+const ask = computed(() => own.value && asked(info.value) && props.claim.status !== 'accepted')
 const noWhy = computed(() => ask.value && needsWhy(info.value) && !props.claim.why?.trim())
 const remove = () => deleteClaim(props.claim.id).then(() => ed.changed(), (e) => ed.fail(e.message))
 const save = (patch) => ed.save.claim(props.claim.id, patch)
 const factor = computed(() => (repeatable(info.value) ? factorsOf(props.claim.task, info.value, ed.claims)[props.claim.id] ?? 1 : 1))
 const ptext = computed(() => paramsText(info.value, props.claim.params))
-const missing = computed(() => missingParams(info.value, props.claim.params).length > 0)
+const missing = computed(() => own.value && missingParams(info.value, props.claim.params).length > 0)
 const tip = computed(() => {
   const t = info.value
   const md = t?.description || (t?.parent && ed.info(t.parent)?.description) || ''
@@ -55,6 +57,7 @@ const tip = computed(() => {
               <span v-if="missing" class="need" title="картка чекає обовʼязкових параметрів">параметри?</span>
               <span v-if="ask" class="askline"><span class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span><span
                 v-if="claim.why" class="why" :title="claim.why">{{ claim.why }}</span></span>
+              <span v-else-if="!own && claim.why" class="why" :title="claim.why">{{ claim.why }}</span>
               <span v-if="noWhy" class="miss" title="картка за запитом чекає речення: що саме у грі це робить — клік по рядку">бракує пояснення</span>
             </span>
           </span>

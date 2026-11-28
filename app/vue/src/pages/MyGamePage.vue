@@ -65,7 +65,7 @@ onMounted(async () => {
       <RouterLink to="/students?view=cards" class="btn btn-outline-secondary btn-sm"><Icon name="gamepad" /> Ігри студентів</RouterLink>
     </Crumbs>
     <GameHead :game="myGame" title="Моя гра" :checks="!myGame || !insides" :rename="insides ? rename : undefined" :pick="myGame ? pickIcon : undefined">
-      <RouterLink v-if="myGame" :to="`/students/${nick}`" class="ms-auto small text-nowrap">Як це бачать інші →</RouterLink>
+      <RouterLink v-if="myGame" :to="`/students/${nick}?as=reader`" class="ms-auto small text-nowrap">Як це бачать інші →</RouterLink>
       <RouterLink v-if="myGame && insides" to="/my/game/history" class="small text-nowrap" title="Хто що змінював у грі"><Icon name="clock" /> Історія</RouterLink>
     </GameHead>
     <p v-if="!myGame" class="text-secondary">Обери основу з каталогу або опиши свою, дай назву — і гра твоя.<template v-if="insides"> Далі опишеш основне — сутності, правила, вікна й код, а решту відкриєш, коли знадобиться.</template></p>

@@ -71,6 +71,9 @@ with TestClient(main.app) as c:
     own = c.get("/api/students/owner/game").json()
     check("the owner: the whole of it", own["game"]["defense"] == "async" and own["videos"] and own["claims"][1]["status"] == "returned"
           and "trail" in own["coins"], own["game"])
+    look = c.get("/api/students/owner/game", params={"as": "reader"}).json()
+    check("the owner's «як це бачать інші» — a reader's view, still theirs", look.get("reader") and look["mine"] and "videos" not in look
+          and all(x["status"] == "claimed" for x in look["claims"]) and not any(look["coins"].values()), look.get("coins"))
     row = {r["nick"]: r for r in c.get("/api/students").json()}["owner"]["game"]
     check("the owner's own row stays whole", "coins" in row and "videos" in row, row)
     check("vocab: the bands of defense", c.get("/api/vocab").json()["grade"]["defense"] == {"demo": [60, 69], "async": [70, 79], "online": [80, 100]})
