@@ -134,7 +134,8 @@ with TestClient(main.app) as c:
 
     login(c, "stud3@nure.ua", "student")
     seen = c.get("/api/students/stud/game")
-    check("a fellow student sees the proof", seen.status_code == 200 and len(next(x for x in seen.json()["claims"] if x["id"] == claim["id"])["shots"]) == 2, seen.text[:200])
+    # a fellow reads the description and the cards, not the proofs (T423 reader.py)
+    check("a fellow student sees the card, not its proof", seen.status_code == 200 and next(x for x in seen.json()["claims"] if x["id"] == claim["id"])["shots"] == [], seen.text[:200])
     check("…but adds none to it: no game of his → 404", shot(c, claim["id"]).status_code == 404)
     login(c, "admin@nure.ua", "admin")
     seen = c.get("/api/students/stud/game").json()
