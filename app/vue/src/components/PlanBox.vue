@@ -31,7 +31,7 @@ const status = computed(() => {
 <template>
   <div class="plan-box" :class="{ red }" data-dock>
     <div class="title">🎯 На який захист ідеш?<span class="tip-dock" /></div>
-    <p v-if="red && next" class="ask">Обери — від цього залежить, скільки ☘️ треба до дедлайну {{ next.lab }}.</p>
+    <p v-if="red" class="ask">Обери, на що орієнтуєшся, — змінити можна будь-коли.</p>
     <div class="grid" :style="{ '--rows': 2 + ahead.length, '--n': 1 + ahead.length }" role="radiogroup" aria-label="план захисту">
       <div class="col lbls" aria-hidden="true">
         <span /><span>оцінка</span>
@@ -44,8 +44,8 @@ const status = computed(() => {
         <span v-for="n in c.needs" :key="n.lab" class="need">{{ n.need }} ☘️<i v-if="n.ok" class="ok"> ✓</i></span>
       </button>
     </div>
-    <p class="rule">‼️ <template v-if="next">Дедлайн {{ next.lab }} зараховується лише для захистів, на які вистачило ☘️. Підеш потім на вищий — мінус 3 бали.</template>
-      <template v-else>Захист, вищий за той, на який вистачило ☘️ на дедлайні, — мінус 3 бали за кожен такий дедлайн.</template></p>
+    <p class="rule">‼️ <template v-if="next">Дедлайн {{ next.lab }} зараховується лише для захистів, на які вистачило ☘️. Підеш потім на вищий — дедлайн пропущено, мінус 3&nbsp;бали.</template>
+      <template v-else>Захист, вищий за той, на який вистачило ☘️ на дедлайні, — пропущений дедлайн, мінус 3&nbsp;бали за кожен.</template></p>
     <p v-if="status" class="status">{{ status }}<template v-if="teacher && plan && plan !== chosen"> · дивишся «{{ wordOf(plan) }}», не зберігається</template></p>
     <p v-for="r in past" :key="r.lab" class="status">Дедлайн {{ r.lab }} минув — тоді було {{ fmt(r.wood || 0) }} ☘️</p>
     <Tip id="plan-how" folded>
@@ -54,7 +54,7 @@ const status = computed(() => {
         <li>рахуються <b>☘️ на день дедлайну</b>, не вибір: обрав демку, а ☘️ вистачило на асинхронний — дедлайн є й для нього</li>
         <li>приклад: на дедлайн 3 — 50 ☘️ → демка ✓ асинхронний ✓, онлайн — дедлайн 3 пропущено, мінус 3</li>
         <li>☘️ — заявлене, що підтвердиться перевіркою</li>
-        <li>дедлайн 4 — так само, лише треба вже всю нижню межу · <RouterLink to="/score#pace">Бали → Темп</RouterLink></li>
+        <li>дедлайн 4 — так само, числа в рядку «дедлайн 4» · <RouterLink to="/score#pace">Бали → Темп</RouterLink></li>
       </ul>
     </Tip>
   </div>
@@ -78,7 +78,7 @@ const status = computed(() => {
   .opt { padding: .35rem .5rem; }
   .opt b { justify-self: start; }
 }
-.lbls small { display: block; font-size: .68rem; }
+.lbls small { display: block; font-size: .74rem; font-weight: 600; color: var(--bs-body-color); }
 .opt { justify-items: center; padding: .35rem .3rem; border: 1px solid var(--bs-border-color); border-radius: .45rem; background: var(--bs-body-bg);
        color: inherit; font-variant-numeric: tabular-nums; line-height: 1.2; text-align: center; }
 .opt:hover:not(:disabled) { border-color: var(--bs-secondary-color); }
@@ -91,4 +91,6 @@ const status = computed(() => {
 .rule { margin: 0; font-weight: 600; }
 .status { margin: .2rem 0 0; font-size: .85rem; color: var(--bs-secondary-color); }
 .plan-box :deep(.tipbox) { margin-top: .4rem; font-size: .8rem; }
+/* a 360 px phone: the names would run into the grades */
+@media (max-width: 575px) { .grid { column-gap: .35rem; } .opt b { font-size: .8rem; } }
 </style>

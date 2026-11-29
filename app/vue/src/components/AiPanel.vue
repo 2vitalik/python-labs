@@ -21,7 +21,7 @@ onUnmounted(stopBusy)
     <AiInput v-if="ai.mode === 'on'" />
     <div v-else-if="ai.why === 'soon'" class="soon">
       <p><Icon name="spark" /> <b>ШІ-помічник підключимо після дедлайну 3.</b></p>
-      <p>До нього опиши гру сам: розберись, як тут усе влаштовано. Щось не працює чи незрозуміло — обовʼязково пиши викладачу.</p>
+      <p>Поки що опиши гру сам: розберись, як тут усе влаштовано. Щось не працює чи незрозуміло — обовʼязково пиши викладачу.</p>
     </div>
     <div v-else class="d-flex align-items-center gap-2 border rounded px-2 py-1 small text-secondary"><Icon name="spark" /> {{ WHY[ai.why] || 'ШІ-помічник зараз недоступний' }}</div>
     <AiDraft v-for="d in ai.drafts" :key="d.id" :draft="d" />

@@ -22,7 +22,7 @@ const goldLine = computed(() => {
   return band.value[1] >= 100 && gradeOf(props.wood) > over && props.gold < cards ? `понад ${over} рахує золото: карток ${props.gold} з ${cards}` : ''
 })
 const COINS_TIP = 'Що дають монетки за шкалою зі сторінки «Бали», якби стелі захисту не було'
-const MAIN_TIP = 'Те саме під стелею обраного захисту'
+const MAIN_TIP = 'Те саме під стелею захисту'
 const CHECKED = { title: 'Перевірено', text: 'викладачем і ШІ\n⏳ прочерк — ще не перевірено: перевірка буде згодом' }
 </script>
 
@@ -43,9 +43,7 @@ const CHECKED = { title: 'Перевірено', text: 'викладачем і 
     <Tip id="grade-how" folded>
       <ul>
         <li>під поділками — скільки ☘️ треба на цю оцінку</li>
-        <li><b>суцільне</b> — перевірене, <b>бліде</b> — заявлене, ще не перевірене</li>
         <li><b>штрихи</b> — що дають монетки понад стелю твого захисту: не рахується, поки не обереш вищий</li>
-        <li>мінуси за пропущені дедлайни тут <b>не враховано</b> — мінус 3 за кожен, окремо</li>
         <li>остаточна оцінка — наприкінці семестру · <RouterLink to="/score#guide">як рахується</RouterLink></li>
       </ul>
     </Tip>
@@ -54,7 +52,8 @@ const CHECKED = { title: 'Перевірено', text: 'викладачем і 
 
 <style scoped>
 .grade-box { font-size: .8rem; }
-.for { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.grade-box .group-cap { flex-wrap: wrap; }
+.for { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .for.none { color: var(--bs-danger-text-emphasis); }
 .draft { font-weight: 400; letter-spacing: 0; }
 .nums { width: 100%; font-variant-numeric: tabular-nums; }

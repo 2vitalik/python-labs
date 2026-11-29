@@ -15,7 +15,7 @@ const rows = computed(() => COIN_ORDER.filter((c) => mine.value[c] || props.coin
 const sum = computed(() => ({ claimed: woodOf(mine.value), accepted: woodOf(props.coins?.accepted), asked: woodOf(props.coins?.asked) }))
 const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
 const CLAIMED = { title: 'Заявлено', text: 'описане в грі, ще не перевірене\n🔍 дублі, заглушки й те, чого нема в коді чи демці, не зарахуються\n🙋 картки «за запитом» — теж тут' }
-const CHECKED = { title: 'Перевірено', text: 'викладачем і ШІ — вручну й автоматично\n⏳ прочерк — ще не перевірено: перевірка буде згодом' }
+const CHECKED = { title: 'Перевірено', text: 'викладачем і ШІ\n⏳ прочерк — ще не перевірено: перевірка буде згодом' }
 const ASKED = 'Картки поза основою каталогу: студент пояснює реченням, що саме в грі це робить. Рахуються як заявлені; зарахує викладач — запит або картку всім'
 </script>
 

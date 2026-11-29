@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
+import { plural } from '@core/plural.js'
 import { getGames } from '../api.js'
 import { games } from '../catalog.js'
 import { insides } from '../insides.js'
@@ -14,7 +15,8 @@ import { lookAs, user } from '@core/user.js'
 defineProps({ students: Array })
 const admin = computed(() => user.value?.status === 'admin')
 const fio = (s) => s.name || s.nick
-const counts = (g) => [[g.entities, 'сут.'], [g.rules, 'правил'], [g.windows, 'вікон'], [g.claims, 'заявок']].filter(([n]) => n).map(([n, w]) => `${n} ${w}`).join(' · ')
+const COUNTS = [['entities', ['сут.', 'сут.', 'сут.']], ['rules', ['правило', 'правила', 'правил']], ['windows', ['вікно', 'вікна', 'вікон']], ['claims', ['заявка', 'заявки', 'заявок']]]
+const counts = (g) => COUNTS.filter(([k]) => g[k]).map(([k, w]) => `${g[k]} ${plural(g[k], ...w)}`).join(' · ')
 const base = (g) => games.value.find((b) => b.slug === g.base_game)
 const few = (n) => n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)
 const waits = (n) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'заявка чекає' : few(n) ? 'заявки чекають' : 'заявок чекають'} вердикту`
