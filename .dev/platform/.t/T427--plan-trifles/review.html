@@ -1,0 +1,567 @@
+<title>Верх «Моєї гри» #427 рев’ю</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column — verdict and the four commands first, then before → after shots stacked, the deadline rule with its gates, a fellow's game, texts, audit, how checked, order; the look of the #421–#422 reviews on system fonts. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6; --rule: #a59d92; --track: #e9e4dc;
+  --accent: #c94f18; --accent-soft: #fbe8dd;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --term: #22262b; --term-ink: #eceae6;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+    --accent: #ff7f45; --accent-soft: #3a2418;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+  --accent: #ff7f45; --accent-soft: #3a2418;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 940px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin: 0 0 6px; letter-spacing: -0.015em; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 52px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.chip { display: inline-block; font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--bad); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; margin-top: 14px; display: grid; gap: 10px; }
+.verdict .big { font: 800 1.5rem/1.25 var(--font-head); color: var(--bad); margin: 0; letter-spacing: -0.01em; }
+.verdict .then { font: 700 1.02rem/1.4 var(--font-head); margin: 0; }
+.verdict p { margin: 0; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--term); border-radius: 8px; overflow: hidden; }
+.cmd pre { margin: 0; padding: 10px 14px; font: 0.9rem/1.6 var(--font-mono); color: var(--term-ink); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.cmd button { font: 600 0.76rem var(--font-body); background: transparent; color: var(--term-ink); border: 0; border-left: 1px solid rgba(255,255,255,0.14); padding: 0 14px; cursor: pointer; opacity: 0.8; }
+.cmd button:hover, .cmd button:focus-visible { opacity: 1; background: rgba(255,255,255,0.08); outline: none; }
+.cmd button.ok { color: #7fe0a8; opacity: 1; }
+.envnote { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; font-size: 0.82rem; color: var(--muted); }
+.envnote b { color: var(--ink); font-family: var(--font-mono); font-size: 0.78rem; display: block; }
+.done { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.done div { background: var(--ok-soft); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.done div::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+
+/* six words */
+.asks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.asks li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.asks li.hot { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.asks .num { grid-row: 1 / span 2; font: 700 0.9rem/1.9rem var(--font-mono); width: 1.9rem; height: 1.9rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.asks .q { font-size: 0.95rem; }
+.asks .q b { font-family: var(--font-head); }
+.asks .tip { grid-column: 2; font-size: 0.86rem; color: var(--muted); }
+.asks .tip b { color: var(--info); }
+.asks .go { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 0.82rem; white-space: nowrap; }
+
+/* parts lane */
+.lane { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 660px; }
+.lane .node { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--rule); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; min-width: 0; }
+.lane .node.now { border-left-color: var(--ok); background: var(--ok-soft); }
+.lane .node.later { border-left-color: var(--warn); }
+.lane .node.no { border-style: dashed; border-left-style: solid; background: transparent; }
+.lane .node header { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.lane .node header b { font-family: var(--font-head); font-size: 0.98rem; }
+.lane .node small { color: var(--muted); font-size: 0.84rem; display: block; }
+.lane .env { font-family: var(--font-mono); font-size: 0.82rem; }
+.lane .down { color: var(--muted); padding: 1px 0 1px 22px; line-height: 1.3; }
+
+/* blocker cards */
+.blocks { display: grid; gap: 18px; margin-top: 12px; }
+.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 16px; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 12px; }
+.blk > header { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.blk .n { font: 700 0.95rem var(--font-mono); color: var(--surface); background: var(--ink); border-radius: 6px; padding: 1px 9px; }
+.blk h3 { flex: 1 1 14rem; min-width: 0; font-size: 1.12rem; }
+.blk p, .blk li { font-size: 0.92rem; }
+.blk p { margin: 0; }
+.blk ul { margin: 4px 0 0; padding-left: 18px; }
+.blk li { margin: 3px 0; }
+.lbl { display: block; font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.why { border-left: 3px solid var(--bad); padding: 2px 0 2px 12px; }
+.why .lbl { color: var(--bad); }
+.advice { background: var(--info-soft); border-radius: 10px; padding: 10px 14px; display: grid; gap: 6px; }
+.advice .lbl { color: var(--info); margin: 0; }
+.nots { list-style: none; padding: 0 !important; display: grid; gap: 6px; margin: 6px 0 0 !important; }
+.nots li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.nots li::before { content: "✗"; color: var(--bad); font-weight: 800; text-align: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: var(--code); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; }
+.tags b { font-family: var(--font-mono); }
+
+/* tables */
+.tw { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { text-align: left; font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 4px 10px 6px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { font-weight: 800; }
+tr.mark td { background: var(--bad-soft); }
+
+/* grade scales: --lo/--span set the range (50…100 by default), --v / --a / --b the values */
+.fig { background: var(--bg); border-radius: 10px; padding: 12px 14px 10px; display: grid; gap: 2px; min-width: 0; }
+.fig .cap { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+.fig .foot { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.srow { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0 14px; align-items: center; }
+.srow > .sl { font-size: 0.84rem; line-height: 1.35; }
+.srow > .sl small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.74rem; }
+.track { --lo: 50; --span: 50; position: relative; height: 46px; min-width: 0; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); background: var(--track); border-radius: 5px; }
+.track > * { position: absolute; }
+.track .th { top: 4px; bottom: 4px; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-left: 1px dashed var(--rule); }
+.track .th.ok { border-left: 2px dotted var(--ok); }
+.track .fill { top: 50%; height: 10px; transform: translateY(-50%); left: 0; width: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-radius: 5px 0 0 5px; background: var(--ok); }
+.track .fill.bad { background: var(--bad); } .track .fill.warn { background: var(--warn); }
+.track .over { top: 50%; height: 10px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.track .seg { top: 50%; height: 4px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: var(--accent); }
+.track .mk { top: 0; bottom: 0; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); color: var(--ink); }
+.track .mk::before { content: ""; position: absolute; left: -1px; top: 13px; bottom: 13px; width: 3px; border-radius: 2px; background: currentColor; }
+.track .mk > span { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 0.74rem/1 var(--font-mono); }
+.track .mk.up > span { bottom: calc(50% + 10px); }
+.track .mk.dn > span { top: calc(50% + 10px); }
+.track .mk.end::before { display: none; }
+.track:has(.dot) .mk::before { display: none; }
+.track .mk.end > span { left: 8px; top: 50%; transform: translateY(-50%); }
+.track .mk.l > span { transform: translateX(-6px); }
+.track .mk.r > span { transform: translateX(calc(-100% + 6px)); }
+.track .dot { top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); left: calc((var(--v) - var(--lo)) / var(--span) * 100%); background: var(--accent); }
+.track .dot.was { background: var(--surface); border: 2px solid var(--muted); box-sizing: border-box; }
+.track .dot.e { background: var(--info); } .track .dot.d { background: var(--surface); border: 2px dashed var(--info); box-sizing: border-box; }
+.mk.bad { color: var(--bad); } .mk.ok { color: var(--ok); } .mk.warn { color: var(--warn); } .mk.acc { color: var(--accent); } .mk.mut { color: var(--muted); } .mk.inf { color: var(--info); }
+.axis { position: relative; height: 18px; font: 0.72rem/1 var(--font-mono); color: var(--muted); --lo: 50; --span: 50; }
+.axis > span { position: absolute; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); transform: translateX(-50%); top: 4px; }
+.axis > span:first-child { transform: none; } .axis > span:last-child { transform: translateX(-100%); }
+.axis.top { height: 34px; }
+.axis.top > span { transform: none !important; padding-left: 5px; border-left: 1px dashed var(--rule); font-family: var(--font-body); white-space: nowrap; }
+.axis.top > span + span { top: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.legend i.ok { background: var(--ok); } .legend i.bad { background: var(--bad); } .legend i.warn { background: var(--warn); }
+.legend i.over { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.legend i.was { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+.legend i.now { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* blocker 4–6 pieces */
+.keep { color: var(--ok); font-weight: 700; } .hide { color: var(--bad); font-weight: 700; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.timeline > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; background: var(--bg); }
+.timeline b { display: block; font: 800 1rem var(--font-head); }
+.timeline .hard { border-color: var(--bad); background: var(--bad-soft); } .timeline .hard b { color: var(--bad); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.opts > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; min-width: 0; }
+.opts > div.pick { border: 2px solid var(--info); background: var(--info-soft); }
+.opts b.k { font: 800 1.05rem var(--font-mono); margin-right: 6px; }
+.labs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.labs > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; min-width: 0; display: grid; gap: 3px; align-content: start; }
+.labs b { font-family: var(--font-head); font-size: 0.92rem; }
+.labs .set { border-color: var(--ok); background: var(--ok-soft); }
+.labs .empty { border-style: dashed; border-color: var(--warn); }
+
+/* AI */
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.price > div { background: var(--bg); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.price b { display: block; font: 800 1.35rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+.chart { max-width: 440px; width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--font-body); fill: var(--ink); }
+.chart .mut { fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--rule); stroke-width: 1; }
+.chart .b-ok { fill: var(--ok); } .chart .b-bad { fill: var(--bad); }
+.chart .budget { stroke: var(--ink); stroke-width: 1.5; }
+.chart .cap { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .halo { fill: var(--surface); }
+.panel { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 460px; }
+.panel .bar { background: var(--code); padding: 6px 12px; font-size: 0.78rem; color: var(--muted); }
+.panel .msg { padding: 10px 12px; font-size: 0.9rem; border-left: 3px solid var(--warn); margin: 10px 12px; background: var(--warn-soft); border-radius: 0 6px 6px 0; }
+.alerts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
+.alerts span { border-radius: 6px; padding: 2px 9px; background: var(--code); font-family: var(--font-mono); }
+.alerts span.stop { background: var(--bad-soft); color: var(--bad); }
+.need { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: 6px; }
+.need li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.need li::before { content: "○"; color: var(--warn); font-weight: 800; text-align: center; }
+
+/* not now, order, checks */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 12px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px 14px; display: grid; gap: 8px; align-content: start; }
+.box.nn { border-style: dashed; }
+.box.yes { border-color: var(--ok); } .box.no { border-color: var(--warn); }
+.box h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box p, .box li { font-size: 0.9rem; margin: 0; }
+.box ul { margin: 0; padding-left: 18px; } .box li { margin: 4px 0; }
+.box dl { margin: 0; display: grid; gap: 6px; font-size: 0.88rem; }
+.box dt { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.box dd { margin: 0; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 700px; }
+.steps li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 12px; }
+.steps .k { display: grid; justify-items: center; grid-template-rows: auto 1fr; }
+.steps .k b { font: 700 0.95rem/2rem var(--font-mono); width: 2rem; height: 2rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.steps li.go .k b { background: var(--ok); }
+.steps li.later .k b { background: var(--surface); color: var(--muted); border: 2px dashed var(--rule); box-sizing: border-box; line-height: 1.75rem; }
+.steps .k i { width: 2px; background: var(--line); margin: 4px 0; }
+.steps li:last-child .k i { display: none; }
+.steps .body { padding: 4px 0 18px; font-size: 0.92rem; min-width: 0; }
+.steps .body b.t { font-family: var(--font-head); display: block; font-size: 1rem; }
+.steps .who { font: 600 0.72rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.rollback { border: 1px solid var(--bad); background: var(--bad-soft); border-radius: 12px; padding: 12px 16px; display: grid; gap: 8px; max-width: 700px; margin-top: 4px; }
+.rollback h3 { color: var(--bad); }
+.rollback p { margin: 0; font-size: 0.9rem; }
+.rollback .cmd { max-width: 420px; }
+footer { margin-top: 52px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 10px; border-top: 1px solid var(--line); padding: 6px 0; }
+  table.stack td { border: 0; padding: 0 4px; }
+  table.stack td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: 2px; }
+  table.stack td[data-l]::before { content: attr(data-l); display: block; font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .srow { grid-template-columns: minmax(0, 1fr); }
+  .srow > .sl { margin-top: 6px; }
+  .srow.ax > span:first-child { display: none; }
+  .asks li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .asks .go { grid-column: 2; grid-row: auto; justify-self: start; }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blk { padding: 12px 14px 14px; }
+  th, td { padding-left: 6px; padding-right: 6px; }
+  .cmd button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* T423: a green verdict, stacked shots, the deadline gates on a ☘️ scale, the announcement; the three plans wear the guide's colours */
+:root { --plan-demo: #7a52c2; --plan-async: #2f6fcf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --plan-demo: #b392f0; --plan-async: #7fb0ff; } }
+:root[data-theme="dark"] { --plan-demo: #b392f0; --plan-async: #7fb0ff; }
+.verdict.go { border-left-color: var(--ok); }
+.verdict.go .big { color: var(--ok); }
+.shots { display: grid; gap: 10px; margin-top: 12px; }
+.shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; display: grid; gap: 8px; min-width: 0; }
+.shots img { display: block; width: 100%; max-width: 820px; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.shots .phone img { max-width: 360px; }
+.shots figcaption { font-size: 0.86rem; color: var(--muted); }
+.shots figcaption b { color: var(--ink); }
+.shots .was { border-style: dashed; }
+.down2 { text-align: center; color: var(--muted); font: 700 0.86rem var(--font-mono); letter-spacing: 0.04em; }
+.track.w, .axis.w { --lo: 0; --span: 140; }
+.track .th.g { border-left: 2px solid var(--rule); }
+.gates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gates > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); min-width: 0; display: grid; gap: 2px; }
+.gates b { font: 800 1.05rem var(--font-head); }
+.gates .n { font: 800 1.5rem/1.15 var(--font-head); font-variant-numeric: tabular-nums; }
+.gates small { color: var(--muted); font-size: 0.8rem; }
+.gates .d { border-top: 4px solid var(--plan-demo); } .gates .a { border-top: 4px solid var(--plan-async); } .gates .o { border-top: 4px solid var(--ok); }
+.track .th.d { border-left: 2px solid var(--plan-demo); } .track .th.a { border-left: 2px solid var(--plan-async); } .track .th.o { border-left: 2px solid var(--ok); }
+.ann pre { white-space: pre-wrap; }
+.lines { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.lines li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 2px 12px; font-size: 0.9rem; padding-top: 6px; border-top: 1px solid var(--line); }
+.lines li > b { font: 600 0.74rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.lines del { color: var(--bad); text-decoration-thickness: 1px; }
+.lines ins { color: var(--ok); text-decoration: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .gates { grid-template-columns: minmax(0, 1fr); }
+  .lines li { grid-template-columns: minmax(0, 1fr); }
+}
+/* T425: the texts to paste — light, not a terminal; the rule quoted; a bold word inside a mono note */
+.cmd.md { background: var(--code); }
+.cmd.md pre { color: var(--ink); font-size: 0.82rem; line-height: 1.5; max-height: 420px; overflow-y: auto; }
+.cmd.md button { color: var(--ink); border-left-color: var(--line); }
+.cmd.md button.ok { color: var(--ok); }
+.quote { font: 700 1rem/1.45 var(--font-head); color: var(--bad); margin: 0; }
+.envnote b.inl { display: inline; font-family: inherit; font-size: inherit; }
+</style>
+<div class="page">
+<p class="kicker">python-labs · T427 · 30.11.2026 · після T425</p>
+<h1>Верх «Моєї гри» спокійніше</h1>
+<p class="sub">Картки захистів самі кажуть, що за числа в них; дедлайн обраного захисту видно на смужці оцінки; плашки ШІ й правила — дрібніше, рядками зі значками; «Бали» — коротко, і тепер на дев-сайті.</p>
+
+<section class="verdict go" id="verdict">
+  <p class="big">Готово на дев-сайті — <a href="http://localhost:5030/my/game">localhost:5030/my/game</a> і <a href="http://localhost:5030/score">/score</a>.</p>
+  <p class="then">Два коміти, без push. Сервер не чіпано: «Бали» туди — вручну, текст нижче, або моїм push за твоїм словом.</p>
+  <div class="done">
+    <div><b>Картки захистів</b> — без стовпчика підписів: «оцінка» дрібно біля чисел, над ☘️ — «дедлайн 3 · дедлайн 4»</div>
+    <div><b>Правило</b> — два рядки ⏰ і ‼️, меншим шрифтом, з датою дедлайну</div>
+    <div>Обрано, а ☘️ бракує — <b>червоний рядок</b> «⚠️ Обрано …, а на дедлайн 3 бракує 9 ☘️»</div>
+    <div>На смужці оцінки — <b>пунктир дедлайну</b> і «є 36 з 45 ☘️» над ним</div>
+    <div>Більше повітря під поділками й між таблицею та смужкою</div>
+    <div>Плашка ШІ — <b>три рядки зі значками</b>, розміром тексту панелі</div>
+    <div><b>«Бали»</b>: «Темп» і «Орієнтир» коротко; підписи монеток — твої з сервера</div>
+  </div>
+</section>
+
+<nav class="toc"><a href="#why">Чому довгі підписи</a><a href="#plan">Картки захистів</a><a href="#bar">Смужка оцінки</a><a href="#ai">Плашка ШІ</a><a href="#score">«Бали»</a><a href="#where">Куди ще глянути</a><a href="#advisor">Opus + Fable</a><a href="#check">Як перевірено</a></nav>
+
+<h2 id="why">Чому на «Балах» досі довгі підписи</h2>
+<div class="pair">
+  <div class="box yes"><h3>Ти дивився на дев-сайт — там лежав старий текст</h3>
+    <ul>
+      <li>Дев-сторінку «Бали» востаннє писав агент T423 (29.11, 00:55): довгі підписи монеток, «Оцінка в «Моїй грі» — орієнтир» на 12 рядків, «Темп» на 9 пунктів.</li>
+      <li>Твої короткі підписи — <b>на сервері</b>, ти правив там.</li>
+      <li>Коротку версію T425 зробив лише файлом для ручного перенесення (<code>score.proposed.md</code>), на дев-сайт її ніхто не поклав.</li>
+    </ul></div>
+  <div class="box yes"><h3>Тепер</h3>
+    <ul>
+      <li>Дев-сторінка «Бали» — новий короткий текст (версія 100; стара — в історії, <code>/method/history</code>).</li>
+      <li>Підписи монеток — <b>твої з сервера</b>: T425 замінив їх своїми, я повернула твої.</li>
+      <li>«Здача» на дев-сайті — так само стара (T423); чотири заміни T425 — у <code>howto.proposed.md</code>. Скажеш — покладу й її.</li>
+    </ul></div>
+</div>
+
+<h2 id="plan">Картки захистів — кожна каже, що за числа</h2>
+<p>Стовпчик підписів зліва пішов. У картці — назва, <b>«оцінка 60–69»</b> (слово дрібно), пропуск, і ☘️ на два дедлайни <b>поруч</b>, підпис над кожним. Правило — два рядки зі значками, меншим шрифтом; дата дедлайну — в першому рядку. Червоний до вибору — як був.</p>
+<div class="shots">
+  <figure class="was">
+    <img src="img/before-own-async-1440.png" alt="Було: зліва стовпчик підписів «оцінка, дедлайн 3, дедлайн 4», числа в картках одне під одним, правило одним великим жирним абзацом, сірий рядок «треба 45: зараз 36, ще 9»" loading="lazy">
+    <figcaption><b>Було (T425).</b> Підписи — окремим стовпчиком зліва; ☘️ одне під одним; правило — великим жирним абзацом; що бракує — сірим дрібним рядком.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/own-async-1440.png" alt="Стало: у кожній картці «оцінка 70–79», під пропуском «дедлайн 3 — 45 ☘️» і «дедлайн 4 — 60 ☘️» поруч; два рядки правила з ⏰ і ‼️; червоний рядок «⚠️ Обрано «асинхронний», а на дедлайн 3 бракує 9 ☘️: є 36 з 45»; на смужці оцінки пунктир і «дедлайн 3: є 36 з 45 ☘️»" loading="lazy">
+    <figcaption><b>Стало: обрано «асинхронний», ☘️ бракує.</b> Червоний рядок під правилом каже це окремо, а смужка оцінки показує, де межа.</figcaption>
+  </figure>
+  <figure class="phone">
+    <img src="img/own-async-390.png" alt="Телефон: картки рядками — назва й оцінка зліва, ☘️ на дедлайни 3 і 4 справа, стовпчики один під одним" loading="lazy">
+    <figcaption><b>Телефон.</b> Картка — рядок: назва й оцінка зліва, ☘️ справа; стовпчики стоять один під одним і з ✓.</figcaption>
+  </figure>
+</div>
+
+<h2 id="bar">Смужка оцінки — де межа дедлайну</h2>
+<p>Коли захист обрано, на смужці зʼявляється <b>пунктир</b> там, де ☘️ найближчого дедлайну, а над ним — скільки їх у гри: <b>червоне</b>, поки бракує, <b>зелене з ✓</b>, коли вистачає. Без вибору пунктиру нема: нема й межі. Під поділками оцінку й ☘️ розсунуто, смужку відсунуто від таблиці.</p>
+<div class="shots">
+  <figure>
+    <img src="img/own-demo-1440.png" alt="Обрано «лише демка»: зелений рядок «✓ Обрано «лише демка»: на дедлайн 3 ☘️ вистачає — є 36 з 15»; на смужці зелений підпис «дедлайн 3: 15 ☘️ ✓» над пунктиром лівіше кінця заливки" loading="lazy">
+    <figcaption><b>Обрано «лише демка» — вистачає.</b> Рядок зелений, підпис над пунктиром — «15 ☘️ ✓», заливка вже правіше межі.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/teacher-tanks-1440.png" alt="Викладач на грі demo.tanks: «Студент обрав «онлайн»», на смужці «дедлайн 3: 90 ☘️ ✓»" loading="lazy">
+    <figcaption><b>Викладач.</b> Бачить вибір студента й ту саму межу; клік на іншу картку — дивиться іншу межу, нічого не зберігаючи.</figcaption>
+  </figure>
+</div>
+
+<h2 id="ai">Плашка ШІ — розміром панелі, рядками</h2>
+<div class="shots">
+  <figure class="was">
+    <img src="img/before-ai-soon.png" alt="Було: великий жирний рядок і абзац з двох речень" loading="lazy">
+    <figcaption><b>Було.</b> Текст більший за все довкола, два речення одним абзацом.</figcaption>
+  </figure>
+  <figure>
+    <img src="img/ai-soon.png" alt="Стало: три рядки зі значками сайту — іскра «ШІ-помічник підключимо після дедлайну 3», олівець «Поки що опиши гру сам…», літачок «Щось не працює чи незрозуміло — обовʼязково пиши викладачу»" loading="lazy">
+    <figcaption><b>Стало.</b> Три рядки, значок сайту біля кожного; слова ті самі.</figcaption>
+  </figure>
+</div>
+
+<h2 id="score">«Бали» — коротко, як решта сторінки</h2>
+<div class="tw"><table>
+  <thead><tr><th>розділ</th><th>було на дев-сайті (T423)</th><th>тепер</th></tr></thead>
+  <tbody>
+    <tr><td>підписи монеток</td><td>«база й дрібниці: правило гри, стан сутності, умова, лічильник, конструкція Python» …</td><td>твої: «база й дрібниці», «обовʼязкове з тем лаб», «ігрові фічі й варіації» …</td></tr>
+    <tr><td>🏃 Темп</td><td>2 абзаци, таблиця, 9 пунктів</td><td>рядок, таблиця, 3 пункти</td></tr>
+    <tr><td>🧭 Орієнтир</td><td>12 рядків</td><td>рядок і 2 пункти</td></tr>
+  </tbody>
+</table></div>
+<div class="shots">
+  <figure class="phone">
+    <img src="img/score-pace-390.png" alt="Розділ «Темп» на телефоні: рядок «До дедлайну потрібні ☘️ на твій захист», таблиця захист / дедлайн 3 / дедлайн 4, три пункти" loading="lazy">
+    <figcaption><b>«Темп» на телефоні.</b></figcaption>
+  </figure>
+  <figure>
+    <img src="img/score-coins-1440.png" alt="Розділ «Монетки»: таблиця монеток з твоїми підписами і шкала" loading="lazy">
+    <figcaption><b>«Монетки»</b> — таблиця з твоїми підписами.</figcaption>
+  </figure>
+</div>
+<p>Увесь текст для сервера — зміни щодо твоєї сторінки: дві таблиці замість старої (ціни в ☘️), «Опис гри» замість «Заповнені звіти 🚧», «Темп», «Орієнтир», дати дедлайнів.</p>
+<div class="cmd md"><pre># 💯 Бали
+
+## 💰 Монетки {#coins}
+
+Кожне завдання з [тем лаб](/labs) та [каталогу тасків](/tasks) коштує монетки, з яких складається оцінка
+
+🪙 Кожна наступна монетка **вдвічі дорожча:**
+
+| монетка | ☘️ | що це |
+|---|---|---|
+| ☘️ **листочок** | 1 | база й дрібниці |
+| 🌳 **деревце** | 2 | обовʼязкове з тем лаб |
+| 🥉 **бронзова** | 4 | ігрові фічі й варіації |
+| 🥈 **срібна** | 8 | вагомі механіки |
+| 🥇 **золота** | 16 | ⭐ алгоритмічні й складні |
+| 👑 **корона** | 32 | ✨ виняткові завдання |
+
+📈 **Шкала нелінійна:** що вища оцінка, то дорожчий кожен бал
+
+| оцінка | 1 бал | разом |
+|---|---|---|
+| 50 → 60 | 🌳 | **20 ☘️** |
+| 60 → 75 | 🥉 | **80 ☘️** |
+| 75 → 90 | 🥈 | **200 ☘️** |
+| 90 → 96 | 🥇 | **296 ☘️** |
+| 96 → 100 | 👑 | **424 ☘️** |
+
+🧮 Гаманець і оцінку рахує «[Моя гра](/my/game)»
+
+&gt; 🧪 **Бали поки тестові:** ціни ще підлаштуємо — швидше вгору, ніж униз
+
+## ✔️ Оцінка
+
+⭕ На **60** достатньо **мінімальних завдань** з тем лаб _(можна навіть без повноцінної гри)_
+
+Далі **загальні вимоги:**
+* [GitHub-репозиторій](/howto#github)
+* [Відео-демка](/howto#video) гри (повний гейм-плей)
+* Завдання з [тем лаб](/labs)
+* Опис гри в «[Моїй грі](/my/game)»
+
+💰 Оцінка складається з кількості зібраних монет
+
+## ➕ Додаткові вимоги
+
+* 🔒 На **70+** потрібен **асинхронний захист**
+* 🔐 На **80+** потрібен **онлайн-захист**
+* ⭐ На **85+** потрібні **золоті завдання**
+   - накопичений до 85 результат зараховується повністю
+   - частина понад 85 зараховується залежно від кількості золота: 
+      - 0 завдань — 0%
+      - 1 завдання — 25%
+      - 2 завдання — 50%
+      - 3 завдання — 75%
+      - 4+ завдань — 100%
+## 🔒 Захисти {#defense}
+
+Доступний рівень оцінки залежить від підтвердження роботи:
+- 🟣 якщо є лише **відео-демка** гри — це **60-69**
+- 🔵 успішний **асинхронний захист** — це вже **70-79**
+- 🟢 успішний **онлайн-захист** — тоді доступні **80–100**
+
+🚫 Сам захист не додає автоматичних/додаткових балів
+
+✅ Детальніше про захисти тут: [Здача](/howto#defense)
+
+## 🏃 Темп {#pace}
+
+🎯 До дедлайну потрібні ☘️ на твій захист:
+
+| захист | дедлайн 3 | дедлайн 4 |
+|---|---|---|
+| 🟣 лише демка | 15 ☘️ | 20 ☘️ |
+| 🔵 асинхронний | 45 ☘️ | 60 ☘️ |
+| 🟢 онлайн | 90 ☘️ | 120 ☘️ |
+
+* ‼️ Дедлайн зараховується лише для захистів, на які вистачило ☘️
+   - підеш потім на вищий — **мінус 3**
+* 🔍 Рахується заявлене — якщо пройде перевірку
+* ⏳ Після дедлайну додавати можна — усе йде в оцінку
+
+## 🧭 Орієнтир {#guide}
+
+Оцінка в «[Моїй грі](/my/game)» — лише **орієнтир:**
+* заявлене ще перевіримо
+* мінуси за дедлайни там не враховано
+
+## 📆 Дедлайни {#deadlines}
+
+- ⏰ кожна лаба — має відповідний **дедлайн** (раз на два тижні), до 23:59
+   - **1 лаба** — 27 жовтня
+   - **2 лаба** — 13 листопада
+   - **3 лаба** — 1 грудня
+   - **4 лаба** — 8 грудня
+- до кожного потрібна змістовна проміжна версія
+   - обовʼязково реалізувати завдання з [теми лаби](/labs)
+   - не обовʼязково мати всі виконані «монетки»
+   - з третього — ще й [відео-демка](/howto#video) та опис гри [в темпі](#pace)
+- ‼️ за кожний пропущений строк — **мінус 3 підсумкові бали**
+   - 🥺 погоджене заздалегідь перенесення пропуском не вважається</pre><button type="button">копіювати</button></div>
+
+<h2 id="where">Куди ще глянути — зміни T425, які легко пропустити</h2>
+<div class="tw"><table>
+  <thead><tr><th>де</th><th>що побачиш</th></tr></thead>
+  <tbody>
+    <tr><td><a href="http://localhost:5030/students/demo.sketch">/students/demo.sketch</a> → «Очима студента»</td><td>червоний план до вибору; «ⓘ» гаманця й оцінки складені; клік на «заявлено» чи «перевірено» — підказка одразу</td></tr>
+    <tr><td>там само → «＋ Додати» → «Описати словами»</td><td>плашка ШІ, яку бачить студент (ти як викладач бачиш робочий ШІ)</td></tr>
+    <tr><td><a href="http://localhost:5030/students/demo.tanks">/students/demo.tanks</a></td><td>«Студент обрав «онлайн»»; клік на іншу картку — «дивишся …, не зберігається»</td></tr>
+    <tr><td>сторінка гри: «＋ картка» в секції</td><td>панель більше не ховається під наступним заголовком</td></tr>
+    <tr><td><a href="http://localhost:5030/students?view=cards">/students?view=cards</a></td><td>на картках ігор — «2 правила · 1 вікно» з відмінками</td></tr>
+    <tr><td>меню</td><td>«Тиждень» замість «Week»</td></tr>
+    <tr><td>будь-яка підказка з пунктирним підкресленням, усі сайти</td><td>з кліку — одразу, під мишкою — швидше</td></tr>
+    <tr><td>вузьке вікно, 360 px</td><td>план захисту рядками</td></tr>
+    <tr><td><code>cd app/api &amp;&amp; uv run python game_days_io.py list demo.tanks</code></td><td>щоденні сторінки гри (в інтерфейсі їх ще нема)</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="advisor">Opus працює, Fable радить — режим advisor</h2>
+<div class="pair">
+  <div class="box yes"><h3>Що це</h3>
+    <ul>
+      <li>У Claude Code є <b>advisor</b> (експериментальний): головна модель працює, а в складних місцях <b>сама</b> кличе сильнішу по пораду.</li>
+      <li>Радник читає <b>всю розмову</b> й відповідає порадою; файлів не править, команд не запускає.</li>
+      <li>Пара Opus 5.5 + Fable дозволена: радник має бути не слабший за головну.</li>
+    </ul></div>
+  <div class="box yes"><h3>Як увімкнути</h3>
+    <dl>
+      <dt>у сесії</dt><dd><code>/advisor fable</code> · вимкнути — <code>/advisor off</code></dd>
+      <dt>на одну сесію</dt><dd><code>claude --advisor fable</code></dd>
+      <dt>завжди</dt><dd><code>"advisorModel": "fable"</code> у settings.json</dd>
+      <dt>коли кличе</dt><dd>вирішує модель; можна попросити словами: «порадься з advisor перед рішенням»</dd>
+    </dl></div>
+  <div class="box nn"><h3>Ціна</h3>
+    <ul>
+      <li>Токени радника — за цінами Fable, у ліміти підписки; найімовірніше — у <b>тижневий ліміт Fable</b> (у тебе зараз 93 %, скидання сьогодні ≈ 13:00). Прямо документація цього не каже.</li>
+      <li>Кожен виклик — Fable читає всю розмову: у довгій сесії це дорого. Точного співвідношення документація не дає.</li>
+    </ul></div>
+  <div class="box yes"><h3>Моя порада</h3>
+    <ul>
+      <li>Пробувати після скидання, на задачі з задумом: <code>claude --model opus --advisor fable</code>.</li>
+      <li>На шліфування на кшталт цієї сесії він не потрібен — тут вирішує погляд у браузері.</li>
+      <li>Субагенти успадковують радника — на хвилю Opus-агентів краще вимкнути.</li>
+    </ul></div>
+</div>
+
+<h2 id="check">Як перевірено</h2>
+<div class="pair">
+  <div class="box yes"><h3>Перевірено</h3>
+    <ul>
+      <li><code>vite build</code> — чиста.</li>
+      <li>Очима: окремий headless Chrome на дев-сайті 5030, записи заглушено, крім плану тестового студента <code>demo.sketch</code> (повернуто на «асинхронний»): викладач на <code>demo.tanks</code> (1440, 390); студент — не обрано (1440, 390, 360), асинхронний (бракує 9), онлайн (бракує 54), демка (вистачає); плашка ШІ; «Бали» 1440 і 390.</li>
+      <li>По ходу знайдено й виправлено: позначка «дедлайн 3» зникала з легенди смужки; стовпчики ☘️ на телефоні не стояли один під одним через ✓.</li>
+    </ul></div>
+  <div class="box nn"><h3>Не перевірено</h3>
+    <ul>
+      <li>Темна тема, Safari, Firefox, справжній телефон.</li>
+      <li>Смоуки не запускала: бекенд не мінявся.</li>
+      <li>Режим advisor не пробувала — відповідь з документації Claude Code й журналу змін.</li>
+    </ul></div>
+</div>
+</div>
+<script>
+function selectText(pre) {
+  const r = document.createRange(); r.selectNodeContents(pre);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+  const pre = b.previousElementSibling;
+  const done = label => { b.textContent = label; b.classList.add("ok"); setTimeout(() => { b.textContent = "копіювати"; b.classList.remove("ok"); }, 1600); };
+  const fallback = () => { selectText(pre); done("виділено — ⌘C"); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(pre.textContent).then(() => done("скопійовано"), fallback);
+  else fallback();
+}));
+</script>

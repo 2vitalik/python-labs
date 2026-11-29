@@ -1,0 +1,13 @@
+<script>
+function selectText(pre) {
+  const r = document.createRange(); r.selectNodeContents(pre);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+document.querySelectorAll(".cmd button").forEach(b => b.addEventListener("click", () => {
+  const pre = b.previousElementSibling;
+  const done = label => { b.textContent = label; b.classList.add("ok"); setTimeout(() => { b.textContent = "копіювати"; b.classList.remove("ok"); }, 1600); };
+  const fallback = () => { selectText(pre); done("виділено — ⌘C"); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(pre.textContent).then(() => done("скопійовано"), fallback);
+  else fallback();
+}));
+</script>
