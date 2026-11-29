@@ -1,67 +1,62 @@
 <script setup>
 import { computed } from 'vue'
 
+import Tip from '@core/components/Tip.vue'
 import { vHint } from '@core/hint.js'
 import { vocab } from '../catalog.js'
-import { bandOf, PLANS, wordOf } from '../defensePlan.js'
+import { bandOf, wordOf } from '../defensePlan.js'
 import { gradeOf, gradeText, nextWords } from '../grade.js'
 import GradeBar from './GradeBar.vue'
-import GradeDeadlines from './GradeDeadlines.vue'
 
-// the grade the coins give — a guide, not the grade (T423). The way the student means to defend sets its ceiling; what the
-// coins give without it stays in sight, the part over the ceiling hatched on the strip. Two columns as the wallet's:
-// claimed — if every claim holds after the check, accepted — checked. Under it what the deadlines want of the plan
-const props = defineProps({ coins: Object, plan: String, saving: Boolean, g: Object, wood: Number, gold: Number, mine: Boolean })  // mine — the owner looks
-defineEmits(['pick'])
+// the grade the coins give — a guide, not the grade (T423, T425). The plan of defense (PlanBox, over it) sets the ceiling;
+// what the coins give without it stays in sight, hatched on the strip. Two columns as the wallet's: claimed — if every
+// claim holds after the check; checked — a dash until the check reaches 60, not «< 60» (Vitalik, 2026-11-29)
+const props = defineProps({ g: Object, plan: String, chosen: String, wood: Number, gold: Number })
 const band = computed(() => bandOf(props.plan))
-const bandText = (id) => bandOf(id).join('–')
-const capWords = computed(() => (band.value[1] >= 100 ? 'без стелі' : `стеля ${band.value[1]}`))
+const forWords = computed(() => (band.value[1] >= 100 ? 'без стелі' : `стеля ${band.value[1]}`))
 const next = computed(() => nextWords(props.wood, props.gold))
+const checked = (x) => (x === null || x < 60 ? '—' : gradeText(x))
 // over 85 the gold cards count (the page «Бали»): said in the box when it is the gold that holds an online grade back
 const goldLine = computed(() => {
   const { over, cards } = vocab.value.grade.gold
   return band.value[1] >= 100 && gradeOf(props.wood) > over && props.gold < cards ? `понад ${over} рахує золото: карток ${props.gold} з ${cards}` : ''
 })
 const COINS_TIP = 'Що дають монетки за шкалою зі сторінки «Бали», якби стелі захисту не було'
+const MAIN_TIP = 'Те саме під стелею обраного захисту'
+const CHECKED = { title: 'Перевірено', text: 'викладачем і ШІ\n⏳ прочерк — ще не перевірено: перевірка буде згодом' }
 </script>
 
 <template>
-  <div class="group-box grade-box">
-    <div class="group-cap">Оцінка — орієнтир<span v-if="vocab.grade.draft" class="draft"> · бачиш лише ти</span></div>
-    <div class="plan">
-      <span class="lbl">захист</span>
-      <div class="btn-group btn-group-sm" role="group" aria-label="як захищатимешся">
-        <button v-for="p in PLANS" :key="p.id" type="button" class="btn" :class="plan === p.id ? 'btn-secondary' : 'btn-outline-secondary'"
-                :title="p.tip" :disabled="saving" :aria-pressed="plan === p.id" @click="$emit('pick', p.id)">{{ p.word }}<small>{{ bandText(p.id) }}</small></button>
-      </div>
-    </div>
-    <div v-if="!plan" class="ask">{{ mine ? 'Обери, як плануєш захищатись: від цього стеля оцінки й що треба на дедлайни.' : 'Студент ще не обрав захист.' }} Поки рахую як «лише демка»</div>
+  <div class="group-box grade-box" data-dock>
+    <div class="group-cap">Оцінка — орієнтир<span class="tip-dock" /><span v-if="vocab.grade.draft" class="draft">· бачиш лише ти</span>
+      <span class="for" :class="{ none: !chosen }">{{ chosen ? `«${wordOf(plan)}» · ${forWords}` : `захист не обрано · ${forWords}` }}</span></div>
     <table class="nums">
-      <thead><tr><th /><th>заявлено</th><th>зараховано</th></tr></thead>
+      <thead><tr><th /><th>заявлено</th><th v-hint="CHECKED" class="more" tabindex="0">перевірено</th></tr></thead>
       <tbody>
         <tr><td><span v-hint="COINS_TIP" class="more" tabindex="0">з монеток</span></td>
-          <td><span v-hint="next || null" :class="{ more: next }" :tabindex="next ? 0 : undefined">{{ gradeText(g.claimed) }}</span></td><td class="ok">{{ gradeText(g.accepted) }}</td></tr>
-        <tr class="main"><td>орієнтир · {{ capWords }}</td><td>{{ gradeText(g.cut.claimed) }}</td><td class="ok">{{ gradeText(g.cut.accepted) }}</td></tr>
+          <td><span v-hint="next || null" :class="{ more: next }" :tabindex="next ? 0 : undefined">{{ gradeText(g.claimed) }}</span></td><td class="ok">{{ checked(g.accepted) }}</td></tr>
+        <tr class="main"><td><span v-hint="MAIN_TIP" class="more" tabindex="0">орієнтир</span></td><td>{{ gradeText(g.cut.claimed) }}</td><td class="ok">{{ checked(g.cut.accepted) }}</td></tr>
       </tbody>
     </table>
     <GradeBar :claimed="g.claimed" :accepted="g.accepted" :cap="g.cap" />
-    <div v-if="g.claimed > g.cap" class="cut">«{{ wordOf(plan) }}» пропускає до {{ band[1] }} — решта заштрихована</div>
     <div v-if="goldLine" class="cut">{{ goldLine }}</div>
-    <template v-if="coins.trail?.length">
-      <div class="sub">дедлайни для «{{ wordOf(plan) }}»</div>
-      <GradeDeadlines :coins :plan />
-    </template>
-    <RouterLink to="/score" class="how">як рахується</RouterLink>
+    <Tip id="grade-how" folded>
+      <ul>
+        <li>під поділками — скільки ☘️ треба на цю оцінку</li>
+        <li><b>суцільне</b> — перевірене, <b>бліде</b> — заявлене, ще не перевірене</li>
+        <li><b>штрихи</b> — що дають монетки понад стелю твого захисту: не рахується, поки не обереш вищий</li>
+        <li>мінуси за пропущені дедлайни тут <b>не враховано</b> — мінус 3 за кожен, окремо</li>
+        <li>остаточна оцінка — наприкінці семестру · <RouterLink to="/score#guide">як рахується</RouterLink></li>
+      </ul>
+    </Tip>
   </div>
 </template>
 
 <style scoped>
-.grade-box { display: flex; flex-direction: column; font-size: .8rem; }
-.plan { display: flex; align-items: center; gap: .4rem; margin: .1rem 0 .3rem; }
-.lbl { font-size: .68rem; font-weight: 600; letter-spacing: .03em; color: var(--bs-secondary-color); }
-.plan .btn { display: flex; flex-direction: column; align-items: center; padding: .1rem .5rem; font-size: .76rem; line-height: 1.15; }
-.plan .btn small { font-size: .62rem; opacity: .75; font-variant-numeric: tabular-nums; }
-.ask { margin-bottom: .3rem; font-size: .72rem; line-height: 1.3; color: var(--bs-warning-text-emphasis); }
+.grade-box { font-size: .8rem; }
+.for { margin-left: auto; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.for.none { color: var(--bs-danger-text-emphasis); }
+.draft { font-weight: 400; letter-spacing: 0; }
 .nums { width: 100%; font-variant-numeric: tabular-nums; }
 .nums th { padding: 0 0 .15rem .9rem; font-size: .68rem; font-weight: 600; letter-spacing: .03em; color: var(--bs-secondary-color); text-align: end; }
 .nums td { padding: .05rem 0 .05rem .9rem; text-align: end; }
@@ -72,7 +67,5 @@ const COINS_TIP = 'Що дають монетки за шкалою зі сто�
 .nums .ok { color: var(--bs-success-text-emphasis); }
 .more { cursor: help; text-decoration: underline dotted; text-underline-offset: 3px; }
 .cut { font-size: .7rem; line-height: 1.3; color: var(--bs-secondary-color); }
-.sub { margin-top: .45rem; font-size: .68rem; font-weight: 600; letter-spacing: .03em; color: var(--bs-secondary-color); }
-.how { margin-top: auto; padding-top: .35rem; align-self: flex-end; font-size: .72rem; text-decoration: none; border-bottom: 1px dashed; }
-.draft { font-size: .68rem; font-weight: 400; letter-spacing: 0; }
+.grade-box :deep(.tipbox) { margin-top: .4rem; }
 </style>
