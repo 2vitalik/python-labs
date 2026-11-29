@@ -97,6 +97,8 @@ async function keep(change) {
 /* stuck under the menu, over the section's own content; wider than the column by its padding, so nothing shows beside it */
 .head { position: sticky; top: var(--nav-h, 0px); z-index: 20; min-height: var(--stick-h, 2.6rem); margin: 0 -.5rem .5rem; padding: .25rem .5rem; border-bottom: 1px solid var(--bs-border-color);
         background: var(--bs-body-bg); font-weight: 700; }
+/* a panel open on the heading («＋ картка») hangs over the next sections: their headings, as sticky, would cover it (T425) */
+.head:has(.pop-panel, .inl-err) { z-index: 30; }
 .bar { width: 4px; height: 1.2em; margin-right: -.2rem; border-radius: 2px; }
 .name.fold { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
 .chev { font-size: .85em; opacity: .55; }
