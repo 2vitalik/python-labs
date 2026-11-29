@@ -1,31 +1,34 @@
 <script setup>
 import { computed } from 'vue'
 
+import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
-import { fmtWhen } from '@core/labs.js'
 import { bandOf, needFor, PLANS, wordOf } from '../defensePlan.js'
 import { allOf, woodOf } from '../grade.js'
+import PlanRules from './PlanRules.vue'
 
-// the plan of defense over the wallet and the grade (T425, T427): a card per defense — its grade, a gap, the ☘️ it wants
-// by each deadline ahead side by side (¾ and all of its band's floor, T423), each card saying what its numbers are. A
-// deadline counts for the defenses its day's ☘️ reached, so a higher one later costs it −3. Red while the owner has not
-// chosen; chosen and short — a red line under the cards (Vitalik, 2026-11-30). The teacher looks at another without
-// saving (usePlan); a passed deadline — the number it had, no verdict (T423)
+// the plan of defense over the wallet and the grade (T425, T427, T428): a card per defense — its grade, a gap, the ☘️ it
+// wants by each deadline ahead (¾ and all of its band's floor, T423). The next deadline's ☘️ wear a green tick wherever the
+// game has enough and, on the picked card alone, a red cross when it has not; the same verdict in words is the first line
+// under the cards, the rule in a frame under it. Red all over while the owner has not chosen. The teacher looks at another
+// plan without saving (usePlan); a passed deadline — the number it had, no verdict (T423)
 const props = defineProps({ coins: Object, plan: String, chosen: String, saving: Boolean, mine: Boolean, teacher: Boolean })
 defineEmits(['pick'])
 const fmt = (n) => String(+(+n).toFixed(1)).replace('.', ',')
-const now = computed(() => woodOf(allOf(props.coins)))
+const now = computed(() => +woodOf(allOf(props.coins)).toFixed(1))  // as it is written: never «бракує 0»
 const ahead = computed(() => (props.coins?.trail || []).filter((r) => !r.past))
 const past = computed(() => (props.coins?.trail || []).filter((r) => r.past))
 const next = computed(() => ahead.value[0])
-const cols = computed(() => PLANS.map((p) => ({ ...p, band: bandOf(p.id).join('–'),
-  needs: ahead.value.map((r) => ({ lab: r.lab, need: needFor(p.id, r.lab), ok: r === next.value && now.value >= needFor(p.id, r.lab) })) })))
+const lackOf = (id) => (next.value ? needFor(id, next.value.lab) - now.value : 0)
+const mark = (id, r) => (r !== next.value ? '' : lackOf(id) <= 0 ? 'good' : id === props.plan ? 'bad' : '')
+const cols = computed(() => PLANS.map((p) => ({ ...p, band: bandOf(p.id).join('–'), short: p.id === props.plan && lackOf(p.id) > 0,
+  needs: ahead.value.map((r) => ({ lab: r.lab, need: needFor(p.id, r.lab), mark: mark(p.id, r) })) })))
 const red = computed(() => props.mine && !props.chosen)
-const mineLine = computed(() => {
+const verdict = computed(() => {
   if (!props.mine || !props.chosen || !next.value) return null
-  const need = needFor(props.plan, next.value.lab), lack = need - now.value, w = wordOf(props.plan), lab = next.value.lab
-  return lack > 0 ? { short: true, text: `⚠️ Обрано «${w}», а на дедлайн ${lab} бракує ${fmt(lack)} ☘️: є ${fmt(now.value)} з ${need}` }
-    : { short: false, text: `✓ Обрано «${w}»: на дедлайн ${lab} ☘️ вистачає — є ${fmt(now.value)} з ${need}` }
+  const need = needFor(props.plan, next.value.lab), lack = lackOf(props.plan), lab = next.value.lab, w = wordOf(props.plan)
+  return lack > 0 ? { mark: 'bad', text: `Обрано «${w}», а на дедлайн ${lab} бракує ${fmt(lack)}\u00a0☘️ — є лише ${fmt(now.value)} з ${need}` }
+    : { mark: 'good', text: `Обрано «${w}»: ☘️ на дедлайн ${lab} вистачає — є ${fmt(now.value)}, треба ${need}` }
 })
 </script>
 
@@ -34,21 +37,17 @@ const mineLine = computed(() => {
     <div class="title">🎯 На який захист ідеш?<span class="tip-dock" /></div>
     <p v-if="red" class="ask">Обери, на що орієнтуєшся, — змінити можна будь-коли</p>
     <div class="grid" role="radiogroup" aria-label="план захисту">
-      <button v-for="c in cols" :key="c.id" type="button" role="radio" class="opt" :class="{ on: plan === c.id, theirs: teacher && chosen === c.id }"
+      <button v-for="c in cols" :key="c.id" type="button" role="radio" class="opt" :class="{ on: plan === c.id, short: c.short, theirs: teacher && chosen === c.id }"
               :aria-checked="plan === c.id" :title="c.tip" :disabled="saving" @click="$emit('pick', c.id)">
         <span class="head"><b>{{ c.icon }} {{ c.word }}</b><span class="band"><small>оцінка</small> {{ c.band }}</span></span>
         <span v-if="c.needs.length" class="needs">
-          <span v-for="n in c.needs" :key="n.lab" class="need"><small>дедлайн {{ n.lab }}</small><span>{{ n.need }} ☘️<i v-if="n.ok" class="ok"> ✓</i></span></span>
+          <span v-for="n in c.needs" :key="n.lab" class="need" :class="n.mark"><small>дедлайн {{ n.lab }}</small><span class="num">{{ n.need }} ☘️<Icon v-if="n.mark" :name="n.mark" class="sign" /></span></span>
         </span>
       </button>
     </div>
-    <div class="rules">
-      <p><span>⏰</span><span v-if="next">Дедлайн {{ next.lab }}<template v-if="next.due"> ({{ fmtWhen(next.due, true) }})</template> зараховується лише для захистів, на які вистачило ☘️</span>
-        <span v-else>Дедлайн зараховано лише для захистів, на які тоді вистачило ☘️</span></p>
-      <p><span>‼️</span><span>Підеш потім на вищий — дедлайн пропущено, мінус 3&nbsp;бали<template v-if="!next"> за кожен</template></span></p>
-    </div>
-    <p v-if="mineLine" class="status" :class="mineLine.short ? 'short' : 'enough'">{{ mineLine.text }}</p>
+    <p v-if="verdict" class="verdict" :class="verdict.mark"><Icon :name="verdict.mark" class="sign" /><span>{{ verdict.text }}</span></p>
     <p v-if="teacher" class="status">{{ chosen ? `Студент обрав «${wordOf(chosen)}»` : 'Студент ще не обрав' }}<template v-if="plan && plan !== chosen"> · дивишся «{{ wordOf(plan) }}», не зберігається</template></p>
+    <PlanRules :next />
     <p v-for="r in past" :key="r.lab" class="status">Дедлайн {{ r.lab }} минув — тоді було {{ fmt(r.wood || 0) }} ☘️</p>
     <Tip id="plan-how" folded>
       <ul>
@@ -62,36 +61,42 @@ const mineLine = computed(() => {
 </template>
 
 <style scoped>
-.plan-box { padding: .55rem .75rem .6rem; border: 1px solid var(--bs-border-color); border-radius: .5rem; }
+.plan-box { padding: .55rem .75rem .65rem; border: 1px solid var(--bs-border-color); border-radius: .5rem; }
 .plan-box.red { border: 2px solid var(--bs-danger); background: var(--bs-danger-bg-subtle); }
+.plan-box.red :deep(.rules) { background: var(--bs-body-bg); }
 .title { display: flex; align-items: center; gap: .3rem; font-size: 1.1rem; font-weight: 700; }
-.red .title, .red .rules { color: var(--bs-danger-text-emphasis); }
+.red .title { color: var(--bs-danger-text-emphasis); }
 .ask { margin: .1rem 0 0; font-size: .85rem; }
-/* a card per defense: name and grade, a gap, the ☘️ of each deadline side by side; a phone — a row each, ☘️ at the right */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 11rem)); gap: .4rem; margin: .5rem 0 .45rem; }
-.opt { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .4rem .35rem .45rem; border: 1px solid var(--bs-border-color);
+/* a card per defense across the block: name and grade, a gap, the ☘️ of each deadline side by side; a phone — a row each, ☘️ at the right */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: .5rem 0; }
+.opt { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .45rem .35rem .5rem; border: 1px solid var(--bs-border-color);
        border-radius: .45rem; background: var(--bs-body-bg); color: inherit; font-variant-numeric: tabular-nums; line-height: 1.2; text-align: center; }
 .opt:hover:not(:disabled) { border-color: var(--bs-secondary-color); }
 .opt.on { outline: 2px solid var(--bs-primary); outline-offset: -1px; background: var(--bs-primary-bg-subtle); }
+.opt.on.short { outline-color: var(--bs-danger); background: color-mix(in srgb, var(--bs-danger-bg-subtle) 70%, var(--bs-body-bg)); }
 .opt.theirs:not(.on) { outline: 1px dashed var(--bs-primary); outline-offset: -1px; }
 .head { display: flex; flex-direction: column; align-items: center; gap: .1rem; }
 .head b { font-size: .9rem; white-space: nowrap; }
 .band { font-size: .85rem; }
 small { font-size: .68rem; font-weight: 400; color: var(--bs-secondary-color); }
-.needs { display: flex; justify-content: center; gap: .9rem; }
-.need { display: flex; flex-direction: column; align-items: center; gap: .05rem; min-width: 4rem; font-size: .9rem; font-weight: 600; white-space: nowrap; }
-.ok { font-style: normal; color: var(--bs-success-text-emphasis); }
-.rules { font-size: .85rem; font-weight: 600; line-height: 1.3; }
-.rules p { display: flex; gap: .4rem; margin: 0; }
-.rules p + p { margin-top: .15rem; }
+.needs { display: flex; justify-content: center; gap: 1.6rem; }
+.need { display: flex; flex-direction: column; align-items: center; gap: .05rem; min-width: 3.6rem; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.num { position: relative; }
+.num .sign { position: absolute; top: .12em; left: calc(100% + .25rem); }  /* beside the number: the columns of ☘️ stay in line */
+.sign { font-size: 1.05em; }
+.good .sign { color: var(--bs-success); }
+.bad .sign { color: var(--bs-danger); }
+.need.bad .num { color: color-mix(in srgb, var(--act-miss) 82%, var(--bs-body-color)); }  /* on the card's pink */
+.verdict { display: flex; gap: .4rem; margin: 0; font-size: .9rem; font-weight: 600; line-height: 1.35; }
+.verdict .sign { margin-top: .14em; }
+.verdict.bad { color: var(--act-miss); }
+.verdict.good { color: var(--act-met); }
 .status { margin: .3rem 0 0; font-size: .82rem; color: var(--bs-secondary-color); }
-.status.short { font-weight: 600; color: var(--bs-danger-text-emphasis); }
-.status.enough { color: var(--bs-success-text-emphasis); }
 .plan-box :deep(.tipbox) { margin-top: .4rem; font-size: .8rem; }
 @media (max-width: 575px) {
   .grid { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
-  .opt { flex-direction: row; justify-content: space-between; padding: .35rem .6rem; text-align: start; }
+  .opt { flex-direction: row; justify-content: space-between; padding: .35rem 1.1rem .35rem .6rem; text-align: start; }
   .head { align-items: flex-start; }
-  .needs { gap: .7rem; }
+  .needs { gap: .8rem; }
 }
 </style>

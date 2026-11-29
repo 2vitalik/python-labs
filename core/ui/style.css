@@ -26,6 +26,9 @@ html.toc-bar { --stick-h: 2rem; }  /* TocBar's row under the menu */
 /* something wanted is not there yet (T294 §9): a screenshot, a description — the owner's eye goes there first */
 :root { --act-miss: #d63939; }
 [data-bs-theme=dark] { --act-miss: #f07575; }
+/* …and it is there, enough of it (T428) */
+:root { --act-met: #198754; }
+[data-bs-theme=dark] { --act-met: #5cc08b; }
 .btn-add { --bs-btn-color: var(--act-add); --bs-btn-border-color: color-mix(in srgb, var(--act-add) 45%, transparent);
            --bs-btn-hover-color: var(--act-add); --bs-btn-hover-bg: color-mix(in srgb, var(--act-add) 10%, transparent); --bs-btn-hover-border-color: var(--act-add);
            --bs-btn-active-color: var(--act-add); --bs-btn-active-bg: color-mix(in srgb, var(--act-add) 20%, transparent); --bs-btn-active-border-color: var(--act-add);

@@ -11,6 +11,10 @@ const PATHS = {
   box: '<rect x="2.5" y="2.5" width="11" height="11" rx="2.2"/>',
   lock: '<rect x="3.5" y="7" width="9" height="6.5" rx="1.3"/><path d="M5.5 7V5.3a2.5 2.5 0 0 1 5 0V7"/>',
   x: '<path d="M4 4l8 8M12 4l-8 8"/>',
+  // a verdict at a glance (T428): filled in the text's colour, the sign in white — enough, not enough; and a mind-this sign
+  good: '<circle cx="8" cy="8" r="7.2" fill="currentColor" stroke="none"/><path d="M4.8 8.4l2.2 2.2 4.2-4.8" stroke="#fff" stroke-width="1.7"/>',
+  bad: '<circle cx="8" cy="8" r="7.2" fill="currentColor" stroke="none"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="#fff" stroke-width="1.7"/>',
+  warn: '<path d="M8 2.2l6.3 11.1H1.7z"/><path d="M8 6.6v3.1"/><path d="M8 11.5h.01" stroke-width="1.9"/>',
   pencil: '<path d="M11.2 2.3l2.5 2.5L5.5 13H3v-2.5z"/><path d="M9.7 3.8l2.5 2.5"/>',
   trash: '<path d="M2.5 4.5h11M6 4.5V3h4v1.5M4 4.5l.7 8.5h6.6l.7-8.5M6.7 7v4M9.3 7v4"/>',
   move: '<path d="M2 8h8M7 5l3 3-3 3M13.5 3v10"/>',

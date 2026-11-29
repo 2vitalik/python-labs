@@ -39,7 +39,7 @@ const g = computed(() => {
 })
 // the picked plan's next deadline on the grade's strip (T427): its ☘️ against the game's
 const next = computed(() => (props.coins?.trail || []).find((r) => !r.past))
-const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, need: needFor(plan.value, next.value.lab), have: woodOf(mine.value) } : null))
+const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, need: needFor(plan.value, next.value.lab), have: +woodOf(mine.value).toFixed(1) } : null))
 </script>
 
 <template>
