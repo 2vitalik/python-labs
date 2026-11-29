@@ -17,13 +17,14 @@ since: dict[str, tuple[str, float]] = {}  # … which step (outline · cards · 
 
 
 def allowed(user: User) -> bool:
-    return settings.ai_describe == "students" or (settings.ai_describe == "admin" and options.is_admin(user))
+    return settings.ai_describe == "students" or (settings.ai_describe in ("admin", "soon") and options.is_admin(user))
 
 
 async def why(user: User) -> str:
-    """"" — on; off — not for this user (no panel at all); nokey; budget — the month's ceiling is reached."""
+    """"" — on; off — not for this user (no panel at all); soon — not yet, the panel says when (T425); nokey; budget — the
+    month's ceiling is reached."""
     if not allowed(user):
-        return "off"
+        return "soon" if settings.ai_describe == "soon" else "off"
     if not settings.anthropic_api_key:
         return "nokey"
     return "budget" if await spent() >= settings.ai_budget_usd else ""
@@ -50,7 +51,7 @@ def running(email: str) -> dict:
 async def gate(user: User) -> None:
     """The switch, the key, the month's budget — before either step."""
     off = await why(user)
-    if off == "off":
+    if off in ("off", "soon"):
         raise HTTPException(403, "ШІ-помічник поки вимкнено.")
     if off:
         raise HTTPException(503, "ШІ-помічник ще не підключено" if off == "nokey" else "На цей місяць бюджет ШІ-помічника вичерпано")

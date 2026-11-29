@@ -124,6 +124,12 @@ with TestClient(main.app) as c:
     check("admin: on, no limits (null), the numbers for the panel", g["mode"] == "on" and g["left_today"] is None and g["left_total"] is None
           and (g["per_day"], g["total"], g["max_chars"], g["direct_chars"], g["outline_chars"]) == (10, 60, 4000, 600, 6000)
           and g["drafts"] == [] and g["busy"] is False, g)
+    settings.ai_describe = "soon"  # T425: the teacher's, students read when it comes
+    check("soon: the teacher has it", c.get(AI).json()["mode"] == "on")
+    login(c, "stud@nure.ua", "student")
+    g = c.get(AI).json()
+    check("soon: a student sees the panel say «soon», POST → 403", (g["mode"], g["why"]) == ("off", "soon") and post(c).status_code == 403, g)
+    login(c, "admin@nure.ua", "admin")
 
     settings.ai_describe = "students"
     login(c, "stud@nure.ua", "student")
