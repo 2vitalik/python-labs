@@ -1,3 +1,4 @@
+import asyncio
 from contextlib import asynccontextmanager
 from time import perf_counter
 
@@ -42,13 +43,17 @@ async def footprint(request: Request, call_next):
                            status=status, ms=int((perf_counter() - t) * 1000), **client(request)).insert()
 
 
-def create_app(routers=(), models=()) -> FastAPI:
-    """The platform plus the site's own routers and documents."""
+def create_app(routers=(), models=(), jobs=()) -> FastAPI:
+    """The platform plus the site's own routers and documents; `jobs` — the site's clocks, coroutines that live as long as
+    the API does (a daily round, T425): the API runs as one process, so each runs once."""
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         await init_db(models)
         await seed()  # guide pages from the site's files on the first run
+        running = [asyncio.create_task(job()) for job in jobs]
         yield
+        for task in running:
+            task.cancel()
 
     app = FastAPI(title=settings.site_name, lifespan=lifespan)
     app.add_exception_handler(Exception, errors.api_handler)
