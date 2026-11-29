@@ -1,9 +1,11 @@
 // what a thing means, under the mouse (T348): in the look of the site's explanations (style.css `.hint-box`), not the
 // browser's black box a second late. It comes once the mouse stops on the element — a sweep across a list shows
-// nothing — and while one is up the next comes at once; it goes as the mouse leaves or clicks. Keyboard focus shows it
-// too, and so does a tap where there is no mouse.
+// nothing — and while one is up the next comes at once; it goes as the mouse leaves or a click lands elsewhere. A click
+// on the word shows it at once (T425: a reader clicks a «?» cursor), a tap too; a click on a control is the control's.
+// Keyboard focus shows it as well.
 //   v-hint="'ще готується'"   v-hint="{ title: 'Механіки', text: 'картки каталогу на сутності' }"   (\n — a new line)
-const WAIT = 300, QUICK = 60, COOL = 400
+const WAIT = 150, QUICK = 60, COOL = 400
+const CONTROL = 'a, button, input, select, textarea, label, [role=button], [contenteditable]'
 let box = null, owner = null, timer = 0, warm = 0
 // where the mouse was before this event: a page scrolled under a still mouse sends moves that are no moves (peek.js)
 let at = {}
@@ -43,6 +45,7 @@ if (typeof document !== 'undefined') {
   document.addEventListener('mousemove', (e) => (at = { x: e.screenX, y: e.screenY }), { passive: true })  // after the elements' own
   addEventListener('scroll', hide, { passive: true, capture: true })
   document.addEventListener('keydown', (e) => e.key === 'Escape' && hide())
+  document.addEventListener('pointerdown', (e) => owner && !owner.contains(e.target) && hide(), { passive: true, capture: true })
 }
 
 function move(e) {
@@ -53,7 +56,12 @@ function move(e) {
 }
 const leave = (e) => (!owner || owner === e.currentTarget) && hide()
 const focus = (e) => (touch() || e.target.matches(':focus-visible')) && show(e.currentTarget)
-const EVENTS = [['mousemove', move], ['mouseleave', leave], ['mousedown', hide], ['focusin', focus], ['focusout', leave]]
+function click(e) {
+  if (e.target.closest(CONTROL)) return hide()
+  clearTimeout(timer)
+  if (owner !== e.currentTarget) show(e.currentTarget)
+}
+const EVENTS = [['mousemove', move], ['mouseleave', leave], ['click', click], ['focusin', focus], ['focusout', leave]]
 // the words, for a screen reader too; false — they are the same as before
 function say(el, v) {
   const text = textOf(v)

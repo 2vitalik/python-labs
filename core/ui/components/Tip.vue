@@ -8,10 +8,10 @@ import Icon from './Icon.vue'
 // With `id` the reader can put it away for every place that shows this id: its icon glides to the caption it belongs to
 // (T294 §21) — the `.tip-dock` of the nearest `[data-dock]` or `<section>` around it, never out of a floating panel —
 // else stays where the box was. Under the mouse the icon shows the text; a click brings the box back.
-// <Tip id="rule-when">КОЛИ — що запускає правило…</Tip>
+// <Tip id="rule-when">КОЛИ — що запускає правило…</Tip>   `folded` — put away until the reader opens it (T425)
 defineOptions({ inheritAttrs: false })
-const props = defineProps({ id: String })
-const off = computed(() => !!props.id && isOff(props.id))
+const props = defineProps({ id: String, folded: Boolean })
+const off = computed(() => !!props.id && isOff(props.id, props.folded))
 const spot = ref()  // a hidden mark where the box stands: the way to its dock
 const dock = ref(null)
 const box = ref()
