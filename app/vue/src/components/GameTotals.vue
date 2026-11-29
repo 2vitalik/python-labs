@@ -3,7 +3,7 @@ import { computed } from 'vue'
 
 import { plural } from '@core/plural.js'
 import { vocab } from '../catalog.js'
-import { capOf, capped, usePlan } from '../defensePlan.js'
+import { capOf, capped, needFor, usePlan } from '../defensePlan.js'
 import { useEd } from '../ed.js'
 import { allOf, goldOf, gradeOf, woodOf } from '../grade.js'
 import GradeBox from './GradeBox.vue'
@@ -37,6 +37,9 @@ const g = computed(() => {
   const claimed = gradeOf(woodOf(mine.value), goldOf(mine.value)), accepted = gradeOf(woodOf(props.coins?.accepted), goldOf(props.coins?.accepted))
   return { claimed, accepted, cap: capOf(plan.value), cut: { claimed: capped(claimed, plan.value), accepted: capped(accepted, plan.value) } }
 })
+// the picked plan's next deadline on the grade's strip (T427): its ☘️ against the game's
+const next = computed(() => (props.coins?.trail || []).find((r) => !r.past))
+const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, need: needFor(plan.value, next.value.lab), have: woodOf(mine.value) } : null))
 </script>
 
 <template>
@@ -45,7 +48,7 @@ const g = computed(() => {
       <PlanBox v-if="graded" :coins :plan :chosen :saving :mine="ed.editable && !ed.teacher && !ed.sandbox" :teacher="ed.judge" @pick="pick" />
       <div class="money">
         <WalletBox :coins />
-        <GradeBox v-if="graded" :g :plan :chosen :wood="woodOf(mine)" :gold="goldOf(mine)" />
+        <GradeBox v-if="graded" :g :plan :chosen :due :wood="woodOf(mine)" :gold="goldOf(mine)" />
       </div>
       <GradeNotice v-if="graded" />
     </template>

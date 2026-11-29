@@ -11,7 +11,7 @@ import GradeBar from './GradeBar.vue'
 // the grade the coins give — a guide, not the grade (T423, T425). The plan of defense (PlanBox, over it) sets the ceiling;
 // what the coins give without it stays in sight, hatched on the strip. Two columns as the wallet's: claimed — if every
 // claim holds after the check; checked — a dash until the check reaches 60, not «< 60» (Vitalik, 2026-11-29)
-const props = defineProps({ g: Object, plan: String, chosen: String, wood: Number, gold: Number })
+const props = defineProps({ g: Object, plan: String, chosen: String, wood: Number, gold: Number, due: Object })
 const band = computed(() => bandOf(props.plan))
 const forWords = computed(() => (band.value[1] >= 100 ? 'без стелі' : `стеля ${band.value[1]}`))
 const next = computed(() => nextWords(props.wood, props.gold))
@@ -38,7 +38,7 @@ const CHECKED = { title: 'Перевірено', text: 'викладачем і 
         <tr class="main"><td><span v-hint="MAIN_TIP" class="more" tabindex="0">орієнтир</span></td><td>{{ gradeText(g.cut.claimed) }}</td><td class="ok">{{ checked(g.cut.accepted) }}</td></tr>
       </tbody>
     </table>
-    <GradeBar :claimed="g.claimed" :accepted="g.accepted" :cap="g.cap" />
+    <GradeBar :claimed="g.claimed" :accepted="g.accepted" :cap="g.cap" :due />
     <div v-if="goldLine" class="cut">{{ goldLine }}</div>
     <Tip id="grade-how" folded>
       <ul>

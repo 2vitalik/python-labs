@@ -20,8 +20,9 @@ onUnmounted(stopBusy)
   <div class="vstack gap-2">
     <AiInput v-if="ai.mode === 'on'" />
     <div v-else-if="ai.why === 'soon'" class="soon">
-      <p><Icon name="spark" /> <b>ШІ-помічник підключимо після дедлайну 3.</b></p>
-      <p>Поки що опиши гру сам: розберись, як тут усе влаштовано. Щось не працює чи незрозуміло — обовʼязково пиши викладачу.</p>
+      <p><Icon name="spark" class="ic" /><b>ШІ-помічник підключимо після дедлайну 3</b></p>
+      <p><Icon name="pencil" class="ic" /><span>Поки що опиши гру сам: розберись, як тут усе влаштовано</span></p>
+      <p><Icon name="send" class="ic" /><span>Щось не працює чи незрозуміло — обовʼязково пиши викладачу</span></p>
     </div>
     <div v-else class="d-flex align-items-center gap-2 border rounded px-2 py-1 small text-secondary"><Icon name="spark" /> {{ WHY[ai.why] || 'ШІ-помічник зараз недоступний' }}</div>
     <AiDraft v-for="d in ai.drafts" :key="d.id" :draft="d" />
@@ -29,8 +30,11 @@ onUnmounted(stopBusy)
 </template>
 
 <style scoped>
-/* not yet for students (AI_DESCRIBE=soon, T425): when it comes and what to do meanwhile — read, not small print */
-.soon { padding: .5rem .7rem; border: 1px solid var(--bs-info-border-subtle); border-left: 3px solid var(--bs-info); border-radius: .5rem; background: var(--bs-info-bg-subtle); }
-.soon p { margin: 0; }
-.soon p + p { margin-top: .25rem; }
+/* not yet for students (AI_DESCRIBE=soon, T425): when it comes and what to do meanwhile — a line each, an icon at each,
+   the size of the panel's own text (T427: it was larger than all else) */
+.soon { padding: .45rem .7rem; border: 1px solid var(--bs-info-border-subtle); border-left: 3px solid var(--bs-info); border-radius: .5rem;
+        background: var(--bs-info-bg-subtle); font-size: .85rem; line-height: 1.35; }
+.soon p { display: flex; gap: .45rem; margin: 0; }
+.soon p + p { margin-top: .2rem; }
+.ic { flex: none; margin-top: .15rem; color: var(--bs-info-text-emphasis); }
 </style>
