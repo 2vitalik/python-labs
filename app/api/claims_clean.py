@@ -1,4 +1,6 @@
 """What a claim may carry: slot values by the card's specs, the line to a card outside the core. Where it may live — zones.misplaced()."""
+import re
+
 from fastapi import HTTPException
 
 from models.task import Task
@@ -13,6 +15,14 @@ def clean_why(task: Task | None, why: str, free: bool) -> str:
     if task and not task.core and not free and len(why) < WHY_MIN:
         raise HTTPException(422, WHY)
     return why[:WHY_MAX]
+
+
+def clean_link(link: str) -> str:
+    """A proof is an address or a word of the student's own («main.py:12»), never a script others would click (T428)."""
+    link = link.strip()
+    if re.match(r"(javascript|data|vbscript):", re.sub(r"[\x00-\x20]", "", link), re.I):
+        raise HTTPException(422, "Посилання починається з http(s)://")
+    return link
 
 
 def clean_params(task: Task, params: dict, loose: bool = False) -> dict:

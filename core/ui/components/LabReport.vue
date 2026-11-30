@@ -4,12 +4,13 @@ import { computed, onMounted, ref } from 'vue'
 import { getLabReview } from '../api.js'
 import { VERDICTS, fmtWhen, reviewLine } from '../labs.js'
 import { renderMd } from '../md.js'
+import { cleanHtml } from '../safeMd.js'
 
 // the agent's report on a student's lab, fetched when opened: the header line, then the markdown
 const props = defineProps({ nick: { type: String, required: true }, lab: { type: [Number, String], required: true } })
 const review = ref(null)
 const error = ref('')
-const html = computed(() => renderMd(review.value?.report || '*звіт без тексту*'))
+const html = computed(() => cleanHtml(renderMd(review.value?.report || '*звіт без тексту*')))  // it quotes the student's repository
 onMounted(async () => {
   try {
     review.value = await getLabReview(props.nick, props.lab)

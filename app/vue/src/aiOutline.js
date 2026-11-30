@@ -1,7 +1,6 @@
-import { marked } from 'marked'
-
 import { putMyGame } from './api.js'
 import { load, save } from '@core/local.js'
+import { safeMd } from '@core/safeMd.js'
 import { myGame } from './myGame.js'
 import { HEADS } from './sections.js'
 
@@ -42,7 +41,7 @@ export function sectionsOf(md, marks = []) {
     const name = title.toLowerCase().replace(/[^\p{L}\s]/gu, '').trim()
     const body = (title ? rest : [first, ...rest]).join('\n')
     return { title, head: HEADS[Object.entries(OF).find(([k]) => name.startsWith(k))?.[1]], note: NOTES[name] || '',
-      html: body.trim() ? lit(marked.parse(body), marks) : '' }
+      html: body.trim() ? lit(safeMd(body), marks) : '' }
   }).filter((s) => s.title || s.html)
 }
 

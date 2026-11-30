@@ -1,12 +1,12 @@
 <script setup>
-import { marked } from 'marked'
 import { computed } from 'vue'
 
+import { safeMd } from '../safeMd.js'
 import { markHtml } from '../search.js'
 
 // `q` — search words to highlight in the rendered text
 const props = defineProps({ text: String, q: { type: String, default: '' } })
-const html = computed(() => markHtml(marked.parse(props.text || ''), props.q))
+const html = computed(() => markHtml(safeMd(props.text), props.q))
 </script>
 
 <template>

@@ -7,7 +7,7 @@ import field_claims
 import moments
 import uploads
 from bot import game_alerts
-from claims_clean import clean_params, clean_why
+from claims_clean import clean_link, clean_params, clean_why
 from core.models.history import record, record_delete, record_new
 from core.models.user import Status, User
 from insides import insider
@@ -103,7 +103,7 @@ async def create_claim(data: ClaimIn, tasks: BackgroundTasks, game: Game = Depen
             part = ""  # the field holds it already: a repeat stays at game level (T291 §13)
     await check_place(game, task, part, rule)
     await check_unique(game, data.task, part, rule, task)
-    claim = Claim(game=game.id, task=data.task, part=part, rule=rule, note=data.note.strip(), link=data.link.strip(),
+    claim = Claim(game=game.id, task=data.task, part=part, rule=rule, note=data.note.strip(), link=clean_link(data.link),
                   params=clean_params(task, data.params or {}, loose=loose), why=clean_why(task, data.why or "", free(user)))
     await claim.insert()
     await record_new(claim, actor=user.email)
@@ -116,7 +116,7 @@ async def update_claim(id: PydanticObjectId, data: ClaimIn, tasks: BackgroundTas
                        user: User = Depends(author)):
     claim = await get_claim(id, game)
     task = await Task.find_one(Task.slug == claim.task)
-    patch = {"note": data.note.strip(), "link": data.link.strip()}
+    patch = {"note": data.note.strip(), "link": clean_link(data.link)}
     if data.why is not None:
         patch["why"] = clean_why(task, data.why, claim.auto or free(user))
         if claim.status == "returned" and task and not task.core and patch["why"] != claim.why:

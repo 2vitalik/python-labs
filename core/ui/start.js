@@ -7,6 +7,7 @@ import { createApp } from 'vue'
 
 import App from './App.vue'
 import { report } from './problem.js'
+import { guardLinks } from './safeMd.js'
 import { site } from './site.js'
 
 const plain = (v) => v && typeof v === 'object' && !Array.isArray(v)
@@ -19,5 +20,6 @@ export function start(about, router) {
   app.config.errorHandler = report
   window.addEventListener('error', (e) => e.error && report(e.error))  // no `error` — not our code: a browser notice, a foreign script
   window.addEventListener('unhandledrejection', (e) => report(e.reason))
+  guardLinks()
   app.use(router).mount('#app')
 }
