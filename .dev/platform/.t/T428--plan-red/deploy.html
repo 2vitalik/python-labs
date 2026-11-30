@@ -1,0 +1,685 @@
+<title>Відкриття гри — деплой #428</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one reading column; the comparison of «Бали» takes the whole window in columns, a tab each on a phone. The look of the #421–#427 reviews. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6; --rule: #a59d92; --track: #e9e4dc;
+  --accent: #c94f18; --accent-soft: #fbe8dd;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --term: #22262b; --term-ink: #eceae6;
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+    --accent: #ff7f45; --accent-soft: #3a2418;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b; --rule: #6c737b; --track: #2b3036;
+  --accent: #ff7f45; --accent-soft: #3a2418;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #23272c; --term: #0e1012; --term-ink: #e8e6e3; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); margin: 0; }
+.page { max-width: 940px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; margin: 0 0 6px; letter-spacing: -0.015em; }
+h2 { font-size: 1.4rem; font-weight: 800; margin: 52px 0 10px; letter-spacing: -0.01em; }
+h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.sub { color: var(--muted); }
+.small { font-size: 0.86rem; }
+.chip { display: inline-block; font-size: 0.74rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+
+/* verdict */
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--bad); background: var(--surface); border-radius: 10px; padding: 14px 20px 16px; margin-top: 14px; display: grid; gap: 10px; }
+.verdict .big { font: 800 1.5rem/1.25 var(--font-head); color: var(--bad); margin: 0; letter-spacing: -0.01em; }
+.verdict .then { font: 700 1.02rem/1.4 var(--font-head); margin: 0; }
+.verdict p { margin: 0; }
+.cmd { display: grid; grid-template-columns: minmax(0, 1fr) auto; background: var(--term); border-radius: 8px; overflow: hidden; }
+.cmd pre { margin: 0; padding: 10px 14px; font: 0.9rem/1.6 var(--font-mono); color: var(--term-ink); white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.cmd button { font: 600 0.76rem var(--font-body); background: transparent; color: var(--term-ink); border: 0; border-left: 1px solid rgba(255,255,255,0.14); padding: 0 14px; cursor: pointer; opacity: 0.8; }
+.cmd button:hover, .cmd button:focus-visible { opacity: 1; background: rgba(255,255,255,0.08); outline: none; }
+.cmd button.ok { color: #7fe0a8; opacity: 1; }
+.envnote { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 6px 14px; font-size: 0.82rem; color: var(--muted); }
+.envnote b { color: var(--ink); font-family: var(--font-mono); font-size: 0.78rem; display: block; }
+.done { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.done div { background: var(--ok-soft); border-radius: 8px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.done div::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+
+/* six words */
+.asks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.asks li { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 2px 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.asks li.hot { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.asks .num { grid-row: 1 / span 2; font: 700 0.9rem/1.9rem var(--font-mono); width: 1.9rem; height: 1.9rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.asks .q { font-size: 0.95rem; }
+.asks .q b { font-family: var(--font-head); }
+.asks .tip { grid-column: 2; font-size: 0.86rem; color: var(--muted); }
+.asks .tip b { color: var(--info); }
+.asks .go { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-size: 0.82rem; white-space: nowrap; }
+
+/* parts lane */
+.lane { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 660px; }
+.lane .node { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--rule); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; min-width: 0; }
+.lane .node.now { border-left-color: var(--ok); background: var(--ok-soft); }
+.lane .node.later { border-left-color: var(--warn); }
+.lane .node.no { border-style: dashed; border-left-style: solid; background: transparent; }
+.lane .node header { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.lane .node header b { font-family: var(--font-head); font-size: 0.98rem; }
+.lane .node small { color: var(--muted); font-size: 0.84rem; display: block; }
+.lane .env { font-family: var(--font-mono); font-size: 0.82rem; }
+.lane .down { color: var(--muted); padding: 1px 0 1px 22px; line-height: 1.3; }
+
+/* blocker cards */
+.blocks { display: grid; gap: 18px; margin-top: 12px; }
+.blk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 16px; display: grid; gap: 12px; min-width: 0; scroll-margin-top: 12px; }
+.blk > header { display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.blk .n { font: 700 0.95rem var(--font-mono); color: var(--surface); background: var(--ink); border-radius: 6px; padding: 1px 9px; }
+.blk h3 { flex: 1 1 14rem; min-width: 0; font-size: 1.12rem; }
+.blk p, .blk li { font-size: 0.92rem; }
+.blk p { margin: 0; }
+.blk ul { margin: 4px 0 0; padding-left: 18px; }
+.blk li { margin: 3px 0; }
+.lbl { display: block; font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 3px; }
+.why { border-left: 3px solid var(--bad); padding: 2px 0 2px 12px; }
+.why .lbl { color: var(--bad); }
+.advice { background: var(--info-soft); border-radius: 10px; padding: 10px 14px; display: grid; gap: 6px; }
+.advice .lbl { color: var(--info); margin: 0; }
+.nots { list-style: none; padding: 0 !important; display: grid; gap: 6px; margin: 6px 0 0 !important; }
+.nots li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.nots li::before { content: "✗"; color: var(--bad); font-weight: 800; text-align: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span { background: var(--code); border-radius: 6px; padding: 2px 8px; font-size: 0.8rem; }
+.tags b { font-family: var(--font-mono); }
+
+/* tables */
+.tw { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th { text-align: left; font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); padding: 4px 10px 6px; border-bottom: 1px solid var(--rule); vertical-align: bottom; }
+td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+td.r, th.r { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td b { font-weight: 800; }
+tr.mark td { background: var(--bad-soft); }
+
+/* grade scales: --lo/--span set the range (50…100 by default), --v / --a / --b the values */
+.fig { background: var(--bg); border-radius: 10px; padding: 12px 14px 10px; display: grid; gap: 2px; min-width: 0; }
+.fig .cap { font-size: 0.84rem; color: var(--muted); margin: 0 0 6px; }
+.fig .foot { font-size: 0.8rem; color: var(--muted); margin: 6px 0 0; }
+.srow { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: 0 14px; align-items: center; }
+.srow > .sl { font-size: 0.84rem; line-height: 1.35; }
+.srow > .sl small { display: block; color: var(--muted); font-family: var(--font-mono); font-size: 0.74rem; }
+.track { --lo: 50; --span: 50; position: relative; height: 46px; min-width: 0; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 10px; transform: translateY(-50%); background: var(--track); border-radius: 5px; }
+.track > * { position: absolute; }
+.track .th { top: 4px; bottom: 4px; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-left: 1px dashed var(--rule); }
+.track .th.ok { border-left: 2px dotted var(--ok); }
+.track .fill { top: 50%; height: 10px; transform: translateY(-50%); left: 0; width: calc((var(--v) - var(--lo)) / var(--span) * 100%); border-radius: 5px 0 0 5px; background: var(--ok); }
+.track .fill.bad { background: var(--bad); } .track .fill.warn { background: var(--warn); }
+.track .over { top: 50%; height: 10px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.track .seg { top: 50%; height: 4px; transform: translateY(-50%); left: calc((var(--a) - var(--lo)) / var(--span) * 100%); width: calc((var(--b) - var(--a)) / var(--span) * 100%); background: var(--accent); }
+.track .mk { top: 0; bottom: 0; width: 0; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); color: var(--ink); }
+.track .mk::before { content: ""; position: absolute; left: -1px; top: 13px; bottom: 13px; width: 3px; border-radius: 2px; background: currentColor; }
+.track .mk > span { position: absolute; transform: translateX(-50%); white-space: nowrap; font: 600 0.74rem/1 var(--font-mono); }
+.track .mk.up > span { bottom: calc(50% + 10px); }
+.track .mk.dn > span { top: calc(50% + 10px); }
+.track .mk.end::before { display: none; }
+.track:has(.dot) .mk::before { display: none; }
+.track .mk.end > span { left: 8px; top: 50%; transform: translateY(-50%); }
+.track .mk.l > span { transform: translateX(-6px); }
+.track .mk.r > span { transform: translateX(calc(-100% + 6px)); }
+.track .dot { top: 50%; width: 12px; height: 12px; border-radius: 50%; transform: translate(-50%, -50%); left: calc((var(--v) - var(--lo)) / var(--span) * 100%); background: var(--accent); }
+.track .dot.was { background: var(--surface); border: 2px solid var(--muted); box-sizing: border-box; }
+.track .dot.e { background: var(--info); } .track .dot.d { background: var(--surface); border: 2px dashed var(--info); box-sizing: border-box; }
+.mk.bad { color: var(--bad); } .mk.ok { color: var(--ok); } .mk.warn { color: var(--warn); } .mk.acc { color: var(--accent); } .mk.mut { color: var(--muted); } .mk.inf { color: var(--info); }
+.axis { position: relative; height: 18px; font: 0.72rem/1 var(--font-mono); color: var(--muted); --lo: 50; --span: 50; }
+.axis > span { position: absolute; left: calc((var(--v) - var(--lo)) / var(--span) * 100%); transform: translateX(-50%); top: 4px; }
+.axis > span:first-child { transform: none; } .axis > span:last-child { transform: translateX(-100%); }
+.axis.top { height: 34px; }
+.axis.top > span { transform: none !important; padding-left: 5px; border-left: 1px dashed var(--rule); font-family: var(--font-body); white-space: nowrap; }
+.axis.top > span + span { top: 18px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 18px; height: 8px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.legend i.ok { background: var(--ok); } .legend i.bad { background: var(--bad); } .legend i.warn { background: var(--warn); }
+.legend i.over { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, var(--bad-soft) 3px 6px); }
+.legend i.was { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); box-sizing: border-box; }
+.legend i.now { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+
+/* blocker 4–6 pieces */
+.keep { color: var(--ok); font-weight: 700; } .hide { color: var(--bad); font-weight: 700; }
+.timeline { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.timeline > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; background: var(--bg); }
+.timeline b { display: block; font: 800 1rem var(--font-head); }
+.timeline .hard { border-color: var(--bad); background: var(--bad-soft); } .timeline .hard b { color: var(--bad); }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.opts > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 0.88rem; min-width: 0; }
+.opts > div.pick { border: 2px solid var(--info); background: var(--info-soft); }
+.opts b.k { font: 800 1.05rem var(--font-mono); margin-right: 6px; }
+.labs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.labs > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; min-width: 0; display: grid; gap: 3px; align-content: start; }
+.labs b { font-family: var(--font-head); font-size: 0.92rem; }
+.labs .set { border-color: var(--ok); background: var(--ok-soft); }
+.labs .empty { border-style: dashed; border-color: var(--warn); }
+
+/* AI */
+.price { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.price > div { background: var(--bg); border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; min-width: 0; }
+.price b { display: block; font: 800 1.35rem/1.2 var(--font-head); font-variant-numeric: tabular-nums; }
+.chart { max-width: 440px; width: 100%; height: auto; display: block; }
+.chart text { font-family: var(--font-body); fill: var(--ink); }
+.chart .mut { fill: var(--muted); }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .base { stroke: var(--rule); stroke-width: 1; }
+.chart .b-ok { fill: var(--ok); } .chart .b-bad { fill: var(--bad); }
+.chart .budget { stroke: var(--ink); stroke-width: 1.5; }
+.chart .cap { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .halo { fill: var(--surface); }
+.panel { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; max-width: 460px; }
+.panel .bar { background: var(--code); padding: 6px 12px; font-size: 0.78rem; color: var(--muted); }
+.panel .msg { padding: 10px 12px; font-size: 0.9rem; border-left: 3px solid var(--warn); margin: 10px 12px; background: var(--warn-soft); border-radius: 0 6px 6px 0; }
+.alerts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.82rem; }
+.alerts span { border-radius: 6px; padding: 2px 9px; background: var(--code); font-family: var(--font-mono); }
+.alerts span.stop { background: var(--bad-soft); color: var(--bad); }
+.need { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: 6px; }
+.need li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; margin: 0 !important; }
+.need li::before { content: "○"; color: var(--warn); font-weight: 800; text-align: center; }
+
+/* not now, order, checks */
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin: 12px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 18px 14px; display: grid; gap: 8px; align-content: start; }
+.box.nn { border-style: dashed; }
+.box.yes { border-color: var(--ok); } .box.no { border-color: var(--warn); }
+.box h3 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box p, .box li { font-size: 0.9rem; margin: 0; }
+.box ul { margin: 0; padding-left: 18px; } .box li { margin: 4px 0; }
+.box dl { margin: 0; display: grid; gap: 6px; font-size: 0.88rem; }
+.box dt { font: 600 0.7rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.box dd { margin: 0; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; display: grid; max-width: 700px; }
+.steps li { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 12px; }
+.steps .k { display: grid; justify-items: center; grid-template-rows: auto 1fr; }
+.steps .k b { font: 700 0.95rem/2rem var(--font-mono); width: 2rem; height: 2rem; text-align: center; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.steps li.go .k b { background: var(--ok); }
+.steps li.later .k b { background: var(--surface); color: var(--muted); border: 2px dashed var(--rule); box-sizing: border-box; line-height: 1.75rem; }
+.steps .k i { width: 2px; background: var(--line); margin: 4px 0; }
+.steps li:last-child .k i { display: none; }
+.steps .body { padding: 4px 0 18px; font-size: 0.92rem; min-width: 0; }
+.steps .body b.t { font-family: var(--font-head); display: block; font-size: 1rem; }
+.steps .who { font: 600 0.72rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.rollback { border: 1px solid var(--bad); background: var(--bad-soft); border-radius: 12px; padding: 12px 16px; display: grid; gap: 8px; max-width: 700px; margin-top: 4px; }
+.rollback h3 { color: var(--bad); }
+.rollback p { margin: 0; font-size: 0.9rem; }
+.rollback .cmd { max-width: 420px; }
+footer { margin-top: 52px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); padding-top: 12px; }
+
+@media (max-width: 640px) {
+  table.stack thead { display: none; }
+  table.stack tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0 10px; border-top: 1px solid var(--line); padding: 6px 0; }
+  table.stack td { border: 0; padding: 0 4px; }
+  table.stack td:first-child { grid-column: 1 / -1; font-weight: 600; margin-bottom: 2px; }
+  table.stack td[data-l]::before { content: attr(data-l); display: block; font: 600 0.66rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .srow { grid-template-columns: minmax(0, 1fr); }
+  .srow > .sl { margin-top: 6px; }
+  .srow.ax > span:first-child { display: none; }
+  .asks li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .asks .go { grid-column: 2; grid-row: auto; justify-self: start; }
+  .timeline { grid-template-columns: minmax(0, 1fr); }
+  .labs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blk { padding: 12px 14px 14px; }
+  th, td { padding-left: 6px; padding-right: 6px; }
+  .cmd button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* T423: a green verdict, stacked shots, the deadline gates on a ☘️ scale, the announcement; the three plans wear the guide's colours */
+:root { --plan-demo: #7a52c2; --plan-async: #2f6fcf; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --plan-demo: #b392f0; --plan-async: #7fb0ff; } }
+:root[data-theme="dark"] { --plan-demo: #b392f0; --plan-async: #7fb0ff; }
+.verdict.go { border-left-color: var(--ok); }
+.verdict.go .big { color: var(--ok); }
+.shots { display: grid; gap: 10px; margin-top: 12px; }
+.shots figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 12px; display: grid; gap: 8px; min-width: 0; }
+.shots img { display: block; width: 100%; max-width: 820px; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.shots .phone img { max-width: 360px; }
+.shots figcaption { font-size: 0.86rem; color: var(--muted); }
+.shots figcaption b { color: var(--ink); }
+.shots .was { border-style: dashed; }
+.down2 { text-align: center; color: var(--muted); font: 700 0.86rem var(--font-mono); letter-spacing: 0.04em; }
+.track.w, .axis.w { --lo: 0; --span: 140; }
+.track .th.g { border-left: 2px solid var(--rule); }
+.gates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gates > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--surface); min-width: 0; display: grid; gap: 2px; }
+.gates b { font: 800 1.05rem var(--font-head); }
+.gates .n { font: 800 1.5rem/1.15 var(--font-head); font-variant-numeric: tabular-nums; }
+.gates small { color: var(--muted); font-size: 0.8rem; }
+.gates .d { border-top: 4px solid var(--plan-demo); } .gates .a { border-top: 4px solid var(--plan-async); } .gates .o { border-top: 4px solid var(--ok); }
+.track .th.d { border-left: 2px solid var(--plan-demo); } .track .th.a { border-left: 2px solid var(--plan-async); } .track .th.o { border-left: 2px solid var(--ok); }
+.ann pre { white-space: pre-wrap; }
+.lines { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.lines li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 2px 12px; font-size: 0.9rem; padding-top: 6px; border-top: 1px solid var(--line); }
+.lines li > b { font: 600 0.74rem var(--font-mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding-top: 2px; }
+.lines del { color: var(--bad); text-decoration-thickness: 1px; }
+.lines ins { color: var(--ok); text-decoration: none; font-weight: 600; }
+@media (max-width: 640px) {
+  .gates { grid-template-columns: minmax(0, 1fr); }
+  .lines li { grid-template-columns: minmax(0, 1fr); }
+}
+/* T425: the texts to paste — light, not a terminal; the rule quoted; a bold word inside a mono note */
+.cmd.md { background: var(--code); }
+.cmd.md pre { color: var(--ink); font-size: 0.82rem; line-height: 1.5; max-height: 420px; overflow-y: auto; }
+.cmd.md button { color: var(--ink); border-left-color: var(--line); }
+.cmd.md button.ok { color: var(--ok); }
+.quote { font: 700 1rem/1.45 var(--font-head); color: var(--bad); margin: 0; }
+.envnote b.inl { display: inline; font-family: inherit; font-size: inherit; }
+
+/* T428: verdict chips, the versions of «Бали» side by side, the steps of the deploy */
+.facts { display: flex; flex-wrap: wrap; gap: 6px; }
+.wide { max-width: 1640px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.cmpbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 0; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 0.86rem; }
+.seg2 { display: inline-flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.seg2 button { font: 600 0.82rem var(--font-body); border: 0; background: transparent; color: var(--ink); padding: 5px 12px; cursor: pointer; }
+.seg2 button + button { border-left: 1px solid var(--rule); }
+.seg2 button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.cmpbar label { display: inline-flex; gap: 6px; align-items: center; }
+.sec { margin: 22px 0 0; border-top: 3px solid var(--line); padding-top: 12px; }
+.sec > header { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.sec > header h3 { font-size: 1.15rem; }
+.sec > header p { margin: 0; color: var(--muted); font-size: 0.88rem; flex: 1 1 20rem; min-width: 0; }
+.cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(258px, 1fr); gap: 8px; overflow-x: auto; margin-top: 10px; padding-bottom: 6px; align-items: start; }
+.ver { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); min-width: 0; display: flex; flex-direction: column; }
+.ver > .vh { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; padding: 7px 12px; border-bottom: 1px solid var(--line); background: var(--code); border-radius: 10px 10px 0 0; }
+.ver > .vh b { font-size: 0.92rem; }
+.ver > .vh small { color: var(--muted); font-size: 0.76rem; flex: 1 1 8rem; }
+.ver > .vh button { font: 600 0.72rem var(--font-body); border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); padding: 1px 8px; cursor: pointer; align-self: center; }
+.ver > .vh button:hover { border-color: var(--rule); color: var(--ink); }
+.ver > .vh button[aria-pressed="true"] { background: var(--info-soft); color: var(--info); border-color: var(--info); }
+.ver.bal { border: 2px solid var(--ok); }
+.ver.bal > .vh { background: var(--ok-soft); }
+.ver .vf { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 6px 12px 8px; border-top: 1px solid var(--line); margin-top: auto; }
+.ver .vf label { display: inline-flex; gap: 6px; align-items: center; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+.ver .vf button { font: 600 0.76rem var(--font-body); border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: var(--ink); padding: 2px 8px; cursor: pointer; }
+.ver.picked { box-shadow: 0 0 0 2px var(--info); }
+.vt { padding: 8px 12px 10px; font-size: 0.86rem; line-height: 1.45; min-width: 0; overflow-wrap: anywhere; }
+.vt h2 { font-size: 1.05rem; margin: 0 0 6px; }
+.vt p { margin: 0 0 7px; }
+.vt ul { margin: 0 0 8px; padding-left: 18px; } .vt li { margin: 2px 0; } .vt li > ul { margin: 2px 0; }
+.vt table { font-size: 0.82rem; margin: 0 0 8px; } .vt th { text-transform: none; letter-spacing: 0; font: 700 0.8rem var(--font-body); color: var(--ink); padding: 3px 8px 3px 0; }
+.vt td { padding: 3px 8px 3px 0; } .vt .text-nowrap { white-space: nowrap; }
+.vt blockquote { margin: 0 0 8px; padding: 6px 10px; border-left: 3px solid var(--warn); background: var(--warn-soft); border-radius: 0 6px 6px 0; } .vt blockquote p { margin: 0; }
+.vt .table-responsive { overflow-x: auto; }
+.vt .new { background: var(--ok-soft); box-shadow: 0 0 0 2px var(--ok-soft); border-radius: 3px; }
+.vt tr.new td { background: var(--ok-soft); }
+.vt.none { color: var(--muted); font-style: italic; }
+.tabs2 { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tabs2 button { font: 600 0.82rem var(--font-body); border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); padding: 4px 12px; cursor: pointer; }
+.tabs2 button[aria-selected="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.one .cols { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: minmax(0, 720px); overflow: visible; }
+.one .ver:not(.shown) { display: none; }
+body:not(.one) .tabs2 { display: none; }
+.assembled { margin-top: 26px; border: 1px solid var(--info); border-radius: 12px; background: var(--surface); padding: 14px 18px; display: grid; gap: 10px; }
+.assembled textarea { width: 100%; box-sizing: border-box; min-height: 260px; max-height: 60vh; font: 0.8rem/1.5 var(--font-mono); color: var(--ink); background: var(--code); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+.assembled .row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; font-size: 0.88rem; }
+.btn { font: 700 0.9rem var(--font-body); background: var(--ink); color: var(--surface); border: 0; border-radius: 8px; padding: 8px 16px; cursor: pointer; }
+.btn.ok { background: var(--ok); }
+.variants { display: grid; gap: 10px; margin-top: 10px; }
+.variants > div { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 9px 14px; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0 10px; font-size: 0.92rem; }
+.variants > div.pick { border: 2px solid var(--ok); }
+.variants .k { font: 800 1.2rem var(--font-mono); grid-row: 1 / span 3; }
+.variants p { margin: 0; }
+.variants small { color: var(--muted); }
+/* deploy */
+.now { border: 2px solid var(--bad); border-radius: 12px; background: var(--bad-soft); padding: 12px 16px; display: grid; gap: 6px; }
+.now p { margin: 0; }
+.now b.t { color: var(--bad); font-size: 1.02rem; }
+.flow { display: grid; gap: 8px; margin-top: 12px; }
+.flow > div { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.3fr) minmax(0, 1.5fr); gap: 0; align-items: stretch; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.flow > div > span { padding: 9px 12px; font-size: 0.88rem; min-width: 0; }
+.flow > div > span + span { border-left: 1px solid var(--line); }
+.flow > div > span:nth-child(2) { background: var(--info-soft); }
+.flow > div > span:nth-child(2)::before { content: "→"; font: 800 1rem var(--font-mono); color: var(--info); margin-right: 6px; }
+.flow small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
+.flow .hd { background: transparent; border: 0; }
+.flow .hd > span { font: 600 0.72rem var(--font-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); border: 0 !important; background: transparent !important; padding: 0 12px; }
+.flow .hd > span::before { display: none; }
+.flow .never { border-style: dashed; border-color: var(--bad); }
+.flow .never > span:nth-child(2) { background: var(--bad-soft); }
+.flow .never > span:nth-child(2)::before { content: "✕"; color: var(--bad); }
+.step { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); margin-top: 18px; overflow: hidden; }
+.step > header { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+.step > header .n { font: 800 1.1rem/2.4rem var(--font-mono); width: 2.4rem; height: 2.4rem; border-radius: 50%; text-align: center; background: var(--ink); color: var(--surface); }
+.step > header h3 { font-size: 1.15rem; }
+.step > header small { display: block; color: var(--muted); font-weight: 400; font-size: 0.84rem; }
+.step > .in { padding: 12px 18px 16px; display: grid; gap: 12px; }
+.step .cmd { max-width: 720px; }
+.facts2 { display: grid; gap: 0; margin: 0; }
+.facts2 > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 2px 14px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 0.91rem; }
+.facts2 > div:first-child { border-top: 0; }
+.facts2 dt { font: 600 0.74rem/1.7 var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.facts2 dd { margin: 0; min-width: 0; }
+.facts2 dd ul { margin: 2px 0 0; padding-left: 18px; } .facts2 dd li { margin: 2px 0; }
+.facts2 .no dt { color: var(--bad); } .facts2 .yes dt { color: var(--ok); }
+.out { background: var(--code); border-radius: 8px; padding: 6px 10px; font: 0.82rem/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.crit { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.crit li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0 10px; border: 1px solid var(--line); border-left: 5px solid var(--warn); border-radius: 10px; background: var(--surface); padding: 9px 14px; font-size: 0.92rem; }
+.crit li.r { border-left-color: var(--bad); } .crit li.g { border-left-color: var(--ok); }
+.crit li > b { font: 800 1rem var(--font-mono); }
+.crit p { margin: 0; } .crit p + p { margin-top: 3px; color: var(--muted); font-size: 0.86rem; }
+.check2 { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; font-size: 0.91rem; }
+.check2 li { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: 6px; } .check2 li::before { content: "☐"; color: var(--muted); }
+@media (max-width: 640px) {
+  .flow > div { grid-template-columns: minmax(0, 1fr); }
+  .flow > div > span + span { border-left: 0; border-top: 1px solid var(--line); }
+  .flow .hd { display: none; }
+  .facts2 > div { grid-template-columns: minmax(0, 1fr); }
+  .step > header { grid-template-columns: 2.6rem minmax(0, 1fr); }
+  .step > header .chip { grid-column: 2; justify-self: start; }
+}
+</style>
+<div class="page">
+<p class="kicker">python-labs · деплой і відкриття гри · 30.11.2026</p>
+<h1>Відкриття гри — деплой</h1>
+<p class="sub">Остаточна інструкція. Кожен крок прогнано на копіях: свій «GitHub», «сервер», який сам підхоплює push, база з текстами сервера. Текст не залежить від того, яку версію «Балів» обереш.</p>
+
+<section class="verdict go" id="verdict">
+  <p class="big">Крім push і «Балів» лишається чотири речі.</p>
+  <p class="then">Дедлайни на сервері · тексти й три картки (і «Здача») · рядок, що відкриває гру · тиша в Telegram. Разом — чотири команди і ≈ 25 хвилин, з них 15 — твої руки в «Балах» і «Здачі».</p>
+  <div class="cmd"><pre>cd ~/"Main Dropbox/Dev/Dev.v4/Nure/python-labs"
+bash .dev/.drafts/T428/go.sh          # що зроблено, що лишилось — нічого не міняє
+bash .dev/.drafts/T428/go.sh code     # 1 · код на сервер, гра ще закрита
+bash .dev/.drafts/T428/go.sh server   # 2 · дедлайни, тексти, картки
+#                                       3 · «Бали» і «Здача» — руками на сайті
+#                                       4 · погляд на сервері
+bash .dev/.drafts/T428/go.sh open     # 5 · відкрити гру студентам</pre><button type="button">копіювати</button></div>
+  <p>Кожна команда спершу показує, що саме зміниться, і питає. Відповідь <code>y</code> або <code>так</code> — робить; будь-що інше — «нічого не змінено». Обірвався інтернет — запусти ту саму ще раз: зроблене вона бачить і не повторює.</p>
+</section>
+
+<nav class="toc"><a href="#why">Що ще, крім push, і чому</a><a href="#flow">Що куди копіюється</a><a href="#steps">Кроки</a><a href="#other">Чи можна інакше</a><a href="#back">Назад</a><a href="#crit">Критичне</a><a href="#say">Сказати студентам</a><a href="#nu">Нюанси</a></nav>
+
+<h2 id="why">Що ще, крім push, і чому</h2>
+<p>Push везе лише <b>код</b>. Тексти сторінок, дедлайни й каталог живуть у базі сервера, і push їх не торкається.</p>
+<div class="tw"><table class="stack">
+  <thead><tr><th>річ</th><th>чому треба</th><th>якщо не зробити</th><th>як найпростіше</th></tr></thead>
+  <tbody>
+    <tr><td><b>Дедлайни</b></td><td data-l="чому">на сервері лаба 3 — досі 30.11, 23:59; у лаб 2 і 4 дат нема</td><td data-l="якщо ні">студенти побачать «дедлайн 3 (30 лист.)», а четвертий — без дати</td><td data-l="як">команда <code>server</code></td></tr>
+    <tr><td><b>«Таски», «Лаба 1–4»</b></td><td data-l="чому">«Таски» кажуть «механізм ще не повністю працює»; у лабах не сказано, де заявляти тему</td><td data-l="якщо ні">студент не знайде, куди заявити лабораторну</td><td data-l="як">та сама команда</td></tr>
+    <tr><td><b>Три картки</b></td><td data-l="чому">картка «Відео-демка гри» дублює рядок «Демка до лаби N», а дедлайн рахує лише рядок</td><td data-l="якщо ні">хтось дасть демку в картку й «пропустить» дедлайн</td><td data-l="як">та сама команда</td></tr>
+    <tr><td><b>«Бали»</b></td><td data-l="чому">на них посилаються «Темп» і «як рахується» з «Моєї гри»; на сервері стара таблиця з 📎 і дати 24.11, 15.12</td><td data-l="якщо ні">посилання ведуть у нікуди, дати неправильні</td><td data-l="як">руками, текст — на <a href="https://claude.ai/artifact/AbDbADajJzYPyTNa22nGpf#assembled">сторінці рев’ю</a></td></tr>
+    <tr><td><b>«Здача»</b></td><td data-l="чому">каже «механізм ще не відкрито», «посилання — у звітах»</td><td data-l="якщо ні">студенти вирішать, що звітів ще нема</td><td data-l="як">руками, текст — <a href="https://claude.ai/artifact/AbDbADajJzYPyTNa22nGpf#howto">там само</a></td></tr>
+    <tr><td><b>Рядок <code>GAME_INSIDES</code></b></td><td data-l="чому">це замок на редактор гри; він у коді, тому це другий push</td><td data-l="якщо ні">гра лишається закритою</td><td data-l="як">команда <code>open</code></td></tr>
+    <tr><td><b>Telegram</b></td><td data-l="чому">кожна правка гри студента — повідомлення тобі або в групу</td><td data-l="якщо ні">тисячі повідомлень за добу</td><td data-l="як">боту: <code>/mute game claim</code></td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="flow">Що куди копіюється — і що ні</h2>
+<div class="flow">
+  <div class="hd"><span>з ноутбука</span><span>якою дорогою</span><span>на сервері</span></div>
+  <div><span><b>Коміти гілки ods</b><small>код і <code>.dev</code>; лише закомічене</small></span><span><b>git push</b><small>хук збирає статику з коміту (не з теки) і кладе в гілку <code>www</code>; тоді рухається <code>main</code></small></span><span><b>Код і статика</b><small>таймер щохвилини: забрав код, поставив пакети, перезапустив сайт і бота, перевірив, що сайт відповідає</small></span></div>
+  <div><span><b>11 значень</b> із <code>.dev/.drafts/T428/server/new</code><small>3 дедлайни, 5 сторінок, 3 картки</small></span><span><b>API сайту</b><small>тим самим токеном, що <code>bin/guide</code>; автор в історії — <code>claude</code></small></span><span><b>База</b><small>саме ці 11 записів, з історією правок</small></span></div>
+  <div><span><b>Твій текст</b><small>зі сторінки рев’ю, через буфер</small></span><span><b>Браузер</b><small>«редагувати» на сторінці</small></span><span><b>База</b><small>«Бали», «Здача»</small></span></div>
+  <div><span><b>Один рядок</b> <code>site.env</code></span><span><b>git push</b></span><span><b>Замок знято</b><small>та сама дорога, що в коду</small></span></div>
+  <div class="never"><span><b>Дев-база</b><small>студенти, ігри, оцінки, тексти, весь каталог, демо-ігри</small></span><span><b>не їде ніяк</b></span><span>Жодна команда не копіює базу й нічого на сервері не видаляє</span></div>
+  <div class="never"><span><b><code>.env</code>, ключі, скриншоти, незакомічене</b><small>у тому числі рядок у <code>.gitignore</code></small></span><span><b>не їде</b></span><span>На сервері все своє</span></div>
+  <div class="never"><span><b>Сайт ods</b></span><span><b>не зачеплено</b></span><span>Його деплой — лише <code>git push origin ods</code>; тут такого нема</span></div>
+</div>
+
+<h2 id="steps">Кроки</h2>
+
+<article class="step" id="s0">
+  <header><span class="n">0</span><h3>Тиша в Telegram і копія бази <small>до всього · 5 хвилин</small></h3><span class="chip warn">раджу</span></header>
+  <div class="in">
+    <p><b>Telegram.</b> Напиши боту (в особисті або в групі):</p>
+    <div class="cmd"><pre>/mute game claim</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>має відповісти</dt><dd><span class="out">🔇 Вимкнено: … game … claim</span></dd></div>
+      <div><dt>що робить</dt><dd>бот більше не пише про сутності, правила, вікна й заявки. Усе лишається в «Активності» на сайті. Відео — теж вид <code>claim</code>: про демки він теж мовчатиме.</dd></div>
+      <div><dt>назад</dt><dd><code>/here game claim</code> у тій гілці чи чаті, куди слати. <code>/here</code> без слів — показати, що куди йде.</dd></div>
+    </dl>
+    <p><b>Копія бази.</b> За записами vps-infra, автоматичних копій бази сервера досі нема (T36 Q11). Описи студентів — їхня робота за семестр, тому раджу копію зараз і ще одну 2 грудня зранку. На сервері:</p>
+    <div class="cmd"><pre>sudo systemd-run -q --wait --pipe --collect -p EnvironmentFile=/srv/python-labs/shared/env sh -c 'mongodump --uri="$MONGO_URI" --gzip --archive' > ~/python_labs-$(date +%F).gz
+ls -lh ~/python_labs-*.gz</pre><button type="button">копіювати</button></div>
+    <p>і на ноутбуці — забрати до себе:</p>
+    <div class="cmd"><pre>scp "vv3:python_labs-*.gz" ~/Downloads/</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>має показати</dt><dd>файл не нульового розміру. Нуль або «mongodump: not found» — зупинись і напиши мені.</dd></div>
+      <div class="no"><dt>не перевірено</dt><dd>на vv3 я цієї команди не запускала: ssh у мене нема. На ноутбуці в тій самій формі працює (T421).</dd></div>
+      <div><dt>скриншоти</dt><dd>копія бази їх не містить: вони файлами в <code>/srv/python-labs/shared/uploads</code>.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="s1">
+  <header><span class="n">1</span><h3>Код на сервер, гра ще закрита <small>3 хвилини, з них 2 — очікування</small></h3><span class="chip ok">прогнано</span></header>
+  <div class="in">
+    <div class="cmd"><pre>bash .dev/.drafts/T428/go.sh code</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>нащо</dt><dd>новий блок захисту, оцінка-орієнтир, чужа гра без зайвого, щоденний знімок ігор, захист від чужого коду в описах, швидкість. <b>Захист від чужого коду потрібен і без відкриття</b>: опис гри студенти пишуть уже зараз.</dd></div>
+      <div><dt>що робить</dt><dd>показує, скільки комітів поїде, питає, тоді <code>git push origin ods:main</code> і чекає, доки сайт почне віддавати нову статику, а API — відповідати.</dd></div>
+      <div class="yes"><dt>копіює</dt><dd>закомічений код і зібрану статику.</dd></div>
+      <div class="no"><dt>не чіпає</dt><dd>ні студентів, ні ігор, ні текстів, ні каталогу. У базі додадуться лише дві нові колекції знімків: при старті сайт сам збереже сторінку кожної гри за вчора.</dd></div>
+      <div><dt>має надрукувати</dt><dd><span class="out">✅ сервер на &lt;sha&gt;, API відповідає</span> Перед тим — збірка й попередження «chunks are larger than 500 kB»: воно завжди, це не помилка. Крапки — чекає; <code>x</code> — сайт саме перезапускається.</dd></div>
+      <div><dt>що бачать студенти</dt><dd>5–10 секунд «Сайт тимчасово недоступний», потім усе як було: гра закрита.</dd></div>
+      <div><dt>якщо ні</dt><dd>за 7 хвилин команда скаже, який журнал глянути. Коміт, що впав, сервер удруге не бере: потрібен новий push або на сервері <code>sudo deploy python-labs --force</code>.</dd></div>
+      <div><dt>руками</dt><dd><code>git push origin ods:main</code> і дві хвилини. <b>Саме так.</b> Голий <code>git push</code> повезе сайт ods, <code>git push origin main</code> — стару гілку.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="s2">
+  <header><span class="n">2</span><h3>Дедлайни, тексти, картки <small>1 хвилина</small></h3><span class="chip ok">прогнано</span></header>
+  <div class="in">
+    <div class="cmd"><pre>bash .dev/.drafts/T428/go.sh server</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>що змінить</dt><dd><ul>
+        <li>дедлайни для всіх, до 23:59 за Києвом: лаба 2 — <b>13.11</b>, лаба 3 — <b>1.12</b> (зараз 30.11), лаба 4 — <b>8.12</b>;</li>
+        <li>«Таски»: замість 🚧 — як заявити картку; «поле» в переліку; значки 🪜 і 📣; «зона» → «категорія» в чернетці;</li>
+        <li>«Лаба 1–4»: один рядок у кінці — «📝 Зроблене з теми — заяви в «Моїй грі»: «💻 Код» → «＋ картка» → «Завдання лаб»»;</li>
+        <li>картка «Відео-демка гри» → в архів; «Канал/плейліст» і «Трейлер гри» посилаються на рядок «Демка до лаби N».</li></ul></dd></div>
+      <div><dt>як</dt><dd>друкує кожну зміну рядок за рядком, питає, тоді пише через API сайту — як <code>bin/guide</code> і <code>bin/catalog</code>.</dd></div>
+      <div class="no"><dt>не чіпає</dt><dd>«Бали», «Здачу», інші сторінки, решту каталогу, студентів, їхні ігри й продовження дедлайнів. Якщо сторінку на сервері хтось правив після 30.11 — не перезаписує, а показує, що мало змінитись.</dd></div>
+      <div><dt>має надрукувати</dt><dd><span class="out">✅ дедлайн лаби 2 … ✅ «lab4» … tasks/game-demo-video: змінено … ✅ знімок сервера закомічено</span> і таблицю стану, де рядок 2 — увесь у ✅.</dd></div>
+      <div><dt>знімок</dt><dd>наприкінці комітить <code>data/guide</code> і <code>data/catalog</code> — щоб пізніший імпорт каталогу з git не повернув старих карток.</dd></div>
+      <div><dt>руками</dt><dd>дедлайни: <code>/deadlines</code> → олівець біля назви лаби в шапці таблиці. Сторінки: «редагувати» під заголовком. Картки: «Таски» → олівець на картці.</dd></div>
+      <div><dt>назад</dt><dd>дедлайн — тим самим олівцем; сторінки — старий текст лежить в «історії» біля «редагувати», вставити його назад; картки — <code>bin/catalog log tasks</code> і <code>undo</code>.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="s3">
+  <header><span class="n">3</span><h3>«Бали» і «Здача» — руками <small>15 хвилин</small></h3><span class="chip info">ти</span></header>
+  <div class="in">
+    <dl class="facts2">
+      <div><dt>«Бали»</dt><dd><a href="https://claude.ai/artifact/AbDbADajJzYPyTNa22nGpf#cmp">сторінка рев’ю</a> → у кожному розділі «беру» під потрібною версією → внизу «Скопіювати для сервера» → <code>python.labs.in.ua/score</code> → «редагувати» під заголовком → виділити все, вставити → справа одразу видно, як буде → «Зберегти» (⌘Enter).</dd></div>
+      <div><dt>«Здача»</dt><dd>так само: <a href="https://claude.ai/artifact/AbDbADajJzYPyTNa22nGpf#howto">текст</a> → <code>python.labs.in.ua/howto</code>. Мінімум — прибрати плашку 🚧 «ще не відкрито».</dd></div>
+      <div><dt>лишити</dt><dd>якорі <code>{#pace}</code>, <code>{#guide}</code>, <code>{#defense}</code> у заголовках — на них посилається «Моя гра». <code>go.sh</code> без слів скаже, якщо якогось нема.</dd></div>
+      <div><dt>поле «Що змінив»</dt><dd>іде в чернетку «Що змінилось», її бачиш лише ти, доки не опублікуєш. Можна порожнім.</dd></div>
+      <div><dt>по розділах</dt><dd>можна й не цілком: олівець біля заголовка розділу відкриває лише його. Нові «Темп» і «Орієнтир» тоді допиши в кінець «Захистів».</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="s4">
+  <header><span class="n">4</span><h3>Погляд на сервері, поки закрито <small>3 хвилини</small></h3><span class="chip info">ти</span></header>
+  <div class="in">
+    <p>Ти й тестові студенти бачите все вже зараз, справжні — ще ні. Це єдине місце, де можна помітити прикрість раніше за них.</p>
+    <ul class="check2">
+      <li>«Студи» → тестовий студент → 👁 → «Гра»: червоний блок захисту; обрав «онлайн» — рожева картка, ✕, червоний рядок.</li>
+      <li>Там само: створити сутність, правило, вікно; «💻 Код» → «＋ картка» → «Завдання лаб»; «📣 Відео» → посилання на демку до лаби 3 (дата — 1 груд.).</li>
+      <li>«Додати в гру» → «Описати словами»: синя плашка «ШІ-помічник підключимо після дедлайну 3».</li>
+      <li>«Бали» → «Темп» і «Орієнтир» на місці; «ⓘ» у блоці захисту → «Бали → Темп» веде туди.</li>
+      <li>Те саме одним оком із телефона: Safari ніхто ще не перевіряв.</li>
+      <li>На сервері: <code>systemctl status python-labs-web | grep -i memory</code> — має бути до ≈ 300 МБ зі стелі 384 МБ.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="step" id="s5">
+  <header><span class="n">5</span><h3>Відкрити гру <small>3 хвилини</small></h3><span class="chip ok">прогнано</span></header>
+  <div class="in">
+    <div class="cmd"><pre>bash .dev/.drafts/T428/go.sh open</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>що робить</dt><dd>показує стан усіх кроків і питає. Тоді знімає «Бали» й «Здачу» в <code>data/guide</code>, міняє один рядок <code>app/api/site.env</code> на <code>GAME_INSIDES=students</code>, комітить, пушить і чекає, доки гість на сайті зможе відкрити зразок гри: це ознака, що замок справді знято.</dd></div>
+      <div class="yes"><dt>відкриває</dt><dd>редактор гри, правила, «＋» у «Тасках», гаманець і орієнтир оцінки, план захисту, відео, ігри однокурсників (опис і картки).</dd></div>
+      <div class="no"><dt>не відкриває</dt><dd>ШІ «Описати словами» (<code>AI_DESCRIBE=soon</code>), заявки з коду (<code>CODE_CLAIMS=admin</code>), монетки за зауваження (<code>REMARK_COINS=draft</code>), мапу й розкадровку.</dd></div>
+      <div><dt>має надрукувати</dt><dd><span class="out">✅ сервер на &lt;sha&gt;, API відповідає, гра відкрита</span></dd></div>
+      <div><dt>руками</dt><dd>у <code>app/api/site.env</code> той самий рядок, коміт, <code>git push origin ods:main</code>.</dd></div>
+      <div><dt>одразу після</dt><dd>«Студи» → 👁 на <b>справжньому</b> студентові → «Гра»: має бути редактор. «Активність» → помилки: порожньо. Тоді оголошення.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<h2 id="other">Чи можна інакше</h2>
+<div class="opts">
+  <div class="pick"><b class="k">a</b><b>П’ять кроків, два push</b><br>Код їде закритим, ти дивишся, тоді відкриваєш. Раджу: відкрите назад не «розвидиш».</div>
+  <div><b class="k">b</b><b>Коротко, один push</b><br><code>go.sh server</code> → «Бали», «Здача» → <code>go.sh open</code>: він повезе й код разом. На крок менше, зате кроку 4 нема — перші дивляться студенти.</div>
+  <div><b class="k">c</b><b>Усе руками</b><br>push, олівці, один рядок у <code>site.env</code>, ще push. Працює так само; хвилин на 15 довше.</div>
+  <div><b class="k">d</b><b>Лише код, відкриття потім</b><br>Крок 1 і все. Має сенс навіть сам: закриває діру з чужим кодом.</div>
+</div>
+
+<h2 id="back">Назад</h2>
+<div class="rollback">
+  <h3>Закрити гру — єдиний безпечний відкат</h3>
+  <div class="cmd"><pre>bash .dev/.drafts/T428/go.sh close</pre><button type="button">копіювати</button></div>
+  <p>Дві хвилини. Написане студентами не зникає, лише ховається; відкриєш — усе на місці. Прогнано.</p>
+  <p><b>Відкат кодом — лише до відкриття.</b> Щойно студенти описали правила, старий код їхніх ігор не прочитає. Далі тільки вперед: новий коміт із виправленням.</p>
+</div>
+
+<h2 id="crit">Критичне: що я перевірила б сьогодні окремо</h2>
+<ol class="crit">
+  <li class="r"><b>1</b><div><p><b>Резервної копії бази сервера нема</b> (за записами vps-infra). Крок 0 і ще раз 2 грудня. Автоматичну копію зробимо окремо — за словом.</p></div></li>
+  <li class="r"><b>2</b><div><p><b>Чужий код в описах</b> — діра на сервері вже зараз, закрита комітом <code>de2e2b6</code>. Їдь кроком 1, навіть якщо відкриття відкладеш.</p></div></li>
+  <li><b>3</b><div><p><b>Дата лаби 3.</b> До кроку 2 на сервері 30.11. «Дедлайн другої лаби до 1 грудня» я прочитала як лабу 3; лаба 2 їде як 13.11. Якщо мав на увазі інше — скажи до кроку 2.</p></div></li>
+  <li><b>4</b><div><p><b>Час.</b> Від відкриття сьогодні до дедлайну — близько півтори доби. На «онлайн» це 90 ☘️ вручну. Пересунути на день-два — один олівець на <code>/deadlines</code> (і дата в «Балах»); блок на сайті підхопить сам.</p></div></li>
+  <li><b>5</b><div><p><b>«Почати з еталона»</b> дає одразу ≈ 80 ☘️ і зелену ✓ «асинхронного» без рядка коду. Попередження там є, перевірка зловить, але виглядає як виконаний дедлайн.</p><p>Порада — закрити до 2 грудня. На сервері: твоя «Гра» → «Можливості» → око біля «Еталон основи». Діє на всіх одразу; відкрити — тим самим оком.</p></div></li>
+  <li><b>6</b><div><p><b>Не деплоїти</b> 1 грудня з 23:50 до 00:10: опівночі сайт сам знімає сторінки всіх ігор, це і є стан на дедлайн.</p></div></li>
+  <li class="g"><b>7</b><div><p><b>Навантаження</b> перевірено: 78 студентів разом у тій самій стелі памʼяті — 270 МБ із 384, без помилок. Оцінка з контейнера, не з сервера: у вечір дедлайну глянь памʼять (команда в кроці 4).</p></div></li>
+</ol>
+
+<h2 id="say">Сказати студентам</h2>
+<p>Три речі варто сказати <b>вголос</b>, решта — в оголошенні: рахується лише те, що є в коді; захист обирають одразу; опис краще зробити сьогодні-завтра вдень, не о 23:50.</p>
+<div class="cmd md ann"><pre>🎮 «Моя гра» відкрита: python.labs.in.ua/my/game
+📝 опис гри на сайті — це і є звіт: сутності, правила, вікна, картки з тасків і тем лаб
+🎯 вгорі оберіть, на який захист ідете, — видно, скільки ☘️ треба і скільки вже є
+⏰ дедлайн лаби 3 — 1 грудня, 23:59
+   до нього: тема лаби 3 в репозиторії, відео-демка (секція «📣 Відео»), опис гри на свій захист
+   лише демка — 15 ☘️ · асинхронний — 45 ☘️ · онлайн — 90 ☘️
+🔄 захист можна змінити будь-коли: рахуються ☘️ на день дедлайну
+‼️ захочете потім на вищий захист, а ☘️ на нього не вистачало — дедлайн пропущено, мінус 3 бали
+🔍 заявлене перевірятимемо: чого нема в коді чи демці — не зарахується
+🧪 оцінка на сайті — орієнтир, бали поки тестові
+🤖 ШІ-помічник — після дедлайну 3, до нього опис вручну
+👀 ігри однокурсників видно: опис і картки, без гаманця й перевірок
+🐞 щось не працює чи незрозуміло — пишіть одразу сюди
+📖 деталі: python.labs.in.ua/score#pace і python.labs.in.ua/howto</pre><button type="button">копіювати</button></div>
+
+<h2 id="nu">Нюанси</h2>
+<dl class="facts2">
+  <div><dt>звідки запускати</dt><dd>з кореня <code>python-labs</code>, гілка <code>ods</code>. На іншій гілці команда нічого не зробить.</dd></div>
+  <div><dt>чим працює</dt><dd>пітоном <code>~/.venvs/python-labs</code> і токеном із <code>.site/.env</code>, як <code>bin/guide</code>. Нових ключів і пакетів не треба.</dd></div>
+  <div><dt>ШІ</dt><dd>ключ на сервері для студентів не потрібен: їм ШІ закрито. Тобі як викладачу — потрібен (T421, кроки 0 і 3), це окремо.</dd></div>
+  <div><dt>міграцій бази</dt><dd>нема. Старі документи читаються, нові поля порожні.</dd></div>
+  <div><dt>бот</dt><dd>перезапускається разом із сайтом: прийде «🚀 бот запустився».</dd></div>
+  <div><dt>знімок опівночі</dt><dd>нічого вмикати не треба: сайт сам. Перший буде в ніч після кроку 1; за вчора візьме при старті з позначкою «пізно».</dd></div>
+  <div><dt>якщо студент просить подовження</dt><dd>як і раніше, на <code>/deadlines</code>; «дедлайн 3» у його блоці зсунеться сам.</dd></div>
+  <div><dt>запушу ще щось</dt><dd>команди не застаріють: <code>code</code> везе все, що закомічено на той момент.</dd></div>
+</dl>
+<footer>T428 · команди — <code>.dev/.drafts/T428/go.py</code> · репетиція — <code>.dev/.drafts/T428/stand/rehearse.sh</code> · замінює кроки T421, T423, T425</footer>
+</div>
+<script>
+const COPY = { idle: "копіювати" };
+function selectText(node) {
+  if (node.select) return node.select();
+  const r = document.createRange(); r.selectNodeContents(node);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function copyText(btn, text, node) {
+  const was = btn.textContent;
+  const done = (label) => { btn.textContent = label; btn.classList.add("ok"); setTimeout(() => { btn.textContent = was; btn.classList.remove("ok"); }, 1600); };
+  const fallback = () => { if (node) selectText(node); done("виділено — ⌘C"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done("скопійовано"), fallback);
+  else fallback();
+}
+document.querySelectorAll(".cmd button").forEach((b) => b.addEventListener("click", () => copyText(b, b.previousElementSibling.textContent, b.previousElementSibling)));
+
+const DATA = document.getElementById("versions");
+if (DATA) {
+  const { order, shares } = JSON.parse(DATA.textContent);
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* not remembered */ } };
+  const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const secs = [...document.querySelectorAll(".sec")];
+  const md = (sec, ver) => document.getElementById(`md-${sec}-${ver}`).textContent;
+  const own = (el) => [...el.childNodes].filter((n) => !/^(UL|OL)$/.test(n.nodeName)).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+  // what the section's base column — «порівняти з цією» — does not have
+  function light() {
+    const on = document.getElementById("hl").checked;
+    for (const s of secs) {
+      const cols = [...s.querySelectorAll(".ver")];
+      if (cols.length < 2) continue;
+      const blocks = (c) => [...c.querySelectorAll(".vt p, .vt li, .vt tbody tr, .vt thead tr")].filter((e) => !(e.tagName === "P" && e.closest("li")));
+      const it = s.querySelector('[data-base][aria-pressed="true"]').dataset.base;
+      const base = new Set(blocks(cols.find((c) => c.dataset.ver === it)).map(own));
+      cols.forEach((c) => blocks(c).forEach((e) => e.classList.toggle("new", on && c.dataset.ver !== it && !base.has(own(e)))));
+    }
+  }
+  function show(sec, ver) {
+    sec.querySelectorAll(".ver").forEach((c) => c.classList.toggle("shown", c.dataset.ver === ver));
+    sec.querySelectorAll(".tabs2 button").forEach((b) => { const on = b.dataset.ver === ver; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  }
+  function mode(one) {
+    document.body.classList.toggle("one", one);
+    document.getElementById("m-one").setAttribute("aria-pressed", one);
+    document.getElementById("m-cols").setAttribute("aria-pressed", !one);
+    keep("t428-mode", one ? "one" : "cols");
+  }
+  function assemble() {
+    const parts = [], names = [];
+    for (const s of secs) {
+      const ver = s.querySelector("input[type=radio]:checked")?.value || "balance", id = s.dataset.sec;
+      s.querySelectorAll(".ver").forEach((c) => c.classList.toggle("picked", c.dataset.ver === ver && s.querySelectorAll(".ver").length > 1));
+      if (id === "deadlines") parts.push(shares);
+      parts.push(md(id, ver).trim());
+      if (s.querySelectorAll(".ver").length > 1) names.push(`${s.dataset.name} — ${s.querySelector(`.ver[data-ver="${ver}"] .vh b`).textContent}`);
+    }
+    document.getElementById("md-all").value = parts.join("\n\n").replace(/\n{3,}/g, "\n\n") + "\n";
+    document.getElementById("picked-line").textContent = "Зібрано з: " + names.join(" · ");
+  }
+  for (const s of secs) {
+    s.querySelectorAll(".tabs2 button").forEach((b, i, all) => {
+      b.addEventListener("click", () => show(s, b.dataset.ver));
+      b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = all[(i + d + all.length) % all.length]; show(s, n.dataset.ver); n.focus(); } });
+    });
+    s.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => { keep(`t428-${s.dataset.sec}`, r.value); assemble(); }));
+    s.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => { s.querySelectorAll("[data-base]").forEach((x) => x.setAttribute("aria-pressed", x === b)); light(); }));
+    s.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText(b, md(s.dataset.sec, b.dataset.copy))));
+    const was = read(`t428-${s.dataset.sec}`), r = was && s.querySelector(`input[type=radio][value="${was}"]`);
+    if (r) r.checked = true;
+    show(s, "balance");
+  }
+  document.getElementById("hl").addEventListener("change", light);
+  document.getElementById("m-one").addEventListener("click", () => mode(true));
+  document.getElementById("m-cols").addEventListener("click", () => mode(false));
+  document.getElementById("copy-all").addEventListener("click", (e) => copyText(e.currentTarget, document.getElementById("md-all").value, document.getElementById("md-all")));
+  mode((read("t428-mode") || (innerWidth < 760 ? "one" : "cols")) === "one");
+  light();
+  assemble();
+}
+</script>
