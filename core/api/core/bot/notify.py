@@ -5,7 +5,7 @@ from functools import cache
 
 from aiogram import Bot, html
 from aiogram.client.default import DefaultBotProperties
-from aiogram.exceptions import TelegramAPIError
+from aiogram.exceptions import TelegramAPIError, TelegramRetryAfter
 from aiogram.methods import SendMessage, SendPoll
 
 from core.bot import log
@@ -83,6 +83,8 @@ async def deliver(kind: str, text: str) -> bool:
         try:
             await bot().send_message(route.chat_id, text, message_thread_id=route.thread_id)
             return True
+        except TelegramRetryAfter:  # too many at once (T428): the event is in the feed, the admins' own chats are no spillway
+            return False
         except TelegramAPIError as e:  # kicked from the group, topic closed… — tell the admins instead
             text = f"⚠️ Не доставив у <b>{html.quote(route.title)}</b>: {html.quote(e.message)}\n\n{text}"
     got = False

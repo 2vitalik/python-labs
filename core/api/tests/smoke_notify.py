@@ -11,7 +11,7 @@ from pymongo import MongoClient  # noqa: E402
 DB = os.environ["DB_NAME"]
 assert DB.endswith("_smoke"), "refuse to run on a non-smoke DB"
 MongoClient().drop_database(DB)
-from aiogram.exceptions import TelegramAPIError  # noqa: E402
+from aiogram.exceptions import TelegramAPIError, TelegramRetryAfter  # noqa: E402
 
 import bot  # noqa: E402, F401 — the site's alert kinds
 from core.bot import alerts, notify  # noqa: E402
@@ -20,6 +20,7 @@ from core.bot.here import here, is_admin  # noqa: E402
 from core.bot.link import bind  # noqa: E402
 from core.bot.notify import KINDS  # noqa: E402
 from core.config import settings  # noqa: E402
+from core.models.event import Event  # noqa: E402
 from core.models.history import record  # noqa: E402
 from core.models.notify import Route  # noqa: E402
 from core.models.user import Status, User  # noqa: E402
@@ -27,13 +28,15 @@ from db import init_db  # noqa: E402
 
 settings.tg_bot_token = "fake"
 settings.site_url = "http://localhost:5030"  # not the one from .env
-sent, results, broken = [], [], set()
+sent, results, broken, flooded = [], [], set(), set()
 
 
 class FakeBot:
     async def send_message(self, chat_id, text, message_thread_id=None):
         if chat_id in broken:
             raise TelegramAPIError(method=None, message="chat not found")
+        if chat_id in flooded:
+            raise TelegramRetryAfter(method=None, message="Flood control exceeded", retry_after=9)
         sent.append((chat_id, message_thread_id, text))
 
 
@@ -135,6 +138,12 @@ async def run():
     check("undeliverable route → admin private with ⚠️ + original",
           chat == 1 and text.startswith("⚠️ Не доставив у <b>Labs › #7</b>: chat not found\n\n🟠"), text)
     broken.clear()
+    flooded.add(-100)
+    n = len(sent)
+    await alerts.profile(vasya, await record(vasya, {"first_name": "Вася"}, actor=vasya.email))
+    check("too many messages at once → the admins' own chats get nothing, the event stays in the feed (T428)",
+          len(sent) == n and await Event.find(Event.sent == False).count() >= 1)  # noqa: E712
+    flooded.clear()
 
     await here(m, SimpleNamespace(command="here", args="all"))
     check("/here all → every kind bound to the private chat", replies[-1].count("\n") == len(KINDS) and await Route.count() == len(KINDS))
