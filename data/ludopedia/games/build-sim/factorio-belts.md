@@ -14,14 +14,14 @@ axes:
 year: 2020
 platforms: [PC, Switch]
 links:
-  - {kind: fandom, url: "https://wiki.factorio.com/Belt_transport_system", best: true, note: "офіційна вікі: доріжки, сайдлоад, андерграунди, сплітери, пріоритети, балансери"}
-  - {kind: fandom, url: "https://wiki.factorio.com/Transport_belts/Physics", note: "фізика доріжок: 4 предмети/клітину/доріжку, швидкості, повороти"}
-  - {kind: fandom, url: "https://wiki.factorio.com/Inserters", note: "маніпулятори: звідки беруть, куди кладуть, ліміти вставки"}
-  - {kind: fandom, url: "https://wiki.factorio.com/Electric_system", note: "стовпи, зона живлення, акумулятори"}
-  - {kind: fandom, url: "https://wiki.factorio.com/Rail_signal", note: "блоки колії і сигнали"}
+  - {kind: wiki, url: "https://wiki.factorio.com/Belt_transport_system", best: true, note: "офіційна вікі: доріжки, сайдлоад, андерграунди, сплітери, пріоритети, балансери"}
+  - {kind: wiki, url: "https://wiki.factorio.com/Transport_belts/Physics", note: "фізика доріжок: 4 предмети/клітину/доріжку, швидкості, повороти"}
+  - {kind: wiki, url: "https://wiki.factorio.com/Inserters", note: "маніпулятори: звідки беруть, куди кладуть, ліміти вставки"}
+  - {kind: wiki, url: "https://wiki.factorio.com/Electric_system", note: "стовпи, зона живлення, акумулятори"}
+  - {kind: wiki, url: "https://wiki.factorio.com/Rail_signal", note: "блоки колії і сигнали"}
   - {kind: steam, url: "https://store.steampowered.com/app/427520"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Factorio"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=factorio+belt+sideloading+inserter+tutorial", note: "пошук; туторіали логістики"}
+  - {kind: wiki, url: "https://wiki.factorio.com/Long-handed_inserter", note: "Робота довгорукого маніпулятора"}
 stage: v1
 coverage: 65
 mechanics: [row-conveyor, multi-cell-size, orientation-state, impassable-cells, cell-click, drag-drop-piece, hover-highlight, inventory, inventory-limit, round-currency, game-loop, state-as-data, player-camera, minimap-radar, save-game, +belt-lanes, +sideload, +underground-link, +splitter-balance, +inserter-transfer, +coverage-area, +entity-rotate, +blueprint-ghost, +fluid-network, +block-signal]
@@ -49,14 +49,14 @@ date: 2026-11-02
 | Підземний конвеєр (вхід/вихід) | terrain | пара, макс. 4/6/8 клітин під землею (жовтий/червоний/синій) | переносить обидві доріжки під будь-чим; бічний вхід приймає лише половина з конвеєром — блокує одну доріжку |
 | Сплітер | object | 2×1 (ширина 2), пріоритет входу/виходу, фільтр | ділить 1:1 між двома виходами, зберігаючи доріжки; пріоритет — спершу один бік; фільтр — обраний предмет в один вихід, решта — в інший |
 | Маніпулятор (inserter) | object | 1×1, напрям, швидкість, розмір руки | бере з клітини **позаду**, кладе в клітину **попереду**; на перпендикулярний конвеєр — на дальню доріжку |
-| Довгорукий маніпулятор | object | досяг 2 клітини (?) | те саме, але через одну клітину |
+| Довгорукий маніпулятор | object | досяг 2 клітини | те саме, але через одну клітину |
 | Швидкий / bulk / stack маніпулятор | object | швидкість, рука = стек | bulk — багато предметів за мах; stack (Space Age) — складає стопки на конвеєр |
 | Скриня | container | 1×1, N слотів | приймає/віддає маніпуляторам; обмежувач — «червоний хрест» по слотах (?) |
 | Збиральна машина (assembler) | object | 3×3, рецепт | бере лише інгредієнти рецепта; маніпулятор досипає на ~1 мах крафтів (мін. 2, макс. 100) |
 | Піч | object | 2×2 (камʼяна) / 3×3 (електрична) | переплавка; паливо — до 5 одиниць |
 | Бур (mining drill) | object | 2×2 (burner) / 3×3 (electric), зона копання | видобуває з ресурсу під собою, кладе в клітину перед собою (на конвеєр/в скриню) |
 | Руда/ресурсне поле | resource | кількість | вичерпується бурами |
-| Електростовп малий/середній/великий/підстанція | object | 1×1/1×1/2×2/2×2; зона живлення 5×5 (?)/7×7/4×4 (?)/18×18 (?); дріт 7.5 (?)/9/30 (?)/18 (?) | будівля живиться, якщо хоч одна її клітина в зоні; стовпи зʼєднуються дротом у межах меншого з досягів |
+| Електростовп малий/середній/великий/підстанція | object | 1×1/1×1/2×2/2×2; зона живлення 5×5/7×7/4×4/18×18; дріт 7.5/9/32/18 | будівля живиться, якщо хоч одна її клітина в зоні; стовпи зʼєднуються дротом у межах меншого з досягів |
 | Генератори, акумулятор | object | акумулятор 2×2, 5 MJ, 300 kW | акумулятор заряджається надлишком, віддає при нестачі; при дефіциті всі машини сповільнюються пропорційно |
 | Труба | terrain | 1×1 | зʼєднується з сусідніми трубами й портами будівель; рідина тече мережею (?) |
 | Труба під землею | terrain | пара, макс. 10 клітин | зʼєднує крізь 9-клітинний проміжок |
@@ -160,10 +160,9 @@ date: 2026-11-02
 - [Underground belt](https://wiki.factorio.com/Underground_belt) · [Pipe to ground](https://wiki.factorio.com/Pipe_to_ground) — 4 клітини (жовтий), труба 10.
 - [Rail signal](https://wiki.factorio.com/Rail_signal) — блоки, кольори, ланцюгові сигнали.
 - [Steam](https://store.steampowered.com/app/427520) · [Wikipedia](https://en.wikipedia.org/wiki/Factorio).
-- YouTube: пошук «factorio belt sideloading inserter tutorial».
+- [Робота довгорукого маніпулятора](https://wiki.factorio.com/Long-handed_inserter).
 
 ## Непевне
-- (?) Зони/дроти малого стовпа (5×5 / 7.5), великого (4×4 / 30), підстанції (18×18 / 18) — з памʼяті; підтверджено лише середній 7×7 / 9.
 - (?) Правило «поворот vs сайдлоад» (поворот, коли єдиний вхід — збоку) і «сайдлоад на ближню доріжку» — з власних знань; вікі в отриманому фрагменті не формулює.
-- (?) Довгорукий — досяг 2 клітини; заборона змішування рідин; автокрок стовпів при drag; редактор і швидкість гри — з памʼяті.
+- (?) Заборона змішування рідин; автокрок стовпів при drag; редактор і швидкість гри — з памʼяті.
 - (?) Розміри маніпулятора/скрині/печей — з памʼяті (інтуїтивно стабільні з 0.x).

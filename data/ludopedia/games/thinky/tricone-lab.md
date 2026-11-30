@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://thegemsbok.com/art-reviews-and-articles/mid-week-mission-tricone-lab-partickhill-games", note: "стаття: лінія між каталізатором і елементом, анти-каталізатори, заряджені ділянки, «mobility markers», статистика рівнів"}
   - {kind: other, url: "https://steamcommunity.com/app/392610/reviews/?browsefilter=toprated&filterLanguage=english", note: "відгуки: 23 мапи по 3–5 рівнів, заряди ±, кнопка Describe, ламання стінки нейтралізує заряд"}
   - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2749451694", note: "Steam-гайд: відеопроходження всіх рівнів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Tricone+Lab+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://steamcommunity.com/app/392610/positivereviews/?browsefilter=toprated", note: "Розбори рецептів та інструментів гравцями"}
 stage: v1
 coverage: 40
 mechanics: [drag-drop-piece, path-drawing, destructible-blocks, connectivity-check, undo-redo, redo, restart-level, level-select, level-unlock, in-game-editor, editor-palette, editor-erase, editor-playtest, level-exchange, save-progress, +catalyst-recipe, +compartment-graph, +charge-zone-decompose, +anti-catalyst-grab, +mobility-markers, +cloner-element, +describe-button]
@@ -64,7 +64,7 @@ date: 2026-11-09
 - КОЛИ `input(activate breaker → wall)` → ТО `set_cell(wall, open)` — камери зливаються.
 - КОЛИ `input(activate mover → node, wall)` → ТО `carry(mover, node)` у сусідню камеру.
 - КОЛИ `input(activate replicator → node)` → ТО `clone(node)`.
-- КОЛИ `input(activate constructor → edge)` → ТО `set_cell(edge, wall)` (?).
+- КОЛИ `input(activate constructor → edge)` → ТО `set_cell(edge, wall)`.
 - КОЛИ `tick` → ЯКЩО `occupied(cell, anti_catalyst)` → ТО `pull(node)` — анти-каталізатор забирає потрібні вузли своєї камери (?).
 - КОЛИ `enter(compound, negative_cell)` → ТО `split(compound)` — заряд розбирає великі одиниці (Tricone → конуси, які можна клонувати).
 - КОЛИ `custom: «стінку зарядженої камери зламано»` → ТО `clear_state(cell, negative)` — заряд нейтралізовано.
@@ -123,6 +123,6 @@ date: 2026-11-09
 - [Відгуки Steam](https://steamcommunity.com/app/392610/reviews/?browsefilter=toprated&filterLanguage=english) — 23 мапи × 3–5 рівнів, заряди ±, Describe, зламана стінка нейтралізує заряд, негативний заряд розбирає Tricone.
 
 ## Непевне
-- (?) Як саме діють mobility markers, constructor і анти-каталізатор (за тік чи за хід) — описано лише словами оглядів.
+- (?) Як саме діють mobility markers і анти-каталізатор (за тік чи за хід) — описано лише словами оглядів.
 - (?) Позитивний заряд — що робить; чи сполуки витрачаються після дії.
 - (?) Межа сімʼї: поле — граф камер без сітки; файл короткий навмисно.

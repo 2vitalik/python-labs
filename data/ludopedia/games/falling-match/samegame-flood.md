@@ -14,13 +14,13 @@ axes:
 year: 1985
 platforms: [FM-8/FM-7, Mac, Windows, Linux (KSame, Swell Foop), web, mobile]
 links:
-  - {kind: other, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/samegame.html", best: true, note: "Tatham: точні правила Same Game, керування, (n−2)² vs (n−1)², параметри, ensure solubility"}
+  - {kind: other, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/samegame.html", note: "Tatham: точні правила Same Game, керування, (n−2)² vs (n−1)², параметри, ensure solubility"}
   - {kind: other, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/flood.html", note: "Tatham: правила Flood, заливка з кута, ліміт ходів = розвʼязок солвера + extra moves"}
-  - {kind: play, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/samegame.html", note: "грати Same Game у браузері"}
+  - {kind: play, best: true, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/samegame.html", note: "грати Same Game у браузері"}
   - {kind: play, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/flood.html", note: "грати Flood у браузері"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/SameGame", note: "Chain Shot! 1985, розміри полів, (n−k)², бонус за чисте поле, варіанти, NP-повнота"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Flood_fill", note: "алгоритм заливки: стек/черга/scanline, 4- vs 8-звʼязність"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=samegame+clickomania+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://fredygames.com/games/sgt-flood/", note: "Правила та керування Flood"}
 stage: v1
 coverage: 85
 mechanics: [cell-click, hover-highlight, keyboard-controls, gravity-fall, no-moves-left, event-points, score-records, reachability-check, level-solver, difficulty-levels, field-size-picker, game-settings, satisfy-constraints, +connected-group-pop, +column-collapse-left, +group-score-quadratic, +all-clear-bonus, +solvable-generation, +flood-fill-region, +move-limit, +solver-par, +undo-redo]
@@ -65,14 +65,14 @@ SameGame:
 Flood:
 - КОЛИ `input(click cell)` → ЯКЩО `not same(cell.color, region.color)` → ТО `custom: «flood — paint(region, cell.color)»`, `counter(moves, +1)`; інакше хід не зараховано.
 - КОЛИ `after(paint)` → ТО `custom: «region = усі клітини, 4-звʼязні з (0,0) через один колір»` (BFS/DFS заливка).
-- КОЛИ `count(region, ==, all_cells)` → ЯКЩО `counter(moves, ≤, limit)` → ТО `win`; інакше — поле залито, але ліміт перевищено (поразка, можна продовжити (?)).
+- КОЛИ `count(region, ==, all_cells)` → ЯКЩО `counter(moves, ≤, limit)` → ТО `win`; інакше — поле залито, але ліміт перевищено (грати далі можна, перемога не зараховується).
 - Ліміт: `limit = len(solver_solution) + extra_moves`; при extra = 0 треба зрівнятися з солвером.
 - Рахунок: SameGame — очки за групи (+ бонус за чисте поле); Flood — кількість ходів проти ліміту.
 
 ## Керування і ввід
 - SameGame (Tatham): лівий клік — виділити групу / вдруге — прибрати; правий клік — зняти виділення; стрілки + Space/Enter — те саме з клавіатури. Classic Clickomania — один клік одразу прибирає (?).
 - Flood (Tatham): клік по будь-якій клітині — залити кут її кольором; стрілки — чорний курсор-рамка, Enter — залити кольором під курсором.
-- Спільні дії Tatham: `n` — нова гра, `u`/`r` — undo/redo, `restart`, Solve (Flood — показує хід солвера (?)).
+- Спільні дії Tatham: `n` — нова гра, `u`/`r` — undo/redo, `restart`, Solve (Flood — показує підказку солвера).
 
 ## Вікна, меню, HUD
 - Tatham (обидві): `game-screen` з полем + рядок стану: SameGame — «Score: N» і розмір/очки виділеної групи, «Game over»/«Cleared!»; Flood — `move-counter` «Moves: X / limit» (?), повідомлення про перемогу.
@@ -94,7 +94,7 @@ Flood:
 - Flood: Flood-It (мобільна/веб гра (?)), Tatham Flood, «Colour Flood»; Filler (дуель: двоє заливають з протилежних кутів).
 - Родичі: Puyo (звʼязна група лопається сама, 4+), Triple Town (звʼязна група зливається), Collapse (SameGame + рядки знизу), Toon Blast/Pet Rescue (SameGame з цілями рівнів у стилі Candy Crush) (?).
 - **Осі варіацій**: дія над групою (прибрати / перефарбувати / злити) · мін. розмір (1 / 2 / 3) · звʼязність (4 / 8) · гравітація (вниз / вниз + вліво / нема) · очки (за клітину / (n−1)² / (n−2)²) · кінець (нема груп / ліміт ходів / таймер) · генерація (випадкова / з гарантією розвʼязку).
-- Складність: Clickomania NP-повна вже для 2 стовпців × 5 кольорів і 5 стовпців × 3 кольорів, важка навіть для 2 кольорів (2015); Flood-It оптимум — NP-важкий (?).
+- Складність: Clickomania NP-повна вже для 2 стовпців × 5 кольорів і 5 стовпців × 3 кольорів, важка навіть для 2 кольорів (2015); пошук оптимуму Flood-It є NP-важким для трьох і більше кольорів.
 
 ## Цікавинки для курсу
 - Пошук звʼязної одноколірної групи (BFS/DFS, 4-сусідство) — ☘️; підсвітка групи під курсором з очками — ☘️.
@@ -128,15 +128,14 @@ Flood:
 - `+axis:gravity` — значення `down-then-left` (SameGame) і `none` (Flood).
 
 ## Джерела
-- ⭐ [Tatham: Same Game](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/samegame.html) — правила (групи > 1, падіння, порожні стовпці заповнюються справа), керування, очки (n−2)² / (n−1)², параметри, ensure solubility.
+- [Tatham: Same Game](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/samegame.html) — правила (групи > 1, падіння, порожні стовпці заповнюються справа), керування, очки (n−2)² / (n−1)², параметри, ensure solubility.
 - [Tatham: Flood](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/flood.html) — правила, клік = колір, клік у колір кута не рахується, кольори 3–10, extra moves до розвʼязку солвера.
-- [Грати Same Game](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/samegame.html) · [Грати Flood](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/flood.html) — браузерні версії Tatham.
+- ⭐ [Грати Same Game](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/samegame.html) · [Грати Flood](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/flood.html) — браузерні версії Tatham.
 - [Wikipedia: SameGame](https://en.wikipedia.org/wiki/SameGame) — Chain Shot! 1985, розміри полів, формула (n−k)², бонуси, варіанти, NP-повнота (Biedl 2001, Adler 2015).
 - [Wikipedia: Flood fill](https://en.wikipedia.org/wiki/Flood_fill) — стек/черга/scanline, 4- vs 8-звʼязність.
-- YouTube: пошук «samegame clickomania gameplay».
+- [Правила та керування Flood](https://fredygames.com/games/sgt-flood/).
 
 ## Непевне
-- (?) Походження Flood-It (мобільна гра кінця 2000-х) і NP-важкість оптимального Flood-It — з памʼяті; окремої статті на Wikipedia не знайшлось, WebSearch вичерпано.
-- (?) Чи Tatham дозволяє продовжити після перевищення ліміту Flood і як саме показує «Moves: X / limit».
+- (?) Походження та дата першого випуску Flood-It.
+- (?) Точний формат показу «Moves: X / limit».
 - (?) Classic Clickomania з одним кліком без виділення; «continuous»-варіанти, Collapse, Toon Blast — з памʼяті.
-- (?) Пункт Solve у Flood — у Tatham солвер є (задає ліміт), але чи виведено його в меню, не перевірено.

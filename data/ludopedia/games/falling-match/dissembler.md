@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://www.tapsmart.com/games/review-dissembler-match-three-tough-twist/", note: "огляд: обмін лише зі збігом, багатошарові плитки, Daily, Infinite, лінійна кампанія, оновлення +48 пазлів і 2 типи плиток"}
   - {kind: other, url: "https://www.appspy.com/news/dissembler-offers-a-colorful-twist-on-the-matching-puzzler-available-on-ios/", note: "шари кольору, кольорові точки на сторонах плиток, лідерборди Daily/Infinite"}
   - {kind: other, url: "https://www.pocketgamer.com/dissembler/dissembler-is-a-puzzling-new-indie-game-that-will-really-make-you-think", note: "перегляд результату ходу до підтвердження"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Dissembler+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://ianmaclarty.itch.io/dissembler/devlog/47322/48-new-puzzles-added", note: "Пояснення автора про два типи плиток"}
 stage: v1
 coverage: 60
 mechanics: [cell-click, selection-highlight, connectivity-check, completion-detection, undo-redo, undo-unlimited, sequential-levels, daily-puzzle, leaderboard, mode-select, game-screen, +match-3-swap, +connected-group-pop, +clear-all-goal, +no-refill-holes, +move-preview, +layered-tile, +edge-dot-match, +daily-solution-reveal, +colorblind-palette]
@@ -76,7 +76,7 @@ date: 2026-11-09
 - Переходи: main-menu → рівень → (поле порожнє) наступний рівень; Daily → пазли дня → лідерборд.
 
 ## Фічі поза полем
-- `undo` ∞ без штрафу; `levels-sequential` — 170+ рукотворних пазлів, без пропуску (TapSmart); оновлення додало 48 пазлів і 2 нові типи плиток.
+- `undo` ∞ без штрафу; `levels-sequential` — 170+ рукотворних пазлів, без пропуску (TapSmart); оновлення додало 48 пазлів, двоколірні плитки з діагональним поділом та зв’язані плитки, які рухаються разом.
 - `daily-puzzle` + `+feature:daily-solution` — розвʼязок покроково наступного дня.
 - `mode-endless` (Infinite) з `leaderboard-online`.
 - `colorblind-palette` — color-blind mode.
@@ -120,11 +120,11 @@ date: 2026-11-09
 - [TapSmart: огляд](https://www.tapsmart.com/games/review-dissembler-match-three-tough-twist/) — обмін лише зі збігом 3+, плитки «як цибуля», Daily, Infinite, лінійна кампанія, оновлення 48 пазлів і 2 типи плиток.
 - [AppSpy](https://www.appspy.com/news/dissembler-offers-a-colorful-twist-on-the-matching-puzzler-available-on-ios/) — шари кольорів, кольорові точки на сторонах плиток, лідерборди.
 - [Pocket Gamer](https://www.pocketgamer.com/dissembler/dissembler-is-a-puzzling-new-indie-game-that-will-really-make-you-think) — превʼю ходу до підтвердження.
-- YouTube: пошук «Dissembler gameplay».
+- [Пояснення автора про два типи плиток](https://ianmaclarty.itch.io/dissembler/devlog/47322/48-new-puzzles-added).
 
 ## Непевне
 - (?) Що саме зникає: уся звʼязна група кольору чи лише плитки, що утворили 3+; чи рахуються діагоналі (найімовірніше — 4-сусідство).
 - (?) Чи можна міняти плитку з порожньою клітиною — джерела кажуть лише «пари плиток».
-- (?) Механіка кольорових точок на сторонах плиток і назви двох типів плиток з оновлення (2020) — не знайдено.
+- (?) Точна дія кольорових точок на сторонах плиток.
 - (?) Чи гра сама визначає глухий кут; чи є окрема кнопка рестарту; як нараховуються очки в Infinite/Daily.
 - (?) Як саме працює превʼю (утримання / два кліки) — лише «view the result before you set it in stone».

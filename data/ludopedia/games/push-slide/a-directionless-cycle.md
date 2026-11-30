@@ -19,11 +19,11 @@ links:
   - {kind: other, url: "https://steamcommunity.com/app/3417520/reviews/?browsefilter=toprated&l=english", note: "відгуки: стрілки на фігурах, 4 типи руху, штовхання, стрілки-підбирачки й антистрілки, зелені кола-цілі"}
   - {kind: itch, url: "https://ugdev.itch.io/a-directionless-cycle", note: "сторінка розробника (Half Sun / ugdev), devlog демо й релізу"}
   - {kind: official, url: "https://ugdev.xyz/adc", note: "промо-сторінка: «control multiple tiles with different directions at the same time»"}
-  - {kind: other, url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3417520&count=15&maxlength=3000", note: "патчноути: undo до 1000 ходів, move trials, carvings, inverse indicator, cycle ability"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=A+Directionless+Cycle+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://steamcommunity.com/app/3417520/allnews/", note: "оновлення автора: ліміт undo, move trials, carvings"}
+  - {kind: other, url: "https://thinkygames.com/games/a-directionless-cycle/", note: "Thinky Games: як позначки на блоках визначають рух"}
 stage: v1
 coverage: 50
-mechanics: [move-by-input, push-object, inertia-slide, impassable-cells, item-pickup, all-on-targets, goal-counter, move-counter, move-limit, undo-unlimited, restart-level, level-select, in-game-editor, level-exchange, keyboard-controls, +broadcast-move, +arrow-markings, +arrow-pickup, +mirror-move, +hint-level, +move-trial, +secret-codes, +undo-hold-repeat]
+mechanics: [move-by-input, push-object, inertia-slide, impassable-cells, item-pickup, all-on-targets, goal-counter, move-counter, move-limit, restart-level, level-select, in-game-editor, level-exchange, keyboard-controls, +broadcast-move, +arrow-markings, +arrow-pickup, +mirror-move, +hint-level, +move-trial, +secret-codes, +undo-hold-repeat]
 proposes: ["+axis:control=broadcast", "+effect:mirror_move", "+feature:hint-level", "+feature:move-trial", "+feature:undo-hold-repeat", "+feature:confirm-restart", "+window:dialogue-window", "+card:broadcast-move", "+card:arrow-markings", "+card:hint-level"]
 author: opus
 date: 2026-11-09
@@ -107,7 +107,7 @@ Sokoban-подібна головоломка без аватара: на пол
 - Рівень-підказка, вкладений у рівень (менша версія з тією самою ідеєю) — 🌳.
 
 ## Мапа на каталог
-- Є: `move-by-input` ↔ ввід напрямку; `push-object` ↔ сині й червоні фігури штовхають; `inertia-slide` ↔ тип «ковзання»; `impassable-cells` ↔ стіни; `item-pickup` ↔ стрілки-підбирачки; `all-on-targets` ↔ усі кола накриті; `goal-counter` ↔ «1/2»; `move-counter` + `move-limit` ↔ move trials; `undo-unlimited` + `restart-level`; `level-select`; `in-game-editor` + `level-exchange` ↔ редактор і кастомні рівні; `keyboard-controls`.
+- Є: `move-by-input` ↔ ввід напрямку; `push-object` ↔ сині й червоні фігури штовхають; `inertia-slide` ↔ тип «ковзання»; `impassable-cells` ↔ стіни; `item-pickup` ↔ стрілки-підбирачки; `all-on-targets` ↔ усі кола накриті; `goal-counter` ↔ «1/2»; `move-counter` + `move-limit` ↔ move trials; `restart-level`; `level-select`; `in-game-editor` + `level-exchange` ↔ редактор і кастомні рівні; `keyboard-controls`.
 - **Нема** → пропозиції карток:
   - `+broadcast-move` «Ввід рухає всі фігури, що на нього реагують» · entities/move · 🥉 — між `move-by-input` і `swipe-all-shift`.
   - `+arrow-markings` «Мітки-стрілки на фігурі задають дозволені напрямки» · entities/legality · 🌳 · слот {pickup: bool}.
@@ -128,7 +128,7 @@ Sokoban-подібна головоломка без аватара: на пол
 ## Джерела
 - ⭐ [Steam: A Directionless Cycle](https://store.steampowered.com/app/3417520/A_Directionless_Cycle/) — «everything moves at the same time», 70+ рівнів, undo, підказки в кожному рівні, Extra, редактор, демо першої зони.
 - [Steam: відгуки](https://steamcommunity.com/app/3417520/reviews/?browsefilter=toprated&l=english) — «moving all the pieces that have an arrow matching the direction you pushed», «simple movement, two by two, sliding, and mirrored», «Blue and red pieces can also push», стрілки-підбирачки, антистрілки, «green circles… win when all… covered», рівень-підказка в кожній кімнаті, undo без рестарту, move challenge.
-- [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3417520&count=15&maxlength=3000) — undo cap 1k, move trials і код ендгейму, carvings і dead box, inverse indicator, cycle ability, outerbound exits, фіолетова зірка W3-10.
+- [Оновлення автора в Steam](https://steamcommunity.com/app/3417520/allnews/) — undo cap 1k, move trials і код ендгейму, carvings і dead box, inverse indicator, cycle ability, outerbound exits, фіолетова зірка W3-10.
 - [itch: ugdev](https://ugdev.itch.io/a-directionless-cycle) і [ugdev.xyz/adc](https://ugdev.xyz/adc) — автор Half Sun (Unai Giz), Unity, демо жовтень 2024, утримання undo, підтвердження рестарту, редактор.
 - Скріншоти Steam (переглянуто): HUD «пісковий годинник / коло 1/2 / ромб 23», сторінка світу «Interception» зі зірками, фігури зі стрілками, діалог «if something feels impossible… it probably is!».
 

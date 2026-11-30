@@ -18,7 +18,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/2770160/", best: true, note: "опис: температура блоків, 10 світів, 350+ рівнів, рівні-блоки, підказки; є демо"}
   - {kind: other, url: "https://steamcommunity.com/app/2770160/guides/", note: "Steam-гайди: підказки світів, розвʼязки буквених рівнів, німецький переклад"}
   - {kind: other, url: "https://steamcommunity.com/app/2770160/reviews/?browsefilter=toprated&filterLanguage=english", note: "відгуки: хаби з підказками, рівні-підказки, налаштування вигляду"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Maxwell%27s+puzzling+demon+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://steamcommunity.com/app/2770160/discussions/0/4846526476121192588/", note: "Вихід із вкладеного рівня та скасування ходу"}
 stage: v1
 coverage: 65
 mechanics: [move-4dir, keyboard-controls, push-object, impassable-cells, stick-together, all-on-targets, undo-redo, redo, restart-level, level-unlock, hover-highlight, settings-window, game-settings, theme-select, language-picker, +heat-diffusion, +insulated-side, +recursive-boxes, +enter-box, +levels-as-blocks, +hub-world, +piston-extend, +multi-step-turn, +reset-persistent-objects, +hint-levels, +optional-extra-levels]
@@ -84,7 +84,7 @@ date: 2026-11-09
 - Перемога: твердий блок на цілі в кінці ходу, демон не гарячий. · Поразка: нема; гарячий демон = глухий кут до undo/R. · Рахунок: нема.
 
 ## Керування і ввід
-- Стрілки — крок/поштовх (?); undo і redo — клавіші (?); R — рестарт рівня; TAB — показати/сховати номери порядку поршнів, утримання TAB сповільнює анімацію ходу.
+- Стрілки — крок/поштовх (?); Z або U — undo, Q або Backspace — вийти з рівня; R — рестарт рівня; TAB — показати/сховати номери порядку поршнів, утримання TAB сповільнює анімацію ходу.
 - Вхід у блок-рівень — дія біля блока (?), вихід — з меню або розвʼязанням; наведення миші на втягнутий поршень показує вміст.
 - Ввід один і той самий у хабах і рівнях: хаби — це теж рівні, які розвʼязуються штовханням блоків-рівнів.
 
@@ -150,10 +150,10 @@ date: 2026-11-09
 - [Steam-гайд «Hints Reference»](https://steamcommunity.com/sharedfiles/filedetails/?id=3380239324) — зведення всіх внутрішньоігрових підказок World 1–9 і 0: більшість/нічия, ізоляція, шпильки, межа, скло, липкі сторони, рівні-блоки, поршні, порядок, «зелене», шари, TAB, R, undo/redo, налаштування Visual (гайд знято модерацією, зміст бачив до цього).
 - [Steam: список гайдів](https://steamcommunity.com/app/2770160/guides/) — буквені й грецькі рівні, world HINT, переклад DE.
 - [Steam: відгуки](https://steamcommunity.com/app/2770160/reviews/?browsefilter=toprated&filterLanguage=english) — підказки в хабах і рівні-підказки, налаштування ліній і сітки, порівняння з Baba Is You.
-- YouTube: пошук «Maxwell's puzzling demon gameplay».
+- [Вихід із вкладеного рівня та скасування ходу](https://steamcommunity.com/app/2770160/discussions/0/4846526476121192588/).
 
 ## Непевне
-- (?) Клавіші руху, undo/redo, входу в рівень і виходу — не бачив; відомо лише R і TAB.
+- (?) Клавіші руху, redo та входу в рівень.
 - (?) Чи демон штовхає ряд із кількох блоків — не перевірено (у гайді лише «демон штовхає блоки»).
 - (?) Чи закріплені блоки обмінюються теплом — з гайду неочевидно.
 - (?) Чи кілька демонів рухаються синхронно одним вводом — гайд каже лише, що кілька точок появи дають кількох демонів.

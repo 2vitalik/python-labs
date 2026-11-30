@@ -15,10 +15,10 @@ axes:
 year: 1991
 platforms: [Genesis, PC Engine CD, Saturn, PlayStation, Windows, PS4, Switch, PC]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Langrisser", best: true, note: "серія: командири й наймані загони, радіус командування з бонусом, +3 HP біля командира, трикутник родів військ, хід «кожен юніт раз»"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Langrisser", note: "серія: командири й наймані загони, радіус командування з бонусом, +3 HP біля командира, трикутник родів військ, хід «кожен юніт раз»"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Warsong_(video_game)", note: "перша гра: до 8 загонів одного типу на героя, клас обмежує найм, гроші за вцілілі загони, промоція класу, смерть героя назавжди"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Langrisser", note: "рімейк Langrisser I & II (2019/2020)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Langrisser+Warsong+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/1060220/Langrisser_I__II/", note: "Сторінка рімейку Langrisser I & II"}
+  - {kind: play, url: "https://emugamers.com/games/langrisser", best: true, note: "Warsong для Genesis у браузері"}
 stage: v1
 coverage: 60
 mechanics: [hp-damage, melee-vs-ranged, legal-move-highlight, threat-range, floor-types, unit-xp-skills, inventory-items, round-currency, shop-between-levels, ai-opponent, destroy-all-enemies, player-death, permadeath, sequential-levels, placement-screen, save-game, turn-enforcement, +commander-aura, +hired-squads, +squad-hp-strength, +troop-type-triangle, +terrain-bonus, +class-promotion, +leader-death-lose, +commander-heal-adjacent]
@@ -49,7 +49,7 @@ date: 2026-11-09
 | Лучники | ally | дальність | бʼють на відстані; сильні проти летунів |
 | Морські загони | ally | — | перевага, коли атакують з води |
 | Святі / демонічні загони | ally / enemy | — | святі сильні проти демонів |
-| Ворожий командир | boss | як у героя | частіше — ціль сценарію; його загони без нього слабшають / зникають (?) |
+| Ворожий командир | boss | як у героя | частіше — ціль сценарію; його загони зникають після його поразки |
 | Ворожий загін | enemy | як найманий | AI іде на найближчу ціль |
 | Терен (ліс, гори, вода) | terrain | бонус DF, ціна руху | рівнина швидка, ліс і гори захищають |
 | Предмет | pickup | — | спорядження командира: стати лише йому, не загонам |
@@ -67,8 +67,8 @@ date: 2026-11-09
 - Терен: КОЛИ `input(attack, a, t)` → ЯКЩО `cell(under_t, forest|mountain|fort)` → ТО `custom: «бонус захисту T за тереном»`.
 - КОЛИ `input(attack, sea_unit, t)` → ЯКЩО `cell(under_a, water)` → ТО `custom: «бонус морському загону»`.
 - КОЛИ `input(magic, commander, target)` → ЯКЩО `counter(MP, >=, cost)` → ТО `counter(MP, −cost)`, `damage(area, n)` або `heal` / підсилення.
-- КОЛИ `hp_zero(squad)` → ТО `disappear(squad)`, `custom: «досвід — командиру-вбивці»` (?).
-- КОЛИ `hp_zero(commander)` → ТО `disappear(commander)`, `custom: «його загони теж зникають»` (?); ЯКЩО `custom: «це ворожий головний командир»` → ТО `win` (у сценаріях «убий ватажка»).
+- КОЛИ `hp_zero(squad)` → ТО `disappear(squad)`, `custom: «досвід отримує командир атакувального загону»`.
+- КОЛИ `hp_zero(commander)` → ТО `disappear(commander)`, `custom: «його загони теж зникають без окремого досвіду за них»`; ЯКЩО `custom: «це ворожий головний командир»` → ТО `win` (у сценаріях «убий ватажка»).
 - КОЛИ `hp_zero(main_hero)` → ТО `lose`, `game_over`.
 - КОЛИ `level_end` → ТО `currency(+n)` `custom: «за кожен вцілілий загін»`; `custom: «командир з досвідом підвищує рівень»`.
 - Промоція: КОЛИ `counter(level, >=, need)` → ТО `choose(classes)` → `transform(commander, new_class)` — нові заклинання, типи загонів, більший радіус (?).
@@ -86,7 +86,7 @@ date: 2026-11-09
 - `placement-screen` — розстановка, формації.
 - `game-screen`: мапа; `legal-move-highlight`; `aura-range` — радіус командування; `threat-range` (у рімейках — небезпечні клітини); панель юніта з HP (кількістю солдатів), AT/DF з бонусом; `turn-counter`; `objective-text` умов перемоги.
 - Бойова сцена — анімація зіткнення загонів (`custom-window`).
-- `class-change` — дерево промоції класів.
+- `class-change` — вибір нового класу на рівні 10.
 - `end-screen` — підсумок сценарію, гроші; `save-slots` між сценаріями.
 
 ## Фічі поза полем
@@ -109,7 +109,7 @@ date: 2026-11-09
 - Найм до N загонів одного типу за гроші з обмеженням класом — 🌳 (вікно найму + бюджет).
 - Трикутник родів військ — ☘️ (таблиця модифікаторів).
 - HP загону = кількість солдатів, шкода залежить від HP — ☘️.
-- Повʼязані життя: загони зникають зі смертю ватажка — ☘️ (?).
+- Повʼязані життя: загони зникають зі смертю ватажка — ☘️.
 
 ## Мапа на каталог
 - Є: `hp-damage` · `melee-vs-ranged` ↔ лучники · `legal-move-highlight` · `threat-range` · `floor-types` ↔ терен · `unit-xp-skills` ↔ рівні командирів · `inventory-items` ↔ предмети командира · `round-currency` + `shop-between-levels` ↔ гроші й найм · `ai-opponent` · `destroy-all-enemies` · `player-death` + `permadeath` · `sequential-levels` ↔ сценарії · `placement-screen` · `save-game` · `turn-enforcement` ↔ кожен юніт раз за фазу.
@@ -133,14 +133,13 @@ date: 2026-11-09
 - `+role:commander` — фігура, від якої залежать інші (аура, повʼязане життя).
 
 ## Джерела
-- ⭐ [Wikipedia: Langrisser (серія)](https://en.wikipedia.org/wiki/Langrisser) — командири, найм, радіус командування з бонусами, +3 HP поруч з командиром, Treat/Heal, трикутник родів, хід «кожен юніт раз», годинник у пізніх частинах, понад 30 юнітів.
+- [Wikipedia: Langrisser (серія)](https://en.wikipedia.org/wiki/Langrisser) — командири, найм, радіус командування з бонусами, +3 HP поруч з командиром, Treat/Heal, трикутник родів, хід «кожен юніт раз», годинник у пізніх частинах, понад 30 юнітів.
 - [Wikipedia: Warsong](https://en.wikipedia.org/wiki/Warsong_(video_game)) — до 8 загонів одного типу на героя, загін = 10 солдатів, гроші за вцілілих, промоція, permadeath, цілі сценаріїв, розстановка.
-- Steam: пошук «Langrisser» — рімейк I & II.
-- YouTube: пошук «Langrisser Warsong gameplay».
+- [Сторінка рімейку Langrisser I & II](https://store.steampowered.com/app/1060220/Langrisser_I__II/).
+- ⭐ [Warsong для Genesis у браузері](https://emugamers.com/games/langrisser).
 
 ## Непевне
-- (?) Чи загони зникають зі смертю свого командира (за памʼяттю серії — так, джерелом не підтверджено).
 - (?) Формула шкоди і її залежність від HP загону; обмін ударами (контратака) у бою.
-- (?) Хто отримує досвід за вбивство загоном; рівень промоції; чи радіус росте з класом.
+- (?) Чи радіус командування росте з класом.
 - (?) Бонуси терену в першій грі (у Langrisser II — «чим грубіший терен, тим більший бонус»; ліс +20 % для стрільців).
 - (?) Летуни ігнорують терен і отримують бонус захисту (+25 % за гайдом Mobile).

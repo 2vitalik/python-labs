@@ -14,12 +14,12 @@ axes:
 year: 1992
 platforms: [paper, web, mobile]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Heyawake", best: true, note: "5 правил, Nikoli №39 (вересень 1992), техніки старту по кімнатах, варіанти Heyawacky і Symmetry, NP-повнота"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Heyawake", note: "5 правил, Nikoli №39 (вересень 1992), техніки старту по кімнатах, варіанти Heyawacky і Symmetry, NP-повнота"}
   - {kind: official, url: "https://www.nikoli.co.jp/en/puzzles/heyawake/", note: "Nikoli: правила, Sample → Progressing → Solution"}
   - {kind: other, url: "https://puzz.link/js/pzpr-samples/heyawake.js", note: "puzz.link: текст правил EN/JA, 5 кодів помилок"}
   - {kind: other, url: "https://puzz.link/rules.html?heyawake", note: "puzz.link: сторінка правил (текст рендериться JS)"}
   - {kind: other, url: "https://wpcunofficial.miraheze.org/wiki/Heyawake", note: "WPC-вікі: автор, варіанти Heyawacky / Akichiwake, 17 раундів WPC"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=heyawake+puzzle+how+to+solve", note: "пошук; розвʼязання"}
+  - {kind: play, url: "https://allpuz.com/heyawake", best: true, note: "Грати в Heyawake на allpuz"}
 stage: v1
 coverage: 75
 mechanics: [markup-validity, completion-detection, satisfy-constraints, cell-click, reachability-check, level-solver, unique-puzzle-generation, level-bank, import-open-formats, in-game-editor, +undo-redo, +cell-shade-toggle, +dot-mark, +no-adjacent-check, +global-connectivity, +region-quota, +irregular-regions, +white-run-border-limit]
@@ -52,7 +52,7 @@ date: 2026-11-02
 | Біла область | zone | кількість компонент | усі білі — одна 4-звʼязна компонента |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(left_click, cell)` → ТО `mark(cell, shaded)`; повтор → `unmark(cell)` (типова схема puzz.link для зафарбовувань) (?).
+- КОЛИ `input(left_click, cell)` → ТО `custom: «в allpuz перейти до наступного стану: чорна, біла з крапкою, порожня»`.
 - КОЛИ `input(right_click, cell)` → ТО `mark(cell, dot)` (?).
 - КОЛИ `constraint_broken(room_count)` — ЯКЩО `not count(shaded in room, ==, N)` → ТО кімната підсвічена (puzz.link `bkShadeNe`).
 - КОЛИ `constraint_broken(no_adjacent_shaded)` — ЯКЩО `adjacent_count(shaded, shaded, >, 0)` → ТО конфлікт (`csAdjacent`).
@@ -114,12 +114,12 @@ date: 2026-11-02
 - `+card:white-run-border-limit`, `+card:room-symmetry-check` — див. мапу.
 
 ## Джерела
-- ⭐ [Wikipedia: Heyawake](https://en.wikipedia.org/wiki/Heyawake) — правила, №39 (вересень 1992), техніки по кімнатах, варіанти, NP-повнота.
+- [Wikipedia: Heyawake](https://en.wikipedia.org/wiki/Heyawake) — правила, №39 (вересень 1992), техніки по кімнатах, варіанти, NP-повнота.
 - [Nikoli: Heyawake](https://www.nikoli.co.jp/en/puzzles/heyawake/) — офіційні правила («не довше ніж через дві кімнати по прямій»), приклад.
 - [puzz.link heyawake.js](https://puzz.link/js/pzpr-samples/heyawake.js) — правила EN/JA, історія vol. 39, коди `brNoShade`, `csAdjacent`, `cuDivideRB`, `bkShadeNe`, `bkUnshadeConsecGt3`.
 - [puzz.link rules](https://puzz.link/rules.html?heyawake) — сторінка правил (без JS порожня).
 - [WPC unofficial wiki: Heyawake](https://wpcunofficial.miraheze.org/wiki/Heyawake) — автор Hiroyuki Fukushima, Heyawacky, Akichiwake, раунди WPC 2011–2024.
-- YouTube: пошук «heyawake puzzle how to solve».
+- ⭐ [Грати в Heyawake на allpuz](https://allpuz.com/heyawake).
 
 ## Непевне
 - (?) Дії мишею в puzz.link для Heyawake — тести вводу у файлі порожні; схему взято з Hitori.

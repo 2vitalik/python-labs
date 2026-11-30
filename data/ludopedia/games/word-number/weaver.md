@@ -15,12 +15,12 @@ axes:
 year: 2022
 platforms: [web]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Word_ladder", best: true, note: "правила драбини, Doublets Керролла (1877–1879), варіанти з додаванням/зняттям літери й анаграмою, Кнут: 5757 слів, 671 «aloof»"}
-  - {kind: play, url: "https://wordwormdormdork.com/", note: "Weaver, грати в браузері (сторінка на JS, текст правил не читається ботом)"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Word_ladder", note: "правила драбини, Doublets Керролла (1877–1879), варіанти з додаванням/зняттям літери й анаграмою, Кнут: 5757 слів, 671 «aloof»"}
+  - {kind: play, best: true, url: "https://wordwormdormdork.com/", note: "Weaver, грати в браузері (сторінка на JS, текст правил не читається ботом)"}
   - {kind: other, url: "https://www.producthunt.com/products/weaver-game/launches", note: "запуск 29.07.2022, «Wordle-подібний» дизайн, команда wordwormdormdork"}
   - {kind: other, url: "https://ggwpacademy.com/?p=5538", note: "варіанти (word golf, драбини з підказками, ±літера), Hamming-відстань як нижня межа, пошук з двох кінців"}
   - {kind: other, url: "https://ggwpacademy.com/?p=3000", note: "Weaver: щоденна задача, безлімітна практика, менше кроків — краще"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=weaver+word+ladder+game+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://dailystackgames.com/game/weaver", note: "DailyStack — правила й приклад результату"}
 stage: v1
 coverage: 70
 mechanics: [word-validation, keyboard-controls, daily-puzzle, completion-detection, move-counter, undo-step, level-solver, reachability-check, game-screen, help-window, settings-window, end-screen, share-result, streak-stats, +one-letter-step, +position-match-highlight, +optimal-path-par, +practice-unlimited]
@@ -35,7 +35,7 @@ date: 2026-11-09
 Дано початкове й кінцеве слово однакової довжини. Гравець вписує проміжні слова: кожне відрізняється від попереднього рівно однією літерою на тій самій позиції і має бути в словнику. Мета — дійти до кінцевого слова якомога меншою кількістю кроків. Weaver (2022) — Wordle-оболонка над класичною «драбиною» Льюїса Керролла (Doublets, 1877–1879): щоденна задача, зелені літери на позиціях, що вже збігаються з ціллю, показ оптимальної драбини.
 
 ## Поле і час
-- «Поле» — стовпчик щаблів-рядків: угорі початкове слово, внизу кінцеве, між ними — вписані гравцем (кожен рядок — N клітин-літер).
+- «Поле» — стовпчик щаблів-рядків: угорі початкове слово, внизу кінцеве, між ними — вписані гравцем (у щоденній Weaver рядок має чотири клітини-літери).
 - Насправді гра відбувається на прихованому графі: вершини — слова словника довжини N, ребра — пари з різницею в одну позицію.
 - Час статичний; щоденна задача однакова для всіх, практика — без ліку.
 
@@ -68,7 +68,7 @@ date: 2026-11-09
 - `game-screen`: стовпчик щаблів (`ladder-rungs`) між початковим і кінцевим словом, зелені літери, екранна клавіатура, лічильник кроків.
 - `help-window`: правила одним прикладом (?).
 - `settings-window`: перемикачі режимів (челендж / показ оптимального розвʼязку) (?).
-- `end-screen`: «розвʼязано за N кроків», `optimal-ladder` — одна з найкоротших драбин, `share-result` (?).
+- `end-screen`: «розвʼязано за N кроків», `optimal-ladder` — одна з найкоротших драбин, `share-result` з рядком на кожен крок.
 - Переходи: `game-screen` → `end-screen` → практика (нова випадкова пара).
 
 ## Фічі поза полем
@@ -76,7 +76,7 @@ date: 2026-11-09
 - `mode-practice-unlimited`: випадкові пари без ліку.
 - `show-solution`: оптимальна драбина після розвʼязання.
 - Weaver X — варіант, де щаблі можуть мати різну довжину (?).
-- `streaks` / `share-result` — як у Wordle-подібних (?).
+- `share-result` — кольорові квадрати для кожного щабля.
 
 ## Варіації й родичі
 - Doublets (Керролл, Vanity Fair 1879), Word-links (щоденник 1878, гра на двох), Laddergrams (1927), «word golf» у Набокова, Stepword (Canberra Times, 1990-ті).
@@ -108,16 +108,15 @@ date: 2026-11-09
 - `+card:one-letter-step` — див. «Мапа на каталог».
 
 ## Джерела
-- ⭐ [Wikipedia: Word ladder](https://en.wikipedia.org/wiki/Word_ladder) — правила, приклад cold → warm (4 кроки, 7 найкоротших), історія Doublets, варіанти ±літера та анаграма, дослідження Кнута.
-- [Weaver](https://wordwormdormdork.com/) — сама гра (JS-сторінка; правила зі сторонніх описів).
+- [Wikipedia: Word ladder](https://en.wikipedia.org/wiki/Word_ladder) — правила, приклад cold → warm (4 кроки, 7 найкоротших), історія Doublets, варіанти ±літера та анаграма, дослідження Кнута.
+- ⭐ [Weaver](https://wordwormdormdork.com/) — сама гра (JS-сторінка; правила зі сторонніх описів).
 - [Product Hunt: Weaver Game](https://www.producthunt.com/products/weaver-game/launches) — дата запуску, звʼязок із Wordle.
 - [ggwpacademy: Word Ladder Puzzle](https://ggwpacademy.com/?p=5538) — варіанти й прийоми (з двох кінців, «містки», Hamming-відстань: MAN → APE — 5 кроків, не 3).
 - [ggwpacademy: Weaver Game Rules](https://ggwpacademy.com/?p=3000) — щоденна задача, практика, оцінка за кроками.
-- YouTube: пошук «weaver word ladder game gameplay».
+- [DailyStack — правила й приклад результату](https://dailystackgames.com/game/weaver).
 
 ## Непевне
-- (?) Довжина слова у Weaver (за памʼяттю — 4 літери) — офіційну сторінку правил не прочитав.
-- (?) Набір налаштувань: челендж-режим, показ оптимального розвʼязку, статистика, share — з памʼяті й вторинних сайтів.
+- (?) Челендж-режим і точний склад статистики офіційної версії.
 - (?) Weaver X — точні правила зміни довжини щаблів.
 - (?) Чи можна видалити не лише останній щабель, а будь-який; чи є ліміт кроків.
 - (?) Автор(и) Weaver — Product Hunt називає лише «команду wordwormdormdork».

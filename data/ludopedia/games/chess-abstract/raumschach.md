@@ -15,9 +15,9 @@ axes:
 year: 1907
 platforms: [board, PC]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Raumschach", best: true, note: "куб 5×5×5, ходи всіх фігур у 3D, єдиноріг, 4 правила пішака, без рокіровки й подвійного кроку"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Raumschach", note: "куб 5×5×5, ходи всіх фігур у 3D, єдиноріг, 4 правила пішака, без рокіровки й подвійного кроку"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Three-dimensional_chess", note: "огляд 3D-шахів: Kubikschach, Star Trek Tri-D, Millennium 8×8×3, Dragonchess, Alice; програми"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Raumschach+3D+chess", note: "пошук; пояснення ходів"}
+  - {kind: play, url: "https://www.raumschach.org/raumschach", best: true, note: "Раумшах на п’яти рівнях у браузері"}
 stage: v1
 coverage: 65
 mechanics: [piece-move-patterns, piece-capture, no-move-into-check, check-stalemate, checkmate, pawn-promotion, legal-move-highlight, height-levels, hot-seat, ai-opponent, move-notation, rule-variants, game-screen, cell-click, +piece-move-3d, +level-slices-view]
@@ -34,7 +34,7 @@ date: 2026-11-09
 ## Поле і час
 - Куб 5×5×5 = 125 клітин; кольори чергуються по всіх трьох осях.
 - Рівні позначають A…E (у Маака — грецькі α…ε); у рівні — звичайні вертикалі a–e і горизонталі 1–5; клітина — `Bd2` (рівень + алгебраїчна).
-- Білі стартують на рівнях A і B, чорні — на D і E; рівень C порожній.
+- Білі стартують на рівнях A і B, чорні — на D і E; рівень C порожній. Від a до e на A1 та E5 стоять тура, кінь, король, кінь, тура; на B1 — слон, єдиноріг, ферзь, слон, єдиноріг; на D5 — єдиноріг, слон, ферзь, єдиноріг, слон. На A2, B2, D4, E4 — по п’ять пішаків.
 - Хід — як у шахах: по черзі, один хід фігурою.
 - Візуально — пʼять дошок 5×5 поруч (або стосом); тривимірність треба «уявляти».
 - Маак також навчав версії 4×4×4, а перша версія (1907) була 8×8×8.
@@ -111,11 +111,11 @@ date: 2026-11-09
 - `+card:piece-move-3d`, `+card:level-slices-view` — див. «Мапа на каталог».
 
 ## Джерела
-- ⭐ [Wikipedia: Raumschach](https://en.wikipedia.org/wiki/Raumschach) — куб 5×5×5, рівні α…ε / A…E, ходи всіх фігур (грані/ребра/вершини, кінь (0,1,2) 24 клітини, єдиноріг 30 клітин), 4 правила пішака, без подвійного кроку й рокіровки, опційні Decoration/Recruitment/Terrain Restriction, історія й гамбурзький клуб.
+- [Wikipedia: Raumschach](https://en.wikipedia.org/wiki/Raumschach) — куб 5×5×5, рівні α…ε / A…E, ходи всіх фігур (грані/ребра/вершини, кінь (0,1,2) 24 клітини, єдиноріг 30 клітин), 4 правила пішака, без подвійного кроку й рокіровки, опційні Decoration/Recruitment/Terrain Restriction, історія й гамбурзький клуб.
+- ⭐ [Дошка Raumschach](https://www.raumschach.org/raumschach).
 - [Wikipedia: Three-dimensional chess](https://en.wikipedia.org/wiki/Three-dimensional_chess) — родичі (Kubikschach, Star Trek Tri-D, Millennium 8×8×3, Dragonchess, Alice Chess), цифрові реалізації Raumschach (Zillions, Java-програма Фрідлендера, Jocly).
 
 ## Непевне
-- (?) Повна розстановка на рівнях A/B і D/E (у джерелі — лише діаграма; певні тільки позиції єдинорогів Bb1, Be1, Da5, Dd5). За памʼяттю: A — тура, кінь, король, кінь, тура + 5 пішаків; B — слон, єдиноріг, ферзь, слон, єдиноріг + 5 пішаків.
 - (?) Правила пату й нічиїх — у джерелі не описані; ймовірно, як у шахах.
 - (?) Точний набір напрямків пішака у стандарті «C» (скільки взять «вбік угору»).
-- (?) Чи сучасні онлайн-платформи (Jocly на chessvariants.org) ще працюють — не відкривав.
+- (?) Стан старої реалізації Jocly.

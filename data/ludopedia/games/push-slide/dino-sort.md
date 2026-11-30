@@ -15,11 +15,11 @@ axes:
 year: 2025
 platforms: [web, PICO-8]
 links:
-  - {kind: itch, url: "https://adamatomic.itch.io/dino-sort", best: true, note: "Adam Saltsman (Adam Atomic); грати в браузері; керування X, C і стрілки або геймпад"}
+  - {kind: play, url: "https://adamatomic.itch.io/dino-sort", best: true, note: "Adam Saltsman (Adam Atomic); грати в браузері; керування X, C і стрілки або геймпад"}
   - {kind: play, url: "https://www.lexaloffle.com/bbs/?pid=169379", note: "тред PICO-8 (23.06.2025, v1.1 — 29.06.2025): авторські пазли, нескінченний і щоденний режими, коментарі автора про стада й хижаків"}
   - {kind: other, url: "https://www.lexaloffle.com/bbs/cposts/di/dino_sort-1.p8.png", note: "картридж v1.1: з нього розпаковано Lua-код усіх правил (check, herd, prey, generate)"}
   - {kind: other, url: "https://www.bontegames.com/2025/06/dino-sort-browser.html", note: "анонс з керуванням: утримувати X зі стрілками, щоб рухати динозавра"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Dino+Sort+PICO-8+Adam+Saltsman", note: "пошук; геймплей"}
+  - {kind: other, url: "https://thinkygames.com/games/dino-sort/", note: "Thinky Games пояснює клітинні вимоги на прикладі стегозавра"}
 stage: v1
 coverage: 85
 mechanics: [move-4dir, keyboard-controls, impassable-cells, satisfy-constraints, completion-detection, selection-highlight, status-panel, goal-counter, move-counter, sequential-levels, save-progress, daily-puzzle, main-menu, game-screen, end-screen, sound-effects, +adjacency-need, +no-adjacent-check, +predator-prey, +herd-size-check, +sliding-tile-board, +hold-to-grab, +scramble-from-solved, +need-lines-panel, +exit-arrow-confirm, +elapsed-timer, +infinite-generated]
@@ -128,7 +128,7 @@ PICO-8-головоломка Адама Солтсмена: на маленьк
 - [Lexaloffle BBS](https://www.lexaloffle.com/bbs/?pid=169379) — автор: «There's a set of authored puzzles, an infinite-mode… and a daily challenge», «any group of 3 counts as a herd», хижак може бути здобиччю іншого хижака; оновлення генератора й результату щоденного.
 - [Картридж dino_sort-1.p8.png](https://www.lexaloffle.com/bbs/cposts/di/dino_sort-1.p8.png) — розпакований Lua (~1200 рядків): `check()`, `herd()`, `prey()`, `carn()`, `danger()`, `move()`, `win()`, `generate()`, `unsolve()`, тексти видів, меню, щоденний сід.
 - [Bontegames](https://www.bontegames.com/2025/06/dino-sort-browser.html) — керування «keep the X key pressed in combination with the cursor keys».
-- YouTube: пошук «Dino Sort PICO-8 Adam Saltsman».
+- [Thinky Games](https://thinkygames.com/games/dino-sort/) — приклад обмеження сусідства.
 
 ## Непевне
 - (?) Точні розміри авторських ніш — у коді їх читає з мапи 8×8; чи всі мають рамку зі скель, не перевіряв.

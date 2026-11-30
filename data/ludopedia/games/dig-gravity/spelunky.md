@@ -15,11 +15,11 @@ axes:
 year: 2008
 platforms: [PC (freeware 2008), Xbox 360 (HD, 2012), PC, PS3, Vita, PS4]
 links:
-  - {kind: other, url: "https://tinysubversions.com/spelunkyGen/", best: true, note: "інтерактивний розбір генерації: сітка 4×4 кімнат, типи 0–3, шлях-розвʼязок, зміїні ями"}
+  - {kind: other, url: "https://tinysubversions.com/spelunkyGen/", note: "інтерактивний розбір генерації: сітка 4×4 кімнат, типи 0–3, шлях-розвʼязок, зміїні ями"}
   - {kind: other, url: "https://tinysubversions.com/spelunkyGen2/", note: "частина 2: шаблони кімнат 10×8, імовірнісні тайли, блоки-перешкоди 5×3, дзеркалення"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Spelunky", note: "огляд: бомби й мотузки, руйнований рельєф, крамниці, permadeath, 4 зони"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Spelunky+gameplay", note: "пошук; геймплей"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Spelunky", note: "пошук Steam (HD, Spelunky 2)"}
+  - {kind: play, url: "https://tinysubversions.com/game/spelunky/", best: true, note: "Spelunky Classic у браузері, порт Даріуса Каземі"}
+  - {kind: steam, url: "https://store.steampowered.com/app/239350/Spelunky/", note: "Spelunky HD у Steam"}
 stage: v1
 coverage: 60
 mechanics: [move-by-input, gravity-fall, ladder-climb, destructible-blocks, explode-area, bomb-fuse, push-object, hp-damage, touch-death, environment-death, player-death, permadeath, item-pickup, inventory-items, round-currency, shop-catalog, thief, timeout-punisher, reach-exit, sequential-levels, dungeon-generation, weighted-spawn, reachability-check, player-camera, status-panel, in-game-editor, +room-template-grid, +solution-path-gen, +probabilistic-tile, +obstacle-chunk, +rope-throw, +fall-damage, +throw-item, +mirror-room, +shopkeeper-aggro, +idol-trap]
@@ -42,7 +42,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Спелеолог | player | серця (HP), бомби, мотузки, золото | біг, стрибок, лазіння драбиною/мотузкою, батіг, кидок предмета |
+| Спелеолог | player | серця (HP), 4 бомби й 4 мотузки на старті, золото | біг, стрибок, лазіння драбиною/мотузкою, батіг, кидок предмета |
 | Твердий тайл (земля, камінь) | terrain | руйнується | опора; бомба → порожнеча |
 | Незруйновна рамка | static | — | межа рівня |
 | Драбина / платформа | terrain | — | лазіння; на платформу можна стати знизу |
@@ -59,7 +59,7 @@ date: 2026-11-09
 | Ідол | pickup | — | взяти → пастка (котиться валун) (?) |
 | Вівтар Калі | switch | — | жертва → нагорода; знищити → кара |
 | Вороги (змії, павуки, кажани…) | enemy | HP | патрулі/стрибки/пікірування; дотик — шкода |
-| Привид | enemy | — | зʼявляється, коли час рівня ~2:30; проходить крізь стіни |
+| Привид | enemy | — | зʼявляється, коли час рівня 2:30; проходить крізь стіни |
 | Вихід (двері) | static | — | наступний рівень |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -143,14 +143,13 @@ date: 2026-11-09
 - `+ui:bombs-counter`, `+ui:ropes-counter` — лічильники витратних інструментів зміни рельєфу.
 
 ## Джерела
-- ⭐ [Spelunky Generator Lessons, ч. 1](https://tinysubversions.com/spelunkyGen/) — сітка 4×4, типи кімнат 0–3, правило rng 1–5, вихід, зміїні ями.
+- [Spelunky Generator Lessons, ч. 1](https://tinysubversions.com/spelunkyGen/) — сітка 4×4, типи кімнат 0–3, правило rng 1–5, вихід, зміїні ями.
 - [Spelunky Generator Lessons, ч. 2](https://tinysubversions.com/spelunkyGen2/) — шаблони 10×8, коди тайлів, 25/33/50 %, блоки 5×3, дзеркалення.
 - [Wikipedia: Spelunky](https://en.wikipedia.org/wiki/Spelunky) — механіки, крамниці й крадіжка, permadeath, 4 зони, артефакти, дамсели, редактор, HD-кооп.
-- YouTube: пошук «Spelunky gameplay».
+- ⭐ [Spelunky Classic у браузері](https://tinysubversions.com/game/spelunky/).
 
 ## Непевне
-- (?) Стартові 4 серця / 4 бомби / 4 мотузки, тривалість запалу й радіус вибуху — з памʼяті; вікі (fandom) віддає 402.
-- (?) Привид на 2:30 з попередженням на 2:00 — з пошукових сніпетів fandom, сторінку не відкрито.
+- (?) Стартові 4 серця, тривалість запалу й радіус вибуху — з памʼяті; вікі (fandom) віддає 402.
 - (?) Пастка ідола (валун) і поведінка вівтаря Калі — з памʼяті та сніпетів.
 - (?) Шкода від падіння (1 серце, оглушення) і висота порогу.
 - (?) Назви зон (Шахти, Джунглі, Крижані печери, Храм) — у Wikipedia не названі.

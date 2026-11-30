@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://gameramble.com/bad-hotel-pc-game-review.html", note: "огляд: кімната має торкатися сусідньої, без опори все падає, медичні кімнати, 25 рівнів у 5 зонах, поразка — знищено ядро"}
   - {kind: other, url: "https://www.pocketgamer.com/bad-hotel/review/", note: "огляд: нема сітки, мінні гармати, мортири з крижаними блоками, кожна кімната — шар саундтреку"}
   - {kind: other, url: "https://www.ibtimes.co.uk/bad-hotel-ios-game-review-374850", note: "огляд: 5 типів спалень з орендою, кожна кімната грає свою музичну фразу"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Bad+Hotel+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://cdn.akamai.steamstatic.com/steam/apps/231720/manuals/help.pdf?t=1447357410", note: "Мануал PC-видання з правилами розміщення та шістьма типами кімнат"}
 stage: v1
 coverage: 45
 mechanics: [tower-placement, enemy-waves, hp-damage, projectile-shot, status-effects, round-currency, sequential-levels, level-unlock, leaderboard, background-music, sound-effects, game-pause, +structural-support, +economy-buildings-income, +adjacency-buff, +procedural-music-from-build, +attach-to-structure, +omnidirectional-attack]
@@ -49,7 +49,7 @@ date: 2026-11-09
 | Мінна гармата | tower | ціна | стріляє мінами проти наземних ворогів |
 | Мортира | tower | ціна | кидає крижані блоки — заморожує ворогів на кілька секунд |
 | Медична кімната | tower | ціна | відновлює цілісність сусідніх кімнат |
-| Вибухова кімната | tower | дорога | на пізніх рівнях — єдина «зброя» |
+| Вибухова кімната | tower | дорога | одразу після розміщення вибухає і випускає кільце снарядів |
 | Чайка / голуб із бомбою | enemy | — | пікірує й кидає бомбу на кімнати |
 | Змія-камікадзе, щур, єті, плавець | enemy | — | наземні атаки на нижні кімнати |
 | Хмара, прибульці, космічні кораблі | enemy | — | повітряні атаки |
@@ -65,7 +65,7 @@ date: 2026-11-09
 - КОЛИ `hp_zero(room)` → ТО `disappear`; КОЛИ `after(disappear)` → ЯКЩО `not supported(room_above)` → ТО `collapse` — усе, що трималось на ній, падає.
 - КОЛИ `hp_zero(core)` → ТО `lose`.
 - КОЛИ `custom: «смуга рівня дійшла до фінішу»` → ТО `win`, `next_level`; у кінці зони — бій із Tadstock (`hp_zero(boss)` → `win`).
-- КОЛИ `level_start` → ЯКЩО `custom: «рівень без атакуючих кімнат»` → ТО `custom: «доступні лише грошові/лікувальні/вибухові»`.
+- КОЛИ `level_start` → ЯКЩО `custom: «рівень без атакуючих кімнат»` → ТО `custom: «будувати можна лише з кімнат, доступних на цьому рівні»`.
 - Перемога: дожити до кінця рівня й перемогти боса зони · Поразка: зруйновано ядро готелю · Рахунок: глобальні лідерборди (?).
 
 ## Керування і ввід
@@ -112,7 +112,6 @@ date: 2026-11-09
 - [IBTimes: огляд](https://www.ibtimes.co.uk/bad-hotel-ios-game-review-374850) — 5 видів спалень з орендою, кожна кімната — своя музична фраза, 5 світів по 5 рівнів.
 
 ## Непевне
-- (?) Чи блоки прилипають до прихованої сітки (на скриншотах вони майже вирівняні) чи стоять вільно.
 - (?) Чи можна продати/переставити кімнату; звідки точно береться дохід (таймер чи оренда за гостей).
 - (?) Що показує друга смуга під смугою рівня (HP боса чи ядра).
 - (?) Лідерборди — за що саме рахуються очки.

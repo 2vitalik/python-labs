@@ -17,7 +17,7 @@ platforms: [web]
 links:
   - {kind: play, url: "https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca", best: true, note: "грати в браузері (PuzzleScript), 16 рівнів + фінальна сцена"}
   - {kind: other, url: "https://api.github.com/gists/9cf57ca82a0181de97e4e225bc9bf4ca", note: "повний код гри: правила передачі імпульсу, умова перемоги, пасхалки, 17 карт"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Newton%27s+Crates+puzzlescript", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.bontegames.com/2016/05/newtons-crates.html", note: "Bart Bonte про гру та керування"}
 stage: v1
 coverage: 85
 mechanics: [move-4dir, keyboard-controls, push-object, impassable-cells, all-on-targets, sequential-levels, undo-unlimited, restart-level, level-from-txt, sound-effects, event-effects, +momentum-transfer, +decoy-crates, +secret-messages]
@@ -114,8 +114,7 @@ PuzzleScript-гра Андрія Шевчука: склад, ящики і ці�
 ## Джерела
 - ⭐ [PuzzleScript: Newton's Crates](https://www.puzzlescript.net/play.html?p=9cf57ca82a0181de97e4e225bc9bf4ca) — гра в браузері.
 - [GitHub Gist (API)](https://api.github.com/gists/9cf57ca82a0181de97e4e225bc9bf4ca) — сирці: `[ > Inertial | Inertial ] -> [ Inertial | > Inertial ]`, стіна гасить рух, перемога «усі zCrate на Target», яблука, повідомлення, фінальна сцена; гіст створено 05.05.2016.
-- YouTube: пошук «Newton's Crates puzzlescript».
+- [Bart Bonte про гру та керування](https://www.bontegames.com/2016/05/newtons-crates.html) — у травні 2016 року посилався на гру на сайті автора shevchuk.net.
 
 ## Непевне
-- (?) Чи гра публікувалась ще деінде (сайт автора shevchuk.net, itch, галерея PuzzleScript) — не перевірено.
 - (?) Порядок застосування правил PuzzleScript при кількох ящиках у ряду зʼясовано з коду, у грі не перевірено.

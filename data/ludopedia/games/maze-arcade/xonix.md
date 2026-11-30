@@ -14,12 +14,12 @@ axes:
 year: 1984
 platforms: [DOS (Xonix 1984), arcade (Qix 1981, Volfied 1989), mobile, web]
 links:
-  - {kind: wiki, url: "https://uk.wikipedia.org/wiki/Xonix", best: true, note: "Xonix: суша і море, точки на суші й у морі, слід, заливка області без точок"}
+  - {kind: wiki, url: "https://uk.wikipedia.org/wiki/Xonix", note: "Xonix: суша і море, точки на суші й у морі, слід, заливка області без точок"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Qix", note: "Qix: Stix, швидке/повільне малювання, Sparx, Fuse, 75 %, розділення двох Qix"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Volfied", note: "Volfied: 80 %, бос і дрібні вороги, сірі ящики з підсиленнями"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=xonix+dos+gameplay", note: "пошук; Xonix"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=qix+arcade+gameplay", note: "пошук; Qix"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=volfied+arcade+gameplay", note: "пошук; Volfied"}
+  - {kind: play, url: "https://www.xtcabandonware.com/game/play/1066/xonix-v10--v22", best: true, note: "Оригінальний Xonix для DOS у браузері"}
+  - {kind: official, url: "https://www.arcadearchives.com/en/title/aca-198/", note: "Аркадне перевидання QIX"}
+  - {kind: official, url: "https://www.nintendo.com/us/store/products/arcade-archives-volfied-switch/", note: "Аркадне перевидання Volfied"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, touch-death, player-death, random-walk, sequential-levels, progress-acceleration, event-points, combo-multiplier, item-pickup, temporary-modes, time-out, console-render, +region-fill, +territory-capture, +trail-vulnerable, +bounce-move, +border-crawler, +fuse-chaser, +percent-goal, +split-bonus, +slow-draw-bonus]
@@ -61,7 +61,7 @@ date: 2026-11-02
 - КОЛИ `move(player)` у море → ТО `leave_trail` — клітина стає слідом; (Qix: лише при утриманні Fast/Slow Draw).
 - КОЛИ `contact(player, own_trail)` → ТО `block` (Qix: не можна перетинати чи повертатися своїм Stix) / `lose` (Xonix (?)).
 - КОЛИ `enter(player, land)` зі слідом → ТО слід → суша; для кожної відрізаної області моря: ЯКЩО `not region_has(enemy)` → ТО `fill(region)` (стає сушею), `score(area)`.
-- Qix: заливається область, де нема Qix (з двома — менша (?)); Volfied: «зовні» — бік, де бос; дрібні вороги всередині гинуть з бонусом.
+- Qix: заливається область, де нема Qix (розділення двох Qix завершує раунд і збільшує бонус наступного); Volfied: «зовні» — бік, де бос; дрібні вороги всередині гинуть з бонусом.
 - КОЛИ `contact(sea_ball, trail|player)` → ТО `lose` (життя −1, слід зникає (?)).
 - КОЛИ `contact(land_ball, player)` → ТО `lose`.
 - КОЛИ `tick` → ТО `move(ball, diag)`; ЯКЩО `blocked(ball)` (межа море/суша) → ТО `bounce(ball)`.
@@ -136,13 +136,12 @@ date: 2026-11-02
 - `+role:zone` — суша/море як зони з правилами руху для різних ворогів.
 
 ## Джерела
-- ⭐ [Wikipedia (uk): Xonix](https://uk.wikipedia.org/wiki/Xonix) — автори й рік, суша/море, мʼячі на суші й у морі по діагоналі, слід, заливка області без мʼячів.
+- [Wikipedia (uk): Xonix](https://uk.wikipedia.org/wiki/Xonix) — автори й рік, суша/море, мʼячі на суші й у морі по діагоналі, слід, заливка області без мʼячів.
 - [Wikipedia: Qix](https://en.wikipedia.org/wiki/Qix) — Fast/Slow Draw (×2), Qix, Sparx і Super Sparx, Fuse («Spiral Death Trap»), 75 % (50–90), бонус за кожен % понад ціль, два Qix і множник до 9.
 - [Wikipedia: Volfied](https://en.wikipedia.org/wiki/Volfied) — 80 %, бос і дрібні вороги, що гинуть всередині, сірі ящики (швидкість/зброя), вбивство боса.
-- YouTube: пошук «xonix dos gameplay», «qix arcade gameplay», «volfied arcade gameplay».
+- ⭐ [Оригінальний Xonix для DOS у браузері](https://www.xtcabandonware.com/game/play/1066/xonix-v10--v22).
 
 ## Непевне
 - (?) Xonix: ціль 75 %, таймер, кількість життів, +1 мʼяч з кожним рівнем, поведінка при дотику до власного сліду — з памʼяті; uk-Wikipedia цього не каже, пошуковий ліміт вичерпано.
-- (?) Qix з двома Qix: чи заливається менша область, коли обидва в різних, — не перевірено (там рівень просто закінчується).
 - (?) Volfied: конкретний список підсилень (лазер, щит, зупинка часу тощо) і таймер — Wikipedia називає лише «швидкість або зброю».
 - (?) Чи зникає слід після смерті в Xonix і де респавн гравця.

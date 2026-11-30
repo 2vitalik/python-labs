@@ -1,0 +1,5 @@
+картка	гра	дослівний доказ із файлу гри поза шапкою
+restart-level	hidden-deduction/minesweeper	Restart повторює ту саму дошку
+restart-level	push-slide/sokoban	`restart-level`: фактично замінюють «поразку»
+hot-seat	chess-abstract/chess	гра з другом за одним пристроєм
+hot-seat	maze-arcade/pac-man	у кожного свій лабіринт зі станом точок

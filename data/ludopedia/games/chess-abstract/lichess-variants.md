@@ -14,7 +14,7 @@ axes:
 year: 2014
 platforms: [web, mobile]
 links:
-  - {kind: official, url: "https://lichess.org/variant", best: true, note: "список 8 варіантів з короткими правилами, звідти — сторінка кожного"}
+  - {kind: official, url: "https://lichess.org/variant", note: "список 8 варіантів з короткими правилами, звідти — сторінка кожного"}
   - {kind: official, url: "https://lichess.org/variant/chess960", note: "Chess960: обмеження розстановки, рокіровка «король на туру»"}
   - {kind: official, url: "https://lichess.org/variant/crazyhouse", note: "дропи взятих фігур"}
   - {kind: official, url: "https://lichess.org/variant/atomic", note: "вибух 3×3, звʼязані королі"}
@@ -23,7 +23,7 @@ links:
   - {kind: official, url: "https://lichess.org/variant/kingOfTheHill", note: "король у центр d4/d5/e4/e5"}
   - {kind: official, url: "https://lichess.org/variant/racingKings", note: "перегони королів до 8-го ряду"}
   - {kind: official, url: "https://lichess.org/variant/threeCheck", note: "три шахи — перемога"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=lichess+variants+explained", note: "пошук; огляди варіантів"}
+  - {kind: play, url: "https://lichess.org/", best: true, note: "Грати на Lichess: створити партію та вибрати варіант"}
 stage: v1
 coverage: 60
 mechanics: [piece-move-patterns, piece-capture, no-move-into-check, check-stalemate, checkmate, reach-exit, destroy-all-enemies, blast-wave, move-timer, ai-opponent, legal-move-highlight, drag-drop-piece, game-settings, +castling, +pawn-promotion, +piece-drop, +forced-capture, +explosion-capture, +random-setup, +rule-variants, +check-counter]
@@ -50,7 +50,7 @@ date: 2026-11-02
 | Crazyhouse | — | кишеня на сторону | взята фігура міняє колір і йде в кишеню взявшого; хід = рух **або** дроп з кишені на порожню клітину; пішака не можна ставити на 1/8 ряд; перетворений пішак після взяття → пішак у кишеню; дроп із шахом і матом дозволено |
 | Antichess | — | король не королівський | взяття обовʼязкове (вибір серед взяттів вільний); шаху нема, рокіровки нема; перетворення і в короля; перемога — втратити всі фігури або отримати пат |
 | Atomic | — | радіус 1 | кожне взяття — вибух: зникають фігура, що бʼє, взята і всі не-пішаки в 8 сусідніх клітинах; король не може бити; не можна підірвати свого короля; королі поруч — «звʼязані», шахи не діють |
-| Horde | — | білі: 36 пішаків, без короля | пішаки на 1-му ряду теж мають подвійний крок (але en passant по такому не можна); чорні виграють, знищивши всіх пішаків (включно з перетвореними), білі — матом |
+| Horde | — | білі: 36 пішаків на рядах 1–4 та b5, c5, f5, g5, без короля | пішаки на 1-му ряду теж мають подвійний крок (але en passant по такому не можна); чорні виграють, знищивши всіх пішаків (включно з перетвореними), білі — матом |
 | King of the Hill | zone | d4, d5, e4, e5 | легальний хід короля в центр = перемога; мат теж виграє |
 | Racing Kings | — | без пішаків | обидві армії на 1–2 рядах; давати шах і ходити під шах заборонено; перший король на 8-му ряду виграє; якщо чорні відповідають тим самим одразу — нічия |
 | Three-check | — | лічильник 0–3 на сторону | третій легальний шах = перемога; подвійний шах = 1; мат теж виграє |
@@ -82,7 +82,7 @@ date: 2026-11-02
 - `game-screen`: як у шахах + `pocket` (Crazyhouse — фігури з лічильниками біля годинника кожної сторони), `check-counter` (Three-check — «+2» біля імені), назва варіанта над дошкою з посиланням на правила.
 - `help-window`: сторінка `/variant/<name>` з правилами й прикладами-діаграмами.
 - `leaderboard`: топ гравців кожного варіанта; `profile-window` — рейтинг за кожним варіантом окремо.
-- `analysis-board` з варіантом (рушій Fairy-Stockfish/мультиваріантний (?)).
+- `analysis-board` з варіантом (для серверного аналізу — Fairy-Stockfish).
 - Переходи: main-menu → Create a game → variant-select → lobby/пошук → game-screen → end-screen.
 
 ## Фічі поза полем
@@ -130,7 +130,7 @@ date: 2026-11-02
 - `+axis:win-condition` — значення: checkmate · royal-capture · lose-all · zone · race · n-checks; корисна для всіх абстрактних ігор.
 
 ## Джерела
-- ⭐ [Lichess: variants](https://lichess.org/variant) — список 8 варіантів з однорядковими правилами.
+- [Lichess: variants](https://lichess.org/variant) — список 8 варіантів з однорядковими правилами.
 - [Chess960](https://lichess.org/variant/chess960) — обмеження розстановки, рокіровка ходом короля на туру.
 - [Crazyhouse](https://lichess.org/variant/crazyhouse) — кишеня, дропи, заборона пішака на 1/8 ряд, перетворений → пішак.
 - [Atomic](https://lichess.org/variant/atomic) — вибух, пішаки не вибухають, звʼязані королі, пріоритет вибуху над шахом.
@@ -139,10 +139,9 @@ date: 2026-11-02
 - [King of the Hill](https://lichess.org/variant/kingOfTheHill) — центр d4/d5/e4/e5.
 - [Racing Kings](https://lichess.org/variant/racingKings) — заборона шахів, нічия при відповіді чорних.
 - [Three-check](https://lichess.org/variant/threeCheck) — третій шах, подвійний = один.
-- YouTube: пошук «lichess variants explained».
+- ⭐ [Грати на Lichess: створити партію та вибрати варіант](https://lichess.org/).
 
 ## Непевне
-- (?) Точні стартові позиції Horde (32 пішаки на 1–4 рядах + 4 на 5-му) і Racing Kings (обидві армії на рядах 1–2) — з памʼяті FEN, на сторінках лише картинки.
-- (?) Drop-premove у Crazyhouse, номер позиції 960 в інтерфейсі, рушій аналізу варіантів — з памʼяті.
+- (?) Drop-premove у Crazyhouse, номер позиції 960 в інтерфейсі — з памʼяті.
 - (?) Як Lichess обробляє пат у Horde/Racing Kings — не перевірено.
 - `year: 2014` — умовно (варіанти на Lichess зʼявлялися поступово з 2014-го (?)).

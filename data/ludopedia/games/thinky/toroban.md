@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://steamcommunity.com/app/1961850/reviews/?browsefilter=toprated&l=english", note: "відгуки: offset-блоки, регіони, злипання торо одного кольору, рестарт як частина розвʼязку, інвертований світ"}
   - {kind: other, url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1961850&count=15&maxlength=4000", note: "новини Steam: Floating Toros (2026), меню рестартів, сітка G, кнопки регіонів/кольору, портали"}
   - {kind: other, url: "https://ayebear.com/", note: "сайт автора (Eric Hebert): Toroban — проєкт з 2019"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Toroban+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://steamcommunity.com/id/chaotic_iak/recommended/1961850/", note: "Огляд гравця про межі, блоки й ворота"}
 stage: v1
 coverage: 50
 mechanics: [move-4dir, keyboard-controls, push-object, impassable-cells, wrap-edges, button-toggle, stick-together, teleport, reach-exit, undo-redo, redo, restart-level, +open-world-puzzles, field-scaling, achievements-window, stats-window, save-progress, +offset-wrap, +infinite-tiling-view, +region-transfer, +multi-agent-sync, +restart-as-move, +float-state, +inverted-world, +collectible-secrets]
@@ -38,7 +38,7 @@ date: 2026-11-09
 - Квадратна сітка-тор (`wrap-edges`); склейка може бути **зі зсувом**: offset-блоки X/Y міняють вирівнювання (відгук: зсув на 8 на полі шириною 11, повторений 6 разів, дає зсув 4).
 - 2.5D, мальована графіка; зум камери (у меню — керування зумом); зум «за межу» перемикає інвертований світ.
 - Покроково; анімація переходу через край повільна (відгук).
-- Оверворлд нелінійний: біоми Grass (туторіал), Ruins (регіони), Snow (offset), Fall (кілька торо), Desert (комбінації), Cosmic (механіки оверворлду в пазлах). На старті 270 пазлів (Steam), ~27 год (відгук).
+- Оверворлд нелінійний: біоми Grass (туторіал), Ruins (регіони), Snow (offset), Fall (один гравець керує кількома торо), Desert (комбінації), Cosmic (механіки оверворлду в пазлах). На старті 270 пазлів (Steam), ~27 год (відгук).
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -126,11 +126,10 @@ date: 2026-11-09
 - [Відгуки Steam](https://steamcommunity.com/app/1961850/reviews/?browsefilter=toprated&l=english) — offset-арифметика, регіони, злипання однокольорових торо, рестарт як частина розвʼязку, інвертований світ через зум, 37 блоків у хаб, Cosmic-портали й паралельні версії рівня.
 - [Новини Steam (API)](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1961850&count=15&maxlength=4000) — Floating Toros (10.06.2026), меню рестартів, сітка G, повідомлення порталів і регіонів.
 - [ayebear.com](https://ayebear.com/) — автор, проєкт з 2019.
-- YouTube: пошук «Toroban gameplay».
+- [Огляд гравця про межі, блоки й ворота](https://steamcommunity.com/id/chaotic_iak/recommended/1961850/).
 
 ## Непевне
 - (?) Точна умова розвʼязання пазла: блоки на кнопках, торо на цілі чи відчинені ворота.
 - (?) Як діють кнопки кольору й обертові блоки.
 - (?) Чи блок, обійшовши тор, може впертися в самого штовхача (логічно, але не підтверджено).
-- (?) Що означає «multiplayer» у новинах (кілька торо чи локальна гра вдвох); Steam перелічує лише Single-player.
 - (?) Cosmic: «паралельні світи» — перемикання між двома версіями рівня; деталі відсутні.

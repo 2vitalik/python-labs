@@ -20,7 +20,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/1291340/Townscaper/", note: "сторінка в Steam"}
   - {kind: play, url: "https://oskarstalberg.com/Townscaper/", note: "WebGL-збірка автора (ранній прототип; не на мобільних)"}
   - {kind: other, url: "https://sketchpunklabs.github.io/irregular_grid", note: "відтворення нерівної квадової сітки (третя сторона)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Organic+Towns+from+Square+Tiles+Oskar+Stalberg", note: "пошук; доповідь Stålberg на IndieCade Europe 2019"}
+  - {kind: youtube, url: "https://www.youtube.com/watch?v=1hqt8JkYRdI", note: "Доповідь Оскара Столберга на IndieCade Europe 2019"}
 stage: v1
 coverage: 45
 mechanics: [cell-click, hover-highlight, editor-palette, editor-erase, editor-undo, state-as-data, field-scaling, +irregular-quad-grid, +context-tile-rules, +corner-marching-tiles, +wfc-solver, +vertical-stack, +block-color, +enclosure-recipe, +ambient-critters]
@@ -72,20 +72,20 @@ date: 2026-11-02
 - Перемоги/поразки нема. Рахунку нема.
 
 ## Керування і ввід
-- Ліва кнопка (тап) по воді/грані — додати блок поточного кольору; права кнопка (довгий тап) — прибрати (?).
+- Ліва кнопка (тап) по воді/грані — додати блок поточного кольору; права кнопка — прибрати.
 - Палітра кольорів унизу: клік по кольору — поточний колір; клік блоком того ж місця іншим кольором — перефарбування (?).
 - Камера: перетягування — обертання, колесо/щипок — зум.
-- Undo/redo (?), фото-режим і зміна освітлення/часу доби (?).
+- Undo/redo, фото-режим і зміна освітлення/часу доби (?).
 
 ## Вікна, меню, HUD
-- `game-screen` — море, місто, `element-picker` (палітра кольорів), кнопки `undo-button`/`redo-button` (?), фото-режим (?).
+- `game-screen` — море, місто, `element-picker` (палітра кольорів), кнопки `undo-button`/`redo-button`, фото-режим (?).
 - `main-menu` мінімальний: продовжити, нове місто, збережені міста (?) — тип `save-slots`.
 - `settings-window` — звук, графіка (?).
 - Переходи: старт → `game-screen` одразу з останнім містом (?).
 
 ## Фічі поза полем
 - `mode-sandbox` — уся гра; нема прогресії, досягнень у грі (лише Steam).
-- `share-code` — місто кодується рядком і копіюється в буфер (?); WebGL-версія автора.
+- `share-code` — місто кодується рядком і копіюється в буфер; WebGL-версія автора.
 - `autosave`/`save-slots` (?).
 - `photo-mode` (?) — скриншоти з налаштуванням світла.
 - VR-версія (Quest, Pico) — та сама механіка в просторі.
@@ -104,7 +104,7 @@ date: 2026-11-02
 - Колір як другий шар правила (межа кольорів → огорожа) — 🌳.
 
 ## Мапа на каталог
-- Є: `cell-click` (додати/прибрати) · `hover-highlight` (привид блока під курсором) · `editor-palette` (кольори) · `editor-erase` · `editor-undo` (?) · `state-as-data` (місто = множина комірок + кольори) · `field-scaling` (камера, зум).
+- Є: `cell-click` (додати/прибрати) · `hover-highlight` (привид блока під курсором) · `editor-palette` (кольори) · `editor-erase` · `editor-undo` · `state-as-data` (місто = множина комірок + кольори) · `field-scaling` (камера, зум).
 - **Нема** → пропозиції карток:
   - `+irregular-quad-grid` «Нерівна квадова сітка» · levels/generation · 🥇 · слоти {base: hex, relax_steps}.
   - `+context-tile-rules` «Вигляд клітини за сусідами (автотайл)» · interface/graphics · 🥉 · слоти {mask: 4|8|corner} — дорослий родич `+sideload` (Factorio) і `+edge-matching` (Dorfromantik).
@@ -132,10 +132,10 @@ date: 2026-11-02
 - [Steam](https://store.steampowered.com/app/1291340/Townscaper/) — «Instant town building toy».
 - [WebGL-збірка автора](https://oskarstalberg.com/Townscaper/) — браузерна версія (не на мобільних).
 - [Irregular grid (sketchpunklabs)](https://sketchpunklabs.github.io/irregular_grid) — відтворення алгоритму сітки.
-- YouTube: пошук «Organic Towns from Square Tiles Oskar Stalberg» — доповідь автора.
+- [Доповідь Оскара Столберга на IndieCade Europe 2019](https://www.youtube.com/watch?v=1hqt8JkYRdI).
 
 ## Непевне
 - (?) Точні умови арки, сходів, балкона й паль — виведено з опису «залежно від розташування блоків»; джерела не дають правил явно.
 - (?) Скільки сусідів у квада біля «вузлів» колишнього гексагона (у статті сітка то «трикутна», то «квадова»).
-- (?) Керування (права кнопка = прибрати, перефарбування кліком), undo/redo, фото-режим, збереження й обмін містом рядком — з памʼяті, не перевірено на сторінці.
+- (?) Перефарбування кліком, видалення довгим дотиком і можливості фоторежиму.
 - (?) Чи має сітка видиму межу і яка максимальна висота стовпця.

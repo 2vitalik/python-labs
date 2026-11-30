@@ -19,7 +19,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/w/index.php?title=Crazy_Arcade&oldid=944193703", note: "версія статті 2020: режими (Hedgehog, Catch the Leader, Combo, Time Bomb, Monster, Zombie, Boss Turtle) і предмети за регіонами"}
   - {kind: wiki, url: "https://zh.wikipedia.org/wiki/泡泡堂", note: "китайська версія (Shanda): стати персонажів, перелік режимів і карт з особливими цілями"}
   - {kind: wiki, url: "https://ko.wikipedia.org/wiki/크레이지_아케이드", note: "Loduma Studio / Nexon, 800×600, клавіатура й миша, закриття 13.08.2026"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Crazy+Arcade+BnB+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://tw.beanfun.com/bnb/game6_3.htm", note: "клавіші одного і двох гравців у тайванському клієнті"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, bomb-fuse, blast-wave, destructible-blocks, in-round-upgrades, item-pickup, inventory-items, temporary-modes, touch-death, respawn, time-out, destroy-all-enemies, online-multiplayer, rating-system, lobby-window, match-setup, character-select, shop-window, keyboard-controls, +team-play, +trap-rescue-or-pop, +bomb-kick, +bomb-throw, +rideable-mount, +character-classes, +xp-level-up, +post-death-role, +hot-potato, +king-capture-win, +boss-fight, +territory-capture, +invisible-to-enemy-team]
@@ -44,7 +44,7 @@ date: 2026-11-09
 | Персонаж | player | Count (кулі), Power (радіус), Speed; профіль Normal | рух 4 напрямки, кладе кулі |
 | Водяна куля | object | власник, сила | вибухає хрестом по вертикалі й горизонталі |
 | Струмінь | hazard | довжина = Power | влучив у гравця → бульбашка |
-| Бульбашка (пастка) | container | таймер | гравець усередині безпорадний; дотик союзника — вільний, ворога — смерть |
+| Бульбашка (пастка) | container | таймер | звичайний рух заблоковано; у PopTag! можна звільнитися голкою; дотик союзника — вільний, ворога — смерть |
 | Блок | object | руйнований / ні | вода руйнує руйнований |
 | Liquid | pickup | — | струмінь +1 |
 | Water balloon | pickup | — | одночасних куль +1 |
@@ -56,12 +56,13 @@ date: 2026-11-09
 | Magpie | pickup | — | розворот напрямку або вільне розміщення куль (джерело нечітке) |
 | Green devil | pickup | — | змушує «виплюнути» зʼїдений предмет |
 | Superman | pickup | тимчасово | максимум усіх здібностей; знімається, якщо потрапив у бульбашку |
-| Spacecraft / broken spacecraft | ally | швидкість 10 | маунт; ламає блоки |
+| Spacecraft / broken spacecraft | ally | справна швидка, несправна повільна (PopTag!) | маунт; пролітає над руйнованими блоками |
 | Turtle / pirate turtle | ally | повільний | маунт |
-| Owl | ally | швидкість 5 | маунт |
+| Owl | ally | — | маунт |
 | Ghost | pickup | — | гравця не бачить інша команда |
-| Tank (Camp) | ally | швидкість 5 | маунт; стріляє кулями вперед |
+| Tank (Camp) | ally | — | маунт; стріляє кулями вперед |
 | Shark (Aqua) | ally | місткість 3 | ковтає до 3 куль і випльовує вперед |
+| Needle / Shield / Spring Shoes (PopTag!) | pickup | вживані предмети | голка звільняє з власної бульбашки, щит дає коротку невразливість, пружини дозволяють перестрибувати блоки |
 | Oxygen canister (Factory) | pickup | — | бульбашка лопає повільніше |
 | Trap (Factory) | hazard | — | ставиться між нерухомими блоками, ловить перехожих |
 | Drill (Mine) | pickup | — | ламає блоки без куль |
@@ -84,7 +85,7 @@ date: 2026-11-09
 - КОЛИ `timer(trap_ttl)` → ЯКЩО `state(player, trapped)` → ТО `custom: «бульбашка лопає»`; Oxygen canister подовжує `trap_ttl`.
 - КОЛИ `contact(player, liquid|balloon|roller)` → ТО `pickup`, `counter(power|count|speed, +1)`; ultra balloon / red devil → `set_value(power|speed, max)`.
 - КОЛИ `contact(player, balloon)` → ЯКЩО `has(player, shoes)` → ТО `push` (кулю); ЯКЩО `has(player, gloves)` і `input(throw)` → ТО `throw(balloon)`.
-- КОЛИ `contact(player, mount)` → ТО `custom: «сідає верхи»`, `speed(player, mount_speed)`; spacecraft/drill: КОЛИ `contact(player, block)` → ТО `disappear_b`.
+- КОЛИ `contact(player, mount)` → ТО `custom: «сідає верхи»`, `speed(player, mount_speed)`; drill: КОЛИ `contact(player, block)` → ТО `disappear_b`.
 - Tank: КОЛИ `input(fire)` → ЯКЩО `custom: «гравець верхи на танку»` → ТО `custom: «куля летить у напрямку погляду»`.
 - Shark: КОЛИ `contact(shark, balloon)` → ЯКЩО `counter(eaten, <, 3)` → ТО `pickup`; КОЛИ `input(fire)` → ТО `custom: «виплюнути кулю вперед»`.
 - КОЛИ `contact(player, ghost)` → ТО `set_state(player, invisible_to_enemies)`.
@@ -100,7 +101,7 @@ date: 2026-11-09
 - Перемога: команда лопнула всіх суперників (Normal) або ціль карти/режиму · Поразка: уся команда в бульбашках, що лопнули · Рахунок: досвід за матч, вбивства (Combo), очки конюшини, лучі (кооп).
 
 ## Керування і ввід
-- Клавіатура (і миша в меню); стрілки — рух, окрема клавіша — куля, окрема — використати предмет (див. «Непевне»).
+- Тайванський клієнт: стрілки — рух, пробіл — водяна куля, Ctrl — предмет. Для двох за однією клавіатурою кулі ставлять лівим і правим Shift, предмети вмикають відповідними Ctrl.
 - Гравці в кімнаті — до 8 (у деяких регіонах менше; Village 10 — 6); Manner — команди рівно за кольором, Free — довільно.
 
 ## Вікна, меню, HUD
@@ -157,9 +158,8 @@ date: 2026-11-09
 - [Wikipedia KO: 크레이지 아케이드](https://ko.wikipedia.org/wiki/크레이지_아케이드) — розробник Loduma Studio, клавіатура й миша, 800×600, закриття сервісу.
 
 ## Непевне
-- (?) Клавіші: з памʼяті — стрілки, Shift — куля, Ctrl — предмет; джерела лише кажуть «клавіатура й миша».
-- (?) Needle, shield, spring — згадані як випадкові предмети зі «Stalker's Box»; що саме роблять (голка — вирватися з власної бульбашки?) — не перевірено.
 - (?) Чи падають предмети з розбитих блоків, чи вода ланцюгом підриває інші кулі, чи маунт поглинає влучання — з памʼяті, не з джерел.
 - (?) Тривалість бульбашки й ліміт часу раунду — «короткий час», чисел нема.
+- (?) Числові швидкості тарілки (раніше зазначено 10), сови й танка, а також відмінності тарілок між регіонами.
 - (?) Magpie: текст старої статті «розвертає напрям або дозволяє вільно ставити кулі» — переклад сумнівний.
 - (?) Режими 2020 року могли змінюватися до закриття у 2026.

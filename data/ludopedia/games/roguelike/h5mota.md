@@ -18,8 +18,8 @@ links:
   - {kind: play, url: "https://h5mota.com/", best: true, note: "H5魔塔广场: 2000+ веж онлайн, рейтинги за рахунком, форум, редактор без програмування"}
   - {kind: official, url: "https://github.com/ckcz123/mota-js", note: "рушій «HTML5 魔塔样板» (BSD-3): редактор, реплеї, плагіни, історія версій 2017–2023"}
   - {kind: other, url: "https://raw.githubusercontent.com/ckcz123/mota-js/master/README.md", note: "README: перевірка реплеїв бекендом, завантаження рахунку, анти-чит, мобільний редактор"}
-  - {kind: other, url: "https://raw.githubusercontent.com/ckcz123/mota-js/master/project/functions.js", note: "формула бою getDamageInfo — спільна для всіх веж"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=h5mota+%E9%AD%94%E5%A1%94", note: "пошук; проходження веж"}
+  - {kind: other, url: "https://raw.githubusercontent.com/ckcz123/mota-js/master/project/functions.js", note: "базова формула бою getDamageInfo у шаблоні"}
+  - {kind: official, url: "https://h5mota.com/messageNew.php", note: "Пояснення навігації та добірок H5魔塔广场"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, key-and-door, hp-damage, item-pickup, stairs-levels, save-multi-slot, save-autosave, replay, replay-window, leaderboard, rating-system, in-game-editor, editor-palette, editor-draw-tools, editor-undo, editor-playtest, level-exchange, level-bank, level-metadata, difficulty-levels, state-as-data, logic-render-split, keyboard-controls, cell-click, path-preview, codex-window, +deterministic-combat, +damage-preview, +replay-verified-score, +event-scripting, +plugin-api, +anti-cheat-upload]
@@ -34,7 +34,7 @@ date: 2026-11-09
 H5魔塔广场 (h5mota.com) — сайт, де живе китайська спільнота «魔塔» (Magic Tower, див. [magic-tower](magic-tower.md)): **понад 2000 веж**, кожну можна грати в браузері без завантаження. Усі вежі зроблені на одному відкритому рушії **mota-js «HTML5 魔塔样板»** (автор ckcz123 / 艾之葵), тож мають спільні правила бою, предмети, гарячі клавіші й оболонку. Для курсу це еталон не гри, а **платформи**, як [tatham-collection](../pencil-logic/tatham-collection.md): спільне ядро + дані рівня + редактор + реплей, що **перевіряє рекорд на сервері**. Рейтинг вежі — рахунок (зазвичай HP наприкінці), і він чесний лише тому, що бій детермінований.
 
 ## Поле і час
-- Кожна вежа — набір поверхів-сіток (класика 13×13 з рамкою (?)); з V2.7 (2020) рушій тримає великі карти до 128×128, з V2.9 — прямокутні види.
+- Кожна вежа — набір поверхів-сіток (документація, зокрема, показує мапу 13×13); з V2.7 (2020) рушій тримає великі карти до 128×128, з V2.9 — прямокутні види.
 - Шари клітини: підлога/стіна · обʼєкт (монстр, двері, предмет, NPC) · подія (скрипт на клітині); рушій має плагін «п'ять шарів» (2020).
 - Покроково; вороги стоять (за замовчуванням), хід = крок героя; `random: none` у рушії — бій за формулою.
 - Корпус веж різнорідний: класичні вежі-ресурсні пазли, сюжетні, «змагальні» вежі на рахунок; частина веж змінює правила плагінами.
@@ -58,7 +58,7 @@ H5魔塔广场 (h5mota.com) — сайт, де живе китайська сп�
 ## Правила (КОЛИ → ЯКЩО → ТО)
 Правила бою/ключів — як у [magic-tower](magic-tower.md). Тут — правила платформи.
 - КОЛИ `input(dir)` → ЯКЩО `free(cell)` → ТО `move(hero, dir)`.
-- КОЛИ `contact(hero, monster)` → ТО `custom: «бій за формулою getDamageInfo»`, `damage(hero, n)`; ЯКЩО `hp_zero(hero)` → `lose`.
+- КОЛИ `contact(hero, monster)` → ТО `custom: «бій за формулою getDamageInfo цього шаблону або авторськими правилами вежі»`, `damage(hero, n)`; ЯКЩО `hp_zero(hero)` → `lose`.
 - КОЛИ `contact(hero, door)` → ЯКЩО `has(hero, key)` → ТО `take(hero, key)`, `disappear(door)`; інакше `block`.
 - КОЛИ `enter(hero, event_cell)` → ТО `custom: «виконати скрипт події»` (діалог, `spawn`, `set_cell`, вибір).
 - КОЛИ `input(action)` → ТО `custom: «дописати дію в реплей»`.
@@ -102,7 +102,7 @@ H5魔塔广场 (h5mota.com) — сайт, де живе китайська сп�
 - Редактор подій на клітинах (діалог, засідка, відкриття) з малою мовою команд — 🥈.
 - Плагін-API: вежа міняє правила без форку рушія — 🥇.
 - Анти-чит: обрізання HP, блок завантаження з відкритою консоллю, анонім = мінімум — 🌳 (корисний урок, чому клієнту не можна довіряти).
-- Каталог веж із рейтингами, автором і складністю — 🥉 (бекенд + фільтри).
+- Каталог веж із добірками за оновленням, популярністю та кількістю гравців, з автором і складністю — 🥉 (бекенд + фільтри).
 
 ## Мапа на каталог
 - Є: `move-4dir` · `key-and-door` · `hp-damage` · `item-pickup` · `stairs-levels` · `save-multi-slot` + `save-autosave` · `replay` + `replay-window` · `leaderboard` · `rating-system` · `in-game-editor` + `editor-palette` + `editor-draw-tools` + `editor-undo` + `editor-playtest` · `level-exchange` (публікація) · `level-bank` (2000+ веж) · `level-metadata` · `difficulty-levels` · `state-as-data` · `logic-render-split` · `keyboard-controls` · `cell-click` · `path-preview` (автошлях) · `codex-window`.
@@ -132,7 +132,7 @@ H5魔塔广场 (h5mota.com) — сайт, де живе китайська сп�
 
 ## Непевне
 - (?) Moegirl-стаття з черги (`zh.moegirl.org.cn/魔塔`) рендериться скриптом — текст недоступний; історію Flash-веж і термінологію спільноти не перевірено.
-- (?) Сторінка списку веж (`h5mota.com/games/`) віддала 503 — фільтри, теги, сортування каталогу не підтверджені.
-- (?) Класичний розмір поверху 13×13 (11×11 поле + рамка) — з памʼяті.
+- (?) Сторінка списку веж (`h5mota.com/games/`) віддала 503 — не перевірено ручні фільтри й теги всього каталогу.
+- (?) Чи мав конкретний класичний комплект поверхів окрему рамку довкола внутрішнього поля 11×11.
 - (?) Рік старту сайту h5mota.com; 2017 — рік V1.0 рушія (9 грудня).
 - (?) Чи всі вежі мають рейтинг, чи лише «змагальні»; формула рахунку задається автором вежі (?).

@@ -19,10 +19,10 @@ links:
   - {kind: other, url: "https://ultraboardgames.com/sumoku/variants.php", note: "Speed, Spot, Team, Solo Sumoku"}
   - {kind: other, url: "https://rulespal.com/sumoku/rulebook", note: "те саме + «extra challenge»: ключ = сума двох кидків"}
   - {kind: official, url: "https://blueorangegames.com/games/sumoku", note: "Blue Orange Games #00360: 1–8 гравців, 9+, 10–30 хв, 5 способів гри, нагороди"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=sumoku+board+game+how+to+play", note: "пошук; правила й партія"}
+  - {kind: official, url: "https://www.blueorangegames.com/webroot/img/games/rules/sumokurules.pdf", note: "Ілюстровані правила видавця"}
 stage: v1
 coverage: 65
-mechanics: [hot-seat, turn-enforcement, event-points, leftover-penalty, markup-validity, completion-detection, simultaneous-versus, mode-select, game-screen, end-screen, help-window, +hand-of-tiles, +tile-bag-draw, +connected-placement, +line-placement, +cross-word-scoring, +tile-exchange, +sum-multiple-line, +no-repeat-in-line, +dual-value-tile, +bonus-turn-full-set, +key-number-die, +spot-the-set]
+mechanics: [hot-seat, turn-enforcement, event-points, leftover-penalty, markup-validity, completion-detection, simultaneous-versus, +hand-of-tiles, +tile-bag-draw, +connected-placement, +line-placement, +cross-word-scoring, +tile-exchange, +sum-multiple-line, +no-repeat-in-line, +dual-value-tile, +bonus-turn-full-set, +key-number-die, +spot-the-set]
 proposes: ["+cond:sum_multiple", "+cond:line_length", "+trigger:claim", "+effect:refill_hand", "+ui:key-number", "+ui:line-sum-preview", "+feature:mode-speed-race", "+card:sum-multiple-line", "+card:no-repeat-in-line", "+card:dual-value-tile", "+card:bonus-turn-full-set", "+card:key-number-die", "+card:spot-the-set"]
 author: opus
 date: 2026-11-09
@@ -71,16 +71,13 @@ date: 2026-11-09
 ## Керування і ввід
 - Настільна гра: гравець викладає кілька плиток з руки за хід у лінії, оголошує суми й рахує очки; суперники перевіряють.
 - Speed/Spot — без черги: усі будують/шукають одночасно, перемога — хто перший вигукне («Sumo-go!» — старт, «Sumoku!» — фініш).
-- Цифрова версія: drag плитки з руки на сітку, клік по «6» — перемкнути на 9, кнопка «завершити хід» з підрахунком сум.
+- Для можливої цифрової адаптації: drag плитки з руки на сітку, клік по «6» — перемкнути на 9, кнопка «завершити хід» з підрахунком сум.
 
 ## Вікна, меню, HUD
-- `game-screen` (цифрова версія): спільна сітка, рука гравця (`pocket`), `key-number` (ключове число), `line-sum-preview` (сума лінії і чи кратна), `conflict-highlight` для повтору кольору, `score` усіх гравців, лічильник плиток у мішку.
-- `mode-select`: Sumoku / Speed / Spot / Team / Solo.
-- `end-screen`: рахунок мінус залишки рук.
-- `help-window`: правила ліній, кольорів, плитки 6/9.
+Настільне видання. Рахунок записують олівцем на папері.
 
 ## Фічі поза полем
-- Пʼять способів гри (`mode-select`); `custom-rules` — «extra challenge» з двома кидками.
+- Пʼять способів гри; `custom-rules` — «extra challenge» з двома кидками.
 - `mode-versus` (базова, 2–5), реал-тайм `simultaneous-versus` (Speed, 2–8), командна гонка Team (2–4 команди однаковими наборами 48 / 32 / 24 плитки), `mode-zen` Solo (1 гравець або група дітей, з таймером за бажанням).
 - Матч у Speed: до 2 перемог поспіль або 3 загалом; переможець раунду кидає кубик наступного.
 
@@ -105,7 +102,7 @@ date: 2026-11-09
 - Speed-режим: одночасна гонка, перевірка структури суперником і вибування за помилку — 🌳.
 
 ## Мапа на каталог
-- Є: `hot-seat` + `turn-enforcement` ↔ хід по колу · `event-points` ↔ сума лінії · `leftover-penalty` ↔ мінус залишок руки · `markup-validity` ↔ легальність ліній · `completion-detection` ↔ Speed «Sumoku!» · `simultaneous-versus` ↔ Speed (кожен своє поле) · `mode-select` · `game-screen` · `end-screen` · `help-window`.
+- Є: `hot-seat` + `turn-enforcement` ↔ хід по колу · `event-points` ↔ сума лінії · `leftover-penalty` ↔ мінус залишок руки · `markup-validity` ↔ легальність ліній · `completion-detection` ↔ Speed «Sumoku!» · `simultaneous-versus` ↔ Speed (кожен своє поле).
 - **Нема** → пропозиції карток:
   - `+hand-of-tiles`, `+tile-bag-draw`, `+connected-placement`, `+line-placement`, `+cross-word-scoring`, `+tile-exchange` — є в корпусі (Scrabble, Mathable, board-digital).
   - `+sum-multiple-line` «Сума лінії кратна ключовому числу» · game-logic/constraints · ☘️ · слоти {key: 3..10}.
@@ -129,11 +126,10 @@ date: 2026-11-09
 - [UltraBoardGames: Sumoku variants](https://ultraboardgames.com/sumoku/variants.php) — Speed (10 плиток, обмін 1→2, «Sumoku!»/«Tubadoku», 2 поспіль або 3), Spot (4 з 10, 16/12 плиток), Team (48/32/24), Solo (16 + по 10, без повтору чисел).
 - [RulesPal: Sumoku rulebook](https://rulespal.com/sumoku/rulebook) — те саме + «extra challenge» з двома кидками.
 - [Blue Orange Games: Sumoku](https://blueorangegames.com/games/sumoku) — 1–8 гравців, 9+, 10–30 хв, 5 способів гри, нагороди (Oppenheim Gold Seal, Parents' Choice Gold).
-- YouTube: пошук «sumoku board game how to play».
+- [Ілюстровані правила видавця](https://www.blueorangegames.com/webroot/img/games/rules/sumokurules.pdf).
 
 ## Непевне
 - (?) Числа на плитках (діапазон, скільки плиток кожного числа й кольору) — жодне з відкритих джерел не дає; лише «96 плиток, 6 кольорів».
-- (?) Рік 2010 — з черги; сторінка Blue Orange показує лише копірайт сайту «2010–2020»; автор гри не названий.
 - (?) Пас і обмін плиток у базовій грі не описані; що робить гравець без легального ходу до кінця мішка — невідомо.
 - (?) Чи всі плитки одного ходу мають лягти в одну лінію (як у Scrabble) — правила кажуть лише про три типи ходу.
 - (?) Вікна — «(цифрова версія)»: офіційної цифрової Sumoku не знайдено.

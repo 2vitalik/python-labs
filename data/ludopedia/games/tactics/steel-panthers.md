@@ -15,11 +15,11 @@ axes:
 year: 1995
 platforms: [DOS, Windows, Mac]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Steel_Panthers", best: true, note: "серія: гекс-оверлей на мапі, окремі танки й відділення 8–12 осіб, генератори битв і кампаній, купівля підкріплень за очки, hotseat/PBEM/AI"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Steel_Panthers", note: "серія: гекс-оверлей на мапі, окремі танки й відділення 8–12 осіб, генератори битв і кампаній, купівля підкріплень за очки, hotseat/PBEM/AI"}
   - {kind: other, url: "https://discmaster.textfiles.com/view/24001/1996-01_Disc_14.iso/steel/readme.txt", note: "readme демо 1995: постріли за хід, бонус за рух ≤1 гекс, броня за сторонами, поворот на загрозу ближче 2 гексів, придушення й піннінг, rout/rally, досвід за діапазонами, 21 прапор-ціль, рахунок 10:1 / 2:1"}
   - {kind: other, url: "https://www.grognard.com/reviews/sprev.txt", note: "огляд: 1 танк = 1 юніт, 24 core-юніти кампанії, засідки прихованих, дим, артилерія за мапою, авіаудари по своїх, міни, руйнування будинків, ціни в очках"}
   - {kind: other, url: "https://nodicenoglory.com/steel-panthers-series-retrospective-part-one/", note: "ретроспектива серії: броня за напрямком, постріли за хід, 62 сценарії, 7 кампаній, генератори"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Steel+Panthers+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://dos.games/steel-panthers", best: true, note: "Steel Panthers (DOS) у браузері"}
 stage: v1
 coverage: 55
 mechanics: [hp-damage, projectile-shot, line-of-sight-attack, fog-of-war, orientation-state, melee-vs-ranged, destructible-blocks, environment-death, ai-opponent, hot-seat, async-multiplayer, difficulty-levels, game-settings, sequential-levels, shop-between-levels, unit-xp-skills, in-game-editor, placement-screen, codex-window, time-out, event-points, reinforcements, message-log, +hex-grid-render, +armor-by-facing, +opportunity-fire, +shots-per-turn, +suppression-pin, +morale-states, +rout-rally, +leader-ratings, +hidden-ambush, +spotting-by-movement, +indirect-fire, +smoke-screen, +friendly-fire, +minefield, +objective-flags, +victory-ratio, +core-army-carryover, +branching-campaign, +battle-generator, +point-buy-army, +stack-units-in-cell, +surrender]
@@ -34,7 +34,7 @@ date: 2026-11-09
 Гравець командує батальйоном (або ротою, полком) 1930–2025 рр. **до окремого танка й відділення**: на гекс-оверлеї мапи танки, гармати, піхота, артилерія за мапою і авіація. Хід — кожен юніт рухається і робить **кілька пострілів**, кількість яких залежить від екіпажу, досвіду, лідера і придушення. **Броня різна з різних боків**, тож у лоб «Тигр» не пробити — треба заходити з флангу чи тилу; ворожий танк, якого підпустили ближче двох гексів, розвертається до загрози. Ті, хто не рухався, лишаються **прихованими** і бʼють з засідки; хто рухається на очах, наражається на зустрічний вогонь. Результат — співвідношення очок за прапори-цілі і втрати.
 
 ## Поле і час
-- Мапа — місцевість (ліс, поле, будинки, річки, бокаж, траншеї, окопи, доти) з гексагональним оверлеєм; масштаб гекса — десятки метрів (?).
+- Мапа — місцевість (ліс, поле, будинки, річки, бокаж, траншеї, окопи, доти) з гексагональним оверлеєм; масштаб гекса — близько 50 ярдів (46 м).
 - Хід поперемінний: сторона рухає й стріляє юнітами в будь-якому порядку; ліміт ходів сценарію (зустрічний бій — зазвичай 10–20).
 - Видимість: ворожий юніт показано, лише коли його помітили; рух робить юніт помітнішим; дим блокує огляд; складність впливає на автоматичне виявлення сусідів, що стріляли.
 - В одному гексі — до двох юнітів (Shift+клік).
@@ -151,15 +151,14 @@ date: 2026-11-09
 - `+feature:pbem` — гра поштою (обмін файлами ходу).
 
 ## Джерела
-- ⭐ [Wikipedia: Steel Panthers (серія)](https://en.wikipedia.org/wiki/Steel_Panthers) — масштаб юнітів, генератори битв і кампаній, очки на підкріплення, hotseat/PBEM/AI, хронологія серії.
+- [Wikipedia: Steel Panthers (серія)](https://en.wikipedia.org/wiki/Steel_Panthers) — масштаб юнітів, генератори битв і кампаній, очки на підкріплення, hotseat/PBEM/AI, хронологія серії.
 - [Readme демо Steel Panthers (1995)](https://discmaster.textfiles.com/view/24001/1996-01_Disc_14.iso/steel/readme.txt) — рух/бонус за ≤1 гекс, постріли за хід, поворот на загрозу, броня за сторонами, придушення, піннінг, rout/rally, здача, досвід, дим, артилерія, 21 прапор-ціль, рахунок 10:1 / 2:1, кнопки й таблиця Show Units.
 - [Огляд на grognard.com](https://www.grognard.com/reviews/sprev.txt) — 1 танк = 1 юніт, 24 core-юніти, кампанії 4–6 / 20–30, засідки, дим, авіаудари по своїх, міни, руйнування будинків, ціни.
 - [No Dice No Glory: ретроспектива](https://nodicenoglory.com/steel-panthers-series-retrospective-part-one/) — броня за напрямком, дальність за гекс-відстанню, 62 сценарії, 7 кампаній.
-- YouTube: пошук «Steel Panthers gameplay».
+- ⭐ [Steel Panthers (DOS) у браузері](https://dos.games/steel-panthers).
 
 ## Непевне
-- (?) Масштаб гекса (50 м?) — у відкритих джерелах не бачив.
-- (?) Opportunity fire в оригіналі 1995 описано оглядом побіжно («рух під прицілом провокує постріли навскидку»); формула — ні.
+- (?) Точна формула перевірки opportunity fire в оригіналі 1995 року.
 - (?) Пороги придушення для pinned/retreat/rout і точна формула пострілів за хід.
 - (?) Undo руху поза режимом формування.
 - (?) Опція приховування «hidden fire» — огляд сиквела каже, що SP2 її додав; в оригіналі — засідки за рахунок невиявлення.

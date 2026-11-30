@@ -7,7 +7,7 @@ also: []
 klass: figure
 axes:
   field: square
-  time: turn
+  time: realtime
   opponent: ai
   info: full
   random: runtime
@@ -15,9 +15,9 @@ axes:
 year: 1983
 platforms: [Sharp X1, MSX, PC-8801, PC-9801, FM-7, PC-6001mkII, Famicom]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Bokosuka_Wars", best: true, note: "суть, типи юнітів, групове керування, бій за різницею сил, ворота, стіни на 500–200 м, смертельні клітини, порти"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Bokosuka_Wars", note: "суть, типи юнітів, групове керування, бій за різницею сил, ворота, стіни на 500–200 м, смертельні клітини, порти"}
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/ボコスカウォーズ", note: "сили юнітів і ворогів, 3 перемоги → підвищення, +10 за перемогу, 4 групи керування, чаклун і фантоми, 5 кіл, відмінності FC"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Bokosuka+Wars+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://gbaemulator.net/games/bokosuka_wars_japan", best: true, note: "Bokosuka Wars для Famicom у браузері"}
 stage: v1
 coverage: 60
 mechanics: [move-by-input, destructible-blocks, environment-death, player-death, unit-xp-skills, spawner-entity, respawn, sequential-levels, progress-acceleration, game-screen, +move-group, +group-select-toggle, +battle-by-strength-odds, +winner-gains-power, +back-attack-bonus, +rescue-prisoners, +role-specific-breakers, +leader-death-lose, +capture-leader-win, +loop-difficulty]
@@ -33,7 +33,7 @@ date: 2026-11-09
 
 ## Поле і час
 - Горизонтально прокручуване поле з клітин; позначки відстані в метрах (стіни на 500, 400, 300 і 200 м; у Famicom-версії старт на 597 м).
-- Час: EN Wikipedia називає поле real-time, JA Wikipedia — навпаки: вороги не атакують, доки гравець не діє, система близька до покрокової. Тому `time: turn` — тік = дія гравця.
+- Час: у Famicom-версії персонажі рухаються в реальному часі. Сутичка починається, коли гравець веде союзника на клітину ворога.
 - Поле видно повністю в межах екрана; перешкоди — дерева, скелі, межі володінь, вʼязниці.
 - 5 «кіл»: пройдене коло — наступне з сильнішими ворогами (+10 сили за коло, до 5-го).
 
@@ -120,13 +120,12 @@ date: 2026-11-09
 - `+axis:control:group-select` — значення осі `control`: ввід адресовано групі за типом.
 
 ## Джерела
-- ⭐ [Wikipedia: Bokosuka Wars](https://en.wikipedia.org/wiki/Bokosuka_Wars) — суть, король/лицар/пішак, групове керування, бій за різницею сил, ворота, стіни, смертельні клітини, порти, спадщина.
+- [Wikipedia: Bokosuka Wars](https://en.wikipedia.org/wiki/Bokosuka_Wars) — суть, король/лицар/пішак, групове керування, бій за різницею сил, ворота, стіни, смертельні клітини, порти, спадщина.
 - [Wikipedia JA: ボコスカウォーズ](https://ja.wikipedia.org/wiki/ボコスカウォーズ) — сили всіх юнітів і ворогів, +10 за перемогу, 3 перемоги → підвищення, 4 групи, чаклун і фантоми, кола, відмінності версій, «близько до покрокової».
-- YouTube: пошук «Bokosuka Wars gameplay».
+- ⭐ [Bokosuka Wars для Famicom у браузері](https://gbaemulator.net/games/bokosuka_wars_japan).
 
 ## Непевне
 - (?) Рік: EN — X1 1983 (перемога в конкурсі ASCII); JA — продаж X1-версії від ASCII у березні 1984.
-- (?) Real-time чи покроково: EN і JA Wikipedia суперечать; обрано `turn` за JA.
 - (?) Бонус атаки зі спини — у JA лише «кажуть, що» (とされています).
 - (?) Важкі юніти: JA сама собі суперечить (важкий солдат 140 чи 30+80; важкий лицар 260 чи 150+80).
 - (?) Умова кінця гри: EN — перемога над Огересом; JA — 5 кіл.

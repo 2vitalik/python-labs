@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Mega_Man_Star_Force", best: true, note: "SF1: сітка 3×5 з виглядом з-за спини, рух лише вліво-вправо рядом, Custom Gauge, класи карт, Brother Band, версії Pegasus/Leo/Dragon"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Mega_Man_Star_Force_2", note: "SF2: щит і самонавідні атаки, бастер, Star Cards, Tribe On / Double Tribe / Tribe King, Link Power і здібності"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Mega_Man_Star_Force_3", note: "SF3: 6 карт на Custom Screen, вибір за розташуванням і кольором, Dimming-карти, Galaxy Advance, коло елементів, Noise 50/100/200 %, фінальна форма на 3 ходи, White Cards"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Mega+Man+Star+Force+battle+gameplay", note: "пошук; бої"}
+  - {kind: official, url: "https://static.capcom.com/megaman/starforce/MMSF_PEGASUS_manual.pdf", note: "Інструкція Capcom: Custom Screen та бій"}
 stage: v1
 coverage: 55
 mechanics: [hp-damage, shoot-forward, line-of-sight-attack, temporary-modes, status-effects, player-death, save-game, codex-window, game-screen, online-multiplayer, +deck-draw, +lane-dodge-row, +behind-view-grid, +lock-on-dash, +shield-block, +charge-shot, +hand-select-by-layout, +program-advance, +damage-type-wheel, +form-change, +noise-meter, +folder-limits, +random-encounter, +friend-link-bonus, +physical-code-cards]
@@ -59,7 +59,7 @@ date: 2026-11-09
 - КОЛИ `input(buster)` → ТО `custom: «постріл уздовж смуги; утримання — швидкий вогонь»`; КОЛИ `custom: «заряд»` → ТО `damage(enemy, charged)`.
 - КОЛИ `input(shield)` → ТО `set_state(megaman, shield, dur)` — атака блокується (SF2+).
 - КОЛИ `custom: «використано lock-on карту»` → ТО `move(megaman, target_front)`, `damage(target, n)`, `move(megaman, home_row)`.
-- КОЛИ `custom: «trigger gauge_full»` → ТО `custom: «можна відкрити Custom Screen; бій на паузі»`, `custom: «effect draw_card: випадкові карти з папки (SF3 — 6)»`.
+- КОЛИ `custom: «trigger gauge_full»` → ТО `custom: «можна відкрити Custom Screen; бій на паузі»`, `custom: «effect draw_card: шість випадкових карт з папки (SF1–3)»`.
 - КОЛИ `input(select, card)` → ЯКЩО `custom: «cond card_layout: дозволено розташуванням на екрані (і кольором — SF3)»` or `custom: «Dimming-карта»` → ТО `custom: «карта в чергу»`; інакше `block`.
 - КОЛИ `input(ok)` → ЯКЩО `custom: «3 карти рецепта в заданому порядку»` → ТО `merge(cards → galaxy_advance)` (SF3; у SF1 — комбінації за розташуванням).
 - КОЛИ `contact(attack, enemy)` → ЯКЩО `custom: «елемент атаки сильний проти цілі (Heat→Aqua→Elec→Wood→Heat)»` → ТО `damage(enemy, ×2)`; у PvP SF3 — `set_value(noise, 0)` замість ×2.
@@ -74,7 +74,7 @@ date: 2026-11-09
 
 ## Керування і ввід
 - Хрестовина вліво/вправо — зміна клітини ряду; кнопки — бастер (утримання — заряд/швидкий вогонь), використати карту, щит (SF2+).
-- Custom Screen — вибір карт курсором за правилом розташування (SF3 — ще й кольору); SF3: тач-екран для White Cards (ввести код послідовністю торкань).
+- Custom Screen — у SF1 можна поєднувати однакові карти або карти з одного стовпця; білі карти сумісні з будь-якими. У SF3 при виборі також важливий колір; SF3: тач-екран для White Cards (ввести код послідовністю торкань).
 - Поза боєм — прямий рух Geo/Мегамена; Transer — меню (папка, Brother Band, пошта).
 
 ## Вікна, меню, HUD
@@ -129,11 +129,10 @@ date: 2026-11-09
 - ⭐ [Wikipedia: Mega Man Star Force](https://en.wikipedia.org/wiki/Mega_Man_Star_Force) — сітка 3×5, вид з-за спини, рух лише вліво-вправо рядом, Custom Gauge, класи й елементи, улюблені карти, Brother Band, версії, Legacy Collection (2026).
 - [Wikipedia: Star Force 2](https://en.wikipedia.org/wiki/Mega_Man_Star_Force_2) — щит, бастер, Star Cards, Tribe On / Double Tribe / Tribe King, Link Power.
 - [Wikipedia: Star Force 3](https://en.wikipedia.org/wiki/Mega_Man_Star_Force_3) — 6 карт, правило розташування й кольору, Dimming, Galaxy Advance, коло елементів, Noise, Meteor Server, White Cards, відмінності версій.
-- YouTube: [пошук «Mega Man Star Force battle gameplay»](https://www.youtube.com/results?search_query=Mega+Man+Star+Force+battle+gameplay).
+- [Інструкція Capcom: Custom Screen та бій](https://static.capcom.com/megaman/starforce/MMSF_PEGASUS_manual.pdf).
 
 ## Непевне
 - (?) Орієнтація 3×5: Wikipedia каже «3-by-5 grid» і рух «left to right in one row»; що ряд героя має 3 клітини, а 5 — глибина, — з памʼяті.
-- (?) Точне правило вибору карт за розташуванням у SF1 (стовпець? сусідні?) — у джерелах лише «залежить від розташування на екрані».
-- (?) Кількість карт на Custom Screen у SF1–2 і чи бої у Wave World — випадкові зустрічі на кроці (як у MMBN) — не перевірено.
+- (?) Чи бої у Wave World — випадкові зустрічі на кроці (як у MMBN) — не перевірено.
 - (?) «≥ 100 % Noise — бій закінчується з випадковою картою» — формулювання Wikipedia неоднозначне (ймовірно, нагорода наприкінці бою).
 - (?) Механіка lock-on (підхід і повернення) — з опису «Mega (Lock-on) Attack» і «briefly jump into the enemies' side»; деталі не перевірено.

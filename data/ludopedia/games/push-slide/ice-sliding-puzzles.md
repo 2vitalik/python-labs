@@ -14,13 +14,13 @@ axes:
 year: 2005
 platforms: [PC, web, mobile, GB/GBA (Pokémon-лід)]
 links:
-  - {kind: other, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/inertia.html", best: true, note: "довідка Inertia: кулька, стіни, стопи, самоцвіти, міни, 8 напрямків, Solve зі стрілкою, undo після смерті"}
-  - {kind: play, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/inertia.html", note: "грати в браузері"}
+  - {kind: other, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/inertia.html", note: "довідка Inertia: кулька, стіни, стопи, самоцвіти, міни, 8 напрямків, Solve зі стрілкою, undo після смерті"}
+  - {kind: play, best: true, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/inertia.html", note: "грати в браузері"}
   - {kind: official, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/", note: "Simon Tatham's Portable Puzzle Collection"}
   - {kind: other, url: "https://raw.githubusercontent.com/ghewgill/puzzles/master/inertia.c", note: "код (дзеркало): генератор (стіни/стопи/міни по 1/5), самоцвіти лише на «петлях» зі старту, солвер як TSP-вставка"}
   - {kind: other, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/common.html", note: "спільні дії: undo/redo, Solve, game ID"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=ice+sliding+puzzle+game", note: "пошук; жанр льодових пазлів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Simon+Tatham+Inertia+puzzle", note: "пошук; Inertia"}
+  - {kind: other, url: "https://puzzlegenome.org/en/games/inertia/", note: "Розбір траєкторії та зупинок кулі"}
+  - {kind: other, url: "https://fredygames.com/games/sgt-inertia/", note: "Пояснення керування та підказок"}
 stage: v1
 coverage: 80
 mechanics: [inertia-slide, move-8dir, move-4dir, keyboard-controls, cell-click, impassable-cells, item-pickup, collect-all, touch-death, reach-exit, reachability-check, level-solver, unsolvable-states, game-settings, field-size-picker, goal-counter, completion-detection, property-tests, save-game, +undo-redo, +undo-after-death, +solve-into-undo, +seed-share, +state-string, +hint-move, +stop-on-entity, +stop-cell, +diagonal-gap-pass, +loop-gem-generation, +stop-graph]
@@ -35,7 +35,7 @@ date: 2026-11-02
 Жанр головоломок, де аватар **не може зупинитися з власної волі**: обраний напрямок означає ковзання, доки щось не зупинить — стіна, спецклітина-стоп чи інша сутність. Тому позиції, де можна стояти, — лише «точки упору», і рівень перетворюється на граф переходів між ними. Еталон — **Inertia** з колекції Simon Tatham: кулька у 8 напрямках, самоцвіти збираються на льоту, міни вбивають, стопи — безпечні зупинки; генератор гарантує, що кожен самоцвіт досяжний. Файл описує Inertia повно, а жанрові родичі — посиланнями на вже описані ігри.
 
 ## Поле і час
-- Квадратна сітка W×H (Tatham — налаштовується, пресети 10×8 тощо (?)); межа поля діє як стіна.
+- Квадратна сітка W×H (Tatham — налаштовується, стандартне поле 10×8); межа поля діє як стіна.
 - Один шар клітин: порожньо / стіна / стоп / міна / самоцвіт; поверх — кулька. Поле видно цілком.
 - Хід = одне ковзання (будь-якої довжини); світ без вводу не змінюється (`static`). Inertia рухається у **8 напрямках**, більшість інших льодових пазлів — у 4.
 
@@ -75,7 +75,7 @@ date: 2026-11-02
 - `settings-window` (Type → Custom…): Width, Height; пресети розмірів у меню Type.
 - `custom-window` «Specific / Random Seed» — ID пазла; save/load у файл.
 - `help-window`, `about-window`; окремого `end-screen` нема (флеш + статус).
-- Переходи: Game → New → game-screen; Solve → стрілки на game-screen (без зміни стану — на відміну від інших пазлів Tatham (?)).
+- Переходи: Game → New → game-screen; Solve → стрілка на game-screen; Space виконує вказаний хід.
 
 ## Фічі поза полем
 - `undo` ∞ / `redo` через усю сесію, зокрема **undo після смерті** з лічильником смертей (`+undo-after-death`).
@@ -124,15 +124,14 @@ date: 2026-11-02
 - `+axis:stop-rule` — що зупиняє ковзання (спільна вісь з klotski.md).
 
 ## Джерела
-- ⭐ [Tatham: Inertia (довідка)](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/inertia.html) — повні правила, 8 напрямків, діагональна щілина, стопи, міни після останнього самоцвіту, Solve зі стрілкою, undo після смерті з лічильником.
-- [Inertia у браузері](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/inertia.html).
+- [Tatham: Inertia (довідка)](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/inertia.html) — повні правила, 8 напрямків, діагональна щілина, стопи, міни після останнього самоцвіту, Solve зі стрілкою, undo після смерті з лічильником.
+- ⭐ [Inertia у браузері](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/inertia.html).
 - [Код inertia.c (дзеркало ghewgill/puzzles)](https://raw.githubusercontent.com/ghewgill/puzzles/master/inertia.c) — генератор (частки 1/5, POSSGEM на петлях, BFS-відсів), солвер як TSP-вставка, статус-рядок.
 - [Tatham: спільні дії](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/common.html) — undo/redo на всю сесію, Solve як крок історії, game ID.
 - [Simon Tatham's Portable Puzzle Collection](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/) — «Collect all the gems without running into any of the mines».
-- YouTube: пошуки «ice sliding puzzle game», «Simon Tatham Inertia puzzle».
+- [Розбір траєкторії та зупинок кулі](https://puzzlegenome.org/en/games/inertia/).
 
 ## Непевне
 - (?) Рік появи Inertia в колекції (2005) — з памʼяті; пошук вичерпано.
 - (?) Чи старт поводиться як стоп і чи хід «у стіну впритул» зараховується.
-- (?) Чи Solve в Inertia лише показує стрілки, не змінюючи стану (за довідкою — так), на відміну від `+solve-into-undo` інших пазлів Tatham.
-- (?) Пресети розмірів (10×8, 15×12, 20×16) — з памʼяті.
+- (?) Чи є пресети 15×12 і 20×16.

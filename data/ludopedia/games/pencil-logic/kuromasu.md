@@ -14,15 +14,15 @@ axes:
 year: 1991
 platforms: [paper, web, mobile, PC]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Kuromasu", best: true, note: "правила, Nikoli №34 (червень 1991), назви, техніки, NP-повнота (Kölker 2012)"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Kuromasu", note: "правила, Nikoli №34 (червень 1991), назви, техніки, NP-повнота (Kölker 2012)"}
   - {kind: official, url: "https://www.nikoli.co.jp/en/puzzles/kurodoko/", note: "Nikoli: правила Kurodoko, Sample → Progressing → Solution"}
   - {kind: official, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/range.html", note: "Tatham Range: правила, миша/клавіатура, Shift+стрілки, преференс кнопок"}
-  - {kind: play, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/range.html", note: "Range у браузері (WebAssembly)"}
+  - {kind: play, best: true, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/range.html", note: "Range у браузері (WebAssembly)"}
   - {kind: other, url: "https://puzz.link/js/pzpr-samples/kurodoko.js", note: "puzz.link: правила Kurodoko, 4 коди помилок"}
   - {kind: other, url: "https://puzz.link/js/pzpr-samples/cave.js", note: "puzz.link: правила Cave (Bag), коди cuDivide / csConnOut / nmSumViewNe"}
   - {kind: other, url: "https://wpcunofficial.miraheze.org/wiki/Kurodoko", note: "WPC-вікі: автор Tea.M., варіант Open Space"}
   - {kind: other, url: "https://wpcunofficial.miraheze.org/wiki/Cave", note: "WPC-вікі: Cave, автор Gesaku, Full Cave, Twilight Cave"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=kurodoko+puzzle+how+to+solve", note: "пошук; розвʼязання"}
+  - {kind: other, url: "https://www.cross-plus-a.com/html/cros7cor.htm", note: "Corral — правила спорідненої Cave"}
 stage: v1
 coverage: 75
 mechanics: [markup-validity, completion-detection, satisfy-constraints, cell-click, keyboard-controls, reachability-check, level-solver, unique-puzzle-generation, field-size-picker, game-settings, level-bank, import-open-formats, in-game-editor, +undo-redo, +seed-share, +solve-into-undo, +cell-shade-toggle, +dot-mark, +input-scheme-toggle, +no-adjacent-check, +global-connectivity, +ray-cast-light, +visibility-count-clue, +edge-connectivity]
@@ -95,10 +95,10 @@ date: 2026-11-02
 - `puzzle-bank` / `daily-puzzle`: щоденна версія на Kurodoko.com, вебгра 0hn0.com (згадані у Wikipedia).
 
 ## Варіації й родичі
-- **Cave / Bag** (Nikoli, «Gesaku», 1996): без заборони дотику чорних, але чорні тримаються за край; Nikoli вважає його петельним жанром (межа печери — петля).
+- **Cave / Bag / Corral** (Nikoli, «Gesaku», 1996): без заборони дотику чорних, але чорні тримаються за край; Nikoli вважає його петельним жанром (межа печери — петля).
 - **Full Cave** (Matej Uher, WPC 2016) — біла звʼязна фігура, решта чорна, числа бачать до чорних; чи лишається умова «чорні до краю» — не ясно (?); **Twilight Cave** (Gabi Penn-Karras, WPC 2019) — число в чорній = розмір її чорної групи.
 - **Open Space** (WPC 2015) — Kurodoko, де чорні не торкаються й діагонально.
-- **0h n0** — мобільна гра на ту саму підказку видимості (сині/червоні крапки) з власними правилами (?).
+- **0h n0** — гра на видимість: синя крапка рахує інші сині у своєму ряду й стовпці, червоні перекривають огляд.
 - Сімейство «підказка-видимість»: **Light Up** (лампа освітлює промені до стіни; число на стіні — сусідні лампи) · **Skyscrapers** (число ззовні = скільки веж видно, вища ховає нижчі) · **Kuromasu** (число всередині = скільки білих видно до чорної) · **Cave** (те саме + інша глобальна умова).
 - Родичі за глобальними умовами: Hitori, Heyawake, Yajilin (чорні не торкаються + білі звʼязні).
 - **Осі варіацій**: звідки дивимось (зсередини / ззовні поля) · що зупиняє погляд (чорна / стіна / вища вежа) · що рахуємо (клітинки / вежі / освітлення) · глобальна умова чорних (не торкаються / тримаються за край / нема).
@@ -125,19 +125,17 @@ date: 2026-11-02
 - `+card:visibility-count-clue`, `+card:edge-connectivity`, `+card:drag-dot-trail` — див. мапу.
 
 ## Джерела
-- ⭐ [Wikipedia: Kuromasu](https://en.wikipedia.org/wiki/Kuromasu) — правила, №34 (червень 1991), назви (Kurodoko, «Where is Black Cells»), техніки, NP-повнота.
+- [Wikipedia: Kuromasu](https://en.wikipedia.org/wiki/Kuromasu) — правила, №34 (червень 1991), назви (Kurodoko, «Where is Black Cells»), техніки, NP-повнота.
 - [Nikoli: Kurodoko](https://www.nikoli.co.jp/en/puzzles/kurodoko/) — офіційні правила, приклад.
 - [Tatham: Range](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/range.html) — правила, керування, параметри, Preferences; автор порту Jonas Kölker.
-- [Range у браузері](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/range.html) — меню Game/Type, New/Restart/Undo/Redo/Solve.
+- ⭐ [Range у браузері](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/range.html) — меню Game/Type, New/Restart/Undo/Redo/Solve.
 - [puzz.link kurodoko.js](https://puzz.link/js/pzpr-samples/kurodoko.js) — правила, vol. 34, коди `brNoShade`, `csAdjacent`, `cuDivideRB`, `nmSumViewNe`.
 - [puzz.link cave.js](https://puzz.link/js/pzpr-samples/cave.js) — правила Cave, історія «Bag», коди `cuDivide`, `csConnOut`, `nmSumViewNe`, тести вводу.
 - [WPC unofficial wiki: Kurodoko](https://wpcunofficial.miraheze.org/wiki/Kurodoko) — автор Tea.M., Open Space, 8 появ на WPC.
 - [WPC unofficial wiki: Cave](https://wpcunofficial.miraheze.org/wiki/Cave) — автор Gesaku, Full Cave, Twilight Cave, раунди WPC.
-- YouTube: пошук «kurodoko puzzle how to solve».
+- [Corral — правила спорідненої Cave](https://www.cross-plus-a.com/html/cros7cor.htm).
 
 ## Непевне
 - (?) Перша публікація Cave: puzz.link — vol. 58 («Bag»), WPC-вікі — vol. 60 (1996).
-- (?) Назву «Corral» для Cave/Bag у джерелах не бачив (WebSearch вичерпано) — у шапці не вжито.
 - (?) Правила Full Cave — переказ WPC-вікі, деталі не перевірені.
-- (?) Правила 0h n0 і зміст Kurodoko.com — лише згадка у Wikipedia, сайти не відкривав.
 - (?) Дії мишею в puzz.link — тестів play-вводу нема.

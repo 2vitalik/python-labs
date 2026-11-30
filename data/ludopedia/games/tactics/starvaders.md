@@ -23,7 +23,7 @@ links:
   - {kind: other, url: "https://www.inverse.com/gaming/starvaders-roguelike-deckbuilder-pc-release-balatro-space-invaders", note: "огляд: спуск на 1 ряд за хід, Junk-карти замість шкоди, Doom наступного ходу, штовхання ворогів один на одного"}
   - {kind: fandom, url: "https://starvaders.wiki.gg/wiki/Card", note: "вікі (wiki.gg): типи й рідкості карт, вартість 0–5, ключові слова, Junk-карти, Chrono Token на переролл, колода 10 карт"}
   - {kind: official, url: "https://star-vaders.com/", note: "офіційний сайт, пресскіт"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=StarVaders+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://skyboxcritics.com/2025/06/04/starvaders-review-slay-the-space-invaders/", note: "Огляд бою і витрат Chrono Tokens"}
 stage: v1
 coverage: 55
 mechanics: [telegraphed-intents, telegraph-marker, push-object, hp-damage, projectile-shot, explode-area, chain-reaction, combo-multiplier, enemy-reached-base, status-effects, destructible-blocks, run-relics, shop-between-levels, round-currency, difficulty-levels, character-select, world-map, game-screen, end-screen, mode-select, +deck-builder, +deck-draw, +descending-pattern, +doom-track, +overheat-meter, +junk-cards, +card-burn, +reset-turn, +reroll-token, +energy-resource, +mana-pool-spells, +summon-creature, +possess-unit, +collision-damage, +friendly-fire, +boss-fight, +turn-limit, +card-upgrade, +meta-progression, +card-throw-pickup]
@@ -65,7 +65,7 @@ date: 2026-11-19
 | Карта Move / Attack / Tactic | supply | вартість 0–5, рідкість Common / Rare / Legendary, ключові слова | рух / атака / тактика; бувають комбіновані типи |
 | Junk-карта (Jam, Corruption, Breach, Mangled, Meltdown…) | supply | без рідкості | приходить від ударів і деяких карт; засмічує руку; переважно живе до кінця бою |
 | Артефакт | supply | — | пасивна зміна правил до кінця забігу |
-| Chrono Token | resource | запас на акт | відкат ходу або переролл пропозиції карт |
+| Chrono Token | resource | 3 на початку кожного акту | відкат ходу або переролл пропозиції карт |
 | Нижні 3 ряди | zone | лічильник Doom 0–5 на весь забіг | ворог тут наприкінці ходу ворогів додає Doom; 5 — кінець забігу |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -111,7 +111,7 @@ Doom і кінець бою:
 Chrono Tokens і забіг:
 - КОЛИ `input(rewind)` → ЯКЩО `counter(chrono, >, 0)` → ТО `undo`, `counter(chrono, -1)` — хід переграється (опція: без перетасування колоди).
 - КОЛИ `input(reroll, offer)` → ЯКЩО `counter(chrono, >, 0)` → ТО `custom: «нова пропозиція карт, апгрейдів чи артефактів»`, `counter(chrono, -1)`.
-- КОЛИ `custom: «новий акт»` → ТО `custom: «невитрачені Chrono Tokens згоряють»`.
+- КОЛИ `custom: «новий акт»` → ТО `custom: «запас Chrono Tokens поновлюється до 3»`.
 - КОЛИ `input(buy|remove, card)` → ЯКЩО `counter(stars, >=, price)` → ТО `currency(-price)` — Min's Workshop: купити карту, видалити карту перед босом, прокачати мех.
 - Перемога: пройти акти й фінального боса · Поразка: 5 Doom за забіг · Рахунок: зірки (bounty) — валюта, а не очки.
 
@@ -187,8 +187,6 @@ Chrono Tokens і забіг:
 
 ## Непевне
 - (?) Розмір сітки (стовпці × ряди) — у жодному відкритому джерелі не названо.
-- (?) Скільки Chrono Tokens дають: два огляди кажуть «3 скидання ходу» (за матч / за забіг); вікі — токени й на переролл; games.gg — згоряють між актами.
-- (?) Умова перемоги в бою — знищити всіх загарбників чи протриматись до ліміту ходів — прямо ніде не сказано.
 - (?) Скидається комбо-множник між ходами чи лише від пропуску вбивства — не знайдено.
 - (?) Чи щоденний забіг має спільний seed для всіх — не перевірено.
 - (?) Відновлення Mana Keeper за хід і максимум Heat Gunner — числа не знайдено.

@@ -15,10 +15,10 @@ axes:
 year: 2007
 platforms: [paper, web]
 links:
-  - {kind: other, url: "https://puzz.link/js/pzpr-samples/araf.js", best: true, note: "puzz.link/pzpr: правила EN/JP, «?» як будь-яке число, коди помилок, тестові поля"}
+  - {kind: other, url: "https://puzz.link/js/pzpr-samples/araf.js", note: "puzz.link/pzpr: правила EN/JP, «?» як будь-яке число, коди помилок, тестові поля"}
   - {kind: other, url: "https://www.janko.at/Raetsel/Araf/index.htm", note: "Janko: правила, походження (16-й JPC 2007 як 相ダ部屋), назва Araf від Serkan Yürekli, 120 пазлів"}
   - {kind: other, url: "https://raw.githubusercontent.com/robx/pzprjs/master/src/res/failcode.en.json", note: "тексти помилок `.araf`"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=araf+puzzle", note: "пошук; розвʼязання"}
+  - {kind: play, url: "https://www.janko.at/Raetsel/Araf/001.a.htm", best: true, note: "Розв’язати першу задачу Araf на Janko"}
 stage: v1
 coverage: 70
 mechanics: [markup-validity, completion-detection, satisfy-constraints, edge-marking, conflict-highlight, level-bank, in-game-editor, import-open-formats, +undo-redo, +region-size-check, +input-scheme-toggle, +sum-between-clue, +two-clues-per-region, +wildcard-clue]
@@ -109,12 +109,12 @@ date: 2026-11-09
 - `+card:two-clues-per-region`, `+card:wildcard-clue` — див. мапу.
 
 ## Джерела
-- ⭐ [puzz.link araf.js](https://puzz.link/js/pzpr-samples/araf.js) — правила EN/JP («exactly two numbers», «between the two numbers, exclusive», «Question marks can be replaced by any number»), коди `bkMoreThan2Num`, `bkLessThan2Num`, `bkArafEqual`, `bkArafTooSmall`, `bkArafTooBig`, `bdDeadEnd`.
-- [Janko: Araf](https://www.janko.at/Raetsel/Araf/index.htm) — походження: півфінал 16-го Japanese Puzzle Championship (2007) як 相ダ部屋; назва Araf (тур. «чистилище») від Serkan Yürekli для 19-го WPC у Польщі; 120 пазлів.
+- ⭐ [Araf №1 на Janko](https://www.janko.at/Raetsel/Araf/001.a.htm).
+- [puzz.link araf.js](https://puzz.link/js/pzpr-samples/araf.js) — правила EN/JP («exactly two numbers», «between the two numbers, exclusive», «Question marks can be replaced by any number»), коди `bkMoreThan2Num`, `bkLessThan2Num`, `bkArafEqual`, `bkArafTooSmall`, `bkArafTooBig`, `bdDeadEnd`.
+- [Janko: Araf](https://www.janko.at/Raetsel/Araf/index.htm) — походження: півфінал 16-го Japanese Puzzle Championship (2007) як 相ダ部屋; назва Araf (тур. «чистилище») від Serkan Yürekli для 19-го WPC у Польщі 2010 року; 120 пазлів.
 - [pzprjs failcode.en.json](https://raw.githubusercontent.com/robx/pzprjs/master/src/res/failcode.en.json) — тексти помилок.
 
 ## Непевне
-- (?) Рік 19-го WPC (Польща) — не перевіряв; автор оригінального 相ダ部屋 невідомий.
+- (?) Автор оригінального 相ダ部屋.
 - (?) Ввід межі в play-режимі puzz.link (drag по лініях, хрестики) — за аналогією з іншими жанрами розбиття.
 - (?) Дедукція «двійка» й «відстань» — виведені з правил, у джерелах не бачив.
-- ⭐ — сторінка `puzz.link/rules.html?araf` віддала порожній шаблон, тому ⭐ — файл правил pzpr.

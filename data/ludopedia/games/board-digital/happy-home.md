@@ -19,7 +19,7 @@ links:
   - {kind: bgg, url: "https://boardgamegeek.com/boardgame/419997/happy-home", note: "сторінка BGG (боту віддає 403)"}
   - {kind: official, url: "https://brettjgilbert.co.uk/games/happy-home.html", note: "сторінка співавтора Брета Гілберта"}
   - {kind: other, url: "https://www.boardgamequest.com/happy-home-review/", note: "огляд: трек часу, поліоміно, подряпини"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Happy+Home+board+game+how+to+play", note: "пошук; пояснення правил"}
+  - {kind: official, url: "https://www.alleycatgames.com/happy-home", note: "Видавець Happy Home — правила та компоненти"}
 stage: v1
 coverage: 55
 mechanics: [polyomino-placement, drag-drop-piece, hover-highlight, legal-move-highlight, event-points, leftover-penalty, turn-enforcement, hot-seat, pass-device, game-screen, main-menu, match-setup, end-screen, +time-track-turns, +cyclic-market, +market-refill-behind-last, +room-restricted-placement, +wall-edge-constraint, +set-collection-per-room, +color-spread-scoring, +empty-neighbor-scoring, +public-objective-card, +cover-penalty-marks, +exit-token-ladder, +rotate-no-flip]
@@ -79,7 +79,9 @@ date: 2026-11-09
 - Цифрова версія: клік по карті в кільці (підсвічено досяжні й ті, що вміщаються) → drag плитки в кімнату → поворот (без дзеркала) → підтвердити.
 
 ## Вікна, меню, HUD
-- `main-menu` (цифрова версія): нова гра, правила, налаштування.
+Для навчальної цифрової адаптації припускаються такі вікна.
+
+- `main-menu`: нова гра, правила, налаштування.
 - `match-setup`: кількість гравців 2–5, вибір цілі дизайну (випадково).
 - `game-screen`: кільце магазину з мейплами (`+ui:market-ring`, `+ui:time-track` — хто позаду), свій будинок (4 кімнати, двері, подряпини), будинки суперників (`opponent-boards`), стос килимків, карта цілі, `turn-indicator`, `legal-move-highlight` для клітин кімнати, `+ui:score-preview` (очки кімнати / кольорів).
 - `pass-device` — для гри на одному пристрої.
@@ -126,7 +128,7 @@ date: 2026-11-09
 - [BoardGameQuest: Happy Home review](https://www.boardgamequest.com/happy-home-review/) — трек часу, поліоміно, подряпини, враження.
 - [Brett J. Gilbert: Happy Home](https://brettjgilbert.co.uk/games/happy-home.html) — сторінка співавтора.
 - [BGG: Happy Home](https://boardgamegeek.com/boardgame/419997/happy-home) — картка гри (автори Matthew Dunstan і Brett J. Gilbert, Alley Cat Games, 2–5 гравців).
-- YouTube: пошук «Happy Home board game how to play».
+- [Видавець Happy Home — правила та компоненти](https://www.alleycatgames.com/happy-home).
 
 ## Непевне
 - (?) Назви 3 основних типів меблів і розміри сіток кімнат — не названі; назви кімнат узято з цілі Nooks & Crannies.

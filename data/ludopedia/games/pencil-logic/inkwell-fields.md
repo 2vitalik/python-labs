@@ -15,11 +15,11 @@ axes:
 year: 2025
 platforms: [web]
 links:
-  - {kind: official, url: "https://inkwellgames.com/games/fields/intro", best: true, note: "інтерактивне навчання: правила й покроковий розвʼязок зразка (сторінка рендериться JS)"}
+  - {kind: play, url: "https://inkwellgames.com/games/fields/intro", best: true, note: "інтерактивне навчання: правила й покроковий розвʼязок зразка (сторінка рендериться JS)"}
   - {kind: other, url: "https://puzz.link/rules.html?lightshadow", note: "той самий жанр Light and Shadow у pzprjs: правила й редактор"}
   - {kind: other, url: "https://daverupert.com/2025/11/inkwell-games/", note: "огляд Inkwell (14.11.2025): щоденні Stars і Fields, складність росте за тиждень"}
   - {kind: other, url: "https://inkwellgames.com/faq", note: "FAQ (рендериться JS)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Inkwell+Games+Fields+puzzle", note: "пошук; геймплей"}
+  - {kind: official, url: "https://blog.inkwellgames.com/posts/beginners-guide-to-fields-master-the-basics", note: "Авторський посібник із розвʼязання Fields"}
 stage: v1
 coverage: 70
 mechanics: [satisfy-constraints, markup-validity, completion-detection, connectivity-check, cell-click, conflict-highlight, undo-step, daily-puzzle, tutorial-window, settings-window, game-screen, help-window, +cell-coloring, +two-color-partition, +region-size-check, +one-clue-per-region, +given-color-clue, +wildcard-clue, +mistake-check, +hint-reveal, +hold-to-restart, +elapsed-timer, +pause-on-blur, +auto-check-on-full, +weekly-difficulty-ramp, +weekly-challenge, +archive-subscription, +highlighter-tool]
@@ -36,7 +36,7 @@ date: 2026-11-23
 На сайті поруч — Stars (Star Battle), Mosaic (нонограм) і Loopy River (одна петля); пазли щотижня від легкого понеділка до складного кінця тижня.
 
 ## Поле і час
-- Квадратна сітка; розмір щоденних — (?) (у навчанні кроки звертаються до клітин з індексами 0…4, тобто поле щонайменше 5×5).
+- Квадратна сітка; розміри залежать від завдання. На знімку щоденного поля за 06.10.2026 — 4×9 клітин.
 - Клітина: порожня (біла) / зелена / синя; клітина з числом уже має колір — синій або зелений кружок-«зразок» із числом.
 - Число `?` — «загадкове поле»: розмір невідомий, його визначає гравець.
 - Статичний пазл; таймер лише рахує час (пауза, коли вікно втрачає фокус, — вимикається в налаштуваннях).
@@ -65,7 +65,7 @@ date: 2026-11-23
 
 ## Керування і ввід
 - Клік (тап) по клітині — колір по колу: порожня → зелена → синя → порожня.
-- Кнопки Undo (утримання 1 с — скинути дошку), Check, Hint; маркер-highlighter — для зареєстрованих.
+- Кнопки Undo (утримання 1 с — скинути дошку), Check, Hint; маркер-highlighter для власних позначок — за підпискою.
 - Навчання — покрокове: кожен крок підсвічує клітини й чекає саме цього ходу («Grow the blue cell down», «Mark both cells green»).
 
 ## Вікна, меню, HUD
@@ -79,7 +79,7 @@ date: 2026-11-23
 ## Фічі поза полем
 - `daily-puzzle` у кількох жанрах; пазли поточного тижня безкоштовні, пропущений день можна дограти до кінця тижня.
 - `+weekly-difficulty-ramp`: «Every week, puzzles start easy on Monday and get more challenging as the week progresses».
-- Акаунт: збереження розвʼязків, гра на кількох пристроях, helper settings, highlighter; підписка — архів «hundreds of puzzles», щотижневий складний пазл, коментарі.
+- Акаунт: збереження розвʼязків, гра на кількох пристроях, helper settings; підписка — highlighter, архів «hundreds of puzzles», щотижневий складний пазл, коментарі.
 - Сповіщення браузера щоранку, коли виходять нові пазли.
 - `undo`, `hint`, `auto-check` (вимикається), ручний Check.
 
@@ -118,11 +118,10 @@ date: 2026-11-23
 - [puzz.link: Light and Shadow](https://puzz.link/rules.html?lightshadow) — правила жанру в pzprjs (`js/pzpr-samples/lightshadow.js`).
 - [Dave Rupert: Inkwell Games](https://daverupert.com/2025/11/inkwell-games/) — щоденні Stars і Fields, Snakes у планах, складність за тиждень.
 - [Inkwell FAQ](https://inkwellgames.com/faq) — сторінка без тексту у фетчі.
-- YouTube: пошук «Inkwell Games Fields puzzle».
+- [Inkwell Games](https://blog.inkwellgames.com/posts/beginners-guide-to-fields-master-the-basics) — приклади міркувань у Fields.
 
 ## Непевне
-- (?) Розміри щоденних сіток і чи бувають нерівні форми поля.
+- (?) Які ще бувають розміри щоденних сіток і чи трапляються непрямокутні.
 - (?) Чи є в Fields власний підказувач (рушій підказок у бандлі бачив для Stars; для Fields — лише загальне «No hints available»).
-- (?) Highlighter — що саме він робить у Fields.
 - (?) Рік: огляд — листопад 2025; точна дата запуску Fields не знайдена.
 - (?) Чи можна зафарбовувати перетягуванням.

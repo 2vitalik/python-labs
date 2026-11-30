@@ -1,6 +1,7 @@
 ---
 title: Tsuro (+ Indigo)
 slug: tsuro
+aka: [Tsuro — The Game of the Path]
 family: connect-rotate
 also: [board-digital]
 klass: hybrid
@@ -11,17 +12,17 @@ axes:
   info: partial
   random: runtime
   goal: survive
-year: 2004
+year: 2005
 platforms: [board, iOS, Android, PC (Steam)]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Tsuro", best: true, note: "правила Tsuro: 6×6, 35 плиток, хід, виліт, зіткнення, Dragon tile, версії й розширення"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Indigo_(board_game)", note: "Indigo (Knizia, 2012): самоцвіти, ворота, зіткнення, очки"}
   - {kind: other, url: "https://spotlight.histmyst.org/rules/indigo.html", note: "повні правила Indigo: 54 плитки × 3 шляхи, ворота за кількістю гравців, варіант із 2 плитками"}
   - {kind: other, url: "https://www.dover.nh.gov/Assets/government/city-operations/library/borrow/library-of-things/Tsuro_Rules.pdf", note: "PDF правил Tsuro (скан, текст не витягнувся)"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Tsuro", note: "пошук; цифрова версія Thunderbox"}
-  - {kind: other, url: "https://boardgamegeek.com/geeksearch.php?action=search&q=Tsuro", note: "пошук BGG; сторінки віддають 403"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Tsuro+how+to+play", note: "пошук; правила за 3 хв"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Indigo+Knizia+how+to+play", note: "пошук; Indigo"}
+  - {kind: steam, url: "https://store.steampowered.com/app/1397470/", note: "Цифрова Tsuro від Thunderbox"}
+  - {kind: official, url: "https://calliopegames.com/13202/everything-you-need-to-know-about-tsuro/", note: "Пояснення настільної гри від Calliope Games"}
+  - {kind: official, url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1397470/manuals/Tsuro_Rulebook.pdf?t=1603174053", note: "Правила Tsuro та розʼяснення спірних кінцівок"}
+  - {kind: other, url: "https://www.ultraboardgames.com/indigo/game-rules.php", note: "Правила Indigo з цінами самоцвітів"}
 stage: v1
 coverage: 75
 mechanics: [hot-seat, turn-enforcement, ai-opponent, movement-animation, game-screen, end-screen, main-menu, help-window, event-points, +tile-rotate, +pipe-connectors, +path-follow, +edge-exit-elimination, +path-collision, +hand-of-tiles, +forbidden-suicide, +shared-goal, +last-standing, +tile-catalog-enumeration]
@@ -51,7 +52,7 @@ date: 2026-11-02
 | Колода | supply (custom) | закрита | випадкове добирання |
 | Плитка «Дракон» | static | 1 шт., для 3+ гравців | черга добирання, коли колода порожня |
 | Край дошки | hazard | 12 точок на бік | фішка, що доїхала сюди, вибуває |
-| Самоцвіт (Indigo) | object | сапфір 3 · смарагд 2 · бурштин/топаз 1 | котиться шляхом до кінця; не повертає й не їде назад |
+| Самоцвіт (Indigo) | object | сапфір 3 · смарагд 2 · бурштин 1 | котиться шляхом до кінця; не повертає й не їде назад |
 | Плитка-шлях (Indigo) | tile | гекс, 3 окремі шляхи | крива не може закрити одразу два виходи |
 | Скарб-плитка центр (Indigo) | spawner | 1 сапфір + 5 смарагдів | кожна прикладена плитка випускає смарагд; сапфір — останнім |
 | Скарб-плитка край (Indigo) | spawner | 1 бурштин | випускає камінь, коли до неї прикласти шлях |
@@ -64,9 +65,9 @@ date: 2026-11-02
 - КОЛИ `input(place)` → ЯКЩО `custom: «шлях веде фішку p за край»` and `has_alternative(p)` → ТО `block` (заборона самогубства; якщо інших варіантів нема — дозволено).
 - КОЛИ `after(place)` → ТО для кожної фішки, що торкається нової плитки: `follow_path(token)` — рух від точки до точки через усі зʼєднані плитки, доки не порожня клітина або край.
 - КОЛИ `edge(token)` → ТО `disappear_a`, `custom: «гравець вибуває»`; його невикористані плитки — в колоду, `shuffle`.
-- КОЛИ `contact(token_a, token_b)` (зустрілись на одному шляху / в одній точці) → ТО `disappear_both`, обидва гравці вибувають.
+- КОЛИ `contact(token_a, token_b)` (після викладання плитки шляхи двох фішок зʼєднались) → ТО `disappear_both`, обидва гравці вибувають.
 - КОЛИ `turn_end` → ТО `draw(p)` до 3 плиток; ЯКЩО колода порожня → `custom: «гравець бере Дракона й добирає першим, щойно плитки повернуться»`.
-- КОЛИ `count(tokens, ==, 1)` → ТО `win(last)`; КОЛИ всі останні вибули одночасно → `draw` (нічия, ?); КОЛИ плитки скінчились і на дошці >1 фішки → `custom: «спільна перемога»` (?).
+- КОЛИ `count(tokens, ==, 1)` → ТО `win(last)`; КОЛИ всі останні вибули одночасно → `custom: «вони ділять перемогу»`; КОЛИ викладено останню плитку й на полі лишилося кілька фішок → `custom: «їхні власники ділять перемогу»`.
 - Indigo: КОЛИ `input(place, tile)` → ЯКЩО `free(cell)` and `not custom: «крива закриває два виходи»` → ТО `place` (будь-де, не обовʼязково поруч).
 - КОЛИ `after(place)` → ТО кожен самоцвіт, чий шлях тепер продовжено, `follow_path(gem)` до кінця; скарб-плитки, торкнуті новою, випускають камінь.
 - КОЛИ `contact(gem_a, gem_b)` на одному шляху → ТО `disappear_both` (ні в кого).
@@ -131,11 +132,7 @@ date: 2026-11-02
 - [Wikipedia: Indigo](https://en.wikipedia.org/wiki/Indigo_(board_game)) — Knizia 2012, Ravensburger, самоцвіти, ворота, зіткнення, сапфір після смарагдів, 3/2/1.
 - [Правила Indigo (histmyst)](https://spotlight.histmyst.org/rules/indigo.html) — 54 плитки × 3 шляхи, 7 скарб-плиток, ворота за кількістю гравців, заборона кривої на два виходи, варіант 2 плиток.
 - [PDF правил Tsuro](https://www.dover.nh.gov/Assets/government/city-operations/library/borrow/library-of-things/Tsuro_Rules.pdf) — скан, текст не прочитано.
-- Steam / BGG / YouTube — пошукові лінки.
+- [Цифрова Tsuro](https://store.steampowered.com/app/1397470/), [Calliope Games](https://calliopegames.com/13202/everything-you-need-to-know-about-tsuro/), [правила Tsuro](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1397470/manuals/Tsuro_Rulebook.pdf?t=1603174053) і [правила Indigo](https://www.ultraboardgames.com/indigo/game-rules.php).
 
 ## Непевне
-- (?) Кінець, коли плитки скінчились, а фішок кілька — спільна перемога (з памʼяті, PDF не прочитався); одночасне вибування всіх останніх — нічия (?).
-- (?) Точний механізм зіткнення: «дві фішки опинились на одному шляху» за Wikipedia; чи вибувають, коли лише стикаються в одній точці без руху — не звірено.
-- (?) Рік: Wikipedia пише і 2004 (категорія), і «released in 2005».
 - (?) Цифрові версії (AI, онлайн, preview шляху) — Wikipedia лише згадує Thunderbox; вікна описані як «(цифрова версія)».
-- (?) Назва каменів Indigo: Wikipedia — topaz, правила — amber (бурштин); на картці 1 очко.

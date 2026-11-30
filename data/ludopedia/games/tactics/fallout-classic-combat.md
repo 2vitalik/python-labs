@@ -20,8 +20,8 @@ links:
   - {kind: wiki, url: "https://fallout.wiki/wiki/Action_Points", note: "макс. AP = 5 + Agility/2; перки на AP"}
   - {kind: other, url: "https://fodev.net/files/fo2/criticals.html", note: "таблиці критів Fallout 2: 9 зон і штрафи (голова −40, очі −60, ноги −20…), 6 рівнів крита, перевірка стату"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Fallout_(video_game)", note: "SPECIAL, 18 навичок, перки, AP на дії й інвентар, дві зброї в руках, 150 днів водяного чипа"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Fallout+2"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Fallout+2+combat", note: "пошук; бій"}
+  - {kind: steam, url: "https://store.steampowered.com/app/38410/Fallout_2_A_Post_Nuclear_Role_Playing_Game/", note: "Fallout 2 у Steam"}
+  - {kind: official, url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/38410/manuals/Fallout2_manual_EN.pdf?t=1572025546", note: "Інструкція Fallout 2: бойові дії та AP"}
 stage: v1
 coverage: 55
 mechanics: [hp-damage, projectile-shot, shoot-modes, shoot-burst, line-of-sight-attack, melee-vs-ranged, fog-of-war, inventory, inventory-items, inventory-limit, item-pickup, status-effects, unit-xp-skills, ai-opponent, realtime-ai, world-map, map-window, shop-window, save-multi-slot, difficulty-levels, time-out, player-death, message-log, hover-highlight, +action-points, +hit-chance, +body-part-targeting, +limb-disable, +critical-value, +critical-failure, +armor-absorb, +damage-threshold-resist, +friendly-fire, +realtime-to-turn-switch, +initiative-order, +surprise-attack, +hex-grid-render, +strength-requirement, +ai-companions]
@@ -38,7 +38,7 @@ date: 2026-11-09
 ## Поле і час
 - Локація — гекс-сітка, видима як триметрична проєкція; камера прокручується мишею; темні зони знижують влучання.
 - Поза боєм: реальний час, NPC блукають; бій — **черга за Sequence** (вищий ходить раніше); перший хід — **сюрприз**: ходить той, хто напав, потім ціль, далі за правилами.
-- Хід учасника — витрата AP у будь-якому порядку дій; лишок AP пропадає (?) або йде в AC.
+- Хід учасника — витрата AP у будь-якому порядку дій; кожне невитрачене AP дає +1 AC до початку наступного ходу.
 - Огляд: бачиш лише в полі зору героя (Perception); за стінами — нічого.
 - Світова мапа між локаціями — подорож у реальному часі з випадковими зустрічами (?); глобальний годинник: 150 днів на пошук водяного чипа (Fallout 1).
 
@@ -65,15 +65,15 @@ date: 2026-11-09
 - Влучання впритул: `custom: «навичка зброї − AC цілі»`.
 - Влучання на відстані: `custom: «(навичка − 30) + (PE − 2) × 8|16 − 4 × гекси − AC − 10 у темряві далі 4 гексів»`; кожна бракуюча одиниця Strength — ще −20; ЯКЩО `custom: «BTH ≤ 0»` → ТО `block` (постріл неможливий).
 - Шкода: `custom: «(сира × DM − DT) − ⌊(DR + DRM) × (сира × DM − DT)⌋»` — спершу поріг DT, потім відсоток DR.
-- КОЛИ `input(aimed, u, t, part)` → ЯКЩО `not custom: «зброя лише чергою або риса Fast Shot»` → ТО `custom: «штраф до влучання за зоною: голова −40, очі −60, пах −30, руки −30, ноги −20, торс 0»`, Critical Chance +той самий штраф, `counter(ap, −(cost+1))` (?).
+- КОЛИ `input(aimed, u, t, part)` → ЯКЩО `not custom: «зброя лише чергою або риса Fast Shot»` → ТО `custom: «штраф до влучання за зоною: голова −40, очі −60, пах −30, руки −30, ноги −20, торс 0»`, Critical Chance +той самий штраф, `counter(ap, −(cost+1))`.
 - КОЛИ `prob(critical_chance)` після влучання → ТО `custom: «рівень крита = rng(1..100) + Better Criticals → таблиця зони (6 рівнів)»`: множник шкоди, `stun`/`custom: «збиття з ніг, нокаут, обхід броні, миттєва смерть»`.
 - КОЛИ `custom: «рядок таблиці має перевірку стату»` → ЯКЩО `custom: «ціль провалила кидок Endurance / Agility / Luck»` → ТО `set_state(t, crippled_leg | crippled_arm | blinded)`.
 - `state(crippled_arm)`: менша точність і шкода впритул, без дворучної зброї; обидві руки — лише кулаки · `state(blinded)`: точність різко ↓ усіма видами зброї.
 - КОЛИ `input(burst, u, t)` → ЯКЩО `has(u, automatic)` → ТО `custom: «конус з N куль; кожна куля окремо влучає і може критнути, зачіпає напарників і нейтралів»`, більше AP і набоїв.
 - КОЛИ `custom: «критичний промах»` (частіше з рисою Jinxed) → ТО `custom: «вдарив іншого / впустив зброю / заклинило / зброя зламалась / поранив себе»`.
-- КОЛИ `input(inventory|reload|use, u)` → ТО `counter(ap, −cost)`; КОЛИ `input(swap_hand, u)` → ТО `custom: «перемкнути одну з двох активних зброї»`.
+- КОЛИ `input(inventory|reload|use, u)` → ТО `counter(ap, −cost)` (у Fallout 2 без модифікаторів: відкрити інвентар 4 AP, перезарядити 2 AP); КОЛИ `input(swap_hand, u)` → ТО `custom: «перемкнути одну з двох активних зброї»`.
 - КОЛИ `custom: «шкода ≥ поточних HP»` → ТО `disappear(t)` з анімацією смерті за типом удару (?); герой — `lose`.
-- КОЛИ `custom: «ворожих у полі зору нема»` → ЯКЩО `input(end_combat)` → ТО `custom: «повернення в реальний час»`.
+- КОЛИ `custom: «поблизу немає ворогів, які продовжують бій»` → ЯКЩО `input(end_combat)` → ТО `custom: «повернення в реальний час»`.
 - КОЛИ `counter(day, >, 150)` → ЯКЩО `not has(hero, water_chip)` → ТО `lose` (Fallout 1).
 - Перемога: сюжет (чип, Майстер, ГЕКК у FO2) · Поразка: смерть героя, ліміт днів (FO1) · Рахунок: досвід → рівень → навички й перк кожні 3 рівні.
 
@@ -137,12 +137,9 @@ date: 2026-11-09
 - [Fallout Wiki: Action Points](https://fallout.wiki/wiki/Action_Points) — 5 + Agility/2.
 - [Critical Hit Tables (fodev)](https://fodev.net/files/fo2/criticals.html) — 9 зон і штрафи, 6 рівнів, Better Criticals, прапори ефектів, перевірки Endurance/Agility/Luck.
 - [Wikipedia: Fallout](https://en.wikipedia.org/wiki/Fallout_(video_game)) — SPECIAL, 18 навичок, 16 рис, 48 перків, AP на інвентар і перезарядку, дві зброї, 150 днів.
-- Steam: пошук «Fallout 2»; YouTube: пошук «Fallout 2 combat».
+- [Fallout 2 у Steam](https://store.steampowered.com/app/38410/Fallout_2_A_Post_Nuclear_Role_Playing_Game/).
 
 ## Непевне
-- (?) Додаткова ціна AP прицільного пострілу (+1?) і точні ціни AP інвентаря/перезарядки (2?).
-- (?) Чи невитрачені AP додаються до AC до наступного ходу — відомо з памʼяті, у відкритих джерелах не бачив.
 - (?) Формула Sequence (2 × Perception?) і Critical Chance (= Luck %?).
 - (?) Штрафи зон взято з таблиць Fallout 2; у Fallout 1 можуть відрізнятися.
-- (?) Умова завершення бою (кнопка End Combat, якщо ворогів поруч нема) — з памʼяті.
 - (?) Випадкові зустрічі на світовій мапі й налаштування поведінки напарників у FO2 — джерела цього не описують.

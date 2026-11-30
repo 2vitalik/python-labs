@@ -20,7 +20,7 @@ links:
   - {kind: official, url: "https://reeborg.ca/docs/en/basics/index.html", note: "туторіал Reeborg: Home, Newspaper, Hurdles, Harvest, Storm"}
   - {kind: official, url: "https://compedu.stanford.edu/karel-reader/docs/python/en/reference.html", note: "Stanford Karel (Python): команди й умови"}
   - {kind: official, url: "https://cs.stanford.edu/people/eroberts/karel-the-robot-learns-java.pdf", note: "Karel the Robot Learns Java (Stanford CS106A)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=reeborg%27s+world+python+tutorial", note: "пошук; розбори задач"}
+  - {kind: official, url: "https://www.reeborg.ca/docs/en/oop/left_is_clear.html", note: "Урок Reeborg про перевірку стін"}
 stage: v1
 coverage: 70
 mechanics: [impassable-cells, inventory-items, item-pickup, reach-exit, collect-all, level-select, in-game-editor, editor-palette, editor-erase, editor-playtest, level-exchange, state-as-data, replay, game-screen, help-window, +command-program, +sensor-predicates, +user-procedures, +runtime-error-stop, +goal-state-check, +step-execution, +random-world-variants, +code-editor-window]
@@ -61,7 +61,8 @@ date: 2026-11-02
 - КОЛИ `exec(pick_beeper)` → ЯКЩО `occupied(here, beeper)` → ТО `pickup`, `counter(bag, +1)`; інакше `crash`.
 - КОЛИ `exec(put_beeper)` → ЯКЩО `has(karel, beeper)` → ТО `spawn_at(beeper, here)`, `counter(bag, -1)`; інакше `crash`.
 - Сенсори — без побічних ефектів, повертають bool: `front_is_clear` ↔ `free(front)`; `left_is_clear`/`right_is_clear` ↔ `free(left|right)`; `beepers_present` ↔ `occupied(here, beeper)`; `beepers_in_bag` ↔ `has(karel, beeper)`; `facing_north…` ↔ `facing(karel, dir)`; кожен має заперечну форму (`front_is_blocked`…).
-- Reeborg: `object_here()`/`carries_object()` повертають список типів обʼєктів; `at_goal()` ↔ `custom: «робот на клітині-цілі»`; `is_facing_north()` — єдиний напрямковий сенсор; `wall_in_front`/`wall_on_right` (?) — окремо від `front_is_clear`, бо вода теж «не clear».
+- Reeborg: `object_here()`/`carries_object()` повертають список типів обʼєктів; `at_goal()` ↔ `custom: «робот на клітині-цілі»`; `is_facing_north()` — єдиний напрямковий сенсор; `wall_in_front()`/`wall_on_right()` — окремо від `front_is_clear`, бо вода теж «не clear».
+- Класична мова має `next-to-a-beeper` для поточної клітини і `any-beepers-in-beeper-bag` для сумки.
 - Керування потоком: `if/else`, `while <сенсор>`, `repeat n` (Reeborg; n — лише літерал), `for … in range` (Python), визначення нових інструкцій (`DEFINE-NEW-INSTRUCTION` у Pattis 1981, `def` у Python), рекурсія дозволена.
 - КОЛИ `exec(done|turnoff)` → ТО `custom: «зупинити програму»` і перевірка цілі.
 - КОЛИ `program_end` → ЯКЩО `custom: «стан світу = ціль (позиція, обʼєкти, стіни)»` → ТО `win` («завдання виконано»); інакше `message(«ціль не досягнуто»)`.
@@ -134,11 +135,11 @@ date: 2026-11-02
 - [Reeborg: Basic tutorial](https://reeborg.ca/docs/en/basics/index.html) — порядок задач (Home, Newspaper, Hurdles, Harvest, Storm, Center), `repeat`.
 - [Stanford Karel (Python) reference](https://compedu.stanford.edu/karel-reader/docs/python/en/reference.html) — команди, умови з запереченнями, paint_corner.
 - [Karel the Robot Learns Java (PDF)](https://cs.stanford.edu/people/eroberts/karel-the-robot-learns-java.pdf) — класичний підручник CS106A (зміст не вдалося прочитати автоматично).
-- YouTube: пошук «reeborg's world python tutorial».
+- [Урок Reeborg про перевірку стін](https://www.reeborg.ca/docs/en/oop/left_is_clear.html).
 
 ## Непевне
 - (?) Точні тексти помилок («Ouch! I hit a wall!» у Reeborg) і чи є ліміт кроків від нескінченного циклу — з памʼяті.
-- (?) Сенсори `wall_in_front`/`wall_on_right` і поведінка води/багна в Reeborg — у довіднику Reeborg бачив лише front_is_clear/right_is_clear; решта з памʼяті.
+- (?) Деталі взаємодії з водою і багном у Reeborg.
 - (?) Які саме світи мають випадкові варіанти і чи вибираються вони при Reload — з памʼяті.
 - (?) Підтримка C++ як мови Reeborg — бачив пункт у списку мов на сторінці, але не перевіряв, чи робочий.
-- (?) Оригінальні сенсори Pattis-а (`next-to-a-beeper`, `any-beepers-in-beeper-bag`) і обовʼязковий `turnoff` — з памʼяті; Wikipedia підтверджує лише їх існування загалом.
+- (?) Чи кожна успішна програма має явно викликати `turnoff` саме у першому виданні Pattis.

@@ -19,8 +19,8 @@ links:
   - {kind: other, url: "https://www.roguebasin.com/index.php/ADOM", note: "RogueBasin: оверворлд і Терінйо, напівпостійні рівні, Infinite Dungeon, 50 рівнів Caverns of Chaos, 12 рас × 22 класи, таланти кожні 3 рівні"}
   - {kind: official, url: "https://www.ancientdomainsofmystery.com/2014/01/preparing-adom-for-more-interesting.html", note: "блог автора: швидкість корупції для рівнів 30+ знижено до 80–33 %, нова формула розподілу монстрів"}
   - {kind: other, url: "https://en.wikipedia.org/wiki/List_of_roguelikes", note: "WP-список: роки 1994–2018, платформи"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Ancient+Domains+of+Mystery", note: "пошук; ADOM Deluxe"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=ADOM+Ancient+Domains+of+Mystery+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/333300/ADOM_Ancient_Domains_Of_Mystery/", note: "ADOM Deluxe у Steam"}
+  - {kind: official, url: "https://www.adom.de/home/pressKit.html", note: "Офіційний прескіт та можливості ADOM"}
 stage: v1
 coverage: 50
 mechanics: [move-by-input, move-8dir, dungeon-generation, stairs-levels, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, item-identification, hunger-clock, status-effects, unit-xp-skills, melee-vs-ranged, explode-area, permadeath, player-death, save-single-slot, score-records, fog-of-war, message-log, status-panel, keyboard-controls, console-render, gui-render, character-select, codex-window, map-window, shop-catalog, round-currency, +overworld-travel, +semi-persistent-levels, +corruption-clock, +mutations, +alignment-shift, +quest-giver, +multiple-endings, +talent-tree, +item-degradation, +smithing-upgrade, +cellular-automaton-rule, +birth-sign]
@@ -82,7 +82,7 @@ date: 2026-11-09
 - КОЛИ `died(monster)` → ТО `custom: «досвід; памʼять монстрів поповнюється (HP, досвід, швидкість: мін/макс/середнє)»`.
 - КОЛИ `custom: «рівень героя кратний 3»` → ТО `choose(talent)`; ЯКЩО `custom: «пререквізити таланту виконані»` → ТО `custom: «талант доступний»`.
 - КОЛИ `custom: «створення героя»` → ТО `custom: «стартові таланти з раси, класу, гороскопа, мани, удачі»`.
-- КОЛИ `custom: «вдягнуто прокляте спорядження / стан doomed»` → ЯКЩО `prob(p)` → ТО `lose` (миттєва смерть).
+- КОЛИ `custom: «герой використав небезпечний проклятий предмет або потрапив у смертельну ситуацію зі станом doomed»` → ТО `custom: «можлива миттєва смерть»`.
 - КОЛИ `contact(hero, chaos gate)` and `input(close)` → ТО `win` (звичайна кінцівка).
 - КОЛИ `custom: «герой входить у Браму»` → ТО `custom: «шлях до особливих кінцівок (напівбог, героїчна жертва)»`; хаотична кінцівка вимагає майже повної корупції.
 - КОЛИ `hp_zero(hero)` → ТО `lose`; сейв стирається при завантаженні — по суті один сейв на героя.
@@ -95,7 +95,7 @@ date: 2026-11-09
 
 ## Вікна, меню, HUD
 - `game-screen`: локальний рівень або карта світу, `message-log` угорі, `stat-panel` унизу (стати, HP/PP, швидкість, ситість, мировоззрення (?)).
-- `character-create`: стать → раса (12) → клас (22) → гороскоп/дата народження (?) → стартові таланти.
+- `character-create`: стать, раса (12), клас (22), стартові таланти; у Deluxe можна вибрати знак народження.
 - `overworld-map` — карта дикої місцевості як ігровий екран іншого масштабу.
 - `inventory-window` і паперова лялька спорядження (?); `codex-window` (памʼять монстрів); `quest-log` (?); вибір таланту (`talent-select`).
 - Список корупцій / мутацій (`corruption-list`) (?).
@@ -104,6 +104,7 @@ date: 2026-11-09
 ## Фічі поза полем
 - `permadeath`: сейв лише на вихід і стирається при завантаженні.
 - Кілька кінцівок (`multiple-endings`): закрити Браму, напівбог, жертва, хаотична.
+- Сувій опору Хаосу зменшує корупцію; нагорода одного з квестів одноразово знімає її всю.
 - Памʼять монстрів як накопичувальна енциклопедія (`codex`).
 - Пізні версії (Deluxe): тайли, звук, карта світу в новій графіці; класична версія безкоштовна (текст і графіка).
 - Наступники: JADE → ADOM II; Ultimate ADOM. Код закритий навмисно (менше несанкціонованих варіантів).
@@ -155,7 +156,6 @@ date: 2026-11-09
 ## Непевне
 - (?) Точна формула корупції, пороги мутацій, «ліміт 90 днів» (згадка в коментарі до блогу) — не перевірено.
 - (?) Чи час на карті світу йде швидше за локальний і чи є випадкові зустрічі на тактичній мапі — з памʼяті.
-- (?) Боги, вівтарі, жертви, молитви, гороскоп за датою народження — RogueBasin лише посилається на сторінку «God»; деталі не читав.
-- (?) Як герой сам знімає корупцію (Wikipedia: «обмежено»), хто й як видає конкретні квести — не перевірено.
+- (?) Боги, вівтарі, жертви, молитви — RogueBasin лише посилається на сторінку «God»; деталі не читав.
+- (?) Хто й за яких умов видає конкретні квести — не перевірено.
 - (?) Розмітка HUD, наявність миші й журналу квестів у Deluxe — не бачив.
-- (?) RogueBasin пише «ten races / twenty classes», а список має 12 і 22; узято 12 × 22 (Wikipedia так само).

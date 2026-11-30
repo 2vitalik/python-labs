@@ -18,9 +18,9 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Silent_Storm", best: true, note: "загін до 6, 6 професій, майже все руйнівне, стрільба крізь стіни на звук, рикошети, панцеркляйни, база"}
   - {kind: steam, url: "https://store.steampowered.com/app/254960/Silent_Storm_Gold_Edition/", note: "Gold Edition (гра + Sentinels): 24 місії, 75+ зброї, балістика траєкторія/швидкість/пробиття"}
   - {kind: other, url: "https://rpgcodex.net/article.php?id=95", note: "огляд RPG Codex: 4 пози, шум, 10 навичок, 3 атрибути, режими прицілювання, вибухівка"}
-  - {kind: other, url: "https://caltrops.com/review0027.php", note: "огляд Caltrops: AP та interrupt, 0 AP → непритомність/смерть, кровотеча, сейви F5–F8"}
+  - {kind: other, url: "https://caltrops.com/review0027.php", note: "огляд Caltrops: AP та interrupt, кровотеча, сейви F5–F8"}
   - {kind: other, url: "https://lilura1.blogspot.com/2019/08/Silent-Storm-Retrospective-Review-Walkthrough-Guide-Tips-Cheats-Mods-Builds.html", note: "ретроспектива: атрибути 2–10, пул AP 57→77, панцеркляйн і хедшот пілоту"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Silent+Storm+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.gamespot.com/reviews/silent-storm-review/1900-6087043/", note: "Огляд ходів та ігрових очок дій"}
 stage: v1
 coverage: 55
 mechanics: [hp-damage, destructible-blocks, line-of-sight-attack, blast-wave, melee-vs-ranged, height-levels, inventory-items, inventory-limit, unit-xp-skills, status-effects, fog-of-war, difficulty-levels, save-game, save-autosave, save-multi-slot, ai-opponent, world-map, character-select, player-camera, +action-points, +interrupt-turn, +stance-system, +aimed-shot-ap, +body-part-targeting, +noise-lure, +cover-system, +hit-chance, +shoot-through-walls, +ricochet-ballistics, +ragdoll-knockback, +realtime-to-turn-switch, +skill-by-use, +power-armor, +leader-death-lose, +bleed-out-revive, +ability-perks]
@@ -67,7 +67,7 @@ date: 2026-11-09
 - КОЛИ `turn_start(side)` → ТО `counter(ap, =max)` для кожного бійця сторони (max від Dexterity/Intelligence і рівня).
 - КОЛИ `input(move, unit, cell)` → ЯКЩО `path_exists(unit, cell)` і `counter(ap, ≥, cost)` → ТО `move`, `counter(ap, −cost)`; ціна кроку залежить від пози (біг дешевший, повзком дорожче).
 - КОЛИ `input(stance, unit, s)` → ТО `set_state(unit, s)` (run / walk / crouch / prone), `counter(ap, −k)`.
-- КОЛИ `input(fire, unit, target, mode)` → ЯКЩО `counter(ap, ≥, cost(mode))` → ТО `custom: «шанс = навичка × режим прицілу × поза × відстань × видима частина цілі»`, `counter(ammo, −1)`.
+- КОЛИ `input(fire, unit, target, mode)` → ЯКЩО `counter(ap, ≥, cost(mode))` → ТО `custom: «шанс залежить від навички, режиму прицілювання, пози та положення цілі»`, `counter(ammo, −1)`.
 - КОЛИ `input(aim, sniper, target)` → ЯКЩО `line_of_sight(sniper, target)` → ТО `counter(aim, +ap)`; накопичений приціл переходить у наступний хід, поки ціль видно.
 - КОЛИ `custom: «куля летить по траєкторії»` → ЯКЩО `occupied(cell_on_path, object)` → ТО `damage(object, n)`; `custom: «пробиття — летить далі зі зменшеною силою, або рикошет»`.
 - КОЛИ `hp_zero(wall)` → ТО `set_cell(wall, hole)`; `reveal(cells)` за ним; КОЛИ `hp_zero(floor)` → ТО `fall(objects_above)`.
@@ -77,7 +77,7 @@ date: 2026-11-09
 - КОЛИ `custom: «влучання»` → ТО `damage(target, n)` за зброєю й частиною тіла; голова → `custom: «можливе миттєве вбивство»`; сильне влучання → `push(target)` (відкидання).
 - КОЛИ `custom: «серйозна рана»` → ТО `set_state(target, bleeding)`; КОЛИ `turn_start` → ЯКЩО `state(unit, bleeding)` → ТО `damage(unit, n)` (або втрата зору/AP/навичок).
 - КОЛИ `input(heal, medic, ally)` → ЯКЩО `adjacent(medic, ally)` і `has(medic, medkit)` → ТО `heal(ally, n)`, `clear_state(ally, bleeding)`.
-- КОЛИ `custom: «AP після шкоди < 0»` → ЯКЩО `mode(normal)` → ТО `set_state(unit, unconscious)`; ЯКЩО `mode(hard)` → `custom: «смерть»`.
+- КОЛИ `custom: «після шкоди не лишилося VP»` → ЯКЩО `mode(normal)` → ТО `set_state(unit, unconscious)`; ЯКЩО `mode(hard)` → `custom: «смерть»`.
 - КОЛИ `input(board, pilot, panzerklein)` → ЯКЩО `adjacent(pilot, panzerklein)` → ТО `custom: «пілот сідає: броня майже імунна до куль, без поз і драбин»`.
 - КОЛИ `custom: «влучання в панцеркляйн зі стрілецької зброї»` → ТО `damage(panzerklein, ≈0)`; хедшот пілоту або промінева зброя → `custom: «пілот вибуває»`.
 - КОЛИ `input(use_skill, unit)` → ТО `counter(skill, +xp)` (навички ростуть від вживання, швидше з Intelligence).
@@ -88,7 +88,7 @@ date: 2026-11-09
 
 ## Керування і ввід
 - Мишка: клік бійця → клік клітини (рух) / цілі (атака); вибір пози і режиму пострілу (snap / звичайний / careful / прицільний снайпера; burst для автоматів) на панелі дій.
-- Вибір частини тіла для прицільного пострілу (голова / руки / ноги / тулуб) (?).
+- Вибір частини тіла для прицільного пострілу (голова / руки / ноги / тулуб).
 - Перемикання поверхів і вільна камера; ALT — підсвітити лут.
 - Кнопка «кінець ходу»; AP, що лишились, автоматично стають резервом для interrupt (без окремого режиму, як Overwatch).
 - F5 — швидкий сейв (2 слоти автосейву по колу), F6 — ручний, F7/F8 — завантаження.
@@ -106,7 +106,7 @@ date: 2026-11-09
 - `save-slots` · `settings-window` (`difficulty-select` — 3 рівні).
 
 ## Фічі поза полем
-- `difficulty-presets` (3): на нормальній 0 AP → непритомність, на важкій — смерть.
+- `difficulty-presets` (3): на нормальній 0 VP → непритомність, на важкій — смерть.
 - `save-slots` + `autosave` (2 швидкі слоти по колу).
 - `xp-level`: рівень → очко у дерево здібностей професії; навички ростуть від вживання (пістолет — навіть від промахів).
 - Арсенал без грошей: зброя з трофеїв або постачання своєї сторони; набої — головне обмеження.
@@ -158,14 +158,14 @@ date: 2026-11-09
 - ⭐ [Wikipedia: Silent Storm](https://en.wikipedia.org/wiki/Silent_Storm) — загін до 6 з пулу 20, 6 професій, база, руйнівність, стрільба на звук крізь стіну, рикошети, панцеркляйни, Sentinels, без мультиплеєра.
 - [Steam: Silent Storm Gold Edition](https://store.steampowered.com/app/254960/Silent_Storm_Gold_Edition/) — 2 кампанії, 24 місії з випадковими подіями, 3 складності, 75+ зброї, балістика.
 - [RPG Codex review](https://rpgcodex.net/article.php?id=95) — 4 пози і шум, слух ворогів, 10 навичок, атрибути, режими прицілу, вибухівка не на стіни, база.
-- [Caltrops review](https://caltrops.com/review0027.php) — AP, interrupt залишком, 0 AP → непритомність/смерть, кровотеча, клас-навички, сейви.
+- [Caltrops review](https://caltrops.com/review0027.php) — AP, interrupt залишком, кровотеча, клас-навички, сейви.
 - [Lilura: retrospective](https://lilura1.blogspot.com/2019/08/Silent-Storm-Retrospective-Review-Walkthrough-Guide-Tips-Cheats-Mods-Builds.html) — атрибути 2–10 з пулу 14, AP 57→77, панцеркляйн і хедшот пілоту.
-- YouTube: пошук «Silent Storm gameplay».
+- [Огляд ходів та ігрових очок дій](https://www.gamespot.com/reviews/silent-storm-review/1900-6087043/).
 
 ## Непевне
 - (?) Точна формула шансу влучання і ціни AP за дії — не бачив у джерелах.
-- (?) Вибір частини тіла (руки/ноги) і його ефекти — лише згадка в пошуковому зведенні; хедшот підтверджено.
+- (?) Точні ігрові ефекти критичного поранення кожної кінцівки.
 - (?) Як саме вирішується interrupt (рівень, навичка, кількість кандидатів) — джерела розходяться.
-- (?) Наявність журналу подій і показ шансу у тултіпі — з памʼяті.
+- (?) Наявність журналу подій.
 - (?) Розміри мап, кількість поверхів, радіус слуху — не перевіряв.
 - (?) Старий Steam-лінк з черги (app 1255250) веде на чужу гру — замінено на Gold Edition.

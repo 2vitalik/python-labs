@@ -19,8 +19,8 @@ links:
   - {kind: guide, url: "https://frothfrenzy.github.io/polytopiacalculator", note: "фанатський калькулятор бою"}
   - {kind: official, url: "https://polytopia.io/", note: "сайт Midjiwan (з Wikipedia)"}
   - {kind: fandom, url: "https://polytopia.fandom.com/wiki/File:Xin-Xi_Warrior_-_Poisoned.png", note: "вікі Polytopia (fandom недоступний агенту; є статуси на кшталт отрути)"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=the+battle+of+polytopia"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=the+battle+of+polytopia+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/874390/The_Battle_of_Polytopia/", note: "The Battle of Polytopia у Steam"}
+  - {kind: official, url: "https://polytopia.io/news/strategy-tip-6/", note: "Порада розробника про ветеранів"}
 stage: v1
 coverage: 70
 mechanics: [hp-damage, melee-vs-ranged, impassable-cells, floor-types, round-currency, legal-move-highlight, ai-opponent, hot-seat, difficulty-levels, field-size-picker, event-points, destroy-all-enemies, +capture-income, +recruit-from-base, +retaliation, +damage-formula, +tech-tree, +fog-of-war, +pilot-xp-skills, +movement-points, +turn-limit-score, +roads, +unit-cap-per-city, +city-levelup-choice, +tribe-rules]
@@ -58,8 +58,8 @@ date: 2026-11-02
 | Місто | zone | рівень, населення, територія | дає зірки щоходу, наймає юнітів (ліміт = розмір) |
 | Село | zone | нейтральне | захоплюється → нове місто |
 | Руїна | pickup | — | розвідати: випадкова нагорода (технологія, зірки, юніт, населення) (?) |
-| Ліс | terrain | захист ×1,5 з Archery (?) | зупиняє рух без дороги; звірі |
-| Гора | terrain | захист ×1,5 з Climbing | непрохідна без Climbing; руда; огляд +1 |
+| Ліс | terrain | захист ×1,5 з Archery | зупиняє рух без дороги; звірі |
+| Гора | terrain | захист ×1,5 з Meditation | непрохідна без Climbing; руда; огляд +1 |
 | Мілководдя / океан | terrain | — | лише човнам (після Sailing/Fishing та портом) |
 | Ресурси (фрукти, звірі, риба, урожай, руда) | resource | ціна збору в зірках | збір → +населення міста |
 | Дорога / міст | terrain | Roads | рух по дорозі дешевший |
@@ -72,14 +72,14 @@ date: 2026-11-02
   `aF = ATK_a × HP_a/maxHP_a`, `dF = DEF_b × HP_b/maxHP_b × bonus_b`, `dmg = round(aF/(aF+dF) × ATK_a × 4.5)`.
 - КОЛИ `attacked(b, a)` → ЯКЩО `not hp_zero(b)` and `in_range(b, a, range_b)` → ТО відповідь: `custom: «retal = round(dF/(aF+dF) × DEF_b × 4.5)»`, `damage(a, retal)`.
 - КОЛИ `hp_zero(b)` після ближньої атаки → ТО `move(a, cell_b)` (переможець займає клітину), `counter(kills_a, +1)`.
-- КОЛИ `counter(kills, ==, 3)` → ТО `custom: «можна підвищити до ветерана»`: `+5 maxHP`, `heal(full)` (?).
+- КОЛИ `counter(kills, >=, 3)` → ТО `custom: «можна підвищити до ветерана»`: `+5 maxHP`, `heal(full)`.
 - КОЛИ юніт не рухався й не атакував → ТО `custom: «відпочинок: heal +2 HP, +4 на своїй території»` (?).
 - КОЛИ `input(capture, u)` → ЯКЩО `occupied(village|enemy_city, u)` на початку ходу → ТО `set_side(site, u.side)`, `end_turn(u)`; село стає містом рівня 1.
 - КОЛИ `input(harvest, cell)` → ЯКЩО `has(tech)` and `currency ≥ cost` and `custom: «клітина в межах міста»` → ТО `currency(−cost)`, `counter(population, +n)`.
 - КОЛИ `counter(population, ≥, level+1)` → ТО рівень міста +1, `choose(дві нагороди)`: майстерня (+1★), дослідник, стіна, ресурси, ріст кордонів, парк, супер-юніт.
 - КОЛИ `input(train, unit, city)` → ЯКЩО `has(tech)` and `currency ≥ cost` and `count(units_of_city, <, cap)` and `free(city)` → ТО `spawn_at(unit, city)`; юніт ходить наступного ходу.
 - КОЛИ `input(research, tech)` → ЯКЩО `custom: «попередня в гілці відкрита»` → ТО `currency(−cost)`, `unlock(tech)`; ціна росте з кількістю міст.
-- Бонус захисту (`bonus_b`): 1 — звичайно; 1,5 — ліс/гора з відповідною технологією, місто, вода з Aquatism; 4 — місто зі стіною.
+- Бонус захисту (`bonus_b`): 1 — звичайно; 1,5 — ліс/гора з відповідною технологією, своє місто для юніта з Fortify, вода з Aquatism; 4 — своє місто зі стіною для юніта з Fortify.
 - КОЛИ `input(convert, mind_bender, b)` → ТО `set_side(b, mind_bender.side)`.
 - Perfection: КОЛИ `counter(turn, ==, 30)` → ТО `custom: «кінець, рахунок очок: міста, територія, розвідані клітини, технології, юніти, монументи»`.
 - Domination: КОЛИ `custom: «лишилось одне плем’я»` → ТО `win`; оцінка за кількістю ходів.
@@ -156,10 +156,8 @@ date: 2026-11-02
 - [West Games: Polytopia Damage Calculator](https://west-games.com/polytopia-damage-calculator/) — формула шкоди, бонуси захисту, таблиця юнітів, «ветеран +5 HP».
 - [Polytopia Battle Calculator](https://frothfrenzy.github.io/polytopiacalculator) — фанатський калькулятор.
 - [polytopia.io](https://polytopia.io/) — офіційний сайт (адреса з Wikipedia).
-- YouTube: пошук «the battle of polytopia gameplay».
+- [Порада розробника про ветеранів](https://polytopia.io/news/strategy-tip-6/).
 
 ## Непевне
-- (?) Formula: калькулятори подають бонус місцевості по-різному (множник 1/1,5/4 чи додаток +1…+4); у файлі — множникова версія з памʼяті про фан-вікі.
-- (?) Ветеран після 3 вбивств — з памʼяті; підтверджено лише «+5 maxHP».
 - (?) Лікування відпочинком (+2/+4), розміри мап, Glory/Might, нагороди руїн, вартість юнітів (крім воїна 2★) не перевірено (fandom недоступний).
 - (?) Чи може лицар отримати відповідь (калькулятор пише «no retaliation» для лицаря — сумнівно).

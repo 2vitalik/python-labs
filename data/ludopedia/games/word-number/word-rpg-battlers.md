@@ -13,7 +13,7 @@ axes:
   random: runtime
   goal: state
 year: 2014
-platforms: [Windows, macOS, Linux, PS4, Xbox One, Switch]
+platforms: [Windows, macOS, Linux, PS4, Xbox One, Switch, iOS]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/328730/", best: true, note: "Letter Quest: Grimm's Journey — плитки ворогів (poison, plague, stone, whirlwind, duplicator, spike, flipped), кристали, зброя, книги, зілля, 40 етапів × 4 способи"}
   - {kind: steam, url: "https://store.steampowered.com/app/373970/Letter_Quest_Grimms_Journey_Remastered/", note: "Remastered (05.08.2015): Endless mode зі своїм лоадаутом, ввід з клавіатури, тултіпи, 70 квестів"}
@@ -22,8 +22,8 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/626580/", note: "Spellspire (10tons, 23.05.2017): слово з сітки = заклинання з палички, вежа, екіпірування, зілля й сувої"}
   - {kind: other, url: "https://www.thexboxhub.com/spellspire-review/", note: "Spellspire: 10 випадкових літер на етап, слова ≥3, таймінги атак кожного монстра, стихії, 100 поверхів, бос кожні 10, challenge star"}
   - {kind: other, url: "https://sirusgaming.com/2017/11/14/spellspire-review-a-wizards-spells", note: "Spellspire: магазин між рівнями, monsterpedia, підказка за 1 золото, видалення літери з хвостом при тапі"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=letter+quest+grimm%27s+journey+gameplay", note: "пошук; геймплей Letter Quest"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=spellspire+gameplay", note: "пошук; геймплей Spellspire"}
+  - {kind: official, url: "https://apps.apple.com/us/app/letter-quest-grimms-journey/id646385740", note: "Letter Quest у App Store"}
+  - {kind: other, url: "https://www.windowscentral.com/spellspire-review", note: "Огляд правил Spellspire"}
 stage: v1
 coverage: 60
 mechanics: [cell-click, keyboard-controls, controls-remap, word-validation, hp-damage, status-effects, inventory-items, shop-between-levels, shop-catalog, shop-window, sequential-levels, level-unlock, world-map, codex-window, achievements-window, leaderboard, save-progress, mode-select, game-screen, end-screen, settings-window, popup-text, event-effects, +word-as-attack, +letter-weight-damage, +status-tile, +equip-loadout, +stage-challenges, +elemental-weakness, +attack-timer-bar, +longest-word-hint, +endless-custom-loadout, +timed-shop-chest]
@@ -35,11 +35,11 @@ date: 2026-11-09
 # Letter Quest і Spellspire — дві гілки схеми Bookworm Adventures: покроковий бій з прокачкою і real-time бій з однаковими літерами на весь етап
 
 ## Суть
-Обидві гри — наступники [bookworm-adventures.md](bookworm-adventures.md): слово з літер сітки = удар по монстру, що довше й рідкісніше слово, то сильніший. Різниця з BWA мала, тож вони описані одним файлом як дві точки на осях варіацій. **Letter Quest: Grimm's Journey** (Bacon Bandit Games, 2014) тримає покроковість і пул із 15 літер, але додає ширший набір «поганих» плиток від ворогів, магазин апгрейдів за самоцвіти, зброю й книги та 4 способи пройти кожен етап. **Spellspire** (10tons, 2017) робить бій real-time: 10 випадкових літер на етап, кожен монстр б'є за своїм таймінгом, а стихії й екіпірування (паличка, капелюх, мантія) вирішують більше, ніж словник.
+Обидві гри — наступники [bookworm-adventures.md](bookworm-adventures.md): слово з літер сітки = удар по монстру, що довше й рідкісніше слово, то сильніший. Різниця з BWA мала, тож вони описані одним файлом як дві точки на осях варіацій. **Letter Quest: Grimm's Journey** (Bacon Bandit Games, 2014) тримає покроковість і пул із 15 літер, але додає ширший набір «поганих» плиток від ворогів, магазин апгрейдів за самоцвіти, зброю й книги та 4 способи пройти кожен етап. **Spellspire** (10tons, повний реліз на iOS 2016, Steam 2017) робить бій real-time: 10 випадкових літер на етап, кожен монстр б'є за своїм таймінгом, а стихії й екіпірування (паличка, капелюх, мантія) вирішують більше, ніж словник.
 
 ## Поле і час
 - Letter Quest: пул 15 плиток-літер; використані замінюються «напіввипадково» (сусідство не потрібне, як у BWA). Покроково: слово гравця → дія ворога.
-- Spellspire: 10 випадкових літер на етап; програв — новий набір. Літери, найімовірніше, не витрачаються в межах етапу (?). Час real-time: кожен монстр має власний інтервал атаки, гравець складає слова, скільки встигне.
+- Spellspire: 10 випадкових літер на етап; програв — новий набір. Літери не витрачаються в межах етапу; те саме слово повторити не можна. Час real-time: кожен монстр має власний інтервал атаки, гравець складає слова, скільки встигне.
 - Обидві: над сіткою — бойова сцена з HP героя й ворога; етапи послідовні на мапі (LQ) або на поверхах вежі (Spellspire: 100 поверхів, далі підземелля).
 
 ## Сутності
@@ -160,11 +160,10 @@ Spellspire:
 - [Steam: Spellspire](https://store.steampowered.com/app/626580/) — слово = заклинання, вежа, екіпірування, зілля й сувої, дата.
 - [TheXboxHub: Spellspire](https://www.thexboxhub.com/spellspire-review/) — 10 літер, слова ≥3, таймінги монстрів, стихії, ефекти шмоток, скриня 8 год, 100 поверхів, бос кожні 10, challenge star.
 - [Sirus Gaming: Spellspire](https://sirusgaming.com/2017/11/14/spellspire-review-a-wizards-spells) — магазин, monsterpedia, підказка за 1 золото, тап-видалення хвоста слова.
-- YouTube: пошуки «letter quest grimm's journey gameplay», «spellspire gameplay».
+- [Letter Quest у App Store](https://apps.apple.com/us/app/letter-quest-grimms-journey/id646385740).
 
 ## Непевне
 - (?) Ефекти поганих плиток LQ поодинці: за назвами — spike/poison шкодять при вживанні, stone блокує, flipped ховає літеру, duplicator/plague поширюються; джерела дають лише назви.
 - (?) «Помʼякшений таймер» LQ з рядка черги — у джерелах не знайшов; режим «на швидкість» є лише як челендж етапу.
-- (?) Spellspire: чи сталі 10 літер упродовж етапу (схоже, так), розкладка сітки, чи є пауза між хвилями.
-- (?) Spellspire на мобільних платформах — не перевірено.
+- (?) Розкладка сітки Spellspire і пауза між хвилями.
 - (?) Розмір поля LQ (15 літер — так, розкладка 5×3 (?)), формула шкоди обох ігор.

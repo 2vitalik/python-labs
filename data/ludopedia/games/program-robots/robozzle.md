@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://igoro.com/archive/my-hobby-project-a-social-puzzle-game-developed-in-silverlight/", note: "автор про гру (2009): зірки, пазли гравців, голосування складності"}
   - {kind: other, url: "https://igoro.com/archive/the-first-month-of-my-online-game/", note: "перший місяць: степ-дебагер, скорборд найкоротших розвʼязків, приховування непопулярних"}
   - {kind: other, url: "https://github.com/lostmsu/RoboZZle-Droid", note: "відкритий код Android-порту (MIT)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=robozzle+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://oky.moe/robozlov/", note: "Розбір поля та команд автором розв’язувача"}
 stage: v1
 coverage: 75
 mechanics: [collect-all, environment-death, level-bank, level-rating, in-game-editor, editor-playtest, score-records, leaderboard, game-screen, end-screen, +command-program, +user-procedures, +recursion-loop, +conditional-color, +command-slots-limit, +paint-cell-command, +call-stack, +step-execution, +code-editor-window, +solvable-proof-on-submit, +difficulty-vote, +shortest-solution-board]
@@ -35,7 +35,7 @@ date: 2026-11-02
 Робот-стрілка стоїть на полі з кольорових плиток (червоні, зелені, сині) і має зібрати всі зірки. Гравець не керує ним напряму: заповнює до пʼяти функцій F1–F5 з дуже малою кількістю слотів командами «вперед / ліворуч / праворуч / виклик Fn / зафарбувати плитку». Кожна команда може бути **умовною за кольором** — виконується лише коли робот стоїть на плитці цього кольору. Циклів нема: повтор — це рекурсивний виклик функції, тому гра — практикум із рекурсії й стеку викликів; тисячі пазлів створили самі гравці.
 
 ## Поле і час
-- Квадратна сітка (у вебверсії 16×12 (?)); клітина — або плитка одного з трьох кольорів, або порожнеча. Зірка лежить на плитці.
+- Квадратна сітка (у вебверсії 16×12); клітина — або плитка одного з трьох кольорів, або порожнеча. Зірка лежить на плитці.
 - Робот займає клітину й має напрямок (4 сторони).
 - Час `programmed`: тік = виконання однієї команди; виконання починається з F1, команди йдуть зліва направо, виклик Fn переходить у Fn, після її кінця — повернення до місця виклику.
 - Видимість повна, випадковості нема: один і той самий розвʼязок завжди дає однаковий результат.
@@ -125,11 +125,11 @@ date: 2026-11-02
 - [Igor Ostrovsky: hobby project (2009)](https://igoro.com/archive/my-hobby-project-a-social-puzzle-game-developed-in-silverlight/) — ціль «зібрати всі зірки», пазли гравців, голосування.
 - [Igor Ostrovsky: перший місяць](https://igoro.com/archive/the-first-month-of-my-online-game/) — степ-дебагер, скорборд найкоротших, приховування при популярності ≤ −5.
 - [RoboZZle-Droid на GitHub](https://github.com/lostmsu/RoboZZle-Droid) — Android-порт; опис F-Droid: «move, turn, repaint cells and call very short functions», 1024+ рівнів.
-- YouTube: пошук «robozzle gameplay».
+- [Розбір поля та команд автором розв’язувача](https://oky.moe/robozlov/).
 
 ## Непевне
-- (?) Розмір поля 16×12, максимум 10 слотів на функцію — з памʼяті.
+- (?) Максимум 10 слотів на функцію.
 - (?) Ліміт кроків/глибини стеку і що бачить гравець при переповненні — не перевірено.
-- (?) Чи падіння зараховується одразу як поразка з повідомленням, чи просто зупинка — з памʼяті (автор згадує баг «мав загинути, впавши з плитки»).
+- (?) Яке повідомлення бачить гравець після падіння.
 - (?) Візуалізація стеку — у 2009 була лише в планах; чи зʼявилась пізніше — не перевірено.
 - Wiki robozzle.com (Puzzle Design Guidelines) не відкрилась (таймаут).

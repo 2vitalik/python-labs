@@ -25,7 +25,7 @@ links:
   - {kind: other, url: "https://noobfeed.com/articles/death-howl-guide-use-totems-escape-cards", note: "тотеми: слоти, приклади ефектів; квест-карти"}
   - {kind: other, url: "https://noobfeed.com/articles/death-howl-advance-the-progress-tree", note: "дерево царства, шкала царства, Spirit Cards"}
   - {kind: other, url: "https://www.neonlightsmedia.com/blog/death-howl-tips-tricks-guide", note: "гай конвертує Death Howls у Teardrops, карти старих царств дорожчі, Realmless"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Death+Howl+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://blog.playstation.com/2026/02/16/how-open-world-soulslike-deckbuilder-death-howl-was-built/", note: "Розробник пояснює бій та наслідки смерті"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, impassable-cells, hp-damage, status-effects, temporary-modes, melee-vs-ranged, line-of-sight-attack, threat-range, telegraphed-intents, hover-highlight, destroy-all-enemies, spawner-entity, checkpoint, respawn, map-window, game-screen, +action-points, +deck-draw, +deck-builder, +card-keywords, +junk-cards, +knockback, +retaliation, +facing-hit-bonus, +status-stacks, +crafting-recipes, +skill-tree, +equip-loadout, +deployment-phase, +fast-travel-points, +overworld-travel, +boss-fight, +spirit-card-on-kill, +dynamic-card-cost, +rest-resets-world, +realm-card-cost, +realm-gauge, +poison-trail, +quest-card-burden]
@@ -50,7 +50,7 @@ date: 2026-11-23
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
 | Ро | player | HP (переходить між боями до гаю), 5 мани на хід | рух ортогонально 1 мана/клітина; грає карти; без «переду» й «спини» |
-| Колода / рука / скидання | supply | колода 15–20 карт; рука 5 (?) | рука добирається на старті ходу; наприкінці ходу скидається вся; вичерпану колоду поповнює перетасоване скидання |
+| Колода / рука / скидання | supply | колода 15–20 карт; базовий добір — 5 карт | рука добирається на старті ходу; наприкінці ходу скидається вся; вичерпану колоду поповнює перетасоване скидання |
 | Карта ближньої атаки | supply | ціна, шкода | без іконки дальності — лише по сусідній клітині; варіанти — по всіх сусідах |
 | Карта дальньої атаки (Aim for the Heart, Hurl Rock) | supply | ціна, мін. дальність | більшість не бʼє впритул; деякі бʼють крізь істот, по кількох цілях або весь ряд |
 | Карта блоку (Block of Wood) | supply | 2 мани → 2 Block | стеки Block поглинають шкоду до HP; скинута іншою картою — теж дає Block |
@@ -112,7 +112,7 @@ date: 2026-11-23
 - КОЛИ `level_start` → ТО ефект тотема (+шкода першого ходу; `damage(1)` вогнем усім сусідам); Tree Roots: КОЛИ `died(enemy)` → ТО `set_state(player, dmg_up, +1)` до кінця ходу; інший: КОЛИ `died(enemy)` → ТО `set_state(player, block, 3)`.
 - КОЛИ `counter(realm_gauge, >=, max)` → ТО здібність царства (Piercing Winds: шкала росте від Block, дає `counter(mana, +1)`).
 - КОЛИ `all_gone(enemy)` → ТО `win` бою, `currency(death_howls, +n)`, `give(player, materials)` (?).
-- КОЛИ `hp_zero(player)` → ТО `lose` бою (наслідки — `(?)`).
+- КОЛИ `hp_zero(player)` → ТО `lose` бою, `custom: «повернення до моменту перед сутичкою; залишені Death Howls можна підібрати після відродження»`.
 - КОЛИ `input(rest, grove)` → ТО `heal(player, full)`, `custom: «усі Death Howls → Teardrops, без скасування»` (+`exchange`), `respawn(all_enemies)`, `checkpoint`.
 - КОЛИ `input(teleport, grove)` → ЯКЩО `has(player, quest_card)` → ТО `block`; інакше `teleport(player, grove)`.
 - КОЛИ `enter(player, new_realm)` → ЯКЩО `custom: «карта з попереднього царства, не Realmless»` → ТО `custom: «ціна карти зростає»` (2 мани → 3–4).
@@ -194,11 +194,9 @@ date: 2026-11-23
 - [Into Indie Games: 7 combat tips](https://intoindiegames.com/walkthroughs/tips-tricks/death-howl-7-essential-combat-tips/) — стартова позиція, Spirit Cards, Echo / Backstab / Push / Sprint, отрута, заморозка, «!», тотеми 1→4.
 - NoobFeed: [колода](https://noobfeed.com/articles/death-howl-how-to-build-a-deck) · [First/Still/Last](https://noobfeed.com/articles/death-howl-how-to-use-cards-effectively) · [вороги й отрута](https://noobfeed.com/articles/death-howl-how-to-defeat-enemies) · [тотеми й квест-карти](https://noobfeed.com/articles/death-howl-guide-use-totems-escape-cards) · [дерево царства](https://noobfeed.com/articles/death-howl-advance-the-progress-tree).
 - [Neon Lights Media: tips](https://www.neonlightsmedia.com/blog/death-howl-tips-tricks-guide) — конвертація в гаю, подорожчання карт у новому царстві, Realmless.
-- YouTube: пошук «Death Howl gameplay».
+- [Розробник пояснює бій та наслідки смерті](https://blog.playstation.com/2026/02/16/how-open-world-soulslike-deckbuilder-death-howl-was-built/).
 
 ## Непевне
-- (?) Розмір руки 5 — непрямо: «Mind Glare займає слот — добираєш 4 замість 5».
-- (?) Наслідки смерті: один гайд — «повертає до краю поля бою», пошукова видача — «губиш Death Howls, що несла, вони лишаються на місці загибелі»; першоджерела не бачила.
 - (?) Скільки шкоди поглинає один стек Block і коли Block згасає; додаткова шкода при поштовху в зайняте чи за край; бонус Backstab — чисел нема.
 - (?) Хто ходить першим і в якому порядку діють духи; чи є кнопка кінця ходу.
 - (?) Перемога в бою = знищити всіх духів — логічно з гайдів, дослівно не прочитано; Death Howls і матеріали — за бій чи за кожного духа.

@@ -19,7 +19,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Heartlight_(video_game)", note: "поле 12×20, без часу й лімиту життів, версії"}
   - {kind: wiki, url: "https://pl.wikipedia.org/wiki/Heartlight", note: "сюжет, пропуск рівнів, ESC при глухому куті, кількість рівнів"}
   - {kind: other, url: "https://www.classicdosgames.com/files/games/chaosworks/hl.zip", note: "архів: README.TXT і LEVELS.HL — текстовий формат рівнів із легендою"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Heartlight+game+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.dosgamesarchive.com/download/heartlight/", note: "Опис та архів DOS-видання Heartlight"}
 stage: v1
 coverage: 75
 mechanics: [move-4dir, gravity-fall, push-object, collect-all, reach-exit, touch-death, environment-death, chain-detonation, impassable-cells, level-from-txt, map-validation, level-select, save-progress, music-toggle, goal-counter, +dig-terrain, +roll-off-rounded, +explode-3x3, +buoyant-rise, +one-way-tunnel, +free-level-order, +manual-restart]
@@ -62,7 +62,7 @@ date: 2026-11-02
 - КОЛИ `tick` → ЯКЩО `free(below)` → ТО `fall(rock|heart|bomb)`.
 - КОЛИ `tick` → ЯКЩО `free(above)` → ТО `rise(balloon)` — дзеркальне падіння.
 - КОЛИ `contact(falling rock|heart, dwarf)` → ТО `lose`.
-- КОЛИ `smashed(bomb)` або `custom: «бомба впала на тверде»` → ТО `explode(3×3)` (?) радіус; цегла, трава, двері в зоні → `set_cell(empty)`; метал лишається; сусідні бомби — `chain-detonation`.
+- КОЛИ `smashed(bomb)` або `custom: «бомба впала на тверде»` → ТО `custom: «вибух у зоні навколо бомби»`; цегла, двері в зоні → `set_cell(empty)`; метал лишається; сусідні бомби — `chain-detonation`.
 - КОЛИ `enter(dwarf, tunnel[dir])` → ЯКЩО `moving(dwarf, dir)` → ТО `custom: «пройти на клітину за тунелем»`; інакше `block` (?).
 - КОЛИ `contact(dwarf, plasma)` → ТО `lose` (?).
 - КОЛИ `counter(hearts, ==, total)` → ТО `set_state(exit, open)`; КОЛИ `contact(dwarf, exit)` → ЯКЩО відкрито → ТО `win`, рівень зараховано в слот гравця.
@@ -86,7 +86,7 @@ date: 2026-11-02
 - `save-progress` у 3 іменованих слотах (кількість пройдених рівнів).
 - `level-editor` у вигляді **текстового файла**: `LEVELS.HL` редагується блокнотом; на старті гра валідує файл («No hero on level», «No exit on level», «Invalid object», «Not enough lines», «Too many levels»).
 - `music-toggle`, `sound-toggle`.
-- 20 рівнів у shareware, 60/70 у повних версіях; з 2006 — вільна гра CC BY-SA 2.5.
+- 20 рівнів у shareware DOS, 70 у повному Heartlight Deluxe; з 2006 — вільна гра CC BY-SA 2.5.
 
 ## Варіації й родичі
 - Heartlight (Atari 8-bit, Польща, Janusz Pelc) → Heartlight PC (Xland / Epic MegaGames, 1994, у складі Epic Puzzle Pack) → Amiga (1993), Android/iOS (2012), браузерний ремейк (2020).
@@ -123,12 +123,12 @@ date: 2026-11-02
 - [Архів hl.zip](https://www.classicdosgames.com/files/games/chaosworks/hl.zip) — README.TXT (клавіші, 3 слоти, безкінечні життя, вільний порядок рівнів) і LEVELS.HL (легенда 13 символів, поле 20×12).
 - [Wikipedia EN](https://en.wikipedia.org/wiki/Heartlight_(video_game)) — серця падають і вбивають, бомби вибухають від удару, без часу; версії й ліцензія.
 - [Wikipedia PL](https://pl.wikipedia.org/wiki/Heartlight) — сюжет (Персиваль/Мосєк), ESC при глухому куті, знищені двері.
-- YouTube: пошук «Heartlight game gameplay».
+- [Опис та архів DOS-видання Heartlight](https://www.dosgamesarchive.com/download/heartlight/).
 
 ## Непевне
 - (?) Поведінка плазми (`=`): смертельна для гнома чи поглинає обʼєкти — у джерелах лише назва.
 - (?) Тунелі `<` `>`: переносять крізь стіну чи працюють як односторонній порт; PL-вікі згадує «телепортацію без шляху назад».
 - (?) Чи піднімає куля обʼєкт, що лежить на ній; чи можна штовхати кулю й бомбу.
 - (?) Радіус вибуху бомби (3×3?) і чи руйнує він траву.
-- (?) Рік Atari-версії: EN-вікі 1990, PL-вікі 1991; кількість рівнів: 60 (Classic DOS Games, PL) vs 70 (README, Deluxe).
+- (?) Рік Atari-версії: EN-вікі 1990, PL-вікі 1991; до якого конкретного комплекту належить число 60 у Classic DOS Games та PL-вікі.
 - (?) Чи скочуються камені й серця з круглих обʼєктів (як у BD).

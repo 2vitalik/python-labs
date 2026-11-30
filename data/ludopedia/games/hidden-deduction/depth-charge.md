@@ -12,16 +12,16 @@ axes:
   info: hidden
   random: setup
   goal: state
-year: 1978
+year: 1974
 platforms: [мінікомпʼютер BASIC, BASIC Computer Games (1978), console]
 links:
   - {kind: other, url: "https://raw.githubusercontent.com/coding-horror/basic-computer-games/main/31_Depth_Charge/README.md", best: true, note: "опис з BASIC Computer Games: есмінець USS Computer, куб води обраного розміру, кількість зарядів визначає компʼютер, сонар після кожного вибуху; автор Dana Noftle"}
   - {kind: other, url: "https://raw.githubusercontent.com/coding-horror/basic-computer-games/main/31_Depth_Charge/depthcharge.bas", note: "оригінальний лістинг: N = INT(LOG(G)/LOG(2)) + 1, текст сонара NORTH/SOUTH/EAST/WEST + TOO LOW/TOO HIGH/DEPTH OK, повтор гри"}
   - {kind: other, url: "https://www.atariarchives.org/basicgames/showpage.php?page=55", note: "скан сторінки книги (лінк із README, не відкривав)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=depth+charge+basic+computer+games", note: "пошук; геймплей"}
+  - {kind: other, url: "https://programmingpraxis.com/2016/07/05/depth-charge/", note: "Версія з Creative Computing, приклад партії й розбір"}
 stage: v1
 coverage: 80
-mechanics: [console-render, spawn-random-cell, move-limit, difficulty-levels, field-size-picker, confirm-dialog, game-screen, end-screen, help-window, +direction-hint, +coordinate-input, +budget-from-size, +belief-set-tracking, +grid-3d-search]
+mechanics: [console-render, spawn-random-cell, move-limit, difficulty-levels, field-size-picker, confirm-dialog, game-screen, end-screen, help-window, +direction-hint, +coordinate-input, +budget-from-size, +grid-3d-search]
 proposes: ["+cond:coord_cmp", "+window:text-prompt", "+card:budget-from-size", "+card:grid-3d-search", "+card:direction-hint", "+card:coordinate-input"]
 author: opus
 date: 2026-11-09
@@ -30,7 +30,7 @@ date: 2026-11-09
 # Depth Charge — куб води G×G×G, ⌊log₂G⌋+1 глибинних бомб і сонар, що каже, з якого боку від субмарини вибухнув заряд
 
 ## Суть
-Текстова гра з BASIC Computer Games (автор — школяр Dana Noftle, Acton High School). Гравець — капітан есмінця USS Computer: сам обирає розмір куба пошуку G, а компʼютер видає кількість зарядів N = ⌊log₂G⌋ + 1. Кожен заряд задається трьома числами (X, Y — на поверхні, Z — глибина); промах дає звіт сонара: «північніше/південніше», «східніше/західніше» і «занизько/зависоко/глибина ОК». Бюджет рівно дорівнює найгіршому випадку бінарного пошуку, тому гра виграшна лише за бездоганної тактики — три паралельні бінарні пошуки без права на зайвий постріл.
+Текстова гра з листопадово-грудневого числа Creative Computing 1974 року, передрукована в BASIC Computer Games (1978; автор — школяр Dana Noftle, Acton High School). Гравець — капітан есмінця USS Computer: сам обирає розмір куба пошуку G, а компʼютер видає кількість зарядів N = ⌊log₂G⌋ + 1. Кожен заряд задається трьома числами (X, Y — на поверхні, Z — глибина); промах дає звіт сонара: «північніше/південніше», «східніше/західніше» і «занизько/зависоко/глибина ОК». Бюджет рівно дорівнює найгіршому випадку бінарного пошуку, тому три паралельні бінарні пошуки гарантують влучання навіть у найгіршому випадку.
 
 ## Поле і час
 - Поле — 3D-сітка G×G×G, координати 0…G−1 по кожній осі; G вводить гравець на старті.
@@ -71,7 +71,7 @@ date: 2026-11-09
 - `game-screen` = `text-prompt`: «TRIAL #D», звіт сонара.
 - `end-screen` = «B O O M ! !…» або «YOU HAVE BEEN TORPEDOED!…» з координатами субмарини.
 - `confirm-dialog` = «ANOTHER GAME (Y OR N)».
-- Цифрова версія: три зрізи/проєкції куба з виключеними зонами (`fog-overlay`), `move-counter` «заряд D з N», `hint-marker` стрілки звіту.
+- Ідея для курсу: три зрізи/проєкції куба з виключеними зонами (`fog-overlay`), `move-counter` «заряд D з N», `hint-marker` стрілки звіту.
 
 ## Фічі поза полем
 - `custom-difficulty` — розмір куба обирає гравець; кількість зарядів рахується з нього (більший куб — більше зарядів, але без запасу).
@@ -99,7 +99,6 @@ date: 2026-11-09
   - `+grid-3d-search` «Пошук схованого в кубі G×G×G за осьовими відгуками» · game-logic/constraints · 🌳.
   - `+direction-hint` (Hurkle) — тут зі слотом frame: shot-was.
   - `+coordinate-input` (Hurkle) — три числа замість двох.
-  - `+belief-set-tracking` (Scotland Yard) — паралелепіпед можливих точок субмарини.
 
 ## Пропозиції до словників
 - `+cond:coord_cmp(a, b, axis, op)` — порівняння координат по осі (повтор з Hurkle); у реченнях поки `custom`.
@@ -111,6 +110,5 @@ date: 2026-11-09
 - [depthcharge.bas](https://raw.githubusercontent.com/coding-horror/basic-computer-games/main/31_Depth_Charge/depthcharge.bas) — повний лістинг: формула N (рядок 30), сонар (рядки 500–590), повтор (рядки 400–420).
 
 ## Непевне
-- (?) Рік: 1978 — рік книги BASIC Computer Games; чи була гра в раніших збірках (DEC, Creative Computing) — не перевірено.
 - (?) У старих BASIC з одинарною точністю LOG(G)/LOG(2) для G = 2^m може дати трохи менше за m, і INT зріже N на 1 — не перевіряв на справжньому інтерпретаторі (у Python для 8, 16, 1024 результат точний).
 - (?) Що робить лістинг при G = 0 чи відʼємному G (LOG від нуля) — не перевірено.

@@ -18,10 +18,10 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Phutball", best: true, note: "правила за Winning Ways: поле 19×15 (або го-дошка), постановка людини / стрибки мʼячем через ряд зі зняттям, лінії воріт, складність"}
   - {kind: other, url: "https://arxiv.org/abs/cs/0008025", note: "Demaine, Demaine, Eppstein: Phutball Endgames are Hard — точне формулювання правил (свою лінію воріт не можна перестрибнути), петлі й повторення, NP-повнота «виграшу в один хід»"}
   - {kind: wiki, url: "https://uk.wikipedia.org/wiki/Хутбол", note: "UA: правила, приклад легальної й нелегальної серії стрибків, одновимірний Phutball"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=phutball+philosopher%27s+football+conway", note: "пошук; пояснення й партії"}
+  - {kind: play, url: "https://www.phutball.org/", note: "Браузерна дошка, спільна партія, End jump і перегляд ходів"}
 stage: v1
 coverage: 75
-mechanics: [hot-seat, turn-enforcement, ai-opponent, ai-minimax, level-solver, cell-click, selection-highlight, legal-move-highlight, path-preview, last-move-highlight, move-notation, repetition-draw, field-size-picker, game-screen, main-menu, end-screen, help-window, settings-window, undo-step, state-as-data, unit-tests, +place-stone, +shared-neutral-piece, +jump-over-line, +optional-capture-chain, +reach-row-win, +handicap-odds, +place-or-move-turn, +shared-moves-partisan-goal]
+mechanics: [hot-seat, turn-enforcement, ai-opponent, ai-minimax, level-solver, cell-click, selection-highlight, legal-move-highlight, path-preview, last-move-highlight, move-notation, field-size-picker, game-screen, main-menu, end-screen, help-window, settings-window, undo-step, state-as-data, unit-tests, +place-stone, +shared-neutral-piece, +jump-over-line, +optional-capture-chain, +reach-row-win, +handicap-odds, +place-or-move-turn, +shared-moves-partisan-goal]
 proposes: ["+effect:jump_capture", "+axis:impartiality", "+ui:goal-line-band", "+feature:handicap", "+card:place-or-move-turn", "+card:shared-moves-partisan-goal"]
 author: opus
 date: 2026-11-09
@@ -36,7 +36,7 @@ date: 2026-11-09
 - За «Winning Ways» — 19×15 перетинів: стовпці A–P (без I), рядки 1–19 знизу вгору з боку Ohs. Рядки 0 і 20 — «поза дошкою» за крайніми рядками; через нестачу спецдошок зазвичай грають на го-дошці 19×19.
 - Лінії воріт — крайні рядки: Ohs грають на рядок 19 (і далі — 20), Eks — на рядок 1 (і 0).
 - Мʼяч стартує в центральній точці; для гандикапу — ближче до воріт одного з гравців.
-- Покроково, двоє. Хід = одна постановка або одна серія стрибків довільної довжини (обмежена кількістю людей на полі). Позиції теоретично можуть повторюватись — потрібне правило проти петель.
+- Покроково, двоє. Хід = одна постановка або одна серія стрибків довільної довжини (обмежена кількістю людей на полі). Позиції теоретично можуть повторюватись.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -56,10 +56,9 @@ date: 2026-11-09
 - КОЛИ `after(стрибок)` → ЯКЩО `adjacent_count(ball, man, >=, 1)` → ТО `choose(стрибати далі | завершити хід)`; інакше `end_turn`.
 - Хід — або постановка, або серія стрибків; стрибок ніколи не обовʼязковий (на відміну від шашок).
 - Одну людину не можна перестрибнути двічі за серію — вона знята після першого стрибка (приклад нелегальної серії — у UA-вікі).
-- КОЛИ `input(jump, dir)` → ЯКЩО `custom: «приземлення за власною лінією воріт»` → ТО `block`; стати на власну лінію воріт — можна.
+- КОЛИ `input(jump, dir)` → ЯКЩО `custom: «приземлення за власною лінією воріт»` → ТО `block`; закінчити хід на власній лінії воріт можна, гра триває.
 - КОЛИ `turn_end(side)` → ЯКЩО `cell(ball, goal_line(opponent))` — на лінії воріт суперника або за нею → ТО `win` (для `side`).
 - КОЛИ `after(стрибок)` → ЯКЩО `custom: «мʼяч перетнув лінію воріт, але серія триває й закінчиться в полі»` → ТО `custom: «гол не зараховано, гра триває»`.
-- КОЛИ `repetition` → ТО `draw` — лише як додаткове правило (Demaine et al. радять шахове «три повторення» або го-подібну заборону); у самих правилах його нема.
 - Перемога: серія стрибків закінчилась на/за лінією воріт суперника · Поразка: те саме суперником · Рахунок: партія 1 / 0. Від стартової позиції невідомо, чи має хтось виграшну стратегію.
 
 ## Керування і ввід
@@ -71,7 +70,7 @@ date: 2026-11-09
 ## Вікна, меню, HUD
 (цифрова версія)
 - `main-menu`: Проти AI · Двоє за одним пристроєм · Задачі «виграш в один хід» · Правила → `help-window`.
-- `match-setup`: поле 19×15 / 19×19 / довільне m×n, позиція мʼяча (центр / гандикап), хто Ohs, рівень AI, правило повторень.
+- `match-setup`: поле 19×15 / 19×19 / довільне m×n, позиція мʼяча (центр / гандикап), хто Ohs, рівень AI.
 - `game-screen`: перетини; мʼяч; люди; смуги воріт (`goal-line-band`) з рядками 0/20 поза полем; `turn-indicator` (хто куди грає); `end-turn-button` під час серії; `last-move-highlight` (поставлена точка або ламана серії); `move-list`; `undo-button` проти AI.
 - `end-screen`: «Eks забили: серія K6→…» з показом останньої серії; Реванш.
 - `help-window`: стрибок через ряд, зняття, необовʼязковість, своя лінія воріт.
@@ -80,7 +79,6 @@ date: 2026-11-09
 ## Фічі поза полем
 - `handicap` — мʼяч ближче до воріт сильнішого гравця; `custom-difficulty` — розмір поля.
 - `ai-opponent-levels`; `mode-puzzle` — позиції «знайди виграшну серію»; `replay`; `undo` проти AI.
-- `custom-rules` — правило повторень (нема / 3 повтори = нічия / заборона повтору).
 
 ## Варіації й родичі
 - **Одновимірний Phutball** (Grossman, Nowakowski, «More Games of No Chance», 2002) — та сама механіка на лінії.
@@ -94,10 +92,9 @@ date: 2026-11-09
 - Усі серії стрибків: DFS зі зміною стану (зняття) і відкатом — 🥉.
 - «Виграш в один хід» — пошук серед дерева серій; задача NP-повна на m×n (Demaine, Demaine, Eppstein), генератор задач — 🥈.
 - AI: величезний коефіцієнт галуження (будь-яка вільна точка) — евристики «постав поруч із мʼячем», оцінка за рядком мʼяча — 🥇; повна оцінка позиції PSPACE-складна — 👑.
-- Хеш позиції (Zobrist) для правила повторень — 🌳.
 
 ## Мапа на каталог
-- Є: `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-minimax`, `level-solver` ↔ пошук виграшу в один хід · `cell-click`, `selection-highlight`, `legal-move-highlight`, `path-preview` ↔ дерево серій · `last-move-highlight` · `move-notation` ↔ A–P × 1–19 · `repetition-draw` · `field-size-picker` · вікна `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `undo-step`, `state-as-data`, `unit-tests`.
+- Є: `hot-seat`, `turn-enforcement` · `ai-opponent`, `ai-minimax`, `level-solver` ↔ пошук виграшу в один хід · `cell-click`, `selection-highlight`, `legal-move-highlight`, `path-preview` ↔ дерево серій · `last-move-highlight` · `move-notation` ↔ A–P × 1–19 · `field-size-picker` · вікна `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `undo-step`, `state-as-data`, `unit-tests`.
 - Наявні пропозиції корпусу: `+place-stone` (постановка людини) · `+shared-neutral-piece` (мʼяч, див. [neutron](neutron.md)) · `+jump-over-line` (стрибок через ряд до першої порожньої) · `+optional-capture-chain` (серія за бажанням) · `+reach-row-win` (лінія воріт) · `+handicap-odds` (тут гандикап — положення мʼяча).
 - **Нема** → пропозиції карток:
   - `+place-or-move-turn` «Хід на вибір: поставити нову фігуру або рушити наявну» · game-logic/turns · ☘️ — також Ploy (рух або поворот).
@@ -114,11 +111,9 @@ date: 2026-11-09
 - ⭐ [Wikipedia: Phutball](https://en.wikipedia.org/wiki/Phutball) — поле 19×15 і го-дошка, нотація A–P/1–19, рядки 0/20, постановка або стрибки, зняття перед наступним стрибком, ряд як група, необовʼязковість, лінії воріт, «перетнув і пішов далі — не гол», NP-повнота, PSPACE-складність, Schmittberger 1992.
 - [Demaine, Demaine, Eppstein: Phutball Endgames are Hard](https://arxiv.org/abs/cs/0008025) — правила у вступі (на свою лінію воріт стати можна, за неї — ні; переможець — той, хто виконав серію), повторення позицій, посилання на Winning Ways vol. II (1982), с. 688–691, і Zillions of Games (1999).
 - [Wikipedia UA: Хутбол](https://uk.wikipedia.org/wiki/Хутбол) — ті самі правила, приклад серії K6→G9→G11→J11 і нелегальної серії з повторним стрибком через H8, одновимірний Phutball (2002).
-- YouTube: пошук «phutball philosopher's football conway».
+- [Phutball](https://www.phutball.org/) — браузерна дошка.
 
 ## Непевне
 - (?) Чи можна стрибати за бокові краї поля (мʼяч «за межею» збоку) — джерела не кажуть; вважаю, що ні.
-- (?) Що буде, якщо серія закінчилась на **власній** лінії воріт: за Demaine et al. це легально й гри не закінчує; англійська Wikipedia формулює гол «на рядку 1 або 0» для Eks без уточнення, хто рушив мʼяч.
-- (?) Правило повторень у Winning Ways — не бачив; Demaine et al. лише радять його додати.
 - (?) Рік: 1982 — рік виходу Winning Ways vol. II (за посиланням у статті Demaine et al.); чи гра відома раніше — не перевірено.
 - (?) Розмір гандикапу (на скільки рядків зсувати мʼяч) — не знайшов.

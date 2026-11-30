@@ -19,7 +19,7 @@ links:
   - {kind: other, url: "https://arxiv.org/abs/2106.07077", note: "стаття розробників (2021): Plinko-дошка, кульки-амплітуди, слоти під Qubit0/Qubit1, гейти H/X/CTRL, ціль — статичні кульки внизу"}
   - {kind: other, url: "https://arxiv.org/abs/2202.07756", note: "огляд квантових ігор, розділ 4.5 Quantum Odyssey: вектор стану в реальному часі, до 5 кубітів, експорт у Qiskit"}
   - {kind: official, url: "https://www.quarksinteractive.com/quantum-odyssey", note: "сторінка гри: приклади рівнів Bell State, Grover, W State з кодом Qiskit і gate_cap"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Quantum+Odyssey+gameplay", note: "пошук; геймплей"}
+  - {kind: youtube, url: "https://www.youtube.com/channel/UCsmJ574d_ROceq-WMvCJsAw", note: "Канал розробників Quantum Odyssey"}
 stage: v1
 coverage: 45
 mechanics: [drag-drop-piece, cursor-place, level-select, level-unlock, world-map, puzzle-select, leaderboard, in-game-editor, editor-window, codex-window, tutorial-window, particles, achievements-window, game-screen, +gate-slot-circuit, +amplitude-balls, +phase-color, +interference-merge, +controlled-gate, +custom-gate-builder, +mystery-gate, +gate-cap, +state-vector-panel, +target-state-match, +solution-metrics, +metric-histograms, +sandbox-mode, +async-hack-pvp, +qiskit-export, +story-dialogue]
@@ -36,7 +36,7 @@ date: 2026-11-23
 ## Поле і час
 - **Панель схеми** (Circuit): стовпці — кубіти (Qubit 0, Qubit 1…), рядки — слоти кроків; гейт займає слот (CTRL і багатокубітні — кілька стовпців). Це клітинний шар гри: стовпець × крок.
 - **Computation Map**: стовпці — усі 2ⁿ бітрядки (для двох кубітів 00/01/10/11) зверху (вхід) і знизу (вихід); між ними шари шляхів — по шару на гейт; шляхи перехрещуються, де гейт змішує бітрядки.
-- Розмір: до 5 кубітів (стаття 2021: «limited by the developer to systems of up to 5 quantum bits»), тобто до 32 стовпців карти.
+- Розмір у досліджуваній ранній версії: до 5 кубітів (стаття 2021: «limited by the developer to systems of up to 5 quantum bits»), тобто до 32 стовпців карти.
 - Час: схема — статична програма; кульки безперервно спавняться на вході й падають, доки пазл не розвʼязано (`time: programmed`, анімація в реальному часі).
 
 ## Сутності
@@ -67,7 +67,6 @@ date: 2026-11-23
 - КОЛИ `contact(ball, ball)` → ТО `merge(ball, ball, ball)` з `custom: «комплексне додавання: протилежні фази гасяться, однакові — більша кулька»` (таблиця «Reactions from sigil collisions»), `custom: «частинки інтерференції»`.
 - КОЛИ `reach(ball, bottom)` → ЯКЩО `custom: «вихід ≠ цільові кульки»` → ТО `disappear(ball)`, і спавн повторюється.
 - КОЛИ `custom: «кульки на виході = цільові за розміром і кольором»` → ТО `win`, `custom: «записати рахунок, гейти, час»`, `unlock(next_puzzle)`.
-- КОЛИ `counter(gates, >=, gate_cap)` → ТО `block` (?).
 - Перемога: вихідний стан = цільовий · Поразка: нема — правиш схему · Рахунок: score, кількість гейтів рішення («total solution gates»), витрачений час; порівняння з гравцями — гістограма й таблиця «Community's best».
 
 ## Керування і ввід
@@ -128,7 +127,7 @@ date: 2026-11-23
 - [arXiv 2106.07077](https://arxiv.org/abs/2106.07077) — пілот у школах: Plinko-дошка, кульки падають з 00, розмір/колір, гейти H/X/CTRL у слотах під Qubit0/Qubit1, пазл 11 з гейтом «?», ціль — статичні кульки.
 - [arXiv 2202.07756](https://arxiv.org/abs/2202.07756) — розділ 4.5: вектор стану в реальному часі, енциклопедія, плани на Qiskit/мультиплеєр.
 - [Quarks Interactive: Quantum Odyssey](https://www.quarksinteractive.com/quantum-odyssey) — приклади рівнів з кодом Qiskit і `gate_cap`.
-- YouTube: пошук «Quantum Odyssey gameplay».
+- [Канал розробників Quantum Odyssey](https://www.youtube.com/channel/UCsmJ574d_ROceq-WMvCJsAw).
 
 ## Непевне
 - (?) `gate_cap` — ліміт гейтів у пазлі чи лише орієнтир (видно в коді прикладів, не в описі).
@@ -136,4 +135,4 @@ date: 2026-11-23
 - (?) Скільки кольорів-фаз: таблиці реакцій на скриншоті 4×4 — схоже на 1, i, −1, −i, але поворотні гейти дають інші фази.
 - (?) Формула score; чи впливає час на рахунок.
 - (?) Вимірювання й шум (є в описі Steam) — чи вносять випадковість у пазли (`random: none` під питанням).
-- (?) Рік: публічна альфа — до 2022, ранній доступ Steam — 2025; у шапці — 2025.
+- (?) Точна дата виходу публічної альфи.

@@ -15,16 +15,16 @@ axes:
 year: 1982
 platforms: [board, web, PC]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Congo_(chess_variant)", best: true, note: "дошка 7×7, ріка, замки левів, усі 8 фігур з ходами, утоплення, мавпа, перемога взяттям лева"}
-  - {kind: official, url: "http://www.mindsports.nl/index.php/side-dishes/interesting-games?start=2", note: "MindSports (Freeling) — офіційна сторінка (лінк зі статті, не відкривав)"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Congo_(chess_variant)", note: "дошка 7×7, ріка, замки левів, усі 8 фігур з ходами, утоплення, мавпа, перемога взяттям лева"}
+  - {kind: official, url: "https://www.mindsports.nl/index.php/the-pit/523-congo", note: "Правила родини Фрілінгів та інтерактивна дошка"}
   - {kind: other, url: "http://www.chessvariants.org/ms.dir/congo.html", note: "Chess Variant Pages (лінк зі статті)"}
   - {kind: other, url: "http://www.gamerz.net/pbmserv/congo.html", note: "Help for Congo — правила для гри поштою (лінк зі статті)"}
   - {kind: bgg, url: "https://www.boardgamegeek.com/boardgame/18813", note: "BGG (лінк зі статті)"}
-  - {kind: play, url: "https://alligatorventures.itch.io/congo", note: "грати (itch.io, лінк зі статті)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=congo+chess+variant", note: "пошук; огляд правил"}
+  - {kind: play, best: true, url: "https://alligatorventures.itch.io/congo", note: "грати (itch.io, лінк зі статті)"}
+  - {kind: other, url: "https://rules.moddable.games/chess/variants/congo/", note: "Правила Congo за фігурами"}
 stage: v1
 coverage: 60
-mechanics: [piece-move-patterns, piece-capture, pawn-promotion, legal-move-highlight, drag-drop-piece, cell-click, hot-seat, ai-opponent, floor-types, environment-death, move-notation, game-screen, end-screen, help-window, codex-window, +king-capture-win, +palace-zone, +facing-kings, +multi-jump, +delayed-drowning, +blockable-leap, +zone-bound-move]
+mechanics: [piece-move-patterns, piece-capture, pawn-promotion, legal-move-highlight, drag-drop-piece, cell-click, hot-seat, ai-opponent, floor-types, environment-death, move-notation, game-screen, end-screen, help-window, codex-window, +king-capture-win, +palace-zone, +facing-kings, +multi-jump, +delayed-drowning, +zone-bound-move]
 proposes: ["+cond:in_zone", "+cond:reachable_by", "+effect:jump_capture", "+trigger:capture_chain_end", "+ui:drown-warning", "+card:delayed-drowning", "+card:zone-bound-move", "+card:river-board"]
 author: opus
 date: 2026-11-09
@@ -50,7 +50,7 @@ date: 2026-11-09
 | Жирафа | piece | — | 1 крок у будь-який бік **без** взяття; або хід/взяття на 2 по прямій (ортогональ/діагональ) зі стрибком |
 | Мавпа | piece | — | 1 крок у будь-який бік без взяття; бʼє стрибком через сусідню ворожу фігуру на порожню клітину за нею; кілька стрибків за хід зі зміною напрямку |
 | Крокодил | piece | — | 1 крок у будь-який бік (хід і взяття); вздовж вертикалі до ріки — як тура (включно з входом у ріку); у ріці — як тура вздовж ріки; не тоне |
-| Пішак | piece | 7 на сторону | хід і взяття на 1 вперед або по діагоналі вперед; за рікою — ще 1 або 2 назад прямо без взяття |
+| Пішак | piece | 7 на сторону | хід і взяття на 1 вперед або по діагоналі вперед; за рікою — ще 1 або 2 назад прямо без взяття і без перестрибування |
 | Суперпішак | piece | з перетворення | як пішак + крок убік і відступ на 1–2 назад прямо чи по діагоналі без взяття — незалежно від положення |
 | Ріка | terrain | 4-й ряд, 7 клітин | хто закінчив хід тут (крім крокодила) і не вийшов наступним ходом — тоне |
 | Замок | zone | 3×3, по одному на сторону | межа руху лева |
@@ -59,7 +59,7 @@ date: 2026-11-09
 Рух і взяття:
 - КОЛИ `input(move(p, to))` → ЯКЩО `custom: «to досяжна за патерном p»` (кандидат `+cond:reachable_by`) and `free(to)` → ТО `move(p, to)`, `end_turn`.
 - КОЛИ `contact(p, enemy)` → ЯКЩО `custom: «патерн p дозволяє взяття цим ходом»` → ТО `disappear_b`; інакше `block` (жирафа на 1 крок, мавпа кроком, пішак назад — без взяття).
-- Слон, жирафа: стрибок на 2 — середня клітина не заважає (родич `+card:blockable-leap`, але без блоку).
+- Слон, жирафа: стрибок на 2 — середня клітина не заважає.
 - КОЛИ `input(move(lion, to))` → ЯКЩО `not custom: «to всередині свого замку»` (кандидат `+cond:in_zone`) → ТО `block`.
 - КОЛИ `line_of_sight(lion, enemy_lion)` → ЯКЩО `custom: «по вертикалі чи діагоналі, усі клітини між ними порожні»` → ТО `input(capture)` дозволений: `move(lion, enemy_lion)`, `disappear_b`, `win`.
 - КОЛИ `input(move(crocodile, to))` → ЯКЩО `custom: «to на тій самій вертикалі в бік ріки або в ріці, шлях вільний»` → ТО `move(crocodile, to)`; у ріці — як тура вздовж ряду ріки.
@@ -124,7 +124,7 @@ date: 2026-11-09
   - `+delayed-drowning` «Клітина вбиває, якщо лишився на ній довше одного ходу» · entities/death · 🌳 · слоти {grace_turns: 1|2, immune: [crocodile]}.
   - `+zone-bound-move` «Фігура не може покинути свою зону» · entities/legality · ☘️ — замок лева, палац сянці.
   - `+river-board` «Ріка посеред дошки змінює ходи фігур» · entities/legality · 🌳 — Congo, сянці, Jungle.
-  - `+king-capture-win`, `+palace-zone`, `+facing-kings`, `+multi-jump`, `+blockable-leap` — див. [chess-rule-twists.md](chess-rule-twists.md), [xiangqi.md](xiangqi.md), [checkers.md](checkers.md).
+  - `+king-capture-win`, `+palace-zone`, `+facing-kings`, `+multi-jump` — див. [chess-rule-twists.md](chess-rule-twists.md), [xiangqi.md](xiangqi.md), [checkers.md](checkers.md).
 
 ## Пропозиції до словників
 - `+cond:in_zone(cell, zone)` — клітина належить зоні (замок лева, палац, ріка).
@@ -135,13 +135,12 @@ date: 2026-11-09
 - `+card:delayed-drowning` · `+card:zone-bound-move` · `+card:river-board` — див. «Мапа на каталог».
 
 ## Джерела
-- ⭐ [Wikipedia: Congo (chess variant)](https://en.wikipedia.org/wiki/Congo_(chess_variant)) — автор і рік, дошка, розстановка, ходи всіх фігур, утоплення, мавпа, перемога, нічия двох левів, Pritchard 1994/2007.
-- [MindSports](http://www.mindsports.nl/index.php/side-dishes/interesting-games?start=2) · [Chess Variant Pages](http://www.chessvariants.org/ms.dir/congo.html) · [Gamerz: Help for Congo](http://www.gamerz.net/pbmserv/congo.html) · [BGG](https://www.boardgamegeek.com/boardgame/18813) · [itch.io](https://alligatorventures.itch.io/congo) — лінки зі статті, сам не відкривав.
-- YouTube: пошук «congo chess variant».
+- [Wikipedia: Congo (chess variant)](https://en.wikipedia.org/wiki/Congo_(chess_variant)) — автор і рік, дошка, розстановка, ходи всіх фігур, утоплення, мавпа, перемога, нічия двох левів, Pritchard 1994/2007.
+- [MindSports](https://www.mindsports.nl/index.php/the-pit/523-congo) · [Chess Variant Pages](http://www.chessvariants.org/ms.dir/congo.html) · [Gamerz: Help for Congo](http://www.gamerz.net/pbmserv/congo.html) · [BGG](https://www.boardgamegeek.com/boardgame/18813).
+- ⭐ [Грати в Congo](https://alligatorventures.itch.io/congo).
+- [Правила Congo за фігурами](https://rules.moddable.games/chess/variants/congo/).
 
 ## Непевне
 - (?) Чи може мавпа завершити серію стрибком на лева (і чи тоді гра закінчується до зняття інших) — у статті прямо нема.
-- (?) Точний момент утоплення: «наприкінці того ходу», коли фігура мала вийти, — переказано як `turn_end` власника.
 - (?) Розміщення замку (файли c–e, ряди 1–3) — з діаграми за памʼяттю, у тексті лише «3×3».
-- (?) Подвійний відступ пішака за рікою — чи потрібна вільна проміжна клітина.
 - (?) Рівні AI й нотація цифрових версій — не перевіряв.

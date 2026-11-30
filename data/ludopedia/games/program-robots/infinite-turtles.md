@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://steamcommunity.com/app/1952740/discussions/0/3777994239406611295/", note: "розробник: одна точка зупинки й один watchpoint на дизайн"}
   - {kind: other, url: "https://steamcommunity.com/app/1952740/discussions/0/4039229863731709864/", note: "розробник: подвійний клік перемикає фільтр Nul ↔ нуль"}
   - {kind: other, url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1952740&count=20&maxlength=4000", note: "новини: community levels, 80 рівнів, ліміт downie, прискорення симуляції"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Infinite+Turtles+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://thinkygames.com/games/infinite-turtles/", note: "Огляд рекурсивних головоломок Infinite Turtles"}
 stage: v1
 coverage: 55
 mechanics: [path-drawing, cell-click, piece-rotate-flip, user-procedures, step-execution, sequential-levels, level-unlock, level-select, game-screen, help-window, undo-redo, redo, state-string, level-exchange, in-game-editor, +token-flow-paths, +design-as-component, +self-recursion-downie, +token-clone, +token-filter-zero-nul, +token-lock, +token-switch, +nul-terminated-lists, +port-spec-tests, +recursion-depth-limit, +breakpoint-watchpoint, +skip-idle-steps, +community-levels, +friend-solutions-delay, +custom-path-colors]
@@ -35,9 +35,9 @@ date: 2026-11-09
 Пазл Charlie Brej (автор [ComPressure](compressure.md)) про обчислення на токенах: на клітинному полі гравець розставляє кілька базових блоків (клон, фільтр, замок, перемикач, ±1, нуліфікатор) і зʼєднує їх кольоровими доріжками, якими біжать токени-числа або порожній токен Nul. Кожна пройдена схема стає блоком наступних, а **поточну схему можна поставити всередину неї самої** — «downie», менша копія тебе, що робить те саме: так розвʼязуються додавання, ділення, списки й паліндроми рекурсією замість циклів. Решта гри — тести на 4 портах і рекорди.
 
 ## Поле і час
-- Дизайн — квадратна сітка ≈9×9 клітин (за скриншотами); блок займає клітину, доріжки йдуть клітинами між блоками й можуть перетинатися мостами.
+- Дизайн — квадратна сітка клітин; блок займає клітину, доріжки йдуть клітинами між блоками й можуть перетинатися мостами.
 - 4 порти на краях: ↑ (жовтий, верх), ← (зелений, ліво), → (червоний, право), ↓ (синій, низ); рівень каже, які з них входи, а які виходи.
-- `nested`: блок-дизайн (свій або «downie» — той самий дизайн) — це повне поле 9×9 всередині клітини; вкладення до 10 000 рівнів, загалом до 1 000 000 downie.
+- `nested`: блок-дизайн (свій або «downie» — той самий дизайн) — це повне поле всередині клітини; вкладення до 10 000 рівнів, загалом до 1 000 000 downie.
 - Час `programmed`: покрокова симуляція; токени рухаються доріжками; кроки без видимої активності пропускаються.
 - Детерміновано; тест — фіксовані черги вхідних токенів і очікувані черги вихідних.
 
@@ -130,11 +130,11 @@ date: 2026-11-09
 - [Обговорення: Output error](https://steamcommunity.com/app/1952740/discussions/0/3600093929978346271/) — ліміти downie і тіків від розробника.
 - [Обговорення: breakpoints](https://steamcommunity.com/app/1952740/discussions/0/3777994239406611295/) · [фільтр нуля](https://steamcommunity.com/app/1952740/discussions/0/4039229863731709864/) · «Division», «List Equal (Level 35)» — поради розробника.
 - [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=1952740&count=20&maxlength=4000) — реліз 19 червня 2022, community levels, 80 рівнів.
-- YouTube: пошук «Infinite Turtles gameplay».
+- [Огляд рекурсивних головоломок Infinite Turtles](https://thinkygames.com/games/infinite-turtles/).
 
 ## Непевне
 - (?) Розмір поля 9×9 — порахував за скриншотами, у тексті ніде не названо.
-- (?) Точна семантика замка й перемикача (з якого боку «відмикають» і «вибирають») — лише за фразами опису Steam; входи/виходи клона — з іконки.
+- (?) Розташування входу й виходів клона визначено лише з іконки.
 - (?) Метрики рекордів (кроки, кількість блоків?) — у джерелах не названі.
 - (?) Чи доріжка вміщує кілька токенів (черга) і що буде при зустрічі токенів — не перевірено.
 - (?) 80 рівнів — з анонсу (липень 2022) про 8 додаткових; фінальну кількість не перевірив.

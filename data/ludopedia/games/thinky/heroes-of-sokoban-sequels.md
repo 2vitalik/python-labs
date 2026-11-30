@@ -19,11 +19,11 @@ links:
   - {kind: play, url: "https://www.puzzlescript.net/play.html?p=7072276", note: "III: The Bard and The Druid — грати в браузері; 22 рівні"}
   - {kind: other, url: "https://api.github.com/gists/6910207", note: "код II (gist, 2013-10-09): дракони, гобліни, Жрець, двері монстрів, скасування «порожнього» ходу"}
   - {kind: other, url: "https://api.github.com/gists/7072276", note: "код III (gist, 2013-10-20): ноти Барда в квадраті 5×5, перетворення Друїда, коментарі автора"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Heroes+of+Sokoban+II+Monsters+puzzlescript", note: "пошук; проходження II"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Heroes+of+Sokoban+III+Bard+Druid", note: "пошук; проходження III"}
+  - {kind: other, url: "https://www.jayisgames.com/review/heroes-of-sokoban-ii-monsters.php", note: "Огляд другої частини з правилами монстрів"}
+  - {kind: other, url: "https://www.jayisgames.com/review/heroes-of-sokoban-iii.php", note: "Огляд третьої частини з поясненням Барда та Друїда"}
 stage: v1
 coverage: 85
-mechanics: [move-4dir, move-by-input, keyboard-controls, push-object, pull-object, party-switch, swap-on-contact, line-of-sight-attack, beam-tracing, touch-death, button-toggle, key-and-door, impassable-cells, all-on-targets, coverage-area, freeze-into-block, undo-unlimited, restart-level, sequential-levels, sound-effects, +heroes-as-objects, +chain-push, +line-of-sight-swap, +hold-all-switches, +monster-door, +adjacent-kill, +protect-adjacent, +charm-lead, +transmute-on-bump, +no-op-move-cancel]
+mechanics: [move-4dir, move-by-input, keyboard-controls, push-object, pull-object, party-switch, line-of-sight-attack, beam-tracing, touch-death, button-toggle, key-and-door, impassable-cells, all-on-targets, coverage-area, freeze-into-block, undo-unlimited, restart-level, sequential-levels, sound-effects, +heroes-as-objects, +chain-push, +line-of-sight-swap, +hold-all-switches, +monster-door, +adjacent-kill, +protect-adjacent, +charm-lead, +transmute-on-bump, +no-op-move-cancel]
 proposes: ["+effect:cast_ray", "+effect:charm", "+window:message-screen", "+axis:actors", "+card:monster-door", "+card:adjacent-kill", "+card:protect-adjacent", "+card:charm-lead", "+card:transmute-on-bump"]
 author: opus
 date: 2026-11-19
@@ -113,7 +113,7 @@ date: 2026-11-19
 - Розвʼязувач BFS по станах (позиції до 6 героїв + ящиків + монстрів + активний герой) з відсіканням станів із трупом — 🥇.
 
 ## Мапа на каталог
-- Є: `move-4dir` + `move-by-input` + `keyboard-controls`; `push-object` (Воїн) · `pull-object` (Злодій) · `swap-on-contact` (Чарівник) · `party-switch` (action); `line-of-sight-attack` + `beam-tracing` ↔ вогонь дракона; `touch-death` ↔ гоблін; `button-toggle` + `key-and-door` ↔ кольорові кнопки й двері; `impassable-cells`; `all-on-targets`; `coverage-area` ↔ квадрат нот Барда; `freeze-into-block` ↔ Друїд робить з гобліна стіну (ящик ↔ стіна — нова картка нижче); `undo-unlimited`, `restart-level`, `sequential-levels`, `sound-effects`.
+- Є: `move-4dir` + `move-by-input` + `keyboard-controls`; `push-object` (Воїн) · `pull-object` (Злодій) · `party-switch` (action); `line-of-sight-attack` + `beam-tracing` ↔ вогонь дракона; `touch-death` ↔ гоблін; `button-toggle` + `key-and-door` ↔ кольорові кнопки й двері; `impassable-cells`; `all-on-targets`; `coverage-area` ↔ квадрат нот Барда; `freeze-into-block` ↔ Друїд робить з гобліна стіну (ящик ↔ стіна — нова картка нижче); `undo-unlimited`, `restart-level`, `sequential-levels`, `sound-effects`.
 - **Нема** → пропозиції карток:
   - `+monster-door` «Двері зникають, коли на рівні не лишилось монстрів» · entities/interact · ☘️ — родич `destroy-all-enemies`, але як ключ, а не перемога.
   - `+adjacent-kill` «Нерухомий ворог убиває всіх вразливих сусідів наприкінці ходу» · entities/combat · 🌳 · слот {adjacency: 4|8, hits_allies: bool}.
@@ -136,10 +136,9 @@ date: 2026-11-19
 - [Heroes of Sokoban III на puzzlescript.net](https://www.puzzlescript.net/play.html?p=7072276) — гра в браузері.
 - [Gist II через GitHub API](https://api.github.com/gists/6910207) — повний код: обʼєкти, легенда (`Moveable`, `Vulnerable`, `Healer`), правила драконів, гоблінів, Жерця, `DidNotMove`, дверей монстрів, умови перемоги, 22 рівні, тексти повідомлень.
 - [Gist III через GitHub API](https://api.github.com/gists/7072276) — повний код: Бард (ноти, груповий крок, скасування), Друїд (перетворення, захист Жерцем), шість героїв у циклі, 22 рівні.
-- YouTube: пошук «Heroes of Sokoban II Monsters puzzlescript» і «Heroes of Sokoban III Bard Druid».
+- Огляди Jay Is Games про [монстрів у II](https://www.jayisgames.com/review/heroes-of-sokoban-ii-monsters.php) та [героїв III](https://www.jayisgames.com/review/heroes-of-sokoban-iii.php).
 
 ## Непевне
-- (?) Рік виходу — за датами gist (II: 2013-10-09, III: 2013-10-20); окремої сторінки автора не знайдено.
 - (?) Чи Z після загибелі повертає хід до того, як наступний ввід запустить рестарт, — так поводиться рушій PuzzleScript, у грі не перевірено.
 - (?) Порядок, у якому зачаровані Бардом обʼєкти займають звільнені клітини в довгих ланцюгах, — з коду (повтор правила до стабільності); чи бувають неочевидні випадки, у грі не перевірено.
 - (?) Скамʼянілий герой лишається стіною назавжди; повернути його можна лише в ящик, не в героя — з коду, у рівнях не перевірено.

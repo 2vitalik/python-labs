@@ -27,7 +27,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/CleverRaven/Cataclysm-DDA/master/data/json/vehicleparts/vp_flags.json", note: "значення прапорців WHEEL, ENGINE, CONTROLS, SEAT, CARGO, TURRET, ARMOR, ROOF"}
   - {kind: other, url: "https://raw.githubusercontent.com/CleverRaven/Cataclysm-DDA/master/data/json/vehicleparts/frames.json", note: "рама: location structure, durability 400, встановлення Mechanics 1 + зварювання"}
   - {kind: other, url: "https://discourse.cataclysmdda.org", note: "форум спільноти"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=cataclysm+dark+days+ahead+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://docs.cataclysmdda.org/c%2B%2B/POINTS_COORDINATES.html", note: "Документація про координати та масштаб карти"}
 stage: v1
 coverage: 50
 mechanics: [move-8dir, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, hunger-clock, status-effects, environment-death, permadeath, destructible-blocks, cell-transform, projectile-shot, shoot-burst, fog-of-war, player-camera, map-window, message-log, status-panel, console-render, gui-render, keyboard-controls, cell-click, game-settings, save-game, help-window, +speed-turn-order, +limb-disable, +crafting-recipes, +construction-menu, +vehicle-grid-builder, +center-of-mass-drive, +season-cycle, +crop-growth, +mutation-tree, +mutation-threshold, +bionic-implants, +morale-states, +focus-learning, +skill-by-practice, +corpse-revive, +enemy-mutation, +addiction, +weather-modifiers, +safe-mode-stop, +persistent-world]
@@ -42,7 +42,7 @@ date: 2026-11-09
 Покроковий роглайк-пісочниця: персонаж виживає в процедурному світі після катастрофи — шукає їжу, воду, ліки, ховається від зомбі й мутантів, вчиться ремеслам і будує базу або машину. Універсальної мети нема, крім виживання: дизайн-документ називає світ «пасивно ворожим» — він не реагує на гравця, просто вбиває необережних. Для корпусу ядро — **система систем на клітинах**: тіло з частинами й ранами, потреби (голод, спрага, сон, температура, морал), крафт за рецептом/інструментами/навичкою, будівництво, що змінює терен, і **транспорт, зібраний частинами на власній сітці**. Відкритий код (CC BY-SA), спільнотний форк гри Cataclysm (Whales, 2010).
 
 ## Поле і час
-- Квадратна сітка, рух у 8 напрямків + «чекати на місці»; більшість терену руйнується. Локальна карта генерується з **оверкарти** 180×180 клітин-«зон» і 21 рівня глибини (z-рівні: підвали, лабораторії, шахти, багатоповерхові будівлі) — тому `field: layers`.
+- Квадратна сітка, рух у 8 напрямків + «чекати на місці»; більшість терену руйнується. Локальна карта генерується з **оверкарти** 180×180 клітин-«зон» і 21 рівня глибини (z-рівні: підвали, лабораторії, шахти, багатоповерхові будівлі) — тому `field: layers`. Клітина оверкарти охоплює 24×24 локальні квадрати, ділянка симуляції — 132×132 на шар.
 - Оверкарта — абстрактний шар (де місто, дорога, лабораторія); вміст кожної зони робить її mapgen при першому відвідуванні, далі світ зберігається.
 - Час покроковий з **очками руху**: крок коштує 100 очок (більше на складному терені), атака — за вагою й розміром зброї. Швидкість монстрів — за шкалою відносно базової 100 (повзучий зомбі 20, середня тварина 70, «дуже швидкий» ~200, ліміт балансу 300): швидший ходить частіше.
 - Добовий цикл, сезони (тривалість налаштовується при створенні світу), погода, температура. Зима сповільнює подорожі снігом і ховає сплячих зомбі під снігом.
@@ -196,7 +196,6 @@ date: 2026-11-09
 - [GitHub](https://github.com/CleverRaven/Cataclysm-DDA) — код, README, моди.
 
 ## Непевне
-- (?) Розмір однієї зони оверкарти в клітинах локальної карти і «бульбашка реальності» (де симулюється світ) — у відкритих документах не знайдено.
 - (?) Точний список частин тіла гравця (є типи head, torso, sensor, mouth, arm, hand, leg, foot) і їх HP; `base_hp 60` у JSON_INFO — приклад для лівої руки, не обовʼязково актуальне значення.
 - (?) Перелік «місць» частин машини, крім `structure` і `fuel_source`, — з `vehicle_part_locations.json`, який не відкрився; приклади в таблиці (двигун, дах, броня) — за прапорцями vp_flags.
 - (?) Прапорець `INITIAL_PART` у рам — за назвою «може почати будову машини»; документацію не знайдено.

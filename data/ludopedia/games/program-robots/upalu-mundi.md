@@ -16,11 +16,11 @@ year: 2026
 platforms: [PC (Windows), macOS, Linux]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/3623200/Upalu_Mundi/", best: true, note: "опис: сітка 8×8, чотири типи стрілок, симуляція на макеті, лінія оптимуму Upalu Mundi; трейлер і скріншоти"}
-  - {kind: other, url: "https://david.reviews/articles/upalu-mundi-review/", note: "огляд: ~75 рівнів, стрілки alternating / if empty, сигнали проти deadlock, рахунок = тривалість + вартість, ліміт 999 циклів, без undo"}
+  - {kind: other, url: "https://david.reviews/articles/upalu-mundi-review/", note: "огляд: ~75 рівнів, стрілки alternating / if empty, сигнали проти deadlock, окремі метрики: тривалість та вартість, ліміт 999 циклів, без undo"}
   - {kind: other, url: "https://www.gamingonlinux.com/2026/05/keep-goods-moving-along-the-rails-in-mini-puzzler-upalu-mundi/", note: "огляд: запуск дроселем, газети, протоколи нарад; посилання на трейлер"}
   - {kind: other, url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3623200&count=20&maxlength=4000", note: "Steam News (JSON): патчі — стоп-знаки обʼєктів, зони, UMC, світи 3–4, українська локалізація"}
   - {kind: youtube, url: "https://www.youtube.com/watch?v=gmEIGLZZX5E", note: "трейлер (посилання зі статті GamingOnLinux)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Upalu+Mundi+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://thinkygames.com/features/upalu-mundi-blends-excellent-train-puzzles-with-ample-opportunity-for-optimization/", note: "Розбір рівнів та оцінювання"}
 stage: v1
 coverage: 50
 mechanics: [cell-click, time-out, completion-detection, sequential-levels, level-select, leaderboard, help-window, tutorial-window, game-screen, main-menu, save-progress, +run-simulation, +junction-toggle, +conditional-switch, +multi-train, +cargo-route, +facility-stop-sign, +zone-train-limit, +solution-metrics, +optimal-curve-chart, +track-cost-score, +story-chapters, +story-choices, +solution-slots]
@@ -73,8 +73,8 @@ date: 2026-11-19
 - КОЛИ `counter(goods_left[facility], ==, 0)` → ТО `clear_state(stop_signs[facility], active)`, `set_state(neighbor_stop_signs, active)` — знаки сусідніх обʼєктів, прямо звʼязаних із цим (з версії 1.1.4).
 - КОЛИ `enter(train, zone)` → ЯКЩО `count(train_in_zone, >=, zone_limit)` → ТО `block` (?).
 - КОЛИ `blocked(train)` → ЯКЩО `custom: «потяги чекають один на одного»` → ТО `custom: «deadlock — рішення не завершиться»`; стоп-знаки — інструмент проти цього.
-- КОЛИ `counter(cycles, ==, 999)` → ЯКЩО `counter(goods_left, >, 0)` → ТО `lose` (рішення не проходить).
-- КОЛИ `counter(goods_left, ==, 0)` → ТО `win`, `score(cycles, cost)`, `custom: «точка рішення на графіку проти кривої Upalu Mundi; UMC-оцінка рівня»`.
+- КОЛИ `counter(cycles, >=, 999)` → ТО `lose` (рішення не проходить).
+- КОЛИ `counter(goods_left, ==, 0)` → ЯКЩО `counter(cycles, <, 999)` → ТО `win`, `score(cycles, cost)`, `custom: «точка рішення на графіку проти кривої Upalu Mundi; UMC-оцінка рівня»`.
 - Перемога: усі вантажі доставлено до ліміту циклів · Поразка: ліміт циклів або deadlock — правиш мережу й запускаєш знову · Рахунок: тривалість у циклах і вартість (1g за сегмент + штрафи за поле й флору), порівняння з кривою оптимуму; UMC у відсотках (?).
 
 ## Керування і ввід
@@ -142,13 +142,13 @@ date: 2026-11-19
 - [david.reviews: огляд](https://david.reviews/articles/upalu-mundi-review/) — ~75 рівнів із «твістами», стрілки alternating та if empty, сигнали проти deadlock, рахунок (тривалість, 1g за сегмент + штрафи), ліміт 999 циклів, графік із кривою оптимуму, без undo, мемо й газети.
 - [GamingOnLinux](https://www.gamingonlinux.com/2026/05/keep-goods-moving-along-the-rails-in-mini-puzzler-upalu-mundi/) — дросель запуску, газети, протоколи нарад, Linux-версія; посилання на трейлер.
 - [Steam News (JSON)](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3623200&count=20&maxlength=4000) — патчноути 1.0.1–1.1.6: стоп-знаки обʼєктів, вагони 2–3, станція довжиною 4, зони, UMC, рекорди лінії, масштаб пікселів, українська локалізація.
-- [Трейлер](https://www.youtube.com/watch?v=gmEIGLZZX5E); YouTube: пошук «Upalu Mundi gameplay».
+- [Трейлер](https://www.youtube.com/watch?v=gmEIGLZZX5E).
 
 ## Непевне
 - (?) Ще два типи стрілок із чотирьох і точна поведінка alternating (перемикання після кожного потяга?) — у джерелах названо лише alternating та if empty.
 - (?) Семантика стоп-знака: що означає «активний» (потяг стоїть чи проїжджає); правило 1.1.4 переказано з патчноута.
 - (?) Що буває при зустрічі потягів — аварія чи очікування; огляд згадує лише «сигнали проти deadlock».
-- (?) Що означає абревіатура UMC і як рахується відсоток; як будується крива оптимуму (тривалість × вартість?).
+- (?) Що означає абревіатура UMC і як рахується відсоток; як саме обчислено координати кривої на графіку тривалості й вартості.
 - (?) Керування: клік чи протяг, перелік гарячих клавіш, чи є покрокове виконання.
 - (?) Часові межі, менші за 999 циклів, на окремих рівнях (патч 1.1: «within time limits»).
 - (?) Кількість світів (щонайменше 4) і точна кількість рівнів (~75 за оглядом; рівень 74 згадано в патчі).

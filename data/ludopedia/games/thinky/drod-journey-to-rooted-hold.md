@@ -26,7 +26,7 @@ links:
   - {kind: other, url: "https://forum.caravelgames.com/site/wubbas", note: "бестіарій: вубби — невразливі, не вбивають"}
   - {kind: other, url: "https://forum.caravelgames.com/site/seep", note: "бестіарій: сіп живе в стінах"}
   - {kind: other, url: "http://caravelgames.com/Screenshots/JourneyToRootedHold/Explosions.html", note: "знімок: ланцюг вибухів від запалу"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=DROD+Journey+to+Rooted+Hold+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.wurb.com/stack/archives/tag/drod-journey-to-rooted-hold", note: "Розбір кімнат Journey to Rooted Hold"}
 stage: v1
 coverage: 60
 mechanics: [move-8dir, keyboard-controls, chase-greedy, chase-bfs, impassable-cells, destroy-all-enemies, touch-death, environment-death, explode-area, chain-reaction, body-queue, key-and-door, button-toggle, one-way-cell, spawn-schedule, sequential-levels, in-game-editor, level-exchange, replay, minimap-radar, help-window, checkpoint, +sword-cell, +rotate-as-move, +room-memory, +movement-order, +decoy-bait, +secret-area, +wall-dweller, +rock-pile-remains, +invulnerable-blocker, +tail-weak-point, +corner-cut-blob, +clear-unlocks, +diagonal-block-cell, +fuse-line, +tunnel-jump, +wisp-pathfinder, +npc-door-errand, +scripted-npc, +threat-clock]
@@ -60,8 +60,8 @@ date: 2026-11-23
 | Грязь (mud) | object | маса ≥ 2×2 | непрохідна; ріжеться мечем **лише на зовнішніх кутах** (смола — на рівних краях) |
 | Грязьова мати (mud mother) | enemy + spawner | кожні 30 ходів | уся грязь кімнати росте на 1 клітину; де не виходить 2×2 — грязьові немовлята |
 | Грязьове немовля | enemy | — | ходить як тарган |
-| Бомба | object | радіус 3 | нерухома; удар зброєю або вогонь запалу → вибух; ланцюгом підриває інші бомби |
-| Запал (fuse) | terrain | лінія клітин | наступ на кінець запалу або вибух поруч підпалює; вогонь іде запалом до бомби |
+| Бомба | object | радіус 3, зону обмежують перешкоди | нерухома; удар зброєю або вогонь запалу → вибух; ланцюгом підриває інші бомби |
+| Запал (fuse) | terrain | лінія клітин | наступ на кінець запалу або вибух поруч підпалює; вогонь проходить одну клітину запалу за хід |
 | Зілля-приманка (decoy potion) | pickup | — | після випивання гра стоїть, гравець ставить приманку |
 | Приманка (decoy) | ally | меч | не рухається; монстри в радіусі 5 ідуть до неї замість Беетро, якщо він далеко |
 | Ортогональна клітина | terrain | — | на неї й з неї не можна ходити по діагоналі — нікому |
@@ -166,8 +166,6 @@ date: 2026-11-23
 ## Непевне
 - (?) Правила взято з довідки й коду поточного рушія (5.x); у 2.0 могли відрізнятися деталі. Відомо лише про чорні двері, що в 2.0 вони не зачинялись.
 - (?) Які ще елементи пізнішого рушія вже були в JtRH: зілля швидкості, зілля клона, терен (briar), платформи над ямами, жетони (повертання стрілок, перемикач смола/грязь). «Зілля» в множині на сторінці гри — це щонайменше приманка + мімік + невидимість з KDD.
-- (?) Радіус вибуху бомби 3 — за довідкою поточного рушія; форма зони (квадрат 7×7 чи поширення з упором у стіни) не перевірена.
-- (?) Швидкість горіння запалу (1 клітина за хід).
 - (?) Чи можна вбити Slayer-а мечем у JtRH; у коді він обережно ухиляється від меча, і вибухи його вбивають.
 - (?) Чи смерть Halph-а означає поразку; монстри за кодом його ціллю не вважають.
 - (?) Як відкривається прихована стіна (вибухом, як тріснута стіна, чи інакше).

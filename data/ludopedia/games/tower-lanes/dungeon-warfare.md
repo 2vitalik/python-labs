@@ -19,7 +19,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/3419220/Dungeon_Warfare_3/", note: "DW3 (2025): поле будується тайл за тайлом — стіни, прірви, процедурні підземелля"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dungeon_Warfare_2", note: "сиквел: дати релізів, платформи"}
   - {kind: other, url: "https://gamerblurb.com/articles/dungeon-warfare-3-tips-guide-best-strategies", note: "гайд DW3: штовхання в ями/об стіну, барикади, wrath за ранні хвилі, сховища"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=dungeon+warfare+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.mmmreviews.com/dungeon-warfare-review/", note: "Огляд фізики пасток Dungeon Warfare"}
 stage: v1
 coverage: 55
 mechanics: [tower-placement, tower-range, enemy-waves, enemy-reached-base, round-currency, hp-damage, projectile-shot, shoot-cooldown, environment-death, status-effects, speed-per-type, impassable-cells, in-round-upgrades, shop-buyback, unit-xp-skills, difficulty-levels, rule-variants, sequential-levels, level-unlock, in-game-editor, level-exchange, achievements-window, +knockback-push, +pit-kill, +maze-by-barricade, +wall-trap, +early-wave-bonus, +difficulty-runes, +trap-mastery]
@@ -56,7 +56,7 @@ date: 2026-11-09
 | Штовхальна пастка (push) | tower | на стіні (?), сила | відкидає ворогів у напрямку від стіни: у прірву / об стіну |
 | Барикада | object | на підлозі, HP (?) | блокує прохід; вороги обходять або ламають (?) |
 | Валун | projectile | — | котиться коридором і давить ворогів на шляху |
-| Гарпун | tower | — | бʼє здалеку й тягне ворога (?) |
+| Гарпун | tower | — | тягне ворога до пастки, зокрема з краю у прірву |
 | Смола / сповільнення | hazard | — | сповільнює ворогів (?) |
 | Разові (consumable) пастки | tower | обмежені використання | великий сплеск шкоди |
 | Портал призову | spawner | — | породжує союзних юнітів, що бʼються з авантюристами |
@@ -134,7 +134,7 @@ date: 2026-11-09
 ## Пропозиції до словників
 - `+effect:knockback` — відкинути сутність на N клітин від джерела (на відміну від `push`, джерело не рухається слідом).
 - `+effect:fall_into` — сутність потрапила в прірву/лаву і гине незалежно від HP.
-- `+effect:pull_to` — притягнути ворога до джерела (гарпун) (?).
+- `+effect:pull_to` — притягнути ворога до джерела (гарпун).
 - `+effect:sell` — прибрати свою споруду з поверненням частини ціни.
 - `+effect:send_wave_early` — викликати наступну хвилю раніше розкладу.
 - `+trigger:path_changed` — маршрут ворогів перераховано (поставили/прибрали барикаду).
@@ -150,13 +150,12 @@ date: 2026-11-09
 - [Steam: Dungeon Warfare 3](https://store.steampowered.com/app/3419220/Dungeon_Warfare_3/) — поле «тайл за тайлом»: стіни, прірви; процедурні підземелля, Endless, руни; 29.08.2025.
 - [Wikipedia: Dungeon Warfare 2](https://en.wikipedia.org/wiki/Dungeon_Warfare_2) — сиквел, дати й платформи.
 - [GamerBlurb: DW3 tips](https://gamerblurb.com/articles/dungeon-warfare-3-tips-guide-best-strategies) — штовхання в ями / об стіну (оглушення), барикади й продаж посеред хвилі, wrath, сховища, шипи, валуни, разові пастки, Wilson, сигіли.
-- YouTube: пошук «dungeon warfare gameplay».
+- [Огляд фізики пасток Dungeon Warfare](https://www.mmmreviews.com/dungeon-warfare-review/).
 
 ## Непевне
 - (?) Повний список 26 пасток і точні назви (крім дротиків, шипів, штовхальної, барикади, валуна, гарпуна, порталу) — фан-вікі віддає 402, детальних джерел не знайдено.
 - (?) Розподіл «підлога / стіна» для конкретних пасток (дротики й поштовх на стіні — з памʼяті).
 - (?) Механіка поразки: «життя» за кожного, хто дійшов до виходу, і їх кількість; чи є кілька входів/виходів.
 - (?) Лава в DW1 (у промпті черги згадана; в описі Steam — лише прірва).
-- (?) Чи можна барикадами повністю закрити прохід, і чи вороги ламають барикади; поведінка гарпуна (тягне?).
+- (?) Чи можна барикадами повністю закрити прохід, і чи вороги ламають барикади.
 - (?) Здібності типів авантюристів (лікарі, щити, стрибки) — з памʼяті.
-- (?) Мобільні й Switch-версії першої частини — Switch згадано в огляді Bonus Stage (не відкрився).

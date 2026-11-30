@@ -15,14 +15,14 @@ axes:
 year: null
 platforms: [paper, web, mobile]
 links:
-  - {kind: play, url: "https://puzz.link/rules.html?aquarium", best: true, note: "puzz.link: правила й плеєр з автоперевіркою (сторінка рендериться JS)"}
+  - {kind: other, url: "https://puzz.link/rules.html?aquarium", note: "puzz.link: правила й плеєр з автоперевіркою (сторінка рендериться JS)"}
   - {kind: other, url: "https://puzz.link/js/pzpr-samples/aquarium.js", note: "текст правил EN/JP, тест-дошки з кодами помилок"}
   - {kind: other, url: "https://raw.githubusercontent.com/robx/pzprjs/master/src/variety/aquarium.js", note: "реалізація: ввід, checklist, перевірка рівня по басейну / по області, прапорець aquarium_regions"}
-  - {kind: official, url: "https://www.puzzle-aquarium.com/", note: "сайт жанру: 6×6/10×10/15×15 Easy–Hard, daily/weekly/monthly, Hall of Fame, «Auto flood water and air»"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=aquarium+logic+puzzle", note: "пошук; розвʼязання"}
+  - {kind: play, best: true, url: "https://www.puzzle-aquarium.com/", note: "сайт жанру: 6×6/10×10/15×15 Easy–Hard, daily/weekly/monthly, Hall of Fame, «Auto flood water and air»"}
+  - {kind: other, url: "https://worldpuzzle.org/wp-content/uploads/2026/09/WPC2024_IB_v2.1.pdf", note: "Інструкція WPC з прикладом Aquarium"}
 stage: v1
 coverage: 75
-mechanics: [satisfy-constraints, markup-validity, completion-detection, conflict-highlight, cell-click, dot-mark, line-sum-clue, gravity-fall, difficulty-levels, daily-puzzle, score-records, level-bank, in-game-editor, import-open-formats, undo-redo, rule-variants, +irregular-regions, +water-level-check, +auto-flood-fill, +clue-done-mark]
+mechanics: [satisfy-constraints, markup-validity, completion-detection, conflict-highlight, cell-click, dot-mark, line-sum-clue, difficulty-levels, daily-puzzle, score-records, level-bank, in-game-editor, import-open-formats, undo-redo, rule-variants, +irregular-regions, +water-level-check, +auto-flood-fill, +clue-done-mark]
 proposes: ["+cond:water_level", "+effect:flood_to_level", "+feature:auto-flood", "+card:water-level-check", "+card:auto-flood-fill"]
 author: opus
 date: 2026-11-09
@@ -31,7 +31,7 @@ date: 2026-11-09
 # Aquarium — налий воду в резервуари так, щоб рівень у кожному був горизонтальним, а числа по краю зійшлися
 
 ## Суть
-Сітка, вид збоку, розбита жирними лініями на «акваріуми». Гравець зафарбовує клітинки водою: числа зверху й збоку кажуть, скільки водяних клітинок у кожному стовпці й рядку. Вода підкоряється фізиці — під кожною водяною клітинкою або дно/межа, або вода, а в одному тілі води поверхня на одній висоті (навіть у U-подібних резервуарах). Ядро — **гравітація й сполучені посудини як статичне обмеження**: рішення в акваріумі одновимірне (висота рівня), а числа рядків/стовпців звʼязують акваріуми між собою.
+Сітка, вид збоку, розбита жирними лініями на «акваріуми». Гравець зафарбовує клітинки водою: числа зверху й збоку кажуть, скільки водяних клітинок у кожному стовпці й рядку. Вода підкоряється фізиці — знизу та з обох боків водяної клітинки має бути вода чи межа області, а в одному тілі води поверхня на одній висоті (навіть у U-подібних резервуарах). Ядро — **гравітація й сполучені посудини як статичне обмеження**: рішення в акваріумі одновимірне (висота рівня), а числа рядків/стовпців звʼязують акваріуми між собою.
 
 ## Поле і час
 - Прямокутна сітка, вид збоку: верх і низ різні (вода тече вниз), ліво/право симетричні.
@@ -99,7 +99,7 @@ date: 2026-11-09
 - Генератор: випадкові області + випадкові рівні → підказки → перевірка єдиності — 🥇.
 
 ## Мапа на каталог
-- Є: `satisfy-constraints`, `markup-validity`, `completion-detection`, `conflict-highlight` · `cell-click`, `dot-mark` · `line-sum-clue` ↔ кількість води в ряду · `gravity-fall` ↔ вода мусить «впасти» на опору · `difficulty-levels`, `daily-puzzle`, `score-records` (Hall of Fame), `level-bank` · `in-game-editor`, `import-open-formats` (puzz.link) · `undo-redo` · `rule-variants` ↔ `aquarium_regions`.
+- Є: `satisfy-constraints`, `markup-validity`, `completion-detection`, `conflict-highlight` · `cell-click`, `dot-mark` · `line-sum-clue` ↔ кількість води в ряду · `difficulty-levels`, `daily-puzzle`, `score-records` (Hall of Fame), `level-bank` · `in-game-editor`, `import-open-formats` (puzz.link) · `undo-redo` · `rule-variants` ↔ `aquarium_regions`.
 - Перевикористано: `+irregular-regions`, `+clue-done-mark` (з інших файлів сімʼї).
 - **Нема** → пропозиції карток:
   - `+water-level-check` «Сполучені посудини: один рівень у тілі рідини» · game-logic/constraints · 🌳 · слот {scope: pool|region}.
@@ -112,15 +112,15 @@ date: 2026-11-09
 - `+card:water-level-check`, `+card:auto-flood-fill` — див. мапу.
 
 ## Джерела
-- ⭐ [puzz.link: Aquarium](https://puzz.link/rules.html?aquarium) — плеєр і правила (рендериться JS; текст узяв з pzpr-samples).
+- [puzz.link: Aquarium](https://puzz.link/rules.html?aquarium) — плеєр і правила (рендериться JS; текст узяв з pzpr-samples).
 - [pzpr-samples/aquarium.js](https://puzz.link/js/pzpr-samples/aquarium.js) — правила EN/JP: вид збоку, числа = кількість води в ряду, опора знизу, одна поверхня «(including in U-shaped areas)»; коди `brNoShade`, `csNoSupport`, `exShadeNe`, `csNoLevel`, `bkNoLevel`.
 - [src/variety/aquarium.js](https://raw.githubusercontent.com/robx/pzprjs/master/src/variety/aquarium.js) — ввід (shade / unshade / completion), підказки в `excell`, checklist, перевірка по басейну й по області.
-- [puzzle-aquarium.com](https://www.puzzle-aquarium.com/) — правила сайту, розміри й складність, daily/weekly/monthly, налаштування, Hall of Fame, PuzzleGym.
-- YouTube: пошук «aquarium logic puzzle».
+- ⭐ [puzzle-aquarium.com](https://www.puzzle-aquarium.com/) — правила сайту, розміри й складність, daily/weekly/monthly, налаштування, Hall of Fame, PuzzleGym.
+- [Інструкція WPC з прикладом Aquarium](https://worldpuzzle.org/wp-content/uploads/2026/09/WPC2024_IB_v2.1.pdf).
 
 ## Непевне
 - (?) Автор і рік жанру — не знайшов.
-- (?) Чи `checkSupports` вимагає опору лише знизу, чи також збоку (переказ коду від WebFetch згадав «left, right, or below»; текст правил — лише «below»).
+- (?) Які з перевірок сусідів у поточній версії puzz.link належать саме до `checkSupports`.
 - (?) Поведінка ∩-подібного акваріуму в обох режимах — виведено з правил, на прикладі не перевіряв.
 - (?) Яка дія кнопок миші в puzz.link (ліва — вода, права — крапка) — з тест-послідовностей `mouse,left` / `mouse,right`, не з тексту.
 - (?) `random: setup` — для сайту (генеровані пазли); на puzz.link пазли авторські.

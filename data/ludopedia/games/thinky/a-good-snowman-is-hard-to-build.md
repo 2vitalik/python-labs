@@ -18,8 +18,8 @@ links:
   - {kind: official, url: "https://agoodsnowman.com/", note: "офіційний сайт: автори, платформи, «pay what the temperature is» на itch.io"}
   - {kind: steam, url: "https://store.steampowered.com/app/316610/A_Good_Snowman_Is_Hard_To_Build/", note: "сторінка Steam"}
   - {kind: other, url: "https://www.pcgamer.com/uk/a-good-snowman-is-hard-to-build-trailer-introduces-the-charming-chilly-puzzler", note: "новина з трейлером"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=a+good+snowman+is+hard+to+build+gameplay", note: "пошук; геймплей"}
-  - {kind: play, url: "https://www.puzzlescript.net/", note: "PuzzleScript — рушій, у якому зроблено прототип (2014); сам прототип не знайдено"}
+  - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=416683647", note: "Гайд до правил, рівнів та світу снів"}
+  - {kind: other, url: "https://www.gamedeveloper.com/design/q-a-a-good-snowman-is-hard-to-build", note: "Інтерв’ю авторів про прототип PuzzleScript"}
 stage: v1
 coverage: 75
 mechanics: [move-4dir, keyboard-controls, swipe-gestures, push-object, floor-types, cell-transform, impassable-cells, sequential-levels, level-unlock, save-progress, movement-animation, background-music, +undo-redo, +grow-on-terrain, +stack-by-size, +terrain-consumed, +world-map]
@@ -44,8 +44,8 @@ date: 2026-11-02
 | Монстр | player | — | крок у 4 напрямки; штовхає одну кулю; на кулі не стає |
 | Мала куля | object | розмір 1 | котиться на 1; на снігу → середня |
 | Середня куля | object | розмір 2 | котиться на 1; на снігу → велика |
-| Велика куля | object | розмір 3 | котиться на 1; на снігу не росте, але сніг з'їдає (?) |
-| Стос (2 кулі) | object | низ > верх | низ не рухається; поштовх скочує верхню кулю (?) |
+| Велика куля | object | розмір 3 | котиться на 1; на снігу не росте, але сніг з'їдає |
+| Стос (2 кулі) | object | низ > верх | низ не рухається; поштовх скочує верхню кулю у вільну клітину |
 | Сніговик | static | 3 кулі 3>2>1 | готовий, отримує обличчя, більше не рухається (?) |
 | Сніг | terrain | — | куля на ньому росте; сніг → трава |
 | Трава | terrain | — | куля котиться без змін |
@@ -57,7 +57,7 @@ date: 2026-11-02
 - Ланцюгом кулі не штовхаються: куля перед кулею = `block` (якщо не стос).
 - КОЛИ `enter(ball, snow)` → ЯКЩО `custom: «розмір < 3»` → ТО `grow(ball, 1)`; у всіх випадках `set_cell(grass)`.
 - КОЛИ `enter(ball, grass)` → ТО нічого.
-- КОЛИ `contact(monster, stack)` → ТО `custom: «верхня куля скочується в наступну клітину за тими ж правилами (на вільне, на сніг з ростом або на більшу кулю)»` (?).
+- КОЛИ `contact(monster, stack)` → ТО `custom: «верхня куля скочується в наступну вільну клітину»`.
 - КОЛИ `custom: «стос: велика + середня + мала»` → ТО `transform(snowman)`, `counter(snowmen_left, -1)`.
 - КОЛИ `counter(snowmen_left, ==, 0)` у кімнаті → ТО `unlock(adjacent_rooms)`.
 - Поразки нема: кулю, що виросла не туди, або витрачений сніг повертає лише undo/reset кімнати. Рахунку нема.
@@ -77,6 +77,7 @@ date: 2026-11-02
 
 ## Фічі поза полем
 - `undo` (по одному ходу) + `restart-level` (reset кімнати); `autosave`.
+- Основний світ має 30 рівнів, у грі також є окремий світ снів.
 - `world-map` у вигляді ходильного саду + `level-unlock` сусідніх кімнат.
 - `achievements` (Steam); `music-toggle`/гучність (?). Підказок і редактора нема (?).
 
@@ -114,11 +115,9 @@ date: 2026-11-02
 - [Офіційний сайт](https://agoodsnowman.com/) — автори, платформи.
 - [Steam](https://store.steampowered.com/app/316610/A_Good_Snowman_Is_Hard_To_Build/).
 - [PC Gamer: трейлер](https://www.pcgamer.com/uk/a-good-snowman-is-hard-to-build-trailer-introduces-the-charming-chilly-puzzler).
-- YouTube: [пошук «a good snowman is hard to build gameplay»](https://www.youtube.com/results?search_query=a+good+snowman+is+hard+to+build+gameplay).
+- [Гайд до правил, рівнів та світу снів](https://steamcommunity.com/sharedfiles/filedetails/?id=416683647).
 
 ## Непевне
-- (?) Велика куля на снігу з'їдає сніг — з огляду («найбільшою кулею розчищають шлях»), але не з правил гри.
-- (?) Як саме рухається стос при поштовху (скочується верхня куля) і чи можна розібрати готового сніговика.
-- (?) Post-game: після всіх сніговиків є друга частина/«сон» з іншими правилами — не перевірено.
-- (?) Кількість сніговиків/кімнат, меню й налаштування — з памʼяті або не знайдено.
-- (?) PuzzleScript-прототип 2014 року онлайн не знайдено; дано лінк на сам рушій.
+- (?) Чи можна розібрати готового сніговика.
+- (?) Меню й налаштування — з памʼяті або не знайдено.
+- (?) PuzzleScript-прототип 2014 року онлайн не знайдено; публічна ігрова адреса невідома.

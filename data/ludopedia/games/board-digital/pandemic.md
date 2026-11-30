@@ -13,13 +13,13 @@ axes:
   random: both
   goal: state
 year: 2008
-platforms: [board, iOS, PC]
+platforms: [board, iOS, Android, PC, Switch, Xbox, web (Board Game Arena)]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Pandemic_(board_game)", best: true, note: "огляд: 48 міст, хід, епідемія, спалах і ланцюг, ролі, перемога й поразка, доповнення, Legacy, цифрові версії"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Pandemic_(board_game)", note: "огляд: 48 міст, хід, епідемія, спалах і ланцюг, ролі, перемога й поразка, доповнення, Legacy, цифрові версії"}
   - {kind: other, url: "https://rulespal.com/pandemic/rulebook", note: "правила 2-го видання: склад, підготовка, 8 дій, 7 ролей, епідемія, спалахи, викорінення, ліміт руки"}
   - {kind: other, url: "https://www.ultraboardgames.com/pandemic/game-rules.php", note: "правила 1-го видання (5 ролей), стоси з епідеміями, Red lines через край"}
   - {kind: other, url: "https://lehi-innovation.github.io/boardgame-rules/rules/pandemic/", note: "трек темпу інфекції 2-2-2-3-3-4-4, 5 карт подій"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Pandemic+board+game+how+to+play", note: "пошук; пояснення правил"}
+  - {kind: play, url: "https://boardgamearena.com/gamepanel?game=pandemic", best: true, note: "Pandemic на Board Game Arena"}
 stage: v1
 coverage: 75
 mechanics: [chain-reaction, teleport, wrap-edges, spawn-random-cell, difficulty-levels, character-select, match-setup, game-screen, end-screen, help-window, tutorial-window, +shared-field-coop, +action-points, +variable-player-powers, +deck-draw, +hand-limit, +graph-board, +overflow-spread, +intensify-reshuffle, +epidemic-pile-split, +escalating-draw-count, +doom-track, +set-collection-cure, +discard-to-move, +card-transfer-same-cell, +eradication, +deck-out-lose, +supply-out-lose, +aura-block-placement, +event-cards-any-time]
@@ -36,7 +36,7 @@ date: 2026-11-09
 ## Поле і час
 - Поле — граф (`graph`): 48 міст (по 12 чотирьох кольорів), ребра — лінії сполучення; червоні лінії ведуть через край мапи (Тихий океан) на протилежний бік.
 - Шар міста: до 3 кубиків кожного кольору, дослідна станція (так / ні), фішки гравців.
-- Хід: 4 дії → взяти 2 карти гравця (з розіграшем «Епідемій») → інфікувати міста (карт = темп інфекції). Хід — за годинниковою стрілкою; першим — той, хто хворів останнім.
+- Хід: 4 дії → взяти 2 карти гравця (дві «Епідемії» розігруються послідовно, між ними можна грати події) → інфікувати міста (карт = темп інфекції). Хід — за годинниковою стрілкою; у другому виданні першим ходить той, у кого на руці місто з найбільшим населенням.
 - Темп інфекції — трек 2, 2, 2, 3, 3, 4, 4 (крок за кожну епідемію); трек спалахів 0…8.
 - Інформація часткова: колоди закриті, але скид інфекції відкритий — гравці знають, які міста повернуться на верх після епідемії.
 
@@ -44,7 +44,7 @@ date: 2026-11-09
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
 | Фахівець | piece | 1 з 7 ролей; стартує в Атланті | 4 дії на хід + вміння ролі |
-| Лікар (Medic) | piece | — | «лікувати» знімає всі кубики кольору; кубики вилікуваної хвороби знімаються самі там, де він є, і не кладуться в його місто |
+| Лікар (Medic) | piece | — | «лікувати» знімає всі кубики кольору; кубики вилікуваної хвороби знімаються самі там, де він є, і не кладуться в його місто, де також блокуються спалахи цього кольору |
 | Науковець (Scientist) | piece | — | ліки за 4 карти кольору замість 5 |
 | Дослідник (Researcher) | piece | — | передає будь-яку карту міста гравцеві в своєму місті |
 | Диспетчер (Dispatcher) | piece | — | дією переміщує будь-яку фішку до міста з іншою фішкою або рухає чужу як свою (зі згоди) |
@@ -154,14 +154,11 @@ date: 2026-11-09
 - `+card:overflow-spread` · `+card:intensify-reshuffle` · `+card:doom-track` — див. «Мапа на каталог».
 
 ## Джерела
-- ⭐ [Wikipedia](https://en.wikipedia.org/wiki/Pandemic_(board_game)) — автор, 48 міст, 24 кубики кольору, хід, епідемія, спалах і ланцюг, ролі, поразки, доповнення, Legacy, цифрові версії.
+- [Wikipedia](https://en.wikipedia.org/wiki/Pandemic_(board_game)) — автор, 48 міст, 24 кубики кольору, хід, епідемія, спалах і ланцюг, ролі, поразки, доповнення, Legacy, цифрові версії.
 - [RulesPal](https://rulespal.com/pandemic/rulebook) — правила 2-го видання: 59 карт гравця (48 + 6 + 5), підготовка, 8 дій, 7 ролей, епідемія, спалах «раз на карту інфекції», викорінення, ліміт руки.
 - [UltraBoardGames](https://www.ultraboardgames.com/pandemic/game-rules.php) — правила 1-го видання (5 ролей), стоси з епідеміями, червоні лінії через край.
 - [Lehi Innovation: правила](https://lehi-innovation.github.io/boardgame-rules/rules/pandemic/) — трек темпу 2-2-2-3-3-4-4, тексти 5 карт подій.
-- YouTube: пошук «Pandemic board game how to play».
+- ⭐ [Pandemic на Board Game Arena](https://boardgamearena.com/gamepanel?game=pandemic).
 
 ## Непевне
 - (?) Інтерфейс цифрових версій (Asmodee Digital iOS 2013, Steam ~2018, знято з продажу у 2022) — не бачив, вікна «(цифрова версія)».
-- (?) Чи Лікар блокує розміщення кубиків вилікуваної хвороби лише у своєму місті (так у Lehi Innovation) — у RulesPal так само; сусідніх не захищає.
-- (?) Порядок розіграшу двох «Епідемій» підряд: RulesPal — кроки двічі; деталі взаємодії з картами подій між ними не перевіряв.
-- (?) Platforms: Android-версії в прочитаних джерелах не бачив.

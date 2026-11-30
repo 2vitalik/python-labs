@@ -13,15 +13,15 @@ axes:
   random: none
   goal: state
 year: 2024
-platforms: [PC, macOS, Linux, web]
+platforms: [PC, macOS, Linux, web, PS5, Xbox Series X|S]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/2666840/Robot_Detour/", best: true, note: "опис, трейлер, 7 знімків: кабель від розетки огинає стіни, шипасті вороги на маршрутах, батареї, рухомі блоки, шестерня"}
-  - {kind: itch, url: "https://nozomu57.itch.io/robot-detour", note: "itch: дюжина механік, 6 світів, клавіатура/миша/геймпад, коментарі гравців (Z — undo, кабель нескінченний)"}
+  - {kind: play, url: "https://nozomu57.itch.io/robot-detour", note: "браузерне демо; дюжина механік, 6 світів, клавіатура/миша/геймпад, коментарі гравців (Z — undo, кабель нескінченний)"}
   - {kind: other, url: "https://thinkygames.com/games/robot-detour/", note: "Thinky Games: «кабель не має перерізати шипами» (у фетчі не відкривається; цитата з пошуку)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Robot+Detour+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://higherplaingames.com/pc/robot-detour-review/", note: "Огляд із прикладами руху кабелю та відмотування"}
 stage: v1
 coverage: 40
-mechanics: [move-by-input, keyboard-controls, enemy-patrol, touch-death, item-pickup, impassable-cells, undo-redo, undo-unlimited, restart-level, world-map, level-select, skip-level, game-screen, main-menu, settings-window, controls-remap, +tether-cable, +cable-wrap-corners, +cable-cut-hazard, +deliver-item, +hint-tiers]
+mechanics: [move-by-input, keyboard-controls, enemy-patrol, item-pickup, impassable-cells, undo-redo, undo-unlimited, restart-level, world-map, level-select, skip-level, game-screen, main-menu, settings-window, controls-remap, +tether-cable, +cable-wrap-corners, +cable-cut-hazard, +deliver-item, +hint-tiers]
 proposes: ["+role:tether", "+trigger:severed", "+effect:wrap_cable", "+feature:skip-dexterity", "+feature:hint-tiers", "+card:tether-cable", "+card:cable-wrap-corners"]
 author: opus
 date: 2026-11-23
@@ -60,7 +60,7 @@ date: 2026-11-23
 - КОЛИ `contact(robot, friend)` → ЯКЩО `has(robot, battery)` → ТО `custom: «батарею доставлено»`.
 - КОЛИ `custom: «усі друзі отримали батареї»` → ТО `win`, `next_level`.
 - КОЛИ `counter(charge, ==, all)` (бонус-рівні) → ТО `spawn(friends)`.
-- КОЛИ `input(undo)` → ТО `undo(1)` — кілька разів поспіль; КОЛИ `input(restart)` → ТО `restart`.
+- КОЛИ `input(undo)` → ТО `undo(1)` — до попереднього вибору напрямку, можна повторювати; КОЛИ `input(restart)` → ТО `restart`.
 - Перемога: батареї доставлено. · Поразка: кабель перерізано (лікується undo). · Рахунок: нема.
 
 ## Керування і ввід
@@ -92,7 +92,7 @@ date: 2026-11-23
 - Трирівневі підказки — ☘️.
 
 ## Мапа на каталог
-- Є: `move-by-input` + `keyboard-controls` ↔ їзда; `enemy-patrol` ↔ шипи по пунктиру; `touch-death` ↔ розрив кабелю (найближче); `item-pickup` ↔ батарея; `impassable-cells` ↔ стіни; `undo-redo` + `undo-unlimited` + `restart-level` ↔ Z/R; `world-map` + `level-select` + `skip-level` ↔ карта, пропуск; `game-screen`, `main-menu`, `settings-window`, `controls-remap` (?).
+- Є: `move-by-input` + `keyboard-controls` ↔ їзда; `enemy-patrol` ↔ шипи по пунктиру; `item-pickup` ↔ батарея; `impassable-cells` ↔ стіни; `undo-redo` + `undo-unlimited` + `restart-level` ↔ Z/R; `world-map` + `level-select` + `skip-level` ↔ карта, пропуск; `game-screen`, `main-menu`, `settings-window`, `controls-remap` (?).
 - **Нема** → пропозиції карток:
   - `+tether-cable` «Аватар на привʼязі до точки» · entities/move · 🥈.
   - `+cable-wrap-corners` «Кабель огинає кути (натягнута ламана)» · entities/move · 🥇.
@@ -112,7 +112,7 @@ date: 2026-11-23
 - ⭐ [Steam: Robot Detour](https://store.steampowered.com/app/2666840/Robot_Detour/) — опис (батареї, вороги, 6 світів), реліз 14.11.2024; знімки з кабелем, шипами, батареями, шестернею, панеллю MENU/UNDO/RESTART; Steam News: 88 рівнів, бонус-рівні з частинками заряду, рухомі блоки, undo кілька разів, WASD/стрілки, мишачий режим, пропуск спритної частини.
 - [itch.io: Robot Detour](https://nozomu57.itch.io/robot-detour) — «dozen unique mechanics», ввід, доступність, коментарі (Z — undo, кабель «нескінченний», обвивання шестерні).
 - [Thinky Games](https://thinkygames.com/games/robot-detour/) — формулювання «без того, щоб кабель перерізали шипи» (з результатів пошуку).
-- YouTube: пошук «Robot Detour gameplay».
+- [Higher Plain Games](https://higherplaingames.com/pc/robot-detour-review/) — відмотування до вибору напрямку.
 
 ## Непевне
 - (?) Що саме рве кабель — вороги-шипи чи й нерухомі шипи; чи кабель може перетинати сам себе.

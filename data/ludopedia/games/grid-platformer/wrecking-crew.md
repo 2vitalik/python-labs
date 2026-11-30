@@ -14,13 +14,13 @@ axes:
 year: 1985
 platforms: ["arcade (VS. Wrecking Crew 1984)", NES/Famicom (1985), Famicom Disk System, GBA, Wii/Wii U/3DS Virtual Console, Switch Online]
 links:
-  - {kind: fandom, url: "https://www.mariowiki.com/Wrecking_Crew", best: true, note: "Super Mario Wiki — обʼєкти, вороги, призи динаміту, бонус-етапи, Design mode, вибір фази"}
+  - {kind: fandom, url: "https://www.mariowiki.com/Wrecking_Crew", note: "Super Mario Wiki — обʼєкти, вороги, призи динаміту, бонус-етапи, Design mode, вибір фази"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Wrecking_Crew_(video_game)", note: "невидима сітка «одна клітина — один обʼєкт», бомби руйнують звʼязане, редактор на касету"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Wrecking+Crew+NES+gameplay", note: "пошук; геймплей NES"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Wrecking+Crew+NES+design+mode", note: "пошук; редактор фаз"}
+  - {kind: play, url: "https://gbaemulator.net/games/wrecking_crew_world", best: true, note: "Wrecking Crew для NES у браузері"}
+  - {kind: official, url: "https://www.world-of-nintendo.com/manuals/nes/wrecking_crew.shtml", note: "Інструкція NES з Design Mode"}
 stage: v1
 coverage: 70
-mechanics: [move-4dir, gravity-fall, impassable-cells, chase-player, chase-greedy, touch-death, player-death, event-points, combo-multiplier, score-records, level-select, sequential-levels, hot-seat, in-game-editor, editor-palette, editor-erase, editor-playtest, save-game, status-panel, +ladder-climb, +hammer-break, +bomb-flood-destroy, +chain-reaction, +door-banish-enemy, +drum-trap, +timeout-punisher, +knock-off-platform, +ordered-hit-bonus, +letter-collection, +wrap-edges, +bonus-stage-search, +self-softlock]
+mechanics: [move-4dir, gravity-fall, impassable-cells, chase-player, chase-greedy, touch-death, player-death, event-points, combo-multiplier, score-records, level-select, sequential-levels, hot-seat, in-game-editor, editor-palette, editor-erase, editor-playtest, save-game, status-panel, +ladder-climb, +hammer-break, +chain-reaction, +door-banish-enemy, +drum-trap, +timeout-punisher, +knock-off-platform, +ordered-hit-bonus, +letter-collection, +wrap-edges, +bonus-stage-search, +self-softlock]
 proposes: ["+effect:break", "+effect:explode", "+effect:set_state", "+effect:fall", "+trigger:idle", "+cond:connected", "+cond:hit_count", "+role:hazard", "+role:gate", "+window:editor-window", "+window:mode-select", "+feature:level-editor", "+card:bomb-flood-destroy"]
 author: opus
 date: 2026-11-02
@@ -29,7 +29,7 @@ date: 2026-11-02
 # Wrecking Crew — Маріо з молотом зносить усі стіни фази, не вміючи стрибати
 
 ## Суть
-Маріо (у 2P — Луїджі) на будові: треба знести молотом усі стіни, драбини-стіни й колони фази. Стрибати він не може — молот заважкий, тож лізе лише драбинами, і **порядок руйнування** — головна головоломка: зламав драбину завчасно — стіна вгорі недосяжна. Бомби зносять усе звʼязане з ними руйнівне (ланцюгові реакції), двері відсилають ворогів у фон, бочки ловлять ворогів. Вбудований Design mode — редактор фаз.
+Маріо (у 2P — Луїджі) на будові: треба знести молотом усі стіни, драбини-стіни й колони фази. Стрибати він не може — молот заважкий, тож лізе лише драбинами, і **порядок руйнування** — головна головоломка: зламав драбину завчасно — стіна вгорі недосяжна. Бомби зносять стіни свого горизонтального ряду до розриву (ланцюгові реакції), двері відсилають ворогів у фон, бочки ловлять ворогів. Вбудований Design mode — редактор фаз.
 
 ## Поле і час
 - Фаза = один екран-сітка, де **кожна клітина тримає один обʼєкт** (Wikipedia: «invisible grid»). Поверхи-балки, драбини між ними.
@@ -41,11 +41,11 @@ date: 2026-11-02
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
 | Маріо / Луїджі | player | 5 життів (?); не стрибає | хід ←/→, драбини ↑/↓, удар молотом перед собою |
-| Стіна | object | ударів до руйнування (?) | руйнується молотом; усі знесені → фаза пройдена |
+| Стіна | object | біла стіна — 1 удар, біла цегла — 2, сіра цегла — 3 | руйнується молотом; усі знесені → фаза пройдена |
 | Стіна-драбина | object | — | нею можна лізти, доки не зламана; руйнується (й Spike теж ламає) |
 | Колона (pillar) | object | частини (?) | вибивається молотом |
 | Драбина (незламна) | terrain | — | лізти; молот не бере |
-| Бомба (динаміт) | object | — | удар → руйнує все звʼязане/в лінії руйнівне; збиває з платформи тих, хто поруч |
+| Бомба (динаміт) | object | — | удар → руйнує неперервну лінію стін у своєму ряду; збиває з платформи тих, хто поруч |
 | Бочка (drum) | object | незламна | падає й накриває ворога під нею; гравець у пастці — лише перезапуск фази |
 | Двері | gate | closed/open | удар відчиняє; ворог, що входить, іде у фон (силует, нешкідливий) |
 | Gotcha Wrench Jr. / Gotcha Wrench | enemy | повільний / швидкий | переслідує Маріо (жадібно) |
@@ -58,7 +58,7 @@ date: 2026-11-02
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(hammer)` → ЯКЩО `cell(ahead, wall|ladder_wall|pillar)` → ТО `custom: «break»` (за `hit_count` ударів (?)), `score(n)`.
-- КОЛИ `input(hammer)` → ЯКЩО `cell(ahead, bomb)` → ТО `custom: «explode»`: `custom: «знищити все руйнівне, connected з бомбою»`; інші бомби в групі — теж (`+chain-reaction`); сусіди-персонажі `fall`.
+- КОЛИ `input(hammer)` → ЯКЩО `cell(ahead, bomb)` → ТО `custom: «explode»`: `custom: «знищити стіни в ряду бомби до розриву»`; інші бомби в групі — теж (`+chain-reaction`); сусіди-персонажі `fall`.
 - КОЛИ `custom: «кілька обʼєктів за одну дію»` → ТО `score(bonus)` (більше за довший ланцюг).
 - КОЛИ `input(climb)` → ЯКЩО `cell(here, ladder|ladder_wall)` → ТО `move(a, up|down)`; стрибка нема.
 - КОЛИ `input(hammer)` → ЯКЩО `cell(ahead, door)` → ТО `set_state(door, open)`; КОЛИ `contact(enemy, open_door)` → ТО `set_state(enemy, background)` (силует, нешкідливий).
@@ -99,7 +99,7 @@ date: 2026-11-02
 - **Осі варіацій:** що руйнує вибух (сусіди-хрест / лінія / уся звʼязана група) · чи може гравець стрибати (так / ні → пазл порядку) · що робити з ворогом (уникати / двері у фон / бочка-пастка / скинути).
 
 ## Цікавинки для курсу
-- Бомба знищує всю **звʼязану групу** руйнівних обʼєктів — flood fill / BFS + ланцюг бомб — 🥉.
+- Бомба руйнує неперервний горизонтальний ряд — перевірка до першого проміжку та ланцюг бомб — 🥉.
 - Пазл порядку руйнування без стрибка: перевірка «чи досяжні всі стіни після цього удару» — 🥇 (досяжність на графі, що змінюється).
 - Двері, що відсилають ворога у фоновий шар — 🌳 (стан сутності «у фоні» = вимкнені колізії).
 - Приз за порядок підриву + формула `(phase + swings) mod 8` — ☘️, кумедний приклад детермінованого «рандому».
@@ -111,7 +111,6 @@ date: 2026-11-02
 - **Нема** → пропозиції карток:
   - `+ladder-climb` (повтор) — драбини й стіни-драбини.
   - `+hammer-break` «Руйнування перед собою за N ударів» · entities/interact · ☘️ · слот {hits}.
-  - `+bomb-flood-destroy` «Вибух знищує звʼязану групу» · entities/combat · 🥉 · слот {connect: 4|8, kinds}.
   - `+chain-reaction` (повтор) — бомба підриває бомби групи.
   - `+door-banish-enemy` «Двері відсилають ворога у фон» · entities/interact · 🌳.
   - `+drum-trap` «Падаючий обʼєкт-пастка накриває ворога» · entities/interact · 🌳.
@@ -125,22 +124,20 @@ date: 2026-11-02
 
 ## Пропозиції до словників
 - `+effect:break(cell)` — руйнування обʼєкта молотом (відмінне від `disappear_b`: є лічильник ударів) — або `set_cell` + `+cond:hit_count` (повтор Solomon's Key).
-- `+effect:explode(area, into?)` (🔥) — тут `area = connected group`; `+cond:connected` (🔥) — обʼєкт у звʼязній групі з бомбою.
+- `+effect:explode(area, into?)` — для NES область іде вздовж ряду до проміжку.
 - `+effect:set_state(enemy, background)` — шар фону як стан.
 - `+trigger:idle(n)` — гравець довго в одній зоні (вогняна куля).
 - `+role:hazard` (вогняна куля), `+role:gate` (двері), `+role:boss` — Spike.
 - `+window:editor-window`, `+window:mode-select` (1P/2P/Design).
 - `+feature:level-editor` — збереження на зовнішній носій (касета/дискета).
-- `+card:bomb-flood-destroy` — див. вище.
 
 ## Джерела
-- ⭐ [Super Mario Wiki: Wrecking Crew](https://www.mariowiki.com/Wrecking_Crew) — обʼєкти, вороги, Spike, призи динаміту з формулою, букви, бонус-етапи, Design mode і периферія, вибір фази.
+- [Super Mario Wiki: Wrecking Crew](https://www.mariowiki.com/Wrecking_Crew) — обʼєкти, вороги, Spike, призи динаміту з формулою, букви, бонус-етапи, Design mode і периферія, вибір фази.
 - [Wikipedia: Wrecking Crew](https://en.wikipedia.org/wiki/Wrecking_Crew_(video_game)) — невидима сітка, без стрибка, бомби → звʼязане, 5 життів, abort, 4 фази в редакторі, касета.
-- YouTube: пошук «Wrecking Crew NES gameplay» і «… design mode».
+- ⭐ [Wrecking Crew для NES у браузері](https://gbaemulator.net/games/wrecking_crew_world).
 
 ## Непевне
-- (?) Скільки ударів треба стіні, стіні-драбині, колоні — джерела не дають чисел.
-- (?) Бомба: Wikipedia — «руйнує все звʼязане», Mario Wiki — «цеглу в лінії з нею»; можливо, обидва описи одного правила.
+- (?) Скільки ударів треба стіні-драбині та колоні — джерела не дають чисел.
 - (?) Падіння Маріо (від Spike/вибуху) не смертельне — з памʼяті.
 - (?) Призначення кнопок, вигляд титульного меню, чи показуються зібрані букви в HUD.
 - (?) Mario Wiki змішує аркадну й NES-версії (двері «рідше, ніж в аркаді»); тут описано NES.

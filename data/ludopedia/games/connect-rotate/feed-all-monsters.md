@@ -20,10 +20,10 @@ links:
   - {kind: other, url: "https://leopard-chicory-2eaa.squarespace.com/missgamernerd-plays/feed-all-monsters-review", note: "огляд: імена працівників, павер-апи Speed Carrot / Power Onigiri / Throwing Pan, підказки-старти, 6 островів, боси"}
   - {kind: other, url: "https://www.wasdland.com/game/feed-all-monsters-1597720", note: "агрегатор відгуків: портали, потоки, фото монстрів"}
   - {kind: other, url: "https://steamcommunity.com/stats/1597720/achievements", note: "20 досягнень: острови, фотоальбом, 1000 клітин, вимикач музики, автобус з їжею"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Feed+All+Monsters+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://higherplaingames.com/pc/feed-all-monsters-review/", note: "Огляд маршрутів, течій і порцій"}
 stage: v1
 coverage: 55
-mechanics: [path-drawing, cell-click, keyboard-controls, item-pickup, teleport, satisfy-constraints, completion-detection, world-map, level-unlock, sequential-levels, level-select, codex-window, music-toggle, language-picker, save-progress, game-screen, +adjacent-transfer, +track-budget, +variable-player-powers, +terrain-move-cost, +throw-item, +boss-fight, +hint-reveal, +resource-drain-cell, +forced-move-stream, +no-crossing-lines]
+mechanics: [path-drawing, cell-click, keyboard-controls, item-pickup, teleport, satisfy-constraints, completion-detection, world-map, level-unlock, sequential-levels, level-select, codex-window, music-toggle, language-picker, save-progress, game-screen, +adjacent-transfer, +track-budget, +variable-player-powers, +terrain-move-cost, +throw-item, +boss-fight, +hint-reveal, +resource-drain-cell, +no-crossing-lines]
 proposes: ["+role:terminal", "+effect:extend_path", "+ui:path-budget-label", "+feature:earned-hints", "+card:path-budget-per-actor"]
 author: opus
 date: 2026-11-09
@@ -32,7 +32,7 @@ date: 2026-11-09
 # Feed All Monsters — проведи трьох кур'єрів так, щоб їхні лінії пройшли поруч кожного голодного монстра
 
 ## Суть
-Лінійний пазл про службу доставки їжі: на сітці острова стоять монстри, яким потрібна певна кількість порцій, і кілька стартових точок. Гравець малює для кожного з трьох працівників лінію від стартової точки; монстр отримує їжу, коли лінія проходить **поруч** із ним, а не крізь нього. Ядро — розподіл ресурсів: працівники відрізняються довжиною ходу і порцією (довгий хід + мала порція проти короткого ходу + великої порції), лінії не можна перекривати, а місцевість змінює ціну кроку чи запас їжі. Таймера й помилок нема.
+Лінійний пазл про службу доставки їжі: на сітці острова стоять монстри, яким потрібна певна кількість порцій, і кілька стартових точок. Гравець малює для кожного з трьох працівників лінію від стартової точки; монстр отримує їжу, коли лінія проходить **на клітині зі спільним боком** із його клітиною, а не крізь нього. Ядро — розподіл ресурсів: працівники відрізняються довжиною ходу і порцією (довгий хід + мала порція проти короткого ходу + великої порції), лінії не можна перекривати, а місцевість змінює ціну кроку чи запас їжі. Таймера й помилок нема.
 
 ## Поле і час
 - Квадратна сітка «плавучого острова»; весь рівень видно одразу, камера статична (?).
@@ -43,7 +43,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Melonica | player | 7 кроків · порція 1 | довга лінія, годує по 1 |
+| Melonica | player | 7 кроків · порція 1 | годує по 1 за кожну сусідню клітину маршруту |
 | Mun-Chi | player | 5 кроків · порція 2 | середина |
 | Umarius | player | 2 кроки · порція 3 | коротка лінія, годує по 3 |
 | Стартова точка | terminal (custom) | — | лінія працівника починається лише тут |
@@ -53,7 +53,7 @@ date: 2026-11-09
 | Бруд | terrain | +1 крок | прохід коштує додатковий крок |
 | Пліснява | hazard | −1 їжа | прохід забирає одну порцію |
 | Портал | terrain | пара | переносить лінію в іншу точку |
-| Потік | terrain | напрямок | змушує рух у певному напрямку (?) |
+| Потік | terrain | напрямок | змінює ціну кроку залежно від напрямку |
 | Speed Carrot | pickup | +1 крок | подовжує лінію працівника |
 | Power Onigiri | pickup | +2 їжі | збільшує запас/порцію |
 | Throwing Pan | pickup | 1 їжа по прямій | дозволяє нагодувати монстра на відстані |
@@ -65,7 +65,7 @@ date: 2026-11-09
 - КОЛИ `enter(path, mud)` → ТО `counter(steps_left, -1)` (додатковий крок).
 - КОЛИ `enter(path, mold)` → ТО `take(worker, food)` (−1 порція).
 - КОЛИ `enter(path, portal)` → ТО `teleport(path_end, pair)` (?).
-- КОЛИ `enter(path, stream)` → ТО `custom: «лінію зносить у напрямку течії»` (?).
+- КОЛИ `enter(path, stream)` → ТО `custom: «крок за течією коштує 0, проти течії — 2»`.
 - КОЛИ `enter(path, speed_carrot)` → ТО `pickup(worker, carrot)`, `counter(steps_left, +1)`.
 - КОЛИ `enter(path, power_onigiri)` → ТО `pickup(worker, onigiri)`, `counter(food, +2)`.
 - КОЛИ `enter(path, throwing_pan)` → ТО `pickup(worker, pan)`; далі `throw(food, dir)` — перший монстр на прямій отримує 1 порцію (?).
@@ -103,7 +103,7 @@ date: 2026-11-09
   - **як лінія діє на ціль**: проходить крізь (Flow Free) / поруч (Feed All Monsters, Cosmic Express) / по прямій кидком (сковорідка);
   - **бюджет лінії**: нема / спільний ліміт колій (Railbound) / власний для кожного актора;
   - **актори**: один / кілька з різними параметрами (тут — компроміс дальність ↔ порція);
-  - **місцевість**: нейтральна / дорожча (бруд) / забирає ресурс (пліснява) / переносить (портал, потік).
+  - **місцевість**: нейтральна / дорожча (бруд) / забирає ресурс (пліснява) / переносить (портал) / змінює ціну за напрямком (потік).
 
 ## Цікавинки для курсу
 - Лінія з бюджетом кроків і цінами клітин (бруд = 2) — ☘️.
@@ -120,7 +120,6 @@ date: 2026-11-09
   - `+track-budget` (з Railbound) · `+path-budget-per-actor` «Бюджет лінії в кожного актора свій» · game-logic · 🌳.
   - `+variable-player-powers` — актори з різними параметрами.
   - `+terrain-move-cost` — бруд; `+resource-drain-cell` «Клітина забирає ресурс при проході» · entities/interact · ☘️.
-  - `+forced-move-stream` «Потік змушує напрямок» · entities/move · ☘️ (?).
   - `+throw-item` — сковорідка; `+boss-fight` — великий монстр; `+hint-reveal` — підказка-старт; `+no-crossing-lines` — лінії не перекриваються.
 
 ## Пропозиції до словників
@@ -136,11 +135,9 @@ date: 2026-11-09
 - [MissGamerNerd: огляд](https://leopard-chicory-2eaa.squarespace.com/missgamernerd-plays/feed-all-monsters-review) — імена працівників, павер-апи, підказки-старти, 6 зон, боси, «no timers and no mistakes».
 - [WASDLand](https://www.wasdland.com/game/feed-all-monsters-1597720) — відгуки: портали, потоки, сковорідка, фото монстрів.
 - [Steam: досягнення](https://steamcommunity.com/stats/1597720/achievements) — острови, фото, 1000 клітин, вимикач музики, титри, автобус.
-- YouTube: пошук «Feed All Monsters gameplay».
+- [Огляд маршрутів, течій і порцій](https://higherplaingames.com/pc/feed-all-monsters-review/).
 
 ## Непевне
-- (?) Сусідство для годування — 4 чи 8 сусідів, і чи годує той самий працівник монстра двічі, якщо пройде поруч знову; пошуковий підсумок казав «orthogonally», сторінки — ні.
-- (?) «Порція» — це скільки отримує кожен монстр, чи загальний запас працівника; огляди формулюють по-різному.
-- (?) Точна дія потоку й порталу, роль правого кліку, наявність undo — з відгуків гравців, не перевірено.
+- (?) Точна дія порталу, роль правого кліку, наявність undo — з відгуків гравців, не перевірено.
 - (?) Як заробляються токени підказок і як відкриваються фото — «за проходження рівнів» без деталей.
 - (?) Бос: «максимізувати довжину лінії» — одне речення огляду.

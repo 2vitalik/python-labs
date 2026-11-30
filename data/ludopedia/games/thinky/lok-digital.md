@@ -18,10 +18,10 @@ links:
   - {kind: official, url: "https://lok-digital.com/", note: "офіційний сайт, лінки на всі магазини і пресkit"}
   - {kind: other, url: "https://lok-digital.com/presskit", note: "пресkit: 15 світів, 150+ пазлів, daily з лідербордом"}
   - {kind: steam, url: "https://store.steampowered.com/app/2207440/LOK_Digital/", note: "демо, 14 мов"}
-  - {kind: play, url: "https://draknek.itch.io/lok-digital", note: "itch.io: доступність (colorblind, high-contrast, one-button), редактор на PC"}
+  - {kind: itch, url: "https://draknek.itch.io/lok-digital", note: "itch.io: доступність (colorblind, high-contrast, one-button), редактор на PC"}
   - {kind: other, url: "https://www.letibus.com/lok", note: "паперова книжка LOK Блажа Урбана Грацара — першоджерело"}
   - {kind: other, url: "https://www.pocketgamer.com/lok-digital/review/", note: "огляд: як складати слова, TA і TLAK, книжка слів у рівні"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=LOK+Digital+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://ninewiki.com/guide/lok-digital-rules/", note: "Правила слів і спеціальних літер LOK"}
 stage: v1
 coverage: 60
 mechanics: [cell-click, hover-highlight, satisfy-constraints, completion-detection, markup-validity, sequential-levels, level-unlock, level-select, daily-puzzle, leaderboard, in-game-editor, help-window, settings-window, save-progress, +undo-redo, +world-map, +word-as-command, +word-path-select, +letter-wildcard, +rule-teaching-by-example, +post-word-action, +color-by-letter-flood, +hint-solution-steps]
@@ -36,7 +36,7 @@ date: 2026-11-02
 Поле — сітка літер (іноді порожніх клітин і дірок). Гравець виділяє в ній **слова вигаданої мови LOK** — літери поспіль по прямій; виділені клітини чорніють. Кожне слово, крім того, має **власну дію-заклинання**: LOK дозволяє зачорнити ще одну будь-яку клітину, TLAK — дві сусідні, TA — усі клітини з тією самою літерою тощо. Мета — зачорнити **всі** клітини; правила слів гра **не пояснює текстом**, а показує прикладами-рівнями. Ядро — «мова як механіка»: словник = набір правил-ефектів, а пошук слів (word search) став пазлом на порядок застосування.
 
 ## Поле і час
-- Квадратна сітка, невелика (типово ~4×4…8×8 (?)); клітина = літера мови LOK, порожня (без літери) або «дірка» (немає клітини).
+- Квадратна сітка; клітина = літера мови LOK, порожня (без літери) або «дірка» (немає клітини).
 - Чорна клітина «виходить із сітки»: її вже не можна використати як літеру, але слова **читаються крізь** чорні клітини й дірки (сусідні літери слова можуть бути розділені ними).
 - Часу нема: статичний пазл, хід = одне складене слово плюс, можливо, вибір цілі для його ефекту.
 - Один екран, камера нерухома; рівні згруповано у 15 світів, кожен вводить нове слово чи взаємодію.
@@ -51,19 +51,19 @@ date: 2026-11-02
 | Слово LOK | word | 3 літери | склав → чорніють 3 клітини + гравець обирає **1 будь-яку** клітину й чорнить її |
 | Слово TLAK | word | 4 літери | склав → 4 клітини + **2 сусідні** клітини на вибір |
 | Слово TA | word | 2 літери | склав → обрати клітину; чорніють **усі** клітини з тією ж літерою (або всі порожні, якщо обрано порожню) |
-| Слово BE | word | 2 літери | склав → вписати будь-яку літеру в порожню клітину (?) |
-| Слово LOLO | word | 4 літери | склав → чорніє лінія клітин по діагоналі (?) |
-| Літера X | tile | — | «вільна»: можна вставляти між літерами будь-якого слова як заповнювач/поворот (?) |
+| Слово BE | word | 2 літери | склав → вписати будь-яку літеру в порожню клітину |
+| Слово LOLO | word | 4 літери | склав → чорніють вибрана клітина й інші на тій самій антидіагоналі |
+| Літера X | tile | — | проводить шлях прямо або повертає його на 90° |
 | Істоти LOK | — | — | косметичні; заселяють чорні клітини, світ «росте» з прогресом |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(select_path)` → ЯКЩО `cond: in_dictionary(word)` і `custom: «літери йдуть по прямій ортогонально; між ними — лише чорні клітини, дірки або X»` → ТО `mark(cells, black)` для літер слова; інакше `custom: «виділення не приймається»`.
+- КОЛИ `input(select_path)` → ЯКЩО `cond: in_dictionary(word)` і `custom: «літери з’єднані ортогонально крізь чорні клітини або дірки; на X шлях може повернути»` → ТО `mark(cells, black)` для літер слова; інакше `custom: «виділення не приймається»`.
 - КОЛИ `word_spelled(LOK)` → ТО `choose(any_white_cell)`, `mark(cell, black)`.
 - КОЛИ `word_spelled(TLAK)` → ТО `choose(two_adjacent_white_cells)`, `mark(cells, black)`.
 - КОЛИ `word_spelled(TA)` → ТО `choose(cell)`, `mark(all_cells_with_same_letter(cell), black)` (порожня клітина → усі порожні).
-- КОЛИ `word_spelled(BE)` → ТО `choose(empty_cell)`, `set_cell(cell, letter)` (?).
-- КОЛИ `word_spelled(LOLO)` → ТО `custom: «зачорнити діагональну лінію»` (?).
-- КОЛИ `contact(path, X)` → ТО `custom: «X пропускається як заповнювач, слово читається далі»` — X можна використати вільно між літерами інших слів.
+- КОЛИ `word_spelled(BE)` → ТО `choose(empty_cell)`, `set_cell(cell, letter)`.
+- КОЛИ `word_spelled(LOLO)` → ТО `custom: «зачорнити вибрану клітину й усі на тій самій антидіагоналі»`.
+- КОЛИ `contact(path, X)` → ТО `custom: «продовжити шлях прямо або повернути на 90°; X залишається білим»`.
 - КОЛИ `all_constraints_met` (`count(white_cells, ==, 0)`) → ТО `win`, `unlock(next)`.
 - КОЛИ `custom: «білих клітин лишилось, а жодне слово не складається»` → глухий кут: undo/restart (поразки як події нема).
 - Ефект слова вибирає ціль гравець → порядок слів і вибір «зайвих» клітин — уся складність: зачорниш не ту клітину — розірвеш інше слово.
@@ -116,7 +116,7 @@ date: 2026-11-02
   - `+world-map` «Мапа світу з вузлами-рівнями» · levels/progression · 🥉 — як у Baba Is You.
   - `+word-as-command` «Слово-команда з ефектом» · game-logic/rules · 🥉 · слот {effects: list}.
   - `+word-path-select` «Виділення слова шляхом по сітці» · interface/input · 🌳 · слот {shape: straight|bend|free}.
-  - `+letter-wildcard` «Вільна літера-заповнювач (X)» · game-logic/rules · ☘️.
+  - `+letter-wildcard` «Підстановка літери знаком питання» · game-logic/rules · ☘️.
   - `+post-word-action` «Хід із вибором цілі після дії» · interface/input · 🥉 — двофазний хід.
   - `+color-by-letter-flood` «Ефект на всі клітини класу» · entities/interact · ☘️ — TA.
   - `+rule-teaching-by-example` «Навчання правилу без тексту» · support/docs · 🥉 — перший рівень світу як приклад.
@@ -139,12 +139,9 @@ date: 2026-11-02
 - [itch.io](https://draknek.itch.io/lok-digital) — доступність, темна тема, редактор на PC.
 - [Pocket Gamer review](https://www.pocketgamer.com/lok-digital/review/) — складання слів (ортогонально, крізь чорні), TA, TLAK, книжка слів.
 - [Книжка LOK](https://www.letibus.com/lok) — паперовий першоджерело.
-- YouTube: [пошук «LOK Digital gameplay»](https://www.youtube.com/results?search_query=LOK+Digital+gameplay).
+- [Правила слів і спеціальних літер LOK](https://ninewiki.com/guide/lok-digital-rules/).
 
 ## Непевне
-- (?) BE (вписати літеру в порожню клітину) і LOLO (діагональна лінія) — з короткого пошукового резюме оглядів, не з першоджерела; точні умови LOLO не перевірені.
-- (?) Роль X: «вільна між літерами» (Wikipedia) vs «дозволяє змінити напрям слова» (огляд) — можливо, обидва.
-- (?) Порожні клітини: чи можна читати слово крізь них, чи лише крізь дірки й чорні.
 - (?) Повний список слів (у грі їх більше: 15 світів) — гра свідомо не публікує правила; описано лише підтверджені.
 - (?) Метрика лідерборду daily (час чи кількість undo/підказок), one-button-режим і керування геймпадом — не перевірено.
-- (?) Розміри сіток — з памʼяті скриншотів.
+- (?) Оцінка типових розмірів 4×4…8×8 спирається лише на скриншоти.

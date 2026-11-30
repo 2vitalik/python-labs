@@ -19,7 +19,7 @@ links:
   - {kind: wiki, url: "https://wikiwiki.jp/minesweeperv/", note: "японська фан-вікі: коди й тексти всіх 14 правил, комбінації двох правил"}
   - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=3474310081", note: "гайд-новачку (кит.): формулювання всіх 14 правил"}
   - {kind: other, url: "https://steamcommunity.com/app/1865060/guides/", note: "список гайдів, зокрема «Techniques for each variants» (sugar)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=14+Minesweeper+Variants+gameplay", note: "пошук; геймплей"}
+  - {kind: wiki, url: "https://wikiwiki.jp/minesweeperv/Negation_1", note: "Правило Negation та розміри його полів"}
 stage: v2
 coverage: 60
 mechanics: [cell-click, satisfy-constraints, completion-detection, difficulty-levels, level-bank, level-select, pencil-marks, unique-puzzle-generation, difficulty-rating, level-solver, game-screen, help-window, settings-window, +neighbor-count-clue, +no-guess-generation, +rule-variant-catalog, +global-mine-shape-constraint, +colored-cell-weight, +liar-clue, +run-length-clue, +focus-hint]
@@ -34,7 +34,7 @@ date: 2026-11-02
 Кожен пазл — маленьке поле (5×5…8×8) сапера без вгадувань, але з активним **правилом-модифікатором**: або воно обмежує, як лежать міни (усі міни звʼязні, у кожному 2×2 є міна…), або змінює зміст числа (бреше на 1, рахує хрестом, рахує довжини серій…). Гравець позначає клітини як міну/безпечну, відкриваючи нові числа, доки поле не розвʼязано. Гра — «каталог осей варіації» сапера: те саме ядро, 14 різних логік.
 
 ## Поле і час
-- Квадратне поле від 5×5 до 8×8 (розмір росте зі складністю); загальна кількість мін відома (фан-вікі: використовується в дедукції), показ на екрані — (?).
+- Квадратне поле від 5×5 до 8×8; ті самі розміри є на різних ступенях складності; загальна кількість мін відома (фан-вікі: використовується в дедукції), показ на екрані — (?).
 - Частина клітин може бути **кольоровою** (для правил M і N); решта — звичайні.
 - Статичний пазл без таймера-тиску; генерується процедурно, кожен розвʼязний логікою.
 - Шари: прихований вміст (міна / безпечна з підказкою) + розмітка гравця + нотатки малювання.
@@ -130,11 +130,11 @@ date: 2026-11-02
 - [Steam: 14 Minesweeper Variants 2](https://store.steampowered.com/app/2631960/) — 14.06.2024; 14 нових правил, нечислові/нецілі підказки.
 - [Steam-гайд «14种扫雷变体 新手攻略»](https://steamcommunity.com/sharedfiles/filedetails/?id=3474310081) — формулювання Q/C/T/O/D/S/B і M/L/W/N/X/P/E (сторінка позначена як знята модерацією, текст ще доступний).
 - [Steam: гайди гри](https://steamcommunity.com/app/1865060/guides/) — список, зокрема бекап «Techniques for each variants» (sugar).
-- YouTube: пошук «14 Minesweeper Variants gameplay».
+- [Правило Negation та розміри його полів](https://wikiwiki.jp/minesweeperv/Negation_1).
 
 ## Непевне
 - (?) Тексти правил звірено з японською фан-вікі, а не з англійським текстом у грі; N — різниця може бути за модулем (не перевірено).
 - (?) Як розподілено кольорові клітини для M і N (шахівниця чи довільно) — не перевірено.
 - (?) Що буває при помилковій позначці (відмова / лічильник помилок / рестарт) і чи є «поразка» — не перевірено.
-- (?) Розміри поля по складностях (5×5…8×8) — з гайду для новачків; ні Steam, ні фан-вікі розмірів не дають. Чи показує гра загальну кількість мін — не підтверджено.
+- (?) Чи показує гра загальну кількість мін — не підтверджено.
 - (?) Розподіл кнопок миші (міна/безпечна) — з памʼяті.

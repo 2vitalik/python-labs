@@ -15,8 +15,8 @@ axes:
 year: 2026
 platforms: [PC (Windows, Linux), web (демо на itch)]
 links:
-  - {kind: steam, url: "https://store.steampowered.com/app/4254020/SokoGhost_Unfinished_Business/", best: true, note: "опис: прохід крізь стіни, ящики й ворота, 100 рівнів, зірки за оптимальні haunt-ходи, undo / redo, нелінійний вибір сегментів; 7 знімків і геймплейний трейлер"}
-  - {kind: itch, url: "https://dream-jam-games.itch.io/sokoghost-unfinished-business", note: "демо в браузері (Unity, v0.1.5): навчальні рівні haunt-механік, коментар розробника про пояснення ghost-механіки й рахунку"}
+  - {kind: steam, url: "https://store.steampowered.com/app/4254020/SokoGhost_Unfinished_Business/", note: "опис: прохід крізь стіни, ящики й ворота, 100 рівнів, зірки за оптимальні haunt-ходи, undo / redo, нелінійний вибір сегментів; 7 знімків і геймплейний трейлер"}
+  - {kind: play, best: true, url: "https://dream-jam-games.itch.io/sokoghost-unfinished-business", note: "демо в браузері (Unity, v0.1.5): навчальні рівні haunt-механік, коментар розробника про пояснення ghost-механіки й рахунку"}
   - {kind: youtube, url: "https://www.youtube.com/watch?v=RwIQL4AuJ-g", note: "Gameplay Trailer (Dream Jam Games): «Pass through obstacles! But don't get stuck in a wall!»"}
   - {kind: other, url: "https://www.gamespark.jp/article/2026/02/03/162321.html", note: "Game*Spark (JA), 03.02.2026: Kickstarter, Sokoban, де привид проходить крізь стіни й ящики"}
 stage: v1
@@ -30,7 +30,7 @@ date: 2026-11-19
 # SokoGhost: Unfinished Business — Sokoban за привида: Грег проходить крізь стіни, ящики й ворота, але кожен такий прохід коштує haunt-очко, а від залишку залежать зірки
 
 ## Суть
-Грег загинув на фабриці коробок і далі виконує норму: штовхає жовті ящики-поставки на цілі, після чого відмикається ліфт на наступний поверх Box Corp. На відміну від Sokoban, привид може пройти крізь стіну, ящик чи ворота — це «haunt», і на рівень їх дано небагато; що більше лишилось, то більше зірок. Згодом Грег учиться вселятися в ящик («Move into a box to haunt it»), а такий ящик теж проходить крізь стіни; сегменти будівлі додають плити й ворота, лазери з дротами, конвеєри, ланцюги й односторонні стіни.
+Грег загинув на фабриці коробок і далі виконує норму: штовхає жовті ящики-поставки на цілі, після чого відмикається ліфт на наступний поверх Box Corp. Рівень поєднує кілька способів проходу. На відміну від Sokoban, привид може пройти крізь стіну, ящик чи ворота — це «haunt», і на рівень їх дано небагато; що більше лишилось, то більше зірок. Згодом Грег учиться вселятися в ящик («Move into a box to haunt it»), а такий ящик теж проходить крізь стіни; сегменти будівлі додають плити й ворота, лазери з дротами, конвеєри, ланцюги й односторонні стіни.
 
 ## Поле і час
 - Квадратна сітка; у даних рівня — розміри (у демо-збірці 9×10 … 12×9), клітини «підлога / стіна», окремий список сутностей і шар дротів.
@@ -128,8 +128,8 @@ date: 2026-11-19
 - `+card:haunt-pass-through` — див. «Мапу на каталог».
 
 ## Джерела
-- ⭐ [Steam](https://store.steampowered.com/app/4254020/SokoGhost_Unfinished_Business/) — опис (прохід крізь стіни, ящики й ворота; 100 рівнів; «Dynamic difficulty… optimal haunt moves»; undo / redo; нелінійний вибір), 24 досягнення, новини (демо, v0.1.4 — «покращено haunt-механіку», v0.1.5 — «haunt box» після рівня 6, утримання для руху / undo / redo, туторіали), 7 знімків.
-- [itch.io: демо](https://dream-jam-games.itch.io/sokoghost-unfinished-business) — Unity WebGL; з даних збірки — рядки туторіалів, назви сутностей і JSON рівнів із haunt-порогами.
+- [Steam](https://store.steampowered.com/app/4254020/SokoGhost_Unfinished_Business/) — опис (прохід крізь стіни, ящики й ворота; 100 рівнів; «Dynamic difficulty… optimal haunt moves»; undo / redo; нелінійний вибір), 24 досягнення, новини (демо, v0.1.4 — «покращено haunt-механіку», v0.1.5 — «haunt box» після рівня 6, утримання для руху / undo / redo, туторіали), 7 знімків.
+- ⭐ [itch.io: демо](https://dream-jam-games.itch.io/sokoghost-unfinished-business) — Unity WebGL; з даних збірки — рядки туторіалів, назви сутностей і JSON рівнів із haunt-порогами.
 - [Gameplay Trailer](https://www.youtube.com/watch?v=RwIQL4AuJ-g) — кадри: привид у стіні, ящик-поставка крізь стіну на ціль, ланцюги, лазер із дротом, плити й ворота, вибір рівнів.
 - [Game*Spark](https://www.gamespark.jp/article/2026/02/03/162321.html) — анонс Kickstarter.
 
@@ -138,4 +138,3 @@ date: 2026-11-19
 - (?) Що саме роблять ланцюги, односторонні стіни, конвеєри, плити й лазер, що влучив у привида (`OnLaserHitPlayer`) — бачив лише назви й кадри.
 - (?) Чи штовхаються помаранчеві ящики і чи штовхається ряд ящиків (у коді є `TryBuildBoxPushChain`).
 - (?) Рівні демо в збірці зашифровані — розміри взято з чотирьох тестових рівнів у ресурсах.
-- (?) Рядок черги «кожен рівень — свій тип проходу»: за описом Steam кожен рівень вимагає кількох «pass-through»-механік одразу.

@@ -17,7 +17,7 @@ platforms: [web]
 links:
   - {kind: play, url: "https://www.puzzlescript.net/play.html?p=6860122", best: true, note: "грати в браузері; 22 рівні з навчальними підписами"}
   - {kind: other, url: "https://api.github.com/gists/6860122", note: "вихідний код PuzzleScript (gist): OBJECTS, 22 правила, WINCONDITIONS, рівні"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Heroes+of+Sokoban+puzzlescript", note: "пошук; проходження"}
+  - {kind: other, url: "https://jayisgames.com/review/heroes-of-sokoban.php", note: "Огляд і керування трьома героями"}
 stage: v1
 coverage: 75
 mechanics: [move-4dir, move-by-input, push-object, pull-object, party-switch, swap-on-contact, teleport, button-toggle, key-and-door, impassable-cells, all-on-targets, undo-unlimited, restart-level, sequential-levels, keyboard-controls, sound-effects, +hold-all-switches, +chain-push, +line-of-sight-swap, +heroes-as-objects]
@@ -84,7 +84,7 @@ Sokoban з партією: Воїн штовхає, Злодій тягне, Ч�
 
 ## Варіації й родичі
 - Родичі в корпусі: [Kwirk](../push-slide/kwirk.md) (кілька аватарів, Select), [Sokoban](../push-slide/sokoban.md), [Baba Is You](baba-is-you.md) (PUSH / PULL / SWAP як властивості), [Mirror Isles](mirror-isles.md) (обмін з образом), [Snakebird](snakebird.md) (кілька аватарів, що штовхають одне одного).
-- Наступники того ж автора — Heroes of Sokoban II / III (?).
+- Наступники того ж автора — Heroes of Sokoban II: Monsters та Heroes of Sokoban III: The Bard and the Druid.
 - Осі варіацій: **дієслово героя** — штовхати (ланцюгом) / тягти / мінятися на відстані; **неактивний герой** — перешкода (Kwirk) / рухомий обʼєкт (тут); **двері** — від однієї кнопки / від усіх кнопок кольору (тут); **обмін** — з будь-яким обʼєктом на лінії / лише з сусіднім (Baba SWAP).
 
 ## Цікавинки для курсу
@@ -112,11 +112,9 @@ Sokoban з партією: Воїн штовхає, Злодій тягне, Ч�
 ## Джерела
 - ⭐ [Heroes of Sokoban на puzzlescript.net](https://www.puzzlescript.net/play.html?p=6860122) — гра в браузері.
 - [Gist з кодом через GitHub API](https://api.github.com/gists/6860122) — метадані (автор Jonah Ostroff, створено 2013-10-06), обʼєкти, шари, усі 22 правила, умови перемоги, 22 рівні й тексти повідомлень.
-- YouTube: пошук «Heroes of Sokoban puzzlescript».
+- [Огляд і керування трьома героями](https://jayisgames.com/review/heroes-of-sokoban.php).
 
 ## Непевне
 - (?) Що стається, коли двері зачиняються на герої чи ящику, що стоїть у прорізі: правило `late` пише `YellowDoor` у клітину, а двері й герої в одному шарі колізій — можливо, обʼєкт зникає; у грі не перевірено.
 - (?) Чи Воїн штовхає ланцюг, у якому є неактивний Чарівник/Злодій, — за кодом так (обидва `Moveable`).
-- (?) Сиквели Heroes of Sokoban II / III — з памʼяті; сайт автора jonahostroff.com не відповідає.
-- (?) Черга дала рік 2014 — gist створено 2013-10-06.
-- (?) Призначення клавіш action/undo — стандарт PuzzleScript, у коді гри не задано.
+- (?) Клавішу undo в оригінальній версії окремо не перевірено.

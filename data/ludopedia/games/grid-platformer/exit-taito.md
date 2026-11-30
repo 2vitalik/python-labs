@@ -16,7 +16,7 @@ year: 2005
 platforms: [PSP, Xbox 360, Nintendo DS]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Exit_(video_game)", best: true, note: "типи супутників, накази, інструменти, небезпеки, таймер, рахунок до 100, платформи й сиквел"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=exit+psp+taito+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://gamefaqs.gamespot.com/psp/929800-exit/faqs/44234", note: "Проходження Exit для PSP"}
 stage: v1
 coverage: 55
 mechanics: [gravity-fall, push-object, item-pickup, inventory-items, key-and-door, one-way-cell, environment-death, player-death, time-out, reach-exit, collect-quota, party-switch, time-bonus, score-records, sequential-levels, level-select, cell-click, game-screen, end-screen, pause-menu, +assign-skill, +rescue-followers, +actor-type-abilities, +carry-ally, +crate-steps, +tool-clears-obstacle, +swim-only-avatar, +darkness-needs-light, +rescuer-on-fail, +par-time-score]
@@ -68,6 +68,7 @@ date: 2026-11-09
 - КОЛИ `input(order, child, passage)` → ЯКЩО `custom: «прохід малий»` → ТО `move(child, through)`; для дорослих і ESC — `block`.
 - КОЛИ `contact(adult, big_object)` → ЯКЩО `free(cell_behind)` → ТО `push(big_object)`; інші типи — `block`.
 - КОЛИ `contact(a, crate)` → ЯКЩО `free(cell_behind)` → ТО `push(crate)`; ящик біля уступу дає сходинку.
+- Серед інструментів є ключ, мотузка й мотузяна драбина.
 - КОЛИ `input(pick, tool)` → ТО `pickup(a, tool)`; КОЛИ `input(order, a, trade)` → ТО `custom: «передати інструмент іншому»`.
 - КОЛИ `input(use, extinguisher)` → ЯКЩО `adjacent(a, fire)` → ТО `disappear(fire)`.
 - КОЛИ `input(use, pickaxe)` → ЯКЩО `adjacent(a, rubble)` → ТО `disappear(rubble)`.
@@ -85,7 +86,7 @@ date: 2026-11-09
 
 ## Керування і ввід
 - PSP/360: ESC керується напряму (рух, стрибок, дія) (?).
-- Наказ: вибрати людину, вказати місце або обʼєкт — вона йде і виконує (рух, завдання, взяти/використати/передати інструмент) (?).
+- На PSP аналоговим стіком переміщують курсор і вибирають людину, вказати місце або обʼєкт — вона йде і виконує (рух, завдання, взяти/використати/передати інструмент).
 - DS: наказ стилусом по екрану (?).
 
 ## Вікна, меню, HUD
@@ -139,12 +140,10 @@ date: 2026-11-09
 
 ## Джерела
 - ⭐ [Wikipedia: Exit (video game)](https://en.wikipedia.org/wiki/Exit_(video_game)) — чотири типи людей і їхні вміння, паніка до дотику, накази й інструменти, вогонь/вода/завали/темрява/двері/дроти, Jet, рахунок до 100, кількість рівнів, платформи, сиквел.
-- YouTube: пошук «exit psp taito gameplay».
+- [Проходження Exit для PSP](https://gamefaqs.gamespot.com/psp/929800-exit/faqs/44234).
 
 ## Непевне
-- (?) Драбини, мотузки, ключі — у Wikipedia не згадані; `ladder-climb` у теги не взято.
-- (?) Точна схема наказів на PSP (кнопки, курсор) і на DS (стилус).
+- (?) Точні кнопки підтвердження на PSP та схема наказів стилусом на DS.
 - (?) Чи падіння з висоти травмує людей так само, як ESC; висоти в клітинах.
 - (?) Чи є пауза-меню з рестартом і HUD-інструмента — за звичаєм жанру.
 - (?) Рівень — квадратна сітка лише логічно (ящики, уступи); рух персонажів плавний.
-- Офіційного сайту/вікі не відкрито — опис спирається на одну статтю Wikipedia.

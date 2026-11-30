@@ -1,6 +1,7 @@
 ---
 title: LaserTank
 slug: laser-tank
+aka: [Laser Tank]
 family: connect-rotate
 also: [push-slide, thinky]
 klass: avatar
@@ -20,10 +21,10 @@ links:
   - {kind: official, url: "https://laser-tank.com/welcome.html", note: "фічі 4.1: undo ∞, replay, 2030 рівнів, рекорди з доказом"}
   - {kind: official, url: "https://laser-tank.com/help.html", note: "навчальні рівні tutor.lvl з записами проходжень"}
   - {kind: official, url: "https://forum.laser-tank.com/", note: "форум спільноти"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=LaserTank+puzzle+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://laser-tank.com/game/LaserTank_Help.pdf", note: "довідник Windows: керування, рекорди й редактор"}
 stage: v2
 coverage: 75
-mechanics: [move-4dir, push-object, floor-types, inertia-slide, cell-transform, teleport-pair, reach-exit, environment-death, projectile-shot, row-conveyor, in-game-editor, level-exchange, level-bank, replay, score-records, +beam-tracing, +mirror-reflect, +shot-push, +shot-rotate, +destructible-block, +see-through-block, +line-of-fire-enemy, +facing-turn, +undo-redo, +solution-proof]
+mechanics: [move-4dir, push-object, floor-types, inertia-slide, cell-transform, teleport-pair, reach-exit, environment-death, projectile-shot, in-game-editor, level-exchange, level-bank, replay, score-records, +beam-tracing, +mirror-reflect, +shot-push, +shot-rotate, +destructible-block, +see-through-block, +line-of-fire-enemy, +facing-turn, +undo-redo, +solution-proof]
 proposes: ["+trigger:beam_hit", "+cond:hit_side", "+ui:shot-counter", "+feature:solution-proof", "+card:shot-push", "+card:line-of-fire-enemy", "+card:facing-turn"]
 author: opus
 date: 2026-11-02
@@ -32,7 +33,7 @@ date: 2026-11-02
 # LaserTank — доведи танк до прапора, стріляючи лазером, що штовхає, руйнує й відбивається
 
 ## Суть
-Покроковий пазл на полі 16×16: танк ходить у 4 боки й стріляє лазером уперед. Лазер — це «довга рука»: штовхає блоки й дзеркала на відстані, ламає цеглу, повертає обертові дзеркала, відбивається від дзеркальних граней і вбиває протитанкові гармати, якщо влучити їм у дуло. Протитанкові гармати стріляють самі, щойно танк опиниться перед дулом. Лід, тонкий лід, вода й тунелі роблять із цього Sokoban з дистанційним штовханням; гра формально NP-повна.
+Покроковий пазл на полі 16×16: танк ходить у 4 боки й стріляє лазером уперед. Лазер — це «довга рука»: штовхає блоки й дзеркала на відстані, ламає цеглу, повертає обертові дзеркала, відбивається від дзеркальних граней і вбиває протитанкові гармати, якщо влучити їм у дуло. Протитанкові гармати стріляють самі, щойно танк опиниться перед дулом. Лід, тонкий лід, вода й тунелі роблять із цього Sokoban з дистанційним штовханням; для моделі зі змінним розміром поля, де треба влучити променем у мішень, доведено NP-повноту.
 
 ## Поле і час
 - Поле 16×16 клітин, один екран, без камери. Шар підлоги (земля, вода, лід, тонкий лід, конвеєр, тунель) + шар обʼєктів (блоки, дзеркала, гармати, танк, прапор).
@@ -80,16 +81,16 @@ date: 2026-11-02
 - КОЛИ `enter(tank, conveyor)` → ТО `move(tank, conveyor_dir)` щотік до кінця; `input` ігнорується.
 - КОЛИ `enter(a, tunnel[c])` → ЯКЩО `count(tunnel[c], ==, 2)` → ТО `teleport(a, pair)`; ЯКЩО пари нема → ТО `disappear_a` (чорна діра); більше двох однакових — «складна» поведінка (?).
 - КОЛИ `contact(tank, flag)` → ТО `win`, `custom: «записати ходи й постріли як рекорд рівня»`.
-- Перемога: танк на прапорі. Поразка: постріл гармати, вода, чорна діра, тонкий лід — рівень з початку або undo. Рахунок: менше ходів + пострілів = краще; локальний і глобальний рекорд.
+- Перемога: танк на прапорі. Поразка: постріл гармати, вода, чорна діра, тонкий лід — рівень з початку або undo. Рахунок: краще менше переміщень, а за однакової їх кількості — менше пострілів; локальний і глобальний рекорд.
 
 ## Керування і ввід
-- Стрілки / WASD — поворот або крок; Space / F — постріл; Backspace (оригінал (?)) / U / Q (RE) — undo; R — рестарт.
+- Windows: стрілки — поворот або крок, Space — постріл, U — undo, R — рестарт. У RE також працюють WASD, F для пострілу та Q для undo.
 - Миша (з 4.1; у RE: ЛКМ — рух, ПКМ — постріл).
 - Запис ходів (Game Record) і програвання `.lpb`.
 
 ## Вікна, меню, HUD
 - `game-screen`: поле 16×16 + панель: назва рівня, автор, номер, складність, `move-counter`, `shot-counter`, кнопки Undo/Restart/Hint (?).
-- Меню (Windows): Game (New, Open data file — інший файл рівнів, Restart, Undo, Record/Playback, Skip completed levels) · Level (Previous/Next, Goto, Editor) · Options (графіка LTG / Ctrl+G, звук, мова) · Help (`help-window`, `about-window`).
+- Меню (Windows): Game (New, Open Data File, Load Level, Previous Level, Record/Playback) · Move (ReStart, Undo Last Move/Shot, Replay) · Option (Skip Completed Levels, графіка LTG / Ctrl+G, звук) · Editor (F9).
 - `level-select` / `puzzle-select`: список рівнів файла з позначками пройдених і фільтром за складністю (5 рівнів у RE).
 - `hints-window`: текстова підказка автора рівня (поле Hint у редакторі).
 - `editor-window`: палітра обʼєктів праворуч унизу, ЛКМ/ПКМ — два обраних обʼєкти, поля Title/Author/Hint/Difficulty, Save у номер рівня (найбільший номер — новий рівень, інший — заміна), Close Editor = грати.
@@ -100,7 +101,7 @@ date: 2026-11-02
 ## Фічі поза полем
 - `undo` ∞ (з 4.1), `restart-level`, `replay` / `export-import` записів `.lpb`.
 - `level-editor` + `level-sharing`: рівні надсилаються лише з розвʼязком (`.lpb`) — автор гарантує розвʼязність; щомісячні нові рівні.
-- `puzzle-bank` тисяч рівнів у файлах `.lvl` (+ `.ghs` глобальні й `.hs` локальні рекорди) (4.1 — 2030, у порядку надходження, не за складністю; RE — ~15k у 21 паку); навчальні Tutor.lvl (92), Game-Objects-in-LT (16), Tutor-with-Playbacks (112); колекції Beginner, Challenge, Sokoban-подібна, Special (?).
+- `puzzle-bank` тисяч рівнів у двійкових файлах `.lvl` (+ `.ghs` глобальні й `.hs` локальні рекорди) (4.1 — 2030, у порядку надходження, не за складністю; RE — ~15k у 21 паку); навчальні Tutor.lvl (92), Game-Objects-in-LT (16), Tutor-with-Playbacks (112); колекції Beginner, Challenge, Sokoban-подібна, Special (?).
 - `leaderboard-online` (глобальний файл рекордів; побив — надішли `.hs` + запис як доказ); `level-rating` (Level's Evaluator).
 - `theme-select` (LTG-графіка), `localization`, `mouse-and-keyboard`; RE — `snapshots` (Save/Restore position), `difficulty-presets` (5: Kids, Easy, Medium, Hard, Deadly).
 
@@ -118,7 +119,7 @@ date: 2026-11-02
 - Розвʼязувач (BFS по станам) і NP-повнота як тема доповіді — 👑.
 
 ## Мапа на каталог
-- Є: `move-4dir` · `impassable-cells` · `push-object` (лазером, не тілом) · `floor-types` (вода, лід, тонкий лід) · `inertia-slide` · `cell-transform` (блок у воді → міст, тонкий лід → вода) · `teleport-pair` (тунелі) · `row-conveyor` (найближче до tank mover) · `reach-exit` (прапор) · `environment-death` · `touch-death` (постріл гармати) · `projectile-shot` · `level-from-txt` (формат `.lvl` — бінарний (?)) · `in-game-editor` + `editor-palette` + `editor-playtest` · `level-exchange` · `level-metadata` (Title/Author/Hint/Difficulty) · `level-select` · `level-bank` · `level-rating` · `replay` · `score-records` · `leaderboard` · `theme-select` · `keyboard-controls` · `cell-click`.
+- Є: `move-4dir` · `impassable-cells` · `push-object` (лазером, не тілом) · `floor-types` (вода, лід, тонкий лід) · `inertia-slide` · `cell-transform` (блок у воді → міст, тонкий лід → вода) · `teleport-pair` (тунелі) · `reach-exit` (прапор) · `environment-death` · `touch-death` (постріл гармати) · `projectile-shot` · `in-game-editor` + `editor-palette` + `editor-playtest` · `level-exchange` · `level-metadata` (Title/Author/Hint/Difficulty) · `level-select` · `level-bank` · `level-rating` · `replay` · `score-records` · `leaderboard` · `theme-select` · `keyboard-controls` · `cell-click`.
 - **Нема** → пропозиції карток:
   - `+beam-tracing` «Трасування променя» · entities/combat · 🥉.
   - `+mirror-reflect` «Дзеркало з кутом» · entities/interact · 🌳.
@@ -154,6 +155,5 @@ date: 2026-11-02
 - (?) Чи вбиває танк власний промінь, повернутий дзеркалами, — з памʼяті; в інструкції не сказано.
 - (?) Що лишається від знищеної гармати і чи стріляють гармати після кожного ходу чи лише в момент входу танка в лінію — порядок подій не описано.
 - (?) Чи штовхає лазер гармати рухомий блок/дзеркало так само, як лазер танка.
-- (?) Клавіша undo в оригіналі (Backspace), назви пунктів меню Windows-версії (крім Skip completed levels, Save/Load, Close Editor), кнопка Hint — з памʼяті.
+- (?) Чи є в головному вікні Windows окрема кнопка Hint.
 - (?) Поведінка за >2 тунелів одного кольору — офіційно «складна», без пояснення.
-- (?) Формат `.lvl` — бінарний, а не текстовий; тег `level-from-txt` — лише за ідеєю «рівні як файли».

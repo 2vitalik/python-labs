@@ -13,13 +13,13 @@ axes:
   random: both
   goal: state
 year: 2020
-platforms: [Windows, macOS, Linux, Switch]
+platforms: [Windows, macOS, Linux, Switch, Xbox One]
 links:
-  - {kind: steam, url: "https://store.steampowered.com/app/612570", best: true, note: "офіційний опис: дерева й валуни як зброя, 4 фракції × 4 класи, процедурні тайлові карти, permadeath; реліз 16.04.2020"}
+  - {kind: steam, url: "https://store.steampowered.com/app/612570", best: true, note: "офіційний опис: дерева й валуни як зброя, 4 фракції × 4 класи, процедурні тайлові карти, permadeath; ранній доступ 26.04.2018, реліз 16.04.2020"}
   - {kind: other, url: "https://gideonsgaming.com/fort-triumph-review-physically-fine", note: "найдокладніша рецензія: 3 ОД, атака 2 ОД, оглушення −2 ОД, копняк урни, гак, вихор, атаки з нагоди, валюти"}
   - {kind: other, url: "https://www.geekyhobbies.com/fort-triumph-indie-video-game-review/", note: "ланцюгова реакція від одного копняка, укриття, вибір 1 з 3 навичок, захоплення міста, permadeath"}
   - {kind: other, url: "https://turnbasedlovers.com/review/fort-triumph-tbl/", note: "кулдауни, overwatch однією кнопкою, автоперемога, 9 будівель форту, герої кожні 7 днів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Fort+Triumph+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://news.xbox.com/en-us/2021/07/30/tactical-turn-based-fantasy-game-fort-triumph-available-on-august-13/", note: "Xbox Wire — про тактичні бої та консольне видання"}
 stage: v1
 coverage: 55
 mechanics: [hp-damage, push-object, pull-object, destructible-blocks, chain-reaction, melee-vs-ranged, unit-xp-skills, inventory-items, inventory-limit, round-currency, ai-opponent, difficulty-levels, map-window, game-screen, main-menu, end-screen, settings-window, mode-select, +action-points, +knockback, +collision-damage, +collision-stun-ap-drain, +felling-tree, +collapse-structure, +cover-system, +overwatch, +attack-of-opportunity, +skill-cooldown, +level-up-choice, +unit-permadeath, +auto-resolve-battle, +procedural-battle-maps, +base-building, +hero-recruit-timer, +multi-currency, +enemy-party-spawner, +battle-grade-reward]
@@ -151,13 +151,11 @@ date: 2026-11-09
 - [Gideon's Gaming: рецензія](https://gideonsgaming.com/fort-triumph-review-physically-fine) — 3 ОД, атака 2 ОД, оглушення −2 ОД, урна, гак, вихор, атаки з нагоди, валюти, захисники форту.
 - [Geeky Hobbies: рецензія](https://www.geekyhobbies.com/fort-triumph-indie-video-game-review/) — ланцюгова реакція, укриття, вибір 1 з 3, захоплення міста, permadeath, 3 глави.
 - [Turn Based Lovers: рецензія](https://turnbasedlovers.com/review/fort-triumph-tbl/) — кулдауни, overwatch однією кнопкою, автоперемога, 9 будівель, найм кожні 7 днів, без фази розстановки.
-- YouTube: пошук «Fort Triumph gameplay».
+- [Xbox Wire — про тактичні бої та консольне видання](https://news.xbox.com/en-us/2021/07/30/tactical-turn-based-fantasy-game-fort-triumph-available-on-august-13/).
 
 ## Непевне
-- (?) Рік: у черзі 2019; Steam дає повний реліз 16.04.2020; дата раннього доступу не перевірена.
 - (?) Сітка квадратна — висновок з «tiled» карт і порівняння з XCOM, прямого підтвердження нема.
 - (?) Чи є туман війни в бою і випадковий шанс влучання — джерела мовчать.
 - (?) «Lift» будь-яким юнітом — лише в одній рецензії (Gideon's Gaming); можливо, це навичка мага.
 - (?) Як саме укриття зменшує шкоду (половинне/повне?) — не описано.
 - (?) Чи котиться валун після поштовху — джерела кажуть лише «можна штовхати».
-- (?) Консолі: Switch — за списком Wikipedia (TouchArcade, 2021); Xbox згадано лише рецензією xboxtavern.

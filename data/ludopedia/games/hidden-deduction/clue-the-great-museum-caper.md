@@ -17,10 +17,10 @@ platforms: [board (Parker Brothers / Waddingtons)]
 links:
   - {kind: other, url: "https://www.hasbro.com/common/instruct/ClueTheGreatMuseumCaper.PDF", best: true, note: "офіційні правила (скан, 10 с.): склад, розстановка музею, таємні ходи злодія, камери, датчики руху, Power, кубики, погоня, втеча, перемога"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Clue:_The_Great_Museum_Caper", note: "спін-оф Cluedo 1991, 2–4 гравці 10+, злодій 1–3 клітини після кожного детектива, рецензії 1991"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Clue+The+Great+Museum+Caper+board+game", note: "пошук; огляди й партії"}
+  - {kind: other, url: "https://owlworksllc.com/game-memories/clue-the-great-museum-caper-a-game-of-cat-and-mouse/", note: "Огляд настільної партії з фотографіями"}
 stage: v1
 coverage: 70
-mechanics: [move-4dir, impassable-cells, hot-seat, turn-enforcement, item-pickup, reach-exit, placement-screen, pass-device, game-screen, end-screen, help-window, +hidden-movement, +team-vs-one, +belief-set-tracking, +dice-move-steps, +action-die-symbols, +sensor-query, +sight-line-reveal, +region-color-reveal, +sabotage-sensors, +delayed-pickup-reveal, +random-locked-exits, +rotating-role-rounds, +honor-system-capture]
+mechanics: [move-4dir, impassable-cells, hot-seat, turn-enforcement, item-pickup, reach-exit, +hidden-movement, +team-vs-one, +belief-set-tracking, +dice-move-steps, +action-die-symbols, +sensor-query, +sight-line-reveal, +region-color-reveal, +sabotage-sensors, +delayed-pickup-reveal, +random-locked-exits, +rotating-role-rounds, +honor-system-capture]
 proposes: ["+effect:secret_move", "+effect:roll_dice", "+effect:announce", "+trigger:sighted", "+role:sensor", "+ui:plotting-pad", "+ui:dice-result", "+feature:rotating-roles", "+card:action-die-symbols", "+card:sensor-query", "+card:sight-line-reveal", "+card:region-color-reveal", "+card:sabotage-sensors", "+card:delayed-pickup-reveal", "+card:random-locked-exits", "+card:rotating-role-rounds", "+card:honor-system-capture"]
 author: opus
 date: 2026-11-09
@@ -43,7 +43,7 @@ date: 2026-11-09
 | Злодій | player | невидимий / на полі; вкрадені картини; 2 «перерізання» | 1–3 клітини ортогонально без кубика, хід на планшеті |
 | Детектив ×1–3 (з 6 персонажів) | player | колір фігури | кубик 1–6 «до N клітин» ортогонально + дія кубика-картинки |
 | Картина ×9 | pickup | у підставці | злодій закінчує хід на ній — наступного ходу знімає з поля |
-| Відеокамера ×6 | switch | номер 1–6; працює / вимкнена | «бачить» уздовж ліній; злодій вимикає, ставши на її клітину |
+| Відеокамера ×6 | switch | номер 1–6; працює / вимкнена | «бачить» у своєму рядку й стовпці до стіни; злодій вимикає, ставши на її клітину |
 | Датчики руху | zone | колір підлоги залу | приховані в стінах; на запит злодій називає колір своєї підлоги |
 | Power (P) | switch | клітина в сірій кімнаті біля входу | злодій вимикає всі камери й датчики; детектив вмикає, ставши на P |
 | Замок ×11 | gate | L (зачинено) / O (відчинено), лицем донизу | на вікнах і дверях; відкривається, коли злодій стає перед ним |
@@ -75,19 +75,12 @@ date: 2026-11-09
 
 ## Керування і ввід
 - Злодій: креслить шлях на планшеті за ширмою (1–3 клітини), ставить позначки X / ○ / E / закреслення; на запитання відповідає чесно — «система честі».
-- Детектив: кидок двох кубиків → рух фігурою до N клітин → одне запитання за кубиком-картинкою (камера/очі, скан або датчики).
+- Детектив: кидок двох кубиків → рух фігурою до N клітин і перевірка до або після руху за кубиком-картинкою (камера/очі, скан або датчики).
 - Після «побачили очима» — злодій ходить фігурою на полі, усі бачать.
 - Детективи — команда: радяться, розходяться по музею, «стягують сітку».
 
 ## Вікна, меню, HUD
-- Оригінал — настолка; цифрова версія:
-  - `match-setup` — кількість гравців, хто злодій, один раунд чи по раунду на кожного.
-  - `placement-screen` — детективи розставляють картини, камери, фігури; замки — випадково або вручну.
-  - `pass-device` — завіса перед ходом злодія (прихований планшет).
-  - `game-screen` — музей, фігури, камери з номерами, `dice-result` (кубик кроків + символ), `turn-indicator` (злодій ↔ детектив k), `message-log` відповідей злодія («камера 3: так», «колір: зелений»).
-  - Екран злодія: `plotting-pad` — його шлях, вимкнені камери, лічильник M (0–2), вкрадені картини.
-  - `end-screen` — «спіймано» / «втік з N картинами»; таблиця раундів у довгій грі.
-- Переходи: match-setup → placement-screen → (pass-device ⇄ game-screen) → end-screen → наступний раунд з новим злодієм.
+У настільному виданні злодій веде маршрут на планшеті за ширмою. Решта гравців бачить план музею, фігури, камери й картини.
 
 ## Фічі поза полем
 - Довга гра — `rotating-roles`: кожен гравець раз злодій, підсумок — найбільше вкрадених картин.
@@ -110,10 +103,10 @@ date: 2026-11-09
 - Затримка взяття картини на один хід як захист від миттєвого «засвічення» — ☘️.
 - Випадкові замки на виходах і погоня після появи — ☘️.
 - AI-злодій: обирати хід, що мінімізує шанс бути побаченим (перебір клітин 1–3 кроки × видимість) — 🥇.
-- Hot-seat із прихованою роллю: `pass-device` і окремий екран планшета — 🌳.
+- Для адаптації на одному пристрої: передача ходу з окремим екраном планшета — 🌳.
 
 ## Мапа на каталог
-- Є: `move-4dir` · `impassable-cells` ↔ стіни · `hot-seat` + `turn-enforcement` ↔ злодій після кожного детектива · `item-pickup` ↔ картини · `reach-exit` ↔ втеча · `placement-screen` ↔ розстановка музею · `pass-device` ↔ ширма злодія · `game-screen` / `end-screen` / `help-window`.
+- Є: `move-4dir` · `impassable-cells` ↔ стіни · `hot-seat` + `turn-enforcement` ↔ злодій після кожного детектива · `item-pickup` ↔ картини · `reach-exit` ↔ втеча.
 - Наявні пропозиції: `+hidden-movement`, `+team-vs-one`, `+belief-set-tracking`, `+dice-move-steps` (тут «до N»).
 - **Нема** → пропозиції карток:
   - `+action-die-symbols` «Кубик-картинка обирає дію ходу» · game-logic/opponent · ☘️ · слот {faces: eye|scan|motion}.
@@ -138,11 +131,10 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Hasbro: правила Clue The Great Museum Caper (PDF)](https://www.hasbro.com/common/instruct/ClueTheGreatMuseumCaper.PDF) — скан 1991; прочитано OCR і переглядом сторінок: склад (6 камер, 9 картин, 11 замків, 2 кубики, планшет, ширма), розстановка, хід злодія, Power, датчики (2 перерізання), кубик Око / S / M, погоня, втеча, перемога, гра вдвох.
 - [Wikipedia: Clue: The Great Museum Caper](https://en.wikipedia.org/wiki/Clue:_The_Great_Museum_Caper) — Parker Brothers і Waddingtons, 1991, швидке зняття з виробництва, 2–4 гравці 10+, до години, рецензії (Zillions, The Winchester Star), категорія Mensa Select.
-- YouTube: пошук «Clue The Great Museum Caper board game».
+- [Огляд настільної партії з фотографіями](https://owlworksllc.com/game-memories/clue-the-great-museum-caper-a-game-of-cat-and-mouse/).
 
 ## Непевне
 - (?) Грані кубика-картинки: у правилах описано Око, S і M; що на решті граней (повтори? порожні?) — не видно.
-- (?) Як саме «бачить» камера: правила радять ставити так, щоб вона дивилась «уздовж коридору і в зал», ілюстрація на с. 7; чи лише ортогонально і чи блокують стіни — не прописано текстом (для очей персонажа — «прямо, назад, убік, не по діагоналі»).
 - (?) Розмір сітки музею і кількість клітин — з плану не рахував.
 - (?) Скільки L і скільки O серед 11 замків — не вказано.
 - (?) Чи виграє злодій у короткій грі, якщо втік з менш ніж 3 картинами — у правилах «мінімум три» для перемоги, випадок «менше» не описано.

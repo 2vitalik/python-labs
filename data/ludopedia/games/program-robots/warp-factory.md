@@ -23,7 +23,7 @@ links:
   - {kind: other, url: "https://steamcommunity.com/app/1601860/discussions/0/3202621953671766080/", note: "Portal mechanics: привиди-превʼю, колесо миші повертає портал, F віддзеркалює"}
   - {kind: other, url: "https://steamcommunity.com/app/1601860/reviews/?browsefilter=toprated", note: "огляди: «2D Infinifactory», випадкові входи, динамічні специфікації, нема гістограм"}
   - {kind: other, url: "https://gamingonlinux.com/2021/06/automation-factory-building-puzzle-game-warp-factory-is-out-now", note: "анонс виходу"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=warp+factory+milo+brandt+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://themilobrandt.com/warpfactory/", note: "Сторінка автора з анімаціями механік"}
 stage: v1
 coverage: 55
 mechanics: [teleport-pair, gravity-fall, push-object, cursor-place, level-select, sequential-levels, game-screen, +portal-rotate-reflect, +portal-through-portal, +portal-toggle-by-wire, +ghost-preview-through-portal, +weld-adjacent, +piston-extend, +sensor-signal-wire, +signal-propagation, +logic-gates, +magnet-hold, +random-test-cases, +sandbox-mode, +mod-support, +level-side-challenges]
@@ -62,7 +62,7 @@ date: 2026-11-09
 - КОЛИ `enter(portal, portal)` → ЯКЩО `state(portal, active)` → ТО `teleport(portal, pair)` — портал теж обʼєкт і проходить крізь інші портали.
 - КОЛИ `custom: «сигнал на дріт порталу»` → ТО `set_state(portal, inactive)`; без сигналу — `set_state(portal, active)` (полярність — за стороною сенсора).
 - КОЛИ `contact(block, portal)` → ЯКЩО `state(portal, inactive)` → ТО `block`; до активного порталу нічого не зварюється з фронтальної грані.
-- КОЛИ `custom: «зварювач діє на сусідні блоки»` → ТО `attach(a, b)` — деталь рухається й падає цілою.
+- КОЛИ `custom: «активний зварювач діє на сусідні блоки»` → ТО `attach(a, b)` — деталь рухається й падає цілою.
 - КОЛИ `state_on(portal, active)` → ЯКЩО `custom: «блок приварено до грані порталу»` → ТО `custom: «зварка рветься»`, `fall(block)`.
 - КОЛИ `custom: «сигнал на поршень»` → ТО `push(object)` (висування 1 тік); сигнал знято → втягування 1 тік; повторно — лише після повернення.
 - КОЛИ `tick` → ЯКЩО `line_of_sight(sensor, block)` → ТО `custom: «вихід + активний»`; ЯКЩО `custom: «промінь дійшов до кінця»` → ТО `custom: «вихід − активний»`.
@@ -95,7 +95,7 @@ date: 2026-11-09
 
 ## Варіації й родичі
 - У сімʼї: `infinifactory` (3D-фабрика блоків, зварювачі, сенсори — найближчий предок), `opus-magnum`, `spacechem`, `factorio-circuit-network` (логіка на дротах).
-- Портали з поворотом/дзеркалом як окрема ідея — родичі `thinky` (Patrick's Parabox — склеєний простір; Portal); у грі згадано варіант порталів «Nortals» (?).
+- Портали з поворотом/дзеркалом як окрема ідея — родичі `thinky` (Patrick's Parabox — склеєний простір; Portal); у кампанії є рівень Nortal Detector.
 - Осі варіацій: **портал** (лише перенос / + поворот / + віддзеркалення / вимикається сигналом / сам рухомий); **логіка** (поршень-гейт із затримкою / портальний гейт без затримки); **вхід** (фіксований / випадковий / динамічна специфікація).
 
 ## Цікавинки для курсу
@@ -135,7 +135,7 @@ date: 2026-11-09
 - [Огляди гравців](https://steamcommunity.com/app/1601860/reviews/?browsefilter=toprated) — портали крізь портали, зварені інструменти рухаються як блоки, нема гістограм, редактор незручний.
 
 ## Непевне
-- (?) Як саме працює зварювач (сусідні блоки на клітині-зварювачі чи окрема дія) — гайди говорять лише про «welded».
+- (?) Які саме дві позиції перевіряє зварювач відносно свого напрямку.
 - (?) Умова виходу: кількість фігур / послідовність — точних чисел не бачив.
 - (?) «Nortals» — ймовірно, портали з віддзеркаленням (неорієнтовані), не перевірено.
 - (?) Опційні виклики «sensorless» і «under 300 seconds» — з форуму; чи це офіційні медалі рівня — не перевірено.

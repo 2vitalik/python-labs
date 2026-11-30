@@ -17,19 +17,19 @@ platforms: [mobile, GBA, DS]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Uno_Free_Fall", best: true, note: "Classic: 8 стовпців, трійки за кольором/числом/символом, Wild, закриті картки, Draw 2 / Wild Draw 4, Skip/Reverse і лічильник рядів, рівні, кінець — картка вгорі"}
   - {kind: other, url: "https://www.pocketgamer.com/uno-bundle/review/", note: "огляд Java-«Uno Bundle» (2008): дошка з Uno-блоків, групи сусідніх за кольором/числом, Wild чистить усі групи"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=uno+free+fall+gba+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://gamefaqs.gamespot.com/gba/933468-uno-free-fall/videos/1200848", note: "відео ігрового процесу GBA"}
 stage: v1
 coverage: 50
-mechanics: [gravity-fall, line-match-clear, chain-reaction, spawn-schedule, progress-acceleration, event-points, cell-click, keyboard-controls, game-screen, end-screen, mode-select, +multi-attribute-match, +face-down-reveal, +rising-garbage-row, +meter-pause-cards]
+mechanics: [gravity-fall, chain-reaction, spawn-schedule, progress-acceleration, event-points, cell-click, keyboard-controls, game-screen, end-screen, mode-select, +multi-attribute-match, +face-down-reveal, +rising-garbage-row, +meter-pause-cards]
 proposes: ["+cond:match_any(color|number|symbol)", "+ui:row-meter", "+card:multi-attribute-match", "+card:face-down-reveal"]
 author: opus
 date: 2026-11-09
 ---
 
-# Uno Free Fall — картки Uno падають у 8 стовпців; трійка зникає, якщо збігається колір, число або символ
+# Uno Free Fall — картки Uno падають у 8 стовпців; група з 3+ зникає, якщо збігається колір, число або символ
 
 ## Суть
-Падаючий матч-пазл на колоді Uno. Карти падають згори, гравець скидає їх в один із восьми стовпців; три картки, що збігаються **хоча б за однією** властивістю Uno — колір, число або символ, — зникають і дають очки. Частина карток лежить сорочкою догори: їх не можна зібрати, доки поруч не зникнуть сусіди або не зіграє Draw 2 / Wild Draw 4 — тоді вони відкриваються й можуть запустити комбо. Збоку тікає лічильник: коли він спорожніє, на поле додається ряд закритих карток; Skip і Reverse зупиняють або подовжують його.
+Падаючий матч-пазл на колоді Uno. Карти падають згори, гравець скидає їх в один із восьми стовпців; групи з трьох або більше суміжних карток, що збігаються **хоча б за однією** властивістю Uno — колір, число або символ, — зникають і дають очки. Частина карток лежить сорочкою догори: їх не можна зібрати, доки поруч не зникнуть сусіди або не зіграє Draw 2 / Wild Draw 4 — тоді вони відкриваються й можуть запустити комбо. Збоку тікає лічильник: коли він спорожніє, на поле додається ряд закритих карток; Skip і Reverse зупиняють або подовжують його.
 
 ## Поле і час
 - Квадратна сітка з 8 стовпців (Classic); висота — (?).
@@ -39,7 +39,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Картка Uno (числова) | tile | колір ×4, число 0–9 | падає у стовпець; трійка за кольором/числом/символом зникає |
+| Картка Uno (числова) | tile | колір ×4, число 0–9 | падає у стовпець; зв’язна група з 3+ за кольором/числом/символом зникає |
 | Wild | tile | — | рахується будь-яким кольором |
 | Skip / Reverse | tile | колір | у трійці — зупиняє або подовжує лічильник рядів |
 | Draw 2 / Wild Draw 4 | tile | колір / wild | у трійці — відкриває закриті картки |
@@ -50,7 +50,7 @@ date: 2026-11-09
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `timer(every)` → ТО `spawn_at(card, top)`.
 - КОЛИ `input(column)` → ЯКЩО `free(top_cell(column))` → ТО `place(card, column)`, `fall(card)`.
-- КОЛИ `settled` → ЯКЩО `custom: «3 сусідні відкриті картки мають спільний колір, або число, або символ»` → ТО `clear(group)`, `score(n)`.
+- КОЛИ `settled` → ЯКЩО `custom: «зв’язна група з принаймні 3 відкритих карток має спільний колір, або число, або символ»` → ТО `clear(group)`, `score(n)`.
 - КОЛИ `settled` → ЯКЩО `state(card, wild)` → ТО `custom: «Wild підходить під будь-який колір у трійці»`.
 - КОЛИ `after(clear)` → ЯКЩО `occupied(neighbour, face_down)` → ТО `reveal(neighbour)`; відкрита картка може скласти нову трійку (`chain(n)` → комбо).
 - КОЛИ `after(clear)` → ЯКЩО `custom: «у трійці Draw 2 або Wild Draw 4»` → ТО `reveal(face_down)` (які саме — (?)).
@@ -58,7 +58,7 @@ date: 2026-11-09
 - КОЛИ `counter(row_meter, ==, 0)` → ТО `spawn_at(face_down_row, field)`, `custom: «лічильник починає знову»` (куди додається ряд — (?)).
 - КОЛИ `counter(goal, >=, n)` → ТО `counter(level, +1)`, `multiplier(×k)` (більше очок за збір), `speed(row_meter, +n)`.
 - КОЛИ `reach(card, top)` → ТО `lose`, `window(end-screen)`.
-- Перемоги нема · Поразка: картка дійшла до верху · Рахунок: очки за трійки, комбо після відкриттів, множник рівня.
+- У Classic перемоги нема; у пазлах мета — очистити поле · Поразка: картка дійшла до верху · Рахунок: очки за трійки, комбо після відкриттів, множник рівня.
 
 ## Керування і ввід
 - GBA: D-pad вліво/вправо — вибір стовпця, кнопка — скинути (?).
@@ -66,7 +66,7 @@ date: 2026-11-09
 - Java-бандл 2008 — виділення групи сусідніх карт курсором (див. «Варіації»).
 
 ## Вікна, меню, HUD
-- `main-menu` → `mode-select` (Classic і, судячи з назви, інші режими — (?)).
+- `main-menu` → `mode-select` (Classic, гра на час і пазли із заданою послідовністю карт).
 - `game-screen`: 8 стовпців, падаюча картка, `+ui:row-meter` збоку, `score`, `level-number`.
 - `end-screen` — рахунок (?).
 
@@ -87,7 +87,7 @@ date: 2026-11-09
 - Ефекти спецкарт Uno, перенесені з настільної гри в пазл (Draw → відкрити, Skip → пауза), — 🌳 як вправа на таблицю ефектів.
 
 ## Мапа на каталог
-- Є: `gravity-fall`; `line-match-clear` ↔ трійка зникає; `chain-reaction` ↔ відкриття → нова трійка; `spawn-schedule` ↔ ряд за лічильником; `progress-acceleration` ↔ рівні пришвидшують лічильник; `event-points`; `cell-click` / `keyboard-controls` ↔ вибір стовпця; `game-screen`, `end-screen`, `mode-select`.
+- Є: `gravity-fall`; `chain-reaction` ↔ відкриття → нова трійка; `spawn-schedule` ↔ ряд за лічильником; `progress-acceleration` ↔ рівні пришвидшують лічильник; `event-points`; `cell-click` / `keyboard-controls` ↔ вибір стовпця; `game-screen`, `end-screen`, `mode-select`.
 - **Нема** → пропозиції карток:
   - `+multi-attribute-match` «Збіг за будь-якою з кількох властивостей» · entities/interact · ☘️ · слоти {props: color|number|symbol}.
   - `+face-down-reveal` «Закрита плитка відкривається від сусіднього зникнення» · entities/state · ☘️ (родич `+crackable-blank` з Drop7).
@@ -104,8 +104,8 @@ date: 2026-11-09
 - [Pocket Gamer: Uno Bundle](https://www.pocketgamer.com/uno-bundle/review/) — Java-версія 2008: групи сусідніх блоків, спецблоки, Wild.
 
 ## Непевне
-- (?) «Трійка» — рівно 3 у лінію (горизонталь/вертикаль) чи група з 3+ сусідніх — Wikipedia каже лише «groups of three»; чи більші групи дають більше очок у GBA-версії.
+- (?) Як саме кількість очок у GBA залежить від розміру групи.
 - (?) Куди додається ряд закритих карток (знизу з підняттям стосу чи згори) і висота поля.
 - (?) Які саме закриті картки відкриває Draw 2 / Wild Draw 4 (сусідні чи всі), на скільки Skip зупиняє і Reverse подовжує лічильник.
-- (?) Інші режими, крім Classic, і керування — джерела не описують; веб-архів і GameFAQs недоступні.
+- (?) Точне призначення кнопок у версіях GBA та для телефона.
 - (?) Чи Java «Uno Freefall» (2008) — та сама мобільна гра 2006 року чи інша реалізація.

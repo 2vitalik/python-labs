@@ -1,6 +1,7 @@
 ---
 title: Mystery Dungeon (Shiren the Wanderer, Pokémon Mystery Dungeon)
 slug: mystery-dungeon
+aka: [Fushigi no Dungeon]
 family: roguelike
 also: []
 klass: avatar
@@ -22,8 +23,8 @@ links:
   - {kind: fandom, url: "https://mysterydungeonwiki.com/wiki/Shiren:Jar", note: "глеки: сховок, злиття, ідентифікація, кидання, ловля монстрів"}
   - {kind: other, url: "https://sharksnack.github.io/shiren-6/guides/identification-guide", note: "Shiren 6: як ідентифікувати (вжиток, ціни, назви, сувій, глек)"}
   - {kind: other, url: "https://sharksnack.github.io/shiren-6/dungeons/wanderers-highway", note: "Shiren 6: приклад підземелля — вітер, будинки монстрів, крадії"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Shiren+the+Wanderer", note: "пошук; Shiren 5+/6 на PC"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=shiren+the+wanderer+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/1178790/Shiren_the_Wanderer_The_Tower_of_Fortune_and_the_Dice_of_Fate/", note: "Shiren 5 на PC"}
+  - {kind: other, url: "https://mysterydungeonwiki.com/wiki/Shiren_1_DS%3AFullness", note: "Правила ситості у першій Shiren DS"}
 stage: v1
 coverage: 60
 mechanics: [move-8dir, dungeon-generation, sequential-levels, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, chase-player, projectile-shot, round-currency, shop-catalog, player-death, save-autosave, +rescue-password, +item-identification, +hunger-clock, +permadeath, +stairs-levels, +fov-room-lit, +throw-item, +monster-house, +floor-turn-limit, +monster-level-up, +item-container]
@@ -87,14 +88,14 @@ date: 2026-11-02
 - КОЛИ `input(put, weapon_a, melding_jar)` + ще `weapon_b` → ТО `fuse(a, b)`: здібності («печатки») переходять в одну зброю.
 
 Голод:
-- КОЛИ `timer(every N ходів)` → ТО `counter(fullness, −1)` (браслети/пастка голоду — швидше).
-- КОЛИ `counter(fullness, ==, 0)` → ТО `hp(hero, −1)` щоходу (?) до смерті.
+- КОЛИ `timer(every N ходів)` → ТО `counter(fullness, −1)` (у Shiren DS за звичайних умов N = 10; окремі ефекти змінюють темп).
+- КОЛИ `counter(fullness, ==, 0)` → ТО `hp(hero, −1)` щоходу в Shiren DS до відновлення ситості або смерті.
 - КОЛИ `input(eat, riceball)` → ТО `counter(fullness, +50)`; ЯКЩО вже ситий → ТО `custom: «максимум ситості +3»` (велика кулька +100 / +4).
 
 Вітер Крона (ліміт ходів на поверх):
 - КОЛИ `level_start` → ТО `timer(start, 1000…2000)` залежно від підземелля/поверху.
 - КОЛИ `timer(==, 300|200|100)` → ТО `message(попередження вітру)`.
-- КОЛИ `timer(==, 0)` → ТО `blown_out`: героя виносить з підземелля — це поразка (Shiren); у PMD — провал завдання (?).
+- КОЛИ `timer(==, 0)` → ТО `blown_out`: героя виносить з підземелля — це поразка (Shiren); у PMD — поразка експедиції без можливості порятунку.
 - КОЛИ `input(stairs)` → ТО лічильник скидається на новому поверсі.
 
 Будинки монстрів і крамниці:
@@ -181,11 +182,11 @@ date: 2026-11-02
 - [Mystery Dungeon Wiki: Jar](https://mysterydungeonwiki.com/wiki/Shiren:Jar) — чотири категорії глеків.
 - [Shiren 6 Identification Guide](https://sharksnack.github.io/shiren-6/guides/identification-guide) — вжиток, ціни, Checklist, сувій/глек ідентифікації, злиття.
 - [Shiren 6: Wanderers' Highway](https://sharksnack.github.io/shiren-6/dungeons/wanderers-highway) — приклад підземелля з вітром на 700 ходах і крадіями.
-- YouTube: [пошук «shiren the wanderer gameplay»](https://www.youtube.com/results?search_query=shiren+the+wanderer+gameplay).
+- [Ситість у Shiren DS](https://mysterydungeonwiki.com/wiki/Shiren_1_DS%3AFullness) — частота зменшення показника.
 
 ## Непевне
-- (?) Розмір поверху (~56×32) і швидкість падіння ситості («−1 % за 10 ходів», «−1 HP щоходу на нулі») — з памʼяті, не перевірено (Bulbapedia й StrategyWiki не відкрились).
-- (?) PMD: точні тексти попереджень вітру й те, що винос = провал місії; паролі Wonder Mail/SOS — з памʼяті.
+- (?) Точний розмір поверху для кожного видання; значення близько 56×32 не перевірено.
+- (?) PMD: точні тексти попереджень вітру; паролі Wonder Mail/SOS — з памʼяті.
 - (?) Монстри не активують пастки — з памʼяті про Shiren.
 - (?) «Печатки» (seals) на зброї й склад, що переживає смерть, — з памʼяті про Shiren DS/5; Wikipedia згадує лише Melding Jar і втрату всього.
 - (?) Розкладка кнопок (діагональ-модифікатор, поворот без ходу) різна між іграми; описано узагальнено.

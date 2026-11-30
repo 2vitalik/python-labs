@@ -12,16 +12,16 @@ axes:
   random: runtime
   goal: race
 year: 2003
-platforms: [board, PC, mobile]
+platforms: [board, Nintendo Switch, mobile]
 links:
   - {kind: other, url: "https://www.ultraboardgames.com/ubongo/game-rules.php", best: true, note: "повні правила Ubongo: 36 карток / 432 задачі, 3 або 4 фігури, кубик, пісочний годинник, друга спроба, самоцвіти, 9 раундів, тай-брейк, соло"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Ubongo", note: "Grzegorz Rejchtman, Pyramidens Portar 2003, Kosmos 2005; самоцвіти за місцем"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Pentomino", note: "12 пентаміно, кількість розвʼязків прямокутників (6×10 — 2339), Knuth / Dancing Links"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dancing_Links", note: "Algorithm X / DLX для exact cover — розвʼязувач задач-укладок"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Gigamic", note: "видавець Katamino"}
-  - {kind: bgg, url: "https://boardgamegeek.com/geeksearch.php?action=search&q=Ubongo", note: "пошук BGG"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Ubongo+board+game+how+to+play", note: "пошук; пояснення правил"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Katamino+pentomino+puzzle", note: "пошук; Katamino"}
+  - {kind: official, url: "https://cms.kosmos.de/game-instructions/4002051683092_Ubongo_Basis_Manual_web.pdf", note: "Інструкція Kosmos 2021"}
+  - {kind: other, url: "https://tesera.ru/images/items/29817/Ubongo_rules.pdf", note: "Інструкція раннього видання Ubongo"}
+  - {kind: official, url: "https://www.en.gigamic-adds.com/game/katamino/Rules", note: "Розмітка поля та завдання Katamino"}
 stage: v1
 coverage: 75
 mechanics: [drag-drop-piece, hover-highlight, completion-detection, satisfy-constraints, time-out, time-bonus, event-points, level-bank, level-solver, difficulty-levels, unique-puzzle-generation, score-records, game-settings, hot-seat, +polyomino-placement, +piece-rotate-flip, +exact-cover-outline, +piece-subset-by-die, +speedsolve-timer, +race-to-pattern, +simultaneous-turns, +finish-order-reward, +random-gem-draw, +second-chance-timer, +shrinking-reward-track, +best-color-set-win, +width-slider-challenge]
@@ -37,7 +37,7 @@ date: 2026-11-02
 
 ## Поле і час
 - Поле кожного гравця — картка-задача: контур з квадратних клітин (≈ 10–16 клітин) (?); сторона 3 фігур (легка) або 4 (важка).
-- **Real-time**: раунд триває один пісочний годинник (~1 хв (?)); якщо ніхто не встиг — друга спроба з перевернутим годинником.
+- **Real-time**: раунд триває один пісочний годинник; якщо ніхто не встиг — друга спроба з перевернутим годинником.
 - Хід — одночасний для всіх; 9 раундів. Спільна зона — доріжка самоцвітів (2 ряди по 9: сапфіри й бурштини), мішок самоцвітів.
 
 ## Сутності
@@ -50,8 +50,8 @@ date: 2026-11-02
 | Доріжка самоцвітів | supply | 9 сапфірів + 9 бурштинів | лічильник раундів і нагороди 1-го / 2-го |
 | Самоцвіт | resource | червоний 4 · синій 3 · зелений 2 · бурий 1 (за правилами UBG); 58 | очки в кінці |
 | Мішок самоцвітів | supply | випадковий самоцвіт | +1 кожному, хто встиг |
-| Katamino: поле з повзунком | zone | 5 рядків × N стовпців, N задає повзунок (?) | укласти N обраних пентаміно рівно в прямокутник 5×N |
-| IQ Puzzler: дошка з префіксом | zone | частина фігур уже покладена (задача з книжки) (?) | заповнити решту клітин |
+| Katamino: поле з повзунком | zone | 5 рядків × N стовпців, N задає повзунок | укласти N обраних пентаміно рівно в прямокутник 5×N |
+| IQ Puzzler: дошка з префіксом | zone | частина фігур уже покладена (задача з книжки) | заповнити решту клітин |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `round_start` → ТО кожен бере нову картку; кидок кубика + перевертання годинника; `timer(start)`.
@@ -60,7 +60,7 @@ date: 2026-11-02
 - КОЛИ `timer(==, 0)` → ЯКЩО ніхто не фінішував → ТО друга спроба (годинник ще раз); ЯКЩО знову ніхто → раунд без нагород.
 - КОЛИ `custom: «раунд закінчено»` → ТО нагороди за місцем: 1-й — сапфір з доріжки + випадковий з мішка; 2-й — бурштин з доріжки + випадковий; 3-й і 4-й — випадковий з мішка; хто не встиг — нічого.
 - КОЛИ `round_end` → ТО з доріжки знімається пара (сапфір + бурштин); один фінішер — знімається лише бурштин (у мішок); ніхто — обидва в мішок.
-- КОЛИ `counter(track_gems, ==, 0)` (після 9 раундів) → ТО `game_over`; переможець — найбільша сума очок самоцвітів (UBG) / найбільше самоцвітів одного кольору (Вікі, старіша редакція (?)).
+- КОЛИ `counter(track_gems, ==, 0)` (після 9 раундів) → ТО `game_over`; переможець — найбільша сума очок самоцвітів (Kosmos, інструкція 2021) / найбільше самоцвітів одного кольору (раннє видання).
 - Тай-брейк: нова картка, кидок, без годинника — хто перший розвʼязав.
 - Соло: максимум задач за 5/10/20 хв або мінімум часу на 5/10/20 задач; застряг — відклади й візьми нову.
 - Katamino / IQ Puzzler: КОЛИ `all_constraints_met` → ТО `next_level` (задача з банку); часу нема.
@@ -84,7 +84,7 @@ date: 2026-11-02
 
 ## Варіації й родичі
 - Ubongo Extreme (шестикутні фігури), Ubongo Trigo (трикутні), Ubongo 3D (будувати 2 поверхи), Ubongo Junior (?) — посилання на сторінках UBG, без правил.
-- Katamino (Gigamic): 12 пентаміно, прямокутник 5×N з повзунком; IQ Puzzler Pro (SmartGames): 2D-дошка і 3D-піраміда з книжкою задач (?).
+- Katamino (Gigamic): 12 пентаміно, прямокутник 5×N з повзунком; IQ Puzzler Pro (SmartGames): 2D-дошка і 3D-піраміда з книжкою задач.
 - Родичі: Blokus і Patchwork (поліоміно на полі), Tetris (укладка без вибору фігур), Project L (поліоміно як економіка), танграм, класичний пентаміно-прямокутник 6×10.
 - **Осі варіацій**: форма клітин (квадрат / гекс / трикутник) · вимір (2D / 2 шари / 3D-піраміда) · фігури (задані кубиком / обираєш сам / усі) · час (пісок / без часу / на рекорд) · змагання (одночасна гонка / соло-банк).
 
@@ -108,7 +108,7 @@ date: 2026-11-02
   - `+random-gem-draw` «Випадкова нагорода з мішка» · game-logic/economy · ☘️.
   - `+second-chance-timer` «Нікому не вдалось — друга спроба» · game-logic/lose · ☘️.
   - `+shrinking-reward-track` «Доріжка нагород = лічильник раундів» · game-logic/waves · ☘️.
-  - `+best-color-set-win` «Переможець — найбільше одного кольору» · game-logic/win · ☘️ (старіша редакція (?)).
+  - `+best-color-set-win` «Переможець — найбільше одного кольору» · game-logic/win · ☘️ (рання редакція).
   - `+width-slider-challenge` «Розмір задачі задається повзунком» · game-logic/difficulty · ☘️ — Katamino.
 
 ## Пропозиції до словників
@@ -126,10 +126,8 @@ date: 2026-11-02
 - [Wikipedia: Pentomino](https://en.wikipedia.org/wiki/Pentomino) — 12/18/63 пентаміно, кількість розвʼязків прямокутників, Knuth.
 - [Wikipedia: Dancing Links](https://en.wikipedia.org/wiki/Dancing_Links) — Algorithm X для exact cover.
 - [Wikipedia: Gigamic](https://en.wikipedia.org/wiki/Gigamic) — видавець Katamino.
-- BGG: пошук «Ubongo»; YouTube: пошуки «Ubongo how to play», «Katamino».
+- [Інструкція Kosmos 2021](https://cms.kosmos.de/game-instructions/4002051683092_Ubongo_Basis_Manual_web.pdf).
 
 ## Непевне
 - (?) Тривалість пісочного годинника (~1 хв) і розміри фігур/контурів — у джерелах не названо.
-- (?) Умова перемоги розходиться: UBG — сума очок самоцвітів (4/3/2/1), Вікі — найбільше самоцвітів одного кольору (ймовірно, різні редакції).
-- (?) Цифрові версії (ПК/консолі ~2008, мобільна від Kosmos) — з памʼяті; Steam-пошук «ubongo» — 0 результатів.
-- (?) Деталі Katamino (повзунок, 5×N) та IQ Puzzler Pro (2D + 3D-піраміда, книжка задач) — з памʼяті, окремих статей Вікі нема.
+- (?) Перше видання на ПК та дата виходу мобільної версії. Видання для Nintendo Switch вийшло у 2020 році.

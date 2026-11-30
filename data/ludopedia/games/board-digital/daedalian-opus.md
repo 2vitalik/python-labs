@@ -18,7 +18,8 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Daedalian_Opus", best: true, note: "36 пентоміно-пазлів, острови й мости, нова фігура за рівень, таймер, паролі-слова, ZEAL"}
   - {kind: other, url: "https://princewatercress.blogspot.com/2024/03/princewatercress-plays-daedalian-opus_0361009196.html", note: "лонгплей: мапа-хаб, керування (B — поворот, Select/Start — віддзеркалення), паролі всіх рівнів"}
   - {kind: other, url: "https://tasvideos.org/1230G", note: "TASVideos: найшвидші розвʼязки (з пошуку, не відкривав)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Daedalian+Opus+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://rwemulator.com/games/gb-daedalian-opus-usa", note: "Оригінальна американська версія Game Boy у браузері"}
+  - {kind: play, url: "https://joyrider3774.itch.io/puzzle-land-playdate", note: "Puzzle Land — браузерний ремейк тих самих 36 пазлів із новим оформленням"}
 stage: v1
 coverage: 65
 mechanics: [polyomino-placement, piece-rotate-flip, satisfy-constraints, completion-detection, cursor-place, sequential-levels, level-password, level-select, world-map, restart-level, game-screen, end-screen, +unlock-new-piece, +hub-walk-to-level, +unstoppable-level-timer]
@@ -27,7 +28,7 @@ author: opus
 date: 2026-11-09
 ---
 
-# Daedalian Opus — 36 пентоміно-пазлів на Game Boy: кожен розвʼязаний острів дає нову фігуру й міст до наступного
+# Daedalian Opus — 36 пентоміно-пазлів на Game Boy: розвʼязані острови зʼєднуються мостами, а набір фігур поступово зростає
 
 ## Суть
 Класичне «заповни фігуру пентоміно» як кампанія: у кожному рівні треба без дірок і накладань скласти задану форму (спершу прямокутники, далі — ракета, пістолет, збільшені пентоміно) з доступних фігур. Старт — з 3 фігур, після рівнів набір росте до всіх 12, а наприкінці додається 13-та — квадрат 2×2. Між пазлами — мапа-хаб: чоловічок іде до дверей наступного рівня, а розвʼязок будує міст до наступного острова. Таймер рівня не можна зупинити, доки пазл не розвʼязано.
@@ -57,7 +58,7 @@ date: 2026-11-09
 - КОЛИ `input(a, cell)` → ЯКЩО `fits(piece, cells)` → ТО `place(cursor, piece)`; інакше `block`.
 - КОЛИ `input(a+b)` → ТО `custom: «усі фігури повертаються на стартові місця»`.
 - КОЛИ `level_start` → ТО `timer(start)` — зупинити не можна до кінця рівня.
-- КОЛИ `all_constraints_met` → ТО `message(Good)`, `timer(stop)`, `spawn(bridge)`, `give(player, new_piece)`.
+- КОЛИ `all_constraints_met` → ТО `message(Good)`, `timer(stop)`, `spawn(bridge)`; на визначених рівнях — `give(player, new_piece)`.
 - КОЛИ `custom: «рівень пройдено»` → ТО `custom: «показати пароль — англійське слово з 4 літер»`.
 - КОЛИ `input(up)` → ЯКЩО `occupied(here, door)` → ТО `window(game-screen)` — вхід у пазл.
 - КОЛИ `input(password)` → ТО `custom: «старт з рівня за паролем»`; ЯКЩО `custom: «пароль = ZEAL»` → ТО `window(level-select)`.
@@ -76,7 +77,7 @@ date: 2026-11-09
 - `level-select` — після ZEAL, будь-який з 36 рівнів.
 
 ## Фічі поза полем
-- `levels-sequential` + `level-unlock`: кожен рівень відкриває наступний і дає фігуру.
+- `levels-sequential` + `level-unlock`: кожен рівень відкриває наступний, а деякі додають фігуру.
 - Паролі-слова (+`password-word`): легко вгадати, бо це звичайні англійські слова.
 - `restart-level` = A+B (скидання розкладки); можна повернутись у попередній рівень по мапі.
 
@@ -111,5 +112,4 @@ date: 2026-11-09
 ## Непевне
 - Сімʼя: ядро — пентоміно-упаковка (80 % часу), тому файл у `board-digital` поруч із [pentomino](pentomino.md); черга `grid-platformer` мала його через хаб.
 - (?) Чи таймер обмежує (поразка за час) чи лише рахує; Wikipedia: «не можна зупинити».
-- (?) Wikipedia: 36 рівнів, але 42 острови (за Jeux Video) — розбіжність.
 - (?) Фінальний рівень і збільшені пентоміно в Wikipedia позначені «citation needed».

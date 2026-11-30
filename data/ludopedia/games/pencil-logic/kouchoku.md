@@ -12,12 +12,12 @@ axes:
   info: full
   random: none
   goal: constraints
-year: null
+year: 2010
 platforms: [paper, web]
 links:
-  - {kind: other, url: "https://puzz.link/js/pzpr-samples/kouchoku.js", best: true, note: "puzz.link: 5 правил EN, правила JA, історія (Nikoli vol.133), коди помилок, тести вводу й налаштувань enline/lattice"}
+  - {kind: other, url: "https://puzz.link/js/pzpr-samples/kouchoku.js", note: "puzz.link: 5 правил EN, правила JA, історія (Nikoli vol.133), коди помилок, тести вводу й налаштувань enline/lattice"}
   - {kind: play, url: "https://puzz.link/rules.html?kouchoku", note: "puzz.link: сторінка правил і вхід у плеєр/редактор (рендериться JS)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Kouchoku+puzzle", note: "пошук"}
+  - {kind: play, url: "https://puzz.link/p?kouchoku/11/10/w..4.0.d9998hello95.2world93r91.90r2.1h0.1=", best: true, note: "Зразок Kouchoku від Wessel Strijkstra у puzz.link"}
 stage: v1
 coverage: 60
 mechanics: [path-drawing, single-loop-check, satisfy-constraints, markup-validity, completion-detection, conflict-highlight, keyboard-controls, settings-window, in-game-editor, import-open-formats, undo-redo, level-solver, +visit-all-nodes, +node-graph-field, +right-angle-crossing, +letter-run-clue, +any-angle-segment]
@@ -111,14 +111,14 @@ date: 2026-11-09
 - `+card:right-angle-crossing`, `+card:letter-run-clue`, `+card:any-angle-segment`, `+card:visit-all-nodes`, `+card:node-graph-field` — див. мапу.
 
 ## Джерела
-- ⭐ [puzz.link kouchoku.js](https://puzz.link/js/pzpr-samples/kouchoku.js) — 5 правил EN і 4 JA, «вперше в Puzzle Communication Nikoli vol.133», коди `brNoLine lnIsolate lnBranch lnPassOver nmConnDiff lnRightAngle lnPlLoop lnDeadEnd nmLineLt2 nmNotConseq`, тести drag-вводу й налаштувань `enline`/`lattice`.
+- [puzz.link kouchoku.js](https://puzz.link/js/pzpr-samples/kouchoku.js) — 5 правил EN і 4 JA, «вперше в Puzzle Communication Nikoli vol.133», коди `brNoLine lnIsolate lnBranch lnPassOver nmConnDiff lnRightAngle lnPlLoop lnDeadEnd nmLineLt2 nmNotConseq`, тести drag-вводу й налаштувань `enline`/`lattice`.
+- [Умови прикладу Prison Break](https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?chlang=en&id=000CHB&print=true) — п’ять правил жанру.
 - [pzprjs failcode.en.json](https://raw.githubusercontent.com/robx/pzprjs/master/src/res/failcode.en.json) — тексти кодів («A segment passes over a clue», «Segments don't intersect at a right angle», «Equal letters are not connected directly»…).
 - [puzz.link rules](https://puzz.link/rules.html?kouchoku) — сторінка правил (текст рендериться JS).
-- YouTube: пошук «Kouchoku puzzle».
+- ⭐ [Зразок Kouchoku від Wessel Strijkstra у puzz.link](https://puzz.link/p?kouchoku/11/10/w..4.0.d9998hello95.2world93r91.90r2.1h0.1=).
 
 ## Непевне
-- (?) Рік: Nikoli vol.133 — дати випуску не бачив (оцінка за квартальним виходом ≈ 2010–2011); автор жанру невідомий.
-- (?) Сторінки жанру на Nikoli EN і Janko немає (404); правила лише з puzz.link.
+- (?) Автор жанру невідомий.
 - (?) Точний зміст `lattice` — виведений з тестів (відрізок через вузол відхиляється, через порожню точку — ні).
 - (?) Чи мусить точка перетину двох відрізків бути точкою решітки — правила кажуть лише «не у вузлі».
 - (?) Undo/redo, «розвʼязано» й підсвітка помилок — загальна поведінка pzpr.

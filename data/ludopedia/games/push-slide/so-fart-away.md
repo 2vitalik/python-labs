@@ -16,10 +16,10 @@ year: 2025
 platforms: [Windows, web]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/2895750/So_Fart_Away/", best: true, note: "опис, геймплейний трейлер, скриншоти з хмарами газу; 100+ пазлів у 9 регіонах, перемотування"}
-  - {kind: itch, url: "https://rataiada.itch.io/so-fart-away-demo", note: "демо в браузері; «eating all spicy food without farting on others!»"}
+  - {kind: play, url: "https://rataiada.itch.io/so-fart-away-demo", note: "демо в браузері; «eating all spicy food without farting on others!»"}
   - {kind: itch, url: "https://rataiada.itch.io/so-fart-away", note: "джемова версія (CTRL ALT JAM): 20+ пазлів, без перемотування"}
   - {kind: other, url: "https://steamcommunity.com/id/sdumitriu/recommended/2895750", note: "відгук: газ замість ящиків, кілька хмар за раз, «super stinkers», 3 страви, 119 рівнів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=So+Fart+Away+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://steamcommunity.com/app/2895750/reviews/?browsefilter=toprated", note: "Описи пройдених рівнів і взаємодій з газом"}
 stage: v1
 coverage: 40
 mechanics: [move-4dir, keyboard-controls, push-object, item-pickup, collect-all, reach-exit, cell-transform, undo-unlimited, restart-level, sequential-levels, sound-effects, +gas-on-eat, +push-many, +cloud-compact, +npc-must-survive, +popup-wall, +trapdoor, +joke-fail-states]
@@ -44,9 +44,9 @@ date: 2026-11-23
 | Лінгвіні | player | — | рух 4 напрямки; їсть страву, на яку став; штовхає хмари; у газ сам не заходить |
 | Гостра страва (×3 види) | pickup | вид | зʼїдена — лишає газ за своїм візерунком |
 | Хмара газу | object | звичайна / стиснута | штовхається, кілька в ряд; накрита людина гине; квітка вʼяне; їжа псується |
-| Стиснута хмара («super stinker») | object | — | кілька хмар, стиснутих в одну (?) |
+| Стиснута хмара («super stinker») | object | — | кілька хмар, стиснутих в одну |
 | Людина (охоронець, лучадор, садівник, пані) | neutral | — | стоїть; накрита газом — гине, це поразка |
-| Квітка в горщику | object | — | у газі вʼяне |
+| Квітка в горщику | object | кількість квіток | поглинає по хмарі за квітку, доки прохід не звільниться |
 | Парфумна хмара | object | — | новий вид газу пізніх світів (?) |
 | Клітина-одноразка | terrain | — | пройшов — стала стіною |
 | Пастка (trapdoor) | hazard | — | спрацьовує під ногою (?) |
@@ -54,12 +54,12 @@ date: 2026-11-23
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(dir)` → ЯКЩО `free(next_cell)` → ТО `move(player, dir)`.
-- КОЛИ `enter(player, food)` → ТО `pickup`, `spawn_at(gas, «за візерунком страви»)` — газ зʼявляється одразу; візерунок — свій у кожної з 3 страв (?).
+- КОЛИ `enter(player, food)` → ТО `pickup`, `spawn_at(gas, «за візерунком страви»)` — газ зʼявляється одразу; візерунок — свій у кожної з 3 страв.
 - КОЛИ `contact(player, gas)` → ЯКЩО `free(cell_behind_row)` → ТО `push` — усі хмари ряду разом; інакше `block`.
-- КОЛИ `contact(gas, gas)` → ЯКЩО `custom: «хмару втискають у хмару під упор»` → ТО `merge(gas, gas → super_stinker)` (?).
+- КОЛИ `contact(gas, gas)` → ЯКЩО `custom: «хмару втискають у хмару під упор»` → ТО `merge(gas, gas → super_stinker)`.
 - КОЛИ `contact(gas, person)` → ТО `disappear(person)`, `lose` — з жартівливим екраном смерті.
-- КОЛИ `contact(gas, flower)` → ТО `transform(flower, wilted)`.
-- КОЛИ `contact(gas, food)` → ТО `transform(food, rotten)` — зіпсовану не зʼїсти (?).
+- КОЛИ `contact(gas, flower)` → ТО `disappear(gas)`, `custom: «одна квітка в горщику вʼяне»`.
+- КОЛИ `contact(gas, food)` → ТО `transform(food, rotten)` — зіпсовану не зʼїсти, тож для завершення рівня треба повернутися до попереднього стану.
 - КОЛИ `leave(player, one_shot_tile)` → ТО `set_cell(one_shot_tile, wall)`.
 - КОЛИ `enter(player, trapdoor)` → ТО `custom: «пастка відкривається»` (?).
 - КОЛИ `enter(player, exit)` → ЯКЩО `count(food, ==, 0)` → ТО `win`, `next_level`.
@@ -122,11 +122,10 @@ date: 2026-11-23
 - [itch.io: джемова версія](https://rataiada.itch.io/so-fart-away) — 20+ пазлів, «FARTALITIES», CTRL ALT JAM.
 - [Відгук sdumitriu](https://steamcommunity.com/id/sdumitriu/recommended/2895750) — газ убиває людей, вʼялить квіти, псує їжу; кілька хмар за раз, «super stinkers»; 3 страви з різними візерунками; персонажі; undo не крізь рестарт; 119 рівнів.
 - [Відгук weinima233](https://steamcommunity.com/id/weinima233/recommended/2895750) — мета «зʼїсти всю їжу й дійти до кінця», парфумна хмара, клітина, що стає стіною.
-- YouTube: пошук «So Fart Away gameplay».
+- [Відгуки гравців](https://steamcommunity.com/app/2895750/reviews/?browsefilter=toprated) — взаємодії газу з їжею, квітами та стінами.
 
 ## Непевне
 - (?) Де саме зʼявляється газ і які візерунки в трьох страв — на скриншотах хмари тягнуться слідом за шляхом Лінгвіні, але правило не описано.
-- (?) Як працює стиснення хмар у «super stinker» і чим вона відрізняється від звичайної.
+- (?) Чим «super stinker» відрізняється від звичайної хмари після стиснення.
 - (?) Що робить парфумна хмара (відгук: «зворотне мислення», руйнування перешкод) і пастка.
-- (?) Чи зіпсована газом їжа робить рівень нерозвʼязним, чи її можна оминути.
 - (?) Як вибирають рівні й регіони — мапа чи список.

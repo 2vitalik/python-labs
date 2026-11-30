@@ -13,14 +13,14 @@ axes:
   random: runtime
   goal: state
 year: 2012
-platforms: [board, PC (Zombicide digital адаптації), mobile]
+platforms: [board, PC (Tabletop Simulator), iOS, Android]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Zombicide", best: true, note: "огляд: 1–6 гравців, тайли, колода зомбі, фази ходу, перемога/поразка, сетинги"}
   - {kind: other, url: "https://www.ultraboardgames.com/zombicide/game-rules.php", note: "правила: зони, лінія видимості, 3/4 дії, шум, рівні небезпеки 7/19/43 XP, типи зомбі"}
   - {kind: other, url: "https://www.ultraboardgames.com/zombicide/players-phase.php", note: "дії вцілілих: рух із ціною виходу, пошук, двері, обмін, машини, шум"}
   - {kind: other, url: "https://www.ultraboardgames.com/zombicide/zombies-phase.php", note: "фаза зомбі: атака/рух, розщеплення, раннери, спавн за рівнем небезпеки, extra activation, люки"}
   - {kind: other, url: "https://www.ultraboardgames.com/zombicide/combat.php", note: "бій: дальність min–max, кубики/точність/шкода, пріоритет цілей, friendly fire, коктейль Молотова"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=zombicide+how+to+play", note: "пошук; правила й геймплей"}
+  - {kind: official, url: "https://www.zombicide.com/wp-content/uploads/dl/rulebook-zombicide-season-1.pdf", note: "Оригінальні правила першого сезону"}
 stage: v1
 coverage: 65
 mechanics: [hp-damage, melee-vs-ranged, line-of-sight-attack, spawn-points, spawn-schedule, weighted-spawn, reinforcements, speed-per-type, chase-bfs, key-and-door, item-pickup, inventory-items, inventory-limit, unit-xp-skills, explode-area, player-death, mode-select, character-select, sequential-levels, +zone-graph-board, +modular-board, +action-points, +noise-attraction, +danger-level-spawn, +highest-level-scaling, +spawn-card-deck, +extra-activation, +group-split, +target-priority, +friendly-fire, +exit-cost-per-enemy, +search-action, +dice-hit-threshold, +damage-threshold-armor, +dual-wield, +craft-combine, +vehicle-drive, +room-reveal, +coop-shared-win, +mission-objectives]
@@ -65,7 +65,7 @@ date: 2026-11-09
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `turn_start(survivor)` → ТО `counter(actions, =3)`; ЯКЩО `custom: «рівень небезпеки ≥ Yellow»` → ТО +1 дія; навички можуть давати безкоштовні дії.
 - КОЛИ `input(move, zone)` → ЯКЩО `custom: «зона сусідня через ребро / прохід / відчинені двері»` → ТО `move(survivor, zone)`; ЯКЩО `count(zombies_in_start_zone, >, 0)` → ТО `custom: «+1 дія за кожного зомбі у зоні виходу»`.
-- КОЛИ `enter(survivor, zone)` → ЯКЩО `occupied(zone, zombie)` → ТО `end_turn` для руху: `custom: «рух закінчується»`.
+- КОЛИ `enter(survivor, zone)` → ЯКЩО `occupied(zone, zombie)` → ТО `custom: «дія руху закінчується; решта дій вцілілого доступна»`.
 - КОЛИ `input(search)` → ЯКЩО `custom: «зона в будинку або машина»` and `not occupied(zone, zombie)` and `first_time` за хід → ТО `custom: «взяти верхню карту спорядження: лишити або скинути»`.
 - КОЛИ `input(open_door)` → ЯКЩО `has(survivor, door_opener)` → ТО `set_state(door, open)`; ЯКЩО `custom: «зброя шумна»` → ТО `spawn_at(noise_token, zone)`.
 - КОЛИ `after(open_door)` → ЯКЩО `first_time` для будинку → ТО для кожної зони будинку `custom: «витягнути карту зомбі і поставити»`.
@@ -79,7 +79,7 @@ date: 2026-11-09
 - КОЛИ `input(make_noise)` → ТО `spawn_at(noise_token, zone)` — приманка.
 - КОЛИ `input(trade, ally)` → ЯКЩО `occupied(zone, ally)` → ТО `swap` карт спорядження (будь-яка кількість); КОЛИ `counter(cards, >, 5)` → ТО `custom: «скинути до 5»`.
 - КОЛИ `counter(XP, ≥, 7)` → ТО `set_state(survivor, yellow)` (+1 дія); `≥ 19` → Orange (навичка 1 з 2); `≥ 43` → Red (навичка 1 з 3).
-- КОЛИ `phase_start(zombies)` → ТО кожен зомбі: ЯКЩО `occupied(zone, survivor)` → ТО `damage(1)` (рана, без кубиків; гравці обирають, хто отримує рану; зомбі можуть забрати спорядження); інакше ЯКЩО `custom: «бачить вцілілого»` → ТО `move(zombie, toward_visible)`; інакше `move(zombie, toward_noisiest)`. Спочатку всі атаки, потім усі рухи.
+- КОЛИ `phase_start(zombies)` → ТО кожен зомбі: ЯКЩО `occupied(zone, survivor)` → ТО `damage(1)` (рана, без кубиків; гравці обирають, хто отримує рану; постраждалий скидає одну карту спорядження, якщо має; карта поранення займає слот); інакше ЯКЩО `custom: «бачить вцілілого»` → ТО `move(zombie, toward_visible)`; інакше `move(zombie, toward_noisiest)`. Спочатку всі атаки, потім усі рухи.
 - КОЛИ `custom: «видимі вцілілі в кількох зонах»` → ТО `custom: «йти до найгучнішої групи (вцілілий = 1 шум)»`.
 - КОЛИ `custom: «два однаково короткі шляхи або однаково гучні цілі»` → ТО `split(group)` порівну, `spawn(zombie)` для вирівнювання складу; ЯКЩО `custom: «фігурок бракує»` → ТО `custom: «extra activation для цього типу»`.
 - КОЛИ `custom: «Runner після першого раунду дій»` → ТО друга дія: атака, якщо є жертва, інакше рух.
@@ -164,6 +164,6 @@ date: 2026-11-09
 - YouTube: пошук «zombicide how to play».
 
 ## Непевне
-- (?) Офіційні цифрові адаптації (Zombicide: Tactics & Shotguns, Zombicide 2nd Ed. app) — платформи й відмінності не перевірені.
+- (?) Можливості супровідного застосунку Zombicide 2nd Edition не перевірено. Tactics & Shotguns — самостійна одиночна кампанія на iOS та Android.
 - (?) Пріоритет цілей і правила наведені для оригіналу Modern 2012; у 2nd Edition і Black Plague частина змінена (напр., пріоритет Brute/Runner).
 - (?) Прогресія між місіями (кампанії Black Plague / Ultimate Survivor) — не перевірено.

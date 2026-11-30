@@ -17,7 +17,7 @@ platforms: [PC, Mac, Switch, iOS]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Thronefall", best: true, note: "день/ніч, гравець сам кличе ніч, будівлі лише на заданих місцях, золото з домів і полів, відновлення після ночі, бій монарха луком і списом"}
   - {kind: steam, url: "https://store.steampowered.com/app/2239150/", note: "10 мап, 9 зброї, 50+ перків (до 5), мутатори, перелік будівель, юнітів і ворогів, поразка — знищено Castle Center"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=thronefall+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.gamesasylum.com/2026/11/11/thronefall-review/", note: "Огляд боїв, відродження та напрямків атаки"}
 stage: v1
 coverage: 55
 mechanics: [tower-placement, tower-range, round-currency, enemy-waves, spawn-points, last-line-defense, enemy-reached-base, hp-damage, melee-vs-ranged, chase-greedy, respawn, level-select, level-unlock, difficulty-levels, rule-variants, run-relics, leaderboard, game-screen, end-screen, +day-night-cycle, +fixed-build-slots, +economy-buildings-income, +survival-income, +restore-after-wave, +player-calls-wave, +hero-in-td, +building-upgrade-branch, +mutators-score-multiplier]
@@ -35,7 +35,7 @@ date: 2026-11-09
 - Поле — вільна 3D-мапа (не сітка) з фіксованими «слотами» під будівлі; доріжки, річки, мости (міст — теж будівля).
 - Цикл: день (без ворогів, будування, без ліку часу (?)) → ніч (хвилі в реальному часі) → ранок (відновлення й дохід).
 - Кількість ночей на мапі обмежена; пройдена мапа — перемога (?).
-- Видимість: напрямки атаки наступної ночі позначені (?) — `info: partial`.
+- Видимість: напрямки атаки наступної ночі позначені — `info: partial`.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -61,12 +61,12 @@ date: 2026-11-09
 - КОЛИ `in_range(tower, enemy, r)` → ТО `damage(n)`.
 - КОЛИ `contact(enemy, building)` → ТО `damage(n)`; КОЛИ `hp_zero(building)` → ТО `set_state(building, ruined)`.
 - КОЛИ `hp_zero(Castle Center)` → ТО `lose`.
-- КОЛИ `hp_zero(king)` → ТО `custom: «король вибуває до відродження»` (?).
+- КОЛИ `hp_zero(king)` → ТО `custom: «король тимчасово вибуває і відроджується»`.
 - КОЛИ `wave_cleared` → ТО `custom: «відновити зруйновані будівлі й загони»`, `phase_start(day)`.
 - КОЛИ `wave_cleared` → ТО `currency(+income)` `custom: «за кожну вцілілу економічну будівлю»`.
 - КОЛИ `custom: «остання ніч мапи пережита»` → ТО `win`, `window(end-screen)` (?).
-- КОЛИ `level_start` → ЯКЩО `custom: «увімкнено мутатори»` → ТО `custom: «вороги сильніші, множник рахунку»` (?).
-- Перемога: пережити всі ночі мапи · Поразка: знищено Castle Center · Рахунок: очки мапи для лідерборду (?).
+- КОЛИ `level_start` → ЯКЩО `custom: «увімкнено мутатори»` → ТО `custom: «застосувати ефект мутатора та його множник до базових очок із золотом»`.
+- Перемога: пережити всі ночі мапи · Поразка: знищено Castle Center · Рахунок: за пережиті ночі, захист королівства й швидкість завершення хвиль, із поправкою на золото та мутатори.
 
 ## Керування і ввід
 - Рух короля (клавіатура/стік); будування — під'їхати до слота й утримувати кнопку (?).
@@ -112,9 +112,9 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Thronefall](https://en.wikipedia.org/wiki/Thronefall) — день/ніч, будівлі на заданих місцях, золото, юніти з казарм, лук і спис, відновлення після ночі, розробка, дати.
 - [Steam: Thronefall](https://store.steampowered.com/app/2239150/) — 10 мап, 9 зброї, 50+ перків (до 5), мутатори, перелік будівель/юнітів/ворогів, поразка, лідерборди.
-- YouTube: пошук «thronefall gameplay».
+- [Огляд боїв, відродження та напрямків атаки](https://www.gamesasylum.com/2026/11/11/thronefall-review/).
 
 ## Непевне
-- (?) Кількість ночей на мапі, умова перемоги мапи, система рахунку й множник мутаторів — з памʼяті.
-- (?) Будування утриманням кнопки біля слота, вибір апгрейда, смерть і відродження короля — з памʼяті.
-- (?) Показ напрямків атаки, роль святилищ і мостів.
+- (?) Кількість ночей на окремих мапах.
+- (?) Будування утриманням кнопки біля слота, вибір апгрейда — з памʼяті.
+- (?) Роль святилищ і мостів.

@@ -15,12 +15,12 @@ axes:
 year: 1986
 platforms: [Famicom]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Banana_(1986_video_game)", best: true, note: "правила: порядок плодів, банани-предмети, каміння, 105 етапів, редактор"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Banana_(1986_video_game)", note: "правила: порядок плодів, банани-предмети, каміння, 105 етапів, редактор"}
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/バナナ_(ゲーム)", note: "JA: Mole Mole (1985) як основа, драбини, 3 життя, без таймера"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Banana+Famicom+1986+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://gbaemulator.net/games/banana_japan", best: true, note: "Banana (Famicom) у браузері"}
 stage: v1
 coverage: 55
-mechanics: [move-4dir, dig-terrain, gravity-fall, ladder-climb, collect-all, reach-exit, player-death, restart-level, inventory-items, wrap-edges, move-counter, sequential-levels, in-game-editor, editor-playtest, +ordered-collection, +delayed-fall, +step-penalty-score, +escort-npc]
+mechanics: [move-4dir, dig-terrain, gravity-fall, ladder-climb, collect-all, reach-exit, player-death, restart-level, inventory-items, wrap-edges, move-counter, sequential-levels, in-game-editor, editor-playtest, +delayed-fall, +step-penalty-score, +escort-npc]
 proposes: ["+cond:next_in_order", "+card:ordered-collection", "+card:delayed-fall", "+card:step-penalty-score", "+card:escort-npc"]
 author: opus
 date: 2026-11-09
@@ -42,7 +42,7 @@ date: 2026-11-09
 | Кріт (Mole) | player | 3 життя | копає землю; вгору — лише драбиною, не вище її верху |
 | Земля | terrain | — | викопується; тримає камінь і крота |
 | Камінь | object | стан: лежить / тремтить / падає | не штовхається; під ним пройшов → тремтить; вийшов з-під нього → падає разом зі стосом над ним; не вбиває |
-| Плід / овоч | pickup | номер у порядку | зібрати всі; не по черзі — можна застрягти |
+| Плід / овоч | pickup | — | зібрати всі; не по черзі — можна застрягти |
 | Банан | pickup | предмет: бомба / драбина / мотузка / камінь | дає предмет для порятунку |
 | Драбина | terrain | — | дає підйом; сегмент можна поставити з банана |
 | Мотузка | terrain | — | з банана; спосіб пройти вертикаль (?) |
@@ -56,15 +56,15 @@ date: 2026-11-09
 - КОЛИ `enter(mole, under rock)` → ТО `set_state(rock, shaking)`.
 - КОЛИ `leave(mole, under rock)` → ЯКЩО `state(rock, shaking)` → ТО `fall(rock)` і всіх каменів стосу над ним.
 - КОЛИ `contact(falling rock, mole)` → ТО `block` — камінь не вбиває (en-WP).
-- КОЛИ `contact(mole, fruit)` → ЯКЩО `custom: «next_in_order: це наступний плід за порядком етапу»` → ТО `pickup`; інакше `custom: «порядок порушено — етап може стати нерозвʼязним»`.
+- КОЛИ `contact(mole, fruit)` → ТО `pickup`; порядок збирання може зробити подальший шлях непрохідним.
 - КОЛИ `contact(mole, banana)` → ТО `pickup`, `give(mole, bomb|ladder|rope|rock)`.
 - КОЛИ `input(use)` → ЯКЩО `has(mole, item)` → ТО `place(item, here)`.
 - КОЛИ `contact(mole, wife)` → ТО `custom: «дружина йде за кротом / зарахована»`.
 - КОЛИ `all_gone(fruit)` and `custom: «дружину забрано»` → ТО `set_state(door, open)`.
 - КОЛИ `contact(mole, door)` → ЯКЩО `state(door, open)` → ТО `win`, `score(-steps)`, `next_level`.
 - КОЛИ `edge(mole)` → ЯКЩО `level(>=, 104)` → ТО `wrap(mole)`.
-- КОЛИ `input(give_up)` → ТО `lives(-1)`, `restart` (застряг); 0 життів → `game_over`, «まいった!».
-- Перемога: усе зібрано + двері. Поразка: лише «застряг» → рестарт за життя. Рахунок: кроки підсумовують у кінці етапу, більше кроків — менше очок.
+- КОЛИ `input(A+B)` → ТО `restart`.
+- Перемога: усе зібрано + двері. Поразка: лише «застряг» → гравець може перезапустити етап. Рахунок: кроки підсумовують у кінці етапу, більше кроків — менше очок.
 
 ## Керування і ввід
 - Хрестовина: 4 напрямки; кнопка — застосувати предмет з банана (?).
@@ -80,7 +80,7 @@ date: 2026-11-09
 ## Фічі поза полем
 - `levels-sequential`: 105 етапів, складність росте.
 - `level-editor`: усі обʼєкти, регульований розмір мапи; збереження на касету Famicom Data Recorder; `editor-playtest` — грати відразу.
-- `restart-level` за ціну життя.
+- `restart-level` кнопками A+B.
 
 ## Варіації й родичі
 - Основа — Mole Mole (1985, Victor / Cross Media Soft, ПК; переможець конкурсу ПЗ Harajuku 1984) і Mole Mole 2 (з «дитячим» режимом).
@@ -89,7 +89,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Камінь-«тремтун»: стан shaking і падіння всього стосу, коли гравець вийшов — ☘️.
-- Збір у заданому порядку з перевіркою «наступний» — ☘️; плюс детектор глухого кута — 🥇.
+- Планування порядку збору на незворотному полі; детектор глухого кута — 🥇.
 - Незворотний рух (вниз легко, вгору лише драбиною) як основа пазла — 🌳.
 - Предмети-«рятівники» з бананів, що ставляться в клітину — 🌳.
 - Редактор з регульованим розміром мапи й миттєвим плейтестом — 🥈.
@@ -97,22 +97,19 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `move-4dir` · `dig-terrain` · `gravity-fall` · `ladder-climb` · `collect-all` · `reach-exit` · `player-death` (3 життя) · `restart-level` · `inventory-items` ↔ предмети з бананів · `wrap-edges` (останні етапи) · `move-counter` · `sequential-levels` · `in-game-editor` + `editor-playtest`.
 - **Нема** → пропозиції карток:
-  - `+ordered-collection` «Збір у заданому порядку» · game-logic/win · ☘️ · слот {order}.
   - `+delayed-fall` «Падіння з затримкою» · entities/move · ☘️ · слот {trigger: leave|timer} — камінь тремтить, падає, коли під ним пусто.
   - `+step-penalty-score` «Кроки зменшують рахунок» · game-logic/score · ☘️.
   - `+escort-npc` «Забрати NPC до виходу» · game-logic/win · 🌳.
 
 ## Пропозиції до словників
-- `+cond:next_in_order(item)` — предмет наступний у заданій послідовності (Banana; кандидат для «збери 1→N»).
 
 ## Джерела
-- ⭐ [Wikipedia (EN)](https://en.wikipedia.org/wiki/Banana_(1986_video_game)) — порядок збору, банани → 4 предмети, тремтіння й падіння каміння, 105 етапів, тор у двох останніх, штраф за кроки, редактор з касетою.
+- [Wikipedia (EN)](https://en.wikipedia.org/wiki/Banana_(1986_video_game)) — порядок збору, банани → 4 предмети, тремтіння й падіння каміння, 105 етапів, тор у двох останніх, штраф за кроки, редактор з касетою.
 - [Wikipedia (JA)](https://ja.wikipedia.org/wiki/バナナ_(ゲーム)) — Mole Mole як основа, вгору лише драбиною, без ворогів і таймера, 3 життя.
 
 ## Непевне
 - (?) Чи падає сам кріт (гравітація на гравця) — JA каже лише «вгору без драбини не можна».
 - (?) Як працюють мотузка, бомба й камінь з банана; чи банан дає фіксований чи випадковий предмет.
 - (?) Як «забирається» дружина і чи вона ходить за кротом.
-- (?) Як здатися/рестартнути етап і чи це коштує життя; JA: «застряг» = фактично програш.
+- (?) Чи коштує повтор етапу одного життя.
 - (?) Порядок плодів показано на екрані чи його треба вгадати.
-- (?) EN-WP: «камінь не вбиває»; JA описує, що камінь «перекриває шлях» — смерті від нього не згадує, але й не виключає.

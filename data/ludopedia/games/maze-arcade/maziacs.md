@@ -15,11 +15,11 @@ axes:
 year: 1983
 platforms: [ZX Spectrum, Commodore 64, MSX, Amstrad CPC, Commodore Plus/4]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Maziacs", best: true, note: "суть: випадковий лабіринт, золото ≥200 ходів, одноразові мечі, меч і золото не разом, вʼязні, енергія і їжа, режим огляду"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Maziacs", note: "суть: випадковий лабіринт, золото ≥200 ходів, одноразові мечі, меч і золото не разом, вʼязні, енергія і їжа, режим огляду"}
   - {kind: other, url: "https://www.spectrumcomputing.co.uk/pub/sinclair/games-info/m/Maziacs.txt", note: "інструкція ZX: повернутись на старт, сидіння, 4 рівні складності, формула очок, огляд 1/12"}
   - {kind: other, url: "https://spectrumcomputing.co.uk/entry/3100/ZX-Spectrum/Maziacs", note: "картка ZXDB: DK'Tronics, Don Priestley, Kempston, Currah MicroSpeech, порти, Mazogs як інша версія"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Mazogs", note: "попередник на ZX81 (Bug-Byte, 1982)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Maziacs+ZX+Spectrum", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.usuarcade.com/en/games/maziacs", best: true, note: "ZX Spectrum у браузері"}
 stage: v1
 coverage: 65
 mechanics: [move-4dir, keyboard-controls, controls-remap, impassable-cells, maze-generation, player-camera, item-pickup, inventory-limit, chase-player, chase-greedy, hunger-clock, path-preview, touch-death, player-death, reach-exit, difficulty-levels, game-screen, map-window, difficulty-select, +single-use-tool, +exclusive-carry, +npc-path-hint, +far-goal-placement, +efficiency-score, +frozen-overview, +speech-output]
@@ -35,7 +35,7 @@ date: 2026-11-09
 
 ## Поле і час
 - Лабіринт генерується наново для кожної гри (генерація триває помітний час); золото кладеться щонайменше за 200 ходів від старту.
-- Вид згори зі скролінгом: основний екран показує ≈1/50 лабіринту, режим огляду (View) — ≈1/12; інструкція оцінює весь лабіринт як ≈64 видимих ділянки. У режимі огляду рухатись не можна.
+- Вид згори зі скролінгом: за інструкцією ZX основний екран показує ≈1/64 лабіринту, режим огляду (View) — ≈1/12. У режимі огляду рухатись не можна.
 - Інструкція каже, що лабіринт «не має країв» — див. «Непевне».
 - Real-time: маціаки рухаються самі; кожен крок героя рахується (кількість ходів іде в очки).
 
@@ -69,7 +69,7 @@ date: 2026-11-09
 - КОЛИ `tick` → ЯКЩО `state(hero, viewing)` and `difficulty(>=2)` → ТО `counter(energy, -1)`; ЯКЩО `difficulty(>=3)` → ТО `unmark(route)` (огляд стирає маршрут).
 - КОЛИ `tick` → ТО маціаки: `custom: «крок найпрямішим шляхом до героя, часом випадковий»` (`chase-greedy`).
 - КОЛИ `reach(hero, start)` → ЯКЩО `has(hero, gold)` → ТО `win`, `score(min_moves / moves × 100 + bonus)`, де bonus = 0 / 10 / 20 / 30 за рівнем складності 1–4.
-- Перемога: золото на старті. Поразка: бій без меча, напад на сидячого, енергія 0. Рахунок: відсоток оптимальності маршруту + бонус складності.
+- Перемога: золото на старті. Поразка: загибель у бою без меча, напад на сидячого, енергія 0. Рахунок: відсоток оптимальності маршруту + бонус складності.
 
 ## Керування і ввід
 - Перевизначувані клавіші; Kempston-джойстик. 4 напрямки руху.
@@ -79,7 +79,7 @@ date: 2026-11-09
 
 ## Вікна, меню, HUD
 - `loading-screen` — очікування генерації нового лабіринту.
-- `game-screen` — ділянка ≈1/50 лабіринту з героєм у центрі; праворуч `energy-bar`; жовтий маршрут поверх підлоги (`path-preview`).
+- `game-screen` — ділянка ≈1/64 лабіринту (інструкція ZX) з героєм у центрі; праворуч `energy-bar`; жовтий маршрут поверх підлоги (`path-preview`).
 - `map-window` (View) — ділянка ≈1/12 лабіринту без руху; на рівнях 2+ коштує енергію.
 - `main-menu` → `difficulty-select` (1 — легко; 2 — енергія тане під час огляду; 3 — як 2, плюс огляд гасить маршрут і маршрут тримається за часом; 4 — як 3, плюс вʼязень допомагає раз) · `options-controls` (перевизначення клавіш).
 - `end-screen` — результат: відсоток оптимальності + бонус складності.
@@ -121,11 +121,11 @@ date: 2026-11-09
 - Огляд лягає на наявні `map-window` + `camera(zoom_out)`; нового слова вікна не треба.
 
 ## Джерела
-- ⭐ [Wikipedia: Maziacs](https://en.wikipedia.org/wiki/Maziacs) — випадковий лабіринт, золото ≥200 ходів від старту, одноразові мечі, меч і золото не разом, вʼязні тимчасово показують шлях, енергія і їжа, екран 1/50 і огляд 1/12, Mazogs, платформи, Currah MicroSpeech.
+- [Wikipedia: Maziacs](https://en.wikipedia.org/wiki/Maziacs) — випадковий лабіринт, золото ≥200 ходів від старту, одноразові мечі, меч і золото не разом, вʼязні тимчасово показують шлях, енергія і їжа, екран 1/50 і огляд 1/12, Mazogs, платформи, Currah MicroSpeech.
 - [Інструкція Maziacs (txt, ZX)](https://www.spectrumcomputing.co.uk/pub/sinclair/games-info/m/Maziacs.txt) — повернення на старт, обмін меча і золота будь-коли, поведінка маціаків, смерть сидячого, маршрут вʼязня (жовтий, обмежений), 4 рівні складності, формула очок, огляд без руху.
 - [ZXDB: Maziacs](https://spectrumcomputing.co.uk/entry/3100/ZX-Spectrum/Maziacs) — DK'Tronics 1983, Don Priestley, Kempston і перевизначення клавіш, Currah MicroSpeech, Mazogs, порти, Bugziacs, Chuckman.
 - [Wikipedia: Mazogs](https://en.wikipedia.org/wiki/Mazogs) — попередник на ZX81.
-- YouTube: пошук «Maziacs ZX Spectrum».
+- ⭐ [Грати в Maziacs](https://www.usuarcade.com/en/games/maziacs) — версія ZX Spectrum.
 
 ## Непевне
 - (?) «Лабіринт не має країв» — чи це тор (вихід за край → протилежний бік), чи просто нема видимої межі; не перевірено.
@@ -133,4 +133,3 @@ date: 2026-11-09
 - (?) Бій без меча: чи результат випадковий і з якою ймовірністю — інструкція каже лише «довше і, ймовірно, смерть».
 - (?) Скільки ходів тримається маршрут на рівнях 1–2 і скільки секунд — на 3–4; скільки енергії дають їжа й забирають бій і крок.
 - (?) Розбіжність у масштабі: Wikipedia — екран ≈1/50 лабіринту, інструкція — лабіринт ≈64 видимих ділянки.
-- (?) Чи Wikipedia «знайти золото й покинути рівень» означає саме повернення на старт (за інструкцією — так).

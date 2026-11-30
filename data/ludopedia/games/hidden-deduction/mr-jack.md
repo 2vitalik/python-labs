@@ -15,12 +15,12 @@ axes:
 year: 2006
 platforms: [board (Hurrican 2006, Asmodee), web (Board Game Arena)]
 links:
-  - {kind: other, url: "https://www.ultraboardgames.com/mr-jack/game-rules.php", best: true, note: "правила: компоненти, порядок A-B-B-A / B-A-A-B, виклик свідків, ліхтарі, кордони, люки, три кінцівки"}
+  - {kind: other, url: "https://www.ultraboardgames.com/mr-jack/game-rules.php", note: "правила: компоненти, порядок A-B-B-A / B-A-A-B, виклик свідків, ліхтарі, кордони, люки, три кінцівки"}
   - {kind: other, url: "https://www.ultraboardgames.com/mr-jack/the-characters.php", note: "8 персонажів: рух 1–3 (Stealthy 1–4) і здібності з таймінгом"}
   - {kind: other, url: "https://en.doc.boardgamearena.com/Gamehelpmrjack", note: "довідка BGA: Watson і ліхтар, вихід у кутах, одне обвинувачення за гру"}
-  - {kind: play, url: "https://en.boardgamearena.com/gamepanel?game=mrjack", note: "грати в браузері (Board Game Arena)"}
+  - {kind: play, best: true, url: "https://en.boardgamearena.com/gamepanel?game=mrjack", note: "грати в браузері (Board Game Arena)"}
   - {kind: other, url: "https://apps.apple.com/app/id853246110", note: "застосунок окремої настілки Mr. Jack Pocket (2010; Asmodee Digital, 2014): соло проти AI і онлайн"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=mr+jack+board+game+how+to+play", note: "пошук; правила"}
+  - {kind: official, url: "https://desktopgames.com.ua/games/6207/RULES_MR_JACK_EN.pdf", note: "Інструкція Mr. Jack з поясненнями до спірних ходів"}
 stage: v1
 coverage: 65
 mechanics: [move-by-input, impassable-cells, teleport, legal-move-highlight, reachable-highlight, cell-click, drag-drop-piece, hot-seat, turn-enforcement, ai-opponent, online-multiplayer, fog-of-war, objective-text, game-screen, end-screen, main-menu, help-window, tutorial-window, character-select, +shared-pieces-draft, +turn-order-abba, +witness-yes-no-filter, +light-source-visibility, +lantern-cone, +hidden-identity-among-pieces, +one-shot-accusation, +exit-escape-condition, +blocker-relocation]
@@ -35,6 +35,7 @@ date: 2026-11-09
 Асиметрична дуель: Джек таємно знає, кого з 8 персонажів він грає; інспектор — ні. Обидва гравці по черзі обирають і рухають **тих самих** персонажів (кожен має свою здібність). Наприкінці раунду Джек мусить чесно сказати, чи його персонаж **видимий** (стоїть на освітленій клітині або поруч з іншим персонажем); усі, хто не збігається з відповіддю, стають «невинними». Інспектор виграє, коли персонажем стає на клітину Джека і правильно його називає; Джек — коли тікає непомітним крізь вихід або виживає 8 раундів.
 
 ## Поле і час
+- Через інший жетон можна проходити. Завершити рух на зайнятому гексі можна лише для обвинувачення.
 - Гексова мапа кварталу: вуличні гекси (світло-сірі й з люками) прохідні; будинки, ліхтарі, сади — ні (крім Miss Stealthy).
 - Світло: гекси, суміжні із запаленим ліхтарем, освітлені; решта — темні. 6 запалених ліхтарів (4 з номерами 1–4, 2 без номерів).
 - Виходи — 4 кутові гекси; 2 поліцейські кордони закривають два з них.
@@ -77,7 +78,7 @@ date: 2026-11-09
 - КОЛИ `custom: «Бачили»` → ТО `set_state(all_not_seen, innocent)`; КОЛИ `custom: «Не бачили»` → ТО `set_state(all_seen, innocent)`.
 - КОЛИ `turn_end(round)` → ЯКЩО `level(<=, 4)` → ТО `custom: «згасити ліхтар з номером раунду»`; ЯКЩО раунд парний → ТО `custom: «перетасувати карти персонажів»`.
 - Обвинувачення: КОЛИ `input(move, c, to)` → ЯКЩО `turn_of(inspector)` і `occupied(to, character)` → ТО `custom: «обвинуватити персонажа в to»`: ЯКЩО це Джек → `win` (інспектор), інакше `lose` (інспектор). Одне на гру.
-- Втеча: КОЛИ `edge(jack_character)` → ЯКЩО `custom: «на початку раунду Джек був невидимий»` і `custom: «вихід без кордону»` → ТО `win` (Джек).
+- Втеча: КОЛИ `edge(jack_character)` → ЯКЩО `custom: «гравець Джека рухає власного персонажа, і на попередньому заклику свідків той був невидимий»` і `custom: «вихід без кордону»` → ТО `win` (Джек).
 - КОЛИ `custom: «кінець 8-го раунду»` → ЯКЩО Джека не спіймано → ТО `win` (Джек).
 - Перемога інспектора: правильне обвинувачення · Перемога Джека: втеча, хибне обвинувачення або 8 раундів · Рахунок: нема.
 
@@ -136,18 +137,16 @@ date: 2026-11-09
 - `+window:character-draft` — вибір карти персонажа з відкритих; `+window:accusation-dialog` — підтвердження звинувачення.
 
 ## Джерела
-- ⭐ [UltraBoardGames: правила Mr. Jack](https://www.ultraboardgames.com/mr-jack/game-rules.php) — компоненти, сетап, порядок вибору, виклик свідків, ліхтарі, кордони, люки, кінцівки.
+- [UltraBoardGames: правила Mr. Jack](https://www.ultraboardgames.com/mr-jack/game-rules.php) — компоненти, сетап, порядок вибору, виклик свідків, ліхтарі, кордони, люки, кінцівки.
 - [UltraBoardGames: персонажі](https://www.ultraboardgames.com/mr-jack/the-characters.php) — рух і здібності 8 персонажів із таймінгом.
 - [BGA: довідка Mr. Jack](https://en.doc.boardgamearena.com/Gamehelpmrjack) — ліхтар Watson, кутові виходи, одне обвинувачення, умова втечі.
-- [BGA: Mr. Jack](https://en.boardgamearena.com/gamepanel?game=mrjack) — онлайн-версія.
+- ⭐ [BGA: Mr. Jack](https://en.boardgamearena.com/gamepanel?game=mrjack) — онлайн-версія.
 - [App Store: Mr Jack Pocket](https://apps.apple.com/app/id853246110) — застосунок окремої настілки Mr. Jack Pocket (2010), не цієї гри (Asmodee Digital, 2014).
 - Автори: Bruno Cathala, Ludovic Maublanc; видавець Hurrican (з результатів пошуку).
 
 ## Непевне
 - (?) Кількість гексів, люків і точні стартові позиції — у джерелах не дано.
-- (?) Чи може персонаж проходити крізь інших або зупинятися на зайнятому гексі (окрім обвинувачення) — джерела мовчать.
-- (?) Чи може Джек тікати лише тоді, коли сам ходить своїм персонажем, — не уточнено.
-- (?) Чи отримує Джек щось від алібі-карти, яку взяв Holmes на його ході (у деяких редакціях — пісочні годинники), — не перевірено.
+- (?) До якого окремого видання належить згадка про пісочні годинники на алібі-картах.
 - (?) Mr. Jack Pocket і Mr. Jack in New York — правила не читав; назва «Mr. Jack London» — з памʼяті.
 - (?) Інтерфейс цифрових версій описано як «(цифрова версія)», а не з побаченого.
 - Виправлено 2026-11-19 (T364, знахідка хвилі 3): Mr. Jack Pocket — окрема настілка 2010, а не мобільна адаптація Mr. Jack.

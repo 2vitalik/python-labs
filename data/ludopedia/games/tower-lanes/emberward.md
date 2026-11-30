@@ -16,10 +16,10 @@ platforms: [PC]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/2459550/Emberward/", best: true, note: "опис: лабіринт з тетроміно-блоків, вежі 1×3/2×2/3×3, руни, режими; EA 25.06.2024, реліз 17.09.2026"}
   - {kind: other, url: "https://www.pcgamer.com/games/strategy/drop-blocks-to-make-your-own-maze-in-the-demo-for-tower-defense-game-emberward", note: "PC Gamer про демо: «кидай блоки, будуй лабіринт»"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=emberward+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://emberward.wiki/guides/beginner-guide/", note: "Посібник із побудови лабіринту й розміщення веж"}
 stage: v1
 coverage: 55
-mechanics: [enemy-waves, enemy-reached-base, chase-bfs, reachability-check, multi-cell-size, projectile-shot, hp-damage, temporary-modes, round-currency, dungeon-generation, leaderboard, save-progress, drag-drop-piece, +polyomino-placement, +maze-by-towers, +path-recompute, +tower-placement, +tower-range, +deck-draw, +card-sigils, +run-relics, +limited-blocks, +tower-on-wall]
+mechanics: [enemy-waves, enemy-reached-base, chase-bfs, reachability-check, multi-cell-size, projectile-shot, hp-damage, temporary-modes, round-currency, dungeon-generation, leaderboard, save-progress, drag-drop-piece, +polyomino-placement, +path-recompute, +tower-placement, +tower-range, +deck-draw, +card-sigils, +run-relics, +limited-blocks, +tower-on-wall]
 proposes: ["+trigger:path_changed", "+trigger:phase_start", "+cond:path_exists", "+effect:rotate", "+effect:draw", "+effect:recompute_path", "+role:tower", "+role:card", "+ui:ghost-piece", "+ui:range-circle", "+ui:path-preview", "+window:map-window", "+window:choice-window", "+window:character-select", "+feature:run-map", "+feature:meta-progression", "+axis:session"]
 author: opus
 date: 2026-11-02
@@ -28,7 +28,7 @@ date: 2026-11-02
 # Emberward — Tetris × tower defense: лабіринт для ворогів складаєш із карт-тетроміно, вежі ставиш поруч
 
 ## Суть
-Перед боєм гравець розкладає з руки **карти-блоки** — фігури-тетроміно — на сітку, будуючи лабіринт, по якому монстри підуть до цілі; блоків обмежено, тож кожна фігура — вибір: подовжити шлях чи дати місце вежі. Вежі різних форм (1×3, 2×2, 3×3) ставляться на поле як окремі карти. Між боями — роглайк-нагороди: нові блоки, вежі, реліквії та руни, що модифікують карти-блоки.
+Перед боєм гравець розкладає з руки **карти-блоки** — фігури-тетроміно — на сітку, будуючи лабіринт, по якому монстри підуть до цілі; блоків обмежено, тож кожна фігура — вибір: подовжити шлях чи дати місце вежі. Вежі різних форм (1×3, 2×2, 3×3) ставляться на викладені блоки. Між боями — роглайк-нагороди: нові блоки, вежі, реліквії та руни, що модифікують карти-блоки.
 
 ## Поле і час
 - Квадратна сітка з точками появи монстрів і ціллю, яку вони атакують (?); генерована мапа на кожен забіг.
@@ -48,14 +48,14 @@ date: 2026-11-02
 | Монстр | enemy | HP, швидкість | іде найкоротшим шляхом крізь лабіринт |
 | Бос | boss | — | кінець етапу Adventure |
 | Точка появи | spawner | — | звідси виходять хвилі |
-| Ціль / «вогнище» (ember) | static | життя (?) | монстр дійшов → шкода (?) |
+| Джерело полум’я | static | життя (?) | монстр дійшов → шкода (?) |
 | Реліквія (power relic) | pickup | пасив | змінює правила на весь забіг |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `custom: «phase_start(build)»` → ТО `custom: «effect draw — рука карт-блоків і веж»` (?).
 - КОЛИ `input(rotate)` → ТО `rotate(piece, 90)` (?).
 - КОЛИ `input(place, block_card, cells)` → ЯКЩО `free(cells)` and `custom: «cond path_exists від кожної точки появи до цілі»` → ТО `custom: «клітини стають стіною»`, `custom: «effect recompute_path»`; інакше `block`.
-- КОЛИ `input(place, tower_card, cells)` → ЯКЩО `free(cells_of_shape)` → ТО `spawn(tower)` (?: на блоки чи на вільні клітини — `+tower-on-wall`).
+- КОЛИ `input(place, tower_card, cells)` → ЯКЩО `custom: «на блоках вільний майданчик форми вежі»` → ТО `spawn(tower)` (`+tower-on-wall`).
 - КОЛИ `custom: «phase_start(battle)»` → ТО `wave_start`, `spawn_at(monsters, spawn_points)`; `tick` → `move(a, next_on_path)`.
 - КОЛИ `in_range(tower, monster, r)` → ТО атака за типом: отрута — `damage` з часом по клітинах шляху; дрон — переслідування; D20 — `damage(roll(1..20) × k)`.
 - КОЛИ `hp_zero(monster)` → ТО `disappear_a`, винагорода (?).
@@ -98,10 +98,10 @@ date: 2026-11-02
 - Є: `enemy-waves` · `enemy-reached-base` · `chase-bfs` ↔ шлях монстрів · `reachability-check` ↔ заборона перекриття (?) · `multi-cell-size` ↔ вежі 2×2/3×3 · `projectile-shot` + `hp-damage` · `temporary-modes` ↔ отрута · `round-currency` (?) · `dungeon-generation` ↔ мапи забігу · `leaderboard` · `save-progress` · `drag-drop-piece`.
 - **Нема** → пропозиції карток:
   - `+polyomino-placement` — див. rampart.
-  - `+maze-by-towers`, `+path-recompute`, `+tower-placement`, `+tower-range` — див. fieldrunners (тут лабіринт із блоків, не веж).
+  - `+path-recompute`, `+tower-placement`, `+tower-range` — див. fieldrunners (тут лабіринт із блоків, не веж).
   - `+deck-draw`, `+card-sigils` (руни) — див. inscryption; `+run-relics` — див. isle-of-arrows.
   - `+limited-blocks` «Обмежений запас стін» · game-logic/economy · 🌳 · слот {hand_size}.
-  - `+tower-on-wall` «Вежа ставиться на стіну / окремо від шляху» · entities/legality · ☘️ (?).
+  - `+tower-on-wall` «Вежа ставиться на стіну / окремо від шляху» · entities/legality · ☘️.
 
 ## Пропозиції до словників
 - `+trigger:path_changed`, `+cond:path_exists`, `+effect:recompute_path` — підтвердження.
@@ -116,11 +116,11 @@ date: 2026-11-02
 ## Джерела
 - ⭐ [Steam: Emberward](https://store.steampowered.com/app/2459550/Emberward/) — «build twisting mazes with tetromino blocks», обмежені блоки, вежі 1×3/2×2/3×3 (отрута, дрон, D20), руни на блок-картах, персонаж і полумʼя, таланти, Adventure/Endless/Enigma Sanctum; Refic Games.
 - [PC Gamer](https://www.pcgamer.com/games/strategy/drop-blocks-to-make-your-own-maze-in-the-demo-for-tower-defense-game-emberward) — про демо: блоки, з яких будуєш лабіринт (бачив лише заголовок).
-- YouTube: пошук «emberward gameplay».
+- [Посібник із побудови лабіринту й розміщення веж](https://emberward.wiki/guides/beginner-guide/).
 
 ## Непевне
-- (?) Що саме захищає гравець (вогнище/ember?) і скільки в нього життя.
-- (?) Чи можна повертати фігури; чи вежі ставляться на блоки чи на вільні клітини; чи заборонено повністю перекрити шлях.
+- (?) Скільки життя має джерело полум’я.
+- (?) Чи можна повертати фігури; чи заборонено повністю перекрити шлях.
 - (?) Чи можна будувати під час хвилі, чи лише у фазі підготовки; чи є золото в бою.
 - (?) Структура забігу (мапа з розгалуженням?) і що дає «полумʼя».
 - (?) Платформи: Steam-сторінка показує лише Windows; дата — EA 2024, повний реліз 17.09.2026.

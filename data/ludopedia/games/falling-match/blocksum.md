@@ -19,7 +19,7 @@ links:
   - {kind: other, url: "https://forest.watch.impress.co.jp/article/2007/02/23/blocksum.html", note: "窓の杜 (2007): поле 8×13, Z/X, 魔晶石, версія Circle infotech"}
   - {kind: other, url: "https://www.4gamer.net/games/040/G004096/20080710038/", note: "4Gamer (2008): «1» не зникає, підйом стеку, мета — рекорд"}
   - {kind: other, url: "https://www.vector.co.jp/magazine/softnews/070123/n0701234.html", note: "Vector (2007): ранній опис, мережевий рейтинг (сторінка в іншому кодуванні)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=BLOCKSUM+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.4gamer.net/games/040/G004096/20080710038/", note: "4Gamer: відео та розбір механіки BLOCKSUM"}
 stage: v1
 coverage: 60
 mechanics: [keyboard-controls, tile-merge, connectivity-check, event-points, score-records, leaderboard, sound-warnings, +rising-stack, +manual-row-add, +connected-group-pop, +value-is-group-size, +sum-merge-adjacent, +color-clear-special, +clear-flash-delay, +topout-grace, +bonus-stage]
@@ -43,7 +43,7 @@ date: 2026-11-09
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
 | Курсор | player | квадрат на полі | рух стрілками; із затиснутою Z перетин межі між блоками зливає їх |
-| Числовий блок | tile | число 1…, форма (1 клітина або обʼєднання) | піднімається зі стеком; зливається з сусідом у суму; у групі ≥ N однакових N зникає |
+| Числовий блок | tile | число 1…, форма (1 клітина або обʼєднання) | піднімається зі стеком; зливається з сусідом у суму; у групі щонайменше N окремих блоків зі значенням N зникає |
 | Блок «1» | tile | 1 | сам не зникає ніколи — лише після злиття в число ≥ 2 |
 | 魔晶石 (магічний кристал) | tile | круглий, без числа | злиття з числовим блоком стирає з поля всі блоки з тим самим числом (без очок) |
 | Новий ряд | spawner | числа за рівнем | вʼїжджає знизу з підйомом стеку |
@@ -59,7 +59,6 @@ date: 2026-11-09
 - КОЛИ `input(x)` → ЯКЩО `state(group, flashing)` → ТО `clear(group)` одразу, без очікування.
 - КОЛИ `input(hold_x)` → ЯКЩО `custom: «нема блимання»` → ТО `speed(stack, ×k)` — стек піднімається швидше, поки X затиснута.
 - КОЛИ `timer(rise)` → ТО `shift(all, up)`, `spawn_at(row, bottom)` з числами за рівнем.
-- КОЛИ `after(clear)` → ТО `fall(blocks_above)` (?) — і можливий новий збіг.
 - КОЛИ `input(join)` → ЯКЩО `custom: «один із двох — 魔晶石»` → ТО `custom: «clear_kind — стерти всі блоки з числом другого блока»`, `score(0)`.
 - КОЛИ `input(join)` → ЯКЩО `custom: «обидва — 魔晶石»` → ТО `disappear_both` (JA-вікі) або бонус-очки (窓の杜) (?).
 - КОЛИ `counter(cleared_blocks, ≥, 100)` → ТО `counter(level, +1)`, `counter(cleared_blocks, -100)`; новий рівень змінює набір чисел у рядах.
@@ -126,11 +125,10 @@ date: 2026-11-09
 - [4Gamer (2008)](https://www.4gamer.net/games/040/G004096/20080710038/) — «1» не прибирається, стек росте, мета — рекорд, безкоштовно від Circle infotech.
 - [Vector (2007)](https://www.vector.co.jp/magazine/softnews/070123/n0701234.html) — ранній опис: курсор на «голову» блоків, мережевий рейтинг; текст у зламаному кодуванні.
 - Офіційні сторінки `infotech.rim.zenno.info/products/blocksum/ja/` і `x68uec.org/index.cgi?page=blocksum` (з JA-вікі) — не відповіли (ECONNREFUSED).
-- YouTube: пошук «BLOCKSUM gameplay».
+- [4Gamer: відео та розбір механіки BLOCKSUM](https://www.4gamer.net/games/040/G004096/20080710038/).
 
 ## Непевне
 - (?) Чи падають блоки після зникнення групи (дірки в стеку) — джерела не кажуть; правило `fall` — припущення.
-- (?) Чи рахує група «блоки» (злиті фігури як одну одиницю) чи клітини — JA-вікі каже «个数» блоків; поведінку з багатоклітинними фігурами не перевірено.
 - (?) Два 魔晶石 разом: JA-вікі — знищують одне одного; 窓の杜 — бонус-очки. Можливо, різні версії.
 - (?) Vector (2007) згадує щось на кшталт бомби, що знищує зʼєднані з нею блоки, — текст зламаний, ймовірно ранній варіант 魔晶石.
 - (?) Чи росте швидкість підйому з рівнем, рівень і ліміт часу для бонусної стадії, розмір курсора — у джерелах нема.

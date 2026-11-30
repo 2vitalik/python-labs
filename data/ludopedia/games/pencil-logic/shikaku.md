@@ -12,14 +12,14 @@ axes:
   random: none
   goal: constraints
 year: 1989
-platforms: [paper, web, mobile, PC]
+platforms: [paper, web, mobile, PC, Switch]
 links:
-  - {kind: official, url: "https://www.nikoli.co.jp/en/puzzles/shikaku/", best: true, note: "Nikoli: 2 правила, Sample → Progressing → Solution, «тренування таблиці множення»"}
+  - {kind: official, url: "https://www.nikoli.co.jp/en/puzzles/shikaku/", note: "Nikoli: 2 правила, Sample → Progressing → Solution, «тренування таблиці множення»"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Shikaku", note: "Yoshinao Anpuku (1989), назви, NP-повнота (Takenaga та ін., 2013)"}
   - {kind: official, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/rect.html", note: "Tatham Rectangles: drag-прямокутники, клавіатура, Expansion factor, Ensure unique"}
-  - {kind: play, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/rect.html", note: "Rectangles у браузері (WebAssembly)"}
+  - {kind: play, best: true, url: "https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/rect.html", note: "Rectangles у браузері (WebAssembly)"}
   - {kind: other, url: "https://puzz.link/js/pzpr-samples/shikaku.js", note: "puzz.link: правила, тести вводу меж, коди помилок"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=shikaku+puzzle+how+to+solve", note: "пошук; розвʼязання"}
+  - {kind: official, url: "https://www.nintendo.com/us/store/products/puzzle-by-nikoli-s-shikaku-switch/", note: "Puzzle by Nikoli S Shikaku для Switch"}
 stage: v1
 coverage: 75
 mechanics: [markup-validity, completion-detection, satisfy-constraints, cell-click, keyboard-controls, unique-puzzle-generation, difficulty-levels, level-solver, field-size-picker, game-settings, import-open-formats, editor-draw-tools, +undo-redo, +seed-share, +edge-marking, +region-size-check, +solve-into-undo, +drag-rectangle, +rect-shape-check, +region-done-shade, +grid-expansion-generation]
@@ -84,6 +84,7 @@ date: 2026-11-02
 - `level-editor` + `share-code` (puzz.link).
 
 ## Варіації й родичі
+- Для Nintendo Switch видано Puzzle by Nikoli S Shikaku.
 - Tatham **Rectangles** — та сама гра; Tatham генерує сітки будь-якого розміру (на відміну від Palm-версії Puzzle Palace).
 - Родичі: Fillomino (області за розміром, будь-якої форми), Sashigane (L-подібні області), Tentai Show/Galaxies (симетричні області), Nurikabe (острови з числом = розмір).
 - **Осі варіацій**: форма області (прямокутник / L / будь-яка / симетрична) · що несе число (площа / периметр / кількість) · скільки чисел на область (рівно 1 / ≥1) · ввід (межі / drag-прямокутник / заливка).
@@ -115,15 +116,14 @@ date: 2026-11-02
 - `+card:drag-rectangle`, `+card:rect-shape-check` — див. мапу.
 
 ## Джерела
-- ⭐ [Nikoli: Shikaku](https://www.nikoli.co.jp/en/puzzles/shikaku/) — 2 правила, ілюстрації, приклад 12 = 1×12 / 2×6 / 3×4.
+- [Nikoli: Shikaku](https://www.nikoli.co.jp/en/puzzles/shikaku/) — 2 правила, ілюстрації, приклад 12 = 1×12 / 2×6 / 3×4.
 - [Wikipedia: Shikaku](https://en.wikipedia.org/wiki/Shikaku) — Yoshinao Anpuku (Кіотський університет, 1989), назви Shikaku ni Kire / Divide by Box / Rectangles, NP-повнота (2013).
 - [Tatham: Rectangles](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/rect.html) — миша, клавіатура, Expansion factor, Ensure unique solution.
-- [Rectangles у браузері](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/rect.html) — меню й підказка з керування.
+- ⭐ [Rectangles у браузері](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/js/rect.html) — меню й підказка з керування.
 - [Tatham: common actions](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/common.html) — спільні клавіші, Solve в undo.
 - [puzz.link shikaku.js](https://puzz.link/js/pzpr-samples/shikaku.js) — правила, тести вводу меж, коди `bkNoNum`, `bkNumGe2`, `bkNotRect`, `bkSizeNe`, `bdDeadEnd`.
-- YouTube: пошук «shikaku puzzle how to solve».
+- [Puzzle by Nikoli S Shikaku для Switch](https://www.nintendo.com/us/store/products/puzzle-by-nikoli-s-shikaku-switch/).
 
 ## Непевне
-- (?) Назви відеоігор-адаптацій — Wikipedia лише згадує факт адаптації.
 - (?) Пресети Type у Tatham Rectangles — сторінка не перелічує.
 - (?) Значення «-1» на ребрах у тестах puzz.link трактую як хрестик «не межа» — виведено з тестів.

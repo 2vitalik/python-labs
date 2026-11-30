@@ -22,7 +22,7 @@ links:
   - {kind: other, url: "https://cursedwords.wiki.gg/wiki/Daily", note: "Cursedle — щоденний Wordle на сітці 6×6 з відгуком «поруч»"}
   - {kind: other, url: "https://rogueliker.com/cursed-words-roguelike-puzzle-game/", note: "огляд: сітка 5×5, слово з повʼязаних плиток, раунд із пʼяти сіток, магазин, боси"}
   - {kind: steam, url: "https://store.steampowered.com/app/4264890/", note: "безкоштовне демо (27.01.2026), прогрес переходить у повну гру"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Cursed+Words+Buried+Things+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://github.com/SleepyFinale/cursed-words-solver/blob/main/docs/CURSED_WORDS_GAME_GUIDE.md", note: "Довідник розробника розв’язувача про правила та рахунок"}
 stage: v1
 coverage: 55
 mechanics: [word-validation, path-drawing, round-currency, shop-between-levels, shop-buyback, run-relics, in-round-upgrades, sequential-levels, difficulty-levels, daily-puzzle, piece-move-patterns, piece-capture, en-passant, wrap-edges, weighted-spawn, achievements-window, character-select, shop-window, game-screen, end-screen, language-picker, +path-trace-word, +letter-value-scoring, +target-score-rounds, +boss-fight, +wildcard-tile, +poker-hand-eval, +shop-reroll, +ascension-levels, +meta-unlocks, +special-letter-tiles, +letter-feedback, +chess-move-path, +positional-wildcard, +scatter-tiles, +effect-order-slots, +adjacency-feedback, +unused-turns-payout, +challenge-runs]
@@ -80,7 +80,7 @@ date: 2026-11-19
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `phase_start(grid)` → ТО `spawn_at(tile, all cells)` — літери за частотами мови; потім `set_state(rng tiles, colour|curse)` від піна, предметів і боса (Rodman: 1 RED + 1 BLUE; Head In The Clouds: 2 WHITE).
-- КОЛИ `input(drag tile)` → ЯКЩО `custom: «плитка суміжна з останньою плиткою слова»` → ТО `mark(tile, selected)`; інакше `block` (діагоналі й повтор плитки — (?)).
+- КОЛИ `input(drag tile)` → ЯКЩО `custom: «плитка є одним із восьми сусідів останньої плитки слова»` → ТО `mark(tile, selected)`; інакше `block`.
 - КОЛИ `input(drag tile)` → ЯКЩО `state(last tile, WHITE)` → ТО `custom: «наступна плитка — будь-яка клітина (несуміжний хід)»`.
 - КОЛИ `input(drag tile)` → ЯКЩО `occupied(last tile, chess piece)` and `not custom: «клітина досяжна ходом фігури»` → ТО `block`; k — на 1, q/r/b — лініями, h — буквою «Г» з перескоком, p — уперед (з домашнього ряду на 2), бʼє навскіс, en passant; рокіровки нема.
 - КОЛИ `input(drag tile)` → ЯКЩО `custom: «шлях фігури проходить крізь фігуру свого кольору»` → ТО `block`; на фігуру іншого кольору — ТО `custom: «взяття»` (Sam Gambit: `score(+8)`).
@@ -179,10 +179,10 @@ date: 2026-11-19
 - [Rogueliker: огляд](https://rogueliker.com/cursed-words-roguelike-puzzle-game/) — сітка 5×5, повʼязані плитки, вартості як у Scrabble, раунд із пʼяти сіток, магазин, 5 слотів стікерів і штампів.
 - Steam News (`ISteamNews/GetNewsForApp`, appid 3856460) — патчі v3.15–v4.12: словники ES/DE/FR, показ «справжніх» слів, Down Under ×−3, Cursedle без retry, DLC «The Madness of Michael».
 - [Steam: демо](https://store.steampowered.com/app/4264890/) — 27.01.2026, 8 персонажів і 16 босів у демо-описі.
-- YouTube: пошук «Cursed Words Buried Things gameplay».
+- [Довідник розробника розв’язувача про правила та рахунок](https://github.com/SleepyFinale/cursed-words-solver/blob/main/docs/CURSED_WORDS_GAME_GUIDE.md).
 
 ## Непевне
-- (?) Суміжність шляху: 8 сусідів, як у Boggle, чи 4 — джерела кажуть лише «link these tiles»; чи можна двічі взяти плитку в одному слові.
+- (?) Чи можна повторно використати ту саму плитку в одному слові.
 - (?) Одне слово на сітку і пʼять сіток на зустріч — з огляду Rogueliker і непрямо з вікі («You get 1 fewer grid»), прямо не сказано.
 - (?) Чи кінчається забіг, якщо ціль не набрано, — не перевірено; так у Balatro.
 - (?) Точна формула WORD SCORE (порядок додатків і множників) і що буває з невалідним словом.

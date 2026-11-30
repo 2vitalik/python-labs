@@ -19,7 +19,7 @@ links:
   - {kind: official, url: "http://www.gearheadrpg.com/", note: "сайт Joseph Hewitt: GearHead 1/2/Caramel, лінки на GitHub, itch, Steam"}
   - {kind: other, url: "https://github.com/jwvhewitt/gearhead-1", note: "код і doc/: Introduction (рух, бойові навички), readme (меню мехи, режими руху, перезарядка), TheRules (конструкція, XP), man_mecha (Field HQ), talking (реакція NPC), xranplot (генератор сюжету)"}
   - {kind: steam, url: "https://store.steampowered.com/app/1565090/GearHead_Caramel/", note: "наступник GearHead Caramel"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=GearHead+roguelike+mecha+gameplay", note: "пошук; геймплей"}
+  - {kind: itch, url: "https://gearhead.itch.io/gearhead-arena", note: "Оригінальна GearHead Arena та завантаження від автора"}
 stage: v1
 coverage: 55
 mechanics: [move-8dir, keyboard-controls, hp-damage, inventory, inventory-items, unit-xp-skills, height-levels, projectile-shot, shoot-burst, shoot-cooldown, melee-vs-ranged, fog-of-war, message-log, status-panel, shop-catalog, round-currency, save-multi-slot, dungeon-generation, in-game-editor, main-menu, +turtle-movement, +dual-scale, +mecha-board-eject, +move-modes, +terrain-move-cost, +speed-attack-penalty, +clock-action-time, +body-part-targeting, +limb-disable, +mecha-design, +procedural-plot, +npc-reaction, +faction-reputation, +recruit-ally, +talent-prereq, +salvage-parts, +xp-for-dodge, +data-driven-content]
@@ -56,7 +56,7 @@ date: 2026-11-09
 ## Правила (КОЛИ → ЯКЩО → ТО)
 Рух пішки й у мехі:
 - КОЛИ `input(dir)` (пішки) → ЯКЩО `free(cell)` → ТО `move(pc, dir)`; набігання на ворога — атака.
-- КОЛИ `input([ або ])` → ТО `rotate(pc, 45)` ліворуч/праворуч; `input(=)` → `move(pc, facing)` кроком; `input(+)` → бігом.
+- КОЛИ `input([ або ])` → ТО `custom: «повернутися на один напрям»` ліворуч/праворуч; `input(=)` → `move(pc, facing)` кроком; `input(+)` → бігом.
 - КОЛИ `input(cruise|full)` (меха) → ТО `custom: «меха рухається вперед за напрямом із цією швидкістю»`; `full` → ТО `custom: «штраф до влучання»`.
 - КОЛИ `input(turn_left|turn_right|reverse)` → ЯКЩО `legal(move)` → ТО `face(mecha, ±45)` / задній хід.
 - КОЛИ `enter(mecha, terrain)` → ЯКЩО `custom: «режим ходьби»` → ТО `custom: «краще долає пересічену, швидко повертає»`; колеса → `speed(+n)` на дорозі, `speed(−n)` на важкій; ховер → проходить низькі перешкоди й воду.
@@ -146,7 +146,7 @@ date: 2026-11-09
 - [gearheadrpg.com](http://www.gearheadrpg.com/) — сімʼя ігор, лінки на код і магазини.
 - [GitHub: gearhead-1](https://github.com/jwvhewitt/gearhead-1) — `readme.md` (екран, годинник, меню мехи, режими руху, перезарядка 30 кліків, called shot, BV), `doc/Introduction.txt` (8 напрямків і turtle-клавіші, бойові навички), `doc/TheRules.txt` (конструкція, ноги, XP), `doc/man_mecha.txt` (Field HQ), `doc/talking.txt`, `doc/xranplot.txt`, `doc/terrain list.txt`, `history.txt` (реліз 0.500 — 10.05.2002), `pcaction.pp` (меню руху).
 - [Steam: GearHead Caramel](https://store.steampowered.com/app/1565090/GearHead_Caramel/) — сучасний наступник.
-- YouTube: [пошук «GearHead roguelike mecha gameplay»](https://www.youtube.com/results?search_query=GearHead+roguelike+mecha+gameplay).
+- [GearHead: Arena](https://gearhead.itch.io/gearhead-arena) — сторінка оригінальної гри.
 
 ## Непевне
 - (?) Чи меха в режимі Cruise сама рухається далі, доки не «Stop» (момент), чи робить один крок — у меню є Stop і індикатор `G`/`S`, але код руху не читав.

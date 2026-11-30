@@ -17,7 +17,7 @@ platforms: [TV, board, MS-DOS, C64, Apple II, NES, Wii, iOS, PS3]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Hollywood_Squares", best: true, note: "правила хрестиків-нуликів зі знаменитостями, правило «не виграти помилкою суперника», 5 клітин, Secret Square, гроші й бонуси всіх версій, ігри за мотивами"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Tic-tac-toe", note: "база: 8 ліній 3×3"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=hollywood+squares+full+episode", note: "пошук; випуски шоу"}
+  - {kind: other, url: "https://www.hasbro.com/common/instruct/HollywoodSquares.PDF", note: "правила настільного видання: перемога та винятки"}
 stage: v1
 coverage: 65
 mechanics: [cell-click, hot-seat, turn-enforcement, event-points, game-screen, end-screen, match-setup, +line-win, +quiz-capture-cell, +agree-disagree-bluff, +no-win-by-error, +majority-fallback-win, +secret-square-bonus, +sudden-death-tiebreak, +round-wins-match, +bonus-round, +champion-streak]
@@ -29,7 +29,7 @@ date: 2026-11-23
 # Hollywood Squares — хрестики-нулики, де клітину не ставиш, а виграєш: погодься чи заперечи відповідь знаменитості
 
 ## Суть
-Американське телешоу (NBC з 1966, ведучий Peter Marshall; відродження 1986, 1998, 2025): дев'ять знаменитостей сидять у «будиночку» 3×3, двоє учасників грають за X і O. Учасник обирає знаменитість, та відповідає на питання ведучого (часто спершу жартом-«zinger»; чи навмисно хибно — (?)), а учасник лише каже «згоден» чи «не згоден». Вгадав — клітина його; помилився — клітина супернику, **крім** випадку, коли це дало б супернику перемогу. Ядро: тактика хрестиків-нуликів, де кожен хід — ставка на те, чи блефує знаменитість.
+Американське телешоу (NBC з 1966, ведучий Peter Marshall; відродження 1986, 1998, 2025): дев'ять знаменитостей сидять у «будиночку» 3×3, двоє учасників грають за X і O. Учасник обирає знаменитість, та відповідає на питання ведучого (часто спершу жартом-«zinger»; іноді навмисно хибно), а учасник лише каже «згоден» чи «не згоден». Вгадав — клітина його; помилився — клітина супернику, **крім** випадку, коли це дало б супернику перемогу. Ядро: тактика хрестиків-нуликів, де кожен хід — ставка на те, чи блефує знаменитість.
 
 ## Поле і час
 - Поле 3×3 (тик-так-то): 8 ліній — 3 ряди, 3 стовпці, 2 діагоналі; центр — найсильніша клітина (у шоу там постійна зірка: Paul Lynde, Joan Rivers, Whoopi Goldberg, Martin Mull).
@@ -42,7 +42,7 @@ date: 2026-11-23
 |---|---|---|---|
 | Учасник X / O | player | символ, гроші, виграні ігри | обирає клітину, погоджується чи заперечує |
 | Клітина-знаменитість | zone | власник: нічий / X / O | дає питання; захоплюється за правильну оцінку відповіді |
-| Знаменитість | neutral | — | відповідає на питання, часто спершу жартом; блеф — (?) |
+| Знаменитість | neutral | — | відповідає на питання, часто спершу жартом; може блефувати |
 | Центральна клітина | zone | постійна зірка | як інші, але входить у 4 лінії |
 | Ведучий | neutral | — | читає питання й називає правильну відповідь |
 | Secret Square | zone | випадкова клітина, видна лише глядачам | правильна оцінка в ній дає бонусний приз |
@@ -51,11 +51,11 @@ date: 2026-11-23
 - КОЛИ `game_start` → ТО `custom: «випадково обрано Secret Square — відомий лише глядачам»` (денна версія; у CBS-відродженні зірку оголошують перед раундом 1).
 - КОЛИ `input(choose square)` → ЯКЩО `turn_of(side)` and `free(square)` → ТО `custom: «ведучий ставить питання знаменитості в клітині, та відповідає»`.
 - КОЛИ `input(agree | disagree)` → ЯКЩО `custom: «оцінка правильна»` → ТО `set_side(square, side)`.
-- КОЛИ `input(agree | disagree)` → ЯКЩО `custom: «оцінка хибна»` and `not custom: «клітина дала б супернику три в ряд»` → ТО `set_side(square, opponent)`.
-- КОЛИ `input(agree | disagree)` → ЯКЩО `custom: «оцінка хибна»` and `custom: «клітина дала б супернику перемогу»` → ТО `custom: «клітина лишається вільною — суперник має заробити її сам»`.
+- КОЛИ `input(agree | disagree)` → ЯКЩО `custom: «оцінка хибна»` and `not custom: «клітина дала б супернику перемогу»` → ТО `set_side(square, opponent)`.
+- КОЛИ `input(agree | disagree)` → ЯКЩО `custom: «оцінка хибна»` and `custom: «клітина дала б супернику перемогу»` → ТО `custom: «клітина лишається вільною, хід переходить супернику»`.
 - КОЛИ `after(set_side)` → ТО `end_turn` (ходи чергуються).
 - КОЛИ `after(set_side)` → ЯКЩО `pattern(line(3))` → ТО `win` гри, `score(+ставка гри)`.
-- КОЛИ `custom: «три в ряд неможливі ні для кого»` → ЯКЩО `count(own squares, >=, 5)` → ТО `win` гри.
+- КОЛИ `custom: «три в ряд неможливі ні для кого»` → ЯКЩО `count(own squares, >=, 5)` → ТО `win` гри. У настільному виданні Hasbro п’ята клітина одразу дає перемогу.
 - КОЛИ `input(choose square)` → ЯКЩО `custom: «це Secret Square»` and `custom: «оцінка правильна»` → ТО `give(player, prize package)`.
 - КОЛИ `timer` (кінець ефірного часу) → ЯКЩО `custom: «гра не завершена»` → ТО `score(+сума за кожну свою клітину)` (1986: $100 за клітину).
 - КОЛИ `custom: «рівний рахунок наприкінці»` → ТО `custom: «одне sudden-death питання»` (з 1986; у 1998 право відповісти чи передати — тому, хто має більше ігор / клітин / виграв останню гру).
@@ -86,7 +86,7 @@ date: 2026-11-23
 - Хрестики-нулики — [../chess-abstract/line-games.md](../chess-abstract/line-games.md): та сама дошка, але клітину ставиш, а не виграєш.
 - [blockbusters.md](blockbusters.md) — вікторина на гекс-полі, де клітину захоплює правильна відповідь, а мета — шлях між краями (як Hex).
 - [bingo.md](bingo.md) — лінія на сітці як перемога; [codenames.md](codenames.md) — командна гра на сітці 5×5 зі словами.
-- Версії шоу: 1966–1981 (Marshall), 1983–1984 «Match Game–Hollywood Squares Hour» (multiple-choice / true-false), 1986–1989 (Davidson), 1998–2004 (Bergeron), Hip Hop Squares (2012, 2017–2019 — знаменитості грають за глядача), Nashville Squares (2019), Celebrity Squares (2023–2024), CBS (з 2025, ставки $1000 / $2500 / $5000 за раунд).
+- Версії шоу: 1966–1981 (Marshall), 1983–1984 «Match Game–Hollywood Squares Hour» (multiple-choice / true-false; тут помилка могла віддати супернику виграшну клітину), 1986–1989 (Davidson), 1998–2004 (Bergeron), Hip Hop Squares (2012, 2017–2019 — знаменитості грають за глядача), Nashville Squares (2019), Celebrity Squares (2023–2024), CBS (з 2025, ставки $1000 / $2500 / $5000 за раунд).
 - **Осі варіацій:** як здобути клітину (поставити / відповісти самому / оцінити чужу відповідь) · помилка (нічого / клітина супернику / супернику, але не виграшна) · запасна перемога (нема / 5 клітин) · прихована клітина з бонусом (Secret Square) · поле (3×3 / гекс-шлях Blockbusters).
 
 ## Цікавинки для курсу
@@ -103,7 +103,7 @@ date: 2026-11-23
   - `+line-win`, `+quiz-capture-cell`, `+round-wins-match`, `+bonus-round`, `+champion-streak` — уже пропоновані корпусом (N-in-a-row, Blockbusters).
   - `+agree-disagree-bluff` «Хід — оцінити чужу відповідь: згоден / не згоден; відповідач може блефувати» · game-logic/opponent · ☘️.
   - `+no-win-by-error` «Помилка віддає клітину супернику, але не виграшну — її він має заробити сам» · game-logic/opponent · 🌳.
-  - `+majority-fallback-win` «Якщо лінія неможлива — перемагає той, хто має ≥ 5 клітин» · game-logic/win · ☘️.
+  - `+majority-fallback-win` «Перемога за п’ятьма клітинами» · game-logic/win · ☘️.
   - `+secret-square-bonus` «Прихована від гравців клітина з бонусним призом» · game-logic/score · ☘️.
   - `+sudden-death-tiebreak` «Одне питання вирішує нічию» · game-logic/opponent · ☘️.
 
@@ -119,10 +119,9 @@ date: 2026-11-23
 ## Джерела
 - ⭐ [Wikipedia: Hollywood Squares](https://en.wikipedia.org/wiki/Hollywood_Squares) — правила (agree / disagree, «unless doing so would result in an automatic win for the opponent», 5 клітин), Secret Square, гроші й тайбрейки версій 1966 / 1986 / 1998 / 2025, бонусні раунди, спінофи, настільні видання, відеоігри (GameTek 1988, Tiger 1999, Ludia 2010, PS3 2011).
 - [Wikipedia: Tic-tac-toe](https://en.wikipedia.org/wiki/Tic-tac-toe) — база: 8 ліній, центр.
-- YouTube: пошук «hollywood squares full episode».
+- [Hasbro: правила настільної гри](https://www.hasbro.com/common/instruct/HollywoodSquares.PDF) — п’ята клітина та виняток для помилки суперника.
 
 ## Непевне
-- (?) Чи учасник, що помилився «у виграшну клітину» суперника, все одно передає хід — Wikipedia каже лише, що клітину «must be earned».
 - (?) Як саме виглядають і що вміють відеоігри GameTek / Ludia (вікна, AI-суперник) — не бачив; вікна вище — «(цифрова версія)» за логікою шоу.
 - (?) Чи правило «5 клітин» діяло в усіх версіях, чи лише в частині — Wikipedia подає його як загальне.
-- (?) Частота блефу знаменитостей: відомо, що жарт-«zinger» звичний, а навмисно хибні відповіді — з памʼяті про формат.
+- (?) Як часто знаменитості користувалися запропонованими блефами.

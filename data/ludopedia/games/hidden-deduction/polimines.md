@@ -13,7 +13,7 @@ axes:
   random: none
   goal: state
 year: 2022
-platforms: [PC (Windows, macOS, Linux), Switch]
+platforms: [PC (Windows, macOS, Linux), Switch, Xbox, PS4, PS5]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/2328730/", best: true, note: "Polimines 2: 60 ручних рівнів різної форми, без вгадувань, без таймерів"}
   - {kind: steam, url: "https://store.steampowered.com/app/1892790/", note: "Polimines (1): 30 рівнів, 29.03.2022"}
@@ -22,7 +22,7 @@ links:
   - {kind: other, url: "https://steamcommunity.com/app/2328730/reviews/?browsefilter=toprated", note: "огляди P2: лічильник помилок, нотатки малюванням"}
   - {kind: other, url: "https://steamcommunity.com/app/1892790/reviews/?browsefilter=toprated", note: "огляди P1: інверсія кнопок, що відміняється"}
   - {kind: other, url: "https://ec.nintendo.com/AU/en/titles/70010000083615", note: "Polimines Deluxe (Switch), 90 рівнів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Polimines+2+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.thexboxhub.com/polimines-deluxe-review/", note: "Огляд Polimines Deluxe з описом обох ігор"}
 stage: v1
 coverage: 55
 mechanics: [cell-click, run-length-clues, neighbor-count-clue, satisfy-constraints, completion-detection, level-bank, sequential-levels, hover-highlight, theme-select, achievements-window, game-screen, +clue-gaps-break-line, +hidden-clue-under-safe, +mistake-counter, +invert-buttons, +free-draw-notes]
@@ -51,7 +51,7 @@ date: 2026-11-09
 | Число сапера | mark | n | бомб серед 8 сусідів (діагоналі теж) |
 | Підказка лінії | zone | послідовність довжин | блоки бомб підряд у відрізку лінії |
 | Розрив поля | static | — | обриває дію підказки лінії |
-| «?» | mark | — | зʼявляється в пізніших рівнях; правило не встановлено (?) |
+| «?» | mark | — | у P2 — група суміжних мін невідомої довжини; для підказки в обох напрямках довжини можуть відрізнятися |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(mark_bomb, c)` → ЯКЩО `custom: «c — бомба»` → ТО `mark(c, bomb)`, `counter(bombs_left, -1)` (?).
@@ -84,7 +84,7 @@ date: 2026-11-09
 - `localization`: EN, ES (P2 — з озвученням).
 
 ## Варіації й родичі
-- Polimines (2022, 30 рівнів) → Polimines 2 (2023, 60 рівнів, нові механіки, більші поля) → Polimines Deluxe (Switch, 90 рівнів — імовірно обидві разом (?)).
+- Polimines (2022, 30 рівнів) → Polimines 2 (2023, 60 рівнів, нові механіки, більші поля) → Polimines Deluxe (Switch, 90 рівнів — обидві попередні гри разом).
 - Родичі: [lizzi-crossing](lizzi-crossing.md) (та сама пара нонограма+сапер, але з героєм і генератором), [sudo-sweep](sudo-sweep.md) (сапер у парі з судоку), [hexcells](hexcells.md) і [tametsi](tametsi.md) (лінійні підказки-кількості), [14-minesweeper-variants](14-minesweeper-variants.md) (правило-варіант «довжини блоків»).
 - Нонограма без сапера — `pencil-logic/nonogram.md`.
 - Осі варіацій: **лінійна підказка** кількість (Hexcells) / довжини блоків (Polimines) / сума; **число в клітині** немає / сапер-8; **форма поля** прямокутник / довільна з розривами; **помилка** лічильник / смерть.
@@ -118,8 +118,7 @@ date: 2026-11-09
 - [Molter Games](https://moltergames.com/) · [Nintendo eShop: Polimines Deluxe](https://ec.nintendo.com/AU/en/titles/70010000083615) — 90 рівнів.
 
 ## Непевне
-- (?) Що робить «?» (P1 пізні рівні; у P2 «?» застосовується в обидва боки — огляд), і які саме «нові механіки» додає P2.
+- (?) Точне правило «?» пізніх рівнів P1 та повний перелік нових механік P2.
 - (?) Чи є лічильник лишених бомб; чи помилкова відповідь лишає клітину закритою.
 - (?) Розміщення підказок усередині поля (у розривах) — з одного огляду.
-- (?) Deluxe = P1 + P2 — висновок з кількості рівнів (30+60=90).
 - (?) Вигляд меню, вибір рівня, екран кінця рівня — не бачив.

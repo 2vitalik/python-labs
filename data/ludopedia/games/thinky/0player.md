@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://github.com/al13n321/0.5players", note: "фанатська інтерактивна версія з кодом (спойлери): плитки, зварка, дроти, кола, тригери, барʼєри"}
   - {kind: other, url: "https://raymondliu777.github.io/0Player/", note: "фанатський веб-«редактор картинки»: тягати блоки, перемикати дроти, групувати — без механік"}
   - {kind: other, url: "https://caveadventure.itch.io/0player/devlog/1003841/transplants", note: "девлог: серце в Hedge Maze, рівні river / change / trap / live, матеріал дверей-воріт"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=0PLAYER+caveadventure", note: "пошук; проходження"}
+  - {kind: other, url: "https://thinkygames.com/games/0player/", note: "Огляд формату гри та зображення головоломок"}
 stage: v1
 coverage: 45
 mechanics: [cell-click, move-4dir, keyboard-controls, push-object, impassable-cells, multi-cell-size, stick-together, button-toggle, connectivity-check, pipe-connectors, +static-image-game, +rule-discovery, +hidden-rule-induction, +self-confirming-solutions, +push-chain, +closed-loop-power, +power-grid, +capacitor-cell, +conductive-tile, +donut-loop, +crossing-pipe, +retractable-blocker, +weld-cut-by-barrier, +mid-move-contact, +hint-reveal, +completion-tiers, +secret-area, +external-level-editor]
@@ -60,7 +60,7 @@ date: 2026-11-19
 | Тригер | switch | живлення | без живлення — його барʼєри закриті, під живленням — відкриті; плитки на нього не заходять |
 | Барʼєр (висувна стінка на ребрі) | gate | закритий / відкритий | блокує рух і дроти через ребро; закриваючись, розрізає зварку |
 | Серце | zone | світиться / ні | мета-ціль регіону: засвітити (?) |
-| Квітки MOONFLOWER · SUNFLOWER · STARFLOWER | — | — | ступені проходження (?) |
+| Квітки MOONFLOWER · SUNFLOWER · STARFLOWER | — | — | умови розшифровують гравці; STARFLOWER є в неофіційному списку |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 Усі речення — реконструкція з фан-версії 0.5players; у грі правила ніде не записані.
@@ -77,7 +77,7 @@ date: 2026-11-19
 - КОЛИ `after(set_state(barrier, open))` → ТО `trigger(power_update)` — каскад: відкритий барʼєр зʼєднує новий дріт, той відкриває наступний барʼєр.
 - КОЛИ `phase_start(slide_step)` → ТО `custom: «живлення рахується і в проміжних положеннях: зсунутий на ширину дроту ще зʼєднаний, край плитки на чверті ходу торкається кола»` (?).
 - КОЛИ `custom: «серце в мережі під живленням»` → ТО `set_state(heart, lit)` (?).
-- Перемога: засвітити серця; ступені MOONFLOWER / SUNFLOWER / STARFLOWER (?). · Поразка: нема; гра нічого не підтверджує. · Рахунку нема.
+- Перемога: засвітити серця; гравці згадують MOONFLOWER і SUNFLOWER; STARFLOWER є в неофіційному списку досягнень. · Поразка: нема; гра нічого не підтверджує. · Рахунку нема.
 
 ## Керування і ввід
 - Самої гри не керуєш: на картинці, за коментарями, в кутку намальовано інструкцію «миша + стрілки» — клік виділяє плитку, стрілки зсувають.
@@ -85,7 +85,7 @@ date: 2026-11-19
 - Фан-версія 0.5players: клік — виділити, WASD / стрілки — зсув, драг плитки мишею, Z / X — undo / redo, макроси Ctrl+цифра.
 
 ## Вікна, меню, HUD
-- `game-screen` — сама картинка світу; HUD нема.
+- `game-screen` — сама картинка світу (є версія у PNG); HUD нема.
 - `custom-window` — папка підказок із зображеннями, що пояснюють механіки щораз докладніше; текстовий файл «що це за гра» (девлог Communication improvements).
 - (цифрова версія) у фан-клієнті: камера з панорамою й зумом, `selection-highlight` виділеної групи, `editor-window` за F10 з палітрою плиток і підлог, запис / відтворення макросів.
 
@@ -138,5 +138,5 @@ date: 2026-11-19
 - (?) Що саме роблять серця й квітки і як рахуються ступені MOONFLOWER / SUNFLOWER / STARFLOWER.
 - (?) Чи можна в оригіналі рухати будь-яку плитку, чи лише певні (у фан-версії — будь-яку).
 - (?) Кольори плиток: у фан-коді на правила не впливають — можливо, лише позначають регіони.
-- (?) Формат файла (PNG чи WebP) і кількість пазлів — у джерелах різняться або не названі.
+- (?) Кількість пазлів.
 - (?) Підсумок пошуку цитує текст гри: механіки сумісні з цифровою інтерактивною грою, а пазли зроблені під нерухомий носій; на відкритих сторінках цього речення не бачив.

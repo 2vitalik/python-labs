@@ -15,12 +15,12 @@ axes:
 year: null
 platforms: [paper, web]
 links:
-  - {kind: other, url: "https://www.janko.at/Raetsel/Maeander/index.htm", best: true, note: "Janko: правила DE/EN, приклад 6×6 з розвʼязком (картинки), автор Okan Özelmas, 40 пазлів, назви Schlingerpfad / Vabyrinth"}
+  - {kind: other, url: "https://www.janko.at/Raetsel/Maeander/index.htm", note: "Janko: правила DE/EN, приклад 6×6 з розвʼязком (картинки), автор Okan Özelmas, 40 пазлів, назви Schlingerpfad / Vabyrinth"}
   - {kind: other, url: "https://www.janko.at/Raetsel/Maeander/Beispiel.htm", note: "Janko: покроковий розбір прикладу (гирло «//», поворот на 90°, ширина)"}
-  - {kind: play, url: "https://www.janko.at/Raetsel/Maeander/001.a.htm", note: "applet Janko (MeanderingPath.js), пазл 3×3; у коді — розвʼязок символами / і \\"}
+  - {kind: play, best: true, url: "https://www.janko.at/Raetsel/Maeander/001.a.htm", note: "applet Janko (MeanderingPath.js), пазл 3×3; у коді — розвʼязок символами / і \\"}
   - {kind: other, url: "http://wiki.logic-masters.de/index.php?title=Schlingerpfad/de", note: "Puzzle-Wiki logic-masters: Vabyrinth — правила DE (одна ширина, усі риски — стіни)"}
   - {kind: other, url: "https://wiki.logic-masters.de/index.php?title=Vabyrinth/en", note: "Puzzle-Wiki: правила EN, автор Okan Özelmas (Туреччина)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=vabyrinth+puzzle", note: "пошук; відео не шукав"}
+  - {kind: other, url: "https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=0001G5&print=true", note: "Vabyrinth із правилами, опублікований у липні 2012 року"}
 stage: v1
 coverage: 50
 mechanics: [markup-validity, completion-detection, satisfy-constraints, connectivity-check, cell-click, keyboard-controls, conflict-highlight, level-bank, level-rating, puzzle-select, save-game, undo-redo, replay, +outside-clues, +half-cell-triangles, +constant-width-path, +hint-reveal, +cell-coloring]
@@ -32,7 +32,7 @@ date: 2026-11-09
 # Mäander (Vabyrinth) — намалюй діагоналями в клітинках береги однієї річки сталої ширини від краю до краю
 
 ## Суть
-Гравець ставить у деякі клітинки діагональ «/» або «\» — це шматки берега. Разом вони мають утворити одну річку (шлях), що починається й закінчується на краю поля, ніде не розгалужується і всюди однаково широка — рівно одна клітинка. Ззовні кожного рядка й стовпця дано два числа: скільки в ньому «\» і скільки «/». Незвичне: шлях не з клітинок, а з напівклітинок, і його треба вивести лише з лічильників напрямків діагоналей.
+Гравець ставить у деякі клітинки діагональ «/» або «\» — це шматки берега. Разом вони мають утворити одну річку (шлях), що починається й закінчується на краю поля, ніде не розгалужується і всюди однаково широка. Ззовні кожного рядка й стовпця дано два числа: скільки в ньому «\» і скільки «/». Незвичне: шлях не з клітинок, а з напівклітинок, і його треба вивести лише з лічильників напрямків діагоналей.
 
 ## Поле і час
 - Квадратна сітка; на Janko 3×3, 4×4, 5×5, 6×6, 8×8, 10×10.
@@ -48,7 +48,7 @@ date: 2026-11-09
 | Клітинка | terrain | порожня / «/» / «\» | щонайбільше одна діагональ |
 | Відрізок «\» | mark | — | шматок берега; рахується першим числом рядка й стовпця |
 | Відрізок «/» | mark | — | шматок берега; рахується другим числом |
-| Річка | zone | область з напівклітинок | одна, звʼязна, без розгалужень, ширина 1 клітинка |
+| Річка | zone | область з напівклітинок | одна, звʼязна, без розгалужень, ширина стала |
 | Гирло | zone | одиничне ребро рамки | рівно два: початок і кінець річки |
 | Суходіл | zone | решта поля | не торкається річки інакше, ніж через берег |
 | Пара чисел рядка / стовпця | static | (к-сть «\», к-сть «/») | лічильники діагоналей лінії |
@@ -119,16 +119,16 @@ date: 2026-11-09
 - `+card:constant-width-path` — див. мапу.
 
 ## Джерела
-- ⭐ [Janko: Mäander](https://www.janko.at/Raetsel/Maeander/index.htm) — правила DE/EN, картинки прикладу й розвʼязку 6×6 (лічильники перевірив), автор Okan Özelmas, 40 пазлів, інші назви.
+- [Janko: Mäander](https://www.janko.at/Raetsel/Maeander/index.htm) — правила DE/EN, картинки прикладу й розвʼязку 6×6 (лічильники перевірив), автор Okan Özelmas, 40 пазлів, інші назви.
 - [Janko: Beispiel](https://www.janko.at/Raetsel/Maeander/Beispiel.htm) — 7 кроків розбору: гирло «//», поворот на 90°, ширина, зсув.
-- [Janko: Mäander Nr. 1](https://www.janko.at/Raetsel/Maeander/001.a.htm) — дані 3×3 (розвʼязок символами), applet MeanderingPath.js.
+- ⭐ [Janko: Mäander Nr. 1](https://www.janko.at/Raetsel/Maeander/001.a.htm) — дані 3×3 (розвʼязок символами), applet MeanderingPath.js.
 - [Puzzle-Wiki: Schlingerpfad / Vabyrinth (DE)](http://wiki.logic-masters.de/index.php?title=Schlingerpfad/de) — «один вхід і один вихід», «без розгалужень», «стала ширина», «усі риски — стіни».
 - [Puzzle-Wiki: Vabyrinth (EN)](https://wiki.logic-masters.de/index.php?title=Vabyrinth/en) — те саме англійською, автор.
-- YouTube: пошук «vabyrinth puzzle».
+- [Vabyrinth із правилами, опублікований у липні 2012 року](https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=0001G5&print=true).
 
 ## Непевне
 - (?) Точна геометрія «ширини 1» і чи може річка торкатись себе в точці — правила не уточнюють; опис шпильок і точок з 3–4 відрізками — мій розбір однієї картинки.
 - (?) Розмітка клавіш у Bedienung суперечлива (`,` і `.` призначені двом символам) — переписав як є.
-- (?) Рік винаходу й номер журналу з датою — не знайшов; «Akıl Oyunları Nr. 77» — лише зі слів Janko.
+- (?) Точний рік винаходу невідомий; задачу цього жанру опубліковано щонайпізніше 12 липня 2012 року; «Akıl Oyunları Nr. 77» — лише зі слів Janko.
 - (?) Розміри пазлів 11–40 (позначка «~050» в індексі) — не зрозумів.
 - (?) Чи всі пазли Janko мають два числа на лінію — бачив лише приклад.

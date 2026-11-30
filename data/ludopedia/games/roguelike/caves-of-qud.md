@@ -25,7 +25,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Caves_of_Qud", note: "історія, early access 2015, 1.0 у 2024"}
   - {kind: official, url: "http://www.cavesofqud.com/"}
   - {kind: steam, url: "https://store.steampowered.com/app/333640/Caves_of_Qud/"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=caves+of+qud+liquids+fire+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://gamerofpassion.com/caves-of-qud-beginner-guide-spoiler-free/", note: "Огляд ігрових систем для початківців"}
 stage: v1
 coverage: 55
 mechanics: [move-8dir, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, dungeon-generation, chase-bfs, floor-types, environment-death, temporary-modes, round-currency, shop-catalog, player-death, save-autosave, checkpoint, console-render, gui-render, cell-click, interaction-table, cell-transform, +permadeath, +hunger-clock, +item-identification, +fire-spread, +gas-diffusion, +liquid-volume, +liquid-mixing, +temperature-field, +electric-arc, +mutation-tree, +cybernetic-slots, +faction-reputation, +world-map-travel, +procedural-history, +legendary-variant, +dig-walls, +rewind-checkpoint, +auto-explore, +tinkering-craft]
@@ -40,10 +40,10 @@ date: 2026-11-02
 Мутант або «чистий» людина (True Kin) мандрує постапокаліптичним світом-сіткою з екранів-зон, бʼється, торгує водою, виконує квести й копає вглиб. Ядро для корпусу — **клітинна фізика**: рідини вимірюються в драмах, розливаються, змішуються й випаровуються; кожен обʼєкт має температуру з порогами займання/замерзання; електрика стрибає по провідних сусідах і віддає перевагу калюжам. Мутації й кібернетика — це не числові бонуси, а **зміни правил** (проходити крізь стіни, копати, відмотати час). Фракції памʼятають, що ти зробив, і через репутацію міняють, хто ворог.
 
 ## Поле і час
-- **Зона** — один екран 80×25 клітин (?) (класичний розмір консолі); зони стикуються краями. **Парасанг** — 3×3 зони = одна клітина карти світу; карта світу — 80×25 парасангів (вікі). Під кожною зоною — шари вглиб («many, many layers downward»), тож `field: layers`.
+- **Зона** — один екран 80×25 клітин (класичний розмір консолі); зони стикуються краями. **Парасанг** — 3×3 зони = одна клітина карти світу; карта світу — 80×25 парасангів (вікі). Під кожною зоною — шари вглиб («many, many layers downward»), тож `field: layers`.
 - Карта світу — окремий режим: крок по ній коштує 300–900 ходів за типом місцевості; шанс «загубитись» 12 % (10 % у соляних дюнах) кидає в зону, яку перетинаєш.
 - Клітина має шари: місцевість (підлога/стіна з матеріалом) · рідина з обʼємом і сумішшю · обʼєкти/предмети · істота · газ (?).
-- Час покроковий з енергією: швидкість (Quickness) визначає, як часто ходить істота (?); температура кожного обʼєкта дрейфує до навколишньої щоходу.
+- Час покроковий з енергією: Quickness визначає частоту дій; за Quickness 100 і Movement Speed 100 істота робить один звичайний крок за хід; температура кожного обʼєкта дрейфує до навколишньої щоходу.
 - Видимість — поле зору й освітлення (`info: hidden`); поверхня частково рукотворна, решта й підземелля — генеровані (`random: both`).
 
 ## Сутності
@@ -89,7 +89,7 @@ date: 2026-11-02
 - КОЛИ `died(legendary)` від гравця → ТО `reputation(faction_that_hates, +)`, `reputation(faction_that_loves, −)`.
 - КОЛИ `reputation(faction, op, n)`: ≤ −600 усі ворожі · −599..−250 нападають агресивні · −249..249 нейтрально · 250..599 агресивні не нападають, пускають у святині · ≥ 600 «свій».
 - КОЛИ `counter(thirst|hunger, >, t)` → ТО `custom: «штрафи → шкода»` (?).
-- КОЛИ `hp_zero(player)` → ТО `lose` (Classic); у Roleplay — повернення до точки збереження в поселенні (?).
+- КОЛИ `hp_zero(player)` → ТО `lose` (Classic); у Roleplay — повернення до точки збереження в поселенні.
 - Перемога: сюжетна лінія має фінал, але гра відкрита (`goal: state` умовно). Поразка: смерть (permadeath у Classic). Рахунок: очки забігу в «Tombstone»/хроніці (?).
 
 ## Керування і ввід
@@ -110,7 +110,8 @@ date: 2026-11-02
 - `mode-select` — Classic / Roleplay / Wander / Daily (?); `end-screen` — надгробок з хронікою; `settings-window`, `main-menu`.
 
 ## Фічі поза полем
-- `permadeath` (Classic), `mode-roleplay` — чекпоінти в поселеннях (?), Wander — без XP за вбивства (?), `mode-daily` (?).
+- Ранній доступ вийшов 15 липня 2015 року, версія 1.0 — 5 грудня 2024 року.
+- `permadeath` (Classic), `mode-roleplay` — чекпоінти в поселеннях, Wander — чекпоінти й переважно нейтральні істоти, `mode-daily` (?).
 - `auto-explore`, `travel`, `autosave`; `seed-input` (?).
 - Процедурна історія: 5 султанів, біографії й реліквії сіл генеруються щозабігу, джерела можуть суперечити (WP).
 - `mod-support` (XML-моди) (?), тайлсет і ASCII-режим (`theme-select`).
@@ -168,8 +169,7 @@ date: 2026-11-02
 - [Wikipedia](https://en.wikipedia.org/wiki/Caves_of_Qud) · [Офіційний сайт](http://www.cavesofqud.com/) · [Steam](https://store.steampowered.com/app/333640/Caves_of_Qud/).
 
 ## Непевне
-- (?) Розмір зони 80×25 клітин — класичний, у прочитаних сторінках прямо не названо (вікі дає 80×25 для карти світу в парасангах).
 - (?) Механіка поширення вогню на сусідів (трава, олія) — вікі-сторінки Temperature/Burning про неї мовчать; описано з памʼяті.
-- (?) Енергетична система ходу (Quickness 100 = норма), гази, голод/спрага і їх штрафи — з памʼяті/RogueBasin коротко.
-- (?) Режими Classic/Roleplay/Wander/Daily і їх точні правила; Tinkering-вікно; клік-автошлях — з памʼяті.
-- (?) Рік у шапці — early access 2015; розробка з 2007, 1.0 — 5 грудня 2024.
+- (?) Гази, голод/спрага і їх штрафи — з памʼяті/RogueBasin коротко.
+- (?) Правила Daily та облік досвіду у Wander; Tinkering-вікно; клік-автошлях — з памʼяті.
+- (?) Рік початку розробки.

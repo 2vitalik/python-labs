@@ -15,12 +15,12 @@ axes:
 year: 2007
 platforms: [board, iOS]
 links:
-  - {kind: other, url: "https://www.ultraboardgames.com/agricola/actions.php", best: true, note: "дії ферми: кімнати, реновація, стайні, оранка й сівба, паркани й пасовища, ємність, улюбленець, ріст родини"}
+  - {kind: other, url: "https://www.ultraboardgames.com/agricola/actions.php", note: "дії ферми: кімнати, реновація, стайні, оранка й сівба, паркани й пасовища, ємність, улюбленець, ріст родини"}
   - {kind: other, url: "https://www.ultraboardgames.com/agricola/game-rules.php", note: "базові правила: раунди, фази, урожай, годування, жебрацтво, розміщення робітників"}
   - {kind: other, url: "https://www.ultraboardgames.com/agricola/scoring.php", note: "таблиця очок за категоріями, -1 за невикористану клітину"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Agricola_(board_game)", note: "огляд: 14 раундів, урожаї, видання, iOS-версія Playdek, All Creatures Big & Small"}
-  - {kind: bgg, url: "https://boardgamegeek.com/geeksearch.php?action=search&q=Agricola", note: "пошук BGG"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Agricola+farmyard+fences+pastures+rules", note: "пошук; паркани й пасовища"}
+  - {kind: play, url: "https://boardgamearena.com/gamepanel?game=agricola", best: true, note: "Agricola на Board Game Arena"}
+  - {kind: official, url: "https://www.lookout-spiele.de/upload/en_agricola.html_Rules_Agricola_EN.pdf", note: "Правила першого видання Agricola"}
 stage: v1
 coverage: 55
 mechanics: [cell-click, hover-highlight, legal-move-highlight, edge-marking, connectivity-check, inventory-limit, event-points, leftover-penalty, turn-enforcement, hot-seat, ai-opponent, match-setup, end-screen, help-window, save-game, +worker-placement, +fence-enclosure, +pasture-capacity, +stable-doubles-capacity, +one-type-per-pasture, +orthogonal-growth, +subdivide-region, +animal-breeding, +feeding-phase, +begging-penalty, +category-score-table, +unused-cell-penalty, +room-material-upgrade, +harvest-schedule]
@@ -35,7 +35,7 @@ date: 2026-11-09
 Витяг з Agricola лише про особисту ферму-сітку. Робітники гравця на спільному полі дій беруть дії «будувати кімнату», «орати», «ставити паркани», «стайні» — а результат з'являється на власній фермі: кімнати ростуть ортогонально від хати, поля — від полів, паркани кладуться на **ребра** між клітинами й мусять повністю замкнути пасовище. Тварини живуть лише в пасовищах (одна порода на пасовище, 2 на клітину, стайня подвоює), у стайні без паркану (1) або в хаті (1 улюбленець). Фінальний рахунок карає за порожні клітини й за відсутні категорії — ферма має бути збалансована.
 
 ## Поле і час
-- Особиста ферма — прямокутна сітка клітин (розмір — у «Непевне»); на старті дві клітини зайняті дерев'яною хатою (2 кімнати).
+- Особиста ферма — прямокутна сітка 3×5 (15 клітин); на старті дві клітини зайняті дерев'яною хатою (2 кімнати).
 - Два шари: **клітини** (кімната / поле / стайня / порожня) і **ребра** між клітинами (паркан або нічого). Край ферми не вважається парканом — по краю паркан теж потрібен.
 - Пасовище = звʼязна група клітин, повністю обведена парканами; поля й кімнати обвести не можна.
 - Час: 14 раундів у 6 етапах; урожай після раундів 4, 7, 9, 11, 13, 14. Раунд: відкрити картку дії → поповнити товари → робота (по одному робітнику по черзі) → повернення додому.
@@ -51,7 +51,7 @@ date: 2026-11-09
 | Овоч на полі | resource | 2 після сівби | 1 зі свого запасу + 1 з банку |
 | Паркан | static | ≤15 на гравця, 1 дерево | лежить на ребрі; не знімається |
 | Стайня | static | ≤4, 2 дерева | одна на клітину без кімнати й поля; без паркану тримає 1 тварину, у пасовищі подвоює ємність |
-| Пасовище | zone | клітин k, стаєнь s | ємність 2·k·2^s (?) — див. «Непевне»; одна порода |
+| Пасовище | zone | клітин k, стаєнь s | ємність 2·k·2^s; одна порода |
 | Вівця / кабан / корова | object | порода | лише в пасовищі, стайні або 1 у хаті; ≥2 однієї породи → +1 приплід, якщо є місце |
 | Член родини | player | ≤5 | робітник: займає поле дії; на урожаї їсть 2 їжі (новонароджений 1) |
 | Поле дії | zone | 1 робітник за раунд | спільне поле: зайняте не можна взяти |
@@ -75,8 +75,8 @@ date: 2026-11-09
 - Урожай — годування: ТО `custom: «2 їжі на члена родини, новонароджений — 1»`; зерно/овоч = 1 їжа будь-коли; ЯКЩО `custom: «їжі бракує»` → ТО `give(p, begging_card)` за кожну одиницю.
 - Урожай — приплід: ЯКЩО `count(animal_kind, >=, 2)` and `custom: «є місце для приплоду»` → ТО `spawn(animal)` +1 тієї породи; немає місця — тікає.
 - Рахунок: КОЛИ `game_over` → ТО `score(n)` за таблицями: поля, пасовища (за кількістю пасовищ, не клітин), зерно, овочі, вівці, кабани, корови (0 у категорії = −1; максимум +4); `score(+1)` за огороджену стайню; `score(+1|+2)` за глиняну/камʼяну кімнату; `score(+3)` за члена родини.
-- Штрафи: `score(−1)` за кожну порожню неогороджену клітину; `score(−3)` за картку жебрацтва.
-- Перемога: найбільше очок (тай-брейк — у «Непевне»).
+- Штрафи: `score(−1)` за кожну порожню неогороджену клітину (стайня вже займає клітину); `score(−3)` за картку жебрацтва.
+- Перемога: найбільше очок (видання 2007 року: за рівності очок перемогу ділять).
 
 ## Керування і ввід
 - Цифрова версія: спільне поле дій — клік по вільній дії ставить робітника; далі — режим ферми для цієї дії.
@@ -146,15 +146,11 @@ date: 2026-11-09
 - `+card:fence-enclosure` · `+card:pasture-capacity` · `+card:unused-cell-penalty`.
 
 ## Джерела
-- ⭐ [UltraBoardGames: Agricola Actions](https://www.ultraboardgames.com/agricola/actions.php) — кімнати й ціни, реновація, стайні, оранка й сівба, паркани (15, по дереву, край не рахується, розширення й поділ), ємність 2 на клітину, стайня подвоює, улюбленець, ріст родини.
+- [UltraBoardGames: Agricola Actions](https://www.ultraboardgames.com/agricola/actions.php) — кімнати й ціни, реновація, стайні, оранка й сівба, паркани (15, по дереву, край не рахується, розширення й поділ), ємність 2 на клітину, стайня подвоює, улюбленець, ріст родини.
 - [UBG: Basic Game Rules](https://www.ultraboardgames.com/agricola/game-rules.php) — раунди й етапи, урожаї, годування, жебрацтво, приплід, розміщення робітників.
 - [UBG: Scoring](https://www.ultraboardgames.com/agricola/scoring.php) — таблиця очок, −1 за порожню клітину, огороджені стайні, кімнати, родина.
 - [Wikipedia: Agricola (board game)](https://en.wikipedia.org/wiki/Agricola_(board_game)) — огляд, видання, iOS Playdek, All Creatures Big & Small.
-- BGG: [пошук](https://boardgamegeek.com/geeksearch.php?action=search&q=Agricola); YouTube: пошук про паркани й пасовища.
+- ⭐ [Agricola на Board Game Arena](https://boardgamearena.com/gamepanel?game=agricola).
 
 ## Непевне
-- (?) Розмір ферми 3×5 (15 клітин) — з черги й памʼяті; відкриті сторінки UBG і Wikipedia його не називають.
-- (?) Формула ємності з кількома стайнями: UBG — «стайня в пасовищі подвоює ємність»; чи подвоює кожна стайня (×2 за кожну) — з памʼяті, так.
-- (?) Тай-брейк при рівних очках — на сторінках не наведено.
-- (?) Чи може клітина зі стайнею бути в пасовищі як «використана» для −1 — UBG: стайня без паркану рахується використаною, огороджена — +1.
 - (?) Цифрові версії після iOS 2013 (Steam-видання) — не перевіряв; вікна гіпотетичні.

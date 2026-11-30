@@ -17,11 +17,11 @@ platforms: [web, iOS, Android]
 links:
   - {kind: other, url: "https://github.com/Hextris/hextris", best: true, note: "відкритий код (GPLv3, JS): checking.js — збіги й очки, wavegen.js — патерни хвиль, Hex.js — обертання"}
   - {kind: other, url: "https://raw.githubusercontent.com/Hextris/hextris/gh-pages/js/initialization.js", note: "налаштування: рядів 8/7, 4 кольори, comboTime, рекорди top-3"}
-  - {kind: play, url: "https://hextris.io/", note: "грати в браузері"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=hextris+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.kongregate.com/en/games/loganengstrom/hextris", note: "Публікація браузерної гри від Logan Engstrom"}
+  - {kind: official, url: "https://hextris.github.io/presskit/info.html", note: "Правила збігів, комбо і платформи з прескіта розробників"}
 stage: v1
 coverage: 70
-mechanics: [gravity-fall, line-match-clear, chain-reaction, combo-multiplier, event-points, progress-acceleration, spawn-schedule, keyboard-controls, game-pause, end-screen, help-window, save-autosave, score-records, popup-text, game-loop, state-as-data, +radial-lanes, +rotate-field-not-piece, +spawn-wave-patterns, +combo-time-window, +colorblind-palette, +lane-overflow-lose]
+mechanics: [gravity-fall, chain-reaction, combo-multiplier, event-points, progress-acceleration, spawn-schedule, keyboard-controls, game-pause, end-screen, help-window, save-autosave, score-records, popup-text, game-loop, state-as-data, +radial-lanes, +rotate-field-not-piece, +spawn-wave-patterns, +combo-time-window, +colorblind-palette, +lane-overflow-lose]
 proposes: ["+cond:since(event, op, t)", "+axis:field=radial", "+ui:combo-timer-ring", "+card:radial-lanes", "+card:spawn-wave-patterns"]
 author: opus
 date: 2026-11-09
@@ -96,7 +96,7 @@ date: 2026-11-09
 - Збереження/відновлення повного стану в localStorage — ☘️ (`state-as-data`).
 
 ## Мапа на каталог
-- Є: `gravity-fall` (до центру) · `line-match-clear` (група ≥3; найближча) · `chain-reaction` · `combo-multiplier` · `event-points` · `progress-acceleration` · `spawn-schedule` · `keyboard-controls` · `game-pause` · `end-screen` · `help-window` · `save-autosave` · `score-records` · `popup-text` · `game-loop` · `state-as-data`.
+- Є: `gravity-fall` (до центру) · `chain-reaction` · `combo-multiplier` · `event-points` · `progress-acceleration` · `spawn-schedule` · `keyboard-controls` · `game-pause` · `end-screen` · `help-window` · `save-autosave` · `score-records` · `popup-text` · `game-loop` · `state-as-data`.
 - **Нема** → пропозиції карток:
   - `+radial-lanes` «Радіальні лани навколо центру» · interface/render · 🌳 · слоти {lanes: 6, rows}.
   - `+rotate-field-not-piece` «Гравець обертає поле, а не фігуру» · entities/move · ☘️.
@@ -113,10 +113,8 @@ date: 2026-11-09
 
 ## Джерела
 - ⭐ [GitHub: Hextris/hextris](https://github.com/Hextris/hextris) — код гри (GPLv3); файли js/: checking.js (група ≥3, очки n²×m, комбо), wavegen.js (патерни, складність 1–35, nextGen 2700→600), Hex.js (обертання, прилипання, shake), input.js (клавіші, тап-половини), main.js (поразка: блоків у лані > rows; довідка), initialization.js (rows 8/7, 4 кольори, top-3 рекордів, сейв при unload), update.js (порядок тіку, осідання після видалення).
-- [hextris.io](https://hextris.io/) — грати (сертифікат при WebFetch не пройшов; сторінку не відкрив).
+- [Hextris на Kongregate](https://www.kongregate.com/en/games/loganengstrom/hextris) — браузерне видання автора.
 
 ## Непевне
-- (?) Сторінка hextris.io не відкрилась (помилка сертифіката) — опис лише з коду; версії для App Store / Google Play — з памʼяті.
 - (?) Чи осідання після очищення запускає нові збіги автоматично — тіло `consolidateBlocks` не бачив; у `update.js` видно лише скидання `settled` для блоків вище.
 - (?) Кнопка «поділитися» на end-screen і `replay` через `history` — у коді є натяки (`tweetblock`, `history`), функціональність не перевірена.
-- (?) Рік 2014 — з рядка черги; у LICENSE — copyright 2018.

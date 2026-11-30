@@ -14,10 +14,10 @@ axes:
 year: 1985
 platforms: [arcade, NES/Famicom, Famicom Disk System, X68000, PSP, DS, Switch, PS4]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dig_Dug_II", best: true, note: "острів згори, розломи, потоплення, овоч після 3 обвалів, втеча ворогів"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dig_Dug_II", note: "острів згори, розломи, потоплення, овоч після 3 обвалів, втеча ворогів"}
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/ディグダグII", note: "JA: дві кнопки, «ガケクズシ», eye-change крізь тріщини, FC-риба й Special Flag, 72 стадії FC"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dig_Dug", note: "оригінал: насос, Пука, Фігар — спільне з другою частиною"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=dig+dug+ii+arcade+gameplay", note: "пошук; геймплей аркади"}
+  - {kind: play, url: "https://gbaemulator.net/games/digdug2", best: true, note: "Dig Dug II: аркадна версія у браузері"}
   - {kind: other, url: "https://strategywiki.org/wiki/Dig_Dug_II", note: "StrategyWiki (не відкрилась для перевірки — 403)"}
 stage: v1
 coverage: 65
@@ -56,7 +56,7 @@ date: 2026-11-02
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(dir)` → ТО `move(digdug, dir)` сушею; ЯКЩО `cell(target, sea)` → ТО `block`.
-- КОЛИ `input(drill, dir)` → ЯКЩО `on_stake(digdug)` → ТО `crack(fault, dir)`: `custom: «тріщина біжить розломом до наступного кілка або берега»` (?).
+- КОЛИ `input(drill, dir)` → ЯКЩО `on_stake(digdug)` → ТО `crack(fault, dir)`: `custom: «тріщина з’єднує точки вздовж розлому у вибраному напрямку»`.
 - КОЛИ `pattern(region_closed)` → ТО `sink(smaller_region)`: усі сутності на ній `disappear`; `score` за кількістю потоплених ворогів (більше разом — значно більше).
 - КОЛИ `sink(region)` → ЯКЩО `occupied(region, digdug)` → ТО `lose`, `lives(-1)`.
 - КОЛИ `counter(collapses, ==, 3)` → ТО `spawn_at(vegetable, random)`; КОЛИ `contact(digdug, vegetable)` → ТО `pickup`, `score(n)`.
@@ -113,10 +113,10 @@ date: 2026-11-02
 - Тригер `pattern(region_closed)` ⏳ — тут ключовий: замкнений контур тріщин.
 
 ## Джерела
-- ⭐ [Wikipedia: Dig Dug II](https://en.wikipedia.org/wiki/Dig_Dug_II) — острів згори, розломи, менша частина тоне з усім умістом, овоч після трьох обвалів, вороги стрибають у воду, версії й перевидання.
+- [Wikipedia: Dig Dug II](https://en.wikipedia.org/wiki/Dig_Dug_II) — острів згори, розломи, менша частина тоне з усім умістом, овоч після трьох обвалів, вороги стрибають у воду, версії й перевидання.
 - [Wikipedia JA: ディグダグII](https://ja.wikipedia.org/wiki/ディグダグII) — дві кнопки (насос / тріщина з кілка), «ガケクズシ», eye-change крізь тріщини, вогонь крізь тріщини, FC-риба 500/5000, Special Flag, 72 стадії.
 - [Wikipedia: Dig Dug](https://en.wikipedia.org/wiki/Dig_Dug) — спільні вороги і насос.
-- YouTube: пошук «dig dug ii arcade gameplay».
+- ⭐ [Dig Dug II: аркадна версія у браузері](https://gbaemulator.net/games/digdug2).
 
 ## Непевне
 - (?) Чи тріщина біжить строго до наступного кілка або берега, чи на фіксовану довжину розлому — джерела кажуть лише «тріщина в обраному напрямку».

@@ -20,10 +20,10 @@ links:
   - {kind: other, url: "https://www.pocketgamer.com/stickets/review/", note: "огляд Pocket Gamer: +1 очко за фігуру, без бонусів і гімміків"}
   - {kind: official, url: "https://sticketsgame.com/", note: "сайт: 3 режими, теми primary/classic/icecream"}
   - {kind: other, url: "https://toucharcade.com/2013/06/12/stickets-review-an-elegant-enchanting-puzzler/", note: "огляд TouchArcade (у фетчі 403)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=stickets+ios+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.gamezebo.com/reviews/stickets-review/", note: "Gamezebo описує Space, Time та сім завдань Puzzle"}
 stage: v1
 coverage: 70
-mechanics: [polyomino-placement, drag-drop-piece, cell-click, next-queue, event-points, score-records, theme-select, mode-select, level-unlock, +connected-group-pop, +manual-group-clear, +fixed-shape-slots, +block-time-bomb, +no-space-left-lose]
+mechanics: [polyomino-placement, drag-drop-piece, cell-click, event-points, score-records, theme-select, mode-select, level-unlock, +connected-group-pop, +manual-group-clear, +fixed-shape-slots, +block-time-bomb, +no-space-left-lose]
 proposes: ["+card:manual-group-clear", "+card:fixed-shape-slots", "+card:block-time-bomb", "+card:no-space-left-lose", "+ui:piece-tray"]
 author: opus
 date: 2026-11-09
@@ -37,7 +37,7 @@ date: 2026-11-09
 ## Поле і час
 - Поле 5×5 квадратних клітин, без гравітації: блоки лишаються там, де поставлені.
 - Покроково: хід = поставити одну фігуру; знімати групи можна між ходами скільки завгодно разів (?).
-- Режим Time: кожен блок — бомба з таймером, тобто зʼявляється реальний час.
+- Режим Time: 12 життів на старті; кожен блок — бомба з таймером, тобто зʼявляється реальний час.
 - Випадковість — лише в розстановці кольорів у новій фігурі; форма слота фіксована.
 
 ## Сутності
@@ -47,7 +47,7 @@ date: 2026-11-09
 | Слот фігури | spawner | орієнтація фіксована | після використання видає нову фігуру тієї ж орієнтації з новими кольорами |
 | Блок | tile | колір: жовтий / синій / червоний | займає клітину; у звʼязній групі ≥3 одного кольору — знімний |
 | Група ≥3 | zone | колір, розмір | тап — зникає вся |
-| Блок-бомба (Time) | hazard | таймер (?) | вибухає, якщо довго лежить; вибух — мінус життя |
+| Блок-бомба (Time) | hazard | таймер 20 с | вибухає, якщо довго лежить; вибух — мінус життя |
 | Порожня клітина | static | — | місце для фігури |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -55,12 +55,12 @@ date: 2026-11-09
 - КОЛИ `after(place)` → ТО `spawn_at(piece_same_shape, slot)` з `custom: «випадковий порядок трьох кольорів»`.
 - КОЛИ `input(tap block)` → ЯКЩО `connected(same_color_group)` `and` `count(group, >=, 3)` → ТО `clear(group)`.
 - Групу не знімає автоматично: гравець може ростити її далі, щоб звільнити більше місця.
-- КОЛИ `custom: «жодна з 4 фігур не вміщується на поле»` → ТО `game_over`.
+- КОЛИ `custom: «у режимі Space жодна з 4 фігур не вміщується на поле»` → ТО `game_over`.
 - Time: КОЛИ `timer(bomb)` → ТО `custom: «блок вибухає»`, `lives(-1)`.
-- Time: КОЛИ `clear(group)` → ЯКЩО `custom: «група велика»` → ТО `lives(+1)`.
+- Time: КОЛИ `clear(group)` → ЯКЩО `custom: «група має щонайменше 4 блоки і гравець уже втратив життя»` → ТО `lives(+1)`.
 - Time: КОЛИ `counter(lives, ==, 0)` → ТО `lose`.
 - КОЛИ `counter(score, >=, 50)` у Space → ТО `unlock(Time)`; 50 у Time → `unlock(Puzzle)`.
-- Перемога: нема (рахунок). Поразка: немає місця (Space) / життя скінчились (Time). Рахунок: +1 за кожну поставлену фігуру.
+- Перемога: нема (рахунок). Поразка: немає місця (Space) / життя скінчились (Time). Рахунок у Space: +1 за кожну поставлену фігуру; зняття груп очок не дає.
 
 ## Керування і ввід
 - Тач: перетягнути фігуру зі слота на поле (`drag-drop-piece`); тап по групі — зняти.
@@ -74,7 +74,7 @@ date: 2026-11-09
 
 ## Фічі поза полем
 - `level-unlock` режимів за порогом очок; `unlockables` — альтернативні теми блоків.
-- `mode-classic` (Space), `mode-time-attack`-подібний Time, `mode-puzzle` (правила не описані).
+- `mode-classic` (Space), `mode-time-attack`-подібний Time, `mode-puzzle` (7 завдань з окремими цілями, наприклад заповнити все поле).
 - `leaderboard-local` / `leaderboard-online` (Game Center) — (?).
 - Інтерактивний звук, що підлаштовується під тему.
 
@@ -92,7 +92,7 @@ date: 2026-11-09
 - Бот, що обирає фігуру й місце, максимізуючи кількість можливих наступних постановок — 🥉.
 
 ## Мапа на каталог
-- Є: `polyomino-placement` (трійка на сітку) · `drag-drop-piece` · `cell-click` (тап по групі) · `next-queue` (лоток) · `event-points` · `score-records` · `theme-select` · `mode-select` · `level-unlock` (режими).
+- Є: `polyomino-placement` (трійка на сітку) · `drag-drop-piece` · `cell-click` (тап по групі) · `event-points` · `score-records` · `theme-select` · `mode-select` · `level-unlock` (режими).
 - **Нема** → пропозиції карток:
   - `+connected-group-pop` — підтверджую (група ≥N одного кольору).
   - `+manual-group-clear` «Група зникає за тапом, а не сама» · entities/interact · ☘️.
@@ -116,6 +116,5 @@ date: 2026-11-09
 
 ## Непевне
 - (?) Чи групи сусідять лише по 4 сторонах — джерела не уточнюють.
-- (?) Правила режиму Puzzle; таймінг бомб і скільки життів у Time; що вважається «великою» групою.
-- (?) Чи можна знімати кілька груп за один хід і чи зняття рахується в очки (джерела: очки лише за фігури).
+- (?) Чи можна знімати кілька груп за один хід і чи завжди кожен тап діє тільки на одну групу.
 - (?) Онлайн-рекорди (Game Center).

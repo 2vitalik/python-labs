@@ -14,9 +14,9 @@ axes:
 year: 1981
 platforms: [arcade, Atari 2600, Atari 5200, PC, mobile]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Centipede_(video_game)", best: true, note: "правила, усі вороги й очки, отруєні гриби, відновлення поля"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=centipede+1981+arcade+gameplay", note: "пошук; геймплей оригіналу"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=centipede", note: "пошук; збірки Atari"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Centipede_(video_game)", note: "правила, усі вороги й очки, отруєні гриби, відновлення поля"}
+  - {kind: play, url: "https://www.arkadium.com/games/atari-centipede/", best: true, note: "Браузерна Centipede від Atari на Arkadium"}
+  - {kind: official, url: "https://arcarc.xmission.com/PDF_Arcade_Atari_Kee/Centipede/Centipede_TM-182_4th_Printing_%28Bad_Scan%29.pdf", note: "Аркадна інструкція Atari"}
 stage: v1
 coverage: 70
 mechanics: [move-8dir, impassable-cells, projectile-shot, shoot-forward, body-queue, cell-transform, spawn-schedule, enemy-waves, touch-death, player-death, event-points, progress-acceleration, score-records, leaderboard, hot-seat, +descend-and-reverse, +segment-split, +destructible-blocks, +poison-cell, +density-triggered-spawn, +player-zone, +distance-score, +restore-on-death, +extra-life-threshold, +shot-leaves-obstacle]
@@ -31,8 +31,8 @@ date: 2026-11-02
 Гравець керує «Bug Blaster» у нижній смузі екрана й стріляє вгору. Згори повзе багатоніжка-ланцюг: біжить по рядку, біля гриба чи краю спускається на рядок і розвертається. Постріл у середину розрізає її на дві — хвіст отримує власну голову; кожен збитий сегмент стає грибом, тож гравець сам будує лабіринт, який прискорює спуск. Павук, блоха й скорпіон по-різному псують поле: їдять гриби, сиплють нові, труять наявні.
 
 ## Поле і час
-- Поле — сітка клітин (≈ 30×32 по 8 px) (?); гриби стоять у клітинах, багатоніжка рухається по рядках сітки.
-- Нижні кілька рядків — **зона гравця**: Bug Blaster ходить лише в ній (трекбол дає майже вільний рух у межах зони).
+- Поле — сітка клітин; гриби стоять у клітинах, багатоніжка рухається по рядках сітки.
+- Нижня п’ята частина екрана — **зона гравця**: Bug Blaster ходить лише в ній (трекбол дає майже вільний рух у межах зони).
 - Багатоніжка, що дійшла до низу, розвертається вгору в межах зони і знову вниз; поки вона там, збоку періодично заповзають нові одиночні голови.
 - Real-time; темп хвиль і спавну зростає.
 
@@ -46,8 +46,8 @@ date: 2026-11-02
 | Гриб | terrain | 4 удари, 1 очко | непрохідний для багатоніжки (змушує спуститись); перешкода для пострілу |
 | Отруєний гриб | terrain | 4 удари | багатоніжка, що його торкнулась, пірнає прямо вниз |
 | Павук | enemy | 300/600/900 за відстанню | зигзаги в зоні гравця; їсть гриби, через які проходить |
-| Блоха | enemy | 2 удари, 200 очок | падає вертикально, лишає гриби; після 1-го удару прискорюється (?) |
-| Скорпіон | enemy | 1000 очок | перетинає верхню частину поля горизонтально; труїть гриби на шляху |
+| Блоха | enemy | 2 удари, 200 очок | падає вертикально, лишає гриби; із другої хвилі; після 1-го удару прискорюється |
+| Скорпіон | enemy | 1000 очок | із четвертої хвилі перетинає верхню частину поля горизонтально; труїть гриби на шляху |
 | Нова голова | enemy | 100 очок | заповзає збоку в зону гравця, поки там є багатоніжка |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -120,14 +120,13 @@ date: 2026-11-02
 - `+axis:control` — `analog`: трекбол дає вільний рух у зоні (не клітина за клавішу).
 
 ## Джерела
-- ⭐ [Wikipedia](https://en.wikipedia.org/wiki/Centipede_(video_game)) — повний опис ворогів, очок, розщеплення, отрути, відновлення грибів і бонусного життя.
-- YouTube: пошук «centipede 1981 arcade gameplay».
-- Steam: пошук «centipede» (збірки Atari).
+- [Wikipedia](https://en.wikipedia.org/wiki/Centipede_(video_game)) — повний опис ворогів, очок, розщеплення, отрути, відновлення грибів і бонусного життя.
+- ⭐ [Браузерна Centipede від Atari на Arkadium](https://www.arkadium.com/games/atari-centipede/).
+- [Аркадна інструкція Atari](https://arcarc.xmission.com/PDF_Arcade_Atari_Kee/Centipede/Centipede_TM-182_4th_Printing_%28Bad_Scan%29.pdf).
 
 ## Непевне
-- (?) Розмір сітки 30×32 і висота зони гравця — з памʼяті.
-- (?) Поріг появи блохи (кількість грибів у зоні) і що він росте з хвилями — Wikipedia лише «коли мало грибів».
-- (?) Блоха прискорюється після першого удару; скорпіон не зʼявляється в першій хвилі — з памʼяті.
+- (?) Розмір сітки 30×32 та розмір клітини у пікселях.
+- (?) Точне значення порогу появи блохи для кожної хвилі; поріг зростає впродовж гри.
 - (?) Кількість сегментів першої багатоніжки — Wikipedia: «10 або 12»; кількість життів за замовчуванням — 3 (?).
 - (?) Зміна палітри з кожною хвилею — не перевірено.
 - StrategyWiki і пошук були недоступні (403 / вичерпаний ліміт).

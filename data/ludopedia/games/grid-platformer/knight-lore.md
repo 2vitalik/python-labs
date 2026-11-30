@@ -15,10 +15,10 @@ axes:
 year: 1984
 platforms: [ZX Spectrum, Amstrad CPC, BBC Micro, MSX, Famicom Disk System]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Knight_Lore", best: true, note: "128 кімнат, Filmation, день/ніч і перевертень, 40 днів, 14 предметів у казан, блоки, 5 життів, рахунок"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Knight_Lore", note: "128 кімнат, Filmation, день/ніч і перевертень, 40 днів, 14 предметів у казан, блоки, 5 життів, рахунок"}
   - {kind: other, url: "https://www.everygamegoing.com/larticle/Knight-Lore-000/31473", note: "огляд 1984: до 3 предметів, казан показує потрібний, вороги, пастки, тонучі плити"}
   - {kind: other, url: "https://rk.nvg.ntnu.no/sinclair/instructions/kghtlore.html", note: "інструкція: клавіші поворот/вперед/стрибок/взяти, режими керування, пастки"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Knight+Lore+1984+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.usuarcade.com/en/games/knight-lore", best: true, note: "Knight Lore для ZX Spectrum у браузері"}
 stage: v1
 coverage: 55
 mechanics: [inventory, inventory-items, inventory-limit, item-pickup, gravity-fall, push-object, touch-death, environment-death, player-death, time-out, enemy-patrol, chase-player, timed-despawn, carrier-platform, hidden-under-block, game-screen, status-panel, keyboard-controls, +day-night-cycle, +form-shift, +requested-item-sequence, +stack-to-climb, +tank-controls, +flip-screen-rooms]
@@ -30,7 +30,7 @@ date: 2026-11-09
 # Knight Lore — ізометричний замок зі 128 кімнат, де Сабремен щоночі стає перевертнем і носить чарівнику предмети, які просить казан
 
 ## Суть
-Перша гра на рушії Filmation: замок Melkhior з 128 ізометричних кімнат-екранів. Сабремен збирає предмети (до трьох за раз) і кидає в казан той, чий образ зараз показано над ним; потрібно 14 предметів поспіль за 40 днів. Кожної ночі він перетворюється на перевертня: стрибає вище, але деякі істоти й сам казан атакують лише перевертня. Кімнати — головоломки з камʼяних блоків: штовхати, ставити один на одного, ловити момент на плитах, що тонуть.
+Перша гра на рушії Filmation: замок Melkhior з 128 ізометричних кімнат-екранів. Сабремен збирає предмети (до трьох за раз) і кидає в казан той, чий образ зараз показано над ним; потрібно 14 предметів у заданому порядку, по два кожного із семи типів за 40 днів. Кожної ночі він перетворюється на перевертня: стрибає вище, але деякі істоти й спалах у кімнаті казана атакують лише перевертня. Кімнати — головоломки з камʼяних блоків: штовхати, ставити один на одного, ловити момент на плитах, що тонуть.
 
 ## Поле і час
 - Мапа — граф кімнат (128), кожна — нескролінгова ізометрична коробка, монохромна.
@@ -44,7 +44,7 @@ date: 2026-11-09
 | Сабремен (людина) | player | 5 життів; несе ≤3 | поворот ліво/право, вперед, стрибок, взяти/покласти |
 | Сабремен (перевертень) | player | вищий стрибок | ніччю; деякі вороги атакують лише його; у кімнату казана не можна |
 | Предмет-чар (кулі, зілля, чоботи, кристали, келих…) | pickup | тип | бере в інвентар (≤3); потрібен у казані у певний момент |
-| Казан | static | показує потрібний предмет | приймає лише показаний; спалах заклинання атакує (?) перевертня |
+| Казан | static | показує потрібний предмет | приймає лише показаний; спалах заклинання атакує перевертня |
 | Чарівник Melkhior | neutral | — | ходить навколо казана; заважає підійти (?) |
 | Камʼяний блок | object | — | платформа; частину штовхають гравець чи вороги; ставиться на інший |
 | Блок, що рухається сам | terrain | маршрут | везе Сабремена між частинами кімнати |
@@ -66,7 +66,7 @@ date: 2026-11-09
 - КОЛИ `contact(enemy, sabreman)` → ЯКЩО `custom: «ворог із тих, що полюють лише на перевертня»` і `not state(sabreman, werewolf)` → ТО `custom: «людину не чіпає»`.
 - КОЛИ `contact(sabreman, hazard|enemy)` → ТО `lives(-1)`, `respawn(sabreman, room_entry)` (?).
 - КОЛИ `custom: «Сабремен у казані з предметом, який зараз показано»` → ЯКЩО `has(sabreman, shown_item)` → ТО `take(sabreman, item)`, `counter(brew, +1)`, `custom: «казан показує наступний»`.
-- КОЛИ `enter(sabreman, cauldron_room)` → ЯКЩО `state(sabreman, werewolf)` → ТО `custom: «казан атакує»`, `lives(-1)` (?) — інструкція забороняє заходити перевертнем.
+- КОЛИ `contact(sabreman, cauldron_sparkle)` → ЯКЩО `state(sabreman, werewolf)` → ТО `lives(-1)`.
 - КОЛИ `picked(sabreman, trap_item)` → ТО `spawn(spiked_balls)` — обвал перекриває вихід.
 - КОЛИ `counter(brew, =, 14)` → ТО `win`.
 - КОЛИ `counter(days, =, 40)` → ТО `lose` — лишається перевертнем назавжди.
@@ -117,14 +117,13 @@ date: 2026-11-09
 - `+card:day-night-cycle`, `+card:form-shift`, `+card:requested-item-sequence`, `+card:tank-controls` — див. вище.
 
 ## Джерела
-- ⭐ [Wikipedia: Knight Lore](https://en.wikipedia.org/wiki/Knight_Lore) — 128 кімнат, Filmation, перевертень, 40 днів, 14 предметів, блоки, 5 життів, рахунок.
+- [Wikipedia: Knight Lore](https://en.wikipedia.org/wiki/Knight_Lore) — 128 кімнат, Filmation, перевертень, 40 днів, 14 предметів, блоки, 5 життів, рахунок.
 - [Everygamegoing: огляд PCG 1984](https://www.everygamegoing.com/larticle/Knight-Lore-000/31473) — до 3 предметів, казан показує предмет, привиди/вартові/кулі, шипи, кулі зі стелі, тонучі плити.
 - [Інструкція ZX Spectrum](https://rk.nvg.ntnu.no/sinclair/instructions/kghtlore.html) — клавіші, режими керування, бонус-життя, міни, блоки, що рухаються магією.
-- YouTube: пошук «Knight Lore 1984 gameplay».
+- ⭐ [Knight Lore для ZX Spectrum у браузері](https://www.usuarcade.com/en/games/knight-lore).
 
 ## Непевне
 - (?) Поворот — на 90° чи на 45°; що саме робить «directional movement».
-- (?) Кількість предметів: Wikipedia — 14, одна інструкція — 6 (можливо, 14 вкидань із 6–7 типів предметів).
 - (?) Що відбувається при смерті — повтор кімнати з входу.
-- (?) Чи шкодить чарівник сам і як саме атакує казан перевертня.
+- (?) Чи шкодить сам чарівник.
 - (?) Склад HUD і меню — з памʼяті.

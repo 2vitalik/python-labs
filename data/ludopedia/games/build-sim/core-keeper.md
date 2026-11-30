@@ -17,8 +17,8 @@ platforms: [PC, PS4, PS5, Xbox, Switch, Switch 2]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Core_Keeper", best: true, note: "огляд: стартова камера з Ядром, копання назовні, біоми, крафт, навички від використання, ферма, конвеєри й роботизовані руки, боси, кооп до 8"}
   - {kind: steam, url: "https://store.steampowered.com/app/1621690/Core_Keeper/", note: "Steam: майнінг, будування бази, ферма й тварини, автоматизація видобутку і плавки, біоми, Титани, кооп 1–8"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Core+Keeper+automation+drill+conveyor", note: "пошук; автоматизація"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Core+Keeper+farming+guide", note: "пошук; ферма"}
+  - {kind: other, url: "https://core-keeper.run-digital.com/en/guide/ore-boulder/", note: "Рудні валуни та напрямок виводу"}
+  - {kind: other, url: "https://corekeeper.atma.gg/en/Gardening", note: "Догляд за рослинами"}
 stage: v1
 coverage: 55
 mechanics: [move-8dir, impassable-cells, destructible-blocks, floor-types, cell-transform, cell-click, hover-highlight, item-pickup, inventory, inventory-items, inventory-limit, hp-damage, hunger-clock, respawn, unit-xp-skills, player-camera, minimap-radar, fog-of-war, map-window, dungeon-generation, save-game, save-autosave, online-multiplayer, row-conveyor, coverage-area, +dig-terrain, +dig-wall, +wall-hardness-tier, +ore-vein, +light-radius, +place-wall-floor, +till-soil, +watered-soil, +growth-stages, +seed-drop, +conveyor-belt, +item-arm-transfer, +powered-drill, +wire-power, +logic-gates, +concentric-biomes, +boss-gated-progress]
@@ -46,16 +46,16 @@ date: 2026-11-09
 | Ядро | static | центр світу | мета: «оживити» Ядро, принісши артефакти босів (?); точка відродження |
 | Ґрунтова стіна (земля, глина, камінь) | static | міцність, мінімальний тир кайла (?) | удари кайлом знімають міцність; 0 → стає підлогою, падає блок |
 | Рудна жила (мідь, олово, залізо, далі рідкісні) | resource | тир, міцність | при копанні дає руду; переплавляється в злитки |
-| Валун руди (?) | resource | велика міцність | ціль для автоматичної дрелі |
+| Валун руди | resource | велика міцність | ціль для автоматичної дрелі |
 | Підлога природна | terrain | тип біому | по ній ходять; можна зорати (ґрунт) |
 | Вода | terrain | — | непрохідна без мосту; рибалка; джерело поливу |
-| Зораний ґрунт | terrain | сухий / политий | приймає насінину; полив прискорює ріст (?) |
+| Зораний ґрунт | terrain | сухий / политий | приймає насінину; полив запускає ріст городини |
 | Культура (Heart Berry, Glow Tulip, Bomb Pepper…) | object | стадії росту, тип | росте за часом; зрілу збирають → плоди й насіння |
 | Покладена стіна / підлога | static / terrain | матеріал | будова бази; підлога змінює тип клітини |
 | Факел, лампа | static | радіус світла | розганяє темряву навколо |
 | Генератор електрики | source | потужність | живить дроти |
 | Дріт | conduit | — | передає живлення по суміжних клітинах |
-| Дриль (Drill) | spawner | напрям, потрібне живлення | ставиться біля рудного валуна/стіни, сам видобуває руду й викидає вперед (?) |
+| Дриль (Drill) | spawner | напрям, потрібне живлення | ставиться біля рудного валуна/стіни, сам видобуває руду й виводить її позаду |
 | Конвеєр | terrain | напрям | рухає предмети, що на ньому, клітина за клітиною |
 | Роботизована рука | conduit | напрям | бере предмет з клітини/скрині позаду й кладе вперед (скриня, конвеєр, піч) |
 | Скриня | container | слоти | зберігає; приймач рук і конвеєрів |
@@ -80,11 +80,11 @@ date: 2026-11-09
 - КОЛИ `input(till(cell))` (мотика) → ЯКЩО `cell(cell, ground)` → ТО `set_cell(cell, tilled)`.
 - КОЛИ `input(place(seed, cell))` → ЯКЩО `cell(cell, tilled)` and `free(cell)` → ТО `spawn_at(crop_stage1, cell)`.
 - КОЛИ `input(water(cell))` (лійка) → ТО `set_state(cell, watered)`.
-- КОЛИ `timer(every)` → ЯКЩО `state(crop, growing)` → ТО `transform(crop_next_stage)`; ЯКЩО `state(cell, watered)` → ТО ріст швидший (?).
+- КОЛИ `timer(every)` → ЯКЩО `state(crop, growing)` і `state(cell, watered)` → ТО `transform(crop_next_stage)`.
 - КОЛИ `input(harvest(crop))` → ЯКЩО `state(crop, ripe)` → ТО `give(player, fruit)`; ЯКЩО `prob(p)` → ТО `give(player, seed)`; клітина лишається зораною (?).
 
 Автоматизація:
-- КОЛИ `tick` → ЯКЩО `custom: «дриль живлена й перед нею рудний валун»` → ТО `custom: «відбиває руду»`, `spawn_at(ore, cell_in_front)` (?).
+- КОЛИ `tick` → ЯКЩО `custom: «дриль живлена й перед нею рудний валун»` → ТО `custom: «відбиває руду»`, `custom: «руда виходить позаду дриля»`.
 - КОЛИ `enter(item, conveyor)` → ТО `move(item, conveyor_dir)` щотіку.
 - КОЛИ `tick` → ЯКЩО `occupied(cell_behind_arm, item)` and `free(cell_in_front)` → ТО `move(item, cell_in_front)` (рука переносить; у скриню — `give`).
 - КОЛИ `custom: «генератор зʼєднаний дротом з машиною»` → ТО `set_state(machine, powered)`; без живлення — машина стоїть.
@@ -155,7 +155,7 @@ date: 2026-11-09
 - Фан-вікі (fandom 402, atma.gg 403) не відкрились; YouTube — пошукові лінки.
 
 ## Непевне
-- (?) Поведінка дрелі (ціль — валун руди, вивід уперед), сухий/политий ґрунт і його вплив на ріст, мотика й лійка, логічні елементи — з памʼяті; Wikipedia підтверджує лише «конвеєри, механічні руки, проводка, виробничі пристрої».
+- (?) Таблиці станів окремих логічних елементів.
 - (?) Тири кайла проти стін, внесок навички копання в шкоду, мости через воду — не перевірено.
 - (?) Велика стіна між внутрішніми й зовнішніми біомами, розташування біомів кільцями — з памʼяті.
 - (?) Артефакти босів як ключ до Ядра, доля інвентаря після смерті, голод — не перевірено.

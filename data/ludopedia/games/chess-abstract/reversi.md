@@ -1,6 +1,7 @@
 ---
 title: Reversi / Othello (Реверсі)
 slug: reversi
+aka: [Othello, Реверсі]
 family: chess-abstract
 also: []
 klass: figure
@@ -21,7 +22,7 @@ links:
   - {kind: play, url: "https://en.boardgamearena.com/gamepanel?game=reversi", note: "Board Game Arena — онлайн на двох"}
   - {kind: other, url: "http://radagast.se/othello/howto.html", note: "Gunnar Andersson: як написати програму для Othello (лінк зі статті Wikipedia)"}
   - {kind: other, url: "https://arxiv.org/abs/2310.19387", note: "Takizawa 2023: Othello is Solved — нічия при ідеальній грі"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=othello+reversi+rules+strategy", note: "пошук; правила й стратегія"}
+  - {kind: official, url: "https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english", note: "Офіційні правила Othello з прикладами"}
 stage: v1
 coverage: 85
 mechanics: [no-moves-left, hot-seat, turn-enforcement, move-timer, ai-opponent, ai-random, ai-greedy, ai-minimax, cell-click, hover-highlight, legal-move-highlight, game-screen, main-menu, end-screen, help-window, settings-window, difficulty-levels, field-size-picker, theme-select, profile-stats, replay, state-as-data, +place-stone, +flank-flip, +must-capture-legality, +pass-turn, +majority-win, +move-notation]
@@ -52,16 +53,16 @@ date: 2026-11-02
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(place, cell)` → ЯКЩО `turn_of(side)` і `free(cell)` і `custom: «хоча б в одному з 8 напрямків від cell іде ≥1 ворожий диск, а за ним — свій»` → ТО `spawn_at(disc(side), cell)`; інакше `block` (хід нелегальний).
 - КОЛИ `after(place)` → ТО для **кожного** такого напрямку `set_side(discs_between, side)` — перевертаються всі затиснуті ряди одночасно; новоперевернуті диски каскаду не запускають.
-- КОЛИ `turn_start(side)` → ЯКЩО `no_moves(side)` → ТО `pass_turn` (пас лише вимушений; хід є — ходити обовʼязково).
+- КОЛИ `turn_start(side)` → ЯКЩО `no_moves(side)` → ТО `pass_turn` (Othello; хід є — ходити обовʼязково). В історичному Reversi за відсутності ходу партія закінчується.
 - КОЛИ `no_moves(both)` або `custom: «поле заповнене»` → ТО `game_over`.
-- КОЛИ `game_over` → ТО `win` тому, в кого `count(discs)` більше; 32:32 → `draw`.
+- КОЛИ `game_over` → ТО `win` тому, в кого `count(discs)` більше; порівну → `draw`.
 - Турнір: якщо гра скінчилась до заповнення поля — порожні клітини зараховуються переможцю; вийшов час → `lose` незалежно від дошки; рівність у турнірній таблиці — коефіцієнт Брайтвелла.
 - Варіант відкриття: перші диски не обовʼязково на одній діагоналі; в історичному Reversi перші 4 ходи — розстановка центру.
 - Перемога: більшість дисків · Поразка: менше / час · Рахунок: кількість дисків свого кольору (часто «чорні 40 : білі 24»).
 
 ## Керування і ввід
 - Настільна: покласти диск і руками перевернути затиснуті.
-- (цифрова версія) Клік по клітині; легальні клітини підсвічені (часто — крапкою), нелегальний клік ігнорується; перевертання анімоване хвилею. Пас — автоматично з повідомленням або кнопкою «Pass» (Microsoft Reversi (?)).
+- (цифрова версія) Клік по клітині; легальні клітини підсвічені (часто — крапкою), нелегальний клік ігнорується; перевертання анімоване хвилею. У Microsoft Reversi команда меню Pass передає перший хід компʼютеру або пропускає хід без легального виставлення. Команда Hint позначає рекомендовану клітину.
 - Черга: чорні/білі по черзі, hotseat або проти AI.
 
 ## Вікна, меню, HUD
@@ -74,18 +75,18 @@ date: 2026-11-02
 - Переходи: main-menu → game-screen → end-screen → main-menu / реванш.
 
 ## Фічі поза полем
-- `ai-opponent-levels`: Play Abstract Games — 10 рівнів; Microsoft Reversi (Windows 1.0–XP) — кілька рівнів майстерності (?).
+- `ai-opponent-levels`: Play Abstract Games — 10 рівнів; Microsoft Reversi (ранні версії Windows) — кілька рівнів майстерності (?).
 - `hotseat`, `online-multiplayer` (BGA, eOthello тощо), `turn-timer`.
 - `undo`, `hint` (найкращий хід від AI), `history` + `replay`, `stats` за рівнями.
 - `export-import` партій у текстовій нотації; `custom-rules` (розмір поля, анти-реверсі).
 - `tutorial`, `rules-page`, `theme-select`.
 
 ## Варіації й родичі
-- Reversi (Англія, 1883, Waterman/Mollett) → Othello (Японія, 1971, Горо Хасеґава; фіксований старт) — сьогодні це одна гра з різними назвами.
+- Reversi (Англія, 1883, Waterman/Mollett) → Othello (Японія, 1971, Горо Хасеґава; фіксований старт) — сучасні видання з назвою Reversi часто використовують правила Othello.
 - Розмір поля: 4×4 і 6×6 розвʼязані (виграють білі/другий), 8×8 — нічия за препринтом 2023 (Takizawa); 10×10 «Grand Othello» (?).
 - Anti-Reversi — перемагає той, у кого **менше** дисків.
 - Комерційні варіанти з більшою кількістю гравців чи нестандартним полем (Rolit, Octagon) (?).
-- Осі варіацій: **старт** (фіксований хрест / вільна розстановка центру) · **ціль** (більше / менше дисків) · **кінець** (поле повне / обидва без ходів) · **затискання** (ряд у 8 напрямках / лише 4 / гекс-поле) · **кольорів** (2 / 4).
+- Осі варіацій: **старт** (фіксований хрест / вільна розстановка центру) · **ціль** (більше / менше дисків) · **кінець** (історичний Reversi — один без ходу / Othello — обидва без ходів) · **затискання** (ряд у 8 напрямках / лише 4 / гекс-поле) · **кольорів** (2 / 4).
 - Родичі: Ataxx (перефарбування сусідів замість затискання), Go (захоплення оточенням), Gomoku (те саме поле, мета — лінія).
 
 ## Цікавинки для курсу
@@ -116,15 +117,15 @@ date: 2026-11-02
 
 ## Джерела
 - ⭐ [Wikipedia: Reversi](https://en.wikipedia.org/wiki/Reversi) — правила обох версій, пас і кінець, турнірний рахунок, Anti-Reversi, розвʼязані розміри, історія.
-- [Wikipedia: Computer Othello](https://en.wikipedia.org/wiki/Computer_Othello) — оцінка (таблиці клітин, мобільність, патерни), alpha-beta, Multi-ProbCut, книги дебютів; Logistello, Edax, NTest; Reversi у Windows 1.0–XP.
+- [Wikipedia: Computer Othello](https://en.wikipedia.org/wiki/Computer_Othello) — оцінка (таблиці клітин, мобільність, патерни), alpha-beta, Multi-ProbCut, книги дебютів; Logistello, Edax, NTest.
 - [World Othello Championship](https://www.worldothello.org/about/tournaments/world-othello-championship) — офіційні турніри WOF.
 - [Play Abstract Games: Reversi](https://playabstractgames.com/en/reversi/) — гра проти AI (10 рівнів), з другом, статистика.
 - [Board Game Arena: Reversi](https://en.boardgamearena.com/gamepanel?game=reversi) — онлайн на двох.
 - [Writing an Othello program](http://radagast.se/othello/howto.html) — гайд для програміста (лінк зі статті, сам не відкривав).
 - [Othello is Solved (arXiv)](https://arxiv.org/abs/2310.19387) — 8×8 — нічия при ідеальній грі.
-- YouTube: пошук «othello reversi rules strategy».
+- [World Othello Federation](https://www.worldothello.org/about/about-othello/othello-rules/official-rules/english) — офіційні правила гри.
 
 ## Непевне
-- (?) Інтерфейс Microsoft Reversi (рівні, кнопка Pass, підказка) — з памʼяті; Wikipedia підтверджує лише сам факт гри у Windows 1.0–XP.
+- (?) Точну кількість рівнів складності Microsoft Reversi не перевірено.
 - (?) Rolit, Octagon, Grand Othello 10×10 — частина статті не прочиталась; деталі не перевірені.
 - (?) Розмітка легальних ходів крапками і хвиля анімації — типові для цифрових версій, не перевірено на конкретній.

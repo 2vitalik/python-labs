@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://www.gameinformer.com/review/loot-river/pieces-sailing-into-place", note: "огляд 8.5/10: платформи правим стіком, монстри замикають платформу, яруси, вогняні пастки, знання"}
   - {kind: other, url: "https://littlebitsofgaming.com/2022/05/03/game-review-loot-river", note: "огляд: правий стік зсуває плитку під тобою, пастка для ворога, сходи між висотами, Святилище"}
   - {kind: other, url: "https://www.commonsensemedia.org/game-reviews/loot-river", note: "огляд: рух — ковзанням платформ, повний контроль героя, easy mode"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Loot+River+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://volx.jp/loot-river-keyboard-controller-setting", note: "Розкладка клавіатури та геймпада на ПК"}
 stage: v1
 coverage: 45
 mechanics: [carrier-platform, multi-cell-size, height-levels, dungeon-generation, hp-damage, realtime-ai, shop-between-levels, daily-puzzle, leaderboard, in-game-editor, level-exchange, map-window, difficulty-levels, +ride-and-steer-platform, +platform-lock-enemy, +meta-progression, +corpse-run, +boss-fight, +parry-counter]
@@ -76,7 +76,7 @@ Action-роглайк словацької straka.studio (видавець SUPER
 - Перемога: фінал «Victory» або «Escape» (обидва з таблицями часу). · Поразка: смерть → новий забіг. · Рахунок: найкращий час Victory / Escape (NG+ позначено «+»).
 
 ## Керування і ввід
-- Лівий стік — герой; правий стік — платформа під героєм; обидва водночас.
+- Лівий стік — герой; правий стік — платформа під героєм; обидва водночас. На клавіатурі в ПК-релізі: WASD — герой, стрілки — платформа.
 - Атака, заряджена атака, парирування, ухилення / ривок, заклинання; повна підтримка геймпада.
 
 ## Вікна, меню, HUD
@@ -134,10 +134,9 @@ Action-роглайк словацької straka.studio (видавець SUPER
 - [Game Informer](https://www.gameinformer.com/review/loot-river/pieces-sailing-into-place) — правий стік для платформ, «monsters that lock a platform in place until killed», яруси, вогняні пастки, Святилище, знання, 8.5/10.
 - [Little Bits of Gaming](https://littlebitsofgaming.com/2022/05/03/game-review-loot-river) — «move the right stick… shift the tile that you are currently standing on», пастка для ворогів, сходи між висотами, боси.
 - [Common Sense Media](https://www.commonsensemedia.org/game-reviews/loot-river) — рух ковзанням платформ, повний контроль героя, easy mode, Xbox і Windows.
-- YouTube: пошук «Loot River gameplay».
+- [Розкладка клавіатури та геймпада на ПК](https://volx.jp/loot-river-keyboard-controller-setting).
 
 ## Непевне
 - (?) Як саме зупиняється платформа: ковзає, поки тримаєш стік, чи до упору; чи може вона штовхати інші платформи або ворожі плоти — з оглядів не зрозуміло.
-- (?) Керування платформою на клавіатурі й миші не перевірено (огляди описують геймпад).
 - (?) Що відбувається з героєм на платформі, яка горить, і з ворогом, якого «затиснули» платформами.
 - (?) Чи є Вікіпедія-стаття (пошук Вікіпедії нічого не дав) і фан-вікі (fandom віддає 402).

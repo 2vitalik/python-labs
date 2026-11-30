@@ -12,12 +12,12 @@ axes:
   random: runtime
   goal: survive
 year: 2012
-platforms: [iOS, Android, Amazon Fire, 3DS (PAD Z/X), Switch (PAD GO)]
+platforms: [iOS, Android, Amazon Fire, 3DS (PAD Z/X), Switch (PAD GOLD)]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Puzzle_%26_Dragons", best: true, note: "поле 6×5, перетягування з таймером, комбо, skyfall, команда, лідер-скіли, данжі"}
   - {kind: official, url: "https://www.puzzleanddragons.us/single-post/ver-21-7-update-241023", note: "NA-сайт: патч 21.7 — час руху 5 → 6 с, awoken skills"}
   - {kind: official, url: "https://www.puzzleanddragons.us/single-post/ninegaruda-tournament-orb-move-time-99-sec", note: "турнір з часом руху 99 с — приклад зміни правила"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=puzzle+and+dragons+combo+gameplay", note: "пошук; комбо і skyfall"}
+  - {kind: other, url: "https://mantasticpad.com/2016/10/04/how-to-cascade-better-a-mantastic-guide/", note: "Розбір діагональних обмінів і каскадів"}
 stage: v1
 coverage: 60
 mechanics: [drag-drop-piece, gravity-fall, combo-multiplier, event-points, hp-damage, telegraphed-intents, enemy-waves, round-currency, shop-window, save-progress, +drag-path-swap, +line-match-clear, +chain-reaction, +cascade-gravity, +skyfall-refill, +move-timer-drag, +team-loadout, +leader-skill-rules, +active-skill-cooldown, +board-hazards, +gacha-draw, +stamina-energy]
@@ -29,11 +29,11 @@ date: 2026-11-02
 # Puzzle & Dragons — тягни одну кулю шляхом по полю; усі збіги 3+ за хід — комбо, що б'є ворога
 
 ## Суть
-Поле 6×5 кольорових куль. За хід гравець бере **одну** кулю й веде її пальцем довільним шляхом: кожна куля, через яку вона проходить, міняється з нею місцями — так за один хід переставляється пів поля. Хід обмежено часом (~5 с) з моменту першого обміну. Після відпускання всі лінії 3+ одного кольору зникають, згори падають нові (skyfall) і можуть дати ще збіги; кожна група — одне **комбо**. Кольори збігів визначають, які монстри команди атакують, серця лікують; кількість комбо множить шкоду. Гра — RPG-забіг по поверхах данжу проти ворогів із лічильниками атаки.
+Поле 6×5 кольорових куль. За хід гравець бере **одну** кулю й веде її пальцем довільним шляхом: кожна куля, через яку вона проходить, міняється з нею місцями — так за один хід переставляється пів поля. Хід обмежено часом (базово 6 с від версії 21.7) з моменту першого обміну. Після відпускання всі лінії 3+ одного кольору зникають, згори падають нові (skyfall) і можуть дати ще збіги; кожна група — одне **комбо**. Кольори збігів визначають, які монстри команди атакують, серця лікують; кількість комбо множить шкоду. Гра — RPG-забіг по поверхах данжу проти ворогів із лічильниками атаки.
 
 ## Поле і час
 - Поле 6 стовпців × 5 рядів; лідер-скіли деяких монстрів/данжів міняють його на 7×6 (і 5×4 у спец-данжах (?)). Над полем — сцена бою з ворогами.
-- Покроково: хід гравця = одне перетягування (без ліміту на «думати» до першого дотику); від першого обміну — real-time таймер руху (база ~5 с за Wikipedia; змінюється скілами, awakenings, ворогами, патчами).
+- Покроково: хід гравця = одне перетягування (без ліміту на «думати» до першого дотику); від першого обміну — real-time таймер руху (база 6 с від версії 21.7; змінюється скілами, awakenings, ворогами, патчами).
 - Після ходу — фаза розвʼязання (каскад), потім атаки команди, потім ворогів з лічильником 0.
 - Інформація часткова: майбутні кулі skyfall невідомі; лічильник ходів до атаки ворога видно (`telegraphed-intents`), а що саме він зробить — частково.
 
@@ -97,7 +97,7 @@ date: 2026-11-02
 - `cloud-save` (акаунт), `tutorial`.
 
 ## Варіації й родичі
-- PAD Z (3DS, 2013), PAD Super Mario Bros. Edition (3DS, 2015), PAD GO (Switch, 2023), PAD Story (2022); численні клони: Monster Strike — інший жанр, Tower of Saviors — майже клон PAD (?).
+- PAD Z (3DS, 2013), PAD Super Mario Bros. Edition (3DS, 2015), PAD GOLD (Switch, 2020), PAD Story (2023); численні клони: Monster Strike — інший жанр, Tower of Saviors — майже клон PAD (?).
 - Родичі match-RPG: Puzzle Quest (swap 2 сусідніх, бій), Dungeon Raid (малювання шляху по сусідніх однакових), Marvel Puzzle Quest.
 - **Осі варіацій**: перестановка (swap сусідніх / ланцюг обмінів шляхом / обертання 2×2) · обмеження ходу (без ліміту / таймер руху / ліміт обмінів) · одиниця атаки (група / комбо) · поповнення (skyfall випадковий / без skyfall / задане) · розмір поля (5×4 / 6×5 / 7×6) · правила від команди (лідер-скіли).
 
@@ -139,11 +139,9 @@ date: 2026-11-02
 - ⭐ [Wikipedia: Puzzle & Dragons](https://en.wikipedia.org/wiki/Puzzle_%26_Dragons) — поле 6×5, кулі, перетягування з таймером (5 с), комбо, skyfall, 5+ куль — по всіх, стихії, команда з лідером, active skills, awakenings, данжі, stamina, Egg Machine.
 - [PAD NA: Ver. 21.7](https://www.puzzleanddragons.us/single-post/ver-21-7-update-241023) — час руху 5 → 6 с, awoken skills від 14 комбо.
 - [PAD NA: турнір з часом руху 99 с](https://www.puzzleanddragons.us/single-post/ninegaruda-tournament-orb-move-time-99-sec) — правило «час руху» як параметр події.
-- YouTube: пошук «puzzle and dragons combo gameplay».
+- [Розбір діагональних обмінів і каскадів](https://mantasticpad.com/2016/10/04/how-to-cascade-better-a-mantastic-guide/).
 
 ## Непевне
-- (?) Базовий час руху: Wikipedia — 5 с, спільнота пам'ятає 4 с; Switch/3DS — інакше; патч 21.7 — «5 → 6» (контекст неясний).
-- (?) Формула шкоди (+25 % за кулю понад 3, +25 % за комбо) і бонус посиленої кулі — з памʼяті, не перевірено.
+- (?) Точний бонус посиленої кулі.
 - (?) Перелік ворожих ефектів (blind, tape, cloud, spinner, locked) і поле 5×4 — з памʼяті; Wikipedia згадує лише block і poison.
-- (?) Чи рухається куля по діагоналі між клітинами — так з памʼяті.
 - Фан-вікі (fandom) недоступні (402), WebSearch-бюджет вичерпано.

@@ -15,11 +15,11 @@ axes:
 year: 2009
 platforms: [web, Facebook, iOS, Android]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/FarmVille", best: true, note: "оранка за монети, ріст за час, вʼянення після 2.5× часу росту, Farm Cash, сусіди, кооперативи"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/FarmVille", best: true, note: "оранка за монети, ріст за час, поступове вʼянення, Farm Cash, сусіди, кооперативи"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Hay_Day", note: "виробничі будівлі, вантажівка/корабель, придорожній магазин, силос і амбар з лімітом, діаманти"}
   - {kind: official, url: "https://supercell.com/en/games/hayday/", note: "Supercell: «урожай ніколи не гине»"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Hay+Day+gameplay", note: "пошук; геймплей Hay Day"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=FarmVille+2009+gameplay", note: "пошук; геймплей FarmVille"}
+  - {kind: other, url: "https://www.supercheats.com/hay-day/walkthrough/an-introduction-to-farming", note: "Hay Day: посів і збирання"}
+  - {kind: other, url: "https://www.avemariasongs.org/games/FarmVille/FV-102.htm", note: "FarmVille: оранка, посів та в’янення"}
 stage: v1
 coverage: 55
 mechanics: [cell-click, multi-select, swipe-gestures, multi-cell-size, cell-transform, timed-despawn, round-currency, shop-catalog, shop-window, inventory, inventory-limit, async-multiplayer, online-multiplayer, save-autosave, level-unlock, popup-text, status-panel, +growth-stages, +wallclock-timer, +wither-window, +premium-speedup, +production-queue, +storage-cap, +order-board, +player-market, +xp-level-unlock, +neighbor-help, +offline-progress]
@@ -31,7 +31,7 @@ date: 2026-11-09
 # FarmVille і Hay Day — ферма на справжньому годиннику: клітина-грядка з таймером, вʼянення (FarmVille) проти вічного врожаю і виробничих черг (Hay Day)
 
 ## Суть
-Гравець клікає по клітинах ферми: оре, сіє, повертається через реальні хвилини чи години й збирає. Час іде, коли гру закрито, — ядро вимірюється годинником світу, а не тіками. FarmVille карає за запізнення: посів **вʼяне**, якщо не зібрати за 2.5× часу росту. Hay Day знімає покарання («урожай ніколи не гине»), натомість додає **виробничі будівлі з чергами** і ліміти складів — ферма стає ланцюжком «зерно → корм → яйця → торт». Відмінність від `stardew-farm` і `harvest-moon`: нема аватара, денного циклу й витривалості; є лише годинник і гаманець.
+Гравець клікає по клітинах ферми: оре, сіє, повертається через реальні хвилини чи години й збирає. Час іде, коли гру закрито, — ядро вимірюється годинником світу, а не тіками. FarmVille карає за запізнення: посів **вʼяне**, якщо запізнитися зі збором. Hay Day знімає покарання («урожай ніколи не гине»), натомість додає **виробничі будівлі з чергами** і ліміти складів — ферма стає ланцюжком «зерно → корм → яйця → торт». Відмінність від `stardew-farm` і `harvest-moon`: нема аватара, денного циклу й витривалості; є лише годинник і гаманець.
 
 ## Поле і час
 - Ферма — ізометрична сітка; грядка — клітина (FarmVille: ділянка 1 клітина (?), Hay Day: поле 1 клітина (?)); будівлі, тварини, дерева займають кілька клітин.
@@ -44,10 +44,10 @@ date: 2026-11-09
 |---|---|---|---|
 | Порожня земля | terrain | — | FarmVille: оранка (за монети) → зорана ділянка |
 | Зорана ділянка | terrain | — | можна посіяти насіння з магазину |
-| Посів | object | культура, час росту, ціна, дохід, XP | росте за таймером → готовий; FarmVille: після 2.5× часу росту вʼяне |
+| Посів | object | культура, час росту, ціна, дохід, XP | росте за таймером → готовий; FarmVille: вʼяне при запізненні зі збором |
 | Зівʼялий посів (FarmVille) | object | — | нічого не дає; «оживити» за Farm Cash або прибрати |
 | Поле Hay Day | terrain | — | посів росте за таймером і чекає збору без обмеження |
-| Тварина | neutral | продукт, інтервал | FarmVille: збір за інтервалом, не гине; Hay Day: потрібен корм (?) |
+| Тварина | neutral | продукт, інтервал | FarmVille: збір за інтервалом, не гине; Hay Day: потрібен корм із кормового млина |
 | Дерево / кущ | object | продукт, інтервал | FarmVille: не вʼяне, збір періодично |
 | Виробнича будівля (Hay Day) | object | рецепти, черга, час | бере інгредієнти (культури, продукти тварин, вироби інших будівель) → виріб |
 | Силос (Hay Day) | container | місткість | зберігає культури; повний — більше не взяти |
@@ -60,12 +60,12 @@ date: 2026-11-09
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(plow, land)` → ЯКЩО `counter(coins, >=, plow_cost)` → ТО `set_cell(land, plowed)`, `currency(-plow_cost)`, `counter(xp, +n)` (FarmVille).
-- КОЛИ `input(seed, plot)` → ЯКЩО `cell(plot, plowed)` and `custom: «культура відкрита рівнем (або дозволом за Farm Cash)»` → ТО `place(player, crop)`, `currency(-seed_cost)`, `set_state(crop, growing)`.
+- КОЛИ `input(seed, plot)` → ЯКЩО `cell(plot, plowed)` and `custom: «культура відкрита рівнем (або дозволом за Farm Cash)»` → ТО `place(player, crop)`, `custom: «у FarmVille сплатити ціну насіння, у Hay Day взяти одну одиницю культури зі силосу»`, `set_state(crop, growing)`.
 - КОЛИ `custom: «минув час росту за годинником світу»` → ЯКЩО `state(crop, growing)` → ТО `set_state(crop, ready)`, `custom: «іконка готовності»`.
-- КОЛИ `custom: «минуло 2.5 × час росту»` → ЯКЩО `state(crop, ready)` and `mode(FarmVille)` → ТО `transform(crop, withered)`.
+- КОЛИ `custom: «скінчився безпечний строк збору на ділянці»` → ЯКЩО `state(crop, ready)` and `mode(FarmVille)` → ТО `transform(crop, withered)`.
 - КОЛИ `input(unwither, crop)` → ЯКЩО `has(player, farm_cash)` → ТО `transform(withered, ready)`, `take(player, farm_cash)`.
 - КОЛИ `input(instant_grow)` → ЯКЩО `has(player, farm_cash)` → ТО `custom: «біплан: усі посіви готові одразу»`.
-- КОЛИ `input(harvest, crop)` → ЯКЩО `state(crop, ready)` → ТО `currency(+income)`, `counter(xp, +n)`, `set_cell(plot, plowed)` (FarmVille) / `give(silo, crop)` (Hay Day).
+- КОЛИ `input(harvest, crop)` → ЯКЩО `state(crop, ready)` → ТО `currency(+income)`, `counter(xp, +n)`, `set_cell(plot, plowed)` (FarmVille) / `custom: «додати дві одиниці культури до силосу»` (Hay Day).
 - КОЛИ `input(harvest, crop)` → ЯКЩО `mode(HayDay)` and `custom: «силос повний»` → ТО `block`, `message(«силос повний»)`.
 - КОЛИ `custom: «минув інтервал тварини / дерева»` → ТО `set_state(animal, ready)`; не вʼяне й не гине.
 - КОЛИ `input(enqueue, building, recipe)` → ЯКЩО `has(barn_or_silo, ingredients)` and `custom: «є вільний слот черги»` → ТО `take(store, ingredients)`, `custom: «виріб стає в чергу»` (Hay Day).
@@ -113,7 +113,7 @@ date: 2026-11-09
 
 ## Цікавинки для курсу
 - Таймер на клітині за справжнім годинником: зберегти момент старту, стан рахувати при завантаженні — ☘️.
-- Вікно вʼянення: готовий → зівʼялий після 2.5× часу росту — ☘️.
+- Вікно вʼянення: готовий → зівʼялий після пропущеного строку збору — ☘️.
 - Виробнича черга будівлі зі слотами: стартує лише голова, решта чекає — 🌳.
 - Склади з лімітом місткості й блок збору при переповненні — ☘️.
 - Дошка замовлень: виконати набір товарів зі складу — 🌳.
@@ -142,16 +142,15 @@ date: 2026-11-09
 - `+card:wither-window`, `+card:production-queue` — див. вище.
 
 ## Джерела
-- ⭐ [Wikipedia: FarmVille](https://en.wikipedia.org/wiki/FarmVille) — оранка за монети, ріст за час, вʼянення після 2.5× часу росту, Farm Cash (оживити, біплан), тварини й дерева не вʼянуть, сусіди 5 разів на день, подарунки, кооперативи, локації, закриття 31.12.2020.
+- ⭐ [Wikipedia: FarmVille](https://en.wikipedia.org/wiki/FarmVille) — оранка за монети, ріст за час, поступове вʼянення, Farm Cash (оживити, біплан), тварини й дерева не вʼянуть, сусіди 5 разів на день, подарунки, кооперативи, локації, закриття 31.12.2020.
 - [Wikipedia: Hay Day](https://en.wikipedia.org/wiki/Hay_Day) — виробничі будівлі з інгредієнтів, вантажівка/корабель/відвідувачі, придорожні магазини, силос і амбар з апгрейдом рідкісними предметами, діаманти, сусідства й дербі.
 - [Supercell: Hay Day](https://supercell.com/en/games/hayday/) — «урожай ніколи не гине».
-- YouTube: пошуки «Hay Day gameplay», «FarmVille 2009 gameplay».
+- [Hay Day: посів і збирання](https://www.supercheats.com/hay-day/walkthrough/an-introduction-to-farming).
 
 ## Непевне
 - (?) Розміри ділянок і полів у клітинах; механіка розширення ферми в обох іграх.
-- (?) Hay Day: збір дає 2 одиниці, посів витрачає 1 зі силосу — з памʼяті.
-- (?) Hay Day: тварини їдять корм із кормового млина; кількість слотів черги й купівля нових за діаманти — з памʼяті.
+- (?) Hay Day: кількість слотів черги й купівля нових за діаманти — з памʼяті.
 - (?) Свайп серпом/насінням по ряду полів (Hay Day) і мультиінструмент (FarmVille) — з памʼяті.
 - (?) Газета з оголошеннями придорожніх магазинів, спецпредмети розширення земель — з памʼяті.
-- (?) Тривалості культур (хвилини–дні) не перевірені.
+- (?) Тривалості окремих культур; для FarmVille розходяться описи початку й завершення вʼянення (згадується 2,5 часу росту від посіву).
 - Hay Day fandom і FarmVille fandom віддали 402 — у шапку не взято.

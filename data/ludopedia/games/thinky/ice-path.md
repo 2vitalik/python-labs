@@ -19,7 +19,7 @@ links:
   - {kind: play, url: "https://www.puzzlescript.net/play.html?p=6df83154fb88dfa09d40775ffbf065a1", note: "мобільна версія на puzzlescript.net"}
   - {kind: other, url: "https://www.puzzlescript.net/editor.html?hack=6df83154fb88dfa09d40775ffbf065a1", note: "вихідний код у редакторі PuzzleScript"}
   - {kind: other, url: "https://api.github.com/gists/6df83154fb88dfa09d40775ffbf065a1", note: "той самий код як gist (JSON), 2018-08-24"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Ice+path+Rosden+puzzlescript", note: "пошук; геймплей"}
+  - {kind: other, url: "https://pedrosworks.com/articles/puzzlescript-database", note: "реєстр ігор PuzzleScript, автор і рік"}
 stage: v1
 coverage: 80
 mechanics: [move-4dir, move-by-input, keyboard-controls, visited-trail, impassable-cells, push-object, inertia-slide, all-on-targets, cell-transform, sequential-levels, save-progress, undo-unlimited, restart-level, level-from-txt, sound-effects, +trail-wall, +self-built-level, +level-phase-switch, +kick-slide]
@@ -121,6 +121,5 @@ date: 2026-11-09
 - [puzzlescript.net: play](https://www.puzzlescript.net/play.html?p=6df83154fb88dfa09d40775ffbf065a1) і [editor](https://www.puzzlescript.net/editor.html?hack=6df83154fb88dfa09d40775ffbf065a1).
 
 ## Непевне
-- (?) Рік 2018 — за датою gist; на itch дату не показано (коментарі «8 years ago»).
 - (?) У коді є невикористані обʼєкти (cloner, swapcrate, стрілки, `nomove`) — у шести рівнях їх нема; можливо, лишки з інших ігор серії.
 - (?) Поведінка порожнечі як упору для ковзання не перевірена грою: за кодом вона не в групі `blocker`, але край завжди закритий новою стіною.

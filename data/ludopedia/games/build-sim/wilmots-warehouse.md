@@ -18,7 +18,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/839870/Wilmots_Warehouse/", note: "опис: штовхати, сортувати, складати; 500 товарів; кооп спліт-скрін"}
   - {kind: other, url: "https://store.steampowered.com/app/2060590/Wilmot_Works_It_Out/", note: "наступник 2024 — пазли сортування"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Wilmot_Works_It_Out", note: "наступник"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=wilmot%27s+warehouse+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.ps4blog.net/2019/09/beyond-playstation-wilmots-warehouse-review/", note: "Огляд керування й обслуговування замовлень"}
 stage: v1
 coverage: 55
 mechanics: [move-4dir, push-object, inventory-limit, collect-quota, time-out, time-bonus, shop-between-levels, in-round-upgrades, sequential-levels, save-progress, keyboard-controls, player-camera, +push-chain, +carry-cluster, +order-queue, +field-expansion, +self-organised-storage, +timelapse-replay, +star-currency]
@@ -50,13 +50,13 @@ Wilmot — квадратик на сітці складу: привозять �
 | Колега (кооп) | ally | — | другий Wilmot у кооперативі |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(dir)` → ЯКЩО `free(next)` → ТО `move(wilmot, dir)`; ЯКЩО попереду товар → ТО `push` (ряд товарів зсувається, якщо за ним вільно (?)); інакше `block`.
-- КОЛИ `input(grab)` → ЯКЩО поруч товар і `count(carried, <, capacity)` → ТО `attach(wilmot, item)` — товар їде разом із Wilmot (група перенесення); `input(release)` → `detach` усіх (?).
+- КОЛИ `input(dir)` → ЯКЩО `free(next)` → ТО `move(wilmot, dir)`; ЯКЩО попереду товар → ТО `push` (ряд товарів зсувається, якщо за ним вільно); інакше `block`.
+- КОЛИ `input(grab)` → ЯКЩО поруч товар і `count(carried, <, capacity)` → ТО `attach(wilmot, item)` — товар їде разом із Wilmot (однакові можна взяти групою, різні додавати по одному до ліміту); `input(release)` → `detach` усіх (?).
 - КОЛИ `schedule(day_start)` → ТО `spawn_at(batch, truck_zone)`; таймер розкладання `timer(start)`.
-- КОЛИ `timer(prep) == 0` → ТО відчиняється вікно; приходять клієнти з запитами (типи й кількість).
+- КОЛИ `timer(prep) == 0` → ТО відчиняється вікно; приходять четверо клієнтів із запитами (типи й кількість).
 - КОЛИ `contact(carried_item, hatch)` → ЯКЩО `same(item.type, request.type)` → ТО `take(wilmot, item)`, запит виконано; клієнт задоволений, коли всі його запити виконано.
 - КОЛИ клієнт обслужений швидко → ТО `currency(stars, +n)` (більше за швидкість); `timer(customer) == 0` → клієнт іде без зірок (?).
-- КОЛИ `input(buy, upgrade)` між днями → ЯКЩО `has(stars, cost)` → ТО `unlock(upgrade)`: ривок (dash), більша місткість перенесення, розширення складу, таймлапс тощо.
+- КОЛИ `input(buy, upgrade)` під час інвентаризації після кожних трьох раундів → ЯКЩО `has(stars, cost)` → ТО `unlock(upgrade)`: ривок (dash), більша місткість перенесення, розширення складу, мапа, таймлапс тощо.
 - Кожні кілька днів — день без ліміту часу для перебудови складу.
 - Поразки нема (за звичайних правил): гірше розкладено → повільніше → менше зірок. Expert Mode додає модифікатори-обмеження.
 - Рахунок: зірки (Performance/Progress Stars) за швидкість обслуговування.
@@ -117,10 +117,9 @@ Wilmot — квадратик на сітці складу: привозять �
 - ⭐ [Wikipedia: Wilmot's Warehouse](https://en.wikipedia.org/wiki/Wilmot%27s_Warehouse) — цикл гри, апгрейди (ривок, більше перенесення, розширення, таймлапс), кооп, Expert Mode, автори (Hollow Ponds, Finji).
 - [Steam](https://store.steampowered.com/app/839870/Wilmots_Warehouse/) — опис: штовхання, сортування, 500 товарів, Performance Stars.
 - [Wilmot Works It Out (Steam)](https://store.steampowered.com/app/2060590/Wilmot_Works_It_Out/) · [Wikipedia](https://en.wikipedia.org/wiki/Wilmot_Works_It_Out) — наступник.
-- YouTube: пошук «wilmot's warehouse gameplay».
+- [Огляд керування й обслуговування замовлень](https://www.ps4blog.net/2019/09/beyond-playstation-wilmots-warehouse-review/).
 
 ## Непевне
-- (?) Точна механіка підхоплення: чи береться весь суміжний кластер, чи по одному до ліміту; початкова місткість — з памʼяті, не перевірено.
-- (?) Чи штовхається ряд товарів, чи лише один.
-- (?) Що буває, коли клієнт не дочекався (штраф/нуль зірок); кількість клієнтів одночасно.
-- (?) Розмір видимої області й чи є мапа складу; офіційний сайт недоступний (сертифікат), Thinky Games 403, WebSearch вичерпано.
+- (?) Початкова місткість перенесення.
+- (?) Що буває, коли клієнт не дочекався (штраф/нуль зірок).
+- (?) Розмір видимої області; офіційний сайт недоступний (сертифікат), Thinky Games 403, WebSearch вичерпано.

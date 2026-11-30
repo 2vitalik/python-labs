@@ -15,12 +15,12 @@ axes:
 year: 2002
 platforms: [Windows, Mac OS X, Linux, FreeBSD, web (HTML5-порт)]
 links:
-  - {kind: itch, url: "https://transmutrix.itch.io/kiki-the-nanobot", best: true, note: "HTML5-порт, грається в браузері; керування, правила каменів, гравітація від орієнтації бота, перемикачі, бомби й осколки, мотори/шестерні/генератори/дроти, меню ESC"}
+  - {kind: play, url: "https://transmutrix.itch.io/kiki-the-nanobot", best: true, note: "HTML5-порт, грається в браузері; керування, правила каменів, гравітація від орієнтації бота, перемикачі, бомби й осколки, мотори/шестерні/генератори/дроти, меню ESC"}
   - {kind: official, url: "https://kiki.sourceforge.net/", note: "оригінал: «суміш Sokoban і Kula World», мануал Basics / Items / Setup"}
   - {kind: other, url: "https://kiki.sourceforge.net/manual/items.html", note: "мануал предметів: камені, перемикачі, бомби, осколки, мотори, шестерні, генератори, дроти, ворота, мутанти"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Kiki_the_nano_bot", note: "гравітація до поверхні, якої торкнувся Kiki; 50 рівнів; Statistics; uDevGame 2002"}
   - {kind: other, url: "https://github.com/monsterkodi/kiki", note: "рімейк автора на CoffeeScript/three.js: дії бота (climb up/down, jump forward, fall), Pushable, WireStone"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Kiki+the+Nano+Bot+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://kiki.sourceforge.net/manual/setup.html", note: "Налаштування оригіналу та перепризначення клавіш"}
 stage: v1
 coverage: 65
 mechanics: [move-by-input, orientation-state, gravity-fall, push-object, impassable-cells, projectile-shot, blast-wave, chain-detonation, button-toggle, reach-exit, sequential-levels, level-select, objective-text, help-window, settings-window, controls-remap, stats-window, language-picker, move-counter, player-camera, movement-animation, +edge-roll-gravity, +pusher-relative-gravity, +relative-turn-controls, +jump-forward, +splitter-push-blast, +motor-gear, +current-network, +task-activates-exit, +ignorable-npc-bots]
@@ -48,7 +48,7 @@ date: 2026-11-09
 | Стіна | static | — | непрохідна, нерухома, опора |
 | Камінь з дротами (WireStone) | object | дроти на вільних гранях | як камінь; при поштовху чи падінні його дроти вимикаються й мережа перераховується |
 | Перемикач | switch | on / off | кожне влучання кулі перемикає стан; що робить — свій для рівня (пояснює help) |
-| Бомба | object | — | вибухає від кулі або осколка іншої бомби; Кікі її не зсуне — лише інші боти |
+| Бомба | object | — | вибухає від кулі або осколка іншої бомби; її можуть штовхати боти, зокрема Кікі |
 | Осколок (splitter) | projectile | напрям ±x / ±y / ±z | 6 штук від вибуху; летить до першого обʼєкта і штовхає рухомий у своєму напрямку |
 | Куля | projectile | — | летить від стрільця; перемикає перемикачі, підриває бомби |
 | Мотор | source | шестерні, що крутяться | безперервно дає кінетичну енергію на свої шестерні |
@@ -71,7 +71,7 @@ date: 2026-11-09
 - КОЛИ `after(push)` (штовхнутий бот) → ЯКЩО `not supported(bot)` → ТО `fall(bot)` у низ бота-штовхача.
 - КОЛИ `input(shoot)` → ТО `spawn(bullet, front)`; КОЛИ `contact(bullet, switch)` → ТО `custom: «перемикач on ↔ off»`.
 - КОЛИ `contact(bullet|splitter, bomb)` → ТО `explode(cross3d, 1, splitter)` — 6 осколків вздовж ±x, ±y, ±z.
-- КОЛИ `contact(splitter, movable)` → ТО `push`; ЯКЩО обʼєкт — бот → `fall(bot)` у його власний низ; інший обʼєкт → `custom: «не падає, лишається у повітрі»`.
+- КОЛИ `contact(splitter, movable)` → ТО `push`; ЯКЩО обʼєкт — бот → `fall(bot)` у його власний низ; інший обʼєкт → `custom: «рухається вздовж напряму осколка до перешкоди й не падає»`.
 - КОЛИ `contact(splitter, bomb)` → ТО `custom: «ланцюгова детонація»`.
 - КОЛИ `adjacent(gear, rotating_gear)` → ТО `set_state(gear, rotating)`; КОЛИ `adjacent(generator, rotating_gear)` → ТО `set_state(generator, rotating)`.
 - КОЛИ `adjacent(wire, rotating_generator)` → ТО `set_state(wire, powered)`; струм іде мережею дротів.
@@ -138,11 +138,10 @@ date: 2026-11-09
 - [kiki.sourceforge.net](https://kiki.sourceforge.net/) і [мануал Items](https://kiki.sourceforge.net/manual/items.html) — «суміш Sokoban і Kula World»; предмети: неактивні/активні ворота, камені, перемикачі, бомби (рухають лише боти), осколки (штовхають, не-боти не падають), мотор, шестерня, генератор, дріт зі світлом; мутанти. [Basics](https://kiki.sourceforge.net/manual/index.html) — мета, клавіші, меню, help. [News](https://kiki.sourceforge.net/misc/news.html) — версії 2003–2007.
 - [Wikipedia: Kiki the nano bot](https://en.wikipedia.org/wiki/Kiki_the_nano_bot) — гравітація до останньої поверхні, ходьба по стінах і всіх гранях, 50 рівнів, Statistics, мови, нагороди uDevGame 2002.
 - [GitHub: monsterkodi/kiki](https://github.com/monsterkodi/kiki) — рімейк: дії `climb up` / `climb down` / `jump forward` / `fall`, низ = орієнтація бота, падіння після поштовху в низ штовхача, WireStone; список 53 рівнів у `levels.txt`.
-- YouTube: пошук «Kiki the Nano Bot gameplay».
+- [Setup](https://kiki.sourceforge.net/manual/setup.html) — налаштування керування в оригіналі.
 
 ## Непевне
 - (?) Чи Кікі може загинути (падіння за межу світу, кулі мутантів) після того, як у 0.9.0 прибрали енергію/здоровʼя; рестарт рівня й undo — у джерелах нема.
 - (?) Точна умова `climb down` (перевал через край) і чи «прилипання» до ребра працює лише під час руху.
 - (?) Що роблять «слизькі» камені, клапани, клітки й лампи (є в коді рімейку, у мануалі нема).
 - (?) Склад головного меню й наявність вибору рівня в оригіналі; що показує HUD, крім лічильника ходів.
-- (?) Рік: перша версія — конкурс uDevGame 2002; перший публічний реліз на SourceForge — 2003, Wikipedia пише «first released 2005» (версія 1.0).

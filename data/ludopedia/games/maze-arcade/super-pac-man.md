@@ -15,8 +15,8 @@ axes:
 year: 1982
 platforms: [arcade, Commodore 64, MS-DOS, Namco Museum, Arcade Archives]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Super_Pac-Man", best: true, note: "ключі й двері, суперпілюлі, Super Speed, зірка-бонус, бонус-стадії"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=super+pac-man+arcade+gameplay", note: "пошук; геймплей аркади"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Super_Pac-Man", note: "ключі й двері, суперпілюлі, Super Speed, зірка-бонус, бонус-стадії"}
+  - {kind: play, url: "https://gbaemulator.net/games/superpac", best: true, note: "Super Pac-Man для аркади у браузері"}
 stage: v1
 coverage: 65
 mechanics: [move-auto, key-and-door, collect-all, item-pickup, temporary-modes, touch-death, player-death, chase-greedy, speed-per-type, mode-indicator, event-points, time-bonus, time-out, sequential-levels, progress-acceleration, game-screen, +key-opens-door-on-eat, +super-form, +break-gates-in-super, +hold-to-boost, +slot-symbol-bonus, +timed-bonus-stage, +stacking-power-duration]
@@ -34,14 +34,14 @@ date: 2026-11-09
 - Один лабіринт на всі рівні (Pac-Man-подібна сітка з коридорами), розбитий на «кімнати» з їжею за замкненими дверима; будиночок привидів у центрі, під ним — дві коробки з символами для зірки-бонусу.
 - Ключі на ранніх рівнях відчиняють близькі двері, на пізніших — частіше далекі.
 - Real-time; режим Супер має тривалість, наприкінці Пекмен блимає білим.
-- Бонус-стадії час від часу: той самий лабіринт, повний їжі, без привидів, з таймером.
+- Бонус-стадії 3, 7, 11 і далі кожна четверта: той самий лабіринт, повний їжі, без привидів, з таймером.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
 | Пекмен | player | життя | безперервний рух 4 напрямки; їсть ключі, їжу, пілюлі |
 | Супер-Пекмен | player (стан) | тривалість | більший; невразливий для привидів; ламає двері; Super Speed |
-| Ключ | pickup | привʼязаний до дверей | зʼїдений → відчиняє свої двері |
+| Ключ | pickup | 15 у лабіринті, привʼязаний до дверей | зʼїдений → відчиняє свої двері |
 | Двері | gate | закриті/відчинені | непрохідні, доки не зʼїдено ключ або не проломлено Супером |
 | Їжа (фрукти, флагмани) | pickup | вартість росте з рівнем | зібрати всю → наступний рівень |
 | Енерджайзер (power pellet) | pickup | — | привиди синіють, їх можна їсти |
@@ -52,7 +52,7 @@ date: 2026-11-09
 | Коробки символів | static | 2 барабани | один барабан стає, другий крутиться; збіг → великий бонус |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `contact(pacman, key)` → ТО `pickup`, `score(n)`, `custom: «відчинити двері, привʼязані до ключа»` (`+effect:open`).
+- КОЛИ `contact(pacman, key)` → ТО `pickup`, `score(50)`, `custom: «відчинити двері, привʼязані до ключа»` (`+effect:open`).
 - КОЛИ `contact(pacman, door)` → ЯКЩО `state(pacman, super)` → ТО `disappear_b`; ЯКЩО `state(door, open)` → прохід; інакше `block`.
 - КОЛИ `contact(pacman, food)` → ТО `pickup`, `score(value(level))`.
 - КОЛИ `all_gone(food)` → ТО `next_level` (їжа дорожча).
@@ -65,9 +65,9 @@ date: 2026-11-09
 - КОЛИ `spawned(star)` → ТО `custom: «символи в коробках крутяться; один зупиняється, другий крутиться»`.
 - КОЛИ `contact(pacman, star)` → ЯКЩО `same(box1, box2, symbol)` → ТО `score(2000)`; ЯКЩО `same(box1, box2, symbol) and same(symbol, level_symbol)` → ТО `score(5000)`; інакше `score(200…1600 за рівнем)`.
 - КОЛИ `timer(star)` або `died(pacman)` → ТО `custom: «зірка зникає, бонус втрачено»`.
-- Бонус-стадія: КОЛИ `level_start` → ЯКЩО `level(bonus)` → ТО `set_state(pacman, super, ∞)`, `timer(start)`, без привидів; КОЛИ `all_gone(food)` → ЯКЩО `timer(>, 0)` → ТО `score(bonus)`; КОЛИ `counter(time_left, ==, 0)` → ТО `next_level` без бонусу.
+- Бонус-стадія: КОЛИ `level_start` → ЯКЩО `level(bonus)` → ТО `set_state(pacman, super, ∞)`, `timer(start)`, без привидів; КОЛИ `all_gone(food)` → ЯКЩО `timer(>, 0)` → ТО `score(time_left)`; КОЛИ `counter(time_left, ==, 0)` → ТО `next_level` без бонусу.
 - КОЛИ `counter(lives, ==, 0)` → ТО `game_over`.
-- Перемога: рекорд (рівні нескінченні). Поразка: втрачено всі життя. Рахунок: їжа (росте з рівнем), ключі, привиди 200–1600, зірка 2000/5000 або вартість привида, бонус-стадія за час.
+- Перемога: рекорд (рівні нескінченні). Поразка: втрачено всі життя. Рахунок: їжа (10 × номер рівня, щонайбільше 160), ключі по 50, привиди 200–1600, зірка 2000/5000 або вартість привида, бонус-стадія за час.
 
 ## Керування і ввід
 - 4-позиційний джойстик (як у Pac-Man: напрям наперед, Пекмен біжить сам).
@@ -116,11 +116,10 @@ date: 2026-11-09
 - `+card:slot-symbol-bonus`, `+card:super-form` — див. вище.
 
 ## Джерела
-- ⭐ [Wikipedia: Super Pac-Man](https://en.wikipedia.org/wiki/Super_Pac-Man) — ключі й двері, вхід у будиночок без ключа, суперпілюлі (2), Super Speed, привиди «плоскі», їсти лише після енерджайзера, подовження стану, зірка 2000/5000/200–1600, бонус-стадії, порти.
-- YouTube: пошук «super pac-man arcade gameplay».
+- [Wikipedia: Super Pac-Man](https://en.wikipedia.org/wiki/Super_Pac-Man) — ключі й двері, вхід у будиночок без ключа, суперпілюлі (2), Super Speed, привиди «плоскі», їсти лише після енерджайзера, подовження стану, зірка 2000/5000/200–1600, бонус-стадії, порти.
+- ⭐ [Super Pac-Man для аркади у браузері](https://gbaemulator.net/games/superpac).
 
 ## Непевне
-- (?) Кількість енерджайзерів і ключів на рівні, очки за ключ і їжу.
-- (?) На яких рівнях бонус-стадії і скільки очок за встигання.
+- (?) Кількість звичайних енерджайзерів на рівні.
 - (?) Режим на двох, DIP-налаштування, вигляд HUD.
 - (?) Pac & Pal як прямий наступник з предметами-картками.

@@ -15,10 +15,10 @@ axes:
 year: 1980
 platforms: [arcade, VIC-20, MSX, PlayStation, Nintendo Switch, PS4]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Rally-X", best: true, note: "прапорці, S-прапорець, радар, дим, пальне, бонус-стадія, New Rally-X"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Rally-X", note: "прапорці, S-прапорець, радар, дим, пальне, бонус-стадія, New Rally-X"}
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/ラリーX", note: "JA: детальні правила — 3 клуби диму, очки серії, кількість машин за раундами, фланкери"}
   - {kind: other, url: "https://www.arcade-museum.com/Videogame/rally-x", note: "KLOV: інструкція автомата, джойстик 4 напрямки + Smoke"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=rally-x+namco+1980+arcade+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://gbaemulator.net/games/rallyx", best: true, note: "Аркадна Rally-X у браузері"}
 stage: v1
 coverage: 65
 mechanics: [move-auto, chase-player, touch-death, player-death, player-camera, minimap-radar, collect-all, combo-multiplier, event-points, time-bonus, extra-life-threshold, sequential-levels, progress-acceleration, sound-warnings, status-panel, game-screen, +fuel-as-timer, +smoke-screen-stun, +special-flag-doubler, +flank-ai, +bonus-stage-frozen-enemies, +lucky-flag-refuel, +spawn-grace]
@@ -36,7 +36,7 @@ date: 2026-11-09
 - Клітинний лабіринт кількох екранів завбільшки; камера тримає машину гравця, скролінг у 4 напрямки.
 - Радар (під індикатором пального) показує всю мапу: машину гравця, червоні машини, прапорці; **не** показує стіни й камені.
 - 4 типи трас (Beginner / Intermediate / Advanced / Expert), зміна кожні 4 раунди, цикл після 16-го.
-- Real-time; машина рухається завжди; пальне спадає з часом і від диму.
+- Real-time; машина рухається завжди; початковий запас — 60 л, пальне спадає з часом і на 3 л за димову завісу.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -55,8 +55,8 @@ date: 2026-11-09
 - КОЛИ `tick` → ТО `move(car, facing)` — машина їде сама.
 - КОЛИ `input(dir)` → ЯКЩО `free(next)` → ТО `face(car, dir)`; розворот на 180° дозволено.
 - КОЛИ `blocked(car)` → ТО `custom: «машина повертає вздовж коридору»` (?).
-- КОЛИ `input(smoke)` → ЯКЩО `counter(fuel, >, 0)` → ТО `spawn_at(smoke ×3, behind)`, `counter(fuel, −n)`.
-- КОЛИ `contact(red_car, smoke)` → ТО `stun(red_car, n)`, `custom: «крутиться 3 рази»`, `disappear_b`.
+- КОЛИ `input(smoke)` → ЯКЩО `counter(fuel, >, 0)` → ТО `spawn_at(smoke ×3, behind)`, `counter(fuel, −3)`.
+- КОЛИ `contact(red_car, smoke)` → ЯКЩО `custom: «хмара диму ще на екрані»` → ТО `stun(red_car, n)`, `custom: «крутиться 3 рази»`, `disappear_b`.
 - КОЛИ `contact(red_car, rock|red_car)` → ТО `stun(red_car, n)`.
 - КОЛИ `contact(car, flag)` → ТО `pickup`, `score(100 × k)`, де k — номер прапорця в серії без смерті.
 - КОЛИ `contact(car, special_flag)` → ТО `pickup`, `multiplier(×2)` для наступних прапорців раунду.
@@ -120,14 +120,14 @@ date: 2026-11-09
 - `+card:fuel-as-timer`, `+card:smoke-screen-stun`, `+card:flank-ai`, `+card:special-flag-doubler` — див. вище.
 
 ## Джерела
-- ⭐ [Wikipedia: Rally-X](https://en.wikipedia.org/wiki/Rally-X) — прапорці, S, камені, дим, пальне, радар, бонус-стадія кожні 4 раунди, New Rally-X, порти.
+- [Wikipedia: Rally-X](https://en.wikipedia.org/wiki/Rally-X) — прапорці, S, камені, дим, пальне, радар, бонус-стадія кожні 4 раунди, New Rally-X, порти.
 - [Wikipedia JA: ラリーX](https://ja.wikipedia.org/wiki/ラリーX) — 3 клуби диму, червона машина крутиться 3 рази, серія 100/200/…, 3 машини і бонус на 20 000, 3→8 ворогів, непарні/парні, траси й цикл 16, різниця з New Rally-X.
 - [KLOV: Rally-X](https://www.arcade-museum.com/Videogame/rally-x) — інструкція автомата; джойстик 4 напрямки + Smoke; S блимає на радарі.
-- YouTube: пошук «rally-x namco 1980 arcade gameplay».
+- ⭐ [Аркадна Rally-X у браузері](https://gbaemulator.net/games/rallyx).
 
 ## Непевне
 - (?) Розмір лабіринту в клітинах/екранах; чи краї мапи замкнені тором.
 - (?) Камені: JA — фіксовані місця траси; KLOV — «randomly placed».
 - (?) Що робить машина, впершись у стіну без вводу (повертає сама чи стоїть).
-- (?) Тривалість невразливості на старті раунду й оглушення димом; витрата пального на дим.
+- (?) Тривалість невразливості на старті раунду й оглушення димом.
 - (?) Чи радар у оригіналі показує S окремо (JA: блимання — нововведення New Rally-X; KLOV — у інструкції оригіналу).

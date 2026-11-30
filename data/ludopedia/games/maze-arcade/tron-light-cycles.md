@@ -14,15 +14,15 @@ axes:
 year: 1982
 platforms: [arcade (Tron, Bally Midway), PC (Armagetron Advanced, GLtron), web (Paper.io, Splix.io), mobile]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Tron_(video_game)", best: true, note: "аркада 1982: Light Cycles серед 4 підігор, керування, AI-мотоцикли"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Tron_(video_game)", note: "аркада 1982: Light Cycles серед 4 підігор, керування, AI-мотоцикли"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Light_cycle", note: "мотоцикл і слід-стіна, повороти під прямим кутом, нащадки"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Blockade_(video_game)", note: "предок 1976: слід блоками на двох"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Armagetron_Advanced", note: "grinding, brake, rubber, командні режими"}
   - {kind: official, url: "https://www.armagetronad.org/", note: "Armagetron Advanced: завантаження, боти, сервери"}
   - {kind: play, url: "https://splix.io/", note: "клітинний «territory» нащадок у браузері"}
   - {kind: official, url: "https://voodoo.io/paper2", note: "Paper.io 2 (Voodoo)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=tron+arcade+1982+light+cycles+gameplay", note: "пошук; аркада"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=paper.io+gameplay", note: "пошук; Paper.io"}
+  - {kind: play, url: "https://pexy.io/game/tron/", best: true, note: "Аркадний Tron (1982) у браузері"}
+  - {kind: official, url: "https://support.paper.io/support/solutions/articles/202000095752-what-are-the-basic-rules-of-paper-io-2-", note: "Офіційні правила Paper.io 2"}
 stage: v1
 coverage: 70
 mechanics: [move-auto, realtime-ai, touch-death, impassable-cells, ai-opponent, ai-greedy, player-death, progress-acceleration, keyboard-controls, leaderboard, event-points, +trail-wall, +no-reverse-turn, +grinding-boost, +territory-capture, +region-fill, +trail-vulnerable, +simultaneous-versus]
@@ -37,7 +37,7 @@ date: 2026-11-02
 Кожен мотоцикл безупинно їде вперед і лишає за собою слід, який до кінця раунду працює як стіна; гравець лише повертає на 90°. Мета — змусити суперника врізатися в стіну арени, свій чи чужий слід, і не врізатися самому, тому поле поступово заповнюється лабіринтом, який гравці будують одне одному. Сучасні .io-нащадки (Paper.io, Splix.io) перевернули ідею: слід — це межа нової території, а вразливий він лише поки не замкнений.
 
 ## Поле і час
-- Аркада: прямокутна арена-сітка, стіни по периметру; гравець (синій) проти кількох жовтих AI-мотоциклів.
+- Аркада: прямокутна арена-сітка, стіни по периметру; гравець (синій) проти одного жовтого AI-мотоцикла на першому рівні та трьох на другому.
 - Real-time: кожен тік усі мотоцикли роблять крок; слід займає пройдені клітини назавжди (до смерті власника).
 - Armagetron: 3D-рендер того самого поля, швидкість безперервна, може зростати (grinding), сервери можуть дозволяти повороти на 45°.
 - Splix.io: клітинна мапа 500×500 або 600×600 блоків, 60–90 гравців у лобі; Paper.io — вільний рух (Paper.io 2) (?).
@@ -62,7 +62,7 @@ date: 2026-11-02
 - КОЛИ `in_range(cycle, trail, d)` (Armagetron) → ТО `speed(cycle, +f(d))` — grinding: що ближче до чужого/свого сліду, то швидше.
 - Armagetron rubber: КОЛИ `blocked(cycle)` → ЯКЩО `counter(rubber, >, 0)` → ТО `custom: «мить затримки замість смерті, витрачає rubber»` — компенсація лагу.
 - Blockade: КОЛИ `contact(arrow, wall|trail)` → ТО `score(+1)` суперникові; гра до 3–6 зіткнень (налаштування оператора).
-- Paper.io/Splix (?): КОЛИ `leave(player, own_territory)` → ТО починає лишати вразливий слід.
+- Paper.io 2 / Splix: КОЛИ `leave(player, own_territory)` → ТО починає лишати вразливий слід.
 - КОЛИ `enter(player, own_territory)` зі слідом → ТО `fill(region)` — `custom: «замкнена слідом і територією область (разом із чужою землею) стає своєю»`, слід → територія.
 - КОЛИ `contact(other, trail_of(player))` → ТО гине `player` (власник сліду), вбивця `score(+500)` (Splix).
 - КОЛИ `contact(player, own_trail)` → ТО `lose` (?).
@@ -74,7 +74,7 @@ date: 2026-11-02
 - Аркада Tron: 8-напрямний джойстик (у Light Cycles — лише повороти) + курок, що сповільнює мотоцикл; єдина підгра без крутилки-прицілу.
 - Armagetron: дві клавіші «ліворуч/праворуч» відносно напрямку руху + гальмо; камера ззаду/зверху.
 - Splix.io: стрілки/WASD — абсолютний напрям; утримання однієї й натискання другої запамʼятовує напрям; P — пауза-заморозка.
-- Paper.io: свайп/палець задає напрям (?).
+- Paper.io 2: свайп задає напрям.
 
 ## Вікна, меню, HUD
 - Аркада: `custom-window` «вибір підгри» (4 сектори: Light Cycles, I/O Tower, MCP Cone, Battle Tanks) → `game-screen` (арена, `score`, `lives`) → назад до вибору.
@@ -127,17 +127,17 @@ date: 2026-11-02
 - `+axis:control` — Armagetron: `direct-relative` (ліво/право від напрямку), Splix: `direct-absolute`.
 
 ## Джерела
-- ⭐ [Wikipedia: Tron (video game)](https://en.wikipedia.org/wiki/Tron_(video_game)) — Light Cycles: синій гравець проти жовтих AI, змусити врізатися у стіни/сліди/одне одного; курок сповільнює; підгра без крутилки.
+- [Wikipedia: Tron (video game)](https://en.wikipedia.org/wiki/Tron_(video_game)) — Light Cycles: синій гравець проти жовтих AI, змусити врізатися у стіни/сліди/одне одного; курок сповільнює; підгра без крутилки.
 - [Wikipedia: Light cycle](https://en.wikipedia.org/wiki/Light_cycle) — слід як стіна, лише прямі кути, нащадки (Armagetron, GLtron).
 - [Wikipedia: Blockade](https://en.wikipedia.org/wiki/Blockade_(video_game)) — двоє гравців, слід блоками, 3–6 зіткнень.
 - [Wikipedia: Armagetron Advanced](https://en.wikipedia.org/wiki/Armagetron_Advanced) — grinding, brake, rubber, 45°-повороти на серверах, режими.
 - [armagetronad.org](https://www.armagetronad.org/) — офіційний сайт, боти gLATIS, платформи (Steam як Retrocycles).
 - [Splix.io](https://splix.io/) — грати; changelog: заморозка, +500 за вбивство, мапи 600×600.
 - [Voodoo: Paper.io 2](https://voodoo.io/paper2) — офіційна сторінка (правил не містить).
-- YouTube: пошук «tron arcade 1982 light cycles gameplay», «paper.io gameplay».
+- ⭐ [Аркадний Tron (1982) у браузері](https://pexy.io/game/tron/).
 
 ## Непевне
-- (?) Правила Paper.io (слід поза своєю землею, замикання заливає область разом із чужою землею, смерть від власного сліду, вся земля загиблого стає нічиєю) — з памʼяті; офіційні сторінки правил не мають, пошуковий ліміт вичерпано.
-- (?) Кількість AI-мотоциклів у аркаді по рівнях і чи прискорюються вони — Wikipedia не вказує.
+- (?) Відмінності між версіями Paper.io при перетині власного сліду та доля всієї території загиблого.
+- (?) Кількість AI-мотоциклів на наступних рівнях і зміни їхньої швидкості.
 - (?) Split-screen у Armagetron — не підтверджено на сторінках.
 - (?) Клони, де слід зникає з часом, — як вісь варіацій, без конкретного підтвердженого прикладу.

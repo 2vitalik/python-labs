@@ -14,10 +14,10 @@ axes:
 year: 2011
 platforms: [iOS, macOS, Android, web, Puzzmo]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/SpellTower", best: true, note: "режими Tower/Puzzle/Rush/Battle, 5+ літер чистять сусідів, X/Q/J — ряд, порожні плитки, SpellTower+, Puzzmo"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/SpellTower", note: "режими Tower/Puzzle/Rush/Battle, 5+ літер чистять сусідів, X/Q/J — ряд, порожні плитки, SpellTower+, Puzzmo"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Zach_Gage", note: "автор; походження з ідеї Asher Vollmer «Tetris + Boggle» (Puzzlejuice)"}
   - {kind: other, url: "https://en.wikipedia.org/wiki/Wordtris", note: "родич 1991: літери падають у колодязь Tetris"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=spelltower+plus+gameplay", note: "пошук; геймплей SpellTower+"}
+  - {kind: play, url: "https://www.puzzmo.com/game/spelltower/", best: true, note: "Щоденна SpellTower на Puzzmo"}
   - {kind: official, url: "https://www.spelltower.com/", note: "офіційний сайт (сертифікат протермінований — не прочитано)"}
 stage: v1
 coverage: 70
@@ -51,7 +51,7 @@ date: 2026-11-02
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(trace path)` → ЯКЩО `path_adjacent8(path)` і `not repeated(cell)` → ТО `custom: «слово показується над полем під час ведення»`.
-- КОЛИ `input(release)` → ЯКЩО `length(word) >= 3` і `in_dictionary(word)` → ТО `clear(path)`, `score(sum(letter_values) × length)`; інакше `block` (шлях скасовано).
+- КОЛИ `input(release)` → ЯКЩО `length(word) >= 3` і `in_dictionary(word)` → ТО `clear(path)`, `custom: «нарахувати очки за слово»`; інакше `block` (шлях скасовано).
 - КОЛИ `after(clear)` → ЯКЩО `length(word) >= 5` → ТО `clear(neighbours(path))` — усі плитки, суміжні зі шляхом, включно з порожніми (без очок за них (?)).
 - КОЛИ `after(clear)` → ЯКЩО слово містить рідкісну літеру (X/Q/J) → ТО `clear(row of that tile)`.
 - КОЛИ `after(clear)` → ТО `fall(tiles above)` — стовпці осідають.
@@ -61,7 +61,7 @@ date: 2026-11-02
 - КОЛИ `no_moves` (у вежі не складається жодне слово) → ТО `game_over` (Tower).
 - Порожні плитки — «сміття», яке не можна прибрати словом напряму: змушує складати довгі слова поруч.
 - Мінімальна довжина слова — 3 (?); Q може бути плиткою «Qu» (?).
-- Перемога: нема (рекорд) · Поразка: переповнення / нема слів · Рахунок: Σ вартостей літер × довжина слова (довгі слова зростають квадратично).
+- Перемога: нема (рекорд) · Поразка: переповнення / нема слів · Рахунок: очки за слова, у перевиданні є плитки-множники.
 
 ## Керування і ввід
 - Тач: провести пальцем по плитках (`swipe-gestures`), відпустити — подати слово; можна тапати плитки по одній (?).
@@ -70,7 +70,7 @@ date: 2026-11-02
 
 ## Вікна, меню, HUD
 - `game-screen`: поле, поточне слово й його вартість (`word-preview`), рахунок, `danger-line` у Puzzle/Rush (?).
-- `mode-select`: Tower · Puzzle · Rush · (SpellTower+) додаткові режими, у т. ч. Debate для двох (?).
+- `mode-select`: Tower · Puzzle · Rush · (SpellTower+) зокрема Zen та Search.
 - `end-screen`: рахунок, найкраще слово (?), рекорди.
 - `word-lookup`: визначення слова (iOS — словник Merriam-Webster з 2017; Android-версія 2013 не мала lookup).
 - `settings-window`, `help-window`; у SpellTower+ — джазовий саундтрек.
@@ -100,7 +100,7 @@ date: 2026-11-02
 - Є: `swipe-gestures` ↔ ведення шляху · `cell-click` · `gravity-fall` · `event-points` ↔ вартість літер · `score-records` · `leaderboard` · `no-moves-left` ↔ кінець Tower · `time-out`-подібне переповнення в Rush · `progress-acceleration` ↔ темп рядів · `spawn-random-cell` ↔ нові ряди · `daily-puzzle` (Puzzmo) · `profile-stats` · `save-progress` · `hot-seat`/мультиплеєр · `end-screen` · `game-screen` · `help-window` · `settings-window` · `theme-select` · `background-music`.
 - **Нема** → пропозиції карток:
   - `+word-validation` — див. wordle.md; `+path-trace-word` — див. nyt-connections.md (шлях по 8-сусідах).
-  - `+word-length-scoring` «Рахунок слова: Σ вартостей × довжина» · game-logic/score · ☘️ · слоти {formula}.
+  - `+word-length-scoring` «Рахунок залежить від довжини слова» · game-logic/score · ☘️ · слоти {formula}.
   - `+long-word-blast` «Довге слово знищує сусідні клітини» · entities/interact · 🌳 · слоти {min_len: 5}.
   - `+row-clear-letter` «Рідкісна літера чистить ряд» · entities/interact · ☘️ · слоти {letters}.
   - `+rising-rows` «Нові ряди знизу (за хід / за таймером)» · entities/spawn · 🌳 · слоти {trigger: move|timer, interval}.
@@ -118,15 +118,14 @@ date: 2026-11-02
 - `+axis:control` — `swipe`-шлях як окремий тип вводу.
 
 ## Джерела
-- ⭐ [Wikipedia: SpellTower](https://en.wikipedia.org/wiki/SpellTower) — режими, правила знищення (5+ → сусіди, X/Q/J → ряд, порожні плитки), версії, Puzzmo, рецепція.
+- [Wikipedia: SpellTower](https://en.wikipedia.org/wiki/SpellTower) — режими, правила знищення (5+ → сусіди, X/Q/J → ряд, порожні плитки), версії, Puzzmo, рецепція.
 - [Wikipedia: Zach Gage](https://en.wikipedia.org/wiki/Zach_Gage) — історія Puzzlejuice/«Tetris + Boggle».
 - [Wikipedia: Wordtris](https://en.wikipedia.org/wiki/Wordtris) — родич з падінням літер.
 - [spelltower.com](https://www.spelltower.com/) — офіційний сайт (не прочитано: сертифікат).
-- YouTube: пошук «spelltower plus gameplay».
+- ⭐ [Щоденна SpellTower на Puzzmo](https://www.puzzmo.com/game/spelltower/).
 
 ## Непевне
 - (?) Формула очок «Σ літер × довжина» — з брифу/памʼяті, Wikipedia рахунок не описує.
 - (?) Ширина поля (~8), плитки з числом-мінімумом довжини, Qu-плитка, чи Z теж чистить ряд (вікі називає X, Q, J).
-- (?) Склад режимів SpellTower+ (Extreme Puzzle, Zen, Debate) — вікі каже лише «нові режими»; бриф називає Debate двогравцевим.
-- (?) SpellTower+ — Wikipedia датує 2020 (бриф — 2022).
+- (?) Належність двогравцевого Debate та Extreme Puzzle до конкретних видань.
 - (?) Чи дають очки плитки, знесені «вибухом» 5+-слова.

@@ -15,12 +15,12 @@ axes:
 year: 1992
 platforms: [PC (DOS), Mac, SNES, Jaguar, 3DO, GBA, iOS]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Wolfenstein_3D", best: true, note: "сітка стін і дверей, рейкастинг, предмети, життя, ліфт, бонуси кінця рівня"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Wolfenstein_3D", note: "сітка стін і дверей, рейкастинг, предмети, життя, ліфт, бонуси кінця рівня"}
   - {kind: official, url: "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DEF.H", note: "вихідний код id: MAPSIZE 64, MAXDOORS 64, типи дверей, тайли ліфта/pushwall/ambush"}
   - {kind: official, url: "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_ACT1.C", note: "код: двері (замки, автозакриття, зони) і pushwall"}
   - {kind: official, url: "https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_AGENT.C", note: "код: предмети, очки, кнопка Use, ліфт"}
   - {kind: other, url: "https://lodev.org/cgtutor/raycasting.html", note: "туторіал: рейкаст по сітці DDA, перпендикулярна відстань, тінь сторін"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=wolfenstein+3d+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.clasicosbasicos.org/en/juegos/disparos/wolfenstein-3d", best: true, note: "Wolfenstein 3D (DOS) у браузері"}
 stage: v1
 coverage: 55
 mechanics: [move-by-input, orientation-state, impassable-cells, key-and-door, hp-damage, item-pickup, inventory, projectile-shot, line-of-sight-attack, melee-vs-ranged, chase-player, enemy-patrol, reach-exit, sequential-levels, event-points, extra-life-threshold, player-death, difficulty-levels, save-game, end-screen, status-panel, gui-render, player-camera, time-bonus, +grid-raycast, +sliding-door, +auto-close-door, +secret-pushwall, +use-key-front-tile, +sound-areas, +ambush-flag, +blocking-decor, +level-ratios, +par-time, +secret-exit, +restart-with-pistol]
@@ -81,7 +81,7 @@ date: 2026-11-09
 - КОЛИ `line_of_sight(enemy, player)` → ТО `custom: «ворог помічає, біжить і стріляє»`.
 - КОЛИ `custom: «влучання ворога»` → ТО `damage(n)`; ЯКЩО `difficulty(baby)` → шкода ÷ 4.
 - КОЛИ `hp_zero(player)` → ТО `lives(-1)`, `restart` (рівень заново з ножем, пістолетом і 8 патронами).
-- КОЛИ `counter(score, >=, next_extra)` → ТО `lives(+1)`.
+- КОЛИ `counter(score, >=, next_extra)` → ТО `lives(+1)` (кожні 40 000 очок).
 - КОЛИ `level_end` → ТО `window(level-stats)`: % вбитих, % таємниць, % скарбів, час проти par; бонус за 100 % і за час.
 - КОЛИ `counter(lives, ==, 0)` → ТО `game_over`.
 - Перемога: дійти до ліфта (останній рівень епізоду — вбити боса). Поразка: життя скінчились. Рахунок: вороги, скарби, бонуси кінця рівня.
@@ -149,18 +149,17 @@ date: 2026-11-09
 - `+axis:view=first-person` — уже пропоновано в DM / 3D Monster Maze; тут підтвердження.
 
 ## Джерела
-- ⭐ [Wikipedia: Wolfenstein 3D](https://en.wikipedia.org/wiki/Wolfenstein_3D) — сітка стін і дверей рівної висоти, рейкастинг, спрайти з 8 кутів, зброя, предмети, 4 життя на епізод, рестарт з ножем/пістолетом/8 патронами, ліфт, бонуси кінця рівня, 6 епізодів × 10 рівнів, збереження.
+- [Wikipedia: Wolfenstein 3D](https://en.wikipedia.org/wiki/Wolfenstein_3D) — сітка стін і дверей рівної висоти, рейкастинг, спрайти з 8 кутів, зброя, предмети, 3 життя на початку епізоду (мануал DOS), рестарт з ножем/пістолетом/8 патронами, ліфт, бонуси кінця рівня, 6 епізодів × 10 рівнів, збереження.
 - [id Software, WL_DEF.H](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_DEF.H) — `MAPSIZE 64`, `MAXDOORS 64`, `MAXACTORS 150`, `MAXSTATS 400`, типи дверей `dr_normal/dr_lock1–4/dr_elevator`, `PUSHABLETILE 98`, `ELEVATORTILE 21`, `AMBUSHTILE 106`, `AREATILE 107`/37 зон, 4 складності.
 - [id Software, WL_ACT1.C](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_ACT1.C) — PushWall (одна за раз, вільна клітина позаду, лічильник таємниць), двері (замок за бітом ключа, `OPENTICS 300`, не зачиняються на сутності), зʼєднання зон, блокуючий декор.
 - [id Software, WL_AGENT.C](https://raw.githubusercontent.com/id-Software/wolf3d/master/WOLFSRC/WL_AGENT.C) — значення предметів, ліміти 100/99/9, Use і ліфт (лише зі сходу/заходу), альтернативний ліфт, шкода ÷ 4 на baby.
 - [Lode's raycasting tutorial](https://lodev.org/cgtutor/raycasting.html) — DDA по сітці, перпендикулярна відстань, тінь y-сторін; обмеження рушія Wolf3D.
-- YouTube: пошук «wolfenstein 3d gameplay».
+- ⭐ [Wolfenstein 3D (DOS) у браузері](https://www.clasicosbasicos.org/en/juegos/disparos/wolfenstein-3d).
 
 ## Непевне
 - (?) Pushwall: коментар у коді каже «два тайли», а арифметика `pwallstate > 256` з кроком 128 може давати три; у файлі — 2.
 - (?) Ambush: «реагує лише на погляд» — з памʼяті; у коді видно лише константу тайла.
 - (?) Розкладка клавіш і пункти головного меню — з памʼяті.
-- (?) Поріг додаткового життя (`EXTRAPOINTS` у відкритому фрагменті не визначено; з памʼяті 40 000).
 - (?) `OPENTICS 300`: коментар — «3 секунди», реальний час залежить від частоти тіків (70 Гц → ~4 с).
 - (?) Що змінює складність, крім шкоди на baby (кількість ворогів на мапі — з памʼяті).
 - (?) Чи зʼєднання зон впливає і на «бачення» ворогів — коментар у коді каже так, у відкритому файлі не видно.

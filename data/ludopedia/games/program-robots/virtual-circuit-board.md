@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/kittybupu/openVCB/HEAD/openVCBSim.cpp", note: "такт: черга подій, правила вентилів, латч, годинник, VMem"}
   - {kind: other, url: "https://pkg.go.dev/github.com/paperdev-code/vcbtool@v0.0.0-20220529232843-2099c2063c39/pkg/vcb", note: "формат blueprint: список чорнил з кольорами, шари Logic / DecorOn / DecorOff, base64"}
   - {kind: other, url: "https://steamcommunity.com/app/1885690/guides/", note: "гайди спільноти: The Basics, blueprints, User Guide"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Virtual+Circuit+Board+VCB+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2814335261", note: "Практичний посібник The Basics із логічних схем"}
 stage: v1
 coverage: 55
 mechanics: [in-game-editor, editor-palette, editor-draw-tools, cell-click, state-string, level-exchange, mode-indicator, game-screen, +logic-gates, +signal-propagation, +pixel-circuit-drawing, +crossing-bridge, +trace-bundle, +custom-assembly-language, +virtual-memory-bus, +decoration-state-layers, +self-built-cpu-runs-program, +mode-sandbox-only]
@@ -79,7 +79,7 @@ date: 2026-11-09
 - Перемога: нема — пісочниця · Поразка: нема · Рахунок: нема (міряють такти й розмір самі).
 
 ## Керування і ввід
-- Малювання мишею: олівець вибраним чорнилом, інструмент Array — кілька паралельних дротів за раз, виділення й копіювання (?).
+- Малювання мишею: олівець вибраним чорнилом, інструмент Array — кілька паралельних дротів за раз, виділення й копіювання.
 - Blueprints: фрагмент схеми як base64-рядок — вставити, поділитися.
 - Перемикання режимів редагування / симуляції; у симуляції клік по компонентах, швидкість симуляції (?), точки зупинки (є в openVCB (?)).
 - Редактор асемблера: гравець визначає власні інструкції та їхнє кодування.
@@ -140,5 +140,5 @@ date: 2026-11-09
 - (?) Семантика вентилів і такту взята з openVCB, а не з самої гри; автори openVCB заявляють сумісність, але точність не перевірено.
 - (?) Чорнила пізніх версій (таймер, random, тунелі, mesh, бездротові, breakpoint) — у списках 2022 року їх нема; чи зʼявились до релізу 2023 — не знайдено.
 - (?) Період годинника за замовчуванням (у openVCB — 2) і чи його можна змінити.
-- (?) Інструменти редактора крім олівця й Array (заливка, виділення, undo), швидкість і крок симуляції.
+- (?) Інструменти редактора крім олівця й Array (заливка, undo), швидкість і крок симуляції.
 - (?) Вбудований User Guide — існування видно лише з назви гайда спільноти.

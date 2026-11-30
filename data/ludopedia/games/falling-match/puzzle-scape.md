@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Puzzle_Scape", best: true, note: "суть: квадрат 2×2 видаляє всіх дотичних того ж кольору; розробник, видання"}
   - {kind: other, url: "https://www.honestgamers.com/5878/psp/puzzle-scape/review.html", note: "огляд: ряди на всю ширину згори, захват двох клітин і зсув ←/→, зони з цілями на час, медалі, Paint, 40 скінів"}
   - {kind: other, url: "https://www.pocketgamer.com/puzzle-scape/psps-puzzle-scape-turns-lumines-on-its-head", note: "режими Architect / Artist / Bomb Run (до 8 гравців), 4 теми"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=puzzle+scape+psp+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.gamespot.com/reviews/puzzle-scape-review/1900-6172814/", note: "Огляд і правила кооперативу Puzzle Scape"}
 stage: v1
 coverage: 55
 mechanics: [gravity-fall, chain-reaction, connectivity-check, keyboard-controls, time-out, progress-acceleration, sequential-levels, level-select, simultaneous-versus, event-points, score-records, end-screen, mode-select, +square-group-match, +rising-stack, +swap-cursor, +zone-objectives, +medal-rating, +skin-unlock-progression, +recolor-power]
@@ -36,7 +36,7 @@ date: 2026-11-09
 - Прямокутне поле з верхом і низом; розмір не названо (?).
 - Нові блоки надходять **рядами на всю ширину** згори — новий ряд при високому стеку смертельний.
 - Real-time; поразка — стек дійшов верху (попереджувальний звук перед кінцем).
-- Лише горизонтальні переміщення; вертикально блок рухається тільки гравітацією.
+- У сольній грі перестановки горизонтальні, блоки падають під дією гравітації. У кооперативі курсор другого гравця міняє блоки вертикально.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -50,7 +50,7 @@ date: 2026-11-09
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(grab)` → ТО `custom: «курсор захоплює дві сусідні клітини»`.
-- КОЛИ `input(left|right)` → ЯКЩО `free(target)` або там блок → ТО `move(grabbed, dir)` (обмін із сусідом (?)).
+- КОЛИ `input(left|right)` → ЯКЩО `free(target)` або там блок → ТО `custom: «поміняти місцями дві вибрані клітини»`.
 - КОЛИ `after(move)` → ЯКЩО `free(cell_below)` → ТО `fall(block)`.
 - КОЛИ `pattern(group(2×2, same_color))` → ТО `custom: «flood_clear — видалити квадрат і всі звʼязні блоки того ж кольору»`, `score(n)`.
 - КОЛИ `pattern(group(2×2))` → ЯКЩО `connected(same_color_group)` велика → ТО `give(player, power_up)` — довший ланцюг дає більше павер-апів.
@@ -111,11 +111,10 @@ date: 2026-11-09
 - ⭐ [Wikipedia: Puzzle Scape](https://en.wikipedia.org/wiki/Puzzle_Scape) — правило 2×2 + дотичні того ж кольору, Farmind, видання 2007, Minis 2009.
 - [HonestGamers: Puzzle Scape review](https://www.honestgamers.com/5878/psp/puzzle-scape/review.html) — ряди на всю ширину, захват двох клітин, зони з 10–12 цілями на час, медалі, Paint, 40 скінів.
 - [Pocket Gamer: Puzzle Scape turns Lumines on its head](https://www.pocketgamer.com/puzzle-scape/psps-puzzle-scape-turns-lumines-on-its-head) — Architect / Artist / Bomb Run до 8 гравців, 4 теми.
-- YouTube: пошук «puzzle scape psp gameplay».
+- [Огляд і правила кооперативу Puzzle Scape](https://www.gamespot.com/reviews/puzzle-scape-review/1900-6172814/).
 
 ## Непевне
 - (?) Розмір поля, темп рядів, чи прискорюється подача.
-- (?) Захват 2 клітин: обмін із сусідом чи зсув у порожнечу — джерела розходяться («swap two adjacent» у пошуку vs «grab two spaces and slide»).
 - (?) Повний список павер-апів; Paint — «перефарбовує блоки, коли шкала повна».
 - (?) Чи звʼязність рахується лише по 4 сторонах.
 - (?) Bomb Run і Wi-Fi — локальна бездротова (ad hoc), не інтернет; `opponent: online` умовно.

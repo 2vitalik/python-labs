@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://www.cs.brandeis.edu/~storer/JimPuzzles/ZPAGES/zzzPanex.html", note: "J. A. Storer: TRICKS 1983, правила, мінімуми висот 1–4, 3D-друк висот 4 і 5"}
   - {kind: other, url: "http://baxterweb.com/puzzles/panex/", note: "Nick Baxter, Panex Resources: Kisman 2010 — 31 537 ходів, висоти 11–13, статті й програма пошуку"}
   - {kind: other, url: "http://baxterweb.com/puzzles/panex/panex5.pdf", note: "Manasse, Sleator, Wei, Baxter «The Panex Puzzle»: правила, T(n), X(n), BFS-пошук"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=panex+puzzle", note: "пошук; розвʼязок"}
+  - {kind: other, url: "https://www.cs.brandeis.edu/~storer/JimPuzzles/MANIP/Panex/ManasseSleatorWeiBaxterPaper.pdf", note: "Стаття про довжину розв’язків Panex"}
 stage: v1
 coverage: 75
 mechanics: [cell-click, restart-level, field-size-picker, in-game-editor, unsolvable-states, level-solver, help-window, +stack-columns, +depth-limit-by-level, +tower-exchange, +move-vs-step, +random-legal-position]
@@ -78,7 +78,7 @@ date: 2026-11-09
 
 ## Фічі поза полем
 - `custom-difficulty`: висота веж 2…10 кнопками Up/Down.
-- `auto-solve` / `show-solution`: Solve — по одному ходу, Play — автопрогравання з паузою; розвʼязувач Jaap не оптимальний, але розвʼязує будь-яку позицію.
+- `auto-solve` / `show-solution`: Solve — по одному ходу, Play — автопрогравання з паузою; числа в таблиці методу Jaap описують його побудову (366 при n=5); вбудований розвʼязувач не оптимальний, але розвʼязує будь-яку позицію.
 - `level-editor`: довільна легальна позиція з перевіркою розвʼязності; `restart-level` (Reset); Mix — випадкова позиція.
 - Інші симуляції: аплет David Bagley (Java), Cheesy Games (висота 4, без розвʼязувача), Paul's PC Repair (з C-кодом), програма пошуку Manasse–Sleator–Wei.
 
@@ -133,10 +133,9 @@ date: 2026-11-09
 - [Manasse, Sleator, Wei, Baxter: The Panex Puzzle (PDF)](http://baxterweb.com/puzzles/panex/panex5.pdf) — два правила, шари 0…i, язичок і горловина, цілі T і X, «хід = переміщення плитки», таблиця T/X/U/L, програма пошуку (VAX 11/750: X5 — година, X6 — менше доби, X7 — не вмістився).
 - [J. A. Storer: Panex](https://www.cs.brandeis.edu/~storer/JimPuzzles/ZPAGES/zzzPanex.html) — TRICKS 1983, «можна класти на меншу», мінімуми висот 1–4, Kisman 2010, 3D-друк.
 - [Nick Baxter: Panex Resources](http://baxterweb.com/puzzles/panex/) — Kisman 21.11.2010, висоти 11–13, Bagley перевірив оптимальність до 9.
-- YouTube: пошук «panex puzzle».
+- [Стаття про довжину розв’язків Panex](https://www.cs.brandeis.edu/~storer/JimPuzzles/MANIP/Panex/ManasseSleatorWeiBaxterPaper.pdf).
 
 ## Непевне
 - (?) Чи може плитка з лівої колонки пройти в праву, коли шар 0 центральної зайнятий: стаття каже «не перелітають одна одну», а симуляція Jaap перевіряє лише цільову колонку (для центру — шари 0 і 1).
 - (?) У фізичній дошці плитка може зупинитись на будь-якому дозволеному шарі; у симуляції Jaap вона завжди падає донизу — чи впливає це на мінімуми, не перевірено.
-- (?) Таблиці Jaap (5, 16, 50, 140, 366 ходів для n = 1…5) розходяться з X(n) статті (3, 13, 42, 128, 343) — імовірно, це ходи його методу, а не мінімуми.
 - (?) Panex Towers / Junior / Junior Towers, Galaxy, Duo — лише назви, правила не дивився.

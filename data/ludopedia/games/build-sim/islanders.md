@@ -17,10 +17,10 @@ platforms: [PC, macOS, Linux, Switch, PS4, Xbox One, Meta Quest]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Islanders_(video_game)", best: true, note: "сфера очок, превʼю, паки за порогом, острів-шкала, кінець гри, sandbox і undo (2019)"}
   - {kind: steam, url: "https://store.steampowered.com/app/1046030", note: "Steam: петля «постав → очки → поповнення інвентаря → новий острів», рекорди"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Islanders+game+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.gamefront.com/news/game-release-review-islanders", note: "Огляд правил розміщення та поповнення наборів"}
 stage: v1
 coverage: 65
-mechanics: [cursor-place, piece-rotate-flip, hover-highlight, coverage-area, event-points, score-records, leaderboard, undo-step, no-moves-left, sequential-levels, keep-playing-after-win, achievements-window, shop-preview, +score-preview, +adjacency-score, +radius-scoring, +pack-choice, +threshold-refill, +procedural-island, +permanent-placement]
+mechanics: [cursor-place, piece-rotate-flip, hover-highlight, coverage-area, event-points, score-records, leaderboard, undo-step, no-moves-left, sequential-levels, keep-playing-after-win, achievements-window, +score-preview, +adjacency-score, +radius-scoring, +pack-choice, +threshold-refill, +procedural-island, +permanent-placement]
 proposes: ["+cond:count_in_radius", "+trigger:hover", "+ui:score-preview", "+ui:radius-sphere", "+ui:island-gauge", "+window:pack-choice", "+card:radius-scoring", "+card:score-preview"]
 author: opus
 date: 2026-11-09
@@ -54,7 +54,7 @@ date: 2026-11-09
 - КОЛИ `input(move_cursor)` → ТО `custom: «перерахувати превʼю: сума за всіма сутностями в сфері за таблицею типу»`.
 - КОЛИ `input(rotate, building)` → ТО `rotate(building, deg)` (до розміщення).
 - КОЛИ `input(place)` → ЯКЩО `fits(building, position)` and `custom: «ландшафт дозволяє тип»` → ТО `place(player, building)`, `score(preview)`, `take(player, building)`; інакше `block`.
-- Очки будівлі: `custom: «+k за кожного сумісного сусіда в радіусі, −m за кожного несумісного»` — рахуються лише в мить розміщення (?).
+- Очки будівлі: `custom: «+k за кожного сумісного сусіда в радіусі, −m за кожного несумісного»` — рахуються в мить розміщення цієї будівлі.
 - КОЛИ `custom: «будівлю поставлено»` → ТО `custom: «її не можна прибрати чи забудувати»` (крім undo останньої).
 - КОЛИ `counter(score, >=, pack_threshold)` → ТО `choose(theme_a, theme_b)`, `give(player, pack)`; поріг росте з кожним відкриттям.
 - КОЛИ `counter(island_gauge, ==, full)` → ТО `custom: «відкривається переїзд на новий острів»`; гравець може лишитись скільки хоче.
@@ -96,7 +96,7 @@ date: 2026-11-09
 - Пошук найкращої позиції в неперервному полі (оптимізатор для підказки) — 🥇.
 
 ## Мапа на каталог
-- Є: `cursor-place` · `piece-rotate-flip` (поворот до розміщення) · `hover-highlight` · `coverage-area` (сфера; тут — радіус, а не клітини) · `event-points` (таблиця ± за типи) · `score-records` + `leaderboard` · `undo-step` · `no-moves-left` (будівлі скінчились) · `sequential-levels` (острови) · `keep-playing-after-win` (лишитись на острові) · `achievements-window` · `shop-preview` (споріднене: «що дасть до дії»).
+- Є: `cursor-place` · `piece-rotate-flip` (поворот до розміщення) · `hover-highlight` · `coverage-area` (сфера; тут — радіус, а не клітини) · `event-points` (таблиця ± за типи) · `score-records` + `leaderboard` · `undo-step` · `no-moves-left` (будівлі скінчились) · `sequential-levels` (острови) · `keep-playing-after-win` (лишитись на острові) · `achievements-window`.
 - **Нема** → пропозиції карток:
   - `+score-preview` «Превʼю очок до ходу» · interface/hud · 🌳.
   - `+adjacency-score` «Очки за типи сусідів» · game-logic/score · 🌳 · слот {table}.
@@ -116,10 +116,9 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Islanders](https://en.wikipedia.org/wiki/Islanders_(video_game)) — сфера очок, превʼю, незворотність, паки 1 з 2, острів-шкала, кінець гри, sandbox і undo з червня 2019, консольне й VR-видання, сиквел.
 - [Steam: Islanders](https://store.steampowered.com/app/1046030) — петля, процедурні острови, рекорди й досягнення, 12 мов.
-- YouTube: пошук «Islanders game gameplay».
+- [Огляд правил розміщення та поповнення наборів](https://www.gamefront.com/news/game-release-review-islanders).
 
 ## Непевне
 - (?) Повний список типів будівель і таблиця сусідства — у відкритих джерелах лише приклад «цирк: + будинки, − маєтки» і «золоті шахти, курорти».
-- (?) Чи очки будівлі перераховуються, коли поруч ставлять нову, — вважаю, що рахунок лише в момент розміщення нової (кожна нова отримує очки за себе); не перевірено.
 - (?) Чи паки на вибір випадкові — Wikipedia каже «одна з двох тем», механізм вибору не описано.
 - (?) Клавіша повороту — з памʼяті.

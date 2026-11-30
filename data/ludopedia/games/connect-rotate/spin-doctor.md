@@ -12,12 +12,12 @@ axes:
   info: full
   random: none
   goal: state
-year: 1995
+year: 1993
 platforms: [PC, Mac, Super Famicom, PlayStation, Saturn]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)", best: true, note: "механіка паличок, 4 команди, вороги-палички, двері-перемикачі, гіпердоти, кислота; видання"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=ClockWerx+gameplay", note: "пошук; геймплей"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Spin+Doctor+Callisto+gameplay", note: "пошук; оригінал"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)", note: "механіка паличок, 4 команди, вороги-палички, двері-перемикачі, гіпердоти, кислота; видання"}
+  - {kind: other, url: "https://vintageapple.org/macuser/pdf/MacUser_9511_November_1995.pdf", note: "Огляд перевидання ClockWerx у MacUser"}
+  - {kind: play, url: "https://emulate-in-browser.macintoshrepository.org/?disk1=MacOS71.dsk&disk2=43566_Spin-Doctor.dsk&macmodel=3&r=", best: true, note: "Оригінал Spin Doctor у браузерному емуляторі Mac"}
 stage: v1
 coverage: 60
 mechanics: [move-auto, keyboard-controls, enemy-patrol, touch-death, reach-exit, button-toggle, key-and-door, teleport, chase-player, sequential-levels, game-screen, main-menu, end-screen, +orbit-rotation, +pivot-hop, +reverse-spin, +timing-window]
@@ -33,6 +33,7 @@ date: 2026-11-09
 
 ## Поле і час
 - Поле — сітка точок (dots); рух відбувається лише між точками на відстані довжини палички, тож суміжність задає геометрія, а не клітини (`graph`).
+- 106 полів у версії Mac. На першій складності часу необмежено, на вищих є таймер.
 - Real-time: паличка обертається зі сталою швидкістю; вороги — синхронно, здебільшого з тією ж швидкістю.
 - Рівень видно цілком (?).
 - Пізні рівні додають двері, гіпердоти, кислоту.
@@ -63,7 +64,7 @@ date: 2026-11-09
 - КОЛИ `tick` → ТО `move(acid, toward(wand))`.
 - КОЛИ `custom: «опора = точка-ціль»` → ТО `win`, `next_level`.
 - Спільна точка з ворогом безпечна, якщо паличка гравця тримається протилежного боку (обидві обертаються з однаковою швидкістю).
-- Перемога: дійти до точки-цілі · Поразка: дотик ворога/кислоти · Рахунок: (?).
+- Перемога: дійти до точки-цілі · Поразка: дотик ворога/кислоти · Рахунок: очки за бонусні точки.
 
 ## Керування і ввід
 - Чотири клавіші: розворот обертання; «відскок» (розворот на наступній точці); перескок на іншу точку; перескок із розворотом.
@@ -81,7 +82,7 @@ date: 2026-11-09
 - ClockWerx — розширене видання від Spectrum HoloByte, «схвалене» Олексієм Пажитновим (він не брав участі у розробці).
 
 ## Варіації й родичі
-- Підсерія: Spin Doctor (Callisto, 1995) → ClockWerx (Spectrum HoloByte) → японські クロックワークス (1996).
+- Підсерія: Spin Doctor (Callisto, 1993) → ClockWerx (Spectrum HoloByte) → японські クロックワークス (1996).
 - Родичі: Kuru Kuru Kururin (обертна паличка в лабіринті), «паличка-маятник» у One-button-іграх; у корпусі — [zenji](zenji.md) (обертання як основний ввід).
 - Осі варіацій: **керування: напрям / лише таймінг** · **опора: фіксована сітка точок / вільна** · **вороги: такі ж палички / переслідувачі** · **швидкість: однакова / різна**.
 
@@ -107,12 +108,12 @@ date: 2026-11-09
 - `+axis:control:timing` — ввід лише вибирає момент, а не напрям.
 
 ## Джерела
-- ⭐ [Wikipedia: Spin Doctor (video game)](https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)) — обертна паличка, 4 команди, вороги, спільна точка, двері-перемикачі, гіпердоти, кислота, видання й платформи.
-- YouTube — пошукові лінки (відео не відкривав).
+- [Wikipedia: Spin Doctor (video game)](https://en.wikipedia.org/wiki/Spin_Doctor_(video_game)) — обертна паличка, 4 команди, вороги, спільна точка, двері-перемикачі, гіпердоти, кислота, видання й платформи.
+- ⭐ [Оригінал Spin Doctor у браузерному емуляторі Mac](https://emulate-in-browser.macintoshrepository.org/?disk1=MacOS71.dsk&disk2=43566_Spin-Doctor.dsk&macmodel=3&r=).
 
 ## Непевне
-- (?) Кількість рівнів, рахунок, життя, паролі — Wikipedia не описує.
+- (?) Кількість життів і наявність паролів не встановлено.
 - (?) Що відбувається біля закритих дверей (стіна чи смерть) — не уточнено.
 - (?) Гіпердот: пара чи фіксована ціль — «sends you to a different dot».
-- (?) Чи є час на рівень — не звірено.
+- (?) Пізніше інтерв’ю датує початок продажу коробки 1994 роком.
 - (?) Kuru Kuru Kururin як родич — моя асоціація, не з джерела.

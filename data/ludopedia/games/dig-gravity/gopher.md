@@ -15,9 +15,9 @@ axes:
 year: 1983
 platforms: [Atari 2600]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Gopher_(video_game)", best: true, note: "фермер, ховрах, три морквини, засипання нір, качка з насінням, 4 варіанти гри"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Gopher_(video_game)", note: "фермер, ховрах, три морквини, засипання нір, качка з насінням, 4 варіанти гри"}
   - {kind: other, url: "https://discmaster.textfiles.com/view/1886/1000gamemanuals.iso/Atari%202600/Gopher.txt", note: "інструкція: керування, очки 100 / 20, перемикачі складності Smart / Very Smart, варіанти 1–4, поради"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Gopher+Atari+2600+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://atarionline.org/atari-2600/gopher", best: true, note: "Gopher для Atari 2600 у браузері"}
 stage: v1
 coverage: 60
 mechanics: [move-by-input, cell-transform, wrap-edges, event-points, progress-acceleration, item-pickup, difficulty-levels, hot-seat, +monster-steals-item, +protect-target, +enemy-digs-player-fills, +bonk-repel, +catch-falling-item, +replant-target]
@@ -57,7 +57,7 @@ date: 2026-11-09
 - КОЛИ `input(fire)` → ЯКЩО `occupied(under_farmer, gopher)` → ТО `score(100)`, `custom: «ховрах відступає під землю»`.
 - КОЛИ `input(fire)` → ЯКЩО `cell(under_farmer, tunnel)` → ТО `set_cell(section, dirt)`, `score(20)`.
 - КОЛИ `rng(p)` → ЯКЩО `counter(carrots, <, 3)` and `mode(with_seeds)` → ТО `spawn_at(duck, sky)`; КОЛИ `custom: «качка над грядкою»` → ТО `spawn(seed)`, `fall(seed)`.
-- КОЛИ `contact(farmer, seed)` → ТО `pickup`; КОЛИ `input(fire)` → ЯКЩО `has(farmer, seed)` and `custom: «фермер над порожнім місцем моркви»` → ТО `place(farmer, carrot)`, `counter(carrots, +1)` (?).
+- КОЛИ `contact(farmer, seed)` → ТО `pickup`; КОЛИ `custom: «фермер садить спійману зернину»` → ТО `place(farmer, carrot)`, `counter(carrots, +1)`. Між цими діями фермер може вдарити ховраха.
 - КОЛИ `custom: «зернина впала на землю»` → ТО `disappear` (?).
 - КОЛИ `timer(n)` (?) → ТО `speed(gopher, +)` — «швидшають і голоднішають».
 - КОЛИ `counter(carrots, ==, 0)` → ТО `game_over`.
@@ -109,9 +109,9 @@ date: 2026-11-09
 - Нових слів правил не треба: усе лягло в `set_cell`, `wrap`, `place`, `occupied`, `mode`.
 
 ## Джерела
-- ⭐ [Wikipedia: Gopher](https://en.wikipedia.org/wiki/Gopher_(video_game)) — фермер і ховрах, три морквини, ховрах переходить крізь край екрана (фермер — ні), удар проганяє ховраха, засипання нір, качка з насінням, кінець гри, 4 варіанти, розробники, клон Farmer Dan.
+- [Wikipedia: Gopher](https://en.wikipedia.org/wiki/Gopher_(video_game)) — фермер і ховрах, три морквини, ховрах переходить крізь край екрана (фермер — ні), удар проганяє ховраха, засипання нір, качка з насінням, кінець гри, 4 варіанти, розробники, клон Farmer Dan.
 - [Інструкція Atari 2600](https://discmaster.textfiles.com/view/1886/1000gamemanuals.iso/Atari%202600/Gopher.txt) — джойстик і Fire, 100 за ховраха, 20 за секцію тунелю, перемикачі A/B (Very Smart / Smart), ігри 1–4, поради (засипати частково, остання морква), «швидшають і голоднішають», Reset.
-- YouTube: пошук «Gopher Atari 2600 gameplay».
+- ⭐ [Gopher для Atari 2600 у браузері](https://atarionline.org/atari-2600/gopher).
 
 ## Непевне
 - (?) Як саме садити зернину (над порожнім місцем моркви, скільки часу) і що стається з неспійманою — інструкція не каже.

@@ -1,6 +1,7 @@
 ---
 title: "XCOM: Enemy Unknown / XCOM 2"
 slug: xcom
+aka: ["XCOM: Enemy Unknown", XCOM 2]
 family: tactics
 also: [build-sim]
 klass: figure
@@ -18,8 +19,8 @@ links:
   - {kind: wiki, url: "https://www.ufopaedia.org/index.php/Overwatch_(EU2012)", note: "Overwatch: тригер руху, ×0,7 до точності, без критів, усі одночасно"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown", note: "загін 1–6, атака/ривок завершують хід, щити-іконки, класи, Ironman, геоскейп"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/XCOM_2", note: "concealment, таймери місій, процедурні мапи, хакінг, Avenger, Avatar-годинник"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=xcom"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=xcom+2+gameplay+tactical", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/200510/XCOM_Enemy_Unknown/", note: "Сторінка Enemy Unknown від Firaxis"}
+  - {kind: steam, url: "https://store.steampowered.com/app/268500/XCOM_2/", note: "Сторінка XCOM 2 з трейлерами та описом"}
 stage: v1
 coverage: 65
 mechanics: [hp-damage, blast-wave, melee-vs-ranged, legal-move-highlight, ai-opponent, inventory-items, difficulty-levels, save-autosave, destroy-all-enemies, time-out, player-death, player-camera, +action-points, +cover-system, +flanking, +overwatch, +hit-chance, +line-of-sight-attack, +destructible-blocks, +fog-of-war, +concealment, +pilot-xp-skills, +status-effects, +death-countdown, +damage-forecast]
@@ -67,10 +68,10 @@ date: 2026-11-02
 - Фланг: КОЛИ `custom: «лінія від стрільця до цілі не перетинає ребро укриття»` → ТО ціль флангована (іконка щита жовтіє/червоніє).
 - КОЛИ влучання → ТО `damage(roll(min..max))`, при криті — більше; КОЛИ промах → ТО `custom: «може зачепити укриття»` (`set_cell(rubble)`).
 - КОЛИ `input(overwatch, s)` → ТО `set_status(s, overwatch)`, `end_turn(s)`; КОЛИ `enemy_moved(e)` → ЯКЩО `line_of_sight(s, e)` → ТО постріл з Aim × 0,7 (ціль у ривку — × 0,5), без критів, один раз.
-- КОЛИ `input(hunker, s)` → ТО `set_status(s, hunkered)` — бонус укриття ×2 до наступного ходу (?), `end_turn(s)`.
+- КОЛИ `input(hunker, s)` → ТО `set_status(s, hunkered)` — у Enemy Unknown бонус укриття ×2, імунітет до критичних влучань і менший радіус огляду, `end_turn(s)`.
 - КОЛИ `input(grenade, s, cell)` → ЯКЩО `in_range` → ТО `damage(area)` без шансу промаху, `custom: «знищує укриття в радіусі»` (шкода середовищу 250).
 - КОЛИ `sighted(pod)` → ТО `custom: «scamper: під безкоштовно біжить до укриття»`; далі ходить у фазі прибульців.
-- КОЛИ `hp_zero(s)` → ЯКЩО `prob(crit_wound)` → ТО `set_status(s, bleeding_out)` — стабілізувати аптечкою за кілька ходів, інакше смерть; ТО `died(s)` — назавжди (permadeath), спорядження втрачено, якщо не винести тіло (XCOM 2).
+- КОЛИ `hp_zero(s)` → ЯКЩО `prob(crit_wound)` → ТО `set_status(s, bleeding_out)` — в Enemy Unknown — три ходи на стабілізацію аптечкою або завершення місії, інакше смерть; ТО `died(s)` — назавжди (permadeath), спорядження втрачено, якщо не винести тіло (XCOM 2).
 - Паніка: КОЛИ `died(ally)` / сильна шкода → ЯКЩО `custom: «перевірка Will не пройдена»` → ТО `set_status(s, panicked)` — гравець втрачає керування на хід.
 - XCOM 2 concealment: КОЛИ `level_start` → ТО `set_status(squad, concealed)`; КОЛИ `custom: «солдат зайшов у червону клітину огляду ворога»` або атака → ТО `clear_state(squad, concealed)` (засідка Overwatch’ем з приховування — головна тактика).
 - XCOM 2 таймер: КОЛИ `turn_end(xcom)` → ТО `counter(mission_timer, −1)`; КОЛИ `counter(mission_timer, ==, 0)` → ТО `lose` або примусова евакуація (залежить від місії).
@@ -149,10 +150,10 @@ date: 2026-11-02
 - [UFOpaedia: Overwatch (EU2012)](https://www.ufopaedia.org/index.php/Overwatch_(EU2012)) — тригер, ×0,7/×0,5, без критів, перки з кількома пострілами.
 - [Wikipedia: XCOM: Enemy Unknown](https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown) — загін 1–6, «атака або ривок завершують хід», щити-іконки, класи, Ironman, геоскейп і паніка країн.
 - [Wikipedia: XCOM 2](https://en.wikipedia.org/wiki/XCOM_2) — приховування, таймери, процедурні мапи, 5 класів, хакінг, Avatar.
-- YouTube: пошук «xcom 2 gameplay tactical».
+- [XCOM 2](https://store.steampowered.com/app/268500/XCOM_2/) — сторінка гри з трейлерами.
 
 ## Непевне
-- (?) Hunker Down — «подвоює бонус укриття» (UFOpaedia згадує мимохідь), точна механіка й зняття від фланга.
+- (?) Вплив флангування на дію Hunker Down у кожній із версій.
 - (?) Бонус висоти до точності (+20?) і його відсутність у XCOM 2 для частини випадків.
-- (?) Bleeding out: кількість ходів до смерті; шанс критичного поранення залежить від складності.
+- (?) Залежність шансу критичного поранення від складності.
 - (?) Наявність окремих «піпсів» дій над юнітом — в EU через колір іконки; деталі UI різняться між EU і XCOM 2.
