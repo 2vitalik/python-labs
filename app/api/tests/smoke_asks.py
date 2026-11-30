@@ -233,6 +233,13 @@ with TestClient(main.app) as c:
     hist = c.get("/api/students/stud/game/history").json()
     check("game log: «можливості» in words", any(f["label"] == "можливості" and "мапа рівня клітинками" in (f["new"] or "")
                                                  for h in hist for f in h["fields"]), [h["fields"] for h in hist[:2]])
+    login(c, "admin@nure.ua", "admin")
+    c.put("/api/features", json={"closed": ["map", "moments", "etalon"]})
+    login(c, "stud@nure.ua", "student")
+    check("the etalon closed: a student cannot pour it → 403", c.post("/api/my/game/template", json={}).status_code == 403)
+    login(c, "admin@nure.ua", "admin")
+    c.put("/api/features", json={"closed": ["map", "moments"]})
+    login(c, "stud@nure.ua", "student")
     check("guest: asks → 401", TestClient(main.app).get(ASKS).status_code == 401)
 
     with tempfile.TemporaryDirectory() as tmp:
