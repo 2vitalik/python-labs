@@ -1,5 +1,6 @@
 """Screenshot files: uploads/<game-id>/<uuid>.<ext>, served as /api/uploads (git-ignored).
 Deleted files move to the uploads.trash/ sibling (kept out of StaticFiles) — nothing is lost forever."""
+import shutil
 from pathlib import Path
 from uuid import uuid4
 
@@ -38,4 +39,4 @@ def drop_shot(game_id: str, name: str) -> None:
     if path.is_file():
         folder = TRASH / game_id
         folder.mkdir(parents=True, exist_ok=True)
-        path.rename(folder / name)
+        shutil.move(path, folder / name)  # not rename: on the server the two folders are separate mounts (EXDEV)
