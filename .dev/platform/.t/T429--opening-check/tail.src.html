@@ -1,0 +1,79 @@
+<script>
+const COPY = { idle: "копіювати" };
+function selectText(node) {
+  if (node.select) return node.select();
+  const r = document.createRange(); r.selectNodeContents(node);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+function copyText(btn, text, node) {
+  const was = btn.textContent;
+  const done = (label) => { btn.textContent = label; btn.classList.add("ok"); setTimeout(() => { btn.textContent = was; btn.classList.remove("ok"); }, 1600); };
+  const fallback = () => { if (node) selectText(node); done("виділено — ⌘C"); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => done("скопійовано"), fallback);
+  else fallback();
+}
+document.querySelectorAll(".cmd button").forEach((b) => b.addEventListener("click", () => copyText(b, b.previousElementSibling.textContent, b.previousElementSibling)));
+
+const DATA = document.getElementById("versions");
+if (DATA) {
+  const { order, shares } = JSON.parse(DATA.textContent);
+  const keep = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* not remembered */ } };
+  const read = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const secs = [...document.querySelectorAll(".sec")];
+  const md = (sec, ver) => document.getElementById(`md-${sec}-${ver}`).textContent;
+  const own = (el) => [...el.childNodes].filter((n) => !/^(UL|OL)$/.test(n.nodeName)).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
+  // what the section's base column — «порівняти з цією» — does not have
+  function light() {
+    const on = document.getElementById("hl").checked;
+    for (const s of secs) {
+      const cols = [...s.querySelectorAll(".ver")];
+      if (cols.length < 2) continue;
+      const blocks = (c) => [...c.querySelectorAll(".vt p, .vt li, .vt tbody tr, .vt thead tr")].filter((e) => !(e.tagName === "P" && e.closest("li")));
+      const it = s.querySelector('[data-base][aria-pressed="true"]').dataset.base;
+      const base = new Set(blocks(cols.find((c) => c.dataset.ver === it)).map(own));
+      cols.forEach((c) => blocks(c).forEach((e) => e.classList.toggle("new", on && c.dataset.ver !== it && !base.has(own(e)))));
+    }
+  }
+  function show(sec, ver) {
+    sec.querySelectorAll(".ver").forEach((c) => c.classList.toggle("shown", c.dataset.ver === ver));
+    sec.querySelectorAll(".tabs2 button").forEach((b) => { const on = b.dataset.ver === ver; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+  }
+  function mode(one) {
+    document.body.classList.toggle("one", one);
+    document.getElementById("m-one").setAttribute("aria-pressed", one);
+    document.getElementById("m-cols").setAttribute("aria-pressed", !one);
+    keep("t428-mode", one ? "one" : "cols");
+  }
+  function assemble() {
+    const parts = [], names = [];
+    for (const s of secs) {
+      const ver = s.querySelector("input[type=radio]:checked")?.value || "balance", id = s.dataset.sec;
+      s.querySelectorAll(".ver").forEach((c) => c.classList.toggle("picked", c.dataset.ver === ver && s.querySelectorAll(".ver").length > 1));
+      if (id === "deadlines") parts.push(shares);
+      parts.push(md(id, ver).trim());
+      if (s.querySelectorAll(".ver").length > 1) names.push(`${s.dataset.name} — ${s.querySelector(`.ver[data-ver="${ver}"] .vh b`).textContent}`);
+    }
+    document.getElementById("md-all").value = parts.join("\n\n").replace(/\n{3,}/g, "\n\n") + "\n";
+    document.getElementById("picked-line").textContent = "Зібрано з: " + names.join(" · ");
+  }
+  for (const s of secs) {
+    s.querySelectorAll(".tabs2 button").forEach((b, i, all) => {
+      b.addEventListener("click", () => show(s, b.dataset.ver));
+      b.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = all[(i + d + all.length) % all.length]; show(s, n.dataset.ver); n.focus(); } });
+    });
+    s.querySelectorAll("input[type=radio]").forEach((r) => r.addEventListener("change", () => { keep(`t428-${s.dataset.sec}`, r.value); assemble(); }));
+    s.querySelectorAll("[data-base]").forEach((b) => b.addEventListener("click", () => { s.querySelectorAll("[data-base]").forEach((x) => x.setAttribute("aria-pressed", x === b)); light(); }));
+    s.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText(b, md(s.dataset.sec, b.dataset.copy))));
+    const was = read(`t428-${s.dataset.sec}`), r = was && s.querySelector(`input[type=radio][value="${was}"]`);
+    if (r) r.checked = true;
+    show(s, "balance");
+  }
+  document.getElementById("hl").addEventListener("change", light);
+  document.getElementById("m-one").addEventListener("click", () => mode(true));
+  document.getElementById("m-cols").addEventListener("click", () => mode(false));
+  document.getElementById("copy-all").addEventListener("click", (e) => copyText(e.currentTarget, document.getElementById("md-all").value, document.getElementById("md-all")));
+  mode((read("t428-mode") || (innerWidth < 760 ? "one" : "cols")) === "one");
+  light();
+  assemble();
+}
+</script>

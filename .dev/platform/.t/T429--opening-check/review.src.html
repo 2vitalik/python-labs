@@ -1,0 +1,229 @@
+<div class="page">
+<p class="kicker">python-labs · після відкриття гри · 30.11.2026</p>
+<h1>Після відкриття #429 рев’ю</h1>
+<p class="sub">Перевірка сервера, копія бази, «Почати з еталона», оголошення.</p>
+
+<section class="verdict go" id="verdict">
+  <p class="big">Так, усе працює</p>
+  <p class="then">Сервер на <code>07eae47</code>, гра відкрита, червоного нема.</p>
+  <div class="tiles">
+    <div><b>Сервер — усе з кроків на місці</b><small>код = <code>origin/main</code>, статика = <code>origin/www</code>, дедлайни, тексти, картки, якорі</small></div>
+    <div class="info"><b>Дедлайн лаби 3 → 2 грудня, 23:59</b><small>за твоїм словом; сервер, «Бали», дев, <code>go.py</code></small></div>
+    <div class="warn"><b>«Почати з еталона» закрито до 3.12</b><small>30.11 о 06:17; ніхто не встиг скористатись</small></div>
+    <div class="warn"><b>Копія бази — твій крок, 5 хвилин</b><small>чотири команди нижче</small></div>
+  </div>
+  <p class="small sub">О 06:15 після відкриття (05:53) ще жоден студент не заходив — справжня перевірка буде, коли прийдуть перші.</p>
+</section>
+
+<nav class="toc"><a href="#when">Дати</a><a href="#deadline">Дедлайн</a><a href="#backup">Копія бази</a><a href="#etalon">Еталон</a><a href="#announce">Оголошення</a><a href="#texts">Тексти</a><a href="#checked">Перевірено</a><a href="#next">Що далі</a></nav>
+
+<h2 id="when">Дати</h2>
+<ol class="tl">
+  <li class="done"><b>30.11, 05:53</b><span>гра відкрита</span><span class="sub">06:17 — «Почати з еталона» закрито</span></li>
+  <li class="cur"><b>30.11, зараз</b><span>копія бази</span><span>оголошення</span></li>
+  <li class="hard"><b>2.12, 23:59</b><span>дедлайн лаби 3</span><span class="stop">не деплоїти 23:50–00:10</span></li>
+  <li class="next"><b>3.12, зранку</b><span>друга копія бази</span><span>відкрити «Еталон основи»</span></li>
+</ol>
+<p class="small sub" style="margin-top:12px">Опівночі сайт знімає сторінки всіх ігор — це стан на дедлайн, тому біля півночі 2.12 не деплоїти.</p>
+
+<h2 id="deadline">Дедлайн лаби 3 → 2 грудня</h2>
+<p class="small sub">Твої слова 30.11: «може, все ж таки варто їм дати ще один день, тобто до 2 грудня?.. усюди, де треба, поміняти».</p>
+<div class="wasnow"><span><del>01.12, 23:59</del></span><i>→</i><span class="to"><b>02.12, 23:59</b></span></div>
+<div class="tw" style="margin-top:10px"><table class="stack">
+  <thead><tr><th>де</th><th>було</th><th>стало</th><th>як</th></tr></thead>
+  <tbody>
+    <tr><td>сервер, дедлайн лаби 3 для всіх</td><td data-l="було">01.12, 23:59</td><td data-l="стало"><b>02.12, 23:59</b></td><td data-l="як"><code>PUT /api/labs/3/deadline</code> токеном агента</td></tr>
+    <tr><td>сервер, «Бали» → «Дедлайни»</td><td data-l="було">«3 лаба — 1 грудня»</td><td data-l="стало"><b>«3 лаба — 2 грудня»</b></td><td data-l="як"><code>bin/guide push score</code>, rev 84 → 85</td></tr>
+    <tr><td>дев-сайт: дедлайн і «Бали»</td><td data-l="було">те саме</td><td data-l="стало">те саме</td><td data-l="як">rev 102 → 103</td></tr>
+    <tr><td><code>data/guide/score.md</code></td><td data-l="було">знімок сервера</td><td data-l="стало">оновлено</td><td data-l="як">коміт</td></tr>
+    <tr><td><code>go.py</code>, <code>WANT[3]</code></td><td data-l="було"><code>2026-12-01</code></td><td data-l="стало"><b><code>2026-12-02</code></b></td><td data-l="як">щоб <code>go.sh server</code> не повернув стару дату</td></tr>
+    <tr class="mark"><td>назад</td><td data-l="як" style="grid-column:1/-1" colspan="3">олівець на <a href="https://python.labs.in.ua/deadlines">python.labs.in.ua/deadlines</a> і рядок у «Балах» (стара версія — в історії сторінки)</td></tr>
+  </tbody>
+</table></div>
+<p class="small sub" style="margin-top:8px">Більше дата ніде не записана: в інших 11 сторінках сервера й у коді «1 грудня» нема; блок «На який захист ідеш?», смужка оцінки й рядок демки беруть дату з дедлайну. Особисті подовження не зачеплено.</p>
+
+<h2 id="backup">Копія бази сервера</h2>
+<div class="now">
+  <p><b class="t">На vv3 цю команду ще ніхто не запускав.</b></p>
+  <p>Чи приймає <code>systemd-run</code> <code>-p EnvironmentFile=</code> і чи стоїть <code>mongodump</code> — покаже крок 1.</p>
+</div>
+<div class="tags" style="margin-top:10px">
+  <span>Mongo 8.0 пакетом</span><span>слухає <b>127.0.0.1</b></span><span>вхід за паролем</span><span><b>MONGO_URI</b> у <b>/srv/python-labs/shared/env</b> (<b>640 root:app-python-labs</b> — лише через <b>sudo</b>)</span><span>у <b>vv db</b> — <b>add</b>, <b>push</b>, <b>restore</b>; «зняти копію» нема</span><span>таймера копій нема (T36 Q11 без відповіді)</span>
+</div>
+<p class="small sub" style="margin-top:6px">Факти з <code>vps-infra</code> (читав Opus, вибірково звірено).</p>
+
+<article class="step" id="b1">
+  <header><span class="n">1</span><h3>Зняти копію <small>на сервері, після <code>ssh vv3</code></small></h3><span class="chip warn">на vv3 не запускали</span></header>
+  <div class="in">
+    <div class="cmd sh"><pre>@@CMD:sudo systemd-run@@</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>має надрукувати</dt><dd><span class="out">exit 0</span></dd></div>
+      <div class="no"><dt>якщо ні</dt><dd>не <code>exit 0</code> або файл 0 чи 23 байти — дивись «Запасний спосіб» нижче.</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="b2">
+  <header><span class="n">2</span><h3>Перевірити файл <small>на сервері</small></h3></header>
+  <div class="in">
+    <div class="cmd sh"><pre>@@CMD:ls -l ~/python_labs-*.gz@@</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>має надрукувати</dt><dd>файл у сотні КБ чи мегабайти, <span class="out">ok</span>, число колекцій (у деві 44)</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="b3">
+  <header><span class="n">3</span><h3>Заодно памʼять сайту <small>на сервері</small></h3></header>
+  <div class="in">
+    <div class="cmd sh"><pre>@@CMD:systemctl status@@</pre><button type="button">копіювати</button></div>
+    <dl class="facts2">
+      <div><dt>має надрукувати</dt><dd>до ≈ 300 МБ зі стелі 384</dd></div>
+    </dl>
+  </div>
+</article>
+
+<article class="step" id="b4">
+  <header><span class="n">4</span><h3>Забрати до себе <small>на ноутбуці</small></h3></header>
+  <div class="in">
+    <div class="cmd sh"><pre>@@CMD:scp "vv3:python_labs-*"@@</pre><button type="button">копіювати</button></div>
+  </div>
+</article>
+
+<details class="more">
+  <summary>Запасний спосіб — якщо крок 1 дав не <code>exit 0</code> або файл 0 чи 23 байти</summary>
+  <div>
+    <p>Спершу журнал:</p>
+    <div class="cmd sh"><pre>@@CMD:tail -3@@</pre><button type="button">копіювати</button></div>
+    <p>і запасний спосіб без systemd:</p>
+    <div class="cmd sh"><pre>@@CMD:sudo sh -c@@</pre><button type="button">копіювати</button></div>
+  </div>
+</details>
+<details class="more">
+  <summary><code>command not found</code></summary>
+  <div>
+    <div class="cmd sh"><pre>@@CMD:sudo apt install@@</pre><button type="button">копіювати</button></div>
+  </div>
+</details>
+<details class="more">
+  <summary>Скриншоти студентів (файли, не база)</summary>
+  <div>
+    <div class="cmd sh"><pre>@@CMD:sudo tar -C@@</pre><button type="button">копіювати</button></div>
+    <p>тоді на ноутбуці:</p>
+    <div class="cmd sh"><pre>@@CMD:scp "vv3:python_labs-uploads@@</pre><button type="button">копіювати</button></div>
+  </div>
+</details>
+<details class="more">
+  <summary>Як зробити автоматичною <span class="chip info">S · vps-infra · за словом</span></summary>
+  <div>
+    <p>Скрипт і таймер на сервері щоночі в <code>/var/backups/mongo/python-labs/</code>, 14 останніх, перевірка <code>gunzip -t</code> і розміру; забір на ноутбук демоном за зразком <code>local.mongodb-backup</code>.</p>
+    <p>Спершу — відповідь на T36 Q11 у vps-infra: куди складати.</p>
+  </div>
+</details>
+
+<h3 style="margin-top:20px">Перевірено локально</h3>
+<p class="small sub">Та сама форма команди проти дев-бази.</p>
+<div class="done" style="margin-top:6px">
+  <div><b>exit 0</b> · 16,3 МБ</div>
+  <div><code>gunzip</code> без помилок</div>
+  <div><b>44</b> колекції</div>
+  <div>відновлення в окрему базу — <b>27 381</b> документ, <b>0</b> розбіжностей у 44 колекціях</div>
+  <div>окремий <code>mongod</code> з паролем і ролями як на сервері — у копії лише <code>python_labs</code></div>
+  <div>хибний пароль, порожній <code>MONGO_URI</code>, відсутній <code>mongodump</code> — помилка й файл 0 або 23 байти</div>
+</div>
+
+<h2 id="etalon">«Почати з еталона»</h2>
+<dl class="facts2">
+  <div><dt>закрито</dt><dd>на сервері 30.11 о 06:17: <code>closed</code> = <code>map</code>, <code>moments</code>, <code>etalon</code> (запит <code>PUT /api/features</code> з твоєї сесії; гість і студент бачать те саме). Разом з кнопкою сховано підказку «в еталоні є, а в тебе нема».</dd></div>
+  <div><dt>відкрити</dt><dd>твоя «Гра» → «Можливості» → око біля «Еталон основи».</dd></div>
+  <div class="yes"><dt>скористались</dt><dd>ніхто: у всіх 77 іграх <code>extras</code> порожні, сутностей 0.</dd></div>
+</dl>
+<div class="blk" style="margin-top:10px">
+  <header><span class="n">діра</span><h3>Око ховало лише кнопку</h3></header>
+  <div class="wasnow"><span>сам запит <code>POST /api/my/game/template</code> сервер виконував</span><i>→</i><span class="to">студентові <b>403</b>, поки закрито</span></div>
+  <p>Коміт «fix(api): a closed etalon refuses a student's pour».</p>
+  <div class="facts"><span class="chip ok"><code>smoke_asks</code> 74 / 74</span><span class="chip ok"><code>smoke_games</code> 250 / 250</span><span class="chip ok"><code>smoke_sandbox</code> 32 / 32</span><span class="chip ok"><code>smoke_insides</code> 35 / 35</span></div>
+</div>
+<div class="now" style="margin-top:10px">
+  <p><b class="t">На сервері цього ще нема</b> — поїде з наступним</p>
+  <div class="cmd sh"><pre>@@CMD:bash .dev/.drafts/T428/go.sh code@@</pre><button type="button">копіювати</button></div>
+</div>
+
+<h2 id="announce">Оголошення</h2>
+<div class="annpair">
+  <div class="cmd md ann"><pre>@@ANNOUNCE@@</pre><button type="button">копіювати</button></div>
+  <div class="box">
+    <h3>Нове проти сказаного 29.11</h3>
+    <ul>
+      <li>дедлайн 2 грудня замість 1-го</li>
+      <li>точні ☘️ на дедлайн (мʼякші за «70 балів»)</li>
+      <li>вибір захисту вгорі</li>
+      <li>куди класти демку й теми лаб</li>
+      <li>правило «мінус 3»</li>
+      <li>ШІ після дедлайну</li>
+      <li>«орієнтир»</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="texts">Тексти: що розходиться зі сказаним у чаті</h2>
+<p class="small sub">Знайшов Opus, цитати звірено на сервері; сторінки твої — не правила.</p>
+<div class="tw"><table class="stack">
+  <thead><tr><th>де</th><th>зараз</th><th>що не так</th><th>пропозиція</th></tr></thead>
+  <tbody>
+    <tr><td>чат 29.11</td><td data-l="зараз">«на асинхронний — мінімум 70 балів, на онлайн — мінімум 80»</td><td data-l="що не так">сайт на дедлайн 3 просить ¾: 45 і 90 ☘️ (на 70 балів треба 60 ☘️, на 80 — 120)</td><td data-l="пропозиція">числа сайту — в оголошенні</td></tr>
+    <tr><td>«Бали» → «Темп»</td><td data-l="зараз">«на третій дедлайн — ¾ від нижньої межі оцінки»</td><td data-l="що не так">буквально ¾ від 70 = 52,5; таблиця нижче каже 45</td><td data-l="пропозиція">«¾ від ☘️, потрібних на нижню межу оцінки»</td></tr>
+    <tr><td>«Здача» → «Захисти»</td><td data-l="зараз">«Потрібно два захисти протягом семестру»</td><td data-l="що не так">на 60–69 захисту не треба</td><td data-l="пропозиція">«На 70+ потрібно два захисти…»</td></tr>
+    <tr><td>«Здача» → «Відео»</td><td data-l="зараз">«на кожний такий таск треба окреме відео»</td><td data-l="що не так">у чаті: до захисту не обовʼязково</td><td data-l="пропозиція">дописати «до онлайн-захисту не обовʼязково»</td></tr>
+    <tr><td>«Здача»</td><td data-l="зараз">строку асинхронних захистів нема</td><td data-l="що не так">у чаті: до 27 грудня</td><td data-l="пропозиція">рядок у «Захистах»</td></tr>
+    <tr><td>«Що змінилось»</td><td data-l="зараз">остання зміна — 13.10</td><td data-l="що не так">відкриття «Моєї гри» там нема</td><td data-l="пропозиція">рядок про відкриття</td></tr>
+  </tbody>
+</table></div>
+<p class="small" style="margin-top:8px"><b>Дрібне:</b> <code>/lab3</code> — 404 (правильно <a href="https://python.labs.in.ua/labs/3">python.labs.in.ua/labs/3</a>); «раз на два тижні» в «Дедлайнах» при датах 13.11 → 1.12 → 8.12; у «Лабі 5» лишилась 🚧-чернетка.</p>
+
+<h2 id="checked">Що перевірено</h2>
+<div class="tw"><table class="stack">
+  <thead><tr><th>що</th><th>як</th><th>результат</th></tr></thead>
+  <tbody>
+    <tr><td>кроки деплою</td><td data-l="як"><code>go.sh</code> без слів</td><td data-l="результат">код <code>07eae47</code> = <code>origin/main</code>, статика сервера = <code>origin/www</code>; дедлайни 13.11 / 1.12 (тепер 2.12) / 8.12, 23:59; «Таски», «Лаба 1–4», три картки — нові; якорі «Балів» є; «Здача» без «ще не відкрито»; гість читає зразок гри</td></tr>
+    <tr><td>журнал сервера</td><td data-l="як">«Активність» через API, твій вхід у Chrome</td><td data-l="результат">за 30.11: помилок фронту <b>0</b>, відмов API <b>0</b>; після 05:53 — 0 входів, 0 переглядів, 0 правок студентів</td></tr>
+    <tr><td>дані</td><td data-l="як"><code>/api/students</code> токеном агента</td><td data-l="результат">113 студентів, 77 ігор; сутностей, правил, вікон, заявок, планів захисту — 0; відповідь за 107 мс</td></tr>
+    <tr><td>очі студента</td><td data-l="як">«Очима студента» на справжній грі, лише перегляд</td><td data-l="результат">червоний блок «На який захист ідеш?», картки 15 / 45 / 90 ☘️ (дедлайн 4 — 20 / 60 / 120), «дедлайн 3 (1 груд.)», гаманець, орієнтир «&lt; 60», секції; червоних плашок <b>0</b>; режим вимкнено, сесія знову твоя</td></tr>
+    <tr><td>каталог і словник проти дева</td><td data-l="як">гостем, Opus + повтор</td><td data-l="результат">501 картка з 501, за ціною й статусом різниць <b>0</b>; <code>/api/templates</code> однакові (17 основ); 1 029 посилань еталонів на картки — усі є й активні; <code>grade</code> однаковий</td></tr>
+    <tr><td>сторінки гостем</td><td data-l="як">headless Chrome, Opus</td><td data-l="результат">15 маршрутів × 1440 і 390: помилок консолі <b>0</b>, невдалих запитів <b>0</b>; 14 якорів на місці (<code>#pace</code>, <code>#guide</code>, <code>#defense</code>, <code>#video</code>…); <code>/my/game</code> гостем — запрошення увійти</td></tr>
+    <tr><td>швидкість</td><td data-l="як"><code>curl</code>, по три рази</td><td data-l="результат"><code>/</code> 40 мс · <code>/api/vocab</code> 65 мс · <code>/api/tasks</code> 130 мс (стиснено 515 → 123 КБ) · зразок гри 57 мс</td></tr>
+  </tbody>
+</table></div>
+
+<h3 style="margin-top:20px">Чого не перевірено</h3>
+<ul class="nots" style="margin-top:6px">
+  <li>Жоден студент ще не працював на відкритому сайті: навантаження й памʼять на сервері — оцінка з контейнера (T428).</li>
+  <li>Копію бази на vv3; чи бот мовчить після <code>/mute game claim</code> (боту <code>/here</code> покаже, що куди йде).</li>
+  <li>Safari, Firefox, справжній телефон; запис очима студента — лише перегляд.</li>
+</ul>
+
+<h2 id="next">Що далі</h2>
+<div class="pair">
+  <div class="box yes">
+    <h3>Ти</h3>
+    <ul class="check2">
+      <li>копія бази зараз і 3.12 зранку</li>
+      <li>оголошення</li>
+      <li>3.12 — відкрити «Еталон основи» оком</li>
+      <li>рядки в «Здачі» й «Балах» — за бажанням</li>
+      <li><code>go.sh code</code> — коли зручно, не 2.12 з 23:50 до 00:10</li>
+    </ul>
+  </div>
+  <div class="box nn">
+    <h3>Я <span class="chip off">за словом</span></h3>
+    <ul>
+      <li>правки текстів на дев-сайт і сервер <span class="chip info">XS</span></li>
+      <li>автоматична копія, vps-infra <span class="chip info">S</span></li>
+      <li>перевірити забрану копію відновленням в окрему базу <span class="chip info">XS</span></li>
+      <li>решта — як у T428</li>
+    </ul>
+  </div>
+</div>
+<p class="budget"><b>Бюджет:</b> Fable на старті 93 %, наприкінці ≈ 95 %; читання vps-infra, прогін копії, погляд гостем і сторінку робив Opus. Зрізано: сторінку зібрано без знімків сервера (на знімку — справжній студент), смоуки — чотири дотичні, не всі 55.</p>
+<footer>T429 · звіт — <code>.dev/platform/.t/T429--opening-check/report.md</code> · після T428</footer>
+</div>
