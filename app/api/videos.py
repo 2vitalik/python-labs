@@ -1,6 +1,7 @@
 """The videos a game is asked for (T318), as «Супровід» lists them: rows nobody adds by hand. A demo by the deadline of
 each lab in DEMO_LABS, the async defenses of the semester — and a row per gold card the game claims.
 What the course asks of whom — data/guide/score.md: a demo for everyone, a defense from 70, gold cards from 85."""
+from collections import Counter
 from datetime import datetime
 
 from core.labs import due_for, effective, utc
@@ -63,9 +64,10 @@ async def rows(game: Game, owner: User | None, claims: list[dict], tasks: dict) 
     return [row(s, docs.get(s["slot"]), due.get(s.get("lab"))) for s in specs(claims, tasks)]
 
 
-async def waiting(game: Game) -> int:
-    """The videos with a link the teacher has not spoken on yet."""
-    return sum(1 for v in await Video.find(Video.game == game.id, Video.status == "claimed").to_list() if v.versions and v.need != "skip")
+async def waiting(games: list[Game]) -> Counter:
+    """game id → its videos with a link the teacher has not spoken on yet."""
+    found = await Video.find({"game": {"$in": [g.id for g in games]}, "status": "claimed"}).to_list()
+    return Counter(v.game for v in found if v.versions and v.need != "skip")
 
 
 async def summary(games: list[Game]) -> dict:

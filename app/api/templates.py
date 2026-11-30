@@ -1,5 +1,6 @@
 """Reference descriptions of the catalog's base games (Д4, T257, T270): data/catalog/templates/<slug>.yaml, written in the
 vocab's words with entities named by title. `apply()` pours one into the student's game — the menu to cross out and add to."""
+from functools import lru_cache
 from pathlib import Path
 
 import yaml
@@ -25,11 +26,10 @@ def load(slug: str) -> dict | None:
     return yaml.safe_load(path.read_text()) if slug and path.is_file() else None
 
 
-def summary(slug: str) -> dict | None:
-    """Counts for the «Почати з еталона» button."""
+@lru_cache(64)
+def summary(slug: str, mtime: float) -> dict:
+    """Counts for the «Почати з еталона» button; the YAML is read again only when its file changes (T428: 160 ms a call)."""
     t = load(slug)
-    if not t:
-        return None
     nodes = [t] + [x for k in ("entities", "windows", "levels", "rules") for x in t.get(k) or []]
     return {"slug": slug, "field": bool(t.get("field")), "entities": len(t.get("entities") or []),
             "rules": len(t.get("rules") or []), "windows": len(t.get("windows") or []), "levels": len(t.get("levels") or []),
@@ -37,7 +37,7 @@ def summary(slug: str) -> dict | None:
 
 
 def all_summaries() -> dict:
-    return {p.stem: summary(p.stem) for p in sorted(DIR.glob("*.yaml"))} if DIR.is_dir() else {}
+    return {p.stem: summary(p.stem, p.stat().st_mtime) for p in sorted(DIR.glob("*.yaml"))} if DIR.is_dir() else {}
 
 
 async def apply(game: Game, user: User, slug: str) -> dict:

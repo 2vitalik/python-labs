@@ -1,3 +1,5 @@
+from collections import Counter, defaultdict
+
 from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from pydantic import BaseModel
@@ -22,13 +24,27 @@ from passport import coins_of, head, passport
 router = APIRouter(prefix="/api/students")
 
 
-async def game_summary(game: Game | None) -> dict:
-    if not game:
-        return {}
-    parts = await Part.find(Part.game == game.id).sort("order", "created_at").to_list()
+def by_game(docs: list) -> dict:
+    out = defaultdict(list)
+    for d in docs:
+        out[d.game].append(d)
+    return out
+
+
+async def summaries(games: list[Game]) -> dict:
+    """game id → its row of the students' list: a query per collection for all the games, not per game (T428: 78 games took 0.8 s)."""
+    mine = {"game": {"$in": [g.id for g in games]}}
+    parts = by_game(await Part.find(mine).sort("order", "created_at").to_list())
+    claims = by_game(await Claim.find(mine).to_list())
+    tasks = {t.slug: t for t in await Task.find({"slug": {"$in": list({c.task for cs in claims.values() for c in cs})}}).to_list()}
+    rules = Counter(r.game for r in await Rule.find(mine).to_list())
+    waiting, shown = await videos.waiting(games), await videos.summary(games)
+    return {g.id: summary(g, parts[g.id], claims[g.id], [tasks[s] for s in dict.fromkeys(c.task for c in claims[g.id]) if s in tasks],
+                          rules[g.id], waiting[g.id], shown.get(g.id, {})) for g in games}
+
+
+def summary(game: Game, parts: list[Part], claims: list[Claim], tasks: list[Task], rules: int, waiting: int, shown: dict) -> dict:
     shots = [s for p in parts for s in p.screenshots]
-    claims = await Claim.find(Claim.game == game.id).to_list()
-    tasks = await Task.find({"slug": {"$in": list({c.task for c in claims})}}).to_list()
     coins, asked = coins_of(claims, tasks), {t.slug for t in tasks if not t.core}
     return game.api() | {
         "windows": sum(p.kind == "window" for p in parts), "menus": sum(p.kind == "menu" for p in parts),
@@ -38,11 +54,11 @@ async def game_summary(game: Game | None) -> dict:
         "coins": coins["claimed"], "coins_accepted": coins["accepted"],
         "wood_claimed": wood(coins["claimed"]), "wood_accepted": wood(coins["accepted"]),
         # the teacher's word is due; a claim from code is not waiting for it — a machine checked the proof (T401)
-        "waiting": sum(c.status == "claimed" and not c.auto and not c.code for c in claims) + await videos.waiting(game),
+        "waiting": sum(c.status == "claimed" and not c.auto and not c.code for c in claims) + waiting,
         "asked": sum(c.task in asked and c.status != "accepted" for c in claims),  # on cards outside the core (T319)
-        "rules": await Rule.find(Rule.game == game.id).count(),
+        "rules": rules,
         "cover": f"/api/uploads/{game.id}/{shots[0]}" if shots else "",
-        "videos": (await videos.summary([game])).get(game.id, {}),  # the demos and defenses handed in (T318)
+        "videos": shown,  # the demos and defenses handed in (T318)
     }
 
 
@@ -52,7 +68,8 @@ async def games(users: list[User], viewer: User | None = None) -> dict:
     found = {g.owner: g for g in await Game.find({"owner": {"$in": [u.email for u in users]}}).to_list()}
     if viewer and not insides.opened(viewer):
         return {u.email: {"game": insides.head_of(found[u.email]) if u.email in found else {}} for u in users}
-    rows = {u.email: await game_summary(found.get(u.email)) for u in users}
+    made = await summaries(list(found.values()))
+    rows = {u.email: made[found[u.email].id] if u.email in found else {} for u in users}
     if viewer and not options.is_admin(viewer):  # a fellow's row without the coins and the videos (T423); one's own stays whole
         rows = {e: r if e == viewer.email else reader.summary(r) for e, r in rows.items()}
     return {e: {"game": r} for e, r in rows.items()}
