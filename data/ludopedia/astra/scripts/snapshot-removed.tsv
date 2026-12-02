@@ -1,0 +1,8 @@
+тег	гра	опис на час зведення
++settle-then-merge	thinky/jelly-no-puzzle	Каскад падіння і злиття до стабільного стану
++forced-move-stream	connect-rotate/feed-all-monsters	Під час першого знімка у шапці був тег +forced-move-stream без окремого пояснення.
++pips-as-shots	tower-lanes/random-dice	Рівень = кількість одночасних снарядів
++bomb-flood-destroy	grid-platformer/wrecking-crew	Вибух знищує звʼязану групу
++island-claim	board-digital/hey-thats-my-fish	Ізольований острів з фігурами одного гравця — його
++ordered-collection	dig-gravity/banana	Збір у заданому порядку
++move-counter-scrub	grid-platformer/catrap	Лічильник кроків як шкала перемотки

@@ -1,0 +1,126 @@
+Який стан і яку дію передають через інтерфейс|dual-frontends text-io-protocol agent-program-interface logic-render-split state-as-data real-language-code
+Що запускає наступний крок гри|game-loop local-referee run-simulation step-execution
+Які властивості беруть для вибору наслідку|interaction-table status-effects damage-type-wheel elemental-resistance terrain-defense terrain-bonus
+Який стан перевіряють і як отримують очікуваний результат|std-collections fixture-level-tests property-tests unit-tests random-test-cases io-test-streams
+Що витрачається при пострілі й коли запас відновлюється|ammo-limit fuel-ammo
+З якого боку атака змінює результат|armor-by-facing backstab-facing facing-hit-bonus flanking height-attack-bonus
+Що зупиняє або відхиляє промінь|beam-tracing mirror-reflect beam-splitter color-filter beam-color-mix
+Чим визначається уражена ціль|body-part-targeting combat-dice-symbols melee-vs-ranged line-of-sight-attack shoot-forward throw-item word-as-attack smart-bomb
+Скільки часу минає до спрацьовування|bomb-fuse death-countdown cooldown-ability placement-cooldown teleport-cooldown lock-delay delayed-fall hole-refill
+За якої умови контакт завдає шкоди|crush-by-fall crush-by-slide fall-height-death fall-height-kill touch-death environment-death fall-damage collision-fail trail-vulnerable self-collision
+Яка дія суперника запускає відповідь|overwatch opportunity-fire reaction-attack
+Хто й звідки підтримує учасника атаки|support-rule party-formation tower-placement
+Яку позицію мусить зайняти фігура для взяття|jump-capture liberty-capture piece-capture multi-jump forced-capture en-passant king-capture-win
+Які клітини або об’єкти зачіпає постріл|projectile-collision projectile-shot shoot-modes explode-3x3
+Який стан має клітина після взаємодії|cell-transform create-destroy-block floor-types dig-hole dig-terrain dig-wall fill-hole paint-cell place-block place-bridge bridge-cell freeze-into-block periodic-sink trapdoor-fake-floor
+Що може нести гравець і де залишити|carry-object carry-one-block carry-goal-object inventory inventory-items hold-piece
+Скільки клітин очищає одна дія|color-clear-special garbage-adjacent-clear line-match-clear match-3-swap side-swap-match special-combos special-tiles region-fill
+Чи продовжують частини рухатися разом|cut-body stick-together grow-on-eat body-queue
+Як зв’язано джерело й приймач|electric-signal fluid-network signal-propagation logic-circuit-wiring power-grid flow-propagation
+Яка конфігурація замикає територію|enclosure-capture surround-reward
+Що приховано і яка дія це відкриває|hidden-under-block search-hidden secret-area collectible-secrets item-identification picture-reveal
+Які об’єкти повинні одночасно зайняти позиції|hold-all-switches all-on-targets typed-targets support-rule
+Які складники потрібні для результату|item-combine recipe-combine crafting-recipes production-chain
+За якою ознакою обирають об’єкт із потоку|item-filter-sort splitter-balance
+Що змінюється після підбирання предмета|item-pickup key-and-door single-use-tool curse-item equip-loadout
+Хто реагує на присутність або дію іншої сутності|noise-lure predator-prey recruit-ally thief last-line-defense sleeping-enemy wake-on-event
+Які клітини займає дія при обертанні|rotating-tool-sweep spinner-tile pivot-rotate rotate-2x2
+У яке місце переноситься сутність|teleport teleport-one-way teleport-pair teleport-random-exit swap-on-contact
+Які дії запускають пастку|trap-squares toggle-spikes
+Що визначає доступну дію кожного учасника|team-vs-one asymmetric-sides team-play variable-player-powers
+Яка подія запускає окрему гру|solitaire-minigame bonus-stage
+Що дозволяє рух через клітину або над нею|bomb-kick bounce-move flying-move impassable-cells one-way-cell diagonal-gap-pass flying-ignores-maze ghost-phase
+Звідки і куди можна пересунути фігуру|castling no-move-into-check piece-move-patterns pawn-promotion move-8dir
+Що задає довжину переміщення|dice-move jump-fixed-height jump-pad step-climb-1 movement-points inertia-slide
+Чим обмежено місце викладання|cursor-place edge-matching line-placement polyomino-placement piece-drop placement-phase summon-adjacent tower-placement
+Що передається між шарами або рівнями висоти|grid-line-field height-levels piece-stacking stack-limit two-layer-field stack-climb
+За яких умов дві фігури зливаються|merge-once-per-move star-up-merge tile-merge
+Як фігура може змінити орієнтацію|piece-rotate-flip entity-rotate orientation-state rotate-structure tile-rotate rotate-as-move
+Що відбувається з двома позиціями після дії|pull-object swipe-all-shift tile-swap pull-object
+Хто має право діяти цією фігурою|shared-neutral-piece possess-unit party-switch
+Яку дію забороняє стан фігури|suicide-rule summoning-sickness zone-of-control no-reverse-turn
+Що вказує напрямок наступного кроку|auto-march-units auto-walker-guide chase-double-move chase-greedy chase-player enemy-patrol flee-player move-auto random-walk path-follow
+Коли шукають або перераховують шлях|auto-pathfind-command path-recompute
+Як опора або потік змінює позицію об’єкта|carrier-platform density-displacement falling-sand-cell gravity-fall roll-off-rounded row-conveyor shifting-gravity gravity-up
+Де сутність змінює напрямок або зупиняється|descend-and-reverse stop-cell stop-on-entity pipe-travel enter-box ring-board wrap-edges
+Що бачить гравець про позицію та напрямок|facing-icon hidden-movement view-first-person
+Як перетворюються команди руху|mimic-copy move-by-input realtime-ai swarm-same-program sync-avatars relative-turn-controls tank-controls simultaneous-movement
+Що потрібно для переходу на іншу висоту|ladder-climb fall-height-death
+Що зміщується при дії механізму|piston-extend sliding-tile-board
+Що залишається на пройденній клітині|visited-trail trail-wall
+Чиї дії відбуваються під час пропуску|wait-turn pass-turn
+Що виникає після події і де саме|cascade-refill disasters drop-on-death edge-spawn egg-hatch ghost-house-release spawn-points spawn-random-cell spawner-entity split-on-death split-on-landing summon-creature reinforcements
+Які умови запускають зустріч або змінюють її частоту|random-encounter scatter-chase-schedule weighted-spawn
+Які позиції треба сумістити|perspective-alignment
+Чиї попередні дії та з якою затримкою відтворюються|time-clone-replay
+Яке значення змінюється та що запускає перехід|multi-state-cell agent-needs belief-set-tracking blob-growth growth-stages house-evolution morale-states temporary-modes
+На які сутності діє модифікатор|armor-absorb aura-buff freeze-all-enemies
+Де зберігаються фігури до виходу на поле|bench-and-board
+Які властивості дає розвиток персонажа|character-classes class-promotion pilot-xp-skills unit-xp-skills xp-level-up stat-gems skill-tree tech-tree
+Звідки беруть карти для поповнення колоди|deck-building
+Які властивості мають частини однієї фігури|domino-tile multi-cell-size recursive-boxes
+Що змінює стан спорядження|equipment-durability equipment-slots limb-disable tool-allotment
+Який обмін відбувається між сусідніми клітинами|gas-diffusion heat-diffusion spreading-terrain
+Який ресурс витрачається й відновлюється|hunger-clock mana-pool-spells stamina-energy
+Як дія змінює напрямок потоку|junction-toggle
+Які клітини видно з позиції спостерігача|light-radius vision-cone light-source fog-of-war
+Як тип сутності визначає частоту кроку|speed-per-type
+Які клітини є сусідами|grid-graph grid-hex
+Коли гра фіксує наступний стан|day-tick time-wego phase-cycle
+Що рахує підказка і в яких клітинах|arrow-count-clue neighbor-count-clue line-sum-clue run-length-clues sum-of-levels-clue visibility-count-clue region-quota region-size-check
+Яка властивість об’єднує групу клітин|color-mixing exact-cover-outline killer-cage latin-square one-clue-per-region rect-shape-check shape-identity-check shape-pattern-match square-detection
+Який стан спричиняє помилку чи завершення перевірки|check-stalemate completion-detection markup-validity mistake-check no-validation
+Які частини поля повинні бути з’єднані|connectivity-check global-connectivity loop-detection crossing-detection no-crossing-edges no-dead-end-border must-visit-checkpoints
+Що дозволяє видалити елемент із набору|discard-unplayable
+Які значення треба зіставити|dot-constraints line-constraints number-combine relation-clues wildcard-clue
+Яку інформацію дає відповідь на хід|letter-feedback liar-clue
+Що саме обмежено та як це рахується|move-count-draw no-2x2-check track-budget word-reuse-ban
+Яку умову або правило змінює режим|ascension-levels cheat-codes difficulty-levels handicap-setup hard-mode rule-string rule-variants sandbox-mode weather-modifiers
+Що можна побачити або зробити після паузи|game-pause reveal-solution
+Що отримує гравець за захоплення|capture-income capture-property core-deposit
+Які поліпшення доступні в момент вибору|choose-upgrade in-round-upgrades loadout-select pre-level-boosters run-relics
+Як формується набір для чергового вибору|dice-roll-pool drafting-market shared-unit-pool shop-reroll
+Що визначає надходження або витрату ресурсу|interest-economy paid-hint round-currency worker-assignment worker-economy
+Які операції доступні в крамниці|shop-between-levels shop-buyback shop-catalog shop-preview shop-sales
+Які дані потрібні для відтворення позиції|move-notation state-string
+До якого стану можна повернутися|redo restart-level rewind trial-mode undo-step undo-unlimited
+Який стан завершує участь у грі|no-moves-left permadeath player-death player-elimination runtime-error-stop self-destruct timeout-punisher
+Як вибирається наступна дія суперника|ai-greedy ai-opponent auto-battle
+Як гравці передають або узгоджують свої ходи|async-multiplayer hot-seat local-coop online-multiplayer shared-field-coop shared-field-versus turn-enforcement
+Що розміщують або обирають перед початком|deployment-phase draft-mode
+Що роблять учасники після спільного відкриття|flip-and-write named-resource-all-place
+Як надіслана перешкода змінює поле суперника|garbage-attack garbage-offset reverse-td
+Що визначає порядок або тривалість ходів|initiative-order initiative-roll speed-turn-order time-bank time-track-turns last-round-trigger two-phase-turn
+Яка позиція чи дія змінює права учасників|repetition-draw swap-rule tile-exchange
+Як записана програма і що можна повторно викликати|command-program fsm-program multi-agent-sync sensor-predicates swarm-separate-programs user-procedures
+Який стан зберігають і коли його завантажують|save-autosave save-game save-multi-slot save-progress save-single-slot solution-slots
+Яку групу або область оцінюють|adjacency-score area-majority connected-group-scoring distance-score majority-bonus neighbor-variety-scoring
+За яку подію і скільки очок нараховують|all-clear-bonus bingo-bonus combo-multiplier cross-word-scoring escalating-kill-points event-points first-to-achieve-bonus letter-value-scoring multi-kill-bonus premium-squares time-bonus word-length-scoring
+Які дані порівнюють наприкінці спроби|elapsed-timer leftover-penalty multi-round-match optional-objectives perfect-move-rating score-records
+Що запускає чергову хвилю або зміну темпу|call-wave-early manual-row-add progress-acceleration rising-stack shrinking-arena
+Які фігури та куди треба доставити|all-must-exit capture-flag escort-npc home-slots reach-exit reach-row-win
+Що повинно зникнути або заповнити поле|clear-all-goal collect-all destroy-all-enemies fill-all-cells letter-collection
+Яку кінцеву конфігурацію перевіряють|checkmate connect-sides-win goal-state-check molecule-match-output n-in-a-row-win orientation-goal stalemate-win
+Який підсумок дає перемогу або наступну мету|bonus-objectives capture-count-win keep-playing-after-win percent-goal round-wins-match target-score-rounds
+Яка подія запускає зміну зображення|context-tile-rules death-animation event-effects idle-animation movement-animation particles spawn-animation
+Які клітини або фігури позначає індикатор|clue-greying conflict-highlight hover-highlight last-move-highlight legal-move-highlight selection-highlight telegraph-marker threat-range
+Яку величину показують і коли вона змінюється|critical-value goal-counter move-counter remaining-counter elapsed-timer next-queue
+Які дії або факти лишаються видимими|clue-list face-button found-words-list hint-move keyboard-state lit-from-source message-log mode-indicator objective-text popup-text rules-panel status-panel word-list-checkoff
+Яким жестом чи командою змінюють клітину|across-down-entry chord-click clue-done-mark cross-mark dot-mark drag-build-line free-draw-notes path-cut path-trace-word pencil-marks snap-action zone-paint
+Що допомагає гравцеві вибрати наступну дію|auto-candidates input-scheme-toggle instruction-timeline multi-select
+Які дані показано і що можна зробити з цього екрана|about-window achievements-window attract-demo card-collection character-select codex-window confirm-dialog custom-window difficulty-select editor-window game-over-continue help-window influence-map level-password level-select lobby-window main-menu map-window match-setup mode-select name-entry pass-device pause-menu placement-screen puzzle-select replay-window settings-window shop-window splash-screen stats-window town-hub tutorial-window
+Яка частина поля видима і в якому масштабі|console-render field-scaling gui-render minimap-radar overlay-view player-camera print-version remembered-map rotate-view-to-solve unbounded-field
+Які дані спроби доступні після завершення|gif-export leaderboard profile-stats replay share-result solo-rank-table streak-stats
+За якою умовою відкривається наступний рівень|league-boss-promotion level-unlock skin-unlock-progression
+Що можна змінити в налаштуваннях|avatar-picker colorblind-palette controls-remap field-size-picker game-settings language-picker mod-support music-toggle settings-elements theme-select volume-control
+Яка подія змінює звук|background-music sound-effects sound-volume sound-warnings
+Як обирається та коли змінюється завдання|daily-puzzle level-bank level-rating pattern-library weekly-challenge
+Що користувач може змінити або перевірити в редакторі|blueprint-ghost editor-draw-tools editor-erase editor-map-check editor-palette editor-playtest editor-undo in-game-editor level-exchange
+Які дані задають рівень і як їх перевіряють|import-open-formats level-from-txt level-metadata map-validation shaped-board
+Як відкривається частина відповіді|reveal-letter hint-sequence hidden-rule-induction rule-teaching-by-example
+Що обирає генератор і які межі має цей вибір|bag-randomizer chunk-generation growing-board infinite-field mines-after-first-click modular-board procedural-levels random-setup random-soup seed-share symmetric-map-generation
+Яку властивість згенерованої задачі перевіряють|difficulty-rating no-guess-generation unique-puzzle-generation
+Що відкриває або блокує доступ до частини світу|ability-gating branching-campaign fast-travel hub-world meta-puzzle new-game-plus open-world-puzzles overworld-travel stairs-levels story-chapters world-map
+Що зберігається після зміни рівня або сезону|checkpoint optional-collectibles reset-zone room-memory season-cycle
+Які стани і переходи перевіряє розв’язувач|cycle-detection maze-by-towers reachability-check unsolvable-states
+Як вибирають наступну роботу з черги|job-queue

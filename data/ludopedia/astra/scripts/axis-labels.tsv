@@ -1,0 +1,52 @@
+deck-draw	Коли гравець добирає карти
+action-points	Що витрачає запас дій і коли він поновлюється
+blast-wave	Які клітини накриває вибух · слот `shape`
+tiebreak-chain	Що порівнюють за рівного рахунку
+phase-transition	Що здійснює перехід
+push-object	Що можна зсунути одним поштовхом
+undo-redo	Які зміни можна відкотити
+lane-grid	Які дії залежать від смуги
+crumbling-floor	Коли клітина під ногами стає непрохідною
+boss-fight	Чим сутичка з босом відрізняється від звичайної
+solution-metrics	Які величини вимірюють у розв’язку
+cell-shade-toggle	Між якими позначками перемикається клітинка
+hand-of-tiles	Звідки беруть наступну плитку
+deck-builder	Як гравець змінює склад колоди
+step-run-speed	Як задають темп наступних кроків
+cellular-automaton-rule	Які сусіди визначають новий стан клітини
+connected-placement	До чого має прилягати нова фігура
+meta-unlocks	Що відкривається для наступної спроби
+retaliation	Що запускає удар у відповідь
+multiple-endings	Від якої дії залежить кінцівка
+irregular-regions	Як визначають межу регіону
+knockback	Куди зсувається ціль після удару
+rule-discovery	Як гравець дізнається про нове правило
+flip-screen-rooms	Як перехід у сусідню кімнату змінює екран
+run-meta-carry	Що переноситься до наступного забігу
+wildcard-tile	Яке значення замінює джокер
+hit-chance	Що визначає ймовірність влучання
+tile-bag-draw	Звідки та коли добирають плитку
+connected-group-pop	Яка група зникає
+metric-histograms	Що відкладають на осі гістограми
+speed-control	Як гравець змінює темп
+damage-preview	Який результат показують перед атакою
+territory-capture	Коли ділянка змінює власника
+cover-system	Як укриття впливає на атаку
+day-night-cycle	Які події залежать від часу доби
+friendly-fire	Коли атака зачіпає союзника
+hand-limit	Що відбувається із зайвою картою
+leader-death-lose	Чия загибель завершує партію
+adjacency-buff	Який сусід дає бонус
+cell-coloring	Що позначає колір клітини
+deterministic-combat	Як визначають результат удару
+edge-walls	Що забороняє перетин ребра
+no-adjacent-check	Які клітини мають залишатися нарізно
+simultaneous-turns	Коли відкривають і застосовують команди
+camera-orbit	Як гравець змінює ракурс
+terrain-move-cost	Як тип місцевості змінює ціну кроку
+fire-spread	Куди й коли переходить вогонь
+line-clear	Який ряд зникає
+public-objectives	Хто може виконати спільну ціль
+secret-objective	Коли стає відомою персональна ціль
+card-keywords	Яку подію змінює слово на карті
+town-builder	Коли і за які ресурси з’являється будівля

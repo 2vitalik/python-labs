@@ -1,0 +1,63 @@
+# Кластер або наявна картка | вердикт | варіанти тегів (без +) | українська назва / уточнення
+grid-hex|same|hex-grid-render|Гексагональна сітка
+view-first-person|same|first-person-grid first-person-view first-person-grid-view|Вид із позиції гравця на клітинній мапі
+wrap-edges|same|torus-wrap|Перехід через протилежні краї поля
+n-in-a-row-win|same|line-win|Перемога лінією з N фішок
+dice-move|same|roll-and-move dice-move-steps dice-movement|Кидок визначає дальність ходу
+move-limit|same|move-limit-puzzle turn-limit move-budget turn-limit-lose|Поразка після вичерпання ходів
+rewind|same|rewind-history|Безперервне перемотування історії
+restart-level|same|manual-restart|Почати поточний рівень спочатку
+fog-of-war|same|fog-of-war-vision|Видимість поля залежить від розвідки
+one-way-cell|same|one-way-port|Клітина з дозволеним напрямком проходу
+level-exchange|same|workshop-sharing level-sharing-online|Обмін створеними рівнями
+time-wego|same|wego-turns|Планування наказів із подальшим спільним виконанням
+name-entry|same|high-score-name-entry|Введення імені після рекорду
+cursor-place|same|place-stone|Виставлення фішки на вибране місце
+push-chain|variant-of:push-object|chain-push chain-push-wide|Скільки об’єктів можна зсунути одним поштовхом
+undo-through-restart|variant-of:undo-redo|undoable-reset undoable-restart restart-as-move undo-through-reset|Чи входить рестарт до історії ходів
+undo-after-death|variant-of:undo-redo||Чи доступне скасування після смерті
+undo-limited|variant-of:undo-step||Глибина історії скасування
+per-room-undo|variant-of:undo-redo||Межі історії в межах кімнати
+undo-last-push|variant-of:undo-step||Одиниця скасування — останній поштовх
+solve-into-undo|variant-of:undo-redo||Чи зберігається команда розв’язувача в історії
+undo-immune-objects|variant-of:undo-redo|undo-immune-avatar|Які сутності зберігають свій стан після відкату
+hold-to-restart|variant-of:restart-level||Рестарт після утримання кнопки
+one-way-tunnel|variant-of:one-way-cell||Односторонній тунель крізь стіну
+turn-time-limit|variant-of:move-timer||На що відведено час одного ходу
+simultaneous-hidden-orders|variant-of:time-wego||Видимість наказів до спільного виконання
+turn-limit-objectives|variant-of:move-limit||Яку ціль треба виконати до останнього ходу
+floor-turn-limit|variant-of:move-limit||Окремий бюджет ходів поверху
+stars-rating|variant-of:level-par|star-rating|Що саме дає зірки наприкінці рівня
+pressure-plate|variant-of:button-toggle||Що мусить стояти на плиті та чи треба утримувати натиск
+piece-specific-plate|variant-of:button-toggle||Тип фігури, яка може натиснути плиту
+inverted-plate|variant-of:button-toggle||Активний стан плити без навантаження
+speed-control|new|fast-forward simulation-speed|Зміна швидкості симуляції
+action-points|new|action-points-per-turn action-points-turn|Запас очок дій на хід
+crumbling-floor|new|crumble-floor collapsing-floor crumble-after-leave|Підлога руйнується після проходу
+retaliation|new|counterattack|Удар у відповідь на атаку
+knockback|new|knockback-push|Удар зсуває ціль
+wildcard-tile|new|wildcard-block|Плитка-джокер під час перевірки збігу
+deck-builder|new|deckbuilding|Збирання ігрової колоди
+deck-draw|new|card-hand-draw|Добір карт із колоди до руки
+auto-undo-on-fall|new|fall-out-auto-undo|Автоматичне скасування ходу після падіння
+damage-preview|new|combat-preview|Прогноз втрат перед боєм
+camera-orbit|new|orbit-camera|Обертання камери навколо поля
+day-night-cycle|new|day-night-clock|Зміна правил між днем і ніччю
+edge-matching|new|tile-edge-matching|Зіставлення країв сусідніх плиток
+flip-screen-rooms|new|room-by-room-view|Перемикання екрана між кімнатами
+row-clear-when-solved|new|solve-to-clear-line|Зникнення повністю розв’язаного рядка
+extra-life-per-level|new|extra-life-per-stage|Додаткове життя за завершення рівня
+checkpoint-rewind|new|rewind-checkpoint|Відкат до збереженої точки
+shot-knockback|variant-of:knockback||Постріл відштовхує ціль
+mass-knockback|variant-of:knockback||Дальність відкидання за масою
+shockwave-knockback|variant-of:knockback||Область відкидання навколо вибуху
+hand-limit-discard|variant-of:hand-limit||Наслідок перевищення ліміту карт
+objective-hand-limit|variant-of:hand-limit||Ліміт карт цілей
+saved-action-points|variant-of:action-points||Перенесення невитрачених очок дій
+day-night-hazard|variant-of:day-night-cycle||Небезпеки, активні лише вночі
+hint-tokens|variant-of:hint-limited||Джерело поповнення ліміту підказок
+monthly-reset-leaderboard|variant-of:leaderboard||Період скидання таблиці
+mono-color-row-clear|variant-of:line-clear||Колір як додаткова умова зникнення ряду
+hint-reveal|variant-of:hint-limited||Що відкриває підказка і чи потрібен ліміт
+pdf-puzzle-book|noise||Паперова збірка як формат видання
+

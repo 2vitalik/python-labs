@@ -1,0 +1,62 @@
+projectile-collision	maze-arcade/tempest	Постріл гравця летить углиб смуги й може збити ворожий постріл.
+teleport-cooldown	grid-platformer/miner-2049er	Після поїздки на інший поверх транспортер червоніє. Наступне переміщення можливе, коли він знову зарядиться.
+freeze-into-block	thinky/heroes-of-sokoban-sequels	У Heroes of Sokoban III друїд ударом перетворює монстра або героя на камінь. Скам’янілого героя вже не потрібно доводити до цілі.	https://crabscout.com/app/discovery-heroes-of-sokoban-iii-the-bard-and-the-druid/
+scatter-chase-schedule	maze-arcade/ms-pac-man	Блінкі й Пінкі спочатку блукають випадково. Після першого примусового розвороту вони переходять до чергування розсіювання та переслідування.
+inventory-duration	roguelike/hyperrogue	Підібраний орб дає запас зарядів. Наприкінці кожного ходу запас зменшується на одиницю.
+level-metadata	build-sim/game-of-life	У файлі RLE коментарі з префіксами #N, #O та #C зберігають відповідно назву конфігурації, автора й опис.
+spawn-animation	grid-platformer/kings-valley-2	Появі ворогів Pyonshi та Rock Roll передує дим.
+settings-elements	dig-gravity/liero	У Player Options для кожного учасника можна вказати ім’я, колір, клавіші та вибрати керування людиною або комп’ютером.
+settings-elements	dig-gravity/scorched-earth	Перед матчем можна задати порядок ходів, зокрема по колу або так, щоб першими діяли учасники, які програють.
+all-must-exit	board-digital/the-night-cage	Усі в’язні мають зібратися на тих самих воротах, і кожен повинен мати власний ключ.
+all-must-exit	push-slide/double-trip	Кімнату пройдено, тільки коли обидва блоби стоять у порталі виходу.
+all-must-exit	thinky/toodee-and-topdee	Обидва персонажі мають опинитися в порталі, хоча один проходить той самий простір як платформер, а другий діє з вигляду згори.
+swarm-same-program	program-robots/ai-challenge-ants	Одна програма керує всіма своїми мурахами й на кожному ході подає накази руху.
+tool-allotment	grid-platformer/mousecraft	Щоб провести мишей, гравець розміщує тетроміно з обмеженого набору й окремо витрачає скінченний запас бомб.
+across-down-entry	word-number/arrowword	Стрілка біля означення задає початкову клітину відповіді й напрямок запису — праворуч або вниз.
+capture-income	tactics/wargroove	Села приносять золото стороні, що їх захопила. На золото гравець наймає нові війська.
+context-tile-rules	build-sim/openttd-rails	Під час прокладання рейок гра перевіряє, чи клітина придатна для будівництва і чи дозволяє це її схил.
+critical-value	roguelike/tactical-nexus	Ворог відповідає після удару героя, доки хтось не впаде. Тому поріг атаки, що дозволяє прибрати ворога на удар раніше, змінює втрати героя.
+death-countdown	tactics/tactics-ogre	У ремейку непритомного бійця можна повернути до бою, доки відлік над ним не завершився.
+deck-building	tactics/mage-wars	До партії маг складає книгу заклять з обмеженням у 120 очок. Згодом на раунд він готує два закляття з цієї книги.
+disasters	board-digital/feed-the-scorchpot	Подія Farmageddon спалює ферми, а істерика дракона може випалити частину острова.
+disasters	build-sim/simearth	Серед подій планети є ураган, цунамі, метеор, вулкан і землетрус. Частину таких подій може викликати сам гравець.
+domino-tile	board-digital/qwirkle-ingenious	У частині опису про Ingenious гравець викладає одну подвійну шестикутну плитку й рахує збіги від її кольорових половин.	https://en.wikipedia.org/wiki/Ingenious_(board_game)
+dot-constraints	pencil-logic/sudoku-variants	У варіанті Kropki біла крапка між клітинами означає послідовні цифри, а чорна задає відношення 1 до 2.
+explode-3x3	dig-gravity/heartlight	Бомба руйнує цеглу й не руйнує метал. У файлі гри форму вибуху 3×3 позначено як неперевірену.		Точний розмір вибуху Heartlight автор джерельного файла залишив під питанням.
+gas-diffusion	roguelike/caves-of-qud	Газова хмара має тип і концентрацію та впливає на істот усередині неї. Автор файла не підтвердив точний порядок поширення газу по сусідах.		Для Caves of Qud не уточнено алгоритм перерозподілу концентрації між клітинами.
+grid-line-field	maze-arcade/drelbs	Ворота на шарнірах утворюють решітку. Гравець замикає коробку, повертаючи стінки так, щоб вони обмежили клітину з чотирьох боків.
+growing-board	falling-match/yoshis-cookie	У режимі Action нові ряди й стовпці печива підходять згори та справа і приєднуються до наявного блока.
+instruction-timeline	tower-lanes/space-alert	Кожен член екіпажу кладе карти дій у дванадцять слотів своєї програми. Номер слота визначає момент виконання.
+item-filter-sort	program-robots/neon-noodles	У конвеєра є фільтр і автоматична подача. Відібрані предмети їдуть до станції.
+killer-cage	pencil-logic/sudoku-variants	Пунктирна рамка обмежує групу клітин. Цифри у ній мають бути різними й у сумі дати число у верхньому лівому куті.
+lock-delay	falling-match/tetris-worlds	У версіях для PS2, PC і GBA рух або поворот дозволяє відкладати фіксацію фігури. Годинник самого раунду продовжує йти.
+logic-circuit-wiring	build-sim/factory-town	Логічна мережа пов’язує блоки поза полем. У ній можна поєднати булеві елементи, таймер, лічильник і засувку.
+mistake-check	pencil-logic/inkwell-loopy-river	Якщо ввімкнено автоматичну перевірку, заповнення останньої клітини запускає її без натискання кнопки.
+neighbor-variety-scoring	board-digital/carat	Цінність оточеного чипа множиться на кількість різних кольорів діамантів, які дивляться на нього із сусідніх плиток.
+neighbor-variety-scoring	board-digital/harmonies	Будинок приносить п’ять очок, якщо серед верхніх дисків сусідніх стосів є щонайменше три різні кольори.
+no-dead-end-border	pencil-logic/tachiawase-block	Перевірка шукає межу, яка обривається всередині області. У файлі гри окремо застережено, що ця перевірка може бути необов’язковою.		Для Tachiawase Block перевірка позначена skiprules, тож її обов’язковість для всіх режимів не встановлена.
+place-bridge	dig-gravity/lemmings-2-the-tribes	Клей, який розливає Glue Pourer, тече до краю платформи і застигає, утворюючи міст.
+pre-level-boosters	tower-lanes/castle-doombad	На початку рівня гравець може вибрати тимчасову надсилу, якщо має Doom Points.
+relation-clues	pencil-logic/is-this-seat-taken	Персонаж може хотіти сидіти поруч із конкретною людиною. Перевірка враховує, які місця за схемою цієї сцени вважаються сусідніми.
+snap-action	dig-gravity/bone-cruncher	Команда дії разом із напрямком дозволяє копнути землю або зсунути Glook у сусідній клітині, залишаючись на місці.
+special-combos	board-digital/dicevaders	Два, три або чотири кубики в одному стовпці запускають різні ефекти комбінації.
+spreading-terrain	connect-rotate/clockwiser	Діамант, що приземлився, перетворює сусідні блоки на діаманти.		У Clockwiser не перевірено, чи перетворення також діє на порожні клітини.
+stack-limit	tactics/dungeon-twister	Наприкінці дії у клітині не можна залишити більше двох жетонів або двох непоранених героїв.
+summoning-sickness	tower-lanes/solforge	Агресивна істота під час появи втрачає стан сну й може рухатися та битися вже цього ходу.
+target-score-rounds	board-digital/dicevaders	За обмежену кількість ходів гравець накопичує атаку, множить її на Mult і порівнює результат з обороною пілота.
+time-bank	program-robots/kaggle-kore-fleets	Кожен хід має основний час, а перевищення покриває окремий залишок remainingOverageTime.
+weekly-challenge	pencil-logic/inkwell-loopy-river	На екрані вибору поруч зі щоденними й тренувальними пазлами є окреме Weekly Challenge.
+facing-hit-bonus	tactics/fights-in-tight-spaces	Поки агент не рухається, ворог не повертається, тому агент може завдати удару ззаду.
+facing-hit-bonus	tactics/kingdom-death-monster	Положення за спиною монстра дає нападнику бонус до удару.
+cascade-refill	falling-match/puzzle-quest	Після збігу звільнені місця заповнюються згори за тим самим правилом каскаду, що й у Bejeweled.
+phase-transition	board-digital/fjords	Після завершення викладання плиток починається фаза заселення.
+phase-transition	chess-abstract/bagh-chal	Поки у гравця лишаються кози в запасі, він виставляє їх на дошку. Коли запас спорожнів, починається фаза їхнього руху.
+phase-transition	dig-gravity/the-powder-toy	Тут тег означає фізичний перехід. При нагріванні понад задану температуру вода перетворюється на пару.
+phase-transition	dig-gravity/sandustry	Пара, що охолола вгорі, перетворюється на дощ і замикає кругообіг води.
+phase-transition	dig-gravity/teztlotzl	Коли лава остигає, вона твердне й утворює нове укриття.
+shoot-spread	build-sim/yawnoc	У мапі зброї дробовик позначено як приклад пострілу з розкидом. Кількість дробин у файлі гри не вказано.
+all-clear-bonus	falling-match/cleopatra-fortune	Повністю спорожнілий колодязь дає бонус у 5 000 очок, помножених на номер рівня, і відкриває ілюстрацію.
+adjacency-score	chess-abstract/trike	У кінці гри кожен рахує свої камені в сусідах фінальної позиції пішки та додає один, якщо пішка стоїть на його камені.
+adjacency-score	build-sim/hot-springs-story	Будівля впливає на об’єкти в квадраті 5×5 навколо неї. Сумісна пара дає бонус, несумісна — штраф.
+solitaire-minigame	program-robots/kaizen-a-factory-story	В окремому вікні відкривається Pachi-Sol — поєднання пасьянсу й пачинко з трьома варіантами гри.
+death-countdown	thinky/wilderplace	У шамана кілька ходів, щоб переселити взятого духа в нову домівку. Якщо забаритися, дух перетворить шамана на дерево.

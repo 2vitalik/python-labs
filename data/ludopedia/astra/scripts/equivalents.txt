@@ -1,0 +1,51 @@
+rotate-2x2 rotate-block-2x2
+deck-as-dungeon deck-dungeon
+goal-hint progress-hint
+egg-hatch egg-hatch-timer
+hint-by-level-name level-name-hint
+perfect-move-rating perfect-rating
+call-wave-early early-wave-bonus
+tech-tree research-tree
+grid-graph node-graph-field node-graph-board graph-field
+capture-quota-win capture-quota
+damage-preview damage-forecast battle-forecast
+build-ladder ladder-build
+fixed-tile-orientation fixed-orientation-tiles
+edge-walls thin-walls edge-wall wall-edges
+head-on-both-die head-to-head-both-die
+solution-metrics solution-size-metrics
+false-arrest-penalty arrest-with-penalty
+fast-travel fast-travel-points
+sector-query sonar-sector-query
+carry-goal-object carry-item-to-goal
+adjacent-swap swap-adjacent
+flee-last-enemy flee-when-last
+rescue-captive rescue-prisoners captive-rescue
+attribute-line-rule attribute-match-line
+collision-fail collision-halt
+equipment-durability weapon-durability
+no-place-zone no-place-cells
+two-phase-turn two-part-turn
+neutral-blocker blocker-piece
+party-switch multi-avatar-switch
+portal-on-box portal-on-object
+axis-locked-move axis-locked-block
+exact-landing exact-landing-win
+hint-sequence hint-solution-steps
+relative-turn-controls relative-turn-commands
+open-world-puzzles open-world-hub
+camera-orbit camera-3d-orbit
+friendly-capture friendly-fire-capture
+optional-objectives level-objectives optional-challenges
+chapter-unlock-quota unlock-by-quota
+skeleton-fill number-list-fill
+mimic-copy mimic-entity
+capture-flag flag-capture capture-the-flag
+optional-collectibles bonus-collectible
+lives-regen-timer lives-energy
+sticky-trap-cell sticky-block
+equipment-durability tool-durability limited-use-tool
+meta-unlocks meta-progression
+shared-field-coop shared-board-coop
+hand-of-tiles tile-rack
+king-capture-win capture-king-win

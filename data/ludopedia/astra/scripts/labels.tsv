@@ -1,0 +1,453 @@
+ability-timing-windows	Вікна активації здібності
+accumulator-backup-register	Резервний регістр акумулятора
+ace-kills	Перемоги пілота-аса
+achievement-race	Перегони за досягненнями
+actions-per-turn	Кількість дій за хід
+activate-ally	Активація союзника
+add-token	Додавання жетона
+air-juggle-reward	Нагорода за серію ударів у повітрі
+ammo-magazine	Магазин боєприпасів
+amputation	Ампутація
+anchoring	Постановка на якір
+apple-counter	Лічильник яблук
+archive-subscription	Доступ до архіву за підпискою
+arcology	Аркологія
+artillery-request	Виклик артилерії
+audio-logs	Аудіозаписи
+auto-move	Автоматичний рух
+auto-pickup	Автоматичне підбирання
+backward-movers	Рух заднім ходом
+bankruptcy	Банкрутство
+basic-advanced-rules	Базові й розширені правила
+best-color-set-win	Перемога за найкращим набором кольору
+big-pickup-respawn	Повторна поява великого бонуса
+bilateral-trade	Обмін між двома сторонами
+bit-string-immunity	Імунітет за бітовим рядком
+blind-tile-pool	Закритий запас плиток
+block-subdivision	Поділ блока на частини
+blocked-square-stop-behind	Зупинка перед зайнятою клітиною
+boarding-capture	Захоплення корабля абордажем
+body-block	Перекриття шляху тілом
+bonds	Облігації
+bonus-after-n-drops	Бонус після N скидань
+bonus-maps	Бонусні мапи
+booster-hammer	Молоток-підсилювач
+boss-gated-progress	Перехід після перемоги над босом
+boss-phases	Фази боса
+boss-variants	Варіанти боса
+bounty	Винагорода за ціль
+branching-recruits	Розгалужений набір бійців
+bridge-box	Ящик як міст
+building-upgrade-branch	Гілки вдосконалень будівлі
+burning-jar	Палаюча посудина
+bury-tank	Засипання танка ґрунтом
+card-market	Ринок карт
+card-reroll	Повторний розіграш карт
+card-upgrade-by-use	Поліпшення карти за використання
+cargo-production	Виробництво вантажу
+carry-throw	Перенесення та кидок
+cash-goal-win	Перемога за сумою грошей
+cell-melee-pool	Пул ближнього бою на клітині
+challenge-levels	Рівні-випробування
+checkpoint-cell	Клітина контрольної точки
+checkpoint-forts	Форти як контрольні точки
+clan-encounters	Зустрічі з кланами
+class-pair-hero	Герой із парою класів
+classless-skill-trees	Безкласові дерева навичок
+climate-model	Модель клімату
+cloaking	Маскування
+clock-period	Період тактового сигналу
+clone-on-pass	Клонування під час проходу
+clone-reprint	Повторний друк клона
+coil-counter	Лічильник витків
+coin-shop	Магазин за монети
+collect-companions-ending	Кінцівка за зібраних супутників
+color-spread-scoring	Очки за поширення кольору
+combination-attack	Спільна атака
+combo-attack	Серія атак
+command-lag	Затримка виконання наказу
+command-points	Очки командування
+companion-block	Блок-супутник
+completed-area-double	Подвоєння за завершену область
+completed-area-scoring	Очки за завершену область
+completion-tiers	Ступені проходження
+component-inherits-quality	Компонент успадковує якість
+conductive-tile	Провідна плитка
+consume-and-refill	Витрачання й поповнення
+control-markers	Маркери контролю
+coop-editing	Спільне редагування
+corpse-reanimate	Оживлення тіла
+corpse-spawns-enemy	Поява ворога з тіла
+corpse-to-ally	Перетворення тіла на союзника
+counterstrike	Удар у відповідь
+cover-penalty-marks	Позначки штрафу за укриття
+craft-combine	Поєднання складників
+crafting-workshop	Майстерня для створення предметів
+crew-quality	Якість екіпажу
+critical-hit	Критичне влучання
+cross-platform-play	Гра між платформами
+crossover-piece	Фігура з іншої гри
+crush-by-falling	Розчавлення падаючим об’єктом
+cycle-limit-draw	Нічия за лімітом циклів
+cylinder-grid	Циліндричне поле
+daily-gift	Щоденний подарунок
+damage-type-resist	Опір виду шкоди
+damage-type-resistances	Опір видам шкоди
+data-driven-content	Вміст із файлів даних
+day-limit	Ліміт днів
+death-cancel-by-clear	Скасування смерті очищенням
+deathmatch-respawn	Відродження в бою гравців
+decoy-summon	Виклик приманки
+delayed-activation	Відкладена активація
+digger-enemy	Ворог-землекоп
+disable-chain	Блокування ланцюга
+discard-marker	Позначка скидання
+double-definition	Подвійне визначення
+drag-sideways	Перетягування вбік
+draw-4-keep-1	Взяти чотири, залишити одну
+draw-by-agreement	Нічия за згодою
+dream-job-match	Збіг із бажаною професією
+drill-hole	Свердління отвору
+drone-path-plan	Планування маршруту дрона
+duplicate-neighbor	Дублювання сусіда
+eater-clears-obstacle	Поглинач прибирає перешкоду
+economy-buildings-income	Дохід від господарських будівель
+edge-dot-match	Збіг крапок на краях
+edge-io-pins	Порти вводу й виводу на краю
+edge-tick-clue	Підказка рискою на краю
+egg-hatch-delay	Затримка вилуплення
+elemental-thresholds	Пороги стихій
+empty-neighbor-scoring	Очки за порожніх сусідів
+enemy-revive-timer	Таймер відродження ворога
+enemy-trait-parts	Ознаки ворога залежать від частин
+energy-on-defeat	Енергія за перемогу над ціллю
+enrage-on-damage	Лють після отримання шкоди
+equipment-appearance	Спорядження змінює вигляд
+equipment-no-stack	Заборона складання спорядження
+escalating-fund-cost	Зростання вартості фінансування
+escape-item	Предмет для втечі
+evade-retreat	Ухилення з відступом
+evolve-on-win	Еволюція після перемоги
+expanding-wall	Стіна, що розширюється
+explosion-adjacent	Вибух на сусідніх позиціях
+explosive-cargo	Вибуховий вантаж
+faction-decks	Колоди фракцій
+fall-speed-setting	Налаштування швидкості падіння
+false-call-penalty	Штраф за хибну заяву
+ferry-wild-quota	Квота джокерів для переправи
+final-round-decay	Згасання в останньому раунді
+finish-furthest-tiebreak	Перевага найдальшої позиції за нічиєї
+firebreak-win	Перемога створенням протипожежної смуги
+first-person-builder	Будівництво від першої особи
+fiscal-year-taxes	Податки за фінансовий рік
+flip-reveal-move	Відкриття переворотом під час ходу
+flip-view-alternate	Перемикання вигляду
+float-state	Стан ширяння
+flying-enemy-type	Летючий ворог
+focus-learning	Вибір напряму навчання
+focus-redraw	Повторний добір за концентрацію
+follower-perks	Здібності супутників
+forced-move-stream	Потік примусових ходів
+fortifications	Укріплення
+freeze-tile	Заморожування плитки
+friend-design-inspect	Перегляд конструкції друга
+friend-solutions-delay	Затримка показу розв’язків друзів
+frontmost-first-resolution	Розв’язання від переднього об’єкта
+gap-fill-later	Пізніше заповнення прогалини
+ghost-preview	Привид майбутньої позиції
+gliding	Планерування
+global-parameters	Глобальні параметри
+gold-to-points	Обмін золота на очки
+grapple-foul	Порушення під час захвату
+guilds	Гільдії
+handstand-shield	Захист у стійці на руках
+heal	Лікування
+helper-npc	Персонаж-помічник
+hero-aging	Старіння героя
+hidden-levels	Приховані рівні
+hidden-resource-assay	Розвідка прихованих ресурсів
+hidden-traps	Приховані пастки
+highest-level-scaling	Масштабування за найвищим рівнем
+homing-guidance	Самонаведення
+hourglass-flip	Перевертання піскового годинника
+hover-collect	Збирання наведенням
+hub-between-battles	Хаб між битвами
+hybrid-breeding	Гібриди від схрещування
+hyperbolic-grid	Гіперболічна сітка
+indirect-fire-spotter	Спостерігач для непрямого вогню
+infection-timer	Таймер зараження
+interchange-scoring	Очки за пересадкові вузли
+intoxication-meter	Шкала сп’яніння
+invisibility	Невидимість
+item-degradation	Зношення предмета
+item-enchant	Зачарування предмета
+jigsaw-interlude	Проміжний пазл із фрагментів
+joint-cast	Спільне заклинання
+key-gate-final	Остання брама для ключа
+kill-race-win	Перегони за кількістю знищених
+kill-reward-pool	Спільний фонд винагород за знищення
+knight-relocate	Переміщення коня
+knockdown-to-respawn	Відродження після нокдауну
+ko-points-victory	Перемога за очками нокаутів
+land-ownership	Власність на землю
+lane-track	Траса зі смугами
+lap-bonus	Бонус за коло
+largest-region-award	Нагорода за найбільшу область
+laser-battery-link	Зв’язок лазера з батареєю
+laser-cutter	Лазерний різак
+launch-cell	Стартова клітина запуску
+leap-over-gap	Стрибок через розрив
+leave-double	Залишення двійника
+letter-wear-clear	Зникнення літери після зношення
+level-cost-placement	Ціна розміщення за рівнем
+level-up-choice	Вибір під час підвищення рівня
+light-count-melt	Танення за кількістю джерел світла
+lightning-beam	Промінь блискавки
+line-length-limit	Ліміт довжини лінії
+live-player-analytics	Поточна статистика гравців
+loop-difficulty	Складність наступного циклу
+lore-logs	Записи про світ гри
+lost-turn	Пропуск ходу
+magnet-block	Магнітний блок
+mana-from-spells	Мана від заклинань
+market-supply-demand	Попит і пропозиція на ринку
+mast-overside	Щогла за бортом
+mechanic-per-zone	Окрема механіка в кожній зоні
+meeting-on-node	Зустріч у вузлі
+melee-ratio	Співвідношення сил у ближньому бою
+memory-marker-trap	Пастка з маркером пам’яті
+meta-puzzles	Головоломка з результатів інших головоломок
+mirrored-sample	Дзеркальний зразок
+mission-objectives	Завдання місії
+missions	Місії
+modular-track	Траса з модулів
+monster-specials	Особливі дії монстрів
+morale-abilities	Здібності, пов’язані з мораллю
+mouse-only	Керування тільки мишею
+move-inhibitor-cell	Клітина обмежує рух
+movement-cap-terrain	Місцевість обмежує дальність руху
+multi-account-team	Команда з кількох облікових записів
+multi-currency	Кілька валют
+multi-currency-market	Ринок із кількома валютами
+multi-loop	Кілька циклів
+multiplying-enemy	Ворог розмножується
+mutation-by-stress	Мутація від стресу
+narrative-scenes	Сюжетні сцени
+needs-wellbeing	Потреби й добробут
+negative-contribution-item	Предмет із від’ємним внеском
+negative-space	Негативний простір
+negotiation-phase	Фаза переговорів
+neighbor-cities	Сусідні міста
+neighbor-help	Допомога сусіда
+neutral-runners	Нейтральні бігуни
+no-free-fall-rule	Заборона вільного падіння
+no-hint-tile	Плитка без підказки
+no-landing-occupied	Заборона приземлятися на зайняте
+no-refund-placement	Розміщення без повернення вартості
+no-return-to-land	Заборона повертатися на сушу
+no-revisit-in-chain	Заборона повтору клітини у ланцюгу
+non-renewable-resources	Невідновлювані ресурси
+number-modifier	Зміна числового значення
+objective-tiles	Плитки цілей
+observer-freeze	Завмирання під наглядом
+once-per-mission-powers	Здібність раз за місію
+one-shot-action-cards	Одноразові карти дій
+opened-becomes-obstacle	Відкрите стає перешкодою
+ordinances	Міські постанови
+ore-vein	Рудна жила
+orthogonal-only	Лише ортогональні напрямки
+outnumber-attrition	Втрати через чисельну перевагу
+overflow-metric	Показник переповнення
+overshoot-penalty	Штраф за переліт цілі
+owned-area-placement	Розміщення на власній території
+paid-healing	Платне лікування
+parameter-step-bonus	Бонус за крок параметра
+party-control-room	Кімната керування загоном
+pass-penalty	Штраф за пас
+payload-add	Додавання вантажу
+pick-1-of-3	Вибір одного з трьох
+piece-supply-limit	Ліміт запасу фігур
+pit-stop-repair	Ремонт на піт-стопі
+pixel-display-output	Вивід на піксельний дисплей
+place-plank	Укладання дошки
+policies	Вибір політик
+pollution-diffusion	Поширення забруднення
+polymorph-self	Зміна власної форми
+polyomino-push	Штовхання поліоміно
+portal-pocket	Кишеня з порталом
+position-swap	Обмін позиціями
+power-radius	Радіус живлення
+presence-range-targeting	Вибір цілі за радіусом присутності
+prize-crew	Призова команда для захопленого судна
+procedural-world	Процедурний світ
+progression-gates	Умови переходу далі
+pull-to-front	Підтягування на передню позицію
+pupate-in-corridor	Заляльковування в коридорі
+push-goal-to-target	Штовхання цільового об’єкта на місце
+puzzle-mode-no-enemies	Режим головоломки без ворогів
+pyramid-build	Побудова піраміди
+qiskit-export	Експорт у Qiskit
+quantifier-signals	Сигнали кванторів
+race-shared-goals	Перегони за спільними цілями
+race-track	Гоночна траса
+ramp-direction-piece	Деталь задає напрямок пандуса
+random-event	Випадкова подія
+random-router	Випадкове розгалуження маршруту
+random-scoring-cards	Випадкові карти підрахунку очок
+rear-gunner	Стрілець хвостової установки
+recursion-depth-limit	Ліміт глибини рекурсії
+recursive-output	Рекурсивний вивід
+redirect-arrow-cell	Клітина зі стрілкою змінює напрямок
+redirect-arrows	Переспрямування стрілками
+refractory-state	Рефрактерний стан
+regen-when-unhit	Відновлення після перерви між ударами
+relationship-levels	Рівні стосунків
+relative-addressing	Відносна адресація
+relative-jump	Відносний перехід
+relocate-core	Перенесення ядра
+repairs	Ремонт
+repeat-on-kill	Повтор дії після знищення
+repeat-round-scoring	Повторний підрахунок за раунд
+repeat-tile	Плитка повторення
+research-buy-cards	Купівля карт досліджень
+reserved-cells	Зарезервовані клітини
+resolution-floor	Нижня межа розв’язання
+resource-conversion	Перетворення ресурсів
+resource-depletion	Вичерпання ресурсів
+resource-pool	Спільний запас ресурсів
+restart-costs-life	Повтор рівня коштує життя
+restore-after-wave	Відновлення після хвилі
+result-preview-known	Попередній показ відомого результату
+reveal-on-light	Відкриття на світлі
+revisit-resets-cell	Повторний вхід скидає клітину
+revive-once	Одноразове відродження
+rigging-speed-loss	Втрата швидкості через пошкодження такелажу
+road-vehicle	Дорожній транспорт
+robot-companion	Робот-супутник
+roll-downhill	Скочування зі схилу
+roll-off-ranking	Місця за результатами кидка
+rotate-no-flip	Поворот без віддзеркалення
+rotating-color-rounds	Зміна кольорів між раундами
+round-start-bonus	Бонус на початку раунду
+row-column-bonus	Бонус за рядок або стовпець
+ruleset-swap	Перемикання набору правил
+running-aground	Посадка на мілину
+salvage-parts	Збирання вцілілих деталей
+scenario-victory	Умови перемоги сценарію
+schematic-physical-view	Перемикання схеми й фізичного вигляду
+search-after-battle	Пошук після бою
+seasonal-phases	Сезонні фази
+seed-drop	Скидання насіння
+self-dislodge-ban	Заборона витісняти власні фігури
+semi-coop-competition	Часткова співпраця між суперниками
+shared-border-cell	Спільна прикордонна клітина
+shared-draft-carousel	Спільна карусель вибору
+shared-goal	Спільна ціль
+shared-hazards-any-player	Спільні небезпеки для гравців
+shared-hp-duo	Спільне здоров’я двох персонажів
+shared-legend-pool	Спільний запас легендарних елементів
+shared-memory-comm	Обмін через спільну пам’ять
+shared-move-pool	Спільний запас очок руху
+shared-pool	Спільний запас
+shared-tile-quadrants	Спільні квадранти плиток
+shared-vision	Спільна видимість
+shared-words	Спільні слова
+shield-zones	Зони щита
+ship-transport	Перевезення кораблем
+shortage-no-one-gets	За нестачі ресурс не отримує ніхто
+sickness-timer	Таймер хвороби
+side-path-stages	Бічні етапи
+signature-spell	Фірмове заклинання
+skill-match	Зіставлення навичок
+skip-idle-steps	Пропуск порожніх кроків
+slot-machine-gamble	Азартна гра на автоматі
+slot-regrow	Відростання у слоті
+smithing-upgrade	Поліпшення в кузні
+smoke-zone	Зона диму
+soldier-from-goods	Створення солдата з товарів
+spell-scroll	Сувій заклинання
+spin-out-reset	Скидання позиції після заносу
+spiral-core-detector	Виявлення ядра спіралі
+spirit-power-card	Карта сили духу
+split-coast	Поділ узбережжя
+split-into-pair	Поділ на пару
+split-move-points	Розподіл очок руху
+spoilage	Псування запасів
+stability-rating	Оцінка стійкості
+stacking-power-duration	Накопичення тривалості ефекту
+stage-energy	Енергія для етапу
+stalker-enemy	Ворог-переслідувач
+standard-projects	Стандартні проєкти
+star-for-par-score	Зірка за результат на рівні нормативу
+status-tile	Плитка стану
+stealth-detection	Виявлення під час прихованого руху
+stomp-immune-enemy	Ворог із захистом від стрибка згори
+stomp-kill	Знищення стрибком згори
+story-dialogue	Сюжетний діалог
+story-text-files	Сюжетні текстові файли
+structure-building	Зведення споруд
+style-modifies-generation	Стиль змінює генерацію
+subsidiary-business	Дочірній бізнес
+superpower-cards	Карти надздібностей
+support-conversations	Розмови підтримки
+suppressed-steps	Пропущені кроки
+surface-gravity	Гравітація до поверхні
+swap-ability	Обмін здібністю
+swap-with-ally	Обмін місцями із союзником
+talent-prereq	Передумови таланту
+tame-mount	Приручення їздової тварини
+target-state-match	Збіг із цільовим станом
+target-wealth-race	Перегони до заданого багатства
+tax-per-zone	Податок за зону
+terraform	Зміна рельєфу
+terrain-unit-classes	Класи юнітів для різної місцевості
+thorns-counter-damage	Відповідна шкода від шипів
+throw-enemy	Кидок ворога
+throwable-objects	Предмети для кидання
+thrust-speed	Швидкість тяги
+tile-mining-hold	Видобування з клітини утриманням кнопки
+till-soil	Обробіток ґрунту
+time-loop-unlocks	Відкриття між часовими циклами
+time-of-day-option	Вибір часу доби
+timed-build	Будівництво з таймером
+timed-crusher	Прес із заданим інтервалом
+torch-heal	Лікування смолоскипом
+track-threshold-bonus	Бонус за поріг шкали
+transport-by-ticket	Проїзд за квитком
+trap-delayed	Пастка із затримкою
+treasure-collection	Колекціонування скарбів
+treasure-tiebreak	Скарби як критерій нічиєї
+triplicate-next	Потроєння наступного елемента
+tunnel-risk-cost	Ціна ризику в тунелі
+twin-sync-move	Синхронний рух двійнят
+two-actions-per-turn	Дві дії за хід
+two-lane-track	Двосмугова траса
+two-of-three-lanes	Дві смуги з трьох
+type-cycle-per-move	Зміна типу кожного ходу
+unique-legendary-buildings	Унікальні легендарні споруди
+unit-purchase	Купівля юніта
+unknown-cell-values	Невідомі значення клітин
+unlock-palettes-styles	Відкриття палітр і стилів
+unlockable-characters	Відкриття персонажів
+unowned-colors	Кольори без власника
+upgrade-track	Шкала вдосконалення
+upgrade-tracks	Шкали вдосконалень
+use-order-frees-space	Порядок використання звільняє місце
+user-portals	Портали гравця
+vehicle-drive	Керування транспортом
+velocity-wrap	Циклічна зміна швидкості
+voxel-destruction	Руйнування вокселів
+wait-recovers-more	Довше очікування прискорює відновлення
+wall-rebuild	Відбудова стіни
+wallclock-mana	Мана за реальним часом
+waveform-spec	Зразок форми сигналу
+weapon-abilities	Здібності зброї
+weapon-grants-skills	Навички від спорядженої зброї
+weed-spread	Поширення бур’янів
+weekly-ranked-challenge	Щотижневе рейтингове випробування
+wild-card	Карта-джокер
+wiring-components	Компоненти для з’єднання дротами
+worker-pool	Спільний запас працівників
+world-dimensions	Розміри світу
+wrong-output-fail	Поразка за неправильний вивід
+xp-for-dodge	Досвід за ухилення

@@ -1,0 +1,96 @@
+facing-hit-bonus фланг тил спин збоку ззаду blind_spot facing blindspot
+flanking фланг flanking сторон
+armor-by-facing лоб борт тил передн задн спин напрям
+backstab-facing спин ззаду тил backstab
+map-validation валіда перевірк перевірити валід перевіря
+cascade-refill поповню поповнен нові_плитки згори refill
+deck-building колод добудов купує_карт deckbuilding
+projectile-collision снаряди_зітк кулі_зітк снаряди_зустрі зіткнення_двох_снаряд дві_кулі постріли_зустр перехоп one_shot
+freeze-into-block заморо крижан лід перетворює_ворога
+wrong-mark-lose помил хибн неправильн невірн
+placement-cooldown затримк перезаряд cooldown recharge
+inventory-duration строк тривал таймер діє_до час_дії предмет_діє
+spawn-animation матеріаліз ефект_появи анімац спалах_появи
+custom-window вікно екран діалог custom-window
+entity-rotate оберт поверта rotate поворот
+phase-transition змінюється_фаза фази фазов перехід_фаз перетворюється
+story-chapters розділ глав епізод глави
+auto-candidates кандидат нотат pencil
+day-tick щодня доба добу день дня
+house-evolution житло будинок еволю будинк мешкан
+paint-cell фарб зафарб кольор paint
+path-recompute перерах перебуд маршрут path
+pipe-travel труб pipe тунел
+recruit-ally найм союзник рекрут вербу приєдну
+search-hidden пошук виявля прихован search
+all-must-exit усіма_героями всі_герої усі_герої усі_персонажі всі_аватари кожен_персонаж усі_до усіх_до всі_до усі_мають усі_вий всім_вий
+egg-hatch вилуп яйц яйце
+hold-piece hold відкласти резерв кишен запасна_фігура
+item-combine поєдн комбін з’єднати комбінує
+letter-collection зібрати_літери літер слово_extra букви
+line-constraints лінії лінію уздовж_ліній термометр palindrome
+noise-lure шум звуком звук приман
+piece-stacking стопк стос стек stack
+swarm-same-program одну_програм одна_програма однакову_програм спільна_програма один_код
+toggle-spikes шип spikes перемика
+tool-allotment набір_інструмент запас_інструмент кількість_інструмент інструментів
+town-builder містеч місто забудов відбудов поселення
+trap-squares пастк trap
+across-down-entry вертикал горизонтал across down
+bench-and-board лаву лаві лавка bench запас
+capture-income дохід доход монет захоплен
+class-promotion класу класів підвищення promotion промоц
+connect-sides-win протилежн з’єдн зʼєдн ребра краї
+context-tile-rules контекст плитка тип_клітин правила_плит
+critical-value критич нестабіль порог досягає
+cycle-detection цикл повтор станів
+death-countdown відлік таймер смерт зворотн
+density-displacement щільн густин витісн
+disasters стихійн катастроф лихо disaster
+domino-tile доміно домінош двох_клітин двоклітин
+dot-constraints крапк kropki відношенн сусідніх_цифр
+explode-3x3 3×3 3х3 3x3 квадрат_3
+fall-damage падінні падіння висот заввиш
+game-master майстр ведуч рефері адміністр dungeon_master
+gas-diffusion газу газ дифуз поширю
+grid-line-field ребрах на_лініях перетинах лініях вузл
+growing-board розшир зростає дошка_росте краю_поля
+instruction-timeline стрічк шкала_часу таймлайн послідовність_команд
+item-filter-sort фільтр сорт категорі inventory
+killer-cage суми_в клітки cage суму_в
+lock-delay lock_delay lock_delay затримк фіксац фіксу
+logic-circuit-wiring дрот з’єднан провід схем вентил
+mistake-check помил невірн хибн неправиль
+molecule-match-output молекул виход продукт
+neighbor-variety-scoring різних_сусід різні_типи різноман видів_сусід
+no-dead-end-border тупик глухих кінці_ліній закінчув
+path-follow маршрутом маршрут шляху доріжц траєктор
+place-bridge мосту місток мости прокласт
+power-grid електр живлен енергомереж енергі
+pre-level-boosters перед_рівнем бустер booster підсилювач
+procedural-levels генерац генеру процедур випадков
+relation-clues співвіднош відношен порівнян підказк
+reset-zone скида відновлю reset
+reverse-td нападник атакує оборонців атакуюч вежі_ворога
+room-memory зберігається_стан зберігає_стан стан_кімнат пам’ята поверненн
+sliding-tile-board порожня порожню зсув пазл_15
+snap-action snap клац удар_без_крок
+special-combos комбінац поєднан комбо спецплит
+spinner-tile крутил оберта оберт спінер
+split-on-landing приземлен розділя розпадає відділя
+spreading-terrain розповз пошир зароста поширю
+stack-limit висота_стосу ліміт_стосу не_більше стос стек
+suicide-rule самогуб забирає_останн дихан suicide
+sum-of-levels-clue сума_рівнів сумі_висот сума_висот сума_шарів
+summoning-sickness одразу_атакувати ходу_призову не_може_атакувати не_атакує викликан виснаж втома
+target-score-rounds очок_за раунд раундов рахунк
+team-vs-one проти_одного проти_решти один_керує один_гравець детектив привид утікач
+time-bank банк_часу запас_часу залишок_часу час_на_партію
+trapdoor-fake-floor люк фальшива провалю пастка_в_підлозі
+weekly-challenge щотиж тижн weekly
+word-list-checkoff викресл познача знайдені_слова список_слів
+function-none заповнювач
+deck-draw добир добір добрат тягне_з_колоди draw_card draw_cards
+action-points очки_дій очок_дій очки_дії очок_дії дії_за_хід дій_на_хід витрачає_дії витрачає_ap
+tiebreak-chain тайбрей тай-брей нічия нічиї рівного_рахун рівний_рахунок за_рівності
+blast-wave вибух вибухає blast-wave полум’я

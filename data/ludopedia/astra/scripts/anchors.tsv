@@ -1,0 +1,46 @@
+sound-volume volume-slider гучніст гучніст volume
+settings-elements повзун slider перемикач checkbox прапорець
+tiebreak-chain тайбрей тай-брей tie-break tiebreak за_нічиєї за_рівності рівності_очок
+teleport-cooldown повторне_перенесення cooldown кулдаун телепорт
+scatter-chase-schedule scatter chase розклад розсіювання
+spawn-animation анімація_появи спавн появ
+shop-sales знижк розпродаж discount
+mana-pool-spells мана мани ману mana
+variable-player-powers асиметр здібніст особлива_дія здатніст
+modular-board модуль сектор плиток_поля
+bridge-cell місток мости перехрест двома_каналами
+collectible-secrets секрет прихован колекці
+equip-loadout loadout екіпіру споряджен
+morale-states мораль morale втеча
+trial-mode гіпотез припущ trial
+agent-needs потреб голод сон
+cooldown-ability перезаряд cooldown кулдаун відновлення_здібності
+flanking фланг flanking
+ammo-limit боєприпас патрон набої ammo
+armor-absorb броня броні обладунк поглина
+bingo-bonus бінго bingo всі_літери усі_літери
+logic-gates вентилі гейт логічні_елементи XOR
+multi-state-cell кілька_станів стани станів
+surround-reward оточенн оточити
+electric-signal сигнал струм електр
+interest-economy відсотки відсоток проценти
+paid-hint підказку підказки монети
+all-must-exit усі_вийшли всі_вийшли усі_аватари усіх_до_виходу
+curse-item прокля прокляття curse
+percent-goal відсот % покрит частка
+rules-panel правила rules-panel
+unbounded-field нескінчен необмежен без_меж безмежн
+bench-and-board лава лавка запасі bench
+capture-property захоп capture власник
+perspective-alignment перспектив проєкці ілюзі збігаються_на_екрані
+piston-extend порш piston висува
+reverse-td reverse напад оборон атакує_вежі
+team-vs-one проти_одного один_проти команда_проти
+game-master ведуч майстер_гри суддя
+summoning-sickness ходу_виклику щойно_викликан щойно_виставлен sickness
+killer-cage клітка сума killer cage
+level-metadata назва_рівня автор_рівня метадан
+solitaire-minigame пасьянс solitaire
+public-objectives публічн спільні_цілі відкриті_цілі відкритих_цілей
+cell-click клік натиск кнопкою
+fix-none порожньо
