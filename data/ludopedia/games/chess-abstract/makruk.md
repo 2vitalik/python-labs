@@ -17,7 +17,7 @@ platforms: [board, web]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Makruk", best: true, note: "фігури, пішаки на 3-му ряду, перетворення на 6-му, рахунок ходів у ендшпілі з таблицею лімітів, сутри, камбоджійський ук"}
   - {kind: play, url: "https://www.pychess.org/variants/makruk", note: "PyChess: правила, рахунок «честі дошки» і «честі фігур», гра онлайн; також сіттуїн, макпонг, ук чатранг"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=makruk+thai+chess+rules", note: "пошук; правила"}
+  - {kind: other, url: "https://veryspecial.us/free-downloads/AncientChess.com-Makruk.pdf", note: "AncientChess: правила й розбір рахунку"}
 stage: v1
 coverage: 70
 mechanics: [piece-move-patterns, piece-capture, pawn-promotion, no-move-into-check, check-stalemate, checkmate, legal-move-highlight, last-move-highlight, hot-seat, online-multiplayer, turn-enforcement, ai-opponent, ai-minimax, cell-click, drag-drop-piece, move-counter, move-notation, rule-variants, game-screen, main-menu, end-screen, help-window, mode-select, +endgame-count, +bare-king-win]
@@ -46,7 +46,7 @@ date: 2026-11-09
 | Ruea (тура, «човен») | piece | slider; ×2 | будь-яка відстань по ортогоналі |
 | Bia (пішак, «каурі») | piece | напрям; ×8; старт — 3-й ряд | 1 вперед, бʼє 1 по діагоналі вперед; без подвійного кроку |
 | Bia-ngai (перевернутий пішак) | piece | step | перетворений на 6-му ряду; ходить як met; ферзів може бути кілька |
-| Лічильник рахунку | — | вид (дошки / фігур), значення, ліміт | вмикає слабша сторона; досягнуто ліміту — нічия |
+| Лічильник рахунку | — | вид (дошки / фігур), значення, ліміт | вмикає слабша сторона; момент нічиєї залежить від регламенту |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - Хід, взяття, черга, заборона лишати короля під ударом, мат — як у `chess.md`; нижче відмінності.
@@ -56,10 +56,11 @@ date: 2026-11-09
 - КОЛИ `reach(bia, rank_6)` → ТО `transform(bia → bia_ngai)` — обовʼязково, без вибору.
 - КОЛИ `turn_start(side)` → ЯКЩО `no_moves(side)` і `in_check(side)` → ТО `lose(side)`; ЯКЩО `no_moves(side)` і `not in_check(side)` → ТО `draw` (пат).
 - **Рахунок дошки**: КОЛИ `custom: «на дошці не лишилось жодного непереведеного bia»` → ТО слабша сторона може `input(start_count)` (`+trigger:count_start`) → `counter(board_count, +1)` кожним своїм ходом від 1.
-- КОЛИ `counter(board_count, ≥, 64)` → ЯКЩО `not custom: «мат»` → ТО `draw`.
+- PyChess: КОЛИ `counter(board_count, >, 64)` → ЯКЩО `not custom: «мат»` → ТО `draw`.
 - КОЛИ `input(stop_count)` (`+effect:stop_count`) → ТО `custom: «рахунок зупинено»` — слабша сторона може зупинити будь-коли; КОЛИ слабша сторона матує сильнішу, **не зупинивши** рахунок → ТО `draw`.
-- **Рахунок фігур**: КОЛИ `custom: «у слабшої сторони знято останню фігуру, крім короля»` → ТО `counter(piece_count, =, n_pieces_on_board)` (обидва королі включно) і ліміт за матеріалом сильнішої (береться найменший застосовний): дві тури — 8 · одна тура — 16 · без тур, два khon — 22 · без тур і khon, два коні — 32 · без тур, один khon — 44 · без тур і khon, один кінь — 64 · лише met/bia-ngai — 64. Цей рахунок перекриває рахунок дошки; ліміт не змінюється, навіть якщо далі щось забрано.
-- КОЛИ `counter(piece_count, ≥, limit)` → ЯКЩО `not custom: «мат»` → ТО `draw` (приклад: дві тури й кінь проти голого короля — 5 фігур, лишається 8 − 5 = 3 ходи).
+- **Рахунок фігур**: КОЛИ `custom: «у слабшої сторони тільки король і на дошці нема неперетворених пішаків»` → ТО `counter(piece_count, =, n_pieces_on_board)` (обидва королі включно) і ліміт за матеріалом сильнішої (у PyChess береться найменший застосовний): дві тури — 8 · одна тура — 16 · без тур, два khon — 22 · без тур і пари khon, два коні — 32 · без тур, один khon — 44 · без тур і khon, один кінь — 64 · лише met/bia-ngai — 64. Цей рахунок перекриває рахунок дошки; ліміт не змінюється, навіть якщо далі щось забрано.
+- PyChess: КОЛИ `counter(piece_count, >, limit)` → ЯКЩО `not custom: «мат»` → ТО `draw`.
+- У PyChess до першого ходу лічильник дорівнює кількості фігур. За двох тур і двох королів перше оголошене число — 5, останнє — 8. Після відповіді без мату настає нічия.
 - Перемога: мат · Нічия: пат · вичерпано рахунок · угода · Рахунок: 1 / ½ / 0.
 
 ## Керування і ввід
@@ -110,10 +111,10 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Makruk](https://en.wikipedia.org/wiki/Makruk) — 16 фігур кожного, пішаки на 3-му/6-му рядах, met праворуч від khun; ходи всіх фігур; перетворення на 6-му в bia-ngai; пат — нічия; рахунок без пішаків до 64 і таблиця лімітів 8/16/22/32/44/64/64 з прикладом 8 − 5 = 3; сутри; Ouk Chatrang (хід конем королем, met на 2, kar ouk, турнір 2008, SEA Games 2023).
 - [PyChess: Makruk](https://www.pychess.org/variants/makruk) — «board's honor counting» (1→64, мат під рахунком = нічия) і «piece's honor counting» (старт = фігури + 1, ліміт не змінюється); сіттуїн — половина пішаків на 4-му, вільна розстановка; у меню — makpong, cambodian, shatranj.
-- YouTube: пошук «makruk thai chess rules».
+- [Правила AncientChess](https://veryspecial.us/free-downloads/AncientChess.com-Makruk.pdf) — початок рахунку та останній хід перед нічиєю.
 
 ## Непевне
-- (?) Відлік рахунку фігур: Wikipedia — «від кількості фігур на дошці», PyChess — «кількість + 1»; приклад «дві тури проти короля — від 5 до 8» (PyChess) і «8 − 5 = 3» (Wikipedia) дають різницю в один хід.
+- (?) Межа рахунку в настільних регламентах: Wikipedia вимагає мату до оголошення останнього числа, посібник AncientChess дає сильнішій стороні ще один хід. У прикладах Wikipedia та PyChess різний матеріал: у Wikipedia додатково є кінь.
 - (?) Хто саме може оголосити нічию в рахунку дошки — PyChess каже «той, хто наздоганяє, може оголосити нічию будь-коли» (дивно), Wikipedia — лише про слабшу сторону.
 - (?) Неклітчаста дошка, рушій PyChess і правила Makpong — з памʼяті / не бачив.
 - (?) `year: 1600` — умовно (~XVI ст. за чергою); Wikipedia каже лише, що макрук старший за сіттуїн.

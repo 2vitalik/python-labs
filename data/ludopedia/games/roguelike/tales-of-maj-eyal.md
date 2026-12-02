@@ -1,7 +1,7 @@
 ---
 title: Tales of Maj'Eyal
 slug: tales-of-maj-eyal
-aka: [ToME, ToME4, T-Engine 4]
+aka: [ToME, ToME4]
 family: roguelike
 also: []
 klass: avatar
@@ -22,8 +22,8 @@ links:
   - {kind: other, url: "https://te4.org/wiki/Permadeath", note: "вікі: режими Exploration / Adventure / Roguelike, 7 життів на рівнях 1, 2, 5, 7, 14, 24, 35"}
   - {kind: other, url: "https://te4.org/wiki/Difficulty", note: "вікі: Easier…Madness, кулдаун сходів після вбивства, % рідкісних ворогів"}
   - {kind: other, url: "https://te4.org/wiki/Zones", note: "вікі: карта світу, зони з рівнями, скейлінг до рівня героя в межах floor/ceiling, тіри, Infinite Dungeon"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Tales+of+Maj%27Eyal", note: "пошук"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Tales+of+Maj%27Eyal+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/259680/", note: "видання Tales of Maj’Eyal"}
+  - {kind: official, url: "https://te4.org/", note: "сайт гри із завантаженням"}
 stage: v1
 coverage: 55
 mechanics: [move-by-input, move-8dir, cell-click, gui-render, dungeon-generation, stairs-levels, hp-damage, inventory, inventory-items, item-pickup, status-effects, unit-xp-skills, melee-vs-ranged, projectile-shot, explode-area, line-of-sight-attack, fog-of-war, message-log, status-panel, keyboard-controls, difficulty-levels, difficulty-select, character-select, achievements-window, profile-stats, leaderboard, permadeath, player-death, extra-life-threshold, world-map, map-window, rule-variants, +talent-cooldown, +sustained-talent, +resource-per-class, +talent-points, +zone-level-scaling, +overworld-travel, +stairs-lock-after-kill, +unlockables, +mod-support]
@@ -36,6 +36,8 @@ date: 2026-11-09
 
 ## Суть
 Від [angband](angband.md) і [dungeon-crawl-stone-soup](dungeon-crawl-stone-soup.md) ToME відрізняє **бойова система талантів**: майже кожна дія — талант на гарячій панелі з **кулдауном** (перезарядка в ходах) і, можливо, ціною в ресурсі. Таланти бувають активні, пасивні й **сустейни** — увімкнені постійно, вони резервують частину пулу ресурсу. Ресурс у кожного класу свій і поводиться по-своєму: Stamina й Mana відновлюються, Equilibrium росте з використанням і дає шанс зірвати каст, Paradox після порогів викликає аномалії, Hate набирається вбивствами. Світ — карта з зонами, які скейляться під рівень героя; смерть за замовчуванням не остаточна — є запас життів.
+
+Версія 1.0.0 вийшла 31 грудня 2012 року після публічного бета-тестування.
 
 ## Поле і час
 - Квадратна сітка; **карта світу** (континенти Maj'Eyal, Var'Eyal) з входами в **зони**; зона = один або кілька рівнів, зʼєднаних сходами; частина зон — міста з крамницями.
@@ -69,21 +71,22 @@ date: 2026-11-09
 - КОЛИ `custom: «сустейн Equilibrium / Paradox»` → ТО `custom: «ресурс не опускається нижче X»` (Icy Skin: Equilibrium ≥ 30).
 - КОЛИ `custom: «ворог знімає ефект»` → ЯКЩО `custom: «сустейн»` → ТО `custom: «вимкнено»`; ЯКЩО `custom: «пасив»` → ТО `block`.
 - КОЛИ `input(nature talent)` → ТО `counter(equilibrium, +cost)`; ЯКЩО `custom: «Equilibrium > Willpower»` and `prob(sqrt(Eq − Wil) / 60)` → ТО `custom: «зрив (fizzle)»`.
-- КОЛИ `input(chronomancy talent)` → ТО `counter(paradox, +cost)`; ЯКЩО `custom: «mP > 300»` and `prob((mP/300)³)` → ТО `custom: «випадкова аномалія, Paradox −2×ціна»`; ЯКЩО `custom: «mP > 200»` and `prob((mP/200)²)` → ТО `custom: «провал, хід втрачено»`; ЯКЩО `custom: «mP > 400»` and `prob((mP/400)⁴)` → ТО `custom: «талант бʼє по кастеру»`.
+- КОЛИ `input(chronomancy talent)` → ТО `counter(paradox, +cost)`; ЯКЩО `custom: «модифікований Paradox > 300»` → ТО `custom: «можлива аномалія; понад 600 можливі великі аномалії»`.
 - КОЛИ `died(enemy)` → ЯКЩО `custom: «клас на Hate»` → ТО `counter(hate, +8)` (бос — +24); ЯКЩО `custom: «клас на Vim»` → ТО `counter(vim, +50 % (Wil+1) × ранг)`.
 - КОЛИ `input(vim talent)` → ЯКЩО `custom: «Vim не вистачає»` → ТО `hp(hero, −2×ціна)`.
 - КОЛИ `tick` → ТО `custom: «регенерація Life; Stamina +0,3; Mana лише в магів»`; КОЛИ `input(rest)` → ТО `custom: «швидша регенерація»`.
-- КОЛИ `enter(hero, water)` → ТО `counter(air, −n)`; ЯКЩО `counter(air, =, 0)` → ТО `damage(20 % Life, +5 %/хід)`.
+- КОЛИ `tick` → ЯКЩО `custom: «герой під водою й не може дихати»` → ТО `counter(air, −n)`; ЯКЩО `counter(air, =, 0)` → ТО `custom: «шкода від задухи: 20 % max Life першого ходу, далі +5 відсоткових пунктів за хід»`.
 - КОЛИ `custom: «рівень героя +1»` → ТО `custom: «+3 очки статів, +1 класове, +1 загальне (на 5, 10, 15… — 2 класові, 0 загальних)»`; макс. рівень таланту 5.
-- КОЛИ `custom: «рівень героя ∈ {10, 20, 34}»` → ТО `custom: «+1 категорійне очко: відкрити категорію або мастерність +0,2»`, `custom: «−1 слот інскрипції»`.
+- КОЛИ `custom: «рівень героя ∈ {10, 20, 34}»` → ТО `custom: «+1 категорійне очко»`.
+- КОЛИ `custom: «витратити категорійне очко»` → ТО `custom: «відкрити категорію, підняти її майстерність на 0,2 або відкрити додатковий слот інскрипції»`.
 - КОЛИ `custom: «вхід у зону / поверх»` → ТО `custom: «рівень = clamp(рівень героя, floor, ceiling) + глибина − 1»`.
 - КОЛИ `leave(hero, level)` → ТО `custom: «предмети на землі зникають»` (крім сховищ).
 - КОЛИ `died(enemy)` → ТО `custom: «сходи заблоковано на 2 / 3 / 5 / 9 ходів (Normal / Nightmare / Insane / Madness)»`; на Easier — одразу.
-- КОЛИ `hp_zero(hero)` → ЯКЩО `mode(Exploration)` → ТО `teleport(hero, Eidolon Plane)`; ЯКЩО `mode(Adventure)` and `custom: «є життя»` → ТО `lives(−1)`, `teleport(hero, Eidolon Plane)`, `custom: «вороги на місці смерті вилікувані»`; ЯКЩО `mode(Roguelike)` → ТО `lose`.
+- КОЛИ `hp_zero(hero)` → ЯКЩО `mode(Exploration)` → ТО `teleport(hero, Eidolon Plane)`; ЯКЩО `mode(Adventure)` and `custom: «є життя»` → ТО `lives(−1)`, `teleport(hero, Eidolon Plane)`, `custom: «вороги на місці смерті вилікувані»`; ЯКЩО `mode(Roguelike)` and `custom: «немає іншого способу воскресіння»` → ТО `lose`.
 - КОЛИ `custom: «рівень героя ∈ {1, 2, 5, 7, 14, 24, 35}»` → ЯКЩО `mode(Adventure)` → ТО `lives(+1)` (до 7).
 - КОЛИ `custom: «3 боси Tier-1 вбито»` → ТО `custom: «вхід у Tier-1 зону пропонує одразу останній поверх»`.
 - КОЛИ `custom: «досягнення в онлайн-профілі»` → ТО `unlock(race | class)`; КОЛИ `custom: «перемога на Nightmare»` → ТО `unlock(Insane)`; Insane → `unlock(Madness)`.
-- Перемога: пройти сюжетну кампанію (?). Поразка: смерть без життів. Рахунок: онлайн-профіль, досягнення, рекорди.
+- Перемога: пройти сюжетну кампанію (?). Поразка: смерть без життів, якщо немає іншого способу воскресіння. Рахунок: онлайн-профіль, досягнення, рекорди.
 
 ## Керування і ввід
 - Гібрид: класичні клавіатурні команди + миша; можна грати майже лише мишею (клік по клітині — рух / атака, клік по іконці таланту).
@@ -100,7 +103,7 @@ date: 2026-11-09
 
 ## Фічі поза полем
 - `difficulty-presets`: Easier / Normal / Nightmare / Insane / Madness (дві останні — анлок перемогою на попередній); Madness: +500 золота, +100 Life, вороги ×3 Life (+200 %), поблизу вороги випадково дізнаються, де герой.
-- `lives-mode`: Exploration (нескінченно, донат), Adventure (за замовчуванням, до 7), Roguelike (одна).
+- `lives-mode`: Exploration (нескінченно, донат), Adventure (за замовчуванням, до 7 додаткових життів), Roguelike (одна).
 - `online-profile`: персонажі, досягнення, статистика сервера, чат; анлоки рас і класів через досягнення / донат / покупку.
 - `mod-support`: T-Engine 4 (C), модулі на Lua; аддони міняють графіку, інтерфейс, баланс і контент; рушій GPLv3.
 - Доповнення: Ashes of Urh'Rok (2014), Embers of Rage (2016), Forbidden Cults (2018) — нові класи й ресурси (Steam, Insanity).
@@ -114,7 +117,7 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Таланти з кулдауном: одна модель «дія — ціна — перезарядка» для всіх класів — 🌳.
 - Сустейни, що резервують частину пулу (або ставлять нижню межу для Equilibrium/Paradox) — 🌳.
-- Paradox: три пороги з шансами `(mP/200)²`, `(mP/300)³`, `(mP/400)⁴` → провал / аномалія / відбій — 🥉.
+- Paradox від версії 1.3: сила заклять залежить від ресурсу, а високий модифікований Paradox підвищує ризик аномалій — 🥉.
 - Ресурси з різною фізикою (регенерація / росте від дій / від вбивств / платиш Life) як інтерфейс з кількома реалізаціями — 🥉.
 - Скейлінг зони під героя з floor/ceiling і +1 на поверх — ☘️.
 - Блок сходів N ходів після вбивства як параметр складності — ☘️.
@@ -154,6 +157,5 @@ date: 2026-11-09
 - (?) Чи вороги теж мають кулдауни й наскільки симетрична система — не перевірено.
 - (?) Автодослідження, ціль таланту курсором, мінікарта — з памʼяті.
 - (?) Порядок вибору в створенні героя й екран Eidolon Plane — не перевірено.
-- (?) Рік: Wikipedia — реліз 2012 (розробка з 2009), WP-список — 2011; queue — 2011.
 - (?) Умова перемоги сюжетної кампанії — не читав.
 - (?) Порівняння з rift-wizard / path-of-achra / cogmind щодо кулдаунів — з памʼяті.

@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://docs.kde.org/stable_kf6/en/kmahjongg/kmahjongg/rules.html", note: "KMahjongg: правила, рекорд за часом, Hint знімає з рекордів"}
   - {kind: other, url: "https://docs.kde.org/stable_kf6/en/kmahjongg/kmahjongg/interface.html", note: "KMahjongg: меню — Numbered Game, Hint, Demo, Shuffle, Undo/Redo, Board Editor, пауза ховає плитки"}
   - {kind: other, url: "https://docs.kde.org/stable_kf6/en/kmahjongg/kmahjongg/configuration.html", note: "KMahjongg: блимання пар, тільки розвʼязні, показ знятих плиток"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=mahjong+solitaire+turtle+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/applications/misc/Shanghai%20IIgs%20manual.pdf", note: "посібник Shanghai для Apple IIGS та Macintosh"}
 stage: v1
 coverage: 70
 mechanics: [cell-click, selection-highlight, hover-highlight, height-levels, undo-redo, restart-level, game-pause, time-out, time-bonus, score-records, leaderboard, no-moves-left, unsolvable-states, level-solver, seed-share, attract-demo, in-game-editor, editor-window, save-game, theme-select, game-screen, end-screen, settings-window, +pair-match-removal, +free-tile-rule, +reshuffle-remaining, +solvable-deal, +hint-pair, +pause-hides-field]
@@ -58,8 +58,8 @@ date: 2026-11-09
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(click tile)` → ЯКЩО `custom: «free_tile — на плитці нема плитки вищого шару і вільний лівий або правий бік»` → ТО `set_state(tile, selected)`; інакше `block`.
 - КОЛИ `input(click tile2)` → ЯКЩО `state(tile1, selected) and custom: «free_tile(tile2)» and same(tile1, tile2, face)` → ТО `disappear(tile1)`, `disappear(tile2)`, `custom: «відкрити сусідів і плитки знизу»`.
-- КОЛИ `input(click tile2)` → ЯКЩО `same(tile1, tile2, group)` і група — квіти або сезони → ТО те саме, що для ідентичних.
-- КОЛИ `input(click tile2)` → ЯКЩО `not same(tile1, tile2, face)` → ТО `clear_state(tile1, selected)`, `set_state(tile2, selected)` (перевибір) (?).
+- КОЛИ `input(click tile2)` → ЯКЩО `custom: «обрані дві різні вільні плитки, обидві квіти або обидві сезони»` → ТО `disappear(tile1)`, `disappear(tile2)`.
+- КОЛИ `input(click tile2)` → ЯКЩО `custom: «друга плитка вільна, але разом з першою не утворює дозволеної пари»` → ТО `clear_state(tile1, selected)`, `set_state(tile2, selected)` (перевибір) (?).
 - КОЛИ `all_gone(tile)` → ТО `win`; рекорд — за часом (KMahjongg).
 - КОЛИ `no_moves(player)` → ТО `lose`; у частині версій замість цього `custom: «reshuffle — перемішати плитки, що лишились, по тих самих місцях»`.
 - КОЛИ `input(shuffle)` → ТО `custom: «reshuffle»` (KMahjongg — у будь-який момент).
@@ -90,6 +90,7 @@ date: 2026-11-09
 - Змагальні варіанти: партнерська / дуельна гра з очками за пари й набори; двогравцевий режим у Clubhouse Games: 51 Worldwide Classics.
 
 ## Варіації й родичі
+- У Shanghai для Apple IIGS двоє в Challenge по черзі знімають пари з однієї розкладки. Після закінчення часу на пошук пари хід переходить супернику. У Tournament кожен грає свою копію тієї самої розкладки; виграє той, хто зняв більше плиток.
 - Mah-Jongg (Brodie Lockard, PLATO, 1981) → Shanghai (Activision, 1986, ~10 млн копій) → Shanghai II: Dragon's Eye (1990) та інші сиквели → Taipei (Microsoft Entertainment Pack, 1990) → Mahjong Titans (Windows Vista/7), KMahjongg, нескінченні вебклони.
 - Родичі: Shisen-Sho (одна площина, пара зʼєднується шляхом), Memory (пари, але приховані), Triple-tile «Tile Match» мобільні (3 однакові в лоток (?)).
 - **Осі варіацій**: розкладка (Turtle / інші / 3D-куб) · правило вільної (лівий-або-правий бік / будь-який бік) · набір (маджонг / квіти / самоцвіти) · спецплитки-джокери · генерація (випадкова / гарантовано розвʼязна) · допомога (shuffle при глухому куті / hint / undo) · час (рекорд / ліміт).
@@ -126,9 +127,10 @@ date: 2026-11-09
 - [KMahjongg: Interface](https://docs.kde.org/stable_kf6/en/kmahjongg/kmahjongg/interface.html) — повне меню.
 - [KMahjongg: Configuration](https://docs.kde.org/stable_kf6/en/kmahjongg/kmahjongg/configuration.html) — блимання пар, розвʼязні роздачі, показ знятих.
 
+- [Shanghai Player’s Guide](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/applications/misc/Shanghai%20IIgs%20manual.pdf) — вільні плитки, пари та чотири режими.
+
 ## Непевне
 - (?) Геометрія Turtle (кількість шарів з вершиною, «крила», півплитковий зсув) — Wikipedia каже лише «four-layer pattern».
 - (?) Перевибір другою неоднаковою плиткою — поведінка різниться між версіями.
 - (?) Лічильник доступних пар у HUD — є в багатьох клонах, у KDE-доках не згадано.
-- (?) Режими Shanghai (Challenge Match, Tournament) — стаття про Shanghai їх не описує.
 - (?) Мобільні «Tile Match» з лотком на 7 і трійками — з памʼяті, як родич.

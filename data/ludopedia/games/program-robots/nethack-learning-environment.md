@@ -42,7 +42,7 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 - Карта NetHack — 21 × 79 клітин, кожна — гліф (0…5991: монстр, предмет, рельєф, улюбленець); поруч символ, колір і спецпрапорці; плюс термінал 24 × 80 з рядком повідомлень і статусом.
 - Рух у 8 напрямках; кроки рушія = натиснуті клавіші, а **ігровий час** іде не завжди (меню, `--More--`, питання не забирають ходу).
 - Підземелля процедурне: кожен `reset()` генерує нове; туман — бачиш лише освітлене й запамʼятоване.
-- Епізод обривається на 5000 кроках (`max_episode_steps`, статус ABORTED), на смерті (DEATH) або на успіху завдання (TASK_SUCCESSFUL).
+- Епізод обривається на налаштованому ліміті кроків (`max_episode_steps`, статус ABORTED), на смерті (DEATH) або на успіху завдання (TASK_SUCCESSFUL).
 - MiniHack: малі мапи з `MAP … ENDMAP` у центрі екрана; опційно egocentric-обрізка 9 × 9 навколо агента (`*_crop`) і піксельне спостереження (16 × 16 × 3 на клітину).
 
 ## Сутності
@@ -57,7 +57,7 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 | Золото `$` | pickup | кількість | нагорода в NetHackGold (автопідбір) |
 | Двері | gate | відчинені / зачинені / замкнені | відчинити `OPEN`, вибити `KICK`, ключем |
 | Валун | object | — | штовхається; у MiniHack-River засипає воду |
-| Вода, лава | hazard | — | смерть або загроза; Lava Crossing вимагає левітації/заморозки (?) |
+| Вода, лава | hazard | — | смерть або загроза; Lava Crossing вимагає левітації або заморожування лави |
 | Пастки, фонтан, раковина, вівтар | terrain | тип | ставляться `LevelGenerator` (`add_trap`, `add_sink`, `add_fountain`, `add_altar`) |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -72,14 +72,16 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 - КОЛИ `picked(agent, gold)` → ТО `score(+Δgold)` (NetHackGold; автопідбір лише `$`).
 - КОЛИ `custom: «рівень ситості зріс (їжа)»` → ТО `score(+Δ)` (NetHackEat); КОЛИ `custom: «на карті відкрились нові клітини»` → ТО `score(+нові клітини)` (NetHackScout).
 - КОЛИ `died(agent)` → ТО `game_over` (DEATH).
-- КОЛИ `counter(steps, >=, 5000)` → ТО `custom: «гра примусово завершується, статус ABORTED»`.
+- КОЛИ `counter(steps, >=, max_episode_steps)` → ТО `custom: «гра примусово завершується, статус ABORTED»`.
 - NetHackChallenge: КОЛИ `counter(steps, >=, 1 000 000)` або `custom: «ігровий час не змінювався 10 000 кроків»` → ТО ABORTED; повна клавіатура, `--More--` не пропускається, персонаж випадковий, зміна seed заборонена.
+
+У дослідах NLE 2020 року автори налаштували Staircase на +100 за досягнення сходів і ліміт у 1000 кроків агента. Штраф за дію без зміни ігрового часу в тих дослідах становив −0,001.
 
 Шар MiniHack:
 - КОЛИ `level_start` → ТО `custom: «des-файл компілюється в рівень: MAP, REGION, MONSTER, OBJECT, TRAP, DOOR, STAIR; IF[50%], кубики NdM, SHUFFLE, rndcoord — випадковість на кожен reset»`.
 - КОЛИ `enter(agent, stair_down)` (типова ціль) → ТО `win`, `score(+1)` (`reward_win`); смерть — `score(0)` (`reward_lose`), `penalty_step` −0.01.
 - КОЛИ `custom: «спрацювала подія RewardManager: eat / wield / wear / amulet / kill / message / positional / coordinate / location»` → ТО `score(+reward)`; ЯКЩО `custom: «усі події з terminal_required виконано»` → ТО `win`.
-- КОЛИ `contact(agent, boulder)` → ЯКЩО `cell(front, water)` → ТО `push(boulder)`, `disappear(boulder)`, `set_cell(front, floor)` (MiniHack-River) (?).
+- КОЛИ `contact(agent, boulder)` → ЯКЩО `cell(front, water)` → ТО `push(boulder)`, `disappear(boulder)`, `set_cell(front, floor)`.
 - Перемога: виконати завдання (сходи, оракул, події) або, у Challenge, «вознестися» з Амулетом · Поразка: смерть, ABORTED · Рахунок: зміна внутрішнього рахунку NetHack або сума нагород завдання.
 
 ## Керування і ввід
@@ -103,6 +105,7 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 
 ## Варіації й родичі
 - Гра всередині — [nethack](../roguelike/nethack.md); предок за ідеєю «бот читає ASCII-екран роглайка» — Rog-O-Matic (1981, CMU), що за три тижні 1983 мав медіану вищу за 15 найкращих гравців CMU і знаходив Амулет (Wikipedia).
+- [NetHack Challenge 2021](https://proceedings.mlr.press/v176/hambro22a/hambro22a.pdf): перші три місця загального заліку посіли символьні агенти. У нейронному заліку переміг RAPH, який поєднував правила з нейромережею.
 - Інші gym-сітки корпусу: [minigrid](minigrid.md) (MiniHack переносить її завдання), [gymnasium-toy-text](gymnasium-toy-text.md), [wumpus-world](wumpus-world.md); Boxoban у MiniHack — [sokoban](../push-slide/sokoban.md).
 - Пов'язані середовища з README: gym_nethack, rogueinabox, rogue-gym, CoinRun, MineRL, Procgen, Obstacle Tower.
 - Осі варіацій: **простір дій** (8 напрямків / 23 / 75 / 98 клавіш); **спостереження** (гліфи / символи / пікселі / текст / обрізка); **нагорода** (рахунок / подія / золото / дослідження); **рівні** (повна гра / des-файл / генератор).
@@ -137,13 +140,10 @@ NLE (Facebook AI Research, NeurIPS 2020) — форк NetHack 3.6.6 з Python-і
 ## Джерела
 - ⭐ [facebookresearch/nle](https://github.com/facebookresearch/nle) — README (сирий файл): база NetHack 3.6.6, NeurIPS 2020, `gym.make`, `nle-play`, TorchBeast, NLD, переїзд на heiner/nle.
 - [nle/env/tasks.py](https://raw.githubusercontent.com/facebookresearch/nle/main/nle/env/tasks.py) і `nle/env/base.py` — завдання, нагороди, `TASK_ACTIONS`, 5000 кроків, `StepStatus`, Challenge (1e6 кроків, 10 000 без прогресу).
-- [arXiv 2006.13760](https://arxiv.org/abs/2006.13760) — анотація статті NLE.
+- [arXiv 2006.13760](https://arxiv.org/abs/2006.13760) — анотація; у [повному тексті](https://arxiv.org/pdf/2006.13760), табл. 4, автори виміряли 14,4 тис. кроків середовища за секунду в 60-секундному тесті Score.
 - [facebookresearch/minihack](https://github.com/facebookresearch/minihack) — README, `docs/getting-started` (інтерфейс, нагороди, спостереження, 75/98 дій), `level_generator.py`, `reward_manager.py`.
 - [MiniHack: середовища](https://minihack.readthedocs.io/en/latest/envs/index.html) і [des-файли](https://minihack.readthedocs.io/en/latest/getting-started/des_files.html) — каталог завдань і синтаксис.
 - [Wikipedia: Rog-O-Matic](https://en.wikipedia.org/wiki/Rog-O-Matic) — 1981, CMU, «belligerent expert system», тест 1983.
 
 ## Непевне
-- (?) Механіка MiniHack-River (валун у воді стає сушею) і Lava Crossing (левітація/заморозка) — каталог каже лише «переправа штовханням валунів» і «перетин лави»; деталі — з памʼяті про NetHack.
-- (?) Результати NeurIPS 2021 NetHack Challenge (символьні боти випередили нейромережі) — з памʼяті, сторінки не відкривав; у коді є лише клас `NetHackChallenge`.
 - (?) Кількість гліфів 5991 і розміри спостережень — з документації MiniHack (NetHack 3.6.6); у новіших версіях NLE (heiner/nle) могли змінитись.
-- (?) Швидкість середовища (кроків за секунду) — не бачив у відкритих джерелах.

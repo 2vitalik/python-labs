@@ -16,8 +16,8 @@ year: null
 platforms: [board, web, mobile]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Luzhanqi", best: true, note: "дошка 65 пунктів, дороги й залізниці, табори, штаби, склад 25 фігур, бій, бомби й міни, розкриття прапора, суддя, варіанти 2/4/6 гравців"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=luzhanqi+junqi+rules+how+to+play", note: "пошук; правила і партії"}
-  - {kind: other, url: "https://en.wikipedia.org/w/index.php?search=Junqi&ns0=1", note: "пошук; Junqi / Si Guo Junqi"}
+  - {kind: play, url: "https://www.junqi.app/en", note: "Junqi онлайн, приховані й відкриті фігури"}
+  - {kind: other, url: "https://fogofchinesechess.com/rule?game=luzhanqi&lang=en", note: "FofCC: рух, бій і закінчення партії"}
 stage: v1
 coverage: 65
 mechanics: [piece-move-patterns, piece-capture, impassable-cells, legal-move-highlight, cell-click, drag-drop-piece, hot-seat, turn-enforcement, placement-screen, pass-device, fog-of-war, interaction-table, rule-variants, online-multiplayer, ai-opponent, last-move-highlight, game-screen, end-screen, main-menu, help-window, settings-window, lobby-window, match-setup, +hidden-rank-reveal, +rank-combat, +capture-flag, +setup-zone-placement, +rail-line-movement, +safe-camp-cells, +immobile-on-enter, +mutual-destruction-piece, +commander-death-reveals-flag, +referee-hidden-combat, +team-play-2v2]
@@ -67,7 +67,7 @@ date: 2026-11-09
 - КОЛИ `input(move, piece, to)` → ЯКЩО `turn_of(side)` і `state(piece, immobile)` (міна, прапор, фігура у штабі) → ТО `block`.
 - Дорога: КОЛИ `input(move, piece, to)` → ЯКЩО `custom: «to — сусідній пункт по дорозі»` і `free(to)` → ТО `move(piece, to)`.
 - Залізниця: КОЛИ `input(move, piece, to)` → ЯКЩО `custom: «to на тій самій прямій залізниці»` і `path_exists(rail, piece, to)` без фігур між → ТО `move(piece, to)`.
-- Сапер: КОЛИ `input(move, engineer, to)` → ЯКЩО `path_exists(rail, engineer, to)` з поворотами → ТО `move(engineer, to)`.
+- Сапер: КОЛИ `input(move, engineer, to)` → ЯКЩО `custom: «шлях залізницею, у тому числі з поворотами, вільний до кінцевого пункту; там немає своєї фігури»` → ТО `move(engineer, to)`.
 - КОЛИ `input(move, piece, to)` → ЯКЩО `cell(to, mountain)` → ТО `block`; ЯКЩО `cell(to, frontline)` → ТО `custom: «пройти крізь, не зупиняючись»`.
 - КОЛИ `input(move, piece, to)` → ЯКЩО `occupied(to, enemy)` і `cell(to, camp)` → ТО `block` (у таборі атакувати не можна).
 - Бій: КОЛИ `input(move, A, to)` → ЯКЩО `occupied(to, enemy D)` → ТО `custom: «порівняти ранги A і D»`:
@@ -77,9 +77,9 @@ date: 2026-11-09
 - КОЛИ `died(marshal)` → ТО `reveal(custom: «штаб із прапором власника»)`.
 - КОЛИ `enter(A, headquarters)` → ТО `set_state(A, immobile)`.
 - КОЛИ `enter(A, enemy_headquarters)` → ЯКЩО `occupied(headquarters, flag)` → ТО `win`; інакше звичайний бій, а атакувальник знає, що прапор в іншому штабі.
-- КОЛИ `turn_start(side)` → ЯКЩО `no_moves(side)` → ТО `lose` (?).
+- КОЛИ `turn_start(side)` → ЯКЩО `no_moves(side)` → ТО `lose`.
 - Суддя: КОЛИ `custom: «бій»` → ЯКЩО `mode(referee)` → ТО `custom: «суддя таємно порівнює ранги й оголошує лише, хто зник»` — ранги не розкриваються навіть після бою.
-- Перемога: захопити прапор · Поразка: втратити прапор · 4 гравці: втративши прапор, гравець знімає всі фігури, гра триває, доки живий союзник; можлива нічия за згодою, коли ніхто не може перемогти.
+- Перемога: захопити прапор або залишити суперника без легального ходу · Поразка: втратити прапор або не мати легального ходу · 4 гравці: втративши прапор, гравець знімає всі фігури, гра триває, доки живий союзник; можлива нічия за згодою, коли ніхто не може перемогти.
 
 ## Керування і ввід
 - Розстановка (цифрова версія): drag фігур із лотка на пости і штаби своєї зони; заборонені пункти (табори, неправильні ряди для мін і бомб) не приймають фігуру; swap двох фігур кліком.
@@ -101,6 +101,7 @@ date: 2026-11-09
 - `online-multiplayer`, `mode-coop` (команди 2×2 у 4-гравцевій версії), `ai-opponent-levels` (?).
 
 ## Варіації й родичі
+- У двогравцевій реалізації FofCC нічия настає після 70 послідовних ходів без бою; гравці також можуть домовитися про нічию.
 - [Stratego](stratego.md) — найближчий родич: квадратна сітка 10×10 з озерами, 40 фігур, розвідник «як тура» замість залізниць, шпигун, нерухомі бомби (тут їх роль грає міна), розкриття рангів обом.
 - Gunjin Shōgi (Японія) — так само із суддею, ранги не розкриваються (див. Stratego). [Kriegspiel](dark-chess-kriegspiel.md) — шахи із суддею, що знає повну позицію.
 - Si Guo Junqi (四国战棋) — дошка на 4 гравці без гір, 9 спільних центральних пунктів, вигнуті залізниці з одностороннім рухом (сапер — виняток). Six-player (六国战棋) — три команди по двоє.
@@ -140,12 +141,11 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Luzhanqi](https://en.wikipedia.org/wiki/Luzhanqi) — дошка (65 пунктів, 23 пости, 5 таборів, 2 штаби, 2 гори, 3 фронти), 25 фігур і ранги, обмеження розстановки, рух дорогами й залізницями, бій, бомби й міни, розкриття штабу, суддя, варіанти 2/4/6 гравців.
 - [Stratego у корпусі](stratego.md) — база для порівняння.
-- YouTube: пошук «luzhanqi junqi rules how to play»; Wikipedia-пошук «Junqi».
+- [Junqi онлайн](https://www.junqi.app/en) · [Двогравцеві правила FofCC](https://fogofchinesechess.com/rule?game=luzhanqi&lang=en).
 
 ## Непевне
 - (?) Рік появи гри — у прочитаному тексті не названо; `year: null`.
 - (?) Точне розташування таборів, штабів і залізничних ліній на 5×6 половині — у статті немає координат; не відтворюю.
-- (?) Поразка, коли нема ходів, і нічия у двогравцевій грі — стаття їх не описує.
 - (?) Як розкривають бій без судді (показують фігури одне одному чи лише результат) — стаття не уточнює.
 - (?) Цифрові версії (QQ Games тощо) і їхні рівні AI — не перевірено.
 - (?) Чи лишається міна після невдалої атаки — залежить від набору правил.

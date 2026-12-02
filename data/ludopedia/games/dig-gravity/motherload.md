@@ -80,7 +80,7 @@ date: 2026-11-09
 - КОЛИ `custom: «пробурено газ»` → ТО `explode(cell, 1)`, `damage(pod, n)`.
 - КОЛИ `input(item_key)` → ЯКЩО `has(pod, dynamite)` → ТО `take(pod, dynamite)`, `explode(square, 1)`; пластична — `explode(square, 2)`; вибух руйнує й валуни.
 - КОЛИ `input(item_key)` → ЯКЩО `has(pod, reserve_fuel)` → ТО `take`, `counter(fuel, +25)`; нанороботи → `heal(pod, 30)`.
-- КОЛИ `input(item_key)` → ЯКЩО `has(pod, quantum_teleporter)` → ТО `teleport(pod, surface)`, `damage(pod, rng)` (?); matter transmitter → `teleport(pod, fuel_depot)`.
+- КОЛИ `input(item_key)` → ЯКЩО `has(pod, quantum_teleporter)` → ТО `custom: «перенести капсулу вгору; можливий вертикальний поштовх і пошкодження при приземленні»`; matter transmitter → `teleport(pod, fuel_depot)`.
 - КОЛИ `enter(pod, mineral_depot)` → ТО `window(custom-window)`; «SELL ALL» → `currency(+Σ cargo)`, `counter(cargo, =0)`.
 - КОЛИ `enter(pod, fuel_depot)` → ТО `window(shop-window)`; покупка → `currency(-price)`, `counter(fuel, +litres)`.
 - КОЛИ `enter(pod, junk_shop)` → ТО `window(shop-window)`; покупка рівня вузла → `currency(-price)`, `set_value(pod.part, next_tier)`.
@@ -155,5 +155,5 @@ date: 2026-11-09
 - (?) Як саме витрачається паливо (за час / за рух / за буріння) і з якою швидкістю.
 - (?) Що стається з мінералом при повному трюмі; чи скарби займають трюм.
 - (?) Чи розкладка руди випадкова на кожну нову гру в оригіналі (Super Motherload — так, процедурна).
-- (?) Ушкодження від Quantum Teleporter — «може пошкодити», механіка невідома.
+- (?) Точне місце виходу Quantum Teleporter: Motherload Wiki називає поверхню біля заправки й можливий вертикальний поштовх; японський гайд описує перенесення на вищий горизонт.
 - (?) Пункти титульного меню.

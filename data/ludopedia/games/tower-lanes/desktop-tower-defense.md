@@ -50,7 +50,7 @@ date: 2026-11-02
 | Swarm Tower | tower | лише повітря | ракети по літаючих, дуже сильна після апгрейдів |
 | Frost Tower | tower | сповільнення | зменшує швидкість наземних у радіусі/цілі |
 | Bash Tower | tower | удар по площі | приглушує (stun) наземних поруч з шансом (?) |
-| Boost Tower | tower | без атаки | підсилює шкоду сусідніх веж (аура) |
+| Boost Tower | tower | без атаки | підсилює шкоду веж, що торкаються її стороною або кутом |
 | Звичайний кріп | enemy | HP | біжить найкоротшим шляхом |
 | Швидкий (fast) | enemy | швидкість ×k | той самий шлях, швидше |
 | Групи (group) | enemy | багато дрібних | натовп, вигідний для сплеску |
@@ -65,7 +65,7 @@ date: 2026-11-02
 - КОЛИ `tick` → наземний кріп `move(a, next_on_path)`; літаючий — `move(a, straight_to_exit)`.
 - КОЛИ `in_range(tower, creep, r)` → ЯКЩО `custom: «тип цілі дозволений (наземна/повітряна)»` → ТО `spawn(projectile)` з періодом `shoot-cooldown`.
 - КОЛИ `contact(projectile, creep)` → ТО `damage(n)`; Dart — `damage` по радіусу; Frost — `speed(creep, ×k, duration)`; Bash — `stun(creep, n)` з `prob(p)` (?).
-- КОЛИ `custom: «Boost поруч»` → ТО `custom: «effect buff: +% шкоди сусіднім вежам»`.
+- КОЛИ `custom: «фундаменти Boost і сусідньої вежі дотикаються стороною або кутом»` → ТО `custom: «effect buff: +% шкоди сусіднім вежам»`.
 - КОЛИ `state(creep, immune)` → ТО ефекти сповільнення/оглушення `block` (?).
 - КОЛИ `hp_zero(creep)` → ТО `disappear_a`, `currency(+bounty)`, `score(+n)`; Spawn — `spawn(smaller ×k)` на місці.
 - КОЛИ `reach(creep, exit)` → ТО `lives(-1)`, `disappear_a`.
@@ -95,7 +95,7 @@ date: 2026-11-02
 - `+feature:challenge-modes`: The 100 (100 рівнів), 3K Fixed (фіксований набір веж з апгрейдами за 3000 золота), 10K, 15 Towers (лише 15 веж), Splash Only та інші «fun»-режими з обмеженнями.
 - `leaderboard-online` — надсилання рахунку на сайт/Kongregate (`+feature:score-submit`).
 - `pause`, швидкий виклик хвиль (`+call-wave-early`).
-- Версії: 1.0 → 1.5 (нові вежі й режими), Desktop TD Pro (?), DS-версія 2009, Desktop Defender (Facebook, 2010).
+- Версії: 1.0 → 1.5 (22 червня 2007: додано Ink, Snap і Boost, удосконалено Bash, додано кріпів Morph і Dark), Desktop TD Pro (?), DS-версія 2009, Desktop Defender (Facebook, 2010).
 
 ## Варіації й родичі
 - Попередник ідеї — кастомні карти Warcraft III / StarCraft («maze TD»); наступники — Fieldrunners (2008), Defense Grid, Gemcraft, Bloons (фіксований шлях), Emberward (лабіринт з тетроміно).
@@ -137,7 +137,7 @@ date: 2026-11-02
 
 ## Непевне
 - (?) Розмір вежі (2×2) і поля в клітинах, точні координати двох входів/виходів.
-- (?) Вежі по версіях: у 1.0 лише Pellet/Squirt/Dart/Frost/Swarm (?), Bash/Boost — 1.5; сайт автора і гайд згадують також Storm/Snap/Ink — ймовірно інші версії (Pro/DS).
+- (?) Повний набір веж початкової версії та версія появи Storm.
 - (?) Чи є відсотки (interest) на золото, стартове число життів (20?), частка повернення при продажу.
 - (?) Хто з кріпів імунний до чого саме; чи бʼє Dart повітряних.
 - (?) Формула рахунку і чи знижує його прохід кріпа.

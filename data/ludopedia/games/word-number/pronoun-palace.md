@@ -15,13 +15,13 @@ axes:
 year: 2026
 platforms: [PC, Mac, Linux]
 links:
-  - {kind: steam, url: "https://store.steampowered.com/app/3618850/Pronoun_Palace/", best: true, note: "опис: деревʼяні плитки атакують, пластикові захищають; заклинання; 5 персонажів, 50+ ворогів, 75+ заклинань, 10+ складностей, daily з лідербордом"}
+  - {kind: steam, url: "https://store.steampowered.com/app/3618850/Pronoun_Palace/", best: true, note: "опис: деревʼяні плитки атакують, пластикові захищають; заклинання; 6+ персонажів, 50+ ворогів, 95+ заклинань, 10+ складностей, daily з лідербордом"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1817483467041683", note: "дев-розсилка «Spells & Spelling!»: до 4 заклинань, заряд літерою, рядок превʼю, Letter Opener, Shift Cipher"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1818752592130013", note: "«Wildcards, Numbers, & More!»: Freezer, джокер = найсильніша літера, числа-клавіатура телефона, мерехтливі плитки"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1823191198607918", note: "«Enemies & Shadows»: горіння → вугілля, yuri/yaoi, Urchin (парирування словом ≥ 6), тіні ворогів 1/3, 9 ворогів на акт"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199308613", note: "оновлення 1.1: gunk, Mood Screw, Shift — крайня ліва плитка ряду"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1834602721193090", note: "патч 1.0.8: словник = Scrabble + слова > 15 літер мінус архаїзми; без власних назв"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Pronoun+Palace+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://godotengine.org/showcase/pronoun-palace/", note: "релізна презентація гри з трейлером"}
 stage: v1
 coverage: 50
 mechanics: [word-validation, hp-damage, status-effects, telegraphed-intents, gravity-fall, next-queue, drag-drop-piece, cell-click, inventory-items, inventory-limit, run-relics, sequential-levels, character-select, difficulty-levels, difficulty-select, daily-puzzle, seed-share, leaderboard, stats-window, codex-window, achievements-window, save-autosave, permadeath, bomb-fuse, move-timer, game-screen, main-menu, end-screen, settings-window, +word-as-attack, +letter-weight-damage, +attack-defense-tiles, +status-tile, +wildcard-tile, +best-wildcard-solve, +keypad-number-tile, +multi-letter-face, +shimmer-tile, +burning-tile, +adjacency-ban-in-word, +letter-charged-spells, +charge-starvation, +word-parry, +enemy-shadow-variant, +mystery-tile-deduction]
@@ -106,7 +106,7 @@ date: 2026-11-23
 - `autosave` на континью, підсумку акту й виборі заклинання; захищений формат сейвів.
 - `stats`, `codex` (Phonebook), `achievements` (93 у Steam), speedrun-таймер забігу в налаштуваннях, `mod-support` (базовий, Workshop — у планах).
 - Словник: Scrabble-словник + доповнення для слів > 15 літер мінус архаїзми; власні назви заборонені; гравці надсилають пропущені слова в тред — патчі додають тисячі слів; лайка позначена окремим списком.
-- SSN-ефекти забігу (Bomb 9, Eternal 5…) — (?).
+- Bomb 9 — приклад SSN-ефекту у записі лідерборда. Eternal 5 відкликали в патчі 1.2.0 і замінили власникам випадковим статусом.
 
 ## Варіації й родичі
 - Прямий предок — [bookworm-adventures.md](bookworm-adventures.md) (ворог Bookworm/Milkworm — пародія на нього); заряд заклинань і рядок превʼю — з The Legend of Bumbo.
@@ -149,18 +149,18 @@ date: 2026-11-23
 - `+axis:control=drag-to-builder` — плитки перетягуються в окремий тримач, а не обводяться шляхом.
 
 ## Джерела
-- ⭐ [Steam: Pronoun Palace](https://store.steampowered.com/app/3618850/Pronoun_Palace/) — опис: дерево/пластик, Shift-заклинання, цукерки, джокери; персонажі (діркопробивач, кілька слів за раз, риба, бомби на час); статуси ворогів (отрута, триграми, великі літери, таємні літери, yuri/yaoi, «heel» довгим словом); 5 персонажів, 50+ ворогів, 75+ заклинань, 10+ складностей, daily. Дата 04.06.2026; розробники Cadence Petersen і Hazel Fackler.
+- ⭐ [Steam: Pronoun Palace](https://store.steampowered.com/app/3618850/Pronoun_Palace/) — опис: дерево/пластик, Shift-заклинання, цукерки, джокери; персонажі (діркопробивач, кілька слів за раз, риба, бомби на час); статуси ворогів (отрута, триграми, великі літери, таємні літери, yuri/yaoi, «heel» довгим словом); 6+ персонажів, 50+ ворогів, 95+ заклинань, 10+ складностей, daily. Дата 04.06.2026; розробники Cadence Petersen і Hazel Fackler.
 - [Spells & Spelling!](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1817483467041683) — до 4 заклинань, Letter Opener, Shift Cipher, рядок превʼю, заряд літерою («rebate» → +2 заряди E), Cigarette / Candy Cigarette.
 - [Wildcards, Numbers, & More!](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1818752592130013) — Freezer (frozen = атака й захист, 6 шкоди щоходу), джокер = найсильніша літера, числа, мерехтливі плитки, розвʼязувач.
 - [Enemies & Shadows](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1823191198607918) — горіння → вугілля, магніти → yuri/yaoi, Urchin (≥ 6 літер скасовує атаку), Lump (категорія слова подвоює атаку й захист), 9 ворогів на акт, тіні 1/3.
 - [Piss & Gunk Update 1.1](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835871199308613) — gunk, Mood Screw, Expired Ration, Shift — крайня ліва плитка ряду.
 - [Patch 1.0.8](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1834602721193090) — склад словника й правила додавання слів; [Release Retrospective](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1835236783567983) — відмова від пасивних предметів і мапи-графа, плани (боси, Workshop); [Cryptids & Cryptography](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656378174) — Big Sister (тіньові плитки → радіоактивні), Cryptologist (ROT13).
 - [Steam News API](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3618850&count=100&maxlength=0) — усі патчноти (acid, haze 15/10 с, spell starvation, clearance-рівні, спідран-таймер).
-- YouTube: пошук «Pronoun Palace gameplay».
+- [Godot Showcase: Pronoun Palace](https://godotengine.org/showcase/pronoun-palace/) — презентація релізу.
 
 ## Непевне
 - (?) Розмір дошки й чи потрібне сусідство плиток у слові: джерела описують перетягування в тримач і «кутові плитки» в одному слові (Political Compass) — тобто сусідство, ймовірно, не потрібне, як у Bookworm Adventures, але прямо не сказано.
 - (?) Точна формула атаки й захисту (сума вартостей? множник довжини?), таблиця вартостей літер, чи накопичується захист між ходами.
-- (?) Хто з персонажів пробиває дірки й подає кілька слів за хід (опис Steam не називає імен); що таке SSN-ефекти (Bomb 9, Eternal 5) — модифікатор забігу чи стартовий статус.
+- (?) Хто з персонажів пробиває дірки й подає кілька слів за хід (опис Steam не називає імен); у який момент призначають SSN-статус (наприклад, Bomb 9).
 - (?) Чи «reroll board» — загальна дія гравця чи лише ефект заклинань (Eightball); назви й порядок усіх clearance-рівнів.
 - (?) Правий клік і гарячі клавіші — не перевірено; кількість вікон налаштувань — з патчнотів, не з гри.

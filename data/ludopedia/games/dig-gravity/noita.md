@@ -58,7 +58,7 @@ date: 2026-11-09
 | Жезл | pickup | shuffle, spells/cast, cast delay, recharge, mana max, mana charge, capacity, spread, always cast | черга заклинань |
 | Заклинання | pickup | тип: снаряд / модифікатор / мультикаст / тригер / утиліта; мана | елемент черги жезла |
 | Колба (flask) | container | матеріал усередині | набирає рідину, виливає або кидається |
-| Holy Mountain | zone | цегла з високою durability | без ворогів; перки, крамниця, лікування, редагування жезлів |
+| Holy Mountain | zone | цегла з високою durability | зазвичай без ворогів; перки, крамниця, лікування, редагування жезлів |
 | Вівтар перків | switch | зазвичай 3 перки | взяти один → пасивний ефект на забіг |
 | Стеварі (страж) | boss | — | зʼявляється, якщо пошкодити цеглу Holy Mountain |
 | Скриня, сфера (orb) | pickup | — | випадковий вміст; сфери — мета-прогрес і кінцівки |
@@ -82,13 +82,16 @@ date: 2026-11-09
 - КОЛИ `tick` → ТО `counter(mana, +charge)` для всіх жезлів, навіть не в руках.
 - КОЛИ `custom: «деякі снаряди (Giga Disc) прорізають ґрунт і летять назад до мага»` → ЯКЩО `contact(projectile, player)` → ТО `damage(player, n)`.
 - КОЛИ `input(kick)` → ЯКЩО `in_range(player, body, 1)` → ТО `custom: «копняк: імпульс тілу»`; КОЛИ `contact(body, enemy)` → ТО `damage(enemy, n ~ швидкість)`.
-- КОЛИ `enter(player, holy_mountain)` → ТО `heal(player, full)`, `custom: «оновлення заклинань»`, `window(wand-editor)` доступне.
+- КОЛИ `enter(player, holy_mountain)` → ЯКЩО `custom: «гора не обвалилася»` → ТО `custom: «можна редагувати жезли»`.
+- КОЛИ `contact(player, full_health_regeneration)` → ТО `heal(player, full)`.
+- КОЛИ `contact(player, spell_refresher)` → ТО `custom: «поповнити заряди заклинань»`.
 - КОЛИ `input(pick perk)` → ТО `choose(3 perks)`, `set_state(player, perk)` до кінця забігу.
 - КОЛИ `custom: «гравець минув похилий відрізок виходу»` → ТО `set_cell(ceiling, brick)` (обвал), `custom: «зона прокляття ~21 с, 2 шкоди/с»`.
-- КОЛИ `destroyed(holy_mountain_brick)` → ТО `message(«You have angered the gods»)`, `spawn(stevari)` і в кожній наступній Holy Mountain.
+- КОЛИ `custom: «порушено захищену кладку і боги розгнівалися»` → ТО `message(«You have angered the gods»)`, `custom: «у цій і подальших Holy Mountain з’являється Stevari; після трьох убитих Stevari його замінює Skoude»`.
 - КОЛИ `hp_zero(player)` → ТО `lose`, `game_over` (permadeath; частина відкриттів лишається).
-- КОЛИ `hp_zero(final_boss)` → ТО `win`; варіанти кінцівок за кількістю зібраних сфер.
-- Перемога: перемогти боса Лабораторії (і секретні кінцівки). Поразка: HP 0. Рахунок: золото й статистика забігу (?).
+- КОЛИ `hp_zero(final_boss)` → ТО `custom: «відкривається портал у The Work»`.
+- КОЛИ `custom: «гравець завершує The Work за допомогою Sampo в кінцевій зоні за порталом»` → ТО `win`.
+- Основна кінцівка: використати Sampo, щоб перетворити світ на золото. Є також інші кінцівки. Поразка: HP 0. Рахунок: золото й статистика забігу (?).
 
 ## Керування і ввід
 - Клавіатура + миша: WASD — рух, стрибок/левітація (?); миша — приціл; ЛКМ — постріл жезлом; ПКМ/клавіша — кинути предмет; копняк; колесо/цифри — вибір жезла/предмета.

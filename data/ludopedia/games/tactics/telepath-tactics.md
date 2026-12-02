@@ -19,7 +19,7 @@ links:
   - {kind: other, url: "https://sinisterdesign.net/telepath-tactics-24-tips-for-survival", best: true, note: "24 поради від розробника: backstab +50 %, енергія і відпочинок, вода/лава, пастки, рух частинами, ментальні атаки"}
   - {kind: official, url: "https://sinisterdesign.net/telepath-tactics/", note: "висота дає бонус дистанційним, мости, барикади, статуси, моди, кампанії"}
   - {kind: steam, url: "https://store.steampowered.com/app/1849820/Telepath_Tactics_Liberated/", note: "ремейк 2022: 24 класи, ~50 престижних, 150+ скілів, 6 складностей, рандомізовані кампанії"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Telepath+Tactics+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/357940/manuals/Telepath_Tactics_Manual.pdf?t=1730676217", note: "мануал оригіналу: рух, типи дій, висоти, контратаки, рахунок"}
 stage: v1
 coverage: 60
 mechanics: [push-object, pull-object, height-levels, environment-death, destructible-blocks, cell-transform, floor-types, impassable-cells, hp-damage, melee-vs-ranged, line-of-sight-attack, status-effects, temporary-modes, orientation-state, unit-xp-skills, permadeath, destroy-all-enemies, reach-exit, shop-between-levels, inventory-items, dungeon-generation, difficulty-levels, ai-opponent, hot-seat, in-game-editor, level-exchange, reachable-highlight, threat-range, hover-highlight, game-screen, +backstab-facing, +energy-regen-rest, +split-move, +water-swim, +build-terrain, +trap-placement, +always-hit-damage, +elemental-resistance, +extra-turn-grant]
@@ -35,7 +35,7 @@ date: 2026-11-09
 
 ## Поле і час
 - Квадратна сітка з **висотами** (урвища, скелі, мости над водою); клітини: земля, вода, лава, стіни, руйновані обʼєкти (стіни, дерева, мости), барикади, пастки.
-- Хід стороною: кожен юніт рухається і діє; рух можна ділити — пройти частину, діяти, дорухатись.
+- Хід стороною: кожен юніт рухається і діє; рух можна ділити — пройти частину, переключитися на союзника й завершити рух пізніше. Після власної атаки це дозволяють лише відповідні вміння.
 - Висота: зверху — бонус шкоди й дальності дистанційним атакам.
 - Карти: ручні сценарії кампанії + процедурні підземелля й ліси; у Liberated — опція рандомізованої кампанії.
 - Інформація: поле видно; клік по ворогу показує дальність руху, характеристики, опори, предмети й атаки.
@@ -52,9 +52,9 @@ date: 2026-11-09
 | Healer (psy-цілитель) | player | — | лікує ментальними щитами; пріоритетна ціль AI |
 | Spirit | enemy | — | висмоктує HP і віддає енергію союзникам; вразливий до ментального |
 | Stone Golem | enemy | — | вразливий до фото- і кріокінетики |
-| Вода | terrain | — | 1 клітина = весь рух; плавець не атакує, втрачає EN, тоне (шкода) |
-| Лава | hazard | — | горіння, шкода |
-| Урвище / край скелі | hazard | висота | зіштовхнутий падає (?) |
+| Вода | terrain | — | нелітун на початку ходу втрачає 6 HP; один крок плавання коштує 2 EN і завершує хід |
+| Лава | hazard | — | 20 вогняної шкоди нелітуну на початку ходу |
+| Урвище / край скелі | hazard | висота | при падінні на два й більше рівнів нелітун отримує шкоду |
 | Стіна | static | руйнується | блокує; можна знести |
 | Міст | terrain | руйнується | будується/підривається (Powder Bolt, Place Charges) |
 | Барикада | static | руйнується | будує інженер; AI ламає |
@@ -65,19 +65,20 @@ date: 2026-11-09
 | Клітина відступу | zone | — | у деяких місіях юніт може втекти через неї |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(move, cell)` → ЯКЩО `path_exists(unit, cell) and counter(move_left, >=, dist)` → ТО `move(unit, cell)`; решту руху можна витратити після дії.
-- КОЛИ `enter(unit, water)` → ТО `custom: «рух закінчується»`, `set_state(unit, swimming)`; ЯКЩО `state(unit, swimming)` → ТО атакувати `block`, `custom: «−EN щохід»`, `damage(n)` (тоне).
-- КОЛИ `enter(unit, lava)` → ТО `set_state(unit, burning)`, `damage(n)`.
+- КОЛИ `input(move, cell)` → ЯКЩО `path_exists(unit, cell) and counter(move_left, >=, dist)` → ТО `move(unit, cell)`.
+- Атака EndTurn завершує хід. Після атаки CanMove (Bow, Lance) лишається невитрачений рух.
+- КОЛИ `turn_start(unit)` → ЯКЩО `custom: «нелітун у воді або лаві»` → ТО `custom: «6 шкоди від утоплення у воді або 20 вогняної шкоди у лаві за стандартних налаштувань»`.
+- КОЛИ `input(swim, cell)` → ЯКЩО `custom: «плавець має 2 EN»` → ТО `custom: «витратити 2 EN, переміститися на одну клітину й завершити хід»`.
 - КОЛИ `enter(unit, snare_trap)` → ТО `stun(unit, until_own_turn)`; оглушений не контратакує.
 - КОЛИ `input(attack, target)` → ЯКЩО `in_range(unit, target, r)` → ТО `damage(n)` — точне число, без розкиду; ЯКЩО `custom: «у цілі dodge > 0 і атака не ментальна»` → ТО `custom: «шанс промаху»`.
 - КОЛИ `input(attack, target)` → ЯКЩО `custom: «атака ментальна»` → ТО влучає завжди (навіть проти ухилення і коли атакувальник осліплений).
 - КОЛИ `input(attack, target)` → ЯКЩО `custom: «атака ззаду» and not state(target, awareness)` → ТО `damage(n × 1.5)` (assassin — більше).
-- КОЛИ `input(ranged_attack, target)` → ЯКЩО `custom: «атакувальник вище за ціль»` → ТО бонус шкоди й дальності.
+- КОЛИ `input(ranged_attack, target)` → ЯКЩО `custom: «атакувальник вище за ціль»` → ТО `custom: «+1 до дальності та +30 % до шкоди»`.
 - КОЛИ `input(attack, target)` → ЯКЩО `custom: «ціль слабка до стихії атаки»` → ТО більша шкода і шанс статусу.
-- КОЛИ `custom: «юніта атаковано впритул»` → ЯКЩО `not state(target, stunned|frozen)` → ТО `custom: «контратака»`.
+- КОЛИ `custom: «супротивник атакував юніта»` → ЯКЩО `custom: «клас має відповідь, атакувальник у її радіусі, достатньо EN і лишився ліміт»` і `not state(target, stunned|frozen)` → ТО `custom: «контратака»`.
 - КОЛИ `input(shove, target)` → ТО `push(target)` на 1 клітину (Shove / Kinetic Gust — на 1 більше).
 - КОЛИ `input(pull, target)` → ЯКЩО `custom: «ментальний скіл»` → ТО `pull(target)` на відстані.
-- КОЛИ `after(push(target))` → ЯКЩО `cell(dest, water|lava|trap)` → ТО відповідне правило клітини; ЯКЩО `cell(dest, cliff_edge)` → ТО `custom: «падіння з урвища»`.
+- КОЛИ `after(push(target))` → ЯКЩО `cell(dest, water|lava|trap)` → ТО відповідне правило клітини; ЯКЩО `cell(dest, cliff_edge)` → ТО `custom: «для нелітуна при перепаді понад один рівень — 3 шкоди за кожен рівень падіння, від трьох рівнів також оглушення»`.
 - КОЛИ `input(throw, target)` → ТО `custom: «перекинути ціль на клітину»` (у воду, лаву, пастку).
 - КОЛИ `input(demolish, wall|bridge|tree)` → ТО `set_cell(cell, floor|water|gap)`.
 - КОЛИ `input(build, bridge|barricade)` → ТО `set_cell(cell, bridge|barricade)`.
@@ -88,9 +89,9 @@ date: 2026-11-09
 - КОЛИ `input(motivate, ally)` → ТО `extra_move` (другий хід вибраному юніту).
 - КОЛИ `input(mind_control, enemy)` → ТО `set_side(enemy, player)` на час статусу.
 - КОЛИ `turn_end(unit)` → ТО `face(unit, dir)`; орієнтація визначає, звідки можна вдарити в спину.
-- КОЛИ `hp_zero(unit)` → ТО `disappear(unit)` (?).
+- КОЛИ `hp_zero(unit)` → ТО `custom: «звичайний боєць вибуває; на Normal назавжди, на Casual повертається до наступної битви з −1 до максимуму HP»`.
 - КОЛИ `all_gone(enemy)` → ТО `win`; у деяких місіях — `reach(unit, retreat_zone)` / врятувати.
-- Перемога: виконати ціль місії (зазвичай знищити ворогів) · Поразка: втрата загону / ключового персонажа (?) · Рахунок: —.
+- Перемога: виконати ціль місії (зазвичай знищити ворогів) · Поразка: за умовою сценарію; в основній кампанії смерть Емми або Сабріни завершує місію · Рахунок: після бою враховано результат, втрати сторін, завдану й отриману шкоду, предмети та кількість ходів.
 
 ## Керування і ввід
 - Миша: клік по своєму юніту → підсвітка досяжних клітин → клік клітини; вибір атаки зі списку скілів; клік по цілі.
@@ -123,13 +124,13 @@ date: 2026-11-09
 - Штовхання й кидок у клітини з ефектом (вода, лава, пастка, урвище) + AI, що робить те саме — 🥉.
 - Енергія, що відновлюється від бездіяльності (+5 стоячи, +1 лише рухаючись) — ☘️.
 - Backstab +50 % множником за орієнтацією наприкінці ходу і стан «awareness» — 🌳.
-- Рух частинами: пройти, вдарити, дорухатись (лишок руху як ресурс) — 🌳.
+- Рух частинами: пройти, застосувати атаку CanMove, дорухатись (лишок руху як ресурс) — 🌳.
 - Будування/руйнування поля: мости, барикади, заморожування річки — 🥉 (тайл як змінний стан).
 - Пастка, яку AI не бачить — асиметрична інформація для AI — 🌳.
 - Детермінована шкода з винятком «ухилення проти не-ментальних атак» — ☘️.
 
 ## Мапа на каталог
-- Є: `push-object` ↔ shove · `pull-object` ↔ ментальне тягнення · `height-levels` ↔ висоти й урвища · `environment-death` ↔ вода/лава/урвище · `destructible-blocks` ↔ стіни, мости, барикади · `cell-transform` ↔ заморожування води · `floor-types` ↔ вода, лава · `impassable-cells` · `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` (?) · `status-effects` / `temporary-modes` ↔ stun, freeze, blind, burning, mind control · `orientation-state` ↔ орієнтація для backstab · `unit-xp-skills` · `permadeath` (?) · `destroy-all-enemies` · `reach-exit` ↔ клітина відступу · `shop-between-levels` · `inventory-items` · `dungeon-generation` ↔ процедурні підземелля · `difficulty-levels` · `ai-opponent` · `hot-seat` · `in-game-editor` / `level-exchange` ↔ редактор і обмін кампаніями · `reachable-highlight` · `threat-range` · `hover-highlight`.
+- Є: `push-object` ↔ shove · `pull-object` ↔ ментальне тягнення · `height-levels` ↔ висоти й урвища · `environment-death` ↔ вода/лава/урвище · `destructible-blocks` ↔ стіни, мости, барикади · `cell-transform` ↔ заморожування води · `floor-types` ↔ вода, лава · `impassable-cells` · `hp-damage` · `melee-vs-ranged` · `line-of-sight-attack` (?) · `status-effects` / `temporary-modes` ↔ stun, freeze, blind, burning, mind control · `orientation-state` ↔ орієнтація для backstab · `unit-xp-skills` · `permadeath` (Normal) · `destroy-all-enemies` · `reach-exit` ↔ клітина відступу · `shop-between-levels` · `inventory-items` · `dungeon-generation` ↔ процедурні підземелля · `difficulty-levels` · `ai-opponent` · `hot-seat` · `in-game-editor` / `level-exchange` ↔ редактор і обмін кампаніями · `reachable-highlight` · `threat-range` · `hover-highlight`.
 - **Нема** → пропозиції карток:
   - `+backstab-facing` «Удар у спину за орієнтацією цілі» · entities/combat · 🌳 · {mult: 1.5}.
   - `+energy-regen-rest` «Енергія скілів, відновлення від бездіяльності» · game-logic/economy · ☘️ · {rest: 5, move: 1}.
@@ -159,12 +160,8 @@ date: 2026-11-09
 - [Steam: Telepath Tactics](https://store.steampowered.com/app/357940) — дата 16.04.2015, штовхання, руйнування, 23 класи, 110+ атак, hotseat 2–6, редактор, моди.
 - [Sinister Design: Telepath Tactics](https://sinisterdesign.net/telepath-tactics/) — висота дає бонус дистанційним, мости/барикади, статуси, процедурні карти, моди.
 - [Steam: Telepath Tactics Liberated](https://store.steampowered.com/app/1849820/Telepath_Tactics_Liberated/) — ремейк 2022, класи й скіли, 6 складностей, рандомізовані кампанії, creator.
-- YouTube: пошук «Telepath Tactics gameplay».
+- [Мануал Telepath Tactics](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/357940/manuals/Telepath_Tactics_Manual.pdf?t=1730676217) — правила оригіналу 2015 року.
 
 ## Непевне
-- (?) Що саме стається при зіштовхуванні з урвища (миттєва смерть чи шкода від падіння) — не перевірено.
-- (?) Тягнення (pull) — лише з фрагмента фан-вікі в пошуку (сторінка віддає 402); Steam і офіційний сайт кажуть лише про shove/fling.
-- (?) Permadeath юнітів у кампанії й умови поразки — не перевірено.
-- (?) Числа бонусу висоти, вартість скілів у EN, шкода води/лави — не бачив.
-- (?) Контратака впритул як загальне правило — виведено з поради «оглушений не контратакує».
+- (?) Чи сам вхід у лаву накладає тривалий статус Burning окремо від шкоди на початку ходу.
 - (?) Поле може бути ізометричним за поданням; вісь `layers` обрано через висоти.

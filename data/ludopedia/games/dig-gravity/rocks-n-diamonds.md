@@ -1,6 +1,7 @@
 ---
 title: Rocks'n'Diamonds
 slug: rocks-n-diamonds
+aka: ["R'n'D", RnD, "R&D"]
 family: dig-gravity
 also: [push-slide]
 klass: avatar
@@ -18,7 +19,7 @@ links:
   - {kind: official, url: "https://www.artsoft.org/rocksndiamonds/manual/tutorial.html", note: "Editor Tutorial: редактор, Custom Elements (сторінки змін), Group Elements"}
   - {kind: official, url: "https://www.artsoft.org/rocksndiamonds/manual/manual.html", note: "Program Manual: меню, setup, магнітофон (tapes), team mode, мережа"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Rocks%27n%27Diamonds", note: "історія, порти, GPL, 50 000+ рівнів спільноти"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=rocks%27n%27diamonds+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.artsoft.org/rocksndiamonds/play/", note: "офіційна браузерна версія"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, gravity-fall, push-object, collect-quota, all-on-targets, reach-exit, time-out, time-bonus, touch-death, environment-death, player-death, chain-detonation, key-and-door, teleport, cell-transform, interaction-table, impassable-cells, inventory-items, item-pickup, chase-player, row-conveyor, sequential-levels, level-unlock, level-select, score-records, replay, state-as-data, in-game-editor, editor-palette, editor-draw-tools, level-exchange, player-camera, status-panel, +dig-terrain, +roll-off-rounded, +explode-3x3, +wall-follower, +snap-action, +custom-element-rules, +group-element]
@@ -35,7 +36,7 @@ date: 2026-11-02
 ## Поле і час
 - Прямокутна сітка довільного розміру (задається в INFO рівня), камера скролить за гравцем; у team mode — за «фокусним» гравцем.
 - Один шар елементів; стан (падає, напрямок руху, CE-лічильник, затримка зміни) живе в клітині.
-- **Двіжок обирається на рівень** (INFO-сторінка редактора): RnD-двіжок підтримує всі елементи й «асинхронний» — рух може початися будь-коли; EM-двіжок підтримує лише EM/EMC-елементи і синхронний — тік кожні 8 кадрів при 50 кадр/с. У новіших версіях є й інші (?) (SP, MM).
+- **Двіжок обирається на рівень** (INFO-сторінка редактора): RnD-двіжок підтримує всі елементи й «асинхронний» — рух може початися будь-коли; EM-двіжок підтримує лише EM/EMC-елементи і синхронний — тік кожні 8 кадрів при 50 кадр/с. У новіших версіях є окремі рушії Supaplex, Mirror Magic та Boulder Dash.
 - Таймер рівня (може бути вимкнений), квота самоцвітів; у Sokoban-рівні замість квоти — усі обʼєкти на полях.
 
 ## Сутності
@@ -44,7 +45,8 @@ date: 2026-11-02
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
 | Гравець (Rockford ×4 кольори) | player | до 4; гравітація гравця вимк/увімк | рух 4 напрямки, копає, штовхає, snap, кладе динаміт; падає лише при player gravity |
-| Пісок / трава / база (SP) / fake grass | terrain | diggable | гравець проходить → порожньо; snap — прибрати без руху |
+| Пісок / трава / база (SP) | terrain | diggable | гравець проходить → порожньо; snap — прибрати без руху |
+| Fake grass | terrain | руйнівна | виглядає як трава, копанню не піддається, руйнується вибухом |
 | Камінь EM / камінь BD | object | pushable, falling | падає; EM-камінь лише звичайне штовхання, BD — ще й snap-push |
 | Самоцвіти: BD-алмаз, смарагд, кольорові, інфотрон — 1; EM-алмаз — 3; перлина — 5; кристал — 8 | pickup | вартість у «смарагдах», falling, slippery | падають, з них скочується; збір → мінус до квоти |
 | Горіх (nut) | container | вміст: смарагд | камінь згори розколює → смарагд; вибух знищує вміст |
@@ -76,16 +78,17 @@ date: 2026-11-02
 - КОЛИ `input(dir)` → ЯКЩО `cond:prop(target, diggable)` → ТО `move`, `set_cell(empty)`; ЯКЩО `prop(target, walkable)` → `move`; ЯКЩО `prop(target, passable)` (порт, EM-двері) → `custom: «перейти на клітину за ним»`.
 - КОЛИ `input(snap+dir)` → ТО `custom: «snap»`: підібрати/прибрати сусіднє без руху; для BD-каменя — snap-push.
 - КОЛИ `contact(player, pushable)` → ЯКЩО `free(cell_behind)` → ТО `push`; інакше `block`.
-- КОЛИ `contact(player, collectible)` → ТО `pickup`, `counter(gems_needed, -value)`.
+- КОЛИ `contact(player, gem)` → ТО `pickup`, `counter(gems_needed, -value)`.
 - КОЛИ `tick` → ЯКЩО `prop(a, falling)` and `free(below)` → ТО `fall(a)`.
 - КОЛИ `tick` → ЯКЩО `state(a, falling)` and `prop(below, slippery)` → ТО `roll(a, left|right)` у вільний бік.
 - КОЛИ `trigger:smashed(a)` (впало згори) → ЯКЩО `a = nut` → ТО `transform(emerald)`; `a = EM diamond` → `disappear_a`; `a = bomb|player|bug…` → `explode`.
-- КОЛИ `explode(a)` → ТО `explode(3×3, into: content(a))`; `chain-detonation` для вибухових сусідів; індестрактибл не зачіпає; жук → 1 алмаз + 8 смарагдів.
+- КОЛИ `explode(a)` → ЯКЩО `custom: «звичайний вибух»` → ТО `explode(3×3, into: content(a))`; `chain-detonation` для вибухових сусідів; індестрактибл не зачіпає; жук → 1 алмаз + 8 смарагдів.
+- КОЛИ `explode(dynabomb)` → ТО `custom: «вибух хрестом у межах поточного радіуса»`.
 - КОЛИ `contact(falling gem|rock, magic_wall)` → ТО `transform(next_in_cycle)` під стіною.
 - КОЛИ `enter(any, acid)` → ТО `disappear_a` (гравець — `lose`).
 - КОЛИ `input(drop)` (утримання) → ЯКЩО `has(player, dynamite)` → ТО `spawn(burning_dynamite)`, `timer(fuse)` → `explode`.
 - КОЛИ `contact(player, robot_wheel)` → ТО `set_state(wheel, spinning, t)`; роботи `custom: «ціль = колесо»`; повторне натискання таймер не скидає.
-- КОЛИ `contact(player, timegate_wheel)` → ТО `set_state(time_gates, open, 10s)` від останньої активації.
+- КОЛИ `contact(player, timegate_wheel)` → ТО `set_state(time_gates, open, t)`.
 - КОЛИ `contact(player|rock, belt_switch)` → ТО `set_state(belts[color], next_of(left, stop, right, stop))`.
 - КОЛИ `timer(0.5s)` → ТО `custom: «Game of Life: клітина з 2–3 сусідами живе, порожня/копана з 3 — народжується»`.
 - КОЛИ `counter(gems_needed, ==, 0)` and `all lamps visited` → ТО `set_state(exit, open)`; КОЛИ `contact(player, exit)` → `win`, `score(time_left)`.
@@ -111,7 +114,7 @@ date: 2026-11-02
 
 ## Фічі поза полем
 - `level-editor` з двома рівнями глибини: розставити елементи і **запрограмувати** нові (CE/GE) без коду — головна фіча.
-- `replay` як магнітофон: кожна спроба пишеться автоматично; можна відмотати на будь-який кадр і перезаписати далі — `rewind` + ветвлення.
+- `replay` як магнітофон: автозапис вмикається в SETUP; STOP повертає на початок, а після PLAY → PAUSE кнопка RECORD дозволяє продовжити з цього місця.
 - `level-unlock` (HANDICAP: наступний рівень після розвʼязання) · `levels-sequential` · `leaderboard-local`.
 - `local-multiplayer` / `online-multiplayer` (TEAM-MODE до 4; мережа лише на RnD-двіжку).
 - `custom-skins` / `mod-support`: власні графіка, звуки, музика (CUSTOM ARTWORK з OVERRIDE).
@@ -126,9 +129,9 @@ date: 2026-11-02
 - Елемент як **запис властивостей** (diggable, pushable, falling, slippery, explosive, collectible, deadly) і загальний двіжок, що читає ці прапорці — 🥈: рефакторинг «класи → таблиця даних».
 - Custom Element: сторінки змін «тригер → перетворитись / вибухнути / замінити 3×3» з затримкою й випадковістю — 🥇: маленька мова правил, інтерпретатор у двіжку.
 - Group Element: заглушка «одне з N» з режимами random/loop/pingpong — 🌳.
-- Магнітофон з перемотуванням і перезаписом від будь-якого кадру — 🥇: детермінізм + ввід як дані.
+- Магнітофон із перезаписом від позиції паузи — 🥇: детермінізм + ввід як дані.
 - Game of Life як стіна в рівні (автомат тікає раз на 0,5 с, гравець — клітина) — 🥉.
-- Два двіжки за перемикачем рівня (синхронний / асинхронний) — 🥇.
+- Вибір двіжка для рівня (синхронний / асинхронний) — 🥇.
 - Конвеєри з перемикачем «ліво–стоп–право–стоп» за кольором — 🌳.
 
 ## Мапа на каталог
@@ -160,10 +163,9 @@ date: 2026-11-02
 - [Editor Tutorial](https://www.artsoft.org/rocksndiamonds/manual/tutorial.html) — 256 CE, 32 сторінки змін, «ELEMENT CHANGES TO», розширена ціль 3×3, 32 GE по 16 елементів.
 - [Program Manual](https://www.artsoft.org/rocksndiamonds/manual/manual.html) — головне меню, SETUP, клавіші, магнітофон, team mode, мережа.
 - [Wikipedia](https://en.wikipedia.org/wiki/Rocks%27n%27Diamonds) — Holger Schemel, 1995, GPL, порти, 50 000+ рівнів.
-- YouTube: пошук «rocks'n'diamonds gameplay».
+- [Браузерна версія Artsoft](https://www.artsoft.org/rocksndiamonds/play/).
 
 ## Непевне
 - (?) Загальна кількість стандартних елементів («сотні») — у джерелах числа не знайшов.
 - (?) Повний список тригерів CE (pushed, dug, collected, hit by, explosion of, counter…) — у Tutorial бачив лише TOUCHED BY PLAYER, SMASHED, PLAYER TOUCHES, TOUCHING, CE DELAY; решта — з памʼяті.
-- (?) Двіжки SP і MM (Mirror Magic) як окремі варіанти вибору в INFO — у прочитаних сторінках прямо названо лише RnD і EM.
 - (?) Деталі Yam-Yam (поворот після упору — випадковий?) і швидкість росту амеб — не перевірено.

@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://playtester.io/spellsy", note: "опис плейтесту: зʼєднуй літери в будь-якому напрямку, очисти поле за мінімум ходів"}
   - {kind: other, url: "https://steamcommunity.com/stats/4171910/achievements", note: "досягнення: назви 17 світів повної гри, 3 зірки на кожен рівень, слова 7–10+ літер"}
   - {kind: other, url: "https://youre-a-lemon-games.itch.io/spellsy/devlog/1130146/patch-v003", note: "devlog демо: Warm Up 2 вчить undo, вибір літер мишею"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Spellsy+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/4239730/", note: "безкоштовна демоверсія для Steam"}
 stage: v1
 coverage: 80
 mechanics: [word-validation, path-drawing, path-cut, cell-click, keyboard-controls, controls-remap, destructible-blocks, push-object, inertia-slide, explode-area, chain-detonation, undo-unlimited, undo-step, restart-level, level-solver, unsolvable-states, completion-detection, sequential-levels, level-unlock, level-select, puzzle-select, save-progress, game-settings, settings-window, volume-control, background-music, field-scaling, achievements-window, game-screen, main-menu, end-screen, splash-screen, +path-trace-word, +word-reuse-ban, +stars-rating, +hint-solution-steps, +multi-hit-block, +found-words-list, +clear-all-goal, +tile-power-on-use]
@@ -65,7 +65,7 @@ date: 2026-11-19
 - КОЛИ `level_end` → ЯКЩО `counter(words, <=, words_in_solution)` → ТО `set_value(stars, 3)`; на 1 слово більше → 2; інакше 1. Три зірки без підказок і undo — «FLAWLESS!», з ними — «PERFECT!», менше — «CLEARED!».
 - КОЛИ `input(undo)` → ТО `undo(1)`: слово повертається в обіг, знищені плитки відроджуються з попередньою міцністю, зсунуті — на місце.
 - КОЛИ `input(reset)` → ТО `restart` (= undo усіх слів).
-- КОЛИ `input(hint)` → ЯКЩО `custom: «фоновий розвʼязувач знайшов продовження з поточного стану»` → ТО `reveal(cells)` по кроках: 1 — перша плитка наступного слова, 2 — усі його плитки, 3 — лінія шляху в порядку; інакше `custom: «підсвітити кнопку undo»`.
+- КОЛИ `input(hint)` → ЯКЩО `custom: «підказки доступні в цій збірці»` and `custom: «фоновий розвʼязувач знайшов продовження з поточного стану»` → ТО `reveal(cells)` по кроках: 1 — перша плитка наступного слова, 2 — усі його плитки, 3 — лінія шляху в порядку; інакше `custom: «підсвітити кнопку undo»`.
 - КОЛИ `counter(levels_completed, >=, N)` → ТО `unlock(світ)` (веб-збірка: Dry Run 4, Just Deserts 8, Kadune 16, Shifting Sands 25).
 - Перемога: поле порожнє · Поразка: нема (глухий кут лікується undo, підказка сама радить undo) · Рахунок: очок нема, лише 1–3 зірки за кількість слів.
 
@@ -126,11 +126,11 @@ date: 2026-11-19
 - [playtester.io](https://playtester.io/spellsy) — опис механіки для плейтесту.
 - [Steam: досягнення](https://steamcommunity.com/stats/4171910/achievements) — 17 світів повної гри, довгі слова, підказки.
 - [itch devlog v0.0.3](https://youre-a-lemon-games.itch.io/spellsy/devlog/1130146/patch-v003) — Warm Up 2 вчить undo.
-- YouTube: пошук «Spellsy gameplay».
+- [Демо у Steam](https://store.steampowered.com/app/4239730/) — окрема збірка з підказками.
 
 ## Непевне
 - (?) Повна гра може відрізнятися від веб-збірки itch: нові типи плиток у світах Rootin Tootin (root bombs), Growing Pains, Heat Check / Fired Up / Pyroglyph — назви натякають на корені, ріст і вогонь, поведінку не перевірено.
-- (?) У веб-збірці підказки вимкнено; кроки підказки описано з коду, на Steam-версії не перевірено.
+- (?) На itch автор підтвердив проблему підказок у веб-збірці. У Steam є підказки аж до повного розв’язку; точні три кроки на Steam не перевірено.
 - (?) Максимальний розмір поля в повній грі — у веб-збірці фони до 5×5.
 - (?) У коді є «монети» за слова й ціна підказки 0 — залишок старої економіки; на Steam підказки безлімітні.
 - (?) У збірці є сцена редактора рівнів і генератор розвʼязних полів — чи доступні гравцеві, невідомо.

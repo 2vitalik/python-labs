@@ -17,7 +17,7 @@ platforms: [Windows, Linux]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/3359440/", best: true, note: "трейлер і скриншоти; «Move the fireworks next to the flames / Or use powder to connect them / Some crates will need to be assembled first»; 100+ рівнів, undo/redo, 6 вбрань; є демо"}
   - {kind: itch, url: "https://jebouin.itch.io/soko-spectacle", note: "три GIF механік (запалити, порохова доріжка, зібрати ящик), changelog 1.0.0–1.2.0 з назвами груп рівнів; демо для Windows/Linux"}
-  - {kind: other, url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3359440&count=20&maxlength=0", note: "новини Steam: 1.1.0 (правки рівнів Void, Stack, Brevi, Sea, Tower, Bomb), Halloween Update 1.2.0 — меню Extra, 10 демо- і 28 Halloween-рівнів, миша, 8 мов"}
+  - {kind: other, url: "https://jebouin.itch.io/soko-spectacle/devlog/1098208/halloween-update-38-new-levels-demo-mouse-support-and-localization", note: "Halloween Update 1.2.0 — меню Extra, 10 демо- і 28 Halloween-рівнів, миша, 8 мов"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=Soko+Spectacle+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 55
@@ -76,7 +76,7 @@ date: 2026-11-19
 - Перемога: запалено `targetCount` ящиків (HUD «Goal: ☀ x/y»), або зібрано вбрання («Goal: Collect»), або нічна мета «Goal: ☾» (?). · Поразка: герой може загинути (досягнення «Dead: Find a way to die»), далі undo. · Рахунку нема.
 
 ## Керування і ввід
-- Клавіатура (переназначувана), геймпад (Undo — B, Redo — Y, Reset — Select на підказках), з 1.2.0 — повністю мишею (?) (герой іде в бік курсора).
+- Клавіатура (переназначувана), геймпад (Undo — B, Redo — Y, Reset — Select на підказках), з 1.2.0 — також повністю мишею.
 - Undo / redo без ліміту, Reset — рестарт рівня; Pause — меню.
 
 ## Вікна, меню, HUD
@@ -130,7 +130,7 @@ date: 2026-11-19
 ## Джерела
 - ⭐ [Steam: Soko Spectacle](https://store.steampowered.com/app/3359440/) — опис і три підписи механік, 100+ рівнів, undo/redo, нелінійна прогресія, 6 вбрань, трейлер, 8 скриншотів (HUD «Goal», мапа з групами, вікно вбрань, «Level Cleared!»).
 - [itch.io: Soko Spectacle](https://jebouin.itch.io/soko-spectacle) — GIF: ящик до вогню, доріжка з купки «5», злиття частин ящика; changelog з групами Void, Stack, Brevi, Sea, Tower, Bomb.
-- [Новини Steam](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3359440&count=20&maxlength=0) — 1.1.0 і Halloween Update 1.2.0.
+- [Щоденник розробника](https://jebouin.itch.io/soko-spectacle/devlog/1098208/halloween-update-38-new-levels-demo-mouse-support-and-localization) — Halloween Update 1.2.0.
 - Демо (itch, Linux) — `res.pak`: проєкт LDtk (сутності `Hero`, `Box` Metal/Powder, `Grid` з 16 видами заповнення, `Flame` Lit/Unlit, `PowderStack` з кількістю, `SpiderWeb`, `Pumpkin`, `Rocket`, `Outfit`; поле рівня `targetCount`; 10 демо-рівнів 17×10) і тексти інтерфейсу (меню, налаштування, досягнення, назви груп).
 - YouTube: пошук «Soko Spectacle gameplay».
 

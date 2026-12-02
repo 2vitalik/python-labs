@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://github.com/GAIGResearch/GVGAI/wiki/Interactions", note: "повний список ефектів взаємодій (killSprite, stepBack, bounceForward, transformTo, undoAll…)"}
   - {kind: other, url: "https://github.com/GAIGResearch/GVGAI/wiki/Planning-Track-Specifications", note: "40 мс на act(), 1 с на конструктор, штрафи за перевищення"}
   - {kind: other, url: "https://arxiv.org/abs/1802.10363", note: "огляд фреймворку (Perez-Liebana, Liu, Khalifa, Gaina, Togelius, Lucas)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=GVGAI+general+video+game+ai+competition", note: "пошук; агенти грають у VGDL-ігри"}
+  - {kind: other, url: "https://gaigresearch.github.io/gvgaibook/PDF/exercises/exercises02.pdf", note: "практична вправа GVGAI: запуск Aliens у версії 2.3"}
 stage: v1
 coverage: 65
 mechanics: [move-4dir, move-auto, push-object, impassable-cells, projectile-shot, item-pickup, teleport, chase-player, random-walk, spawner-entity, spawn-schedule, timed-despawn, wrap-edges, hp-damage, touch-death, destroy-all-enemies, collect-all, time-out, event-points, interaction-table, level-from-txt, ai-opponent, ai-random, ai-greedy, state-as-data, game-loop, logic-render-split, gui-render, +agent-program-interface, +turn-time-limit, +forward-model, +game-description-language, +general-game-playing, +level-generator-agent, +rule-generator-agent, +playability-constraints, +undo-whole-tick, +ai-mcts]
@@ -76,7 +76,8 @@ date: 2026-11-09
 - КОЛИ `custom: «act() повернув за 40–50 мс»` → ТО `custom: «застосовано ACTION_NIL»`.
 - КОЛИ `custom: «act() довше 50 мс»` → ТО `lose`, `score(-1000)` — дискваліфікація в цій грі.
 - КОЛИ `custom: «конструктор агента довше 1 с»` → ТО `lose` (дискваліфікація на рівні).
-- КОЛИ `custom: «агент викликав copy() / advance(action)»` → ТО `custom: «копія стану просувається на тік із дією; реальна гра не змінюється»`.
+- КОЛИ `custom: «агент викликав state.copy()»` → ТО `custom: «повернути копію стану без просування часу»`.
+- КОЛИ `custom: «агент викликав copy.advance(action)»` → ТО `custom: «просунути цю копію на тік з обраною дією; оновити її сутності»`.
 
 Аватар:
 - КОЛИ `input(ACTION_UP|DOWN|LEFT|RIGHT)` → ЯКЩО `facing(avatar, dir)` → ТО `move(avatar, dir)`; для OrientedAvatar інакше `face(avatar, dir)`.
@@ -117,7 +118,7 @@ TerminationSet:
 - Агент — клас `Agent.java` (спадкує `core.player.AbstractPlayer`) у пакеті з іменем користувача; вивантажується zip-архівом.
 - Таймер `ElapsedCpuTimer`: `elapsedMillis()`, `remainingTimeMillis()` — агент сам стежить за бюджетом.
 - Двоє гравців: `StateObservationMulti`, у `scoreChange` — очки через кому для кожного гравця.
-- Людина може грати клавіатурою (`key_handler=Pulse` у заголовку гри) (?).
+- У версії 2.3 `tracks.singlePlayer.Test` запускає Aliens для людини: стрілки керують рухом, пробіл — пострілом.
 
 ## Вікна, меню, HUD
 - `game-screen` (візуальний запуск з `Test.java`): поле спрайтів, рахунок і тік (?).
@@ -182,6 +183,6 @@ TerminationSet:
 ## Непевне
 - (?) Як ранжують агентів у planning-треку (перемоги → очки → час, бали «Формули-1») — на відкритих сторінках не знайдено.
 - (?) Максимальна кількість тіків гри, кількість ігор і рівнів у наборах змагання — не бачив.
-- (?) Візуальний режим і людська гра з клавіатури — з назв `Test.java`/`key_handler`, не перевірено.
+- (?) Точна дія параметра `key_handler=Pulse` у заголовку гри.
 - (?) `contphysics` — чи запускається в Java-версії (вікі: java-vgdl підтримує лише GridPhysics).
 - (?) Роки проведення змагання після 2014 і чи воно ще триває; сайт gvgai.net агентам не відкривається.

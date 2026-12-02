@@ -83,10 +83,10 @@ date: 2026-11-09
 - КОЛИ `input(fire, detonator)` → ТО для кожної своєї вибухівки `explode(cube 5×5×5, 2)`: руйнує ґрунт, камінь, руду, лаву, блоки команд, драбини, дороги, Jump, Shock; не руйнує золото, діаманти, банки, маяки, Metal.
 - КОЛИ `custom: «вибух зачепив інший Explosive»` → ТО `explode(...)` і для нього (`chain-detonation`).
 - КОЛИ `custom: «вибух»` → ЯКЩО `in_range(explosion, player, 3)` → ТО `custom: «смерть гравця»`; у радіусі 8 — струс екрана.
-- КОЛИ `input(deposit)` → ЯКЩО `custom: «дивиться на банк своєї команди ≤ 2,5 блоки»` → ТО `counter(ore, -50)`, `counter(team_ore, +50)` (команда тримає ≤ 9999).
-- КОЛИ `input(withdraw)` → ЯКЩО той самий банк → ТО `counter(team_ore, -50)`, `counter(ore, +50)` (не більше OreMax).
-- КОЛИ `tick` → ЯКЩО `custom: «гравець над рівнем землі»` and `counter(loot, >, 0)` → ТО `currency(+loot)` команді, `score(+loot)` гравцю, `message(«SERVER: … HAS EARNED $… FOR THE … TEAM!»)`, `counter(loot, =0)`, `counter(weight, =0)`.
-- КОЛИ `counter(team_cash, >=, winningcash)` (за замовчуванням $10 000) → ТО `win` команди, `message(«GAME OVER – …»)`; за 10 с сервер зберігає мапу й перезапускається з новою.
+- КОЛИ `input(deposit)` → ЯКЩО `custom: «дивиться на банк своєї команди ≤ 2,5 блоки»` → ТО `custom: «списати до 50 одиниць наявної руди; додати їх до командної руди, обрізавши підсумок до 9999»`.
+- КОЛИ `input(withdraw)` → ЯКЩО `custom: «гравець дивиться на доступний банк своєї команди»` → ТО `custom: «перенести з банку до 50 одиниць наявної руди в межах вільного місця гравця»`.
+- КОЛИ `tick` → ЯКЩО `custom: «координата Y гравця > 64 − GROUND_LEVEL»` and `counter(loot, >, 0)` → ТО `custom: «поза sandbox додати вартість здобичі до грошей команди»`, `score(+loot)` гравцю, `message(«SERVER: … HAS EARNED $… FOR THE … TEAM!»)`, `counter(loot, =0)`, `counter(weight, =0)`.
+- КОЛИ `counter(team_cash, >=, winningcash)` → ЯКЩО `custom: «режим сервера не sandbox»` (за замовчуванням $10 000) → ТО `win` команди, `message(«GAME OVER – …»)`; за 10 с сервер зберігає мапу й перезапускається з новою.
 - КОЛИ `timer(1)` (кожен серверний крок) → ЯКЩО `cell(below_lava, empty)` → ТО `set_cell(below_lava, lava)`; інакше ЯКЩО `not cell(below_lava, lava)` → ТО `set_cell(side_empty ×4, lava)` (тече по опорі, у порожнечі — лише вниз).
 - КОЛИ `input(fire, radar)` → ТО `custom: «скан 7 × 7 променів уздовж погляду до 30 м»`; ЯКЩО `custom: «промінь зачепив золото/діамант»` → ТО `sound(radar-low|radar-high)` і показ відстані.
 - КОЛИ `input(ping)` → ТО `custom: «мітка гравця блимає на радарі команди»`.

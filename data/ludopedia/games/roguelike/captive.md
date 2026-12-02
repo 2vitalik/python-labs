@@ -15,14 +15,14 @@ axes:
 year: 1990
 platforms: [Amiga, Atari ST, MS-DOS (1992)]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Captive_(video_game)", best: true, note: "4 дроїди з брифкейса, 6 змінних частин тіла, 10 баз + станція, генератори й втеча, 65 535 рівнів з одного seed"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Captive_(video_game)", best: true, note: "4 дроїди з брифкейса, 6 змінних частин тіла, 10 баз + станція, генератори й втеча, до 65 535 номерів баз"}
   - {kind: other, url: "https://captive.atari.org/", note: "Ultimate Captive Guide: інтерфейс, частини, навички, стіни, двері, крамниці, вороги, генератор мап"}
   - {kind: other, url: "https://captive.atari.org/Technical/MapGen/Introduction.php", note: "seed = (місія−1)·11 + база, мапа 64×32 по байту, поверхи — області однієї мапи, 30 кроків"}
   - {kind: other, url: "https://captive.atari.org/Environment/Walls/Walls.php", note: "усі типи стін: піднімні, штовхані, фальшиві, панелі, головоломки, ґрати, розетки"}
   - {kind: other, url: "https://captive.atari.org/Environment/Encounters/Encounters.php", note: "34 типи ворогів у базах, групи до 9, переслідування по сліду з 7 клітин"}
   - {kind: other, url: "https://crpgaddict.blogspot.com/2014/08/game-156-captive-1990.html", note: "CRPG Addict: перші враження, розетки, двері-пастки, динаміт і вибух бази"}
   - {kind: other, url: "https://crpgaddict.blogspot.com/2014/09/captive-final-rating.html", note: "CRPG Addict: підсумок — зброя, оптика, тактики середовища, 256 місій на PC"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Captive+Amiga+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.theaveragegamer.com/2010/02/24/amiga-classics-captive/", note: "Captive на Amiga: зонди, вибух бази, евакуація і станція"}
 stage: v1
 coverage: 55
 mechanics: [move-4dir, orientation-state, impassable-cells, push-object, button-toggle, key-and-door, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, unit-xp-skills, melee-vs-ranged, projectile-shot, chase-player, round-currency, shop-catalog, shop-buyback, shop-window, ladder-climb, floor-types, player-death, save-game, seed-share, dungeon-generation, map-window, gui-render, player-camera, +first-person-grid, +party-formation, +drone-control, +body-parts-composition, +armor-per-part, +limb-disable, +breakdown-repair, +skill-unlock-chain, +electric-socket-charge, +raiser-wall-crush, +grate-trap, +combination-door, +password-terminal, +remote-camera, +mine-drop-on-death, +water-flood-stun, +escape-countdown, +probe-reveals-next, +mission-loop, +seeded-generator, +encumbrance-slowdown]
@@ -34,14 +34,14 @@ date: 2026-11-09
 # Captive — керуй чотирма дроїдами з брифкейса: розбирай бази на планетах, підривай генератори й тікай
 
 ## Суть
-Вʼязень Трилл, що прокинувся в камері з брифкейс-компʼютером, дистанційно веде загін із **чотирьох дроїдів** клітинними базами в стилі Dungeon Master: real-time, від першої особи, крок/поворот. Дроїд — не герой, а **збірка з шести частин** (голова, груди, руки, кисті, ноги, ступні), кожна з власним здоровʼям, захистом і споживанням струму; частини купують, ремонтують і міняють у крамницях. У кожній базі треба знайти космічний зонд (вказує наступну базу), підірвати генератори силового поля й **встигнути вибратися**, поки база руйнується. Усі бази — з одного числа-seed, тож їх 65 535 без збереження на диску.
+Вʼязень Трилл, що прокинувся в камері з брифкейс-компʼютером, дистанційно веде загін із **чотирьох дроїдів** клітинними базами в стилі Dungeon Master: real-time, від першої особи, крок/поворот. Дроїд — не герой, а **збірка з шести частин** (голова, груди, руки, кисті, ноги, ступні), кожна з власним здоровʼям, захистом і споживанням струму; частини купують, ремонтують і міняють у крамницях. У кожній базі треба знайти космічний зонд (вказує наступну базу), підірвати генератори силового поля й **встигнути вибратися**, поки база руйнується. Кожна база має свій числовий seed, обчислений із місії та номера бази; можливі до 65 535 номерів.
 
 ## Поле і час
 - База = плоска мапа **64×32 клітини** (2048 байт, байт на клітину); поверхи — окремі області цієї мапи, розділені стінами; ліфт чи драбина переносять в іншу область, а не «вниз» тієї самої.
 - Вигляд — від першої особи, рух по клітинах з орієнтацією; у клітині до 9 позицій для групи ворогів; влучання — ліворуч/центр/праворуч і на двох висотах.
 - Поза базою — планета: суходіл, вода, евергріни, вхід у базу 3×3 з ірис-дверима, динозаври; над усім — векторна космічна мапа (Holamap): 49 планет, 150 місяців, 1 станція.
 - Real-time: вороги мають власну швидкість, задану при генерації; кнопка сну пришвидшує час.
-- Seed бази = (місія − 1) · 11 + номер бази; генератор детермінований і однаковий на Atari, Amiga й PC.
+- Seed бази = (місія − 1) · 11 + номер бази; генератор розрахований на однаковий результат, але FAQ описує випадок різної генерації тієї самої бази на двох ПК у DOS-версії.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -107,7 +107,7 @@ date: 2026-11-09
 - КОЛИ `custom: «динаміт біля генератора»` → ТО `disappear(generator)`, `custom: «розетки бази більше не працюють»`.
 - КОЛИ `custom: «усі генератори бази знищено»` → ТО `timer(start)`, `custom: «база руйнується»` (`+trigger:generators_destroyed`).
 - КОЛИ `counter(collapse_timer, ==, 0)` → ЯКЩО `not reach(party, lander)` → ТО `lose` (загін гине з базою).
-- КОЛИ `picked(party, probe)` → ТО `custom: «на Holamap зʼявляється наступна база»`.
+- КОЛИ `custom: «зонд покладено на Holamap у космосі»` → ТО `custom: «на Holamap зʼявляється наступна база»`.
 - КОЛИ `input(Orbit|Land)` → ЯКЩО `custom: «ціль на точці планети»` → ТО `teleport(party, planet)`; влучив у воду → `damage`.
 - КОЛИ `custom: «знищено всі 10 баз місії»` → ТО `custom: «силове поле станції знято»`.
 - КОЛИ `contact(party, Trill)` → ТО `choose(звільнити → win | лишити → нова місія)`.
@@ -186,7 +186,7 @@ date: 2026-11-09
 
 ## Непевне
 - (?) Тривалість таймера обвалу бази після підриву генераторів — жодне джерело не дає числа.
-- (?) Кількість генераторів на базу (комент CRPG Addict: «10 генераторів, щоб звільнити Трилла» — ймовірно, по одному на базу).
+- (?) Скільки генераторів у звичайній генераторній кімнаті. Якщо гра не знаходить кімнати щонайменше 3×3, ставить один генератор у випадковому тупику.
 - (?) Чи смерть одного дроїда остаточна і як його відновити (крім «Fix Player» у крамниці) — не знайшов.
 - (?) Як саме імʼя дроїда задає DEX/VIT/WIS — лише «імʼя визначає атрибути».
 - (?) Анти-грав «ходити по стелі» і задні дроїди стріляють крізь отвір — з CRPG Addict і сторінки стін, механіку висоти не перевірив.

@@ -1,7 +1,7 @@
 ---
 title: Robbo
 slug: robbo
-aka: [The Adventures of Robbo, Robbo Millennium, iRobbo, GNU Robbo, Робо]
+aka: [The Adventures of Robbo, Робо]
 family: push-slide
 also: [dig-gravity, maze-arcade]
 klass: avatar
@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://sourceforge.net/p/gnurobbo/code/HEAD/tree/gnurobbo/", note: "код GNU Robbo (board.c — поведінка кожного обʼєкта; data/locales/en_GB/text — довідка й керування)"}
   - {kind: other, url: "http://tajemnice.atari8.info/2_91/2_91_robbo.html", note: "Tajemnice Atari 2/91: 9 життів, етапи по 4 планші, пароль JANUSZ PELC, розвʼязки складних плансз"}
   - {kind: other, url: "http://atariki.krap.pl/index.php/Robbo", note: "Atariki: версії, чіти, відмінності Konstruktor"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Robbo+Atari+1989", note: "пошук; геймплей Atari"}
+  - {kind: other, url: "https://www.atarimania.com/games/atari-400-800-xl-xe-games-robbo-4396", note: "оригінальне видання Atari, скан вкладки"}
 stage: v1
 coverage: 75
 mechanics: [move-4dir, keyboard-controls, push-object, collect-quota, reach-exit, key-and-door, item-pickup, projectile-shot, shoot-forward, destructible-blocks, explode-area, chain-detonation, touch-death, player-death, wall-follower, turn-when-blocked, enemy-patrol, chase-greedy, inertia-slide, crush-by-slide, teleport, row-conveyor, player-camera, restart-level, level-select, level-password, cheat-codes, in-game-editor, controls-remap, theme-select, sound-effects, +magnet-pull, +rotating-turret, +laser-beam-gun, +random-object-block, +cyclic-teleport-group, +adjacency-kill]
@@ -71,7 +71,7 @@ date: 2026-11-09
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(dir)` → ЯКЩО `free(next_cell)` → ТО `move(robbo, dir)`.
-- КОЛИ `contact(robbo, screw)` → ТО `pickup`, `counter(screws_left, -1)`.
+- КОЛИ `contact(robbo, screw)` → ТО `pickup`; ЯКЩО `counter(screws_left, >, 0)` → ТО `counter(screws_left, -1)`.
 - КОЛИ `counter(screws_left, ==, 0)` → ТО `set_state(capsule, open)`, `flash`.
 - КОЛИ `contact(robbo, capsule)` → ЯКЩО `state(capsule, open)` → ТО `win`, `next_level`; інакше `block`.
 - КОЛИ `contact(robbo, bullets)` → ТО `pickup`, `counter(ammo, +9)`. КОЛИ `contact(robbo, key)` → ТО `pickup`, `counter(keys, +1)`.
@@ -92,8 +92,10 @@ date: 2026-11-09
 - Ведмідь: `custom: «якщо ліворуч вільно — поверни ліворуч і крокуй; інакше вперед; інакше поверни праворуч»` (чорний — дзеркально).
 - Птах: `blocked(bird)` → `face(bird, reverse)`; `prob(1/8)` → `spawn_at(shot, side)`.
 - Метелик: `custom: «крок до Робо по x або по y»`; `prob(1/8)` → `face(butterfly, random)`.
-- Силове поле: `timer(barrier_period)` → `shift(row, dir)` між стінами.
-- КОЛИ `died(robbo)` → ТО `lives(-1)`, `restart` планші; Atari: 0 життів → з першої планші поточного етапу.
+- КОЛИ `timer(barrier_period)` → ТО `custom: «сегменти поля зсуваються вздовж рядка між стінами»`.
+- КОЛИ `custom: «у GNU сегмент силового поля насувається на клітину Робо»` → ТО `lose`.
+- КОЛИ `died(robbo)` → ЯКЩО `custom: «GNU Robbo»` → ТО `restart`.
+- КОЛИ `died(robbo)` → ЯКЩО `custom: «оригінал Atari»` → ТО `lives(-1)`, `custom: «повторити планету; коли запас вичерпано — повернутися на першу планету етапу»`.
 - Перемога: капсула після квоти гвинтів. · Поразка: дотик-сусідство з істотою, постріл/промінь, вибух, магніт. · Рахунок: Atari — життя; GNU Robbo — без життів і очок.
 
 ## Керування і ввід
@@ -106,7 +108,7 @@ date: 2026-11-09
 - GNU `main-menu`: Start · Level (`level-select`) · Pack (вибір паку) · Help (`help-window`, 4 сторінки з описом усіх обʼєктів) · Options (`settings-window`: швидкість гри, повтор клавіш, джойстик, мова, частота збереження, перепризначення) · Designer (`editor-window`) · Exit.
 - `game-screen`: вʼюпорт поля + рядок стану — гвинти, ключі, патрони, рівень, пак (GNU); життя — в Atari (?).
 - `end-screen` після останнього рівня паку; DOS-версія — `level-password`.
-- Переходи: main-menu → game-screen → (капсула) наступна планша → … → end-screen; смерть → та сама планша.
+- Переходи: main-menu → game-screen → (капсула) наступна планша → … → end-screen; смерть → та сама планша, крім втрати останнього життя етапу в Atari.
 
 ## Фічі поза полем
 - `levels-sequential` (56 планет Atari; 60 DOS; 76 C64; 136 ST; 130 Millennium; 1113 у 28 паках GNU) + `level-select` до досягнутого рівня (GNU).
@@ -153,10 +155,10 @@ date: 2026-11-09
 - [Код GNU Robbo](https://sourceforge.net/p/gnurobbo/code/HEAD/tree/gnurobbo/) — `board.c`: ведмеді (ліва/права рука), птах, метелик, магніт, гармати, бластер, ковзний ящик, бомба 3×3, «?», телепорти, смерть від сусідства; `text`: довідка, меню й клавіші.
 - [Tajemnice Atari 2/91](http://tajemnice.atari8.info/2_91/2_91_robbo.html) — 9 життів, етапи по 4 планші, пароль, розвʼязки складних плансз.
 - [Atariki: Robbo](http://atariki.krap.pl/index.php/Robbo) — версії, чіти, обмеження Konstruktor.
-- YouTube: пошук «Robbo Atari 1989».
+- [Atarimania](https://www.atarimania.com/games/atari-400-800-xl-xe-games-robbo-4396) — оригінальне видання Atari.
 
 ## Непевне
 - (?) Поведінка обʼєктів — за GNU Robbo, який відтворює Atari з навмисними «розумними» змінами (ведмеді не кружляють, промінь гасне з гарматою, «?» не дає капсулу).
 - (?) Розмір планші Atari (16 клітин завширшки?) і що саме показує рядок стану в Atari-версії (життя, гвинти, ключі, патрони).
-- (?) Чи вбиває силове поле при дотику, чи лише блокує — довідка каже «seriously bad», код не позначає його як «killing».
+- (?) Чи працює силове поле оригіналу Atari точно так само, як рухомий сегмент BARRIER у GNU Robbo.
 - (?) Скільки гвинтів треба: у файлі рівня — окреме число, не обовʼязково всі на планші.

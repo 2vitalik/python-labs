@@ -24,7 +24,7 @@ links:
   - {kind: play, url: "https://avorobey.github.io/jelly/", best: true, note: "HTML5-версія за оригінальними рівнями"}
 stage: v1
 coverage: 75
-mechanics: [cell-click, gravity-fall, stick-together, tile-merge, multi-cell-size, impassable-cells, completion-detection, sequential-levels, level-select, save-progress, movement-animation, +undo-redo, +merge-into-body, +anchored-piece, +connectivity-goal]
+mechanics: [cell-click, gravity-fall, push-object, stick-together, tile-merge, multi-cell-size, impassable-cells, completion-detection, sequential-levels, level-select, save-progress, movement-animation, +undo-redo, +merge-into-body, +anchored-piece, +connectivity-goal]
 proposes: ["+trigger:input", "+trigger:after", "+cond:same", "+cond:free", "+cond:supported", "+effect:move", "+effect:fall", "+effect:merge", "+effect:attach", "+role:tile", "+feature:undo", "+card:connectivity-goal", "+axis:undo"]
 author: opus
 date: 2026-11-02
@@ -51,7 +51,8 @@ date: 2026-11-02
 | Порожнеча | — | — | желе падає крізь неї до опори |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(click, jelly, dir∈{left,right})` → ЯКЩО `free(cells_beside)` для всього тіла → ТО `move(jelly, dir)`; інакше `block`.
+- КОЛИ `input(click, jelly, dir∈{left,right})` → ЯКЩО `custom: «усі тіла на шляху зсуву мають куди посунутися»` → ТО `move(jelly, dir)`, `custom: «посунути зачеплені желе в тому самому напрямку»`; інакше `block`.
+- У браузерній версії перевірка охоплює весь ланцюг.
 - КОЛИ `after(move)` → ЯКЩО `not supported(body)` → ТО `fall(body)` до опори (тіла падають цілком, не поклітинно).
 - КОЛИ `adjacent(a, b)` (спільне ребро, не кут) → ЯКЩО `same(a, b, color)` і колір ≠ чорний → ТО `merge(a, b → body)` / `attach(a, b)` назавжди.
 - КОЛИ тіло, що стоїть на іншому, зсувають знизу → ТО верхнє **не їде** разом (нема «перенесення»), а падає, якщо втратило опору (Chavrimootoo та Youn).
@@ -88,7 +89,7 @@ date: 2026-11-02
 - Желе на стінах «заражає» нерухомістю — ☘️ як прапорець на тілі.
 
 ## Мапа на каталог
-- Є: `cell-click` ↔ клік по желе; `gravity-fall` ↔ падіння; `stick-together` ↔ злипання при контакті й спільний рух; `tile-merge` ↔ злиття однакових; `multi-cell-size` ↔ желе-форми; `impassable-cells` ↔ стіни; `completion-detection` ↔ перевірка «колір звʼязний»; `sequential-levels` + `level-select` + `save-progress`; `movement-animation`.
+- Є: `cell-click` ↔ клік по желе; `gravity-fall` ↔ падіння; `push-object` ↔ ланцюгове штовхання у браузерній версії; `stick-together` ↔ злипання при контакті й спільний рух; `tile-merge` ↔ злиття однакових; `multi-cell-size` ↔ желе-форми; `impassable-cells` ↔ стіни; `completion-detection` ↔ перевірка «колір звʼязний»; `sequential-levels` + `level-select` + `save-progress`; `movement-animation`.
 - **Нема** → пропозиції карток:
   - `+undo-redo` «Undo ходів у грі» · game-logic/flow · 🌳 (вже пропоновано з Parabox/Snakebird).
   - `+merge-into-body` «Злиття в одне багатоклітинне тіло назавжди» · entities/state · 🥉 · слот {by: color|value} — дитина `stick-together`.
@@ -111,6 +112,7 @@ date: 2026-11-02
 - [YouTube-канал Qrostar](https://www.youtube.com/channel/UCknBUJvp8CESgEp2pG5s-Dw) · ⭐ [гра в браузері](https://avorobey.github.io/jelly/).
 
 ## Непевне
+- (?) Точна відповідність ланцюгового штовхання у Windows-оригіналі поведінці HTML5-версії.
 - (?) Клавіші undo/restart у Windows.
 - (?) Наявність екрана вибору рівнів у Windows-версії.
 - (?) Поведінка желе, прикріпленого до стіни, при злитті (чи стає все тіло нерухомим) — логічно з «cannot move», але не перевірено.

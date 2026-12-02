@@ -73,7 +73,7 @@ date: 2026-11-09
 - КОЛИ `after(clear)` → ЯКЩО `custom: «великий каскад»` → ТО `spawn_at(monster, pile_top)` (?).
 - КОЛИ `custom: «велике комбо»` → ТО `spawn_at(star, field)`; КОЛИ `picked(player, star)` → ТО `set_state(player, invincible, dur)`.
 - КОЛИ `died(player)` → ТО `game_over`, `window(end-screen)`.
-- КОЛИ `counter(gems_total, >=, n)` → ТО `unlock(world)` — сума самоцвітів накопичується між забігами.
+- КОЛИ `custom: «сума самоцвітів, зібраних у цьому світі за всі забіги, досягла його порога»` → ТО `unlock(next_world)`.
 - Перемоги нема (виживання) · Поразка: смерть героя · Рахунок: n² за групу, уламки, самоцвіти, множник рівня.
 
 ## Керування і ввід
@@ -99,7 +99,7 @@ date: 2026-11-09
 - Аватар-платформер поверх клітинної купи: стояння на блоках, розчавлення падаючим — 🥉.
 - Пастки-«сміття», що знімаються лише через сусідній блок, — ☘️.
 - Рівень героя як шкала досвіду й буфер життів одночасно — ☘️.
-- Розблокування світів сумою самоцвітів між забігами — ☘️.
+- Розблокування наступного світу сумою самоцвітів із попереднього світу між забігами — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall`; `spawn-random-cell` ↔ випадкова колонка; `progress-acceleration`; `projectile-shot` + `shoot-forward`; `destructible-blocks`; `hp-damage` ↔ міцність групи; `environment-death` ↔ шипи дна; `touch-death` ↔ пастки; `item-pickup`, `drop-on-death` ↔ уламки й самоцвіти з блоків; `event-points`; `in-round-upgrades` ↔ рівень героя; `temporary-modes` ↔ зірка; `chase-player` ↔ самонавідні ракети; `explode-area` ↔ TNT; `level-unlock`, `level-select`, `character-select`, `achievements-window`, `leaderboard`, `simultaneous-versus`, `game-screen`, `end-screen`.

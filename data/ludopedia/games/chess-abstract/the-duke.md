@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://web.archive.org/web/20150417015759/http://www.catalystgamelabs.com/download/The%20Duke%20Rulebook%20Lo-Res_FINAL.pdf", note: "PDF правил Kickstarter-видання (24 с.): усі 8 іконок (Jump Slide, Dread, Defense), Enhanced Abilities, Dragon, Dynastic Dispute"}
   - {kind: other, url: "https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/The%20Duke.pdf", note: "PDF правил роздрібного видання ©2012 (16 с.): Fort не перестрибнути, Dark Rider на 5 Пікінерів"}
   - {kind: other, url: "https://rulespal.com/duke-lords-legacy/rulebook", note: "Duke: Lords' Legacy — пізніша гра на тому ж ядрі (не відкривав)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=the+duke+catalyst+game+labs+how+to+play", note: "пошук; як грати"}
+  - {kind: official, url: "https://store.catalystgamelabs.com/products/the-duke", note: "сторінка гри Catalyst Game Labs"}
 stage: v1
 coverage: 75
 mechanics: [piece-move-patterns, piece-capture, legal-move-highlight, selection-highlight, last-move-highlight, no-move-into-check, impassable-cells, hot-seat, turn-enforcement, ai-opponent, ai-minimax, cell-click, drag-drop-piece, hover-highlight, codex-window, match-setup, rule-variants, game-screen, main-menu, end-screen, help-window, state-as-data, unit-tests, +flip-every-move, +tile-bag-draw, +summon-adjacent, +capture-in-place, +king-capture-win, +command-move, +freeze-aura, +defense-direction, +neutral-monster-turn, +capture-the-flag, +draft-pick, +tile-draft-three-keep-one, +custom-piece-stickers, +move-or-build]
@@ -53,7 +53,7 @@ date: 2026-11-09
 | Mountain | static | 1 шт., випадкова клітина | не увійти, не перестрибнути; блокує Strike по лінії |
 | Fort | terrain | 1 шт., випадкова клітина | вхід Move/Slide; одна плитка; Strike по ній не діє; захищає від Dread |
 | Flag ×2 | pickup | — | несе плитка, що стала на нього; передається сусідній своїй |
-| Dragon (KS) | neutral | 2 боки: спокійний / розлючений | ходить сам між ходами гравців: бʼє, що може; розлютити — штовхнути Slide-ом |
+| Dragon (KS) | neutral | 2 боки: спокійний / розлючений | ходить сам між ходами гравців: бʼє, що може; можна розлютити поштовхом Slide або Jump Slide |
 
 Іконки сітки руху (усі, що описують правила; не всі є в базовій коробці):
 
@@ -88,7 +88,9 @@ date: 2026-11-09
 - Fort: КОЛИ `input(strike, tile, cell)` → ЯКЩО `occupied(cell, fort)` → ТО `block`; увійти — лише Move/Slide/Jump Slide; роздрібне видання: Fort не перестрибнути; KS: перестрибнути можна, стати Jump-ом — ні.
 - Flag: КОЛИ `enter(tile, flag)` → ТО `custom: «плитка несе прапор»`; КОЛИ `input(pass_flag, to_tile)` → ЯКЩО `adjacent(holder, to_tile)` (спільна сторона) → ТО `custom: «прапор переходить»`, `end_turn`.
 - Dragon (KS): КОЛИ `turn_end(any)` → ЯКЩО `custom: «Дракон може когось взяти»` → ТО `custom: «бере (кілька — випадково), бік і орієнтація не змінюються»`; на краю — лише розвертається.
-- Dragon: КОЛИ `input(slide, tile, dragon_cell)` → ТО `push(dragon)` на 1, `set_state(dragon, enraged)`, `choose(орієнтація)`; розлючений наступного проміжного ходу бʼє Strike-ом до 2 плиток, інакше `move(dragon, rng_dir)` з поворотом на 90°; після взяття — `clear_state(dragon, enraged)`.
+- Dragon: КОЛИ `custom: «спокійного Дракона штовхають Slide або Jump Slide на звичайну плитку»` → ТО `push(dragon)`, `custom: «захопити плитку й випадково повернути Дракона ліворуч або праворуч»`.
+- Dragon: КОЛИ `custom: «спокійного Дракона штовхають Slide або Jump Slide на вільну клітину»` → ТО `push(dragon)`, `set_state(dragon, enraged)`, `custom: «повернути до одного з гравців»`.
+- Розлючення витрачає найближчий проміжний хід Дракона. Після ходу суперника Дракон б’є Strike-ом до двох плиток. Якщо цілей нема, він робить випадковий дозволений Move, повертається на 90° і, якщо нікого не взяв рухом, знову перевіряє Strike. Після взяття повертається на спокійний бік.
 - Enhanced: Summon — `set_state(duke, other_side)`, `teleport(tile, adjacent_to_duke)`; Divination — `set_state(tile, start_side)`, `custom: «витягти 3, поставити 1, решту — у мішок або знищити»`; Escape — `custom: «пожертвувати сусідню свою»`, `teleport(tile, duke_start_square)`; Ransom — обмін полоненими.
 - Перемога: взяти Герцога · Поразка: свій Герцог узятий · Рахунок: нема (крім варіанта Counting Coup).
 
@@ -113,6 +115,7 @@ date: 2026-11-09
 - Розширення (Robin Hood, Musketeer, Arthurian Legends — згадані в правилах): нові плитки, Dread/Defense, Escape/Ransom.
 
 ## Варіації й родичі
+- У комплекті 2012 року 12 видів військ і Fort. У переліку KS додатково є Dragoon, Assassin, Longbowman, Duchess та Oracle, а серед плиток місцевості замість Fort зазначено Dragon.
 - Counting Coup: прапор кожного на краю; 1 очко за хід, що закінчився поруч із ворожим прапором (по стороні); 3 очки — перемога; Герцог не головний.
 - Trophy Hunters / Other Objective: прапор на домашньому краю суперника; принести ворожий прапор на свій край — перемога.
 - Dark Rider: 4 (KS) або 5 (роздріб) Пікінерів проти одного Лицаря; Пікінер на краю суперника замерзає; Лицар виграє, взявши 3.
@@ -155,10 +158,9 @@ date: 2026-11-09
 - [Wikipedia: The Duke](https://en.wikipedia.org/wiki/The_Duke_(board_game)) — 6×6, по 3 плитки на старті, Guard ≈ шах, terrain і чисті плитки, автори, Catalyst, нагороди.
 - [PDF правил Kickstarter-видання (архів)](https://web.archive.org/web/20150417015759/http://www.catalystgamelabs.com/download/The%20Duke%20Rulebook%20Lo-Res_FINAL.pdf) — 8 іконок з Jump Slide, Dread, Defense; приклад ходів Провидця/Драгуна/Ассасина; Enhanced Abilities (Summon, Divination, Escape, Ransom); Dragon; Trophy Hunters, Dark Rider, Dynastic Dispute; Customization Tiles.
 - [PDF правил роздрібного видання](https://cs.uwaterloo.ca/~dtompkin/archive/dtlib/base/The%20Duke.pdf) — ©2012; 12 видів, Mountain/Fort/2 Flags; Fort не перестрибнути; Dark Rider на 5 Пікінерів.
-- YouTube: пошук «the duke catalyst game labs how to play».
+- [The Duke у Catalyst Game Labs](https://store.catalystgamelabs.com/products/the-duke).
 
 ## Непевне
 - (?) Точні сітки руху кожної плитки (обидва боки) — лише на картинках правил (с. 15–16), текстом не бачив; у таблиці — тільки приклади з тексту правил.
 - (?) Що буде, якщо в гравця нема жодної легальної дії (усі ходи підставляють Герцога, мішок порожній чи Герцог оточений) — правила не кажуть; ймовірно, це поразка, як мат.
-- (?) Склад розходиться між виданнями: KS — +Dragoon, Assassin, Longbowman, Duchess, Oracle і Dragon замість Fort; роздріб — 12 видів, Fort. Записано обидва.
 - (?) Цифрові версії (застосунок, онлайн) — не перевірено; вікна описано як «(цифрова версія)».

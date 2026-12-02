@@ -17,7 +17,7 @@ platforms: [Wii U, Switch, 3DS]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Captain_Toad:_Treasure_Tracker", best: true, note: "діорами без стрибка, обертання камери, тач і гіроскоп, 2 HP, епізоди, Pixel Toad, порти, кооп, DLC"}
   - {kind: fandom, url: "https://www.mariowiki.com/Captain_Toad:_Treasure_Tracker", note: "керування й камера, предмети, 3 самоцвіти на рівень, бонус-ціль, обʼєкти й вороги, 79 рівнів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Captain+Toad+Treasure+Tracker+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/wii_u_6/captain_toad__treasure_tracker/ElectronicManual_WiiU_CaptainToadTreasureTracker_EN.pdf", note: "Nintendo, мануал Wii U: екрани, допомога, предмети й проходження"}
 stage: v1
 coverage: 55
 mechanics: [gravity-fall, ladder-climb, item-pickup, key-and-door, teleport-pair, button-toggle, carrier-platform, timed-despawn, destructible-blocks, projectile-shot, temporary-modes, touch-death, environment-death, player-death, respawn, enemy-patrol, chase-player, collect-all, reach-exit, extra-life-threshold, level-select, sequential-levels, world-map, time-bonus, game-screen, end-screen, pause-menu, player-camera, mode-indicator, +no-jump-avatar, +rotate-view-to-solve, +touch-move-platform, +freeze-when-watched, +bonus-objective, +hidden-object-hunt, +mirror-clone, +assist-after-deaths, +coop-pointer]
@@ -54,7 +54,7 @@ date: 2026-11-09
 | Ключ / Key Coin | pickup | 5 монет-ключів | ключ — Key Door; 5 Key Coin розблоковують Warp Box |
 | Super Gem | pickup | 3 на рівень | для 100 % |
 | Power Star | static | 1 на рівень | ціль рівня |
-| Assist Pluck Patch | container | після 5 смертей у рівні | дає гриб невразливості |
+| Assist Pluck Patch | container | після 5 втрат життя на ще не пройденому рівні з ворогами | дає гриб невразливості |
 | Donut Block | terrain | — | повільно падає під вагою |
 | Brick / Rock Block | object | міцність | ламаються (кирка, ріпа) |
 | P Panel | switch | група | усі натиснуті одночасно → Super Gem |
@@ -93,7 +93,7 @@ date: 2026-11-09
 - КОЛИ `contact(toad, key)` → ТО `pickup`; КОЛИ `contact(toad, key_door)` → ЯКЩО `has(toad, key)` → ТО `disappear_b`.
 - КОЛИ `counter(key_coins, =, 5)` → ТО `transform(warp_box_locked, warp_box)`.
 - КОЛИ `counter(coins, =, 100)` → ТО `lives(+1)`.
-- КОЛИ `counter(deaths_in_level, =, 5)` → ТО `spawn(assist_pluck_patch)`.
+- КОЛИ `counter(deaths_in_level, =, 5)` → ЯКЩО `custom: «курс ще не пройдено і на ньому є вороги»` → ТО `spawn(assist_pluck_patch)`.
 - КОЛИ `contact(toad, power_star)` → ТО `win`, `next_level`.
 - Перемога: Power Star. Поразка: 0 життів → кінець гри. Рахунок нема; фіксуються найбільше монет і час, 3 самоцвіти й бонус-ціль — для 100 %.
 
@@ -104,16 +104,16 @@ date: 2026-11-09
 - 3DS: стилус + два екрани, стерео-3D.
 
 ## Вікна, меню, HUD
-- `main-menu` → `level-select`: книга епізодів, сторінка = рівень з позначками 3 самоцвітів, бонус-цілі й рекордів (?).
-- `game-screen`: діорама + HUD: `lives`, монети, зібрані самоцвіти (?), стан Small/Super.
-- `pause-menu` (?) · `end-screen`: Power Star, підсумок самоцвітів і бонус-цілі.
+- `main-menu` → `level-select`: книга епізодів, сторінка показує самоцвіти рівня, найвищий збір монет і дату останньої гри; бонус-ціль відкривається після проходження.
+- `game-screen`: діорама + HUD: `lives`, монети, самоцвіти поточного рівня; розмір видно на самому герої.
+- `pause-menu` (+ на Wii U; продовжити, вийти з курсу або змінити керування камерою) · `end-screen`: Power Star, підсумок самоцвітів і бонус-цілі.
 - `custom-window`: «Хованки» з Pixel Toad — знайти піксельного Toad у рівні (з amiibo — за 10 с в оригіналі).
 - Переходи: книга → рівень → зірка → книга; після 1-го проходження відкривається бонус-ціль рівня.
 
 ## Фічі поза полем
-- Прогресія: 3 епізоди за складністю (18 / 18 / 28 рівнів) + бонус-епізод; рівні відкриваються послідовно, частина — за кількістю самоцвітів (?).
+- Прогресія: 3 епізоди за складністю (18 / 18 / 28 рівнів) + бонус-епізод; рівні відкриваються послідовно, для частини рівнів треба зібрати вказану кількість самоцвітів.
 - Бонус-ціль після першого проходження («без шкоди», «зібрати 70 монет»), опційний цільовий час.
-- Допомога: після 5 смертей у рівні — грядка з невразливістю.
+- Допомога: після 5 втрат життя на ще не пройденому рівні з ворогами — грядка з невразливістю.
 - amiibo: Pixel Toad, бонусні рівні Odyssey; DLC 2019 — 18 рівнів у 5 курсах; кооп на Switch.
 
 ## Варіації й родичі
@@ -128,7 +128,7 @@ date: 2026-11-09
 - Вороги з конусом огляду: помітив → погоня — 🥉.
 - Подвійна вишня: клон повторює ввід гравця — 🌳.
 - Плита-ліфт, що рушає, коли на ній N персонажів — ☘️.
-- Допомога після 5 смертей у рівні (assist-грядка) — ☘️.
+- Допомога після 5 втрат життя на непройденому рівні з ворогами (assist-грядка) — ☘️.
 
 ## Мапа на каталог
 - Є: `gravity-fall` · `ladder-climb` · `item-pickup` · `key-and-door` · `teleport-pair` (труби) · `button-toggle` (P Switch, Pull Switch) · `carrier-platform` (Turning Floor, ліфти) · `timed-despawn` (Donut Block) · `destructible-blocks` · `projectile-shot` (ріпа) · `temporary-modes` (кирка, невразливість) · `touch-death` · `environment-death` · `player-death` · `respawn` · `enemy-patrol` · `chase-player` · `collect-all` (самоцвіти) · `reach-exit` (зірка) · `extra-life-threshold` (100 монет) · `level-select` · `sequential-levels` · `world-map` (книга) · `time-bonus` (цільовий час) · `game-screen` · `end-screen` · `pause-menu` · `player-camera` · `mode-indicator`.
@@ -154,10 +154,10 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Captain Toad: Treasure Tracker](https://en.wikipedia.org/wiki/Captain_Toad:_Treasure_Tracker) — без стрибка, камера, тач/мікрофон/гіроскоп, 2 HP, епізоди, Pixel Toad, порти, кооп, DLC.
 - [Super Mario Wiki](https://www.mariowiki.com/Captain_Toad:_Treasure_Tracker) — керування й камера, повний список предметів, обʼєктів і ворогів, 3 самоцвіти, бонус-ціль, цільовий час, 79 рівнів, assist-грядка.
-- YouTube: пошук «Captain Toad Treasure Tracker gameplay».
+- [Nintendo: мануал Wii U](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/wii_u_6/captain_toad__treasure_tracker/ElectronicManual_WiiU_CaptainToadTreasureTracker_EN.pdf) — розділи 5–7, книга, HUD і умови допомоги.
 
 ## Непевне
-- (?) HUD і меню-книга — з памʼяті; як саме відкриваються бонус-рівні.
+- (?) Точний тригер появи разової бонусної сторінки Coins Galore. Мануал вказує, що вона інколи замінює сторінку вже зіграного курсу.
 - (?) «Конус огляду» Shy Guy — форма й дальність не вказані.
 - (?) Boo завмирає від погляду героя чи камери — у Mario-серії від героя; у діорамі — неперевірено.
 - (?) Чи смерть повертає до початку рівня чи до чекпойнта — Wikipedia: «рестарт рівня».

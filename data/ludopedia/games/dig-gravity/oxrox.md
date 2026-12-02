@@ -16,12 +16,11 @@ year: 2024
 platforms: [PC (Windows), macOS, Linux, Steam Deck]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/2866410/OxRox/", best: true, note: "опис: ремейк RoX (2001), детермінований Boulder Dash-геймплей, кооп двох Threshers з окремими рівнями й таблицями, редактор + Workshop"}
-  - {kind: official, url: "https://fatoxgames.eu/oxrox/", note: "сторінка FatOx Games: «opinionated remake», оригінальний набір RoX + нові й бонусні колекції, Workshop-таблиці"}
+  - {kind: official, url: "https://fatoxgames.eu/oxrox/", note: "геймплейний трейлер FatOx Games, «opinionated remake», оригінальний набір RoX + нові й бонусні колекції, Workshop-таблиці"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1839041357034062", note: "Co-op Update 1.1.0: локально / онлайн, кооп-редактор, мітки Solo / Co-op"}
   - {kind: other, url: "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1789580505380476", note: "патч 1.0.21: самознищення Esc, ґнати, павуки, генератриси, вибухи, що породжують unid-и"}
   - {kind: other, url: "https://veg.by/en/blog/2024/12/23/safrosoft-rox-portable", note: "про оригінал RoX: клон Boulder Dash і Supaplex, v1.3–1.4, 108 додаткових рівнів, Rox Editor"}
   - {kind: other, url: "https://homeoftheunderdogs.net/game.php?name=RoX", note: "огляд оригіналу: гібрид Sokoban і Boulder Dash, земля, нерухомі блоки, камені з гравітацією, «світні ядерні шматки» для збору"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=OxRox+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 45
 mechanics: [move-4dir, keyboard-controls, dig-terrain, gravity-fall, push-object, collect-quota, reach-exit, touch-death, player-death, projectile-shot, explode-area, button-toggle, temporary-modes, checkpoint, fog-of-war, in-game-editor, editor-palette, editor-playtest, editor-map-check, editor-window, level-exchange, leaderboard, replay, replay-window, online-multiplayer, lobby-window, controls-remap, game-settings, tutorial-window, +local-coop, +workshop-sharing, +shifting-gravity, +pressure-plate, +self-destruct, +collectible-secrets, +deterministic-physics, +validation-run, +linked-gates]
@@ -62,7 +61,7 @@ date: 2026-11-09
 | Падаючий бонус | pickup | — | падає як обʼєкт; дає невразливість (?) |
 | Чекпоінт | static | — | зберігає стан (гравітація, ворота) для відродження |
 | Секретний обʼєкт | pickup | — | відкриває секретну колекцію рівнів |
-| Ґнат, павук | enemy | — | поведінка (?) |
+| Ґнат, павук | enemy | золотий ґнат | якщо втеча золотого ґната унеможливила завершення рівня, з 1.1.13 гра повідомляє про це; інші взаємодії (?) |
 | Генератриса | spawner | — | породжує ворогів (?) |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -74,12 +73,12 @@ date: 2026-11-09
 - КОЛИ `contact(thresher, unid)` → ТО `pickup`, `counter(unids, +1)`.
 - КОЛИ `counter(unids, >=, quota)` → ТО `set_state(portal, open)`.
 - КОЛИ `contact(thresher, portal)` → ЯКЩО `state(portal, open)` → ТО `win`, `custom: «час рівня → таблиця рекордів»`.
-- КОЛИ `input(fire)` → ТО `spawn(missile)`; КОЛИ `contact(missile, object|missile)` → ТО `disappear_both`.
+- КОЛИ `input(fire)` → ТО `spawn(missile)`; КОЛИ `contact(missile, object|missile)` → ТО `custom: «знищити зустрічний об’єкт чи ракету; чи завжди зникає також ракета Thresher (?)»`.
 - КОЛИ `custom: «бомба вибухає»` → ТО `explode(area, into: empty|unid)`; КОЛИ `died(thresher)` → ТО `explode(area)` зі струсом камери.
 - КОЛИ `input(place_mine)` → ЯКЩО `custom: «під клітиною опора, над нею не падає обʼєкт»` → ТО `place(thresher, mine)` (?).
 - КОЛИ `enter(object|thresher, pressure_plate)` → ТО `set_state(pressure_gate, open)`; КОЛИ `leave(…)` → ТО `set_state(pressure_gate, closed)`; ЯКЩО `occupied(gate_cell, key)` → ТО `disappear(key)`.
 - КОЛИ `contact(thresher, gravity_switch)` → ТО `custom: «гравітація розвертається для всіх обʼєктів»`.
-- КОЛИ `picked(thresher, powerup)` → ТО `set_state(thresher, invulnerable, dur)`.
+- КОЛИ `picked(thresher, powerup)` → ТО `custom: «застосувати ефект бонуса; чи надає саме він невразливість (?)»`.
 - КОЛИ `enter(thresher, checkpoint)` → ТО `custom: «зберегти стан: гравітацію, ворота»`.
 - КОЛИ `input(self_destruct)` → ТО `explode(area)`, `restart` або відродження на чекпоінті.
 - Кооп: два Threshers на одному рівні; спільні перемога, поразка, рестарти (деталі — (?)).
@@ -145,9 +144,10 @@ date: 2026-11-09
 - Steam News (через `api.steampowered.com/ISteamNews`): патчі 1.0.12–1.1.9 — бомби, камені, міни, хмари, плити й ворота, ключі, перемикачі гравітації, портал, бонуси, чекпоінти, unid-и, ракети Thresher, ґнати / павуки / генератриси, самознищення, повтори, редактор; найповніші — [Co-op Update 1.1.0](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1839041357034062) і [1.0.21](https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1789580505380476).
 - [veg.by: Safrosoft RoX Portable](https://veg.by/en/blog/2024/12/23/safrosoft-rox-portable) — історія оригіналу, версії, Rox Editor.
 - [Home of the Underdogs: RoX](https://homeoftheunderdogs.net/game.php?name=RoX) — гібрид Sokoban і BD, елементи рівнів.
-- YouTube: пошук «OxRox gameplay».
+- Геймплейний трейлер вбудовано на сторінці [FatOx Games: OxRox](https://fatoxgames.eu/oxrox/).
 
 ## Непевне
+- (?) Який саме бонус дає невразливість і на скільки часу. Невразливий Thresher може підібрати падаючий бонус знизу.
 - (?) Поведінка ворогів (ґнат, павук, генератриса) і чи дотик вбиває; чи генератриса справді породжує ворогів.
 - (?) Коли вибухає бомба і яка площа вибуху; хто ставить міни (гравець?) і що вони роблять.
 - (?) Що роблять хмари і навіщо дві форми (кругла / квадратна — можливо, для скочування, як «круглі» обʼєкти BD).

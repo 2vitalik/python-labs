@@ -15,9 +15,9 @@ year: 1983
 platforms: [Apple II, Atari 8-bit, C64, VIC-20, PC, NES, arcade (Irem 1984), PC Engine, Steam (Legacy 2017)]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Lode_Runner", best: true, note: "правила копання, вартові, золото, редактор, усі версії"}
-  - {kind: play, url: "https://archive.org/details/arcade_ldrun", note: "Internet Arcade — аркадна версія Irem у браузері"}
+  - {kind: other, url: "https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/applications/misc/Broderbund_Lode_Runner_manual.pdf", note: "інструкція Apple II, очки, керування й редактор"}
   - {kind: other, url: "https://mocagh.org/broderbund/masksun-loderunner-loderunner-manual.pdf", note: "мануал Championship Lode Runner (правила як в оригіналі): клавіші, Ctrl-команди, очки, рекорди"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=lode+runner", note: "пошук; Lode Runner Legacy"}
+  - {kind: steam, url: "https://store.steampowered.com/app/628660/Lode_Runner_Legacy/", note: "Lode Runner Legacy"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=lode+runner+apple+ii+gameplay", note: "пошук; геймплей оригіналу"}
 stage: v2
 coverage: 75
@@ -60,23 +60,23 @@ date: 2026-11-02
 - КОЛИ `enter(guard, hole)` → ТО `set_state(guard, trapped)`; ЯКЩО `has(guard, gold)` → ТО `custom: «кидає злиток на клітину над ямою»`; через кілька тіків `custom: «вилазить угору»`, якщо яма ще не заросла.
 - КОЛИ `contact(runner, guard)` → ЯКЩО `custom: «бігун зверху на голові вартового»` → ТО вартовий — опора, можна пройти по головах застряглих (рух униз з голови — смерть); інакше `lose`.
 - КОЛИ `contact(guard, gold)` → ЯКЩО `not has(guard, gold)` → ТО `pickup` (злиток стає невидимим); `custom: «пізніше випадково кидає»` (?).
-- КОЛИ `contact(runner, gold)` → ТО `pickup`, `score(250)` (?), `counter(gold_left, -1)`.
+- КОЛИ `contact(runner, gold)` → ТО `pickup`, `score(250)`, `counter(gold_left, -1)`.
 - КОЛИ `input(ctrl_a)` → ТО `lives(-1)`, `restart` — вихід із безвиході (вартовий зі злитком застряг у глухому куті).
 - КОЛИ `counter(gold_left, ==, 0)` → ТО `reveal(hidden_ladders)`.
 - КОЛИ `reach(runner, top_edge)` → ЯКЩО `counter(gold_left, ==, 0)` → ТО `win`, `lives(+1)`, `next_level`.
 - КОЛИ `enter(a, trapdoor)` → ТО `fall(a)` — пастка не опора.
 - Копання з драбини чи перекладини: копаєш, спускаєшся на ряд, копаєш знову — «шахта» вниз; кілька шарів цегли вимагають широкого проходу.
 - Вартові: `chase-player` з простим евристичним вибором (не найкоротший шлях: на драбинах «відштовхуються»).
-- Поразка: дотик вартового або яма заросла над бігуном → життя −1, рівень з початку; 0 життів → кінець. Рахунок: золото, застряглий вартовий, загиблий вартовий, рівень (Championship: 500 / 100 / 100 / 2000; оригінал — 250 / 75 / 75 / 1500 (?)).
+- Поразка: дотик вартового або яма заросла над бігуном → життя −1, рівень з початку; 0 життів → кінець. Рахунок: золото, застряглий вартовий, загиблий вартовий, рівень (Championship: 500 / 100 / 100 / 2000; оригінал — 250 / 75 / 75 / 1500).
 
 ## Керування і ввід
 - Apple II: клавіатура (I/J/K/L — рух, U/O — копати ліворуч/праворуч) або джойстик (кнопка 0 — копати ліворуч, 1 — праворуч).
 - Ctrl-команди (Apple): Ctrl-A — здатися при безвиході, Ctrl-R — завершити гру, Ctrl-S — звук, Ctrl-J/K — джойстик/клавіатура, Ctrl-X/Y — інверсія осей, окремі клавіші — повільніше/швидше; Esc — заморозити гру.
-- Режим редактора: курсор по сітці + клавіша типу клітини (0–9) (?).
+- Режим редактора: курсор по сітці + клавіша типу клітини (1–9), 0 очищує.
 
 ## Вікна, меню, HUD
 - `splash-screen` / атракт: демо проходження рівнів.
-- `main-menu` (Apple II): Play · Edit (Game Generator) · вибір стартового рівня (?).
+- `main-menu` (Apple II): у демо Ctrl-E відкриває Game Generator; P у редакторі запускає вибраний рівень.
 - `game-screen` — поле + рядок унизу: `score`, `lives` («MEN»), `level-number`.
 - `editor-window` (Game Generator): та сама сітка + курсор; палітра типів клітин; збереження рівня на диск, тест-гра.
 - `leaderboard` — таблиця рекордів після game over, ім'я до 8 символів; Return показує її, Ctrl-C у демо — стирає.
@@ -84,7 +84,7 @@ date: 2026-11-02
 
 ## Фічі поза полем
 - `level-editor` — один із перших користувацьких редакторів у грі; рівні зберігаються на диск, `level-sharing` через дискети.
-- `levels-sequential` 150 рівнів + вибір стартового рівня (`level-select`) (?).
+- `levels-sequential` 150 рівнів + вибір стартового рівня (`level-select`) через редактор. Старт не з 001 виключає запис рекорду.
 - `speed-control` (швидкість гри), `sound-toggle`, `pause` (Esc), `remap-controls` (джойстик/клавіатура, інверсія осей, обмін кнопок копання).
 - Legacy (2017): режими, кооператив, редактор з публікацією.
 
@@ -126,14 +126,12 @@ date: 2026-11-02
 
 ## Джерела
 - ⭐ [Wikipedia: Lode Runner](https://en.wikipedia.org/wiki/Lode_Runner) — копання лише вбік, заростання ям, вартові з золотом і респавном угорі, опора на голові, редактор, 150 рівнів, усі версії.
-- [Internet Arcade: Lode Runner](https://archive.org/details/arcade_ldrun) — аркада Irem у браузері; підтвердження драбини після золота.
+- [Інструкція оригіналу для Apple II](https://mirrors.apple2.org.za/ftp.apple.asimov.net/documentation/applications/misc/Broderbund_Lode_Runner_manual.pdf) — очки, клавіші, редактор і вибір рівня.
 - [Мануал Championship Lode Runner](https://mocagh.org/broderbund/masksun-loderunner-loderunner-manual.pdf) — «правила як у Lode Runner»: 5 життів, драбина після золота, невидимий злиток у вартового, клавіші IJKL/U/O, Ctrl-команди, очки Championship, рекорди.
-- Steam: пошук «lode runner» — Lode Runner Legacy.
+- [Lode Runner Legacy у Steam](https://store.steampowered.com/app/628660/Lode_Runner_Legacy/).
 - YouTube: пошук «lode runner apple ii gameplay».
 
 ## Непевне
 - (?) Розмір поля оригіналу 28×16 — з памʼяті.
-- (?) Очки оригіналу 1983 (золото 250, вартовий 75 + 75, рівень 1500) — лише з пошукового підсумку про мануал Broderbund (PDF не відкрився); перевірені числа — з Championship (500/100/100/2000).
-- (?) Клавіші й Ctrl-команди перевірені за мануалом Championship; що в оригіналі 1983 вони ті самі — припущення (мануал каже «rules are the same»).
 - (?) Чи вартові кидають злиток випадково поза ямами — описи розходяться.
-- (?) Вибір стартового рівня в оригіналі; інструменти Legend Returns (Wikipedia: лише «enhanced graphics and tools»).
+- (?) Інструменти Legend Returns (Wikipedia: лише «enhanced graphics and tools»).

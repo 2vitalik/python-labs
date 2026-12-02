@@ -18,7 +18,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/3147300/Entwined_Time/", best: true, note: "безкоштовно (22.10.2024): два роботи з незалежними таймлайнами, 12+ розділів, Gain Insight, копіювання реплеїв, редактор і Community Puzzles"}
   - {kind: itch, url: "https://patashu.itch.io/entwined-time", note: "грати в браузері (HTML5) і збірки Win/Mac/Linux; Godot 3.5.3; перший реліз — квітень 2024"}
   - {kind: official, url: "https://github.com/Patashu/Entwined-Time", note: "увесь код: GameLogic.gd — гравітація, сила/вага, міцність, таймлайни, кольори часу, кристали; список ~200 плиток і розділів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Entwined+Time+Patashu+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://thinkygames.com/games/entwined-time/", note: "портали, незалежне перемотування й Gain Insight"}
 stage: v1
 coverage: 65
 mechanics: [move-4dir, move-by-input, keyboard-controls, party-switch, gravity-fall, ladder-climb, push-object, one-way-cell, impassable-cells, environment-death, destructible-blocks, reach-exit, all-on-targets, undo-redo, undo-unlimited, redo, restart-level, replay, replay-window, level-select, level-unlock, sequential-levels, in-game-editor, editor-playtest, controls-remap, settings-window, main-menu, game-screen, sound-effects, background-music, save-progress, +per-character-timeline, +meta-undo, +timeline-length-limit, +time-crystal, +time-colour, +strength-vs-weight, +jump-hang, +sticky-top, +break-and-rewind, +insight-level]
@@ -33,7 +33,7 @@ date: 2026-11-09
 Покрокова клітинна головоломка Patashu (вид збоку, з гравітацією). Гравець перемикається між двома роботами — важким **Heavy** (червоний) і легким **Light** (синій); у кожного **свій таймлайн**: власна кнопка «Rewind» скасовує всі події останнього ходу саме цього робота, а не останній хід гри. Отже можна, наприклад, штовхнути ящик Heavy, походити Light, а потім відмотати лише Heavy — ящик повернеться, а Light лишиться де був. Окремо є «мета-undo», що скасовує будь-який останній ввід. Мета — обидва роботи цілими на своїх порталах. Сотні пазлів у 12+ розділах, кожен додає елемент: шипи й вогонь, односторонні клітини, ящики різної ваги, кристали часу, кольори часу, фазові блоки, «загробне життя».
 
 ## Поле і час
-- Квадратна сітка, вид збоку; гравітація вниз (у пізніх розділах — плитки зміни гравітації). Рівень — один екран; код обмежує поле ~21×10 клітин (?).
+- Квадратна сітка, вид збоку; гравітація вниз (у пізніх розділах — плитки зміни гравітації). У GameLogic.gd задано `map_x_max_max = 21` та `map_y_max_max = 10`. Чи це також межа розмірів завантажуваного рівня — (?).
 - Клітина має шари терену (кілька плиток одночасно) плюс актори: роботи, ящики, кристали, годинники, валуни.
 - Хід = один ввід обраного робота або одна відмотка. Після ходу «йде час» для сутностей, чий **колір часу** це дозволяє: падіння, вогонь, тік годинника.
 - Два таймлайни показано зліва (Heavy) і справа (Light) смугами клітинок-ходів; рівень може обмежити довжину таймлайна.
@@ -63,7 +63,7 @@ date: 2026-11-09
 | Годинник-зозуля | object | лічильник ходів | доходить до 0 — поразка |
 | Скло (звичайне, зелене, тріснуте) | object | — | розбивається при падінні Heavy / поштовху |
 | Плитки «No Undo» / «One Undo» / «No Retro» | terrain | — | забороняють або обмежують відмотку робота, що на них стоїть |
-| Пізні елементи | — | — | фазові стіни й блискавки, дошки й діри, бустер, схили, валун з імпульсом, «nudge», вентилятор, бампер, бомба, павутина, туман, ремонтна станція, зомбі-плитка, міміки, зміна гравітації — (лише перелік з коду) |
+| Пізні елементи | — | — | фазові стіни й блискавки, дошки й діри, бустер, схили, валун з імпульсом, «nudge», вентилятор, бампер, бомба, павутина, туман, ремонтна станція, зомбі-плитка, міміки, зміна гравітації. Розділ D вводить валуни. Для користувацьких пазлів автор уточнює, що валун набирає імпульс при русі з горизонтальною складовою; інші назви наведено без повного розбору дії |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 Рух і гравітація:
@@ -171,11 +171,11 @@ date: 2026-11-09
 - ⭐ [Steam: Entwined Time](https://store.steampowered.com/app/3147300/Entwined_Time/) — ядро («own timelines that can independently record and rewind actions»), 12+ розділів, реплеї, Gain Insight, редактор, Community Puzzles; безкоштовно, 22.10.2024.
 - [itch.io: Entwined Time](https://patashu.itch.io/entwined-time) — гра в браузері, платформи, Godot 3.5.3, devlog «1st Releaseiversary» (14.04.2025).
 - [GitHub: Patashu/Entwined-Time](https://github.com/Patashu/Entwined-Time) — `GameLogic.gd` (переліки Tiles, Strength/Heaviness/Durability, `strength_check`, `time_passes`, `character_undo`, `check_won`, коментар про кольори часу, назви розділів, тексти навчання), `project.godot` (клавіші), сцени меню й налаштувань.
-- YouTube: пошук «Entwined Time Patashu gameplay».
+- [Thinky Games](https://thinkygames.com/games/entwined-time/) — рух і незалежні таймлайни обох роботів.
 
 ## Непевне
-- (?) Розмір поля ~21×10 — з коду (`map_x_max_max`), можливий скрол у великих рівнях.
+- (?) Чи 21×10 обмежує розмір самого рівня або лише відображення. Біля змінних у коді прокрутку й масштабування позначено як TODO.
 - (?) Точна дія зеленого кристала («додати хід» чи «розблокувати замкнений») залежить від стану таймлайна — у коді обидві гілки.
-- (?) Перелік пізніх елементів (фазові блоки, бустери, схили, валуни, міміки, гравітація) — лише з назв плиток і розділів; поведінку не перевірено.
+- (?) Перелік пізніх елементів (фазові блоки, бустери, схили, міміки, гравітація) — лише з назв плиток і розділів; поведінку не перевірено.
 - (?) Розділи після «Victory Lap» («Voices from the Void», WIP-розділи) і фанатські набори — які з них входять у Steam-версію, не перевірено.
 - (?) «Light зависає на хід перед падінням» — з коду (`floats`, коментар «Light floats gracefully downwards»); у грі може виглядати як повільне падіння.

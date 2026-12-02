@@ -15,11 +15,10 @@ axes:
 year: 2026
 platforms: [web]
 links:
-  - {kind: itch, url: "https://programersi.itch.io/patternsight", best: true, note: "грати в браузері; опис: патерни Life як ферми, стіни, істоти, снаряди; режими Settle / Rival / Trio / Sandbox"}
+  - {kind: play, url: "https://programersi.itch.io/patternsight", best: true, note: "грати в браузері; опис: патерни Life як ферми, стіни, істоти, снаряди; режими Settle / Rival / Trio / Sandbox"}
   - {kind: other, url: "https://programersi.itch.io/patternsight/devlog/1610731/settle-a-world-made-of-conways-life-win-by-seeing-what-it-becomes", note: "девлог 2026-07-31: ресурси, мета — 8 гравців на одній дошці"}
-  - {kind: play, url: "https://html-classic.itch.zone/html/17732424-2264560/index.html", note: "HTML5-збірка; у ній вбудована вікі гри (Basics / Mechanics / Life forms / Settings)"}
+  - {kind: other, url: "https://html-classic.itch.zone/html/17732424-2264560/index.html", note: "HTML5-збірка; у ній вбудована вікі гри (Basics / Mechanics / Life forms / Settings)"}
   - {kind: other, url: "https://itch.io/t/6768896/nice-niche-more-please", note: "відгук гравця і відповідь розробника"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Patternsight+game+of+life+strategy", note: "пошук; геймплей"}
 stage: v1
 coverage: 60
 mechanics: [cell-click, hover-highlight, cursor-place, piece-rotate-flip, keyboard-controls, game-loop, game-pause, round-currency, spawner-entity, wrap-edges, ai-opponent, realtime-ai, online-multiplayer, lobby-window, mode-select, help-window, codex-window, game-screen, settings-window, achievements-window, end-screen, stats-window, code-editor-window, message-log, objective-text, status-panel, field-scaling, player-camera, replay, share-result, seed-share, state-as-data, +cellular-automaton-rule, +pattern-library, +territory-capture, +territory-by-presence, +pattern-as-unit, +death-yield-mining, +taming-by-territory, +bot-scripting]
@@ -31,7 +30,7 @@ date: 2026-11-09
 # Patternsight — стратегія на території, де вся біологія — Life B3/S23: став патерни як будівлі й істот, клейми землю, стріляй глайдерами
 
 ## Суть
-Інопланетний світ, що вже живе за правилом Конвея (B3/S23): дикі осцилятори дрейфують, на мапі камені й рудні жили. Гравець-поселенець з палітри ставить **патерни Life** як будівлі й юнітів: натюрморти — стіни й «ферми», осцилятори — робоча сила, що заробляє й клеймить землю, глайдери й кораблі — розвідка і снаряди, гармати-«фабрики» — турелі, матусалеми — «бомби». Кожен патерн має ціну в біомасі, відбиток і стадію відкриття; мета — тримати заданий відсоток світу проти AI-поселень. Головна навичка, за назвою гри, — «бачити наперед», у що перетвориться конфігурація.
+Інопланетний світ, що вже живе за правилом Конвея (B3/S23): дикі осцилятори періодично повторюють свої фази на місці, на мапі камені й рудні жили. Гравець-поселенець з палітри ставить **патерни Life** як будівлі й юнітів: натюрморти — стіни й «ферми», осцилятори — робоча сила, що заробляє й клеймить землю, глайдери й кораблі — розвідка і снаряди, гармати-«фабрики» — турелі, матусалеми — «бомби». Кожен патерн має ціну в біомасі, відбиток і стадію відкриття; мета — тримати заданий відсоток світу проти AI-поселень. Головна навичка, за назвою гри, — «бачити наперед», у що перетвориться конфігурація.
 
 ## Поле і час
 - Квадратна сітка, сусідство Мура-8, правило B3/S23 (у налаштуваннях можна інше правило — «експериментально», застосовується після рестарту).
@@ -102,7 +101,7 @@ date: 2026-11-09
 - `code-editor-window` (Bot Lab): Run / Save / New / My Bots / Examples / Reference / Fork, журнал бота по тіках.
 
 ## Фічі поза полем
-- Режими: `mode-classic` (Settle — проти дикої екосистеми), `mode-versus` проти AI (Rival — один бот, Trio — троє), `mode-sandbox` (безмежні ресурси, усі патерни), мультиплеєр (рання стадія, детермінований через релей), Bot Lab (у веб-збірці — «Available in the local build for now»).
+- Режими: `mode-classic` (Settle — проти дикої екосистеми), `mode-versus` проти AI (Rival — один бот, Trio — троє), `mode-sandbox` (безмежні ресурси, усі патерни), мультиплеєр запланований розробником, Bot Lab (у веб-збірці — «Available in the local build for now»).
 - Прогресія в партії — 5 стадій Growth за біомасу й залізо; поза партією — виклики з наборами-обмеженнями і трофеї.
 - `replay` + `share-code` (посилання на повтор), `export-import` партії, `autosave` записів, `seed-input` у налаштуваннях партії.
 - `custom-rules` (правило B/S, тор / стіни, розмір), `speed-control`, `step-mode`, `tutorial` (інтерактивна вікі), `sound-toggle` / `music-toggle`, `animation-toggle`-подібні перемикачі ефектів.

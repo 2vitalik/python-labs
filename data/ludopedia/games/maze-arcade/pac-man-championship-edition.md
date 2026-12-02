@@ -19,7 +19,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Pac-Man_Championship_Edition_DX", note: "DX 2010: сплячі привиди, потяг, бомби, slow-motion, режими, DX+"}
   - {kind: steam, url: "https://store.steampowered.com/app/236450/PACMAN_Championship_Edition_DX/", note: "DX+ на PC: режими, налаштування, лідерборди, DLC-курси"}
   - {kind: steam, url: "https://store.steampowered.com/app/441380/PACMAN_CHAMPIONSHIP_EDITION_2/", note: "наступник CE 2 (2016)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=pac-man+championship+edition+dx+gameplay", note: "пошук; геймплей DX"}
+  - {kind: other, url: "https://www.gamespot.com/reviews/pac-man-championship-edition-dx/1900-6284336/", note: "огляд DX: бомба, множник і незалежний таймер"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, move-auto, item-pickup, touch-death, temporary-modes, spawn-points, respawn, body-queue, chase-player, speed-per-type, event-points, combo-multiplier, extra-life-threshold, progress-acceleration, time-out, inventory-items, collect-quota, score-records, leaderboard, replay, mode-select, game-settings, theme-select, difficulty-levels, achievements-window, game-screen, end-screen, sound-effects, background-music, +half-maze-refresh, +sleeping-enemy, +ghost-train, +near-miss-slowmo, +panic-bomb, +score-driven-speed, +speed-drop-on-death, +score-attack-timer]
@@ -31,7 +31,7 @@ date: 2026-11-09
 # Pac-Man Championship Edition / DX — Pac-Man на час: половинки лабіринту оновлюються, привиди збираються в потяг
 
 ## Суть
-Класичний Pac-Man, перебудований під score attack: рівнів нема, є 5 або 10 хвилин і один рахунок. Лабіринт поділено на дві половини: зʼїв усі точки однієї — на другій зʼявляється фрукт, а зʼїв фрукт — очищена половина заповнюється новим візерунком точок. Швидкість гри росте разом із рахунком і падає після смерті, тож гра сама підлаштовує темп під гравця. DX (2010) додав сплячих привидів, які прокидаються, коли повз них проїхати, і чіпляються за Пекменом «потягом», а також бомби й уповільнення часу при майже-зіткненні.
+Класичний Pac-Man, перебудований під score attack: рівнів нема, є 5 або 10 хвилин і один рахунок. Лабіринт поділено на дві половини: зʼїв усі точки однієї — на другій зʼявляється фрукт, а зʼїв фрукт — на очищеній половині змінюються стіни й з’являються нові точки. Швидкість гри росте разом із рахунком і падає після смерті, тож гра сама підлаштовує темп під гравця. DX (2010) додав сплячих привидів, які прокидаються, коли повз них проїхати, і чіпляються за Пекменом «потягом», а також бомби й уповільнення часу при майже-зіткненні.
 
 ## Поле і час
 - Квадратна сітка-лабіринт у стилі оригіналу, тунелі по краях; поле розділене на ліву і праву половини, кожна з власним набором точок.
@@ -62,7 +62,7 @@ date: 2026-11-09
 - КОЛИ `edge(pacman)` → ТО `wrap(pacman)` (тунель).
 - КОЛИ `contact(pacman, dot)` → ТО `pickup`, `score(dot_value)`, `counter(half_dots, -1)`.
 - КОЛИ `counter(half_dots, ==, 0)` → ТО `spawn_at(fruit, other_half)`.
-- КОЛИ `contact(pacman, fruit)` → ТО `pickup`, `score(fruit_value)`, `custom: «очищена половина заповнюється новим візерунком точок»`.
+- КОЛИ `contact(pacman, fruit)` → ТО `pickup`, `score(fruit_value)`, `custom: «на очищеній половині змінюються стіни й з’являються нові точки»`.
 - КОЛИ `contact(pacman, energizer)` → ТО `pickup`, `set_state(ghosts, frightened, T)`; ЯКЩО `state(pacman, powered)` → ТО `timer(+T)`, `custom: «ціна наступного привида не скидається»`.
 - КОЛИ `contact(pacman, ghost)` → ЯКЩО `state(ghost, frightened)` → ТО `score(ghost_value)`, `combo(+1)`, `transform(eyes)`; інакше `lives(-1)`.
 - КОЛИ `contact(eyes, ghost_house)` → ТО `respawn(ghost, ghost_house)` у звичайному стані.
@@ -74,8 +74,8 @@ date: 2026-11-09
 - DX: КОЛИ `state_on(ghost, near_pacman)` → ТО `custom: «звичайний привид забарвлюється веселкою і може стати в потяг»`.
 - DX: КОЛИ `contact(pacman, train)` → ЯКЩО `state(train, frightened)` → ТО `custom: «привиди потяга зʼїдаються підряд, ціна росте з кожним»`, `combo(+1)` за кожного.
 - DX: КОЛИ `contact(pacman, ghost_with_pellet)` → ЯКЩО `state(ghost, frightened)` → ТО `timer(+T)` (продовжити frightened).
-- DX: КОЛИ `in_range(ghost, pacman, near)` → ЯКЩО `not state(ghost, frightened)` → ТО `custom: «короткочасне уповільнення часу, щоб ухилитись»`.
-- DX: КОЛИ `input(bomb)` → ЯКЩО `has(pacman, bomb)` → ТО `take(pacman, bomb)`, `respawn(ghosts, ghost_house)`, `speed(all, -k)`, `multiplier(×dot↓)`.
+- DX: КОЛИ `in_range(ghost, pacman, near)` → ЯКЩО `not state(ghost, frightened)` → ТО `custom: «рух Пекмена та привидів тимчасово сповільнюється; таймер завдання йде у звичайному темпі»`.
+- DX: КОЛИ `input(bomb)` → ЯКЩО `has(pacman, bomb)` → ТО `take(pacman, bomb)`, `respawn(ghosts, ghost_house)`, `speed(all, -k)`, `custom: «множник очок за точки ділиться навпіл»`.
 - DX Time Trial: КОЛИ `counter(fruit_eaten, ==, quota)` → ТО `win`, `timer(stop)` → результат = час.
 - DX Ghost Combo: `custom: «мета — якнайдовше тримати frightened і зʼїсти якнайбільше привидів»`.
 - Перемога: нема (score attack) · Поразка: вичерпано час або життя · Рахунок: точки, фрукти, привиди (ланцюги в потягах — головне джерело очок у DX).
@@ -118,7 +118,7 @@ date: 2026-11-09
 - Дві половини поля з окремими лічильниками: очистив одну → бонус на іншій → регенерація першої — 🥉: стан «зони» і генерація візерунка точок.
 - Потяг привидів: прокинутий привид іде слідом за Пекменом по його шляху (черга позицій, як тіло змійки) — 🥉, картка `body-queue` у новому ролі.
 - Динамічна складність: швидкість = f(рахунок), смерть відкочує — 🌳, проста формула з великим ефектом.
-- Slow-motion при майже-зіткненні: глобальний множник часу, коли ворог у радіусі — 🥉 (окремий «часовий» шар над тіком).
+- Slow-motion при майже-зіткненні: множник швидкості руху, коли ворог у радіусі; таймер курсу йде незалежно — 🥉 (окремий «часовий» шар над тіком).
 - Бомба як «паніка-кнопка» з ціною (швидкість, множник) — 🌳.
 - Ланцюг зʼїдених привидів із зростаючою ціною й продовженням режиму — 🌳.
 - Score attack на таймері замість рівнів — ☘️.
@@ -136,7 +136,7 @@ date: 2026-11-09
   - `+score-attack-timer` «Забіг на фіксований час» · game-logic/lose · ☘️ (поруч `time-out`).
 
 ## Пропозиції до словників
-- `+effect:time_scale` — глобальний множник часу гри на N тіків (slow-motion DX); не `speed`, бо міняється темп усього світу, а не однієї сутності.
+- `+effect:time_scale` — множник часу руху Пекмена й привидів на N тіків (slow-motion DX); таймер курсу зберігає свій темп.
 - `+effect:regen_region` — заповнити зону новим набором предметів/клітин (половина лабіринту CE).
 - `+trigger:near_miss` — ворог пройшов у радіусі r без зіткнення (DX slow-mo; бонуси «впритул» в аркадах).
 - `+role:follower` — ворог/союзник, що повторює шлях за ведучим (потяг привидів).
@@ -149,10 +149,10 @@ date: 2026-11-09
 - [Wikipedia: Pac-Man Championship Edition DX](https://en.wikipedia.org/wiki/Pac-Man_Championship_Edition_DX) — сплячі привиди, Ghost Train, привиди з пелетами, slow-motion, бомби, 9 курсів, режими, ранги, повтори, DX+.
 - [Steam: PAC-MAN Championship Edition DX+](https://store.steampowered.com/app/236450/PACMAN_Championship_Edition_DX/) — 5 режимів, 7 лабіринтів, налаштування складності/музики/персонажів/візуалу, лідерборди.
 - [Steam: PAC-MAN Championship Edition 2](https://store.steampowered.com/app/441380/PACMAN_CHAMPIONSHIP_EDITION_2/) — наступник.
-- YouTube: пошук «pac-man championship edition dx gameplay».
+- [GameSpot: Championship Edition DX](https://www.gamespot.com/reviews/pac-man-championship-edition-dx/1900-6284336/) — правила DX.
 
 ## Непевне
-- (?) Точний порядок «яка половина оновлюється» — Wikipedia CE каже «новий лабіринт на іншій половині» відносно фрукта, тобто на очищеній; візерунки, ймовірно, наперед задані послідовністю курсу (тому `random: none`).
+- (?) Чи наперед задано послідовність візерунків для кожного курсу (`random: none`).
 - (?) Потяг: щоб зʼїсти потяг, треба почати з ведучого, інакше Пекмен відскакує; бомба знижує швидкість «до 10 рівнів» — з пошукових сніпетів (TV Tropes, Pac-Man Wiki), сторінки не відкрились (403/402).
 - (?) Чи нараховуються нові бомби за очки і скільки їх на старті; чи бомба автоматична в легкій складності.
 - (?) Ціни точок, фруктів, привидів у потязі; поріг рангів швидкості — у джерелах нема.

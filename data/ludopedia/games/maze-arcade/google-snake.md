@@ -12,7 +12,7 @@ axes:
   info: full
   random: runtime
   goal: score
-year: null
+year: 2017
 platforms: [web, mobile]
 links:
   - {kind: other, url: "https://snakegame.net/how-to-play-google-snake", best: true, note: "фан-гайд: опис кожного режиму (Wall, Portal, Cheese, No Borders, Twin, Winged, Yin Yang, Key, Sokoban, Poison, Dimension, Minesweeper, Statue, Light, Peace, Blender), розміри поля, швидкості, клавіші"}
@@ -45,7 +45,7 @@ date: 2026-11-09
 | Голова змійки | player | напрям, швидкість | щотік крок; зіткнення з тілом/краєм — кінець (Classic) |
 | Тіло | object | довжина | черга сегментів; Cheese — частина сегментів невидима й прохідна |
 | Яблуко / фрукт | pickup | — | +1 довжина, нове зʼявляється у вільній клітині |
-| Стіна (Wall) | static | — | зʼявляється після кожної їжі; дотик — кінець |
+| Стіна (Wall) | static | — | може з’явитися після непарного за рахунком яблука; дотик — кінець |
 | Яблуко-портал (Portal) | pickup | пара | зʼївши одне, голова виходить з іншого |
 | Летюче яблуко (Winged) | pickup | напрям | рухається полем, відбивається від країв і тіла |
 | Друга змійка (Yin Yang) | player | протилежний колір | рухається дзеркально до першої; зіткнення — кінець |
@@ -63,7 +63,7 @@ date: 2026-11-09
 - КОЛИ `contact(head, body)` → ЯКЩО `not mode(peace)` → ТО `lose`.
 - КОЛИ `edge(head)` → ЯКЩО `mode(borderless)` або `mode(peace)` → ТО `wrap(head)`; інакше `lose`.
 - КОЛИ `counter(apples, ==, target)` або `custom: «зʼїдено всі можливі яблука»` → ТО `win`.
-- Wall: КОЛИ `picked(snake, apple)` → ЯКЩО `mode(wall)` → ТО `spawn_at(wall, random_free)`; КОЛИ `contact(head, wall)` → ТО `lose`.
+- Wall: КОЛИ `picked(snake, apple)` → ЯКЩО `mode(wall)` і `custom: «кількість з’їдених яблук непарна й знайдено дозволену клітину»` → ТО `spawn_at(wall, cell)`; КОЛИ `contact(head, wall)` → ТО `lose`.
 - Portal: КОЛИ `contact(head, portal_apple)` → ТО `teleport(head, paired_apple)`; КОЛИ `custom: «нова пара порталів не вміщується»` → ТО `game_over`.
 - Cheese: КОЛИ `contact(head, body)` → ЯКЩО `state(segment, invisible)` → ТО `custom: «прохід крізь сегмент»`.
 - Twin: КОЛИ `picked(snake, apple)` → ЯКЩО `mode(twin)` → ТО `swap(head, tail)`, `face(head, reverse)`.
@@ -120,7 +120,7 @@ date: 2026-11-09
 ## Мапа на каталог
 - Є: `move-auto` + `body-queue` + `self-collision`; `touch-death` + `player-death`; `spawn-random-cell` + `item-pickup`; `impassable-cells` ↔ Wall/Statue; `wrap-edges` ↔ No Borders/Peace; `teleport-pair` ↔ Portal; `push-object` ↔ Sokoban; `key-and-door` + `hidden-under-block` ↔ Key; `random-walk` ↔ Poison; `fog-of-war` ↔ Light; `collect-quota` / `collect-all` ↔ цілі 25…All; `rule-variants` ↔ Blender; `field-size-picker`, `game-settings`, `settings-window`; `daily-puzzle`; `keyboard-controls`, `swipe-gestures`.
 - **Нема** → пропозиції карток:
-  - `+eat-spawns-wall` «Кожна їжа ставить стіну» · entities/spawn · ☘️.
+  - `+eat-spawns-wall` «Після непарного яблука може з’явитися стіна» · entities/spawn · ☘️.
   - `+body-gaps-passable` «Тіло з прохідними дірками» · entities/legality · 🌳.
   - `+head-tail-swap` «Голова й хвіст міняються, рух розвертається» · entities/move · ☘️.
   - `+moving-food` «Їжа рухається і відбивається» · entities/move · ☘️.
@@ -148,7 +148,6 @@ date: 2026-11-09
 - YouTube: пошук «Google Snake modes».
 
 ## Непевне
-- (?) Рік запуску гри в пошуку Google — у відкритих джерелах не знайдено (у шапці `year: null`).
 - (?) Режими Shield, Arrow, Hotdog, Magnet, Gate, Bridge названі в переліку Tycoon Story, але опису їхньої дії не знайдено; Magnet/Shield з інших змійок (притягує їжу / переживає удар) — не підтверджено для Google.
 - (?) Кількість яблук Dice, Bomb, Tally — лише назви з коротким «змінна кількість»; деталі невідомі.
 - (?) Назви швидкостей розходяться між джерелами (Snake/Rabbit/Turtle проти Slow/Normal/Fast; ще одне — Cheetah).

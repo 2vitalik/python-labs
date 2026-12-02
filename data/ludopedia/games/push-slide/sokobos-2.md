@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3422180&count=20&maxlength=0", note: "новини Steam: патчі 1.0.1–1.0.3 (рівні Bridges 4 і 10, крижаний блок над затопленим каменем), геймпад і мови в демо"}
   - {kind: other, url: "https://3rd-strike.com/sokobos-2-review/", note: "огляд: 65 пазлів кампанії, ящик штовхають і зсередини, лід ковзає і в воді стає тимчасовим шляхом, течія несе вази, не валуни, плити тримають ворота"}
   - {kind: other, url: "https://ladiesgamers.com/sokobos-2-review/", note: "огляд: нелінійна мапа з гілками, після гілки — рівень із золотим уламком"}
-  - {kind: other, url: "https://www.gamingcouchpotato.co.uk/search/label/Sokobos%202", note: "огляд: одні обʼєкти тонуть, інші пливуть, мости з них — одноразові"}
+  - {kind: other, url: "https://www.gamingcouchpotato.co.uk/2025/08/review-sokobos-2-2025-video-game-on-pc.html", note: "огляд: одні обʼєкти тонуть, інші пливуть, мости з них — одноразові"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=Sokobos+2+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 65
@@ -64,7 +64,7 @@ Martin Games (Godot), сиквел Sokobos: менші, сфокусовані �
 - КОЛИ `input(dir)` → ЯКЩО `free(next)` → ТО `move(hero, dir)`.
 - КОЛИ `contact(hero, vase|stone|ice)` → ЯКЩО `free(cell_behind)` → ТО `push`; інакше `block` (?) — ряд, схоже, не штовхається.
 - КОЛИ `contact(hero, vase)` → ЯКЩО `occupied(cell_behind, cart)` → ТО `push` — ваза заїжджає у візок і стає пасажиром.
-- КОЛИ `contact(hero, cart)` → ЯКЩО `custom: «усі клітини перед візком вільні»` → ТО `push`, `carry(cart, passengers)` — візок їде на клітину разом з усім усередині.
+- КОЛИ `contact(hero, cart)` → ЯКЩО `custom: «попереду візка є місце і його можна зрушити з поточним вантажем»` → ТО `push`, `carry(cart, passengers)` — візок їде на клітину разом з усім усередині.
 - КОЛИ `input(dir)` → ЯКЩО `state(hero, in_cart)` and `custom: «герой впирається в борт»` → ТО `move(cart, dir)`, `carry(cart, passengers)` — штовхання зсередини везе й героя.
 - КОЛИ `enter(stone, water)` → ТО `set_cell(water, sunk_stone)` — затоплений камінь: по ньому ходять і на нього кладуть інше.
 - КОЛИ `enter(vase, water)` → ТО `set_state(vase, floating)`.
@@ -73,11 +73,12 @@ Martin Games (Godot), сиквел Sokobos: менші, сфокусовані �
 - КОЛИ `enter(ice, water)` → ТО `transform(ice, floe)` — тимчасовий плаский шлях; (?) згодом тане (`disappear`).
 - КОЛИ `enter(any, plate)` → ТО `set_state(linked_gates, open)`.
 - КОЛИ `leave(any, plate)` → ТО `set_state(linked_gates, closed)`.
-- КОЛИ `custom: «ваза розбита (вибух)»` → ТО `set_state(hero, crying)` — рівень не пройти, лише undo.
-- КОЛИ `all_on(vase, cart)` → ТО `win`, `next_level` — герой радіє, назад на мапу.
+- КОЛИ `custom: «ваза розбита (вибух)»` → ТО `set_state(hero, crying)`.
+- Після втрати потрібної вази можна скасувати хід або перезапустити рівень.
+- КОЛИ `all_on(vase, cart)` → ТО `win`, `window(map-window)`.
 - КОЛИ `input(undo)` → ТО `undo`.
 - КОЛИ `input(restart)` → ТО `restart`.
-- Перемога: усі вази (чи золотий уламок) у візку. · Поразка: формально нема — розбита ваза чи глухий кут лише просять undo. · Рахунок: лічильник ходів «Moves N» без оцінки.
+- Перемога: усі вази (чи золотий уламок) у візку. · Поразка: формально нема — після втрати вази або в глухому куті доступні скасування та перезапуск. · Рахунок: лічильник ходів «Moves N» без оцінки.
 
 ## Керування і ввід
 - Стрілки — рух; undo — клавіша Y/Z (обидві, під різні розкладки) або кнопка внизу ліворуч; рестарт — клавіша й кнопка на HUD.
@@ -139,7 +140,7 @@ Martin Games (Godot), сиквел Sokobos: менші, сфокусовані �
 - ⭐ [itch.io: Sokobos 2 Demo](https://martin-games.itch.io/sokobos-2-demo) — гра в браузері; коментарі автора: гілки демо, нові механіки (тонення, плавання, течії), undo кнопкою чи Y/Z.
 - [Steam: Sokobos 2](https://store.steampowered.com/app/3422180/) — опис, особливості (візок як частина пазла, ворота, плити, вода), 2–3 год, 12 досягнень.
 - [Новини Steam](https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=3422180&count=20&maxlength=0) — патчі (Bridges 4/10, крижаний блок над затопленим каменем), демо-оновлення з геймпадом і мовами.
-- [3rd Strike](https://3rd-strike.com/sokobos-2-review/), [LadiesGamers](https://ladiesgamers.com/sokobos-2-review/), [Gaming Couch Potato](https://www.gamingcouchpotato.co.uk/search/label/Sokobos%202) — огляди з описом механік і структури.
+- [3rd Strike](https://3rd-strike.com/sokobos-2-review/), [LadiesGamers](https://ladiesgamers.com/sokobos-2-review/), [Gaming Couch Potato](https://www.gamingcouchpotato.co.uk/2025/08/review-sokobos-2-2025-video-game-on-pc.html) — огляди з описом механік і структури.
 - Демо `index.pck` (Godot 3.5): назви сцен і скриптів (`cart`, `vase`, `stone`, `ice`, `plate`, `gate`, `bridge`, `bomb`, `gold_part`, `water`), прапорці обʼєктів (`sink_flag`, `swim_flag`, `slide_flag`, `melt_flag`, `bomb_flag`, `cry_flag`), тайли течій, HUD «Moves» і лічильник ваз, налаштування.
 - YouTube: пошук «Sokobos 2 gameplay».
 

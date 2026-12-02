@@ -21,7 +21,7 @@ links:
   - {kind: wiki, url: "https://www.ufopaedia.org/index.php/Battlescape", note: "UFOpaedia: кнопки панелі, резерв TU, поверхи, інвентар, правила евакуації"}
   - {kind: wiki, url: "https://www.ufopaedia.org/index.php/Accuracy", note: "UFOpaedia: шанс = точність бійця × точність режиму, коліна ×1.15, рани"}
   - {kind: wiki, url: "https://www.ufopaedia.org/index.php/Chryssalid", note: "UFOpaedia: зомбування і вилуплення нового Chryssalid"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=X-COM+UFO+Defense"}
+  - {kind: steam, url: "https://store.steampowered.com/app/7760/XCOM_UFO_Defense/"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=UFO+Enemy+Unknown+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 65
@@ -58,7 +58,7 @@ date: 2026-11-09
 | Транспорт (Skyranger) | zone | — | старт загону; `Dust off` рятує лише тих, хто всередині |
 | Стіна, двері, меблі, дерево, земля | static | міцність | блокують рух і огляд; руйнуються шкодою |
 | Сходи, ліфт | terrain | — | перехід між рівнями (ліфт: ↑/↓ за 8 TU) |
-| Дим | hazard | — | закриває огляд, зʼїдає Energy |
+| Дим | hazard | — | обмежує огляд, вдихання спричиняє оглушення |
 | Вогонь | hazard | — | шкодить усім; світить уночі |
 | Фальшфеєр (flare) | object | радіус світла | кинутий — освітлює клітини |
 | Зброя (пістолет, гвинтівка, лазер, плазма, ракетниця, Heavy Cannon) | pickup | вага, обойма, % TU і точність для aimed/snap/auto | постріл; спецнабої (фугасні, запальні) |
@@ -84,10 +84,11 @@ date: 2026-11-09
 - КОЛИ `custom: «нічна місія»` → ЯКЩО `custom: «клітина не освітлена»` → ТО `custom: «бачать лише на дуже короткій відстані»`; `throw(flare, cell)` → `custom: «клітини навколо освітлені»`.
 - КОЛИ `input(prime, s, g)` → ТО `set_state(g, armed)`; КОЛИ `input(throw, s, g, cell)` → ТО `throw(g, cell)`; вибух → `explode(area)`, `damage(all_in_area, n)`, `set_cell(cell, rubble)` для того, що не витримало (і своїм).
 - КОЛИ `custom: «шкода по обʼєкту ≥ його міцності»` → ТО `set_cell(cell, destroyed)` — стіни, дахи, підлоги, дерева.
-- КОЛИ `enter(a, smoke)` → ТО `custom: «огляд закрито»`, `counter(energy, −n)`; КОЛИ `enter(a, fire)` → ТО `damage(a, n)`.
-- КОЛИ `counter(morale, <, low)` → ТО `set_state(s, panicked)` — кидає зброю й тікає, або `set_state(s, berserk)` — стріляє в будь-кого; хід бійця втрачено.
+- КОЛИ `custom: «боєць вдихає дим»` → ТО `custom: «зростає оглушення»`; КОЛИ `enter(a, fire)` → ТО `damage(a, n)`.
+- КОЛИ `custom: «бійця поранено або загинув союзник»` → ТО `custom: «мораль падає, ризик паніки зростає»`.
+- КОЛИ `custom: «боєць панікує»` → ТО `custom: «завмирає без TU, кидає зброю й тікає або стріляє навмання»`.
 - КОЛИ `custom: «боєць отримав шкоду»` → ЯКЩО `prob(wound)` → ТО `set_state(s, fatal_wound)` — `custom: «HP падає щоходу до лікування»`, рани знижують стати; КОЛИ `input(medikit, m, s)` → ТО `heal(s, n)` або `clear_state(s, fatal_wound)`.
-- КОЛИ `custom: «оглушувальна шкода перевищила здоровʼя»` → ТО `set_state(a, unconscious)`; КОЛИ `level_end` → ЯКЩО `custom: «непритомного прибульця евакуйовано або місію виграно»` and `has(base, alien_containment)` → ТО `give(base, live_alien)`.
+- КОЛИ `custom: «оглушувальна шкода досягла поточного здоровʼя або перевищила його»` → ТО `set_state(a, unconscious)`; КОЛИ `level_end` → ЯКЩО `custom: «непритомного прибульця евакуйовано або місію виграно»` and `has(base, alien_containment)` → ТО `give(base, live_alien)`.
 - КОЛИ `custom: «псі-атака прибульця вдалась»` → ТО `set_side(s, aliens, 1 хід)` або `set_state(s, panicked)`; після полону псі-прибульця — свої бійці тренують те саме.
 - КОЛИ `custom: «удар Chryssalid по людині»` → ТО `transform(victim, zombie)` після серії ударів (живий чи мертвий); КОЛИ `died(zombie)` → ТО `spawn(chryssalid)` на тому ж місці.
 - КОЛИ `all_gone(aliens)` (убиті або непритомні) → ТО `win`, `give(base, artefacts + UFO_parts)`.
@@ -108,6 +109,7 @@ date: 2026-11-09
 ## Вікна, меню, HUD
 - `main-menu`: нова гра (складність), завантаження, вихід.
 - `map-window` — Geoscape: глобус, час із прискоренням, НЛО, бази, літаки; кнопки Intercept, Bases, Graphs, Ufopaedia, Options, Funding.
+- Під час перехоплення Standoff супроводжує НЛО без пострілів, Cautious веде вогонь із максимальної дистанції зброї. Standard і Aggressive зближуються до мінімальної дистанції й стріляють відповідно зі звичайною та максимальною частотою. Disengage повертає літак на базу.
 - `+window:base-management`: сітка модулів бази (ангари, лабораторії, майстерні, житло, склади, утримання прибульців), найм солдат/науковців/інженерів, закупівля, продаж на чорному ринку (`shop-window`).
 - `+window:research-window` — вибір теми і кількості науковців; виробництво — окремий екран майстерні; `codex-window` — Ufopaedia зі статтями про досліджене.
 - `inventory-window` (перед місією і на ній): портрет, руки, плечі 1×2, пояс 6 клітин, ноги 1×2, рюкзак 3×3, земля з кнопкою «More»; Unload за 8 TU.
@@ -118,7 +120,7 @@ date: 2026-11-09
 ## Фічі поза полем
 - Кампанія з ростером (`+feature:roster-carryover`): ранги, ріст статів, поранені лікуються днями, загиблих заміняють новобранці.
 - Дослідження трофеїв → нова зброя і броня, полонені прибульці → псі-навички; виробництво й продаж як економіка.
-- `difficulty-presets` (кількість — у «Непевне»); відомий баг повертав «Beginner» після першої місії, фан-патчі це лагодять.
+- `difficulty-presets` — Beginner, Experienced, Veteran, Genius, Superhuman; відомий баг повертав «Beginner» після першої місії, фан-патчі це лагодять.
 - `save-slots`; на PlayStation сейв місії займає 5 блоків карти памʼяті.
 
 ## Варіації й родичі
@@ -163,10 +165,7 @@ date: 2026-11-09
 - YouTube: пошук «UFO Enemy Unknown gameplay».
 
 ## Непевне
-- (?) Кількість рівнів складності (5 — з памʼяті); Wikipedia згадує лише «Beginner» у контексті бага.
 - (?) Сектор огляду бійця (90°?) — джерела кажуть лише, що вартовий не реагує, «якщо дивиться в інший бік».
 - (?) Промах — куля летить відхиленою траєкторією й може влучити в інше (з памʼяті; на сторінці Accuracy нема).
 - (?) Падіння, коли підлогу під бійцем зруйновано, і шкода від падіння.
 - (?) Хто з прибульців має псі (Sectoid-лідери, Ethereal — з памʼяті), чи літають Floater-и.
-- (?) Вікно перехоплення НЛО на Geoscape (режими атаки літака) — у прочитаних джерелах не описане.
-- (?) Від чого падає мораль (смерть союзника, рани) — Wikipedia каже лише про наслідки низької моралі.

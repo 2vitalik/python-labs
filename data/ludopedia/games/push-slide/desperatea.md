@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://kr0tyara.itch.io/desperatea/devlog/808317/mobile-support", note: "девлог: «чайний сервіз слухається тебе», свайпи, цукор, що тане"}
   - {kind: other, url: "https://kr0tyara.itch.io/desperatea/devlog/1672126/wishlist-desperatea-on-steam", note: "девлог: classic → повна гра з новими зонами й механіками"}
   - {kind: other, url: "https://play.google.com/store/apps/details?id=com.kr0tyara.desperatea", note: "Google Play (безкоштовно, без реклами)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Desperatea+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://kr0tyara.com/game/desperatea", note: "Classic: дата випуску, 27 рівнів, таця щура й задум гостей"}
 stage: v1
 coverage: 55
 mechanics: [move-by-input, move-4dir, push-object, impassable-cells, all-on-targets, environment-death, carrier-platform, undo-redo, redo, restart-level, move-counter, sequential-levels, level-select, level-unlock, save-progress, keyboard-controls, swipe-gestures, main-menu, settings-window, confirm-dialog, about-window, game-screen, language-picker, volume-control, movement-animation, +broadcast-move, +control-by-state, +pour-into-vessel, +pour-through-chain, +axis-locked-move, +target-locks-piece, +dissolve-block, +npc-tips]
@@ -34,7 +34,7 @@ date: 2026-11-19
 ## Суть
 Гравець керує не героєм, а **«вуликом» чайного сервізу**: один ввід зсуває одразу всі посудини, у яких є чай (крім сонних склянок). Чайник, упершись у порожню посудину, наливає в неї чай — і вона приєднується до вулика; закінчився чай — чайник більше не слухається. Мета — на кожній тарілці має стояти посудина з чаєм; посудина на тарілці завмирає й стає стіною.
 
-Безкоштовна desperatea classic (itch.io, травень 2024; Google Play — вересень 2025) має 27 названих рівнів (частина, можливо, секретні (?)). Повна версія в Steam (2027) обіцяє 60+ рівнів, нові зони й механіки та щурів Monty і Bill.
+Безкоштовна desperatea classic (itch.io, 12 травня 2024; Google Play — вересень 2025) має 27 названих рівнів (частина, можливо, секретні (?)). Повна версія в Steam (2027) обіцяє 60+ рівнів, нові зони й механіки та щурів Monty і Bill.
 
 ## Поле і час
 - Квадратна сітка: кілька столів-скатертин (кольорові клітини) з проміжками підлоги між ними; стін у частині рівнів нема («There are no walls here…»).
@@ -52,7 +52,7 @@ date: 2026-11-19
 | Посудина «лише вертикально» / «лише горизонтально» | piece | вісь | з чаєм ходить тільки вздовж своєї осі; штовхнути можна будь-куди (?) |
 | Тарілка | zone | порожня / з посудиною | ціль; посудина з чаєм на ній завмирає, працює як стіна; крізь неї можна лити чай |
 | Цукор (кубик) | object | цілий / розтанув | перешкода; чай, налитий на нього, його розтоплює |
-| Щур із тацею | neutral | — | «Hop onto my tray!» — везе посудину на таці (?) |
+| Щур із тацею | neutral | — | «Hop onto my tray!» — везе посудину на таці |
 | Край столу | hazard | — | посудина за краєм падає й розбивається (?) |
 | Стіна | static | — | є не в усіх рівнях; блокує |
 | Портал | terrain | пара (?) | є в коді гри (`Portal`); правило — (?) |
@@ -69,7 +69,7 @@ date: 2026-11-19
 - КОЛИ `enter(vessel, plate)` → ЯКЩО `state(vessel, has_tea)` → ТО `set_state(vessel, on_plate)` — більше не рухається з вуликом.
 - КОЛИ `custom: «чай налито на цукор»` → ТО `disappear_b` (тане).
 - КОЛИ `edge(vessel)` → ТО `custom: «падає зі столу й розбивається»` (?).
-- КОЛИ `enter(vessel, tray)` → ТО `carry(rat, vessel)` (?).
+- КОЛИ `enter(vessel, tray)` → ТО `carry(rat, vessel)`.
 - КОЛИ `custom: «на кожній тарілці — посудина з чаєм»` → ТО `win`, `next_level`.
 - КОЛИ `input(hint)` → ТО `message(tip)` — репліка персонажа («Push me against a vessel to pour tea into it»).
 - КОЛИ `input(undo)` → ТО `undo(1)`.
@@ -120,7 +120,7 @@ date: 2026-11-19
 - Розвʼязувач BFS: стан = позиції + чай у кожній посудині + запас чайника — 🥇.
 
 ## Мапа на каталог
-- Є: `move-by-input` + `move-4dir` ↔ крок вулика; `push-object` ↔ штовхання склянок і порожніх; `impassable-cells` ↔ стіни; `all-on-targets` ↔ посудини з чаєм на тарілках; `environment-death` ↔ падіння зі столу (?); `carrier-platform` ↔ щур із тацею (?); `undo-redo` + `redo` + `restart-level` ↔ Z / Y / R; `move-counter` ↔ лічильник кроків; `sequential-levels` + `level-select` + `level-unlock` + `save-progress` ↔ зали; `keyboard-controls` + `swipe-gestures`; `main-menu`, `settings-window`, `confirm-dialog`, `about-window`, `game-screen`, `language-picker`, `volume-control`, `movement-animation`.
+- Є: `move-by-input` + `move-4dir` ↔ крок вулика; `push-object` ↔ штовхання склянок і порожніх; `impassable-cells` ↔ стіни; `all-on-targets` ↔ посудини з чаєм на тарілках; `environment-death` ↔ падіння зі столу (?); `carrier-platform` ↔ щур із тацею; `undo-redo` + `redo` + `restart-level` ↔ Z / Y / R; `move-counter` ↔ лічильник кроків; `sequential-levels` + `level-select` + `level-unlock` + `save-progress` ↔ зали; `keyboard-controls` + `swipe-gestures`; `main-menu`, `settings-window`, `confirm-dialog`, `about-window`, `game-screen`, `language-picker`, `volume-control`, `movement-animation`.
 - **Нема** → пропозиції карток:
   - `+broadcast-move`, `+axis-locked-move` — уже в корпусі.
   - `+control-by-state` «Під керуванням усі сутності з певним станом; стан змінюється — змінюється й набір» · entities/move · 🥉 · слот {state: has_tea}.
@@ -143,12 +143,10 @@ date: 2026-11-19
 - [Девлог: mobile support](https://kr0tyara.itch.io/desperatea/devlog/808317/mobile-support) — сервіз, що слухається, свайпи, баг із танучим цукром.
 - [Девлог: wishlist on Steam](https://kr0tyara.itch.io/desperatea/devlog/1672126/wishlist-desperatea-on-steam) — classic і повна версія.
 - [Google Play](https://play.google.com/store/apps/details?id=com.kr0tyara.desperatea) — мобільна версія (сторінка у фетчі порожня).
-- YouTube: пошук «Desperatea gameplay».
+- [Сторінка Classic в автора](https://kr0tyara.com/game/desperatea) — таця щура, ціль та дата випуску.
 
 ## Непевне
 - (?) Що відбувається з порожньою посудиною, коли в неї впирається налита чашка (а не чайник): поштовх чи наливання; чи наливають чашки.
 - (?) Точне правило «доміно»: чи тече чай крізь кілька повних посудин і крізь посудини на тарілках у будь-якому напрямку.
 - (?) Чи падіння за край столу — програш, чи посудина просто зникає; чи є стіни-краї в усіх залах.
-- (?) Як працює щур із тацею, портал і `TimeLock` (назви з коду гри); що вміють нові предмети повної версії.
-- (?) Мета формулюється як «посудина з чаєм на кожній тарілці» — зі слів тарілок у підказках; «гості» з опису Steam — ймовірно, тарілки.
-- (?) Рік: classic — травень 2024 (перші коментарі на itch); повна версія в Steam — 2027 за сторінкою.
+- (?) Якою траєкторією рухається щур із тацею, як працюють портал і `TimeLock` (назви з коду гри); що вміють нові предмети повної версії.

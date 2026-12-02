@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://steamcommunity.com/app/1831830/reviews/?browsefilter=toprated", note: "відгуки: Farm Life як тур коня, ланцюг пасів, Pawn Mania з казковими фігурами, без undo, вікно ходів фігури"}
   - {kind: other, url: "https://cogconnected.com/review/chessarama-review/", note: "огляд: паркани на фермі, ліміт ходів, дві звʼязані ділянки, XP відкриває міні-ігри, онлайн-шахи"}
   - {kind: other, url: "https://xbox.com/en-US/games/store/1/9N390R15QCG4", note: "Xbox: 8 ігор, дата, ціна"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Chessarama+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://chessarama.com/", note: "трейлер, опис гри та повідомлення розробника"}
 stage: v1
 coverage: 55
 mechanics: [piece-move-patterns, piece-capture, hover-highlight, cell-click, push-object, impassable-cells, cell-transform, visited-trail, move-limit, pawn-promotion, checkmate, destroy-all-enemies, ai-opponent, difficulty-levels, online-multiplayer, move-timer, daily-puzzle, leaderboard, level-unlock, sequential-levels, restart-level, help-window, profile-stats, theme-select, +knight-tour-cover, +revisit-resets-cell, +twin-sync-move, +ball-pass, +chess-push, +capture-only-unprotected, +sweep-undefended, +protect-target, +fairy-pieces, +random-setup, +chess-soccer, +optional-challenges, +weekly-challenge, +skin-unlock-progression]

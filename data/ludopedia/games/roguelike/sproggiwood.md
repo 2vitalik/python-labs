@@ -18,7 +18,7 @@ links:
   - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2569875660", best: true, note: "Steam-гайд Savage Difficulty: 10 підземель, 6 класів і всі навички, зірки витривалості, предмети, повний бестіарій механік ворогів, Civic Boosts"}
   - {kind: steam, url: "https://store.steampowered.com/app/311720/Sproggiwood/", note: "Freehold Games, 24.10.2014: покроковий роглайк, 6 класів, процедурні підземелля, режим прикрашання міста"}
   - {kind: other, url: "https://steamcommunity.com/app/311720/guides/", note: "список гайдів: Savage, досягнення (19)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Sproggiwood+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://icewyrmgames.github.io/examples/sproggiwood-postmortem/", note: "розбір розробника: взаємодія жаби, слизу й руху"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, hp-damage, item-pickup, inventory-items, inventory-limit, round-currency, shop-catalog, stairs-levels, dungeon-generation, fog-of-war, status-effects, unit-xp-skills, character-select, level-unlock, spawner-entity, explode-area, blast-wave, line-of-sight-attack, teleport, pull-object, player-death, permadeath, achievements-window, +split-on-death, +kill-charged-skills, +linked-enemies-same-turn, +stain-terrain, +single-consumable-slot, +town-decoration, +civic-boosts, +shrine-random-boon]
@@ -43,13 +43,13 @@ date: 2026-11-09
 |---|---|---|---|
 | Герой (6 класів) | player | HP, зірки витривалості, рівень, навички | рух 4 напрямки; атака входом у ворога; навички за зірки |
 | Велике желе | enemy | колір | при смерті ділиться на 1–3 малих |
-| Мале желе | enemy | колір | лишає пляму: жовта — ковзання, синя — шкода, темна — через 6 ходів породжує велике темне желе, червоне — вибух-стазис (лід), фіолетова — ковзання + шкода |
+| Мале желе | enemy | колір | лишає пляму: жовта — ковзання, синя — шкода, темна — якщо не наступити на неї, через 6 ходів породжує велике темне желе, червоне — вибух-стазис (лід), фіолетова — ковзання + шкода |
 | Гриб | enemy | — | засідка: зʼявляється поруч з героєм |
 | Помаранчевий гриб | enemy | — | відкриває Bizarro Doors |
 | Bizarro-монстр | enemy | — | удар телепортує героя |
 | Кокон | spawner | — | породжує павуків (без XP) |
-| Павук / отруйний / крижаний | enemy | — | павутина: не-павук втрачає хід; отруйний вибухає при смерті; крижаний заморожує |
-| Козлолюд (Goatman) | enemy | — | таранить, коли герой на одній прямій |
+| Павук / отруйний / крижаний | enemy | — | павутина: не-павук втрачає хід; отруйний після смерті блокує клітину на хід, потім вибухає; крижаний заморожує |
+| Козлолюд (Goatman) | enemy | — | готує таран уздовж рядка або стовпця; впритул атакує звичайно |
 | Жаба | enemy | стоїть | язик підтягує героя до себе |
 | Блукаючий вогник (Wisp) | enemy | парний | звʼязаний з клоном: вбити обох в один хід, інакше відроджуються; викликається пасткою-листям |
 | Летюча золота рибка | enemy | трійка | убити одну, потім двох інших в один хід |
@@ -68,12 +68,13 @@ date: 2026-11-09
 - КОЛИ `died(big_jelly)` → ТО `spawn(small_jelly ×1–3)`.
 - КОЛИ `died(small_jelly)` → ТО `set_cell(cell, stain[color])`.
 - КОЛИ `enter(hero, yellow_stain)` → ТО `slide(hero, dir)`; КОЛИ `enter(hero, blue_stain)` → ТО `damage(hero, n)`.
-- КОЛИ `timer(6)` на темній плямі → ТО `spawn(big_dark_jelly)`.
+- КОЛИ `enter(hero, dark_stain)` → ТО `custom: «стерти пляму й скасувати появу желе»`.
+- КОЛИ `timer(6)` → ЯКЩО `custom: «темна пляма ще на полі»` → ТО `spawn(big_dark_jelly)`.
 - КОЛИ `died(wisp)` → ЯКЩО `custom: «клон не вбитий цього ж ходу»` → ТО `respawn(wisp)` (`+cond:same_turn`).
-- КОЛИ `line_of_sight(goatman, hero)` → ТО `custom: «таран по прямій»` (`+trigger:charge_line`).
+- КОЛИ `custom: «герой у тому самому рядку або стовпці за межами сусідньої клітини»` → ТО `custom: «козлолюд готує таран по прямій на наступний хід»`.
 - КОЛИ `in_range(frog, hero, tongue)` → ТО `pull(hero)`.
 - КОЛИ `enter(hero, web)` → ТО `stun(hero, 1)`.
-- КОЛИ `died(poison_spider)` → ТО `explode(cross|3×3 (?), 1)`.
+- КОЛИ `died(poison_spider)` → ТО `custom: «тіло блокує клітину, наступного ходу вибухає»`.
 - КОЛИ `contact(bizarro, hero)` → ТО `teleport(hero, random)`.
 - КОЛИ `turn_end(yeti)` → ЯКЩО `state(yeti, holding)` → ТО `custom: «кидає ворога»`; інакше `custom: «хапає сусіднього ворога»`.
 - КОЛИ `picked(hero, consumable)` → ЯКЩО `has(hero, consumable)` → ТО `choose(Use | Keep (старий → золото) | Cash (новий → золото))`.
@@ -82,7 +83,7 @@ date: 2026-11-09
 - КОЛИ `contact(hero, shrine)` → ТО `custom: «випадковий дар»` (`rng`).
 - КОЛИ `counter(xp, >=, next)` → ТО `choose(нова навичка | рівень навички)`; ультимейт на рівні 5, тири 2/3 на рівнях 4/6.
 - КОЛИ `died(boss)` → ТО `unlock(next dungeon)`; першого разу — новий клас; перший прохід кожним класом — `currency(+1000)`.
-- КОЛИ `hp_zero(hero)` → ТО `lose` (забіг закінчено).
+- КОЛИ `hp_zero(hero)` → ТО `lose`, `custom: «повернення в село без рівнів забігу, зі збереженими золотом і відкритим асортиментом»`.
 - Перемога: пройти 10 підземель (фінальний бос Surma). Поразка: HP = 0 у забігу. Рахунку нема.
 
 ## Керування і ввід
@@ -139,11 +140,11 @@ date: 2026-11-09
 - ⭐ [Steam-гайд Savage Difficulty](https://steamcommunity.com/sharedfiles/filedetails/?id=2569875660) — структура забігу, класи й навички, зірки, предмети, механіки всіх ворогів, Civic Boosts (гайд позначений як знятий, текст видно).
 - [Steam: Sproggiwood](https://store.steampowered.com/app/311720/Sproggiwood/) — опис, 6 класів, процедурні підземелля, режим прикрашання міста, теги (Perma Death).
 - [Steam: гайди](https://steamcommunity.com/app/311720/guides/).
-- YouTube: [пошук](https://www.youtube.com/results?search_query=Sproggiwood+gameplay).
+- [Sproggiwood Postmortem](https://icewyrmgames.github.io/examples/sproggiwood-postmortem/) — як розробники поєднують правила окремих ворогів.
 
 ## Непевне
 - (?) Черга: «поверх = одна арена» — гайд описує наземну мапу + кілька поверхів + кімнату боса; чи поверх уміщується на один екран, не перевірено.
-- (?) Форма вибуху отруйного павука; дальність язика жаби.
+- (?) Гайд Savage описує вибух отруйного павука як зону 3×3; незалежного підтвердження розміру та точної дальності язика жаби немає.
 - (?) Чи місто дає щось, крім Civic Boosts (декор — схоже, лише косметика).
-- (?) Правила складності Savage; чи смерть остаточна для всієї кампанії (гайд: «0 HP закінчує забіг»).
+- (?) Повний перелік відмінностей Savage від Normal не перевірено.
 - (?) Керування мишкою/тачем — не підтверджено.

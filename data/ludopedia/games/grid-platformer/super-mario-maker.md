@@ -1,6 +1,7 @@
 ---
 title: Super Mario Maker 2
 slug: super-mario-maker
+aka: ["スーパーマリオメーカー 2"]
 family: grid-platformer
 also: [build-sim]
 klass: hybrid
@@ -12,14 +13,14 @@ axes:
   random: none
   goal: state
 year: 2019
-platforms: [Switch (SMM2 2019), Wii U (SMM 2015), 3DS (SMM 2016)]
+platforms: [Nintendo Switch]
 links:
   - {kind: fandom, url: "https://www.mariowiki.com/Super_Mario_Maker_2", best: true, note: "Super Mario Wiki: повний список деталей курсу з легендою модифікаторів, теми, Course World, Endless, Maker points"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Super_Mario_Maker_2", note: "стилі, кооп-створення, World Maker, Story Mode, оновлення"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Super_Mario_Maker", note: "перша частина: стек, гриб/крила, upload лише після проходження, 100 Mario Challenge"}
   - {kind: fandom, url: "https://www.mariowiki.com/Undodog", note: "Undodog (undo), Reset Rocket, Mr. Eraser, Coursebot як персонажі-інструменти"}
   - {kind: fandom, url: "https://www.mariowiki.com/Clear_Condition", note: "умови проходження: категорії Actions / Parts / Status / Other"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=super+mario+maker+2+course+maker+tutorial", note: "пошук; редактор"}
+  - {kind: official, url: "https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Maker-2-1514009.html", note: "Nintendo: редактор курсу, спільна гра, Story Mode"}
 stage: v1
 coverage: 65
 mechanics: [in-game-editor, editor-palette, editor-erase, editor-undo, editor-playtest, editor-draw-tools, editor-map-check, level-exchange, level-metadata, level-rating, level-bank, save-multi-slot, gravity-fall, item-pickup, touch-death, player-death, reach-exit, collect-quota, time-out, checkpoint, teleport-pair, key-and-door, temporary-modes, enemy-patrol, theme-select, leaderboard, profile-stats, difficulty-levels, game-screen, main-menu, pause-menu, end-screen, field-scaling, +part-modifiers, +part-variants, +container-part, +clear-condition, +level-share-code, +sub-area-link, +liquid-level, +random-level-run, +world-map, +ghost-run]
@@ -34,7 +35,7 @@ date: 2026-11-02
 Гра-редактор: курсором ставиш деталі (рельєф, предмети, вороги, механізми) на сітку 2D-курсу Mario, миттєво перемикаєшся в гру й назад, а пройдений тобою курс викладаєш у Course World, де інші грають, лайкають, коментують, а кліринг-рейт визначає складність. Для корпусу цінне не стрибання, а **система деталей**: кожна має варіанти й набір модифікаторів (крила, парашут, великий гриб, ключ, стек, «покласти всередину блоку/труби/гармати», «на рейку»), і майже будь-яку деталь можна вкласти в іншу. Клас `hybrid`: редактор — `cursor`, гра — `avatar`.
 
 ## Поле і час
-- Курс — 2D-сітка блоків, горизонтальна (до кількох сотень клітин (?)) або вертикальна; основна зона + **підзона** (sub-area) з власною темою, звʼязані трубами/дверима.
+- Основна зона — горизонтальна 2D-сітка блоків (до кількох сотень клітин (?)); труба може вести в **підзону** з власною темою, зокрема вертикальну.
 - Редактор: статичний, курсор/тач; зум (стік), прокрутка; рендер у стилі SMB / SMB3 / SMW / NSMBU / SM3DW (3D World — окремий «extra»-стиль, перемикання стирає курс).
 - Гра: real-time, 60 fps фізика платформера; таймер курсу (налаштовуваний), автоскрол (вимкнено / повільно / норм. / швидко / Custom Scroll — до 10 змін напрямку на зону), рівень води/лави/отрути (фіксований / росте / спадає).
 - Теми: Ground, Underground, Castle, Airship, Underwater, Ghost House, Desert, Snow, Sky, Forest; **нічна версія** теми змінює правила (у нічному Forest вода стає отрутою; інші ефекти — (?)).
@@ -51,7 +52,7 @@ date: 2026-11-02
 | Semisolid / Mushroom Platform / Bridge | terrain | ширина, колір | опора знизу прохідна |
 | Spike Trap | hazard | — | дотик = шкода |
 | Block / ? Block / Hard / Hidden / Donut / Note / Music / Cloud / Ice | object | вміст | ? і цегла — контейнер; Donut падає під вагою; Note відкидає; Hidden — невидимий до удару |
-| Coin / 10-/30-/50-Coin / Pink Coin | pickup | номінал | Pink Coin: усі зібрані в зоні → зʼявляється ключ |
+| Coin / 10-/30-/50-Coin / Pink Coin | pickup | номінал | Pink Coin: усі зібрані на курсі → зʼявляється ключ |
 | Power-ups (Super Mushroom, Fire Flower, Super Leaf, Cape Feather, Super Bell, Frog Suit, Master Sword …) | pickup | залежить від стилю | змінює форму/здібності героя |
 | Super Star | pickup | тривалість | `temporary-modes`: невразливість |
 | 1-Up / Rotten Mushroom | pickup / enemy | — | життя / переслідує героя |
@@ -77,14 +78,14 @@ date: 2026-11-02
 - КОЛИ `input(eraser, cell)` → ТО `disappear(part)`; КОЛИ `input(undo)` → ТО `custom: «скасувати останню дію (Undodog)»`; Reset Rocket — очистити курс.
 - КОЛИ `input(copy+drag)` → ТО `clone(part)`; `multigrab` — рамка → переміщення/копія групи (?).
 - КОЛИ `input(play)` → ТО `custom: «миттєвий тест з поточного стану; назад — у той самий кадр редагування»`.
-- КОЛИ `input(upload)` → ЯКЩО `custom: «автор пройшов курс від старту до фінішу з виконаною clear condition (Clear Check)»` → ТО `window(upload-dialog)`: назва, опис, 2 теги → видача 9-символьного Course ID.
+- КОЛИ `input(upload)` → ЯКЩО `custom: «автор виконав Clear Check від старту й окремо від кожного наявного прапорця, а за наявності умови фінішу виконав її»` → ТО `window(upload-dialog)`: назва, опис, 2 теги → видача 9-символьного Course ID.
 
 **Гра:**
 - КОЛИ `contact(mario, enemy)` збоку → ТО `custom: «шкода: power-up → small; small → смерть»`; згори → ТО `disappear_b` (stomp) для більшості.
 - КОЛИ `contact(mario, power_up)` → ТО `pickup`, `transform(mario → form)`.
-- КОЛИ `input(enter pipe|door)` → ТО `teleport(mario, linked_exit)` (у т.ч. в підзону).
+- КОЛИ `input(enter pipe|door)` → ТО `teleport(mario, linked_exit)`.
 - КОЛИ `contact(any, on_off_switch)` → ТО `set_state(all on_off_blocks, flip)`.
-- КОЛИ `counter(pink_coins_in_area, ==, 0)` → ТО `spawn(key)`.
+- КОЛИ `counter(pink_coins_in_course, ==, 0)` → ТО `spawn(key)`.
 - КОЛИ `enter(mario, pit|lava|poison)` → ТО `lose`; КОЛИ `counter(timer, ==, 0)` → ТО `lose`.
 - КОЛИ `contact(mario, goal)` → ЯКЩО `clear_condition_met` (напр. зібрано N монет, переможено N ворогів, без стрибків, у формі X) → ТО `win`; інакше — ворота не зараховують (?).
 - КОЛИ `contact(mario, checkpoint)` → ТО `checkpoint`.
@@ -126,7 +127,7 @@ date: 2026-11-02
 ## Цікавинки для курсу
 - Модифікатори як дані: таблиця «деталь × {wings, parachute, big, key, stack, into-block, on-track}» з дозволами — 🥈 (майже `interaction-table`).
 - Вкладення деталі в деталь (ворог у ?-блоці, гриб у трубі, Goomba пілотує клоун-кар) — 🥈 (дерево контейнерів).
-- Clear Check: не дати зберегти/викласти рівень, поки автор його не пройшов — 🥉 (простий аналог — `editor-map-check` з BFS 🥇).
+- Clear Check: не дати викласти рівень, поки автор його не пройшов — 🥉 (простий аналог — `editor-map-check` з BFS 🥇).
 - Clear condition з параметром N як окремий шар перемоги — 🌳.
 - Миттєве перемикання редактор ↔ гра з поверненням у той самий стан — 🥉 (state-as-data).
 - Кліринг-рейт → автоматичний тир складності + Endless-режим з випадкових рівнів тиру — 🥉.
@@ -161,7 +162,7 @@ date: 2026-11-02
 - [Wikipedia: Super Mario Maker](https://en.wikipedia.org/wiki/Super_Mario_Maker) — стек ворогів, гриб/крила, вміст блоків і труб, публікація лише після проходження, 100/10 Mario Challenge, розблокування деталей, Soundfrog.
 - [Super Mario Wiki: Undodog](https://www.mariowiki.com/Undodog) — Undodog як кнопка undo, Reset Rocket, Mr. Eraser, Coursebot.
 - [Super Mario Wiki: Clear Condition](https://www.mariowiki.com/Clear_Condition) — категорії умов Actions/Parts/Status/Other.
-- YouTube: пошук «super mario maker 2 course maker tutorial».
+- [Nintendo: Super Mario Maker 2](https://www.nintendo.com/en-gb/Games/Nintendo-Switch-games/Super-Mario-Maker-2-1514009.html) — створення і публікація курсів.
 
 ## Непевне
 - (?) Ліміти деталей на зону (кількість ground, ворогів тощо) і максимальна довжина курсу — не перевірено.

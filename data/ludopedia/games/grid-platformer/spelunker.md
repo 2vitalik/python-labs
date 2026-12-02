@@ -17,7 +17,7 @@ platforms: [Atari 8-bit, C64, NES, MSX, arcade, PS3]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Spelunker_(video_game)", best: true, note: "печера з 6 рівнів на одній мапі, повітря, привид і повітряний постріл, кажани, динаміт, ракети, ключі; версії"}
   - {kind: other, url: "https://www.c64-wiki.com/wiki/Spelunker", note: "C64: клавіші, ліфт, батареї бластера, 2 типи ключів, пара з тріщин, 5 життів, таблиця очок"}
-  - {kind: other, url: "https://www.mocagh.org/broderbund/spelunker-manual.pdf", note: "скан мануалу Broderbund (без текстового шару)"}
+  - {kind: other, url: "https://www.mocagh.org/broderbund/spelunker-manual.pdf", note: "інструкція Brøderbund для Atari: батареї, спорядження, життя й бонуси"}
   - {kind: other, url: "https://tcrf.net/Spelunker_(NES)", note: "TCRF: вирізане й приховане у NES-версії (не відкривав)"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=Spelunker+1983+gameplay", note: "пошук; геймплей"}
 stage: v1
@@ -54,7 +54,7 @@ date: 2026-11-09
 | Двері | gate | тип | відкриваються ключем того ж типу |
 | Батарея / балон повітря | pickup | — | поповнює енергію (повітря) |
 | Скарб / інструмент | pickup | 750–3825 очок | рідкісніші — дорожчі |
-| Чарівний пил | pickup | 3510 очок | перетворюється на динаміт або флеєр, або відновлює життя (?) |
+| Чарівний пил | pickup | 3510 очок | на Atari може відновити життя або перетворитися на динаміт чи флеєр; на C64 підтверджено перетворення на обидва предмети |
 | Привид | enemy | — | зʼявляється випадково, переслідує й затягує у «світ тіней»; знищується пострілом повітря |
 | Кажан | enemy | 750 очок | сидить у темряві, кидає гуано; тікає від світла |
 | Тріщина з парою | hazard | — | періодично викидає пару; дотик — смерть |
@@ -74,7 +74,8 @@ date: 2026-11-09
 - КОЛИ `input(flare)` → ЯКЩО `has(spelunker, flare)` → ТО `custom: «кажани тікають від світла, доки флеєр горить»`.
 - КОЛИ `contact(spelunker, guano|bat)` → ТО `lives(-1)`.
 - КОЛИ `rng(p)` → ТО `spawn_at(ghost, near_player)`; музика попереджає про наближення.
-- КОЛИ `input(air_blast)` → ЯКЩО `in_range(spelunker, ghost, n)` → ТО `disappear(ghost)`, `counter(air, -n)`, `stun(spelunker, n)` — гравець кілька секунд нерухомий (`+effect:immobile`).
+- КОЛИ `input(air_blast)` → ТО `counter(air, -n)`, `stun(spelunker, n)`.
+- КОЛИ `input(air_blast)` → ЯКЩО `in_range(spelunker, ghost, n)` → ТО `disappear(ghost)`.
 - КОЛИ `contact(spelunker, ghost)` → ТО `lives(-1)`.
 - КОЛИ `contact(spelunker, door)` → ЯКЩО `has(spelunker, key_same_type)` → ТО `disappear_b`; інакше `block`.
 - КОЛИ `contact(spelunker, steam)` → ЯКЩО `state(vent, active)` → ТО `lives(-1)`.
@@ -131,11 +132,11 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Spelunker](https://en.wikipedia.org/wiki/Spelunker_(video_game)) — повітря, привид і постріл повітря (нерухомість), кажани з гуано, динаміт/флеєри/ключі, 6 рівнів однією мапою, петля печер, версії й сиквели.
 - [C64-Wiki: Spelunker](https://www.c64-wiki.com/wiki/Spelunker) — клавіші, старт у ліфті, батареї бластера, 2 типи ключів, пара з тріщин, 5 життів, очки за все, +життя за рівень.
-- [Мануал Broderbund (скан)](https://www.mocagh.org/broderbund/spelunker-manual.pdf) — текст не читається; лише як джерело.
+- [Мануал Broderbund (скан)](https://www.mocagh.org/broderbund/spelunker-manual.pdf) — інструкція для Atari, с. 2–3: небезпеки, спорядження, життя та таблиця очок.
 
 ## Непевне
 - (?) Поріг висоти падіння в клітинах; чи вбиває падіння «на будь-який піксель» (так кажуть огляди NES).
-- (?) Що саме відновлює повітря (батареї на C64, балони в NES); чарівний пил — життя чи предмет.
+- На Atari й C64 батарея поповнює заряд бластера. (?) Чим поповнюють повітря на NES і чи може пил відновити життя також на C64.
 - (?) Кнопки NES-версії; як камера показує секції печери.
 - (?) Чи є фінал після 6-ї печери, чи гра нескінченна.
 - (?) Вагонетки й водоспади (згадані в сюжеті C64-Wiki: «бочка, щоб пройти водоспад») — механіка не підтверджена.

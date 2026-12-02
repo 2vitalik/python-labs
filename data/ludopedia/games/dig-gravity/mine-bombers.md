@@ -8,17 +8,17 @@ klass: avatar
 axes:
   field: square
   time: realtime
-  opponent: hotseat
+  opponent: ai
   info: full
   random: both
   goal: score
 year: 1996
 platforms: [DOS]
 links:
-  - {kind: other, url: "https://www.dosgames.com/game/mine-bombers", best: true, note: "DOSGames: опис, 1996, Skitso Productions, freeware; архів з мануалами MINEENG.TXT / MINEFIN.TXT"}
+  - {kind: other, url: "https://www.dosgames.com/game/mine-bombers", note: "DOSGames: опис, 1996, Skitso Productions, freeware; архів з мануалами MINEENG.TXT / MINEFIN.TXT"}
   - {kind: other, url: "https://www.homeoftheunderdogs.net/game.php?id=3462", note: "Home of the Underdogs: скарби → гроші → зброя, гроші за фраги, динаміт/вогнемети/ядерки, 15 рівнів сингла, редактор"}
   - {kind: other, url: "https://www.dosgames.com/files/minebomb.zip", note: "архів v3.11: MINEENG.TXT, MINEFIN.TXT (скарби з цінами, предмети на рівні, поради), HISTORIA.TXT (зміни версій)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Mine+Bombers+DOS+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://github.com/jeiel85/minebombers-reloaded", best: true, note: "порт Mine Bombers 3.11 з інструкцією запуску і власними файлами гри"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, move-auto, keyboard-controls, dig-terrain, destructible-blocks, impassable-cells, push-object, bomb-fuse, blast-wave, explode-area, chain-detonation, hp-damage, player-death, item-pickup, inventory-items, teleport-pair, round-currency, shop-between-levels, shop-catalog, shop-buyback, shop-window, in-round-upgrades, hot-seat, time-out, collect-all, reach-exit, sequential-levels, score-records, in-game-editor, editor-palette, editor-draw-tools, game-settings, controls-remap, profile-stats, +bounty, +interest-on-cash, +free-market-prices, +dig-power-stat, +explosive-fluid-flow, +bomb-kick]
@@ -77,7 +77,7 @@ date: 2026-11-09
 - Пластид: КОЛИ `custom: «пластид спрацював»` → ТО `custom: «вибухова маса розтікається й зупиняється на бомбах»`; від сусіднього вибуху — `explode(...)` усієї маси.
 - Уретан: КОЛИ `custom: «уретанова бомба спрацювала»` → ТО `custom: «піна заповнює простір, гравець застрягає»`; напалм крізь уретан проходить.
 - КОЛИ `contact(player, mine)` → ТО `explode(...)`.
-- КОЛИ `input(remote)` (?) → ТО `custom: «підірвати свої радіокеровані бомби»`.
+- КОЛИ `input(remote)` → ТО `custom: «підірвати свої радіокеровані бомби»`.
 - КОЛИ `hp_zero(opponent)` → ЯКЩО `custom: «від зброї гравця»` → ТО `currency(+bounty)` (велика «премія за вбивство»).
 - КОЛИ `custom: «час раунду вийшов»` або `all_gone(treasure)` або `count(players_alive, <, 2)` → ТО `level_end`, `window(shop-window)`.
 - КОЛИ `level_end` → ТО `currency(+7 % від заощаджених грошей)` (з v3.1).
@@ -126,7 +126,7 @@ date: 2026-11-09
 - Рівень як текстовий файл 64 × 45 і редактор з дзеркаленням половини мапи — 🌳.
 
 ## Мапа на каталог
-- Є: `move-4dir` · `move-auto` ↔ рух до «стоп» · `keyboard-controls` · `dig-terrain` + `destructible-blocks` ↔ скеля · `impassable-cells` ↔ плити · `push-object` ↔ камені й бомби · `bomb-fuse` · `blast-wave` ↔ хрестова бомба · `explode-area` · `chain-detonation` ↔ бочки, пластид · `hp-damage` · `player-death` · `item-pickup` ↔ скарби, кирки · `inventory-items` ↔ зброя · `teleport-pair` · `round-currency` · `shop-between-levels` + `shop-catalog` + `shop-buyback` + `shop-window` · `in-round-upgrades` ↔ кирки/бур на рівень · `hot-seat` ↔ одна клавіатура · `time-out` · `collect-all` ↔ кінець рівня, коли скарби зібрано · `reach-exit` ↔ сингл · `sequential-levels` ↔ 15 рівнів · `score-records` ↔ Hall of Fame · `in-game-editor` + `editor-palette` + `editor-draw-tools` ↔ MINEDIT · `game-settings` · `controls-remap` · `profile-stats` ↔ статистика й графік.
+- Є: `move-4dir` · `move-auto` ↔ рух до «стоп» · `keyboard-controls` · `dig-terrain` + `destructible-blocks` ↔ скеля · `impassable-cells` ↔ плити · `push-object` ↔ камені й бомби · `bomb-fuse` · `blast-wave` ↔ хрестова бомба · `explode-area` · `chain-detonation` ↔ бочки, пластид · `hp-damage` · `player-death` · `item-pickup` ↔ скарби, кирки · `inventory-items` ↔ зброя · `teleport-pair` · `round-currency` · `shop-between-levels` + `shop-catalog` + `shop-buyback` + `shop-window` · `in-round-upgrades` ↔ кирки/бур на рівень · `hot-seat` (?) · `time-out` · `collect-all` ↔ кінець рівня, коли скарби зібрано · `reach-exit` ↔ сингл · `sequential-levels` ↔ 15 рівнів · `score-records` ↔ Hall of Fame · `in-game-editor` + `editor-palette` + `editor-draw-tools` ↔ MINEDIT · `game-settings` · `controls-remap` · `profile-stats` ↔ статистика й графік.
 - **Нема** → пропозиції карток:
   - `+dig-power-stat` «Сила копання проти міцності клітини» · entities/interact · 🌳 · слоти {base, bonus, per_level}.
   - `+explosive-fluid-flow` «Вибухівка, що розтікається коридорами на обмежений обʼєм» · entities/combat · 🥉 · слоти {volume, stops_at}.
@@ -141,16 +141,16 @@ date: 2026-11-09
 - `+ui:dig-power` — показник сили копання гравця в HUD.
 
 ## Джерела
-- ⭐ [DOSGames: Mine Bombers](https://www.dosgames.com/game/mine-bombers) — опис, рік, розробник, freeware, архів гри.
+- [DOSGames: Mine Bombers](https://www.dosgames.com/game/mine-bombers) — опис, рік, розробник, freeware, архів гри.
 - [Home of the Underdogs: Mine Bombers](https://www.homeoftheunderdogs.net/game.php?id=3462) — огляд: скарби → гроші → зброя, гроші за фраги, динаміт/вогнемети/ядерки, 15 рівнів сингла, редактор, автори.
 - [Архів minebomb.zip](https://www.dosgames.com/files/minebomb.zip) — `MINEENG.TXT` (меню, опції, крамниця, умови кінця рівня, сингл, поради, MINEDIT), `MINEFIN.TXT` (ціни 9 скарбів, предмети на рівні, ще поради), `HISTORIA.TXT` (зміни 1.1 → 3.11, нові предмети), формат мап `.MNE` (64 × 45).
-- YouTube: пошук «Mine Bombers DOS gameplay».
+- ⭐ [Mine Bombers: Reloaded](https://github.com/jeiel85/minebombers-reloaded) — порт і запуск із файлами гри.
 
 ## Непевне
+- (?) Описано спільну клавіатуру для одночасної гри. Окремий почерговий режим оригіналу не встановлено.
 - (?) Повний список зброї з цінами й формами вибуху — лише в графічних INFO-екранах; у тексті є лише назви з порад, історії версій та огляду (динаміт, ядерка, вогнемет).
 - (?) Чи металеві плити й межі мапи взагалі незруйновні, чи лише стійкі до хрестової бомби.
-- (?) Як працює радіокерована бомба (окрема клавіша чи повторне «бомба»), «коник», біо-слиз, клон, піногасник — тільки назви.
+- (?) Як працюють «коник», біо-слиз, клон, піногасник — тільки назви.
 - (?) Що бачить гравець при Darkness — радіус навколо себе чи навколо всіх.
 - (?) Поведінка монстрів (переслідують чи блукають) і чи бʼють вибухи монстрів премією.
 - (?) Розмір премії за вбивство й стартові гроші за замовчуванням.
-- (?) Кількість гравців: DOSGames пише «до 2», HotU — «двоє і більше», мануал v3.11 — 1–4 (з v2.1); у файлі — за мануалом.

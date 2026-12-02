@@ -1,7 +1,7 @@
 ---
 title: puzz.link (pzprjs / pzprv3)
 slug: puzz-link
-aka: [pzprjs, pzprv3, pzpr.js, ぱずぷれ, Puzzle Square JP applet, pzv.jp]
+aka: []
 family: pencil-logic
 also: [push-slide, hidden-deduction]
 klass: puzzle
@@ -12,12 +12,12 @@ axes:
   info: full
   random: none
   goal: constraints
-year: 2016
+year: 2019
 platforms: [web]
 links:
   - {kind: official, url: "https://puzz.link/list.html", best: true, note: "список жанрів з групами (зафарбовування, області, петлі, лінії, рухомі, лід, татамі, числа, інше); звідти — плеєр і редактор"}
   - {kind: official, url: "https://puzz.link/", note: "головна: плеєр p, база пазлів db, File > Export URL, Network play, автоперевірка, формат p?genre/w/h/data"}
-  - {kind: play, url: "https://puzz.link/rules.html", note: "сторінка правил жанру (?<id>); рендериться JS, EN/JP"}
+  - {kind: other, url: "https://puzz.link/rules.html", note: "сторінка правил жанру (?<id>); рендериться JS, EN/JP"}
   - {kind: other, url: "https://github.com/robx/pzprjs", note: "код (MIT), форк sabo2/pzprjs; як додати жанр: variety.js → src/variety → test/script"}
   - {kind: other, url: "https://raw.githubusercontent.com/robx/pzprjs/master/src/pzpr/variety.js", note: "таблиця жанрів: id → [pzprapp, kanpen, JP-назва, EN-назва, скрипт, {alias, pzprurl, kanpen}]"}
   - {kind: other, url: "https://raw.githubusercontent.com/robx/pzprjs/master/docs/InputModes.md", note: "режими вводу: спільні / question (edit) / answer (play) / info-перевірки"}
@@ -25,7 +25,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/robx/pzprjs/master/src-ui/p.html", note: "розмітка плеєра: меню File/Edit/Display/Setting/Help, кнопки, trial, timer, network"}
   - {kind: other, url: "https://raw.githubusercontent.com/robx/pzprjs/master/Changelog.md", note: "історія фіч: trial mode 2016, autocheck 2017–2020, network play 2020"}
   - {kind: other, url: "https://puzz.link/js/pzpr-samples/aquarium.js", note: "приклад файла жанру: правила EN/JP + тест-дошки на кожен код помилки"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=puzz.link+puzzle+solve", note: "пошук; розвʼязання в плеєрі"}
+  - {kind: play, url: "https://puzz.link/p?skyscrapers/5/5/g2l2g43l35", note: "розв’язати приклад Skyscrapers 5×5"}
 stage: v1
 coverage: 60
 mechanics: [satisfy-constraints, markup-validity, completion-detection, conflict-highlight, cell-click, keyboard-controls, hover-highlight, edge-marking, dot-mark, path-drawing, pencil-marks, connectivity-check, single-loop-check, neighbor-count-clue, line-sum-clue, run-length-clues, undo-redo, undo-unlimited, redo, in-game-editor, editor-window, editor-erase, level-exchange, level-bank, import-open-formats, state-string, state-as-data, logic-render-split, rule-variants, game-settings, field-size-picker, language-picker, help-window, about-window, unit-tests, fixture-level-tests, +platform-shell, +trial-mode, +fail-code-checklist, +url-puzzle-encoding]
@@ -96,7 +96,7 @@ puzz.link — не гра, а **платформа**: веб-аплет pzprjs (
 Перевірка жанру як дані (приклад Aquarium):
 - `checklist = ["checkShadeCellExist+", "checkSupports", "checkPoolLevel", "checkRegionLevel", "checkShadeCount+"]` — кожен елемент — функція, що повертає код помилки (`csNoSupport`, `csNoLevel`, `bkNoLevel`, `exShadeNe`…); `+` у назві — спільна функція фреймворку (?).
 - КОЛИ `custom: «тест-дошка з test/script/<жанр>.js»` → ЯКЩО `custom: «перевірка повертає очікуваний fail code»` → ТО тест пройдено — на кожен код помилки є дошка, що його викликає, і дошка `null` — правильний розвʼязок.
-- Перемога: checklist жанру проходить без помилок. Поразки й рахунку нема; таймер — лише для себе (і статистики розвʼязань у db (?)).
+- Перемога: checklist жанру проходить без помилок. Поразки й рахунку нема; таймер показує час розвʼязування.
 
 ## Керування і ввід
 - Миша: ліва/права кнопка — два основні стани (фарба/крапка, лінія/хрестик); `lrinvert` міняє їх місцями; `use` 1/2 — дві схеми вводу зафарбовування (клік-перемикач чи «права = біле») (?).
@@ -170,12 +170,11 @@ puzz.link — не гра, а **платформа**: веб-аплет pzprjs (
 - [src-ui/p.html](https://raw.githubusercontent.com/robx/pzprjs/master/src-ui/p.html) — меню й кнопки плеєра (i18n-ключі).
 - [Changelog.md](https://raw.githubusercontent.com/robx/pzprjs/master/Changelog.md) — trial 2016-07-24, autocheck 2017–2020, network 2020-03-30.
 - [aquarium.js (pzpr-samples)](https://puzz.link/js/pzpr-samples/aquarium.js) і [src/variety/aquarium.js](https://raw.githubusercontent.com/robx/pzprjs/master/src/variety/aquarium.js) — приклад жанру: правила, checklist, тест-дошки.
-- YouTube: пошук «puzz.link puzzle solve».
+- [Skyscrapers 5×5](https://puzz.link/p?skyscrapers/5/5/g2l2g43l35) — приклад у плеєрі.
 
 ## Непевне
+- (?) Чи враховує база розв’язань показ таймера гравця.
 - (?) Кількість жанрів: черга каже 244, підрахунок записів `variety.js` дав ≈349 (частина — аліаси/варіанти на спільному скрипті); точного числа не рахував сам.
-- (?) Рік: 2016 — перший запис Changelog pzprjs (0.0.1, 2016-01-31); pzprv3/pzpr.js sabo2 і pzv.jp — старші, року не бачив.
 - (?) Значення autocheck «guarded» проти «simple», зупинка таймера після розвʼязання, `use` 1/2 — лише назви з p.html/Config.md.
 - (?) Алфавіт і схема кодування даних у URL, точна структура файла pzprv3 (рядки «pzprv3 / жанр / rows / cols …») — з памʼяті.
 - (?) Склад груп list.html — текст сторінки прийшов без лінків, групи названі, жанри в них не перелічені.
-- (?) Статистика розвʼязань у db — з головної («Solve tracking and stats for logged-in database users»), сам не бачив.

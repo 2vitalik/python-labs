@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "http://geometer.org/hackenbush/hackdoc.pdf", note: "посібник програми: меню, wizard mode зі значенням позиції, редактор, пошук складних розфарбувань, ліміти"}
   - {kind: other, url: "http://geometer.org/mathcircles/hackenbush.pdf", note: "Davis: теорія Blue-Red для школярів — значення, стебла, дерева, петлі"}
   - {kind: other, url: "https://combinatorialgames.wordpress.com/2012/08/19/ii-4-hackenstrings-and-0-999-vs-1/", note: "Hackenstrings (лише бачив у Wikipedia)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Hackenbush", note: "пошук; пояснення й партії"}
+  - {kind: play, url: "https://strategiclab.org/labs/combinatorial/hackenbush", note: "ігрове поле й редактор трьох кольорових варіантів"}
 stage: v1
 coverage: 65
 mechanics: [hot-seat, turn-enforcement, ai-opponent, ai-minimax, cell-click, hover-highlight, no-moves-left, connectivity-check, rule-variants, level-solver, difficulty-rating, in-game-editor, editor-palette, editor-draw-tools, editor-erase, editor-playtest, save-game, undo-step, restart-level, tutorial-window, help-window, settings-window, game-screen, +edge-cut-cascade, +game-value-sum, +nim-reduction, +value-hint]
@@ -57,8 +57,8 @@ date: 2026-11-09
 - КОЛИ `after(disappear(edge))` → ЯКЩО `not path_exists(e, ground)` → ТО `disappear(e)` — для кожного ребра e, що втратило звʼязок із землею (каскад).
 - КОЛИ `no_moves(side)` → ТО `lose(side)` (normal play: хто не може ходити — програв; у порожній позиції програє той, хто ходить першим).
 - Цифрова версія: КОЛИ `input(click, edge)` → ТО `custom: «ребро блимає пару секунд, потім зникає разом із залежними»`; AI відповідає так само.
-- Значення Blue-Red: КОЛИ `custom: «значення позиції > 0»` → ТО виграє Blue за будь-якого першого ходу; `< 0` — Red; `= 0` — програє той, хто ходить.
-- Сума: КОЛИ `custom: «позиція розпалась на компоненти без спільних ребер (окрім землі)»` → ТО значення = сума значень компонент (програма аналізує частини окремо й додає).
+- Значення Blue-Red: КОЛИ `custom: «значення позиції > 0»` → ТО за оптимальної гри виграє Blue незалежно від того, хто починає; `< 0` — Red; `= 0` — програє той, хто ходить.
+- Сума: КОЛИ `custom: «частини позиції з’єднані лише через землю, тому розріз в одній не змінює іншу»` → ТО значення = сума значень компонент (програма аналізує частини окремо й додає).
 - Стебло Blue-Red: n однакових від землі = ±n; кожне наступне ребро після першої зміни кольору додає ±1/2, ±1/4, ±1/8… (синє «+», червоне «−»): синє з червоним на ньому = 1/2.
 - Green Hackenbush: стебло з n ребер = купка Nim з n (*n); дерево зводиться за **colon principle** (гілки в одній вершині → стебло довжини їхньої nim-суми), цикли — за **fusion principle** (вершини циклу зливаються в одну) → гра стає Nim.
 - Blue-Red — «холодна» гра: ходити першим ніколи не вигідно.
@@ -126,6 +126,8 @@ date: 2026-11-09
 - [Hackenbush User's Guide (PDF)](http://geometer.org/hackenbush/hackdoc.pdf) — меню Games / Actions / Settings / Edit, Preferences, wizard mode, Stop Trivial Games, оцінка й пошук розфарбувань, ліміти 64 / 25 ребер, гарячі клавіші, згадка HAKENBUSH для iPad.
 - [Tom Davis: Hackenbush (PDF)](http://geometer.org/mathcircles/hackenbush.pdf) — теорія Blue-Red: значення, {L | R}, стебла (двійкове правило), дерева, петлі (Berlekamp).
 - [Hackenstrings, and 0.999… vs. 1](https://combinatorialgames.wordpress.com/2012/08/19/ii-4-hackenstrings-and-0-999-vs-1/) — рядкова версія (посилання з Wikipedia, не відкривав).
+
+- [Інтерактивний Hackenbush](https://strategiclab.org/labs/combinatorial/hackenbush) — вибір варіанта, гра та аналіз.
 
 ## Непевне
 - (?) Рік: гра Conway зʼявилась у On Numbers and Games (1976) і Winning Ways (1982); поставлено 1976 — точну дату першої публікації не перевіряв.

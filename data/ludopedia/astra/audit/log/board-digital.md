@@ -63,3 +63,25 @@
 - link · Шапка, Джерела · Пошукова адреса → Видавець Happy Home — правила та компоненти. · https://www.alleycatgames.com/happy-home
 - fact · Вікна, меню, HUD · Вікна цифрового макета позначено біля самих вікон, щоб їх не сприймали як ознаки виданої настільної гри. · https://www.alleycatgames.com/happy-home
 - Незалежні огляди неоднаково переказують рахунок кольорів. Board Game Diaries підтверджує розподіл одного кольору між кімнатами. Точну оцінку Perfect Fit у відкритих джерелах не встановлено. · https://boardgamediaries.com/build-your-dream-home-one-tile-at-a-time/
+
+## stamps
+
+- rule — Цілі довільно випадкові в усіх версіях → починаючи з iOS 1.1.0 розподіл враховує складність. Старий опис демо збережено окремо. Журнал оновлення: «Goals are distributed by difficulty instead of randomly». · https://hatemyury.itch.io/stamps · https://apps.apple.com/us/app/stamps/id6744961801 · https://thinkygames.com/games/stamps/
+- rule — Необмежено випадковий добір → у версії 1.1.0 захист від тривалої відсутності однієї країни. Умова про порожню руку залишається непевною. · https://apps.apple.com/us/app/stamps/id6744961801
+- rule — За перемогу одна зірка, умову збережених Remove пропущено → з 1.1.0 досить одного невикористаного Remove для відповідної зірки. · https://apps.apple.com/us/app/stamps/id6744961801
+- fact — Перемикач таймера приписаний 1.1.0 → його додано в 1.0.8, а 1.1.0 прибрала ліміт часу для зірки. · https://apps.apple.com/us/app/stamps/id6744961801
+- link — Пошук роликів → сторінка конкретної гри з вбудованим трейлером, скриншотами й незалежним поясненням правил. · https://thinkygames.com/games/stamps/
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://apps.apple.com/app/id6744961801
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.youtube.com/results?search_query=Stamps+puzzle+game
+- Звірено (7) — розіграш марки активує правило її країни, усі марки країни мають спільний ефект, єгипетська марка обмінюється з іншою на полі, Бразилія зсуває марки вздовж рядка або стовпця, ряд марок однієї країни як ціль, стовпець із обмеженням ціни як ціль, для завершення етапу цілі треба поєднати одночасно · https://hatemyury.itch.io/stamps · https://thinkygames.com/games/stamps/
+- Звірено (13) — у партії чотири країни, п’ять стадій, на пізніх потрібно більше цілей, австралійська добирає неавстралійську, повна дошка без Remove й Undo викликає Game Over, перемога дає зірку в 1.1.0, умова нагороди за Remove змінилася, захист від посухи країни при доборі, розподіл цілей за складністю, у демо чотири набори з десяти, Daily у повній грі, довге натискання показує тип, правий клік показує тип на PC · https://hatemyury.itch.io/stamps · https://apps.apple.com/us/app/stamps/id6744961801 · https://play.google.com/store/apps/details?id=com.hatemyury.stamps
+
+## galaxy-trucker
+
+- rule — автоматично лишали фрагмент зі стартовою кабіною → пілот сам обирає один звʼязний фрагмент. Цитата: «you decide which piece you will pilot to your destination» · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf
+- unsure-resolved — чи можна обирати частину корабля → підтверджено мануалом у правилі втрати компонентів · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf
+- rule — гармата мусила стояти на лінії великого метеора → для фронтального потрібен той самий стовпець, для бічного підходить також сусідній ряд; гармату повертають до метеора · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf
+- unsure-resolved — дві сторони щита під питанням → щит покриває дві сторони, визначені орієнтацією; «One shield generator can protect the ship on two sides» · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf
+- unsure-resolved — зоряний пил і невизначена втрата днів → по одному дню на відкритий конектор незалежно від типу · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf
+- Звірено (8) — пілот обирає частину після розколу, великий метеор спереду вимагає гармати в його стовпці, збоку підходить також сусідній ряд, генератор щита захищає дві сторони, щит споживає батарею, важкий вогонь щит не зупиняє, пил коштує день за відкритий конектор, тип відкритого конектора не множить штраф · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf · https://www.geeksundergrace.com/tabletop/review-galaxy-trucker-2021/
+- Звірено (3) — епідемія забирає одного члена екіпажу із зайнятої кабіни, сполученої з іншою зайнятою, перший закінчений корабель стає лідером, за подвійні двигуни й гармати платять батареями · https://cdn.1j1ju.com/medias/d0/cd/ce-galaxy-trucker-rulebook.pdf · https://www.geeksundergrace.com/tabletop/review-galaxy-trucker-2021/ · https://www.ultraboardgames.com/galaxy-trucker/game-rules.php

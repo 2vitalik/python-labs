@@ -1,7 +1,7 @@
 ---
 title: Battle City (Танчики) і Tank Battalion
 slug: battle-city
-aka: [Танчики, Tank Battalion, Tank 1990, VS. Battle City, Tank Force]
+aka: [Танчики, VS. Battle City]
 family: maze-arcade
 also: [tower-lanes]
 klass: avatar
@@ -19,11 +19,11 @@ links:
   - {kind: wiki, url: "https://ru.wikipedia.org/wiki/Battle_City", note: "найповніше: типи танків з очками, 4-та/11-та/18-та бонусні, тривалості бонусів, зірки по рівнях"}
   - {kind: wiki, url: "https://uk.wikipedia.org/wiki/Battle_City", note: "UA-стаття: рельєф, бонуси, версії"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Tank_Battalion", note: "аркадний предок 1980: 20 ворогів, база-орел"}
-  - {kind: play, url: "https://retrogames.cz/play_014-NES.php", note: "NES-версія в браузері"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=battle+city+nes+gameplay", note: "пошук; геймплей NES"}
+  - {kind: official, url: "https://www.nintendo.co.jp/data/software/manual/man_FCTJ_00.pdf", note: "інструкція Nintendo для перевидання Virtual Console"}
+  - {kind: other, url: "https://www.gamingalexandria.com/highquality/fc/Battle%20City/Battle%20City%20-%20Manual.pdf", note: "інструкція Namco: очки, вибір стадії, редактор"}
 stage: v1
 coverage: 75
-mechanics: [move-4dir, +facing-icon, projectile-shot, shoot-modes, shoot-forward, shoot-burst, projectile-collision, destructible-blocks, impassable-cells, floor-types, inertia-slide, hp-damage, speed-per-type, random-walk, spawn-points, spawn-schedule, spawn-animation, reinforcements, temporary-modes, item-pickup, respawn, player-death, enemy-reached-base, destroy-all-enemies, goal-counter, remaining-counter, status-panel, event-points, score-records, sequential-levels, progress-acceleration, in-game-editor, editor-palette, editor-window, main-menu, game-screen, end-screen, game-pause, +drop-on-death, +base-defense, +cover-tiles, +shot-through-water, +power-tiers, +screen-bomb, +freeze-enemies, +fortify-base, +local-coop]
+mechanics: [move-4dir, +facing-icon, projectile-shot, shoot-modes, shoot-forward, shoot-burst, projectile-collision, destructible-blocks, impassable-cells, floor-types, inertia-slide, hp-damage, speed-per-type, random-walk, spawn-points, spawn-schedule, spawn-animation, reinforcements, temporary-modes, item-pickup, respawn, player-death, destroy-all-enemies, goal-counter, remaining-counter, status-panel, event-points, score-records, sequential-levels, progress-acceleration, in-game-editor, editor-palette, editor-window, main-menu, game-screen, end-screen, game-pause, +drop-on-death, +base-defense, +cover-tiles, +shot-through-water, +power-tiers, +screen-bomb, +freeze-enemies, +fortify-base, +local-coop]
 proposes: ["+effect:shoot", "+effect:erode", "+role:base", "+role:cover", "+cond:tier", "+window:score-tally", "+card:subtile-destruction", "+card:bonus-carrier", "+card:decoy-ai"]
 author: opus
 date: 2026-11-09
@@ -58,7 +58,7 @@ date: 2026-11-09
 | Швидкий (бронетранспортер, Fast) | enemy | 1 влучання · 200 | найшвидший рух |
 | Скорострільний (Power) | enemy | 1 влучання · 300 | швидкі снаряди |
 | Важкий (Armor) | enemy | 4 влучання · 400 | міняє колір із кожним влучанням |
-| Блимаючий танк | enemy (стан) | 4-й, 11-й і 18-й у стадії | влучання → бонус у випадковому місці; важкий блимаючий — бонус уже з першого влучання |
+| Блимаючий танк | enemy (стан) | 4-й, 11-й і 18-й у стадії | влучання → бонус у випадковому місці; момент появи бонуса у важкого танка — (?) |
 | Точка появи | spawner | кілька вгорі | ворог «проявляється» блиманням-зіркою, потім рушає |
 | Зірка | pickup | 500 | +1 рівень гармати (до 3) |
 | Граната | pickup | 500 | знищує всіх ворогів на екрані (очок за них не дає) |
@@ -76,7 +76,7 @@ date: 2026-11-09
 - КОЛИ `contact(shot, water|bush|ice)` → ТО `custom: «пролітає»` (кущі й лід ще й ховають снаряд).
 - КОЛИ `contact(shot, shot)` → ТО `disappear_both` (дружній і ворожий снаряди гасять одне одного).
 - КОЛИ `contact(player_shot, enemy)` → ТО `damage(1)`; КОЛИ `hp_zero(enemy)` → ТО `disappear_b`, `score(100|200|300|400)`, `explode(enemy)`.
-- КОЛИ `contact(player_shot, enemy)` → ЯКЩО `state(enemy, flashing)` → ТО `clear_state(enemy, flashing)`, `spawn_at(bonus, random_cell)`.
+- КОЛИ `contact(player_shot, enemy)` → ЯКЩО `state(enemy, flashing)` and `custom: «влучання активувало бонус носія (?)»` → ТО `clear_state(enemy, flashing)`, `spawn_at(bonus, random_cell)`.
 - КОЛИ `spawned(flashing_enemy)` → ЯКЩО `count(bonus, >, 0)` → ТО `custom: «попередній бонус зникає»`.
 - КОЛИ `contact(enemy_shot, player)` → ЯКЩО `not state(player, shield)` → ТО `lives(-1)`, `respawn(player, start)`, `custom: «зірки скидаються до 0»`, `set_state(player, shield, 3 s)`.
 - КОЛИ `contact(any_shot, eagle)` → ТО `transform(eagle → broken_flag)`, `game_over`.
@@ -91,10 +91,10 @@ date: 2026-11-09
 - КОЛИ `timer(spawn_delay)` → ЯКЩО `count(enemies_on_field, <, 4)` (6 у грі на двох) `and counter(reserve, >, 0)` → ТО `spawn_at(enemy, spawn_point)`, `counter(reserve, -1)`.
 - КОЛИ `tick` → ТО ворог: `custom: «їде прямо; на розвилці чи впершись — випадковий новий напрям, з тяжінням до бази або гравця»` (?), `custom: «випадково стріляє вперед»`.
 - КОЛИ `contact(enemy_shot, brick)` → ТО те саме руйнування, що й від гравця — вороги «прогризають» шлях до бази.
-- КОЛИ `contact(player_shot, partner)` (2 гравці) → ТО `custom: «партнер не гине»`; `stun(partner, n)` (?).
+- КОЛИ `contact(player_shot, partner)` (2 гравці) → ТО `custom: «партнер не гине»`; `custom: «партнер тимчасово не може рухатися»`.
 - КОЛИ `counter(killed, ==, 20)` → ТО `window(score-tally)`, `next_level`.
 - КОЛИ `counter(lives, ==, 0)` (усі гравці) → ТО `game_over`.
-- Перемога: стадія — знищено 20 ворогів; гра безкінечна (стадії по колу). Поразка: орел знищений (будь-ким, і власним снарядом теж) або скінчились життя. Рахунок: 100/200/300/400 за танки, 500 за бонус; у грі на двох — +1000 тому, хто знищив більше за стадію (?).
+- Перемога: стадія — знищено 20 ворогів; гра безкінечна (стадії по колу). Поразка: орел знищений (будь-ким, і власним снарядом теж) або скінчились життя. Рахунок: 100/200/300/400 за танки, 500 за бонус; у грі на двох — +1000 тому, хто знищив більше за стадію.
 
 ## Керування і ввід
 - Хрестовина — рух 4 напрямки (танк одразу повертає корпус, діагоналей нема); A/B — постріл.
@@ -104,16 +104,16 @@ date: 2026-11-09
 
 ## Вікна, меню, HUD
 - `main-menu` — титул «BATTLE CITY», рахунок і рекорд, пункти `1 PLAYER` · `2 PLAYERS` · `CONSTRUCTION`.
-- `custom-window` «STAGE N» — сіра заставка з номером стадії перед кожною стадією (?) вибір стадії на старті.
+- `custom-window` «STAGE N» — сіра заставка з номером стадії перед кожною стадією. На старті A/B змінюють номер стадії.
 - `game-screen` — поле 13×13; права панель `status-panel`: `remaining-counter` (іконки танків резерву, гаснуть по одному), `lives` «IP/IIP», `level-number` (прапорець + номер стадії) (?).
-- `+window:score-tally` — підсумок стадії: по кожному типу ворога кількість × очки, разом, рекорд (`end-screen`-подібне, між стадіями) (?).
+- `+window:score-tally` — підсумок стадії: по кожному типу ворога кількість × очки, разом, рекорд (`end-screen`-подібне, між стадіями).
 - `end-screen` — напис «GAME OVER» на полі, далі таблиця й повернення в меню.
-- `editor-window` (Construction) — порожнє поле з орлом і курсором; зібрана мапа грається через `1/2 PLAYER` (?).
+- `editor-window` (Construction) — порожнє поле з орлом і курсором; зібрана мапа грається через `1/2 PLAYER`.
 - `pause-menu` — блимаючий «PAUSE» поверх поля.
 - Переходи: main-menu → STAGE N → game-screen → (20 знищено) score-tally → STAGE N+1 …; game-screen → (орел/життя) GAME OVER → score-tally → main-menu; main-menu → CONSTRUCTION → editor-window → (Start) main-menu.
 
 ## Фічі поза полем
-- `level-editor` — Construction mode, один із перших вбудованих редакторів у відеоіграх (Wikipedia); збереження на касету — лише у Famicom-версії з Data Recorder (?).
+- `level-editor` — Construction mode, один із перших вбудованих редакторів у відеоіграх (Wikipedia); у перевиданні Virtual Console створена карта стирається при скиданні чи game over.
 - `levels-sequential` — 35 стадій по колу, на другому колі вороги інші й з'являються швидше (`progress-acceleration`).
 - `local-multiplayer` — кооператив на двох одночасно (+ змагальний бонус за більше знищених).
 - `pause`, рекорд сесії (`score-records`) без збереження.
@@ -121,7 +121,7 @@ date: 2026-11-09
 ## Варіації й родичі
 - **Tank Battalion (1980, аркада):** предок — 20 ворогів за раунд, вороги заходять згори, база-орел, руйнівні цегляні стіни; без бонусів і без кооперативу на двох (?).
 - **Tank 1990 (піратський хак, 1989–1991)** — нові стадії й бонуси (пістолет = 3 зірки, що ще й зрізає кущі; човен — їхати по воді, при влучанні губиш човен замість життя); на Dendy — «Танчики».
-- **Tank Force (Namco, 1991, аркада)** — спрощена аркадна версія; **VS. Battle City** — аркадна на VS. System.
+- **Tank Force (Namco, 1991, аркада)** — аркадне продовження; **VS. Battle City** — аркадна на VS. System.
 - **Game Boy (1991)** — більше поле, камера і радар.
 - Родичі за механіками: Bomberman (руйнівні блоки, бонуси з цегли), Wizard of Wor (стрільба в лабіринті, кооп-змагання), Berzerk (снаряд у лабіринті), Combat (Atari 2600, танкова дуель), Space Invaders (захисні бункери, що руйнуються частинами), tower defense (захист точки).
 - **Осі варіацій:** що руйнує снаряд (нічого / цеглу / цеглу частинами / сталь за апгрейдом); що захищати (нічого / базу / ворота); звідки бонуси (з ворога / з цегли / за часом); кооп (нема / одночасний / друг = суперник); рельєф-модифікатори (вода пропускає снаряди, кущі ховають, лід ковзає).
@@ -137,10 +137,11 @@ date: 2026-11-09
 - AI ворога «випадково + тяжіння до бази» і приманка, що відводить гравця від бази, — 🥈, якщо зробити два профілі (blocker/raider).
 
 ## Мапа на каталог
-- Є: `move-4dir` · `projectile-shot` (снаряд) · `shoot-modes`/`shoot-forward`/`shoot-burst` (два снаряди з 2-ї зірки) · `projectile-collision` · `destructible-blocks` (цегла) · `impassable-cells` (сталь, вода) · `floor-types` (лід, кущі, вода) · `inertia-slide` (лід) · `hp-damage` (важкий танк 4 влучання) · `speed-per-type` · `random-walk` · `spawn-points` · `spawn-schedule` (≤4 на полі) · `spawn-animation` (зірка-поява) · `reinforcements` (+1 за знищеного, доки є резерв) · `temporary-modes` (шолом, годинник) · `item-pickup` · `respawn` · `player-death` · `enemy-reached-base` (влучання в орла) · `destroy-all-enemies` (20) · `goal-counter`/`remaining-counter` (іконки резерву) · `status-panel` · `event-points` · `score-records` · `sequential-levels` · `progress-acceleration` · `in-game-editor`/`editor-palette`/`editor-window` · `main-menu` · `game-screen` · `end-screen` · `game-pause`.
-- `+facing-icon` і `+drop-on-death` — картки вже є в `catalog/tasks.yaml` (з тегом battle-city), але ще не в автоген `catalog-cards.md`.
+- Є: `move-4dir` · `projectile-shot` (снаряд) · `shoot-modes`/`shoot-forward`/`shoot-burst` (два снаряди з 2-ї зірки) · `projectile-collision` · `destructible-blocks` (цегла) · `impassable-cells` (сталь, вода) · `floor-types` (лід, кущі, вода) · `inertia-slide` (лід) · `hp-damage` (важкий танк 4 влучання) · `speed-per-type` · `random-walk` · `spawn-points` · `spawn-schedule` (≤4 на полі) · `spawn-animation` (зірка-поява) · `reinforcements` (+1 за знищеного, доки є резерв) · `temporary-modes` (шолом, годинник) · `item-pickup` · `respawn` · `player-death` · `destroy-all-enemies` (20) · `goal-counter`/`remaining-counter` (іконки резерву) · `status-panel` · `event-points` · `score-records` · `sequential-levels` · `progress-acceleration` · `in-game-editor`/`editor-palette`/`editor-window` · `main-menu` · `game-screen` · `end-screen` · `game-pause`.
+- `+drop-on-death` (?) — момент появи бонуса залежить від трактування джерела.
+- `+facing-icon` — картка вже є в `catalog/tasks.yaml` (з тегом battle-city), але ще не в автоген `catalog-cards.md`.
 - **Нема** → пропозиції карток:
-  - `+base-defense` «Захисти базу» · game-logic/lose · ☘️ — обʼєкт на полі, знищення якого = поразка (ширше за `enemy-reached-base`: база гине і від свого снаряда).
+  - `+base-defense` «Захисти базу» · game-logic/lose · ☘️ — обʼєкт на полі, знищення якого = поразка (база гине і від свого снаряда).
   - `+cover-tiles` «Кущі ховають сутності» · entities/legality · ☘️ · слот {hides: tanks|shots|both}.
   - `+shot-through-water` «Клітина пропускає снаряди, але не танки» · entities/legality · ☘️ — окремі маски прохідності для ходу й пострілу.
   - `+subtile-destruction` «Блок руйнується частинами» · entities/interact · 🥈 · слоти {parts: 4, per_hit: 1|2}.
@@ -167,15 +168,15 @@ date: 2026-11-09
 - [Вікіпедія RU: Battle City](https://ru.wikipedia.org/wiki/Battle_City) — типи ворогів з очками, 4/11/18-й блимаючі, ≤4/6 на полі, тривалості годинника/шолома/лопати, рівні зірок, чверть/половина цегли, Tank 1990.
 - [Вікіпедія UA: Battle City](https://uk.wikipedia.org/wiki/Battle_City) — рельєф і бонуси, платформи.
 - [Wikipedia: Tank Battalion](https://en.wikipedia.org/wiki/Tank_Battalion) — аркадний предок 1980.
-- [RetroGames.cz](https://retrogames.cz/play_014-NES.php) — NES-версія в браузері (у видачі пошуку).
-- YouTube: пошук «battle city nes gameplay».
+- [Інструкція Nintendo для Virtual Console](https://www.nintendo.co.jp/data/software/manual/man_FCTJ_00.pdf) — штаб, дружній вогонь, редактор.
+- [Інструкція Namco для Famicom](https://www.gamingalexandria.com/highquality/fc/Battle%20City/Battle%20City%20-%20Manual.pdf) — керування, очки й редактор.
 - Пошукові фрагменти StrategyWiki (`strategywiki.org/wiki/Battle_City/Walkthrough`, сайт віддає 403): снаряди гасять одне одного, стандартна стіна — 4 постріли.
 
 ## Непевне
-- (?) Поведінка вдруге влученого партнера в грі на двох (заморозка на кілька секунд) — з памʼяті, у відкритих джерелах не знайдено.
-- (?) +1000 очок тому, хто знищив більше за стадію, — лише з відгуку на MobyGames (у пошуку).
+- (?) Підтримка Data Recorder саме в оригіналі Famicom.
+- (?) Тег `+drop-on-death`: інструкція Nintendo пов’язує бонус зі знищенням носія, а описи Famicom — із влучанням, яке важкий танк може пережити.
 - (?) Точний AI ворогів (частка «до бази» / «до гравця» / випадково) — є лише загальна фраза Wikipedia про приманки.
-- (?) Вигляд панелі (IP/IIP, прапорець) і екран підсумку з розбивкою за типами — з памʼяті.
-- (?) Точний набір блоків у Construction і чи можна вибрати стадію на заставці «STAGE N».
+- (?) Вигляд панелі (IP/IIP, прапорець) — з памʼяті.
+- (?) Точний набір блоків у Construction.
 - (?) Tank Battalion: відсутність бонусів і кооперативу, кількість снарядів — стаття Wikipedia цього не каже.
 - (?) Рух танка кроками по пів-блока (вирівнювання до сітки при повороті) — з памʼяті.

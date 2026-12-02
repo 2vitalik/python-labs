@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/jasonrohrer/CastleDoctrine/master/gameSource/gameElements/transitions.txt", note: "таблиця переходів станів: струм, мобілі, інструменти"}
   - {kind: other, url: "https://raw.githubusercontent.com/jasonrohrer/CastleDoctrine/master/gameSource/gameElements/houseObjects/propertiesExplained.txt", note: "словник властивостей обʼєктів: deadly, deadlyAdjacent, conductive, mobile, playerSeeking…"}
   - {kind: other, url: "https://raw.githubusercontent.com/jasonrohrer/CastleDoctrine/master/gameSource/languages/English.txt", note: "усі рядки UI: self-test, рюкзак, копи, security tapes, аукціони"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=The+Castle+Doctrine+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.destructoid.com/reviews/review-the-castle-doctrine/", note: "рецензія: self-test, розподіл коштів, наслідки смерті"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, impassable-cells, interaction-table, cell-transform, destructible-blocks, button-toggle, touch-death, environment-death, chase-player, inventory, inventory-items, inventory-limit, round-currency, shop-catalog, shop-buyback, in-game-editor, editor-palette, editor-undo, editor-playtest, async-multiplayer, replay, fog-of-war, reach-exit, permadeath, player-death, time-out, keyboard-controls, cell-click, +self-test-required, +power-grid, +electric-signal, +trapdoor-fake-floor, +flee-from-player, +family-exit-path, +single-use-tool, +robbery-list, +security-tape, +blueprint-preview, +chill-lockout, +idle-death, +bounty-economy, +gallery-auction]
@@ -70,7 +70,7 @@ date: 2026-11-09
 | Пітбуль | enemy | playerSeeking | побачив грабіжника → іде до нього; на одній клітині — смерть |
 | Чихуахуа | enemy | playerSeeking | побачив → іде слідом; сам не вбиває (?) |
 | Кіт | neutral | playerAvoiding | побачив → тікає від грабіжника |
-| Дружина | ally | family | побачила грабіжника → тікає до виходу; на рушниці бере зброю |
+| Дружина | ally | family, половина грошей дому | побачила грабіжника → тікає до виходу; на рушниці бере зброю |
 | Дружина з рушницею | enemy | deadlyAdjacent | вбиває грабіжника на сусідній клітині |
 | Рушниця (wife_shotgun) | pickup | — | лежить у домі; дружина на ній озброюється |
 | Син / донька (до 4 варіантів) | ally | family | тікають до виходу; потребують вільного шляху |
@@ -185,7 +185,7 @@ date: 2026-11-09
 - [transitions.txt](https://raw.githubusercontent.com/jasonrohrer/CastleDoctrine/master/gameSource/gameElements/transitions.txt) — таблиця «тригер → обʼєкт:стан → стан» для всіх взаємодій.
 - [propertiesExplained.txt](https://raw.githubusercontent.com/jasonrohrer/CastleDoctrine/master/gameSource/gameElements/houseObjects/propertiesExplained.txt) — властивості: deadly, deadlyAdjacent, mobile, playerSeeking/Avoiding, conductive*, family, visionBlocking.
 - [English.txt](https://raw.githubusercontent.com/jasonrohrer/CastleDoctrine/master/gameSource/languages/English.txt) — рядки UI (self-test, рюкзак, копи, tapes, аукціони, «Family needs empty path to exit»).
-- YouTube: [пошук](https://www.youtube.com/results?search_query=The+Castle+Doctrine+gameplay).
+- [Destructoid: The Castle Doctrine](https://www.destructoid.com/reviews/review-the-castle-doctrine/) — самоперевірка й економіка гри.
 
 ## Непевне
 - (?) Розмір дому в клітинах і ціни обʼєктів/інструментів — у відкритих джерелах не бачив.
@@ -194,5 +194,5 @@ date: 2026-11-09
 - (?) Інвертоване реле — за назвою «навпаки»; файл властивостей стану 1 не знайшов.
 - (?) Цегла перемикає вимикачі (у таблиці є переходи switch 1↔2 від цегли) — чи це кидок на відстань, не перевірено.
 - (?) Чихуахуа шукає гравця, але не має `deadly` — схоже, лише «водить» за собою на вимикачі.
-- (?) Гроші з сейфа стають твоїми при досягненні сейфа чи при виході з дому; дружина «несе» частину грошей (`wifeHolding`) — механіку не розібрав.
+- (?) Чи гроші з сейфа зараховуються при досягненні його клітини, чи при виході з дому.
 - (?) Офіційний сайт thecastledoctrine.net не відкрився (ECONNREFUSED) — у шапку не клав.

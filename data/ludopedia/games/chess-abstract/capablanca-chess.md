@@ -17,7 +17,7 @@ platforms: [board, web, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Capablanca_Chess", best: true, note: "10×8, архієпископ і канцлер, розстановка, рокіровка на 3, перетворення, історія сімʼї knighted chess (Carrera 1617 … Gothic, Embassy, CRC, Seirawan)"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Gothic_chess", note: "Gothic chess — переадресація на статтю про Capablanca chess (розділ варіантів)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=capablanca+chess", note: "пошук; огляди й партії"}
+  - {kind: play, url: "https://www.evochess.com/chess-variant/capablanca", note: "інтерактивні позиції: фігури, рокіровка, перетворення"}
 stage: v1
 coverage: 65
 mechanics: [piece-move-patterns, piece-capture, legal-move-highlight, no-move-into-check, check-stalemate, checkmate, castling, en-passant, pawn-promotion, repetition-draw, move-notation, hot-seat, ai-opponent, ai-minimax, drag-drop-piece, cell-click, field-size-picker, rule-variants, match-setup, pocket, game-screen, end-screen, help-window, +compound-piece, +random-setup, +piece-gating, +setup-constraints, +move-count-draw]
@@ -58,7 +58,7 @@ date: 2026-11-09
 Рокіровка і перетворення:
 - КОЛИ `input(castle(side))` → ЯКЩО `custom: «король і тура не ходили, між ними порожньо, король не під шахом і не проходить битих полів»` → ТО `move(king, 3 поля до тури)`, `move(rook, поле поруч з королем з іншого боку)` (?).
 - КОЛИ `reach(pawn, last_rank)` → ТО `choose({Q, R, B, N, A, C})`, `transform(вибране)`.
-- En passant і подвійний крок пішака — як у шахах (?).
+- На дошці 10×8 пішак з початкового поля може піти на дві клітини; взяття на проході — за звичайними шаховими правилами. У ранній версії 10×10 пішак міг іти до трьох полів.
 
 Кінець:
 - КОЛИ `no_moves(side)` → ЯКЩО `in_check(side)` → ТО `lose`; ЯКЩО `not in_check(side)` → ТО `draw`.
@@ -129,11 +129,10 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Capablanca chess](https://en.wikipedia.org/wiki/Capablanca_Chess) — Revista Bimestre Cubana 1926, Lasker і 10×8, розстановка, король на 3 при рокіровці, перетворення в A/C, критика (Winter, Euwe, Tarrasch), Carrera 1617, Hyderabad, Tressau 1840, Bird 1874, Foster 1887, CRC 2004 (12 118), Gothic 2000–2002, Embassy 2005, Grand 1984, Seirawan, Janus 1978.
 - [Wikipedia: Gothic chess](https://en.wikipedia.org/wiki/Gothic_chess) — відкрилась як стаття про Capablanca chess.
-- YouTube: пошук «capablanca chess».
+- [EvoChess: Capablanca Chess](https://www.evochess.com/chess-variant/capablanca) — правила та інтерактивні позиції.
 
 ## Непевне
 - (?) Куди стає тура при рокіровці (поруч із королем з іншого боку) — стаття каже лише «король на 3 поля».
-- (?) Подвійний крок пішака й en passant у фінальній версії — стаття окремо не описує; у ранній 10×10 пішак міг іти до 3 полів.
 - (?) Розстановка Gothic (R N B Q C K A B N R?) — точну не бачив.
 - (?) CRC: «слони не на сусідніх полях» чи «на різних кольорах» — переказ інструмента неоднозначний; узяв «на різних кольорах».
 - (?) Seirawan: яструб = A, слон-elephant = C — за статтею; деталі вводу після рокіровки спрощено.

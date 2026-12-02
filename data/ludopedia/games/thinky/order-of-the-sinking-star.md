@@ -23,7 +23,7 @@ links:
   - {kind: other, url: "https://nintendoeverything.com/order-of-the-sinking-star-review-for-nintendo-switch-2/", note: "рецензія: воїн штовхає ланцюг і ворогів, злодій тягне по одному, чарівник міняється з блоком/ворогом/героєм; rewind"}
   - {kind: other, url: "https://pixeltwelve.com/articles/order-of-the-sinking-star-review", note: "рецензія: Gold Rooms змішують правила, нема підказок, кольорові промені важко читати"}
   - {kind: other, url: "https://alan.draknek.org/games/", note: "каталог Alan Hazelden: Skipping Stones to Lonely Homes (2015) і Mirror Isles (2014) — ігри-основи"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Order+of+the+Sinking+Star+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://allthings.how/order-of-the-sinking-star-skipping-stones-campaign-walkthrough-south-world/", note: "проходження Skipping Stones: керування двома героями та переправа на лататті"}
 stage: v1
 coverage: 50
 mechanics: [move-4dir, move-by-input, keyboard-controls, push-object, pull-object, party-switch, swap-on-contact, mirror-reflect, beam-tracing, impassable-cells, all-on-targets, reach-exit, undo-step, restart-level, world-map, game-screen, pause-menu, settings-window, field-scaling, player-camera, fog-of-war, save-autosave, achievements-window, +chain-push, +line-of-sight-swap, +mirror-image-swap, +skipping-stone, +floating-stepping-pad, +beam-granted-ability, +mechanic-crossover, +open-world-puzzles, +overworld-travel, +multi-agent-sync]
@@ -35,10 +35,10 @@ date: 2026-11-09
 # Order of the Sinking Star — «суперколайдер» чотирьох Sokoban-серій: герої з дієсловами, дзеркала, каміння по воді й промені
 
 ## Суть
-Відкритий світ Джонатана Блоу (Thekla) із понад тисячею однокранних Sokoban-пазлів на квадратній сітці. Основа — чотири незалежні серії інших авторів, кожна стала окремим світом: [Heroes of Sokoban](heroes-of-sokoban.md) (герої з різними дієсловами: штовхати / тягти / мінятися), [Mirror Isles](mirror-isles.md) (обмін місцями з відображенням), Skipping Stones to Lonely Homes (камінь, кинутий у воду, ковзає до берега) і Promesst Шона Барретта (промені світла з самоцвітів). Ядро гри — **схрещування**: після кількох десятків пазлів кожного світу зʼявляються кімнати на межах світів і Gold Rooms, де правила двох-трьох серій діють одночасно (дзеркальні клони героїв, герої в променях). Пазли 2D, пізні — 3D.
+Відкритий світ Джонатана Блоу (Thekla) із понад тисячею однокранних Sokoban-пазлів на квадратній сітці. Основа — чотири незалежні серії інших авторів, кожна стала окремим світом: [Heroes of Sokoban](heroes-of-sokoban.md) (герої з різними дієсловами: штовхати / тягти / мінятися), [Mirror Isles](mirror-isles.md) (обмін місцями з відображенням), Skipping Stones to Lonely Homes (камінь, кинутий у воду, ковзає до берега чи перешкоди) і Promesst Шона Барретта (промені світла з самоцвітів). Ядро гри — **схрещування**: після кількох десятків пазлів кожного світу зʼявляються кімнати на межах світів і Gold Rooms, де правила двох-трьох серій діють одночасно (дзеркальні клони героїв, герої в променях). Пазли 2D, пізні — 3D.
 
 ## Поле і час
-- Оверворлд — суцільна мапа з чотирма світами за сторонами світу (Північ — Hearty Heroes of Hauling, Схід — Mirror Isles, Південь — Skipping Stones, Захід — The Promise / Vault of the Beamcasters), «туман» знімається, коли відкриваєш нову сушу. Між світами вільний перехід, є швидке переміщення між позначеними точками.
+- Оверворлд — суцільна мапа з чотирма світами за сторонами світу (Північ — Hearty Heroes of Hauling, Схід — Mirror Isles, Південь — Skipping Stones, Захід — Vault of the Beamcasters), «туман» знімається, коли відкриваєш нову сушу. Між світами вільний перехід, є швидке переміщення між позначеними точками.
 - Пазл — невелика квадратна сітка (острів, кімната храму), вхід з оверворлду; кожна локація-пазл відкриває прохід далі або вчить механіку.
 - Покроково: тік = крок активного героя; випадковості й таймерів нема.
 - Камера ізометрична, з відʼїздом у план зверху для планування; у пізніх пазлах — третій вимір.
@@ -51,16 +51,16 @@ date: 2026-11-09
 | Чарівник (Wizard) | player | дієслово swap | рух до блока / ворога / героя на лінії — обмін місцями |
 | Королева, Бард, Друїд, човен, що говорить | player | власне вміння (?) | нові герої приєднуються впродовж гри, кожен з одним вродженим умінням |
 | Торговець (Mirror Isles) | player | — | міняється місцями зі своїм відображенням |
-| Дослідник (The Promise) | player | — | самоцвіти живлять пристрої світла |
+| Дослідник (Vault of the Beamcasters) | player | — | самоцвіти живлять пристрої світла |
 | Неактивний герой | object | — | стоїть; інші герої штовхають/тягнуть/міняються з ним |
 | Блок / валун | object | — | штовхає воїн, тягне злодій, обмінюється чарівник; деревʼяні огорожі обмежують валуни (?) |
 | Камінь (Skipping Stones) | object | — | на суші зсувається на 1; у воді ковзає поверхнею до найближчого берега; у куті чи без місця позаду — більше не зсувається |
-| Латаття | terrain | вільне / з каменем | тримає камінь → сходинка, на яку можна стати; відпливає, якщо поруч проходить камінь; за іншим джерелом — везе героя (?) |
+| Латаття | terrain | вільне / з каменем | тримає камінь → сходинка, на яку можна стати; відпливає, якщо поруч проходить камінь; везе героя, що стоїть на листку |
 | Вода | terrain | — | герой не ходить; перетин — каменями, лататтям або дзеркалом |
 | Дзеркало | object | — | кидає відображення героя за себе (телепорт-обмін); у світі Mirror Isles також згинає промінь |
 | Відображення / дзеркальний клон | ally | — | копія героя; в комбінованих пазлах усі копії ходять разом |
-| Промінь (рожевий, золотий, фіолетовий, зелений) | zone | колір = сила | герой, що стоїть у промені, отримує його силу поверх свого вміння |
-| Самоцвіт (gem) | pickup | колір | вмикає промінь певної сили (світ The Promise) |
+| Промінь | zone | колір = сила | зелений дає прохід крізь стіни, блакитний — штовхання, червоний вимикає червоні енергетичні ворота; накладені промені поєднують сили |
+| Самоцвіт (gem) | pickup | переносний | вставлений у гніздо живить випромінювачі ділянки |
 | Кристал-блок (фіолетовий, рожевий) | object | колір | перекриває, пропускає або перенаправляє промінь |
 | Ворог (гоблін, монстр) | enemy | — | треба оминути; ланцюгом воїна зсувається як блок; бере участь у маршрутизації променів (?) |
 | Статуя, що дихає вогнем | hazard | напрям | вогонь по лінії (?) |
@@ -73,13 +73,14 @@ date: 2026-11-09
 - КОЛИ `input(dir)` → ЯКЩО `turn_of(thief)` and `occupied(cell_behind, block)` → ТО `move(thief, dir)`, `pull(block)`.
 - КОЛИ `input(dir)` → ЯКЩО `turn_of(wizard)` and `line_of_sight(wizard, block)` → ТО `swap(wizard, block)` (також з ворогом чи іншим героєм).
 - КОЛИ `input(switch_hero)` → ТО `custom: «керування переходить до наступного героя пазла»`.
-- КОЛИ `contact(hero, stone)` → ЯКЩО `free(cell_behind)` → ТО `push(stone)`; ЯКЩО `cell(cell_behind, water)` → ТО `custom: «камінь ковзає поверхнею до найближчого берега»`.
+- КОЛИ `contact(hero, stone)` → ЯКЩО `free(cell_behind)` → ТО `push(stone)`; ЯКЩО `cell(cell_behind, water)` → ТО `custom: «камінь ковзає до берега чи перешкоди; зупинений у воді камінь стає опорою»`.
 - КОЛИ `enter(stone, lily)` → ТО `set_state(lily, stepping)` — герой може стати на латаття.
 - КОЛИ `adjacent(stone, lily)` під час ковзання → ТО `custom: «латаття відпливає»`.
 - КОЛИ `input(action)` → ЯКЩО `count(reflection, >, 0)` → ТО `swap(hero, reflection)`.
 - КОЛИ `custom: «дзеркало стоїть на лінії героя»` → ТО `spawn(reflection)` за дзеркалом; у комбінованих пазлах `clone(hero)` — усі копії ходять одним вводом.
 - КОЛИ `enter(hero, beam)` → ТО `set_state(hero, beam_power)`; КОЛИ `leave(hero, beam)` → ТО `clear_state(hero, beam_power)`.
-- КОЛИ `picked(explorer, gem)` → ТО `custom: «самоцвіт вмикає промінь свого кольору»`.
+- КОЛИ `custom: «дослідник вставляє самоцвіт у гніздо»` → ТО `custom: «випромінювачі ділянки вмикаються»`.
+- КОЛИ `custom: «дослідник виймає самоцвіт із гнізда»` → ТО `custom: «випромінювачі ділянки вимикаються»`.
 - КОЛИ `contact(beam, crystal)` → ТО `custom: «кристал перекриває / перенаправляє промінь»`.
 - КОЛИ `contact(hero, enemy)` → ТО `custom: «поразка спроби — лікується undo»` (?).
 - КОЛИ `all_on(hero, target)` → ТО `win`, `custom: «відкривається прохід / нова ділянка оверворлду»`.
@@ -144,12 +145,10 @@ date: 2026-11-09
 - [Nintendo Everything](https://nintendoeverything.com/order-of-the-sinking-star-review-for-nintendo-switch-2/) — дієслова трьох героїв докладно, rewind, межі світів.
 - [Pixel Twelve](https://pixeltwelve.com/articles/order-of-the-sinking-star-review) — Gold Rooms, відсутність підказок, читабельність кольорів.
 - [Alan Hazelden: ігри](https://alan.draknek.org/games/) — оригінали Skipping Stones і Mirror Isles у браузері.
-- YouTube: [пошук «Order of the Sinking Star gameplay»](https://www.youtube.com/results?search_query=Order+of+the+Sinking+Star+gameplay).
+- [Проходження південного світу](https://allthings.how/order-of-the-sinking-star-skipping-stones-campaign-walkthrough-south-world/) — камені, течії та листки латаття.
 
 ## Непевне
 - (?) Уміння королеви, барда, друїда й човна — у джерелах лише імена; ролі не описані. Бард/друїд — з неофіційного гайда.
-- (?) Назва західного світу: «The Promise» (рецензія) vs «Vault of the Beamcasters» (Wikipedia); сили кольорових променів не описані.
 - (?) Що буває при контакті з монстром — поразка спроби чи блок; як працює вогняна статуя.
-- (?) Чи латаття везе героя (одне джерело) — інше каже лише про камінь на лататті.
 - (?) Точна кількість пазлів: 1000+ (Steam), 1400+ (Блоу в Wikipedia).
 - (?) Пункти меню й налаштувань — не описані в джерелах.

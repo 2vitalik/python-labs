@@ -88,7 +88,7 @@ date: 2026-11-09
 - Один хід — одна фігура: вивести / походити / почати бій / використати пластину на початку ходу.
 
 Бій:
-- КОЛИ `input(battle(a, b))` (кандидат `+trigger:battle`) → ЯКЩО `turn_of(side)` and `in_range(a, b, 1)` (сусіди за маршрутом) and not `state(a, sleep|frozen)` → ТО `custom: «обидва диски крутяться»` (кандидат `+effect:spin`).
+- КОЛИ `input(battle(a, b))` (кандидат `+trigger:battle`) → ЯКЩО `turn_of(side)` and `in_range(a, b, 1)` (сусіди за маршрутом) and not `state(a, sleep|frozen|wait)` → ТО `custom: «обидва диски крутяться»` (кандидат `+effect:spin`).
 - КОЛИ `custom: «диски зупинились»` → ЯКЩО `custom: «колір A бʼє колір B за таблицею»` (кандидат `+cond:color_beats`) → ТО виграє A; ЯКЩО кольори білий/золотий з обох боків → більша шкода; фіолетовий × фіолетовий → більше ★.
 - КОЛИ `custom: «переміг білий або золотий»` → ТО `custom: «переможений нокаутований — у ПЦ»` (кандидат `+effect:send_to(pc)`).
 - КОЛИ `custom: «переміг фіолетовий»` → ТО `set_state(loser, status)` або `move(loser, to)` (ефект атаки: стан, зсув на іншу точку).
@@ -98,14 +98,14 @@ date: 2026-11-09
 - КОЛИ `custom: «фігура перемогла в бою»` → ЯКЩО `custom: «у колоді є її еволюція»` → ТО `transform(fig, evolved)`, `custom: «+10 шкоди на атаках, +1 ★ на фіолетових»`.
 
 Оточення:
-- КОЛИ `after(move)` → ЯКЩО `custom: «усі точки, куди фігура могла б піти, зайняті ворожими»` (кандидат `+cond:surrounded`) → ТО `custom: «нокаут без бою — у ПЦ»` (`+effect:send_to(pc)`).
+- КОЛИ `after(move)` → ЯКЩО `custom: «усі точки, безпосередньо з’єднані з точкою фігури, зайняті фігурами суперника»` (кандидат `+cond:surrounded`) → ТО `custom: «нокаут без бою — у ПЦ»` (`+effect:send_to(pc)`).
 - Оточення рахується лише тим, що створив щойно зроблений хід; оточена фігура нокаутується до того, як встигне почати бій.
 
 ПЦ, прокляття, стани:
 - КОЛИ `custom: «фігура йде в ПЦ»` → ЯКЩО `count(pc, ==, 2)` → ТО `respawn(oldest, bench)`, `set_state(oldest, wait, 1)` (може ходити через хід).
 - КОЛИ `died(fig)` → ЯКЩО `state(fig, curse)` → ТО `custom: «вилучено до кінця дуелі»`.
-- КОЛИ `custom: «фігура потрапила в ПЦ»` → ТО `clear_state(fig, all)`.
-- КОЛИ `input(touch(own_adjacent))` → ЯКЩО `state(fig, status)` → ТО `clear_state(fig, status)`, `end_turn` (свій сусід знімає майже всі стани).
+- КОЛИ `custom: «фігура потрапила в ПЦ»` → ТО `custom: «зняти особливі стани та маркери; Wait може зберігатися»`.
+- КОЛИ `input(touch(own_adjacent))` → ЯКЩО `not state(helper, wait)` and `state(fig, status)` → ТО `clear_state(fig, status)`, `end_turn` (свій сусід знімає майже всі стани).
 - КОЛИ `state_on(fig, wait)` → ТО `stun(fig, n)`.
 
 Пластини, Mega, Z:

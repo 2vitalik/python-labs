@@ -75,8 +75,8 @@ date: 2026-11-09
 - КОЛИ `input(cast)` → ЯКЩО `custom: «мана < ціни»` → ТО `custom: «мана в мінус; ризик падіння CON»`.
 - КОЛИ `custom: «CON нижче бази на поріг»` → ТО `lose`.
 - КОЛИ `input(cast Clairvoyance)` → ТО `reveal(10×10)`; `Detect Traps` → `reveal(traps, r 10)`; `Light` → `reveal(room | 3×3)`.
-- КОЛИ `input(read Rune of Return)` → ТО `custom: «з підземелля — у місто; з міста — на найглибший відвіданий рівень»`.
-- КОЛИ `input(sell, junk store)` → ТО `currency(+min(value, 25 CP))`.
+- КОЛИ `custom: «застосовано Rune of Return»` → ТО `custom: «з підземелля — до входу на поверхні; з поверхні — до сходів найглибшого відвіданого рівня»`.
+- КОЛИ `input(sell, junk store)` → ТО `custom: «отримати до 25 мідних; за непридатний мотлох, який відкидають інші, — 25»`.
 - КОЛИ `input(identify, sage)` → ТО `currency(−price)`, `custom: «відкрити зачарування, прокляття, заряди»`.
 - КОЛИ `input(deposit, bank)` → ТО `custom: «монети з гаманця на рахунок — вага падає»`.
 - КОЛИ `timer(every)` (ігровий час) → ТО `custom: «оновити асортимент крамниць»`.

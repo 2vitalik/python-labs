@@ -22,7 +22,7 @@ links:
   - {kind: other, url: "https://attnam.com/wiki/Attributes", note: "IvanWiki: тренування атрибутів, атрибути кінцівок, життєво важливі частини"}
   - {kind: other, url: "https://attnam.com/wiki/Eating", note: "IvanWiki: харчування, гниття, ефекти мʼяса"}
   - {kind: other, url: "https://attnam.com/wiki/Polymorph", note: "IvanWiki: поліморф, контроль, блок"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=IVAN+Iter+Vehemens+ad+Necem+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://github.com/Attnam/ivan/blob/master/MANUAL", note: "мануал: частини тіла, рахунок та умови перемоги"}
 stage: v1
 coverage: 55
 mechanics: [move-8dir, move-by-input, impassable-cells, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, hunger-clock, status-effects, multi-cell-size, chase-player, melee-vs-ranged, projectile-shot, explode-area, dungeon-generation, stairs-levels, world-map, shop-catalog, shop-buyback, round-currency, permadeath, player-death, save-single-slot, score-records, message-log, keyboard-controls, gui-render, fog-of-war, +body-part-targeting, +limb-disable, +limb-sever-reattach, +item-material, +transmute-material, +per-limb-attributes, +attribute-by-use, +armor-absorb, +polymorph, +god-mood, +sacrifice-altar, +recruit-ally, +food-spoilage, +monster-breeding]
@@ -59,7 +59,7 @@ date: 2026-11-09
 | Найманці · раби | ally | ціна | вербуються або купуються; команди загону (`I`) |
 | Торговець | neutral | товари | підняти = купити, кинути = продати |
 | Коваль · кравець | neutral | — | лагодять зламане спорядження |
-| Жрець | neutral | — | лікує, повертає кінцівки (?) |
+| Жрець | neutral | — | допомагає повернути кінцівку; можна принести власну відрубану кінцівку |
 | Бог (15, поза полем) | neutral | закон ↔ хаос, ставлення | молитва, жертва; може дати нову кінцівку зі «священного» матеріалу |
 | Вівтар | static | бог | молитва й жертва цьому богові; навчитись ритуалу |
 | Фонтан | static | — | випадкові ефекти, серед них поліморф / контроль поліморфу |
@@ -76,7 +76,7 @@ date: 2026-11-09
 - КОЛИ `custom: «HP кінцівки = 0»` → ТО `detach(limb)`, `spawn_at(severed_limb, cell)`; ЯКЩО `custom: «тип шкоди: кислота, струм, енергія, вогонь, звук»` → ТО `spawn_at(flesh_lumps, cell)` замість кінцівки.
 - КОЛИ `custom: «HP голови, тулуба чи паху = 0»` → ТО `lose` (у людській формі).
 - КОЛИ `custom: «втрачено руку зі зброєю»` → ТО `custom: «зброя падає»` (?); ноги — `speed(hero, −)` (?).
-- КОЛИ `use(hero, severed_limb)` → ЯКЩО `custom: «кінцівка свіжа й місце вільне»` → ТО `attach(limb, hero)` (?).
+- КОЛИ `custom: «герой приносить свою відрубану кінцівку жерцю або дружньому ангелу»` → ТО `attach(limb, hero)`.
 - КОЛИ `custom: «молитва, коли бог прихильний, а кінцівки бракує»` → ТО `spawn(limb)`, `custom: «зі священного матеріалу бога»`.
 - КОЛИ `use(hero, healing_liquid)` → ТО `heal(hero, n)`; ЯКЩО `prob(p)` → ТО `custom: «відростає втрачена кінцівка»`.
 - КОЛИ `tick` → ЯКЩО `state(hero, regeneration)` → ТО `heal(hero, n)`, `custom: «повільно відростають кінцівки»`.
@@ -88,7 +88,7 @@ date: 2026-11-09
 - КОЛИ `custom: «вчинки гравця»` → ТО `custom: «світогляд зсувається до закону чи хаосу»`.
 - КОЛИ `input(eat)` → ТО `counter(NP, +n)` за обʼємом і поживністю матеріалу (лише органіка й рідини); ЯКЩО `counter(NP, ==, max)` → ТО `custom: «блювота і «зловживання» статами»`.
 - КОЛИ `timer(every)` → ТО `counter(NP, −1)`; ЯКЩО `state(hero, starving)` → ТО `custom: «випадково непритомніє»`; ЯКЩО `counter(NP, ==, 0)` → ТО `lose`.
-- КОЛИ `custom: «зʼїдено гниле (рівень > 0)»` → ТО `set_state(hero, confused)`; рівень > 4 → `set_state(hero, poisoned)`; мʼясо → тасемниця.
+- КОЛИ `custom: «зʼїдено гниле (рівень > 0)»` → ТО `custom: «можлива сплутаність»`; ЯКЩО `counter(spoil_level, >, 4)` → ТО `set_state(hero, poisoned)`; ЯКЩО `custom: «їжа може містити паразита»` і `prob(p)` → ТО `custom: «зараження паразитом»`.
 - КОЛИ `custom: «зʼїдено мʼясо зомбі / вовкулаки / хамелеона чи мутанта»` → ТО `set_state(hero, leprosy | lycanthropy | polymorphitis)`.
 - КОЛИ `timer(every)` → ЯКЩО `state(hero, leprosy)` → ТО `custom: «атрибути падають, часом відпадає кінцівка»`.
 - КОЛИ `rng(p)` → ЯКЩО `state(hero, polymorphitis)` → ТО `transform(hero, random_creature)`; ЯКЩО `state(hero, polycontrol)` → ТО `choose(seen creatures)` з урахуванням Int.
@@ -168,12 +168,11 @@ date: 2026-11-09
 - [Steam](https://store.steampowered.com/app/4890840/IVAN_Iter_Vehemens_ad_Necem/) — броня й HP кожної частини, «безпорадний тулуб», меч із хліба, вовкулацтво, IVAN3D, реліз 6.11.2026.
 - [GitHub Attnam/ivan](https://github.com/Attnam/ivan) і [MANUAL](https://raw.githubusercontent.com/Attnam/ivan/master/MANUAL) — FAQ: стати й скорочення, формула рахунку, магазини, permadeath, молитовні позначки.
 - [IvanWiki: Commands](https://attnam.com/wiki/Commands) — клавіші; [Attributes](https://attnam.com/wiki/Attributes) — тренування й атрибути кінцівок; [Combat](https://attnam.com/wiki/Combat) — ToHit, блок, крит; [Damage](https://attnam.com/wiki/Damage) — 10 типів шкоди, знищення кінцівок; [Eating](https://attnam.com/wiki/Eating) — NP, гниття; [Status_Effects](https://attnam.com/wiki/Status_Effects) — проказа, регенерація; [Polymorph](https://attnam.com/wiki/Polymorph); [Materials](https://attnam.com/wiki/Materials) — властивості й бог-покровитель; [Worlds](https://attnam.com/wiki/Worlds) — локації.
-- YouTube: [пошук](https://www.youtube.com/results?search_query=IVAN+Iter+Vehemens+ad+Necem+gameplay).
+- [Мануал IVAN](https://github.com/Attnam/ivan/blob/master/MANUAL) — втрата кінцівок і підрахунок очок.
 
 ## Непевне
-- (?) Як саме приєднують відрубану кінцівку (команда й умови: свіжість, той самий вид) — RogueBasin каже лише «reattaching them».
+- (?) Чи можливе самостійне приєднання командою використання, чи потрібна свіжість і чи годиться кінцівка іншої істоти.
 - (?) Наслідки втрати руки (чи падає зброя) і ноги (повільніше, повзання) — не знайшов явного опису.
 - (?) Слоти спорядження за частинами тіла (шолом, плащ, рукавиці, чоботи, кільця) і «фігурка тіла» з HP у HUD — з памʼяті.
-- (?) Жерці відновлюють кінцівки — FAQ: «Priests, gods, certain potions and magical items may help».
 - (?) Кількість кінцівок гри (кілька фіналів, «тип перемоги» множить рахунок ×2…5) — деталей немає.
 - (?) Ідентифікація невідомих сувоїв/зілль — за жанром імовірна, джерелами не підтверджена, тому без тегу.

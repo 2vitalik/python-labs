@@ -60,7 +60,7 @@ date: 2026-11-09
 | Коштовність | pickup | 1000 очок | не потребує слота, але не береться, коли інвентар повний |
 | Череп стрибучий | enemy | 2000 за знищення | підстрибує на місці — пройти під ним |
 | Череп котючий | enemy | 2000 | котиться підлогою — перестрибнути |
-| Змія | enemy | — | нерухома; меч не бере — лише перестрибнути |
+| Змія | enemy | — | нерухома; меч не бере; без активного амулета треба перестрибнути |
 | Павук | enemy | 3000 | ходить, лазить драбинами; меч знищує |
 | Скарбниця | zone | таймер | ланцюги з коштовностями; час вийде — далі наступний рівень |
 
@@ -80,10 +80,10 @@ date: 2026-11-09
 - КОЛИ `contact(joe, door)` → ЯКЩО `has(joe, key_same_color)` → ТО `take(joe, key)`, `disappear_b`, `score(300)`; інакше `block`.
 - КОЛИ `contact(joe, skull|spider)` → ЯКЩО `has(joe, sword)` → ТО `take(joe, sword)`, `disappear_b`, `score(2000|3000)`.
 - КОЛИ `contact(joe, enemy)` → ЯКЩО `not has(joe, sword)` і `not state(enemies, harmless)` → ТО `lives(-1)`; ворог зникає (на рівнях 1–4).
-- КОЛИ `contact(joe, snake)` → ТО `lives(-1)` — меч не допомагає.
+- КОЛИ `contact(joe, snake)` → ЯКЩО `not state(enemies, harmless)` → ТО `lives(-1)`.
 - КОЛИ `picked(joe, amulet)` → ТО `set_state(enemies, harmless, few_seconds)`.
 - КОЛИ `picked(joe, torch)` → ТО `custom: «темні кімнати видно до кінця рівня»`.
-- КОЛИ `enter(joe, treasure_room)` → ТО `timer(start)`; КОЛИ `contact(joe, jewel)` → ТО `score(1000)`.
+- КОЛИ `enter(joe, treasure_room)` → ТО `timer(start)`; КОЛИ `contact(joe, jewel)` → ЯКЩО `custom: «в інвентарі менше п’яти предметів»` → ТО `pickup`, `score(1000)`.
 - КОЛИ `custom: «у скарбниці час вийшов або Джо став на жердину»` → ТО `next_level`.
 - КОЛИ `counter(score, >=, 10000·k)` → ТО `lives(+1)` (з рівня 4 — кожні 20 000).
 - Перемога: нема (9 рівнів і далі цикл (?)). Поразка: 0 життів. Рахунок: предмети, вороги, двері, коштовності.

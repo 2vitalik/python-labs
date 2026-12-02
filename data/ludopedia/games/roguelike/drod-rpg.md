@@ -1,7 +1,7 @@
 ---
-title: "DROD RPG: Tendry's Tale (+ DROD RPG 2)"
+title: "DROD RPG: Tendry's Tale"
 slug: drod-rpg
-aka: [DROD RPG, "Tendry's Tale", "DROD RPG 2: A Courageous Rescue"]
+aka: [DROD RPG, "Tendry's Tale"]
 family: roguelike
 also: [thinky]
 klass: avatar
@@ -25,7 +25,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/hints.html", note: "поради Тендрі: удар мечем — перший удар твій, тілом — монстра; гобліни, очі, мізки"}
   - {kind: other, url: "https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/keyboard.html", note: "усі клавіші й дії мишею: undo кімнати, рестарт, рахунок, статистика монстрів, мапа"}
   - {kind: other, url: "https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/DRODLib/Combat.cpp", note: "точний алгоритм дуелі: тіки, ініціатива, подвоєння ATK/DEF, прогноз шкоди симуляцією"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=DROD+RPG+Tendry%27s+Tale+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://caravelgames.com/Articles/Games_2/RPG.html", note: "сторінка першої гри у Caravel Games та демоверсія"}
 stage: v1
 coverage: 70
 mechanics: [move-8dir, keyboard-controls, cell-click, key-and-door, hp-damage, item-pickup, inventory-items, impassable-cells, round-currency, line-of-sight-attack, button-toggle, one-way-cell, teleport, push-object, mirror-reflect, chain-reaction, stairs-levels, sequential-levels, player-death, undo-redo, undo-unlimited, restart-level, save-multi-slot, save-autosave, state-as-data, minimap-radar, map-window, codex-window, leaderboard, achievements-window, in-game-editor, level-exchange, +deterministic-combat, +damage-preview, +sword-cell, +first-strike-by-weapon, +equipment-swap-drop, +combat-clock, +weighted-resource-score, +stat-gems, +money-door, +aura-buff]
@@ -38,6 +38,8 @@ date: 2026-11-09
 
 ## Суть
 Тендрі пробирається підземеллям із кімнат DROD: рівень — мережа взаємоповʼязаних кімнат, мета — вихід (сходи). Монстри **розставлені вручну й здебільшого стоять**: гравець сам обирає, з ким битися, а бій — **детермінована дуель** за HP/ATK/DEF, результат якої видно заздалегідь. Ресурси (ключі трьох кольорів, гроші-«грекли», лопати, зілля, кристали ATK/DEF) скінченні, тож гра — оптимізація маршруту й порядку боїв, як у [Magic Tower](magic-tower.md). Від DROD лишились меч у сусідній клітині (ним бити — значить бити першим), сфери, стрілки, тунелі, туман і бомби. DROD RPG 2 (2025) — те саме ядро, нова кампанія.
+
+Оригінал вийшов 12 вересня 2008 року, видання Steam — 12 лютого 2016 року.
 
 ## Поле і час
 - Квадратна сітка; кімната = один екран DROD, кімнати зʼєднані краями (вихід за край → сусідня кімната). Розмір кімнати як у DROD (38×32 (?)).
@@ -96,7 +98,7 @@ date: 2026-11-09
 - КОЛИ `contact(tendry, monster)` (тілом) → ТО `custom: «дуель, монстр бʼє першим»`; Тендрі лишається на місці.
 - КОЛИ `custom: «спроба атаки»` → ЯКЩО `custom: «ATK ≤ DEF монстра і монстр може поранити»` → ТО `block`, `message(«Can't harm enemy»)` (хід скасовано).
 - Дуель (симуляція тіків):
-  - удар Тендрі: `damage(monster, ATK − DEF_m)`; ATK ×2 від невидимості, сильної проти виду зброї або удару ззаду (backstab) першим ударом;
+  - удар Тендрі: `damage(monster, ATK − DEF_m)`; ATK ×2 від невидимості, сильної проти виду зброї або удару ззаду (backstab) першим ударом (?);
   - удар монстра: `damage(tendry, ATK_m×2^мізків − DEF)`, не менше 0; DEF = 0 у тумані, ×2 від «сильного» щита;
   - тричі поспіль нікому нема шкоди → бій скінчено без переможця.
 - КОЛИ `hp_zero(monster)` → ТО `disappear(monster)`, `currency(+GR)`, `counter(REP, +n)`.
@@ -193,7 +195,7 @@ date: 2026-11-09
 - [Wikipedia: Deadly Rooms of Death](https://en.wikipedia.org/wiki/Deadly_Rooms_of_Death) — DROD RPG 2008, HP і спорядження, ключі замість старих умов дверей.
 - [GitHub CaravelGames/drod](https://github.com/CaravelGames/drod) — відкритий код; `drodrpg/DRODLib/Combat.cpp` (тіки, ініціатива, подвоєння, прогноз), `CurrentGame.cpp` (рахунок, двері, лопати, обмін спорядженням, undo), `TileConstants.h` (усі клітини).
 - Довідка гри `drodrpg/Data/Help/1/`: [elements](https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/elements.html), [equipment](https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/equipment.html), [monster](https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/monster.html), [hints](https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/hints.html), [keyboard](https://raw.githubusercontent.com/CaravelGames/drod/master/drodrpg/Data/Help/1/keyboard.html).
-- YouTube: пошук «DROD RPG Tendry's Tale gameplay».
+- [Caravel Games](https://caravelgames.com/Articles/Games_2/RPG.html) — опис оригінальної кампанії та демоверсія.
 
 ## Непевне
 - (?) Розмір кімнати 38×32 — перенесено з DROD; для RPG не перевірено.
@@ -201,4 +203,3 @@ date: 2026-11-09
 - (?) Ціна грекльової брами: довідка каже 10 GR, код бере значення рівня (`getItemAmount`) — у холдах може відрізнятися; так само множники зіль/кристалів.
 - (?) Backstab (×2 ATK першим ударом ззаду) — властивість певної зброї чи загальне правило: у коді — `DoesPlayerBackstab()`, деталі не дочитано.
 - (?) Чи відрізняється в RPG 2 щось у формулі бою — Steam описує лише нові вміст і складність.
-- (?) Рік: черга вказує 2016 — це реліз у Steam; оригінал — 2008 (Wikipedia).

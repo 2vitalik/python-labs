@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Hnefatafl", best: true, note: "сімʼя тафл: варіанти з розмірами й арміями, Tablut Ліннея, затискне взяття, трон, сучасні правила, баланс, історія"}
   - {kind: official, url: "http://aagenielsen.dk/copenhagen_rules.php", note: "Copenhagen Hnefatafl 11×11: трон і кути, ворожі клітини, щитова стіна, взяття короля, exit fort, оточення, повторення"}
   - {kind: bgg, url: "https://boardgamegeek.com/geeksearch.php?action=search&q=hnefatafl", note: "пошук BGG (не відкривав)"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=hnefatafl", note: "пошук цифрових версій"}
+  - {kind: steam, url: "https://store.steampowered.com/app/1249510", note: "Hnefatafl Філіппа Шобера"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=copenhagen+hnefatafl+rules", note: "пошук; правила"}
 stage: v1
 coverage: 70
@@ -37,7 +37,8 @@ date: 2026-11-09
 - Copenhagen / Fetlar: 11×11; історичні: Tablut 9×9, Brandubh і Ard Rí 7×7, Tawlbwrdd 11×11, Hnefatafl 13×13 або 11×11, Alea evangelii 19×19.
 - Особливі клітини: **трон** (центр) і 4 **кути** — «обмежені»: стояти на них може лише король; у Copenhagen крізь порожній трон можна проходити будь-кому.
 - Ворожість: трон завжди ворожий нападникам, захисникам — лише порожній; кути ворожі всім; край дошки — не ворожий.
-- Співвідношення армій ≈2:1 (нападники : захисники).
+- У Copenhagen табори нападників — звичайні клітини. Обмежені тільки трон і кути; при прямолінійному русі кут не може бути проміжною клітиною.
+- У Copenhagen 11×11 починають 24 нападники та 12 захисників із королем.
 - Покроково, перші ходять нападники (Copenhagen); турніри — з годинником (Fetlar quickplay — 10 с на хід під гонг).
 
 ## Сутності
@@ -63,7 +64,7 @@ date: 2026-11-09
 - Exit fort: КОЛИ `after(move)` → ЯКЩО `custom: «король на краю, може рухатись, а захисники навколо утворили фортецю, яку не зламати»` → ТО `win` захисникам.
 - КОЛИ `after(move)` → ЯКЩО `custom: «нападники утворили суцільне кільце навколо короля і всіх захисників»` (`+cond:enclosed`) → ТО `win` нападникам.
 - КОЛИ `turn_start(side)` → ЯКЩО `no_moves(side)` → ТО `lose`.
-- КОЛИ `repetition` → ЯКЩО `custom: «вічне повторення»` → ТО `lose` одній зі сторін (Copenhagen — захисникам, формулювання сторінки неоднозначне (?)).
+- КОЛИ `repetition` → ЯКЩО `custom: «вічне повторення»` → ТО `custom: «у Copenhagen поразка білих захисників»`; ЯКЩО `custom: «у Fetlar повторення унеможливлює завершення»` → ТО `draw`.
 - КОЛИ `custom: «гра не може закінчитись (замало фігур в обох)»` → ТО `draw`.
 - Tablut (Лінней): король перемагає на **будь-якому** краю; бʼється затиском з 2 боків поза троном; на троні — з 4; біля трону — з 3.
 - Перемога: король у куті / exit fort (захисники) · король узятий / усі оточені / суперник без ходу (нападники) · Рахунок: — (матч з двох партій зі зміною сторін).
@@ -106,7 +107,7 @@ date: 2026-11-09
 - Exit fort і «суцільне кільце» нападників — заливка/звʼязність з умовою «не зламати» — 🥇 (exit fort — неочевидно перевіряти автоматично).
 
 ## Мапа на каталог
-- Є: `piece-move-patterns` ↔ хід тури · `piece-capture` · `impassable-cells` ↔ трон і кути для не-короля · `legal-move-highlight`, `selection-highlight`, `cell-click`, `drag-drop-piece` · `no-moves-left` ↔ нема ходу = поразка · `repetition-draw` ↔ тут повторення — поразка · `hot-seat`, `turn-enforcement`, `move-timer` · `ai-opponent`, `ai-minimax` · `rule-variants`, `field-size-picker` ↔ набори правил тафл · `move-notation`, `replay` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `state-as-data`, `unit-tests`.
+- Є: `piece-move-patterns` ↔ хід тури · `piece-capture` · `impassable-cells` ↔ трон і кути для не-короля · `legal-move-highlight`, `selection-highlight`, `cell-click`, `drag-drop-piece` · `no-moves-left` ↔ нема ходу = поразка · `repetition-draw` ↔ у Fetlar; у Copenhagen вічне повторення означає поразку захисників · `hot-seat`, `turn-enforcement`, `move-timer` · `ai-opponent`, `ai-minimax` · `rule-variants`, `field-size-picker` ↔ набори правил тафл · `move-notation`, `replay` · `game-screen`, `main-menu`, `end-screen`, `help-window`, `settings-window` · `state-as-data`, `unit-tests`.
 - **Нема** → пропозиції карток:
   - `+custodian-capture` «Взяття затиском з двох боків» · entities/combat · 🌳 · слоти {hostile_cells, active_only: true}.
   - `+asymmetric-sides` «Сторони з різними арміями й цілями» · game-logic/goals · ☘️.
@@ -131,11 +132,7 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Hnefatafl](https://en.wikipedia.org/wiki/Hnefatafl) — (відкривається як стаття про тафл-ігри) таблиця варіантів з розмірами й арміями, Tablut Ліннея з усіма правилами трону, сучасні правила (кут, беззбройний король, ворожі табори), Copenhagen і Fetlar, баланс, історія, World Tafl Federation.
 - [Copenhagen Hnefatafl rules](http://aagenielsen.dk/copenhagen_rules.php) — трон і кути, ворожість, затиск лише активним ходом, щитова стіна, взяття короля з 4 / 3 боків, недоторканність на краю, exit fort, оточення, повторення, нема ходу, нічия.
-- BGG / Steam / YouTube — пошукові сторінки.
+- [Hnefatafl у Steam](https://store.steampowered.com/app/1249510) — цифрова реалізація Філіппа Шобера.
 
 ## Непевне
-- (?) Точні армії Copenhagen (звично 24 нападники vs 12 захисників + король) — сторінка правил дає лише «2:1» і діаграму.
-- (?) Правило повторення: сторінка Copenhagen пише «perpetual repetition — loss for White», що суперечить кольорам; хто саме програє — неясно.
-- (?) Табори нападників (заборона для короля, ворожість) — з «сучасних правил» у Wikipedia; чи вони в Copenhagen — не перевірено.
 - (?) `year: 400` — умовно (Wikipedia: ~4–11 ст.; правила hnefatafl не записані).
-- (?) Чи кути прохідні для інших фігур (не стояти, а пройти) — сторінка не каже окремо; за геометрією кут — кінець лінії, тож питання майже не виникає.

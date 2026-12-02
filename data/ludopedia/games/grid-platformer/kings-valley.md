@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/王家の谷_(ゲーム)", best: true, note: "JA: керування, предмети, 5 кольорів мумій з таблицею поведінки, двері-перемикач, ростуча стіна, обертові двері, версії"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/King%27s_Valley", note: "EN: огляд, 15 кімнат, FD-версія на 60 рівнів з редактором"}
   - {kind: other, url: "https://everygamegoing.com/larticle/kings-valley/86244", note: "рецензія порту: стрибок на 2 блоки, кирка копає на 2 блоки, меч знешкоджує мумію, односторонні двері"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=King%27s+Valley+MSX+gameplay", note: "пошук; геймплей MSX"}
+  - {kind: other, url: "https://generation-msx.nl/software/konami/kings-valley/406", note: "MSX-оригінал Konami 1985 року, видання та тогочасні публікації"}
 stage: v1
 coverage: 65
 mechanics: [move-by-input, gravity-fall, collect-all, reach-exit, touch-death, environment-death, player-death, chase-player, speed-per-type, respawn, spawn-points, dig-terrain, destructible-blocks, cell-transform, impassable-cells, one-way-cell, button-toggle, projectile-shot, temporary-modes, inventory-items, inventory-limit, restart-level, sequential-levels, map-window, level-password, in-game-editor, game-pause, unsolvable-states, player-camera, +stairs-diagonal, +jump-fixed-height, +single-use-tool, +item-blocks-jump, +growing-wall, +enemy-behavior-table, +enemy-reset-on-bumps, +exit-choice-back-forward]
@@ -52,10 +52,10 @@ date: 2026-11-09
 | Мумія жовта | enemy | стеження низьке | роззирається; швидкість як у Біка; стрибає |
 | Мумія рожева | enemy | стеження низьке, повільна | роззирається; на сходах швидка; не стрибає |
 | Мумія синя | enemy | стеження високе | не роззирається; швидкість як у Біка; стрибає |
-| Мумія червона | enemy | стеження високе, швидка | не роззирається; на сходах швидка; не стрибає |
+| Мумія червона | enemy | стеження високе | не роззирається; на рівному швидкість Біка, на сходах швидша; не стрибає |
 | Ростуча стіна | hazard | — | після певної точки росте зі стелі; вбиває Біка, мумій ні; прибирається лише копанням |
 | Обертові двері | gate | одностороння, біла/синя сторона | прохід лише в один бік, після проходу сторони міняються; мумії не проходять; зникають, коли все зібрано |
-| Вихідні двері ×2 | gate | зʼявляються після збору | одні — на попередню стадію, другі — на наступну |
+| Вихідні двері | gate | зʼявляються після збору | у першій піраміді — двері вперед; від другої — також двері назад |
 | Перемикач дверей | switch | біля дверей | стрибок під ним відчиняє двері |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
@@ -75,7 +75,7 @@ date: 2026-11-09
 - КОЛИ `contact(growing_wall, bick)` → ТО `lose`; КОЛИ `contact(growing_wall, mummy)` → ТО нічого.
 - КОЛИ `enter(a, revolving_door)` → ЯКЩО `facing(a, pass_side)` і `custom: «a — Бік»` → ТО `move(a, dir)`, `custom: «сторони дверей міняються»`; інакше `block`.
 - КОЛИ `contact(bick, jewel)` → ТО `pickup`, `counter(jewels_left, -1)`.
-- КОЛИ `counter(jewels_left, ==, 0)` → ТО `spawn(exit_doors)`, `custom: «обертові двері зникають»`.
+- КОЛИ `counter(jewels_left, ==, 0)` → ТО `custom: «поява дверей вперед; від другої піраміди також дверей назад»`, `custom: «обертові двері зникають»`.
 - КОЛИ `input(fire)` → ЯКЩО `custom: «Бік стрибає під перемикачем»` → ТО `custom: «двері відчиняються»`.
 - КОЛИ `enter(bick, door_forward)` → ТО `win`, `window(map-window)`, `next_level`; КОЛИ `enter(bick, door_back)` → ТО `custom: «попередня стадія»`.
 - КОЛИ `input(f2)` → ТО `lives(-1)`, `restart` — вихід з нерозвʼязного стану (засипаний шлях, бракує кирок).
@@ -85,7 +85,7 @@ date: 2026-11-09
 - Курсор: вліво/вправо — рух; діагоналі — сходи (порт: вгору/вниз).
 - Кнопка Shot: старт гри; з предметом — застосувати (копати / кинути); з порожніми руками — стрибок (з напрямком — дугою).
 - У повітрі й на сходах кинути чи копати не можна.
-- F1 — пауза; F2 — самогубство (рестарт стадії за життя).
+- На старті п’ять життів. F1 — пауза; F2 — самогубство (рестарт стадії за життя).
 - FD-версія: пароль кожні 15 стадій.
 
 ## Вікна, меню, HUD
@@ -118,7 +118,7 @@ date: 2026-11-09
 - Меч-снаряд, що лежить там, де впав, і повертається у гру — 🌳.
 - Ростуча стіна: тригер-точка спавнить смертельну стіну, яку лише прокопати — 🌳.
 - Обертові двері: одностороння клітина, що міняє бік після проходу і не пускає ворогів — 🌳.
-- Два виходи «назад / вперед» з відчиненням стрибком під перемикач — ☘️.
+- Від другої піраміди два виходи «назад / вперед» з відчиненням стрибком під перемикач — ☘️.
 
 ## Мапа на каталог
 - Є: `move-by-input` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` (стіна) · `player-death` · `chase-player` · `speed-per-type` · `respawn` · `spawn-points` · `dig-terrain` · `destructible-blocks` · `cell-transform` · `impassable-cells` · `one-way-cell` (обертові двері) · `button-toggle` (перемикач дверей) · `projectile-shot` (меч) · `temporary-modes` (мумія прибрана на час) · `inventory-items` · `inventory-limit` (1) · `restart-level` · `sequential-levels` · `map-window` · `level-password` · `in-game-editor` (FD) · `game-pause` · `unsolvable-states` · `player-camera` (скрол парних стадій).
@@ -146,11 +146,10 @@ date: 2026-11-09
 - ⭐ [Wikipedia JA: 王家の谷 (ゲーム)](https://ja.wikipedia.org/wiki/王家の谷_(ゲーム)) — керування (F1/F2, діагоналі), кирка 2×1 + стіна, меч, заборона стрибка з предметом, 5 мумій з таблицею, перезапуск мумій після ударів у стіну, ростуча стіна, обертові двері, двоє дверей і перемикач, 15/60 стадій, паролі й редактор FD.
 - [Wikipedia EN: King's Valley](https://en.wikipedia.org/wiki/King%27s_Valley) — огляд, двері відчиняються після збору, Konami Game Collection Vol. 1, порт Retro Works.
 - [Everygamegoing: King's Valley](https://everygamegoing.com/larticle/kings-valley/86244) — рецензія порту: стрибок на 2 блоки чи через мумію, одна дія за раз, кирка одноразова, односторонні двері, рестарт рівня.
-- YouTube: пошук «King's Valley MSX gameplay».
+- [Generation MSX: King’s Valley](https://generation-msx.nl/software/konami/kings-valley/406) — видання та публікації про оригінал.
 
 ## Непевне
-- (?) Таблиця очок і стартова кількість життів — у джерелах нема.
+- (?) Таблиця очок: Jogos 80 вказує додаткове життя за 20 000 очок, а гравець на RetroAchievements спостерігав його вже на 10 000.
 - (?) Скільки ударів у стіну перезапускає мумію і скільки триває «смерть» мумії від меча.
-- (?) Як саме відчиняються двері (стрибок під перемикачем — з JA-статті; EN-рецензія каже «switch to open the doorway»).
 - (?) Чи мумія падає в яму й гине / застрягає (рецензія: «can be tricked into falling down holes») — механіка ями для мумій не описана.
 - (?) Чи редактор FD-версії зберігає стадії на диск — лише «є редактор».

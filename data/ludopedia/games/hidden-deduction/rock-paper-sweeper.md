@@ -18,7 +18,7 @@ links:
   - {kind: itch, url: "https://puleo.itch.io/rps", best: true, note: "грати в браузері; правила, daily, expert boards; коментар автора про «?» з 14 Minesweeper Variants"}
   - {kind: other, url: "https://puleo.itch.io/rps/devlog/1530524/upcoming-feature-expert-boards", note: "devlog: ~2700 випадкових і стільки ж daily дошок як 12-бітні seed-и, перевірені офлайн; 100 expert boards"}
   - {kind: other, url: "https://puleo.itch.io/rps/devlog/1527442/removal-of-auto-open", note: "devlog: чому прибрали авто-відкриття"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Rock+Paper+Sweeper+pico-8", note: "пошук; відео не знайдено"}
+  - {kind: play, url: "https://www.lexaloffle.com/bbs/index.php?tid=156874", note: "картридж PICO-8 і відповіді автора та гравців"}
 stage: v1
 coverage: 75
 mechanics: [cell-click, keyboard-controls, selection-highlight, neighbor-count-clue, no-guess-generation, level-solver, daily-puzzle, level-bank, puzzle-select, share-result, pencil-marks, combo-multiplier, completion-detection, save-progress, mode-indicator, event-effects, sound-effects, main-menu, pause-menu, end-screen, help-window, about-window, game-settings, +form-safety, +cyclic-dominance, +same-symbol-clue, +no-hint-tile, +surplus-display, +form-change-cost, +baked-seed-bank, +daily-lockout, +revealed-corners-start]
@@ -59,7 +59,8 @@ date: 2026-11-09
 - КОЛИ `after(reveal(t))` → ЯКЩО `custom: «символ t перемагає форму: камінь > ножиці > папір > камінь»` (`+cond:beats`) → ТО `lose`, `mark(t, killer)`, `custom: «тряска екрана»`.
 - КОЛИ `after(reveal(t))` → ЯКЩО `not state(t, no_hint)` → ТО `set_value(t, n)` — n = сусіди того ж символу серед 8 (закритих і відкритих); інакше `mark(t, ?)`.
 - Режим «show surplus»: показ «+N», де N = n − відкриті сусіди того ж символу; закритих сусідів нема → «-».
-- КОЛИ `counter(revealed, ==, 36)` → ТО `win`, `reveal(all)`, `custom: «відблиск по плитках»`, зберегти статус daily / expert.
+- КОЛИ `counter(revealed, ==, 36)` → ТО `win`, `reveal(all)`, `custom: «зберегти статус daily / expert»`.
+- Відблиск після перемоги залежить від налаштування Endgame FX.
 - КОЛИ `input(notes, t)` → ЯКЩО `not state(t, revealed)` → ТО `set_state(input, notes)`; стрілки → `mark(t, R|P|S)` / `unmark`; повторне натискання — вихід.
 - КОЛИ `input(daily)` → ЯКЩО `custom: «сьогоднішній daily уже виграно або програно»` → ТО `block`, меню показує «daily in hh:mm».
 - КОЛИ `input(share_daily)` → ТО `custom: «текст у буфер: дата + час і очки (або "Paper covered rock after m:ss" + скільки з 36 відкрито)»`.
@@ -130,7 +131,7 @@ date: 2026-11-09
 - [Devlog: expert boards](https://puleo.itch.io/rps/devlog/1530524/upcoming-feature-expert-boards) — ~2700 random + ~2700 daily дошок як 12-бітні seed-и, перевірені офлайн; план expert boards.
 - [Devlog: expert boards are live](https://puleo.itch.io/rps/devlog/1534093/expert-boards-are-live) — 100 дошок, прогрес у localStorage.
 - [Devlog: removal of auto-open](https://puleo.itch.io/rps/devlog/1527442/removal-of-auto-open) — авто-відкриття прибрано 18.05.2026.
-- YouTube: пошук «Rock Paper Sweeper pico-8».
+- [Картридж Rock Paper Sweeper на Lexaloffle](https://www.lexaloffle.com/bbs/index.php?tid=156874).
 
 ## Непевне
 - (?) Точне призначення стрілок у режимі нотаток (символи кнопок PICO-8 у коді не прочиталися); розташування міток: R — зліва внизу, P — вгорі, S — справа внизу.

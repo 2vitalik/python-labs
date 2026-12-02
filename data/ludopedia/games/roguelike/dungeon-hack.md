@@ -15,11 +15,11 @@ axes:
 year: 1993
 platforms: [MS-DOS, PC-98]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dungeon_Hack", best: true, note: "один герой у рушії Eye of the Beholder, випадкове підземелля, seed для обміну, налаштування складності, сейви стираються після смерті"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dungeon_Hack", best: true, note: "один герой у рушії Eye of the Beholder, випадкове підземелля, seed для обміну, налаштування складності, опційне стирання збережень загиблого героя"}
   - {kind: other, url: "https://crpgaddict.blogspot.com/2024/04/game-510-dungeon-hack-1993.html", note: "CRPG Addict: створення героя, вікно опцій підземелля, seed, рівні 28×27, ключі, торгові автомати, ідентифікація"}
   - {kind: other, url: "https://crpgaddict.blogspot.com/2024/05/dungeon-hack-summary-and-rating.html", note: "CRPG Addict: підсумок — особливі зони, рівні-брамники, бос-лич, книги-пастки, автомапа"}
   - {kind: other, url: "https://www.roguebasin.com/index.php/Dungeon_Hack", note: "RogueBasin: випадкові підземелля, real-time, клавіатура + миша"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Dungeon+Hack+1993+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/1904551/Dungeon_Hack/", note: "Dungeon Hack у Collection Three"}
 stage: v1
 coverage: 50
 mechanics: [move-4dir, orientation-state, impassable-cells, key-and-door, button-toggle, teleport, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, item-identification, hunger-clock, status-effects, unit-xp-skills, melee-vs-ranged, projectile-shot, chase-player, respawn, stairs-levels, dungeon-generation, seed-share, difficulty-levels, permadeath, save-game, score-records, map-window, gui-render, player-camera, drag-drop-piece, +first-person-grid, +birth-options, +rule-system-import, +spell-memorize-rest, +illusory-wall, +spinner-tile, +dark-zone, +class-race-matrix, +level-drain, +healing-vending-machine, +key-before-lock, +multi-level-puzzle, +gatekeeper-level, +slow-zone, +water-level, +curse-item, +auto-map-notes]
@@ -31,10 +31,10 @@ date: 2026-11-09
 # Dungeon Hack — Eye of the Beholder для одного героя: підземелля з seed-а, налаштоване тобою, і справжня смерть
 
 ## Суть
-Один персонаж за правилами AD&D 2-ї редакції спускається у **випадково згенероване** клітинне підземелля від першої особи (рушій Eye of the Beholder), щоб убити фінального боса й забрати магічну сферу. Перед стартом гравець збирає підземелля сам: глибина (від 10 рівнів), кількість і сила монстрів, отрута, нежить, їжа, рівень води, ілюзорні стіни, головоломки на кілька рівнів, «справжня смерть». Seed підземелля можна ввести вручну й передати іншим. Увімкнена справжня смерть — і при загибелі гра **стирає всі сейви**.
+Один персонаж за правилами AD&D 2-ї редакції спускається у **випадково згенероване** клітинне підземелля від першої особи (рушій Eye of the Beholder), щоб убити фінального боса й забрати магічну сферу. Перед стартом гравець збирає підземелля сам: глибина (10–25 рівнів), кількість і сила монстрів, отрута, нежить, їжа, рівень води, ілюзорні стіни, головоломки на кілька рівнів, «справжня смерть». Для обміну є два коди: генерація задає, зокрема, глибину й частоту монстрів, а середовище — витрату їжі й режим смерті. Увімкнена справжня смерть — і при загибелі гра **стирає всі збереження загиблого героя**.
 
 ## Поле і час
-- Рівень — сітка 28×27 клітин (CRPG Addict), однакового розміру, звивисті коридори; кількість рівнів — з налаштувань (мінімум 10; на «moderate» — 18).
+- Рівень — сітка 28×27 клітин (CRPG Addict), однакового розміру, звивисті коридори; кількість рівнів — з налаштувань (10–25; на «moderate» — 18).
 - Вид від першої особи, крок на клітину з орієнтацією, як у EoB; автомапа показує відкрите, монстрів і предмети.
 - Real-time: монстри рухаються й бʼють, поки гравець думає; відпочинок — пропуск часу.
 - Особливі рівні/зони: темні (навпомацки за автомапою), «повільні», «голодні», водний рівень (бульбашки), рівні-брамники (5-й і 10-й у забігу автора).
@@ -43,7 +43,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Герой | player | раса, клас (мульти-клас лише для нелюдей), 6 атрибутів, світогляд, HP, рівень, їжа/вода, 2 руки | рух клітинами; атака предметом у руці; кастер — заучені заклинання |
+| Герой | player | раса, клас (мульти-клас лише для нелюдей), 6 атрибутів, світогляд, HP, рівень, запас їжі, 2 руки | рух клітинами; атака предметом у руці; кастер — заучені заклинання |
 | Стіна | static | текстура випадкова | непрохідна |
 | Ілюзорна стіна | static | вмикається опцією | виглядає стіною, проходиться |
 | Таємні двері | gate | можна вимкнути опцією | знайти й відчинити |
@@ -56,7 +56,7 @@ date: 2026-11-09
 | Сходи | static | вгору / вниз | перехід між рівнями |
 | Темна зона | terrain | — | вид темний, орієнтація за автомапою |
 | Повільна зона · голодна зона | terrain | — | сповільнює рух · прискорює голод |
-| Водний рівень | terrain | — | штраф без Water Breathing; книга заклинань і їжа не страждають |
+| Водний рівень | terrain | — | для дихання — Water Breathing, для вільного руху й атаки — Free Action; книга заклинань і їжа не страждають |
 | Лікувальний автомат | static | 1 монета | повне здоровʼя, лікує отруту |
 | Ігровий автомат | static | монета | випадковий виграш (?) |
 | Ніша зі скарбом | container | — | предмет у стіні |
@@ -76,9 +76,10 @@ date: 2026-11-09
 - КОЛИ `input(click_hand)` → ЯКЩО `not custom: «рука на перезарядці»` → ТО `custom: «атака предметом у руці за правилами AD&D»`, `damage(n)`.
 - КОЛИ `input(throw item)` → ТО `custom: «будь-який предмет летить уперед»`, `damage(n)` при влучанні.
 - КОЛИ `died(monster)` → ТО `counter(xp, +n)`; КОЛИ `counter(xp, >=, threshold)` → ТО `custom: «рівень класу +1»` (у межах лімітів раси).
-- КОЛИ `timer(food_period)` → ТО `counter(food, −1)`; ЯКЩО `cell(here, hunger_zone)` → ТО швидше; КОЛИ `counter(food, ==, 0)` → ТО `damage(n)` (?).
+- КОЛИ `timer(food_period)` → ТО `counter(food, −1)`; ЯКЩО `cell(here, hunger_zone)` → ТО `custom: «їжа витрачається швидше»`; КОЛИ `timer(24h)` → ЯКЩО `counter(food, ==, 0)` → ТО `damage(1)`.
+- Поки шкала їжі порожня, маг не заучує заклинань, а жрець не відновлює їх молитвою.
 - КОЛИ `enter(hero, slow_zone)` → ТО `speed(hero, −n)`.
-- КОЛИ `enter(hero, water_level)` → ЯКЩО `not state(hero, water_breathing)` → ТО `custom: «штраф водного рівня»`.
+- КОЛИ `enter(hero, water_level)` → ТО `custom: «Water Breathing дозволяє дихати під водою, Free Action знімає обмеження руху й атаки»`.
 - КОЛИ `enter(hero, dark_zone)` → ТО `custom: «вид темний»`.
 - КОЛИ `enter(hero, teleporter)` → ТО `teleport(hero, cell)`; `enter(hero, spinner)` → ТО `face(hero, random)`.
 - КОЛИ `input(use key, lock)` → ЯКЩО `has(hero, matching key)` → ТО `custom: «двері / прохід відчинено»`, `take(hero, key)`.
@@ -94,7 +95,7 @@ date: 2026-11-09
 - КОЛИ `contact(living_muck, hero)` → ТО `take(hero, weapon)`.
 - КОЛИ `timer(respawn)` → ТО `spawn(monster)` на рівні.
 - КОЛИ `input(stairs)` → ТО `custom: «наступний / попередній рівень»`.
-- КОЛИ `hp_zero(hero)` → ЯКЩО `mode(real death)` → ТО `custom: «усі сейви стерто»`, `game_over`; інакше `lose` → завантаження.
+- КОЛИ `hp_zero(hero)` → ЯКЩО `mode(real death)` → ТО `custom: «видалити збереження цього героя»`, `game_over`; інакше `lose` → завантаження.
 - КОЛИ `died(final_boss)` → ТО `win`, `custom: «сфера в героя — гра завершена»`.
 - КОЛИ `game_over` → ТО `window(leaderboard)` — досвід.
 - Перемога: вбити фінального боса, здобути сферу. Поразка: смерть героя (з опцією — стирання сейвів). Рахунок: досвід у таблиці рекордів.
@@ -102,8 +103,8 @@ date: 2026-11-09
 ## Керування і ввід
 - Рух — цифровий блок (крок, крок убік, поворот); взаємодія — миша (руки, інвентар, кнопки на стінах, предмети, автомати), як у EoB.
 - Атака — клік по руці портрета; кидок — перетягнути предмет у вид.
-- Заклинання — книга заклинань: вибір заученого; відпочинок — кнопка табору (?).
-- Автомапа — окремий екран (з’являється ~10 с).
+- Заклинання — книга заклинань: вибір заученого; для відпочинку та підготовки заклинань є меню Camp.
+- Натискання локальної автомапи відкриває мапу дослідженої частини рівня.
 
 ## Вікна, меню, HUD
 - `main-menu` — нова гра, завантажити (?).
@@ -116,8 +117,8 @@ date: 2026-11-09
 
 ## Фічі поза полем
 - `+feature:dungeon-options` — конструктор забігу (`custom-difficulty`, `difficulty-presets`, `+birth-options` як в Angband).
-- `+feature:seed-input` / `seed-share` — ручний seed: те саме підземелля в друга.
-- `permadeath`-перемикач: смерть стирає всі сейви (`mode-hardcore`).
+- `+feature:seed-input` / `seed-share` — можна ввести один або обидва коди, щоб відтворити план підземелля та параметри середовища відповідно.
+- `permadeath`-перемикач: смерть стирає всі збереження загиблого героя (`mode-hardcore`); пресет Hard вмикає цю опцію.
 - `save-slots`, `leaderboard-local` (досвід), автомапа; без музики — лише звуки EoB.
 - Нагорода Computer Game Review «Most Replay Value of 1994».
 
@@ -159,10 +160,13 @@ date: 2026-11-09
 - [CRPG Addict: Dungeon Hack: Summary and Rating](https://crpgaddict.blogspot.com/2024/05/dungeon-hack-summary-and-rating.html) — 18 рівнів на moderate, темні/повільні/голодні зони, водний рівень, спінери, рівні-брамники, книги-пастки, незвичні вороги (muck, ghoul, carrion crawler), лич-бос, автомапа.
 - [RogueBasin: Dungeon Hack](https://www.roguebasin.com/index.php/Dungeon_Hack) — випадкові підземелля, real-time, клавіатура + миша.
 
+- [Керівництво Dungeon Hack](https://classicgames.sorcerers.net/dungeon_hack/DungeonHack.pdf) — голод, табір, автомапа, заклинання, смерть і два коди налаштувань.
+- [Steam: Dungeon Hack](https://store.steampowered.com/app/1904551/Dungeon_Hack/) — перевидання SNEG у Collection Three.
+
 ## Непевне
-- (?) Механіка голоду на нулі (шкода чи смерть) і окрема шкала води — бачив лише «food meter» і «food and water meters».
+- (?) Чи є окрема шкала питної води: у джерелах трапляються різні описи.
 - (?) Що дають ігрові автомати (автор «лікувався» ними) — не перевірив.
 - (?) Пастки в підлозі: шкода чи падіння на рівень нижче.
 - (?) Повний список повзунків вікна опцій («близько дюжини») — бачив лише частину.
 - (?) Фінальний бос завжди лич чи залежить від глибини — бачив лише забіг автора.
-- (?) Кнопка табору / відпочинку й вікно автомапи — за аналогією з EoB.
+- (?) Затримка близько 10 с при відкритті автомапи може залежати від конфігурації.

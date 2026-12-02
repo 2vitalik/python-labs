@@ -1,7 +1,7 @@
 ---
 title: "Passant: A Chess Roguelike"
 slug: passant
-aka: [Passant, «Balatro для шахів»]
+aka: [Passant]
 family: chess-abstract
 also: [roguelike]
 klass: figure
@@ -13,14 +13,14 @@ axes:
   random: both
   goal: state
 year: 2025
-platforms: [PC]
+platforms: [PC, Android]
 links:
   - {kind: steam, url: "https://store.steampowered.com/app/3353100", best: true, note: "фігури з особливими правилами, предмети, бейджі-зміни правил; серія матчів → фінальний бос; 4 рівні AI; демо"}
   - {kind: other, url: "https://www.gamegrin.com/reviews/passant-a-chess-roguelike-review", note: "огляд: 2 раунди → бос, сетапи Standard/Challenging, free pack замість раунду, 4 складності, 3 умови перемоги, Endless, sandbox"}
   - {kind: other, url: "https://rogueliker.com/passant-review/", note: "огляд: бос кожен 3-й раунд (два королі), взяти всіх = перемога, до 3 undo, наведення показує наслідки"}
   - {kind: other, url: "https://steamcommunity.com/app/3353100/discussions/0/604146775975003760", note: "форум: Petrify Chess, Camel, Princess, Buffalo, реролли, бос тасує дошку, відповіді розробника"}
   - {kind: other, url: "https://vaporlens.app/app/3353100/passant_a_chess_roguelike.md", note: "зведення відгуків: заморозка товарів у магазині, Duck, перемога очками, критика AI"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Passant+A+Chess+Roguelike+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://play.google.com/store/apps/details?id=com.marcmakes.passant", note: "версія для Android від Marc Makes Games"}
 stage: v1
 coverage: 55
 mechanics: [piece-move-patterns, piece-capture, pawn-promotion, check-stalemate, checkmate, no-move-into-check, rule-variants, run-relics, shop-between-levels, shop-catalog, round-currency, in-round-upgrades, undo-step, explode-area, status-effects, ai-opponent, difficulty-levels, sequential-levels, keep-playing-after-win, event-points, destroy-all-enemies, hover-highlight, drag-drop-piece, in-game-editor, game-screen, main-menu, shop-window, end-screen, difficulty-select, mode-select, placement-screen, +rule-badges, +consumable-items, +boss-rule-modifier, +shop-freeze-reroll, +skip-round-reward, +army-setup-board]
@@ -49,7 +49,8 @@ date: 2026-11-09
 | Camel | piece | лише 1-й ряд | стрибок (?); сильний на швидкий мат |
 | Duck | piece | — | «може бути будь-де на дошці» — блокує клітину (?) |
 | Dragon Knight / Dragon King | piece | — | підсилені фігури (у сьогі Dragon King = тура + король) (?) |
-| Courtesan, Buffalo, Vampire, Franz Ferdinand | piece | з бейджів | особливі фігури, що їх дає бейдж |
+| Courtesan | piece | з бейджа | ходить як король, не бере; блокує рух і атаку сусідніх ворожих фігур |
+| Buffalo, Vampire, Franz Ferdinand | piece | з бейджів | особливі фігури, що їх дає бейдж |
 | Amazonian | enemy | — | ворожа фігура (ферзь + кінь?) |
 | Король-ворог | piece | 2 у боса | бос може виставити двох королів |
 | Бейдж | — | слот | постійна зміна правил або нова фігура на забіг |
@@ -62,7 +63,8 @@ date: 2026-11-09
 - КОЛИ `input(move, piece, to)` → ЯКЩО `occupied(to, enemy)` → ТО `disappear_b`, `score(вартість)` (?).
 - КОЛИ `no_moves(enemy)` → ЯКЩО `in_check(enemy_king)` → ТО `win` матчу.
 - КОЛИ `all_gone(enemy_non_king)` → ТО `win` (часто простіше за мат).
-- КОЛИ `counter(points, >=, target)` → ЯКЩО `timer(<=, n_turns)` → ТО `win` (набрати очки за кілька ходів; поріг не названо).
+- КОЛИ `custom: «перевага за очками утримана потрібне число ходів поспіль»` → ТО `win`.
+- У показаному туторіалі треба утримувати перевагу +5 два ходи.
 - Бейдж Atomic Chess: КОЛИ `custom: «взяття»` → ЯКЩО `badge(atomic)` (`+cond:badge`) → ТО `explode(3x3)` (?).
 - Бейдж Petrify Chess: КОЛИ `custom: «фігура взяла»` → ЯКЩО `custom: «це не король»` → ТО `custom: «фігура скам'яніла й більше не ходить»` (`+effect:petrify`).
 - Бейдж Reflecting Bishops: КОЛИ `edge(bishop)` → ТО `bounce(bishop)` (?).
@@ -104,11 +106,11 @@ date: 2026-11-09
 - Rule twists беруть ідеї відомих варіантів: Atomic chess, Duck chess, казкові фігури (Archbishop, Camel, Amazon, Dragon King із сьогі) — у корпусі `lichess-variants.md`, `chess-rule-twists.md`, `capablanca-chess.md`, `large-shogi-variants.md`.
 - Роглайк-сусіди: `shotgun-king.md` (пари карт тобі+ворогу), `ouroboros-king.md` (казкова армія, рівні фігур, мапа вузлів), `chess-survivors.md`, `roguelike/pawnbarian.md`.
 - **Відмінність від Ouroboros King**: тут головний важіль — бейджі, що змінюють **правила гри** для всієї дошки, і економіка магазину в стилі Balatro (реролл, заморозка, пак замість раунду), а не ріст окремих фігур.
-- Осі варіацій: **що модифікується** (фігура / правило / ворог) · **як перемогти** (мат / усіх / очки за N ходів) · **ціна пропуску** (пак без магазину) · **втрата фігур** (лише в матчі / назавжди).
+- Осі варіацій: **що модифікується** (фігура / правило / ворог) · **як перемогти** (мат / усіх / утримати перевагу за очками) · **ціна пропуску** (пак без магазину) · **втрата фігур** (лише в матчі / назавжди).
 
 ## Цікавинки для курсу
 - Бейджі як модифікатори генератора ходів і обробника взяття (Atomic, Petrify, Reflecting) — правило як підключаваний обʼєкт — 🥈.
-- Три умови перемоги матчу (мат / усі не-королі / очки за N ходів) одночасно — 🌳.
+- Приклади альтернативних умов перемоги (мат / усі не-королі / утримати перевагу за очками) — 🌳.
 - Магазин Balatro-типу: асортимент, реролл, заморозка товару, пак замість раунду — 🥉.
 - AI, що не ламається від змінених правил (форум: AI міняє цінні фігури на пішаків під Petrify) — оцінка позиції через реальні правила — 🥇.
 - Undo з лімітом на раунд — ☘️.
@@ -143,8 +145,7 @@ date: 2026-11-09
 
 ## Непевне
 - (?) Розмір дошки (вважаю 8×8) і стартова армія сетапів Standard / Challenging.
-- (?) Точні ходи Archbishop, Camel, Duck, Dragon Knight/King, Amazonian, Courtesan у грі (тут — за класичними казковими шахами).
+- (?) Точні ходи Archbishop, Camel, Duck, Dragon Knight/King, Amazonian у грі (тут — за класичними казковими шахами).
 - (?) Що саме роблять Reflecting Bishops (відбиття від краю?) і Zombie Pawns; радіус Atomic.
-- (?) Поріг очок і кількість ходів для перемоги очками; що таке «dead points».
+- (?) Чи збігаються поріг і тривалість переваги за очками в усіх матчах; що таке «dead points».
 - (?) Скільки босів у забігу, чи поразка в одному матчі завершує забіг; заявлена в черзі цифра «100+ модифікаторів» у відкритих джерелах не підтверджена.
-- (?) Розбіжність: GameGrin — «два раунди, потім бос», Rogueliker — «бос кожен третій раунд» (те саме, якщо бос — 3-й раунд).

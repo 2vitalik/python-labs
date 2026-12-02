@@ -1,7 +1,7 @@
 ---
 title: Duelyst
 slug: duelyst
-aka: [Duelyst II, OpenDuelyst]
+aka: []
 family: tactics
 also: [chess-abstract]
 klass: figure
@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://github.com/open-duelyst/duelyst", note: "OpenDuelyst — відкритий код гри, локальний сервер"}
   - {kind: steam, url: "https://store.steampowered.com/app/2004320/Duelyst_II/", note: "Duelyst II (2022): ключові слова фракцій, рейтинг, крос-платформа"}
   - {kind: official, url: "https://duelyst2.com/", note: "сайт Duelyst II (Dream Sloth Games)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Duelyst+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://www.bandainamcoent.com/news/new-player-guide-getting-started", note: "посібник видавця: карти, мана, генерал та побудова колоди"}
 stage: v1
 coverage: 60
 mechanics: [hp-damage, melee-vs-ranged, piece-capture, legal-move-highlight, threat-range, hover-highlight, selection-highlight, drag-drop-piece, cell-click, move-timer, turn-enforcement, ai-opponent, online-multiplayer, rating-system, lobby-window, match-setup, mode-select, puzzle-select, level-bank, tutorial-window, status-effects, temporary-modes, spawn-points, item-pickup, round-currency, shop-window, game-screen, main-menu, end-screen, replay, profile-stats, +deck-draw, +mana-curve, +summon-adjacent, +card-replace, +mulligan, +leader-death-lose, +counterattack, +zone-of-control, +card-keywords, +deck-builder, +draft-mode, +mana-tiles, +artifact-durability, +signature-spell-cooldown]
@@ -36,7 +36,7 @@ date: 2026-11-09
 
 ## Поле і час
 - Квадратне поле 5 рядів × 9 стовпців (`BOARDROW = 5`, `BOARDCOL = 9`); генерали стартують на протилежних краях середнього рядка (?).
-- На полі є клітини-джерела мани (mana springs/tiles): юніт, що став, дає власнику +1 ману одноразово (?).
+- На полі є клітини-джерела мани (mana springs/tiles): виклик на джерело або завершення руху на ньому дає власнику +1 ману на цей хід.
 - Хід: на початку — мана відновлюється (зростає до 9); гравець у будь-якому порядку грає карти, рухає й атакує кожним юнітом, раз замінює карту; кінець ходу — добір 1 карти.
 - Таймер ходу 90 с (зворотний відлік видно з 20 с); неактивний гравець — 15 с (`TURN_DURATION`).
 - Інформація прихована: рука і колода суперника; поле відкрите.
@@ -48,10 +48,10 @@ date: 2026-11-09
 | Міньйон | piece | вартість мани, атака, HP, ключові слова | викликається з руки на клітину поруч зі своїми юнітами; наступного ходу рухається й атакує |
 | Заклинання | supply | вартість мани, ціль | одноразовий ефект: шкода, лікування, переміщення, бафф |
 | Артефакт | supply | міцність 3, до 3 одночасно | спорядження генерала: пасивний бафф; −1 міцності, коли генерал отримує шкоду (?) |
-| Фірмове заклинання (Bloodborn spell) | supply | перезарядка в ходах (?) | вміння генерала; заряджається само |
+| Фірмове заклинання (Bloodborn spell) | supply | перша готовність на ході 3, далі в ранній грі на 5, 7… | вміння генерала; заряджається само |
 | Колода | supply | 40 карт з генералом, ≤3 копії; драфт — 31 | добір 1 за хід; рука ≤ 6 |
 | Рука | supply | старт 5, максимум 6 | надлишок при доборі втрачається (?) |
-| Джерело мани | pickup | +1 мана | на полі; зникає після використання (?) |
+| Джерело мани | pickup | +1 мана | зникає після використання, бонус діє лише поточного ходу |
 | Wraithling (Abyssian) | ally | 1/1 (?) | слабкий токен; сила в кількості |
 | Shadow Creep (Abyssian) | hazard | — | клітини, що ранять ворогів у кінці ходу власника (?) |
 | Стіна (Vanar) | static | HP | блокує рух; руйнується (?) |
@@ -59,15 +59,15 @@ date: 2026-11-09
 | Dervish / Obelysk (Vetruvian) | spawner | — | обеліск щохід викликає дервіша (?) |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `game_start` → ТО кожен бере 5 карт, `custom: «mulligan: до 2 замін»`; мана старту 2.
-- КОЛИ `turn_start(side)` → ТО `custom: «мана = min(9, максимум +1)»` (?) і повне відновлення.
+- КОЛИ `game_start` → ТО `custom: «кожен бере 5 карт; mulligan: до 2 замін»`, `custom: «2 мани першому гравцеві, 3 другому»`.
+- КОЛИ `turn_start(side)` → ЯКЩО `custom: «не перший хід цієї сторони»` → ТО `custom: «збільшити максимум мани на 1 до межі 9 і відновити ману до максимуму»`.
 - КОЛИ `input(play_card, minion, cell)` → ЯКЩО `has(player, mana, cost) and free(cell) and custom: «клітина поруч (8) з моїм юнітом»` → ТО `counter(mana, -cost)`, `place(minion, cell)`; інакше `block`.
 - КОЛИ `input(play_card, minion, cell)` → ЯКЩО `custom: «Airdrop»` → ТО можна на будь-яку вільну клітину.
 - КОЛИ `spawned(minion)` → ЯКЩО `custom: «Opening Gambit»` → ТО ефект карти одразу.
 - КОЛИ `spawned(minion)` → ЯКЩО `not custom: «Rush»` → ТО `set_state(minion, exhausted, 1 turn)` — цього ходу не діє.
 - КОЛИ `input(move, unit, cell)` → ЯКЩО `legal(path ≤ 2)` (?) `and not state(unit, provoked)` → ТО `move(unit, cell)`; ЯКЩО `custom: «Flying»` → ТО будь-яка вільна клітина.
 - КОЛИ `input(attack, unit, target)` → ЯКЩО `custom: «target у 8 сусідніх»` або `custom: «Ranged»` → ТО `damage(attack)` цілі; після атаки юніт більше не рухається цього ходу (?).
-- КОЛИ `after(damage(attack))` → ЯКЩО `custom: «ціль вижила і атакувальник у її досяжності»` → ТО `custom: «counterattack»`: ціль бʼє у відповідь своєю атакою.
+- КОЛИ `after(damage(attack))` → ЯКЩО `custom: «ціль вижила (?) і атакувальник у її досяжності»` → ТО `custom: «counterattack»`: ціль бʼє у відповідь своєю атакою.
 - КОЛИ `input(attack)` → ЯКЩО `custom: «Backstab» and custom: «атака ззаду»` → ТО бонус шкоди і **без** контратаки.
 - КОЛИ `adjacent(enemy, provoke_unit)` → ТО `set_state(enemy, provoked)`: не рухається і мусить атакувати Provoke-юніта першим (?).
 - КОЛИ `custom: «Zeal»` → ЯКЩО `custom: «юніт поруч зі своїм генералом»` → ТО бонус карти увімкнено.
@@ -75,7 +75,7 @@ date: 2026-11-09
 - КОЛИ `died(minion)` → ЯКЩО `custom: «Dying Wish»` → ТО ефект карти; ЯКЩО `custom: «Rebirth»` → ТО `transform(egg)`.
 - КОЛИ `died(any_minion)` → ТО `custom: «Deathwatch»`: тригер у юнітів з цим словом.
 - КОЛИ `turn_start(owner)` → ЯКЩО `custom: «Grow»` → ТО `custom: «+атака/+HP»`.
-- КОЛИ `enter(unit, mana_spring)` → ТО `currency(+1)` власнику, `disappear_b`.
+- КОЛИ `custom: «юніт викликаний на джерело мани або закінчив на ньому рух»` → ТО `custom: «+1 мана власнику до кінця поточного ходу»`, `disappear_b`.
 - КОЛИ `input(replace, card)` → ЯКЩО `count(replaces_this_turn, <, 1)` → ТО `custom: «карта в колоду, взяти іншу»`.
 - КОЛИ `turn_end(side)` → ТО `custom: «добрати 1 карту»`; ЯКЩО `count(hand, ==, 6)` → ТО добір згорає (?).
 - КОЛИ `custom: «таймер ходу 0»` → ТО `end_turn`.
@@ -156,11 +156,12 @@ date: 2026-11-09
 - [OpenDuelyst на GitHub](https://github.com/open-duelyst/duelyst) — відкритий код, локальний запуск, Gold/Spirit.
 - [Steam: Duelyst II](https://store.steampowered.com/app/2004320/Duelyst_II/) — ключові слова фракцій (Provoke, Zeal, Backstab, Deathwatch, Shadow Creep, Grow, Rebirth, Infiltrate, Walls, Dervish), режими.
 - [duelyst2.com](https://duelyst2.com/) — сайт сиквела.
-- YouTube: пошук «Duelyst gameplay».
+- [Bandai Namco](https://www.bandainamcoent.com/news/new-player-guide-getting-started) — правила оригіналу й побудова колоди.
 
 ## Непевне
-- (?) HP/атака генерала 25/2, приріст мани +1 за хід, кількість і розташування джерел мани, старт генералів — з памʼяті (у config.js не знайшов).
+- (?) Чи завдає в оригінальній Duelyst зворотної шкоди міньйон, який отримав смертельний удар. Порядок подій у Duelyst II не доводить цього для оригіналу.
+- (?) HP/атака генерала 25/2, кількість і розташування джерел мани, старт генералів — з памʼяті (у config.js не знайшов).
 - (?) Дальність руху 2 клітини, «після атаки не рухається», виклик лише в 8-сусідство — з памʼяті.
-- (?) Точні правила ключових слів (Provoke, Blast, Frenzy, Rebirth, Shadow Creep, Dervish) і перезарядки Bloodborn-заклинань — з памʼяті.
+- (?) Точні правила ключових слів (Provoke, Blast, Frenzy, Rebirth, Shadow Creep, Dervish) — з памʼяті.
 - (?) Втрата міцності артефакту від шкоди генералу, перевищення руки, нічия при одночасній смерті — з памʼяті.
 - (?) Формат Gauntlet (вибір з 3, до 3 поразок), replay і лідерборд — не перевірено.

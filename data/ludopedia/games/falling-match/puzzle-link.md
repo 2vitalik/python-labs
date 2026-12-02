@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://archive.org/download/neo-geo-pocket-manuals/puzzle_link_2-english_text.pdf", note: "мануал Puzzle Link 2: Power UP, Endless до рівня 9, Card Mode з анте, Auto Off"}
   - {kind: other, url: "http://thegemsbok.com/art-reviews-and-articles/mid-week-mission-puzzle-link-2-yumekobo/", note: "The Gemsbok: три цілі раунду, пауза наступу під час каскаду, ручне просування в PL2"}
   - {kind: other, url: "https://www.retrogamesreview.co.uk/2020/03/puzzle-link-neo-geo-pocket-color-review.html", note: "огляд: 5 раундів на стадію, 91 картка, ланцюги"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=puzzle+link+neo+geo+pocket+color+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://gamefaqs.gamespot.com/ngpc/198369-puzzle-link/data", note: "видання та дати виходу на Neo Geo Pocket Color"}
 stage: v1
 coverage: 60
 mechanics: [projectile-shot, shoot-forward, move-by-input, keyboard-controls, chain-reaction, event-points, progress-acceleration, completion-detection, difficulty-levels, difficulty-select, level-select, level-unlock, sequential-levels, undo-step, time-bonus, sound-warnings, score-records, leaderboard, save-progress, game-pause, game-over-continue, mode-select, attract-demo, garbage-attack, simultaneous-versus, hot-seat, ai-opponent, tutorial-window, theme-select, +typed-connector-shot, +link-separate-groups, +gravity-up, +descending-pattern, +manual-advance, +clear-all-of-type, +card-collection]
@@ -38,7 +38,7 @@ date: 2026-11-09
 ## Поле і час
 - Сітка 9×10 клітин; мішені тримаються «стелі» (верх поля), порожнеча — знизу; під полем — рядок персонажа і лінія deadline над ним.
 - Гравітація вгору: після зникнення мішені піднімаються, доки над ними порожньо (`gravity: up`).
-- Real-time: у Normal поле скролиться вниз на один ряд за раз; Hard — швидше. Під час зникнення й каскаду наступ зупиняється, але персонаж рухається (The Gemsbok).
+- Real-time: у Normal поле скролиться вниз на один ряд за раз; Hard — швидше. У PL2 під час каскаду поле зупиняється, але персонаж рухається. Для PL1 це не підтверджено (?).
 - Clear All — статична розстановка без часу: розвʼязати пазл повністю.
 - Battle — два поля на двох консолях через кабель, одночасно.
 
@@ -66,8 +66,8 @@ date: 2026-11-09
 - Якщо труба торкається трьох груп — зникають усі три: «If you link the middle target last… you can clear all three targets at once».
 - КОЛИ `input(erase)` → ТО `clear(connectors)`, `clear_state(character, typed)` — передумав, обираєш інший тип.
 - КОЛИ `after(clear)` → ТО `custom: «мішені під порожнечею піднімаються вгору, доки над ними порожньо»` (`fall` з `gravity: up`).
-- КОЛИ `settled` → ЯКЩО `custom: «піднята мішень торкнулась мішені свого типу через залишену трубу»` → ТО `clear(groups)`, `combo(+1)`, `score(+bonus)` — ланцюг (?: точна умова).
-- КОЛИ `timer(scroll_rate)` → ЯКЩО `mode(normal|battle)` and `not chain(1)` → ТО `custom: «scroll_field — поле на ряд униз, згори новий ряд»`.
+- КОЛИ `settled` → ЯКЩО `custom: «піднята мішень опинилась поруч із раніше відокремленою мішенню свого типу; варіант через залишену трубу (?)»` → ТО `clear(groups)`, `combo(+1)`, `score(+bonus)` — ланцюг (?: точна умова).
+- КОЛИ `timer(scroll_rate)` → ЯКЩО `mode(normal|battle)` and `custom: «каскаду немає (PL2; для PL1 — ?)»` → ТО `custom: «scroll_field — поле на ряд униз, згори новий ряд»`.
 - КОЛИ `custom: «мішень за 2 клітини від deadline»` → ТО `sound(warning)`.
 - КОЛИ `reach(target, deadline)` (стовпець з 11 мішеней) → ТО `lose`, `window(game-over-continue)`.
 - КОЛИ `counter(cleared_basic, ≥, quota)` → ТО `spawn_at(round_clear_target ×2, field)` (?: де саме).
@@ -114,7 +114,7 @@ date: 2026-11-09
 - Зʼєднувач, тип якого задає перша влучена мішень, і активний тип персонажа до зчищення або стирання — ☘️.
 - Звʼязування груп: union-find над мішенями і зʼєднувачами; зчистити всі групи, яких торкається одна труба — 🥉.
 - Гравітація вгору (дзеркальний `fall`) з каскадом після підйому — 🌳.
-- Скрол поля вниз з паузою на час каскаду + deadline і звукове попередження — 🌳.
+- Скрол поля вниз з паузою на час каскаду в PL2 + deadline і звукове попередження — 🌳.
 - Clear All: детектор «нерозвʼязно» й undo на одне зчищення — 🥈 (детектор — 🥇, якщо чесний пошук).
 - Battle: ряди сміття за ланцюг між двома полями — 🥈.
 - Колекція карток за швидкість раунду + міні-гра з анте (PL2) — 🌳.
@@ -146,9 +146,10 @@ date: 2026-11-09
 - [Retro Games Review](https://www.retrogamesreview.co.uk/2020/03/puzzle-link-neo-geo-pocket-color-review.html) — 5 раундів на стадію, 91 картка.
 
 ## Непевне
+- (?) Чи призупиняє каскад скрол у PL1. Тег `hot-seat` позначає наближений відповідник для кабельного Battle; обидва гравці діють одночасно на окремих консолях.
 - (?) Точна геометрія: зʼєднувач стає в клітину під найнижчим обʼєктом стовпця чи прилипає інакше; звʼязність зʼєднувачів лише по 4 сусідах.
 - (?) Чи зникає вся звʼязна група однотипних мішеней, чи лише мішені, яких торкається труба; «sections» у Wikipedia радить перше.
-- (?) Точна умова ланцюга після підйому (мануал: «they may touch other targets of the same type»); чи потрібна залишена труба.
+- (?) Чи може після підйому виникнути каскад також через залишену трубу. Прямий контакт раніше розділених мішеней описано для PL1.
 - (?) Чи нові ряди Normal випадкові; квота звичайних мішеней до появи «c» і де зʼявляються «c».
 - (?) Імʼя керованого персонажа; Moomy — портрет збоку за Wikipedia.
 - (?) Як рахуються очки (за мішень, за групу, множник ланцюга) — джерела не кажуть.

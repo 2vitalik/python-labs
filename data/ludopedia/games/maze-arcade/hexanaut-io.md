@@ -67,8 +67,8 @@ date: 2026-11-09
 - КОЛИ `enter(player, own_zone)` → ЯКЩО `custom: «є хвіст»` → ТО `fill(region)`, `set_side(region_cells, player)` — захоплені й чужі гекси всередині петлі.
 - КОЛИ `counter(captured, >=, next_level)` → ТО `custom: «рівень +1»`, `speed(player, +n)`.
 - КОЛИ `contact(a, trail_of_b)` → ЯКЩО `not same(a, b, owner)` → ТО `custom: «b вибуває»`, `counter(slices, +1)` для a.
-- КОЛИ `contact(head_a, head_b)` → ЯКЩО `custom: «a на своїй території»` → ТО вибуває лише b; інакше `custom: «вибувають обидва»`.
-- КОЛИ `counter(territory_percent, >=, 20)` → ТО `set_state(player, king)`, `speed(player, +n)`, `reveal(all_players_on_minimap)`, `timer(start, 180 s)`.
+- КОЛИ `contact(head_a, head_b)` → ТО `custom: «на території a вибуває лише b, на території b — лише a, поза обома територіями — обидва»`.
+- КОЛИ `counter(territory_percent, >=, 20)` → ТО `set_state(player, king)`, `speed(player, +n)`, `custom: «король бачить усіх на мінікарті, а всі бачать короля»`, `custom: «запустити відлік: 180 с за правилами hexanaut.io, 120 с за інструкцією Coolmath»`.
 - КОЛИ `custom: «відлік короля дійшов до 0»` → ЯКЩО `state(player, king)` `and counter(territory_percent, >=, 20)` → ТО `win`.
 - КОЛИ `count(enemy, ==, 0)` → ТО `win` (вибито всіх).
 - КОЛИ `died(player)` → ЯКЩО `not custom: «на мапі є король»` → ТО `respawn(player, random)` (кнопка RESPAWN); інакше `message(«You can't respawn when someone is King»)`.
@@ -147,4 +147,4 @@ date: 2026-11-09
 - (?) Як саме захоплюється тотем (обвести петлею чи наїхати) і чи його можна відібрати.
 - (?) Що стає з територією загиблого (нічия чи вбивці) і чи смертельний власний хвіст — на сторінках не сказано.
 - (?) Що буває, коли король падає нижче 20 % або гине до кінця відліку.
-- (?) Чи є боти (тоді додати `realtime-ai`). Розмір мапи й кількість рівнів — невідомо.
+- (?) Розмір мапи й кількість рівнів невідомі. На Coolmath вільні місця в лобі можуть тимчасово посідати боти.

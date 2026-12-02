@@ -12,14 +12,14 @@ axes:
   info: full
   random: none
   goal: state
-year: 2004
-platforms: [Windows, macOS, Linux]
+year: 1996
+platforms: [MS-DOS, Windows, macOS, Linux]
 links:
   - {kind: other, url: "http://escape.spacebar.org/win32/escape.txt", best: true, note: "офіційна документація: повний список плиток, лазери, панелі й bizarro-світ, роботи, бомби, керування, редактор, вивантаження"}
   - {kind: official, url: "http://escape.spacebar.org/", note: "сайт гри, завантаження, браузер рівнів, коментарі"}
   - {kind: other, url: "http://escape.spacebar.org/win32/changelog", note: "changelog з 2004: undo (2005), бомби (2005), redo (2006), bizarro (2006)"}
   - {kind: other, url: "http://escape.spacebar.org/levels.shtml", note: "веб-браузер рівнів спільноти з рейтингами style/difficulty"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Escape+Tom+7+puzzle+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://escape.spacebar.org/screenshots.shtml", note: "офіційні знімки екрана Escape"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, keyboard-controls, push-object, inertia-slide, impassable-cells, fill-hole, destructible-blocks, beam-tracing, line-of-sight-attack, button-toggle, teleport-one-way, chase-greedy, explode-area, chain-detonation, environment-death, touch-death, collect-all, reach-exit, interaction-table, undo-redo, redo, restart-level, in-game-editor, editor-palette, editor-playtest, level-exchange, level-rating, level-bank, replay, state-as-data, +two-layer-field, +signal-wires, +sphere-cradle, +axis-locked-block, +one-push-block, +trap-stages, +collect-to-wake, +robot-turn-order, +solution-upload, +moderated-collections]
@@ -31,7 +31,7 @@ date: 2026-11-09
 # Escape (Tom 7) — дійди до виходу крізь лазери, дроти, панелі й прихований bizarro-світ, без жодних рефлексів
 
 ## Суть
-Покрокова кімнатна головоломка в лінії Adventures of Lolo / Chip's Challenge: аватар ходить по клітинах і має стати на вихід, не опинившись під променем лазера. Ядро — **десятки типів плиток** із власною поведінкою: блоки, що штовхаються по-різному (ковзають, лише вздовж осі, стають нерухомими після одного поштовху), кулі-«колиска Ньютона», дроти з електрикою, кольорові підлоги, що перемикаються імпульсами, роботи й бомби. Найнезвичніше — **bizarro-світ**: кожне поле має прихований другий шар, і панелі міняють плитки між шарами. Реакція не потрібна взагалі: усе вирішується після ходу.
+Перша DOS-версія вийшла 1996 року. Нижче описано пізнішу версію для Windows, macOS та Linux. Покрокова кімнатна головоломка в лінії Adventures of Lolo / Chip's Challenge: аватар ходить по клітинах і має стати на вихід, не опинившись під променем лазера. Ядро — **десятки типів плиток** із власною поведінкою: блоки, що штовхаються по-різному (ковзають, лише вздовж осі, стають нерухомими після одного поштовху), кулі-«колиска Ньютона», дроти з електрикою, кольорові підлоги, що перемикаються імпульсами, роботи й бомби. Найнезвичніше — **bizarro-світ**: кожне поле має прихований другий шар, і панелі міняють плитки між шарами. Реакція не потрібна взагалі: усе вирішується після ходу.
 
 ## Поле і час
 - Квадратна сітка довільного розміру; рівень може бути більшим за екран (автори радять тримати все видимим).
@@ -51,7 +51,7 @@ date: 2026-11-09
 | Зелений блок | object | — | після одного поштовху стає синім |
 | Золотий блок | object | — | ковзає до упору; гравець лишається на місці |
 | Кулі (синя/червона/зелена/звичайна) | object | колір | як золото; поштовх суцільного ряду куль запускає крайню («колиска Ньютона») |
-| Сталь / кольорова сталь | object | колір | ряд сталі зсувається разом; кольорова вмикає панель свого кольору |
+| Сталь / кольорова сталь | object | колір | ряд сталі зсувається разом; кольорова сталь натискає звичайну панель і панель свого кольору |
 | Блоки LR / UD | object | вісь | рухаються лише вздовж своєї осі; на панелі не заштовхуються |
 | Блоки 0 / 1 | static | — | натиск міняє всі LR ↔ UD |
 | Broken | static | — | поштовх руйнує його в підлогу, гравець стоїть |
@@ -59,7 +59,7 @@ date: 2026-11-09
 | Trap2 → Trap1 | terrain | стадія 2/1 | зійшов з Trap2 → Trap1; зійшов з Trap1 → дірка |
 | Вихід | static | — | стати на нього живим = перемога |
 | Sleeping door | gate | — | синій блок, доки не зібрано всі серця |
-| Heart framer | pickup | — | зібрати всі → прокидаються двері й сплячі роботи; до того блокують лазер і роботів |
+| Heart framer | pickup | — | зібрати всі серця видимого шару → прокидаються двері цього шару й сплячі роботи; до того блокують лазер і роботів |
 | Лазер | hazard | напрям | убиває гравця на прямій лінії без перешкод |
 | Black | static | — | непрохідний, лазер пропускає |
 | Електрична підлога | hazard | — | гравця не пускає; блок, заштовхнутий сюди, знищується |
@@ -71,12 +71,12 @@ date: 2026-11-09
 | Кольорова підлога up/down | gate | колір, стан | down — прохідна як rough; up — суцільна стіна |
 | Панель (сіра) | switch | ціль | край події «наїхав / зʼїхав» міняє цільову клітину між шарами |
 | Кольорова панель B/R/G | switch | колір | спрацьовує лише від кулі або сталі свого кольору |
-| Remote panel | switch | ціль | спрацьовує від імпульсу, передає його далі; не штовхається |
-| Транспондер | object | пара | передає електрику «по повітрю» іншому транспондеру; промінь блокують ті ж плитки, що й лазер, і сам гравець |
+| Remote panel | switch | ціль | спрацьовує від імпульсу, передає його прямо, як перехрестя NSWE; не штовхається |
+| Транспондер | object | пара | передає електрику «по повітрю» іншому транспондеру; звідти імпульс іде в тому самому напрямку. Промінь блокують ті ж плитки, що й лазер, і сам гравець |
 | Broken / sleeping bot | object | — | стоїть, штовхається як блок |
-| Hugbot | enemy | номер | крок до гравця, з перевагою горизонталі |
-| Dalek | enemy | номер | рухається як hugbot; заходить в електрику; зіткнення з роботом — злиття |
-| Бомба | object | запал 0–10 | поштовх запалює; щохід −1; на 0 — вибух |
+| Hugbot | enemy | номер | наближається передусім по горизонталі й штовхає гравця |
+| Dalek | enemy | номер | рухається як hugbot, убиває гравця при вході на його клітину; заходить в електрику; зіткнення з роботом — злиття |
+| Бомба | object | запал 0–10 | кожен поштовх знову виставляє запал; відлік після ходів звичайних роботів; на 0 — вибух |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(dir)` → ЯКЩО `free(next_cell)` → ТО `move(player, dir)`.
@@ -91,17 +91,17 @@ date: 2026-11-09
 - КОЛИ `contact(player, broken)` → ТО `set_cell(broken, floor)`.
 - КОЛИ `leave(player, trap2)` → ТО `set_cell(trap2, trap1)`; КОЛИ `leave(player, trap1)` → ТО `set_cell(trap1, hole)`.
 - КОЛИ `enter(block, electric)` → ТО `disappear_a`; гравець в електрику — `block`.
-- КОЛИ `enter(player, on_button)` → ТО `set_cell(all_electric, floor)`, `transform(off_button)`.
+- КОЛИ `contact(player, on_button)` → ТО `set_cell(all_electric, floor)`, `transform(off_button)`.
 - КОЛИ `enter(player, transporter)` → ТО `teleport`.
 - КОЛИ `contact(player, button)` → ТО `custom: «імпульс у всі зʼєднані дроти»`.
 - КОЛИ `custom: «імпульс дійшов до лампи кольору c»` → ТО `custom: «перемкнути всі підлоги кольору c up ↔ down»`.
 - КОЛИ `enter(obj, panel)` або `leave(obj, panel)` → ТО `custom: «обміняти цільову клітину з bizarro-шаром»` (наприкінці ходу).
 - КОЛИ `enter(colored_sphere|colored_steel, panel_same_color)` → ЯКЩО `same(obj, panel, color)` → ТО `custom: «обмін шарів»`.
 - КОЛИ `custom: «імпульс дійшов до remote panel»` → ТО `custom: «обмін шарів, імпульс іде далі»`.
-- КОЛИ `picked(player, heart)` → ЯКЩО `count(heart, =, 0)` → ТО `transform(sleeping_door → exit)`, `transform(sleeping_bot → bot)`.
+- КОЛИ `picked(player, heart)` → ЯКЩО `count(foreground_heart, =, 0)` → ТО `transform(foreground_sleeping_door → exit)`, `transform(sleeping_bot → bot)`.
 - КОЛИ `turn_end(player)` → ТО `custom: «кожен робот за номером робить крок до гравця»` (hugbot / dalek).
 - КОЛИ `contact(dalek, electric)` → ТО `disappear_a`; КОЛИ `contact(dalek, robot)` → ТО `custom: «злиття в broken bot»`.
-- КОЛИ `contact(player, bomb)` → ТО `push`, `set_state(bomb, lit)`, `counter(fuse, n)`.
+- КОЛИ `after(push)` → ЯКЩО `custom: «гравець або робот зсунув бомбу»` → ТО `set_state(bomb, lit)`, `custom: «виставити заданий автором запал від 0 до 10»`.
 - КОЛИ `turn_end` → ЯКЩО `state(bomb, lit)` → ТО `counter(fuse, -1)`.
 - КОЛИ `counter(fuse, =, 0)` → ТО `explode(adjacent, floor)`: роботи поруч знищені, сусідні бомби детонують, багато плиток → підлога.
 - КОЛИ `turn_end` → ЯКЩО `line_of_sight(laser, player)` → ТО `lose`.
@@ -181,12 +181,8 @@ date: 2026-11-09
 - [Офіційний сайт](http://escape.spacebar.org/) — платформи (Windows/macOS/Linux), автооновлення, браузер рівнів, коментарі.
 - [Changelog](http://escape.spacebar.org/win32/changelog) — дати undo, redo, бомб, bizarro, рейтингів.
 - [Браузер рівнів](http://escape.spacebar.org/levels.shtml) — мініатюри, автори, топи за style/difficulty.
-- YouTube: пошук «Escape Tom 7 puzzle gameplay».
+- [Escape: знімки екрана](https://escape.spacebar.org/screenshots.shtml).
 
 ## Непевне
-- (?) Рік: copyright 1996–2010, changelog починається 13.05.2004; перший публічний реліз (2003?) не перевірено — у шапці 2004.
-- (?) Hugbot: «штовхає гравця замість обіймів» — документ сформульовано неоднозначно; чи hugbot убиває — не зрозуміло.
-- (?) Dalek: «walking into the player kills» — переказ; чи гине гравець, чи dalek, — перевірити в грі.
 - (?) Зона вибуху бомби — «adjacent»: 4 чи 8 сусідів не сказано.
-- (?) Точна поведінка транспондерів і remote panel у ланцюгах; вміст HUD ігрового екрана; чи є окремий end-screen.
-- (?) Чи кольорова сталь може стояти на звичайній (сірій) панелі.
+- (?) Вміст HUD ігрового екрана; чи є окремий end-screen.

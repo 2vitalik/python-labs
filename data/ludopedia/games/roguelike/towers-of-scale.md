@@ -67,13 +67,17 @@ date: 2026-11-09
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(dir)` → ЯКЩО `free(cell)` → ТО `move(hero, dir)`.
-- КОЛИ `contact(hero, enemy)` → ЯКЩО `custom: «сила героя перевищує ворога»` (?) → ТО `custom: «сила змінюється на величину ворога»` (?), `disappear(enemy)`, `currency(+gold)`.
+- GMTK 2024: КОЛИ `contact(hero, enemy)` → ЯКЩО `custom: «без Vorpal сила героя строго більша за величину ворога»` → ТО `custom: «ворог зникає; звичайний додає свою величину до сили, від’ємний віднімає»`.
+- GMTK 2024: КОЛИ `contact(hero, enemy)` → ЯКЩО `custom: «герой тримає Vorpal»` → ТО `custom: «меч і ворог зникають, сила героя лишається попередньою»`.
+- Early Access: КОЛИ `contact(hero, enemy)` → ЯКЩО `custom: «сила героя перевищує ворога»` (?) → ТО `custom: «сила змінюється на величину ворога»` (?), `disappear(enemy)`, `currency(+gold)`.
 - КОЛИ `contact(hero, door[c])` → ЯКЩО `has(hero, key[c])` → ТО `take(hero, key[c])`, `set_cell(door, open)`; інакше `block`.
 - КОЛИ `contact(hero, wall)` → ЯКЩО `has(hero, pickaxe)` → ТО `take(hero, pickaxe)`, `set_cell(wall, floor)`, `move(hero, dir)`.
 - КОЛИ `contact(hero, money_gate)` → ЯКЩО `counter(gold, >=, cost)` → ТО `currency(−cost)`, `set_cell(gate, open)`.
-- КОЛИ `contact(hero, division_gate)` → ТО `custom: «плата частиною поточної сили»` (?), `set_cell(gate, open)`.
+- GMTK 2024: КОЛИ `contact(hero, division_gate)` → ТО `custom: «брама зникає, сила стає ceil(сила / 2)»`.
+- Early Access: КОЛИ `contact(hero, division_gate)` → ТО `custom: «плата частиною поточної сили»` (?), `set_cell(gate, open)`.
 - КОЛИ `contact(hero, gem_gate)` → ЯКЩО `counter(gems, >=, cost)` → ТО `custom: «брама відкрита назавжди за геми»`.
-- КОЛИ `input(use, elixir)` → ТО `custom: «сила × k»` (у джемі ×2).
+- GMTK 2024: КОЛИ `contact(hero, elixir)` → ТО `disappear(elixir)`, `custom: «сила подвоюється»`.
+- Early Access: КОЛИ `input(use, elixir)` → ТО `custom: «сила × k»`.
 - КОЛИ `contact(hero, held_item)` → ЯКЩО `custom: «рука вільна»` → ТО `pickup`; інакше `block` (спершу витратити поточний предмет).
 - КОЛИ `enter(hero, spikes)` → ЯКЩО `not has(hero, feather)` → ТО `block` (?).
 - КОЛИ `input(use, orb)` → ТО `teleport(hero, …)` | `push(object)` | `custom: «поміняти кольори ключів і дверей»`.
@@ -147,8 +151,8 @@ date: 2026-11-09
 - [Огляди Steam](https://steamcommunity.com/app/3962750/reviews/?browsefilter=toprated&p=1) — «одна сила замість ATK/DEF/HP, вона ж рахунок»; порівняння з Tactical Nexus і Tower of the Sorcerer.
 
 ## Непевне
-- (?) Точне правило бою не знайдено: «перерости ворога» (джем), «Power/HP» (відгук) і «ворог −10k» (розробник) — схоже, що ворог віднімає (або додає, якщо від'ємний) свою силу; не перевірено.
-- (?) Як саме брама ділення бере силу (ділить на N чи бере частку) — відомо лише, що її вигідно відкривати при малій силі.
+- (?) Точне правило бою в Early Access, зокрема для ворога «−10k», не звірено. Для джему 2024 формули наведено в правилах.
+- (?) Як саме брама ділення в Early Access бере силу (ділить на N чи бере частку) — відомо лише, що її вигідно відкривати при малій силі.
 - (?) Ефекти Keysmasher (бонус сили в руці — так; зв'язок з ключами — з назви) і Hyper Pickaxe.
 - (?) Чи шипи шкодять, чи лише блокують без пера; чи поверх видно цілком одразу.
 - (?) Чи є магазин гемів окремим вікном; повний набір налаштувань.

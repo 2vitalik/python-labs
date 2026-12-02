@@ -19,7 +19,7 @@ links:
   - {kind: official, url: "https://fillets.sourceforge.net/", note: "Fish Fillets NG: 70 рівнів, клавіші, undo/redo, save/load, мапа світу, лічильник кроків, strict_rules"}
   - {kind: other, url: "https://man.archlinux.org/man/fillets.6.en.txt", note: "man-сторінка NG: клавіші й опції конфігу (show_steps, subtitles, worldmap)"}
   - {kind: other, url: "http://www.olsak.net/mirek/ff-clone/manual_en.html", note: "мануал Fish Fillets Clone: сталь/легкі, тертя, ноша, вихід за край; що відрізняється від оригіналу"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Fish+Fillets+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://fillets.sourceforge.net/manual.php", note: "How to Play: керування, опора, передавання, падіння, збереження"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, keyboard-controls, party-switch, push-object, gravity-fall, multi-cell-size, impassable-cells, environment-death, player-death, unsolvable-states, reach-exit, undo-redo, redo, restart-level, save-single-slot, world-map, move-counter, help-window, settings-window, background-music, sound-effects, movement-animation, idle-animation, +strength-classes, +carry-on-back, +push-chain, +all-must-exit, +rest-vs-impact, +level-banter]
@@ -57,10 +57,11 @@ date: 2026-11-09
 - КОЛИ `contact(small_fish, steel)` → ТО `block` (мала рибка сталь не рухає взагалі).
 - Підйом: КОЛИ `input(up)` під предметом → ЯКЩО `custom: «сила рибки дозволяє підняти всю купу»` → ТО `move(fish, up)`, `carry(stack)` (?).
 - КОЛИ `custom: «під предметом порожньо»` → ТО `fall(object)` до опори.
-- КОЛИ `custom: «предмет, що падає, приземлився на рибку»` → ТО `lose` (рибка гине, рівень треба перезапустити).
+- КОЛИ `custom: «предмет упав на рибку або на купу, яка тримається тільки на ній, і не дістав незалежної опори»` → ТО `lose` (рибка гине, рівень треба перезапустити).
 - КОЛИ `custom: «купа зі сталлю спирається лише на малу рибку»` → ТО `lose`.
 - Ноша: КОЛИ `input(left|right)` → ЯКЩО `custom: «предмет на спині ще має опору»` → ТО `move(fish, dir)` (рибка рухається під предметом, предмет лишається).
-- КОЛИ `push(object)` → ЯКЩО `custom: «предмет з'їде на спину рибки»` → ТО `lose` — зсунути предмет рибці на спину = те саме, що впустити (Wikipedia); у NG — «поставити предмет на рибку неможливо» (?).
+- NG: КОЛИ `push(object)` → ЯКЩО `custom: «після бічного зсуву предмет спирається лише на одну рибку»` → ТО `lose`.
+- NG: КОЛИ `custom: «обидві рибки підтримують нерухомий предмет»` → ЯКЩО `custom: «друга здатна втримати його сама»` → ТО `custom: «перша може відплисти, вантаж лишається на другій»`.
 - КОЛИ `input(down)` → ЯКЩО `custom: «на спині рибки лежить предмет»` → ТО `lose` в оригіналі (ноша «падає» на рибку); у Fish Fillets Clone — дозволено.
 - Предмет можна зсунути зі спини на тверду опору: КОЛИ `push(object)` → ЯКЩО `supported(object)` у новому місці → ТО `move(object, dir)`.
 - NG strict: КОЛИ `push(object)` → ЯКЩО `custom: «предмет лише частково на опорі»` → ТО `block` (з 1.0.0, як в оригіналі; `strict_rules=0` вимикає).
@@ -83,7 +84,7 @@ date: 2026-11-09
 - Переходи: інтро → мапа → рівень → (обидві вийшли) мапа з новими вузлами; загибель → рестарт/undo.
 
 ## Фічі поза полем
-- `undo` ∞ + `redo`, `restart-level`, `save-slots` (F2/F3 — одна збережена позиція в NG (?)).
+- `undo` ∞ + `redo`, `restart-level`, `save-slots` (у NG по одній позиції на рівень; F2 її перезаписує, F3 завантажує).
 - `world-map` з гілками, `levels-sequential` у гілці; 70 рівнів (NG).
 - Озвучені діалоги рибок і мешканців, `+feature:subtitles`, `localization` (десяток мов).
 - `+feature:strict-rules` — опція конфігу, що повертає/знімає правило «не штовхати частково підперте».
@@ -92,7 +93,7 @@ date: 2026-11-09
 ## Варіації й родичі
 - Fish Fillets Next Generation (2004) — відкритий порт на SDL/Lua після переліцензування 2002 року під GPL; додано гілку рівнів, порти на багато ОС.
 - Fish Fillets Clone (Mirek Olšák) — інші правила: тертя, рибка не гине, коли пливе вниз з ношею, вихід за край не автоматичний; рівні малюються PNG-картинкою; undo-слайдер і закладки позицій.
-- Fish Fillets 2 (2007) — сиквел від Altar (?).
+- Fish Fillets 2 від Altar Games вийшла 5 квітня 2007 року.
 - Осі варіацій:
   - **сила аватарів**: однакова / класи сили (мала — легке, велика — сталь);
   - **що вбиває**: удар падінням / будь-яка вага / вага лише понад силу;
@@ -133,11 +134,9 @@ date: 2026-11-09
 - [Fish Fillets NG](https://fillets.sourceforge.net/) — 70 рівнів, клавіші, undo/redo, save/load, мапа, Hall of Fame з крокоміром, `strict_rules`.
 - [man fillets(6)](https://man.archlinux.org/man/fillets.6.en.txt) — клавіші й опції конфігу.
 - [Fish Fillets Clone: manual](http://www.olsak.net/mirek/ff-clone/manual_en.html) — сталь/легкі, тертя, мала гине під сталлю, видалення предметів за краєм, відмінності від оригіналу.
-- YouTube: пошук «Fish Fillets gameplay».
+- [Fish Fillets NG: How to Play](https://fillets.sourceforge.net/manual.php) — офіційне визначення загибелі під вантажем та приклади його передавання.
 
 ## Непевне
 - (?) Чи може рибка штовхати кілька предметів одразу в оригіналі (у Clone — так; в оригіналі, здається, теж).
-- (?) Що буває, коли інша рибка зсуває предмет на спину першої: Wikipedia — це «як упустити» (смерть), пошуковий підсумок мануалу NG — «поставити предмет на рибку неможливо» (блок). Сам мануал NG не відкрився (302 на головну).
 - (?) Чи рибка може штовхнути предмет, що лежить на ній самій; чи є тертя (верхні предмети їдуть разом) в оригіналі.
 - (?) Розміри рибок у клітинах; чи предмети, винесені за край, зникають в оригіналі.
-- (?) Fish Fillets 2 (2007) — з памʼяті, не перевірено; чи NG має кілька слотів збереження.

@@ -44,7 +44,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Чарівник / Король | player | патерн ходу, заклинання | лідер у кімнаті; викликає фігури туди, «де бачить»; має дійти до дверей або вижити до мату (джерела розходяться в назві: wizard vs King) |
+| Чарівник | player | залежно від вибору — зокрема король, слон або кінь; заклинання | лідер у кімнаті; викликає фігури туди, «де бачить»; має дійти до дверей або вижити до мату |
 | Тура | piece | шаховий патерн | стартова фігура (офіційна сторінка) |
 | Лучник / лучниця-ферзь | piece | патерн ферзя, атака на відстані | бʼє з дистанції, не стаючи на клітину цілі (GamesBeat) |
 | Пішак, Слон, Кінь | piece | шахові патерни | викликаються з карт; правила як у шахах |
@@ -65,7 +65,7 @@ date: 2026-11-09
 - КОЛИ `input(move, piece, to)` → ЯКЩО `legal(pattern)` і `free(to)` → ТО `move(piece, to)`.
 - КОЛИ `input(move, piece, to)` → ЯКЩО `occupied(to, enemy)` і `legal(pattern)` → ТО `disappear(enemy)` — взяття.
 - КОЛИ `input(attack, archer, target)` → ЯКЩО `line_of_sight(archer, target)` і `legal(queen_pattern)` → ТО `disappear(target)`, лучниця лишається на місці.
-- КОЛИ `input(cast, card, cell)` → ЯКЩО `free(cell)` і `line_of_sight(leader, cell)` і `counter(summons, <, limit)` → ТО `place(leader, piece)`, `custom: «карта йде у скид»` (?).
+- КОЛИ `input(cast, card, cell)` → ЯКЩО `free(cell)` і `line_of_sight(leader, cell)` і `counter(summons, <, limit)` і `custom: «цього ходу гравець уже пересунув фігуру»` → ТО `place(leader, piece)`, `custom: «карта йде у скид»` (?).
 - КОЛИ `input(cast, spell, target)` → ТО `freeze(enemy, 1)` (?) / `teleport(leader, where)` / `explode(shape, n)` / `transform(piece, bishop)`.
 - КОЛИ `input(move, piece, to)` → ЯКЩО `occupied(to, dark_square)` → ТО `block` — Dark Square не береться.
 - КОЛИ `edge(piece)` → ЯКЩО `state(piece, wrap_upgrade)` → ТО `wrap(piece)`.
@@ -148,7 +148,7 @@ date: 2026-11-09
 - YouTube: пошук «Below the Crown gameplay».
 
 ## Непевне
-- (?) Лідер — «чарівник» (Steam, GamesBeat) чи «Король» (GameGrin); як саме він ходить і чи гине партія з його взяттям.
+- (?) Чи взяття чарівника негайно завершує весь забіг.
 - (?) Ціль кімнати: мат ворожому королю (GameGrin) vs довести свого лідера до дверей (Aftermath) — можливо, різні типи кімнат.
 - (?) Як працюють пастки, звідки береться рука карт і ліміт викликів; чи є мана.
 - (?) Поведінка Mad Queen («зникає, якщо не атакує») — з інтервʼю, деталі не перевірено; решта босів невідома.

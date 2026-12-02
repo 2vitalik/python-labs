@@ -19,7 +19,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Card_Hunter", note: "Gary-GM, колода з класу/раси/спорядження, модулі, лут, PvP/coop, монетизація"}
   - {kind: steam, url: "https://store.steampowered.com/app/293260/Card_Hunter/", note: "standalone-клієнт 2015"}
   - {kind: official, url: "https://www.cardhunter.com/", note: "форуми, FAQ, Discord"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Card+Hunter+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://www.cardhunter.com/game-info/", note: "огляд гри від розробника"}
 stage: v1
 coverage: 65
 mechanics: [hp-damage, line-of-sight-attack, melee-vs-ranged, impassable-cells, floor-types, status-effects, temporary-modes, multi-cell-size, inventory, inventory-items, unit-xp-skills, shop-window, shop-between-levels, shop-catalog, shop-buyback, destroy-all-enemies, event-points, time-out, pass-turn, ai-opponent, online-multiplayer, rating-system, difficulty-levels, sequential-levels, level-select, world-map, character-select, pocket, selection-highlight, reachable-highlight, game-screen, main-menu, end-screen, +deck-draw, +equipment-cards, +reactive-cards, +victory-squares, +armor-roll, +attachments-limit, +group-minions, +alternate-card-play]
@@ -51,11 +51,11 @@ date: 2026-11-09
 | Карта Attack | supply | дальність, шкода, ціль | шкода або шкідливий ефект; деякі цілять у клітини (Fireball) |
 | Карта Move | supply | клітин | рух героя; зіграну не скасувати |
 | Карта Armor | supply | поріг кубика, Keep | не грається: при атаці кидок ≥ порогу зменшує шкоду; зазвичай Keep |
-| Карта Block | supply | — | не грається: скасовує атаку, коли героя обрано ціллю, і скидається; не діє проти атаки ззаду |
+| Карта Block | supply | умова, поріг кидка, Keep | реагує на відповідну ворожу карту спереду; успішний блок скасовує її дію проти героя, без Keep скидається |
 | Карта Assist | supply | — | користь союзникам (лікування) |
 | Карта Utility | supply | — | рухає ворогів / знімає шкідливі attachments з тайлів |
 | Карта Boost (Trait) | supply | — | бонус; Trait грається безкоштовно на початку раунду власника |
-| Карта Handicap | supply | — | шкода собі; переважно Trait — грається на старті раунду, одразу добір заміни |
+| Карта Handicap | supply | — | шкода собі; переважно Trait — грається на старті раунду, зазвичай дає добір заміни |
 | Attachment | zone | тривалість у раундах; ≤ 3 на героя | тривалий ефект на героєві чи тайлі; четвертий витісняє найстаріший |
 | Ворог-герой / монстр | enemy | HP, колода, зірки за вбивство | грає карти за Gary (AI) |
 | Великий ворог 2×2 | enemy | 4 клітини | бере терен лише однієї клітини (першої, рахуючи від нижньої) |
@@ -70,13 +70,13 @@ date: 2026-11-09
 - КОЛИ `custom: «початок раунду»` → ТО спрацьовують ефекти: карти в руці → attachments → терен; прострочені attachments `disappear`.
 - КОЛИ `custom: «початок раунду»` → ТО кожен герой `custom: «добирає 2 карти»` і `give(hero, racial_move_card)` (базова карта руху раси; після використання знищується, а не скидається).
 - КОЛИ `custom: «колода порожня, треба добрати»` → ТО `custom: «перетасувати скидання в колоду»`.
-- КОЛИ `custom: «на початку раунду в руці Trait»` → ТО `custom: «Trait грається безкоштовно»`; ЯКЩО це Handicap → ТО ще й `custom: «добір заміни»`.
+- КОЛИ `custom: «на початку раунду в руці Trait»` → ТО `custom: «обов’язково зіграти Trait без витрати дії»`; ЯКЩО `custom: «карта передбачає заміну»` → ТО `custom: «добрати карту»`.
 - КОЛИ `input(play_card, card, target)` → ЯКЩО `turn_of(side)` → ТО ефект карти, карта в скидання (passive-карти лишаються в грі), хід → `end_turn`.
 - КОЛИ `input(pass)` → ТО `pass_turn`; КОЛИ `custom: «обидві сторони спасували поспіль»` → ТО кінець раунду; першим наступного раунду ходить той, хто спасував першим.
 - КОЛИ `input(play_card, move)` → ТО `move(hero, to)` до N клітин; ЯКЩО `cell(next, difficult)` або `adjacent(hero, enemy)` → ТО `custom: «рух зупиняється»`.
 - КОЛИ `input(play_card, move)` → ЯКЩО `not free(cell)` (impassable / blocked / фігура) → ТО `block`.
 - КОЛИ `input(play_card, attack, target)` → ЯКЩО `line_of_sight(hero, target) and in_range(hero, target, r)` → ТО `custom: «атака»`; інакше `block`.
-- КОЛИ `custom: «героя обрано ціллю атаки»` → ЯКЩО `has(target, block_card) and not custom: «атака ззаду»` → ТО атака скасована, Block-карта скидається.
+- КОЛИ `custom: «героя обрано ціллю атаки»` → ЯКЩО `custom: «ворожа атака не ззаду, Block-карта підходить і її перевірка успішна»` → ТО `custom: «скасувати дію проти героя; без Keep скинути Block-карту»`.
 - КОЛИ `custom: «атака влучила»` → ЯКЩО `has(target, armor_card)` → ТО `custom: «кидок кубика броні»`; ЯКЩО `custom: «кидок ≥ порогу»` → ТО `damage(n − armor)`; Keep → карта лишається в руці, інакше скидається.
 - КОЛИ `custom: «атака Penetrating»` → ТО Armor не спрацьовує, `damage(n)`.
 - КОЛИ `input(play_card, utility, enemy)` → ТО `move(enemy, to)` або `custom: «зняти attachment з тайла»`.
@@ -123,7 +123,7 @@ date: 2026-11-09
 ## Цікавинки для курсу
 - Колода як функція спорядження: предмет = список карт; зміна предмета перебудовує колоду — 🌳 (дані → колода).
 - Почергова гра по одній карті до двох пасів поспіль, перший, хто спасував, починає наступний раунд — 🥉 (нестандартна черговість).
-- Реактивні карти, що лежать у руці: Armor (кидок ≥ порогу, Keep) і Block (не ззаду) — 🥉 (обробник події «на тебе напали»).
+- Реактивні карти, що лежать у руці: Armor (кидок ≥ порогу, Keep) і Block (напрям, перевірка карти) — 🥉 (обробник події «на тебе напали»).
 - Victory squares + зірки за вбивства як подвійна умова перемоги — 🌳.
 - Attachments з лічильником раундів і лімітом 3 (витісняє найстаріший) — 🌳 поверх `status-effects`.
 - Група міньйонів зі спільною рукою, добір падає з втратами — 🥉.
@@ -161,12 +161,10 @@ date: 2026-11-09
 - [Wikipedia](https://en.wikipedia.org/wiki/Card_Hunter) — Gary і Melvin, загін до 3, колода з класу/раси/предметів, 4 карти на старті бою, модулі й складність, лут, PvP, кооп 2015, pizza і клуб.
 - [Steam](https://store.steampowered.com/app/293260/Card_Hunter/) — standalone-версія 13.07.2015.
 - [Офіційний сайт](https://www.cardhunter.com/) — форуми, FAQ, Discord; вікі Cardhuntria не відкрилась.
-- YouTube: пошук «Card Hunter gameplay».
+- [Офіційний огляд гри](https://www.cardhunter.com/game-info/).
 
 ## Непевне
 - (?) Колода героя 36 карт — у Вікіпедії з позначкою «citation needed».
-- (?) Wikipedia пише «typically three» карти на раунд, офіційні правила — 2 + базова карта руху; узгоджено як 2+1.
 - (?) Як визначається орієнтація фігури (для «атаки ззаду») — не перевірено.
 - (?) Кидок ініціативи на старті раунду (поза правилом «хто першим спасував») — не бачив у джерелах.
 - (?) Точний перелік слотів спорядження за класами та кількість карт на предмет — не перевірено (вікі недоступна).
-- (?) Номенклатура класів «воїн / маг / жрець» — з памʼяті, у відкритих джерелах класи не названо.

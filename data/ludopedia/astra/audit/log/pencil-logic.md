@@ -66,3 +66,30 @@
 - link · Шапка, Джерела · Пошукова адреса → Vabyrinth із правилами, опублікований у липні 2012 року. · https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=0001G5&print=true
 - number · Суть, Сутності · Правила вимагають сталої ширини. Оцінку її числового значення обмежено секцією «Непевне». · https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=0001G5&print=true
 - unsure-resolved · Непевне · Для дати винаходу є верхня межа — збереглася задача від липня 2012 року. · https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?id=0001G5&print=true
+
+## puzz-link
+
+
+
+- Посилання, які не відкрились після трьох спроб з інтервалом щонайменше хвилина (не відкрилось): https://raw.githubusercontent.com/robx/pzprjs/master/src/pzpr/variety.js · https://raw.githubusercontent.com/robx/pzprjs/master/docs/InputModes.md · https://raw.githubusercontent.com/robx/pzprjs/master/docs/Config.md · https://raw.githubusercontent.com/robx/pzprjs/master/src-ui/p.html · https://raw.githubusercontent.com/robx/pzprjs/master/Changelog.md · https://puzz.link/js/pzpr-samples/aquarium.js · https://www.youtube.com/results?search_query=puzz.link+puzzle+solve
+
+- fact — 2016 → Рік платформи в шапці прив’язано до публічного анонсу 12 березня 2019. Раніша дата стосувалася базового рушія. · https://maybepuzzles.com/2019/03/12/announcing-puzz-link-a-k-a-puzzle-169-angle-loop/
+- fact — Попередники й рушій як інші назви → З aka прибрано назви інших сайтів, аплета й рушія. Їхнє відношення до puzz.link описане у вступі. · https://puzz.link/ · https://github.com/robx/pzprjs · https://maybepuzzles.com/2019/03/12/announcing-puzz-link-a-k-a-puzzle-169-angle-loop/
+- unsure-resolved — Облік розв’язань і зв’язок із таймером під питанням → облік підтверджено; чи потрапляє до нього час, лишилося у «Непевне». · https://puzz.link/
+- link — Довідка у play і пошук YouTube → Сторінку правил правильно позначено як довідку. Пошукове посилання замінено відкритим ігровим прикладом із головної. · https://puzz.link/ · https://puzz.link/p?skyscrapers/5/5/g2l2g43l35 · https://puzz.link/rules.html
+- Не вдалося встановити семантику суфікса + у checklist за відкритим README. Точне число жанрів не зараховано у checked.
+- Звірено (10) — вибір жанру, окремий редактор умови, передача URL, кодування розміру, завантаження готової задачі, URL Skyscrapers, спільна мережева гра, облік розв’язань, локальні налаштування, автоматична перевірка зафарбовування · https://puzz.link/ · https://maybepuzzles.com/2019/03/12/announcing-puzz-link-a-k-a-puzzle-169-angle-loop/ · https://puzz.link/p?skyscrapers/5/5/g2l2g43l35
+- Звірено (11) — обробники миші, обробники клавіатури, режими вводу, спільний скрипт для варіантів, серіалізація дошки у файл, окремий рендер, список функцій перевірки, коди порушень, тест-дошки, перефарбування компонент, позначка peke · https://github.com/robx/pzprjs
+- Звірено (4) — вхід у пробний режим, прийняття припущення, відкат поточного припущення, явна команда перевірки · https://greasyfork.org/en/scripts/557801-pzprjs-keyboard-shortcut/code
+
+## liquidum
+
+- entity — «Нема човна» як поточний інструмент → від версії 1.2.2 «можливо, човен»; у правилах вводу, описі пензлів і таблиці назву узгоджено. Розробник: «the previous “no boat” marker is replaced by a “maybe boat” marker». · https://steamcommunity.com/app/2716690/allnews/
+- Звірено (2) — Пензель із знаком питання лишає довільну нотатку, клік по підказці може заповнити клітини позначками X · https://steamcommunity.com/app/2716690/allnews/
+- Звірено (3) — Човен стоїть над водою, стінка між човном і водою унеможливлює розміщення, правий клік змінює видимість підказки · https://steamcommunity.com/app/2716690/discussions/0/4758704814137815519/ · https://play.google.com/store/apps/details?hl=en&id=com.marvelloussoft.liquidum
+
+## stitches
+
+- unsure-resolved — Hall of Fame та Statistics були лише назвами (?) → на сайті видно таблицю часу за варіантом і рейтинг швидкості за грою та загалом. · https://www.puzzle-stitches.com/hall.php · https://www.puzzle-stitches.com/stats.php
+- Звірено (5) — Стібок з’єднує ортогонально сусідні клітини, кінці мають належати різним регіонам, два стібки не ділять отвір, кожна пара суміжних регіонів потребує стібка, крайове число рахує кінці в рядку або стовпці · https://www.puzzle-stitches.com/ · https://www.janko.at/Raetsel/Stitches/index.htm
+- Звірено (5) — У варіанті 2÷ потрібно два стібки на суміжну пару, лівий клік по межі ставить стібок, правий клік по межі позначає її червоним, клік у клітині ставить отвір, правий клік у клітині ставить X · https://www.puzzle-stitches.com/

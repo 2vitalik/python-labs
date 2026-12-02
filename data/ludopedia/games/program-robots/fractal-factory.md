@@ -19,7 +19,7 @@ links:
   - {kind: other, url: "https://bcat112a.itch.io/fractalfactory/comments", note: "коментарі: Rainbow, Void, Carpet, Clone, складний режим, керування камерою"}
   - {kind: other, url: "https://bcat112a.itch.io/fractalfactory/devlog/540977/path-notes", note: "версії 003–005: нові рівні, імпорт/експорт рішень, безкоштовні блоки-позначки"}
   - {kind: other, url: "https://bcat112a.itch.io/fractalfactory/devlog/549017/sprite-replacement", note: "заміна спрайтів (моди)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Fractal+Factory+puzzle+gameplay", note: "пошук; відео не знайдено"}
+  - {kind: other, url: "https://thinkygames.com/games/fractal-factory/", note: "опис хапалок, конвеєрів і доставки блоків між масштабами"}
 stage: v1
 coverage: 35
 mechanics: [cursor-place, cell-click, drag-drop-piece, keyboard-controls, controls-remap, undo-redo, redo, restart-level, game-pause, collect-quota, level-select, level-unlock, world-map, save-multi-slot, save-progress, state-string, field-scaling, volume-control, background-music, sound-effects, main-menu, settings-window, game-screen, end-screen, tutorial-window, +arm-grab-rotate, +conveyor-arm, +grabber-priority-number, +button-enable-disable-reverse, +self-similar-field, +portal-rescale, +block-subdivision, +resolution-floor, +recursive-output, +solution-metrics, +medal-thresholds, +solution-slots, +placement-limit, +speed-control, +sprite-mods]
@@ -71,10 +71,10 @@ date: 2026-11-23
 - КОЛИ `enter(block, portal)` → ТО `teleport(block, copy_origin)`, `custom: «масштаб блока × коефіцієнт копії; блок ріжеться межами тайлів»` (?).
 - КОЛИ `custom: «блок менший за одну одиницю роздільності»` → ТО `transform(block, rainbow)`.
 - КОЛИ `custom: «тайл-зона пустоти (Void/Offset)»` → ТО `block` — у пустоту блок не кладеться, наполовину на неї — можна (коментар гравця).
-- КОЛИ `enter(block, out)` → ЯКЩО `custom: «форма/масштаб блока = очікувані»` (?) → ТО `disappear(block)`, `counter(out_count, +1)`.
+- КОЛИ `enter(block, out)` → ЯКЩО `custom: «форма/масштаб блока = очікувані»` (?) → ТО `disappear(block)`; ЯКЩО `custom: «вихід без числа або його число ще не вичерпано»` → ТО `counter(out_count, +1)`.
 - КОЛИ `counter(out_count, >=, out_required)` → ТО `win`, `window(end-screen)`, `custom: «записати cycles і cost»`.
-- КОЛИ `custom: «збій фабрики (hasFailed)»` → ТО `crash`, `window(fail-screen)` (?).
-- Перемога: доставлено `outRequired` блоків (1–60 у рівнях) · Поразка: збій фабрики (умова — (?)) · Рахунок: **cycles** (скільки циклів до квоти) і **cost** (сума вартості поставлених обʼєктів); медаль за кожну метрику, якщо результат ≤ порогу рівня (`cycleMedal`, `costMedal`).
+- КОЛИ `custom: «вхід подає блок на місце, вже зайняте іншим блоком»` → ТО `crash`, `window(fail-screen)` (?).
+- Перемога: доставлено `outRequired` блоків (1–60 у рівнях) · Поразка: збій фабрики, зокрема при накладанні нового блока на інший · Рахунок: **cycles** (скільки циклів до квоти) і **cost** (сума вартості поставлених обʼєктів); медаль за кожну метрику, якщо результат ≤ порогу рівня (`cycleMedal`, `costMedal`).
 
 ## Керування і ввід
 - Ліва кнопка — поставити вибраний обʼєкт; права — прибрати; Shift — підняти/перенести обʼєкт (PickUpToggle); 1–0 — вибір обʼєкта палітри або цифра (?).
@@ -136,13 +136,12 @@ date: 2026-11-23
 - ⭐ [itch.io: Fractal Factory](https://bcat112a.itch.io/fractalfactory) — сторінка й безкоштовні збірки; з Linux-збірки прочитано: назви обʼєктів і станів руки, enum фрактальних сцен, 47 JSON-рівнів (`outRequired`, `cycleMedal`, `costMedal`, `placeableCount`), клавіші за замовчуванням, тексти туторіалу; з `Mods.zip` — спрайти всіх обʼєктів.
 - [Коментарі itch](https://bcat112a.itch.io/fractalfactory/comments) — Rainbow, Void/Offset, Clone, Carpet, складний режим, Smiley за $0, камера.
 - [Path Notes](https://bcat112a.itch.io/fractalfactory/devlog/540977/path-notes) — версії 003–005 (через WebSearch-уривок; сторінка в WebFetch — 403).
-- Опис «конвеєри й поворотні руки… блоки діляться через нескінченні шари» — уривок Thinky Games у результатах WebSearch (сама сторінка `thinkygames.com/games/fractal-factory/` — 403).
-- YouTube: пошук «Fractal Factory puzzle gameplay» — геймплейних відео не знайдено.
+- [Thinky Games: Fractal Factory](https://thinkygames.com/games/fractal-factory/) — хапалки, конвеєри й переміщення блоків між масштабами.
 
 ## Непевне
 - (?) Геометрія руки: звідки бере і куди кладе (протилежна клітина? поворот на 180°?), відстань GrabberLong, різниця Grabber/GrabberBelt — з назв коду й спрайтів, гри не запускав.
 - (?) Що саме робить кнопка: натискається блоком на ній і діє на всі руки чи на руки з тим самим числом.
 - (?) Портал-копія: блок переходить у копію й масштабується — висновок з назв `PortalScene`, `GoDown`/`GoUp`, `teleportX/Y` і рівнів Increase/Dupe/Void; точне правило не перевірено.
-- (?) Умова збою фабрики (`hasFailed`) і чи вихід перевіряє форму блока.
-- (?) Рік: перші devlog — червень 2023; дата публікації на сторінці не вказана. Кількість рівнів у кампанії (у файлах 47 JSON, частина без медалей — можливо, службові).
+- (?) Інші умови збою фабрики, вигляд екрана збою й те, чи вихід перевіряє форму блока.
+- (?) Кількість рівнів у кампанії (у файлах 47 JSON, частина без медалей — можливо, службові).
 - (?) Чи є в грі редактор рівнів для гравця (у коді `LayerEditor`, гравці просили редактор у коментарях).

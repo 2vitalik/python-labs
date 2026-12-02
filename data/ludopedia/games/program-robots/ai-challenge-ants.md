@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/aichallenge/aichallenge/epsilon/ants/playgame.py", note: "параметри за замовчуванням і запуск ботів, реплей і HTML-візуалізатор"}
   - {kind: other, url: "https://github.com/aichallenge/aichallenge/tree/epsilon/ants", note: "тека гри: maps, mapgen, visualizer, submission_test, starter-скрипти play_one_game"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/AI_Challenge", note: "лише рядок: конкурс Університету Ватерлоо 2009–2011"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=ai+challenge+ants+2011+replay", note: "пошук; реплеї матчів"}
+  - {kind: other, url: "https://www.thomasdupuis.com/portfolio/en/2011/12/21/2011-ai-challenge-ants/", note: "сторінка учасника: матч, приклади бою та рахунок"}
 stage: v1
 coverage: 75
 mechanics: [command-program, move-4dir, wrap-edges, impassable-cells, fog-of-war, spawner-entity, spawn-points, item-pickup, collect-quota, piece-capture, chase-bfs, ai-greedy, realtime-ai, move-timer, replay, replay-window, level-from-txt, maze-generation, map-validation, rating-system, leaderboard, state-as-data, fixture-level-tests, +text-io-protocol, +turn-time-limit, +simultaneous-hidden-orders, +focus-battle-resolution, +swarm-same-program, +local-referee, +cutoff-rules, +symmetric-map-generation, +collision-kills-all, +contested-food-destroyed, +rank-stabilized-cutoff]
@@ -65,12 +65,12 @@ date: 2026-11-09
 - КОЛИ `phase_start(gather)` → ЯКЩО `custom: «в spawnradius2 від їжі мурахи рівно одного гравця»` → ТО `disappear_b`, `counter(hive_food, +1)`; кількох гравців → їжа знищується; нікого — лишається.
 - КОЛИ `tick` → ТО `custom: «накопичувач їжі += food_rate × players / food_turn; ціла частина спавниться на суші (симетрично або секціями)»`.
 - Старт: `score = кількість власних мурашників`; їжа на старті — `land_area // food_start`, плюс `food_visible` біля кожного старту.
-- КОЛИ `custom: «лишився один гравець з мурахами/мурашниками»` → ТО `game_over` («lone survivor»), бонус `+2` за кожен незнесений чужий мурашник.
-- КОЛИ `custom: «одна група (бот або «вся їжа на полі») має ≥ 85 % популяції (мурахи + запас + їжа)»` 150 ходів поспіль → ТО `game_over` («food not being gathered» / «ants not razing hills»); знесення мурашника скидає лічильник.
+- КОЛИ `custom: «лишився один гравець з мурахами/мурашниками»` → ТО `game_over` («lone survivor»), за правилами турніру кожен незнесений чужий мурашник приносить останньому гравцю `+2`, а його власнику `−1`.
+- Реалізація, описана вище: КОЛИ `custom: «одна група (бот або «вся їжа на полі») має ≥ 85 % популяції (мурахи + запас + їжа)»` 150 ходів поспіль → ТО `game_over` («food not being gathered» / «ants not razing hills»); знесення мурашника скидає лічильник.
 - КОЛИ `custom: «жоден живий гравець з мурашниками вже не змінить рангу навіть найкращим (+2 за кожен чужий мурашник) проти найгіршого (−1 за кожен свій) сценарію»` → ТО `game_over` («rank stabilized»).
 - КОЛИ `counter(turn, =, 1000)` → ТО `game_over`.
 - КОЛИ `timeout(bot)` (поза рушієм, ?) → ТО `custom: «гравця вимкнено: накази не приймаються, штраф за мурашники знімається; мурахи лишаються на полі, але не рахуються живими»`.
-- Перемога: найбільше очок (місце в матчі). · Поразка: усі мурашники знесено / вибув. · Рахунок: мурашники ×(+2 за чужий, −1 за свій втрачений) + бонус survivor-у; рейтинг — за серією матчів (?).
+- Перемога: найбільше очок (місце в матчі). · Без мурашників нові мурахи не з’являються, але ті, що лишилися, можуть заробляти очки до завершення матчу. · Рахунок: стартові очки за свої мурашники, +2 за знесений чужий, −1 за втрачений свій, з урахуванням фінального розподілу; рейтинг — за серією матчів (?).
 
 ## Керування і ввід
 - Ввід — програма будь-якою мовою: стартові набори (starter packages) з класом стану; протокол — текстові рядки в stdin/stdout.
@@ -132,9 +132,10 @@ date: 2026-11-09
 - [playgame.py](https://raw.githubusercontent.com/aichallenge/aichallenge/epsilon/ants/playgame.py) — дефолти: 1000 ходів, 3000/1000 мс, 77/5/1, attack focus, food symmetric, food_rate (5,11), food_turn (19,37), food_start (75,175), food_visible (3,5), kill_points 2; запуск ботів, `--fill`, `--strict`, реплей/HTML.
 - [GitHub: ants/](https://github.com/aichallenge/aichallenge/tree/epsilon/ants) — склад теки гри.
 - [Wikipedia: AI Challenge](https://en.wikipedia.org/wiki/AI_Challenge) — лише «Ватерлоо, 2009–2011».
-- YouTube: пошук «ai challenge ants 2011 replay».
+- [Thomas Dupuis: AI Challenge — Ants](https://www.thomasdupuis.com/portfolio/en/2011/12/21/2011-ai-challenge-ants/) — пояснення учасника з прикладами матчу.
 
 ## Непевне
+- (?) Турнірний опис Cutoff Rules наводить 90% протягом 150 ходів; у картці для гілки epsilon записано 85%. Поріг сервера конкретного матчу не встановлено.
 - (?) Що саме робить рушій при таймауті/падінні бота — в ants.py лише `kill_player`; логіка детекту — в іншому модулі (engine), не читав.
 - (?) Ліміти часу й параметри на офіційному сервері могли відрізнятися від дефолтів playgame.py; рейтинг TrueSkill — з памʼяті.
 - (?) Протокол старту (`ready`/`go`, `player_seed`) і `end` — з памʼяті й з `bot-arenas.md`; ants.py підтверджує формат рядків стану.

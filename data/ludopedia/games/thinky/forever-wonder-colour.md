@@ -62,7 +62,7 @@ date: 2026-11-19
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(dir)` → ЯКЩО `free(next_cell)` → ТО `move(player, dir)`, `custom: «літера ходу дописується в історію; велика — якщо був поштовх»`.
 - КОЛИ `contact(player, block)` → ЯКЩО `free(cell_behind)` → ТО `push`; два блоки поспіль не зсуваються (сила гравця LIGHT ≥ вага IRON, сила блока WOODEN < IRON).
-- КОЛИ `input(dir)` → ЯКЩО `cell(next_cell, wall|one_way_against_move)` або `not state(depth_door, open)` → ТО `block`; невдалий хід не потрапляє в історію й не забирає часу.
+- КОЛИ `input(dir)` → ЯКЩО `cell(next_cell, wall|one_way_against_move)` або `custom: «у клітині призначення зачинені Depth Door»` → ТО `block`, `custom: «невдалий хід не додається до історії й не забирає часу»`.
 - КОЛИ `contact(player, depth_door)` → ЯКЩО `not state(depth_door, open)` → ТО `block`, `message(«Opens at Depth N+.»)`.
 - КОЛИ `after(push)` → ЯКЩО `custom: «зсунуто Wonder Block»` → ТО `custom: «нова клітина блока стає домашньою»`, `counter(depth, +1)`, `custom: «пересимуляція: усі, крім Wonder/White-блоків і дверей, повертаються на домашні клітини; історія програється з ходу 0»`.
 - Під час пересимуляції КОЛИ `custom: «програється хід з історії»` → ЯКЩО `not free(next_cell)` → ТО `block`, `message(«!!»)`; був поштовх, а тепер нема — `message(«?»)`; поштовху не було, а тепер є — `message(«!»)`; поштовх зірвався — `message(«?!»)`.
@@ -156,6 +156,6 @@ date: 2026-11-19
 - [YouTube: проходження + кастомні пазли](https://www.youtube.com/watch?v=azBgC0Wkri4).
 
 ## Непевне
-- (?) Плитки Spikes, Orange Spikes, White Block, Hole, Floorboards, No-плитки й Block Goal є в коді й палітрі редактора, але ні в основному пазлі, ні в пазлі Gain Insight не стоять; які з них уживають кастомні пазли спільноти — не перевіряв.
+- (?) Плитки Spikes, Orange Spikes, White Block, Hole, Floorboards, No-плитки й Block Goal є в коді й палітрі редактора, але ні в основному пазлі, ні в пазлі Gain Insight не стоять; у Desync Kindergarten є Block Goal, а в Impossible Blockade? — Block Goal і White Block. Використання решти в пазлах спільноти не перевірено.
 - (?) Як саме поводяться актори під дошками (шар під Floorboards) — описано лише за кодом `actor_tangible`, у грі не перевірено.
 - (?) Статус сторінки itch — «In development», хоча девлог 10.12.2025 оголошує реліз; рік 2025 — за девлогом.

@@ -20,8 +20,8 @@ links:
   - {kind: fandom, url: "https://mewgenicswiki.org/wiki/classes", note: "14 класів через нашийники, бонуси статів"}
   - {kind: fandom, url: "https://mewgenicswiki.org/wiki/furniture", note: "5 статів дому: Comfort, Stimulation, Health, Mutation, Appeal"}
   - {kind: fandom, url: "https://mewgenicswiki.org/", note: "розділи вікі: 2138 умінь, 291 статус, 59 погод, 789 мутацій…"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=Mewgenics", note: "пошук Steam"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Mewgenics+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/686060/Mewgenics/", note: "версія для PC, розробники, цикл пригод і спадковість"}
+  - {kind: official, url: "https://www.nicalis.com/games/mewgenics", note: "консольні версії й знімки гри"}
 stage: v1
 coverage: 60
 mechanics: [push-object, hp-damage, melee-vs-ranged, line-of-sight-attack, impassable-cells, floor-types, cell-transform, inertia-slide, environment-death, chain-detonation, explode-area, status-effects, temporary-modes, orientation-state, unit-xp-skills, inventory-items, permadeath, destroy-all-enemies, timeout-punisher, run-relics, world-map, map-window, placement-screen, character-select, codex-window, achievements-window, reachable-highlight, threat-range, hover-highlight, game-screen, +speed-initiative, +backstab-facing, +knockback-collision, +terrain-reaction-chain, +element-status-combo, +weather-modifiers, +downed-state, +breeding-genetics, +mutations, +house-stats, +class-by-equipment, +aging-retirement]
@@ -33,14 +33,14 @@ date: 2026-11-09
 # Mewgenics — розводиш котів у домі, а потім ведеш четвірку класів у покрокові бої на процедурних сітках, де вода, вогонь і лід реагують між собою
 
 ## Суть
-Цикл з двох половин: **дім** (коти живуть, паруються, народжують кошенят із генетикою батьків і мутаціями; меблі змінюють статистику дому) і **забіг** — роглайк-похід четвіркою котів через покрокові бої. Клас кота задає **нашийник** (collar): зняв — інший клас, перерозподіл умінь. Бій — ізометрична сітка, де ініціатива від Speed, кожен кіт робить рух і базову атаку плюс скільки завгодно умінь за ману; терен і стихії ланцюжать реакції (мокрий + лід = заморозка, вода + струм = ланцюг). Автори — Edmund McMillen і Tyler Glaiel.
+Цикл з двох половин: **дім** (коти живуть, паруються, народжують кошенят із генетикою батьків і мутаціями; меблі змінюють статистику дому) і **забіг** — роглайк-похід четвіркою котів через покрокові бої. Клас кота задає **нашийник** (collar): зняв — інший клас, перерозподіл умінь. Бій — ізометрична сітка, де ініціатива від Speed, кожен кіт робить рух і базову атаку плюс уміння за ману з окремими лімітами; терен і стихії ланцюжать реакції (мокрий + лід = заморозка, вода + струм = ланцюг). Автори — Edmund McMillen і Tyler Glaiel.
 
 ## Поле і час
 - Бій: процедурна ізометрична квадратна сітка 10×10; перед боєм — розвідка поля й розстановка на зелені клітини (слот 1 — попереду).
-- Тік: раунд; черга юнітів за Speed (швидші першими; Slow зсуває чергу); хід юніта = 1 рух + 1 базова атака + будь-скільки умінь, поки є мана, + предмети.
+- Тік: раунд; черга юнітів за Speed (швидші першими; Slow зсуває чергу); хід юніта = 1 рух + 1 базова атака + уміння за ману в межах їхніх власних обмежень, + предмети.
 - Шари клітини: терен (трава / вода / лід / вогонь / колючки / скло / яма) + обʼєкти (камені, бочки) + погода на весь бій.
-- Таймер бою: з 10-го ходу всі отримують Exhaustion — неблоковану шкоду, що росте на 1 щоходу.
-- Поза боєм: дім із кімнатами (реальний календар днів: старіння, мутації, події); мапа забігу з 18 локаціями (?).
+- Таймер бою: звичайний поріг Exhaustion для кота — раунд 10; для старого кота — 5, з Insomnia — 3. Рівень статусу зростає після завдання шкоди.
+- Поза боєм: дім із кімнатами (перехід до наступного ігрового дня через End Day: старіння, мутації, події); мапа забігу з 18 локаціями (?).
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -79,7 +79,7 @@ date: 2026-11-09
 - КОЛИ `custom: «початок раунду»` → ТО черга ходів за SPD (більший — раніше); `custom: «Slow зсуває юніта в черзі»`.
 - КОЛИ `input(move, cell)` → ЯКЩО `path_exists(cat, cell)` → ТО `move(cat, cell)`; ЯКЩО `cell(cell, water)` → ТО `custom: «вхід коштує 2 руху»`; відхід від сусіднього ворога без штрафу.
 - КОЛИ `input(attack, target)` → ЯКЩО `in_range(cat, target, reach|range) and line_of_sight(cat, target)` → ТО `damage(n)`; дальність ближнього 1 (2 з бонусом), дальнього 4 (5).
-- КОЛИ `input(ability, target)` → ЯКЩО `custom: «мана ≥ вартості»` → ТО ефект, `custom: «−мана»`; умінь за хід — без ліміту.
+- КОЛИ `input(ability, target)` → ЯКЩО `custom: «вистачає мани й не вичерпано ліміт цього вміння»` → ТО `custom: «застосувати вміння та витратити його вартість у мані»`.
 - КОЛИ `input(attack, target)` → ЯКЩО `custom: «атака ззаду»` → ТО `damage(⌈n × 1.25⌉)`; ЯКЩО `state(cat, backstabber)` → ТО гарантований крит.
 - КОЛИ `input(click_empty_cell)` → ТО `face(cat, dir)` без витрати дії.
 - КОЛИ `contact(knockback_attack, target)` → ЯКЩО `not state(target, thorns|kinetic_spikes)` → ТО `push(target)` на N клітин від атакувальника.
@@ -96,7 +96,8 @@ date: 2026-11-09
 - КОЛИ `contact(fire, barrel)` → ТО `explode(area)`; `after(explode)` → ЯКЩО `adjacent(barrel, barrel2)` → ТО `custom: «ланцюг вибухів»`.
 - КОЛИ `enter(unit, tall_flower)` / `turn_start(unit)` на ній → ТО `heal(unit, 3)`, `custom: «+3 мани»`.
 - КОЛИ `custom: «початок раунду»` → ЯКЩО `custom: «погода Windy/Thunderstorm/Hurricane»` → ТО `push(unit)` на 1 у випадковому напрямку; Acid Rain — `damage(2)`; Sandstorm — `damage(1)`; Rain — усі стартують Wet.
-- КОЛИ `custom: «хід ≥ 10»` → ТО `set_state(all, exhaustion)`: `damage(turn − 9)` без блоку, −1 лікування й регену мани.
+- КОЛИ `turn_start(unit)` → ЯКЩО `state(unit, exhaustion)` → ТО `custom: «завдати неблокованої шкоди за кількістю рівнів Exhaustion, потім додати один рівень»`.
+- Кожен рівень Exhaustion зменшує надходження здоров’я й мани на одиницю. Бойова регенерація вимкнена.
 - КОЛИ `hp_zero(cat)` → ТО `set_state(cat, incapacitated)` — лишається на полі; КОЛИ `counter(hits_while_down, >=, 3)` → ТО `disappear(cat)`: кіт гине, предмети втрачено.
 - КОЛИ `state_on(cat, incapacitated)` → ТО `custom: «шанс довготривалої травми (зламана лапа: −стати)»`.
 - КОЛИ `all_gone(enemy)` → ТО `win` бою; `custom: «випадковий кіт загону отримує рівень»`.
@@ -161,7 +162,7 @@ date: 2026-11-09
 
 ## Пропозиції до словників
 - `+trigger:round_start` — початок раунду (погода, черга за Speed).
-- `+trigger:turn_n` — настав хід бою № N (Exhaustion з 10-го).
+- `+trigger:turn_n` — настав раунд бою № N (звичайний поріг Exhaustion — 10).
 - `+effect:knockback` — відкинути на N клітин від джерела.
 - `+effect:level_up` — підвищити рівень (випадковому коту після бою).
 - `+cond:from_behind` — атака ззаду відносно орієнтації.
@@ -180,7 +181,8 @@ date: 2026-11-09
 - [Mewgenics Wiki: Furniture](https://mewgenicswiki.org/wiki/furniture) — 5 статів дому, ідоли, какашки.
 - [Mewgenics Wiki: Telekinesis](https://mewgenicswiki.org/wiki/abilities/telekinesis) — 4 мани, відштовхнути на 10.
 - [Mewgenics Wiki](https://mewgenicswiki.org/) — обсяги контенту.
-- Steam і YouTube — пошукові URL.
+- [Steam: Mewgenics](https://store.steampowered.com/app/686060/Mewgenics/) — версія для PC.
+- [Nicalis: Mewgenics](https://www.nicalis.com/games/mewgenics) — консольні видання.
 
 ## Непевне
 - (?) Сітка 10×10 — з фан-вікі; Wikipedia каже лише «процедурні ізометричні сітки».

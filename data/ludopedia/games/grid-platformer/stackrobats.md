@@ -15,9 +15,9 @@ axes:
 year: 2026
 platforms: [PICO-8, web, PC]
 links:
-  - {kind: itch, url: "https://beepyeah.itch.io/stackrobats", best: true, note: "опис обʼєктів, керування (стрілки, Z, X, Enter), грати в браузері; коментарі про баг із драбиною і прохання про undo"}
+  - {kind: play, url: "https://beepyeah.itch.io/stackrobats", best: true, note: "опис обʼєктів, керування (стрілки, Z, X, Enter), грати в браузері; коментарі про баг із драбиною і прохання про undo"}
   - {kind: other, url: "https://www.bontegames.com/2026/03/stackrobats-browser.html", note: "Bart Bonte, 18.03.2026: анонс браузерної версії, автор Tom Brinton; коментарі про розрив групи"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Stackrobats+PICO-8+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://thinkygames.com/games/stackrobats/", note: "опис головоломки, дата релізу й платформи"}
 stage: v1
 coverage: 85
 mechanics: [move-by-input, keyboard-controls, gravity-fall, ladder-climb, push-object, stick-together, connectivity-check, impassable-cells, reach-exit, restart-level, sequential-levels, level-select, level-unlock, save-progress, splash-screen, main-menu, pause-menu, help-window, end-screen, movement-animation, particles, sound-effects, background-music, +group-move, +rigid-shape-fall, +jump-pad, +drop-through-platform, +leader-goal]
@@ -123,7 +123,7 @@ date: 2026-11-09
 - ⭐ [itch.io: Stackrobats](https://beepyeah.itch.io/stackrobats) — опис (лідер, зелені акробати, канати, драбини, батути, бочки, кубок), керування, платформи, PICO-8; коментарі: баг накладання на драбині, прохання про undo.
 - [Bonte Games: stackrobats [browser]](https://www.bontegames.com/2026/03/stackrobats-browser.html) — дата 18.03.2026, автор Tom Brinton, X — старт/рестарт, відгуки про розрив групи.
 - Код картриджа з HTML5-збірки на itch (розпакований `_cartdat`, Lua «stackrobats by tom and arthur brinton, 2023-25») — точні правила активації, руху, падіння, батутів, канату, назви 30 номерів, екрани меню й довідки.
-- YouTube: пошук «Stackrobats PICO-8 gameplay».
+- [Thinky Games: Stackrobats](https://thinkygames.com/games/stackrobats/) — роль акробатів у подоланні розривів, реліз 17 березня 2026 року.
 
 ## Непевне
 - (?) Рік: розробка 2023–25 (коментар у коді), браузерний реліз — березень 2026; дата першої публікації на itch не вказана.

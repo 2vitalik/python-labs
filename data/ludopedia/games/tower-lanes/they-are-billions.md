@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/They_Are_Billions", best: true, note: "8 ресурсів, стіни/турелі/пастки, дрібні атаки й орди за розкладом, фінальна орда, інфекція будівель, типи заражених, пауза"}
   - {kind: steam, url: "https://store.steampowered.com/app/644930/They_Are_Billions/", note: "real-time з паузою, Tesla-вежі розносять енергію, шум приваблює, один заражений у будівлі = зараження, Survival і кампанія"}
   - {kind: other, url: "https://www.magicgameworld.com/they-are-billions-how-to-survive-the-final-wave/", note: "гайд фінальної хвилі: усі йдуть до штабу, ≤2 ряди стін поспіль, пріоритети цілей"}
-  - {kind: official, url: "https://store.steampowered.com/news/posts/?appids=644930&enddate=1516989793&feed=steam_community_announcements", note: "Опис режиму Survival від розробників"}
+  - {kind: official, url: "https://www.theyarebillions.com/TheyAreBillions/", note: "Сторінка Numantian Games про паузу, енергію, шум і зараження"}
 stage: v1
 coverage: 50
 mechanics: [tower-placement, tower-range, cursor-place, multi-select, impassable-cells, destructible-blocks, coverage-area, enemy-waves, spawn-schedule, spawn-random-cell, enemy-reached-base, round-currency, in-round-upgrades, hp-damage, projectile-shot, explode-area, melee-vs-ranged, speed-per-type, chase-bfs, random-walk, fog-of-war, minimap-radar, game-pause, difficulty-levels, sequential-levels, map-window, leaderboard, +infection-spread, +noise-attraction, +power-grid, +housing-workers, +real-time-pause, +final-wave, +wall-ring-defense, +target-priority]
@@ -146,7 +146,7 @@ date: 2026-11-09
 - ⭐ [Wikipedia: They Are Billions](https://en.wikipedia.org/wiki/They_Are_Billions) — 8 ресурсів, стіни/турелі/вежі/пастки, дрібні атаки у випадкові моменти й орди за розкладом із фінальною, інфекція «доміно», типи заражених (Harpy, Chubby, Giant), Villages of Doom, пауза з наказами.
 - [Steam: They Are Billions](https://store.steampowered.com/app/644930/They_Are_Billions/) — RTwP, Tesla-вежі й енергія, житло + їжа, найманці за золото і їжу, шум, «один заражений у будівлі», до 20 000 юнітів, Survival і кампанія (48 місій, 90+ технологій).
 - [MagicGameWorld: фінальна хвиля](https://www.magicgameworld.com/they-are-billions-how-to-survive-the-final-wave/) — усі йдуть до штабу, ≤2 ряди стін поспіль, пріоритети цілей, Thanatos, балісти за енергію.
-- [Опис режиму Survival від розробників](https://store.steampowered.com/news/posts/?appids=644930&enddate=1516989793&feed=steam_community_announcements).
+- [Сторінка Numantian Games про паузу, енергію, шум і зараження](https://www.theyarebillions.com/TheyAreBillions/).
 
 ## Непевне
 - (?) Повний перелік тривалостей Survival у поточній версії та точні дні орд.

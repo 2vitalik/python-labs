@@ -61,16 +61,17 @@ date: 2026-11-09
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(move, cell)` → ЯКЩО `counter(energy, >=, cost)` → ТО `move(dog, cell)`, `counter(energy, -cost)`.
 - КОЛИ `input(attack, a, target)` → ЯКЩО `counter(energy, >=, cost)` → ТО `damage(target, n)` за патерном атаки, `counter(energy, -cost)`.
-- КОЛИ `input(attack, a, target)` → ЯКЩО `state(dog, trick_armed)` → ТО `custom: «ефект трюку на всі цілі атаки»`, `clear_state(dog, trick_armed)`.
+- КОЛИ `input(attack, a, target)` → ЯКЩО `state(dog, trick_armed)` → ТО `custom: «ефект трюку на вражені цілі відповідного типу»`, `clear_state(dog, trick_armed)`.
 - Boom Boom: КОЛИ `input(attack, a, target)` → ЯКЩО `state(dog, boom_boom)` → ТО `set_state(hit, explosive)`; КОЛИ `destroyed(a)` → ЯКЩО `state(a, explosive)` → ТО `damage(adjacent8(a), 2)` (сусіди з діагоналями).
-- Hunt Survivors: КОЛИ `input(attack, a, target)` → ЯКЩО `state(dog, hunt)` → ТО `set_state(hit, hunted)`; КОЛИ `destroyed(a)` → ЯКЩО `state(a, hunted)` → ТО `counter(energy, +2)`.
+- Hunt Survivors: КОЛИ `input(attack, a, target)` → ЯКЩО `state(dog, hunt)` і `custom: «вражена ціль — ворог»` → ТО `set_state(hit, hunted)`; КОЛИ `destroyed(a)` → ЯКЩО `state(a, hunted)` → ТО `counter(energy, +2)`.
 - КОЛИ `after(push(a))` → ЯКЩО `occupied(cell_behind, b)` → ТО `custom: «зіткнення; b може полетіти далі — ланцюг доміно»` (шкода — (?)).
 - КОЛИ `enter(a, arrow)` → ТО `move(a, arrow_dir)`.
 - КОЛИ `contact(attack, laser)` → ТО `custom: «лазер стріляє по видимій лінії»`, `damage` кожному на лінії.
 - КОЛИ `enter(a, spikes)` → ТО `damage(a, n)` (?).
 - КОЛИ `destroyed(explosive_obstacle)` → ТО `explode(area, n)` → `trigger(chain)` сусідніх вибухівок.
 - КОЛИ `contact(a, button)` → ТО `custom: «вмикає звʼязаний ефект»` (?).
-- КОЛИ `after(damage(reactive))` → ТО `damage(adjacent(reactive), n)` — `custom: «відповідь бʼє всіх сусідів, і ворогів теж»`.
+- КОЛИ `after(damage(reactive))` → ТО `custom: «виконати контратаку цього ворога»`.
+- У боса з описаного в KeenGamer бою контратака вражає всіх сусідів, зокрема його власний супровід.
 - КОЛИ `turn_start(player)` → ТО `custom: «кожен ворог показує наступну дію»`; КОЛИ `turn_end(player)` → ТО вороги виконують показане.
 - КОЛИ `custom: «атака ворога»` → ТО `counter(alarm, +n)`; шкода, завдана гравцем, `custom: «гасить приріст, але не знижує накопичене»`.
 - КОЛИ `counter(alarm, >=, max)` → ТО `lose` (кінець забігу).

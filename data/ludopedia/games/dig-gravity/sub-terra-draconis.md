@@ -83,7 +83,7 @@ date: 2026-11-09
 - КОЛИ `custom: «повітряний блок зрушено»` → ТО `push` ланцюгом сусідніх повітряних.
 - КОЛИ `destroyed(earth_block)` → ТО `spawn(gem)` (?).
 - КОЛИ `contact(dragon, gem)` → ТО `pickup`, `counter(gems, +1)`.
-- КОЛИ `contact(dragon, exit)` → ЯКЩО `counter(gems, >=, quota)` → ТО `win`; ЯКЩО `counter(gems, >=, greed)` → ТО `custom: «greed-ціль виконано (зірка)»`.
+- КОЛИ `contact(dragon, exit)` → ЯКЩО `counter(gems, >=, quota)` → ТО `win`; ЯКЩО `counter(gems, >=, greed)` → ТО `custom: «greed-ціль виконано; чи дає це зірку (?)»`.
 - КОЛИ `contact(dragon, key[c])` → ТО `pickup`; КОЛИ `contact(dragon, door[c])` → ЯКЩО `has(dragon, key[c])` → ТО `disappear(door)`; інакше `block`.
 - КОЛИ `enter(key, converter)` → ТО `transform(key[c], key[c'])`.
 - КОЛИ `contact(dragon, gravity_switch)` → ТО `custom: «гравітація розвертається»`.

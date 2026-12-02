@@ -17,7 +17,7 @@ platforms: [board, web, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Konane", best: true, note: "дошки, відкриття з двох знімань, стрибки лише по прямій, хто не може бити — програв; PSPACE-повнота, теорія комбінаторних ігор"}
   - {kind: play, url: "https://ludii.games/details.php?keyword=Konane", note: "Ludii: правила 10×10 і 8×8, перелік неповних наборів правил інших розмірів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Konane+rules+gameplay", note: "пошук; правила й партії"}
+  - {kind: official, url: "https://www.kamakoukonane.org/rules", note: "правила Naihe, за якими проходить турнір"}
 stage: v1
 coverage: 75
 mechanics: [piece-move-patterns, piece-capture, legal-move-highlight, no-moves-left, hot-seat, turn-enforcement, ai-opponent, ai-random, ai-greedy, ai-minimax, cell-click, drag-drop-piece, selection-highlight, last-move-highlight, field-size-picker, game-screen, main-menu, end-screen, help-window, settings-window, replay, state-as-data, unit-tests, level-solver, +forced-capture, +multi-jump, +straight-chain-only, +opening-removal, +normal-play-win]
@@ -48,8 +48,9 @@ date: 2026-11-09
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `game_start` → ТО `custom: «заповнити всі клітини каменями в шаховому порядку»`.
-- КОЛИ `input(remove, stone)` → ЯКЩО `turn_of(black)` і `custom: «перший хід; stone чорний, у центрі або в куті»` → ТО `disappear(stone)`, `end_turn`.
-- КОЛИ `input(remove, stone)` → ЯКЩО `turn_of(white)` і `custom: «другий хід; stone білий, ортогонально суміжний з порожньою клітиною»` → ТО `disappear(stone)`, `end_turn` (тепер на дошці дві суміжні порожні).
+- КОЛИ `input(remove, stone)` → ЯКЩО `turn_of(black)` і `custom: «перший хід за правилами Naihe; stone чорний, у центрі або в куті»` → ТО `disappear(stone)`, `end_turn`.
+- КОЛИ `input(remove, stone)` → ЯКЩО `turn_of(white)` і `custom: «другий хід за правилами Naihe; stone білий, ортогонально суміжний з порожньою клітиною»` → ТО `disappear(stone)`, `end_turn` (тепер на дошці дві суміжні порожні).
+- У правилах національного історичного парку Puʻuhonua o Hōnaunau чорні, а за ними білі знімають по одному своєму каменю з будь-якого місця дошки.
 - КОЛИ `input(jump, stone, dir)` → ЯКЩО `occupied(next_in_dir, enemy)` і `free(cell_behind)` і `custom: «dir — ортогональ, не діагональ»` → ТО `custom: «стрибок через ворожий камінь»` (`+effect:jump_capture`): `move(stone, cell_behind)`, `disappear(enemy)`.
 - КОЛИ `after(jump_capture)` → ЯКЩО `occupied(next_in_dir, enemy)` і `free(cell_behind)` і `custom: «той самий напрямок, що й перший стрибок»` (`+cond:same_direction`) → ТО `choose(continue | stop)` (`+effect:stop_chain`): продовжувати не обовʼязково.
 - КОЛИ `input(jump, stone, dir2)` → ЯКЩО `custom: «dir2 ≠ напрямок першого стрибка цього ходу»` → ТО `block`.
@@ -115,7 +116,7 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Kōnane](https://en.wikipedia.org/wiki/Konane) — дошки, відкриття (центр або кут, потім сусід порожньої), стрибки лише ортогонально й по прямій, можна зупинитись, хто не може бити — програв, нічиєї нема; Hearn: PSPACE-повнота; Ernst, Chan–Tsai (1×n), Santos–Silva (нескінченна nim-вимірність); перший професійний турнір Bishop Museum (лютий 2026).
 - [Ludii: Konane](https://ludii.games/details.php?keyword=Konane) — набір правил 10×10 (Kaahaina Naihe), запропонований 8×8, список неповних наборів 8×11 … 15×15.
-- YouTube: пошук «Konane rules gameplay».
+- [Ka Mākou Kōnane](https://www.kamakoukonane.org/rules) — турнірне відкриття за правилами Naihe.
 
 ## Непевне
 - (?) Рік 1778 — умовний: перший письмовий опис зробив Джеймс Кук під час третьої подорожі (Гаваї 1778–1779); сама гра значно старша (згадка в Kumulipo).

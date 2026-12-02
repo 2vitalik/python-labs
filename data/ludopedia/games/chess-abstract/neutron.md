@@ -17,7 +17,7 @@ platforms: [board, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Neutron_(game)", best: true, note: "правила: 5×5, по 5 фішок, нейтрон у центрі, хід = нейтрон + своя фішка, ковзання до упору, три способи перемоги"}
   - {kind: play, url: "https://ludii.games/details.php?keyword=Neutron", note: "Ludii: формалізовані правила, виняток першого ходу, «не може завершити хід — програв»"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Neutron+board+game+Kraus+gameplay", note: "пошук; партії"}
+  - {kind: other, url: "https://www.cooperativaobrera.coop/lp/en-casa-con-la-coope/juegos/neutron.pdf", note: "правила й поле для друку"}
 stage: v1
 coverage: 75
 mechanics: [piece-move-patterns, move-8dir, inertia-slide, no-moves-left, hot-seat, turn-enforcement, ai-opponent, ai-minimax, level-solver, cell-click, drag-drop-piece, legal-move-highlight, selection-highlight, last-move-highlight, mode-indicator, game-screen, main-menu, end-screen, help-window, settings-window, field-size-picker, undo-step, state-as-data, +shared-neutral-piece, +two-phase-turn, +first-turn-exception]
@@ -29,12 +29,12 @@ date: 2026-11-09
 # Neutron — кожен хід спершу штовхаєш спільний «нейтрон», потім свою фішку; усе ковзає до упору
 
 ## Суть
-Двоє гравців, по 5 фішок на своєму домашньому ряду, у центрі — одна нічия фішка, нейтрон. Хід складається з двох фаз: спершу пересунути нейтрон, потім одну свою фішку; усе рухається лише по прямій (8 напрямків) і **обовʼязково до упору**. Мета — щоб нейтрон опинився на твоєму домашньому ряду, хоч би хто його туди привів, або щоб суперник не мав куди рушити нейтрон. Ядро — примусовий хід спільною фігурою: іноді будь-який рух нейтрона веде його до суперника (зугцванг).
+Двоє гравців, по 5 фішок на своєму домашньому ряду, у центрі — одна нічия фішка, нейтрон. Хід складається з двох фаз: спершу пересунути нейтрон, потім одну свою фішку; усе рухається лише по прямій (8 напрямків) і **обовʼязково до упору**. Мета — щоб нейтрон опинився на твоєму домашньому ряду, хоч би хто його туди привів, або щоб суперник не міг завершити свій хід. Ядро — примусовий хід спільною фігурою: іноді будь-який рух нейтрона веде його до суперника (зугцванг).
 
 ## Поле і час
 - Дошка 5×5, один шар, на клітині ≤1 фішка. Взяття нема — кількість фішок незмінна всю гру.
 - Домашній ряд кожного — його край дошки (перший ряд білих, протилежний — чорних); він же ціль для нейтрона.
-- Покроково, двоє, повна інформація. Хід = 2 фази: `neutron` → `soldier`; виняток — найперший хід партії лише з фазою `soldier`.
+- Покроково, двоє, повна інформація. Хід = 2 фази: `neutron` → `soldier`; виняток — найперший хід партії лише з фазою `soldier`. У версії Cooperativa Obrera починають білі.
 - Рух фігури = ковзання по одному з 8 напрямків через порожні клітини до краю або до першої фішки (як ферзь, але без права зупинитись раніше).
 
 ## Сутності
@@ -52,10 +52,10 @@ date: 2026-11-09
 - КОЛИ `input(dir, piece)` → ЯКЩО `free(next_in_dir)` → ТО `slide(piece, dir)` — до краю або до першої фішки; інакше `block` (у цей бік не можна).
 - КОЛИ `input(stop, piece)` до упору → ТО `block`: `custom: «зупинитись раніше, ніж до упору, не можна»`.
 - КОЛИ `contact(piece, any_piece)` під час ковзання → ТО `custom: «зупинка на клітині перед фішкою»`; взяття нема.
-- КОЛИ `after(slide(neutron))` → ТО `phase_start(soldier)`: `input(dir, own_soldier)` → `slide(own_soldier, dir)` → `end_turn`.
+- КОЛИ `after(slide(neutron))` → ЯКЩО `custom: «нейтрон поза обома домашніми рядами»` → ТО `phase_start(soldier)`: `input(dir, own_soldier)` → `slide(own_soldier, dir)` → `end_turn`.
 - КОЛИ `reach(neutron, home_row(A))` → ТО `win` гравця A — незалежно від того, хто рушив нейтрон (довести нейтрон на ряд суперника = програти).
 - КОЛИ `phase_start(neutron)` → ЯКЩО `no_moves(neutron)` → ТО `lose(side)` — той, хто мав його рушити (нейтрон затиснуто з усіх 8 боків).
-- КОЛИ `phase_start(soldier)` → ЯКЩО `no_moves(side)` → ТО `lose(side)` — за Ludii «не може завершити хід».
+- КОЛИ `phase_start(soldier)` → ЯКЩО `no_moves(side)` → ТО `lose(side)`.
 - Перемога: нейтрон на своєму ряду (своїм або чужим ходом) · суперник не може рушити нейтрон · суперник не може завершити хід. Нічиєї в правилах нема. Рахунок: партія 1 / 0.
 
 ## Керування і ввід
@@ -105,10 +105,8 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Neutron (game)](https://en.wikipedia.org/wiki/Neutron_(game)) — Robert A. Kraus, Games & Puzzles 1978; 5×5, 5+5 фішок, нейтрон у центрі; рух по прямій до упору, без взяття; хід = нейтрон, потім своя фішка; перший хід — лише фішка; три способи перемоги; Zillions of Games; 15 варіантів.
 - [Ludii: Neutron](https://ludii.games/details.php?keyword=Neutron) — формалізація: перший гравець не рухає нейтрон у першому ході; перемога — нейтрон на своєму першому ряду або суперник не може завершити хід.
-- YouTube: пошук «Neutron board game Kraus gameplay».
+- [Cooperativa Obrera: Neutron](https://www.cooperativaobrera.coop/lp/en-casa-con-la-coope/juegos/neutron.pdf) — гра для друку, умови завершення ходу.
 
 ## Непевне
-- (?) Хто ходить першим (білі/чорні) — джерела не кажуть.
-- (?) Чи поразка «не можу рушити свою фішку після нейтрона» — офіційне правило; Wikipedia каже лише про затиснутий нейтрон, Ludii — ширше «не може завершити хід».
 - (?) Твердження, що перший гравець виграє при ідеальній грі, — у Wikipedia з позначкою [citation needed].
 - (?) Склад 15 варіантів і які з них у Zillions — не бачив.

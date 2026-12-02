@@ -19,7 +19,7 @@ links:
   - {kind: itch, url: "https://peterlavigne.itch.io/orakyubu", note: "грати в браузері (HTML5); лінки на код і сайт автора"}
   - {kind: other, url: "https://github.com/Peter-Lavigne/Orakyubu", note: "відкритий код Unity/C# (GPL-2.0): правила переходу через ребро, рух кубів, undo, рівні в StartingModel.json"}
   - {kind: official, url: "https://peterlavigne.com", note: "сайт автора (Peter Lavigne)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Orakyubu+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.coolmathgames.com/0-orakyubu", note: "браузерна гра, керування колом, кубами й камерою"}
 stage: v1
 coverage: 75
 mechanics: [push-object, move-4dir, move-by-input, keyboard-controls, impassable-cells, all-on-targets, carrier-platform, party-switch, undo-unlimited, restart-level, world-map, level-unlock, save-progress, in-game-editor, selection-highlight, hover-highlight, movement-animation, main-menu, pause-menu, settings-window, confirm-dialog, volume-control, language-picker, +cube-net-wrap, +surface-transfer, +camera-relative-input, +camera-orbit, +in-world-tutorial, +click-select-actor]

@@ -22,7 +22,7 @@ links:
   - {kind: other, url: "https://st33d.itch.io/six-match/devlog/10101/help-for-hints", note: "нема шляху до збігу → сусідня монета стає бомбою"}
   - {kind: other, url: "https://st33d.itch.io/six-match/devlog/11914/cash-in", note: "Help скінчились → знищити всі монети на очки й завершити"}
   - {kind: other, url: "https://st33d.itch.io/six-match/devlog/45095/pc", note: "PC 7×7 замість мобільних 6×8, клавіатура й геймпад"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=six+match+st33d+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.appunwrapper.com/2018/01/15/six-match-is-my-new-match-3-obsession/", note: "огляд із записом партії та описом Help"}
 stage: v1
 coverage: 50
 mechanics: [move-4dir, keyboard-controls, swipe-gestures, swap-on-contact, line-match-clear, move-limit, gravity-fall, push-object, explode-area, unsolvable-states, level-solver, progress-acceleration, event-points, score-records, leaderboard, save-autosave, undo-redo, mode-select, main-menu, pause-menu, confirm-dialog, game-screen, end-screen, +edge-spawn, +wildcard-tile, +ingredient-drop, +poker-hand-bonus, +stamp-block, +dice-coin, +self-matching-tile, +help-charges, +cash-out, +death-rewind, +move-during-cascade, +clear-board-goal]
@@ -48,7 +48,7 @@ Mr Swap-With-Coins стоїть на полі монет: кожен крок у
 |---|---|---|---|
 | Mr Swap-With-Coins | player | 6 ходів до збігу | крок у монету — обмін місцями |
 | Монета | tile | тип/колір | 3 в лінію однакових — зникає; падає без опори |
-| Wild-монета | tile | — | за збіг з 4 або перехрестя; підходить до будь-якого типу; може стати бомбою |
+| Wild-монета | tile | — | за лінію з 4; підходить до будь-якого типу; може стати бомбою |
 | Бомба | object | — | вибухає й чистить ряд або стовпець (?) |
 | Діамант (gem) | pickup | — | не збігається; збирається, коли доходить до нижнього ряду |
 | Кубик-монета | tile | значення 1–6 | замінила черепи; значення росте з номером туру; знімається «з умінням» (?) |
@@ -64,17 +64,19 @@ Mr Swap-With-Coins стоїть на полі монет: кожен крок у
 - КОЛИ `input(dir)` → ЯКЩО `custom: «край поля або незнищенний блок»` → ТО `block`.
 - КОЛИ `contact(player, cage)` → ТО `push` — клітка зсуває всю лінію монет (?).
 - КОЛИ `pattern(line(3))` → ЯКЩО `same(coins, type)` → ТО `clear(line)`, `give(player, card)`, `set_value(moves_left, 6)`.
-- КОЛИ `pattern(line(4))` or `custom: «збіг-перехрестя»` → ТО `spawn(wild_coin)`.
+- КОЛИ `pattern(line(4))` → ТО `spawn(wild_coin)`.
+- КОЛИ `custom: «збіг-перехрестя»` → ТО `spawn(bomb)`.
 - КОЛИ `after(clear)` → ТО `fall(unsupported)`, `spawn_at(coin, top)`.
 - КОЛИ `custom: «карти в руці утворили покерну комбінацію»` → ТО `score(n)` — флеш дає 50 (devlog «Transitions»).
 - КОЛИ `reach(gem, bottom_row)` → ТО `pickup`, `score(n)`.
 - КОЛИ `custom: «кінець туру»` → ТО `spawn_at(stamp_block, top)`; КОЛИ `custom: «блок зупинився на клітині»` → ТО `mark(cell, chip)`.
 - КОЛИ `custom: «збіг поверх фішки»` → ТО `unmark(cell)`, `score(1)`.
 - КОЛИ `spawned(dice_coin)` → ТО `set_value(dice, random(1..min(tour, 6)))`; кубик у збігу дає 6 (devlog).
-- КОЛИ `counter(moves_left, ==, 0)` → ТО `lose` (?) → `confirm-dialog`: витратити Help, щоб відмотатися до автосейва (v1.3).
+- Survival: КОЛИ `counter(moves_left, ==, 0)` → ЯКЩО `custom: «останній хід не дав збігу»` → ТО `lose`.
+- На iOS після поразки гра пропонує витратити Help і повернутися до останнього автозбереження.
 - КОЛИ `input(help)` → ЯКЩО `path_exists(player, match)` → ТО `custom: «привид показує ходи до збігу»`; інакше `transform(neighbour_coin, bomb)`.
 - КОЛИ `input(help)` → ТО `counter(help, -1)`: 3 безкоштовні підказки + 6 Help за гру.
-- КОЛИ `counter(help, ==, 0)` → ТО `choose(cash_in)`: `clear(all_coins)`, `score(n)`, `game_over`.
+- КОЛИ `input(cash_in)` → ЯКЩО `counter(help, ==, 0)` → ТО `clear(all_coins)`, `score(n)`, `game_over`.
 - КОЛИ `all_gone(coins)` → ЯКЩО `mode(puzzle)` → ТО `win`.
 - КОЛИ `input(undo)` → ЯКЩО `mode(puzzle)` → ТО `undo(1)`; `input(redo)` — повторити.
 - Рахунок Survival: очки за збіги, фішки, діаманти, покерні руки, кубики; рекорд на титульному екрані.
@@ -138,13 +140,12 @@ Mr Swap-With-Coins стоїть на полі монет: кожен крок у
 
 ## Джерела
 - ⭐ [itch.io: Six Match](https://st33d.itch.io/six-match) — опис від автора (st33d / Aaron Steed): обмін з монетами, збіг за 6 ходів, Survival (покерні руки, діаманти внизу, Help, бомба, автосейв), Puzzle, керування.
-- [App Store](https://apps.apple.com/app/six-match/id1327790148) — wild-монети за 4/перехрестя, карти й бонус, клітки штовхають лінії, кубики-монети, історія версій 1.0–1.3 (12.01.2018 — 05.01.2023).
+- [App Store](https://apps.apple.com/app/six-match/id1327790148) — wild-монети за 4, бомба за перехрестя, карти й бонус, клітки штовхають лінії, кубики-монети, історія версій 1.0–1.3 (12.01.2018 — 05.01.2023).
 - [Devlog](https://st33d.itch.io/six-match/devlog) — 21 пост з вересня 2017: підказки-привид, кубики, Help → бомба, тури, покерні нагороди, cash-in, Android (12.2017), iOS + glass (01.2018), PC 7×7 (08.2018), Puzzle-режим (12.2022).
 - [Block Party](https://st33d.itch.io/six-match/devlog/11236/block-party) · [Help for Hints](https://st33d.itch.io/six-match/devlog/10101/help-for-hints) · [Cash-In](https://st33d.itch.io/six-match/devlog/11914/cash-in) · [PC](https://st33d.itch.io/six-match/devlog/45095/pc) — окремі механіки.
 
 ## Непевне
-- (?) Що саме стається, коли 6 ходів минули без збігу: з контексту («prompt on death», коментарі) — смерть і кінець партії.
-- (?) Бомба чистить ряд чи стовпець — лише з пошукового сніпета огляду AppUnwrapper (сторінка 403).
+- (?) Бомба чистить ряд чи стовпець — AppUnwrapper описує очищення цілого ряду або стовпця; від чого залежить напрям, не встановлено.
 - (?) Як саме клітка «штовхає лінію» і як знімаються кубики (у devlog: кубики поводились як стіни, потім — як клітки, які можна штовхати).
 - (?) Що таке «тур» точно (скільки збігів чи ходів) і як працює скло.
 - (?) Чи відбуваються каскадні збіги після падіння і чи є множник.

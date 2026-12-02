@@ -19,7 +19,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/102600/Orcs_Must_Die/", note: "24 фортеці, 19 пасток і союзників, 6 зброй/заклять, 11 типів ворогів, Nightmare, лідерборд"}
   - {kind: other, url: "https://www.gamepressure.com/orcsmustdie2/traps-p-1/zb3d3a", note: "гайд OMD2: пастки, барикади (вороги ламають повний блок), стельові пастки"}
   - {kind: steam, url: "https://store.steampowered.com/app/201790/Orcs_Must_Die_2/", note: "сиквел: кооп на двох"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=orcs+must+die+2011+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://gamefaqs.gamespot.com/pc/622894-orcs-must-die/faqs/63621", note: "проходження PC-оригіналу: фортеці, вороги та пастки"}
 stage: v1
 coverage: 60
 mechanics: [tower-placement, tower-range, cursor-place, enemy-waves, spawn-points, enemy-reached-base, round-currency, shop-buyback, drop-on-death, item-pickup, hp-damage, projectile-shot, shoot-cooldown, melee-vs-ranged, speed-per-type, environment-death, impassable-cells, destructible-blocks, chase-bfs, player-death, respawn, shop-between-levels, in-round-upgrades, difficulty-levels, sequential-levels, level-unlock, leaderboard, save-progress, event-points, +trap-surfaces, +trap-rearm, +loadout-select, +rift-points-pool, +skull-rating, +knockback-push, +maze-by-barricade, +call-wave-early]
@@ -31,7 +31,7 @@ date: 2026-11-09
 # Orcs Must Die! — маг-пасткар бігає фортецею і вкладає підлогу, стіни й стелю пастками, поки орки йдуть до розлому
 
 ## Суть
-Action-TD від третьої особи: War Mage стоїть у лабіринті коридорів фортеці, орки хвилями йдуть від входів до **розлому (rift)**. Гравець купує й ставить пастки на клітинки **підлоги, стін і стелі** просто туди, куди дивиться, і водночас сам стріляє з арбалета й чаклує. Кожен орк, що дійшов до розлому, знімає очки розлому; нуль — поразка. Ставити пастки можна будь-коли, навіть посеред бою; продати — з поверненням ціни.
+Action-TD від третьої особи: War Mage стоїть у лабіринті коридорів фортеці, орки хвилями йдуть від входів до **розлому (rift)**. Гравець купує й ставить пастки на клітинки **підлоги, стін і стелі** просто туди, куди дивиться, і водночас сам стріляє з арбалета й чаклує. Кожен орк, що дійшов до розлому, знімає очки розлому; нуль — поразка. Ставити пастки можна будь-коли, навіть посеред бою; продати між хвилями — за повну ціну.
 
 ## Поле і час
 - 3D-рівень (фортеця), але поверхні поділені на **сітку клітинок** — пастка займає клітинки однієї поверхні: підлога, стіна або стеля. Тип пастки визначає, на яку поверхню її можна поставити.
@@ -67,7 +67,7 @@ Action-TD від третьої особи: War Mage стоїть у лабір�
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `level_start` → ТО `choose(loadout ≤ 10 пасток/зброї з spellbook)`; КОЛИ `custom: «поставлено першу пастку»` → ТО `custom: «лоадаут зафіксовано до кінця рівня»`.
 - КОЛИ `input(place, trap, cell)` → ЯКЩО `custom: «cond surface(cell) == поверхня пастки»` and `free(cells)` and `counter(money, >=, cost)` → ТО `currency(-cost)`, `place(player, trap)`; інакше `block`.
-- КОЛИ `input(sell, trap)` → ТО `disappear(trap)`, `currency(+cost)` — `custom: «sell: повний рефанд»` (?) лише в перерві чи завжди — див. «Непевне».
+- КОЛИ `input(sell, trap)` → ЯКЩО `custom: «підготовка до хвилі або проміжок між хвилями»` → ТО `disappear(trap)`, `currency(+cost)`.
 - КОЛИ `enter(enemy, trap_cells)` → ЯКЩО `state(trap, armed)` → ТО `damage(n)` усім на клітинках, `clear_state(trap, armed)`; КОЛИ `timer(cooldown)` → ТО `set_state(trap, armed)`.
 - КОЛИ `enter(enemy, tar_cells)` → ТО `speed(enemy, ×k)` поки на клітинках.
 - КОЛИ `enter(enemy, spring_cells)` → ТО `custom: «knockback: відкинути в напрямку пружини»`; ЯКЩО `custom: «у точці приземлення лава/прірва»` → ТО `disappear(enemy)`, нагорода.
@@ -85,7 +85,7 @@ Action-TD від третьої особи: War Mage стоїть у лабір�
 - КОЛИ `level_end` → ТО `custom: «черепи 1–5 = f(залишок rift points, час проходження)»`; ЯКЩО `difficulty(Apprentice)` → ТО `custom: «максимум 2 черепи»`.
 - КОЛИ `level_end` → ЯКЩО `first_time` and `custom: «рівень пройдено»` → ТО `unlock(новий предмет)`.
 - КОЛИ `input(buy_upgrade, trap)` у spellbook → ЯКЩО `counter(skulls, >=, cost)` → ТО `custom: «одне постійне покращення пастки (шкода / ціна / оглушення)»`.
-- Перемога: пережити всі хвилі рівня · Поразка: rift points = 0 · Рахунок: черепи 1–5 + очки для лідерборда (за вбивства й комбо (?)).
+- Перемога: пережити всі хвилі рівня · Поразка: rift points = 0 · Рахунок: черепи 1–5 + очки для лідерборда (за вбивства й комбо).
 
 ## Керування і ввід
 - WASD/стік — біг; миша/правий стік — камера й приціл; ЛКМ — атака зброєю/постріл; ПКМ — альтернативна атака зброї (?).
@@ -152,12 +152,10 @@ Action-TD від третьої особи: War Mage стоїть у лабір�
 - [Steam: Orcs Must Die!](https://store.steampowered.com/app/102600/Orcs_Must_Die/) — 24 фортеці, 19 пасток і союзників, 6 зброй/заклять, 11 типів ворогів (орки, огри, летючі hellbats), Nightmare, лідерборд.
 - [Gamepressure: OMD2 traps](https://www.gamepressure.com/orcsmustdie2/traps-p-1/zb3d3a) — барикада (протискаються в щілини або ламають повний блок), стельові пастки, пружина біля прірв (для сиквела).
 - [Steam: Orcs Must Die! 2](https://store.steampowered.com/app/201790/Orcs_Must_Die_2/) — сиквел із коопом.
-- YouTube: пошук «orcs must die 2011 gameplay».
+- [Проходження PC-оригіналу](https://gamefaqs.gamespot.com/pc/622894-orcs-must-die/faqs/63621) — склад хвиль і захист фортець.
 
 ## Непевне
 - (?) Розмір пасток у клітинках (більшість 2×2, барикада 1×1?) і чи сітка однакова на всіх поверхнях.
-- (?) Чи можна продавати пастки посеред бою, чи лише в перерві (Wikipedia привʼязує рефанд до перерви); чи рефанд справді повний.
 - (?) Скільки rift points коштує смерть мага і скільки — великі вороги.
 - (?) Чи дає ранній старт хвилі бонус (у сиквелах — так); формула часу для черепів.
 - (?) Hellbat ігнорує підлогові пастки — логічно, але не перевірено; точний список 19 пасток OMD1 (fandom 402).
-- (?) Комбо-очки за вбивства пастками для лідерборда.

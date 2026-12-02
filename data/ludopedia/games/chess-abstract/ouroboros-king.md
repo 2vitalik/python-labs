@@ -19,7 +19,7 @@ links:
   - {kind: other, url: "https://kinuthedragon.github.io/OuroKing/howtoplay.html", note: "How to Play «Ouroboros Chess»: ~30 фігур з ходами, тайли Bomb/Portal/Rock, взяття короля замість мату, сід"}
   - {kind: other, url: "https://3rd-strike.com/?p=166866", note: "огляд: вибір 3 фігур зі старту, вузли мапи, боси наприкінці глави, рівні фігур"}
   - {kind: other, url: "https://www.devuego.es/en/fgame/the-ouroboros-king", note: "дати релізів на всіх платформах, same-device PvP"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=The+Ouroboros+King+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.moddb.com/members/oriolcosp/blogs/the-ouroboros-king-early-demo", note: "щоденник розробника: взяття короля, мапа й нагороди у демо"}
 stage: v1
 coverage: 55
 mechanics: [piece-move-patterns, piece-capture, pawn-promotion, cell-transform, teleport-pair, explode-area, impassable-cells, hover-highlight, cell-click, ai-opponent, hot-seat, run-relics, shop-between-levels, round-currency, world-map, sequential-levels, permadeath, difficulty-levels, seed-share, game-screen, main-menu, map-window, shop-window, end-screen, +army-draft, +piece-level-up, +king-capture-win, +consumable-items, +transform-on-capture]
@@ -69,7 +69,7 @@ date: 2026-11-09
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(move, piece, to)` → ЯКЩО `turn_of(player)` і `legal(move)` → ТО `move(piece, to)`, `end_turn` (одна фігура за хід).
 - КОЛИ `input(move, piece, to)` → ЯКЩО `occupied(to, enemy)` → ТО `disappear_b`.
-- КОЛИ `died(king)` → ТО `lose` тій стороні — мату й шаху нема, перемога взяттям короля (фан-сторінка) (?).
+- КОЛИ `died(king)` → ТО `lose`.
 - КОЛИ `died(enemy_king)` → ТО `win` бою → `choose(rewards)`.
 - КОЛИ `input(move, princess, to)` → ЯКЩО `occupied(to, enemy)` → ТО `transform(princess, queen)`.
 - КОЛИ `reach(marching_pawn, last_row)` → ТО `transform(marching_pawn, queen)`.
@@ -149,7 +149,7 @@ date: 2026-11-09
 - [Devuego: картка гри](https://www.devuego.es/en/fgame/the-ouroboros-king) — дати релізів: PC 27.02.2023, Android 09.2023, iOS 11.2023, Switch 06.2024, Xbox/PS 11.2024.
 
 ## Непевне
-- (?) Сторінка kinuthedragon.github.io — не офіційна й не каже, чи повторює правила оригіналу (можливо, фан-ремейк/компаньйон); фігури, тайли, «взяття короля без мату» й ліміт 8 фігур треба звірити з грою.
+- (?) Сторінка kinuthedragon.github.io — не офіційна й не каже, чи повторює правила оригіналу (можливо, фан-ремейк/компаньйон); фігури, тайли, точну обробку шаху й мату у фінальній версії та ліміт 8 фігур треба звірити з грою.
 - (?) Чи Edea, Andromeda, Tabitha — члени Ковену (боси) — висновок з назв.
 - (?) Розмір дошки, валюта й ціни магазину, типи вузлів мапи, як саме фігури набирають рівні.
 - (?) Скільки членів Ковену й глав; чи боси мають особливі правила бою.

@@ -19,7 +19,7 @@ links:
   - {kind: play, url: "https://html-classic.itch.zone/html/4327370/stomp_web/index.html", note: "web-збірка з itch; з неї розпаковано Lua-код картриджа — головне джерело правил"}
   - {kind: other, url: "https://st33d.itch.io/stomp/devlog/285463/facing-drill-blocks", note: "devlog 19.08.2021: бур-блок показує напрям при появі"}
   - {kind: itch, url: "https://st33d.itch.io/bump", note: "Bump! (7DRL 2013) — попередник ідеї «бити каміння головою на очки»"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Stomp+st33d+pico-8+gameplay", note: "пошук; геймплей"}
+  - {kind: play, url: "https://www.lexaloffle.com/bbs/index.php?tid=43871", note: "картридж автора, правила й обговорення"}
 stage: v1
 coverage: 75
 mechanics: [move-by-input, gravity-fall, push-object, roll-off-rounded, destructible-blocks, dig-terrain, projectile-shot, chain-detonation, chain-reaction, infinite-field, move-limit, player-death, environment-death, event-points, popup-text, score-records, save-progress, status-panel, player-camera, keyboard-controls, splash-screen, game-screen, end-screen, mode-select, +stomp-column, +indirect-kill-bonus, +chunk-deck-generation, +one-way-scroll, +falling-spike, +drill-block, +multi-jump-turns]
@@ -137,12 +137,11 @@ PICO-8-гра st33d: чоловічок іде праворуч крізь не�
 ## Джерела
 - ⭐ [itch.io: Stomp!](https://st33d.itch.io/stomp) — мета «рахунок за 300 ходів (10 000 — чудово)», керування, «тупіт запускає камені, шипи, бомби», ½ очок за тупіт, таблиця Wall 10 / Rock 20 / Drill 50 / Bomb 80 / Gem 500 / Worm ??? / Gold Worm ???.
 - [Web-збірка на itch](https://html-classic.itch.zone/html/4327370/stomp_web/index.html) — `stomp.js`, масив `_cartdat`; Lua-код розпаковано (формат PXA) і прочитано: правила руху, удару, фази світу, генерація, HUD, очки черв'яків (0 / 1000).
+- [Картридж на форумі PICO-8](https://www.lexaloffle.com/bbs/index.php?tid=43871) — автор опублікував гру 18 липня 2021 року.
 - [Devlog: Facing Drill Blocks](https://st33d.itch.io/stomp/devlog/285463/facing-drill-blocks) — бур обирає напрям при появі й показує його.
 - [itch.io: Bump!](https://st33d.itch.io/bump) — попередник (7DRL 2013).
-- YouTube: пошук «Stomp st33d pico-8 gameplay».
 
 ## Непевне
-- (?) Рік: 2021 — дата devlog і файлів на itch; перша публікація могла бути раніше.
 - (?) Чи безпечно зайти в клітину шипа збоку: код перевіряє лише вхід згори — з гри не перевірено.
 - (?) Призначення звичайного черв'яка: за кодом лише падає й дає 0 очок (гравці в коментарях теж не знайшли користі).
 - (?) Сліди вирізаних механік у коді — драбини й односторонні уступи («testing a world without ladders or ledges»): у поточній версії замінені землею.

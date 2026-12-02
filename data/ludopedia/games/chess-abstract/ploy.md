@@ -53,13 +53,13 @@ date: 2026-11-09
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `game_start` → ТО `custom: «2 гравці: по 15 фігур на задніх рядах; першими ходять зелені»`.
-- КОЛИ `input(move, piece, dir, n)` → ЯКЩО `turn_of(side)` і `custom: «dir — серед індикаторів фігури»` (`+cond:has_indicator`) і `custom: «n ≤ дальності виду»` і `free(path)` → ТО `move(piece, target)`, `end_turn`.
-- КОЛИ `input(move, piece, dir, n)` → ЯКЩО `occupied(target, enemy_piece)` і `free(path_before_target)` → ТО `disappear(enemy_piece)`, `move(piece, target)`, `end_turn` (взяття заміщенням; далі фігура не йде).
+- КОЛИ `input(move, piece, dir, n)` → ЯКЩО `turn_of(side)` і `custom: «dir — серед індикаторів фігури»` (`+cond:has_indicator`) і `custom: «n ≤ дальності виду»` і `free(path)` → ТО `move(piece, target)`, `custom: «для щита доступний необовʼязковий поворот перед кінцем ходу»`, `end_turn`.
+- КОЛИ `input(move, piece, dir, n)` → ЯКЩО `turn_of(side)` і `custom: «напрям і дальність дозволені фігурі»` і `occupied(target, enemy_piece)` і `free(path_before_target)` → ТО `disappear(enemy_piece)`, `move(piece, target)`, `custom: «для щита доступний необовʼязковий поворот перед кінцем ходу»`, `end_turn`.
 - КОЛИ `input(move, piece, dir, n)` → ЯКЩО `occupied(path_or_target, own_piece)` або `custom: «на шляху будь-яка фігура перед ціллю»` → ТО `block` (перестрибувати не можна).
 - Індикатори — лише «вперед»: назад фігура не ходить, якщо в неї нема індикатора в той бік.
 - КОЛИ `input(rotate, piece, deg)` → ЯКЩО `turn_of(side)` і `custom: «deg кратний 45° і ≠ 0»` → ТО `rotate(piece, deg)`, `end_turn` (поворот — окремий хід, рух у цей хід заборонено).
 - КОЛИ `input(rotate, piece, deg)` → ЯКЩО `mode(german-rules)` і `custom: «|deg| > 45°»` → ТО `block` (німецькі правила й «основний варіант» Winther: лише ±45°; варіант — вільний поворот).
-- КОЛИ `after(move(shield))` → ТО `choose(повернути щит | завершити хід)` → `rotate(shield, deg)`, `end_turn`.
+- КОЛИ `after(move(shield))` → ТО `custom: «за вибором повернути щит або залишити його орієнтацію»`, `end_turn`.
 - КОЛИ `destroyed(commander(B))` → ЯКЩО `mode(2p)` → ТО `win` (для того, хто взяв).
 - КОЛИ `after(disappear)` → ЯКЩО `count(lances_probes_shields(B), ==, 0)` → ТО `win` (лишився сам Командир).
 - 4 гравці: КОЛИ `destroyed(commander(B))` → ТО `custom: «B вибуває»`, `set_side(pieces(B), captor)` — той, хто взяв, далі ходить і цими фігурами; узяв Командира гравця, що вже керував чужими, — забирає обидва набори.
@@ -127,5 +127,4 @@ date: 2026-11-09
 - (?) Як саме розподілені варіанти розкладки Лансів і Зондів між наборами (на 48 фігур: Ланси 6 T + 6 віяло + 4 Y; Зонди 2 протилежні + 6 діагональні + 8 сусідні) — порахунок по наборах у тексті не дано.
 - (?) Обмеження повороту в оригінальних правилах 3M: текст не каже ні «±45°», ні «будь-як»; DE-вікі: німецькі правила — ±45°.
 - (?) Пари: RulesPal — «вибулий гравець виходить, партнер грає далі»; DE-вікі — партнер забирає фігури й черговість вибулого (і може ходити всіма фігурами команди). Кольори пар у джерелах різні.
-- (?) DE-вікі згадує шортліст Spiel des Jahres 1989 для Imperium/Ploy — не перевірено іншим джерелом.
 - (?) Точні вершини стартової розстановки на 2 і 4 — лише на схемах правил, яких не бачив.

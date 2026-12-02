@@ -16,7 +16,7 @@ year: 2022
 platforms: [web]
 links:
   - {kind: play, url: "https://xordle.org/", best: true, note: "грати; правила «Xordle Rules!», налаштування, режими Daily/Unlimited/Custom, Calendar, Stats, Gallery, Create — прочитано з JS-бандла сайту (xordle.xyz → 301 на xordle.org)"}
-  - {kind: other, url: "https://www.hey.gg/blog/xordle", note: "огляд: два слова без спільних літер, кожна підказка правдива рівно для одного, тематичні відповіді, безкоштовна стартова підказка, календар і unlimited, автор Kelly Dornhaus"}
+  - {kind: other, url: "https://www.hey.gg/blog/xordle", note: "інтерв’ю з автором: два слова без спільних літер, кожна підказка правдива рівно для одного, тематичні відповіді, безкоштовна стартова підказка, календар і unlimited, автор Kelly Dornhaus"}
   - {kind: other, url: "https://playpile.gg/games/xordle", note: "каталог: daily з оновленням раз на 24 год + unlimited, видавець Keldor"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=xordle+gameplay", note: "пошук; геймплей"}
 stage: v1
@@ -61,7 +61,7 @@ date: 2026-11-09
 - КОЛИ `after(feedback)` → ТО `paint(key, best state)` для кожної літери спроби — клавіша бере найкращий стан з усіх рядків.
 - КОЛИ `after(feedback)` → ЯКЩО `custom: «усі 5 плиток зелені, але слово не є відповіддю»` → ТО `animate(huh)` — 5 зелених ≠ перемога, бо зелені беруться з двох слів.
 - КОЛИ `custom: «спроба = одна з відповідей»` → ТО `message("You got X, one more to go.")`, `custom: «рядки після неї отримують звичайний Wordle-фідбек лише проти другої відповіді»`.
-- КОЛИ `counter(rows, ==, 9)` → ЯКЩО `custom: «9-та спроба відгадала першу відповідь»` → ТО `message("Last chance! Do a bonus guess.")`, `extra_move`.
+- КОЛИ `counter(rows, ==, 9)` → ЯКЩО `custom: «перше слово відгадано в дев’ятому рядку, на восьмій спробі гравця»` → ТО `message("Last chance! Do a bonus guess.")`, `extra_move`.
 - КОЛИ `custom: «обидві відповіді введено»` → ТО `win`, `window(stats-window)`.
 - КОЛИ `counter(rows, >=, 9)` → ЯКЩО `custom: «відгадано менше двох відповідей і бонусу нема»` → ТО `lose`.
 - Unlimited: КОЛИ `level_start` → ЯКЩО `custom: «пазл зі списку "instant" — з першого рядка лишився єдиний розвʼязок»` → ТО `message("You found an instant puzzle #k of n!")` (також «hidden nightmare puzzle»).

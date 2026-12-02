@@ -67,7 +67,7 @@ date: 2026-11-09
 - КОЛИ `after(clear)` → ЯКЩО `state(monster, diagonal_only)` and `custom: «лінія не діагональна»` → ТО монстр лишається; діагональна → `disappear_a`.
 - КОЛИ `after(clear)` → ЯКЩО `occupied(line, dovo)` and `not state(dovo, hit)` → ТО `set_state(dovo, hit)`, `custom: «змінити колір»`; інакше `disappear_a`.
 - КОЛИ `after(clear)` → ЯКЩО `occupied(line, spook)` and `state(spook, flashing)` → ТО `disappear_a`; інакше `set_state(spook, flashing, duration)`.
-- КОЛИ `pattern(line(5+))` → ТО `spawn_at(diamond)`; колір діаманта — не обовʼязково колір лінії.
+- КОЛИ `pattern(line(5+))` → ЯКЩО `custom: «один колір і щонайменше одна бомба»` → ТО `spawn_at(diamond)`; колір діаманта — не обовʼязково колір лінії.
 - КОЛИ `after(clear)` → ЯКЩО `occupied(line, diamond)` → ТО `custom: «clear_color — усі монстри кольору діаманта зникають»`.
 - КОЛИ `after(clear)` → ТО `fall(objects)`; КОЛИ знову `pattern` → `clear`, `combo(+1)` (ланцюг).
 Тоад:
@@ -80,7 +80,7 @@ date: 2026-11-09
 - КОЛИ `counter(birdo_timer, ==, full)` → ТО `custom: «фаза Wario»`: `transform(sprite → bat|pidgit)`, джерело спавну — монстри.
 - КОЛИ `rng(p)` → ЯКЩО `state(game, wario_phase)` → ТО `custom: «ceiling_down — Thwomp на N рядів нижче»`.
 - КОЛИ `after(clear)` → ЯКЩО `chain(2+)` → ТО `timer(+birdo)` у фазі Birdo / `timer(−wario)` у фазі Wario.
-- КОЛИ `custom: «певні знищення»` → ТО `custom: «ceiling_up»` (Thwomp піднімається).
+- КОЛИ `custom: «у NES очищено діагональ із 3 або лінію з 4, 5 чи 6 фігур»` → ТО `custom: «підняти власну стелю відповідно на 1, 2, 3 або 4 ряди»`.
 - КОЛИ `counter(wario_timer, ==, full)` → ТО `custom: «фаза Birdo»`; цикл повторюється.
 Кінець раунду:
 - КОЛИ `all_gone(monster)` → ТО `win`, `disappear(bombs)`, `next_level` (наступний раунд з більшою кількістю монстрів).
@@ -91,7 +91,8 @@ date: 2026-11-09
 - КОЛИ `contact(toad, coin)` → ТО `pickup`; КОЛИ `timer(coin_lifetime)` → ТО `disappear_a`.
 - КОЛИ `counter(coins, ≥, 30)` (SNES 50) → ТО `give(continue)`; КОЛИ `lose` → ЯКЩО `has(continue)` → ТО `restart`.
 VS:
-- КОЛИ `after(clear)` → ЯКЩО `chain(4+)` or `custom: «4 обʼєкти за раз»` → ТО `send_garbage(column of monsters)` / `custom: «ceiling_down(opponent, 1)»`.
+- КОЛИ `after(clear)` → ЯКЩО `custom: «у NES VS очищено лінію з 4, 5 чи 6 фігур»` → ТО `custom: «опустити стелю суперника відповідно на 1, 2 чи 3 ряди»`.
+- КОЛИ `custom: «падіння фігур створює наступний збіг у VS»` → ТО `custom: «ланцюг може додати монстрів на поле суперника»`.
 - КОЛИ `spawned(diamond)` → ЯКЩО `mode(vs)` → ТО `custom: «ceiling_down(opponent, 2)»` (Wikibooks); лінія з діамантом → `transform(opponent bombs → monsters)`.
 - КОЛИ `custom: «одна бомба чистить лінії у 2–3 напрямках (breakfast)»` → ТО `send_garbage(egg ×1|×2)`.
 - КОЛИ `all_gone(monster)` → ЯКЩО `mode(vs)` (або суперник не може рухатись) → ТО `custom: «раунд виграно»`; КОЛИ `counter(rounds_won, ==, 3)` → ТО `win`.
@@ -166,8 +167,7 @@ VS:
 - Мануал SNES ([snescentral PDF](https://snescentral.com/1/0/1/1019/pdf/warioswoods.pdf)) і [Nintendo Life](https://www.nintendolife.com/games/nes/warios_woods/review) — розкладка кнопок (лише з пошукового резюме).
 
 ## Непевне
-- (?) Висота колодязя й ширина в SNES; кількість рядів, на які Wario опускає Thwomp; які саме знищення її піднімають.
+- (?) Висота колодязя й ширина в SNES; кількість рядів, на які Wario опускає Thwomp.
 - (?) Розкладка кнопок: джерела суперечать (NES vs SNES vs MobyGames); «пірнути в стос» (X на SNES) і стрибок на перенесений стос — з пошукового резюме, не з першоджерела.
-- (?) Як саме лінія 4 атакує у VS: «стовпчик монстрів» (Mario Wiki) чи «стеля −1 ряд» (Wikibooks) — можливо, різні версії.
 - (?) Чи монстр-«ціль» сам по собі може бути частиною лінії «2 бомби + 1 монстр» для діагональних типів — правило «лише діагональ» стосується самого монстра.
 - (?) Раунд з босом у Type B: «round 9 of every 10» — точна нумерація; зміст Option; формула очок.

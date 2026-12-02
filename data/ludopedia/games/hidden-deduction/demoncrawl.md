@@ -23,7 +23,7 @@ links:
   - {kind: wiki, url: "https://demoncrawl.com/wiki/index.php/Objects", note: "лут на полі: монети, діаманти, скрині, серця, душі, темні серця"}
   - {kind: wiki, url: "https://demoncrawl.com/wiki/index.php/Items", note: "типи предметів, броня зі слотами, мана, приклади"}
   - {kind: wiki, url: "https://demoncrawl.com/wiki/index.php/Strangers", note: "незнайомці: торговці, коваль, священник, гравець-ризикун"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=DemonCrawl+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069", note: "посібник DemonCrawl Basics: прапорці, акорди й тактика розв’язування"}
 stage: v1
 coverage: 55
 mechanics: [cell-click, neighbor-count-clue, chord-click, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, round-currency, shop-catalog, shop-buyback, run-relics, status-effects, difficulty-levels, daily-puzzle, sequential-levels, world-map, no-guess-generation, mines-after-first-click, codex-window, achievements-window, leaderboard, online-multiplayer, mode-select, tutorial-window, save-progress, game-screen, end-screen, +mistake-damage, +stage-mods, +mistake-free-streak, +mana-charged-items, +armor-slots, +stranger-npcs, +omens, +meta-talents, +autosweeper-mode]
@@ -69,13 +69,13 @@ date: 2026-11-09
 | Мод етапу | zone | складність −4…4 | змінює правила поля на цей етап |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(open, c)` → ЯКЩО `not occupied(c, monster)` → ТО `reveal(c)` з числом `adjacent_count(c, monster, ==, n)`; `custom: «+мана за клітину»` (?).
-- КОЛИ `input(open, c)` → ЯКЩО `occupied(c, monster)` → ТО `reveal(c)`, `custom: «помилка»`, `lives(-k)`, k у межах сили етапу (мін…макс), мінус захист (?).
+- КОЛИ `input(open, c)` → ЯКЩО `not occupied(c, monster)` → ТО `reveal(c)`, `custom: «показати число сусідніх монстрів n; розподілити n мани між незарядженими магічними предметами випадковим чином»`.
+- КОЛИ `input(open, c)` → ЯКЩО `occupied(c, monster)` → ТО `reveal(c)`, `custom: «помилка: кинути шкоду в межах сили етапу; застосувати модифікатори й відбиття, потім броню, потім захист; відняти залишок від життів»`.
 - КОЛИ `hp_zero(hero)` → ЯКЩО `not has(hero, revive)` → ТО `lose`; інакше `custom: «відродження»` (Wishbone — шанс 25 %).
 - КОЛИ `died(monster)` → ТО `custom: «дроп: ~60 % лут, 10 % кістки, 30 % предмет з таблиці монстра»`.
 - КОЛИ `input(open, loot)` → ТО `pickup` → `currency(+n)` / `lives(+1)` / `give(item)`.
 - КОЛИ `input(open, chest)` → ТО `give(item | coins)`.
-- КОЛИ `input(use, item)` → ЯКЩО `has(hero, mana ≥ cost)` → ТО `custom: «ефект предмета на клітину або героя»`, `take(mana)`; магічні предмети — до перезарядки.
+- КОЛИ `input(use, magic_item)` → ЯКЩО `custom: «цей магічний предмет повністю заряджено»` → ТО `custom: «застосувати ефект предмета, витратити його заряд»`.
 - КОЛИ `custom: «N клітин відкрито без помилки»` → ТО `custom: «нагорода серії»` (Badge of Honor кожні 15, квести — 100); помилка обнуляє серію.
 - Ефекти «до наступної помилки» (Divine Coffee, First Aid, Horseshoe, Garlic): ЯКЩО `custom: «не було помилки»` → ТО ефект діє.
 - КОЛИ `level_start` → ТО `custom: «застосувати моди етапу»`; приклади:
@@ -93,7 +93,7 @@ date: 2026-11-09
 - Мета: перемога чи поразка — квест дає рівні, токени, майстерності, артефакти для наступних забігів.
 
 ## Керування і ввід
-- Миша: ЛКМ — відкрити клітину / підібрати обʼєкт / взаємодіяти з незнайомцем; ПКМ — прапорець (?); «powerchord» — акорд-клік (відкрити сусідів числа) (?).
+- Миша: ЛКМ — відкрити клітину / підібрати обʼєкт / взаємодіяти з незнайомцем; ПКМ ставить або знімає прапорець. Акорд відкриває непозначених сусідів числа; ефект Powerchord при правильних прапорцях також убиває позначених монстрів.
 - Предмети: клік по іконці в інвентарі, далі — ціль-клітина для цільових (Stick, Bomb 3×3).
 - Майстерність: пасив + заряджувана здібність (кнопка) (?).
 
@@ -161,10 +161,8 @@ date: 2026-11-09
 - [Wiki: Strangers](https://demoncrawl.com/wiki/index.php/Strangers) — Nomad, Blacksmith, Priest, Gambler, Hungry Plant, Mercenary…
 
 ## Непевне
-- (?) Базова механіка шкоди: чи захист віднімається від шкоди, скільки життів на старті — сторінки не пояснюють.
-- (?) Мана з відкритих клітин — лише непрямо (Divine Drugs «подвоює ману з клітин»).
+- (?) Скільки життів на старті. Для шкоди, що пройшла броню, захист зазвичай залишає мінімум 1; Thicker Skin змінює цю межу.
 - (?) Умова завершення етапу (відкрити всі безпечні? знайти вихід?) і чи є мапа між етапами — не знайшов.
-- (?) ПКМ = прапорець і механіка powerchord — з памʼяті / з назв предметів.
 - (?) Перший клік безпечний (`mines-after-first-click`) — з памʼяті.
 - (?) Що роблять аури й орієнтири — сторінки не відкривав.
 - Кількість предметів: Steam «1000+», вікі «949».

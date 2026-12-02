@@ -17,7 +17,7 @@ platforms: [board, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Three_Musketeers_(game)", best: true, note: "редірект на розділ A Gamut of Games: розстановка (кути + центр), хід мушкетера = взяття сусіда, хід ворога = крок у порожню, обидві умови перемоги, маскот Zillions"}
   - {kind: play, url: "https://ludii.games/details.php?keyword=Three%20Musketeers", note: "Ludii: 5×5, 3 мушкетери проти 22 ворогів, «вороги виграють, якщо мушкетери будь-коли на одній лінії», 1969, Haar Hoolim"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Three+Musketeers+board+game+Sackson", note: "пошук; партії"}
+  - {kind: other, url: "https://thestagecompany.com.ar/wp-content/uploads/2016/03/3Musketeers-workbook-.pdf#page=20", note: "поле й правила для настільної партії, с. 20"}
 stage: v1
 coverage: 80
 mechanics: [piece-move-patterns, piece-capture, move-4dir, no-moves-left, hot-seat, turn-enforcement, ai-opponent, ai-minimax, level-solver, cell-click, drag-drop-piece, legal-move-highlight, selection-highlight, last-move-highlight, remaining-counter, mode-indicator, game-screen, main-menu, end-screen, help-window, settings-window, state-as-data, unit-tests, +asymmetric-sides, +capture-only-move, +align-opponent-win, +stalemate-win, +side-swap-match]
@@ -51,9 +51,9 @@ date: 2026-11-09
 - КОЛИ `input(move, musketeer, dir)` → ЯКЩО `free(next_cell)` або `occupied(next_cell, musketeer)` → ТО `block` — мушкетер не ходить без взяття.
 - КОЛИ `input(move, enemy, dir)` → ЯКЩО `free(next_cell)` → ТО `move(enemy, dir)`, `end_turn`.
 - КОЛИ `input(move, enemy, dir)` → ЯКЩО `occupied(next_cell, any)` → ТО `block` — ворог ніколи не бʼє.
-- КОЛИ `input(move, piece, diagonal)` → ТО `block` (лише ортогонально, за Wikipedia).
+- КОЛИ `input(move, piece, diagonal)` → ТО `block`.
 - КОЛИ `after(move)` → ЯКЩО `custom: «усі три мушкетери на одному рядку або одному стовпці»` (`+trigger:aligned`) → ТО `win(enemy)` — навіть якщо мушкетери вишикувались власним ходом (Ludii: «are ever on the same line or column»).
-- КОЛИ `turn_start(musketeers)` → ЯКЩО `no_moves(musketeers)` — жоден мушкетер не має ортогонально сусіднього ворога (`not can_capture`) → ТО `win(musketeers)`.
+- КОЛИ `turn_start(musketeers)` → ЯКЩО `no_moves(musketeers)` і `custom: «мушкетери не на одному рядку чи стовпці»` → ТО `win(musketeers)`.
 - КОЛИ `turn_start(side)` → ТО пас неможливий: хто має хід — мусить ходити (мушкетер — бити, навіть на шкоду собі).
 - Перемога ворогів: три мушкетери на одній лінії · Перемога мушкетерів: на своєму ході нема кого бити · Рахунок: нема; партія 1 / 0.
 
@@ -106,9 +106,9 @@ date: 2026-11-09
 - ⭐ [Wikipedia: Three Musketeers (game)](https://en.wikipedia.org/wiki/Three_Musketeers_(game)) — редірект на статтю A Gamut of Games: повний текст правил (розстановка, черговість, ходи обох сторін, умови перемоги), Haar Hoolim, звʼязок із Fox and Geese, маскот Zillions.
 - [Ludii: Three Musketeers](https://ludii.games/details.php?keyword=Three%20Musketeers) — 5×5, 3 проти 22, «мушкетери ходять лише взяттям», «вороги виграють, якщо мушкетери будь-коли на одній лінії», 1969.
 
+- [Поле та правила для друку](https://thestagecompany.com.ar/wp-content/uploads/2016/03/3Musketeers-workbook-.pdf#page=20).
+
 ## Непевне
-- (?) Сусідство мушкетера: Wikipedia — ортогонально, Ludii — «any adjacent space» (на квадратній дошці Ludii, ймовірно, теж ортогонально).
 - (?) Що буває, коли вороги не мають жодного ходу (нема порожньої клітини поруч із жодним ворогом) — джерела не кажуть.
-- (?) Порядок перевірок, коли мушкетер власним ходом і вишикувався, і лишився без цілей: за Ludii «будь-коли на одній лінії» — перемога ворогів, але явно не прописано.
 - (?) Чим грали в книжці Sackson (жетони / карти) і чи «Haar Hoolim» — справжнє імʼя.
 - (?) Розвʼязаність гри й перевага сторони — не бачив у джерелах.

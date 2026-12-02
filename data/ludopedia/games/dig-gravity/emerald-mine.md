@@ -81,7 +81,7 @@ date: 2026-11-02
 - КОЛИ `tick` → ТО жук — `custom: «тримайся правої стіни»`; корабель — `custom: «тримайся лівої»`; Yam-Yam — `blocked(a)` → `face(a, rng)` (?); робот — `chase-greedy` до найближчого гравця або до колеса, якщо воно крутиться.
 - КОЛИ `adjacent(miner, bug|spaceship)` або `contact` → ТО `lose` (вибух гравця).
 - КОЛИ `contact(yamyam, diamond)` → ТО `disappear_b` (зʼїв).
-- КОЛИ `contact(miner, wheel)` → ТО `set_state(wheel, spinning, t)`; роботи `custom: «ціль = колесо»`.
+- КОЛИ `contact(miner, wheel)` → ЯКЩО `not state(wheel, spinning)` → ТО `set_state(wheel, spinning, t)`, `custom: «роботи прямують до останнього активованого колеса»`.
 - КОЛИ `timer(drip)` → ТО `spawn(drop)` під амебою; КОЛИ краплю `fall` зупинено → `transform(amoeba)`.
 - КОЛИ `tick` → ТО `spread(growing_wall, axis)` у порожнечу.
 - КОЛИ `counter(quota, <=, 0)` → ТО `set_state(exit, open)`; КОЛИ `contact(miner, exit)` → ЯКЩО відкрито → ТО гравець виходить; рівень пройдено, коли вийшли всі живі гравці (?), `score(time_left)`.

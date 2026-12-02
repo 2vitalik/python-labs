@@ -58,7 +58,8 @@ date: 2026-11-09
 - КОЛИ `input(dir)` (пішки) → ЯКЩО `free(cell)` → ТО `move(pc, dir)`; набігання на ворога — атака.
 - КОЛИ `input([ або ])` → ТО `custom: «повернутися на один напрям»` ліворуч/праворуч; `input(=)` → `move(pc, facing)` кроком; `input(+)` → бігом.
 - КОЛИ `input(cruise|full)` (меха) → ТО `custom: «меха рухається вперед за напрямом із цією швидкістю»`; `full` → ТО `custom: «штраф до влучання»`.
-- КОЛИ `input(turn_left|turn_right|reverse)` → ЯКЩО `legal(move)` → ТО `face(mecha, ±45)` / задній хід.
+- КОЛИ `input(turn_left|turn_right)` → ЯКЩО `legal(move)` → ТО `custom: «повернути меху у вибраний бік»`.
+- КОЛИ `input(reverse)` → ЯКЩО `legal(move)` → ТО `custom: «дати задній хід»`.
 - КОЛИ `enter(mecha, terrain)` → ЯКЩО `custom: «режим ходьби»` → ТО `custom: «краще долає пересічену, швидко повертає»`; колеса → `speed(+n)` на дорозі, `speed(−n)` на важкій; ховер → проходить низькі перешкоди й воду.
 - КОЛИ `input(movemode, m)` → ЯКЩО `custom: «меха має такі рухові системи»` → ТО `custom: «перемкнути режим (walk/roll/skim/fly/jump)»`.
 - КОЛИ `counter(legs_working, <=, half)` → ТО `custom: «меха втрачає рух»`.

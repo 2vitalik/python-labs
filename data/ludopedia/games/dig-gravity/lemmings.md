@@ -43,7 +43,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Лемінг | ally | напрямок; стан-дія; постійні прапорці climber/floater | іде вперед, падає без опори, розвертається біля стіни; інших лемінгів ігнорує, крім Blocker |
+| Лемінг | ally | напрямок; стан-дія; постійні прапорці climber/floater; обидва разом — Athlete | іде вперед, падає без опори, розвертається біля стіни; інших лемінгів ігнорує, крім Blocker |
 | Люк (entrance) | spawner | загальна кількість; release rate 1–99 | випускає лемінгів по одному з інтервалом за release rate |
 | Вихід (exit) | gate | — | лемінг, що зайшов, зникає й рахується врятованим |
 | Рельєф | terrain | піксель є/нема | по ньому ходять; уміння-копачі й вибух його знищують, будівник додає |
@@ -67,7 +67,7 @@ date: 2026-11-09
 - КОЛИ `blocked(lemming)` → ЯКЩО `not state(lemming, climber)` → ТО `face(lemming, reverse)`; climber → `custom: «лізе вгору по стіні; навіс → падає»`.
 - КОЛИ `tick` → ЯКЩО `not supported(lemming)` → ТО `fall(lemming)`; floater → `custom: «повільне падіння з парасолькою»`.
 - КОЛИ `custom: «лемінг приземлився»` → ЯКЩО `custom: «висота падіння > поріг»` and `not state(lemming, floater)` → ТО `disappear`, `counter(dead, +1)`.
-- КОЛИ `input(skill, lemming)` → ЯКЩО `counter(skill_left, >, 0)` and `custom: «лемінг може прийняти вміння (не падає для копачів, ще не має прапорця)»` → ТО `set_state(lemming, skill)`, `counter(skill_left, -1)`.
+- КОЛИ `input(skill, lemming)` → ЯКЩО `custom: «гра триває без паузи»` і `counter(skill_left, >, 0)` and `custom: «лемінг може прийняти вміння (не падає для копачів, ще не має прапорця)»` → ТО `set_state(lemming, skill)`, `counter(skill_left, -1)`.
 - КОЛИ `contact(walker|builder|miner, blocker)` → ТО `face(a, reverse)`.
 - КОЛИ `tick` → ЯКЩО `state(lemming, builder)` and `counter(bricks, >, 0)` → ТО `set_cell(brick_row, terrain)`, `move(lemming, step_up)`, `counter(bricks, -1)`; стеля / перешкода / 0 цеглин → `set_state(lemming, walker)`.
 - КОЛИ `tick` → ЯКЩО `state(lemming, basher)` and `not cell(ahead, steel)` → ТО `custom: «вигризти удар тунелю вперед»`, `move(lemming, facing)`; попереду порожнеча або сталь → `set_state(lemming, walker)`.
@@ -81,8 +81,8 @@ date: 2026-11-09
 - КОЛИ `edge(lemming)` (низ) → ТО `disappear`, `counter(dead, +1)`.
 - КОЛИ `enter(lemming, exit)` → ТО `disappear`, `counter(saved, +1)`.
 - КОЛИ `input(release_plus|release_minus)` → ЯКЩО `custom: «нове значення між мінімумом рівня і 99»` → ТО `counter(release_rate, ±1)`.
-- КОЛИ `input(nuke)` → ТО `custom: «усі лемінги на полі й ще не випущені стають Bomber; випуск припиняється»`.
-- КОЛИ `counter(time_left, ==, 0)` → ТО `custom: «усі лемінги на полі вибухають»`, `window(end-screen)`.
+- КОЛИ `input(nuke)` → ТО `custom: «усі лемінги, які лишилися на полі, стають Bomber; випуск припиняється»`.
+- КОЛИ `counter(time_left, ==, 0)` → ТО `custom: «завершити рівень і порівняти відсоток врятованих із квотою»`, `window(end-screen)`.
 - КОЛИ `custom: «лемінгів на полі нема й люк порожній»` → ЯКЩО `counter(saved_pct, >=, target_pct)` → ТО `win`, `next_level`; інакше `lose`, `restart`.
 - Перемога: врятовано ≥ заданого відсотка. Поразка: відсоток не набрано (через смерті, Blocker-ів, що лишились, або час). Рахунок: лише відсоток врятованих; очок нема (?).
 
@@ -96,7 +96,7 @@ date: 2026-11-09
 ## Вікна, меню, HUD
 - `main-menu`: 1 гравець · 2 гравці · пароль (`level-password`) · музика/звуки · вибір рейтингу (Fun/Tricky/Taxing/Mayhem — `difficulty-select`).
 - `custom-window` «брифінг рівня»: номер і назва, кількість лемінгів, % до порятунку, release rate, час, рейтинг (?).
-- `game-screen`: поле зі скролом + нижня панель: рядок стану (тип лемінга під курсором, OUT — на полі, IN — врятовано, у % , `timer-countdown`) і 12 кнопок: −/+ release rate, вісім умінь з лишком на кожній (`ability-buttons` з числом), пауза, нюк; праворуч `minimap` рівня (?).
+- `game-screen`: поле зі скролом + нижня панель: рядок стану (тип лемінга під курсором, OUT — на полі, IN — врятовано, у % , `timer-countdown`) і 12 кнопок: −/+ release rate, вісім умінь з лишком на кожній (`ability-buttons` з числом), пауза, нюк; на Amiga/ST праворуч від іконок — `minimap` рівня.
 - `end-screen` «підсумок»: врятовано X % при потрібних Y %; при успіху — пароль наступного рівня; повтор / далі (?).
 - `game-screen` двох гравців: екран навпіл по вертикалі, у кожного своя панель і свої лемінги кольору.
 - Переходи: main-menu → брифінг → game-screen → підсумок → брифінг наступного або той самий рівень.
@@ -110,7 +110,7 @@ date: 2026-11-09
 - `custom-rules` неявно: кожен рівень — свій набір дозволених умінь і їх кількості, тобто «правила» гри задаються рівнем.
 
 ## Варіації й родичі
-- Продовження: Oh No! More Lemmings (100 рівнів, 5 нових рейтингів), Christmas Lemmings, Lemmings 2: The Tribes (12 племен і десятки умінь (?)), All New World of Lemmings, 3D Lemmings, Lemmings Revolution, Lemmings Touch; фанатські Lix (мультиплеєр) і NeoLemmix.
+- Продовження: Oh No! More Lemmings (100 рівнів, 5 нових рейтингів), Christmas Lemmings, Lemmings 2: The Tribes (12 племен і десятки умінь), All New World of Lemmings, 3D Lemmings, Lemmings Revolution, Lemmings Touch; фанатські Lix (мультиплеєр) і NeoLemmix.
 - Родичі в корпусі: [Troddlers](../grid-platformer/troddlers.md) і [Krusty's Fun House](../grid-platformer/krustys-fun-house.md) (автоходці + аватар), [Toki Tori](../grid-platformer/toki-tori.md) (обмежені інструменти на рівень), [Pushover](../grid-platformer/pushover.md) (підготуй і дивись), [Survivors](survivors.md) (дроїди з різними вміннями), [Noita](noita.md) (піксельний рельєф), [Dig Dug](dig-dug.md) і [Boulder Dash](boulder-dash.md) (копання як основа).
 - **Осі варіацій**: керування — «аватар (Troddlers) / роздача умінь (Lemmings) / лише будуєш середовище (Krusty)»; вміння — «одноразова дія / постійний прапорець (climber, floater)»; рельєф — «тайли / піксельна маска / маска + сталь»; ціль — «% порятунку / усіх / знищити (Krusty)».
 - Складність: розвʼязність рівня PSPACE-повна навіть для одного лемінга з будівниками й копачами без ліміту (Viglietta, 2012) — приклад «проста механіка — важка задача».
@@ -157,9 +157,8 @@ date: 2026-11-09
 
 ## Непевне
 - (?) Числа порогів (падіння >63, крок <8, сталь 4×4, басер 5 за удар) — з формальної моделі Viglietta, що «зберігає механіку оригіналу»; одиниця — піксель DOS/Amiga-версії, у портах може відрізнятись.
-- (?) Мінімапа праворуч на панелі, брифінг-екран із переліком параметрів і підсумковий екран з паролем — з памʼяті про Amiga/DOS; у відкритих джерелах не описані.
+- (?) Точний склад брифінгу й набір кнопок підсумкового екрана Amiga/DOS потребують перевірки. Пароль після проходження підтверджено мануалом.
 - (?) Вертикального скролу немає — з памʼяті.
 - (?) Blocker, під яким підкопали, падає й знову стає ходоком — модель каже лише «знімається вбивством або розкопуванням клітини».
-- (?) Climber+Floater разом («athlete») — пізніша назва, не з оригіналу.
-- (?) Lemmings 2: кількість умінь і племен — з памʼяті.
+- (?) Точне число вмінь у Lemmings 2: Games Database вказує понад 60, Wikipedia — вісім оригінальних і 43 нових.
 - (?) Формула «release rate → інтервал спавну» не знайдена; рахунку в очках, найімовірніше, нема.

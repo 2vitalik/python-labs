@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://ludii.games/details.php?keyword=Baghchal", note: "Ludii: правила, походження (Непал, XX ст.), рулсети Hora/Parlett і Averbakh 1986"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Fox_games", note: "родина ігор полювання: Fox and geese, Halatafl, Fox and hounds, Koti keliya"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Aadu_puli_attam", note: "індійський родич: 3 тигри, 15 кіз"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Bagh+chal+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://c.tabletopia.com/games/bagh-chal-the-ancient-game-of-nepal/rules/bagh-chal-rulebook/en", note: "буклет Bagh Chal: обидві фази, взяття та фіксація нічиєї"}
 stage: v1
 coverage: 75
 mechanics: [piece-move-patterns, piece-capture, cursor-place, legal-move-highlight, selection-highlight, cell-click, hot-seat, turn-enforcement, ai-opponent, ai-minimax, difficulty-levels, undo-step, no-moves-left, remaining-counter, goal-counter, mode-indicator, replay-window, online-multiplayer, lobby-window, leaderboard, match-setup, game-screen, main-menu, end-screen, settings-window, help-window, language-picker, movement-animation, level-solver, +asymmetric-sides, +place-stone, +phase-transition, +hand-supply, +single-jump-capture, +capture-count-win, +immobilize-win, +repetition-ban, +line-graph-board, +side-swap-match]
@@ -33,11 +33,11 @@ date: 2026-11-09
 # Bagh-chal — четверо тигрів полюють стрибками, двадцять кіз розставляються й мусять їх замурувати
 
 ## Суть
-Непальська асиметрична гра полювання на сітці 5×5 точок: в одного гравця 4 тигри, в іншого — до 20 кіз. Кози спершу по одній **ставляться** на поле (тигри тим часом ходять), лише потім рухаються. Тигр бʼє стрибком через сусідню козу, як у шашках, але по одній за хід; тигри виграють, зʼївши 5 кіз, кози — заблокувавши всіх тигрів. Без заборони повтору кози могли б вічно тупцяти — тому повторювати позицію заборонено.
+Непальська асиметрична гра полювання на сітці 5×5 точок: в одного гравця 4 тигри, в іншого — до 20 кіз. Кози спершу по одній **ставляться** на поле (тигри тим часом ходять), лише потім рухаються. Тигр бʼє стрибком через сусідню козу, як у шашках, але по одній за хід; тигри виграють, зʼївши 5 кіз, кози — заблокувавши всіх тигрів. Правила проти циклів залежать від видання: трапляються заборона повтору позиції та нічия після повторень.
 
 ## Поле і час
 - 25 точок-перехресть сітки 5×5, як в алькерку; фігури стоять на точках, ходять уздовж намальованих ліній (`field: graph`).
-- Ортогональні лінії — між усіма сусідніми точками; діагоналі — лише через частину точок (кути й центр зʼєднані; за алькерк-схемою — через кожну другу точку (?)).
+- Ортогональні лінії — між усіма сусідніми точками; дві великі діагоналі проходять через центр, а чотири короткі утворюють ромб між серединами сторін.
 - Старт: 4 тигри в кутах, «дивляться» до центру; кіз на полі нема, усі 20 — у запасі.
 - Хід = одна дія: поставити козу / посунути козу / посунути тигра / тигр стрибає. Першими ходять кози.
 - Дві фази кіз: **розставляння** (поки в запасі є кози) → **рух**.
@@ -48,7 +48,7 @@ date: 2026-11-09
 | Тигр | piece | ×4; старт — кути | крок на сусідню вільну точку по лінії **або** стрибок через сусідню козу по прямій на вільну точку за нею; не перестрибує тигрів |
 | Коза | piece | ×20; запас → поле | фаза 1: ставиться на вільну точку, не ходить; фаза 2: крок на сусідню вільну точку по лінії; не стрибає, не бʼє |
 | Запас кіз | supply | 20 → 0 | звідки кози йдуть на поле по одній за хід |
-| Точка з діагоналями | terrain | 8 сусідів | сюди й звідси можна ходити й стрибати по діагоналі |
+| Точка з діагоналями | terrain | до 8 сусідів; у куті 3 | сюди й звідси можна ходити й стрибати по діагоналі |
 | Точка без діагоналей | terrain | ≤4 сусіди | лише ортогональні ходи й стрибки |
 | Лічильник зʼїдених | zone | 0…5 | 5 — перемога тигрів |
 
@@ -63,8 +63,8 @@ date: 2026-11-09
 - Стрибок — **один** за хід (ланцюгів нема), **необовʼязковий**, можливий і під час розставляння; КОЛИ `input(jump(tiger, over tiger))` → ТО `block`.
 - КОЛИ `counter(captured, >=, 5)` → ТО `win(tigers)`.
 - КОЛИ `no_moves(tigers)` (жоден тигр не може ні ступити, ні стрибнути) → ТО `win(goats)`.
-- КОЛИ `input(move)` → ЯКЩО `counter(supply, ==, 0)` and `custom: «після ходу позиція повторить уже бувалу в цій партії»` → ТО `block` — заборона повтору, щоб кози не тягнули час.
-- Деякі реалізації замість заборони — нічия триразовим повтором і нічия, коли козам нема ходу (?).
+- КОЛИ `input(move)` → ЯКЩО `counter(supply, ==, 0)` and `custom: «діє варіант із забороною повтору й після ходу повториться позиція»` → ТО `block`.
+- У Nepali Games у фазі руху третє відтворення позиції з тим самим гравцем дає нічию; кози без легального ходу програють. У настільному виданні на Tabletopia нічия настає після триразового повторення тих самих ходів.
 - Перемога: тигри — 5 зʼїдених кіз; кози — усі тигри заблоковані одночасно. · Поразка — дзеркально. · Рахунок: лише лічильник зʼїдених.
 
 ## Керування і ввід
@@ -79,6 +79,7 @@ date: 2026-11-09
 - `end-screen`: Play Again · Switch Sides · Review Game.
 - `replay-window` (Review): Prev / Next / Return to game.
 - `settings-window`: мова (англ. / непальська), звук, анімація (повна / зменшена), показ легальних ходів, координати, складність.
+- Нотація OBX 2.0 записує поле, сторону ходу, залишок запасу кіз, кількість взятих, останній хід і його номер.
 - baghchal.net: `lobby-window` (очікують / грають / завершені), `leaderboard`, повтори партій, чат (з акаунтом).
 - Переходи: main-menu → match-setup → game-screen → end-screen → replay-window / нова партія.
 
@@ -138,12 +139,9 @@ date: 2026-11-09
 - [Ludii: Baghchal](https://ludii.games/details.php?keyword=Baghchal) — правила, Непал XX ст., рулсети (Hora/Parlett, Averbakh 1986).
 - [Wikipedia: Fox games](https://en.wikipedia.org/wiki/Fox_games) — родина ігор полювання.
 - [Wikipedia: Aadu puli attam](https://en.wikipedia.org/wiki/Aadu_puli_attam) — 3 тигри, 15 кіз.
-- Lim Yew Jin, J. Nievergelt «Tigers and Goats is a draw» (Games of No Chance 3, MSRI) — бачив у пошуку; PDF не відкрився.
-- YouTube: [пошук «Bagh chal gameplay»](https://www.youtube.com/results?search_query=Bagh+chal+gameplay).
+- [Lim Yew Jin, Jürg Nievergelt: Tigers and Goats is a draw](https://exeterabstractgames.org.uk/sites/exeterabstractgames.org.uk/files/Tigers%20%26%20Goats%20Draw.pdf) — пошук для обох сторін у дослідженій версії.
+- [Правила настільного Bagh Chal](https://c.tabletopia.com/games/bagh-chal-the-ancient-game-of-nepal/rules/bagh-chal-rulebook/en) — розстановка, приклади ходів, завершення партії.
 
 ## Непевне
-- (?) Точна схема діагоналей: «як алькерк» і «кути й центр» — за алькерк-схемою діагоналі йдуть через кожну другу точку, але жодне відкрите джерело не описало це текстом.
-- (?) Чи бʼють тигри під час розставляння: Wikipedia і merokalam — так; baghchal.net — «тигри лише переставляються».
-- (?) Що буде, коли козам у фазі руху нема ходу; нічия повтором — у частині реалізацій (сніпет пошуку), не перевірено.
+- (?) Для інших видань наслідок відсутності ходу в кіз слід перевіряти за їхніми правилами.
 - (?) `year: 1900` умовно: Ludii — «зафіксовано в XX ст.», сама гра традиційна, старша.
-- (?) Нотація OBX на baghchal.net — лише згадка.

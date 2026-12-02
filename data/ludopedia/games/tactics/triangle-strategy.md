@@ -69,7 +69,7 @@ date: 2026-11-09
 - КОЛИ `input(wait, unit)` → ТО `end_turn`, `custom: «наступний хід юніта настане раніше»` (?).
 - КОЛИ `input(item, unit, ally)` → ЯКЩО `has(party, item)` → ТО `use(unit, item)`, `heal(ally, n)` / `clear_state(ally, s)`.
 - Kudos: КОЛИ `custom: «follow-up, удар зі спини, вбивство, стихійне комбо»` → ТО `counter(kudos, +n)`.
-- КОЛИ `input(quietus, q)` → ЯКЩО `counter(kudos, >=, cost)` → ТО `custom: «разова дія на весь загін: воскресити, +Move усім, …»`.
+- КОЛИ `input(quietus, q)` → ЯКЩО `counter(QP, >=, cost)` і `custom: «цю команду ще не застосовано в цьому бою»` → ТО `counter(QP, −cost)`, `custom: «виконати ефект і позначити команду використаною; хід юніта триває»`.
 - КОЛИ `hp_zero(unit)` → ТО `disappear(unit)` з бою — без перманентної смерті.
 - КОЛИ `hp_zero(serenoa)` → ТО `lose` (?).
 - Перемога: `all_gone(enemy)` або `destroyed(boss)` чи спеціальна ціль мапи → ТО `win`, `window(end-screen)` з досвідом і грошима.
@@ -120,7 +120,7 @@ date: 2026-11-09
   - `+height-attack-bonus` «Бонус атаки згори» · entities/combat · ☘️.
   - `+speed-turn-order` «Черга ходів юнітів за швидкістю» · game-logic/opponent · 🥉.
   - `+tactical-points` «Очки на навички, що накопичуються щоходу» · entities/combat · 🌳.
-  - `+quietus-team-skill` «Разова командна дія за очки стилю» · entities/combat · 🌳.
+  - `+quietus-team-skill` «Командна дія за QP, доступна раз на бій» · entities/combat · 🌳.
   - `+elemental-terrain-combo` «Стихії міняють клітини і реагують між собою» · entities/legality · 🥉.
   - `+party-vote` «Голосування загону з переконанням» · interface/menus · 🥉.
   - `+branching-campaign` «Кампанія з гілками за рішеннями» · progression · 🌳.

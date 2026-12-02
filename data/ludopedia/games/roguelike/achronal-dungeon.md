@@ -15,7 +15,7 @@ axes:
 year: 2022
 platforms: [web (HTML5), Windows, macOS, Linux]
 links:
-  - {kind: itch, url: "https://patashu.itch.io/achronal-dungeon", best: true, note: "грати в браузері; суть «зелених» предметів, повне керування, 4 кінцівки, редактор після проходження"}
+  - {kind: itch, url: "https://patashu.itch.io/achronal-dungeon", best: true, note: "грати в браузері; суть «зелених» предметів, повне керування, 4 кінцівки, редактор рівнів"}
   - {kind: official, url: "https://github.com/Patashu/Achronal-Dungeon", note: "код на Godot (MIT): GameLogic.gd — формула бою, undo-буфери, зелені події, кінцівки"}
   - {kind: other, url: "https://raw.githubusercontent.com/Patashu/Achronal-Dungeon/main/GameLogic.gd", note: "уся логіка одним файлом"}
   - {kind: other, url: "https://patashu.itch.io/achronal-dungeon/devlog/469939/v13-secret-endings", note: "devlog v1.3: таємні кінцівки й умови"}
@@ -85,7 +85,8 @@ date: 2026-11-09
 - КОЛИ `input(meta_restart)` → ТО `custom: «відкотити всі зелені події, стати й позицію — до старту; заряди Greenality = максимум»`.
 - КОЛИ `input(X)` → ЯКЩО `has(hero, wings)` → ТО `take(hero, wings)`, `teleport(hero, (x_max − x, y_max − y))` — клітина призначення обробляється як звичайний вхід (стіна, ворог, предмет).
 - КОЛИ `enter(hero, goal)` → ТО `win`; ЯКЩО `state(hero, green)` → GREEN ENDING; ЯКЩО `free(west_of_goal)` → HEROIC; ЯКЩО `free(north|south_of_goal)` → TUNNEL; інакше ASCENT.
-- КОЛИ `level_end` → ТО `custom: «перевірити таємні кінцівки»`: SMUGGLER (рівно 2 використані Greenality), CATACLYSM (усі вороги мертві), TELEPORT (0 ходів), SPEEDRUN (< 38 ходів, не зелений), TIMERUN (< 163 мета-ходів), OUCH (1 HP), MAX HP/ATK/DEF (пороги, не зелений), INBOUNDS (без кирки з мета-рестарту), GROUNDED (жодного разу крила).
+- КОЛИ `level_end` → ТО `custom: «перевірити таємні кінцівки»`.
+- Умови таємних кінцівок: SMUGGLER (рівно 2 використані Greenality), CATACLYSM (усі вороги мертві), TELEPORT (перемога за один хід), SPEEDRUN (≤ 38 ходів, не зелений), TIMERUN (≤ 163 мета-ходів), OUCH (1 HP), MAX HP/ATK/DEF (відповідно ≥ 1966 / 96 / 75 у v1.5, не зелений), INBOUNDS (без кирки з мета-рестарту), GROUNDED (жодного разу крила).
 - Перемога: дійти до цілі. Поразки нема (смертельний бій заборонений, undo без ліміту). Рахунок: після повного проходження — змагання за максимум HP або мінімум ходів (README).
 
 ## Керування і ввід
@@ -157,5 +158,5 @@ date: 2026-11-09
 ## Непевне
 - (?) Розмір кімнати: у коді лише коментар «31 / 20» до максимальних індексів.
 - (?) Пов'язка: підказка в грі каже «+1 ATK, якщо не вбив з одного удару, і +1 DEF, якщо отримав шкоду» (незалежно), а код дає +DEF лише всередині умови на ATK і додає кількість пов'язок, а не 1.
-- (?) Пороги MAX HP / MAX DEF: devlog — 1796 / 73, код (правка 2026-05) — 1966 / 75; SMUGGLER LORD у коді — рівно 1 використана Greenality.
-- (?) Скільки всього Greenality у кімнаті (у коментарях — «ще дві, добре охоронені»), і чи редактор справді відкривається лише після проходження (так каже itch; у коді — просто Ctrl+Shift+L).
+- (?) SMUGGLER LORD у коді — рівно 1 використана Greenality; у devlog v1.3 умову приховано.
+- (?) Скільки всього Greenality у кімнаті (у коментарях — «ще дві, добре охоронені»), і чи редактор справді відкривається лише після проходження (автор радить спробувати його після перемоги; у коді згадано Ctrl+Shift+L).

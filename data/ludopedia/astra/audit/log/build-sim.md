@@ -75,3 +75,66 @@
 - link · Шапка, Джерела · Пошукова адреса → Огляд правил розміщення та поповнення наборів. · https://www.gamefront.com/news/game-release-review-islanders
 - unsure-resolved · Правила (КОЛИ → ЯКЩО → ТО), Непевне · Очки нараховуються за конкретне розміщення нової будівлі. · https://www.gamefront.com/news/game-release-review-islanders
 - false-mechanic · Шапка, Мапа на каталог · Прибрано shop-preview: інтерфейс попередньо показує очки за позицію будівлі, окремої покупки немає. · https://www.gamefront.com/news/game-release-review-islanders
+
+## patternsight
+
+- Посилання, які не відкрились після трьох спроб з інтервалом щонайменше хвилина (не відкрилось): https://html-classic.itch.zone/html/17732424-2264560/index.html · https://www.youtube.com/results?search_query=Patternsight+game+of+life+strategy
+
+- fact — Дрейф осциляторів → повторення фаз на місці. Рухомі патерни у грі позначені як кораблі/глайдери. · https://programersi.itch.io/patternsight · https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life
+- fact — Мультиплеєр подано як доступний режим із релеєм → запланована можливість. Автор про реліз: «What you see here is a single-player game»; стан технічної реалізації лишається непевним. · https://programersi.itch.io/patternsight · https://programersi.itch.io/patternsight/devlog/1610731/settle-a-world-made-of-conways-life-win-by-seeing-what-it-becomes · https://itch.io/t/6768896/nice-niche-more-please
+- link — Пошукова адреса YouTube → єдина сторінка запуску на itch.io від автора. Пряме посилання на конкретну збірку лишено як джерело версії. · https://programersi.itch.io/patternsight
+- Пряму збірку з конфігурацією не вдалося прочитати. Числа 14, 3, 17/22 %, ціни стадій, напрям операції ironPerHarvest та період 60 не зараховано до checked. Залишено застереження про версію в «Непевному».
+- Звірено (11) — патерн коштує ресурсів, будівництво захоплює територію, розширення дає біомасу, біомаса оплачує істот, істоти видобувають залізо, Harvest дає ресурси, глайдери — снаряди, кораблі — розвідники, стійкі патерни утворюють укріплення, осцилятори представляють істот, мета боротьби — територія · https://programersi.itch.io/patternsight · https://programersi.itch.io/patternsight/devlog/1610731/settle-a-world-made-of-conways-life-win-by-seeing-what-it-becomes
+- Звірено (9) — гравець випробував Sandbox, програв одному боту, Settle без суперницької фракції, Rival з одним суперником, Trio з трьома, у Sandbox необмежені ресурси, в Sandbox усі патерни відкриті, можна викликати будь-яку фракцію, публічна гра описана як одиночна · https://programersi.itch.io/patternsight · https://programersi.itch.io/patternsight/devlog/1610731/settle-a-world-made-of-conways-life-win-by-seeing-what-it-becomes · https://itch.io/t/6768896/nice-niche-more-please
+- Звірено (7) — вісім сусідів, народження за трьох, виживання за двох або трьох, загибель від недонаселення, загибель від перенаселення, осцилятор повертається до своєї конфігурації, корабель зміщується · https://programersi.itch.io/patternsight · https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life
+
+## simant
+
+- number — суворо понад 70 % → достатньо досягти 70 %; «taking over 70% of the Patches inside the house» · https://www.retrogames.cz/manualy/DOS/SimAnt_-_DOS_-_Manual.pdf
+- rule — миттєво зникає мураха навіть за умови про розплід → гинуть мурахи або розплід, що залишилися під водою; їх можна винести: «bring your ants and brood up to dry land or they will drown» · https://www.retrogames.cz/manualy/DOS/SimAnt_-_DOS_-_Manual.pdf
+- Звірено (11) — у Quick знищення червоної королеви завершує гру, у Full необхідно знищити всіх червоних, захоплення 70 % ділянок будинку змушує людей виїхати, втрата всіх своїх королев означає поразку, 192 ділянки, інші засновані колонії розвиваються у фоні, дощ змиває тривогу та сліди, вода затоплює нижні камери, звідки можна врятувати розплід, робітник проти солдата 20/80, солдат проти розплідника 90/10, вербування групами 5 або 10 · https://www.retrogames.cz/manualy/DOS/SimAnt_-_DOS_-_Manual.pdf
+- Звірено (1) — гра Maxis вийшла 1991 року · https://en.wikipedia.org/wiki/SimAnt
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://oldergeeks.com/downloads/files/SimAnt-The-Electronic-Ant-Colony_Manual_DOS_EN.pdf
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://strategywiki.org/wiki/SimAnt:_The_Electronic_Ant_Colony
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.youtube.com/results?search_query=simant+gameplay
+
+## automate-it
+
+- rule — Вільні клітини в зоні та енергія нібито достатні для розміщення → для машини потрібна також опора. У патчноуті: «Placing machines in mid-air is no longer possible». · https://store.steampowered.com/news/posts/?enddate=1749139246&feed=steam_community_announcements
+- Звірено (2) — Розміщення машин має просторові обмеження, механізми переробляють сировину на продукт · https://store.steampowered.com/app/2472770/Automate_It_Factory_Puzzle/ · https://store.steampowered.com/news/posts/?enddate=1749139246&feed=steam_community_announcements
+- Звірено (3) — Розгалужувач розподіляє ресурси, доставка рідини або газу може завершити відповідну ціль, для результату враховуються часові зірки · https://store.steampowered.com/news/posts/?enddate=1749139246&feed=steam_community_announcements
+- Порядок чергування виходів розгалужувача й наслідок спливу часу відкриті матеріали не встановлюють. Огляд гравця підтверджує самостійне будівництво розгалужувача в навчанні.
+
+## backpack-battles
+
+- unsure-resolved — 4 чи 7 класів → чотири на початку раннього доступу, зараз сім. Розробник: «Pick one of 7 classes depending on your play style, each of them with 5 subclasses!» · https://en.wikipedia.org/wiki/Backpack_Battles · https://store.steampowered.com/app/2427700/Backpack_Battles/
+- rule — Однаковий таймер 2 с для отрути й регенерації → отрута на непарних секундах, регенерація на парних; спільний такт щосекунди. · https://backpackbattles.wiki/guides/cooldowns-buff-ticks-and-fatigue
+- rule — Вибір підкласу на восьмому раунді без умов → крамниця пропонує п’ять класових предметів і додає 10 золота. · https://backpackbattles.wiki/guides/choosing-a-subclass-in-round-8
+- Звірено (8) — покупка за золото, продаж повертає золото, рецепти вимагають сусідства, злиття після бою, при нулі HP персонаж програє, 10 перемог дають вибір, п’ять поразок завершують забіг, межа 18 раундів · https://en.wikipedia.org/wiki/Backpack_Battles
+- Звірено (6) — старт 25 HP і 13 золота, для атаки потрібна достатня витривалість, Heat і Cold змінюють швидкість на 0,02 за стек, періодичність отрути, періодичність регенерації, шкода втоми зростає · https://backpackbattles.wiki/guides/cooldowns-buff-ticks-and-fatigue
+- Звірено (1) — вибір підкласу в раунді 8 · https://backpackbattles.wiki/guides/choosing-a-subclass-in-round-8
+- Звірено (2) — кількість класів і підкласів, живі лобі з таймером · https://store.steampowered.com/app/2427700/Backpack_Battles/
+
+## caesar-3
+
+- rule — Легіони лише при нульовому Favor, одразу поразка → мануал називає вже 10 достатньо низьким, дає до року підняти показник до 40: «raise Favor to 40, the army will return to Rome». · https://drwjf.github.io/ctm/references/Caesar_III_Manual_EN.pdf
+- rule — Випадковий землетрус за мирного режиму → сценарій задає час і епіцентр; випадковість визначає поширення. «An earthquake is set in the editor, has a time and origin point»; пожежі описані окремим правилом ризику. · https://dalerank.github.io/en/articles/caesar3-part6.html
+- Звірено (4) — перехрестя змушує ходока обирати напрям, заблокований ходок повертає назад, умова відправлення армії, можливість відкликання армії · https://drwjf.github.io/ctm/references/Caesar_III_Manual_EN.pdf
+- Звірено (4) — служба передається під час проходу, доступ згасає, префект обнуляє пожежний ризик, інженер обнуляє ризик обвалу · https://simgrammar.com/mechanic/walker-service-delivery/
+- Звірено (2) — землетрус прив’язаний до сценарію, його поширення випадкове · https://dalerank.github.io/en/articles/caesar3-part6.html
+
+## offworld-trading-company
+
+- rule — Поштучно лише коли вільних >5; при викупі платиш надбавку за чужі акції → можна купити й останню вільну; частки третіх сторін лишаються їм і збільшують ціну пакета самої цілі: «Any stock that is already owned by 3rd parties does not need to be bought». · https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271240/manuals/Offworld_Trading_Company_Almanac.pdf · https://www.designer-notes.com/otc-designer-notes-17-stock-market/
+- unsure-resolved — 10 акцій виведено непрямо → альманах прямо називає розмір випуску. · https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271240/manuals/Offworld_Trading_Company_Almanac.pdf
+- unsure-resolved — Невідома тривалість Mutiny → контроль цільової будівлі протягом 120 секунд. · https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271240/manuals/Offworld_Trading_Company_Almanac.pdf
+- Звірено (4) — одна будівля на гекс, сусідство однакових виробництв дає +50 %, трикутник дає +75 % кожній, межа бонусу +100 % · https://www.designer-notes.com/otc-designer-notes-3-claims/
+- Звірено (4) — кредит покриває дефіцит обов’язкових ресурсів, відсотки нараховують щодня, ставка D дорівнює 30 %, рейтинг D блокує чорний ринок · https://www.designer-notes.com/otc-designer-notes-5-debt/
+- Звірено (7) — кількість акцій, умова поштучної покупки, шість акцій у суперників сукупно, ціна повного викупу, управління дочірньою компанією, розподіл доходу, тривалість Mutiny · https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271240/manuals/Offworld_Trading_Company_Almanac.pdf
+- Звірено (1) — попередження цілі, коли супернику вистачає коштів · https://en.wikipedia.org/wiki/Offworld_Trading_Company
+
+## shapez
+
+- rule — Фільтр без сигналу завжди відхиляє предмет у бічний вихід → без сигналу зупиняється; з предметним сигналом розділяє за збігом. Розробник: «the filter will block everything». · https://store.steampowered.com/oldnews/?appgroupname=shapez.io&appids=1318690&enddate=1609488000&feed=steam_community_announcements
+- Звірено (6) — екстрактор ставлять на відповідне родовище, конвеєр доправляє предмети до HUB, при досягненні квоти відкривається нова машина, зайнятий вихід різака блокує виробництво, смітник звільняє вихід, апгрейди оплачують доставленими формами · https://gigazine.net/gsc_news/en/20201103-game-shapez
+- Звірено (5) — фільтр має два виходи, умова розподілу за предметним сигналом, без сигналу потік стоїть, дріт передає форми, кольори та логічні значення, гейти обчислюють логічну функцію · https://store.steampowered.com/oldnews/?appgroupname=shapez.io&appids=1318690&enddate=1609488000&feed=steam_community_announcements

@@ -16,9 +16,8 @@ year: 1889
 platforms: [paper, web, mobile, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dots_and_boxes", best: true, note: "правила, додатковий хід, ланцюги й double-cross, американська/шведська/ісландська дошки, Strings-and-Coins, PSPACE-повнота"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=dots+and+boxes", note: "пошук цифрових версій"}
-  - {kind: bgg, url: "https://boardgamegeek.com/geeksearch.php?action=search&q=dots+and+boxes", note: "пошук BGG (не відкривав)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=dots+and+boxes+strategy+double+cross", note: "пошук; стратегія ланцюгів"}
+  - {kind: play, url: "https://playdotsandboxes.org/", note: "браузерна гра"}
+  - {kind: manual, url: "https://legacy.thinkfun.com/wp-content/uploads/2015/10/GameNightMats-EDU0001-DotsandBoxesChallenges.pdf", note: "правила й вправи ThinkFun"}
 stage: v1
 coverage: 70
 mechanics: [edge-marking, cell-click, hover-highlight, last-move-highlight, hot-seat, turn-enforcement, ai-opponent, ai-random, ai-greedy, ai-minimax, event-points, completion-detection, no-moves-left, field-size-picker, difficulty-levels, game-screen, main-menu, end-screen, help-window, settings-window, score-records, state-as-data, unit-tests, +edge-claim-box, +extra-turn-on-score, +board-start-preset, +strings-and-coins-dual]
@@ -53,7 +52,7 @@ date: 2026-11-09
 - КОЛИ `after(mark)` → ЯКЩО `pattern(region_closed)` — `custom: «у сусіднього квадрата тепер 4 сторони»` → ТО `set_side(box, side)`, `score(1)`, `extra_move`.
 - КОЛИ `after(mark)` → ЯКЩО ребро закрило одразу два квадрати → ТО обидва `set_side(box, side)`, `score(2)`, `extra_move` (лише один додатковий хід).
 - КОЛИ `after(mark)` → ЯКЩО `not pattern(region_closed)` → ТО `end_turn`.
-- Додатковий хід — обовʼязковий: гравець мусить провести ще одне ребро (пасу нема).
+- Після захоплення гравець мусить провести ще одне ребро, якщо лишилося вільне.
 - КОЛИ `no_moves(all)` — усі ребра проведено → ТО `game_over`; ЯКЩО `counter(boxes, >, opponent)` → `win`; рівні рахунки — `draw` (можливо лише при парній кількості квадратів).
 - КОЛИ `input(click, edge)` → ЯКЩО `custom: «ребро стає 3-ю стороною квадрата»` (`+cond:sides_drawn(box, ==, 3)`) → ТО гра дозволяє, але це «подарунок» супернику (стратегія, не заборона).
 - Strings-and-Coins (дуал): КОЛИ `input(cut, string)` → ЯКЩО `custom: «у монети не лишилось ниток»` → ТО `pickup(coin)`, `extra_move`.
@@ -113,12 +112,10 @@ date: 2026-11-09
 
 ## Джерела
 - ⭐ [Wikipedia: Dots and boxes](https://en.wikipedia.org/wiki/Dots_and_boxes) — правила, розміри для новачка/експерта, ланцюги, double-cross, жертви, американська/шведська/ісландська дошки, Strings-and-Coins, трикутні й гекс-сітки, PSPACE-повнота (Buchin et al., 2021), історія (Lucas, «La Pipopipette»).
-- [Steam: пошук](https://store.steampowered.com/search/?term=dots+and+boxes) — цифрові версії (не відкривав).
-- YouTube: пошук «dots and boxes strategy double cross».
+- [Правила ThinkFun (PDF)](https://legacy.thinkfun.com/wp-content/uploads/2015/10/GameNightMats-EDU0001-DotsandBoxesChallenges.pdf).
+- [Грати в браузері](https://playdotsandboxes.org/) · [Правила й підрахунок очок](https://playdotsandboxes.org/rules).
 
 ## Непевне
 - (?) Рік: Wikipedia відносить гру до «1889 introductions», але цитує публікацію Lucas 1895 року («L'arithmétique amusante»).
-- (?) Чи додатковий хід обовʼязковий — стаття каже «takes another turn»; у звичних правилах так, у деяких наборах правил можна відмовитись (не перевірено).
-- (?) Нічия при рівному рахунку — у статті не описана; очевидна лише для парної кількості квадратів.
 - (?) Які розміри полів розвʼязано компʼютером і з яким результатом — стаття згадує аналіз David Wilson без чисел.
 - (?) Misère-варіант (виграє той, хто має менше) — не бачив у джерелі.

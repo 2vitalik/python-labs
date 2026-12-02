@@ -17,7 +17,7 @@ platforms: [Mac, Windows 3.0, Amiga]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/RoboSport", best: true, note: "суть за дві хвилини: команди роботів програмуються на хід, потім усі ходи виконуються одночасно; режими, платформи, автор Edward Kilham"}
   - {kind: other, url: "https://archive.org/details/robosport_202505", note: "повний мануал (PDF + OCR-текст): тіки дій, постави, скан 180°, зброя й таблиця шкоди, 5 типів роботів, 5 спортів з очками, формації, арени, мізки ШІ, вікна"}
-  - {kind: other, url: "https://archive.org/details/robo-sport-1992", note: "образ дискет DOS/Windows 3.x"}
+  - {kind: other, url: "https://archive.org/details/robo-sport-1992", note: "образ дискет для Windows 3.x"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=RoboSport+Maxis+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 65
@@ -171,7 +171,7 @@ date: 2026-11-23
 ## Джерела
 - ⭐ [Wikipedia: RoboSport](https://en.wikipedia.org/wiki/RoboSport) — програмування ходу, одночасне виконання, режими, платформи, автор.
 - [archive.org: Robosport for Windows (Maxis)](https://archive.org/details/robosport_202505) — мануал Michael Bremer / Tom Bentley (OCR `manual_djvu.txt`): режими Setup / Edit / Movie, таблиця тривалості дій, постави й місцевість, скан, зброя, таблиця шкоди, типи роботів, правила й очки п'яти спортів, формації, довжини гри, арени, мізки ШІ, вікна й меню.
-- [archive.org: RoboSport (1992)](https://archive.org/details/robo-sport-1992) — образ дискет DOS / Windows 3.x.
+- [archive.org: RoboSport (1992)](https://archive.org/details/robo-sport-1992) — образ дискет для Windows 3.x.
 - YouTube: пошук «RoboSport Maxis gameplay».
 
 ## Непевне

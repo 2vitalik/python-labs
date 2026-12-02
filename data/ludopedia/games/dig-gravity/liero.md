@@ -1,14 +1,14 @@
 ---
 title: Liero
 slug: liero
-aka: [Liero 1.33, Liero 1.36, OpenLiero, WebLiero, lierolibre, Liero Xtreme, LieroX]
+aka: [Liero 1.33, Liero 1.36, OpenLiero]
 family: dig-gravity
 also: [maze-arcade]
 klass: avatar
 axes:
   field: square
   time: realtime
-  opponent: hotseat
+  opponent: ai
   info: full
   random: both
   goal: score
@@ -20,10 +20,10 @@ links:
   - {kind: official, url: "https://www.liero.be/", note: "сайт: версії 1.33 / 1.36 / WebLiero / lierolibre, завантаження, ресурси"}
   - {kind: other, url: "https://github.com/gliptic/liero", note: "код Liero 1.36 (OpenLiero)"}
   - {kind: play, url: "https://www.webliero.com/", note: "WebLiero: онлайн-мультиплеєр у браузері"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Liero+1.33+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://oldgamesarchive.org/games/liero", note: "оригінальна DOS-версія 1.33 у браузері"}
 stage: v1
 coverage: 60
-mechanics: [projectile-shot, shoot-modes, shoot-burst, shoot-spread, shoot-cooldown, explode-area, bomb-fuse, gravity-fall, hp-damage, respawn, item-pickup, inventory, inventory-items, dig-terrain, destructible-blocks, impassable-cells, spawn-random-cell, particles, hot-seat, ai-opponent, ai-random, realtime-ai, player-camera, minimap-radar, status-panel, game-settings, settings-elements, controls-remap, keyboard-controls, replay, main-menu, game-screen, end-screen, +ninja-rope, +weapon-loadout-select, +reload-time, +dig-by-input-gesture, +dirt-producing-weapons, +steerable-missile, +split-screen-duel, +tag-timer-mode, +capture-the-flag, +booby-crate, +weapon-availability-settings]
+mechanics: [projectile-shot, shoot-modes, shoot-burst, shoot-spread, shoot-cooldown, explode-area, bomb-fuse, gravity-fall, hp-damage, respawn, item-pickup, inventory, inventory-items, dig-terrain, destructible-blocks, impassable-cells, spawn-random-cell, particles, ai-opponent, ai-random, realtime-ai, player-camera, minimap-radar, status-panel, game-settings, settings-elements, controls-remap, keyboard-controls, replay, main-menu, game-screen, end-screen, +ninja-rope, +weapon-loadout-select, +reload-time, +dig-by-input-gesture, +dirt-producing-weapons, +steerable-missile, +split-screen-duel, +tag-timer-mode, +capture-the-flag, +booby-crate, +weapon-availability-settings]
 proposes: ["+effect:hook", "+effect:reload", "+trigger:landed", "+ui:reload-bar", "+ui:split-screen", "+window:loadout-select", "+feature:weapon-availability", "+card:ninja-rope", "+card:weapon-loadout-select", "+card:reload-time", "+card:dig-by-input-gesture", "+card:dirt-producing-weapons", "+card:split-screen-duel", "+card:tag-timer-mode", "+card:booby-crate"]
 author: opus
 date: 2026-11-09
@@ -39,7 +39,7 @@ date: 2026-11-09
 - Гравітація на черв'яків, гранати, кров і частину снарядів; частина зброї (Bazooka, Zimm) летить без гравітації.
 - Камера: розділений екран — у кожного гравця своя половина, що стежить за його черв'яком; опційна мінімапа (Map).
 - Час — real-time: обидва діють одночасно; кадри обмежує Screen sync.
-- Партія — до цілі режиму (кількість життів, фрагів, часу «it», прапорів).
+- Партія — до цілі режиму (кількість життів, часу «it», прапорів).
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -50,7 +50,7 @@ date: 2026-11-09
 | Камінь | static | — | незламний: не копається, не вибухає |
 | Тло | terrain | — | порожнеча, по ній літають і висять на мотузці |
 | Ninja rope | object | довжина | гак летить, чіпляється за рельєф або черв'яка; тягне до точки, гойдається, укорочується |
-| Ящик зброї | pickup | назва над ящиком (опція) | підібрати = замінити одну з 5 зброй |
+| Ящик зброї | pickup | назва над ящиком (опція) | підібрати = замінити вибрану з 5 зброй |
 | Ящик здоров'я | pickup | — | лікує черв'яка |
 | Booby trap (ящик-пастка) | hazard | 5 шкоди | виглядає як ящик; вибухає при дотику |
 | Mine / Float mine / Bouncy mine | hazard | 12 / низька / 18 шкоди | Mine зливається з рельєфом; Float — пливе; Bouncy — стрибає й повертається |
@@ -72,7 +72,7 @@ date: 2026-11-09
 - КОЛИ `input(change_weapon + jump)` → ТО `spawn(rope_hook)`; КОЛИ `contact(rope_hook, dirt|rock)` → ТО `attach(worm, hook)` і `pull(worm)` до точки; КОЛИ `contact(rope_hook, enemy_worm)` → ТО `attach(hook, enemy_worm)` — тягне суперника.
 - КОЛИ `input(change_weapon + up|down)` → ЯКЩО `state(worm, on_rope)` → ТО `custom: «укоротити / подовжити мотузку»`; `+ left|right` → `custom: «розгойдуватись»`.
 - КОЛИ `input(fire)` → ЯКЩО `custom: «зброя заряджена»` → ТО `spawn(projectile)`, `counter(clip, −1)`; ЯКЩО `counter(clip, =, 0)` → ТО `custom: «перезарядка, лише поки зброя обрана»`.
-- КОЛИ `input(change_weapon)` → ЯКЩО `mode(load_change)` or `custom: «зброя не перезаряджається»` → ТО `custom: «наступна з 5 зброй»`; інакше гравець беззбройний до кінця перезарядки.
+- КОЛИ `input(change_weapon + left|right)` → ЯКЩО `mode(load_change)` or `custom: «зброя не перезаряджається»` → ТО `custom: «наступна з 5 зброй»`; інакше гравець беззбройний до кінця перезарядки.
 - КОЛИ `contact(projectile, dirt)` → ЯКЩО `custom: «вибухова зброя»` → ТО `explode(circle, r)`: `set_cell(dirt → background)` у радіусі; камінь лишається.
 - КОЛИ `contact(laser|chaingun|flamer|doomsday, dirt)` → ТО `set_cell(dirt → background)` — промінь/черга копає.
 - КОЛИ `contact(dirtball, any)` → ТО `explode(circle, r, into: dirt)` — грудка землі закупорює тунель; Greenball → `spawn(green_blob)` копаний.
@@ -81,13 +81,13 @@ date: 2026-11-09
 - КОЛИ `input(aim)` → ЯКЩО `custom: «Missile у польоті»` → ТО `custom: «стрілки повертають ракету»`, черв'як не керується.
 - КОЛИ `contact(any, fan)` → ТО `custom: «здути від вентилятора»`.
 - КОЛИ `custom: «ящик зʼявився»` (`rng`) → ТО `spawn_at(crate, random)`; ЯКЩО `mode(names_of_bonuses)` → назва зброї над ящиком (booby теж «підписаний»).
-- КОЛИ `contact(worm, weapon_crate)` → ТО `pickup` і `custom: «замінити одну з 5 зброй»`; health crate → `heal(worm, n)`; booby trap → `explode`, `damage(5)`.
+- КОЛИ `contact(worm, weapon_crate)` → ТО `pickup` і `custom: «замінити вибрану з 5 зброй»`; health crate → `heal(worm, n)`; booby trap → `explode`, `damage(5)`.
 - КОЛИ `contact(worm, mine)` → ТО `explode`, `damage(12)`.
-- Kill'em all: КОЛИ `counter(lives, =, 0)` → ТО `lose`; КОЛИ `counter(frags, =, target)` → ТО `win`.
+- Kill'em all: КОЛИ `counter(lives, =, 0)` → ТО `lose`.
 - Game of tag: КОЛИ `died(worm)` → ТО `set_state(worm, it)`; КОЛИ `tick` → ЯКЩО `state(worm, it)` → ТО `counter(it_time, +1)`; КОЛИ `counter(it_time, ≥, limit)` → ТО `lose`.
 - Capture the flag: КОЛИ `custom: «перше вбивство»` → ТО `set_state(killer, collector)`; КОЛИ `reach(collector, home_base)` → ЯКЩО `has(collector, flag)` → ТО `counter(flags, +1)`; КОЛИ `died(collector)` → ТО `custom: «прапор падає, роль колектора — супернику»`.
 - Simple CTF: обидва несуть прапори одночасно, без ролі колектора.
-- Перемога: ціль режиму (фраги / життя / прапори) · Поразка: життя скінчились або найбільше часу «it» · Рахунок: фраги; програвший не здається — «winner takes all».
+- Перемога: ціль режиму (життя / час / прапори) · Поразка: життя скінчились або найбільше часу «it» · Рахунок: фраги; програвший не здається — «winner takes all».
 
 ## Керування і ввід
 - Гравець 1: R/F — приціл вгору/вниз, D/G — вліво/вправо, Left Alt — стрибок, Left Ctrl — постріл, Left Shift — зміна зброї.
@@ -112,7 +112,7 @@ date: 2026-11-09
 - WebLiero — `online-multiplayer` з необмеженою кількістю гравців і пулами мап; без splitscreen.
 
 ## Варіації й родичі
-- Версії: 1.33 (1999, класика; сорс втрачено), 1.34–1.36 (OpenLiero, Gliptic), lierolibre (вільний форк 1.35b), WebLiero (2019), Liero Xtreme / OpenLieroX (онлайн, команди, свої зброї), NiL (GPL, TCP, >2 гравців).
+- Версії: 1.33 (січень 2000 за офіційною хронологією, 1999 за Wikipedia; сорс втрачено), 1.34–1.36 (OpenLiero, Gliptic), lierolibre (вільний форк 1.35b), WebLiero (2019), Liero Xtreme / OpenLieroX (онлайн, команди, свої зброї), NiL (GPL, TCP, >2 гравців).
 - Родичі: Worms (покроковий предок-ідея), [scorched-earth.md](scorched-earth.md) — покрокова артилерія з земляною зброєю; [noita.md](noita.md) — кожен піксель симулюється; Gusanos, Soldat (?).
 - **Осі варіацій**: рух у рельєфі «лише копати / мотузка / джетпак»; зброя «фіксований набір / 5 обраних з N / бонуси»; обмеження стрільби «патрони / перезарядка (Liero) / енергія»; рельєф «руйнується / ще й насипається»; камера «спільна / розділений екран / мережа».
 
@@ -126,7 +126,7 @@ date: 2026-11-09
 - Grasshopper (самокопіювання до 7) і Missile (керований снаряд) — 🌳 кожна.
 
 ## Мапа на каталог
-- Є: `projectile-shot` · `shoot-modes` / `shoot-burst` / `shoot-spread` / `shoot-cooldown` ↔ 40 зброй · `explode-area` · `bomb-fuse` ↔ гранати · `gravity-fall` · `hp-damage` · `respawn` · `item-pickup` / `inventory` / `inventory-items` ↔ 5 слотів і ящики · `dig-terrain` · `destructible-blocks` · `impassable-cells` ↔ камінь · `spawn-random-cell` ↔ ящики · `particles` ↔ кров · `hot-seat` · `ai-opponent` / `ai-random` / `realtime-ai` · `player-camera` · `minimap-radar` · `status-panel` · `game-settings` / `settings-elements` · `controls-remap` · `keyboard-controls` · `replay` · `main-menu` / `game-screen` / `end-screen`.
+- Є: `projectile-shot` · `shoot-modes` / `shoot-burst` / `shoot-spread` / `shoot-cooldown` ↔ 40 зброй · `explode-area` · `bomb-fuse` ↔ гранати · `gravity-fall` · `hp-damage` · `respawn` · `item-pickup` / `inventory` / `inventory-items` ↔ 5 слотів і ящики · `dig-terrain` · `destructible-blocks` · `impassable-cells` ↔ камінь · `spawn-random-cell` ↔ ящики · `particles` ↔ кров · `ai-opponent` / `ai-random` / `realtime-ai` · `player-camera` · `minimap-radar` · `status-panel` · `game-settings` / `settings-elements` · `controls-remap` · `keyboard-controls` · `replay` · `main-menu` / `game-screen` / `end-screen`.
 - **Нема** → пропозиції карток:
   - `+ninja-rope` «Гак на мотузці: чіпляється, тягне, гойдає» · entities/move · 🥉 · слоти {length, swing}.
   - `+weapon-loadout-select` «Вибір N зброй з пулу перед боєм» · game-logic/setup · ☘️ · слот {n}.
@@ -157,6 +157,6 @@ date: 2026-11-09
 ## Непевне
 - (?) Точні розміри мапи, радіуси вибухів, здоров'я черв'яка — у джерелах нема.
 - (?) Чи земля без опори осідає (як у Scorched Earth) — у FAQ не сказано; правило падіння записане лише для черв'яка.
-- (?) Рік: Wikipedia — 1998 (перша версія), 1.33 — 1999 (WP) / 2000 (liero.be).
+- (?) Рік версії 1.33: 1999 (Wikipedia) / 2000 (liero.be).
 - (?) Склад HUD (смуги здоров'я й перезарядки, лічильники) — з памʼяті про 1.33, не з тексту.
 - (?) Режим «Holdazone» — є в 1.36 / WebLiero (?), у FAQ 1.33 нема.

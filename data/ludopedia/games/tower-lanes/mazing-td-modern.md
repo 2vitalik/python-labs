@@ -33,14 +33,14 @@ date: 2026-11-09
 # Сучасні mazing-TD — відкрите поле без дороги: шлях зʼявляється лише з веж, які ти ставиш
 
 ## Суть
-Сімейний файл для пачки сучасних (2018–2026) інді-TD, що продовжують [desktop-tower-defense](desktop-tower-defense.md) і [fieldrunners](fieldrunners.md): дороги на мапі нема, вороги біжать найкоротшим шляхом від входу до виходу через відкрите поле, а кожна вежа — водночас стіна. Гравець «будує лабіринт»: подовжує маршрут і проводить його повз найсильніші вежі. Головне обмеження спільне для всіх — **повністю закрити шлях не можна**. Різняться ці ігри тим, що додають до ядра: вейпоінти (Electromaze), правила світів і роглайт-реліквії (Thornline), PvP з відправкою юнітів суперникові (Maul Tactics, Back to the Roots 2, Thornline).
+Сімейний файл для пачки сучасних (2018–2026) інді-TD, що продовжують [desktop-tower-defense](desktop-tower-defense.md) і [fieldrunners](fieldrunners.md): дороги на мапі нема, вороги біжать найкоротшим шляхом від входу до виходу через відкрите поле, а кожна вежа — водночас стіна. Гравець «будує лабіринт»: подовжує маршрут і проводить його повз найсильніші вежі. У Thornline TD **після встановлення вежі має залишитися прохід**. Різняться ці ігри тим, що додають до ядра: вейпоінти (Electromaze), правила світів і роглайт-реліквії (Thornline), PvP з відправкою юнітів суперникові (Maul Tactics, Back to the Roots 2, Thornline).
 
 ## Поле і час
 - Квадратна сітка без дороги (тег Steam «Grid-Based Movement» у Electromaze і Back to the Roots 2); вхід(и) і вихід/фортеця — фіксовані точки мапи.
 - Вежа займає клітину; у Maul Tactics фірмова вежа tier IV потребує вільного квадрата **2×2**.
 - Electromaze: на сітці стоять **вейпоінти** — вороги мусять пройти їх по черзі перед виходом; лабіринт будується між ними.
 - Real-time: хвилі за розкладом, будувати можна між і під час хвиль; у PvP-режимах кожен гравець має **свій лабіринт**, суперники бачать чужі поля (?).
-- Thornline: та сама мапа рівня на кожній спробі — можна переробити лабіринт після поразки.
+- Thornline TD на час аудиту має доступне демо, а повна гра в Steam позначена «Coming soon». Для рівня використано ту саму мапу на кожній спробі — можна переробити лабіринт після поразки.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -68,7 +68,7 @@ date: 2026-11-09
 | Будівельник / раса | piece | набір веж | Back to the Roots 2 — свої вежі й апгрейди; Maul — 15 рас |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(place, tower, cell)` → ЯКЩО `has(gold, cost)` and `free(cell)` and `path_exists(entrance, exit)` → ТО `place(tower, cell)`, `currency(-cost)`, `custom: «effect recompute_path для всіх наземних»`; інакше `block`.
+- КОЛИ `input(place, tower, cell)` → ЯКЩО `has(gold, cost)` and `free(cell)` and `custom: «у Thornline шлях до виходу залишиться відкритим після встановлення вежі»` → ТО `place(tower, cell)`, `currency(-cost)`, `custom: «effect recompute_path для всіх наземних»`; інакше `block`.
 - КОЛИ `custom: «trigger path_changed»` → ТО кожен ворог `custom: «новий найкоротший шлях від своєї клітини»`.
 - КОЛИ `tick` → ТО ворог `move(enemy, next_on_path)`; в Electromaze — `custom: «наступна ціль — найближчий непройдений вейпоінт по черзі»`.
 - КОЛИ `in_range(tower, enemy, r)` → ТО `damage(enemy, n)` з періодом перезарядки; Frost — `speed(enemy, ×k)`; Poison — `set_state(enemy, poison, dur)`.
@@ -79,7 +79,8 @@ date: 2026-11-09
 - КОЛИ `tick` → ЯКЩО `occupied(cell, wrecker)` → ТО `custom: «effect steal: −золото гравця»`.
 - КОЛИ `hp_zero(enemy)` → ТО `disappear(enemy)`, `currency(+bounty)`; Knight — `spawn(beetles)`; у світі «graveyard» — `respawn(enemy, here)` ЯКЩО `first_time`.
 - КОЛИ `reach(enemy, keep)` → ТО `lives(-n)`, `disappear(enemy)`; КОЛИ `counter(lives, ==, 0)` → ТО `lose`.
-- КОЛИ `input(upgrade, tower)` → ЯКЩО `has(gold, price)` → ТО `custom: «effect upgrade»`; у Maul після tier II — `choose(3 спеціалізації)`; tier IV — ЯКЩО `fits(2x2, cell)` and `has(lumber, n)` → ТО `transform(tower, tier4)`.
+- КОЛИ `input(upgrade, tower)` → ЯКЩО `has(gold, price)` → ТО `custom: «effect upgrade»`; ЯКЩО `custom: «Maul: вежа tier II»` → ТО `choose(3 спеціалізації)`.
+- КОЛИ `input(ascend, tower)` → ЯКЩО `custom: «фірмова вежа раси в Maul після Escalation»` і `fits(2x2, cell)` і `has(gold, cost)` і `has(lumber, n)` → ТО `transform(tower, tier4)`.
 - КОЛИ `input(sell|delete, tower)` → ТО `custom: «effect sell»`, `disappear(tower)`, `custom: «path_changed»`.
 - КОЛИ `input(send, unit)` → ЯКЩО `has(gold, cost)` → ТО `currency(-cost)`, `custom: «effect income: +дохід до кінця матчу»`, `spawn_at(unit, opponent_entrance)`.
 - КОЛИ `timer(15s)` → ТО `currency(+income)` (Maul; Wretch дає +2).
@@ -167,4 +168,3 @@ date: 2026-11-09
 - (?) Чи видно в PvP поле суперника; як саме між гравцями ділиться час хвиль.
 - (?) Що таке «mega attack» у Tower Maze Defense і «Escalation» у Maul Tactics — в описах лише згадки.
 - (?) Режими Back to the Roots 2 («different game modes») і чи є там редактор (лише тег Level Editor).
-- (?) Thornline TD ще не вийшов (демо) — опис за сторінкою магазину.

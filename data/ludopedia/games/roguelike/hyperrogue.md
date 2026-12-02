@@ -20,8 +20,8 @@ links:
   - {kind: other, url: "https://roguetemple.com/z/hyper/gallery.php", note: "галерея земель з короткими правилами кожної"}
   - {kind: play, url: "https://roguetemple.com/z/hyper/online.php", note: "WebGL-демо в браузері"}
   - {kind: other, url: "https://github.com/zenorogue/hyperrogue/", note: "сирці (GPL-2.0)"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=hyperrogue", note: "пошук Steam"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=hyperrogue+gameplay", note: "пошук; геймплей"}
+  - {kind: steam, url: "https://store.steampowered.com/app/342610/HyperRogue/", note: "сторінка HyperRogue"}
+  - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=390176864", note: "The Official HyperRogue Guide, правила земель і орбів"}
 stage: v1
 coverage: 60
 mechanics: [move-by-input, touch-death, piece-capture, no-move-into-check, chase-greedy, speed-per-type, multi-cell-size, item-pickup, inventory-duration, temporary-modes, infinite-field, level-unlock, progress-acceleration, cell-transform, impassable-cells, player-death, score-records, save-progress, cell-click, legal-move-highlight, game-screen, settings-window, help-window, +hyperbolic-grid, +great-wall-lands, +treasure-raises-danger, +orb-charges, +heat-diffusion, +mirror-mimics, +delayed-shadow, +raise-undead, +collapsing-floor, +color-restricted-move, +key-far-away, +geometry-switch, +projection-model, +permadeath]
@@ -41,6 +41,7 @@ date: 2026-11-02
 - Світ **нескінченний і генерується на льоту**: «Великі стіни» (гіперболічні прямі) ділять площину на землі; за стіною — інша земля, перехресні точки — хаби Crossroads.
 - Покроково: хід = рух у сусідню клітину / атака сусідньої / чекання. Монстри ходять після гравця; деякі — через хід (Lesser Demon, повільні) або двічі.
 - Інформація повна в межах диска: монстри детерміновані й видимі; невідоме — лише те, що ще не згенероване.
+- У Hardcore гра дозволяє смертельний хід.
 - Режими геометрії: евклідова, сферична, еліптична, «семикутний» режим (ще сильніша гіперболічність), 3D-геометрії Терстона — щоб порівняти, що змінюється.
 
 ## Сутності
@@ -65,7 +66,7 @@ date: 2026-11-02
 | Necromancer | enemy | — | біля свіжої могили піднімає нежить |
 | Shadow | enemy | невразливий | повторює шлях гравця з затримкою 15 ходів |
 | Підлога, що падає | terrain | — | обвалюється, щойно гравець зійшов (Land of Eternal Motion) |
-| Міна (Minefield) | hazard | прихована | як у сапері: числа сусідніх мін |
+| Міна (Minefield) | hazard | прихована | хід відкриває клітину; повідомлення називає кількість сусідніх мін, крапки позначають її кольором |
 | Ворота / перемикач / люк | gate / switch / hazard | — | лабіринт Палацу |
 | Lesser / Greater Demon | enemy | повільні | Greater не вбивається звичайним ударом; кожен 10-й Lesser перетворює Greater на Lesser (Hell) |
 | Озеро сірки | hazard | — | зіштовхнутий туди монстр тоне |
@@ -76,10 +77,11 @@ date: 2026-11-02
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(move to neighbor)` → ЯКЩО `occupied(cell, monster)` and `custom: «вразливий до звичайного удару»` → ТО `disappear_b`, `counter(kills, +1)`.
 - КОЛИ `input(move|wait)` → ЯКЩО `custom: «після ходу гравець опиниться під атакою»` → ТО `block`, `message(«you would be killed»)` — заборона ходу під шах (`+trigger:illegal_move`).
-- КОЛИ `no_moves(player)` → ТО `lose` (?).
+- КОЛИ `no_moves(player)` → ЯКЩО `custom: «звичайний режим і кожна доступна дія залишає героя під смертельною атакою»` → ТО `lose`.
 - КОЛИ `turn_end(player)` → ТО монстри: `chase-greedy` до гравця; ЯКЩО `adjacent(monster, player)` → ТО `lose` (неможливо через правило шаху, крім пасток/особливих).
 - КОЛИ `contact(player, treasure)` → ТО `pickup`, `counter(treasure[land], +1)`, `score(+1)`.
-- КОЛИ `counter(treasure[land], >=, 10)` → ТО `unlock(orb of land)` у землі й хабах; `unlock(lands)` за правилами; КОЛИ `>= 25` → орб скрізь.
+- КОЛИ `counter(treasure[land], >=, 10)` → ТО `custom: «відкривається орб землі, більшість таких орбів також з’являються в Crossroads та Ocean»`.
+- КОЛИ `counter(treasure[land], >=, 25)` → ТО `custom: «орб може з’являтися й в інших землях, де його дія доречна»`.
 - КОЛИ `spawned(monster)` → `custom: «частота спавну в землі росте з кількістю скарбів цієї землі»` — фарм неможливий.
 - КОЛИ `counter(kills, >=, 100)` → ТО `unlock(Graveyard)`.
 - КОЛИ `contact(player, orb)` → ТО `custom: «+N зарядів орба»`; КОЛИ `turn_end` → ТО `counter(orb, -1)` для кожного орба.
@@ -165,11 +167,8 @@ date: 2026-11-02
 - [HyperRogue Wiki](https://hyperrogue.miraheze.org/wiki/Main_Page) — [Orbs](https://hyperrogue.miraheze.org/wiki/Orbs), [Icy Land](https://hyperrogue.miraheze.org/wiki/Icy_Land), [Graveyard](https://hyperrogue.miraheze.org/wiki/Graveyard), [Hall of Mirrors](https://hyperrogue.miraheze.org/wiki/Hall_of_Mirrors), [Hell](https://hyperrogue.miraheze.org/wiki/Hell), [Orb of Yendor](https://hyperrogue.miraheze.org/wiki/Orb_of_Yendor).
 - [Gallery of Lands](https://roguetemple.com/z/hyper/gallery.php) — коротко правила кожної землі.
 - [WebGL-демо](https://roguetemple.com/z/hyper/online.php) — грати в браузері.
-- YouTube: пошук «hyperrogue gameplay».
+- [The Official HyperRogue Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=390176864) — правила земель, орби та режими.
 
 ## Непевне
-- (?) Поразка при відсутності легальних ходів — з памʼяті; вікі говорить лише про блокування ходів під атаку.
 - (?) Клавіші (numpad/vi на 7 напрямків, `.`/`s` чекати, Esc → quest status) і склад HUD — з памʼяті.
 - (?) Casual-режим (згадка в Hell: «40 lands») — деталі не читались.
-- (?) Мінне поле: чи числа рахують усіх сусідів клітини (6/7) — з памʼяті за аналогією з сапером.
-- (?) Steam-сторінку прямо не бачив — дано пошук.

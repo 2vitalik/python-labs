@@ -56,6 +56,7 @@ date: 2026-11-09
 - КОЛИ `input(hold_z_and_cross_border)` → ЯКЩО `custom: «по обидва боки межі — два різні сусідні блоки»` → ТО `merge(a, b → a+b)`: новий блок займає клітини обох, `set_value(new, a+b)`.
 - КОЛИ `pattern(group(n))` → ЯКЩО `same(blocks, value)` and `custom: «число N ≥ 2 і блоків у групі ≥ N»` → ТО `custom: «зупинити підйом»`, `set_state(group, flashing)`, далі `clear(group)`, `score(S)`.
 - Блок «1» до збігу не допускається: КОЛИ `pattern(group(n))` → ЯКЩО `custom: «число = 1»` → ТО `custom: «нічого»` (4Gamer: «1» прибрати не можна).
+- КОЛИ `after(clear)` → ЯКЩО `not supported(block)` → ТО `fall(block)` (?).
 - КОЛИ `input(x)` → ЯКЩО `state(group, flashing)` → ТО `clear(group)` одразу, без очікування.
 - КОЛИ `input(hold_x)` → ЯКЩО `custom: «нема блимання»` → ТО `speed(stack, ×k)` — стек піднімається швидше, поки X затиснута.
 - КОЛИ `timer(rise)` → ТО `shift(all, up)`, `spawn_at(row, bottom)` з числами за рівнем.

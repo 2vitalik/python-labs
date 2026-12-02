@@ -8,7 +8,7 @@ klass: avatar
 axes:
   field: square
   time: realtime
-  opponent: none
+  opponent: ai
   info: full
   random: none
   goal: collect
@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/王家の谷_エルギーザの封印", best: true, note: "JA: контекстна кнопка, 6 предметів з формою копання, 4 вороги, зникомі драбини й підлога, рухомі камені, двері, тор-екран, життя, паролі"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/King%27s_Valley_II", note: "EN: 6 пірамід × 10, камені душі, редактор із записом на диск/касету, конкурс рівнів"}
   - {kind: other, url: "https://generation-msx.nl/software/konami/kings-valley-ii-the-seal-of-el-giza/cheats/1079", note: "паролі (формат XXKONAMI), секретні кімнати: стрибок у точці → піраміда → двері"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=King%27s+Valley+II+MSX+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://generation-msx.nl/software/konami/kings-valley-ii---the-seal-of-el-giza/release/1079", note: "картка видання Konami для MSX2"}
 stage: v1
 coverage: 65
 mechanics: [move-by-input, ladder-climb, gravity-fall, collect-all, reach-exit, touch-death, environment-death, player-death, chase-player, enemy-patrol, speed-per-type, spawner-entity, spawn-animation, dig-terrain, destructible-blocks, impassable-cells, cell-transform, timed-despawn, one-way-cell, push-object, projectile-shot, temporary-modes, inventory-items, inventory-limit, wrap-edges, player-camera, extra-life-threshold, sequential-levels, level-password, cheat-codes, in-game-editor, editor-palette, level-exchange, attract-demo, +jump-fixed-height, +single-use-tool, +dig-shape-per-tool, +boomerang-return, +enemy-as-platform, +vanish-after-n-uses, +growing-wall, +secret-door-by-jump]
@@ -27,14 +27,14 @@ author: opus
 date: 2026-11-09
 ---
 
-# King's Valley II — шість інструментів копання різної форми, бумеранг і зникомі драбини: збери камені душі й не загубись у торі-екрані
+# King's Valley II — чотири інструменти копання різної форми, бумеранг і зникомі драбини: збери камені душі й не загубись у торі-екрані
 
 ## Суть
-Нащадок Бік XIII у шести пірамідах збирає камені душі й виходить крізь двері. Ядро першої частини (одна річ у руках, без предмета — стрибок) розросло: **чотири одноразові інструменти копають різні форми** (стіну 2×1, підлогу 1×2, стіну 2×2, підлогу 2×2), **дві багаторазові зброї** (ніж і бумеранг) і чотири вороги з різною поведінкою, один з яких після зупинки стає платформою. Поле — від 1 до 6 екранів, замкнене по горизонталі. Вбудований редактор пише рівні на диск або касету — Konami навіть проводила конкурс рівнів.
+Нащадок Бік XIII у шести пірамідах збирає камені душі й виходить крізь двері. Ядро першої частини (одна річ у руках, без предмета — стрибок) розросло: **чотири одноразові інструменти копають різні форми** (стіну 2×1, підлогу 1×2, стіну 2×2, підлогу 2×2), **дві багаторазові зброї** (ніж і бумеранг) і чотири вороги з різною поведінкою, один з яких після зупинки стає платформою. Поле — від 1 до 6 екранів, замкнене по обох осях. Вбудований редактор пише рівні на диск або касету — Konami навіть проводила конкурс рівнів.
 
 ## Поле і час
 - Блокова сітка: ламкі й неламкі блоки, драбини (тепер вертикальні, не діагональні сходи), порожнеча; клітинна гравітація.
-- Стадія — 1–6 екранів зі скролом; краї замкнені: вийшов праворуч — зайшов зліва (тор по горизонталі).
+- Стадія — 1–6 екранів зі скролом; краї замкнені: вийшов праворуч — зайшов зліва; верхній і нижній краї також з’єднані.
 - Real-time; вороги мають власну швидкість, на драбинах — свою.
 - 6 пірамід × 10 кімнат = 60 стадій; після кожної 10-ї — демо переходу до наступної піраміди.
 - Усе видно; у деяких стадіях — секретні кімнати, вхід у які проявляється стрибком у певній точці.
@@ -46,7 +46,7 @@ date: 2026-11-09
 | Ламкий блок | terrain | — | опора; копається інструментами |
 | Неламкий блок | static | — | не копається |
 | Драбина | terrain | — | вертикальний рух |
-| Зникома драбина | terrain | жовта, 2 проходи | після двох підйомів верх стає підлогою, потім драбина зникає |
+| Зникома драбина | terrain | жовта, 2 проходи | після двох проходів верх стає підлогою, потім драбина зникає |
 | Зникома підлога | terrain | ряд кружечків, 2 проходи | зникає після двох переходів |
 | Ростуча стіна | hazard | тригер-точки | росте зі стелі; копається; розчавлення — миттєва смерть |
 | Рухомий камінь | object | блакитний | штовхається; служить платформою |
@@ -63,14 +63,14 @@ date: 2026-11-09
 | Саркофаг | spawner | — | з нього виходять Slow Man і Fast Man |
 | Slow Man | enemy | біла мумія | ходить по підлозі вліво-вправо; драбинами не користується |
 | Fast Man | enemy | жовта мумія | швидко лазить драбинами |
-| Пйонші (Pyonshi) | enemy | зʼявляється з диму | переслідує стрибками; у стрибку проходить крізь підлогу; драбинами — повільно |
+| Пйонші (Pyonshi) | enemy | зʼявляється з диму | переслідує стрибками; під ним можна пробігти, поки він у повітрі; драбинами — повільно |
 | Rock Roll | enemy | зʼявляється з диму | роззирається, згортається в кулю й котиться підлогою; зупинений — нешкідливий і стає платформою |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(left|right)` → ЯКЩО `free(next)` → ТО `move(bick, dir)`.
 - КОЛИ `input(up|down)` → ЯКЩО `cell(here, ladder)` → ТО `move(bick, dir)`.
 - КОЛИ `tick` → ЯКЩО `not supported(a)` → ТО `fall(a)`.
-- КОЛИ `edge(a)` → ТО `wrap(a)` — горизонтальний тор стадії.
+- КОЛИ `edge(a)` → ТО `wrap(a)` — тор стадії по обох осях.
 - КОЛИ `input(space)` → ЯКЩО `not has(bick, item)` → ТО `custom: «стрибок»`.
 - КОЛИ `input(space)` → ЯКЩО `has(bick, weapon)` → ТО `throw(weapon, facing)`.
 - КОЛИ `input(space)` → ЯКЩО `has(bick, hammer)` і `cell(ahead, breakable)` → ТО `set_cell(wall 2×1, empty)`, `take(bick, hammer)`.
@@ -78,15 +78,15 @@ date: 2026-11-09
 - КОЛИ `input(space)` → ЯКЩО `has(bick, drill)` → ТО `set_cell(wall 2×2, empty)`, `take(bick, drill)`.
 - КОЛИ `input(space)` → ЯКЩО `has(bick, pickaxe)` → ТО `set_cell(floor 2×2, empty)`, `take(bick, pickaxe)`.
 - КОЛИ `contact(bick, item)` → ЯКЩО `not has(bick, item)` → ТО `pickup` — один предмет або одна зброя.
-- КОЛИ `contact(weapon, enemy)` → ТО `disappear_b`, `custom: «ворог знову зʼявиться зі свого джерела»` (?).
+- КОЛИ `contact(weapon, enemy)` → ЯКЩО `custom: «ворог не Rock Roll»` → ТО `disappear_b`, `custom: «ворог знову зʼявиться»`.
 - КОЛИ `blocked(knife)` → ТО `custom: «ніж падає й лежить»` — підняти знову.
 - КОЛИ `custom: «бумеранг пролетів без влучання»` → ТО `custom: «повертається до Біка»`; ЯКЩО `contact(bick, boomerang)` у польоті → ТО `pickup`.
 - КОЛИ `contact(bick, enemy)` → ЯКЩО `not state(enemy, stopped)` → ТО `lose`, `lives(-1)`, `restart`.
 - КОЛИ `contact(weapon, rock_roll)` → ТО `set_state(rock_roll, stopped)` — зупинений там, де влучили; стає опорою.
 - КОЛИ `contact(bick, rock_roll)` → ЯКЩО `state(rock_roll, stopped)` → ТО `block` — можна стояти зверху.
 - КОЛИ `timer(spawn)` → ТО `spawn_at(slow_man|fast_man, coffin)`; `spawn_at(pyonshi|rock_roll, smoke)`.
-- Slow Man: `enemy-patrol` по підлозі; Fast Man: `chase-player` з драбинами; Пйонші: `chase-player` стрибками, `custom: «у стрибку проходить крізь підлогу»`; Rock Roll: `custom: «роззирається, згортається в кулю»`, далі `roll(rock_roll)` уздовж підлоги.
-- КОЛИ `custom: «Бік вдруге піднявся зникомою драбиною»` → ТО `set_cell(ladder_top, floor)`, потім `custom: «драбина зникає»`.
+- Slow Man: `enemy-patrol` по підлозі; Fast Man: `chase-player` з драбинами; Пйонші: `chase-player` стрибками, `custom: «під ним можна пробігти, поки він у повітрі»`; Rock Roll: `custom: «роззирається, згортається в кулю»`, далі `roll(rock_roll)` уздовж підлоги.
+- КОЛИ `custom: «Бік вдруге пройшов зникомою драбиною»` → ТО `set_cell(ladder_top, floor)`, потім `custom: «драбина зникає»`.
 - КОЛИ `leave(bick, vanishing_floor)` → ЯКЩО `custom: «вже вдруге»` → ТО `set_cell(cell, empty)`.
 - КОЛИ `enter(bick, trigger_spot)` → ТО `spawn_at(growing_wall, ceiling)`; КОЛИ `contact(growing_wall, bick)` → ТО `lose`.
 - КОЛИ `contact(bick, moving_stone)` → ЯКЩО `free(cell_behind)` → ТО `push(moving_stone)`.
@@ -131,11 +131,11 @@ date: 2026-11-09
 - Бумеранг: снаряд із поверненням і ловом у польоті — 🌳.
 - Rock Roll: ворог, який після зупинки стає платформою — 🌳.
 - Драбина/підлога, що зношуються за 2 проходи — 🌳 (лічильник на клітині).
-- Горизонтальний тор кількаекранної стадії з камерою — 🌳.
+- Тор кількаекранної стадії з камерою — 🌳.
 - Редактор із записом рівня у файл і обміном — 🥈.
 
 ## Мапа на каталог
-- Є: `move-by-input` · `ladder-climb` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` · `player-death` · `chase-player` · `enemy-patrol` · `speed-per-type` · `spawner-entity` (саркофаг) · `spawn-animation` (дим) · `dig-terrain` · `destructible-blocks` · `impassable-cells` · `cell-transform` · `timed-despawn` (?) · `one-way-cell` · `push-object` · `projectile-shot` · `temporary-modes` · `inventory-items` · `inventory-limit` · `wrap-edges` · `player-camera` · `extra-life-threshold` (+1 за стадію, не за очки — неточна відповідність) · `sequential-levels` · `level-password` · `cheat-codes` · `in-game-editor` · `editor-palette` (?) · `level-exchange` · `attract-demo`.
+- Є: `move-by-input` · `ladder-climb` · `gravity-fall` · `collect-all` · `reach-exit` · `touch-death` · `environment-death` · `player-death` · `chase-player` · `enemy-patrol` · `speed-per-type` · `spawner-entity` (саркофаг) · `spawn-animation` (дим) · `dig-terrain` · `destructible-blocks` · `impassable-cells` · `cell-transform` · `timed-despawn` (?) · `one-way-cell` · `push-object` · `projectile-shot` · `temporary-modes` · `inventory-items` · `inventory-limit` · `wrap-edges` · `player-camera` · `extra-life-threshold` (?) · `sequential-levels` · `level-password` · `cheat-codes` · `in-game-editor` · `editor-palette` (?) · `level-exchange` · `attract-demo`.
 - **Нема** → пропозиції карток:
   - `+jump-fixed-height` «Стрибок на N клітин» · entities/move · 🌳.
   - `+single-use-tool` «Одноразовий інструмент у руці» · entities/state · 🌳.
@@ -160,10 +160,11 @@ date: 2026-11-09
 - ⭐ [Wikipedia JA: 王家の谷 エルギーザの封印](https://ja.wikipedia.org/wiki/王家の谷_エルギーザの封印) — Space-контекст, ніж/бумеранг, молот/лопата/дриль/кирка з формами, 4 вороги, зникомі драбина й підлога, ростучі стіни, рухомі камені, двоє типів дверей, 1–6 екранів з торами, 60 стадій, життя +1 за стадію, паролі, конкурс редактора, MSX1/MSX2.
 - [Wikipedia EN: King's Valley II](https://en.wikipedia.org/wiki/King%27s_Valley_II) — 6 пірамід × 10, камені душі відчиняють вихід, редактор із записом на диск/касету, сумісність MSX1/MSX2, конкурс із золотим картриджем на 20 стадій.
 - [Generation MSX: читі](https://generation-msx.nl/software/konami/kings-valley-ii-the-seal-of-el-giza/cheats/1079) — формат паролів, спецпаролі, секретні кімнати через стрибок у точці.
-- YouTube: пошук «King's Valley II MSX gameplay».
+- [Generation MSX](https://generation-msx.nl/software/konami/kings-valley-ii---the-seal-of-el-giza/release/1079) — картридж MSX2 і дані видання.
 
 ## Непевне
-- (?) Чи ворог після влучання зброї гине назавжди чи повертається (і через скільки).
+- (?) Чи є окремо зникнення за часом і життя за поріг очок. Описані драбина й підлога рахують проходи, життя дають за проходження кімнати.
+- (?) Точна затримка повторної появи ворогів.
 - (?) Як саме відчиняються вихідні двері (в оригіналі I — стрибком під перемикач); тут лише «камені відчиняють вихід».
 - (?) Скільки стадій вміщує редактор і чи можна тестувати рівень прямо з нього.
 - (?) Очки й HUD не описані в джерелах.

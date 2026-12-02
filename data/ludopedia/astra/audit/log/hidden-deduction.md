@@ -52,3 +52,73 @@
 - fact · Шапка, Суть, Непевне · Рік гри 1978 → 1974. Гра була в першому номері Creative Computing, 1978 — рік передруку. · https://code198x.com/vault/magazines/creative-computing/
 - rule · Суть · Промах поза оптимальною стратегією не обов’язково означає поразку. Оптимум гарантує перемогу для будь-якої схованки. · https://raw.githubusercontent.com/coding-horror/basic-computer-games/main/31_Depth_Charge/depthcharge.bas
 - false-mechanic · Шапка, Мапа на каталог, Вікна, меню, HUD · Вилучено автоматичне відстеження множини кандидатів. Лістинг показує лише результат поточного пострілу. · https://raw.githubusercontent.com/coding-horror/basic-computer-games/main/31_Depth_Charge/depthcharge.bas
+
+## demoncrawl
+
+- unsure-resolved — Мана з клітин (?) і спільна мана героя для активації → число визначає приріст, нуль не дає мани; заряд розподіляється між незарядженими магічними предметами, кожен має власний запас · https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069 · https://demoncrawl.com/wiki/index.php/Mana
+- unsure-resolved — «Мінус захист (?)» → броня поглинає шкоду першою, потім оборона знижує залишок зазвичай щонайменше до 1; Thicker Skin — виняток · https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069 · https://demoncrawl.com/wiki/index.php/Damage
+- rule — Powerchord як звичайний акорд → уточнено особливу дію тільки за правильних прапорців; звичайний акорд відкриває непозначених сусідів · https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069 · https://demoncrawl.com/wiki/index.php/Powerchord
+- link — Пошук YouTube → посібник гравця про керування й розв’язування поля · https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.youtube.com/results?search_query=DemonCrawl+gameplay
+- Звірено (6) — число враховує вісім сусідів, нуль відкриває прилеглі клітини, перший клік у свіжому пазлі безпечний за посібником, ПКМ знімає і ставить прапорець, звичайний акорд, умова та наслідок Powerchord · https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069 · https://demoncrawl.com/wiki/index.php/Powerchord
+- Звірено (4) — відкриття клітини заряджає предмети, кожен предмет має власний заряд, нуль не дає мани, активація витрачає заряд предмета · https://steamcommunity.com/sharedfiles/filedetails/?id=1917065069 · https://demoncrawl.com/wiki/index.php/Mana
+- Звірено (5) — діапазон базової шкоди, броня перед захистом, мінімум 1 для звичайного захисту, 0 життів веде до смерті, п’ять головних квестів по десять фіксованих етапів · https://demoncrawl.com/wiki/index.php/Damage · https://demoncrawl.com/wiki/index.php/Stages
+
+## mined-out
+
+- major — Паркан як стіна, жадібне переслідування й автоматичне стирання сліду → замінований паркан, відтворення маршруту і подія втрати карти за станом. Для рівня 8 у грі є умова воріт «HIDE BETWEEN 3 MINES TO OPEN GAP». Рядки лістингу та задачі для переписування наведено у major.md · https://www.timexsinclair.com/computer_media/mined-out/index.html · https://www.ianandrew.com/mined-out · https://en.wikipedia.org/wiki/Mined-Out
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.worldofspectrum.org//pub/sinclair/games-info/m/Mined-Out(MicroparadiseSoftware).txt
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.rzxarchive.co.uk/m/minedout.rzx
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.mobygames.com/game//14680
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.youtube.com/results?search_query=Mined-Out+ZX+Spectrum+gameplay
+- Звірено (8) — чотири ортогональні напрями, детектор із чотирьох позицій, міна запускає поразку, після поразки є повтор, після перемоги на етапі теж є повтор, вихід нагорі, рятують Bill на дев’ятому рівні, бонус швидкості · https://www.timexsinclair.com/computer_media/mined-out/index.html · https://www.ianandrew.com/mined-out · https://en.wikipedia.org/wiki/Mined-Out
+- Звірено (10) — випадкові координати більшості мін, фіксовані додаткові міни, паркан рахується детектором, контакт із парканом веде до обробника поразки, Bug повторює записаний шлях, контакт Bug запускає обробник поразки, прохід рівня 8 відкривається при показі 3, вітер стирає карту за умовою, зберігаються значення й ім’я одного рекорду, на звичайному HUD виводиться номер етапу · https://www.timexsinclair.com/computer_media/mined-out/index.html
+
+## mimic-logic
+
+- rule — Save and Quit нібито прибирає рахунок → замість часового доданка підставляється −100 за кожен досягнутий поверх; решта формули діє. «Can't measure» відображається для часу · https://steamcommunity.com/sharedfiles/filedetails/?id=3173999119
+- rule — Місто на кожному 10-му, будь-який поверх з 9 — бій → фінальний кратний 10 є босом, перед ним стоянка замість бою · https://steamcommunity.com/sharedfiles/filedetails/?id=3173999119
+- unsure-resolved — Спляча скриня і дзвіночок (?) → дзвіночок відкриває приховану підказку · https://steamcommunity.com/sharedfiles/filedetails/?id=3173999119 · https://steamcommunity.com/sharedfiles/filedetails/?id=3196859758
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://api.steampowered.com/ISteamNews/GetNewsForApp/v2/?appid=2455920&count=15&maxlength=3000
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.youtube.com/results?search_query=Mimic+Logic+gameplay
+- Звірено (6) — Міміки брешуть у звичайній грі, відкриття міміка без захисту завершує забіг, Charm захищає один раз, синій кристал показує не-міміка, червоний кристал показує міміка, Wakeup Bell відкриває підказку · https://store.steampowered.com/app/2455920/Mimic_Logic/ · https://steamcommunity.com/sharedfiles/filedetails/?id=3173999119 · https://steamcommunity.com/sharedfiles/filedetails/?id=3196859758
+- Звірено (5) — Бойові зустрічі мають три варіанти складу, перед босом стоянка, десяткові поверхи, крім фінального, ведуть у місто, рахунок накопичується за поверхи й скарби, Save and Quit змінює часовий доданок · https://steamcommunity.com/sharedfiles/filedetails/?id=3173999119
+
+## venom-sweep
+
+- Звірено (6) — Рука стає тільки на відкриті клітини, пробіл відкриває клітину попереду, очищення яйця блокує рух на секунду, числа змінюються після відкладання та знешкодження яєць, комбо обмежено ×4, режими починаються з 3 або 1 життя · https://houjousxnnyside.itch.io/venom-sweep
+- Друге незалежне джерело правил знайти не вдалося. Каталоги відтворюють авторську анотацію. Вбудована гра повернула оболонку без доступного ігрового поля. Внутрішню поведінку збірки, зокрема укус тілом, не підтверджено; картку не змінено.
+- Посилання не відкрилось після трьох спроб з інтервалом щонайменше хвилина · https://www.youtube.com/results?search_query=Venom+Sweep+gameplay
+
+## broomsweeper
+
+- rule — Pirate Key відкриває кроликів → перевіряє X із 13 клітин: 7+ кроликів очищають офіс, невдача відкриває X і коштує 7 HP. Патч: «reveal all non-Dust Bunny tiles»; гравець відтворив обидва наслідки. · https://steamcommunity.com/app/3473250/discussions/0/802342156092172110/ · https://steamdb.info/patchnotes/18573091/
+- rule — Присутність цвілі автоматично знімає HP щохід → розмежовано непевну частоту росту й втрату Max HP при відкритті кролика під цвіллю. Спостереження гравця: «if you dusturb a dust bunny under a moldy tile, it reduces your max hp». Розробник визнав неузгодженість захисту від шкоди. · https://steamcommunity.com/app/3473250/discussions/0/809097865497469902/
+- Звірено (5) — Кнопка Dust Dump завершує офіс, саме за цією дією нараховують платню, спрацьовують ефекти кінця офісу, нуль HP до завершення спричиняє поразку, фінальна кнопка Shift Survived завершує зміну · https://steamdb.info/patchnotes/21707453/
+- Звірено (1) — Дія Pirate Key залежить від розташування кроликів · https://steamcommunity.com/app/3473250/discussions/0/802342156092172110/ · https://steamdb.info/patchnotes/18573091/
+- Звірено (1) — Розтурбування кролика під цвіллю загрожує Max HP · https://steamcommunity.com/app/3473250/discussions/0/809097865497469902/
+
+## memory-concentration
+
+- link — Праця про спінову динаміку, помилково названа математикою гри → інструкція до Original Memory. Статтю Velleman та Warrington збережено. · https://arxiv.org/abs/2103.08264 · https://www.hasbro.com/common/instruct/Memory_Original_Collector%27s_Tin_2006.pdf · https://eurekamag.com/research/107/782/107782539.php
+- number — Оцінка 0,8·n без визначення n і приклад для фіксованої колоди → асимптотичне математичне сподівання близько 1,61·n для n пар. · https://eurekamag.com/research/107/782/107782539.php
+- link — Пошук схожих ігор у Steam → конкретне видання Ravensburger для Switch. · https://www.nintendo.com/us/store/products/memory-the-original-matching-game-from-ravensburger-switch/
+- Звірено (7) — Карти перемішують сорочкою догори, учасник відкриває дві, збіг дає пару, збіг дає ще один хід, різні карти знову закривають, після промаху черга переходить, переможець зібрав найбільше пар · https://www.hasbro.com/common/instruct/Memory_Original_Collector%27s_Tin_2006.pdf · https://www.nintendo.com/us/store/products/memory-the-original-matching-game-from-ravensburger-switch/
+- Звірено (1) — У соло можна рахувати ходи до збирання всіх пар · https://www.hasbro.com/common/instruct/Memory_Original_Collector%27s_Tin_2006.pdf
+- Звірено (2) — One Flip передає хід і за збігу, Zebra вимагає збігу рангу й протилежного кольору · https://en.wikipedia.org/wiki/Concentration_(card_game)
+
+## luzhanqi
+
+- unsure-resolved — Поразка без ходу під питанням → це друга умова перемоги в обох перевірених двогравцевих правилах. У FofCC також є нічия за 70 послідовних ходів без бою чи за згодою. · https://www.junqi.app/en/rules · https://fogofchinesechess.com/rule?game=luzhanqi&lang=en
+- rule — Достатньо залізничного шляху з поворотами → і сапер не може перестрибувати фігури; зайнятий ворогом кінцевий пункт допускає бій. · https://www.junqi.app/en/rules · https://fogofchinesechess.com/rule?game=luzhanqi&lang=en
+- link — Пошук відео й пошук у Wikipedia → браузерна гра з трьома режимами та конкретний двогравцевий регламент. · https://fogofchinesechess.com/rule?game=luzhanqi&lang=en · https://www.junqi.app/en
+- Звірено (12) — 25 фігур на сторону, прапор у штабі, міни у двох тильних рядах, бомба не може стартувати на фронтовому ряду, дорогою рух на один пункт, залізницею можна рухатися далі без стрибків, сапер може повертати на залізниці, рівні ранги взаємно знімаються, бомба й міна взаємно знімаються, сапер знешкоджує міну, захоплення прапора дає перемогу, відсутність легального ходу дає поразку · https://www.junqi.app/en/rules · https://fogofchinesechess.com/rule?game=luzhanqi&lang=en
+- Звірено (1) — Втрата маршала у прихованій грі відкриває розташування прапора · https://www.junqi.app/en/rules
+
+## rock-paper-sweeper
+
+- rule — Обов’язковий відблиск після перемоги → ефект залежить від перемикача Endgame FX. Автор описує виграш «with Endgame FX turned off in the pause menu». · https://puleo.itch.io/rps/devlog/1543535/endgame-crash-bug-fix
+- link — Пошук відео → картридж автора на Lexaloffle з грою, історією версій та поясненням чисел. · https://www.lexaloffle.com/bbs/index.php?tid=156874
+- Звірено (8) — Поле 6×6, три форми, форму дозволено змінювати, відкритий символ, який перемагає поточну форму, завершує гру поразкою, для перемоги відкривають усе поле, число підказує сусідів того самого символу, саму відкриту плитку не враховують, позначки використовують на потенційно небезпечних клітинах · https://puleo.itch.io/rps · https://www.lexaloffle.com/bbs/index.php?tid=156874
+- Звірено (2) — Після перемоги ефекти можна вимкнути, завершення експертних дощок зберігається між сесіями · https://www.lexaloffle.com/bbs/index.php?tid=156874 · https://puleo.itch.io/rps/devlog/1543535/endgame-crash-bug-fix
+- На Lexaloffle опис автора повторює текст itch.io. Незалежні спостереження у тій самій гілці — від гравців про зміну форми, автоматичне відкриття у першій версії та нотатки.

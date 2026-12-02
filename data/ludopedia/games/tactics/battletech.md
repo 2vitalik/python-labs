@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/BattleTech_(video_game)", best: true, note: "ланс із 4 мехів, шасі/зброя/броня/актуатори, навички пілотів, показ шансу, DLC Flashpoint/Urban Warfare/Heavy Metal"}
   - {kind: wiki, url: "https://www.sarna.net/wiki/BattleTech_(Video_Game)", note: "Sarna: ускладнення місій, найманецька компанія, переговори про гроші/салвідж, Career mode 1200 днів"}
   - {kind: other, url: "https://leetguides.blogspot.com/2018/05/battletech-general-gameplay-tactics.html", note: "гайд механік: ініціатива за вагою, резерв, нагрів, перенос шкоди по частинах, evasion, stability, brace, guarded, jump у тил"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=BattleTech", note: "пошук Steam"}
+  - {kind: steam, url: "https://store.steampowered.com/app/637090/BATTLETECH/", note: "сторінка гри Harebrained Schemes"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=BattleTech+2018+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 60
@@ -67,8 +67,9 @@ date: 2026-11-09
 - КОЛИ `counter(heat, >, overheat)` → ТО `damage(internal, n)` (?); КОЛИ `counter(heat, ≥, max)` → ТО `set_state(mech, shutdown)` — мех вимикається, лежить відкритим для прицільних пострілів.
 - Стабільність: КОЛИ `custom: «влучання зі стабільною шкодою»` (ракети, ближній бій) → ТО `counter(stability, +n)`; ЯКЩО `counter(stability, ≥, unsteady)` → ТО `set_state(mech, unsteady)`, `custom: «втрачає всі evasion»`; далі → `custom: «knockdown»`.
 - КОЛИ `destroyed(leg)` → ТО `custom: «гарантований knockdown»`; лежачий мех переходить пізніше в ініціативі й підводиться лише на своїй активації.
-- Brace: КОЛИ `input(brace, mech)` → ТО `clear_state(mech, stability)`, `set_state(mech, guarded)` (−50 % шкоди) і `set_state(mech, entrenched)` (−50 % стабільної шкоди); не можна після sprint.
-- Прицільний постріл: КОЛИ `input(called_shot, location)` → ЯКЩО `state(target, knocked_down|shutdown)` або `custom: «морал-вміння Precision Shot»` → ТО `custom: «вибір частини замість таблиці»`.
+- КОЛИ `input(brace, mech)` → ЯКЩО `custom: «мех не спринтував»` → ТО `clear_state(mech, stability)`, `set_state(mech, guarded)`, `set_state(mech, entrenched)`.
+- Від версії 1.3 Guarded зменшує шкоду від обстрілу спереду й збоку на 20 %. Разом з укриттям це 40 %. Bulwark додає 20 відсоткових пунктів один раз. Entrenched окремо зменшує шкоду стабільності на 50 %.
+- Прицільний постріл: КОЛИ `input(called_shot, location)` → ЯКЩО `state(target, knocked_down|shutdown)` або `custom: «морал-вміння Precision Shot»` → ТО `custom: «збільшити вагу обраної частини в таблиці влучань»`.
 - Ближній бій: КОЛИ `input(melee, mech, target)` → ЯКЩО `adjacent(mech, target)` → ТО `damage`, `counter(evasion(target), −1)`; ігнорує evasion і guarded (?) у шансі.
 - Sensor lock: КОЛИ `input(sensor_lock, mech, target)` → ТО `counter(evasion(target), −2)`, `reveal(target)`; замість пострілу.
 - Мораль: КОЛИ `counter(morale, ≥, cost)` → ТО `custom: «Precision Shot (+20 % шансу) або Vigilance (як brace + тимчасово +1 ініціатива)»`.
@@ -147,7 +148,7 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: BattleTech (video game)](https://en.wikipedia.org/wiki/BattleTech_(video_game)) — ланс, кастомізація мехів, пілоти, показ шансу, DLC, дати.
 - [Sarna: BattleTech (Video Game)](https://www.sarna.net/wiki/BattleTech_(Video_Game)) — ускладнення місій, компанія, переговори, Career mode 1200 днів, рахунок.
-- [Leet Guides: general gameplay tactics](https://leetguides.blogspot.com/2018/05/battletech-general-gameplay-tactics.html) — ініціатива, резерв, нагрів і Guts, перенос шкоди, evasion, sensor lock, unsteady, brace/guarded/entrenched (50 %), укриття 25 %, jump у тил, Precision Shot +20 %, Vigilance.
+- [Leet Guides: general gameplay tactics](https://leetguides.blogspot.com/2018/05/battletech-general-gameplay-tactics.html) — ініціатива, резерв, нагрів і Guts, перенос шкоди, evasion, sensor lock, unsteady, brace/guarded/entrenched та укриття за балансом до версії 1.3, jump у тил, Precision Shot +20 %, Vigilance.
 - YouTube: пошук «BattleTech 2018 gameplay».
 
 ## Непевне

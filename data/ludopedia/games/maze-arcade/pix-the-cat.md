@@ -51,7 +51,7 @@ Pix рухається безперервно, гравець лише пове�
 | Ворота (прохід) | gate | відкриті після здачі всіх | ведуть у наступний вкладений рівень |
 | Стіна | static | — | непрохідна |
 | Ворог | enemy | фіксований маршрут | зіткнення забирає хвіст і комбо; у Fever — їстівний |
-| Портал | terrain | пара | переносить на парний портал (?) |
+| Портал | terrain | пара | сполучає поточний рівень із відповідним входом сусіднього за глибиною рівня |
 | Бульбашка (Laboratory) | object | — | збирається в хвіст, здається в ціль |
 | Блоб (Laboratory) | player | — | ковзає до упору, напрямок міняється лише на зупинці |
 | Коза й квітка (Nostalgia) | — | таймер | поки коза не зʼїла квітку — бонус |
@@ -60,20 +60,21 @@ Pix рухається безперервно, гравець лише пове�
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `tick` → ТО `move(pix, facing)` — Pix не зупиняється.
 - КОЛИ `input(dir)` → ТО `face(pix, dir)`.
+- Arcade: КОЛИ `custom: «Pix задовго впирається у стіну»` → ТО `custom: «зменшити швидкість і множник комбо»`.
 - КОЛИ `contact(pix, egg)` → ТО `disappear(egg)`, `grow(tail, 1)`, `custom: «яйце вилуплюється в каченя в кінці хвоста»`.
 - КОЛИ `tick` → ТО `custom: «каченята повторюють шлях Pix клітина за клітиною»`.
 - КОЛИ `enter(pix, goal_circle)` → ЯКЩО `count(tail, >, 0)` → ТО `custom: «каченята з хвоста лишаються в колі»` (`+effect:deliver`), `score(+)`, `combo(+1)`.
 - КОЛИ `all_on(duckling, goal_circle)` → ТО `unlock(gate)`.
 - КОЛИ `enter(pix, gate)` → ТО `next_level`, `camera(zoom_in)` — наступний рівень усередині поточного.
 - КОЛИ `contact(pix, tail)` → ТО `block` — крізь каченят не пройти.
-- КОЛИ `no_moves(pix)` → ТО `game_over` — хвіст замкнув кота.
+- Arcade: КОЛИ `no_moves(pix)` → ТО `custom: «втратити швидкість і знизити множник комбо»`.
 - КОЛИ `contact(pix, enemy)` → ЯКЩО `not state(pix, fever)` → ТО `custom: «каченята хвоста втрачено»`, `reset_combo`, `multiplier(-1)`.
 - КОЛИ `contact(pix, enemy)` → ЯКЩО `state(pix, fever)` → ТО `disappear(enemy)`, `score(+)`.
 - КОЛИ `counter(combo, >=, n)` → ТО `set_state(pix, fever)`, `speed(pix, max)`, `flash`.
 - КОЛИ `counter(combo, >=, k)` → ТО `speed(pix, +1)` — що довша серія, то швидший кіт.
 - КОЛИ `custom: «помилка: втрачено хвіст»` → ТО `clear_state(pix, fever)`; після багатьох помилок повернути Fever майже неможливо.
 - КОЛИ `tick` → ТО `custom: «ворог іде своїм фіксованим маршрутом»`.
-- КОЛИ `enter(pix, portal)` → ТО `teleport(pix, paired_portal)` (?).
+- КОЛИ `enter(pix, portal)` → ТО `teleport(pix, paired_portal)`.
 - КОЛИ `counter(time_left, ==, 0)` → ТО `game_over`, `camera(zoom_out)`, `window(end-screen)`.
 - Laboratory: КОЛИ `input(dir)` → ЯКЩО `state(blob, stopped)` → ТО `slide(blob, dir)`, `counter(moves, +1)`.
 - Laboratory: КОЛИ `contact(blob, bubble)` → ТО `attach(bubble, tail)`.
@@ -85,7 +86,7 @@ Pix рухається безперервно, гравець лише пове�
 - Arena: КОЛИ `input(fire)` → ЯКЩО `has(pix, egg)` → ТО `spawn(egg_shot)`, `take(pix, egg)`.
 - Arena: КОЛИ `contact(egg_shot, rival)` → ТО `custom: «суперника вибито з раунду»`; ривок (`input(dash)`) у суперника — так само.
 - Arena: КОЛИ `count(players_alive, ==, 1)` → ТО `win` для останнього.
-- Перемога: Arcade — рекорд очок; Laboratory — рівень за мінімум ходів; Nostalgia — квота; Arena — останній уцілілий. Поразка: таймер (Arcade) або пастка хвостом.
+- Перемога: Arcade — рекорд очок; Laboratory — рівень за мінімум ходів; Nostalgia — квота; Arena — останній уцілілий. Поразка: таймер (Arcade) або пастка хвостом (Nostalgia).
 
 ## Керування і ввід
 - Лише чотири напрямки (d-pad чи стік): напрямок застосовується на клітинах, зупинитися не можна (Arcade/Nostalgia).
@@ -150,8 +151,6 @@ Pix рухається безперервно, гравець лише пове�
 
 ## Непевне
 - (?) Скільки каченят приймає одне коло й чи здаються вони по одному з хвоста чи всі разом.
-- (?) Що буває, коли Pix біжить у стіну в Arcade: зупинка, розворот чи помилка з втратою комбо.
 - (?) Тривалість таймера Arcade, поріг комбо для Fever, значення очок і множників.
-- (?) Портали — лише зі скриншотів одного огляду.
 - (?) Steam пише «70 рівнів» — імовірно про Nostalgia; Laboratory за оглядом має 100.
 - (?) Arena: Steam згадує «до чотирьох PixBots» — чи це боти-суперники, чи назва персонажів; один огляд каже, що Arena була лише на PS4 на старті.

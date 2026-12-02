@@ -24,7 +24,7 @@ links:
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=bomberman+blast+wii+8+player+gameplay", note: "пошук; Blast"}
 stage: v1
 coverage: 60
-mechanics: [move-4dir, bomb-fuse, blast-wave, destructible-blocks, hidden-under-block, in-round-upgrades, item-pickup, touch-death, ai-opponent, realtime-ai, online-multiplayer, rating-system, field-scaling, match-setup, avatar-picker, in-game-editor, editor-palette, rule-variants, shop-catalog, round-currency, tutorial-window, score-records, leaderboard, destroy-all-enemies, reach-exit, keyboard-controls, +shared-field-versus, +rideable-mount, +mount-absorbs-hit, +player-count-scales-arena, +powerup-manager, +motion-activated-item, +shrinking-arena]
+mechanics: [move-4dir, bomb-fuse, blast-wave, destructible-blocks, hidden-under-block, in-round-upgrades, item-pickup, touch-death, ai-opponent, realtime-ai, online-multiplayer, rating-system, field-scaling, match-setup, avatar-picker, in-game-editor, editor-palette, rule-variants, shop-catalog, round-currency, tutorial-window, score-records, leaderboard, destroy-all-enemies, reach-exit, keyboard-controls, +shared-field-versus, +rideable-mount, +mount-absorbs-hit, +powerup-manager, +motion-activated-item, +shrinking-arena]
 proposes: ["+effect:mount", "+effect:dismount", "+cond:riding", "+card:rideable-mount", "+card:mount-absorbs-hit", "+card:player-count-scales-arena", "+card:powerup-manager", "+card:motion-activated-item", "+feature:emotes", "+feature:crossplay"]
 author: opus
 date: 2026-11-09
@@ -37,7 +37,7 @@ date: 2026-11-09
 
 ## Поле і час
 - Арена = один екран сітки з колонами й цеглою, як у базовій грі; real-time.
-- Saturn: понад 8 гравців → широка арена, персонажі й блоки дрібніші (масштаб поля залежить від кількості гравців).
+- Saturn: у налаштуваннях обирають Normal (до 8 учасників) або Wide (до 10, персонажі й блоки дрібніші).
 - Atomic: арена і щільність цегли задаються схемою (файл `.sch`); стартові позиції — кольори 0–9.
 - Blast: 10 арен (WiiWare) / 12 (retail).
 - Dyna Blaster: поле і рівні PC Engine-оригіналу (8 світів по 8 етапів), зміни портів не задокументовано (?).
@@ -52,19 +52,19 @@ date: 2026-11-09
 | Динозавр-маунт (Saturn) | ally | розмір: малюк / підліток / дорослий | несе гравця; витримує 1 удар замість вершника |
 | Зарф (Saturn, story) | object | — | стовп з червоною кулею; знищити всі — відкриється вихід |
 | Вихід | static | — | після всіх зарфів → наступний рівень |
-| Ракета (Blast) | pickup | — | дає політ (?) |
-| Щит (Blast) | pickup | — | захист (?) |
+| Ракета (Blast) | pickup | — | за жестом підкидає вгору, щоб уникнути вибуху |
+| Щит (Blast) | pickup | — | захищає від вибухів, поки гравець трясе пульт |
 | Предмет на трусіння (Blast) | pickup | — | активується трусінням Wii Remote |
 | Самоцвіт (Blast retail) | pickup | — | валюта для покупки Hearts / Fire Up / Bomb Up / Speed Up |
 | Bomb Spooge / Power Glove (Atomic) | pickup | — | приклади підсилень, конфлікт яких задає схема |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - Бомба, вибух, руйнування, базові підсилення — як у `bomberman`; вибування, трофеї, нічия — як у `bomberman-battle-mode`.
-- Saturn: КОЛИ `game_start` → ЯКЩО `count(players, >, 8)` → ТО `custom: «широка арена, дрібніші клітини, частина підсилень і динозаври вимкнені»`.
+- Saturn: КОЛИ `game_start` → ЯКЩО `custom: «у налаштуваннях вибрано Wide»` → ТО `custom: «широка арена, дрібніші клітини, частина підсилень і динозаври вимкнені»`.
 - Saturn: КОЛИ `contact(blast, soft_block)` → ЯКЩО `custom: «у блоці яйце»` → ТО `disappear_b`, `spawn(egg)`.
 - Saturn: КОЛИ `contact(player, egg)` → ЯКЩО `custom: «гравець пішки»` → ТО `spawn(dino)`, `custom: «гравець сідає верхи»` (`+effect:mount`).
 - Saturn battle: КОЛИ `contact(player, egg)` → ЯКЩО `custom: «гравець верхи»` (`+cond:riding`) → ТО `grow(dino, 1)` (малюк → підліток → дорослий).
-- Saturn story: КОЛИ `picked(player, power_up)` → ТО `counter(dino_meter, +1)`; КОЛИ `counter(dino_meter, ==, full)` → ТО `grow(dino, 1)`.
+- Saturn story: КОЛИ `custom: «вершник заробив очки»` → ТО `custom: «наповнити шкалу росту динозавра»`; КОЛИ `counter(dino_meter, ==, full)` → ТО `grow(dino, 1)`.
 - Saturn: КОЛИ `contact(blast, player)` → ЯКЩО `custom: «гравець верхи»` → ТО `custom: «динозавр гине, вершник цілий»`; інакше — вибування.
 - Saturn: КОЛИ `input(dismount)` → ЯКЩО `custom: «гравець верхи»` → ТО `custom: «злізти з динозавра»` (`+effect:dismount`).
 - Saturn story: КОЛИ `all_gone(zarf)` → ТО `custom: «вихід відкрито»`; КОЛИ `contact(player, exit)` → ТО `next_level`.
@@ -72,9 +72,9 @@ date: 2026-11-09
 - Atomic: КОЛИ `game_start` → ТО `custom: «цегла за DENSITY схеми, гравці на стартах кольорів 0–9»`.
 - Atomic: КОЛИ `game_start` → ТО `custom: «набір підсилень, частота і руйнованість — за Powerup Manager»`.
 - Atomic: КОЛИ `picked(player, item_a)` → ЯКЩО `has(player, item_b)` → ТО `custom: «розвʼязати конфлікт за правилом схеми (Bomb Spooge vs Power Glove)»`.
-- Blast: КОЛИ `input(shake)` → ЯКЩО `has(player, motion_item)` → ТО `custom: «активувати предмет»`.
-- Blast: КОЛИ `contact(player, rocket)` → ТО `pickup`, `custom: «політ над полем»` (?).
-- Blast: КОЛИ `contact(player, shield)` → ТО `set_state(player, shield)` (?).
+- Blast: КОЛИ `input(shake)` → ЯКЩО `has(player, motion_item)` → ТО `custom: «Bomb Change маскує гравця під бомбу, Rocket підкидає над вибухом, Shield блокує вибухи, доки гравець трясе пульт»`.
+- Blast: КОЛИ `contact(player, rocket)` → ТО `pickup(player, rocket)`.
+- Blast: КОЛИ `contact(player, shield)` → ТО `pickup(player, shield)`.
 - Blast retail: КОЛИ `contact(player, gem)` → ТО `currency(+1)`; КОЛИ `input(buy)` → ЯКЩО `has(player, gems)` → ТО `take(player, gems)`, `give(player, upgrade)`.
 - Blast online: КОЛИ `game_over` → ТО `custom: «оновити світовий рейтинг»`.
 - Перемога: останній вижилий (battle) · вихід після зарфів (Saturn story) · найкращий час (Saturn Master) · Поразка: вибування · Рахунок: трофеї, рейтинг Blast, таблиця часу Master.
@@ -97,7 +97,7 @@ date: 2026-11-09
 - `game-screen`; HUD — `player-portraits` (?); `end-screen` раунду.
 
 ## Фічі поза полем
-- `local-multiplayer` 5 / 10 / 8 · `online-multiplayer` (NetLink 4; Blast 8 зі світовим рейтингом) · `ai-opponent-levels` (CPU).
+- `local-multiplayer` 5 / 10 / 8 · `online-multiplayer` (NetLink 4; Blast 8 зі світовим рейтингом) · `ai-opponent-levels` (Saturn: у Wide до девʼяти суперників, зокрема CPU; параметр Computer Level задає їхню силу).
 - `+feature:crossplay` — retail- і WiiWare-версії Blast грають разом онлайн.
 - `+feature:emotes` — «appeal motions» у Blast: 10 (WiiWare) / 20 (retail).
 - `level-editor` + `custom-rules` — Atomic: схеми `.sch` і Powerup Manager.
@@ -109,10 +109,10 @@ date: 2026-11-09
 - PC Engine Bomberman (1990) — battle до 5 через мультитап, лише Bomb і Fire, Skull Mode (див. `bomberman-battle-mode`); Dyna Blaster — його європейські порти під іншою назвою (ім'я «Bomberman» уникали через асоціацію з терактами).
 - Atomic Bomberman зібрано на коді Super Bomberman 3 за ліцензією Hudson.
 - Маунти: Louie (кенгуру) у пізніших частинах (?) — той самий принцип «маунт = зайве життя».
-- **Осі варіацій:** гравців на полі 4 / 5 / 8 / 10 / 64 · масштаб поля фіксований / залежить від кількості гравців · правила підсилень зашиті / у файлі схеми · маунт: нема / динозавр, що росте · ввід: кнопки / жест (трусіння).
+- **Осі варіацій:** гравців на полі 4 / 5 / 8 / 10 / 64 · розмір поля фіксований / обирається під час налаштування матчу · правила підсилень зашиті / у файлі схеми · маунт: нема / динозавр, що росте · ввід: кнопки / жест (трусіння).
 
 ## Цікавинки для курсу
-- Арена, що масштабується від кількості гравців (понад 8 → ширше поле, менше підсилень) — 🌳: параметри поля від налаштувань матчу.
+- Вибір арени обмежує кількість учасників (Normal — до 8, Wide — до 10) — 🌳: параметри поля від налаштувань матчу.
 - Маунт як зайвий удар + ріст від яєць — ☘️: стан «верхи», ефект поглинає шкоду.
 - Схема арени й «менеджер підсилень» у текстовому файлі — 🥉: правила й контент як дані, конфлікти предметів.
 - Одна розкладка клавіатури — один гравець: кілька гравців на одній клавіатурі — ☘️.
@@ -124,7 +124,6 @@ date: 2026-11-09
   - `+shared-field-versus`, `+shrinking-arena` — уже запропоновані в `blockade` / `bomberman`; підтверджую.
   - `+rideable-mount` «Осідлати маунта» · entities/state · ☘️.
   - `+mount-absorbs-hit` «Маунт приймає удар замість вершника» · entities/state · ☘️.
-  - `+player-count-scales-arena` «Розмір арени від кількості гравців» · levels/format · 🌳 · слот {threshold: 8}.
   - `+powerup-manager` «Таблиця підсилень: частота, руйнованість, конфлікти» · game-logic/constraints · 🥉.
   - `+motion-activated-item` «Предмет вмикається жестом/рухом контролера» · interface/input · 🌳.
 
@@ -133,7 +132,7 @@ date: 2026-11-09
 - `+cond:riding` — гравець зараз верхи.
 - `+feature:emotes` — жести/репліки в мультиплеєрі (appeal motions).
 - `+feature:crossplay` — різні видання/платформи в одному матчі.
-- `+card:rideable-mount`, `+card:mount-absorbs-hit`, `+card:player-count-scales-arena`, `+card:powerup-manager`, `+card:motion-activated-item` — див. «Мапу на каталог».
+- `+card:rideable-mount`, `+card:mount-absorbs-hit`, `+card:powerup-manager`, `+card:motion-activated-item` — див. «Мапу на каталог».
 
 ## Джерела
 - ⭐ [Wikipedia: Saturn Bomberman](https://en.wikipedia.org/wiki/Saturn_Bomberman) — 10 гравців, мультитапи, широка арена понад 8, динозаври (3 розміри, 1 удар), Zarf, Master mode, NetLink, дати.
@@ -143,9 +142,7 @@ date: 2026-11-09
 - [Wikipedia: Dynablaster](https://en.wikipedia.org/wiki/Dynablaster) — неоднозначність назви.
 
 ## Непевне
-- (?) Які саме предмети Blast активуються трусінням; що дає ракета (політ над стінами?) і щит (скільки ударів).
 - (?) Повний список підсилень Saturn і Atomic (kick, punch, хвороби-черепи) — у відкритих статтях не перелічено.
 - (?) Чи має Dyna Blaster відмінні від PC Engine рівні/правила; паролі.
-- (?) Чи можна заповнити CPU усі 10 слотів Saturn і як налаштовується сила CPU.
 - (?) Рік у черзі «1991» — за Wikipedia порти Dyna Blaster вийшли у 1992 (Франція — січень 1992).
 - (?) Louie як маунт пізніших частин — з памʼяті, не перевірено.

@@ -1,6 +1,7 @@
 ---
 title: Xiangqi (Сянці, китайські шахи)
 slug: xiangqi
+aka: [Chinese Chess, Сянці]
 family: chess-abstract
 also: []
 klass: figure
@@ -16,8 +17,8 @@ platforms: [board, web, mobile, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Xiangqi", best: true, note: "дошка, усі фігури з блокуваннями, літаючий генерал, заборона вічного шаху/переслідування, нотації, варіанти"}
   - {kind: play, url: "https://www.xiangqi.com/how-to-play-xiangqi", note: "Xiangqi.com: правила для новачка, задачі, AI-аналіз, ліміти повторень"}
-  - {kind: other, url: "https://boardgamegeek.com/geeksearch.php?action=search&q=xiangqi", note: "пошук BGG"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=xiangqi+chinese+chess+rules", note: "пошук; правила"}
+  - {kind: official, url: "https://www.wxf-xiangqi.org/images/wxf-rules/2018_World_XiangQi_Rules_English2018.pdf", note: "регламент WXF 2018"}
+  - {kind: other, url: "https://github.com/official-pikafish/Pikafish", note: "сирці й документація Pikafish"}
 stage: v1
 coverage: 70
 mechanics: [piece-move-patterns, piece-capture, legal-move-highlight, no-move-into-check, check-stalemate, checkmate, hot-seat, turn-enforcement, move-timer, ai-opponent, ai-minimax, cell-click, hover-highlight, drag-drop-piece, game-screen, main-menu, end-screen, help-window, settings-window, theme-select, replay, state-as-data, sound-warnings, +palace-zone, +blockable-leap, +screen-capture, +facing-kings, +perpetual-ban, +repetition-draw, +move-notation, +handicap-setup, +engine-analysis]
@@ -64,8 +65,9 @@ date: 2026-11-02
 - КОЛИ `trigger:check(side)` → ТО `custom: «оголосити шах»` (`+effect:announce`).
 - КОЛИ `turn_start(side)` → ЯКЩО `in_check(side)` і `no_moves(side)` → ТО `lose` (мат).
 - КОЛИ `turn_start(side)` → ЯКЩО `not in_check(side)` і `no_moves(side)` → ТО `lose` (пат — теж поразка).
-- КОЛИ `trigger:repetition` → ЯКЩО одна сторона кожним ходом шахує (вічний шах) → ТО `lose` тій стороні.
-- КОЛИ `trigger:repetition` → ЯКЩО одна сторона кожним ходом переслідує незахищену фігуру (не генерала й не солдата) → ТО `lose` тій стороні; обопільні вічні дії → `draw`; кількість повторень залежить від регламенту (Asian / Chinese / клубні правила).
+- WXF: КОЛИ `trigger:repetition` → ЯКЩО `custom: «сторона відмовилася змінити заборонені повторні ходи після попередження арбітра»` → ТО `lose`.
+- WXF: КОЛИ `trigger:repetition` → ЯКЩО `custom: «позиція повторилася чотири рази, заборонених ходів нема й обидві сторони продовжують повторення»` → ТО `draw`.
+- За §3.1.C арбітр попереджає після триразового повторення заборонених ходів. За §3.1.H при вічному шаху проти вічного переслідування хід має змінити той, хто шахує. Переслідування може стосуватися й солдата, який перейшов річку.
 - Нічия: згода, жодна сторона не має атакувальних фігур, повторення без порушень, ліміт ходів без взять (на сайтах).
 - Перемога: мат або пат супернику, порушення ним заборони вічного шаху/переслідування, час · Поразка: те саме навпаки · Рахунок: 1 / ½ / 0.
 
@@ -82,6 +84,7 @@ date: 2026-11-02
 - Переходи: main-menu → (пошук суперника) game-screen → end-screen → analysis-board / game-screen.
 
 ## Фічі поза полем
+- Pikafish — відкритий UCI-рушій для аналізу позицій сянці.
 - `online-multiplayer`, `rating`, `turn-timer` (бліц 5–10 хв), `ai-opponent-levels`, `engine-analysis` після партії (Xiangqi.com).
 - `puzzle-bank` — задачі на мат в 1, 2…; `tutorial`.
 - `handicap` — сильніший гравець знімає колісницю/гармату/коня або слабшому дають додаткові ходи.
@@ -133,11 +136,10 @@ date: 2026-11-02
 ## Джерела
 - ⭐ [Wikipedia: Xiangqi](https://en.wikipedia.org/wiki/Xiangqi) — дошка, палац, річка, усі фігури з блокуваннями, літаючий генерал, пат = поразка, вічний шах і переслідування, цінність фігур, гандикапи, нотації, варіанти, компʼютерна гра.
 - [Xiangqi.com: How to play](https://www.xiangqi.com/how-to-play-xiangqi) — правила для новачка, задачі, AI-аналіз, ліміт повторень шаху/переслідування (3 рази).
-- [BGG: пошук](https://boardgamegeek.com/geeksearch.php?action=search&q=xiangqi) — пошукова сторінка (не відкривав).
-- YouTube: пошук «xiangqi chinese chess rules».
+- [World Xiangqi Rules](https://www.wxf-xiangqi.org/images/wxf-rules/2018_World_XiangQi_Rules_English2018.pdf) — умови перемоги, повторення й переслідування.
+- [Pikafish](https://github.com/official-pikafish/Pikafish) — рушій сянці.
 
 ## Непевне
 - (?) `year: 1000` — умовний (сучасна форма зазвичай датується династією Сун); дату не перевіряв.
-- (?) Точна кількість повторень для вічного шаху/переслідування відрізняється між Asian rules, китайськими правилами й сайтами — деталі регламенту не прочитані.
+- (?) Точна кількість повторень для вічного шаху/переслідування відрізняється між Asian rules, китайськими правилами й сайтами — тут перевірено міжнародний регламент WXF 2018; відмінності інших регламентів не звірено.
 - (?) Набори фігур «західні піктограми» й перевертання дошки — типові для сайтів, на конкретному сайті не перевірено.
-- (?) Сучасні двигуни (Pikafish тощо) — у прочитаній частині статті не згадані.

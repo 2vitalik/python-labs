@@ -17,9 +17,9 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Concentration_(card_game)", best: true, note: "правила, варіанти (Zebra, One Flip, Spaghetti, Pexeso), соло-рахунок, оптимальна стратегія, ≈41.6 ходу"}
   - {kind: wiki, url: "https://de.wikipedia.org/wiki/Memory_(Spiel)", note: "Ravensburger Memory 1959, 33 пари, турнірні правила, торгова марка, цифрові версії"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Concentration_(game_show)", note: "телегра: дошка 30/25, приз за пару, wild card, TAKE/Forfeit, ребус під картками"}
-  - {kind: other, url: "https://arxiv.org/abs/2103.08264", note: "Chazottes et al.: Concentration як фізична модель (спін-фліп динаміка)"}
+  - {kind: official, url: "https://www.hasbro.com/common/instruct/Memory_Original_Collector%27s_Tin_2006.pdf", note: "правила Original Memory: підготовка, збіг, промах, соло"}
   - {kind: other, url: "https://doi.org/10.4169%2Famer.math.monthly.120.09.787", note: "Velleman & Warrington: What to Expect in a Game of Memory"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=memory+pairs", note: "пошук; цифрові версії"}
+  - {kind: official, url: "https://www.nintendo.com/us/store/products/memory-the-original-matching-game-from-ravensburger-switch/", note: "версія Switch: набори карт, до шести учасників, Adventure"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=memory+matching+pairs+game+tutorial+code", note: "пошук; приклади реалізації"}
 stage: v1
 coverage: 85
@@ -60,7 +60,7 @@ date: 2026-11-02
 - Варіант Zebra: пара = той самий ранг, протилежний колір; Two Decks: пара = ідентичні карти; MemoCards: трійки замість пар.
 - Варіант «карти рухаються» (деякі компʼютерні версії): КОЛИ `after(mismatch)` → ТО `swap`/перемішати частину закритих карт — памʼять частково знецінюється.
 - КОЛИ `all_gone(down)` → ТО `win` (соло) / `custom: «перемагає той, у кого більше пар; нічия можлива»`.
-- Рахунок соло: кількість ходів (або промахів) і час; оптимальна гра з ідеальною памʼяттю — ≈0.8·n ходів (52 карти → ≈41.6).
+- Рахунок соло: кількість ходів (або промахів) і час; для випадково перемішаних n пар та оптимальної гри з ідеальною памʼяттю очікуване число ходів асимптотично дорівнює (3 − 2 ln 2)·n, тобто близько 1,61 ходу на пару для великих колод.
 - Телегра Concentration: знайдена пара дає приз і відкриває частину ребуса; розгадав ребус — виграв накопичене.
 
 ## Керування і ввід
@@ -120,8 +120,10 @@ date: 2026-11-02
 - ⭐ [Wikipedia: Concentration (card game)](https://en.wikipedia.org/wiki/Concentration_(card_game)) — розкладка, хід, пара → ще хід, варіанти (Any Color, One Flip, Zebra, Two Decks, Spaghetti, Pexeso), соло-рахунок, стратегія, ≈41.6 ходу.
 - [Wikipedia DE: Memory (Spiel)](https://de.wikipedia.org/wiki/Memory_(Spiel)) — Ravensburger 1959, William Hurter, 33 пари, турніри (32 пари), цифрові «Pairs» на секундомір і ходи, PS4/PS5.
 - [Wikipedia: Concentration (game show)](https://en.wikipedia.org/wiki/Concentration_(game_show)) — дошка 30/25, спецкарти, ребус.
-- [Velleman & Warrington (2013)](https://doi.org/10.4169%2Famer.math.monthly.120.09.787) · [Chazottes et al. (arXiv)](https://arxiv.org/abs/2103.08264) — математика гри (лінки з Wikipedia).
-- Steam / YouTube — пошукові лінки.
+- [Velleman & Warrington (2013)](https://doi.org/10.4169%2Famer.math.monthly.120.09.787) — очікувана тривалість оптимальної соло-гри.
+- [Hasbro: Original Memory](https://www.hasbro.com/common/instruct/Memory_Original_Collector%27s_Tin_2006.pdf) — правила видання на 36 пар.
+- [Цифрова Memory для Switch](https://www.nintendo.com/us/store/products/memory-the-original-matching-game-from-ravensburger-switch/) — режими й правила підбору пар.
+- YouTube — пошук прикладів реалізації.
 
 ## Непевне
 - (?) Типова пауза показу (0.5–1.5 с) і «клік — пропустити паузу» — з досвіду цифрових версій, не з джерела.

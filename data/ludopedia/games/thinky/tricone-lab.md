@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://thegemsbok.com/art-reviews-and-articles/mid-week-mission-tricone-lab-partickhill-games", note: "стаття: лінія між каталізатором і елементом, анти-каталізатори, заряджені ділянки, «mobility markers», статистика рівнів"}
   - {kind: other, url: "https://steamcommunity.com/app/392610/reviews/?browsefilter=toprated&filterLanguage=english", note: "відгуки: 23 мапи по 3–5 рівнів, заряди ±, кнопка Describe, ламання стінки нейтралізує заряд"}
   - {kind: other, url: "https://steamcommunity.com/sharedfiles/filedetails/?id=2749451694", note: "Steam-гайд: відеопроходження всіх рівнів"}
-  - {kind: other, url: "https://steamcommunity.com/app/392610/positivereviews/?browsefilter=toprated", note: "Розбори рецептів та інструментів гравцями"}
+  - {kind: other, url: "https://medal.tv/games/tricone-lab", note: "сторінка гри з трейлером і п’ятьма знімками екрана"}
 stage: v1
 coverage: 40
 mechanics: [drag-drop-piece, path-drawing, destructible-blocks, connectivity-check, undo-redo, redo, restart-level, level-select, level-unlock, in-game-editor, editor-palette, editor-erase, editor-playtest, level-exchange, save-progress, +catalyst-recipe, +compartment-graph, +charge-zone-decompose, +anti-catalyst-grab, +mobility-markers, +cloner-element, +describe-button]

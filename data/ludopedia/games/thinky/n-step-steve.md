@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://docs.google.com/document/d/1dBC86RS_ULQSViPUuvWlQOZDTIY0S4CTEjcXWr6kYLk/edit?usp=sharing", note: "FAQ автора: сиквел 5 Step Steve, чому дві частини, дати"}
   - {kind: other, url: "https://www.bontegames.com/2020/12/n-step-steve-part-1-browser.html", note: "Bart Bonte; ~100 коментарів-підказок по кімнатах (рожеві прапорці, «higher number wins», лід, конвеєри)"}
   - {kind: itch, url: "https://epicpikaguy.itch.io/5-step-steve", note: "попередник 5 Step Steve (джем-версія, 2019)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=N+Step+Steve+walkthrough", note: "пошук; проходження"}
+  - {kind: other, url: "https://thinkygames.com/games/n-step-steve-part-1/", note: "Part 1: зображення гри та перехід до видання автора"}
 stage: v1
 coverage: 50
 mechanics: [move-4dir, move-by-input, keyboard-controls, push-object, checkpoint, respawn, player-death, touch-death, inertia-slide, carrier-platform, floor-types, item-pickup, collect-all, teleport, teleport-pair, map-window, undo-redo, undo-unlimited, restart-level, in-game-editor, state-string, level-exchange, save-autosave, save-progress, settings-window, controls-remap, pause-menu, main-menu, confirm-dialog, game-screen, +step-budget-refill, +sync-avatars, +multi-checkpoint-respawn, +corpse-blocker, +pushable-checkpoint, +duplicator-clone, +flip-screen-rooms, +quota-gate, +optional-collectibles, +collectible-secrets]
@@ -36,7 +36,7 @@ date: 2026-11-19
 Кіт-дослідник Стів рятує розкиданих по планеті кошенят. Світ складено з кімнат-екранів, і в кожній лічильник кроків: наступив на прапорець з k крапками — лічильник став k; не встиг до наступного прапорця — Стів гине, а його тіло лишається на полі як штовхана річ. Рожеві прапорці — точки відродження; якщо кілька таких «засвічено» одночасно, після смерті відроджується кілька Стівів, і всі вони ходять синхронно. Камені штовхають прапорці, тіла й інші камені; лід, конвеєри, шипи, клонери й статуї множать комбінації. Сиквел 5 Step Steve (2019), автор Ethan Clark (EPICPIKAGUY); Part 1 — грудень 2020, Part 2 — грудень 2022.
 
 ## Поле і час
-- Кімната — квадратна сітка 16×16 (з даних гри); кімнати мають координати (x, y) і стикуються краями: Стів, що вийшов за край, опиняється в сусідній кімнаті (`+flip-screen-rooms`).
+- Кімната — квадратна сітка (для Part 1 у виписці з даних наведено 16×16); кімнати мають координати (x, y) і стикуються краями: Стів, що вийшов за край, опиняється в сусідній кімнаті (`+flip-screen-rooms`).
 - Шари: підлога (порожньо, стіна, лід, конвеєр, шипи, клонер, бар'єр) · сутності (Стіви, тіла, камені, прапорці, статуї, зірки) · «гнучкі» обʼєкти поза логікою (таблички, телепорти).
 - Хід = один крок; усі живі Стіви крокують одночасно в одному напрямку; лічильник кроків спільний.
 - Part 1: 9 кошенят, коза-секрет, 16 зірок (з даних кімнат). Part 2 — «значно більша», з червоточинами, криптидами й редактором.
@@ -71,7 +71,7 @@ date: 2026-11-19
 - КОЛИ `enter(steve, flag)` → ТО `set_value(steps, pips)` — лічильник = кількість крапок.
 - КОЛИ `enter(steve, flag)` → ЯКЩО `custom: «Стіви стоять на кількох прапорцях»` → ТО `custom: «береться більше число»`.
 - КОЛИ `enter(steve, pink_flag)` → ТО `checkpoint`, `set_state(pink_flag, lit)`; `custom: «засвічуються рожеві прапорці, на яких Стіви стоять разом; новий дотик перезаписує набір»` (?).
-- КОЛИ `counter(steps, ==, 0)` → ЯКЩО `not cell(steve_cell, flag)` → ТО `transform(steve, corpse)` (усі живі Стіви).
+- КОЛИ `custom: «запас кроків вичерпано; точний момент загибелі (?)»` → ЯКЩО `not cell(steve_cell, flag)` → ТО `transform(steve, corpse)` (усі живі Стіви).
 - КОЛИ `enter(steve, spikes)` → ТО `transform(steve, corpse)`.
 - КОЛИ `input(dir)` → ЯКЩО `count(live_steve, ==, 0)` → ТО `respawn(steve, кожен засвічений рожевий прапорець)` («Move again to restart»).
 - КОЛИ `enter(x, ice)` → ТО `slide(x, dir)`.
@@ -96,7 +96,7 @@ date: 2026-11-19
 ## Вікна, меню, HUD
 - `main-menu`: «Press any key to start!»; `confirm-dialog` «Start a new game?».
 - `dialogue-window`: вступна історія (катастрофа корабля, кошенята в капсулах), репліка кожного врятованого кошеняти, таблички в кімнатах.
-- `game-screen`: кімната на весь екран; лічильник кроків показано крапками на Стіві/прапорці (?).
+- `game-screen`: кімната на весь екран; у Part 1 поточний запас кроків видно вгорі ліворуч; крапки на прапорці показують, скільки кроків він відновить. Чи є також індикатор на самому Стіві (?).
 - `map-window`: сітка відкритих кімнат, бази-телепорти, лічильники «Collected Stars», «Rescued Kittens», «Rescued Goats»; Part 2 — трекер криптидів.
 - `pause-menu`: Resume · Restart Room · Settings · Credits (?).
 - `settings-window`: Audio (Music), Video (Post Processing), Gameplay (Hold to Undo), Remap Keys, Restore to Defaults.
@@ -142,9 +142,11 @@ date: 2026-11-19
 - [FAQ автора (Google Docs)](https://docs.google.com/document/d/1dBC86RS_ULQSViPUuvWlQOZDTIY0S4CTEjcXWr6kYLk/edit?usp=sharing) — сиквел 5 Step Steve, поділ на дві частини, Part 2 — грудень 2022.
 - [bontegames: n step steve part 1](https://www.bontegames.com/2020/12/n-step-steve-part-1-browser.html) — підказки гравців: «When cats are on two different flags, the higher number wins», «Sliding over flag = recharge», рожеві прапорці множать Стівів, «Split the cat», зелені стрілки.
 - [itch.io: 5 Step Steve (jam)](https://epicpikaguy.itch.io/5-step-steve) — «only move 5 steps between checkpoints», клік по прапорцю — чит-телепорт.
+- [Thinky Games: N Step Steve Part 1](https://thinkygames.com/games/n-step-steve-part-1/) — зображення гри й посилання на видання автора.
 - Збірки обох частин (SDL/Emscripten, `index.data`): каталог тайлів (лід, конвеєри, шипи, клонери, бар'єр, прапорці 1–9, зламаний, камінь, статуя), кімнати 16×16, тексти табличок, меню й налаштувань, реплики кошенят, замки з кількістю зірок/кошенят.
 
 ## Непевне
+- (?) Гравець Part 2 наводить 15×15; чи рахував він рамку кімнати та чи обидві частини мають однаковий формат, не встановлено.
 - (?) Статуя: табличка «Don't look at the statues!» і підказки гравців («turn the other cat into a rock») — схоже, статуя камʼянить Стіва, на якого «дивиться»; точне правило не перевірено.
 - (?) Клонер: напрям, куди виходять копії, і що копії зберігають напрям — з коментарів, не з правил.
 - (?) Бар'єр і зламаний прапорець — поведінка не знайдена.

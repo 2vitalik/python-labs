@@ -15,10 +15,10 @@ axes:
 year: 1984
 platforms: [arcade, Famicom, MSX, PC Engine, FM-7, X1, Game Boy, Windows, Virtual Console, Arcade Archives, mobile]
 links:
-  - {kind: wiki, url: "https://en.wikipedia.org/wiki/The_Tower_of_Druaga", best: true, note: "60 поверхів, ключ і двері, прихований скарб на кожному поверсі, меч і щит, Will-o-Wisps за затримку, кирка/чоботи/свічка"}
+  - {kind: wiki, url: "https://en.wikipedia.org/wiki/The_Tower_of_Druaga", best: true, note: "60 поверхів, ключ і двері, приховані скарби, меч і щит, Will-o-Wisps за затримку, кирка/чоботи/свічка"}
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/ドルアーガの塔", note: "JA: детальна механіка — меч-утримання, щит, HP-обміни, умови скарбів, таймер 20000 → червоний 60, ZAP, 59-й поверх з приманками, рахунок, продовження"}
   - {kind: strategywiki, url: "https://strategywiki.org/wiki/The_Tower_of_Druaga/Monsters", note: "монстри аркадної версії, вогники при червоному таймері (бачив у пошуку; агентам закрито)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Tower+of+Druaga+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://gamefaqs.gamespot.com/arcade/584193-the-tower-of-druaga/faqs/36829", note: "аркадна версія: предмети, умови появи та фінальні поверхи"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, impassable-cells, key-and-door, reach-exit, stairs-levels, maze-generation, hp-damage, melee-vs-ranged, projectile-shot, line-of-sight-attack, touch-death, player-death, item-pickup, inventory-items, destructible-blocks, timeout-punisher, time-bonus, event-points, extra-life-threshold, game-over-continue, level-select, sequential-levels, game-screen, +secret-condition-treasure, +shield-facing-block, +sword-drawn-state, +item-tier-replace, +reveal-invisible, +ghost-phase, +required-item-chain, +zap-demotion, +boss-fight, +decoy-boss-sequence, +limited-use-tool]
@@ -30,7 +30,7 @@ date: 2026-11-09
 # The Tower of Druaga — 60 поверхів-лабіринтів: ключ, двері й прихований скарб, що зʼявляється лише від таємної дії
 
 ## Суть
-Лицар Гільгамеш (Гіл) проходить 60 поверхів башти: на кожному — лабіринт, ключ, двері нагору й захована скриня зі скарбом. Скриня зʼявляється лише після таємної дії, своєї на кожному поверсі (вбити N певних ворогів, стати в певне місце, натиснути Start, посмикати важіль). Частина скарбів обовʼязкова: без них не вбити приманки й Друагу на 59-му, і гра стає непрохідною. Бій — не атака кнопкою, а «наїзд» з витягнутим мечем з обміном HP, а щит ловить закляття, лише якщо повернутий до них.
+Лицар Гільгамеш (Гіл) проходить 60 поверхів башти: на звичайному поверсі шукає ключ і двері нагору. На більшості поверхів також є прихована скриня. Скриня зʼявляється лише після таємної дії, своєї на кожному поверсі (вбити N певних ворогів, стати в певне місце, натиснути Start, посмикати важіль). Частина скарбів обовʼязкова: без них не вбити приманки й Друагу на 59-му, а ZAP повертає Гіла на нижчі поверхи, де можна зібрати пропущені предмети. Бій — не атака кнопкою, а «наїзд» з витягнутим мечем з обміном HP, а щит ловить закляття, лише якщо повернутий до них.
 
 ## Поле і час
 - Кожен поверх — прямокутний лабіринт на сітці коридорів із зовнішньою стіною; лабіринти випадкові на кожне проходження (EN-вікі), позиції ворогів на старті поверху — випадкові (JA-вікі).
@@ -44,7 +44,7 @@ date: 2026-11-09
 | Гільгамеш | player | HP, меч, щит, обладунок | рух 4 напрямки коридорами; меч витягнутий, поки затиснута кнопка |
 | Ключ | pickup | 100 очок | потрібен для дверей |
 | Двері | gate | — | з ключем — на наступний поверх |
-| Скриня зі скарбом | container | умова поверху | прихована; зʼявляється за таємною дією; дає предмет (деякі шкідливі) |
+| Скриня зі скарбом | container | умова поверху | прихована; зʼявляється за таємною дією; зазвичай дає предмет (деякі шкідливі); на 56-му порожня |
 | Стіна | static | внутрішня / зовнішня | внутрішню ламає кирка; зовнішню — ні |
 | Слайм | enemy | 1 удар | повзе лабіринтом; гине від одного проходу мечем |
 | Лицар | enemy | HP, кілька ударів | обмін ударами: кожен прохід мечем знімає HP обом |
@@ -79,8 +79,8 @@ date: 2026-11-09
 - КОЛИ `hp_zero(gil)` → ТО `lives(-1)`.
 - КОЛИ `contact(gil, key)` → ТО `pickup`, `score(100)`.
 - КОЛИ `contact(gil, door)` → ЯКЩО `has(gil, key)` → ТО `score(timer_left)` (якщо таймер не червонів), `next_level`; інакше `block`.
-- КОЛИ `custom: «виконано таємну умову поверху»` → ТО `spawn_at(treasure_box, start_point)`. Приклади умов: `counter(kills[type], ==, n)`; `reach(gil, cell)`; `input(start)`; `custom: «важіль у кожен бік N разів»`; `blocked(gil)` об нижню зовнішню стіну (11-й) чи об ліву й праву (16-й); блок закляття з витягнутим мечем.
-- КОЛИ `contact(gil, treasure_box)` → ТО `give(gil, item)`; ЯКЩО `has(gil, same_category)` → ТО `custom: «старший предмет заміняє молодший: зелений → червоний → синій»`.
+- КОЛИ `custom: «на поверсі є скриня та виконано її таємну умову»` → ТО `spawn_at(treasure_box, start_point)`. Приклади умов: `counter(kills[type], ==, n)`; `reach(gil, cell)`; `input(start)`; `custom: «важіль у кожен бік N разів»`; `blocked(gil)` об нижню зовнішню стіну (11-й) чи об ліву й праву (16-й); блок закляття з витягнутим мечем.
+- КОЛИ `contact(gil, treasure_box)` → ЯКЩО `custom: «скриня містить предмет»` → ТО `give(gil, item)`; ЯКЩО `has(gil, same_category)` → ТО `custom: «старший предмет заміняє молодший: зелений → червоний → синій»`.
 - КОЛИ `input(button)` → ЯКЩО `has(gil, mattock)` and `blocked(gil)` → ТО `set_cell(wall, floor)`, `counter(mattock_uses, -1)`; ЯКЩО `cell(wall, outer)` → ТО `block`, `take(gil, mattock)`.
 - КОЛИ `tick` → ЯКЩО `has(gil, candle)` → ТО `reveal(ghosts)`; інакше `hide(ghosts)`.
 - КОЛИ `counter(timer, ==, 0)` → ТО `custom: «таймер червоніє і йде від 60»`, `spawn_at(wisp, maze)` повторно, поки червоний (StrategyWiki).
@@ -141,7 +141,7 @@ date: 2026-11-09
   - `+limited-use-tool` «Інструмент на N використань» · entities/state · ☘️ (кирка).
 
 ## Пропозиції до словників
-- `+trigger:secret_met` — виконано таємну умову поверху (обгортка над різними тригерами).
+- `+trigger:secret_met` — на поверсі є скриня та виконано її таємну умову (обгортка над різними тригерами).
 - `+effect:zap` — скинути на інший рівень з конфіскацією предметів.
 - `+ui:timer-color-phase` — таймер, що змінює колір і сенс (очки → кара).
 - `+card:secret-condition-treasure`, `+card:shield-facing-block`, `+card:sword-drawn-state`, `+card:item-tier-replace`, `+card:required-item-chain`, `+card:zap-demotion`, `+card:decoy-boss-sequence`, `+card:limited-use-tool` — див. «Мапу на каталог».
@@ -150,7 +150,7 @@ date: 2026-11-09
 - ⭐ [Wikipedia: The Tower of Druaga](https://en.wikipedia.org/wiki/The_Tower_of_Druaga) — 60 поверхів, ключ і двері, вороги (слайми, лицарі, маги з закляттями, привиди крізь стіни, дракони), меч і щит, прихований скарб за таємною дією, кирка/чоботи/свічка, обовʼязкові предмети, Will-o-Wisps за затримку, випадкові лабіринти, скарб у точці старту.
 - [Wikipedia JA: ドルアーガの塔](https://ja.wikipedia.org/wiki/ドルアーガの塔) — важіль + 1 кнопка, меч-утримання, щит вперед/ліворуч, HP-обміни, ропер і Друага, умови скринь, категорії предметів зелений → червоний → синій, кирка, намисто, кільця, обладунок, таймер 20000 → червоний 60, ZAP, 59-й і приманки, 60-й, рахунок, extend 50000, продовження.
 - [StrategyWiki: Monsters](https://strategywiki.org/wiki/The_Tower_of_Druaga/Monsters) — бачив у пошуку: вогники постійно зʼявляються, поки таймер червоний; синій повертає ліворуч, червоний — праворуч; поверхи 11 і 16 — свічки й умови «торкнись зовнішньої стіни».
-- YouTube: пошук «Tower of Druaga gameplay».
+- [Аркадна версія: посібник із предметів](https://gamefaqs.gamespot.com/arcade/584193-the-tower-of-druaga/faqs/36829) — поверхи 1–60, порожні скрині й завершення гри.
 
 ## Непевне
 - (?) Вогники в аркаді: StrategyWiki — при червоному таймері; JA-вікі повʼязує їх лише з hard-режимом PC Engine.

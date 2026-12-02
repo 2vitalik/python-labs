@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://github.com/randomerz/Slider", note: "відкритий код (Unity/C#): SGrid, UIArtifact, сітки 9 регіонів"}
   - {kind: other, url: "https://randomerz.itch.io/slider-jam", note: "оригінал GMTK Game Jam 2021"}
   - {kind: other, url: "https://steamcommunity.com/app/1916890/reviews/?browsefilter=toprated&l=english", note: "відгуки: квести за плитки, ковзання до упору, обертання по 4, два шари, минуле, бій"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Slider+boomo+8+puzzle+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://www.boomo.me/walkthroughs/slider.html", note: "проходження від авторів, правила регіонів і розв’язки квестів"}
 stage: v1
 coverage: 60
 mechanics: [carrier-platform, completion-detection, inertia-slide, multi-cell-size, gravity-fall, teleport, beam-tracing, mirror-reflect, item-pickup, inventory-items, cell-click, drag-drop-piece, selection-highlight, legal-move-highlight, keyboard-controls, controls-remap, main-menu, pause-menu, settings-window, map-window, save-multi-slot, achievements-window, language-picker, +sliding-tile-board, +world-is-sliding-puzzle, +collect-tiles-by-quest, +anchor-lock-tile, +rotate-block-2x2, +layered-tile-grid, +mirrored-twin-grids, +slide-ends-turn, +move-queue, +lit-from-source]
@@ -32,12 +32,13 @@ date: 2026-11-09
 # Slider — пригода, де весь світ — пазл «8»: ходиш по шматках мапи і переставляєш їх Артефактом
 
 ## Суть
-Гравець ходить світом згори, а сам світ складено з квадратних шматків-«слайдерів» у сітці 3×3 з дірками; Артефакт показує цю сітку кнопками, і зсув кнопки фізично пересуває шматок мапи разом з усім, що на ньому стоїть. Нові слайдери видають мешканці за квести, які вимагають певного сусідства шматків (корабель біля скарбу, газель біля оазису). Кожен із 9 регіонів змінює правило зсуву: ковзання до упору, обертання блоками 2×2, подвійні плитки, два шари, минуле і теперішнє, покроковий бій. Мета регіону — скласти цільовий порядок шматків. `klass: hybrid` — аватар (ходьба, квести) + курсор (Артефакт).
+Гравець ходить світом згори, а сам світ складено з квадратних шматків-«слайдерів» у сітці 3×3 з дірками; Артефакт показує цю сітку кнопками, і зсув кнопки фізично пересуває шматок мапи разом з усім, що на ньому стоїть. Нові слайдери видають мешканці за квести, які вимагають певного сусідства шматків (дві частини затонулого корабля, газель біля оазису). Кожен із 9 регіонів змінює правило зсуву: ковзання до упору, обертання блоками 2×2, подвійні плитки, два шари, минуле і теперішнє, покроковий бій. Мета регіону — скласти цільовий порядок шматків. `klass: hybrid` — аватар (ходьба, квести) + курсор (Артефакт).
 
 ## Поле і час
 - Два рівні поля: **сітка Артефакта** (зазвичай 3×3; Military — 16 плиток; Mountain — 2×4 як два шари; MagiTech — 6×3 як дві сітки 3×3) і **світ** — кожна клітина сітки є шматком мапи, по якому вільно ходить персонаж.
 - Порожні клітини сітки — «дірки» (неактивні слайдери позначені `#`); стан сітки записується рядком (`"563_2#8_174"`), цілі регіонів і квестів — шаблони над цим рядком.
 - Час реальний: ходьба й анімація зсуву (≈0,5 с у фіналах); ходи Артефакта стають у чергу до 3, хід, що перетинається з активним, чекає. Military — покроковий: кожен зсув закінчує хід гравця.
+- У The Flats перші хвилі прибульців повторюються, подальший бій має випадкові елементи. У казино Desert рух плитки збільшує число на її кубику, а якір виставляє одиницю.
 - Регіони (сцени в коді): Village, Caves, Ocean, Jungle, Desert, Factory, Military, Mountain, MagiTech.
 
 ## Сутності
@@ -64,13 +65,15 @@ date: 2026-11-09
 - КОЛИ `input(target, hole)` → ЯКЩО `free(hole)` і `custom: «дірка на одній лінії без плиток між ними»` і `custom: «черга < 3»` → ТО `move(tile, to_hole)`.
 - КОЛИ `after(move)` → ЯКЩО `occupied(tile, player)` → ТО `carry(tile, player)` (гравець їде зі шматком).
 - КОЛИ `picked(player, slider_item)` → ТО `spawn_at(tile, hole)` (новий слайдер у сітці Артефакта).
-- КОЛИ `pattern(grid_string ∋ "41")` → ТО `reveal(treasure)` (Ocean: корабель біля скарбу); аналогічно інші квести-сусідства.
+- Ocean: КОЛИ `pattern(grid_string ∋ "41")` → ТО `custom: «біля з’єднаних частин корабля з’являється сяюча точка»`.
+- Ocean: КОЛИ `input(interact)` → ЯКЩО `custom: «гравець біля сяючої точки уламків»` → ТО `reveal(treasure)`.
 - КОЛИ `pattern(grid_string == target)` → ЯКЩО `custom: «фінальний пазл регіону запущено»` → ТО `win` (регіон завершено), `unlock(next_area)`.
 - КОЛИ `input(drop_anchor)` → ТО `set_state(tile, anchored)`; КОЛИ `input(select, tile)` → ЯКЩО `state(tile, anchored)` → ТО `block`.
 - Desert: КОЛИ `input(select, tile)`+`input(dir)` → ТО `slide(tile, dir)` — до найдальшої дірки в лінії, плитки лінії зсуваються разом.
 - Ocean: КОЛИ `input(rotate_arrow, block2x2)` → ТО `rotate(block2x2, ±90)`; плитки з якорем лишаються на місці.
 - Jungle: КОЛИ `input(select, double_tile)` → ЯКЩО `free(both_target_cells)` → ТО `move(double_tile, dir)` парою.
 - Mountain: КОЛИ `input(drop_anchor)` → ЯКЩО `custom: «плитка у верхньому шарі, клітина під нею в нижньому шарі порожня»` → ТО `fall(tile)` (переходить у нижній шар).
+- Factory: КОЛИ `custom: «конвеєр штовхає плитку й попереду є місце»` → ТО `custom: «плитка зміщується без витрати ходу на лічильнику воріт»`.
 - MagiTech: КОЛИ `after(move)` → ЯКЩО `not state(world, desync)` → ТО `custom: «двійник у минулому повторює хід (x+3 mod 6)»`.
 - MagiTech: КОЛИ `input(drop_anchor)` → ТО `set_state(world, desync)`; підняття якоря → `clear_state(world, desync)`, `custom: «минуле вирівнюється з теперішнім»`.
 - Caves: КОЛИ `counter(lit_tiles, ==, all)` → ЯКЩО `custom: «фінальний пазл запущено»` → ТО `win` (регіон).
@@ -118,7 +121,7 @@ date: 2026-11-09
 - Покроковий бій, де «хід» — це зсув шматка мапи під загонами — 🥈.
 
 ## Мапа на каталог
-- Є: `carrier-platform` ↔ гравець їде зі шматком; `completion-detection` ↔ цільовий рядок; `inertia-slide` ↔ Desert; `multi-cell-size` ↔ подвійні слайдери Jungle; `gravity-fall` ↔ падіння між шарами Mountain; `teleport` ↔ портали MagiTech; `beam-tracing` + `mirror-reflect` ↔ лазер через регіон (з відгуку); `item-pickup` + `inventory-items`; `cell-click` + `drag-drop-piece` + `selection-highlight` + `legal-move-highlight` ↔ Артефакт; `keyboard-controls` + `controls-remap`; `main-menu`, `pause-menu`, `settings-window`, `map-window`, `save-multi-slot`, `achievements-window`, `language-picker`.
+- Є: `carrier-platform` ↔ гравець їде зі шматком; `completion-detection` ↔ цільовий рядок; `inertia-slide` ↔ Desert; `multi-cell-size` ↔ подвійні слайдери Jungle; `gravity-fall` ↔ падіння між шарами Mountain; `teleport` ↔ портали MagiTech; `beam-tracing` + `mirror-reflect` ↔ лазер у Magic Research Institute відбивається й проходить крізь портал між минулим і теперішнім; `item-pickup` + `inventory-items`; `cell-click` + `drag-drop-piece` + `selection-highlight` + `legal-move-highlight` ↔ Артефакт; `keyboard-controls` + `controls-remap`; `main-menu`, `pause-menu`, `settings-window`, `map-window`, `save-multi-slot`, `achievements-window`, `language-picker`.
 - **Нема** → пропозиції карток:
   - `+sliding-tile-board` (уже в корпусі) — зсув плитки в дірку.
   - `+world-is-sliding-puzzle` «Світ із шматків-плиток: ходиш по них і переставляєш» · world/levels · 🥈.
@@ -143,12 +146,10 @@ date: 2026-11-09
 - [GitHub: randomerz/Slider](https://github.com/randomerz/Slider) — README (GMTK 2021, VGDev Georgia Tech, Unity), `SGrid.cs` (рядок стану, `#`, цілі), `UIArtifact.cs` (вибір, drag, черга 3, якір), `DesertArtifact`, `OceanArtifact`, `JungleArtifact`, сітки Mountain 2×4, MagiTech 6×3, Military, Caves (освітлення).
 - [itch: Slider jam](https://randomerz.itch.io/slider-jam) — оригінальна jam-версія.
 - [Steam-відгуки](https://steamcommunity.com/app/1916890/reviews/?browsefilter=toprated&l=english) — квести за слайдери, ковзання до упору, обертання по 4, два шари, привид із минулого, бій, вагонетка, лазер, кілька слотів збережень.
-- YouTube: пошук «Slider boomo 8 puzzle gameplay».
+- [Проходження від boomo](https://www.boomo.me/walkthroughs/slider.html) — підказки й розв’язки за регіонами.
 
 ## Непевне
 - (?) Чи можна зсунути шматок, на якому стоїть гравець, у всіх регіонах — код «чіпляє» гравця до плитки, але обмежень у `SGrid.CanMove` не бачив.
 - (?) Village — базові правила 3×3 «у дірку»; окремого файла правил не читав, висновок з базового `UIArtifact`.
 - (?) Розмір сітки Military (16 слайдерів → 4×4?) і правила бою (типи загонів) — лише в непрочитаних класах.
-- (?) Factory: минуле/теперішнє для гравця й конвеєри — є в коді частково; правила зсуву плиток Factory не перевірено.
-- (?) Лазер і «книга форм» — з відгуків; регіон, де вони, не перевірено.
-- (?) `random: runtime` — лише перемішування сітки в Desert (`DesertArtifactRandomizer`) і кубики казино; решта гри детермінована.
+- (?) Регіон, де доступна «книга форм», не перевірено.

@@ -18,7 +18,6 @@ links:
   - {kind: other, url: "https://github.com/svk/harmless7drl", best: true, note: "код і README (MIT): керування, руни, посохи; monsters.py, traps.py, magic.py — повна механіка"}
   - {kind: other, url: "https://roguetemple.com/7drl/2010", note: "ревʼю 7DRL 2010: «low HP, indirect centered combat is what is innovative»"}
   - {kind: other, url: "https://groups.google.com/g/rec.games.roguelike.development/c/7mtbWal8Nd4", note: "анонс автора (kaw) і відгуки: без прямих атакуючих заклинань, w/m, версія 1.1"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=harmless7drl+roguelike", note: "пошук; відео не знайдено"}
 stage: v1
 coverage: 60
 mechanics: [move-8dir, dungeon-generation, stairs-levels, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, item-identification, thief, chase-player, chase-bfs, random-walk, push-object, fill-hole, explode-area, chain-detonation, environment-death, touch-death, teleport-random-exit, dig-terrain, status-effects, spawner-entity, console-render, message-log, keyboard-controls, permadeath, save-single-slot, fog-of-war, +rune-crafting, +depleting-mana-source, +indirect-combat, +flight-over-traps, +turbulent-air, +escort-carry-back, +ascent-repopulate, +trail-follower, +look-mode]
@@ -98,7 +97,7 @@ date: 2026-11-09
 - КОЛИ `tick` → ЯКЩО `custom: «клітина на сліді гравця»` → ТО `move(sniffler, along trail)`.
 - КОЛИ `input(read Tome)` → ЯКЩО `has(player, unidentified rune)` → ТО `custom: «вибрати вид руни — відкрити її назву»`, `take(player, tome)`.
 - КОЛИ `input(w)` → ЯКЩО `custom: «в інвентарі ідентифіковані руни рецепта»` → ТО `take(player, runes)`, `custom: «заклинання записано в книгу»`.
-- КОЛИ `input(m, spell)` → ЯКЩО `custom: «мана посоха ≥ ціни»` → ТО `counter(staff mana, −cost)` + ефект заклинання.
+- КОЛИ `input(m, spell)` → ЯКЩО `custom: «герой тримає посох, мана якого не менша за ціну»` → ТО `counter(staff mana, −cost)`, `custom: «застосувати ефект обраного заклинання»`.
 - КОЛИ `input(Escape)` (Move+Self, 5) → ТО `teleport(player, random non-trap)`.
 - КОЛИ `input(Teleport Other)` (Move+Other, 15) → ЯКЩО `line_of_sight(player, target)` → ТО `teleport(target, random)`.
 - КОЛИ `input(Dig)` (Destroy+Earth, 15) → ТО вниз: `custom: «дірка на поверх нижче»`; вгору: `custom: «люк з поверху вище»`; вбік: `set_cell(walls on ray 8, floor)`, `disappear(diggable mobs)`.

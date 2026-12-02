@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/tangentforks/kroz/master/source/LOSTKROZ/MASTER/LOST5.MOV", note: "код: процедура Move — що робить кожна клітина, тексти повідомлень"}
   - {kind: other, url: "https://raw.githubusercontent.com/tangentforks/kroz/master/source/LOSTKROZ/MASTER/LOST1.LEV", note: "код: таблиця 83 типів обʼєктів і символів, очки"}
   - {kind: other, url: "https://sfprod.shikadi.net/games/kroz.htm", note: "чіти, стартові самоцвіти 10/3/0 за складністю"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=kingdom+of+kroz+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.frag-net.com/past/www.3drealms.com/kroz/index.html", note: "архів сторінки 3D Realms: клавіші руху, батога, телепорту й повідомлень"}
 stage: v1
 coverage: 70
 mechanics: [move-8dir, move-by-input, chase-greedy, hp-damage, item-pickup, inventory, inventory-items, key-and-door, destructible-blocks, impassable-cells, teleport-random-exit, teleport, spawner-entity, temporary-modes, explode-area, push-object, gravity-fall, ladder-climb, environment-death, sequential-levels, dungeon-generation, save-multi-slot, difficulty-levels, cheat-codes, event-points, score-records, leaderboard, console-render, status-panel, message-log, +gems-as-health, +whip-adjacent-attack, +monster-steals-item, +lure-into-breakable, +spreading-terrain, +trigger-reveals-hidden, +spell-opens-walls, +bonus-letter-sequence, +first-touch-message, +sideways-gravity-level]
@@ -55,7 +55,7 @@ date: 2026-11-09
 | Сувій телепорту | pickup | — | +1 телепорт у запас |
 | Ключ | pickup | — | +1 ключ |
 | Скриня | pickup | — | випадкова кількість самоцвітів і батогів |
-| Мішечок (Chance) | pickup | — | 13+ самоцвітів |
+| Мішечок (Chance) | pickup | — | 11–25 самоцвітів залежно від епізоду |
 | Кільце сили | pickup | — | +1 сила батога |
 | Золотий самородок | pickup | — | очки |
 | Скрижаль | pickup | текст рівня | очки + підказка/попередження, іноді ефект |
@@ -93,7 +93,8 @@ date: 2026-11-09
 - КОЛИ `timer(monster_speed)` → ТО `custom: «монстр робить крок до гравця по обох осях»` (жадібна погоня, діагоналі можливі).
 - КОЛИ `contact(monster, player)` → ТО `disappear(monster)`, `counter(gems, −1|−2|−3)` за кольором монстра.
 - КОЛИ `counter(gems, <, 0)` → ТО `lose` («YOU HAVE DIED!!»).
-- КОЛИ `input(whip)` → ЯКЩО `has(player, whip)` → ТО `take(player, whip)`, `custom: «удар по 8 сусідніх клітинах: монстри гинуть, ламкі стіни/ліс розбиваються»`; кільце сили посилює удар.
+- КОЛИ `input(whip)` → ЯКЩО `has(player, whip)` → ТО `take(player, whip)`, `custom: «удар по 8 сусідніх клітинах: монстри гинуть, шанс зламати ламку стіну залежить від сили батога»`.
+- Кільце посилює батіг. У більшості епізодів удар знищує ліс одразу, у ранніх ліс має міцність ламкої стіни.
 - КОЛИ `input(teleport)` → ЯКЩО `has(player, teleport_scroll)` → ТО `take(player, teleport_scroll)`, `teleport(player, random_empty)`.
 - КОЛИ `contact(monster, block)` → ТО `disappear_both` — монстра заманюють у ламкі стіни.
 - КОЛИ `contact(monster, pickup)` → ТО `disappear_b` — монстр зʼїдає предмет.
@@ -122,26 +123,26 @@ date: 2026-11-09
 - Перемога: знайти амулет/скарб на останньому рівні епізоду. Поразка: самоцвіти нижче нуля, бездонна яма. Рахунок: очки за предмети і монстрів, наприкінці — бонус за кожен самоцвіт, батіг, телепорт і ключ.
 
 ## Керування і ввід
-- Курсорні стрілки + Home/End/PgUp/PgDn — 8 напрямків (PCjr — U I O / J K / N M ,).
-- W — удар батогом; клавіша телепорту (T (?)) — використати сувій.
-- Збереження/відновлення в слоти A/B/C, пауза, вихід з підтвердженням; «−» / «+» — вимкнути/увімкнути повідомлення про предмети.
+- Курсорні стрілки + Home/End/PgUp/PgDn — 8 напрямків (також U I O / J L / N M ,).
+- W — удар батогом; T — використати сувій.
+- Збереження/відновлення в один або три слоти залежно від версії, пауза, вихід з підтвердженням; «−» / «+» — вимкнути/увімкнути повідомлення про предмети.
 - На старті — вибір складності: Novice / Experienced / Advanced (+ прихований X — Secret Mode).
 
 ## Вікна, меню, HUD
 - `splash-screen` — титул «An Apogee Software Production»; інструкції й історія — `help-window` (кілька сторінок тексту про предмети й правила).
 - `difficulty-select` — Novice / Experienced / Advanced.
 - `game-screen` — поле 64×23 + права панель: `score`, `level-number`, лічильники Gems / Whips (+сила) / Teleports / Keys (`status-panel`), рядок повідомлень унизу (`+ui:message-line`).
-- `pause-menu` — «Press any key to resume game»; `confirm-dialog` — вихід, відновлення; `save-slots` — A/B/C.
+- `pause-menu` — «Press any key to resume game»; `confirm-dialog` — вихід, відновлення; `save-slots` — один слот або A/B/C.
 - `end-screen` — «You have died» / фінальний підрахунок: самоцвіти, батоги, телепорти, ключі в очки.
 - `leaderboard` — таблиця рекордів з рівнем, якого досяг.
 - Shareware-екран — адреса автора для замовлення решти епізодів (`custom-window`).
 - Переходи: splash → інструкції → difficulty-select → game-screen → (сходи) наступний рівень / (смерть) end-screen → leaderboard → «play another game?».
 
 ## Фічі поза полем
-- `save-slots` (3 слоти, рекомендовано зберігатися на кожному рівні — смерть = відновитись).
+- `save-slots` (один або три слоти; після відновлення рахунок і запаси відповідають початку збереженого рівня).
 - `difficulty-presets` — стартова кількість самоцвітів (у Dungeons: 10 / 3 / 0).
 - `cheat-codes` — прихований режим X (Dungeons: старт із 50 самоцвітами).
-- `leaderboard-local`, `levels-sequential` (25–75 рівнів на епізод), випадкові рівні між намальованими.
+- `leaderboard-local`, `levels-sequential` (20–75 рівнів на епізод), випадкові рівні між намальованими.
 - `+feature:message-toggle` — вимкнути пояснення предметів.
 - Shareware-модель Apogee: перший епізод безкоштовний, решта — за оплату.
 
@@ -187,10 +188,10 @@ date: 2026-11-09
 - [LOST5.MOV](https://raw.githubusercontent.com/tangentforks/kroz/master/source/LOSTKROZ/MASTER/LOST5.MOV) — процедура Move: ефект і текст кожної клітини.
 - [LOST1.LEV](https://raw.githubusercontent.com/tangentforks/kroz/master/source/LOSTKROZ/MASTER/LOST1.LEV) — таблиця 83 обʼєктів, поле 64×23, очки, панель, рекорди.
 - [Shikadi: Kroz](https://sfprod.shikadi.net/games/kroz.htm) — чіти, стартові самоцвіти.
-- YouTube: пошук «kingdom of kroz gameplay».
+- [3D Realms: Kroz](https://www.frag-net.com/past/www.3drealms.com/kroz/index.html) — таблиця керування.
 
 ## Непевне
-- (?) Клавіша телепорту (T) і точна дія батога (радіус, що саме розбиває сила кільця) — у вивченому коді не знайдено.
+- (?) Точні шанси руйнування різних об’єктів батогом у кожній редакції гри.
 - (?) Заклинання прискорення: повідомлення «Speed Creature spell», але опис коду неоднозначний — пришвидшує монстрів чи гравця.
 - (?) Таблиця обʼєктів — з Lost Adventures (останній епізод); у Kingdom of Kroz набір менший.
 - (?) Очки: тексти повідомлень (25 000, 500, 10 000) розходяться з кодом (2 500, 27, 1 000) — числа не наводжу.

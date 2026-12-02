@@ -1,7 +1,7 @@
 ---
 title: ZZT
 slug: zzt
-aka: [Super ZZT, ZZT-OOP]
+aka: ["Worlds of ZZT"]
 family: maze-arcade
 also: [push-slide]
 klass: avatar
@@ -19,7 +19,7 @@ links:
   - {kind: fandom, url: "https://wiki.zzt.org/wiki/Elements", best: true, note: "ZZT Wiki: усі елементи з параметрами й точною поведінкою, мова ZZT-OOP"}
   - {kind: fandom, url: "https://wiki.zzt.org/wiki/ZZT-OOP", note: "префікси, команди, вбудовані повідомлення, умови, напрямки"}
   - {kind: other, url: "https://museumofzzt.com/", note: "Museum of ZZT — архів тисяч світів спільноти, грати в браузері"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=zzt+tim+sweeney+gameplay", note: "пошук; геймплей і редактор"}
+  - {kind: other, url: "https://github.com/asiekierka/reconstruction-of-zzt", note: "відновлений рушій ZZT 3.2 та оригінальна документація"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, move-by-input, projectile-shot, shoot-forward, projectile-collision, hp-damage, item-pickup, inventory, key-and-door, destructible-blocks, impassable-cells, push-object, teleport-one-way, teleport-pair, random-walk, chase-player, body-queue, temporary-modes, bomb-fuse, explode-area, mirror-reflect, blob-growth, fog-of-war, time-out, in-game-editor, editor-palette, level-exchange, command-program, sensor-predicates, save-game, game-pause, console-render, status-panel, +object-scripting, +message-passing-objects, +board-edge-links, +duplicator-clone, +rotating-conveyor, +ejection-ray, +axis-aligned-shooter, +shared-global-flags, +hyperlink-text-window]
@@ -34,7 +34,7 @@ date: 2026-11-09
 Білий смайлик на синьому фоні бігає дошками (екранами) світу: стріляє в левів і тигрів, збирає боєприпаси, самоцвіти, смолоскипи, ключі й штовхає валуни. Ядро — набір ~45 вбудованих елементів з чіткою поведінкою (див. таблицю) плюс **Object** — елемент з власною програмою на ZZT-OOP, який реагує на дотик, постріл, вибух і повідомлення інших обʼєктів. Гра постачалась з редактором світу, тому корпус ZZT — це тисячі авторських світів: від шутерів до головоломок і текстових історій.
 
 ## Поле і час
-- Світ = набір дошок (boards); дошка — сітка клітин тексту, суміжні дошки звʼязані краями (вийшов за край — перейшов на сусідню) або пасажами.
+- Світ = набір дошок (boards); дошка — сітка 60×25 клітин тексту, суміжні дошки звʼязані краями (вийшов за край — перейшов на сусідню) або пасажами.
 - Відображення: 255 символів IBM PC, 16 кольорів (у редакторі — 7 для кольорових обʼєктів); праворуч — бічна панель.
 - Real-time: кожен елемент зі «статами» ходить зі своїм `cycle` (раз на N тіків); гравець — по натисканню.
 - Налаштування дошки: темрява (видно лише навколо смолоскипа), ліміт часу, максимум куль на екрані, «повернення на старт при ураженні».
@@ -46,7 +46,7 @@ date: 2026-11-09
 | Гравець (смайлик) | player | здоровʼя, патрони, смолоскипи, самоцвіти, ключі, очки | рух 4 напрямки, постріл, смолоскип |
 | Лев | enemy | інтелект (шанс іти до гравця 10–90 %) | інакше випадковий крок; дотик — шкода гравцю, лев гине |
 | Тигр | enemy | інтелект, частота стрільби, кулі/зірки | рухається як лев; стріляє, коли гравець на лінії ±2 клітини |
-| Ведмідь | enemy | чутливість | детермінований: іде до гравця, коли той на одній осі; −10 здоровʼя; ламка стіна знищує обох |
+| Ведмідь | enemy | чутливість | детермінований: іде до гравця, коли той достатньо близький до однієї з осей руху за налаштованою чутливістю; −10 здоровʼя; ламка стіна знищує обох |
 | Розбійник (ruffian) | enemy | інтелект, час відпочинку | чергує «стоїть / летить по прямій»; на одній лінії може повернути до гравця |
 | Голова сороконіжки | enemy | інтелект, відхилення | веде ланцюг сегментів; упершись — бік або розворот |
 | Сегмент | enemy | лідер/послідовник | іде в клітину, де була попередня частина |
@@ -60,11 +60,11 @@ date: 2026-11-09
 | Патрони | pickup | — | + патрони |
 | Смолоскип | pickup | 200 тіків горіння | + смолоскип; T на темній дошці — світло радіусом ~7×4 |
 | Самоцвіт | pickup | — | + самоцвіт (валюта) і + здоровʼя |
-| Ключ ×кольори | pickup | колір | відкриває двері того ж кольору |
+| Ключ | pickup | сім стандартних кольорів, до одного кожного кольору | відкриває двері того ж кольору |
 | Енерджайзер | pickup | 75 тіків | невразливість (крім бомб), дотик вбиває ворогів, вороги тікають |
 | Сувій (scroll) | pickup | текст / ZZT-OOP | показує текст і зникає; може виконати одно-тікові команди |
 | Двері | gate | колір | пропускає з ключем того ж кольору |
-| Пасаж (passage) | gate | цільова дошка, колір | переносить на іншу дошку, на пасаж того самого кольору |
+| Пасаж (passage) | gate | цільова дошка, колір | переносить на іншу дошку, на відповідний пасаж або на збережену позицію |
 | Бомба | object | відлік 9→1 | дотик запалює; вибух ~15×9: −10 здоровʼя, нищить істот, ламкі стіни, самоцвіти |
 | Дублікатор | spawner | напрямок, швидкість | копіює елемент з одного боку на інший (з програмою); штовхає те, що заважає |
 | Конвеєр за / проти год. | terrain | напрям обертання | обертає штовхомі елементи у 8 сусідніх клітинах по колу |
@@ -86,12 +86,13 @@ date: 2026-11-09
 - КОЛИ `input(shoot_dir)` → ЯКЩО `counter(ammo, >, 0) and count(player_bullets, <, board_max)` → ТО `spawn(bullet)`, `counter(ammo, −1)`.
 - КОЛИ `contact(bullet, creature)` → ТО `disappear_both`, `score(1|2)`; КОЛИ `contact(bullet, breakable)` → ТО `disappear_both`; КОЛИ `contact(bullet, ricochet)` → ТО `bounce(bullet)`.
 - КОЛИ `contact(enemy, player)` → ЯКЩО `state(player, energized)` → ТО `disappear(enemy)`; інакше `damage(player, n)`, `disappear(enemy)`.
-- КОЛИ `contact(player, gem|ammo|torch|key)` → ТО `pickup`; самоцвіт — `heal(player, n)`.
+- КОЛИ `contact(player, gem|ammo|torch)` → ТО `pickup`; самоцвіт — `heal(player, n)`.
+- КОЛИ `contact(player, key[c])` → ЯКЩО `not has(player, key[c])` → ТО `pickup`; інакше `block`.
 - КОЛИ `contact(player, door[c])` → ЯКЩО `has(player, key[c])` → ТО `take(player, key[c])`, `disappear_b`; інакше `block`.
 - КОЛИ `contact(player, energizer)` → ТО `set_state(player, energized, 75)`, `custom: «надіслати energize усім обʼєктам»`; поки стан — вороги-переслідувачі тікають.
 - КОЛИ `contact(player, bomb)` → ТО `set_state(bomb, lit)`; КОЛИ `timer(bomb_countdown)` → `explode(area, breakable→empty)`, `damage(player, 10)` у радіусі, `custom: «обʼєктам у радіусі — повідомлення bombed»`.
 - КОЛИ `input(torch)` → ЯКЩО `state(board, dark) and has(player, torch)` → ТО `take(player, torch)`, `reveal(radius)` на 200 тіків.
-- КОЛИ `contact(player, passage)` → ТО `teleport(player, matching_passage_on_target_board)`.
+- КОЛИ `contact(player, passage)` → ТО `custom: «перейти на цільову дошку до пасажу того ж кольору, а без нього — до позиції гравця на цій дошці»`.
 - КОЛИ `edge(player)` → ТО `custom: «перейти на сусідню дошку з того боку»`.
 - КОЛИ `contact(a, transporter)` → ЯКЩО `moving(a, transporter_dir)` → ТО `teleport(a, opposite_side | facing_transporter)`.
 - КОЛИ `timer(duplicator)` → ТО `custom: «копія елемента зі сторони-джерела зʼявляється з протилежного боку»` (`+effect:duplicate`).
@@ -99,10 +100,11 @@ date: 2026-11-09
 - КОЛИ `timer(blink_wall)` → ТО `spawn(ray)` до першої перешкоди / `disappear(ray)`; КОЛИ `contact(ray, player)` → ТО `custom: «виштовхнути вбік; нема куди — смерть»` (`+effect:eject`).
 - КОЛИ `timer(slime)` → ТО `spawn(slime)` у вільні сусідні, `transform(slime → breakable)`.
 - КОЛИ `contact(player, slime)` → ТО `transform(slime → breakable)`.
-- КОЛИ `line_of_sight(tiger|spinning_gun, player)` → ЯКЩО `prob(rate)` → ТО `spawn(bullet|star)` у бік гравця.
+- КОЛИ `line_of_sight(tiger, player)` → ЯКЩО `prob(rate)` → ТО `spawn(bullet|star)` у бік гравця.
+- КОЛИ `timer(spinning_gun)` → ЯКЩО `custom: «спрацював постріл»` → ТО `custom: «стріляти у випадковому напрямку або прицільно за близькістю до осі, залежно від інтелекту»`.
 - КОЛИ `timer(lion)` → ЯКЩО `prob(intelligence)` → ТО `move(lion, toward_player)`; інакше `move(lion, rnd)`.
 - КОЛИ `blocked(centipede_head)` → ТО `face(head, perpendicular)`, потім `face(head, reverse)`; сегменти — `move` у місце попередника.
-- КОЛИ `counter(time_left, ==, 0)` → ЯКЩО `custom: «на дошці задано ліміт часу»` → ТО `custom: «наслідок вичерпаного часу (?)»`.
+- КОЛИ `counter(time_left, ==, 0)` → ЯКЩО `custom: «на дошці задано ліміт часу»` → ТО `damage(player, n)`, `custom: «запустити відлік дошки знову»`.
 - КОЛИ `hp_zero(player)` → ТО `game_over`.
 - ZZT-OOP: КОЛИ `contact(player, object)` → ТО `custom: «стрибок на мітку :touch»`; аналогічно `:shot`, `:bombed`, `:thud` (обʼєкт упʼявся), `:energize`.
 - ZZT-OOP: КОЛИ `custom: «#send obj:label»` → ТО `custom: «обʼєкт obj стрибає на мітку label»` (`+trigger:message`, `+effect:send`).
@@ -163,7 +165,7 @@ date: 2026-11-09
 
 ## Пропозиції до словників
 - `+trigger:message` — сутність отримала повідомлення (мітку) від іншої або від рушія (touch, shot, bombed, thud, energize).
-- `+trigger:aligned` — гравець на одній горизонталі/вертикалі з сутністю (ZZT `alligned`, тигр, ведмідь).
+- `+trigger:aligned` — гравець на одній горизонталі/вертикалі з сутністю (ZZT `alligned`; у ведмедя є допуск за чутливістю).
 - `+effect:send` — надіслати повідомлення іншій сутності; `+effect:goto_label` — перейти на мітку власної програми.
 - `+effect:eject` — виштовхнути сутність у сусідню вільну клітину (blink wall).
 - `+effect:duplicate` — копія сутності разом зі станом (дублікатор).
@@ -177,12 +179,10 @@ date: 2026-11-09
 - [ZZT Wiki: ZZT-OOP](https://wiki.zzt.org/wiki/ZZT-OOP) — префікси, команди, вбудовані повідомлення, умови.
 - [Wikipedia: ZZT](https://en.wikipedia.org/wiki/ZZT) — світи, дошки, предмети, редактор, 10 прапорців, Super ZZT.
 - [Museum of ZZT](https://museumofzzt.com/) — архів світів спільноти.
-- YouTube: пошук «zzt tim sweeney gameplay».
+- [Відновлений рушій ZZT 3.2](https://github.com/asiekierka/reconstruction-of-zzt) — код та ігрова довідка.
 
 ## Непевне
-- (?) Розмір дошки (60×25 у ZZT) і стартове здоровʼя (100) — з памʼяті, у відкритих сторінках не бачив.
+- (?) Стартове здоровʼя (100) — не перевірено.
 - (?) Клавіші: Shift+стрілки для пострілу, S/P/B/H/Q — з памʼяті.
 - (?) Скільки шкоди завдають лев/тигр/куля (бачив лише −10 від ведмедя й бомби).
-- (?) Що відбувається, коли вичерпано ліміт часу дошки.
 - (?) Чи є таблиця рекордів на кожен світ і пункти головного меню дослівно.
-- (?) Скільки кольорів ключів і чи можна носити кілька ключів одного кольору.

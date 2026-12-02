@@ -20,7 +20,7 @@ links:
   - {kind: fandom, url: "https://wizardry.wiki.gg/wiki/Wizardry:_Proving_Grounds_of_the_Mad_Overlord/Walkthrough", note: "поверхи 20×20 з загортанням, координати 0E/0N, статуї-ключі, смоги, ліфти, односторонні двері"}
   - {kind: fandom, url: "https://wizardry.wiki.gg/wiki/Wizardry:_Proving_Grounds_of_the_Mad_Overlord/Spells", note: "усі заклинання мага й жерця за 7 рівнями"}
   - {kind: fandom, url: "https://wizardry.wiki.gg/wiki/Temple_of_Cant", note: "храм: воскресіння, попіл, параліч 300g"}
-  - {kind: other, url: "https://www.mocagh.org/sir-tech/wiz1-manual.pdf", note: "скан мануалу (бачив у пошуку; файл >10 MB, не прочитав)"}
+  - {kind: other, url: "https://www.zimlab.com/wizardry/proving-grounds-v3/files/Wizardry-Proving-Grounds-v2.1-Original-1981-Manual-3rd-Edition.pdf", note: "мануал оригіналу: порядок загону, храм, заклинання та наслідки телепортації"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=wizardry+proving+grounds+of+the+mad+overlord+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 55
@@ -66,6 +66,7 @@ date: 2026-11-09
 | Предмети (зброя, броня, ключі, статуетки) | pickup | — | екіпірування, доступ до зон |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
+- КОЛИ `custom: «фізична атака зброєю або фізичний удар монстра»` → ЯКЩО `custom: «герой серед перших трьох у строю»` → ТО `custom: «герой може завдати або зазнати удару»`.
 - КОЛИ `input(forward)` → ЯКЩО `free(ahead)` → ТО `move(party, facing)`; інакше `block`.
 - КОЛИ `input(left|right)` → ТО `face(party, ±90°)`.
 - КОЛИ `edge(party)` → ТО `wrap(party)` (поверх — тор).
@@ -80,10 +81,10 @@ date: 2026-11-09
 - КОЛИ `turn_start(round)` → ТО `custom: «гравець задає дію кожному герою (атака, заклинання, предмет, втеча…)»`; виконання — `custom: «у порядку спритності»`.
 - КОЛИ `custom: «ціль дії вже знищена цього раунду»` → ТО `custom: «дію втрачено»` (у деяких портах — автоціль).
 - КОЛИ `input(cast Katino|Manifo)` → ТО `set_state(group, asleep|paralyzed)`; ЯКЩО `state(target, asleep|paralyzed)` → ТО `damage(×2)`.
-- КОЛИ `input(cast Dumapic)` → ТО `message(coordinates + depth)`.
-- КОЛИ `input(cast Malor)` поза боєм → ЯКЩО `custom: «цільова клітина не камінь»` → ТО `teleport(party, coords)`; інакше `custom: «загін втрачено назавжди»`, `lose`.
-- КОЛИ `input(cast Malor)` у бою → ТО `teleport(party, random cell on level)`.
-- КОЛИ `input(cast Loktofeit)` → ТО `custom: «повернення в замок»`, `take(party, all items)`, `currency(−most)`.
+- КОЛИ `input(cast Dumapic)` → ТО `message(coordinates + depth + facing)`.
+- КОЛИ `custom: «MALOR у таборі»` → ЯКЩО `custom: «ціль у межах лабіринту й не в камені»` → ТО `teleport(party, coords)`; інакше `custom: «загін втрачено назавжди»`, `lose`.
+- КОЛИ `input(cast Malor)` → ЯКЩО `custom: «у бою»` → ТО `custom: «випадковий перенос у межах лабіринту, можливий глибший поверх»`.
+- КОЛИ `input(cast Loktofeit)` → ЯКЩО `prob(success)` → ТО `custom: «повернення в замок»`, `take(party, all items)`, `currency(−most)`.
 - КОЛИ `input(cast Haman|Mahaman)` → ТО `choose(divine effects)`, `custom: «кастер втрачає рівень»`.
 - КОЛИ `input(cast Di)` → ЯКЩО `prob(success)` → ТО `custom: «герой оживає з 1 HP»`; інакше `transform(dead, ashes)`.
 - КОЛИ `input(cast Kadorto)` → ЯКЩО `prob(success)` → ТО `heal(a, full)` з воскресінням; інакше `custom: «герой втрачений назавжди»`.
@@ -93,7 +94,7 @@ date: 2026-11-09
 - КОЛИ `input(Calfo)` → ТО `custom: «назва пастки скрині, інколи хибна»`.
 - КОЛИ `hp_zero(hero)` → ТО `set_state(hero, dead)`, `custom: «одразу записати на диск»`.
 - КОЛИ `custom: «загинув весь загін»` → ТО `custom: «загін лежить у лабіринті; врятувати може лише новий загін, що знайде тіла»`.
-- КОЛИ `custom: «дружня зустріч»` → ЯКЩО `prob(small)` → ТО `custom: «світогляд героя змінюється Good↔Evil»`.
+- КОЛИ `custom: «дружня зустріч у версії NES»` → ЯКЩО `custom: «загін атакує»` → ТО `custom: «можливий зсув до Evil»`; ЯКЩО `custom: «загін відпускає монстрів»` → ТО `custom: «можливий зсув до Good»`.
 - КОЛИ `custom: «загін повернувся в замок»` → ТО `custom: «можна міняти склад загону, якщо світогляди сумісні»`.
 - КОЛИ `custom: «Вердну переможено й амулет у загону»` і `reach(party, castle)` → ТО `win`.
 - Перемога: амулет Вердни в замку. Поразка: окремий герой — мертвий/попіл/втрачений; загін — лежить у лабіринті до рятувальників. Рахунку нема.
@@ -165,11 +166,9 @@ date: 2026-11-09
 - [Wizardry Wiki: Temple of Cant](https://wizardry.wiki.gg/wiki/Temple_of_Cant) — воскресіння без гарантії, попіл, параліч 300g.
 
 ## Непевне
-- (?) Лише перші 3 герої бʼються впритул і отримують удари, задні 3 — магія/дальні — з памʼяті; у відкритих джерелах не знайшов.
 - (?) Кількість заклинань за рівень (слоти за рівнем мага/жерця, а не очки мани) — з памʼяті.
 - (?) Обертачі (spinners), ями, жолоби вниз (chutes) і антимагічні зони — класика серії з памʼяті; відкриті сторінки згадують лише темні зони, телепорти, ліфти, односторонні двері.
 - (?) Типи пасток скринь (отруйна голка, газ, телепорт, тривога…) і камери таверни/готелю за ціною — з памʼяті.
 - (?) Бонусні очки при створенні героя й вимоги атрибутів елітних класів — у джерелах без чисел.
 - (?) «Дзеркальні телепорти» з рядка черги не підтвердив — джерела кажуть просто «телепорти без попередження».
 - (?) Ремейк 2024 (автомапа, 3D) — бачив згадку лише в назві підсторінки досягнень ремейку.
-- (?) Мануал (mocagh.org) — PDF >10 MB, WebFetch не прочитав.

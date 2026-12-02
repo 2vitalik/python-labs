@@ -54,7 +54,7 @@ date: 2026-11-09
 | Мішок кольорів | spawner | набір кольорів | роздає колір наступній фігурі без довгих серій невдач (з 1.1) |
 | Next-превʼю | — (ui `next-piece-preview`) | наступна фігура | показує форму й колір наступної (збільшена з 1.1) |
 | Комбометр | — (ui `combo-meter`) | множник x1…x10, таймер «стека» | кожне зчищення в межах таймера підвищує множник |
-| Stack (Sandtrix+, режим Stacks) | object | — | знімається зчищенням: звичайне — 1, комбо — кілька (?) |
+| Stack (Sandtrix+, режим Stacks) | object | — | знімається зчищенням: звичайне — 1, комбо — кілька |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(left|right)` → ЯКЩО `free(cells_beside)` → ТО `move(piece, dir)`; інакше `block`.
@@ -66,7 +66,8 @@ date: 2026-11-09
 - КОЛИ `tick` → ЯКЩО `connected(same_color_grains)` and `custom: «область торкається лівої і правої стінки»` → ТО `clear(region)`, `score(+1 × pixels × combo)`.
 - КОЛИ `after(clear)` → ТО `fall(grains_above)` — пісок «зісковзує на місце» (Setris), може скласти нову перетинку → нове зчищення.
 - КОЛИ `after(clear)` → ЯКЩО `timer(combo_window, >, 0)` → ТО `combo(+1)` (максимум x10), `timer(combo_window, start)`; на x10 нові очки додаються до наявного стека x10 (3.0).
-- КОЛИ `timer(combo_window, ==, 0)` → ТО `reset_combo`; що вища швидкість гри, то швидше спливає вікно (2.0).
+- КОЛИ `custom: «минув час усього комбо»` → ТО `reset_combo`.
+- З версії 2.0 таймер спливає швидше на вищій швидкості гри. З 3.0 комбометр показує час поточного стека очок.
 - КОЛИ `custom: «спавн фігури»` → ТО `custom: «колір береться з мішка кольорів»` (форма — випадкова (?)).
 - КОЛИ `reach(grain|piece, top)` → ТО `game_over`, `window(end-screen)` з Retry / Menu (з 2.6).
 - Endless: КОЛИ `timer(every)` → ТО `speed(piece, +n)`; гра до заповнення поля.
@@ -83,7 +84,7 @@ date: 2026-11-09
 - Стратегія незвична для Tetris: важливо не «закрити ряд», а **протягнути одноколірну смугу** від стінки до стінки, керуючи, куди сиплеться пісок.
 
 ## Вікна, меню, HUD
-- `main-menu`: Play → `mode-select` (Endless · High Score · Clear 40; у Sandtrix+ ще Custom, Stacks і ще один (?)) → `difficulty-select` (Easy · Medium · Hard) → `game-screen`.
+- `main-menu`: Play → `mode-select` (Endless · High Score · Clear 40; у Sandtrix+ ще Custom, Stacks і Sandbox) → `difficulty-select` (Easy · Medium · Hard) → `game-screen`.
 - `game-screen`: колодязь з піском, активна фігура, `next-piece-preview`, `score`, `combo-meter` (показує час, що лишився поточному стеку очок), `popup-text` очок на зчищенні, `timer-countdown` (High Score), лічильник зчищень (Clear 40).
 - `pause-menu` (P / Esc).
 - `end-screen`: результат + Retry / Menu; `leaderboard` — локальні рекорди (топ-5 (?)).
@@ -92,7 +93,7 @@ date: 2026-11-09
 - Custom (Sandtrix+): екран налаштування партії — швидкість кроком 10 %, «legacy» чи «fluid» поведінка піску, увімкнути прискорення.
 
 ## Фічі поза полем
-- Режими: `mode-endless`, `custom: «High Score — 3 хвилини»` (як Ultra), `custom: «Clear 40»` (як Sprint), Sandtrix+ — Custom (`custom-rules`), Stacks.
+- Режими: `mode-endless`, `custom: «High Score — 3 хвилини»` (як Ultra), `custom: «Clear 40»` (як Sprint), Sandtrix+ — Custom (`custom-rules`), Stacks і Sandbox.
 - `difficulty-presets` (3 рівні; до 1.3 їх було 5).
 - Sandtrix+: 5 колірних режимів (зокрема шестиколірний), 16 тем, 14 ефектів, зірки як валюта розблокування (`unlockables`).
 - `colorblind-palette` (з 1.4), `screen-shake-toggle`, `animation-toggle`, `music-toggle` / вибір треку, `volume-sliders`, `fullscreen`-подібні режими масштабу.
@@ -143,6 +144,6 @@ date: 2026-11-09
 - (?) Поведінка піску: лише вниз/діагональ чи з розтіканням («fluid» — опція Custom, «legacy» — стара); розмір піщинки відносно клітини фігури.
 - (?) «Drop» на S/↓ — soft чи hard; напрям повороту, кіки, hold — у джерелах нема.
 - (?) Кількість кольорів у базовому режимі (ймовірно 4) і скільки фігур у next.
-- (?) Як саме працюють «стеки» очок у комбометрі і правила режиму Stacks; шостий режим Sandtrix+ не названо.
+- (?) Як саме працюють «стеки» очок у комбометрі і за якою формулою комбо зменшує стеки в режимі Stacks.
 - (?) Пороги зірок і що саме вони відкривають; топ-5 рекордів — з changelog «fixed 5th high score not counting».
 - (?) Чи може осідання після зчищення дати каскад (ланцюг) з окремими очками — логічно так, джерела не кажуть.

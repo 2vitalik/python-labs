@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Chess_with_different_armies", best: true, note: "чотири офіційні армії з ходами й Betza-нотацією, перетворення, рокіровка Clobberers, тести балансу Fairy-Max, неофіційні армії"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Fairy_chess_piece", note: "атоми фігур (ферзь, альфіл, вазир, дабаба) і нотація (лінк зі статті)"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Ralph_Betza", note: "автор (лінк зі статті)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=chess+with+different+armies", note: "пошук; огляди армій"}
+  - {kind: other, url: "https://www.pychess.org/variants/clobberersmirror", note: "Colorbound Clobberers Mirror: ходи фігур, перетворення та рокіровка"}
 stage: v1
 coverage: 60
 mechanics: [piece-move-patterns, piece-capture, legal-move-highlight, no-move-into-check, check-stalemate, checkmate, castling, en-passant, pawn-promotion, repetition-draw, move-notation, hot-seat, ai-opponent, ai-minimax, drag-drop-piece, cell-click, character-select, match-setup, rule-variants, codex-window, game-screen, end-screen, help-window, +army-select, +compound-piece, +asymmetric-armies, +piece-notation-dsl, +colorbound-piece, +self-play-balance]
@@ -35,7 +35,7 @@ date: 2026-11-09
 ## Поле і час
 - Дошка 8×8, розстановка як у шахах: кожна нова фігура стоїть на місці тієї, яку замінює (тура / кінь / слон / ферзь).
 - Хід — як у шахах; шах, мат, пат, рокіровка, en passant.
-- Асиметрія — лише в наборах фігур; дзеркальна партія (обидві однакові армії) теж можлива (?).
+- Асиметрія — лише в наборах фігур; у PyChess є дзеркальна партія, де обидва обирають Colorbound Clobberers.
 
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
@@ -69,7 +69,8 @@ date: 2026-11-09
 
 Перетворення і рокіровка:
 - КОЛИ `reach(pawn, last_rank)` → ТО `choose(options)` → ЯКЩО `custom: «вибрана фігура — з армії однієї зі сторін, що були на дошці на старті»` (кандидат `+cond:in_army`) → ТО `transform(вибране)`.
-- КОЛИ `input(castle(long))` → ЯКЩО `custom: «армія Clobberers (заміна тури колорбаунд)»` → ТО `move(king, b1)`, `move(rook_replacement, c1)` — щоб фігура не змінила колір полів; інакше рокіровка як у шахах.
+- КОЛИ `input(castle(long))` → ЯКЩО `custom: «армія Clobberers (заміна тури колорбаунд)»` → ТО `custom: «перемістити короля на вертикаль b, а заміну тури на c, обох на початковій горизонталі свого кольору»`.
+- Так заміна тури зберігає колір поля; для звичайної тури діють звичайні правила рокіровки.
 
 Кінець — як у шахах:
 - КОЛИ `no_moves(side)` → ЯКЩО `in_check(side)` → ТО `lose`; ЯКЩО `not in_check(side)` → ТО `draw`.
@@ -150,7 +151,7 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Chess with different armies](https://en.wikipedia.org/wiki/Chess_with_different_armies) — автор і рік (1979), чотири армії з Betza-рядками, вибір армій, перетворення в фігури обох армій, рокіровка Clobberers, тести 2010 і 2015, ослаблені версії; неофіційні армії (стаття довга, дочитав до половини).
 - [Wikipedia: Fairy chess piece](https://en.wikipedia.org/wiki/Fairy_chess_piece) · [Ralph Betza](https://en.wikipedia.org/wiki/Ralph_Betza) — лінки зі статті, не відкривав.
-- YouTube: пошук «chess with different armies».
+- [PyChess: Colorbound Clobberers Mirror](https://www.pychess.org/variants/clobberersmirror) — склад армій і визначення варіанта.
 
 ## Непевне
 - (?) Рік: у черзі 1996, Wikipedia — 1979; узяв 1979 (публікації на Chess Variant Pages могли бути 1996).

@@ -17,7 +17,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dig_Dug_II", note: "острів згори, розломи, потоплення, овоч після 3 обвалів, втеча ворогів"}
   - {kind: wiki, url: "https://ja.wikipedia.org/wiki/ディグダグII", note: "JA: дві кнопки, «ガケクズシ», eye-change крізь тріщини, FC-риба й Special Flag, 72 стадії FC"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Dig_Dug", note: "оригінал: насос, Пука, Фігар — спільне з другою частиною"}
-  - {kind: play, url: "https://gbaemulator.net/games/digdug2", best: true, note: "Dig Dug II: аркадна версія у браузері"}
+  - {kind: official, url: "https://www.arcadearchives.com/en/title/aca-252/", best: true, note: "Arcade Archives: офіційне перевидання, опис правил і відео"}
   - {kind: other, url: "https://strategywiki.org/wiki/Dig_Dug_II", note: "StrategyWiki (не відкрилась для перевірки — 403)"}
 stage: v1
 coverage: 65
@@ -116,7 +116,7 @@ date: 2026-11-02
 - [Wikipedia: Dig Dug II](https://en.wikipedia.org/wiki/Dig_Dug_II) — острів згори, розломи, менша частина тоне з усім умістом, овоч після трьох обвалів, вороги стрибають у воду, версії й перевидання.
 - [Wikipedia JA: ディグダグII](https://ja.wikipedia.org/wiki/ディグダグII) — дві кнопки (насос / тріщина з кілка), «ガケクズシ», eye-change крізь тріщини, вогонь крізь тріщини, FC-риба 500/5000, Special Flag, 72 стадії.
 - [Wikipedia: Dig Dug](https://en.wikipedia.org/wiki/Dig_Dug) — спільні вороги і насос.
-- ⭐ [Dig Dug II: аркадна версія у браузері](https://gbaemulator.net/games/digdug2).
+- ⭐ [Arcade Archives: Dig Dug II](https://www.arcadearchives.com/en/title/aca-252/).
 
 ## Непевне
 - (?) Чи тріщина біжить строго до наступного кілка або берега, чи на фіксовану довжину розлому — джерела кажуть лише «тріщина в обраному напрямку».

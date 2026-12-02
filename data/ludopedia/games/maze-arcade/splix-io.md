@@ -20,7 +20,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/Jespertheend/splix/main/gameServer/src/gameplay/Player.js", note: "правила вбивств, паузи, сліду, очок, лаг-відкату"}
   - {kind: other, url: "https://raw.githubusercontent.com/Jespertheend/splix/main/gameServer/src/gameplay/arenaWorker/updateCapturedArea.js", note: "алгоритм заливки захопленої області"}
   - {kind: other, url: "https://raw.githubusercontent.com/Jespertheend/splix/main/gameServer/src/config.js", note: "константи: швидкість, спавн, відкат, мінікарта, лідерборд, режими"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=splix.io+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://splix.io/about", note: "правила сліду та заливки, клавіші"}
 stage: v1
 coverage: 70
 mechanics: [move-auto, move-4dir, no-reverse-turn, touch-death, player-death, self-collision, online-multiplayer, simultaneous-versus, spawn-random-cell, player-camera, minimap-radar, leaderboard, score-records, profile-stats, end-screen, main-menu, game-screen, avatar-picker, theme-select, game-pause, keyboard-controls, event-points, undo-step, +territory-capture, +region-fill, +trail-vulnerable, +death-drops-territory, +lag-rewind, +pause-vulnerable, +no-encircle-player, +spectator-mode, +kill-arena-mode]
@@ -57,7 +57,7 @@ date: 2026-11-09
 - КОЛИ `tick` → ТО `move(player, facing)` на 1 клітину, коли накопичено прогрес ≥ 1.
 - КОЛИ `input(dir)` → ЯКЩО `not custom: «та сама вісь, що й зараз»` → ТО `face(player, dir)`; розворот і повтор — ігноруються.
 - КОЛИ `leave(player, own_zone)` → ТО `custom: «починає слід»` (`+effect:leave_trail`).
-- КОЛИ `enter(player, own_zone)` → ЯКЩО `custom: «має слід»` → ТО `fill(region)`, `set_side(region_cells, player)`, `clear_trail`.
+- КОЛИ `enter(player, own_zone)` → ЯКЩО `custom: «має слід»` → ТО `custom: «захопити слід і відсічені ділянки без інших гравців»`, `clear_trail`.
 - Заливка: `custom: «BFS ззовні рамки + від сусідів кожного іншого гравця; недосяжне — твоє»` — не можна обвести клітину, де стоїть інший гравець, і перший вузол його сліду.
 - КОЛИ `contact(a, trail_of_b)` → ЯКЩО `state(b, trailing) or state(b, paused)` → ТО `custom: «b гине»`, `counter(kills_a, +1)`.
 - КОЛИ `contact(player, own_trail)` → ТО `custom: «самогубство»`, `lose` (останні сегменти біля голови не рахуються).
@@ -73,7 +73,7 @@ date: 2026-11-09
 - Перемога: нема (нескінченна сесія; ранг #1) · Поразка: чужий хід по твоєму сліду, свій слід, межа, лоб у лоб на слідах, удар у замороженого.
 
 ## Керування і ввід
-- Стрілки / WASD (?) — абсолютний напрям; утримати одну стрілку й натиснути другу — друга запамʼятовується і спрацює на наступній клітині (черга ходу).
+- Стрілки / WASD — абсолютний напрям; утримати одну стрілку й натиснути другу — друга запамʼятовується і спрацює на наступній клітині (черга ходу).
 - `P` — пауза-заморожування; `O` — сховати лідерборд; `M` — сховати інших глядачів.
 - «Гудок» (honk) — звук для гравців поруч.
 - Мобільні: свайпи (?).
@@ -132,10 +132,10 @@ date: 2026-11-09
 - [Player.js](https://raw.githubusercontent.com/Jespertheend/splix/main/gameServer/src/gameplay/Player.js) — заборона розвороту, слід, вбивства (лише trailing/paused), лоб у лоб, самогубство, межа, смерть знищує землю, очки `клітини + 500 × вбивства`, відкат.
 - [updateCapturedArea.js](https://raw.githubusercontent.com/Jespertheend/splix/main/gameServer/src/gameplay/arenaWorker/updateCapturedArea.js) — BFS заливки ззовні з насінням від інших гравців, чужа земля всередині захоплюється, упаковка в прямокутники.
 - [config.js](https://raw.githubusercontent.com/Jespertheend/splix/main/gameServer/src/config.js) — 0,006 клітини/мс, спавн-радіус 2, відкат 600 мс / 5 клітин, мінікарта 4×250 мс, лідерборд 3 с, ≥ 10 гравців для глобального, режими default/arena/drawing.
-- YouTube: пошук «splix.io gameplay».
+- [Офіційні правила Splix.io](https://splix.io/about) — слід, захоплення території та захист чужого гравця всередині контуру.
 
 ## Непевне
 - (?) Початковий напрям у default: код рахує відстані до чотирьох стін, але чи бере найближчу чи найдальшу — неясно.
-- (?) WASD і свайпи на мобільних — головна сторінка називає лише стрілки.
+- (?) Свайпи на мобільних у перевірених правилах не описані.
 - (?) Розмір 600×600 — дефолт конструктора `Game`; реальні сервери можуть мати інший.
 - (?) Режим drawing — лише «без вбивств» і скасування сліду; інше не перевірено.

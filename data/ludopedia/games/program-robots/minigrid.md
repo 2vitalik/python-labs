@@ -68,13 +68,14 @@ date: 2026-11-09
 - КОЛИ `input(toggle)` → ЯКЩО `occupied(front_cell, box)` → ТО `transform(box, contents)`.
 - КОЛИ `input(done)` → ТО нічого в Minigrid; у BabyAI з `BABYAI_DONE_ACTIONS` — `win`, лише якщо попередній крок виконав місію, інакше `lose`.
 - КОЛИ `tick` → ТО `reveal(view_7x7)`, `custom: «спостереження {image, direction, mission}; тіні від стін і зачинених дверей»`.
-- КОЛИ `counter(step_count, >=, max_steps)` → ТО `custom: «truncated — обрізання з нагородою 0»`.
+- КОЛИ `counter(step_count, >=, max_steps)` → ТО `custom: «виставити truncated незалежно від terminated і зберегти нагороду цього кроку»`.
 - Dynamic Obstacles: КОЛИ `tick` → ТО `move(obstacle, rng)` у межах 3×3; КОЛИ `input(forward)` → ЯКЩО `occupied(front_cell, obstacle|wall)` → ТО `lose`, `custom: «нагорода −1»`.
 - Fetch: КОЛИ `picked(agent, object)` → ЯКЩО `same(object, mission, color_and_type)` → ТО `win`; інакше `lose`.
 - PutNear / BabyAI PutNext: КОЛИ `custom: «агент поклав обʼєкт»` → ЯКЩО `in_range(moved_object, target_object, 1)` → ТО `win`.
 - BabyAI GoTo: КОЛИ `tick` → ЯКЩО `custom: «обʼєкт з опису місії — у клітині попереду»` → ТО `win`.
 - BabyAI Open: КОЛИ `input(toggle)` → ЯКЩО `custom: «відчинено двері з опису»` → ТО `win`; у strict-рівнях відчинено інші двері → `lose`.
 - BabyAI послідовності: `custom: «A, then B» — B зараховується лише після A; «A after you B» — навпаки; «A and B» — обидва в будь-якому порядку`; порушення порядку → `lose`.
+- RedBlueDoors: КОЛИ `custom: «агент відчинив сині двері»` → ТО `custom: «завершити епізод: після червоних — із нагородою успіху, до червоних — з нульовою»`.
 - Memory: КОЛИ `enter(agent, end_of_hallway)` → ЯКЩО `same(object_there, object_in_start_room, type)` → ТО `win`; інакше `lose` (дія pickup тут = toggle).
 - KeyCorridor / ObstructedMaze: КОЛИ `picked(agent, target_ball)` → ТО `win`; ключі сховані в ящиках, двері затулені кулями.
 - Перемога: виконати місію · Поразка: лава, рухома перешкода, неправильний предмет/порядок · Рахунок: нагорода `1 − 0.9 · кроки / max_steps` (швидше — більше), інакше 0.
@@ -127,7 +128,7 @@ date: 2026-11-09
 
 ## Пропозиції до словників
 - `+trigger:step_done` — крок середовища завершено (з wumpus-world, підтвердження).
-- `+trigger:truncated(max_steps)` — вичерпано ліміт кроків без перемоги й поразки.
+- `+trigger:truncated(max_steps)` — досягнуто ліміту кроків, зокрема коли та сама дія завершила місію.
 - `+effect:toggle(a)` — «увімкнути» клітину попереду: двері, ящик, перемикач (одна дія з різним ефектом за типом).
 - `+effect:reward(r)` — нагорода агентові (не очки гравця: може бути дробовою й залежати від кроків).
 - `+cond:can_overlap(cell)` — у клітину можна стати, хоч вона й не порожня (ціль, лава, відчинені двері).
@@ -144,5 +145,4 @@ date: 2026-11-09
 ## Непевне
 - (?) Рік 2018 — з цитування BabyAI (`chevalier2018babyai`) у README; точна дата першого `gym-minigrid` не перевірена.
 - (?) `max_steps` конкретних середовищ (DoorKey, FourRooms тощо) не переписано — кожне задає своє.
-- (?) RedBlueDoors: чи відчинення синіх дверей першими — поразка, — з докстрінга лише «відчинити червоні, потім сині».
 - (?) Кількість середовищ на сайті (23 / ~39 / ~24) — з підсумку сторінки, не перелічено поштучно.

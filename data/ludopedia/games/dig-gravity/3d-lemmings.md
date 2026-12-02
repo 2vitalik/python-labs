@@ -83,7 +83,7 @@ date: 2026-11-19
 - КОЛИ `tick` → ЯКЩО `state(lemming, builder)` і `counter(steps, <, 6)` → ТО `set_cell(step, terrain)`, `move(lemming, step_up)`; 6 сходинок, стіна або стеля → `set_state(lemming, walker)`.
 - КОЛИ `contact(lemming, deflector)` → ЯКЩО `custom: «скошена грань»` → ТО `face(lemming, ±90)`; інакше `face(lemming, reverse)`.
 - КОЛИ `enter(lemming, splitter)` → ТО `face(lemming, left|right)`, `custom: «наступному — протилежний бік»`.
-- КОЛИ `enter(lemming, slippery)` → ТО `slide(lemming, facing)` до звичайного блока; під час ковзання — лише Bomber (мануал: ще Climber і Floater).
+- КОЛИ `enter(lemming, slippery)` → ТО `custom: «ковзати вперед до звичайного блока; під час ковзання дозволено призначити Bomber, Climber або Floater»`.
 - КОЛИ `custom: «Basher / Miner / Bomber бʼє в односторонній блок»` → ЯКЩО `facing(lemming, arrow_dir)` → ТО `set_cell(block, empty)`; інакше `block`, `set_state(lemming, walker)`.
 - КОЛИ `custom: «копач бʼє в незнищенне»` → ТО `sound(clank)`, `set_state(lemming, walker)`.
 - КОЛИ `enter(lemming, trampoline)` → ТО `bounce(lemming)`, `custom: «висота й дальність відскоку: червоний +1 блок, синій −1»`.
@@ -168,8 +168,6 @@ date: 2026-11-19
 - YouTube: пошук «3D Lemmings gameplay».
 
 ## Непевне
-- (?) Сплітер: мануал — по черзі ліво/право; гайд в іншому місці — «у випадкових напрямках».
-- (?) Під час ковзання на льоду: гайд — лише Bomber, мануал — Bomber, Climber, Floater.
 - (?) Іконка-бомба: мануал називає її рестартом (подвійний клік), гайд — Armageddon «усі вибухають»; найімовірніше, це нюк, що завершує спробу.
 - (?) Blocker «діє з двох напрямків» — що буває з лемінгом, який підходить збоку, джерела не кажуть.
 - (?) Пів-блок: гайд і «можна переступити», і «лемінги від нього відбиваються» — залежить від напрямку (?).

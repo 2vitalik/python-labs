@@ -19,7 +19,7 @@ links:
   - {kind: other, url: "https://spectrumcomputing.co.uk/zxdb/sinclair/entries/0000592/Bloodwych(EN).pdf", note: "мануал Spectrum/Amstrad/C64: список 32 заклинань за кольорами, коротше меню розмови"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Bloodwych", note: "мета, класи × кольори, торг лестощами, Extended Levels, порти"}
   - {kind: wiki, url: "https://de.wikipedia.org/wiki/Bloodwych", note: "split-screen посередині, соло — пів екрана, головоломки під двох"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Bloodwych+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1249410/manuals/Bloodwych_DOS_Manual.pdf?t=1614359992", note: "мануал DOS, зокрема підказки для Moon та Chaos Tower"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, orientation-state, impassable-cells, key-and-door, hp-damage, inventory, inventory-items, inventory-limit, item-pickup, hunger-clock, status-effects, unit-xp-skills, melee-vs-ranged, party-switch, stairs-levels, realtime-ai, round-currency, shop-catalog, save-game, game-pause, player-death, gui-render, player-camera, +first-person-grid, +party-formation, +local-coop, +split-screen-coop, +recruit-talk, +dialogue-phrase-menu, +haggle-price, +bribe-passage, +colour-magic-affinity, +spell-cost-dial, +learn-on-sleep, +skill-by-use, +initiative-commend, +leave-member-behind, +resurrect-chamber, +mana-pool-spells]
@@ -63,7 +63,7 @@ date: 2026-11-09
 | Ліжко | static | — | сон перед ним — кращий відпочинок |
 | Regeneration Chamber | terrain | — | повертає до життя мертвого чемпіона |
 | Гобелен (tapestry) | static | — | клік, стоячи впритул, — повідомлення (лише «правильний» гобелен) |
-| Ями й пастки | hazard | — | згадані в порадах мануалу; деталі (?) |
+| Ями й пастки | hazard | — | у Chaos Tower можна натиснути настінну кнопку під час падіння в яму |
 | Зброя · обладунок · щит | pickup | armour rating (менше — краще) | діють лише в руці / слоті обладунку / щита |
 | Лук + стріли | pickup | стріли — стос | стріляти можна, коли і лук, і стріли в руках |
 | Жезл · кільце · посох | pickup | колір | лише в руці; жезл посилює заклинання свого кольору, кільце дає «безкоштовне» чаклування |
@@ -76,7 +76,8 @@ date: 2026-11-09
 - КОЛИ `input(turn_left|turn_right)` → ТО `face(party, ±90°)`.
 - КОЛИ `enter(party, stairs)` → ТО `teleport(party, other_floor)`; КОЛИ `input(turn)` на сходах → ТО теж перехід (вгору чи вниз — залежно від того, де стояв).
 - КОЛИ `input(door)` → ЯКЩО `not state(door, locked)` → ТО `custom: «відчинити / зачинити»`; інакше `message(LOCKED)`.
-- КОЛИ `use(leader, key)` на замкнених дверях → ТО `custom: «відімкнути»`; заклинання Magelock — те саме без ключа (?).
+- КОЛИ `use(leader, key)` на замкнених дверях → ТО `custom: «відімкнути відповідним ключем»`.
+- КОЛИ `custom: «Magelock на звичайних дверях»` → ТО `custom: «замкнути або відімкнути двері»`.
 - КОЛИ `input(click_object_3d)` → ТО `pickup` у transfer-слот; ЯКЩО слот зайнятий → старий предмет `place` на підлогу.
 - КОЛИ `input(click_item_in_transfer)` → ЯКЩО `custom: «їжа / напій / зілля»` → ТО `use`, `counter(food, +n)` чи ефект зілля.
 - КОЛИ `timer(every)` → ТО `counter(food, −1)`; ЯКЩО `counter(food, <, low)` → ТО `custom: «вітальність відновлюється повільніше»`.
@@ -103,6 +104,7 @@ date: 2026-11-09
 - КОЛИ `input(talk: commend | correct)` → ТО `custom: «ініціатива члена загону + / −»` (лише поза бою).
 - КОЛИ `input(talk: wait)` → ЯКЩО `free(cell_ahead)` → ТО `custom: «чемпіон лишається на місці»`; `input(talk: call)` → ЯКЩО `in_range(waiting, party, earshot)` → `custom: «повертається»`; `input(talk: view)` → `camera(eyes_of_waiting)`.
 - КОЛИ `input(talk: dismiss)` → ЯКЩО `free(cell_ahead)` → ТО `custom: «назавжди покидає загін; можна завербувати іншого»`.
+- КОЛИ `custom: «гравець наступає на невидиму плиту в головоломці з кнопками»` → ТО `custom: «послідовність натискань скидається»`.
 - КОЛИ `input(examine tapestry)` → ЯКЩО `custom: «правильний гобелен»` → ТО `message(text)`.
 - КОЛИ `hp_zero(champion)` → ТО `custom: «мертвий; інвентар доступний, якщо помер у загоні»`; КОЛИ `enter(dead, regeneration_chamber)` → ТО `custom: «оживає»`.
 - КОЛИ `custom: «усі 4 кристали в пʼятій вежі»` і `died(zendick)` → ТО `custom: «вигнати Lord of Entropy»`, `win`.
@@ -177,12 +179,10 @@ date: 2026-11-09
 - [Мануал Spectrum/Amstrad/C64 (spectrumcomputing)](https://spectrumcomputing.co.uk/zxdb/sinclair/entries/0000592/Bloodwych(EN).pdf) — 32 заклинання з поясненнями (Serpent, Moon, Dragon, Shadow), коротше меню торгу.
 - [Wikipedia EN](https://en.wikipedia.org/wiki/Bloodwych) — мета, кольори, торг лестощами й Beguile, Extended Levels, розробники.
 - [Wikipedia DE](https://de.wikipedia.org/wiki/Bloodwych) — split-screen посередині, соло на пів екрана, головоломки під двох, Hexx.
-- YouTube: [пошук](https://www.youtube.com/results?search_query=Bloodwych+gameplay).
+- [Мануал DOS і підказки до веж](https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1249410/manuals/Bloodwych_DOS_Manual.pdf?t=1614359992).
 
 ## Непевне
-- (?) Ями, пастки, кнопки на стінах — мануал лише радить відмічати ями й пастки на мапі; механіку не описано.
 - (?) Чи можуть двоє гравців бити один одного — порада «не посваріться до вбивства» натякає, що так.
 - (?) Двері, що відмикаються кристалом (брошура підказок Trazere бачилась лише в пошуку).
 - (?) Що саме дає кільце («free» spellcasting — Wikipedia) — без витрати spell points чи лише ефект без вивчення.
-- (?) Magelock відмикає двері («навіщо ті ключі» — опис заклинання), але чи замикає теж — не перевірено.
 - (?) Четвертий колір у мануалі Spectrum зветься Shadow, у 16-бітному — Chaos (жовтий) — одна й та сама школа.

@@ -15,12 +15,12 @@ axes:
 year: 1991
 platforms: [MS-DOS]
 links:
-  - {kind: other, url: "https://trwglibsccninuamefls.supabase.co/storage/v1/object/public/assets/scorched-earth/scorched-earth.txt", best: true, note: "текст мануалу 1.5 (сторонній хостинг): усі зброї за групами, захист, фізика, економіка, клавіші, типи AI"}
+  - {kind: other, url: "https://trwglibsccninuamefls.supabase.co/storage/v1/object/public/assets/scorched-earth/scorched-earth.txt", note: "текст мануалу 1.5 (сторонній хостинг): усі зброї за групами, захист, фізика, економіка, клавіші, типи AI"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Scorched_Earth_(video_game)", note: "огляд: руйнований рельєф, земляна зброя, засипаний танк, стіни, вітер, до 10 гравців, версії"}
-  - {kind: official, url: "https://www.whicken.com/scorch/", note: "сайт автора: завантаження 1.2 і 1.5, збірка Totally Scorched з HTML-мануалом"}
+  - {kind: official, url: "https://www.whicken.com/scorch/", best: true, note: "сайт автора: завантаження 1.2 і 1.5, збірка Totally Scorched з HTML-мануалом"}
   - {kind: other, url: "https://www.whicken.com/scorch/faq.html", note: "FAQ і історія версій: Liquid Dirt, Simultaneous/Synchronous, ринок, порядок ходу"}
   - {kind: other, url: "https://tcrf.net/Scorched_Earth", note: "вирізане: Dirt Tower, Popcorn Bomb, Jump Jets, щити-телепорти"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Scorched+Earth+1991+DOS+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.scritub.com/limba/engleza/games/Scorched-Earth-The-Mother-of-A42102146.php", note: "повний текст мануалу DOS 1.5"}
 stage: v1
 coverage: 60
 mechanics: [projectile-shot, explode-area, gravity-fall, hp-damage, wrap-edges, shop-between-levels, shop-catalog, shop-buyback, shop-window, inventory, inventory-items, inventory-limit, hot-seat, ai-opponent, ai-random, turn-enforcement, score-records, save-game, game-settings, settings-elements, keyboard-controls, status-panel, end-screen, +destructible-terrain, +falling-dirt, +dirt-weapons, +liquid-dirt-flow, +roll-downhill, +bury-tank, +angle-power-aim, +wind, +wall-types, +homing-guidance, +parachute-fall-damage, +interest-on-cash, +free-market-prices, +ai-personality-types]
@@ -87,12 +87,14 @@ date: 2026-11-09
 - КОЛИ `in_range(projectile, tank)` → ЯКЩО `has(tank, mag_deflector)` → ТО `custom: «відштовхнути снаряд угору»`.
 - КОЛИ `input(guidance)` → ЯКЩО `has(tank, guidance)` → ТО `custom: «наступний снаряд наводиться (Heat — на найближчий танк у радіусі; Ballistic — підбирає потужність з поправкою на вітер)»`; після пострілу наведення скидається.
 - КОЛИ `input(move, dir)` → ЯКЩО `has(tank, fuel)` → ТО `move(tank, dir)` і `take(fuel, n)` (вгору більше).
-- КОЛИ `input(use, battery)` → ТО `heal(tank, 10)`.
+- КОЛИ `input(use, battery)` → ЯКЩО `custom: «є батарея й енергія нижча за 100»` → ТО `custom: «витратити батарею й відновити до 10 енергії, щонайбільше до 100»`.
+- Максимальна потужність пострілу дорівнює залишку енергії × 10.
 - КОЛИ `hp_zero(tank)` → ТО `disappear(tank)` з вибухом.
 - КОЛИ `turn_start` → ЯКЩО `mode(changing_wind)` → ТО `custom: «вітер змінюється»` (Max Wind 0–500).
 - КОЛИ `rng(p)` → ЯКЩО `mode(hostile_environment)` → ТО `damage(tank)` блискавкою/метеором.
 - КОЛИ `count(tank, =, 1)` → ТО `custom: «кінець раунду»`, `currency(+interest × cash)` (типово 5 %), магазин.
-- КОЛИ `input(buy, item)` → ЯКЩО `has(player, price)` → ТО `give(player, item)`, `currency(−price)`; понад 99 штук — націнка ≈20 %; Free Market — ціни від попиту.
+- КОЛИ `input(buy, item)` → ЯКЩО `has(player, price)` → ТО `give(player, item)`, `currency(−price)`.
+- Якщо весь пакунок перевищив би ліміт запасу 99, гра продає лише решту до 99 з націнкою близько 20% на цю частину. У Free Market ціни залежать від попиту.
 - КОЛИ `input(retreat)` → ТО `disappear(tank)` без очок (самогубство коштує грошей).
 - Перемога: найбільше очок після останнього раунду. Поразка в раунді: танк знищено. Рахунок: Basic (вбивства й виживання), Standard (за шкоду танкам і щитам), Greedy (у фіналі — чиста вартість майна).
 
@@ -153,13 +155,14 @@ date: 2026-11-09
 - `+feature:turn-order-options` — порядок ходу: випадково / першими ті, хто програє / переможці / по колу.
 
 ## Джерела
-- ⭐ [Мануал 1.5 (текст)](https://trwglibsccninuamefls.supabase.co/storage/v1/object/public/assets/scorched-earth/scorched-earth.txt) — Standard / Energy / Earth Destroying / Earth Producing, захист, наведення, фізичні опції з діапазонами, економіка, Scoring, клавіші, типи AI.
+- [Мануал 1.5 (текст)](https://trwglibsccninuamefls.supabase.co/storage/v1/object/public/assets/scorched-earth/scorched-earth.txt) — Standard / Energy / Earth Destroying / Earth Producing, захист, наведення, фізичні опції з діапазонами, економіка, Scoring, клавіші, типи AI.
 - [Wikipedia](https://en.wikipedia.org/wiki/Scorched_Earth_(video_game)) — засипаний танк відстрілюється, падіння танка, типи стін, вітер, до 10 гравців, версії 1.0–1.5.
-- [whicken.com/scorch](https://www.whicken.com/scorch/) і [FAQ](https://www.whicken.com/scorch/faq.html) — завантаження, історія версій, режими ходу, ринок.
+- ⭐ [whicken.com/scorch](https://www.whicken.com/scorch/) і [FAQ](https://www.whicken.com/scorch/faq.html) — завантаження, історія версій, режими ходу, ринок.
 - [TCRF](https://tcrf.net/Scorched_Earth) — вирізані предмети (лише з результатів пошуку).
 
+- [Мануал 1.5, текстова копія](https://www.scritub.com/limba/engleza/games/Scorched-Earth-The-Mother-of-A42102146.php).
+
 ## Непевне
-- (?) Енергія танка 100 і звʼязок «енергія обмежує максимальну потужність пострілу» — з памʼяті, не з відкритого тексту.
 - (?) Точні назви підменю головного екрана; розміри поля залежать від графічного режиму (320×200 / 640×480 — з FAQ, як режими екрана).
 - (?) Як саме осідає земля (стовпцями чи пікселями) — мануал каже лише «airborne dirt falls».
 - (?) Хостинг мануалу — сторонній bucket; первинне джерело — HTML-мануал у збірці Totally Scorched.

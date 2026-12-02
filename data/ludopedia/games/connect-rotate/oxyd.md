@@ -1,7 +1,7 @@
 ---
 title: Oxyd (+ Enigma)
 slug: oxyd
-aka: [Oxyd Magnum, Oxyd Extra, per.Oxyd, Oxyd 2, Enigma, Оксид]
+aka: [Оксид]
 family: connect-rotate
 also: [push-slide, maze-arcade]
 klass: hybrid
@@ -21,8 +21,8 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/Enigma-Game/Enigma/master/doc/manual/enigma.texi", note: "мануал гравця Enigma: керування, мета, предмети, камені, підлоги, меню рівнів"}
   - {kind: other, url: "https://raw.githubusercontent.com/Enigma-Game/Enigma/master/doc/reference/enigma-ref.texi", note: "довідник рівнів Enigma: st_oxyd, st_laser, st_mirror та ін. — точна поведінка каменів"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Enigma_(2007_video_game)", note: "Enigma: ≈2500 рівнів, par, рекорд, перемішування кольорів"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Oxyd+Atari+ST+gameplay", note: "пошук; геймплей Oxyd"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Enigma+marble+game+gameplay", note: "пошук; геймплей Enigma"}
+  - {kind: other, url: "https://www.atarilegend.com/games/oxyd", note: "картка Oxyd для Atari ST зі знімками гри"}
+  - {kind: other, url: "https://enigma.nongnu.org/manual/enigma.pdf", note: "мануал Enigma з ілюстраціями каменів і предметів"}
 stage: v1
 coverage: 50
 mechanics: [beam-tracing, mirror-reflect, one-way-cell, swap-on-contact, push-object, fill-hole, destructible-blocks, bomb-fuse, item-pickup, inventory, inventory-items, inventory-duration, key-and-door, floor-types, environment-death, touch-death, player-death, respawn, checkpoint, party-switch, restart-level, level-bank, level-select, level-rating, score-records, difficulty-levels, game-pause, game-screen, main-menu, pause-menu, settings-window, help-window, language-picker, volume-control, theme-select, +marble-physics, +memory-pair-open, +pair-shuffle-on-death, +connected-block-move, +knight-move-stone, +item-mail-pipe, +laser-transforms-item, +linked-machine-coop, +copy-protection-code]
@@ -59,10 +59,10 @@ date: 2026-11-09
 | Дерев'яний камінь (box) | object | wood / hay / rock | штовхається; у воді/прірві/болоті стає мостом |
 | Swap-камінь | object | — | штовхнутий у камінь міняється з ним місцями |
 | Boulder (стрілка) | object | напрям | їде за стрілкою до упору; розбиває кульку; б'ючи в Oxyd — відкриває; лазер розвертає |
-| Puzzle-камені | object | звʼязність | зчеплені блоки рухаються як одне ціле; чарівна паличка підриває повний блок або зсуває ряд |
+| Puzzle-камені | object | звʼязність | сині зчеплені блоки рухаються як одне ціле; помаранчеві з Oxyd 1 не зсуваються групою; чарівна паличка підриває повний блок або зсуває ряд |
 | Chess-камінь | object | колір | ходить конем у напрямку удару; рухається лише від кульки свого кольору |
 | One-way камінь | gate | напрям | прохідний лише в одному напрямку |
-| Mail-камінь | switch | труба | відправляє перший предмет інвентаря трубою, якщо вона вільна |
+| Mail-камінь | switch | труба | відправляє перший предмет інвентаря трубою, якщо в її кінці немає предмета |
 | Shogun-камені | object | розмір отвору | ставляться стопкою на сині точки (активують їх) |
 | Skull / death-камінь | hazard | видимий / невидимий | розбиває кульку від дотику |
 | Bumper (actorimpulse) | static | — | відштовхує кульку від свого центру |
@@ -78,7 +78,7 @@ date: 2026-11-09
 | Inverse floor | terrain | — | рух миші інвертовано |
 | Схил (slope) | terrain | напрям | штовхає кульку вниз схилом |
 | Ямка (meditation pit) | zone | — | ціль для малої кульки |
-| Прапорець чорний/білий | pickup | колір | ставить точку респавну кульки свого кольору |
+| Прапорець чорний/білий | pickup | колір | після встановлення задає точку респавну кульки свого кольору |
 | Динаміт | pickup | — | кинутий горить і вибухає; руйнує деякі камені, підпалює бомби |
 | Чорна / біла бомба | pickup | сила (біла = 5 чорних) | руйнує підлогу й обʼєкти |
 | Парасолька | pickup | ~10 c | неуразливість; ореол блимає останні 3 c |
@@ -108,7 +108,7 @@ date: 2026-11-09
 - КОЛИ `enter(box, water)` or `enter(box, abyss)` → ТО `set_cell(cell, floor)`, `disappear_a` — міст.
 - КОЛИ `contact(marble, swap_stone)` → ЯКЩО `occupied(cell_behind, stone)` → ТО `swap(swap_stone, stone)`.
 - КОЛИ `contact(marble, chess_stone)` → ЯКЩО `same(marble, chess_stone, color)` → ТО `custom: «хід конем: 2 клітини в напрямку удару + 1 убік»`.
-- КОЛИ `contact(marble, puzzle_stone)` → ЯКЩО `connected(puzzle_group)` → ТО `custom: «група рухається як одне ціле»`.
+- КОЛИ `contact(marble, puzzle_stone)` → ЯКЩО `connected(puzzle_group)` and `custom: «сині з’єднання»` → ТО `custom: «група рухається як одне ціле»`.
 - КОЛИ `timer(every)` → ТО `move(boulder, dir)`; КОЛИ `contact(boulder, marble)` → ТО `lives(-1)`; КОЛИ `contact(boulder, oxyd)` → ТО `set_state(oxyd, open)`.
 - КОЛИ `contact(marble, bumper)` → ТО `impulse(marble, away)`.
 - КОЛИ `contact(marble, death_stone)` or `enter(marble, abyss)` or `enter(marble, water)` → ЯКЩО `not state(marble, protected)` → ТО `lives(-1)`, `respawn(marble, flag)`.
@@ -118,8 +118,8 @@ date: 2026-11-09
 - КОЛИ `input(left_click)` → ТО `use(marble, first_item)`; КОЛИ `input(right_click)` → ТО `custom: «прокрутити інвентар по колу»`.
 - КОЛИ `use(marble, dynamite)` → ТО `place`, `timer(start)`; КОЛИ `timer(fuse)` → ТО `explode(area)`.
 - КОЛИ `use(marble, umbrella)` → ТО `set_state(marble, protected, 10s)`.
-- КОЛИ `picked(marble, flag)` → ТО `checkpoint`.
-- КОЛИ `use(marble, mail)` → ЯКЩО `free(pipe)` → ТО `custom: «перший предмет інвентаря їде трубою до її кінця»`.
+- КОЛИ `custom: «кулька залишила прапорець на підлозі»` → ТО `checkpoint`.
+- КОЛИ `contact(marble, mail)` → ЯКЩО `custom: «у кінці труби немає предмета»` → ТО `custom: «перший предмет інвентаря їде трубою до її кінця»`.
 - КОЛИ `contact(marble, magic_token)` → ЯКЩО `custom: «введено код з Oxyd Book»` → ТО `disappear_b`.
 - КОЛИ `counter(lives, ==, 0)` → ТО `restart`, `shuffle(oxyd_colors)`.
 - КОЛИ `contact(marble_black, marble_white)` → ТО `custom: «обидві кульки розбиваються» (пізніші частини, кілька кульок)`.
@@ -165,7 +165,7 @@ date: 2026-11-09
 - Типи підлоги як коефіцієнт тертя (лід, space без тертя, red, inverse) — 🌳.
 - Лазер із 4 напрямками + дзеркала, що повертаються від удару, + промінь відкриває Oxyd — 🥉.
 - Предмет під променем перетворюється на інший (таблиця трансформацій) — 🌳.
-- Chess-камінь (хід конем від удару) і puzzle-камені (звʼязна група рухається разом) — 🥉.
+- Chess-камінь (хід конем від удару) і сині puzzle-камені (звʼязна група рухається разом) — 🥉.
 - Перемішування кольорів пар після втрати всіх життів — ☘️.
 
 ## Мапа на каталог
@@ -199,7 +199,7 @@ date: 2026-11-09
 - [Wikipedia: Enigma (2007)](https://en.wikipedia.org/wiki/Enigma_(2007_video_game)) — ≈2500 рівнів, лише миша, Oxyd- і Meditation-рівні, par і світовий рекорд, рестарт з перемішаними кольорами після втрати життів.
 - [GitHub: Enigma](https://github.com/Enigma-Game/Enigma) — README: Oxyd + Rock'n'Roll як натхнення, >1000 рівнів, GPL.
 - [Enigma (офіційний сайт)](https://www.nongnu.org/enigma/) — завантаження (сторінка віддала 429 під час дослідження).
-- YouTube: пошук «Oxyd Atari ST gameplay», «Enigma marble game gameplay».
+- [Oxyd для Atari ST](https://www.atarilegend.com/games/oxyd) — картка гри й знімки екрана.
 
 ## Непевне
 - (?) Частина каменів (quake/bold/fake Oxyd, chess, puzzle, mail, shogun, chameleon, bumper, coin slot) описана за Enigma; чи всі вони були в оригінальному Oxyd 1990 — не перевірено (Wikipedia називає лише блоки, лазери, дзеркала, приховані проходи, пастки).

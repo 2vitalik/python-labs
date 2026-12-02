@@ -23,7 +23,7 @@ links:
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=Levelhead+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 50
-mechanics: [in-game-editor, editor-palette, editor-playtest, level-exchange, level-rating, level-bank, button-toggle, key-and-door, teleport-pair, gravity-fall, carrier-platform, timed-despawn, temporary-modes, touch-death, player-death, checkpoint, reach-exit, event-points, time-bonus, leaderboard, profile-stats, avatar-picker, game-screen, player-camera, online-multiplayer, +carry-goal-object, +signal-channels, +relay-logic, +throw-object-to-jump, +stealth-sensor, +power-purge-gate, +promote-currency, +curated-showcase, +preset-phrase-names, +coop-editing, +unlock-parts-by-par, +camera-trigger]
+mechanics: [in-game-editor, editor-palette, editor-playtest, level-exchange, level-rating, level-bank, button-toggle, key-and-door, teleport-pair, gravity-fall, carrier-platform, timed-despawn, temporary-modes, touch-death, player-death, checkpoint, reach-exit, event-points, time-bonus, leaderboard, profile-stats, avatar-picker, game-screen, player-camera, +carry-goal-object, +signal-channels, +relay-logic, +throw-object-to-jump, +stealth-sensor, +power-purge-gate, +promote-currency, +curated-showcase, +preset-phrase-names, +coop-editing, +unlock-parts-by-par, +camera-trigger]
 proposes: ["+trigger:signal(channel)", "+effect:send_signal(channel)", "+cond:signals(mode, channels)", "+effect:throw(a, dir)", "+role:relay", "+window:level-browser", "+window:publish-dialog", "+feature:promote-currency", "+feature:coop-editing", "+card:signal-channels", "+card:relay-logic", "+card:carry-goal-object", "+card:power-purge-gate"]
 author: opus
 date: 2026-11-09
@@ -32,7 +32,7 @@ date: 2026-11-09
 # Levelhead — платформер-конструктор, де робот-курʼєр несе посилку до цілі, а перемикачі звʼязані каналами й реле в справжню логіку
 
 ## Суть
-Гібрид: **аватар** (робот GR-18 біжить, стрибає, хапає й кидає) + **редактор** на тайловій сітці з сотнями деталей (вороги, пастки, шляхи, програмовані перемикачі, секрети, погода, музика, сили). Мета будь-якого рівня — знайти Посилку й донести до Цілі. Логіка рівня — сигнали на нумерованих каналах: перемикачі «надсилають», двері й інші деталі «слухають», а невидимі Relay переносять сигнал між каналами з режимами Any/All Active, тож гравці збирають логічні вентилі й навіть «комп'ютери». Готовий рівень публікують для всіх, просувають за внутрішню валюту, найкращі потрапляють у Tower.
+Гібрид: **аватар** (робот GR-18 біжить, стрибає, хапає й кидає) + **редактор** на тайловій сітці з сотнями деталей (вороги, пастки, шляхи, програмовані перемикачі, секрети, погода, музика, сили). Мета будь-якого рівня — знайти Посилку й донести до Цілі. Логіка рівня — сигнали на нумерованих каналах: перемикачі «надсилають», двері й інші деталі «слухають», а невидимі Relay переносять сигнал між каналами з режимами Any/All Active, тож гравці збирають логічні вентилі й навіть «комп'ютери». Готовий рівень публікують для всіх, просувають за внутрішню валюту, після достатньої кількості гравців і часу в Marketing рівень переходить у Tower.
 
 ## Поле і час
 - Рівень — тайлова сітка (блоки, бекдропи, контекстні тайлсети, що самі стають стіною/підлогою/мостом); рух аватара вільний з фізикою (швидкість, інерція, кидки).
@@ -43,15 +43,15 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| GR-18 | player | 1 удар | біг (довгий біг — прискорення), стрибок, телескопічні руки хапають обʼєкти; кік униз — маленький «подвійний стрибок» |
+| GR-18 | player | 1 удар | біг (довгий біг — прискорення), стрибок, телескопічні руки хапають обʼєкти; кік предмета униз — маленький «подвійний стрибок» |
 | Посилка (Package) | object | — | несуть до Цілі; кинути вниз — вищий стрибок; можна стати на неї |
 | Ціль (Goal) | static | — | посилка тут → рівень пройдено |
-| BUDD-E | object | (?) | обʼєктна деталь рівня, у тій же категорії, що Посилка й Ціль |
+| BUDD-E | checkpoint | точка відродження | активований BUDD-E повертає GR-18 на місце після загибелі |
 | Jem | pickup | малий / великий варіант | очки; вказує шлях |
 | Ключ, батарея, бомба, Flapjack | pickup | — | переносні предмети (ключ — двері, батарея — (?), бомба — руйнування) |
 | Pressure plate | switch | канал | надсилає сигнал, поки на ній щось стоїть |
 | Clockswitch / Countdown switch | switch | період / відлік | сигнал за часом |
-| Eyeswitch | switch | — | сигнал, коли бачить гравця; невидимого (stealth) не бачить |
+| Eyeswitch | switch | — | сигнал, коли бачить гравця; замаскованого бачить лише невидимий Eyeswitch |
 | Relay | switch | вхідний і вихідний канали; Any / All Active | невидимий; переносить сигнал між каналами |
 | Двері | gate | канал | відчиняються, поки отримують сигнал |
 | Rift | static | ID | телепорт; вороги теж проходять і повертаються |
@@ -61,7 +61,7 @@ date: 2026-11-09
 | Гармата | spawner | — | стріляє |
 | Spike Trap, лезо | hazard | — | дотик — смерть |
 | Вороги: Flipegg, Lizumi Thorn, Wingarang, Swoopadoop, Blopfush… | enemy | вид | власна поведінка; частину можна схопити й кинути |
-| Сила (Ripcord, Tiptow…) | pickup | тимчасова | Ripcord — гелікоптер-ковзання; Tiptow — прокрастись повз Eyeswitch |
+| Сила (Ripcord, Tiptow…) | pickup | тимчасова | Ripcord — гелікоптер-ковзання; Tiptow — прокрастись повз видимий Eyeswitch |
 | Purge gate | static | — | знімає сили (stealth, удар, ковзання, ракета) |
 | Checkpoint | static | — | точка відродження |
 | Jukebox, Boombox, Camera Anchor, ZOOM-R, Sign, Arrow Hologram | static | канал / текст | музика, камера, підказки; частину вмикає сигнал |
@@ -70,7 +70,7 @@ date: 2026-11-09
 - КОЛИ `input(dir)` → ТО `move(gr18, dir)`; ЯКЩО `custom: «біжить досить довго»` → ТО `speed(gr18, +n)`; без опори — `fall(gr18)`.
 - КОЛИ `input(grab)` → ЯКЩО `in_range(gr18, object, n)` → ТО `pickup(gr18, object)` — телескопічні руки.
 - КОЛИ `input(throw)` → ЯКЩО `has(gr18, package)` → ТО `custom: «кидок; кинута вниз посилка підкидає GR-18»`.
-- КОЛИ `input(kick_down)` → ТО `custom: «вертикальна швидкість встановлюється вгору — малий подвійний стрибок»`.
+- КОЛИ `input(kick_down)` → ЯКЩО `custom: «GR-18 штовхає предмет униз»` → ТО `custom: «вертикальна швидкість встановлюється вгору — малий подвійний стрибок»`.
 - КОЛИ `contact(package, goal)` → ТО `win`.
 - КОЛИ `contact(gr18, enemy|hazard)` → ТО `custom: «смерть від одного удару»`, `respawn(gr18, checkpoint)`.
 - КОЛИ `enter(gr18, checkpoint)` → ТО `custom: «нова точка відродження»`.
@@ -79,7 +79,7 @@ date: 2026-11-09
 - КОЛИ `custom: «на каналі N є сигнал»` → ЯКЩО `occupied(cell, door)` і `custom: «двері слухають канал N»` → ТО `custom: «відчинити»`; сигнал зник — зачинити.
 - КОЛИ `custom: «зміна сигналів на вхідних каналах Relay»` → ЯКЩО `custom: «режим Any Active — хоч один; All Active — усі»` → ТО `custom: «Relay надсилає сигнал на свій вихідний канал»` — з реле будують AND/OR/NOT і памʼять.
 - КОЛИ `timer(every)` → ТО `custom: «Clockswitch надсилає сигнал»`; Countdown — один раз після відліку.
-- КОЛИ `line_of_sight(eyeswitch, gr18)` → ЯКЩО `not state(gr18, invisible)` → ТО `custom: «Eyeswitch надсилає сигнал»`.
+- КОЛИ `line_of_sight(eyeswitch, gr18)` → ЯКЩО `custom: «GR-18 не замаскований або сам Eyeswitch невидимий»` → ТО `custom: «Eyeswitch надсилає сигнал»`.
 - КОЛИ `contact(gr18, power)` → ТО `set_state(gr18, power)`; КОЛИ `enter(gr18, purge_gate)` → ТО `clear_state(gr18, power)`.
 - КОЛИ `enter(a, rift)` → ТО `teleport(a, rift_pair)`.
 - КОЛИ `custom: «сигнал на каналі ZOOM-R»` → ТО `camera(zoom)`.
@@ -100,7 +100,7 @@ date: 2026-11-09
 
 ## Фічі поза полем
 - Прогресія: 90+ рівнів кампанії; бенчмарк-час і умови відкривають деталі редактора й аватари; застряглий рівень не пропустити.
-- Спільнота: публікація для всіх платформ, підписки, пошук, Exposure Bucks за гру → просування своїх/чужих рівнів, чайові творцю, Tower (кураторство розробників), Tower Trial, Daily Build.
+- Спільнота: публікація для всіх платформ, підписки, пошук, Exposure Bucks за гру → просування своїх/чужих рівнів, чайові творцю, Tower (перехід після достатньої кількості гравців), Tower Trial, Daily Build.
 - Хмара: незавершені рівні зберігаються й переносяться між пристроями.
 - Badges — набори деталей, що відкриваються (Hyper Reactive із Relay тощо).
 
@@ -113,13 +113,13 @@ date: 2026-11-09
 - Канали сигналів: перемикачі «надсилають», деталі «слухають» номер — 🥉.
 - Relay з режимами Any/All: логічні вентилі з однієї деталі — 🥈.
 - Обʼєкт-мета, який треба донести, і використати як платформу/стрибок — 🌳.
-- Eyeswitch + невидимість: сенсор лінії бачення, що ігнорує stealth — 🌳.
+- Eyeswitch + невидимість: видимий сенсор пропускає замаскованого робота, невидимий його помічає — 🌳.
 - Purge gate знімає тимчасові сили — ☘️.
-- Внутрішня валюта за гру, якою просувають рівні інших, + кураторська вітрина — 🥈.
+- Внутрішня валюта за гру, якою просувають рівні інших, + вітрина рівнів Tower — 🥈.
 - Назва рівня з набору готових фраз (без модерації тексту) — ☘️.
 
 ## Мапа на каталог
-- Є: `in-game-editor` · `editor-palette` · `editor-playtest` · `level-exchange` (публікація) · `level-rating` · `level-bank` · `button-toggle` · `key-and-door` · `teleport-pair` (Rift) · `gravity-fall` · `carrier-platform` (шляхи) · `timed-despawn` (зникаючі платформи) · `temporary-modes` (сили) · `touch-death` · `player-death` · `checkpoint` · `reach-exit` · `event-points` (Jem) · `time-bonus` · `leaderboard` · `profile-stats` · `avatar-picker` · `game-screen` · `player-camera` · `online-multiplayer` (спільнота рівнів).
+- Є: `in-game-editor` · `editor-palette` · `editor-playtest` · `level-exchange` (публікація) · `level-rating` · `level-bank` · `button-toggle` · `key-and-door` · `teleport-pair` (Rift) · `gravity-fall` · `carrier-platform` (шляхи) · `timed-despawn` (зникаючі платформи) · `temporary-modes` (сили) · `touch-death` · `player-death` · `checkpoint` · `reach-exit` · `event-points` (Jem) · `time-bonus` · `leaderboard` · `profile-stats` · `avatar-picker` · `game-screen` · `player-camera`.
 - **Нема** → пропозиції карток:
   - `+carry-goal-object` «Донести обʼєкт до цілі» · game-logic/win · 🌳.
   - `+signal-channels` «Перемикачі й цілі звʼязані номером каналу» · entities/interact · 🥉.
@@ -153,9 +153,9 @@ date: 2026-11-09
 - YouTube: пошук «Levelhead gameplay».
 
 ## Непевне
-- (?) Що таке BUDD-E і батарея; дія Flapjack.
+- (?) Чи існує окрема ручна добірка, якій відповідає `+curated-showcase`. Для звичайного переходу в Tower розробник називає кількість гравців і час.
+- (?) Для чого потрібна батарея і як діє Flapjack.
 - (?) Чи треба пройти рівень перед публікацією (як у Mario Maker) — у джерелах не знайдено.
 - (?) Розмір рівня, кількість деталей і склад HUD.
 - (?) Чи двері лише «поки сигнал», чи мають режим toggle/latch.
 - Wikipedia-статті про гру нема (лише згадка в списку ігор Switch).
-- (?) Точний список платформ (огляд: «консолі, PC і смартфони»; Xbox One / iOS / Android — з памʼяті).

@@ -1,7 +1,7 @@
 ---
 title: Gloomhaven
 slug: gloomhaven
-aka: [Глумхейвен, Gloomhaven Digital, Jaws of the Lion, Frosthaven]
+aka: [Глумхейвен, Gloomhaven Digital]
 family: tactics
 also: [roguelike]
 klass: figure
@@ -21,7 +21,7 @@ links:
   - {kind: steam, url: "https://store.steampowered.com/app/780290/Gloomhaven/", note: "цифрова версія: кампанія 95 місій, Guildmaster 160+ місій, кооп до 4"}
   - {kind: steam, url: "https://store.steampowered.com/app/1809490/Gloomhaven_Jaws_of_the_Lion/", note: "Jaws of the Lion (цифрова)"}
   - {kind: steam, url: "https://store.steampowered.com/app/2347080/Frosthaven/", note: "Frosthaven (сиквел, цифрова)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Gloomhaven+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://cephalofair.com/pages/gloomhaven", note: "сторінка видавця, матеріали та навчальні відео для видань гри"}
 stage: v1
 coverage: 70
 mechanics: [hp-damage, impassable-cells, floor-types, push-object, pull-object, melee-vs-ranged, line-of-sight-attack, explode-area, status-effects, temporary-modes, spawn-points, key-and-door, item-pickup, inventory, inventory-limit, round-currency, shop-between-levels, shop-catalog, unit-xp-skills, destroy-all-enemies, world-map, map-window, ai-opponent, ai-greedy, chase-bfs, difficulty-levels, game-screen, main-menu, end-screen, character-select, save-autosave, online-multiplayer, +deck-draw, +two-card-turn, +card-initiative, +hand-as-stamina, +rest-recover, +lost-cards, +attack-modifier-deck, +advantage-draw-two, +element-infusion, +monster-ability-deck, +monster-focus, +summon-creature, +retaliate-shield, +room-reveal, +legacy-campaign, +retirement-perks, +scenario-level-scaling]
@@ -69,26 +69,28 @@ date: 2026-11-09
 - КОЛИ `turn_start(character)` → ТО `custom: «верхня дія однієї карти + нижня дія іншої»`; будь-яку карту можна зіграти як Attack 2 (верх) або Move 2 (низ) у скидання.
 - КОЛИ `input(move, figure, cell)` → ЯКЩО `legal(path ≤ X)` → ТО `move(figure, cell)` крізь союзників, не крізь ворогів і перешкоди; не можна завершити на зайнятому гексі.
 - КОЛИ `input(move, jump|flying)` → ТО ігнорувати фігури й місцевість (стрибок — крім останнього гекса; політ — і пастки, і перешкоди).
-- КОЛИ `enter(figure, trap)` → ЯКЩО `not state(figure, flying|jump)` → ТО `damage(2+L)` або умова, `disappear_b`.
+- КОЛИ `enter(figure, trap)` → ЯКЩО `custom: «фігура не летить і входить звичайним рухом або приземляється після стрибка»` → ТО `damage(2+L)` або умова, `disappear_b`.
 - КОЛИ `enter(figure, hazardous)` → ТО `damage(⌊(2+L)/2⌋)`; КОЛИ `enter(figure, difficult)` → ТО `custom: «2 очки руху»`.
 - КОЛИ `enter(character, closed_door)` → ТО `set_cell(door, open)`, `reveal(room)`, `spawn_at(monsters, room)`; монстри з меншою ініціативою, ніж у персонажа, ходять одразу після нього.
 - КОЛИ `input(attack, target)` → ЯКЩО `in_range(a, target, r) and line_of_sight(a, target)` → ТО базова атака + бонуси → `custom: «тягнути модифікатор»` → мінус щит цілі → `damage(n)`; дальня атака по сусідові — з disadvantage.
 - КОЛИ `custom: «тягнути модифікатор»` → ЯКЩО `custom: «rolling»` → ТО тягнути ще й сумувати; `null` → 0 шкоди; `2x` → ×2; null/2x → перетасувати колоду в кінці раунду.
-- КОЛИ `custom: «advantage»` → ТО тягнути 2, брати кращу; disadvantage — гіршу.
+- КОЛИ `custom: «advantage або disadvantage»` → ТО `custom: «відкрити дві карти; без rolling взяти кращу або гіршу відповідно, за неоднозначності — першу»`.
+- КОЛИ `custom: «є rolling серед двох карт»` → ТО `custom: «якщо обидві rolling, добирати до першої звичайної; застосувати звичайну карту, при advantage додати ефекти rolling, при disadvantage їх пропустити»`.
 - КОЛИ `after(attack, push X)` → ТО `push(target)` на X гексів, кожен — далі від атакувальника; pull — ближче; крізь союзників цілі, не крізь ворогів.
 - КОЛИ `after(attack, condition)` → ТО `set_state(target, poison|wound|immobilize|disarm|stun|muddle)` (навіть без шкоди); curse/bless — `custom: «вкласти карту в колоду модифікаторів»`.
 - КОЛИ `turn_start(figure)` → ЯКЩО `state(figure, wound)` → ТО `damage(1)`; КОЛИ `input(heal, figure)` → ЯКЩО `state(figure, poison|wound)` → ТО `clear_state(poison, wound)` (при poison лікування більше нічого не робить).
 - КОЛИ `turn_end(figure)` → ЯКЩО `state(figure, immobilize|disarm|stun|muddle|invisible|strengthen)` → ТО `clear_state` (тривалість — до кінця наступного ходу).
 - КОЛИ `custom: «атака з дією-символом стихії»` → ТО `custom: «стихія → strong у кінці ходу»`; КОЛИ `custom: «дія споживає стихію»` → ЯКЩО `custom: «стихія strong або waning»` → ТО посилення, стихія → inert; створити й спожити в той самий хід не можна.
 - КОЛИ `custom: «кінець раунду»` → ТО стихії strong → waning → inert; round-бонуси знімаються; можна короткий відпочинок.
-- КОЛИ `custom: «персонажа атакують»` → ЯКЩО `state(target, retaliate) and adjacent(attacker, target)` → ТО `damage(X)` атакувальнику після атаки; shield X зменшує шкоду атаки.
+- КОЛИ `custom: «завершилась атака»` → ЯКЩО `state(target, retaliate)` and `custom: «захисник живий і не виснажений, атакувальник у межах дальності Retaliate (за замовчуванням 1)»` → ТО `damage(attacker, X)`.
+- Щит X зменшує шкоду самої атаки.
 - КОЛИ `custom: «персонаж отримує шкоду»` → ТО `choose(hp | lose 1 карту з руки | lose 2 карти зі скидання)` — втрата карт поглинає всю шкоду, ефекти атаки лишаються.
 - КОЛИ `input(short_rest)` → ЯКЩО `count(discard, >=, 2)` → ТО `custom: «випадкова карта скидання → втрачені, решта в руку»`; раз за відпочинок можна `damage(1)` і перетягнути іншу.
 - КОЛИ `custom: «довгий відпочинок на ініціативі 99»` → ТО `custom: «обрати 1 карту на втрату, решта в руку»`, `heal(self, 2)`, `custom: «оновити витрачені предмети»`.
 - КОЛИ `turn_start(monster)` → ТО `custom: «focus»`: ціль, до якої найкоротший шлях у дальність і LOS атаки; нічия — ближча зараз, далі — раніша в ініціативі; summon-и в пріоритеті над власником.
 - КОЛИ `custom: «монстр рухається»` → ТО мінімальний рух для атаки по focus з максимальним ефектом (`chase-bfs`); дальні — відходять, щоб зняти disadvantage; пастки — як перешкоди, якщо є інший шлях.
 - КОЛИ `input(summon)` → ЯКЩО `free(adjacent)` → ТО `spawn_at(summon, adjacent)`; діє перед власником, не в раунд призову; зникає з 0 HP або виснаженням власника.
-- КОЛИ `hp_zero(monster)` → ТО `disappear_a`, `spawn_at(coin, cell)` (крім призваних).
+- КОЛИ `hp_zero(monster)` → ТО `disappear_a`; ЯКЩО `custom: «монстр не призваний і не з’явився за правилом spawn»` → ТО `spawn_at(coin, cell)`.
 - КОЛИ `turn_end(character)` → ЯКЩО `occupied(cell, coin|treasure)` → ТО `pickup`.
 - КОЛИ `hp_zero(character)` → ТО `custom: «виснаження»`: усі карти втрачені, фігура знімається; КОЛИ `custom: «виснажені всі»` → ТО `lose`.
 - КОЛИ `all_constraints_met` → ТО `win` після дограного раунду: XP, золото = монети × курс, бонус XP 4 + 2L, бойові цілі (3 галочки = перк).
@@ -113,8 +115,8 @@ date: 2026-11-09
 ## Фічі поза полем
 - Легасі-кампанія: 95 сценаріїв, наклейки на мапі, конверти й коробки з новими класами, глобальні й партійні досягнення, процвітання міста, репутація партії (−20…20).
 - Відставка персонажа за особистою ціллю → відкриває новий клас і нову історію міста (town records).
-- Режими: кампанія / casual (будь-який відкритий сценарій без нагород); цифрова — Guildmaster (160+ місій); соло-сценарії DLC.
-- `difficulty-presets`: Easy (−1) · Normal · Hard (+1) · Very hard (+2) до рівня сценарію; соло — +1 рівень монстрів.
+- Режими: кампанія / casual (будь-який відкритий сценарій; XP, гроші, скарби та прогрес цілей зберігаються, сюжетні нагороди сценарію пропускають); цифрова — Guildmaster (160+ місій); соло-сценарії DLC.
+- `difficulty-presets`: Easy (−1) · Normal · Hard (+1) · Very hard (+2) до рівня сценарію; соло — +1 до рівня монстрів і +1 до шкоди пасток; курс золота й бонус XP не змінюються.
 - `mode-coop` 1–4; цифрова — онлайн-кооп, соло кількома найманцями; `autosave` (?).
 
 ## Варіації й родичі
@@ -173,7 +175,7 @@ date: 2026-11-09
 - [Dized: short rest](https://rules.dized.com/gloomhaven/rule/resting-1/short-rest) — відпочинок, ініціатива 99.
 - [Steam: Gloomhaven](https://store.steampowered.com/app/780290/Gloomhaven/) — цифрова: 95 місій, Guildmaster, кооп до 4, дати.
 - [Steam: Jaws of the Lion](https://store.steampowered.com/app/1809490/Gloomhaven_Jaws_of_the_Lion/) · [Steam: Frosthaven](https://store.steampowered.com/app/2347080/Frosthaven/).
-- YouTube: пошук «Gloomhaven gameplay».
+- [Cephalofair](https://cephalofair.com/pages/gloomhaven) — видання гри й навчальні відео.
 
 ## Непевне
 - (?) Інтерфейс цифрової версії (кнопки, тултипи намірів, автосейв) — з памʼяті.

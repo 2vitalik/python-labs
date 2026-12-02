@@ -17,7 +17,7 @@ platforms: [GBA, Switch (ремейк 2024)]
 links:
   - {kind: fandom, url: "https://www.mariowiki.com/Mario_vs._Donkey_Kong", best: true, note: "Super Mario Wiki: рухи, предмети, кольорові перемикачі, усі обʼєкти й вороги, структура рівнів, Plus/Expert, e-Reader"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong_(video_game)", note: "5 типів рівнів, зірки й Expert, ремейк 2024: Casual/Classic, кооп, Time Attack"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Mario+vs+Donkey+Kong+GBA+gameplay", note: "пошук; геймплей"}
+  - {kind: other, url: "https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_MarioVsDonkeyKong_EN_DE_FR_ES_IT.pdf", note: "мануал GBA: стійка на руках, TOY, ключі й зірки"}
 stage: v1
 coverage: 65
 mechanics: [move-by-input, gravity-fall, ladder-climb, key-and-door, reach-exit, item-pickup, touch-death, environment-death, player-death, time-out, time-bonus, event-points, button-toggle, carrier-platform, timed-despawn, enemy-patrol, chase-player, projectile-shot, hp-damage, checkpoint, sequential-levels, level-select, level-unlock, world-map, difficulty-levels, score-records, game-screen, end-screen, +carry-throw, +color-switch-blocks, +escort-followers, +two-phase-level, +rope-wire-swing, +handstand-shield, +observer-freeze, +bonus-roulette, +star-for-par-score, +followers-as-boss-hp, +retry-costs-life]
@@ -40,7 +40,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Маріо | player | 1 удар = смерть | біг, стрибок, потрійний стрибок, стійка на руках, сальто назад, лазіння, ношення й кидок |
+| Маріо | player | 1 удар = смерть | біг, стрибок, подвійний стрибок зі стійки на руках, стійка на руках, сальто назад, лазіння, ношення й кидок |
 | Ключ | pickup | — | носять у руках; відмикає двері до другої половини |
 | Замкнені двері | gate | — | відкриваються ключем у руках Маріо |
 | Міні-Маріо в кулі | static | — | ціль другої половини: розбити кулю — рівень пройдено |
@@ -78,7 +78,7 @@ date: 2026-11-09
 | Донкі Конг | boss | HP | бос 8-го рівня кожного світу, атакує щоразу інакше; кидає бочки з шипами |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(dir)` → ТО `move(player, dir)`; КОЛИ `input(jump)` → ТО `custom: «стрибок; серія з трьох — потрійний»`.
+- КОЛИ `input(dir)` → ТО `move(player, dir)`; КОЛИ `input(jump)` → ТО `custom: «стрибок; зі стійки на руках — високий стрибок; повторне натискання при приземленні — ще вищий стрибок»`.
 - КОЛИ `input(down+jump)` → ТО `set_state(player, handstand)`; КОЛИ `contact(brick, player)` → ЯКЩО `state(player, handstand)` → ТО `block` (цеглини зверху не шкодять).
 - КОЛИ `input(back+jump)` → ТО `custom: «сальто назад — високий стрибок»`.
 - КОЛИ `contact(player, enemy)` → ЯКЩО `custom: «Маріо стоїть на ворогові»` і `input(grab)` → ТО `carry(player, enemy)`; КОЛИ `input(grab)` → ЯКЩО `has(player, carried)` → ТО `throw(carried, facing)`.
@@ -96,7 +96,7 @@ date: 2026-11-09
 - КОЛИ `contact(player, present)` → ТО `pickup`, `score(n)`; КОЛИ `counter(presents, ==, 3)` → ТО `window(bonus-game)` після рівня.
 - КОЛИ `timer(every)` → ТО `counter(time, -1)`; КОЛИ `counter(time, ==, 30)` → ТО `sound(hurry)`; КОЛИ `counter(time, ==, 0)` → ТО `lives(-1)`.
 - Рівень міні-Маріо: КОЛИ `tick` → ТО `custom: «кожен міні-Маріо йде за Маріо»`; КОЛИ `contact(mini, hazard)` → ТО `disappear_a`.
-- КОЛИ `picked(player, toy_letters)` → ЯКЩО `counter(letters, ==, 3)` → ТО `set_state(toy_box, open)`; КОЛИ `enter(mini, toy_box)` → ТО `counter(saved, +1)`.
+- КОЛИ `picked(mini, toy_letters)` → ЯКЩО `counter(letters, ==, 3)` → ТО `set_state(toy_box, open)`; КОЛИ `enter(mini, toy_box)` → ТО `counter(saved, +1)`.
 - КОЛИ `level_start` (бос) → ТО `hp(player, saved)`; якщо рівень міні-Маріо не пройдено — `hp(player, 4)`.
 - Plus-рівень: КОЛИ `enter(mini_with_key, door)` → ТО `win`; КОЛИ `died(player)` або `died(mini)` → ТО `lives(-1)`, `restart`.
 - Expert / ретрай: КОЛИ `input(restart)` → ТО `lives(-1)`.
@@ -161,9 +161,10 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Super Mario Wiki: Mario vs. Donkey Kong](https://www.mariowiki.com/Mario_vs._Donkey_Kong) — керування, повний список предметів, обʼєктів, ворогів, структура світів (6×8), таймер, міні-Маріо, бос, Plus/Expert, e-Reader.
 - [Wikipedia: Mario vs. Donkey Kong](https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong_(video_game)) — 5 типів рівнів, зірки, ремейк 2024 (Casual/Classic, кооп з Тоадом, Time Attack, нові світи, >130 рівнів).
-- YouTube: пошук «Mario vs Donkey Kong GBA gameplay».
+- [Nintendo: мануал GBA](https://www.nintendo.com/eu/media/downloads/games_8/emanuals/game_boy_advance_8/Manual_GameBoyAdvance_MarioVsDonkeyKong_EN_DE_FR_ES_IT.pdf) — керування й цілі рівнів.
 
 ## Непевне
+- (?) Чи три подарунки є окремою умовою зірки на звичайному рівні GBA. Мануал вимагає і подарунки, і рекорд; описи проходження визначають зірку через перевищення еталонного рахунку.
 - (?) Чи повертається кинутий ключ на місце через кілька секунд (памʼять, у відкритих джерелах не бачив).
 - (?) Еталонний рахунок для зірки на кожному рівні й кількість зірок для кожного Expert-рівня.
 - (?) Скільки життів на старті; ліміт часу рівнів (крім боса Plus: 120 с, DK Plus: 300 с).

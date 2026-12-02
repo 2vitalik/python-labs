@@ -21,7 +21,7 @@ links:
   - {kind: other, url: "https://raw.githubusercontent.com/olifog/YENDOR/main/game/docs_content.nh", note: "вбудована документація: 25 сторінок, API бота, легенда тайлів"}
   - {kind: other, url: "https://raw.githubusercontent.com/olifog/YENDOR/main/LANGUAGE.md", note: "довідник мови nh"}
   - {kind: other, url: "https://itch.io/jam/langjamgamejam", note: "Langjam Gamejam, 14–21 грудня 2025: створи мову, потім гру на ній"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=YENDOR+olifog+programming+game", note: "пошук; геймплей"}
+  - {kind: other, url: "https://itch.io/jam/langjamgamejam/rate/4135272", note: "конкурсна сторінка YENDOR, автори й перехід до гри"}
 stage: v1
 coverage: 55
 mechanics: [command-program, user-procedures, sensor-predicates, step-execution, code-editor-window, dungeon-generation, stairs-levels, move-8dir, impassable-cells, item-pickup, hp-damage, player-death, shop-between-levels, cheat-codes, save-autosave, help-window, tutorial-window, main-menu, pause-menu, game-screen, popup-text, particles, sound-effects, +tech-tree-unlock-language, +purchasable-sensors, +bank-at-exit, +difficulty-as-investment, +ops-limit-timeout, +speed-upgrades, +tech-tree, +auto-pathfind-command, +meta-unlocks, +d20-combat, +drunken-walk-corridors, +program-restart-on-level]
@@ -122,7 +122,7 @@ date: 2026-11-19
 - **Осі варіацій**: що купується (стати / сенсори / синтаксис мови) · хто задає складність (гра / гравець як інвестицію) · коли програма стартує заново (кожен тік / кожен поверх / ніколи) · що бачить бот (3×3 / радіус / уся мапа).
 
 ## Цікавинки для курсу
-- Інтерпретатор із «замкненими» конструкціями: парсер знає, які вузли мови куплено, і відкидає решту — 🥈 (граматика + перевірка за списком відкритих фіч).
+- Вправа: реалізувати інтерпретатор, у якому парсер відхиляє ще не куплені конструкції — 🥈 (граматика + перевірка за списком відкритих фіч).
 - Покроковий виконавець: yield на кожен успішний `/move/`, ліміт 100000 операцій як детектор нескінченного циклу, ліміт глибини рекурсії — 🥉.
 - Генератор кімнат з коридорами «пʼяним ходом» 85/12/3 % і петлею з імовірністю 70 % — 🥇 (картка `dungeon-generation`).
 - Економіка «неси до виходу»: переносне золото стає банком лише на сходах, плюс бонус за обрану складність — 🌳.
@@ -162,7 +162,7 @@ date: 2026-11-19
 - [LANGUAGE.md](https://raw.githubusercontent.com/olifog/YENDOR/main/LANGUAGE.md) — синтаксис nh.
 - Сирці тієї ж теки `game/`: `dungeon.nh` (генерація), `combat.nh` (d20, шкода, XP), `bot.nh` (сходи, банк, ліміти, затримка кроку), `bot_eval.nh` (yield, помилки, 24 вбудовані функції), `main.nh` (стани екранів, 100 тіків за кадр).
 - [Langjam Gamejam](https://itch.io/jam/langjamgamejam) — 14–21 грудня 2025, 33 роботи.
-- YouTube: пошук «YENDOR olifog programming game».
+- [Конкурсна сторінка YENDOR](https://itch.io/jam/langjamgamejam/rate/4135272) — автори, оцінювання та браузерна версія.
 
 ## Непевне
 - (?) Чи `/move/` у клітину монстра атакує (bump-to-attack): у прочитаних модулях виклику атаки не знайдено.

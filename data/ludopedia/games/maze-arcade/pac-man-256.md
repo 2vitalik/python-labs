@@ -13,12 +13,12 @@ axes:
   random: runtime
   goal: score
 year: 2015
-platforms: [iOS, Android, PC (Steam), консолі]
+platforms: [iOS, Android, PC (Steam), PlayStation 4, Xbox One]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Pac-Man_256", best: true, note: "нескінченний лабіринт, глітч, 8 типів привидів, power-ups, монети, мультиплеєр"}
   - {kind: steam, url: "https://store.steampowered.com/app/455400/PACMAN_256/", note: "PC: 20+ power-ups, 10 тем, локальний коп до 4"}
   - {kind: other, url: "https://www.imore.com/pac-man-256-score-10000-or-more-these-tips-tricks-and-power-chains", note: "гайд: глітч, фрукти-множники, поведінка привидів, 21 power-up, монети"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=pac-man+256+gameplay", note: "пошук; геймплей"}
+  - {kind: official, url: "https://en.bandainamcoent.eu/pac-man/pac-man-256", note: "видання для мобільних, PS4, Xbox One і PC; режими та теми"}
 stage: v1
 coverage: 70
 mechanics: [move-4dir, move-auto, infinite-field, maze-generation, item-pickup, touch-death, environment-death, temporary-modes, chase-player, chase-greedy, pattern-automaton, enemy-patrol, speed-per-type, spawn-schedule, wrap-edges, combo-multiplier, event-points, player-death, projectile-shot, explode-area, inventory-items, inventory-duration, score-records, leaderboard, theme-select, swipe-gestures, keyboard-controls, achievements-window, end-screen, game-settings, +rising-hazard-front, +dot-streak-clear, +loadout-powerups, +meta-upgrades, +fruit-score-multiplier, +sleeping-enemy, +lane-rusher, +mission-goals]
@@ -41,7 +41,7 @@ date: 2026-11-09
 ## Сутності
 | Сутність | Роль | Параметри | Поведінка |
 |---|---|---|---|
-| Пекмен | player | 2 життя | безперервний рух 4 напрямки; їсть точки й предмети |
+| Пекмен | player | продовження залежить від версії | безперервний рух 4 напрямки; їсть точки й предмети |
 | Глітч | hazard | фронт знизу | підіймається; поглинає Пекмена й привидів; знищені ним привиди не дають очок |
 | Точка | pickup | — | +очки, +1 до серії; загальна кількість відкриває power-up-и (консолі/PC) |
 | Енерджайзер | pickup | — | frightened для привидів; зʼїдені зʼявляються знову вище по мапі |
@@ -69,17 +69,19 @@ date: 2026-11-09
 - КОЛИ `counter(combo, ==, 256)` → ТО `custom: «вибух: усі привиди на екрані зникають, їхні очки й бонус зараховуються»`, `reset_combo`.
 - КОЛИ `contact(pacman, energizer)` → ТО `set_state(ghosts, frightened, T)`.
 - КОЛИ `contact(pacman, ghost)` → ЯКЩО `state(ghost, frightened)` → ТО `score(ghost_value)`, `spawn_at(ghost, further_up)`; інакше `lives(-1)`.
-- КОЛИ `died(pacman)` → ЯКЩО `counter(lives, >, 0)` → ТО `custom: «привиди очищаються, глітч відкочується»`; інакше `game_over`.
+- КОЛИ `died(pacman)` → ЯКЩО `custom: «гравець продовжує забіг»` → ТО `custom: «у ранній мобільній версії привиди зникають, глітч відкочується»`; інакше `game_over`.
 - КОЛИ `contact(pacman, fruit)` → ТО `multiplier(×2…×6)`, `timer(start)`.
 - КОЛИ `contact(pacman, coin)` → ТО `currency(+1)` (поза забігом).
 - КОЛИ `edge(pacman)` → ТО `wrap(pacman)`, `set_state(pacman, invulnerable, short)`.
-- КОЛИ `contact(pacman, powerup_tile)` → ТО `set_state(pacman, power_x, duration(level))`; приклади: Laser — `custom: «промінь знищує привидів по лінії»`; Freeze — `freeze(ghosts, n)`; Bomb/Boom — `explode(area)`; Giant — `custom: «великий Пекмен давить привидів»`; Tornado — `custom: «вихор рухається випадково й ловить привидів»`; Pac-Men — `spawn(mini_pacmen)`; Magnet / Regen — `custom: «точки притягуються / збираються в радіусі й відновлюються»`.
+- КОЛИ `contact(pacman, powerup_tile)` → ТО `set_state(pacman, power_x, duration(level))`.
+- Laser знищує привидів уздовж коридору, Freeze сповільнює їх. Bomb вибухає при зіткненні з привидом, Boom має ще й вибух за таймером. Giant розчавлює ворогів, Tornado переслідує їх вихором, Pac-Men випускає двійників. Magnet притягує фрукти й монети в радіусі трьох точок. Під Regen з’їдені точки відновлюються.
 - Привиди: Blinky — `chase-greedy`; Pinky — КОЛИ `line_of_sight(pinky, pacman)` → ТО `speed(pinky, ×1.2)`, `move(pinky, toward)`; Inky / Clyde — `custom: «фіксований маршрут-патерн»`; Sue, Funky — `custom: «туди-сюди по горизонтальній смузі групою»`; Spunky — КОЛИ `in_range(spunky, pacman, 5)` → ТО `clear_state(spunky, sleeping)`, `timer(5 s)` погоні; Glitchy — `teleport` під час погоні.
 - КОЛИ `counter(mission_progress, ==, goal)` → ТО `currency(+16…+256)`.
-- КОЛИ `counter(currency, >=, cost)` → ЯКЩО `input(upgrade)` → ТО `custom: «апгрейд power-up-а; завершується через реальний час»`.
-- Перемога: нема (endless) · Поразка: 2 життя, поглинання глітчем або дотик привида · Рахунок: точки, привиди, бонус за серію 256, множники фруктів.
+- КОЛИ `counter(currency, >=, cost)` → ЯКЩО `input(upgrade)` → ТО `custom: «купити поліпшення; у мобільній версії до 2.0 зачекати, починаючи з 2.0 застосувати одразу»`.
+- Перемога: нема (endless) · Поразка: поглинання глітчем або дотик небезпечного привида без подальшого продовження · Рахунок: точки, привиди, бонус за серію 256, множники фруктів.
 
 ## Керування і ввід
+- PC-версію створили Bandai Namco Studios Vancouver, Hipster Whale та 3 Sprockets. Консольні версії вийшли на PS4 та Xbox One.
 - Мобільні: свайпи в 4 напрямки (поворот на найближчому перехресті); PC/консолі — стрілки/стік.
 - Power-up-и активуються підбором плитки в лабіринті, окремих кнопок нема (?).
 - Локальний мультиплеєр до 4 гравців на одному екрані (консолі/PC).
@@ -87,8 +89,8 @@ date: 2026-11-09
 ## Вікна, меню, HUD
 - `main-menu`: Грати · вибір power-up-ів (`+window:loadout-select`, до 3 слотів) · місії (`+window:missions-window`) · теми (`skin-select`) · налаштування.
 - `game-screen`: ізометричний лабіринт; HUD — `score`, `hi-score`, `lives`, `+ui:streak-counter` (серія точок до 256), `multiplier` (фрукт), `+ui:powerup-slots`, `popup-text`.
-- `end-screen` (Game Over): рахунок, прогрес місій, вхід у `settings-window` (звук, музика) звідси; пропозиція ожити за монети (`+feature:revive`).
-- `shop-window` / апгрейди: power-up-и за монети з очікуванням у реальному часі; покупка монет / безлімітних кредитів (мобільні).
+- `end-screen` (Game Over): рахунок, прогрес місій, вхід у `settings-window` (звук, музика) звідси; у мобільній 2.0 можна ожити за монети або перегляд реклами (`+feature:revive`).
+- `shop-window` / апгрейди: power-up-и за монети; у ранній мобільній версії були черга поліпшень і безлімітні кредити. З версії 2.0 поліпшення діє одразу.
 - `leaderboard` · `achievements-window` (Steam).
 - Переходи: main-menu → loadout → game-screen → end-screen → (ожити) game-screen / main-menu.
 
@@ -143,12 +145,11 @@ date: 2026-11-09
 - ⭐ [Wikipedia: Pac-Man 256](https://en.wikipedia.org/wiki/Pac-Man_256) — нескінченний лабіринт, глітч, серія 256, до 3 power-up-ів, монети/кредити, 8 привидів, коп до 4.
 - [Steam: PAC-MAN 256](https://store.steampowered.com/app/455400/PACMAN_256/) — «maze that never ends», 20+ power-ups (Laser, Tornado, Giant), 10 тем, локальний коп.
 - [iMore: гайд Pac-Man 256](https://www.imore.com/pac-man-256-score-10000-or-more-these-tips-tricks-and-power-chains) — глітч через 5 с, 2 життя, множники фруктів, швидкості й тригери привидів, 21 power-up за групами, нагороди місій.
-- YouTube: пошук «pac-man 256 gameplay».
+- [Bandai Namco: PAC-MAN 256](https://en.bandainamcoent.eu/pac-man/pac-man-256) — видання й режими.
 
 ## Непевне
 - (?) Кількість power-up-ів: 21 (iMore), «20+» (Steam), 15–16 (інші сніпети) — різні версії; повний опис кожного не перевірено.
 - (?) Що саме скидає серію точок (пропущена клітина без точки чи пауза в часі).
 - (?) Поведінка Clyde: iMore — фіксований звивистий маршрут; Wikipedia — рух униз зі зміщенням до Пекмена.
-- (?) Розробник (Hipster Whale разом із Bandai Namco) — з памʼяті, у відкритих сторінках не перевірено; конкретні консолі не уточнено.
 - (?) Як саме подається генерація рядів (шаблони-чанки чи справжній генератор) — невідомо.
 - (?) Активуються power-up-и підбором чи кнопкою на консолях.

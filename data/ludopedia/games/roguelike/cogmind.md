@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Cogmind", note: "історія: 7DRL 2012 → альфа 2015 → Steam EA 2017"}
   - {kind: official, url: "https://www.gridsagegames.com/cogmind/", note: "сайт гри, блог розробника про дизайн"}
   - {kind: other, url: "https://www.pcgamer.com/uk/cogmind-is-a-sci-fi-roguelike-about-building-yourself-from-salvaged-parts", note: "PC Gamer: «будуєш себе з підібраних частин»"}
-  - {kind: steam, url: "https://store.steampowered.com/search/?term=cogmind", note: "пошук Steam"}
+  - {kind: steam, url: "https://store.steampowered.com/app/722730/Cogmind/", note: "сторінка Cogmind у Steam"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=cogmind+gameplay", note: "пошук; геймплей"}
 stage: v1
 coverage: 60
@@ -70,10 +70,13 @@ Cogmind — ядро-робот, що піднімається з глибин �
 - КОЛИ `turn_start(cogmind)` → ТО `counter(energy, +sum(power))`, `counter(energy, -upkeep)`, `counter(heat, -dissipation)`.
 - КОЛИ `input(fire at target)` → ЯКЩО `has(energy|matter, cost)` → ТО `custom: «залп усіма активними зброями; шанс влучання 60 % ± модифікатори, 10–95 %»`, `counter(heat, +n)`.
 - КОЛИ `contact(projectile, robot)` → ТО `custom: «ціль — ядро або деталь, зважено за покриттям (ядро — експозиція)»`, `damage(n)` по ній.
-- КОЛИ `hp_zero(part)` → ТО `disappear(part)`, `counter(matter, +5)`; ЯКЩО `custom: «шкода > integrity деталі»` → ТО надлишок переходить на ядро/іншу деталь (крім куль-гармат).
-- КОЛИ `custom: «рубляча зброя»` → ТО `detach(part)` — деталь відлітає на підлогу цілою.
+- КОЛИ `hp_zero(part)` → ТО `disappear(part)`; ЯКЩО `custom: «це приєднана деталь Cogmind»` → ТО `counter(matter, +5)`.
+- КОЛИ `custom: «шкода перевищує залишок integrity знищеної деталі»` → ЯКЩО `custom: «деталь не є бронею, зброя не належить до класу gun»` → ТО `custom: «надлишок переходить на броню, якщо вона є; інакше — на ядро або іншу деталь за покриттям»`.
+- КОЛИ `custom: «влучання рублячою зброєю»` → ЯКЩО `custom: «зброя здатна відсікати й спрацював шанс відсікання»` → ТО `detach(part)`.
 - КОЛИ `hp_zero(core)` → ТО `lose`; КОЛИ `counter(corruption, >=, 100%)` → ТО `lose`.
-- КОЛИ `counter(heat, >, 200)` → ТО `custom: «утиліти/зброя можуть вимкнутись»`; `> 300` → `custom: «живлення ймовірно вимикається»`, деталі можуть плавитись (?).
+- КОЛИ `counter(heat, >=, 200)` → ТО `custom: «активні утиліти та зброя можуть тимчасово вимкнутись»`.
+- КОЛИ `counter(heat, >=, 300)` → ТО `custom: «джерела живлення можуть вимкнутись»`.
+- КОЛИ `destroyed(robot)` → ЯКЩО `custom: «після знищення лишилося тепло»` → ТО `custom: «частина придатних до підбору деталей може розплавитися»`.
 - КОЛИ `destroyed(robot)` → ТО `spawn_at(salvage, cell)`: кожна деталь уціліє з p ≈ (integrity% / 2) + salvage-модифікатор зброї; інвентар падає завжди; фабричні роботи — без уламків.
 - КОЛИ `contact(em_shot, robot)` → ТО `custom: «корупція системи»`; корупція → випадкові збої (скидання деталі, хибні дані).
 - КОЛИ `input(hack terminal, command)` → ТО `custom: «успіх % = хакерське ПЗ − безпека − корупція/3»`; кожна дія може бути `detected` → trace росте; повний trace → `custom: «замок + контратака»`.
@@ -161,9 +164,8 @@ Cogmind — ядро-робот, що піднімається з глибин �
 - YouTube: пошук «cogmind gameplay».
 
 ## Непевне
-- (?) Мануал з сайту — старої бети; числа (integrity 250, тепло 200/300, ціни часу) могли змінитись.
+- (?) Ціни часу залежать від версії; початкову міцність ядра 250 і пороги тепла 200/300 звірено за мануалом Beta 17.1.
 - (?) Стартові слоти (живлення 1, інші по 2) і «+2 слоти за еволюцію з вибором» — з інтервʼю/огляду в пошуку, не з мануалу.
 - (?) Режими складності, seed-input, туторіал, клавіша стрільби `f` — з памʼяті.
 - (?) Плавлення деталей від тепла понад 300 — у мануалі лише «залишкове тепло плавить уламки».
 - (?) Назви гілок Комплексу й відповідність глибин (Materials −10…, Access −1) — частково з мануалу, решта з памʼяті.
-- (?) Steam-сторінку прямо не бачив — дано пошук.

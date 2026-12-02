@@ -52,7 +52,7 @@ date: 2026-11-23
 | Енергія | resource | бюджет рівня | кожна будівля списує свою ціну |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
-- КОЛИ `input(place, building)` → ЯКЩО `custom: «усі клітини будівлі в зоні й вільні»` і `counter(energy, >=, cost)` → ТО `place(player, building)`, `counter(energy, -cost)`; інакше `block`.
+- КОЛИ `input(place, building)` → ЯКЩО `custom: «усі клітини будівлі в зоні й вільні; для машини є опора»` і `counter(energy, >=, cost)` → ТО `place(player, building)`, `counter(energy, -cost)`; інакше `block`.
 - КОЛИ `input(place, belt)` → ТО `custom: «конвеєр від якоря до якоря»`; ЯКЩО `mode(pathfinding)` → ТО `custom: «шлях обходить будівлі сам»`; `input(reverse)` → напрям навпаки.
 - КОЛИ `input(rotate)` → ТО `rotate(building, 90)`.
 - КОЛИ `input(play)` → ТО `timer(start)`; КОЛИ `input(stop)` → ТО `restart` симуляції (будівлі лишаються).

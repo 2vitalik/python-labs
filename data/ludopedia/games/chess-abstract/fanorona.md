@@ -17,8 +17,8 @@ platforms: [board, web, PC]
 links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Fanorona", best: true, note: "дошка 9×5 з сильними/слабкими точками, паїка, взяття наближенням і відходом, серії, Telo/Dimy, розвʼязок 2007 (нічия)"}
   - {kind: play, url: "https://ludii.games/details.php?keyword=Fanorona", note: "Ludii: правила Fanorona-Tsivy, грати проти AI"}
-  - {kind: other, url: "https://ludii.games/library.php", note: "бібліотека Ludii (схожі: Vela, Alquerque)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=Fanorona+rules", note: "пошук; правила й партії"}
+  - {kind: other, url: "https://ludii.games/details.php?keyword=Vela", note: "правила Vela"}
+  - {kind: play, url: "https://omerkel.github.io/Fanorona/javascript/html5/src/", note: "Fanorona та Vela проти людини або ШІ"}
 stage: v1
 coverage: 70
 mechanics: [piece-move-patterns, piece-capture, legal-move-highlight, cell-click, drag-drop-piece, hover-highlight, selection-highlight, last-move-highlight, hot-seat, turn-enforcement, ai-opponent, ai-minimax, destroy-all-enemies, level-solver, rule-variants, field-size-picker, game-screen, main-menu, end-screen, help-window, replay, state-as-data, unit-tests, +forced-capture, +approach-capture, +withdrawal-capture, +line-capture-run, +optional-capture-chain, +no-revisit-in-chain, +no-same-direction-twice, +strong-weak-points, +capture-type-choice]
@@ -56,6 +56,7 @@ date: 2026-11-09
 - Відхід: КОЛИ `after(move)` → ЯКЩО `occupied(prev_in_dir, enemy)` (камінь стояв поруч, і ми відійшли від нього вздовж тієї ж лінії) → ТО `custom: «зняти ряд від prev_in_dir у бік, протилежний рухові»`.
 - КОЛИ `custom: «хід дає і наближення, і відхід»` → ТО `choose(approach | withdrawal)` — одне з двох, не обидва.
 - КОЛИ `after(capture_line)` → ЯКЩО `custom: «той самий камінь може бити ще»` → ТО `choose(continue | stop)` — продовження необовʼязкове (`+effect:stop_chain`).
+- Тип взяття можна змінити всередині серії, дотримуючись обох обмежень руху.
 - У серії: ЯКЩО `custom: «точка вже відвідана в цій серії»` (`+cond:visited_in_chain`) → ТО `block`.
 - У серії: ЯКЩО `moving(stone, dir)` і `custom: «попередній крок серії мав той самий напрямок»` → ТО `block`.
 - КОЛИ `custom: «серію завершено або паїку зроблено»` → ТО `end_turn`.
@@ -86,7 +87,7 @@ date: 2026-11-09
 
 ## Варіації й родичі
 - Розміри: Fanoron-Telo 3×3 · Fanoron-Dimy 5×5 · Fanoron-Tsivy 9×5 (основний).
-- Vela — окрема гра в Ludii, повʼязана з Fanorona (?); Alquerque — родич дошки з діагоналями.
+- Vela — варіант після поразки у Fanorona. На початку одна сторона бере по одному каменю, інша лише пересуває свої. Коли в неї лишається п’ять каменів, діють звичайні правила; Alquerque — родич дошки з діагоналями.
 - Нащадки ідеї: Bushka К. Фрілінга (шашки з Fanorona-взяттям) → Dameo; Baroque chess (`baroque-chess.md`) має фігуру, що бʼє відходом.
 - Родичі за «бʼє не так, як ходить»: шашки (`checkers.md`, стрибок), Surakarta (петлі), Ataxx (перефарбування).
 - **Осі варіацій**: спосіб взяття (стрибок / наближення / відхід / оточення) · скільки знімається (одна / ряд) · серія (обовʼязкова / за вибором) · обмеження серії (без повтору точки / без того ж напрямку) · топологія (усі 8 напрямків / сильні-слабкі точки).
@@ -123,12 +124,10 @@ date: 2026-11-09
 ## Джерела
 - ⭐ [Wikipedia: Fanorona](https://en.wikipedia.org/wiki/Fanorona) — дошка, сильні/слабкі точки, паїка, обовʼязкове взяття, наближення/відхід, ряд, обмеження серії, Telo/Dimy/Tsivy, розвʼязок, Bushka/Dameo.
 - [Ludii: Fanorona](https://ludii.games/details.php?keyword=Fanorona) — правила Fanorona-Tsivy (центральний ряд чергується, серія необовʼязкова, той самий напрямок заборонено), гра проти AI.
-- [Ludii: library](https://ludii.games/library.php) — каталог, схожі ігри Vela, Alquerque.
-- YouTube: пошук «Fanorona rules».
+- [Ludii: Vela](https://ludii.games/details.php?keyword=Vela).
+- [Fanorona та Vela у браузері](https://omerkel.github.io/Fanorona/javascript/html5/src/).
 
 ## Непевне
 - (?) Рік 1600 — умовний: Wikipedia наводить легенду про короля Раламбо і його синів; дата правління з памʼяті (≈ межа XVI–XVII ст.), не перевірено.
 - (?) Обмеження першого ходу (за деякими джерелами перший хід обовʼязково в центр і лише одне взяття) — ні Wikipedia, ні Ludii не підтвердили.
-- (?) Vela — у Ludii окрема гра; за памʼяттю, це «відкат» після поразки, де переможець спершу віддає камені, — не перевірено.
 - (?) Правило нічиєї — у статті лише приклад позиції, формальних лічильників ходів нема.
-- (?) Чи серія може змінити вид взяття (наближення → відхід) на наступному кроці — дозволено, якщо напрямок інший (за прикладом Wikipedia «a withdrawal followed by an approach» у тому самому напрямку заборонено).

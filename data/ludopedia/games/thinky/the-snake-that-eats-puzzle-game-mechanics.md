@@ -19,7 +19,7 @@ links:
   - {kind: official, url: "https://thinkypuzzlegames.com", note: "Discord-спільнота Thinky Puzzle Games, звідки колектив"}
   - {kind: other, url: "https://tetramouse.itch.io", note: "автор пазла Snake Feeder (Tetramouse)"}
   - {kind: other, url: "https://www.clickmazes.com", note: "автор пазла Disorientation (clickmazes)"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=The+Snake+That+Eats+Puzzle+Game+Mechanics+puzzlescript", note: "пошук; геймплей"}
+  - {kind: other, url: "https://thinkygames.com/news/this-new-webgame-is-actually-a-whole-collection-of-tiny-connected-puzzles/", note: "огляд збірки та правил передачі пазла наступному автору"}
 stage: v1
 coverage: 60
 mechanics: [move-4dir, move-by-input, keyboard-controls, swipe-gestures, push-object, fill-hole, chase-bfs, chase-player, body-queue, impassable-cells, touch-death, player-death, undo-unlimited, restart-level, level-select, level-bank, save-progress, collect-all, reach-exit, gravity-fall, ladder-climb, chain-detonation, explode-area, +grow-by-eating, +eat-delay-turn, +sleep-when-no-path, +chain-jam-collection, +eat-to-win]
@@ -148,5 +148,5 @@ Snake Feeder (з коду):
 ## Непевне
 - (?) Однолінійні описи пазлів №2, 8–18 — з коментарів і перших правил коду, без проходження; деталі (особливо Disorientation, Canary, фінал) можуть бути неточні.
 - (?) Порядок кроків BFS при рівних шляхах — за порядком правил left → right → up → down; які саме клітини змія обирає в нічиїх, не перевірено в грі.
-- (?) Коментатор каже, що в іншому пазлі змія «не вважає бомби перешкодою» — до якого пазла це стосується, не зрозуміло.
-- (?) Рік 2026 — за описом (пазли зроблено січень–липень 2026); точна дата публікації невідома.
+- (?) У коментарі про проходження другого екрана, Snake Feeder, гравець уживає слово «bombs». Не встановлено, який саме об’єкт він так назвав.
+- (?) Thinky Games вказує 17 липня 2026 року як дату релізу; день публікації на itch окремо не підтверджено.

@@ -1,6 +1,7 @@
 ---
 title: N-in-a-row (Хрестики-нулики, Gomoku, Connect Four, Pentago…)
 slug: line-games
+aka: [N-in-a-row, Tic-tac-toe, Gomoku, Renju, Connect Four, Pentago]
 family: chess-abstract
 also: [board-digital]
 klass: figure
@@ -24,7 +25,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Pentago", note: "поворот квадранта, сильно розвʼязана"}
   - {kind: other, url: "https://perfect-pentago.net/", note: "Geoffrey Irving: Pentago — перемога першого"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/3D_tic-tac-toe", note: "Qubic 4×4×4, 76 ліній"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=ultimate+tic+tac+toe+rules", note: "пошук; правила ultimate"}
+  - {kind: other, url: "https://bville.com.ua/userfiles/files/Manual/41501104_pentago_rules.pdf", note: "правила Pentago з прикладами"}
 stage: v1
 coverage: 75
 mechanics: [hot-seat, turn-enforcement, move-timer, ai-opponent, ai-random, ai-greedy, ai-minimax, cell-click, hover-highlight, legal-move-highlight, gravity-fall, game-screen, main-menu, end-screen, help-window, settings-window, difficulty-levels, field-size-picker, theme-select, profile-stats, replay, state-as-data, unit-tests, +place-stone, +line-win, +nested-boards, +forced-board, +forbidden-patterns, +swap-rule, +column-drop, +pop-out, +quadrant-rotation, +rule-variants, +misere-win]
@@ -40,7 +41,7 @@ date: 2026-11-02
 
 ## Поле і час
 - Квадратні сітки: 3×3 (хрестики-нулики), 3×3 полів по 3×3 (ultimate, 81 клітина), 15×15 перетинів (renju, gomoku; історично 19×19), 7 стовпців × 6 рядів вертикально (Connect Four), 6×6 з чотирьох квадрантів 3×3 (Pentago), куб 4×4×4 (Qubic, `field: 3d` для нього).
-- Покроково; хід = постановка (+ подекуди обовʼязкова дія після неї: поворот у Pentago). Поле лише заповнюється; повне поле без лінії — нічия.
+- Покроково; хід = постановка (+ подекуди обовʼязкова дія після неї: поворот у Pentago). У варіантах лише з постановкою повне поле без лінії дає нічию. У PopOut можна звільняти місця, а Pop 10 починають на заповненому полі.
 - Інформація повна, випадковості нема; майже всі члени сімʼї **розвʼязані**: хрестики-нулики — нічия; Connect Four — перший виграє з центрального стовпця (Allen, Allis 1988); freestyle gomoku 15×15 — перший виграє (Allis 1994); Qubic — перший виграє (Patashnik 1980); Pentago — перший виграє (Irving).
 
 ## Сутності
@@ -49,7 +50,7 @@ date: 2026-11-02
 | Знак / камінь / диск | piece | сторона X/O, чорні/білі, червоні/жовті | ставиться в порожню клітину, далі не рухається (крім Pentago-повороту й PopOut) |
 | Порожня клітина | static | — | ціль ходу, якщо дозволена правилами варіанта |
 | Лінія | zone | довжина N, 4 напрямки | N своїх поспіль = перемога |
-| Квадрант (Pentago) | zone | 3×3, 4 шт | після постановки один квадрант повертається на 90° |
+| Квадрант (Pentago) | zone | 3×3, 4 шт | за потреби повертається на 90° |
 | Мале поле (Ultimate) | zone | 3×3, стан: open/won X/won O/draw | вигране мале поле стає «клітиною» великого |
 | Tic-tac-toe | — | 3×3, N=3 | вільна постановка; 8 ліній; ідеальна гра — нічия; 138 термінальних позицій з точністю до симетрії |
 | Ultimate tic-tac-toe | — | 9 полів 3×3, N=3 двічі | позиція твого ходу всередині малого поля визначає, в якому малому полі ходить суперник; виграв мале поле — воно твоє на великому; відправлений у вигране/повне поле — ходиш будь-де; велике поле — три малих у ряд |
@@ -57,24 +58,26 @@ date: 2026-11-02
 | Renju | — | 15×15, N=5 | чорні ходять першими в центр, але їм заборонені подвійна трійка, подвійна четвірка й overline (заборонений хід = поразка чорних, якщо він не дає рівно 5); білим можна все, overline теж виграє |
 | Connect Four | — | 7×6, N=4 | диск кидається в стовпець і падає на найнижчу вільну клітину; хід = вибір стовпця |
 | PopOut | — | 7×6 | хід = кинути диск зверху **або** витягти свій диск з нижнього ряду; диски над ним осідають |
-| Pentago | — | 6×6 (4 квадранти), N=5 | поставити кульку, потім повернути будь-який квадрант на 90° в будь-який бік; лінія рахується після повороту |
+| Pentago | — | 6×6 (4 квадранти), N=5 | поставити кульку, потім повернути будь-який квадрант на 90° в будь-який бік; п’ятірка при постановці виграє до повороту |
 | Qubic | — | 4×4×4, N=4 | вільна постановка в кубі; 76 ліній (рядки, стовпці, стовпи, діагоналі площин і 4 просторові) |
 
 ## Правила (КОЛИ → ЯКЩО → ТО)
 - КОЛИ `input(place, cell)` → ЯКЩО `turn_of(side)` і `free(cell)` і `custom: «cell дозволена варіантом»` → ТО `custom: «поставити знак»` (`+effect:place`); інакше `block`.
 - КОЛИ `after(place)` → ЯКЩО `pattern(line(N))` через останній знак → ТО `win`.
-- КОЛИ `after(place)` → ЯКЩО `custom: «порожніх клітин нема»` і лінії нема → ТО `draw`.
+- КОЛИ `after(place)` → ЯКЩО `custom: «варіант лише з постановкою, порожніх клітин і виграшної лінії нема»` → ТО `draw`.
 - Ultimate: КОЛИ `input(place, cell)` → ЯКЩО `custom: «cell лежить у малому полі, на яке вказав попередній хід»` (`+cond:board_target`) або те поле вигране/повне → ТО дозволено; інакше `block`.
 - Ultimate: КОЛИ `pattern(line(3))` у малому полі → ТО `set_side(small_board, side)`; КОЛИ `pattern(line(3))` з малих полів на великому → ТО `win`; нема відкритих полів → `draw`.
 - Gomoku standard: КОЛИ `pattern(line(N≥6))` → ТО не перемога (лише рівно 5); freestyle — перемога.
-- Renju: КОЛИ `input(place, cell)` чорними → ЯКЩО `custom: «створює 3×3, 4×4 або 6+»` (`+cond:forbidden_shape`) і `not` рівно 5 → ТО `lose` (чорні); білим ця умова не діє.
-- Renju: пас дозволено; два паси поспіль → `draw`.
+- Renju: КОЛИ `input(place, cell)` чорними → ЯКЩО `custom: «створює заборонену за §9.3 подвійну трійку, подвійну четвірку або ряд 6+»` (`+cond:forbidden_shape`) і `not` рівно 5 → ТО `lose` (чорні); білим ця умова не діє.
+- Renju: за дебютним регламентом RIF §12 пас дозволено після перших трьох ходів; два паси поспіль → `draw`.
 - Swap (gomoku): КОЛИ `game_start` → ТО перший ставить 2 чорних + 1 білий, другий `choose(колір)`. Swap2: другий може (1) взяти білі й поставити білий, (2) взяти чорні, (3) поставити ще чорний + білий і віддати вибір кольору першому.
 - Connect Four: КОЛИ `input(drop, column)` → ЯКЩО `custom: «стовпець не повний»` → ТО `fall(disc)` до найнижчої вільної клітини.
 - PopOut: КОЛИ `input(pop, column)` → ЯКЩО `occupied(bottom(column), own)` → ТО `custom: «забрати нижній диск»` (`+effect:remove_bottom`), `fall` усіх над ним на 1.
 - Pop 10: витягнутий диск, що був частиною четвірки, відкладається і дає `extra_move`; інакше повертається зверху; перший, хто відклав 10, виграє.
-- Pentago: КОЛИ `after(place)` → ТО `rotate(quadrant, ±90)` (`+effect:rotate_region`); поворот можна пропустити, лише поки є квадрант із поворотною симетрією (напр. порожній); перевірка лінії — після повороту.
-- Pentago: КОЛИ після повороту `pattern(line(5))` в обох сторін → ТО `draw` (?).
+- Pentago: КОЛИ `after(place)` → ЯКЩО `pattern(line(5))` → ТО `win`.
+- Pentago: КОЛИ `after(place)` → ЯКЩО `custom: «п’ятірки нема й жоден квадрант не нейтральний»` → ТО `rotate(quadrant, ±90)` (`+effect:rotate_region`).
+- За наявності нейтрального квадранта поворот добровільний. Нейтральний квадрант порожній або містить одну кульку в центрі.
+- Pentago: КОЛИ `after(rotate)` → ЯКЩО `custom: «обидві сторони мають п’ятірку»` → ТО `draw`.
 - Перемога: перша лінія з N · Поразка: лінія суперника / заборонений хід (renju) · Рахунок: партія 1 / ½ / 0; Pop 10 — лічильник відкладених.
 
 ## Керування і ввід
@@ -149,10 +152,9 @@ date: 2026-11-02
 - [Connect 4 solver](https://connect4.gamesolver.org/) — оцінка кожного стовпця при ідеальній грі, туторіал з кодом (alpha-beta).
 - [Wikipedia: Pentago](https://en.wikipedia.org/wiki/Pentago) і [perfect-pentago.net](https://perfect-pentago.net/) — правила повороту, розвʼязок.
 - [Wikipedia: 3D tic-tac-toe](https://en.wikipedia.org/wiki/3D_tic-tac-toe) — Qubic, 76 ліній, розвʼязок.
-- YouTube: пошук «ultimate tic tac toe rules».
+- [Посібник Pentago](https://bville.com.ua/userfiles/files/Manual/41501104_pentago_rules.pdf) — порядок постановки й повороту, умови нічиєї.
 
 ## Непевне
-- (?) Pentago: що буває, коли поворот дав п'ятірки обом — у статті не сказано; поширене правило «нічия» — з памʼяті.
 - (?) PopOut: хто виграє, якщо вибивання склало четвірки обом — не підтверджено.
 - (?) `year: 1974` — умовно (Connect Four як перша комерційна гра сімʼї); хрестики-нулики й гомоку значно старші.
 - (?) Деталі сучасних дебютних правил renju (Soosõrv-8, Taraguchi-10: скільки варіантів 5-го ходу пропонується) не прочитані.

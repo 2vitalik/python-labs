@@ -18,7 +18,7 @@ links:
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Marseillais_chess", best: true, note: "два ходи за хід, шах першим ходом обриває серію, en passant, збалансована версія Bruce 1963"}
   - {kind: wiki, url: "https://en.wikipedia.org/wiki/Progressive_chess", note: "серії 1, 2, 3…; Scottish / Italian / English правила шаху; пат, правило 10 ходів"}
   - {kind: youtube, url: "https://www.youtube.com/results?search_query=marseillais+chess", note: "пошук; Marseillais"}
-  - {kind: youtube, url: "https://www.youtube.com/results?search_query=progressive+chess+explained", note: "пошук; Progressive"}
+  - {kind: other, url: "https://www.mayhematics.com/s/iprog.htm", note: "Variant Chess: правила, турнірні партії та аналіз"}
 stage: v1
 coverage: 60
 mechanics: [piece-move-patterns, piece-capture, no-move-into-check, check-stalemate, checkmate, castling, en-passant, pawn-promotion, repetition-draw, turn-enforcement, hot-seat, ai-opponent, ai-minimax, async-multiplayer, drag-drop-piece, legal-move-highlight, last-move-highlight, move-notation, move-counter, rule-variants, match-setup, game-screen, end-screen, help-window, +multi-move-turn, +check-ends-series, +move-count-draw, +one-move-per-piece, +capture-all-win]
@@ -68,7 +68,7 @@ En passant:
 - English progressive: en passant нема.
 
 Кінець партії:
-- КОЛИ `no_moves(side)` → ЯКЩО `in_check(side)` → ТО `lose`; ЯКЩО `not in_check(side)` → ТО `draw` («progressive stalemate»: можна врятуватися, запатувавши себе).
+- КОЛИ `no_moves(side)` → ЯКЩО `in_check(side)` → ТО `lose`; ЯКЩО `not in_check(side)` → ТО `draw` (`custom: «правило діє і посеред незакінченої серії; можна запатувати себе»`).
 - КОЛИ `counter(quiet_series, >=, 10)` → ЯКЩО `custom: «ніхто не має форсованого мату»` → ТО `draw` (Progressive, аналог правила 50 ходів).
 
 Підваріанти Progressive:
@@ -117,7 +117,7 @@ En passant:
 - Задачі «мат за одну серію» як банк пазлів — 🥈 (генерація й розвʼязувач).
 
 ## Мапа на каталог
-- Є: `piece-move-patterns` · `piece-capture` · `no-move-into-check` ↔ кожен хід серії окремо · `check-stalemate` · `checkmate` · `castling` · `en-passant` ↔ з поправкою на серію · `pawn-promotion` · `repetition-draw` ↔ правило 10 тихих серій · `turn-enforcement` · `hot-seat` · `ai-opponent` / `ai-minimax` · `async-multiplayer` ↔ гра поштою · `move-notation` · `last-move-highlight` ↔ уся серія · `move-counter` ↔ лічильник серії · `rule-variants` · `match-setup`.
+- Є: `piece-move-patterns` · `piece-capture` · `no-move-into-check` ↔ кожен хід серії окремо · `check-stalemate` · `checkmate` · `castling` · `en-passant` ↔ з поправкою на серію · `pawn-promotion` · `repetition-draw` (?) · `turn-enforcement` · `hot-seat` · `ai-opponent` / `ai-minimax` · `async-multiplayer` ↔ гра поштою · `move-notation` · `last-move-highlight` ↔ уся серія · `move-counter` ↔ лічильник серії · `rule-variants` · `match-setup`.
 - **Нема** → пропозиції карток:
   - `+multi-move-turn` «Серія ходів за хід» · game-logic/opponent · 🌳 · слоти {series: fixed(2) | progressive(1,2,3…), first_turn_short} — Marseillais, Progressive, Monster.
   - `+check-ends-series` «Шах обриває / дозволений лише в кінці серії» · game-logic/constraints · 🥉 · слоти {check_rule: ends | last-only}.
@@ -137,12 +137,13 @@ En passant:
 - ⭐ [Wikipedia: Marseillais chess](https://en.wikipedia.org/wiki/Marseillais_chess) — Le Soleil 1925, популярність кінця 1930-х (Alekhine, Réti, Znosko-Borovsky, Chéron), шах першим ходом, en passant, balanced rule Bruce 1963, список multimove-варіантів.
 - [Wikipedia: Progressive chess](https://en.wikipedia.org/wiki/Progressive_chess) — серії 1, 2, 3…; Scottish / Italian / English; пат; правило 10 серій; Take-All; Logical (Byway 1995); дослідження Beasley (416 матів, 158 italian progressive checkmates).
 - Chess Variant Pages (Marseillais) — 403, не відкрилась.
-- YouTube: пошуки «marseillais chess», «progressive chess explained».
+- [Variant Chess: Italian Progressive Chess](https://www.mayhematics.com/s/iprog.htm) — правила і записи партій.
+- YouTube: пошук «marseillais chess».
 
 ## Непевне
+- (?) Чи існує окреме правило нічиєї за повторенням позиції у представлених варіантах. Десять тихих серій рахують без узяттів і ходів пішаків, незалежно від повторення.
 - (?) Автор Marseillais — у статті не названий; відома лише публікація в Le Soleil 1925.
 - (?) Автор і рік Progressive — у статті нема; Wikipedia посилається на книги Pritchard.
 - (?) Рокіровка в Progressive як один хід серії — стаття явно не пише.
-- (?) Italian: що буде, коли гравець не може зробити всіх N ходів серії, — не перевірено.
 - (?) Marseillais: мат і пат окремо не описані; узято шахові.
 - (?) Кнопка «кінець ходу» / дострокове завершення серії — правилами не передбачене, з памʼяті.
