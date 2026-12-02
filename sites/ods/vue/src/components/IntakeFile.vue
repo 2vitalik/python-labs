@@ -29,7 +29,7 @@ const apply = () => emit('act', () => applyIntakeRow(props.id))
       <div class="what"><div class="flow">
         <span class="piece first">
           <LabClip class="clip" />
-          <a v-if="file.kind" v-hint="`${file.name}${size} — скачати, як надіслано`" :href="intakeRawUrl(id)" download class="name">{{ file.name || 'ноутбук' }}</a>
+          <a v-if="file.raw" v-hint="`${file.name}${size} — скачати, як надіслано`" :href="intakeRawUrl(id)" download class="name">{{ file.name || 'ноутбук' }}</a>
           <a v-else-if="file.link" v-hint="file.link" :href="file.link" target="_blank" rel="noopener" class="name">{{ file.name || 'посилання' }}</a>
           <span v-else v-hint="`${file.name}${size}`" class="name">{{ file.name }}</span>
         </span>

@@ -16,7 +16,6 @@ from models.lab_file import MAX_BYTES
 ASKS = ("подовж", "продовж", "відстроч", "не встиг", "не встигаю", "запізн", "пізніше", "ще час", "більше часу", "перенес",
         "хворі", "лікарн", "дедлайн", "можна здати")
 URL = re.compile(r"https?://\S+")
-NO_FILE = "Telegram не віддав файл: {}"
 
 
 def asks(text: str) -> bool:
@@ -40,7 +39,7 @@ async def fetch(file: dict, text: str) -> tuple[dict, bytes | None, str]:
         try:
             return file, (await notify.bot().download(file["tg"])).read(), ""
         except Exception as e:  # noqa: BLE001 — whatever Telegram says, the message is kept with the words
-            return file, None, NO_FILE.format(getattr(e, "message", "") or type(e).__name__)
+            return file, None, intake_read.NO_FILE.format(getattr(e, "message", "") or type(e).__name__)
     if not (link := next((u for u in URL.findall(text) if labs_pull.drive_id(u)), "")):
         return {}, None, ""
     try:

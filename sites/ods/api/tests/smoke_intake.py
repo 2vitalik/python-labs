@@ -264,6 +264,11 @@ with TestClient(main.app) as c:
     big, pdf = next(r for r in rows if r["file"].get("name") == "big.ipynb"), next(r for r in rows if r["file"].get("name") == "report.pdf")
     check("too big and not a notebook: words, no bytes, no kind", big["why"] == TOO_BIG and pdf["why"] == intake_read.NOT_NB
           and not big["raw"] and not pdf["raw"] and not big["kind"])
+    log = list(db.messages.find({"kind": "forward"}).sort("at"))
+    check("the message log: every row of the talk, in the student's chat, at the time it was written", len(log) == 5
+          and {(m["chat_id"], m["chat_type"], m["about"]) for m in log} == {(101, "business", "a@nure.ua")} and log[0]["at"] == naive(at(16))
+          and (log[0]["user"], log[0]["from_id"], log[0]["text"]) == ("a@nure.ua", 101, "ось лаба\n📎 lab1_anna.ipynb") and log[0]["file_id"] == first.file_id
+          and [m["user"] for m in log if m["from_id"] == 7] == ["admin@nure.ua"], log)
     check("summary: one, to the teacher, after the silence", len(tg.sent) == 1 and tg.sent[0][0] == 7)
     check("summary: who, the notebook line, messages and 🙋, repeats, the channel, the link", "🎓 <b><a href=" in say and "Антоненко Анна" in say
           and "📓 Лаба 1 · КН-1-01 · 2/2 ✅ · 16.11 12:00 · на сайті" in say and "💬 повідомлень: 5 · 🙋 просить час" in say
@@ -291,6 +296,13 @@ with TestClient(main.app) as c:
           and "❓ Гліб · не впізнаю\n" in say, say)
 
     login(c, "admin@nure.ua", "admin", tg_chat_id=7, last_name="Викладач")
+
+    def feed(nick):
+        return [(x["kind"], x["user"], x["text"]) for x in c.get(f"/api/activity?user={nick}&src=tg").json()["rows"]]
+
+    vasya = db.messages.find_one({"raw.author": "Вася П."})
+    check("the message log: nobody's talk — no student in the row, in nobody's feed; a hidden account has no chat",
+          (vasya["chat_id"], vasya["from_id"], vasya["user"], vasya["about"]) == (0, None, "", "") and feed("b") == [] and feed("d") == [], vasya)
     r = c.get("/api/intake")
     p = talks(r)
     check("INTAKE: people the newest talk first, rows the oldest first", r.status_code == 200 and r.json()["people"][0]["key"] == "tg:104"
@@ -327,6 +339,7 @@ with TestClient(main.app) as c:
     fb = db.lab_files.find_one({"student": "b@nure.ua"})
     check("the teacher's word: the talk is theirs, the notebook a version with the message's time", b["student"]["nick"] == "b" and b["how"] == "hand"
           and b["guess"] is None and b["rows"][0]["file"]["version"] == str(fb["_id"]) and fb["at"] == naive(at(14, 9)) and fb["via"] == "telegram", b)
+    check("the teacher's word: the talk is in the student's feed of «Активність»", feed("b") == [("forward", "b@nure.ua", "лаба 1\n📎 lab1.ipynb")], feed("b"))
     check("the teacher's word: an unknown nick, an unknown talk — 404", c.put("/api/intake/person", json={"key": "name:Вася П.", "student": "nobody"}).status_code == 404
           and c.put("/api/intake/person", json={"key": "tg:1", "student": "b"}).status_code == 404)
     run(burst, [fwd(hid("Вася П.", at(14, 9, 5)), "і ще питання")], admin)
@@ -388,16 +401,23 @@ with TestClient(main.app) as c:
     b = talks(r)["name:Вася П."]
     check("nobody's again: the student gone, the version stays", b["student"] is None and b["how"] == "" and b["rows"][0]["file"]["version"]
           and b["guess"]["why"] == "card" and db.lab_files.count_documents({"student": "b@nure.ua"}) == 1, b)
+    check("nobody's again: out of the student's feed, the rows stay", feed("b") == [] and db.messages.count_documents({"raw.author": "Вася П."}) == 2, feed("b"))
     check("once more: no notebook, no student — 422", c.post(f"/api/intake/{a['rows'][3]['id']}/apply").status_code == 422
           and c.post(f"/api/intake/{p['tg:106']['rows'][0]['id']}/apply").status_code == 422)
     raw = c.get(f"/api/intake/{a['rows'][0]['id']}/raw")
-    check("raw: the file as it came; none downloaded — 404", raw.content == nb("КН-1-01") and "lab1_anna.ipynb" in raw.headers["content-disposition"]
-          and c.get(f"/api/intake/{a['rows'][3]['id']}/raw").status_code == 404)
+    check("raw: the file as it came; words without a file — 404", raw.content == nb("КН-1-01") and "lab1_anna.ipynb" in raw.headers["content-disposition"]
+          and c.get(f"/api/intake/{a['rows'][2]['id']}/raw").status_code == 404)
+    pdf, gone = c.get(f"/api/intake/{a['rows'][3]['id']}/raw"), c.get(f"/api/intake/{d[2]['id']}/raw")
+    check("raw: not a notebook — fetched from Telegram, where it stays; Telegram failing — 502 in words", pdf.content == b"%PDF-1.4"
+          and "report.pdf" in pdf.headers["content-disposition"] and a["rows"][3]["file"]["raw"] and not db.forwards.find_one({"file.name": "report.pdf"})["raw"]
+          and gone.status_code == 502 and gone.json()["detail"].startswith("Telegram не віддав файл"), (pdf.status_code, gone.text))
 
     F = person(107, "Фрося")
     run(burst, [fwd(by(F, at(15, 9)), None, doc("lab1.ipynb", nb("КН-1-05")))], admin)
     pin(c, 1, "КН-1-05", "f@nure.ua")
+    check("a writer not on the site yet: the row waits under their Telegram id", feed("f") == [] and db.messages.find_one({"from_id": 107})["user"] == "")
     db.users.update_one({"email": "f@nure.ua"}, {"$set": {"tg_chat_id": 107}})
+    check("…they link the bot: the row is in their feed, nothing forwarded again", feed("f") == [("forward", "f@nure.ua", "📎 lab1.ipynb")], feed("f"))
 
     async def mine_settled(email):
         return await intake_apply.settle(await User.find_one(User.email == email))
@@ -422,6 +442,14 @@ with TestClient(main.app) as c:
     check("the timer sends a long summary in parts", len(tg.sent) == sent + 3 and tg.sent[-2][1].startswith("🧑‍🏫 Лише твої"), tg.sent[sent:])
     check("the teacher's lines of nobody's talk: not among the people", "" not in talks(c.get("/api/intake"))
           and db.forwards.count_documents({"key": "", "mine": True}) == 1)
+    check("the message log: a row per forward of a talk, none twice", db.messages.count_documents({"kind": "forward"})
+          == db.forwards.count_documents({"key": {"$ne": ""}}) == len(db.messages.distinct("raw.forward")))
+    lost = db.messages.find_one_and_delete({"raw.author": "Гліб"})
+    c.get("/api/intake")
+    back = db.messages.find_one({"raw.author": "Гліб"})
+    check("a row the log missed (taken before the log, a burst the restart cut): «Вхідні» writes it, once", back and back["at"] == lost["at"]
+          and (back["from_id"], back["text"]) == (106, lost["text"]) and c.get("/api/intake").status_code == 200
+          and db.messages.count_documents({"kind": "forward"}) == db.forwards.count_documents({"key": {"$ne": ""}}), back)
     check("no alerts about files", db.events.count_documents({"kind": "lab"}) == 0)
 
     check("rights: a guest 401, an agent 200", bare.get("/api/intake").status_code == 401 and bare.get("/api/intake", headers=AGENT).status_code == 200)

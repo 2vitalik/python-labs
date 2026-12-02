@@ -10,6 +10,7 @@ from aiogram.types import Message, ReactionTypeEmoji
 from beanie.operators import In
 
 import intake_apply
+import intake_log
 import intake_match
 from bot import intake_say
 from bot.intake_take import take
@@ -42,10 +43,12 @@ async def heads(ids: list) -> list[ForwardHead]:
 
 
 async def close(ids: list, again: int = 0, other: int = 0) -> str:
-    """The burst is over: the teacher's lines join their talk, whatever can become a version does; the summary."""
+    """The burst is over: the teacher's lines join their talk, whatever can become a version does, every row goes to the
+    message log; the summary."""
     await intake_match.attach(await heads(ids))
     await intake_apply.settle()
     rows = await heads(ids)
+    await intake_log.mirror(rows)
     users = {u.email: u for u in await User.find(In(User.email, list({r.student for r in rows if r.student}))).to_list()}
     return intake_say.summary(rows, users, again, other, await intake_match.clues())
 

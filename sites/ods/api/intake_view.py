@@ -27,7 +27,7 @@ def file(r: ForwardHead, due) -> dict | None:
     if not r.file:
         return None
     f = r.file
-    return {"name": f.get("name", ""), "size": f.get("size"), "link": f.get("link", ""), "kind": r.kind, "lab": r.lab, "vid": r.vid,
+    return {"name": f.get("name", ""), "size": f.get("size"), "link": f.get("link", ""), "raw": bool(r.kind or f.get("tg")), "kind": r.kind, "lab": r.lab, "vid": r.vid,
             "line": bool(r.line), "ok": r.ok, "total": r.total, "why": r.why, "version": r.version, "trouble": r.trouble,
             "due": when(due), "late": utc(r.sent_at) > due if due else None}
 

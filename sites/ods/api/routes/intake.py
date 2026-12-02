@@ -7,13 +7,15 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel
 
+from core.bot import notify
 from core.config import settings
 from core.deps import editor_user
 from core.models.user import User
 from intake_apply import apply, settle
-from intake_read import score
+from intake_log import catch_up, mirror
+from intake_read import NO_FILE, score
 from intake_view import intake
-from models.forward import Forward
+from models.forward import Forward, ForwardHead
 from routes.lab_files import TYPES
 
 router = APIRouter(prefix="/api/intake")
@@ -40,6 +42,7 @@ async def row(id: PydanticObjectId) -> Forward:
 @router.get("")
 async def get_intake(user: User = Depends(editor_user)):
     await settle()
+    await catch_up()
     return await intake()
 
 
@@ -56,6 +59,7 @@ async def put_person(data: PersonIn, user: User = Depends(editor_user)):
         fields |= {"student": student.email, "how": "hand"}
     await talk.update({"$set": fields})
     await settle()
+    await mirror(await Forward.find(Forward.key == data.key).project(ForwardHead).to_list())
     return await intake()
 
 
@@ -92,9 +96,13 @@ async def apply_again(id: PydanticObjectId, user: User = Depends(editor_user)):
 
 @router.get("/{id}/raw")
 async def raw(id: PydanticObjectId, user: User = Depends(editor_user)):
-    """The file as it came."""
+    """The file as it came: a notebook — from the base; any other file stays in Telegram (T139 Q3) and is fetched from there."""
     f = await row(id)
-    if not f.raw:
+    if not (f.raw or f.file.get("tg")):
         raise HTTPException(404, "Файла тут нема")
-    return Response(zlib.decompress(f.raw), media_type=TYPES.get(f.kind, "application/octet-stream"),
+    try:
+        data = zlib.decompress(f.raw) if f.raw else (await notify.bot().download(f.file["tg"])).read()
+    except Exception as e:  # noqa: BLE001 — whatever Telegram says, in words
+        raise HTTPException(502, NO_FILE.format(getattr(e, "message", "") or type(e).__name__)) from None
+    return Response(data, media_type=TYPES.get(f.kind, "application/octet-stream"),
                     headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(f.file.get('name') or 'file')}"})

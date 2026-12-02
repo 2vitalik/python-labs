@@ -18,6 +18,7 @@ from models.lab_file import MAX_BYTES
 from models.lab_shape import LabShape
 
 NOT_NB = "Не ноутбук"
+NO_FILE = "Telegram не віддав файл: {}"
 LIKE, AHEAD = 0.5, 0.15  # a lab's template: this share of its cells found in the file, and this far ahead of the next lab's
 NAMED = re.compile(r"(?:lab|лаб|лр)[^\W\d_]*[\s_.№#-]*0?(\d)(?!\d)", re.I)  # lab2 · Lab_02 · лаб 2 · лабораторна-2 · ЛР2
 
