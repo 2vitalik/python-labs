@@ -1,42 +1,46 @@
 ---
 id: boss-fight
-written: template
+written: hand
 kind: new
-name_ua: "Бій із босом за окремими правилами"
+name_ua: Бій із босом за окремими правилами
 zone: game-logic/waves
 games: 35
 coin: bronze
-coin_seen: {"bronze": 3}
+coin_seen:
+  wood: 1
+  tin: 1
+  bronze: 2
 ---
 # Бій із босом за окремими правилами
 
 ## Суть
-Дай окремому супернику власне правило вибору атаки. Якщо бій поділено на фази, зберігай поточну фазу разом зі станом боса.
+Бос — це особливий суперник, зустріч із яким має власні правила бою. Для першої версії дайте йому одну впізнавану дію й визначте, коли гравець може відповісти. Якщо суперник переходить у другу фазу, перевірте, що після переходу він уже вибирає атаки за новим правилом.
 
 ## Як це буває
-| Вісь | Значення в іграх | Гра для кожного значення |
+| Вісь | Значення | Ігри |
 |---|---|---|
-| Чим сутичка з босом відрізняється від звичайної | Levels-sequential: 5 секцій замку, у кожній звичайні рівні й бос наприкінці · Забіг — 3 зони (від Cerulean Tides до WraithSea) · Великий монстр | `grid-platformer/majokko-princess-mefi` · `tactics/sunken-stones` · `connect-rotate/feed-all-monsters` |
+| Що вміє бос | змінює види виставлених кубиків · ділиться на менших ворогів · поглинає покинутих на зовнішньому кільці ворогів | `tower-lanes/random-dice` · `tactics/starvaders` · `roguelike/ringfall` |
+| Яка подія змінює стан бою або партії | ухилення в такт відкриває контратаку · перемога над Джафаром зупиняє таймер | `tower-lanes/rift-of-the-necrodancer` · `grid-platformer/prince-of-persia` |
 
-Для чернетки можна взяти вісь «чим сутичка з босом відрізняється від звичайної».
+У чернетці задайте особливу дію боса й подію, що її викликає. Для бою з фазами окремо опишіть умову переходу й дії, доступні після нього.
 
 ## Приклади
-1. **Majokko Princess: Mefi (魔城っ娘プリンセス)** (`grid-platformer/majokko-princess-mefi`) — Levels-sequential: 5 секцій замку, у кожній звичайні рівні й бос наприкінці; є проміжний бос (nextquest). [Джерело](<https://ja.wikipedia.org/wiki/%E9%AD%94%E5%9F%8E%E3%81%A3%E5%A8%98%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BB%E3%82%B9_-%E3%83%A1%E3%83%95%E3%82%A3%E3%81%AE%E3%81%8A%E5%9F%8E%E5%A5%AA%E9%82%84%E5%A4%A7%E4%BD%9C%E6%88%A6->)
-2. **Sunken Stones** (`tactics/sunken-stones`) — Забіг — 3 зони (від Cerulean Tides до WraithSea); кожна зона — своя сімʼя монстрів і бос (бос зони 1 — Kraken). [Джерело](<https://store.steampowered.com/app/2601810/Sunken_Stones/>)
-3. **Feed All Monsters** (`connect-rotate/feed-all-monsters`) — Великий монстр. [Джерело](<https://store.steampowered.com/app/1597720/Feed_All_Monsters/>)
-4. **Crazy Arcade BnB (Bomb and Bubbles)** (`maze-arcade/crazy-arcade-bnb`) — Монстри, бос, Boss Turtle — кооп-режими. [Джерело](<https://en.wikipedia.org/wiki/Crazy_Arcade>)
-5. **CiniCross** · **Для першого прототипу** (`pencil-logic/cinicross`) — Бос — зафарбовані клітини шкодять йому; правило діє весь бій. [Джерело](<https://store.steampowered.com/app/3933120/CiniCross/>)
+1. **Random Dice · знайомий приклад** (`tower-lanes/random-dice`) — Knight змінює види кубиків на полі гравця, тоді як Silence блокує їх. [Джерело](<https://en.wikipedia.org/wiki/Rush_Royale>)
+2. **Rift of the NecroDancer** (`tower-lanes/rift-of-the-necrodancer`) — Вчасне ухилення від атаки відкриває вікно контратаки, а пропущене коштує героїні здоров’я. [Джерело](<https://en.wikipedia.org/wiki/Rift_of_the_NecroDancer>)
+3. **StarVaders** (`tactics/starvaders`) — Overseer переходить у другу фазу, а Hemophage ділиться на Hemocytes. [Джерело](<https://store.steampowered.com/app/2097570/StarVaders/>)
+4. **Ringfall · незвичний приклад** (`roguelike/ringfall`) — Ворог, якого герой залишив на зовнішньому кільці перед обвалом, підсилює боса в центрі. [Джерело](<https://helmworkshop.itch.io/ringfall/devlog/1748626/020-released>)
+5. **Prince of Persia · для першого прототипу** (`grid-platformer/prince-of-persia`) — Для найменшого прикладу позначте фінального фехтувальника й зупиняйте таймер після перемоги над ним. [Джерело](<https://en.wikipedia.org/wiki/Prince_of_Persia_(1989_video_game)>)
 
 ## Ціна
-Запропонована ціна — 🥉. У файлах ігор — 🥉 3. Усі однозначно прив’язані оцінки збігаються з цією ціною.
+Запропонована ціна — 🥉. За окреме правило боса у файлах є ☘️ 1 · 🌳 1 · 🥉 2. Дорожчий варіант — 🥈 у The Tower of Druaga за ланцюг обов’язкових предметів і виявлення стану, у якому перемога вже неможлива.
 
 ## Сусіди
-`enemy-waves` — Вороги йдуть хвилями за розкладом рівня: у кожної хвилі свій склад і пауза перед нею, остання — велика фінальна.
+`enemy-waves` визначає, коли вивести ворогів на поле. Для `boss-fight` потрібне особливе правило самої сутички, яке можна перевірити навіть у кімнаті з одним ворогом.
 
 ## Непевне
 —
 
 ## Чернетка картки
 ```yaml
-- boss-fight: "🥉 Бій із босом за окремими правилами ✍️ — Дай окремому супернику власне правило вибору атаки."
+- boss-fight: "🥉 Бій із босом за окремими правилами ✍️ — Додай особливого супротивника, чия власна умова атаки, захисту або перемоги змінює перебіг бою."
 ```

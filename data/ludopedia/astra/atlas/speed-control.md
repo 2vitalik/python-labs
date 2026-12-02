@@ -1,42 +1,45 @@
 ---
 id: speed-control
-written: template
+written: hand
 kind: new
-name_ua: "Зміна швидкості симуляції"
+name_ua: Зміна швидкості симуляції
 zone: interface/input
 games: 20
 coin: wood
-coin_seen: {"wood": 4, "tin": 1}
+coin_seen:
+  wood: 2
+  tin: 1
 ---
 # Зміна швидкості симуляції
 
 ## Суть
-Змінюй частоту виконання однакового кроку симуляції. Звір результат після однакової кількості кроків на звичайній і підвищеній швидкості.
+Керування швидкістю дає гравцеві можливість пришвидшити або сповільнити те, що відбувається на екрані. Змінюйте кількість кроків симуляції за секунду. Для перевірки прокрутіть один маршрут на двох швидкостях і порівняйте положення об’єктів після однакового числа кроків.
 
 ## Як це буває
-| Вісь | Значення в іграх | Гра для кожного значення |
+| Вісь | Значення | Ігри |
 |---|---|---|
-| Як гравець змінює темп | Кнопка Start/Stop · Швидкість симуляції від паузи до 200× · Speed-control (0.5–3.0×) + тимчасовий fast-forward утриманням | `connect-rotate/trainyard` · `program-robots/robot-odyssey` · `hidden-deduction/minesweeper-sonar` |
+| Який вибір швидкості доступний | звичайна або швидка прокрутка · повзунок під час симуляції · від паузи до 200× | `connect-rotate/freshly-frosted` · `connect-rotate/trainyard` · `program-robots/robot-odyssey` |
+| Що можна робити, зупинивши час | виставляти блоки · віддавати накази · виправити колії перед повторним запуском | `grid-platformer/mousecraft` · `tower-lanes/defenders-quest` · `connect-rotate/trainyard` |
 
-Для чернетки можна взяти вісь «як гравець змінює темп».
+У чернетці задайте доступні темпи, спосіб перемикання та дії на паузі. Якщо дозволено будувати при нульовому темпі, перевірте окремо, що вороги та таймери все ще стоять.
 
 ## Приклади
-1. **Trainyard** (`connect-rotate/trainyard`) — Кнопка Start/Stop; слайдер швидкості симуляції (змінювати можна на ходу, щоб побачити, де ламається). [Джерело](<https://trainyard.ca/>)
-2. **Robot Odyssey** (`program-robots/robot-odyssey`) — Швидкість симуляції від паузи до 200×. [Джерело](<https://robotodyssey.online/>)
-3. **Minesweeper Sonar** (`hidden-deduction/minesweeper-sonar`) — Speed-control (0.5–3.0×) + тимчасовий fast-forward утриманням. [Джерело](<https://store.steampowered.com/app/3133120/Minesweeper_Sonar/>)
-4. **Bomb Club Deluxe** (`thinky/bomb-club-deluxe`) — Speed-control ланцюга; high-contrast; Steam: «Color Alternatives», «Camera Comfort». [Джерело](<https://store.steampowered.com/app/1771440/Bomb_Club_Deluxe/>)
-5. **Defender's Quest: Valley of the Forgotten** · **Для першого прототипу** (`tower-lanes/defenders-quest`) — Кнопки швидкості й паузи; «Send NEXT» — наступна хвиля раніше. [Джерело](<https://store.steampowered.com/app/218410/Defenders_Quest_Valley_of_the_Forgotten_DX_edition/>)
+1. **Trainyard** (`connect-rotate/trainyard`) — Колії малюють у статичній фазі, а повзунок визначає швидкість потягів під час симуляції. [Джерело](<https://trainyard.ca/>)
+2. **MouseCraft** (`grid-platformer/mousecraft`) — На активній паузі можна далі ставити блоки, а під час руху мишей дозволено прискорення. [Джерело](<https://store.steampowered.com/app/252750/MouseCraft/>)
+3. **Robot Odyssey: Rewired** (`program-robots/robot-odyssey`) — Перемикач Rewired має паузу та діапазон швидкостей від однієї восьмої до 200-кратної. [Джерело](<https://robotodyssey.online/>)
+4. **Defender’s Quest · незвичний приклад** (`tower-lanes/defenders-quest`) — Гравець обирає швидкість від чверті до шістнадцятикратної й може віддавати накази на паузі. [Джерело](<https://store.steampowered.com/app/218410/Defenders_Quest_Valley_of_the_Forgotten_DX_edition/>)
+5. **Freshly Frosted · для першого прототипу** (`connect-rotate/freshly-frosted`) — Для вже побудованої фабрики зробіть звичайний режим і швидку прокрутку, щоб гравець міг швидше побачити результат довгого прогону. [Джерело](<https://store.steampowered.com/app/1070790/Freshly_Frosted/>)
 
 ## Ціна
-Запропонована ціна — ☘️. У файлах ігор — ☘️ 4 · 🌳 1. Серед оцінок є така сама монетка. Для порівняння варто однаково зафіксувати параметр «як гравець змінює темп».
+Запропонована ціна — ☘️. За масштабування темпу керованої симуляції є ☘️ 2 · 🌳 1. У Robot Odyssey ширший діапазон до 200× оцінено у 🌳.
 
 ## Сусіди
-`game-pause` — Клавіша (P, Esc) зупиняє гру: вороги, таймери й анімації стоять, ввід ігнорується, доки не продовжиш.
+`progress-acceleration` змінює темп за рішенням самої гри, наприклад після проходження етапу. `speed-control` віддає це рішення гравцеві.
 
 ## Непевне
 —
 
 ## Чернетка картки
 ```yaml
-- speed-control: "☘️ Зміна швидкості симуляції ✍️ — Змінюй частоту виконання однакового кроку симуляції."
+- speed-control: "☘️ Зміна швидкості симуляції ✍️ — Дозволь змінити частоту кроків уже запущеної гри. Зміна темпу має зберігати порядок подій та результат однакової кількості кроків."
 ```

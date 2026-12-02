@@ -34,12 +34,6 @@ cell-click	pencil-logic/yajilin	tin	- Ввід лінії drag-ом між це�
 cell-click	push-slide/automaticbox	wood	- Клік-скидання обʼєкта на старт як єдина «дія» гравця — ☘️.
 cell-click	thinky/a-confusing-map	wood	- Палітра інструментів + клік по клітині + правий клік-гумка — ☘️.
 cell-click	thinky/wildfire-swap	wood	- Обмін двох сусідніх плиток з виділенням кліком — ☘️.
-sequential-levels	board-digital/daedalian-opus	wood	- Набір фігур, що росте від рівня до рівня — ☘️.
-sequential-levels	connect-rotate/klocki	bronze	- Онбординг без тексту: послідовність рівнів, кожен вводить одну дію — 🥉 (дизайн рівнів, не код).
-sequential-levels	dig-gravity/lemmings-2-the-tribes	tin	- Плем'я як ресурс між рівнями: кількість живих — вхідний параметр наступного рівня, переграш раніших — 🌳.
-sequential-levels	dig-gravity/spelunky	tin	- Продавець, що стає ворогом на всі наступні рівні (глобальний стан забігу) — 🌳.
-sequential-levels	maze-arcade/oh-mummy	tin	- Вартові переходять на наступний рівень, але не між пірамідами — 🌳: стан, що живе між рівнями.
-sequential-levels	maze-arcade/pix-the-cat	silver	- Вкладені рівні з «зануренням» камери: наступний рівень намальований усередині клітини-воріт поточного — 🥈 (рекурсивний рендер і плавний зум).
 end-screen	dig-gravity/quarries-of-scred-2	wood	- Фінальний екран з журналом смертей і причиною («SQUISHED») — ☘️.
 keyboard-controls	dig-gravity/10key-survival	tin	- Вміння на клавішах аватара = ті самі фізичні клавіші: розкладка як частина ігрового світу — 🌳.
 keyboard-controls	dig-gravity/10key-survival	tin	- Утримання напрямку = серія ударів по міцності клавіші; сталеві клавіші міцніші — 🌳.
@@ -723,289 +717,8 @@ hp-damage	word-number/paperback-adventures	wood	- Штрафна карта, щ�
 hp-damage	word-number/squabble	wood	- HP як годинник: −1 щосекунди, лікування за влучання, надлишок як щит — ☘️.
 hp-damage	word-number/tomb-of-the-bloodletter	tin	- Палаючі клавіші: вжити й отримати шкоду або дати вогню поширитись — 🌳.
 hp-damage	word-number/word-rpg-battlers	wood	- Шкода з довжини слова (поріг ≥3, бонус 8–10) і таблиця ваги літер — ☘️.
-ai-opponent	board-digital/acquire	gold	- AI, що оцінює злиття й купівлю акцій (жадібна оцінка мажоритету) — 🥇.
-ai-opponent	board-digital/agricola-farm-grid	crown	- AI для Agricola — 👑 (довгий горизонт, приховані картки).
-ai-opponent	board-digital/akropolis	gold	- AI-жадібний: перебір (позиція × поворот × рівень × вибір тайла) з оцінкою приросту — 🥇.
-ai-opponent	board-digital/arboretum	silver	- AI з оцінкою «що скинути, щоб не дати супернику шлях і право» — 🥈.
-ai-opponent	board-digital/barenpark	gold	- AI, що зважує «очки зараз» проти «іконки → майбутні плитки» — 🥇.
-ai-opponent	board-digital/battle-sheep	gold	- AI: розгалуження = стоси × (висота − 1) × 6; minimax/MCTS з оцінкою «гекси, куди дістануться лише мої стоси» — 🥇.
-ai-opponent	board-digital/blokus	bronze	- AI: жадібний (найбільша фігура / найбільше нових кутів) — 🥉; MCTS/minimax рівня Pentobi — 🥇.
-ai-opponent	board-digital/blokus	gold	- AI: жадібний (найбільша фігура / найбільше нових кутів) — 🥉; MCTS/minimax рівня Pentobi — 🥇.
-ai-opponent	board-digital/bosk	silver	- AI осені: перебір дерево × плитка × шлях з оцінкою зміни контролю регіонів — 🥈 (гра з повною інформацією, але велике дерево варіантів).
-ai-opponent	board-digital/carat	bronze	- AI: перебір клітин × 4 повороти з оцінкою «що я беру й що віддаю суперникам» — 🥉; з прихованими руками й добором — 🥇.
-ai-opponent	board-digital/carat	gold	- AI: перебір клітин × 4 повороти з оцінкою «що я беру й що віддаю суперникам» — 🥉; з прихованими руками й добором — 🥇.
-ai-opponent	board-digital/carcassonne	gold	- AI: жадібний з оцінкою очок і ризику «не завершиться» — 🥇.
-ai-opponent	board-digital/castles-of-mad-king-ludwig	gold	- AI Майстра: розставити ціни так, щоб суперники не взяли найкраще — 🥇.
-ai-opponent	board-digital/catan	crown	- AI, що оцінює вершини за сумою ймовірностей і різноманіттям ресурсів і веде обмін — 👑.
-ai-opponent	board-digital/caverna	crown	- AI для Caverna — 👑.
-ai-opponent	board-digital/continuo	bronze	- Жадібний AI / підказка: усі позиції вздовж периметру × 4 повороти × оцінка ланцюгів — 🥉.
-ai-opponent	board-digital/copenhagen	silver	- AI, що зважує «добрати карти» проти «будувати зараз» і гонку до 12 — 🥈.
-ai-opponent	board-digital/cottage-garden	silver	- AI «яку плитку й куди» (перебір 8 орієнтацій × позицій, оцінка видимих горщиків і завершення) — 🥈.
-ai-opponent	board-digital/culdcept	gold	- AI септера: мито чи вторгнення (оцінка шансу бою з невідомим предметом суперника) — 🥇.
-ai-opponent	board-digital/five-tribes	gold	- AI, що оцінює всі легальні ходи раунду (сотні шляхів × дії) — 🥇.
 ai-opponent	board-digital/flamme-rouge	tin	- Боти Peloton/Muscle як автомати на власних колодах — 🌳.
-ai-opponent	board-digital/hey-thats-my-fish	bronze	- Виявлення «острів, де лише мої пінгвіни» → оцінка потенційно доступної риби для AI — 🥉.
-ai-opponent	board-digital/hey-thats-my-fish	gold	- AI minimax/MCTS з оцінкою «риба на досяжних островах» — 🥇 (гарне завдання на пошук з великим розгалуженням).
-ai-opponent	board-digital/isle-of-skye	gold	- AI ціноутворення: оцінити, скільки тайл вартий кожному супернику з урахуванням їхніх плиток — 🥇.
-ai-opponent	board-digital/karuba	bronze	- Дилема «покласти чи скинути» → проста оцінка AI: відстань до храму після кожної з опцій — 🥉.
-ai-opponent	board-digital/kingdom-builder	gold	- AI під конкретні 3 карти цілей — 🥇.
-ai-opponent	board-digital/kingdomino	bronze	- AI: жадібний (максимізувати приріст очок) — 🥉; з урахуванням черговості драфту й майбутніх місць — 🥇.
-ai-opponent	board-digital/kingdomino	gold	- AI: жадібний (максимізувати приріст очок) — 🥉; з урахуванням черговості драфту й майбутніх місць — 🥇.
-ai-opponent	board-digital/labyrinth	bronze	- AI: перебір 12 стрілок × 4 повороти × досяжність цілі (48 варіантів) — 🥉; врахування, що допоможе/зашкодить суперникам, — 🥈.
-ai-opponent	board-digital/labyrinth	silver	- AI: перебір 12 стрілок × 4 повороти × досяжність цілі (48 варіантів) — 🥉; врахування, що допоможе/зашкодить суперникам, — 🥈.
-ai-opponent	board-digital/lanterns	bronze	- AI, що мінімізує вигоду суперників від повороту — 🥉 (жадібний «моє − їхнє»).
-ai-opponent	board-digital/lanterns	silver	- Вичерпні запаси кольорів: блокування кольору супернику — ☘️, але цікава стратегія для AI — 🥈.
-ai-opponent	board-digital/my-shelfie	bronze	- AI: перебір усіх легальних взяттів × колонок × порядків з оцінкою груп і цілей — 🥉.
-ai-opponent	board-digital/patchwork	silver	- Підказка/AI «яка латка вигідніша»: оцінка ґудзики/час/площа + перевірка, чи взагалі вміщається (перебір орієнтацій і позицій) — 🥈.
-ai-opponent	board-digital/patchwork	gold	- Повний AI з оцінкою кінця гри (minimax/MCTS на двох «годинниках») — 🥇.
-ai-opponent	board-digital/pentomino	bronze	- AI-жадібний: хід, після якого в суперника найменше легальних ходів — 🥉.
-ai-opponent	board-digital/pentomino	gold	- Minimax/альфа-бета з кешем позицій (бітборд 64 біти + маска набору 12 біт) — 🥇.
-ai-opponent	board-digital/photosynthesis	crown	- AI, що планує на 6 раундів уперед з урахуванням обертів тіні — 👑.
-ai-opponent	board-digital/project-l	bronze	- Соло-бот з колодою і «замками» — 🥉.
-ai-opponent	board-digital/project-l	gold	- AI, що планує 3 дії й оцінює ризик недороблених пазлів наприкінці — 🥇.
-ai-opponent	board-digital/quarto	tin	- AI на 1 хід уперед: не давати фігуру, що завершує будь-яку лінію — 🌳.
-ai-opponent	board-digital/quarto	gold	- Minimax з альфа-бета й симетріями дошки (повороти, віддзеркалення, перестановки ознак) — 🥇: саме симетрії роблять повний розвʼязок реальним.
-ai-opponent	board-digital/queendomino	gold	- AI, що оцінює «податок зараз vs будівлі потім» — 🥇.
-ai-opponent	board-digital/qwirkle-ingenious	bronze	- «Перемога за мінімумом» — заохочує баланс; AI має максимізувати min-колір, а не суму — 🥉 (жадібний), 🥇 (з урахуванням руки й блокування).
-ai-opponent	board-digital/qwirkle-ingenious	gold	- «Перемога за мінімумом» — заохочує баланс; AI має максимізувати min-колір, а не суму — 🥉 (жадібний), 🥇 (з урахуванням руки й блокування).
-ai-opponent	board-digital/reef	gold	- AI: оцінка ходу «два корали × 16 клітин² × карти в руці» з прогнозом наступних шаблонів — 🥇.
-ai-opponent	board-digital/sagrada	gold	- AI-драфт: обрати кубик і клітину, що максимізують цілі й не вбивають сусідні клітини — 🥇 (оцінка майбутньої заповнюваності).
-ai-opponent	board-digital/samurai	silver	- AI з прихованими руками й «блефом» вкладення впливу — 🥈 (жадібний за очікуваним впливом), MCTS — 🥇.
-ai-opponent	board-digital/samurai	gold	- AI з прихованими руками й «блефом» вкладення впливу — 🥈 (жадібний за очікуваним впливом), MCTS — 🥇.
-ai-opponent	board-digital/sequence	bronze	- AI: жадібна оцінка «скільки моїх ліній подовжує / скільки чужих рве», пріоритет одноокого валета для загроз 4-у-ряд — 🥉; з урахуванням ймовірностей карт у колоді — 🥇.
-ai-opponent	board-digital/sequence	gold	- AI: жадібна оцінка «скільки моїх ліній подовжує / скільки чужих рве», пріоритет одноокого валета для загроз 4-у-ряд — 🥉; з урахуванням ймовірностей карт у колоді — 🥇.
-ai-opponent	board-digital/spectrangle	bronze	- Підрахунок value × bonus × k і вибір найкращого ходу для AI — 🥉 (жадібний); з урахуванням відкритих рук суперників і блокування — 🥇.
-ai-opponent	board-digital/spectrangle	gold	- Підрахунок value × bonus × k і вибір найкращого ходу для AI — 🥉 (жадібний); з урахуванням відкритих рук суперників і блокування — 🥇.
-ai-opponent	board-digital/surakarta	gold	- AI-мінімакс з оцінкою «фігури на перетинах контурів» — 🥇.
-ai-opponent	board-digital/take-it-easy	gold	- AI «куди покласти», що рахує очікуване значення ліній за рештою мішка — 🥇 (ймовірності + евристика).
-ai-opponent	board-digital/takenoko	gold	- AI, що оцінює ходи за власними прихованими цілями й не допомагає суперникам — 🥇.
-ai-opponent	board-digital/taluva	gold	- AI: виверження під суперника (зруйнувати хатини, розірвати поселення перед храмом) — 🥇.
-ai-opponent	board-digital/tetris-link	bronze	- AI: перебір колонок × 8 орієнтацій з оцінкою «+звʼязки −порожнини −допомога супернику» — 🥉.
-ai-opponent	board-digital/the-castles-of-burgundy	gold	- AI, що оцінює 2 кубики + робітників + чорне депо на кілька раундів уперед — 🥇.
-ai-opponent	board-digital/the-isle-of-cats	gold	- AI-упаковник: де покласти кота, щоб прикрити щурів, закрити кімнату й не розірвати родину — 🥇.
-ai-opponent	board-digital/through-the-desert	gold	- AI: блокувати чужий караван, тягнучись до оазису, і закривати області — 🥇.
-ai-opponent	board-digital/ticket-to-ride	silver	- Бот: обрати квитки, прокласти найдешевші шляхи (Дейкстра за довжиною ребер), вирішити — брати карти чи блокувати — 🥈.
-ai-opponent	board-digital/tigris-and-euphrates	crown	- AI для гри з прихованою рукою й конфліктами — 👑 (детермінізація + MCTS).
-ai-opponent	board-digital/topiary	bronze	- Жадібний AI: перебір (позиція × закрита плитка × плитка з руки) з оцінкою різниці очок — 🥉; з урахуванням закритих плиток як ймовірностей — 🥈.
-ai-opponent	board-digital/topiary	silver	- Жадібний AI: перебір (позиція × закрита плитка × плитка з руки) з оцінкою різниці очок — 🥉; з урахуванням закритих плиток як ймовірностей — 🥈.
-ai-opponent	board-digital/triple-triad	gold	- AI з відкритими руками: повний перебір дерева 9 ходів з альфа-бета і memo — 🥇 (дерево ~10⁹ листків без відсікань).
-ai-opponent	build-sim/mule	gold	- ШІ-колоніст, що вибирає ресурс під дефіцит і торгує на аукціоні — 🥇.
-ai-opponent	build-sim/offworld-trading-company	gold	- AI-компанія, що вибирає, що будувати й продавати під поточні ціни — 🥇.
-ai-opponent	build-sim/patternsight	gold	- Евристичний бот (settle / expand frontier / defend with bomb) і пісочниця для ботів студентів з бюджетом обчислень — 🥇.
-ai-opponent	chess-abstract/5d-chess	crown	- AI для 5D — 👑: фактор розгалуження росте з кількістю ліній (ChessBase критикував слабкий AI гри).
-ai-opponent	chess-abstract/abalone	gold	- AI minimax з оцінкою «центр + згуртованість + вибулі» — 🥇 (велике розгалуження: десятки групових ходів).
-ai-opponent	chess-abstract/amazons	gold	- AI: розгалуження ~2 000+ ходів на початку; оцінка за мобільністю/«хто ближче до клітини» (BFS-відстані ферзем) — 🥇 (?).
-ai-opponent	chess-abstract/apocalypse	gold	- AI для одночасних ходів: матриця виграшів і змішана стратегія замість minimax — 🥇.
-ai-opponent	chess-abstract/arimaa	crown	- AI: розгалуження ~17 000 ходів на позицію (через 4 кроки) робить minimax безнадійним — 👑: класичний приклад, чому brute-force не працює (?).
-ai-opponent	chess-abstract/atari-go	silver	- AI, що бачить драбину (ladder) на кілька ходів — 🥈.
-ai-opponent	chess-abstract/ataxx	bronze	- AI: жадібний «максимум перефарбованих» — 🥉; minimax з альфа-бета на 24 ходи з фігури — 🥇 (розгалуження велике, оцінка = різниця фігур).
-ai-opponent	chess-abstract/ataxx	gold	- AI: жадібний «максимум перефарбованих» — 🥉; minimax з альфа-бета на 24 ходи з фігури — 🥇 (розгалуження велике, оцінка = різниця фігур).
-ai-opponent	chess-abstract/ataxx	bronze	- Перешкоди-макети як «рівні» абстрактної гри + наростання сили AI між раундами — 🥉.
-ai-opponent	chess-abstract/banqi	silver	- AI з очікуванням: оцінка ходу «відкрити» через розподіл закритих — 🥈; повний expectimax — 🥇.
-ai-opponent	chess-abstract/banqi	gold	- AI з очікуванням: оцінка ходу «відкрити» через розподіл закритих — 🥈; повний expectimax — 🥇.
-ai-opponent	chess-abstract/bao-la-kiswahili	gold	- AI для Bao: довгі естафети й обовʼязкові захоплення, оцінка за внутрішнім рядом — 🥇.
-ai-opponent	chess-abstract/barca	bronze	- AI: minimax з оцінкою «водопої + налякані тварини суперника + темп»; великі розгалуження на 10×10 — 🥉.
-ai-opponent	chess-abstract/baroque-chess	gold	- AI: генератор ходів із шістьма правилами взяття + minimax — 🥇.
-ai-opponent	chess-abstract/battle-chess	bronze	- Бібліотека дебютів як словник «позиція → хід» перед пошуком AI — 🥉.
-ai-opponent	chess-abstract/battle-chess	wood	- Режим AI проти AI як демо — ☘️.
-ai-opponent	chess-abstract/boop	gold	- AI minimax з оцінкою «пари в лінію» і близькості до краю — 🥇 (поле маленьке, але бупання сильно міняє позицію).
-ai-opponent	chess-abstract/breakthrough-loa	tin	- Breakthrough цілком — ☘️ логіка + 🌳 AI-жадібний: найпростіша «повна» настільна гра для першої лаби.
-ai-opponent	chess-abstract/breakthrough-loa	gold	- AI для Breakthrough (minimax/alpha-beta з оцінкою «просування + захист») — 🥇; розвʼязання 5×5 перебором — 👑 (?).
-ai-opponent	chess-abstract/capablanca-chess	silver	- Оцінка цінності нових фігур для AI (A проти C проти Q) — 🥈.
-ai-opponent	chess-abstract/cathedral	silver	- AI: жадібний за територією й «скільки клітин я ще зможу викласти» — 🥈; пошук з таким розгалуженням (14 форм × повороти × позиції) — 🥇.
-ai-opponent	chess-abstract/cathedral	gold	- AI: жадібний за територією й «скільки клітин я ще зможу викласти» — 🥈; пошук з таким розгалуженням (14 форм × повороти × позиції) — 🥇.
-ai-opponent	chess-abstract/chaturanga-shatranj	silver	- AI з оцінкою за цінами ас-Сулі і порівняння з шаховими цінами — 🥈.
-ai-opponent	chess-abstract/checkers	gold	- AI minimax з обовʼязковим взяттям (мало гілок у тактичних позиціях) — 🥇; піддавки — той самий AI з перевернутою оцінкою — 🌳.
-ai-opponent	chess-abstract/checkers	tin	- AI minimax з обовʼязковим взяттям (мало гілок у тактичних позиціях) — 🥇; піддавки — той самий AI з перевернутою оцінкою — 🌳.
-ai-opponent	chess-abstract/chess-2-sequel	gold	- AI, що враховує дуелі (очікувана цінність ставок) — 🥇.
-ai-opponent	chess-abstract/chess-with-different-armies	gold	- Самогра AI проти AI на сотнях партій і таблиця «армія × армія» з % перемог — 🥇 (оцінка балансу, довірчий інтервал).
-ai-opponent	chess-abstract/congo	silver	- AI для Congo: оцінка без шаху (лева можна підставити) — 🥈.
-ai-opponent	chess-abstract/diaballik	gold	- AI: alpha-beta по «макроходах» з оцінкою відстані мʼяча до краю — 🥇.
-ai-opponent	chess-abstract/dobutsu-shogi	silver	- Minimax з таблицею транспозицій і детектором повторень на 3×4 — 🥈.
-ai-opponent	chess-abstract/domineering	tin	- Жадібний AI «максимізуй (мої ходи − його ходи)», з урахуванням «безпечних» ходів, які суперник не може зіпсувати — 🌳.
-ai-opponent	chess-abstract/domineering	tin	- Перемикач Domineering ↔ Cram і стратегія дзеркала як перевірка AI — 🌳.
-ai-opponent	chess-abstract/dots-and-boxes	tin	- Жадібний AI: бери будь-який 4-й бік, інакше не давай 3-го — 🌳; AI з правилом ланцюгів і double-cross (віддати 2 квадрати, щоб суперник відкрив наступний ланцюг) — 🥈.
-ai-opponent	chess-abstract/dots-and-boxes	silver	- Жадібний AI: бери будь-який 4-й бік, інакше не давай 3-го — 🌳; AI з правилом ланцюгів і double-cross (віддати 2 квадрати, щоб суперник відкрив наступний ланцюг) — 🥈.
-ai-opponent	chess-abstract/duck-chess	gold	- AI: коефіцієнт розгалуження ×(кількість порожніх клітин) через фазу качки — minimax з відсіканням незначущих позицій качки — 🥇.
-ai-opponent	chess-abstract/dvonn	gold	- AI: розгалуження падає з кожним ходом — minimax з оцінкою «контроль висот + близькість до DVONN» — 🥇.
-ai-opponent	chess-abstract/einstein-wurfelt-nicht	gold	- AI expectimax: вузли випадковості (6 результатів кидка) між ходами — 🥇; «Schwarz score» (очікувана кількість ходів до кута) як оцінка позиції — 🥉.
-ai-opponent	chess-abstract/einstein-wurfelt-nicht	bronze	- AI expectimax: вузли випадковості (6 результатів кидка) між ходами — 🥇; «Schwarz score» (очікувана кількість ходів до кута) як оцінка позиції — 🥉.
-ai-opponent	chess-abstract/entropy	gold	- AI для Порядку (жадібний: максимум приросту очок) і для Хаосу (мінімум), повний — expectimax з вузлами кольору — 🥇.
-ai-opponent	chess-abstract/epaminondas	gold	- AI: великий фактор розгалуження (28 каменів × 4 лінії × довжини) — minimax з відсіканням — 🥇.
-ai-opponent	chess-abstract/fanorona	gold	- AI minimax на 9×5 з дуже рясними взяттями на старті — 🥇.
-ai-opponent	chess-abstract/gipf	gold	- AI minimax: оцінка «запас + GIPF-фішки + контроль центру»; ходів лише ~42 (24 точки × 1–2 напрямки) — 🥇.
-ai-opponent	chess-abstract/gobblet	gold	- Повний розвʼязувач Gobblers 3×3 / AI minimax для 4×4 зі стеками — 🥈 / 🥇.
-ai-opponent	chess-abstract/gonnect	gold	- AI: випадкові партії / MCTS, як у Ludii — 🥇.
-ai-opponent	chess-abstract/guerrilla-checkers	gold	- AI для асиметричної гри: дві різні функції оцінки (COIN — мобільність, партизан — щільність ланцюга) — 🥇.
-ai-opponent	chess-abstract/gyges	gold	- AI: оцінка «скільки шляхів до трону у суперника наступного ходу» — турнірна думка «створити дві загрози» — 🥇.
-ai-opponent	chess-abstract/halma-chinese-checkers	bronze	- AI: жадібний «сума відстаней до цілі» — 🥉; minimax для двох — 🥇; 3–6 гравців (max-n / paranoid) — 👑.
-ai-opponent	chess-abstract/halma-chinese-checkers	gold	- AI: жадібний «сума відстаней до цілі» — 🥉; minimax для двох — 🥇; 3–6 гравців (max-n / paranoid) — 👑.
-ai-opponent	chess-abstract/halma-chinese-checkers	crown	- AI: жадібний «сума відстаней до цілі» — 🥉; minimax для двох — 🥇; 3–6 гравців (max-n / paranoid) — 👑.
 ai-opponent	chess-abstract/hex	wood	- AI: випадковий — ☘️; оцінка «двох відстаней» або резисторна мережа Шеннона — 🥇; MCTS (як у сильних програмах після 2006) — 👑.
-ai-opponent	chess-abstract/hex	gold	- AI: випадковий — ☘️; оцінка «двох відстаней» або резисторна мережа Шеннона — 🥇; MCTS (як у сильних програмах після 2006) — 👑.
-ai-opponent	chess-abstract/hex	crown	- AI: випадковий — ☘️; оцінка «двох відстаней» або резисторна мережа Шеннона — 🥇; MCTS (як у сильних програмах після 2006) — 👑.
-ai-opponent	chess-abstract/hexapawn	tin	- Повний перебір дерева 3×3 і доказ «другий виграє» (minimax без евристик) — 🌳; Octapawn 4×4 з підрахунком 11 420 позицій — 🥉.
-ai-opponent	chess-abstract/hexapawn	silver	- Крива навчання: HER проти HER або проти minimax на 1000 партій і графік поразок — 🥈.
-ai-opponent	chess-abstract/hyper-chinese-chess	gold	- AI в реальному часі, що планує серію ходів під накопичені AP — 🥇.
-ai-opponent	chess-abstract/jeson-mor	gold	- AI minimax з оцінкою центру й розпізнаванням цугцвангу — 🥇.
-ai-opponent	chess-abstract/jieqi	gold	- AI з очікуванням (expectimax по відкриттях) — 🥇; повна гра з прихованою інформацією для двох — 👑.
-ai-opponent	chess-abstract/jieqi	crown	- AI з очікуванням (expectimax по відкриттях) — 🥇; повна гра з прихованою інформацією для двох — 👑.
-ai-opponent	chess-abstract/jungle	silver	- AI minimax для невеликої дошки 7×9 — 🥈.
-ai-opponent	chess-abstract/kamisado	gold	- AI minimax: дуже мале розгалуження (лише 1 вежа на хід) → глибокий перебір на 15+ ходів — 🥇 (і розвʼязок «перший виграє за 17 ходів»).
-ai-opponent	chess-abstract/konane	gold	- Minimax / alpha-beta на 6×6–8×8: мало ходів, глибоке дерево — 🥇.
-ai-opponent	chess-abstract/l-game	silver	- Повний ретроградний аналіз 18 368 позицій → ідеальний AI і підказки «безпечних» ходів; канонізація за симетріями квадрата й заміною нейтральних → 2296 — 🥈.
-ai-opponent	chess-abstract/lasca	gold	- AI minimax: оцінка колон (хто нагорі, скільки полонених під ворогом) — 🥇.
-ai-opponent	chess-abstract/line-games	bronze	- Minimax для 3×3 з повним перебором і таблицею симетрій — 🥉; Connect Four з alpha-beta + bitboard + таблиця транспозицій — 🥇.
-ai-opponent	chess-abstract/line-games	gold	- Minimax для 3×3 з повним перебором і таблицею симетрій — 🥉; Connect Four з alpha-beta + bitboard + таблиця транспозицій — 🥇.
-ai-opponent	chess-abstract/line-games	gold	- Ultimate: два рівні стану (мале поле → клітина великого) + обмеження наступного поля — 🥉; MCTS-AI, бо нема простої оцінки — 🥇.
-ai-opponent	chess-abstract/makruk	gold	- AI ендшпілю під лімітом: мат за ≤N ходів — пошук з обмеженою глибиною або таблиці — 🥇.
-ai-opponent	chess-abstract/martian-chess	gold	- AI minimax з оцінкою «очки + ризик Double Whammy» (фігура, що щойно взяла, може одразу бити твою) — 🥇.
-ai-opponent	chess-abstract/multi-move-chess	gold	- AI для Progressive: пошук мату в серії з N ходів (дерево (ходів)^N) — 🥇.
-ai-opponent	chess-abstract/neutron	bronze	- Minimax / alpha-beta з оцінкою «куди може дійти нейтрон» — 🥉.
-ai-opponent	chess-abstract/nine-mens-morris	gold	- AI minimax з фазами й літанням — 🥇; повний розвʼязок ретроградним аналізом бази ендшпілів — 👑.
-ai-opponent	chess-abstract/nine-mens-morris	crown	- AI minimax з фазами й літанням — 🥇; повний розвʼязок ретроградним аналізом бази ендшпілів — 👑.
-ai-opponent	chess-abstract/nogo	gold	- AI: MCTS з випадковими доігровками (BobNoGo — патч до рушія го Fuego) — 🥇.
-ai-opponent	chess-abstract/octi	gold	- AI alpha-beta для 6×7: розгалуження ~31 (2–101), складність 10^28 станів / 10^37 дерево — 🥇.
-ai-opponent	chess-abstract/onitama	gold	- AI minimax: розгалуження мале (≤ 2 карти × 5 фігур × 4 вектори = 40), повна інформація — 🥇 класичний «перший серйозний» minimax з альфа-бета.
-ai-opponent	chess-abstract/ouroboros-king	gold	- AI проти казкових фігур і тайлів: мінімакс з оцінкою матеріалу — 🥇.
-ai-opponent	chess-abstract/oware	silver	- AI minimax з α-β: дерево маленьке, оцінка = різниця комор — 🥈.
-ai-opponent	chess-abstract/paper-soccer	gold	- AI: жадібний «найкоротший шлях до воріт» (слабкий — ігнорує відскоки) → minimax по ходах-ламаних з оцінкою відстані й мобільності — 🥇.
-ai-opponent	chess-abstract/passant	gold	- AI, що не ламається від змінених правил (форум: AI міняє цінні фігури на пішаків під Petrify) — оцінка позиції через реальні правила — 🥇.
-ai-opponent	chess-abstract/pente	gold	- AI: пошук загроз (four / open three / загроза взяттям) + alpha-beta — 🥇.
-ai-opponent	chess-abstract/phutball	gold	- AI: величезний коефіцієнт галуження (будь-яка вільна точка) — евристики «постав поруч із мʼячем», оцінка за рядком мʼяча — 🥇; повна оцінка позиції PSPACE-складна — 👑.
-ai-opponent	chess-abstract/phutball	crown	- AI: величезний коефіцієнт галуження (будь-яка вільна точка) — евристики «постав поруч із мʼячем», оцінка за рядком мʼяча — 🥇; повна оцінка позиції PSPACE-складна — 👑.
-ai-opponent	chess-abstract/ploy	gold	- AI minimax: повороти помітно збільшують галуження (до 7 повертань на фігуру у вільному варіанті), оцінка «загрози Командиру» — 🥇.
-ai-opponent	chess-abstract/pokemon-duel	gold	- AI з очікуванням бою (ймовірність перемоги за розмірами секторів) + пошук ходу — 🥇.
-ai-opponent	chess-abstract/quixo	crown	- AI: розвʼязати 5×5 ретроградним аналізом (3^25 станів з симетріями й бітмасками) — 👑 (?) — або minimax з альфа-бета для гри — 🥇.
-ai-opponent	chess-abstract/quixo	gold	- AI: розвʼязати 5×5 ретроградним аналізом (3^25 станів з симетріями й бітмасками) — 👑 (?) — або minimax з альфа-бета для гри — 🥇.
-ai-opponent	chess-abstract/quoridor	bronze	- AI: жадібний «крок по найкоротшому шляху» — 🥉; minimax з оцінкою `dist(суперник) − dist(я)` і генерацією ~130 стін — 🥇.
-ai-opponent	chess-abstract/quoridor	gold	- AI: жадібний «крок по найкоротшому шляху» — 🥉; minimax з оцінкою `dist(суперник) − dist(я)` і генерацією ~130 стін — 🥇.
-ai-opponent	chess-abstract/reversi	bronze	- AI: жадібний «максимум перевернутих» — 🥉 (і програє слабкій людині, бо віддає кути); таблиця вартості клітин (кути +, X-клітини −) — 🥉; minimax/альфа-бета з мобільністю — 🥇; ідеальний ендшпіль на 10–14 порожніх — 👑.
-ai-opponent	chess-abstract/reversi	gold	- AI: жадібний «максимум перевернутих» — 🥉 (і програє слабкій людині, бо віддає кути); таблиця вартості клітин (кути +, X-клітини −) — 🥉; minimax/альфа-бета з мобільністю — 🥇; ідеальний ендшпіль на 10–14 порожніх — 👑.
-ai-opponent	chess-abstract/reversi	crown	- AI: жадібний «максимум перевернутих» — 🥉 (і програє слабкій людині, бо віддає кути); таблиця вартості клітин (кути +, X-клітини −) — 🥉; minimax/альфа-бета з мобільністю — 🥇; ідеальний ендшпіль на 10–14 порожніх — 👑.
-ai-opponent	chess-abstract/rithmomachia	gold	- AI: перебір ускладнений тим, що взяття «дистанційні» і їх багато за хід — 🥇.
-ai-opponent	chess-abstract/rollerball-chess	gold	- AI-суперник minimax на 40 клітинах із двома умовами перемоги — 🥇.
-ai-opponent	chess-abstract/santorini	bronze	- AI minimax з оцінкою «висота робітників + доступні підйоми» на 5×5 — 🥉.
-ai-opponent	chess-abstract/shobu	gold	- Minimax / alpha-beta для гри з малим полем, але великим розгалуженням пар рухів — 🥇.
-ai-opponent	chess-abstract/shotgun-king	bronze	- AI білих: жадібно до клітини, що бʼє короля, з урахуванням таймерів — 🥉.
-ai-opponent	chess-abstract/squadro	bronze	- AI: alpha-beta з оцінкою «сума лишку шляху / швидкість» — 🥉; аналіз «цугцвангу», коли кожен хід підставляє фішку, — 🥉.
-ai-opponent	chess-abstract/sygo	gold	- AI: хід = підмножина груп × їхні сусідні пункти, розгалуження вибухає — 🥇.
-ai-opponent	chess-abstract/tak	gold	- AI: великий фактор розгалуження через розклади стосів; minimax з оцінкою «довжина дороги» — 🥇.
-ai-opponent	chess-abstract/tamsk	gold	- AI, що враховує і позицію, і пісок (коли варто тягнути час, коли поспішати) — 🥇 (`realtime-ai`).
-ai-opponent	chess-abstract/three-musketeers	bronze	- Minimax / alpha-beta для обох сторін; оцінка — «розкиданість» мушкетерів і число сусідніх ворогів — 🥉.
-ai-opponent	chess-abstract/togyzkumalak	silver	- AI minimax: широке дерево (9 ходів), оцінка = різниця казанів + цінність туза — 🥈; турнірний рушій — 🥇.
-ai-opponent	chess-abstract/togyzkumalak	gold	- AI minimax: широке дерево (9 ходів), оцінка = різниця казанів + цінність туза — 🥈; турнірний рушій — 🥇.
-ai-opponent	chess-abstract/trike	gold	- AI: ендшпіль розвʼязується повним перебором (робот BoardSpace «неможливо обіграти, коли видно ендшпіль») — 🥇; MCTS для дебюту — 🥇.
-ai-opponent	chess-abstract/tumbleweed	gold	- AI: розгалуження = майже вся дошка; оцінка через карту впливу, MCTS — 🥇.
-ai-opponent	chess-abstract/twixt	gold	- AI: оцінка через відстань до мети по можливих мостах + Monte Carlo — 🥇.
-ai-opponent	chess-abstract/tzaar	gold	- AI: minimax з оцінкою «баланс типів × висоти, загроза останній фішці типу»; гілкування велике на старті — 🥇.
-ai-opponent	chess-abstract/yinsh	gold	- AI: оцінка рядів «майже 5» і загроз перевертання; ходів багато (5 кілець × довгі промені) — 🥇.
-ai-opponent	chess-abstract/zertz	gold	- AI з жертвами: оцінка форсованих серій і «темпу» — глибокий пошук по обовʼязкових ходах — 🥇.
-ai-opponent	connect-rotate/black-path-game	bronze	- Повний пошук: AI-minimax на 4×4–5×5, гілок ≤ 3 — 🥉; знайти, чи виграє перший гравець на дошці N×N, — 🥇.
-ai-opponent	connect-rotate/black-path-game	gold	- Повний пошук: AI-minimax на 4×4–5×5, гілок ≤ 3 — 🥉; знайти, чи виграє перший гравець на дошці N×N, — 🥇.
-ai-opponent	connect-rotate/hackenbush	bronze	- Green Hackenbush на деревах: colon principle (nim-сума гілок знизу вгору) і ідеальний AI — 🥉; з циклами (fusion principle) — 🥇.
-ai-opponent	connect-rotate/hackenbush	gold	- Green Hackenbush на деревах: colon principle (nim-сума гілок знизу вгору) і ідеальний AI — 🥉; з циклами (fusion principle) — 🥇.
-ai-opponent	connect-rotate/khet	gold	- AI: minimax з оцінкою «наскільки фараон під загрозою» — 🥇 (генерація ходів + симуляція променя).
-ai-opponent	connect-rotate/palago	gold	- Бот: пошук виграшу за одну плитку, захист від подвійних загроз («double threat», «triple tip») — 🥇.
-ai-opponent	connect-rotate/shannon-switching	crown	- Непереможний AI для Short за теоремою Lehman: знайти два ребро-неперетинні кістякові дерева і відповідати на кожен розріз — 👑 (матроїди; для Bridg-It-сітки дерева можна задати вручну — 🥇).
-ai-opponent	connect-rotate/shannon-switching	gold	- Непереможний AI для Short за теоремою Lehman: знайти два ребро-неперетинні кістякові дерева і відповідати на кожен розріз — 👑 (матроїди; для Bridg-It-сітки дерева можна задати вручну — 🥇).
-ai-opponent	connect-rotate/sim-pencil-game	tin	- AI-евристика: оцінка ребра за кількістю «своїх» пар, яким бракує третього ребра — 🌳.
-ai-opponent	connect-rotate/sim-pencil-game	silver	- Повний розвʼязувач: minimax з мемоізацією, стан — 15 ребер × 3 стани (3^15 ≈ 14,3 млн) — 🥈; зі зведенням за симетріями шести вершин (720 перестановок) — 🥇.
-ai-opponent	connect-rotate/sim-pencil-game	gold	- Повний розвʼязувач: minimax з мемоізацією, стан — 15 ребер × 3 стани (3^15 ≈ 14,3 млн) — 🥈; зі зведенням за симетріями шести вершин (720 перестановок) — 🥇.
-ai-opponent	connect-rotate/tantrix	gold	- AI-робот для 2 гравців — 🥇.
-ai-opponent	connect-rotate/trax	gold	- AI на minimax для Trax — 🥇 (велике розгалуження, каскад ускладнює оцінку).
-ai-opponent	connect-rotate/tsuro	tin	- AI для Tsuro: жадібний «вибери хід, після якого моїй фішці найдовше до краю» — 🌳; minimax на 2 гравців — 🥇.
-ai-opponent	connect-rotate/tsuro	gold	- AI для Tsuro: жадібний «вибери хід, після якого моїй фішці найдовше до краю» — 🌳; minimax на 2 гравців — 🥇.
-ai-opponent	dig-gravity/liquid-war	wood	- CPU, що «ціляє в випадкову точку ворога», — ☘️; він же — гарний базовий суперник для порівняння з розумнішим.
-ai-opponent	dig-gravity/quarries-of-scred-2	silver	- ШІ-суперник у BD-фізиці (не стати під камінь, дістатися самоцвіта) — 🥈.
-ai-opponent	dig-gravity/scorched-earth	bronze	- AI-«характери»: Moron → Tosser (пристрілювання бінпошуком) → Spoiler (точна балістика з вітром) — 🥉/🥈.
-ai-opponent	dig-gravity/scorched-earth	silver	- AI-«характери»: Moron → Tosser (пристрілювання бінпошуком) → Spoiler (точна балістика з вітром) — 🥉/🥈.
-ai-opponent	dig-gravity/teztlotzl	crown	- Нейроеволюція суперників між матчами — 👑.
-ai-opponent	falling-match/clash-of-heroes	gold	- AI для дуелі: оцінити ворожі відліки й вибрати між стіною та атакою — 🥇.
-ai-opponent	falling-match/gems-of-war	gold	- AI, що обирає свап з урахуванням, кому піде мана і чи лишиться супернику 4+ — 🥇.
-ai-opponent	falling-match/kirbys-star-stacker	silver	- AI-суперник для VS/Story: пошук ходу з найдовшим ланцюгом — 🥈.
-ai-opponent	falling-match/kunio-no-oden	silver	- AI суперника, що «краще їсть» на пізніх етапах (жадібний пошук ланцюгів) — 🥈.
-ai-opponent	falling-match/magical-drop	silver	- Versus з атакою візерунком персонажа — 🥉; CPU-суперник, що шукає 3-збіги — 🥈.
-ai-opponent	falling-match/puyo-puyo	gold	- CPU-суперник, що будує ланцюг (перебір позицій пари на 1–2 ходи вперед з оцінкою ланцюга) — 🥇.
-ai-opponent	falling-match/puzzle-quest	gold	- AI-супротивник для match-3: жадібний пошук найкращого свапу з урахуванням того, що лишиться супернику — 🥇.
-ai-opponent	falling-match/taisen-puzzle-dama	silver	- CPU-суперник, що шукає ходи з перетворенням малих куль — 🥈.
-ai-opponent	falling-match/tetris	gold	- Versus із сміттям, offset і чергою вхідних рядів (проти AI-бота) — 🥇.
-ai-opponent	grid-platformer/battle-lode-runner	gold	- Боти, що копають ями під суперниками на графі руху з гравітацією — 🥇.
-ai-opponent	hidden-deduction/battleship	bronze	- AI hunt/target з парністю — 🥉 (стан «полюю / добиваю» + черга сусідів).
-ai-opponent	hidden-deduction/battleship	gold	- AI щільності імовірностей — 🥇 (перебір усіх розміщень живих кораблів з урахуванням промахів/влучань; добре видно на теплокарті).
-ai-opponent	hidden-deduction/cluedo	gold	- AI-детектив, що розвʼязує обмеження «у гравця q є одна з {a, b, c}» перебором розподілів карт — 🥇.
-ai-opponent	hidden-deduction/cryptid	gold	- AI, що виводить чужі підказки з їхніх дисків і кубиків (фільтрація простору гіпотез «усі можливі підказки» за спостереженнями) — 🥇; оптимальний вибір питання за ентропією — 👑.
-ai-opponent	hidden-deduction/cryptid	crown	- AI, що виводить чужі підказки з їхніх дисків і кубиків (фільтрація простору гіпотез «усі можливі підказки» за спостереженнями) — 🥇; оптимальний вибір питання за ентропією — 👑.
-ai-opponent	hidden-deduction/dark-chess-kriegspiel	crown	- «Привиди»-здогадки на своїй дошці — ☘️; AI, що підтримує множину можливих позицій суперника (belief state) — 👑.
-ai-opponent	hidden-deduction/fury-of-dracula	gold	- AI за Дракулу: максимізувати невизначеність і час до дозрівання — 🥇.
-ai-opponent	hidden-deduction/geister	gold	- AI з моделлю переконань: імовірність «добрий» для кожного ворожого привида оновлюється за поведінкою (тікає від взяття, біжить до виходу) — 🥇.
-ai-opponent	hidden-deduction/geister	bronze	- Чесний AI, що не «підглядає» у прихований стан — архітектурна вимога: двіжок віддає AI лише його проєкцію — 🥉 (`logic-render-split` + проєкція стану).
-ai-opponent	hidden-deduction/guess-who	tin	- AI-бісекція: обрати ознаку (або складене питання), що ділить кандидатів якнайближче навпіл — 🌳; складені питання «А або Б або В» — 🥉.
-ai-opponent	hidden-deduction/guess-who	bronze	- AI-бісекція: обрати ознаку (або складене питання), що ділить кандидатів якнайближче навпіл — 🌳; складені питання «А або Б або В» — 🥉.
-ai-opponent	hidden-deduction/jotto	tin	- Фільтр сумісних слів словника після кожного відгуку (AI-відгадувач) — 🌳.
-ai-opponent	hidden-deduction/jotto	silver	- Вибір спроби, що найкраще розбиває множину кандидатів (minimax / ентропія) — 🥈.
-ai-opponent	hidden-deduction/latent-tic-tac-toe	crown	- AI на CFR / Monte-Carlo для гри з неповною інформацією — 👑.
-ai-opponent	hidden-deduction/mastermind	gold	- Алгоритм Кнута: мінімакс по 1296 кодах, старт 1122, ≤5 спроб — 🥇 (класичний перебір з оцінкою найгіршого розбиття).
-ai-opponent	hidden-deduction/mastermind	silver	- Режим «я загадую — AI ламає» з показом ходу думок — 🥈.
-ai-opponent	hidden-deduction/memory-concentration	tin	- AI із «забудькуватою» памʼяттю: памʼятає кожну побачену карту з імовірністю p або лише K останніх — 🌳; оптимальна стратегія (спершу невідома карта, потім вирішувати, чи відкривати відому) — 🥈.
-ai-opponent	hidden-deduction/memory-concentration	silver	- AI із «забудькуватою» памʼяттю: памʼятає кожну побачену карту з імовірністю p або лише K останніх — 🌳; оптимальна стратегія (спершу невідома карта, потім вирішувати, чи відкривати відому) — 🥈.
-ai-opponent	hidden-deduction/mr-jack	gold	- AI за Джека: обирати хід, що зберігає найбільшу множину підозрюваних і близькість до відкритого виходу — 🥇.
-ai-opponent	hidden-deduction/mr-jack-pocket	gold	- AI за інспектора: перебрати всі послідовності своїх дій і обрати ту, що розділяє підозрюваних найближче до 50/50 — 🥇 (пошук із прихованою особою).
-ai-opponent	hidden-deduction/phantom-go	crown	- AI з множиною можливих позицій (Monte-Carlo по сумісних дошках) — 👑.
-ai-opponent	hidden-deduction/reconnaissance-blind-chess	gold	- Множина можливих дошок суперника: оновлення після зонда, взяття й власного ходу (фільтр переконань) — 🥇.
-ai-opponent	hidden-deduction/reconnaissance-blind-chess	crown	- Бот для рейтингового сервера (reconchess API, ~10^139 інформаційних множин — «рівня го») — 👑.
-ai-opponent	hidden-deduction/scotland-yard	gold	- AI за Mr. X: максимізувати розмір множини можливих позицій і відстань від детективів — 🥇.
-ai-opponent	hidden-deduction/scotland-yard	gold	- AI за детективів: оточити множину можливих позицій (вибір ходів команди) — 🥇; дослідницька межа — 👑.
-ai-opponent	hidden-deduction/scotland-yard	crown	- AI за детективів: оточити множину можливих позицій (вибір ходів команди) — 🥇; дослідницька межа — 👑.
-ai-opponent	hidden-deduction/stratego	gold	- AI з моделлю переконань («ця фігура не рухалась → ймовірно бомба/прапор») — 🥇; рівня DeepNash — 👑.
-ai-opponent	hidden-deduction/stratego	crown	- AI з моделлю переконань («ця фігура не рухалась → ймовірно бомба/прапор») — 🥇; рівня DeepNash — 👑.
-ai-opponent	hidden-deduction/the-search-for-planet-x	gold	- Бот, що обирає скан з найкращим відношенням очікуваного виграшу до ціни часу — 🥇 (очікувана інформація / теорія рішень).
-ai-opponent	maze-arcade/armagetron-advanced	crown	- Бот, що вчиться на власних смертях (запис оточення в момент загибелі) — 👑.
-ai-opponent	maze-arcade/blockade	bronze	- Простий AI «обирай напрям із найбільшою вільною площею» (flood fill) — 🥉.
-ai-opponent	maze-arcade/knot-in-3d	bronze	- AI переслідувача в 3D, що уникає слідів (оцінка вільного обʼєму по 6 напрямках) — 🥉.
-ai-opponent	maze-arcade/live-wire	bronze	- Чотири гравці на одному полі з таймером і підрахунком «клітини → очки» — 🥉 (AI, що обирає найближчу незакриту клітину).
-ai-opponent	maze-arcade/maze-war	tin	- Бот, який сповільнюється після порогу очок — 🌳 (динамічна складність).
-ai-opponent	maze-arcade/pac-man-battle-royale	silver	- CPU-Пекмен для гри на одного — 🥈 (AI, що полює на тебе і тікає від посиленого).
-ai-opponent	maze-arcade/paper-io	gold	- Боти, що вирішують «скільки відійти від дому» за відстанню до ворогів — 🥇 (ризик vs винагорода в real-time AI).
-ai-opponent	maze-arcade/slither-io	gold	- Бот для змійки, що обходить тіла, збирає гранули смерті й пробує кільце — 🥇.
-ai-opponent	maze-arcade/snafu	bronze	- CPU, що підхоплює лінію, коли диск не торкали, — 🥉 (уникнення пасток у real-time; див. `realtime-ai`).
-ai-opponent	maze-arcade/snake	gold	- AI-змійка (BFS до їжі + перевірка, що з цільової клітини видно хвіст) — 🥇: алгоритмічно нетривіально, бо жадібний шлях замикає сам себе.
-ai-opponent	maze-arcade/tron-light-cycles	gold	- AI, що виживає: «рахувати вільну площу після кожного з 3 ходів» (flood fill) і йти туди, де її більше — 🥇: картка `realtime-ai` прямо про це.
-ai-opponent	maze-arcade/tron-light-cycles	crown	- Розділення поля голосуванням Вороного (хто ближче до клітини) як евристика AI — 👑: класика змагань з ботів для Tron.
-ai-opponent	program-robots/codingame-cellularena	gold	- Бот з пошуком на кілька ходів (beam search / Вороного за територією) проти боса — 🥇.
-ai-opponent	tactics/descent-journeys-in-the-dark	gold	- Застосунок-оверлорд замість гравця — 🥇 (AI сторони-майстра).
-ai-opponent	tactics/diplomacy	gold	- AI-гравець для Gunboat (без переговорів) — 🥇.
-ai-opponent	tactics/gloomhaven	gold	- ШІ монстрів за правилом focus (найкоротший шлях до гекса атаки, тай-брейки) — 🥇 (BFS на гексах з LOS по кутах).
-ai-opponent	tactics/heroquest-space-hulk	silver	- Таймер на хід і приховані командні очки — 🌳; майстер як AI, що відкриває кімнати, — 🥈.
-ai-opponent	tactics/master-of-monsters	gold	- ШІ на гекс-карті з призовом: кого й де викликати проти загроз Майстру — 🥇.
-ai-opponent	tactics/memoir-44	silver	- AI, що оцінює руку карт і вибирає флангову атаку, — 🥈.
-ai-opponent	tactics/neuroshima-hex	gold	- AI, що симулює бій для кожного варіанта викладання й повороту, — 🥇 (пошук за 19 гексами × 6 поворотів × тайли руки).
-ai-opponent	tactics/ogre	gold	- AI за Огра або за захисника (оцінка «куди йти до CP» проти «збити гусениці») — 🥇.
-ai-opponent	tactics/rondo-of-swords	gold	- AI, що креслить вигідний маршрут крізь найбільше слабких ворогів, уникаючи ZOC (пошук шляху з оцінкою) — 🥇.
-ai-opponent	tactics/spybot-nightfall	silver	- AI «йди до найближчої програми й бий найсильнішим» на BFS — 🥈.
-ai-opponent	tactics/telepath-tactics	bronze	- Штовхання й кидок у клітини з ефектом (вода, лава, пастка, урвище) + AI, що робить те саме — 🥉.
-ai-opponent	tactics/telepath-tactics	tin	- Пастка, яку AI не бачить — асиметрична інформація для AI — 🌳.
-ai-opponent	tactics/ticket-to-earth	silver	- AI ворога, що шукає найдовший одноколірний шлях до клітини атаки (DFS по компонентах кольору) — 🥈.
-ai-opponent	thinky/undertoe	tin	- Детермінований «бот-блокувальник»: знайти всі трійки з останнім ходом і ≥2 X, заповнити решту O — 🌳 (вікно ковзання по 4 напрямках).
-ai-opponent	tower-lanes/age-of-war-stick-war	bronze	- AI-суперник, що теж купує й еволюціонує за таймером/грошима — 🥉.
-ai-opponent	tower-lanes/gwent	silver	- Пас і рука на весь матч: стратегія «віддати раунд, зберегти карти» — 🌳 (правила), AI-суперник — 🥈.
-ai-opponent	tower-lanes/inscryption	tin	- AI Leshy як сценарій черги за ходами (`spawn-schedule`) — 🌳; справжній AI — 🥇.
-ai-opponent	tower-lanes/inscryption	gold	- AI Leshy як сценарій черги за ходами (`spawn-schedule`) — 🌳; справжній AI — 🥇.
-ai-opponent	tower-lanes/knucklebones	tin	- AI-суперник: жадібний за очікуваними очками (кидок відомий, вибір з 3 стовпців) — 🌳; expectimax на кілька ходів — 🥇.
-ai-opponent	tower-lanes/knucklebones	gold	- AI-суперник: жадібний за очікуваними очками (кидок відомий, вибір з 3 стовпців) — 🌳; expectimax на кілька ходів — 🥇.
-ai-opponent	tower-lanes/queens-blood	silver	- AI-суперник з колодою і пресетом рангу — 🥈.
-ai-opponent	tower-lanes/schotten-totten	gold	- AI з прихованою рукою: Monte Carlo розкладів невидимих карт (determinization) — 🥇.
-ai-opponent	word-number/absurdle	gold	- Розвʼязувач «мінімум спроб проти адверсарія» (minimax по дереву відер) — 🥇.
-ai-opponent	word-number/balda	gold	- Бот із рівнями: жадібний (найдовше слово) → minimax на 2 ходи з урахуванням того, що літера відкриває супернику — 🥇.
-ai-opponent	word-number/letterpress	gold	- AI: перебір слів зі словника, що складаються з мультимножини 25 літер, оцінка ходу (захоплення + захист − вразливість) — 🥇.
-ai-opponent	word-number/mathable	bronze	- AI-генератор ходів: перебір усіх клітин × плиток руки, жадібно за очками, з ланцюжком кількох плиток за хід — 🥉 (жадібний) / 🥇 (послідовності плиток).
-ai-opponent	word-number/mathable	gold	- AI-генератор ходів: перебір усіх клітин × плиток руки, жадібно за очками, з ланцюжком кількох плиток за хід — 🥉 (жадібний) / 🥇 (послідовності плиток).
-ai-opponent	word-number/quarrel	silver	- AI-генерали з профілями: обмеження словника, затримка відповіді, свідомі помилки, тактика вибору цілі — 🥈.
-ai-opponent	word-number/scrabble	gold	- AI, що генерує всі легальні ходи (anchor squares + cross-checks, trie/DAWG/GADDAG) і бере максимум — 🥇; оцінка «залишку руки» — 👑.
-ai-opponent	word-number/scrabble	crown	- AI, що генерує всі легальні ходи (anchor squares + cross-checks, trie/DAWG/GADDAG) і бере максимум — 🥇; оцінка «залишку руки» — 👑.
-ai-opponent	word-number/upwords	gold	- AI: перебір ходів з урахуванням надбудов (комбінаторно більше за Scrabble) — 🥇.
-ai-opponent	word-number/wordjong	silver	- Battle зі спільного стосу: AI, що бере слово з найбільшими очками й найменше відкриває супернику — 🥈.
-ai-opponent	word-number/wordox	gold	- AI, що оцінює хід як «скільки перефарбую мінус що залишу супернику в стійці» — 🥇.
 completion-detection	board-digital/chocolate-fix	tin	- Перевірка плаваючого уривку: перебір зсувів у межах 3×3 — 🌳.
 completion-detection	board-digital/cottage-garden	tin	- Перевірка завершення клумби з винятком (горщики й ковпаки можна лишити) і підрахунок лише видимих — 🌳.
 completion-detection	board-digital/nova-luna	bronze	- Перевірка цілі через ланцюги: для кожного кольору — BFS по одноколірних ортогональних сусідах від клітин поруч із плиткою-ціллю, саму плитку-ціль виключити — 🥉.
@@ -1465,3 +1178,818 @@ gravity-fall	word-number/bookworm	tin	- Падіння в колонці й по
 gravity-fall	word-number/gridwordy	wood	- Видалення шляху + гравітація по стовпцях + поповнення згори — ☘️.
 gravity-fall	word-number/spelltower	tin	- Гравітація стовпців після видалення довільного набору клітин — 🌳 (картка `gravity-fall`).
 gravity-fall	word-number/wordtactics	tin	- Падіння в зсунутих стовпцях і гекс-сусідство для вибору шляху — 🌳.
+round-currency	dig-gravity/subterrarium	wood	- Один ресурс, три застосування (джетпак, полив, бомба) — ☘️; економіка «блок → монета → напій» — ☘️.
+round-currency	falling-match/beglitched	wood	- Збіги як джерело енергії, енергія як ціна інструментів — дві валюти дії — ☘️.
+round-currency	tower-lanes/isle-of-arrows	wood	- Пропуск плитки за монети — ☘️.
+round-currency	build-sim/startopia	wood	- Відкриття ділянок мапи за валюту — ☘️.
+round-currency	falling-match/hatris	tin	- Помічники за валюту (скинути ряд, обміняти стовпці) — 🌳.
+round-currency	tactics/advance-wars	bronze	- Економіка: дохід з будівель → виробництво на базах із переліком цін — 🥉.
+reach-exit	maze-arcade/hungry-horace	wood	- Вихід, доступний одразу: гравець сам вирішує, скільки ризикувати заради очок — ☘️.
+reach-exit	maze-arcade/3d-monster-maze	wood	- Новий випадковий лабіринт після виходу — 🥇, якщо генерація своя (DFS/Прима), ☘️ з готовою картою.
+in-game-editor	grid-platformer/nuts-and-milk	tin	- Редактор першого екрана без збереження — 🌳.
+in-game-editor	grid-platformer/battle-lode-runner	tin	- Редактор з трьома пресетами розміру й обмеженою пам'яттю на стадії — 🌳.
+in-game-editor	falling-match/tetris-plus	bronze	- Редактор рівнів: задана кладка + точка входу професора — 🥉.
+in-game-editor	thinky/bean-and-nothingness	bronze	- Редактор рівнів з палітрою бобів і монстрів — 🥉.
+in-game-editor	build-sim/wireworld	tin	- Редактор з палітрою станів + збереження/завантаження схеми — 🌳.
+in-game-editor	push-slide/tactic-toe	tin	- Рівень як рядок трійок «x y тип» + редактор зі збереженням — 🌳.
+in-game-editor	grid-platformer/gabbuchi	silver	- Редактор стадій з палітрою обʼєктів — 🥈.
+in-game-editor	falling-match/mahjong-solitaire	bronze	- Розкладка з текстового файла (шар, x, y) + редактор — 🥉.
+in-game-editor	falling-match/puzznic	bronze	- Рівні з текстового файлу + редактор (як у Wizznic) — 🥉.
+in-game-editor	maze-arcade/dandy	silver	- Редактор підземель на 26 рівнів — 🥈.
+in-game-editor	program-robots/great-permutator	bronze	- Редактор рівня з конструктором входів/виходів, запасом блоків і порогом A+ — 🥉.
+in-game-editor	thinky/pattern-counter	bronze	- Редактор рівня з палітрою на клавішах і текстовим форматом «обʼєкт × позначки» — 🥉.
+in-game-editor	thinky/tres-undos	bronze	- Редактор із чернетками й рівнем-рядком — 🥉.
+in-game-editor	board-digital/thinkfun-logic-mazes	tin	- Редактор картки-завдання з позначками «фіксовано / вільно / до додавання» — 🌳.
+in-game-editor	grid-platformer/mystic-balloon	bronze	- Редактор з обмеженням кількості обʼєктів і обовʼязковими старт/фініш — 🥉.
+in-game-editor	maze-arcade/battle-city	silver	- Редактор рівнів Construction із запуском своєї мапи — 🥈 (палітра блоків + серіалізація).
+in-game-editor	connect-rotate/hackenbush	silver	- Редактор позицій: точки, ребра, кольори, земля, збереження в текстовий формат — 🥈.
+in-game-editor	grid-platformer/lode-runner-the-legend-returns	silver	- Редактор з тайлсетом, днем/ніччю й музикою як властивостями рівня — 🥈.
+level-unlock	falling-match/super-puzzle-platformer-deluxe	wood	- Розблокування наступного світу сумою самоцвітів із попереднього світу між забігами — ☘️.
+level-unlock	grid-platformer/mystic-balloon	wood	- Розблокування областей: пройди будь-яку стадію з чотирьох — ☘️.
+level-unlock	grid-platformer/popils	wood	- Розблокування «4 з 5 відкривають наступні 5» у сітці раундів зі статусами кольором — ☘️.
+level-unlock	push-slide/yankais-peak	wood	- Розблокування PART-у за квотою розвʼязаних рівнів — ☘️.
+level-unlock	thinky/candle-prick	wood	- Відкриття рівнів за лічильником пройдених, де «спеціальні» важать 2 — ☘️.
+level-unlock	thinky/inbento	wood	- Розблокування розділу квотою 7/9 і «3 відкриті водночас» — ☘️.
+level-unlock	thinky/meet-me-at-noon	wood	- Зірки-валюта для розблокування розділів — ☘️.
+level-unlock	thinky/panik	wood	- Пул відкритих рівнів («5 з 13, кожен відкриває ще один») — ☘️.
+level-unlock	thinky/triga	wood	- Мапа рівнів, що відкриваються сумою золота — ☘️.
+level-unlock	word-number/spellsy	wood	- Відкриття світів за порогом пройдених рівнів (4 / 8 / 16 / 25) — ☘️.
+hover-highlight	chess-abstract/dots-and-boxes	tin	- Клік по ребру: hit-test «найближчий проміжок між крапками», hover-підсвітка — 🌳.
+inventory-items	dig-gravity/banana	tin	- Предмети-«рятівники» з бананів, що ставляться в клітину — 🌳.
+inventory-items	falling-match/tetrinet	tin	- Набір 9 ефектів на полі (add/clear line, nuke, gravity, quake, switch, bomb) — 🌳 за кожні 2–3 ефекти; `g` з подальшою очисткою — каскад.
+inventory-items	maze-arcade/dandy	wood	- Їжа в інвентарі, зʼїсти — окрема дія: ресурс-аптечка замість миттєвого бонусу — ☘️.
+inventory-items	maze-arcade/live-wire	wood	- Інвентар з прокруткою й однією кнопкою «використати» — ☘️.
+inventory-items	roguelike/castle-of-the-winds	wood	- Пояс як єдине місце, звідки працюють витратні предмети — ☘️.
+inventory-items	dig-gravity/gem-miner-2	wood	- Опора як витратний предмет, що скасовує падіння, — ☘️.
+inventory-items	maze-arcade/mouse-trap	tin	- Кістки як інвентар із застосуванням за кнопкою, що переживає життя й рівні, — 🌳.
+inventory-items	roguelike/sproggiwood	wood	- Один слот витратного з вибором Use/Keep/Cash — ☘️.
+undo-redo	thinky/baba-is-you	tin	- Undo ∞ через знімки стану (`state-as-data`) — 🌳, але обовʼязкове, бо поразка = «застряг».
+undo-redo	push-slide/kwirk	wood	- Undo з обмеженою глибиною (кільцевий буфер на 8 станів) — ☘️.
+undo-redo	thinky/spring-falls	wood	- Undo без ліміту як стек знімків поля після кожного опускання — ☘️.
+undo-redo	thinky/wildfire-swap	wood	- Undo без ліміту як стек станів поля — ☘️.
+undo-redo	push-slide/pipe-push-paradise	wood	- Undo як стек станів (дешево, бо стан малий) — ☘️.
+undo-redo	thinky/changes	tin	- Undo, що зберігає повний знімок поля на кожен хід: Life незворотний, назад не обчислити — 🌳.
+undo-redo	push-slide/sokoban	tin	- Undo/redo на стеку станів або ходів (LURD — мінімальний журнал: великий літера = поштовх, тож undo знає, чи тягнути ящик назад) — 🌳.
+undo-redo	push-slide/desperatea	tin	- Undo/redo як стек знімків стану всіх посудин і запасу чаю — 🌳.
+undo-redo	pencil-logic/hitori-ribashi	wood	- Undo як стек (позиція каменя + список перевернутих) — ☘️.
+undo-redo	connect-rotate/robot-detour	tin	- Undo в real-time грі: знімки стану на кожну дію гравця — 🌳.
+undo-redo	falling-match/samegame-flood	tin	- Undo/redo на стані поля + seed — 🌳.
+undo-redo	roguelike/tactical-nexus	tin	- Undo/redo як стек станів (бо світ детермінований, достатньо логу дій) — 🌳.
+undo-redo	push-slide/jetstream	tin	- Undo без поразки: стек станів (позиція + слід + ключі + стан хмар) — 🌳.
+undo-redo	tactics/tactical-breach-wizards	tin	- Безкоштовна перемотка до кінця ходу (стек знімків стану) — 🌳.
+undo-redo	thinky/corrypt	tin	- Undo в межах кімнати (стек на кімнату, скидання при виході) — 🌳.
+undo-redo	thinky/bonfire-peaks	tin	- Undo через знімки 3D-стану — 🌳.
+undo-redo	roguelike/soulestination	tin	- Відкат до 100 рішень (кільцевий буфер станів) — 🌳.
+undo-redo	thinky/chronescher	tin	- Undo/redo поверх здібностей (портал і якір теж ідуть у стек) — 🌳.
+undo-redo	thinky/pattern-counter	tin	- Undo/redo, де рестарт — теж крок історії — 🌳.
+undo-redo	push-slide/club-soko	tin	- Undo, що вміє скасувати й сам рестарт (рестарт — теж запис в історії) — 🌳.
+undo-redo	push-slide/gentoo-rescue	tin	- Undo, що переживає рестарт (рестарт — теж запис у стеку) — 🌳.
+undo-redo	grid-platformer/magicube	tin	- Undo-стек станів (гравець + усі блоки + куб) з відновленням після смерті — 🌳.
+undo-redo	push-slide/paquerette-down-the-bunburrows	tin	- Undo, що не відкочує метапрогрес (зловлені лишаються) — 🌳: розділення стану рівня і стану гри.
+undo-redo	push-slide/ice-sliding-puzzles	tin	- Undo після смерті з лічильником смертей (смерть як подія в історії, а не кінець гри) — 🌳.
+undo-redo	push-slide/prince-of-darkness-jr	tin	- Undo, що переживає смерть (смерть — звичайний стан у стеку), але не рестарт — 🌳.
+undo-redo	word-number/pool-letter	wood	- Undo слова з поверненням поточної позиції — ☘️.
+undo-redo	thinky/toroban	wood	- Рестарт як звичайний хід в історії undo — ☘️ (стек станів містить і рестарт).
+undo-redo	falling-match/2048	tin	- Undo через стек знімків стану (`state-as-data`) — 🌳; save у файл/JSON — ☘️.
+undo-redo	falling-match/water-sort	tin	- Undo через стек станів — 🌳; детектор глухого кута (нема легальних нетривіальних ходів) — 🌳.
+undo-redo	thinky/a-monsters-expedition	tin	- Необмежений undo на історії станів — 🌳 (з `state-as-data` — тривіально, без — 🥉).
+undo-redo	program-robots/you-are-the-code	tin	- Undo, що відкочує і стан програми, і поле жуків (стек знімків) — 🌳.
+undo-redo	thinky/n-step-steve	tin	- Світ кімнат-екранів зі стиком країв, мапою й телепортами між базами — 🥉; undo через межі кімнат — 🌳.
+undo-redo	connect-rotate/blobun	tin	- Ключ, що перемикає групу блоків, і повʼязаний з ним undo (стан блоків теж у стеку) — 🌳.
+undo-redo	thinky/mycelium-heaven	bronze	- Undo, що відкочує і рух зомбі — 🥉 (стан поля як знімок).
+undo-redo	thinky/snekcross	bronze	- Undo, що відкочує не лише крок, а й наслідки підбору (острови, наступні молотки) — 🥉.
+undo-redo	thinky/lava-and-aqua	bronze	- Undo з точним відкатом рідин, каменю, ключів і перемикачів (журнал змін на хід) — 🥉.
+undo-redo	thinky/tetrobot-and-co	bronze	- Undo для системи з реакціями матеріалів (повний знімок стану) — 🥉.
+turn-enforcement	chess-abstract/martian-chess	wood	- Власник фігури = функція клітини (`owner(cell)` замість `piece.color`): уся логіка ходу через одну перевірку зони — ☘️, але корисний злам звички «фігура має колір».
+leaderboard	push-slide/sokosolitaire	tin	- Онлайн-лідерборд мінімуму кроків на рівень — 🥉 (або локальний — 🌳).
+leaderboard	hidden-deduction/mined-out	wood	- Таблиця рекордів за швидкість + бонуси Damsels — ☘️.
+leaderboard	board-digital/electrogical	tin	- Фішки очок: бонус за парні / непарні / прості значення + рекорди етапу — ☘️ (`is_prime`) / 🌳 з таблицею.
+leaderboard	build-sim/automate-it	tin	- Оцінка розвʼязку за трьома метриками + таблиця лідерів — 🌳.
+leaderboard	connect-rotate/prelogate	tin	- Три метрики розвʼязку (пристрої, довжина, «∞», якщо промінь вилітає за край, тіки) і таблиця рекордів — 🌳.
+leaderboard	word-number/squaredle	tin	- Лідерборд з тай-брейками (бонуси → точність → швидкість) і таймер, що паузиться у фоні — 🌳.
+leaderboard	word-number/fill-in	tin	- Daily-рейтинг за часом зі штрафами за підказки й незавершені слова — 🌳.
+satisfy-constraints	connect-rotate/flow-free	wood	- Перевірка розвʼязку: усі пари зʼєднані + 100 % покриття + лічильники flows/moves/pipe% — ☘️.
+satisfy-constraints	connect-rotate/strata	wood	- Перевірка розвʼязку і підсвітка порожнистих клітин — ☘️.
+satisfy-constraints	pencil-logic/n-chessmen	wood	- Перевірка розвʼязку: усі активні клітинки зайняті або під боєм, жодна фігура не під боєм — ☘️.
+satisfy-constraints	thinky/sokobond	wood	- Умова перемоги «нуль вільних електронів» — ☘️; картка-факт про молекулу — ☘️.
+satisfy-constraints	word-number/cross-figure	wood	- Перевірка розвʼязку: перетини, неявні правила (нуль, дублікати), кожна підказка — ☘️.
+satisfy-constraints	word-number/dropquote	wood	- Перевірка завершення: усі пули порожні, текст = відповідь — ☘️.
+satisfy-constraints	pencil-logic/inkwell-fields	tin	- Перевірка розвʼязку: компоненти звʼязності кожного кольору, рівно одна підказка, розмір і колір — 🌳.
+satisfy-constraints	connect-rotate/lyne	bronze	- Перевірка розвʼязку: кожен вузол фігури відвіданий раз, сірі — N разів, лінії звʼязні від термінала до термінала — 🥉.
+score-records	falling-match/blockout	wood	- Конфігурація партії «стакан × набір × швидкість» з окремими рекордами — ☘️.
+legal-move-highlight	push-slide/wriggle	wood	- Підсвітка допустимих кроків голови й хвоста (режим Top-n-tail) — ☘️.
+legal-move-highlight	maze-arcade/knight-move	wood	- Хід коня як генератор легальних клітин + підсвітка — ☘️ (картка `piece-move-patterns`).
+legal-move-highlight	pencil-logic/n-queens-knights-tour	wood	- Підсвітка ходів коня і заборона повторних клітинок — ☘️.
+legal-move-highlight	board-digital/surakarta	wood	- Кроки на 8 сусідів + 8-напрямкова підсвітка — ☘️.
+legal-move-highlight	board-digital/carcassonne	tin	- Підсвітка легальних місць для тайла (усі вільні сусідні клітини × 4 повороти × збіг країв) — 🌳; «заблоковані клітини» (жоден з тайлів, що лишились, не стане) — 🥉.
+legal-move-highlight	thinky/panik	tin	- Фігури з різними патернами ходу й підсвіткою досяжних клітин — 🌳.
+legal-move-highlight	chess-abstract/raumschach	tin	- Рендер куба в 2D: пʼять зрізів поруч + підсвітка ходу на всіх зрізах — 🌳.
+legal-move-highlight	chess-abstract/shobu	bronze	- Фільтр «пасивний легальний лише якщо є агресивне продовження» для підсвітки — 🥉.
+touch-death	maze-arcade/targ	wood	- Вороги без пострілу: уся загроза — переслідування і таран — ☘️.
+environment-death	maze-arcade/splat	wood	- «Притиснули стіною до рамки»: смерть як наслідок руху камери, а не ворога — ☘️ поверх попереднього.
+move-by-input	grid-platformer/kula-world	wood	- Відносне керування (поворот на 90° відносно погляду) — ☘️, але без нього 3D-сітка не читається.
+move-by-input	push-slide/spacecaps	tin	- Відносний ввід «ліво-право» від орієнтації аватара — 🌳 (перетворення локального напрямку у світовий).
+move-by-input	thinky/linelight	tin	- Рух аватара по графу відрізків з вибором гілки на розгалуженні — 🌳.
+save-progress	falling-match/match3-meta-renovation	tin	- Вибір варіанта декору й збереження вибору між сесіями — 🌳.
+online-multiplayer	maze-arcade/maze-war	gold	- Мережева гра на двох з одним станом (сервер або peer-to-peer) — 🥇 (синхронізація стану, затримка).
+online-multiplayer	tower-lanes/clash-royale	gold	- Синхронний PvP у реальному часі з однаковою симуляцією на двох клієнтах — 🥇.
+online-multiplayer	dig-gravity/teztlotzl	gold	- Детермінований lockstep для онлайн-дуелі — 🥇.
+online-multiplayer	dig-gravity/infiniminer	gold	- Мережева синхронізація зміни блоків (сервер авторитетний, клієнт шле дію) — 🥇.
+online-multiplayer	hidden-deduction/minesweeper-together	gold	- Спільне поле для 8 гравців онлайн із синхронізацією кліків і першого кліку — 🥇 (картка `online-multiplayer`).
+online-multiplayer	hidden-deduction/yamainu-no-kan	gold	- Онлайн-кімната з кодом і авторитетним сервером, клієнт лише малює стан — 🥇 (картка `online-multiplayer`).
+world-map	push-slide/wheres-my-egg	wood	- Мапа-сітка рівнів, де пройдений відкриває сусідів — ☘️.
+world-map	connect-rotate/the-machines-garden	tin	- Мапа рівнів як гекс-сітка, де пройдений відкриває сусідів — 🌳.
+world-map	thinky/ilomilo	tin	- Мапа глави 3×4 з відкриттям сусідніх рівнів — 🌳.
+world-map	thinky/orakyubu	tin	- Граф розблокування рівнів з лініями прогресу — 🌳.
+world-map	hidden-deduction/hexceed	bronze	- Мапа світу з основним маршрутом і побічними вузлами — 🥉.
+world-map	push-slide/double-trip	bronze	- Мапа світу з розгалуженими стежками й необовʼязковими вузлами — 🥉.
+world-map	thinky/chronescher	tin	- Мапа біомів із замками й опційними вузлами — 🌳.
+world-map	thinky/a-good-snowman-is-hard-to-build	bronze	- Кімнати-пазли всередині ходильного хабу з відкриттям сусідів — 🥉.
+world-map	push-slide/bloxpath	bronze	- Хаб-мапа з деревом відкриття і дробами прогресу — 🥉.
+world-map	push-slide/bond	tin	- Оверворлд-мапа зі стежками й назвами рівнів — 🌳.
+world-map	push-slide/portalbox	tin	- Хаб розділу з вузлами-рівнями — 🌳.
+world-map	tactics/inkshade	bronze	- Гілляста мапа забігу з типами вузлів — 🥉.
+world-map	thinky/alephant	wood	- Хаб із рядами рівнів, де для просування досить найлегшого ряду — ☘️.
+world-map	thinky/triga	wood	- Мапа рівнів, що відкриваються сумою золота — ☘️.
+world-map	thinky/baba-is-you	bronze	- Мапа світу як рівень із тими самими правилами (`LEVEL IS …`) — 👑 як ідея самовкладеності; для курсу — 🥉 за просту мапу з відкриттям сусідів.
+multi-cell-size	push-slide/klotski	wood	- Рух прямокутної фігури: перевірка вільної кромки для 1×1/1×2/2×1/2×2 — ☘️.
+multi-cell-size	push-slide/stick-to-the-plan	wood	- Тіло «пес + палиця» як жорстка фігура: крок перевіряє всі клітини палиці — ☘️.
+multi-cell-size	push-slide/rush-hour	tin	- Фігури розміром понад клітину з рухом лише вздовж осі (машина = координата + довжина + орієнтація) — 🌳.
+multi-cell-size	tactics/banner-saga	bronze	- Варл 2×2: рух, суміжність і досяжність для багатоклітинного юніта — 🥉.
+time-out	grid-platformer/space-panic	wood	- Кисень як таймер рівня в HUD-смузі — ☘️.
+time-out	grid-platformer/prince-of-persia	wood	- Глобальний таймер гри, що не скидається смертю, — ☘️.
+sound-effects	push-slide/punt-mazes	wood	- Звуки за типом події (упор, поштовх на 1, далекий удар, недопустимо) — ☘️.
+sound-effects	maze-arcade/berzerk	wood	- Синтезовані фрази як реакція на події (вхід, смерть, втеча) — ☘️.
+sound-effects	maze-arcade/kcs-krazy-chase	wood	- Голосові репліки на події гри (старт, смерть, кінець раунду) — ☘️.
+sound-effects	thinky/death-squared	tin	- Диктор за подіями (смерть, простій, близько до розвʼязку) — 🌳 (скриптові репліки на тригери).
+projectile-shot	thinky/stand-off	tin	- Куля як анімована сутність, що летить кілька тіків і розбиває вікна по дорозі — 🌳.
+projectile-shot	thinky/yoohoo	tin	- Порив-снаряд з авто-тіками після одного вводу (цикл `again` до стабілізації) — 🌳.
+projectile-shot	dig-gravity/oxrox	tin	- Ракета, що збиває обʼєкт на підльоті (зіткнення снаряда з падаючим тілом) — 🌳.
+markup-validity	pencil-logic/sudoku	wood	- Перевірка валідності: конфлікти в 27 домах + підсвітка — ☘️ (картка `markup-validity` є).
+markup-validity	pencil-logic/hitori	wood	- Перевірка дублів у рядках/стовпцях серед незафарбованих — ☘️ (лічильник `Counter` по лінії).
+markup-validity	pencil-logic/easy-as-abc	wood	- Перевірка латинського квадрата з порожніми клітинками — ☘️.
+markup-validity	pencil-logic/kenken	wood	- Перевірка латинського квадрата — ☘️.
+markup-validity	pencil-logic/skyscrapers	wood	- Перевірка латинського квадрата — ☘️.
+markup-validity	pencil-logic/tenner-grid	wood	- Перевірка рядка-перестановки 0–9 (множина з 10 значень) — ☘️.
+markup-validity	pencil-logic/zahlenlabyrinth	wood	- Латинська перевірка з дірками (кожне 1…N раз, решта порожні) — ☘️.
+markup-validity	pencil-logic/takuzu	wood	- Перевірка «нема трьох однакових поспіль» у рядках і стовпцях — ☘️ (ковзне вікно на 3).
+markup-validity	pencil-logic/light-up	wood	- «Лампи не бачать одна одну» як `line_of_sight` між однотипними — ☘️; той самий код, що зір ворога.
+markup-validity	pencil-logic/str8ts	wood	- Перевірка стриту: `max − min = L − 1` і без повторів — ☘️.
+undo-unlimited	chess-abstract/chessformer	bronze	- Undo без ліміту як стек станів — 🥉.
+undo-unlimited	thinky/spring-falls	wood	- Undo без ліміту як стек знімків поля після кожного опускання — ☘️.
+undo-unlimited	thinky/wildfire-swap	wood	- Undo без ліміту як стек станів поля — ☘️.
+undo-unlimited	push-slide/pushing-it	wood	- Перемога за «хрестиком» пікселів на цілі з допуском — 🌳; undo як стек знімків — ☘️.
+undo-unlimited	program-robots/you-are-the-code	tin	- Undo, що відкочує і стан програми, і поле жуків (стек знімків) — 🌳.
+rule-variants	chess-abstract/jungle	bronze	- Конструктор варіантів правил з 8–10 перемикачами — 🥉.
+rule-variants	chess-abstract/checkers	gold	- Варіанти як конфіг (`rule-variants`): один двіжок, 5+ національних правил перемикачами — 🥇.
+rule-variants	word-number/can-of-words	tin	- Десять режимів як прапорці одного движка (time, allow_dupe, known_words_only…) — 🌳: архітектурний урок «варіанти правил як дані».
+rule-variants	program-robots/robot-turtles	tin	- Поступове відкривання правил (прапорці правил у налаштуванні партії) — 🌳.
+rule-variants	connect-rotate/lights-out	bronze	- Варіанти правил одним параметром: шаблон, тор, Lit-only, 3 стани — 🥉.
+rule-variants	maze-arcade/google-snake	silver	- Режими як хуки `on_eat` / `on_edge` / `on_self_hit` над однією петлею + Blender, що компонує кілька хуків, — 🥈 (архітектура модифікаторів).
+rule-variants	board-digital/triple-triad	bronze	- Перемикачі правил матчу (до 2 з 15, Roulette) як дані — 🥉: одна функція порівняння з модифікаторами Reverse/Fallen Ace/Ascension.
+status-effects	build-sim/backpack-hero	bronze	- Статуси-стеки з тіком на початку/кінці ходу (16 видів з різними правилами) — 🥉 за сімʼю.
+status-effects	falling-match/sdorica	bronze	- Баффи/дебаффи зі стаками до 3 і тривалістю в ходах (±30 %, отрута 10 % HP) — 🥉.
+tutorial-window	pencil-logic/inkwell-fields	bronze	- Покрокове навчання: кожен крок — перелік клітин з очікуваним кольором і текст пояснення — 🥉.
+tutorial-window	pencil-logic/inkwell-loopy-river	bronze	- Покрокове навчання: крок = набір очікуваних відрізків + текст — 🥉.
+destructible-blocks	tactics/xcom	wood	- Руйнування укриття вибухом (`set_cell`) — ☘️.
+level-solver	board-digital/chocolate-fix	tin	- Розвʼязувач перебором 9! перестановок із відсіканням — 🌳; через пропагацію обмежень — 🥉.
+level-solver	board-digital/code-master	tin	- Розвʼязувач: перебір перестановок виданих токенів з перевіркою — 🌳; з циклами й гілками — 🥉 (обмеження на кількість кроків).
+level-solver	board-digital/iq-puzzler-pro	silver	- Розвʼязувач exact cover (Dancing Links / backtracking) для 2D з заданими фігурами — 🥈.
+level-solver	board-digital/thinkfun-logic-mazes	gold	- Розвʼязувач Laser Maze перебором розстановок і поворотів з відсіканням — 🥇.
+level-solver	board-digital/ubongo	gold	- Розвʼязувач exact cover (backtracking → Algorithm X / Dancing Links) — 🥇: класика, 6×10 має 2339 розвʼязків.
+level-solver	chess-abstract/circe-chess	gold	- Розвʼязувач «мат за N / допоміжний мат» з Circe (перебір з відсіканням, як Popeye) — 🥇.
+level-solver	chess-abstract/peg-solitaire	silver	- Розвʼязувач DFS з мемоізацією і симетріями дошки (8 симетрій квадрата) — 🥈.
+level-solver	connect-rotate/eternity-ii	silver	- Backtracking-розвʼязувач для clue 6×6 з порядком заповнення «рамка → спіраль» і відсіканням за кольорами — 🥈.
+level-solver	connect-rotate/hands-of-time	tin	- Розвʼязувач перебором з поверненням (N ≤ 13) — 🌳; з евристиками «вузол без вхідних ребер — старт, без вихідних — фініш» — 🥉.
+level-solver	falling-match/mahjong-solitaire	gold	- Розвʼязувач з пошуком (DFS із відсіканням, порядок однакових пар) — 🥇.
+level-solver	falling-match/samegame-flood	gold	- Солвер Flood (жадібний за розміром області / BFS на малих полях) як джерело ліміту ходів — 🥇 (оптимум NP-важкий, треба евристика).
+level-solver	falling-match/tetravex	silver	- Розвʼязувач backtracking (рядок за рядком, фільтр за лівим і верхнім ребром) — 🥈.
+level-solver	falling-match/water-sort	gold	- Розвʼязувач BFS/A* з канонізацією стану (порядок пробірок неважливий) — 🥇 (задача NP-повна, без канонізації вибухає).
+level-solver	hidden-deduction/14-minesweeper-variants	bronze	- L (брехун ±1): розвʼязок через перебір двох гіпотез на клітину — 🥉.
+level-solver	hidden-deduction/battleship	silver	- Пазл Bimaru: лічильники рядів + «не торкатися навіть діагонально» + генератор з унікальним розвʼязком — 🥈 (розвʼязувач) / 👑 (генератор, NP-повна задача).
+level-solver	hidden-deduction/hexcells	gold	- Солвер обмежень (числа + лінії + {}/-) через перебір/ILP; перевірка «нема вгадувань» — 🥇.
+level-solver	hidden-deduction/minesweeper	silver	- Солвер «простих» дедукцій (одна клітина, пари клітин через різницю множин) — 🥈; повний ймовірнісний солвер — 🥇.
+level-solver	pencil-logic/angle-loop	gold	- Розвʼязувач: кандидати-ребра — пари фігурок без фігурки між ними; гамільтонів цикл з кутами й без перетинів — 🥇.
+level-solver	pencil-logic/aqre	gold	- Розвʼязувач: серії дають багато локальних виводів, звʼязність — глобальна; backtracking або SAT — 🥇.
+level-solver	pencil-logic/building-walk	gold	- Розвʼязувач: DFS по шляху з відсіканням за інтервалом поверху й обовʼязковими клітинками — 🥇.
+level-solver	pencil-logic/cake-table	gold	- Розвʼязувач: CSP із трьома значеннями й обмеженнями «рівно n з околу» — 🥇.
+level-solver	pencil-logic/creek	gold	- Розвʼязувач: локальні виводи (0, 4, кути, краї) + пошук із відсіканням за звʼязністю — 🥇.
+level-solver	pencil-logic/dominosa	gold	- Розвʼязувач: вимушені клітинки + «пара можлива лише в одному місці» (зводиться до точного покриття / паросполучення) — 🥇.
+level-solver	pencil-logic/dosun-fuwari	bronze	- Розвʼязувач: для кожної області перелічити пари (кулька, ядро), відсікати за опорами; ланцюги опор між областями — пропагація + перебір — 🥉.
+level-solver	pencil-logic/fillomino	gold	- Солвер (межі, домени, «замкнені» клітини) + генератор з єдиністю розвʼязку й прихованими областями — 🥇/👑.
+level-solver	pencil-logic/futoshiki	gold	- Розвʼязувач: пропагація меж (min/max) по ланцюгах знаків + латинські виключення + backtracking на Recursive — 🥇.
+level-solver	pencil-logic/goishi-hiroi	silver	- Розвʼязувач: DFS по станах (лишені камені, поточний, напрямок) з відсіканням ізольованих каменів — 🥈; NP-повнота як тема для розмови.
+level-solver	pencil-logic/hashiwokakero	gold	- Солвер дедукціями (обовʼязкові мости, заборона короткого замикання) + бектрекінг; генератор із параметрами щільності й expansion — 🥇.
+level-solver	pencil-logic/heyawake	gold	- Розвʼязувач: локальні правила + «точка розрізу білих» + шахові патерни — 🥇.
+level-solver	pencil-logic/hidato	silver	- Розвʼязувач: backtracking від даних чисел з відсіканням за відстанню — 🥈.
+level-solver	pencil-logic/hinge	gold	- Розвʼязувач: перелік кандидатів-шарнірів на кожній межі + квоти кімнат — 🥇.
+level-solver	pencil-logic/hitori	gold	- Розвʼязувач правилами (сусід чорного → біле, біле → дублі чорні, «точка розрізу» → біле) — 🥇 (останнє — пошук точок зчленування графа).
+level-solver	pencil-logic/hitori-ribashi	silver	- Розвʼязувач: DFS по послідовностях ходів з відсіканням «білий k ще білий до ходу k і чорний після» — 🥈.
+level-solver	pencil-logic/kaitoramma	wood	- Перебір підмножин горизонталей і вертикалей (2^(R+C−2)) з перевіркою прямокутників — ☘️: рідкісний пазл, який чесно розвʼязується повним перебором.
+level-solver	pencil-logic/kakuro	gold	- Солвер: поширення обмежень по прогонах + бектрекінг; кандидати як бітмаски — 🥇.
+level-solver	pencil-logic/kenken	gold	- Розвʼязувач: пропагація кандидатів кліток і рядків + backtracking — 🥇.
+level-solver	pencil-logic/knossos	gold	- Розвʼязувач: вибір по одному кандидату-поліоміно на число з покриттям усього поля (exact cover) — 🥇.
+level-solver	pencil-logic/kouchoku	gold	- Розвʼязувач: кандидати-ребра = усі пари видимих вузлів, обмеження перетину робить пошук важким — 🥇.
+level-solver	pencil-logic/kuroclone	gold	- Розвʼязувач: перебір пар конгруентних поліоміно в кожній області з обмеженнями стрілок і меж — 🥇.
+level-solver	pencil-logic/kuromasu	gold	- Розвʼязувач (інтервали + точки розрізу білих) — 🥇; генератор з унікальним розвʼязком (Kölker 2012: NP-повнота) — 👑.
+level-solver	pencil-logic/light-up	gold	- Розвʼязувач правилами «4 → лампи», «0 → мітки», «єдиний кандидат на освітлення» — 🥇.
+level-solver	pencil-logic/lits	gold	- Розвʼязувач: перелік усіх розміщень тетроміно в кожному регіоні + поширення обмежень (перетин/обʼєднання розміщень) — 🥇; це майже exact-cover.
+level-solver	pencil-logic/magic-latin-squares	gold	- Доповнення частково заповненого латинського квадрата — NP-повне (Wikipedia); розвʼязувач з backtracking — 🥇.
+level-solver	pencil-logic/map	silver	- Розвʼязувач розфарбування з бектрекінгом (DSatur / пропагація обмежень) — 🥈.
+level-solver	pencil-logic/masyu	gold	- Солвер: поширення локальних дедукцій + глобальна заборона малих циклів + бектрекінг — 🥇; генератор з гарантією єдиності — 👑.
+level-solver	pencil-logic/n-queens-knights-tour	tin	- Перебір з поверненням для N ферзів (по ферзю на рядок) з анімацією кроків — 🌳.
+level-solver	pencil-logic/nonogram	silver	- Лінійний розвʼязувач (перетин усіх розміщень серій у ряду, ітерація рядки↔стовпці) — 🥈; повний з перебором — 🥇.
+level-solver	pencil-logic/nuri-maze	bronze	- Розвʼязувач: бінарний стан на кімнату + пропагація (символи → біле, петлі, 2×2) + перебір — 🥉.
+level-solver	pencil-logic/nurikabe	gold	- Розвʼязувач правилами (обидва сусіди двох чисел → стіна; закритий острів → стіна навколо; L-стіна → біле в куті) — 🥇.
+level-solver	pencil-logic/overblock	bronze	- Пакування поліміно в порожнину з поворотами й дзеркалом (exact cover, backtracking) — 🥉.
+level-solver	pencil-logic/rondoku	bronze	- Розвʼязувач backtracking із поширенням обмежень по спільних вузлах — 🥉.
+level-solver	pencil-logic/saltatori	silver	- Пошук ін'єктивного відображення «вид → дальність» + стрибки — розвʼязувач з перебором — 🥈.
+level-solver	pencil-logic/satogaeri	silver	- Розвʼязувач: для кожного кружка 0–4 варіанти (числовий) або до 4·L (без числа) + exact cover по регіонах з забороною перетинів — 🥈.
+level-solver	pencil-logic/shikaku	gold	- Розвʼязувач: кандидати для кожного числа + точне покриття (Algorithm X) — 🥇.
+level-solver	pencil-logic/shinro	bronze	- Розвʼязувач: 12 лунок серед ≤ 64 клітинок — C(64,12) ≈ 3,3·10¹² наборів, тож потрібні пропагація квот і стрілок та бектрекінг — 🥉.
+level-solver	pencil-logic/skyscrapers	gold	- Розвʼязувач: для кожного рядка перелічити перестановки, сумісні з двома підказками й кандидатами, перетнути з колонками; далі backtracking — 🥇.
+level-solver	pencil-logic/slant	gold	- Розвʼязувач з пропагацією (числа + union-find «ця орієнтація замкне петлю») без перебору — 🥇.
+level-solver	pencil-logic/slitherlink	gold	- Розвʼязувач локальними шаблонами (0, кутові 3, суміжні 3) + розфарбування in/out — 🥇.
+level-solver	pencil-logic/star-battle	gold	- Розвʼязувач: квоти як задача точного покриття / SAT з кардинальністю — 🥇.
+level-solver	pencil-logic/sudoku	silver	- Розвʼязувач backtracking / Dancing Links — 🥈; розвʼязувач **людськими техніками** (single → pairs → pointing → X-wing) з поясненням кроку = кнопка hint — 🥇.
+level-solver	pencil-logic/sudoku-line-dot-variants	gold	- Повний розвʼязувач судоку з модулями як плагінами `check(grid)` + `prune(candidates)` — 🥇.
+level-solver	pencil-logic/sudoku-variants	gold	- Killer з комбінаціями сум і правилом 45 у розвʼязувачі — 🥇.
+level-solver	pencil-logic/takuzu	bronze	- Розвʼязувач пропагацією трьох дедукцій (пара, щілина, квота) до нерухомої точки — 🥉.
+level-solver	pencil-logic/tapa	gold	- Розвʼязувач: перетин допустимих шаблонів кожної підказки + звʼязність — 🥇.
+level-solver	pencil-logic/tawamurenga	bronze	- Розвʼязувач: CSP над бітами цеглин + дедукція «вежа до низу» — 🥉.
+level-solver	pencil-logic/tenner-grid	silver	- Розвʼязувач рядок за рядком: 10! = 3 628 800 перестановок на рядок, тож без обрізання за сусідством і частковими сумами не обійтись — 🥈.
+level-solver	pencil-logic/tentai-show	gold	- Розвʼязувач «досяжність + симетричний образ» з пропагацією — 🥇.
+level-solver	pencil-logic/tents	silver	- Розвʼязувач на дедукціях «одинак», «кільце», «нуль» без перебору — 🥈.
+level-solver	pencil-logic/tilepaint	gold	- Розвʼязувач: 0/1-змінна на плитку, лінійні рівняння по прогонах; поширення обмежень + бектрекінг — 🥇.
+level-solver	pencil-logic/train-stations	gold	- Розвʼязувач: гамільтонів цикл на сітці з фіксованими хрестами, прямими станціями й порядком — 🥇.
+level-solver	pencil-logic/trilogik	bronze	- Розвʼязувач пропагацією шаблонів (AAx, ABx, AxA, AxC і перетини) до нерухомої точки — 🥉.
+level-solver	pencil-logic/undead	gold	- Розвʼязувач: кожен промінь — лінійне обмеження «сума видимостей = v» над змінними клітинок → перебір з пропагацією — 🥇.
+level-solver	pencil-logic/usowan	gold	- Розвʼязувач: CSP з додатковою змінною «хто брехун» на кімнату — 🥇.
+level-solver	pencil-logic/yajilin	gold	- Розвʼязувач: стрілки + «чорна → сусіди на петлі» + заборона малих петель — 🥇.
+level-solver	pencil-logic/yajisan-kazusan	gold	- Розвʼязувач: для кожної підказки дві гілки «чорна / правдива» + CSP — 🥇.
+level-solver	pencil-logic/yajisan-sokoban	gold	- Розвʼязувач: для кожного ящика перелічити (напрямок, довжина), CSP з неперетином і лічильниками — 🥇.
+level-solver	pencil-logic/yin-yang	gold	- Розвʼязувач: локальні 2×2 + периметр + «точка розрізу» для кожного кольору — 🥇.
+level-solver	pencil-logic/zebra-puzzle	tin	- Розвʼязувач перебором перестановок з раннім відсіканням (5!^5 без відсікання — завеликий) — 🌳.
+level-solver	program-robots/aoc-2016-grid-computing	bronze	- BFS стану (позиція дірки, позиція G) по сітці зі стінами — 🥉.
+level-solver	program-robots/aoc-2016-grid-computing	gold	- Загальний розвʼязувач з реальними ємностями (без спрощення) — 🥇 (простір станів вибухає).
+level-solver	push-slide/atomix	gold	- BFS-розвʼязувач по станах (позиції атомів, однакові — як мультимножина) з мінімальною кількістю ходів — 🥇.
+level-solver	push-slide/bloxorz	silver	- BFS-розвʼязувач: стан = (x, y, орієнтація, маска мостів, позиції кубиків) — 🥈; оптимальний за ходами з візуалізацією шляху — 🥈.
+level-solver	push-slide/bloxpath	silver	- BFS-розвʼязувач для кількох брусків (стан = позиції й орієнтації всіх) — 🥈; автор писав солвер для перевірки пазлів.
+level-solver	push-slide/klotski	silver	- BFS-розвʼязувач Klotski з нормалізацією стану (однакові за формою фігури взаємозамінні → у рази менше станів) — 🥈; показ оптимального шляху як replay — 🌳.
+level-solver	push-slide/panex	silver	- BFS-розвʼязувач для малих висот (n ≤ 4: до 128 ходів) — 🥈.
+level-solver	push-slide/ricochet-robots	gold	- Оптимальний солвер (BFS/IDDFS по станах позицій роботів, хеш, прекомпʼют «мінімум ходів до мішені для одного робота» як евристика A*) — 🥇: класична задача, розвʼязувана за поліноміальний час при фіксованій кількості роботів.
+level-solver	push-slide/rush-hour	silver	- BFS-розвʼязувач з мінімальною кількістю moves і підказкою «наступний хід» — 🥈 (простір станів малий, тому BFS вистачає).
+level-solver	push-slide/sliding-tile-permutation	bronze	- Оптимальний розвʼязувач 8-puzzle BFS — 🥉; 15-puzzle IDA* з манхеттенською евристикою (+ linear conflict) — 🥇; God's number Loopover 3×3/4×4 BFS з хешем станів — 🥇.
+level-solver	push-slide/sokoban	gold	- Повний розвʼязувач (BFS/A* по станах, хеш станів, нормалізація позиції комірника до області досяжності, евристика — мінімальне паросполучення ящиків і цілей) — 🥇; оптимальний за поштовхами на Microban — 👑-рівень на великих рівнях.
+level-solver	push-slide/train-shunting-puzzle	silver	- Розвʼязувач Inglenook: BFS по станах (вміст трьох тупиків + витяжки), мінімум ходів — 🥈; з метрикою «мінімум зчеплень» (Дейкстра з вагами) — 🥇.
+level-solver	roguelike/theseus-and-the-minotaur	gold	- Розвʼязувач: BFS по станам (Тесей, Мінотавр) з undo — 🥇, але з маленьким простором станів — ідеальне перше «золото».
+level-solver	thinky/hanano-puzzle	gold	- Розвʼязувач BFS для малих рівнів — 🥇 (PSPACE-повна гра; канонічний стан + памʼять відвіданих).
+level-solver	word-number/can-of-words	bronze	- Розвʼязувач «усі слова в сітці»: DFS по сусідах із обрізанням за префіксом у trie — 🥉 (класика Boggle, основа «Total Words» і Word List).
+level-solver	word-number/cross-figure	gold	- Розвʼязувач: звуження доменів цифр (CSP з поширенням обмежень + пошук з поверненням), підказки «кратне», «просте» як фільтри множин — 🥇.
+level-solver	word-number/crossmath	bronze	- Солвер: розставити k плиток лотка перебором з відсіканням по заповнених рівняннях — 🥉.
+level-solver	word-number/dropquote	gold	- Розвʼязувач: пошук з обмеженнями (мультимножина стовпця × шаблони слів за словником, слова з переносом рядка) — 🥇.
+level-solver	word-number/fill-in	bronze	- Розвʼязувач: CSP з бектрекінгом, спочатку найбільш обмежений слот (унікальна довжина, найбільше відомих літер) — 🥉.
+level-solver	word-number/sumplete	gold	- Солвер: для кожної лінії перелік підмножин із потрібною сумою, перетин кандидатів рядків і стовпців (propagation) + backtracking — 🥇.
+level-solver	word-number/weaver	tin	- Граф слів і BFS найкоротшої драбини (показ оптимуму) — 🌳.
+level-solver	word-number/word-search	tin	- Солвер: знайти всі слова списку (перебір стартів × 8 напрямків або trie) — 🌳; демонстрація алгоритмів пошуку (Wikipedia).
+level-solver	connect-rotate/infinity-loop	gold	- Автосолвер обертань (propagation обмежень портів) — 🥇.
+level-solver	push-slide/ice-sliding-puzzles	bronze	- Солвер «зібрати все» як наближений TSP на графі зупинок (жадібна вставка + чистка) — 🥇; підказка-стрілка, що перераховується після відхилення — 🥉.
+level-solver	word-number/boggle	gold	- Солвер «усі слова поля»: DFS по сітці з префіксним деревом (trie) для відсічення — 🥇.
+level-solver	word-number/countdown-numbers	bronze	- Повний солвер (рекурсія по парах і операціях, мемо станів, канонічний порядок для + ×) з «найближчим», якщо точного нема — 🥉.
+level-solver	word-number/krypto	tin	- Солвер «усі пʼять рівно раз» (рекурсія по парах, дедуплікація станів) — 🌳.
+level-solver	word-number/nyt-digits	bronze	- Brute-force солвер: рекурсія по впорядкованих парах і операціях; ~777 000 підзадач для 6 чисел — 🥉.
+key-and-door	roguelike/magic-tower	wood	- Ключі трьох кольорів як скінченний бюджет: кожні двері — рішення — ☘️ (картка `key-and-door` є).
+key-and-door	roguelike/wizardry	wood	- Ключі-статуетки й смоги: доступ до зон лабіринту через предмети — ☘️.
+key-and-door	roguelike/eye-of-the-beholder	wood	- Камʼяні ключі-портали: 7 типів ключа, кожен відкриває свій портал — ☘️.
+key-and-door	grid-platformer/mario-vs-donkey-kong	wood	- Ключ у руках + двері: предмет-носій, якого не можна просто «зібрати» — ☘️.
+key-and-door	grid-platformer/bumpy	tin	- Інструменти-дозволи (ключ, молоток, крапля), що витрачаються на «свою» перешкоду — 🌳.
+collect-all	push-slide/a-slugs-dream	wood	- Зібрати все, а потім до виходу (вихід «вмикається» лічильником) — ☘️.
+progress-acceleration	dig-gravity/gopher	wood	- Наростання темпу без рівнів — ☘️ (картка `progress-acceleration`).
+progress-acceleration	maze-arcade/hustle	wood	- Темп від серії, скидання при аварії — ☘️.
+progress-acceleration	maze-arcade/pac-man	tin	- Cruise Elroy: ворог прискорюється, коли лишається мало точок, — 🌳.
+progress-acceleration	maze-arcade/space-invaders	tin	- Прискорення від кількості живих (апаратний ефект як геймдизайн) — 🌳.
+progress-acceleration	maze-arcade/jungler	tin	- Швидкість як функція довжини (тік через раз для довгих) — 🌳.
+progress-acceleration	maze-arcade/pac-man-championship-edition	tin	- Динамічна складність: швидкість = f(рахунок), смерть відкочує — 🌳, проста формула з великим ефектом.
+progress-acceleration	maze-arcade/targ	wood	- Прискорення ворогів, якщо гравець «тягне» раунд (антикемпінг) — ☘️.
+temporary-modes	dig-gravity/boulder-dash-dos-clones	tin	- Невразливість / невидимість як тимчасовий стан, що вимикає правило смерті чи погоню — 🌳.
+temporary-modes	dig-gravity/earth-shaker	wood	- Гравітаційна паличка: тимчасовий стан, що міняє правило смерті — ☘️.
+temporary-modes	grid-platformer/miner-2049er	tin	- Тимчасова вразливість ворогів після підбору предмета (як енерджайзер Pac-Man) — 🌳.
+temporary-modes	maze-arcade/devil-world	tin	- Хрест-дозвіл: збір можливий лише в тимчасовому стані, таймер з блиманням перед кінцем — 🌳.
+temporary-modes	maze-arcade/qbert	tin	- Freeze-куля: глобальний тимчасовий стан усіх ворогів — 🌳 (`temporary-modes`).
+temporary-modes	maze-arcade/zoo-keeper-taito	tin	- Тимчасовий стан «сітка» розвертає взаємодію: дотик ловить замість убивати — 🌳 (картка `temporary-modes`).
+temporary-modes	maze-arcade/tapper	tin	- Чайові → тимчасовий стан «відволікся» для частини ворогів, крім тих, що пʼють або відкочуються — 🌳.
+temporary-modes	maze-arcade/shadow-labyrinth	wood	- Devour → метр → тимчасове перетворення на мех — ☘️: ресурс з убитих ворогів, що вмикає стан.
+piece-move-patterns	chess-abstract/chess	bronze	- Патерни ходів як дані: slider/leaper/step + напрямки — 🥉 (одна функція генерації ходів на всі фігури).
+piece-move-patterns	chess-abstract/congo	bronze	- Сім патернів тварин як дані (крок/стрибок, хід ≠ взяття) — 🥉.
+piece-move-patterns	chess-abstract/hive	silver	- Різні патерни: рівно 3 кроки без повторів (павук — DFS глибини 3), будь-скільки по краю (мураха — BFS по периметру), стрибок по лінії (коник) — 🥈 за набір.
+piece-move-patterns	pencil-logic/n-chessmen	wood	- Патерни фігур як списки зсувів і перевірка проміжних клітинок для ліній — ☘️ (`piece-move-patterns`).
+piece-move-patterns	thinky/kickoff-league	tin	- Патерни ходів як промені до першої фішки (тура, слон, король, кінь) — 🌳 (`piece-move-patterns` у мінімумі).
+piece-move-patterns	chess-abstract/chess-with-different-armies	wood	- Напрямлені патерни (f/b) з дзеркаленням для чорних — ☘️.
+replay	build-sim/clash-of-clans-base	silver	- Replay бою з детермінованої симуляції (зберегти лише висадки + seed) — 🥈 (картка `replay`).
+replay	roguelike/castle-doctrine	tin	- Повтор грабунку як послідовність ходів (security tape) — 🌳.
+replay	roguelike/achronal-dungeon	tin	- Реплей як рядок символів з різними літерами для кроку / Greenality / undo / рестарту — 🌳.
+replay	push-slide/sokoboxes-duo	tin	- Запис розвʼязку як рядка ходів обох + replay — 🌳.
+replay	tactics/frozen-synapse	bronze	- Повтор ходу/партії з детермінованого стану й наказів — 🥉 (детермінізм = безкоштовний replay).
+replay	tower-lanes/arknights	silver	- Auto Deploy — запис і відтворення дій на детермінованому рівні — 🥈 (`replay` як механіка, а не відео).
+replay	chess-abstract/reversi	silver	- Нотація партії (f5 d6 …) + replay — 🥈.
+replay	thinky/leafs-odyssey	silver	- Детермінізм + автозапис повтору кімнати як послідовності ходів — 🥈.
+replay	thinky/forever-wonder-colour	bronze	- Історія як рядок ходів і пересимуляція від домашніх позицій: детермінований реплей, велика літера = «тут був поштовх» — 🥉.
+replay	roguelike/magic-tower	bronze	- Запис-відтворення проходження як перевірка рекорду — 🥉 (детермінізм → реплей = список кроків).
+replay	dig-gravity/oxrox	silver	- Детермінізм: фіксований тік, порядок обходу, рекорди за часом і повтор як список вводів — 🥈.
+replay	program-robots/deadhand	tin	- WATCH: replay плану разом із випалими змінами — 🌳.
+cell-transform	dig-gravity/boulder-dash-dos-clones	tin	- Купол-зепер: клітина, що перетворює ворога в алмаз, — ворог стає ресурсом — 🌳.
+cell-transform	maze-arcade/binary-land	wood	- Спрей перетворює певні перешкоди на бонус-панелі — ☘️.
+cell-transform	thinky/hat-stack	wood	- Таблиці перетворень (цикл квітки і пари дзеркала) як словники — ☘️.
+cell-transform	falling-match/gems-of-war	tin	- Статуси, що змінюють дошку (Curse перетворює гем на череп щоходу) — 🌳.
+button-toggle	connect-rotate/klocki	tin	- Важіль, що рухає частину блока — 🌳.
+button-toggle	connect-rotate/spin-doctor	tin	- Двері-перемикачі, що спрацьовують від проходу кінця палички — 🌳.
+button-toggle	dig-gravity/wheres-my-water	tin	- Перемикачі, що їх тисне рідина, і засувки — 🌳.
+button-toggle	grid-platformer/gyromite	wood	- Ворота-групи за кольором, що тримаються опущеними, поки «натиснута» кнопка (стан-утримання, а не перемикач) — ☘️.
+button-toggle	grid-platformer/quadrax	wood	- Важелі з неочевидним звʼязком «важіль → механізм» (таблиця звʼязків рівня) — ☘️.
+button-toggle	push-slide/rpg-dungeon-puzzle-rooms	tin	- Кристал-перемикач і два кольори барʼєрів (глобальний стан на кімнату) — 🌳.
+button-toggle	thinky/handshakes	tin	- Кнопки двох типів (утримання / перемикач) з парними дверима — 🌳.
+button-toggle	thinky/heroes-of-sokoban	tin	- Двері, відчинені лише поки натиснуті всі кнопки кольору (перерахунок щоходу в `late`) — 🌳.
+button-toggle	thinky/induction	wood	- Міст, що існує, лише поки натиснуто перемикач (тримає циліндр або копія) — ☘️.
+button-toggle	thinky/lava-and-aqua	wood	- Плита-перемикач, натиснута, поки на ній гравець або блок — ☘️; стіна з лічильником ходів — ☘️.
+button-toggle	thinky/linelight	wood	- Перемикачі, які може натиснути будь-хто, включно з ворогами; група з 3 — ☘️.
+button-toggle	thinky/loophole	tin	- Кнопки/двері/дроти через канали — 🌳 (один словник `channel → active`).
+button-toggle	thinky/would-you-love-me-if-i-was-a-snake	tin	- Кнопки з дротами: двері відкриті, поки натиснуто всі — 🌳.
+map-window	maze-arcade/spy-vs-spy	wood	- Карта кімнат з позначками предметів — ☘️.
+chase-player	connect-rotate/spin-doctor	tin	- Кислота-переслідувач — 🌳.
+chase-player	maze-arcade/targ	wood	- Вороги без пострілу: уся загроза — переслідування і таран — ☘️.
+chase-player	roguelike/road-not-taken	tin	- Поріг енергії перемикає поведінку духів на переслідування — 🌳.
+chase-player	grid-platformer/captain-toad-treasure-tracker	bronze	- Вороги з конусом огляду: помітив → погоня — 🥉.
+fog-of-war	maze-arcade/atari-adventure	wood	- Туман у катакомбах — ☘️.
+fog-of-war	maze-arcade/google-snake	wood	- Light: туман з радіусом, що пульсує після їжі, — ☘️.
+fog-of-war	dig-gravity/pixel-miner	tin	- Світло як туман війни з радіусом-апгрейдом — 🌳.
+fog-of-war	program-robots/kaggle-crawl	tin	- Туман з різною памʼяттю для різних типів обʼєктів — 🌳.
+fog-of-war	thinky/the-observers-paradox	tin	- Туман з ромбом зору й повним перерахунком щоходу — 🌳 (маска клітин, без стін).
+fog-of-war	chess-abstract/hyper-chinese-chess	bronze	- Туман: видимість як обʼєднання околиць своїх фігур, `reveal`/`hide` щотіку — 🥉.
+fog-of-war	tactics/generals-io	bronze	- Туман «свої клітини + 8 сусідів» з окремою маскою «перешкода в тумані» — 🥉.
+fog-of-war	tactics/polytopia	bronze	- Туман із розвідкою та бонусом огляду з гори — 🥉.
+fog-of-war	tactics/tiny-metal	bronze	- Обовʼязковий туман + радари як джерела зору — 🥉 (кілька джерел видимості).
+fog-of-war	tactics/xcom	bronze	- Лінія видимості й туман війни зі спільним баченням загону — 🥉 (Bresenham/raycast).
+fog-of-war	tactics/frozen-synapse	tin	- Остання відома позиція ворога в тумані з часом «відтоді» — 🌳.
+fog-of-war	chess-abstract/chess-rule-twists	bronze	- Dark chess: туман як множина досяжних клітин, рендер прихованих клітин — 🥉; Kriegspiel-арбітр з відповідями й напрямком шаху — 🥈.
+fog-of-war	build-sim/core-keeper	tin	- Радіус світла від факелів (flood fill з відстанню або коло) і туман мапи — 🌳.
+connectivity-check	board-digital/sprawlopolis	wood	- Найбільша звʼязна група кожного типу (flood fill по видимих кварталах) — ☘️.
+connectivity-check	board-digital/uptown	wood	- Рахунок = кількість звʼязних компонент кольору (BFS / union-find) — ☘️.
+connectivity-check	board-digital/battle-sheep	tin	- Тай-брейк найбільшою звʼязною компонентою (flood fill) — 🌳.
+connectivity-check	board-digital/harmonies	tin	- Острови бока B: кількість звʼязних компонент небезводних клітин — 🌳.
+connectivity-check	board-digital/planet-blue-orange	tin	- Регіони як компоненти звʼязності за ландшафтом (BFS / union-find) і їхні розміри — 🌳.
+connectivity-check	build-sim/rimworld-rooms	tin	- Кімнати як 4-звʼязні компоненти, обмежені непрохідним; край мапи = надвір; ліміт розміру — 🌳 (flood fill/BFS).
+connectivity-check	build-sim/simcity-1989	tin	- Електромережа як звʼязність: BFS від станцій по ЛЕП і зонах — 🌳.
+connectivity-check	connect-rotate/station-to-station	wood	- Граф станцій: перевірка «виробник і споживач в одній компоненті» BFS-ом — ☘️.
+connectivity-check	connect-rotate/plumber-pipe-rotation	wood	- Перевірка після кожного тапу: BFS від джерела по сусідах, у яких порти збігаються з обох боків; приймач у компоненті → перемога — ☘️.
+connectivity-check	falling-match/gunpey	tin	- Звʼязність по кутах клітин: граф вершин-кутів, сегмент = ребро; перевірка «лівий край ↔ правий край» BFS-ом — 🌳.
+connectivity-check	falling-match/teki-paki	wood	- Група 5+ у 8-сусідстві будь-якої форми (flood fill з діагоналями) — ☘️.
+connectivity-check	pencil-logic/aqre	tin	- Звʼязність чорних: BFS чи union-find — 🌳 (картка `connectivity-check`).
+connectivity-check	pencil-logic/creek	tin	- Звʼязність білих: BFS чи union-find — 🌳 (картка `connectivity-check`).
+connectivity-check	pencil-logic/double-choco	tin	- Розклад блоку на одноколірні компоненти і перевірка «рівно 2» — 🌳.
+connectivity-check	pencil-logic/ichimaga	tin	- Звʼязність мережі (BFS по кружках через лінії) — 🌳.
+connectivity-check	pencil-logic/molekularis	tin	- Звʼязність молекули (BFS по ребрах з кратністю > 0) — 🌳.
+connectivity-check	pencil-logic/tueren	tin	- Звʼязність кімнат BFS-ом крізь відчинені двері — 🌳 (`connectivity-check`).
+connectivity-check	push-slide/push-blox	tin	- Перемога «кожен колір — одна звʼязна компонента» (flood fill) — 🌳.
+connectivity-check	falling-match/sandtrix	bronze	- Перевірка «одноколірна область торкається обох стінок»: BFS/flood fill від пікселів лівої стінки по кольору, щокадру — 🥉 (варто union-find або перевірка лише після змін).
+unit-xp-skills	roguelike/captive	tin	- Ланцюг навичок: наступна відкривається на 9 рівні попередньої; XP витрачаєш сам — 🌳.
+unit-xp-skills	roguelike/dungeon-master	wood	- Навички від вживання: лічильник досвіду на кожну дію й поріг рівня навички — ☘️.
+unit-xp-skills	roguelike/etrian-odyssey	tin	- Дерево навичок з передумовами й очками за рівень — 🌳.
+unit-xp-skills	tactics/final-fantasy-tactics-advance	tin	- Вивчення навички через спорядження за AP — 🌳.
+unit-xp-skills	tactics/hoshigami	tin	- Відданість богові: 100 очок → наступна навичка, бог змінюється в храмі — 🌳.
+unit-xp-skills	roguelike/infra-arcana	wood	- Досвід за відкриття, не за вбивства — ☘️ (одна таблиця «бачено вперше»), але міняє всю стратегію.
+unit-xp-skills	tactics/silent-storm	tin	- Навички, що ростуть від вживання (лічильник на кожну дію) — 🌳.
+conflict-highlight	pencil-logic/building-walk	tin	- Підсвітити саме ту ділянку лінії між двома символами, де сталась суперечність, — 🌳.
+conflict-highlight	pencil-logic/coffee-milk	wood	- Підсвітка забороненої пари біле–чорне ще під час протяжки — ☘️.
+conflict-highlight	pencil-logic/hinge	wood	- Підсвітка блоку цілком із кодом причини (Gt / Lt / Split / Mirror) — ☘️.
+conflict-highlight	pencil-logic/yajisan-kazusan	wood	- Підсвітка порушеної підказки разом з усім її променем — ☘️.
+conflict-highlight	connect-rotate/trans-neuronica	wood	- Підсвітка змішаних кольорів (компонента звʼязності містить різні кольори) — ☘️.
+conflict-highlight	pencil-logic/kin-kon-kan	tin	- Показ траєкторій усіх променів з підсвіткою помилкових — 🌳.
+conflict-highlight	pencil-logic/inkwell-fields	wood	- Двокрокова кнопка Check (спершу «є помилка», потім показ) і автоперевірка при повній дошці — ☘️.
+conflict-highlight	word-number/crosswordle	tin	- Діагностика помилок по стовпцю з текстом-поясненням (5 видів) — 🌳.
+daily-puzzle	board-digital/domino-grove	wood	- Daily з seed = дата, одна спроба, окрема від рекорду статистика — ☘️.
+daily-puzzle	build-sim/a-little-to-the-left	bronze	- Daily: пазл дня як варіація шаблону з фіксованим seed — 🥉.
+daily-puzzle	board-digital/teenyshire	tin	- Щоденний seed з дати + 3 спроби в localStorage + чесне списування спроби (діра з оновленням сторінки як урок) — 🌳.
+daily-puzzle	tower-lanes/isle-of-arrows	tin	- Daily з однаковим seed для всіх — 🌳 (`daily-puzzle`).
+daily-puzzle	word-number/can-of-words	wood	- Seed-и: random / daily з дати / custom 8 hex — ☘️.
+field-size-picker	chess-abstract/breakthrough-loa	wood	- Параметризований розмір поля з автогенерацією стартової розстановки (BT) — ☘️.
+field-size-picker	word-number/cross-clues	wood	- Генерація партії: N + N кодових слів, стос координат лише для розміру N×N — ☘️.
+level-exchange	hidden-deduction/hexcells	tin	- Рівень як текстовий формат (SixCells `.hexcells`) і обмін — 🌳.
+chain-reaction	falling-match/bejeweled	bronze	- Каскад до стабілізації з лічильником кроку і множником — 🥉.
+chain-reaction	falling-match/columns	bronze	- Каскадна гравітація + ланцюг із множником — 🥉.
+chain-reaction	falling-match/drop7	tin	- Каскад з одночасним зникненням і перерахунком після осідання — 🌳.
+chain-reaction	falling-match/cosmo-gang-the-puzzle	tin	- Каскад: зʼїдені привиди → осідання → нові повні ряди — 🌳.
+chain-reaction	falling-match/emeraldia	bronze	- Ланцюг «розбито → падіння → новий удар» — 🥉 (каскад до стабілізації).
+chain-reaction	falling-match/hexa-sort	bronze	- Каскад перетікань до стабілізації з вибором напряму (детермінізм порядку обходу) — 🥉.
+chain-reaction	falling-match/hexic	bronze	- Каскад із падінням на гекс-сітці (зсув стовпців півклітинками) — 🥉.
+chain-reaction	falling-match/klax	bronze	- Каскад після зчищення з бонусом «падаючого Klax» — 🥉 (спільний із Columns/Bejeweled).
+chain-reaction	falling-match/mad-blocker-alpha	tin	- Звʼязні групи 4+ (flood fill) з каскадом після осідання — 🌳.
+chain-reaction	falling-match/mineshaft	bronze	- Каскад «крафт → копання → осідання → новий рецепт» — 🥉.
+chain-reaction	falling-match/money-puzzle-exchanger	bronze	- Ланцюг, де продукт злиття — нова монета у клітині групи, що може злитися далі — 🥉: треба вирішити, де саме зʼявляється старша монета.
+chain-reaction	falling-match/monsters-ate-my-condo	tin	- Ланцюг рівнів металу (3 бронзи → срібло → …) як рекурсивне злиття після кожного збігу — 🌳.
+chain-reaction	falling-match/puzzle-and-dragons	bronze	- Каскад skyfall із підрахунком комбо — 🥉.
+chain-reaction	falling-match/puzzle-link	tin	- Гравітація вгору (дзеркальний `fall`) з каскадом після підйому — 🌳.
+chain-reaction	falling-match/shariki	tin	- Пошук усіх ліній 3+ і каскад «прибрати → упасти → поповнити → знову» — 🌳.
+chain-reaction	falling-match/suika-game	tin	- Ланцюг злиттів через розштовхування — 🌳 (поверх фізики).
+chain-reaction	falling-match/tidalis	bronze	- Падіння після зникнення запускає нові хвилі — каскад — 🥉.
+chain-reaction	falling-match/triple-town	tin	- Злиття групи 3+ у клітині останнього розміщення + каскад вгору по ланцюгу рівнів — 🌳 (flood fill + цикл).
+chain-reaction	falling-match/x2-blocks	tin	- Злиття з усіма однаковими сусідами одразу + підтягування + каскад до стабілізації — 🌳.
+chain-reaction	push-slide/sok7	tin	- Каскад до стабілізації: повторна перевірка без вводу, поки щось зникає — 🌳.
+chain-reaction	dig-gravity/mr-driller	silver	- Ланцюги «впало → склалось 4+ → зникло → щось ще впало» — 🥈 (каскадний цикл до стабілізації).
+movement-animation	push-slide/mr-swop	wood	- Аватар-обмін: кожен крок — swap двох плиток зі стрибком-анімацією; світ як великі пʼятнашки — ☘️.
+movement-animation	push-slide/headlong-hunt	wood	- PuzzleScript-трюк: ковзання як `again`-цикл по одній клітині з анімацією — ☘️.
+player-camera	maze-arcade/pac-man-sequels	wood	- Скрол лабіринту ширшого за екран — `player-camera` на клітинному полі — ☘️.
+player-camera	maze-arcade/tutankham	bronze	- Горизонтальна камера по довгому лабіринту — 🥉.
+floor-types	connect-rotate/oxyd	tin	- Типи підлоги як коефіцієнт тертя (лід, space без тертя, red, inverse) — 🌳.
+floor-types	chess-abstract/jungle	tin	- Тип клітини змінює можливості фігури: вода лише щуру, пастка обнуляє ранг, свій барліг заборонений — 🌳.
+floor-types	roguelike/morphblade	tin	- Зброя = тип клітини під гравцем: одна таблиця «тип → функція атаки» — 🌳 (чистий диспетчер стратегій).
+floor-types	maze-arcade/chips-challenge	silver	- Типи підлоги як **окремий шар** клітини (лід, вода, вогонь, конвеєр) + черевики-«дозволи», що скасовують ефект — 🥈 (два шари поля + інвентар дозволів).
+floor-types	tower-lanes/mega-man-battle-network	silver	- Типи панелей як шар клітини (тріщина → дірка → відновлення за таймером, лід, отрута, трава ×2 від вогню) — 🥈 (таблиця «тип панелі × елемент атаки»).
+permadeath	roguelike/infra-arcana	wood	- Сейв, що видаляється при завантаженні, — ☘️.
+permadeath	roguelike/rogue	wood	- Анти-save-scum: сейв видаляється при завантаженні — ☘️, але показовий приклад рішення дизайну через файл.
+shop-window	falling-match/triple-town	tin	- Зважений рандом предметів з таблиці — ☘️; магазин за монети — 🌳.
+shop-window	push-slide/kitten-kaboodle	tin	- Секретні етапи: крамниця з цінами, слот-машина зі ставкою, «кроти» — по 🌳 за кожну.
+shop-window	dig-gravity/pixel-miner	wood	- Магазин з рівнями апгрейдів, ростом ціни й купівлею ×5 / max — ☘️.
+inventory	dig-gravity/mine-blocks	wood	- Блок → предмет → знову блок (інвентар як «запас клітин») — ☘️.
+inventory	grid-platformer/treasure-island-dizzy	wood	- Інвентар-стос: дія лише з верхнім, перебирання через «поклади й підбери» — ☘️.
+inventory	roguelike/omega	tin	- Інвентар з проміжним слотом «в повітрі» — 🌳 (як не треба: ціна в кроках).
+collect-quota	dig-gravity/joshua-battle-of-jericho	wood	- Квота кількох видів ресурсів, кожен зі своїм лічильником, + умова «і ще 5 жетонів» — ☘️.
+collect-quota	falling-match/zoo-keeper	wood	- Квота по кожному виду з лічильниками й прогресією «квота ↑, час ↓» — ☘️.
+collect-quota	falling-match/zuma	wood	- Квота-бар, після якої спавн зупиняється — ☘️.
+collect-quota	thinky/echochrome	wood	- Відлуння → фінальне відлуння (квота відкриває вихід) — ☘️.
+collect-quota	thinky/isles-of-sea-and-sky	wood	- Зоряні ворота з квотою + глобальний лічильник зірок — ☘️.
+collect-quota	roguelike/myst-7drl	wood	- Квота рун шляху → поява боса — ☘️.
+collect-quota	build-sim/automachef	wood	- Оцінка рівня: обовʼязкова квота + опційні цілі — ☘️.
+collect-quota	dig-gravity/sugar-sugar	wood	- Чашка з квотою і кольоровою умовою + фільтри, що перефарбовують — ☘️.
+collect-quota	grid-platformer/kula-world	wood	- Ключі → вихід як ворота за квотою — ☘️ (повтор `key-and-door`/`collect-quota`).
+move-timer	program-robots/asteroyds	wood	- Таймер планування з примусовою зупинкою — ☘️.
+move-timer	program-robots/mechs-vs-minions	wood	- Драфт під таймером: невзяте роздається випадково — ☘️.
+move-timer	push-slide/atomix	wood	- Hot-seat з таймером ходу на одному пазлі — ☘️.
+move-timer	tactics/dofus	wood	- Таймер ходу, що спалює невитрачені ОД/ОР — ☘️.
+move-timer	tower-lanes/wordefense	wood	- Hardcore: той самий покроковий двіжок під таймером ряду — ☘️.
+move-timer	word-number/word-on-the-street	wood	- Таймер 30 с з частковим результатом: що встигли зрушити — те й рахується — ☘️.
+selection-highlight	falling-match/just-get-10	wood	- Flood fill 4-звʼязної групи однакових і підсвітка — ☘️.
+selection-highlight	pencil-logic/chained-block	wood	- Підсвітка всього ланцюга за кліком — ☘️.
+selection-highlight	pencil-logic/dominosa	wood	- Підсвітка до двох чисел як інструмент дедукції — ☘️.
+teleport	connect-rotate/rytmos	wood	- Портал з продовженням руху в тому ж напрямку — ☘️.
+teleport	grid-platformer/nebulus	wood	- Тунель крізь вежу як телепорт на протилежний бік кільця (+N/2) — ☘️.
+teleport	grid-platformer/starquake	wood	- Телепорти з адресою-словом: таблиця «код → будка» — ☘️.
+teleport	hidden-deduction/stop-thief	wood	- Метро як телепорт між станціями з кінцем ходу — ☘️.
+teleport	thinky/chronescher	wood	- Портал-закладка: одна точка повернення, телепорт на неї — ☘️.
+teleport	roguelike/wizardry	wood	- Телепорт за координатами з загибеллю в камені: перевірка клітини-цілі, «MALOR-калькулятор» для гравця — ☘️.
+teleport	program-robots/swift-playgrounds	tin	- Портали з `isActive`, що код вмикає/вимикає — 🌳.
+move-8dir	maze-arcade/snafu	tin	- Діагональний рух з дозволом перетину навскіс між ланками — 🌳 (перевірка двох діагональних сусідів).
+move-8dir	push-slide/ice-sliding-puzzles	tin	- Діагональний рух і правило проходу крізь кутову щілину — 🌳.
+save-autosave	falling-match/hextris	wood	- Збереження/відновлення повного стану в localStorage — ☘️ (`state-as-data`).
+time-bonus	falling-match/tetris-plus	wood	- Бонус часу з лінійним спадом (20 000 − 100 за ¼ с) — ☘️.
+time-bonus	grid-platformer/crazy-climber	wood	- Бонус, що тане з часом і від кожного удару, + нижня межа — ☘️.
+wrap-edges	board-digital/the-night-cage	wood	- Тор 6×6, атаки й рух крізь край — ☘️.
+wrap-edges	chess-abstract/wraparound-chess	wood	- Тор для ковзних фігур: координата `x mod 8`, кінець ковзання — коли повернувся у старт — ☘️.
+wrap-edges	connect-rotate/pipe-mania	tin	- Тор через отвори на краях — 🌳.
+wrap-edges	dig-gravity/gopher	wood	- Асиметричний край: ховрах переходить через край (тор), фермер — ні — ☘️.
+wrap-edges	falling-match/yoshis-cookie	wood	- Тороїдальний зсув рядка/стовпця — ☘️ (зсув списку з обгортанням).
+wrap-edges	hidden-deduction/minesweeper-dimensions	wood	- Замикання будь-якої осі (тор у 4D) — ☘️.
+wrap-edges	maze-arcade/clu-clu-land	wood	- Тор лише на частині стадій (Purple/Yellow) — ☘️.
+wrap-edges	maze-arcade/motos	wood	- Тор-поле з дірками: перекинути ворога через шов екрана — ☘️ (картка `wrap-edges` є).
+wrap-edges	maze-arcade/ms-pac-man	wood	- Дві пари тунелів: тор лише для певних рядків — ☘️.
+wrap-edges	maze-arcade/snake	wood	- Обгортання як режим (стіна/тор) — ☘️: `wrap` одним прапорцем.
+wrap-edges	program-robots/kara	wood	- Світ-тор — ☘️.
+in-round-upgrades	maze-arcade/bomberman-battle-mode	wood	- Ліміти прокачки персонажа (стелі bombs/fire/speed) — ☘️: дані персонажа керують правилом підбору.
+in-round-upgrades	roguelike/twinfold	wood	- Вибір 1 з 3 апгрейдів на рівні — ☘️.
+in-round-upgrades	build-sim/re4-attache-case	wood	- Апгрейд сітки зі збереженням розкладки — ☘️.
+in-round-upgrades	build-sim/wilmots-warehouse	wood	- Розширення поля апгрейдом (нові ряди сітки) — ☘️.
+import-open-formats	push-slide/rush-hour	wood	- Нотація позиції рядком (36 символів) як формат рівня, обміну і тестів — ☘️.
+import-open-formats	hidden-deduction/hexcells	tin	- Рівень як текстовий формат (SixCells `.hexcells`) і обмін — 🌳.
+import-open-formats	push-slide/sokoban	bronze	- Парсер XSB + RLE з валідацією (ящиків = цілей, один комірник, рівень замкнений стінами — flood fill від комірника) — 🥉.
+import-open-formats	build-sim/game-of-life	bronze	- Парсер/експорт RLE з бібліотекою патернів — 🥉 (формат з повторами, коментарями, перевіркою розміру).
+orientation-state	connect-rotate/khet	tin	- Хід = рух **або** поворот фігури з орієнтацією — 🌳 (`orientation-state` в чистому вигляді).
+orientation-state	falling-match/devil-dice	tin	- Орієнтація кубика: 6 граней, перекочування в 4 напрямки (протилежні грані в сумі 7) — 🌳; чудова вправа на стан сутності.
+orientation-state	grid-platformer/gunbrick	tin	- Перекат з орієнтацією mod 4 і перевірка «яка грань куди дивиться» — 🌳 (масив граней + зсув індексу).
+orientation-state	grid-platformer/kine	bronze	- Орієнтація визначає ефект тієї самої дії — 🥉 (таблиця «орієнтація × дія»).
+orientation-state	push-slide/billy-bumbum	tin	- Куб з орієнтацією: 6 станів «куди дивиться зад», таблиця перекидів для 4 напрямків — 🌳.
+orientation-state	push-slide/bloxorz	tin	- Перекочування бруска: таблиця переходів (орієнтація × напрям → нові клітини й орієнтація) — 🌳 (6 випадків, але треба їх вивести).
+orientation-state	push-slide/bloxpath	tin	- Таблиця перекидів бруска 1×1×2 (3 орієнтації × 4 напрямки) — 🌳.
+orientation-state	push-slide/boxup	wood	- Вхід лише з відкритого боку: перевірка орієнтації всіх коробок цільової клітини — ☘️.
+orientation-state	push-slide/lab-rat	bronze	- Орієнтація куба: які заряди на яких гранях після повороту — 🥉 (`orientation-state`).
+orientation-state	push-slide/pipe-push-paradise	silver	- Орієнтація труби в 3D як (вісь, порти) і перекочування через ребро: таблиця «стан × напрямок → новий стан» — 🥈.
+orientation-state	tactics/neuroshima-hex	tin	- Тайл з орієнтацією: значки на 6 гранях і перерахунок під час повороту — 🌳.
+orientation-state	thinky/tome-tumble-tournament	tin	- Орієнтація кубоїда (6 граней) як стан і перекочування поштовхом — 🌳.
+spawn-points	program-robots/robot-rumble	wood	- Спавн дзеркальними парами + «очищення» клітин спавну — ☘️.
+spawn-points	build-sim/loop-hero	tin	- «Щоденні» спавнери з різними періодами (1/2/3/4 дні, раз на петлю) — 🌳: один таймер днів + розклад клітин.
+spawn-points	roguelike/dungeon-of-the-endless	bronze	- Спавн лише з темних кімнат: гравець малює карту спавну світлом — 🥉 (spawner = функція стану кімнати).
+dungeon-generation	dig-gravity/spelunky	bronze	- Генерація шляху-розвʼязку в сітці 4×4 з типами кімнат 0–3 — 🥉 (декілька рядків коду, гарантована прохідність).
+dungeon-generation	roguelike/rogue	bronze	- Генерація поверху «сітка 3×3 кімнат + коридори + таємні двері» — 🥉 (класичний алгоритм, гарантована звʼязність через сітку).
+dungeon-generation	roguelike/beneath-apple-manor	bronze	- Генерація поверху «N кімнат з дверима» з параметром від гравця — 🥉.
+dungeon-generation	maze-arcade/castle-wolfenstein	gold	- Генерація замку з набору планів кімнат і перевірка, що вихід досяжний, — 🥇.
+dungeon-generation	program-robots/yendor	gold	- Генератор кімнат з коридорами «пʼяним ходом» 85/12/3 % і петлею з імовірністю 70 % — 🥇 (картка `dungeon-generation`).
+dungeon-generation	roguelike/captive	gold	- Генератор баз з одного seed: `(місія − 1)·11 + база` → детермінований ГВЧ → мапа 64×32 за 30 кроків — 🥇.
+dungeon-generation	roguelike/dragon-crystal	gold	- Генерація 30 поверхів, де вихід лише у вертикальній стіні кімнати й не на краю мапи, — 🥇 (`dungeon-generation`).
+dungeon-generation	tactics/steamworld-heist	silver	- Процедурний корабель з кімнат-модулів — 🥈.
+dungeon-generation	roguelike/angband	tin	- Перегенерація рівня на кожних сходах: нова випадкова карта для вибраної глибини — 🌳.
+dungeon-generation	roguelike/sword-of-fargoal	bronze	- Рівень генерується наново при кожному вході (на відміну від Rogue/NetHack, де рівні памʼятаються) — 🥉 разом із генератором.
+inertia-slide	push-slide/atomix	wood	- Ковзання до упору як єдиний хід (цикл «поки вільно — крок») — ☘️.
+inertia-slide	chess-abstract/neutron	wood	- Генератор ходів «ковзання до упору» у 8 напрямків — ☘️ (один цикл на напрям).
+inertia-slide	falling-match/warios-woods	wood	- Удар ногою: обʼєкт ковзає до упору — ☘️.
+inertia-slide	push-slide/gentoo-rescue	tin	- Ковзання до упору кількох фігур із зупинкою об стіну, фігуру й діру — 🌳.
+inertia-slide	push-slide/headlong-hunt	wood	- PuzzleScript-трюк: ковзання як `again`-цикл по одній клітині з анімацією — ☘️.
+inertia-slide	push-slide/ice-sliding-puzzles	wood	- Ковзання до упору з перевіркою стіни/стопу/міни на кожній клітині — ☘️.
+inertia-slide	thinky/one-more-button	wood	- Лід для кнопок-стрілок: ковзання до упору — ☘️.
+inertia-slide	word-number/spellsy	wood	- Штовхач «до упору» з перевіркою меж і зайнятих клітин — ☘️.
+inertia-slide	thinky/i-am-two	tin	- Жовта куля ковзає по тіках, а ввід заблоковано до зупинки — 🌳 (анімація як стан гри).
+inertia-slide	thinky/ice-path	tin	- Ковзання копнутого блока через повтор кроків до упору, перевірка «в русі» в умові перемоги — 🌳.
+inertia-slide	thinky/dr-jelly-and-mr-slime	tin	- Ящик ковзає лише по сліду — 🌳: «лід», який гравець малює сам.
+inertia-slide	push-slide/humbug	tin	- Ковзання до першого жука, падіння з краю, якщо упору нема — 🌳.
+inertia-slide	push-slide/aoc-2023-parabolic-reflector-dish	wood	- Нахил на північ: ковзання до упору в правильному порядку обходу — ☘️.
+theme-select	pencil-logic/logic-bombs	tin	- Теми, включно з 4-кольоровою палітрою «під Game Boy», як перемикач рендера — 🌳.
+level-from-txt	dig-gravity/heartlight	bronze	- Рівень як txt-файл з легендою символів і валідацією («нема героя / виходу / невідомий символ») — 🥉: парсер + зрозумілі помилки.
+level-from-txt	push-slide/kye	wood	- Рівень як текстова мапа 30×20 з символом на тип — ☘️.
+level-from-txt	push-slide/mazezam	tin	- Парсер `.mzm` з метаданими й валідатором рівня (периметр, один вхід/вихід, вільна клітина за входом) — 🌳.
+level-from-txt	push-slide/rush-hour	wood	- Нотація позиції рядком (36 символів) як формат рівня, обміну і тестів — ☘️.
+level-from-txt	push-slide/sokoban	bronze	- Парсер XSB + RLE з валідацією (ящиків = цілей, один комірник, рівень замкнений стінами — flood fill від комірника) — 🥉.
+level-from-txt	hidden-deduction/hexcells	tin	- Рівень як текстовий формат (SixCells `.hexcells`) і обмін — 🌳.
+spawn-random-cell	falling-match/lines-98	wood	- Спавн N куль у випадкові вільні клітини з превʼю кольорів наперед — ☘️.
+spawn-random-cell	maze-arcade/snake	tin	- Спавн їжі у вільну клітину, коли змійка займає 90 % поля — 🌳: вибір зі списку вільних замість «кидати, доки не влучиш».
+spawn-random-cell	tower-lanes/random-dice	wood	- Призов у випадкову вільну клітину з ціною, що росте на 10 — ☘️.
+spawn-random-cell	board-digital/dicevaders	tin	- Сітка, що росте (Build Tile), спавн на випадковий вільний тайл — 🌳.
+swipe-gestures	word-number/gridwordy	wood	- Циклічний зсув ряду/стовпця свайпом — ☘️.
+swipe-gestures	word-number/gridwordy	tin	- Розрізнення жестів «шлях» і «свайп-зсув» на тач-екрані — 🌳.
+no-moves-left	board-digital/hey-thats-my-fish	wood	- Гравець без ходів вибуває, а гра йде далі — ☘️.
+no-moves-left	chess-abstract/ataxx	tin	- Пас лише за відсутності ходів + кінець гри за двома умовами (поле повне / фігур 0) — 🌳.
+no-moves-left	chess-abstract/dvonn	wood	- Підрахунок наприкінці і пас лише без ходів (гра до повного виснаження обох) — ☘️.
+no-moves-left	chess-abstract/gonnect	wood	- Без пасу: повний генератор легальних ходів, і «нема ходу» = поразка — ☘️ поверх рушія го.
+no-moves-left	chess-abstract/lasca	tin	- Обовʼязкове взяття + перевірка «нема ходу» за верхніми фігурами — 🌳.
+no-moves-left	chess-abstract/reversi	tin	- Пас і кінець гри за «обидва без ходів» — 🌳.
+no-moves-left	falling-match/2048	wood	- Перевірка «нема ходів»: повне поле + нема рівних сусідів — ☘️.
+no-moves-left	falling-match/2248	wood	- Перевірка «нема ходів» (є хоч одна пара рівних 8-сусідів) — ☘️.
+no-moves-left	falling-match/just-get-10	wood	- Перевірка «нема ходів» (нема пари однакових сусідів) — ☘️.
+all-on-targets	push-slide/a-directionless-cycle	wood	- Ціль «усі кола накриті» з лічильником у HUD — ☘️.
+all-on-targets	push-slide/automaticbox	wood	- Перевірка «усі на своїх цілях» після кожної події — ☘️.
+all-on-targets	push-slide/gentoo-rescue	wood	- Типізовані цілі: колір пінгвіна = колір кола, морж — у воду — ☘️.
+all-on-targets	push-slide/room-to-grow	wood	- Sokoban-ціль «усі вазони в лунках» — ☘️ (картка `all-on-targets`).
+all-on-targets	push-slide/scalebox	wood	- Перевірка перемоги «ціль заповнена ящиком точно того розміру» — ☘️.
+all-on-targets	push-slide/sokosolitaire	wood	- Карта як ящик зі станом (масть, лице) і перевірка цілі за властивістю — ☘️.
+all-on-targets	thinky/i-am-two	wood	- Ціль не зупиняє ковзання: перемога, лише коли куля зупинилась на цілі — ☘️.
+all-on-targets	thinky/soliquid	wood	- Перемога «тіло точно = контур»: усі клітини на цілях і всі цілі покриті — ☘️.
+line-of-sight-attack	tactics/summoner-wars	wood	- Дальня атака по прямій ≤ 3 клітин з перевіркою порожніх проміжних — ☘️.
+line-of-sight-attack	thinky/assassinvisible	tin	- Вартові з лінією погляду до першої стіни — 🌳 (картка `line-of-sight-attack`).
+line-of-sight-attack	program-robots/tower-defense-program-the-fight	bronze	- Лінія видимості з барʼєрами й висотою на сітці — 🥉.
+unique-puzzle-generation	board-digital/chocolate-fix	gold	- Генерація завдання з єдиним розвʼязком і мінімальним набором уривків — 🥇.
+unique-puzzle-generation	board-digital/code-master	gold	- Генератор рівнів з єдиним розвʼязком при обовʼязковому використанні всіх токенів — 🥇.
+unique-puzzle-generation	board-digital/iq-puzzler-pro	gold	- Генератор задач: зняти з повного розвʼязку стільки фігур, щоб розвʼязок лишився єдиним (перевірка через розвʼязувач) — 🥇.
+unique-puzzle-generation	connect-rotate/infinity-loop	crown	- Генерація: випадкове кістякове дерево на сітці (Prim/DFS) → розкласти плитки → перемішати поворотами — 🥈; з гарантією **єдиного** розвʼязку — 👑 (картка `unique-puzzle-generation`).
+unique-puzzle-generation	connect-rotate/lyne	crown	- Генератор щоденних пазлів з єдиним розвʼязком — 👑 (картка `unique-puzzle-generation`).
+unique-puzzle-generation	falling-match/tetravex	gold	- Генерація з **єдиним** розвʼязком (перевірка солвером, перегенерація) — 🥇.
+unique-puzzle-generation	hidden-deduction/14-minesweeper-variants	gold	- Генератор без вгадувань під довільне правило (пошук розвʼязку SAT/перебором малої дошки 8×8, перевірка єдиності) — 🥇.
+unique-puzzle-generation	hidden-deduction/alien-cartographer	crown	- Розвʼязувач/генератор челенджів з єдиним розвʼязком (CSP із двома змінними на клітину) — 👑.
+unique-puzzle-generation	hidden-deduction/battleship	crown	- Пазл Bimaru: лічильники рядів + «не торкатися навіть діагонально» + генератор з унікальним розвʼязком — 🥈 (розвʼязувач) / 👑 (генератор, NP-повна задача).
+unique-puzzle-generation	hidden-deduction/mimic-logic	gold	- Генератор пазлів з **єдиним** розвʼязком під обрані правила брехні — 🥇.
+unique-puzzle-generation	pencil-logic/cake-table	crown	- Генератор: випадкова 3-кольорова розмальовка → вибір підказок до єдиного розвʼязку — 👑.
+unique-puzzle-generation	pencil-logic/dosun-fuwari	gold	- Генератор: розбиття на області + розстановка, що «осіла», + перевірка єдиності — 🥇.
+unique-puzzle-generation	pencil-logic/fill-a-pix	gold	- Генератор з малюнка: підказки з бітмапу, прибирати зайві, доки розвʼязок єдиний (Aggressive generation) — 🥇.
+unique-puzzle-generation	pencil-logic/fillomino	crown	- Солвер (межі, домени, «замкнені» клітини) + генератор з єдиністю розвʼязку й прихованими областями — 🥇/👑.
+unique-puzzle-generation	pencil-logic/goishi-hiroi	gold	- Генератор: випадковий «обхід», що кладе камені в точках поворотів, потім перевірка єдиності — 🥇.
+unique-puzzle-generation	pencil-logic/heyawake	crown	- Генератор з унікальним розвʼязком і NP-повнотою (Holzer, Ruepp 2007) — 👑.
+unique-puzzle-generation	pencil-logic/hidato	gold	- Генератор: випадковий гамільтонів шлях на масці + мінімізація даних з перевіркою єдиності — 🥇 (NP-повна задача, див. статтю nearly42).
+unique-puzzle-generation	pencil-logic/hinge	crown	- Генератор з єдиним розвʼязком — 👑.
+unique-puzzle-generation	pencil-logic/hitori	crown	- Генератор: латинський квадрат → вибрати чорні з умовами → заповнити дублями → перевірити унікальність — 👑.
+unique-puzzle-generation	pencil-logic/hitori-ribashi	crown	- Генератор: випадкова партія, де кожен хід захоплює, потім лишити частину чисел з перевіркою єдиності — 👑.
+unique-puzzle-generation	pencil-logic/kaitoramma	silver	- Генератор з єдиним розвʼязком: обрати лінії → розкидати кружки → прибирати зайві, перевіряючи перебором — 🥈.
+unique-puzzle-generation	pencil-logic/kakuro	crown	- Генератор: спершу заповнити білу сітку цифрами без повторів, потім обчислити суми й перевірити єдиність розвʼязку — 👑 (картка `unique-puzzle-generation`), окремо 🥈 генерація форми сітки (симетрична, прогони ≥2).
+unique-puzzle-generation	pencil-logic/kenken	crown	- Генератор: випадковий латинський квадрат → випадкове розбиття на клітки → вибір операцій → перевірка єдиності розвʼязку — 👑.
+unique-puzzle-generation	pencil-logic/knossos	crown	- Генератор: випадкове розбиття на поліоміно → числа в одну клітинку кожної → перевірка єдиності — 👑.
+unique-puzzle-generation	pencil-logic/kuromasu	crown	- Розвʼязувач (інтервали + точки розрізу білих) — 🥇; генератор з унікальним розвʼязком (Kölker 2012: NP-повнота) — 👑.
+unique-puzzle-generation	pencil-logic/light-up	crown	- Генератор із параметрами % стін і симетрії + перевірка унікальності — 👑; лише симетрична розстановка стін — 🌳.
+unique-puzzle-generation	pencil-logic/lits	crown	- Генератор з унікальним розвʼязком (NP-повна задача, Biro, Schmidt 2017) — 👑.
+unique-puzzle-generation	pencil-logic/masyu	crown	- Солвер: поширення локальних дедукцій + глобальна заборона малих циклів + бектрекінг — 🥇; генератор з гарантією єдиності — 👑.
+unique-puzzle-generation	pencil-logic/nonogram	crown	- Картинка → пазл: генерація підказок з піксель-арту + перевірка унікальності — 👑.
+unique-puzzle-generation	pencil-logic/nurikabe	crown	- Генератор з унікальним розвʼязком — 👑.
+unique-puzzle-generation	pencil-logic/palisade	gold	- Генератор з гарантією єдиності й довільним K — 🥇.
+unique-puzzle-generation	pencil-logic/rondoku	gold	- Генератор пазлів з єдиним розвʼязком для довільного графа кілець — 🥇 (картка `unique-puzzle-generation`).
+unique-puzzle-generation	pencil-logic/sherlock	gold	- Генератор: випадкова розстановка → набір підказок до єдиності → прибрати зайві — 🥇.
+unique-puzzle-generation	pencil-logic/shikaku	crown	- Генератор: випадково розрізати поле на прямокутники → поставити числа → перевірити унікальність; плюс Expansion factor — 👑.
+unique-puzzle-generation	pencil-logic/shinro	silver	- Генератор: розкидати 12 лунок → порахувати числа → додавати стрілки, доки розвʼязок не стане єдиним — 🥈; еволюційна генерація «цікавих» пазлів (стаття Оранчака, лише назва) — 👑.
+unique-puzzle-generation	pencil-logic/signpost	gold	- Генератор: випадковий гамільтонів шлях з напрямками + мінімізація даних номерів з перевіркою унікальності — 🥇.
+unique-puzzle-generation	pencil-logic/skyscrapers	crown	- Генератор з неповними підказками й єдиним розвʼязком (видаляти підказки, доки розвʼязок єдиний) — 👑.
+unique-puzzle-generation	pencil-logic/slant	gold	- Генератор: випадковий ліс діагоналей → усі числа → мінімізація з перевіркою єдиності — 🥇.
+unique-puzzle-generation	pencil-logic/slitherlink	crown	- Генерація: випадкова петля → підказки → прибирання до єдиного розвʼязку — 👑.
+unique-puzzle-generation	pencil-logic/star-battle	crown	- Генератор областей (розбити сітку на n звʼязних шматків) + розстановка зірок + перевірка унікальності — 👑.
+unique-puzzle-generation	pencil-logic/takuzu	crown	- Генератор з єдиним розвʼязком і перемикачем «унікальні рядки» — 👑.
+unique-puzzle-generation	pencil-logic/tapa	crown	- Генератор: випадкова звʼязна стіна без 2×2 → підказки в білих клітинках → прибирання до унікальності — 👑.
+unique-puzzle-generation	pencil-logic/tenner-grid	crown	- Генератор з єдиним розвʼязком: рядки-перестановки з умовою «не торкаються» → суми → прибирати задані з перевіркою єдиності — 👑 (`unique-puzzle-generation`).
+unique-puzzle-generation	pencil-logic/tentai-show	gold	- Генератор: випадкове ростання симетричних областей з насінин до покриття + перевірка єдиності — 🥇; задача NP-повна (Friedman 2002) — 👑 як дослідження.
+unique-puzzle-generation	pencil-logic/tents	gold	- Генератор: розставити пари, порахувати лічильники, перевірити єдиність розвʼязувачем — 🥇.
+unique-puzzle-generation	pencil-logic/tilepaint	crown	- Генератор: силует → нарізка на плитки → підказки → перевірка єдиності — 👑.
+unique-puzzle-generation	pencil-logic/tracks	gold	- Генератор: випадковий шлях A→B → числа → перевірка унікальності розвʼязувачем — 🥇.
+unique-puzzle-generation	pencil-logic/trilogik	crown	- Генератор з єдиним розвʼязком і мінімумом заданих — 👑 (`unique-puzzle-generation`).
+unique-puzzle-generation	pencil-logic/undead	gold	- Генератор: випадкові дзеркала + випадкова розстановка → підказки → перевірка єдиності — 🥇.
+unique-puzzle-generation	pencil-logic/usowan	crown	- Генератор, де брехун не очевидний, з єдиним розвʼязком — 👑.
+unique-puzzle-generation	pencil-logic/yajilin	crown	- Генератор (гамільтонів цикл на частині сітки + чорні + підказки + унікальність) — 👑.
+unique-puzzle-generation	pencil-logic/zebra-puzzle	gold	- Генератор: випадкова розстановка → додавати підказки, доки розвʼязок єдиний → прибирати зайві — 🥇.
+unique-puzzle-generation	word-number/crossmath	gold	- Генератор: випадкова правильна сітка рівнянь → прибрати клітини → перевірити унікальність розвʼязку — 🥇.
+unique-puzzle-generation	word-number/nansuke	gold	- Генератор з унікальним розвʼязком: вибір чисел так, щоб перетини однозначно фіксували розміщення — 🥇.
+unique-puzzle-generation	word-number/sumplete	bronze	- Генератор: випадкова маска → цілі; гарантувати єдиність розвʼязку перебором — 🥉 (n ≤ 5) / 🥇 (n = 9 з відсіченням).
+unique-puzzle-generation	word-number/sumplete	gold	- Генератор: випадкова маска → цілі; гарантувати єдиність розвʼязку перебором — 🥉 (n ≤ 5) / 🥇 (n = 9 з відсіченням).
+ai-minimax	board-digital/battle-sheep	gold	- AI: розгалуження = стоси × (висота − 1) × 6; minimax/MCTS з оцінкою «гекси, куди дістануться лише мої стоси» — 🥇.
+ai-minimax	board-digital/pentomino	gold	- Minimax/альфа-бета з кешем позицій (бітборд 64 біти + маска набору 12 біт) — 🥇.
+ai-minimax	board-digital/surakarta	gold	- AI-мінімакс з оцінкою «фігури на перетинах контурів» — 🥇.
+ai-minimax	chess-abstract/abalone	gold	- AI minimax з оцінкою «центр + згуртованість + вибулі» — 🥇 (велике розгалуження: десятки групових ходів).
+ai-minimax	chess-abstract/ataxx	gold	- AI: жадібний «максимум перефарбованих» — 🥉; minimax з альфа-бета на 24 ходи з фігури — 🥇 (розгалуження велике, оцінка = різниця фігур).
+ai-minimax	chess-abstract/barca	bronze	- AI: minimax з оцінкою «водопої + налякані тварини суперника + темп»; великі розгалуження на 10×10 — 🥉.
+ai-minimax	chess-abstract/boop	gold	- AI minimax з оцінкою «пари в лінію» і близькості до краю — 🥇 (поле маленьке, але бупання сильно міняє позицію).
+ai-minimax	chess-abstract/breakthrough-loa	gold	- AI для Breakthrough (minimax/alpha-beta з оцінкою «просування + захист») — 🥇; розвʼязання 5×5 перебором — 👑 (?).
+ai-minimax	chess-abstract/checkers	gold	- AI minimax з обовʼязковим взяттям (мало гілок у тактичних позиціях) — 🥇; піддавки — той самий AI з перевернутою оцінкою — 🌳.
+ai-minimax	chess-abstract/diaballik	gold	- AI: alpha-beta по «макроходах» з оцінкою відстані мʼяча до краю — 🥇.
+ai-minimax	chess-abstract/dobutsu-shogi	silver	- Minimax з таблицею транспозицій і детектором повторень на 3×4 — 🥈.
+ai-minimax	chess-abstract/domineering	silver	- Alpha-beta на 6×6–8×8 з транспозиційною таблицею — 🥈.
+ai-minimax	chess-abstract/dvonn	gold	- AI: розгалуження падає з кожним ходом — minimax з оцінкою «контроль висот + близькість до DVONN» — 🥇.
+ai-minimax	chess-abstract/epaminondas	gold	- AI: великий фактор розгалуження (28 каменів × 4 лінії × довжини) — minimax з відсіканням — 🥇.
+ai-minimax	chess-abstract/fanorona	gold	- AI minimax на 9×5 з дуже рясними взяттями на старті — 🥇.
+ai-minimax	chess-abstract/gipf	gold	- AI minimax: оцінка «запас + GIPF-фішки + контроль центру»; ходів лише ~42 (24 точки × 1–2 напрямки) — 🥇.
+ai-minimax	chess-abstract/gobblet	gold	- Повний розвʼязувач Gobblers 3×3 / AI minimax для 4×4 зі стеками — 🥈 / 🥇.
+ai-minimax	chess-abstract/halma-chinese-checkers	gold	- AI: жадібний «сума відстаней до цілі» — 🥉; minimax для двох — 🥇; 3–6 гравців (max-n / paranoid) — 👑.
+ai-minimax	chess-abstract/jungle	silver	- AI minimax для невеликої дошки 7×9 — 🥈.
+ai-minimax	chess-abstract/kamisado	gold	- AI minimax: дуже мале розгалуження (лише 1 вежа на хід) → глибокий перебір на 15+ ходів — 🥇 (і розвʼязок «перший виграє за 17 ходів»).
+ai-minimax	chess-abstract/konane	gold	- Minimax / alpha-beta на 6×6–8×8: мало ходів, глибоке дерево — 🥇.
+ai-minimax	chess-abstract/lasca	gold	- AI minimax: оцінка колон (хто нагорі, скільки полонених під ворогом) — 🥇.
+ai-minimax	chess-abstract/line-games	gold	- Minimax для 3×3 з повним перебором і таблицею симетрій — 🥉; Connect Four з alpha-beta + bitboard + таблиця транспозицій — 🥇.
+ai-minimax	chess-abstract/martian-chess	gold	- AI minimax з оцінкою «очки + ризик Double Whammy» (фігура, що щойно взяла, може одразу бити твою) — 🥇.
+ai-minimax	chess-abstract/neutron	bronze	- Minimax / alpha-beta з оцінкою «куди може дійти нейтрон» — 🥉.
+ai-minimax	chess-abstract/nine-mens-morris	gold	- AI minimax з фазами й літанням — 🥇; повний розвʼязок ретроградним аналізом бази ендшпілів — 👑.
+ai-minimax	chess-abstract/octi	gold	- AI alpha-beta для 6×7: розгалуження ~31 (2–101), складність 10^28 станів / 10^37 дерево — 🥇.
+ai-minimax	chess-abstract/onitama	gold	- AI minimax: розгалуження мале (≤ 2 карти × 5 фігур × 4 вектори = 40), повна інформація — 🥇 класичний «перший серйозний» minimax з альфа-бета.
+ai-minimax	chess-abstract/oware	silver	- AI minimax з α-β: дерево маленьке, оцінка = різниця комор — 🥈.
+ai-minimax	chess-abstract/paper-soccer	gold	- AI: жадібний «найкоротший шлях до воріт» (слабкий — ігнорує відскоки) → minimax по ходах-ламаних з оцінкою відстані й мобільності — 🥇.
+ai-minimax	chess-abstract/pente	gold	- AI: пошук загроз (four / open three / загроза взяттям) + alpha-beta — 🥇.
+ai-minimax	chess-abstract/ploy	gold	- AI minimax: повороти помітно збільшують галуження (до 7 повертань на фігуру у вільному варіанті), оцінка «загрози Командиру» — 🥇.
+ai-minimax	chess-abstract/quixo	gold	- AI: розвʼязати 5×5 ретроградним аналізом (3^25 станів з симетріями й бітмасками) — 👑 (?) — або minimax з альфа-бета для гри — 🥇.
+ai-minimax	chess-abstract/quoridor	gold	- AI: жадібний «крок по найкоротшому шляху» — 🥉; minimax з оцінкою `dist(суперник) − dist(я)` і генерацією ~130 стін — 🥇.
+ai-minimax	chess-abstract/reversi	gold	- AI: жадібний «максимум перевернутих» — 🥉 (і програє слабкій людині, бо віддає кути); таблиця вартості клітин (кути +, X-клітини −) — 🥉; minimax/альфа-бета з мобільністю — 🥇; ідеальний ендшпіль на 10–14 порожніх — 👑.
+ai-minimax	chess-abstract/santorini	bronze	- AI minimax з оцінкою «висота робітників + доступні підйоми» на 5×5 — 🥉.
+ai-minimax	chess-abstract/shobu	gold	- Minimax / alpha-beta для гри з малим полем, але великим розгалуженням пар рухів — 🥇.
+ai-minimax	chess-abstract/squadro	bronze	- AI: alpha-beta з оцінкою «сума лишку шляху / швидкість» — 🥉; аналіз «цугцвангу», коли кожен хід підставляє фішку, — 🥉.
+ai-minimax	chess-abstract/tak	gold	- AI: великий фактор розгалуження через розклади стосів; minimax з оцінкою «довжина дороги» — 🥇.
+ai-minimax	chess-abstract/three-musketeers	bronze	- Minimax / alpha-beta для обох сторін; оцінка — «розкиданість» мушкетерів і число сусідніх ворогів — 🥉.
+ai-minimax	chess-abstract/togyzkumalak	silver	- AI minimax: широке дерево (9 ходів), оцінка = різниця казанів + цінність туза — 🥈; турнірний рушій — 🥇.
+ai-minimax	chess-abstract/tzaar	gold	- AI: minimax з оцінкою «баланс типів × висоти, загроза останній фішці типу»; гілкування велике на старті — 🥇.
+ai-minimax	connect-rotate/khet	gold	- AI: minimax з оцінкою «наскільки фараон під загрозою» — 🥇 (генерація ходів + симуляція променя).
+ai-minimax	connect-rotate/trax	gold	- AI на minimax для Trax — 🥇 (велике розгалуження, каскад ускладнює оцінку).
+ai-minimax	program-robots/codingame-great-escape	silver	- Бот 1v1: minimax з alpha-beta, оцінка «різниця довжин шляху + запас стін» — 🥈.
+respawn	program-robots/roborally	wood	- Архів-маркер + відродження з напрямом на вибір — ☘️.
+respawn	push-slide/adventures-of-lolo	tin	- Respawn relocation: ворог повертається на точку старту, а блок на ній його знищує або переносить — 🌳.
+respawn	grid-platformer/jet-set-willy	tin	- Відродження на вході в кімнату + перевірка «чи не вічна смерть» (цикл) — 🌳.
+respawn	thinky/drod-the-second-sky	tin	- Конструкт: смерть як стан із таймером відродження, скасованим зачисткою кімнати — 🌳.
+respawn	dig-gravity/gussun-oyoyo	tin	- Ворог Gacha-kun, що ламає блоки, як «гумка» для гравця — ☘️; замурований ворог випадає з респавну — 🌳.
+combo-multiplier	falling-match/hatris	wood	- 5 однакових поспіль на верху стосу → зникнення + серія ×2 — ☘️.
+combo-multiplier	grid-platformer/mappy	wood	- Пари предметів з множником ×2…×6 — ☘️.
+combo-multiplier	hidden-deduction/venom-sweep	wood	- Комбо: множник `min(1 + streak // 5, 4)` і скидання на помилці — ☘️.
+combo-multiplier	maze-arcade/rally-x	wood	- Серія очок прапорців зі спец-множником ×2 і скиданням при смерті — ☘️.
+combo-multiplier	tactics/starvaders	wood	- Комбо-множник bounty ×1 → ×3 → ×5 за серію вбивств — ☘️.
+combo-multiplier	word-number/puzzlejuice	wood	- Комбо-множник з таймером бездіяльності — ☘️.
+combo-multiplier	falling-match/block-blast	tin	- Стрік і множник за кілька ліній, `popup-text` — 🌳.
+field-scaling	pencil-logic/hidden-oxygen	tin	- Зум і панорама великої сітки — 🌳 (`field-scaling`).
+field-scaling	pencil-logic/tapa-sink	tin	- Камера з панорамуванням і зумом; швидкість панорамування залежить від масштабу — 🌳.
+field-scaling	pencil-logic/zerko	bronze	- Зум і панорама великого поля колесом чи щипком — 🥉 (`field-scaling`).
+simultaneous-versus	board-digital/avenue	bronze	- Одночасні ходи багатьох гравців з однією картою (синхронізація «усі підтвердили») — 🥉; онлайн — 🥇.
+simultaneous-versus	board-digital/fits	wood	- Одночасні ходи кількох гравців з однією картою — ☘️.
+simultaneous-versus	chess-abstract/entropy	silver	- Одночасні дві партії зі спільним випадковим потоком (Abstract Play) — 🥈.
+simultaneous-versus	hidden-deduction/minesweeper-together	wood	- Однаковий сід → однакове поле кожному гравцеві, плюс однакова стартова клітина — ☘️.
+simultaneous-versus	falling-match/money-puzzle-exchanger	tin	- Versus з нічиєю та особливим правилом нічиєї проти CPU — 🌳.
+dig-terrain	build-sim/core-keeper	wood	- Тайлова мапа «стіна або підлога» + копання з міцністю й тиром інструмента — ☘️.
+dig-terrain	dig-gravity/liero	tin	- Піксельний рельєф з трьома матеріалами (земля / камінь / тло) і копання-жест — 🌳.
+dig-terrain	dig-gravity/mine-blocks	tin	- Копання утриманням із часом, що залежить від пари «блок × інструмент» — 🌳.
+dig-terrain	dig-gravity/mine-bombers	tin	- Сила копання як характеристика (базова + куплена назавжди + знайдена на рівень) і міцність клітини — 🌳.
+unit-tests	build-sim/ulam-warburton-automaton	wood	- Перевірка симуляції проти формули u(n) = 4·3^(wt(n−1)−1) як unit-тест — ☘️ (bit_count і порівняння послідовностей).
+unit-tests	build-sim/greenberg-hastings	bronze	- Тест смуги: формула θ < (2ρ+1)⌊(ρ+1)/2⌋ проти симуляції — 🥉 (unit-test теорії).
+unit-tests	build-sim/cyclic-cellular-automaton	bronze	- Перевірка тесту смуги: формула θ < (2ρ+1)ρ проти симуляції — 🥉 (unit-test теорії).
+unit-tests	build-sim/abelian-sandpile	tin	- Тест абелевості: три порядки (синхронно / стек / черга) дають однаковий фінал і однакові лічильники осипань — 🌳 (property-test).
+deck-draw	tower-lanes/marvel-snap	wood	- Рука з лімітом 7, добір 1/хід, колода 12 без мулігану — ☘️.
+deck-draw	board-digital/arboretum	wood	- Відкриті скиди кожного гравця й добір з будь-якого — ☘️; підсвітка шляхів карти під курсором — 🌳.
+deck-draw	board-digital/flamme-rouge	tin	- Колода з рециклом: тягни 4, грай 1, решту в низ відкритими, зіграна — з гри, перетасування лише відкритих — 🌳.
+deck-draw	tactics/children-of-zodiarcs	tin	- Добір як дія, що коштує хід, і «умовний добір» за символом — 🌳.
+deck-draw	tactics/metal-gear-acid	tin	- Колода, рука 6, добір 2 за хід, перетасування зі штрафом +10 — 🌳.
+action-points	board-digital/torres	wood	- Очки дій як бюджет: 5 дій, ціни 2/1/1/1/0, перетворення дій на очки — ☘️.
+action-points	tactics/fallout-classic-combat	wood	- AP від стату + ціни дій і інвентаря в AP — ☘️.
+action-points	tactics/jagged-alliance-2	tin	- AP-пул з ціною кожної дії і частковим переносом на наступний хід — 🌳.
+action-points	tactics/demonschool	tin	- Спільний пул AP з наростаючою ціною (1, 2, 3… для того самого персонажа) — 🌳, але дуже змінює рішення.
+action-points	tactics/laser-squad	wood	- Відсоткові ціни дій від стартових AP — ☘️.
+action-points	tactics/shadowrun-returns	wood	- AP з трьома зброями без витрат на зміну і платною перезарядкою — ☘️.
+action-points	tactics/valkyrie-profile-covenant-of-the-plume	wood	- AP: +10 за хід, очікування — ×2 — ☘️.
+action-points	tactics/heroquest-space-hulk	bronze	- Очки дій з різною ціною дій (вперед 1, назад 2, поворот 1) + орієнтація фігури — 🥉.
+lane-grid	tower-lanes/plants-vs-zombies	bronze	- Смугова модель: кожен зомбі й снаряд знають свій ряд, колізії лише в межах ряду — 🥉 (просте поле, багато сутностей).
+lane-grid	tower-lanes/monster-train	bronze	- Вертикальні смуги з підйомом ворогів після кожного ходу — 🥉 (стан = список поверхів, черга юнітів).
+lane-grid	tower-lanes/calculords	tin	- Смуговий бій двох сторін: рух, зустріч, відкидання, атака бази — 🌳.
+lane-grid	tower-lanes/cross-blitz	wood	- Автобій по смугах: перший у стовпці отримує удар, порожня смуга — удар по герою — ☘️.
+lane-grid	tower-lanes/callers-bane	wood	- Атака по ряду в першу ціль, інакше ідол цього ряду — ☘️.
+lane-grid	tower-lanes/plants-vs-zombies-heroes	wood	- Смуги з типами + місткість (2 на смугу, 1 Team-Up, вода лише Amphibious) як правило легальності ходу — ☘️.
+boss-fight	chess-abstract/below-the-crown	wood	- Невразлива фігура Dark Square і бос, що зникає без атаки — ☘️ кожна.
+boss-fight	tower-lanes/random-dice	tin	- Бос Knight перетворює кубики, Silence вимикає — 🌳 (ефект на поле гравця).
+boss-fight	push-slide/kitten-kaboodle	bronze	- Бос з обміном бомбами й правилом «у кого менше на кінець» — 🥉.
+boss-fight	word-number/beyond-words	bronze	- Бос як декоратор правил раунду (інверсія, ліміт довжини, перемішування) — 🥉.
+crumbling-floor	grid-platformer/manic-miner	wood	- Підлога, що кришиться по стадіях, поки на ній стоїш — ☘️ (лічильник на клітині).
+crumbling-floor	dig-gravity/steamworld-dig	wood	- Крихка земля, що валиться під гравцем і ворогами — ☘️.
+crumbling-floor	grid-platformer/booty	wood	- Підлога, що зникає, і люк — ☘️ кожна.
+crumbling-floor	thinky/void-stranger	tin	- Скло, що руйнується після сходження, і наслідок «вороги не пройдуть слідом» — 🌳.
+solution-metrics	program-robots/elevator-saga	wood	- Метрики: ковзне середнє й максимум очікування, пропускна здатність, лічильник переміщень — ☘️.
+solution-metrics	program-robots/7-billion-humans	tin	- Метрики size/speed з окремими бейджами — 🌳.
+solution-metrics	program-robots/human-resource-machine	tin	- Метрики size/speed і цілі начальника — 🌳.
+solution-metrics	program-robots/opus-magnum	tin	- Три метрики + гістограма розподілу розвʼязків — 🌳 (дані) / 🥉 (з графіком).
+cell-shade-toggle	pencil-logic/nurikabe	wood	- Перемикання стану клітинки ліва/права кнопка (фарба/крапка) — ☘️.
+hand-of-tiles	board-digital/beacon-patrol	wood	- Рука, скидання = безкоштовний крок, обмін раз за хід, соло-«hold» однієї плитки — ☘️.
+hand-of-tiles	word-number/babble-royale	wood	- Таймер надходження плиток лише при вільному слоті + Rack Refill за порожню руку — ☘️.
+hand-of-tiles	word-number/scrabble	tin	- Мішок і рука: тягнення до 7, обмін лише за ≥ 7 у мішку, кінцевий перерахунок рук — 🌳.
+hand-of-tiles	board-digital/uptown	tin	- Варіант на двох: дві незалежні руки, вичерпання кольору — 🌳.
+deck-builder	tower-lanes/gwent	bronze	- Конструктор колоди з лімітом провізії — 🥉.
+deck-builder	tower-lanes/elder-scrolls-legends	tin	- Збір колоди: 50–70, ≤ 3 копії, Unique ×1, атрибути класу — валідація колоди 🌳.
+deck-builder	chess-abstract/knightmare-chess	tin	- Збирання колоди з бюджетом очок, унікальними картами й гандикапом — 🌳.
+deck-builder	tactics/undaunted-normandy	tin	- Дек-білдинг як тактика: bolster, hunker down, туман війни засмічує колоду — 🌳.
+step-run-speed	build-sim/the-king-is-watching	wood	- Пауза + ×3 з однаковою логікою на всіх швидкостях (фіксований тік) — ☘️.
+step-run-speed	build-sim/sleeper-cells	wood	- Слайдер швидкості з тим самим кроком симуляції — ☘️.
+cellular-automaton-rule	build-sim/game-of-life	wood	- Крок B3/S23 з подвійним буфером і сусідами на торі — ☘️ (класика першої лаби; пастка — оновлення на місці).
+cellular-automaton-rule	build-sim/brians-brain-seeds	wood	- Brain: третій стан + «не рахується в сусідах» — ☘️ (масив int замість bool).
+cellular-automaton-rule	build-sim/cyclic-cellular-automaton	wood	- Базовий CCA (1D-сусідство, θ = 1) з випадковим стартом — ☘️ (той самий двіжок, що Life, але `(k+1) % n`).
+cellular-automaton-rule	build-sim/critters-block-ca	tin	- Таблиця блокових правил 16 → 16 і пресети Critters / Tron / BBM / пісок — 🌳.
+connected-placement	board-digital/arboretum	wood	- Валідатор викладання на необмеженій сітці (словник координат, ортогональне сусідство) — ☘️.
+connected-placement	board-digital/blue-lagoon	wood	- Легальність ходу двома правилами (море будь-де у фазі 1 vs лише сусіди у фазі 2) і заборона села в морі — ☘️.
+meta-unlocks	dig-gravity/dig-dig-boom	wood	- Сітковий інвентар (предмети різної форми?) — 🥈; мета-відкриття між забігами — ☘️.
+meta-unlocks	roguelike/sol-cesto	tin	- Метапрогрес «віддай золото зараз — отримай відкриття потім» — 🌳.
+retaliation	tactics/heroes-of-might-and-magic-3	tin	- Контратака раз на раунд і винятки (2, ∞, «без відповіді») — 🌳.
+retaliation	tactics/master-of-monsters	tin	- Контратака лише тією самою категорією зброї (ближня / дальня) — 🌳.
+retaliation	tactics/front-mission	tin	- Відповідна атака лише зброєю підхожої дальності; ракети без відповіді — 🌳.
+multiple-endings	push-slide/hermitage	wood	- Дві кінцівки за однією ціллю (рак чи смарагд) — ☘️.
+multiple-endings	roguelike/achronal-dungeon	wood	- Кінцівка за тим, який сусід цілі відкритий (зі сходу, згори/знизу, жоден) — ☘️.
+multiple-endings	tactics/valkyrie-profile-covenant-of-the-plume	wood	- Перо Долі: стан «сильний, але приречений» з перманентною загибеллю і передачею вміння лідеру — 🌳; лічильник використань → кінцівка — ☘️.
+irregular-regions	pencil-logic/heyawake	tin	- Модель кімнат із ребер (товсті межі → id регіонів через flood fill) — 🌳.
+knockback	tactics/dragon-quest-wars	wood	- Відштовхування на 1 клітину з перевіркою, чи вільно позаду — ☘️.
+knockback	tactics/auro	tin	- Бій лише поштовхом: bump на 1 гекс + оглушення на хід, смерть — тільки від клітини — 🌳 (мінімальна механіка, глибина з поля).
+knockback	thinky/triga	tin	- Відштовхування сусідів і скидання з краю дошки — 🌳.
+rule-discovery	thinky/linelith	silver	- Дизайн «навчального» пазла, що однозначно відкриває правило — 🥈.
+rule-discovery	thinky/0player	gold	- Пазл-гра без коду: правила записати так, щоб їх можна було вивести з картинки, — 🥇 як дизайн-завдання.
+flip-screen-rooms	grid-platformer/jet-set-willy	bronze	- Граф кімнат, перехід краєм екрана зі збереженням позиції — 🥉.
+flip-screen-rooms	grid-platformer/montezumas-revenge	bronze	- Флікскрін-мапа кімнат 9×N зі станом кожної кімнати — 🥉.
+run-meta-carry	roguelike/azure-dreams	tin	- Скидання рівня героя + союзники, що зберігають рівень, — простий і сильний мета-цикл — 🌳.
+run-meta-carry	roguelike/quasimorph	tin	- Екстракція: інвентар місії відокремлено від складу; евакуація переносить, смерть обнуляє — 🌳 (два інвентарі й одна транзакція).
+wildcard-tile	connect-rotate/atomino	wood	- Джокер, що набуває валентності за кількістю сусідів із вільними руками — ☘️.
+wildcard-tile	falling-match/magical-drop	wood	- Спец-кульки: зірка (знищити колір), райдуга (джокер) — ☘️ кожна.
+wildcard-tile	falling-match/soldam	wood	- Clear Soldam як «джокер-край» з одноразовим вжитком — ☘️.
+wildcard-tile	falling-match/pokemon-trozei	tin	- Ditto-джокер, що замикає кілька видів одразу, і Jammer, що збігається лише з Ditto — 🌳.
+hit-chance	roguelike/doomrl	tin	- Шанс влучання 3d6 проти точності з модифікаторами відстані й тактики — 🌳 (дзвоноподібний розподіл замість рівномірного).
+hit-chance	tactics/xcom	tin	- Шанс влучання як сума модифікаторів з розкладкою в UI — 🌳.
+hit-chance	tactics/wildermyth	tin	- Формула влучання: кусково-лінійна від різниці атаки й захисту — 🌳.
+hit-chance	tactics/robosport	silver	- Модель влучання: відстань, кут у секторі 180° / 90°, постави обох, укриття і випадковий фактор — 🥈.
+tile-bag-draw	chess-abstract/entropy	wood	- Мішок з відомим складом і лічильник кольорів, що лишились — ☘️.
+tile-bag-draw	word-number/duplicate-scrabble	wood	- Reliquat: після ходу лишаються невикористані літери, добір до 7 — ☘️.
+tile-bag-draw	word-number/mathable	tin	- Мішок з таблицею розподілу, рука 7, обмін — 🌳 (повторює Scrabble).
+tile-bag-draw	word-number/babble-royale	tin	- Особистий мішок з покупкою «наступної голосної» (змінює розподіл подальших витягів) — 🌳.
+connected-group-pop	falling-match/baku-baku-animal	tin	- Flood fill групи їжі від клітини тварини — 🌳.
+connected-group-pop	falling-match/blocksum	tin	- Поріг групи = значення плитки: BFS по однакових числах, порівняння розміру з N, «1» ніколи не зникає — 🌳.
+connected-group-pop	falling-match/puyo-puyo	tin	- Пошук звʼязаної групи одного кольору (flood fill, 4-сусідство) — 🌳.
+connected-group-pop	falling-match/magical-beat	wood	- Пошук групи 3+ по сторонах — ☘️.
+tiebreak-chain	board-digital/new-york-1901	wood	- Тай-брейк ланцюгом (висота легендарного → кількість золотих → спільна) — ☘️.
+tiebreak-chain	tactics/dungeon-dice-monsters	wood	- Тайбрейк, коли підземелля не зʼєдналось (LP → призвано → рівні) — ☘️.
+tiebreak-chain	board-digital/samurai	tin	- Фінальний підрахунок: лідери каст + ланцюг тай-брейків (фігури не-своїх каст → усі → спільна) — 🌳.
+damage-preview	roguelike/ring-of-pain	tin	- Прогноз відповіді ворога перед атакою (симуляція бою без застосування) — 🌳.
+damage-preview	tactics/wargroove	tin	- Детермінований прогноз шкоди з контратакою — 🌳.
+damage-preview	roguelike/myth-bearer	tin	- Прогноз бою при наведенні для обох сторін, добивальний удар без відповіді — 🌳.
+damage-preview	tactics/fire-emblem	bronze	- Прогноз бою (детермінована формула шкоди + шанси) до натискання «Attack» — 🥉.
+metric-histograms	program-robots/opus-magnum	bronze	- Три метрики + гістограма розподілу розвʼязків — 🌳 (дані) / 🥉 (з графіком).
+metric-histograms	program-robots/kaizen-a-factory-story	bronze	- Три метрики + гістограма розвʼязків групи — 🌳 (дані) / 🥉 (з графіком).
+metric-histograms	program-robots/hexahedra	tin	- Три метрики й гістограми результатів гравців — 🌳.
+metric-histograms	program-robots/abi-dos	tin	- Гістограми лідерборду з персентилем рішення — 🌳.
+speed-control	tower-lanes/defenders-quest	wood	- Швидкість 1/4–16× і накази на паузі — ☘️ (масштаб тіку).
+speed-control	hidden-deduction/minesweeper-sonar	wood	- Глобальна швидкість 0.5–3× і fast-forward утриманням для real-time циклу — ☘️.
+speed-control	program-robots/robot-odyssey	tin	- Швидкість симуляції від паузи до 200× — 🌳.
+territory-capture	build-sim/settlers-2	bronze	- Кордон як обʼєднання радіусів військових будівель, захоплення будівлі змінює власника вузлів — 🥉.
+territory-capture	maze-arcade/tron-light-cycles	silver	- Захоплення території: замкнути контур і залити область, яка не містить ворогів/яка відрізана від «зовні» — 🥈 (flood fill з кількома власниками).
+cover-system	tactics/mario-rabbids-kingdom-battle	wood	- Три рівні шансу за типом укриття і напрямком пострілу (прямий / фланг) — ☘️.
+cover-system	tactics/steamworld-heist	tin	- Руйноване укриття з HP, яке поглинає кулю — 🌳.
+cover-system	roguelike/doomrl	bronze	- Укриття (Jupiter Hell): лінія від стрільця до цілі через клітину укриття — 🥉.
+cover-system	tactics/xcom	silver	- Укриття на ребрах клітин + фланг (чи перетинає лінія від стрільця ребро укриття) — 🥈: геометрія ребер на сітці.
+day-night-cycle	tower-lanes/thronefall	wood	- Цикл день/ніч як машина станів фаз — ☘️.
+day-night-cycle	tactics/battle-for-wesnoth	wood	- Цикл дня/ночі з alignment як глобальний модифікатор шкоди — ☘️.
+day-night-cycle	grid-platformer/knight-lore	tin	- Цикл день/ніч, що змінює форму героя й відношення ворогів до нього — 🌳.
+day-night-cycle	tactics/master-of-monsters	wood	- Світогляд × час доби: множник атаки за фазою, що крутиться щоходу — ☘️.
+friendly-fire	build-sim/boom-beach	wood	- Friendly fire від області удару — ☘️.
+friendly-fire	maze-arcade/wizard-of-wor	tin	- Дружній вогонь з очками за суперника в кооп-грі — 🌳.
+friendly-fire	tactics/space-crusade	tin	- Плазмова гармата: промінь до стіни, що бʼє всіх, своїх теж — 🌳.
+friendly-fire	tactics/laser-squad	tin	- Черга між двома точками, що влучає в усіх на лінії (дружній вогонь) — 🌳 (Bresenham).
+hand-limit	hidden-deduction/necrosweeper	tin	- Рука з N слотами: переповнення знищує нову зброю — 🌳.
+leader-death-lose	tactics/wargroove	wood	- Командир-король на полі з поразкою при загибелі — ☘️.
+leader-death-lose	tactics/chaos-battle-of-wizards	wood	- Смерть лідера знищує всю його армію — ☘️.
+adjacency-buff	build-sim/offworld-trading-company	wood	- Бонус сусідства на гексах зі спадною віддачею (+50/+25/+10 %, межа +100 %) — ☘️ (осьові координати гекса й 6 сусідів).
+adjacency-buff	build-sim/before-we-leave	wood	- Бонуси сусідства на гексах: таблиця «тип → (тип сусіда, ±%)» і перерахунок при кожному розміщенні — ☘️; тултіп «можливий / активний» — 🌳.
+adjacency-buff	build-sim/mule	wood	- EOS + Learning Curve: бонус за однотипного сусіда й за кожні 3 однотипні ділянки — ☘️ (підрахунок сусідів).
+adjacency-buff	build-sim/backpack-hero	bronze	- Діаграма сусідства ★ (предмет підсилює клітини навколо себе, обертається разом із ним) — 🥉.
+camera-orbit	push-slide/landflip	bronze	- Камера-орбіта й зум навколо 3D-поля — 🥉.
+camera-orbit	thinky/echochrome	bronze	- Камера-орбіта навколо 3D-сітки й ортографічна проєкція клітин на екран — 🥉.
+camera-orbit	thinky/english-country-tune	bronze	- Обертальна камера навколо 3D-сітки — 🥉 (рендер, не логіка).
+cell-coloring	word-number/the-stupefying-sweater	wood	- Рендер «літера невидима, якщо колір вишивки = колір тла» + клік, що перебирає 4 кольори — ☘️.
+deterministic-combat	roguelike/magic-tower	wood	- Формула бою `ceil(HP/(ATK−DEF))` раундів × `(mATK−DEF)` — детермінований бій з прогнозом — ☘️ (одна чиста функція, ідеальна для unit-тестів).
+deterministic-combat	roguelike/tactical-nexus	wood	- Детермінований бій ATK−DEF з прогнозом втрат на іконці — ☘️.
+deterministic-combat	roguelike/vapormancer	tin	- Детермінований бій «удари до смерті» з формулою й превʼю шкоди до бою — 🌳 (`hp-damage` + чиста функція).
+edge-walls	connect-rotate/lasergoose	tin	- Стіни на ребрах замість клітин (4 біти на клітину, перевірка з обох боків) — 🌳.
+edge-walls	hidden-deduction/das-magische-labyrinth	tin	- Стіни на **ребрах** між клітинами, а не в клітинах: модель `walls[(cell, dir)]`, перевірка переходу — 🌳.
+edge-walls	chess-abstract/quoridor	bronze	- Стіни на **ребрах** клітин (окремий масив горизонтальних/вертикальних пазів + перевірка перетину в точці) — 🥉.
+edge-walls	board-digital/flash-point-fire-rescue	bronze	- Стіни на ребрах з HP 0/1/2 і двері з трьома станами: граф сусідства змінюється під час гри — 🥉.
+no-adjacent-check	pencil-logic/hitori	wood	- Заборона сусідства зафарбованих — ☘️; спільна механіка з Yajilin і Star Battle (там — 8-сусідство).
+no-adjacent-check	pencil-logic/star-battle	wood	- 8-сусідство «не торкаються» — ☘️ (картка `+no-adjacent-check`, слот 8).
+no-adjacent-check	pencil-logic/context	wood	- Заборона дотику зафарбованих + BFS звʼязності білих — ☘️ + 🌳 (повтор з Hitori).
+no-adjacent-check	pencil-logic/heyawake	wood	- Заборона сусідства чорних + звʼязність білих — ☘️ + 🌳 (спільний «двигун» Hitori, Kurodoko, Heyawake).

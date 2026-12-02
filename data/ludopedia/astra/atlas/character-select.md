@@ -1,8 +1,8 @@
 ---
 id: character-select
-written: template
+written: hand
 kind: catalog
-name_ua: "Вибір персонажа / загону"
+name_ua: Вибір персонажа / загону
 zone: interface/menus
 games: 143
 coin: wood
@@ -11,27 +11,28 @@ coin_seen: {}
 # Вибір персонажа / загону
 
 ## Суть
-Вікно перед грою, де обирають героя чи склад загону, і вибір змінює гру: у героїв різні параметри чи вміння. Інший вигляд без впливу на гру — «Вибір аватару».
+Перед партією гравець обирає героя або загін, і від вибору залежить, що він зможе робити в грі. Передайте зі списку вибору до моделі партії самого героя з його правилами: дозволеними картами, особливою дією чи властивістю атаки. Перевірити вибір можна на одній стартовій позиції, зігравши її двома різними героями.
 
 ## Як це буває
-| Вісь | Значення в іграх | Гра для кожного значення |
+| Вісь | Значення | Ігри |
 |---|---|---|
-| Які дані показано і що можна зробити з цього екрана | три маги (наступний відкривається після повного забігу попереднім), стартова колода (альтернативні · вибір чарівника · 8 базових персонажів | `board-digital/moonsigil-atlas` · `falling-match/tricky-towers` · `maze-arcade/crazy-arcade-bnb` |
+| З якого набору вибирають | з кількох запропонованих карток з можливістю оновити пропозицію · трьох членів екіпажу з восьми · одну з шести ролей за вибором або випадково | `tower-lanes/hearthstone-battlegrounds` · `tower-lanes/cobalt-core` · `board-digital/forbidden-island` |
+| Що змінюється під час партії | класи карт, дозволених у колоді · порядок кольорів каменів, які потрапляють суперникові · кількість плиток, які можна укріпити однією дією | `tower-lanes/plants-vs-zombies-heroes` · `falling-match/super-puzzle-fighter-ii-turbo` · `board-digital/forbidden-island` |
 
-У каталозі слотів немає. Для обговорення можна взяти вісь «які дані показано і що можна зробити з цього екрана».
+Слотів у каталозі немає. Для заявки покажіть наслідок вибору в самій партії: двом героям запропонуйте ту саму дію та зіставте доступність або результат.
 
 ## Приклади
-1. **Moonsigil Atlas** (`board-digital/moonsigil-atlas`) — Character-select: три маги (наступний відкривається після повного забігу попереднім), стартова колода (альтернативні — з рівнем майстерності), рівень Eclipse. [Джерело](<https://store.steampowered.com/app/3284290/Moonsigil_Atlas/>)
-2. **Tricky Towers** (`falling-match/tricky-towers`) — Character-select — вибір чарівника (+ DLC Indie Friends, Spirit Animals) і набору цеглин (Gem, Galaxy, Holographic, Candy). [Джерело](<https://store.steampowered.com/app/437920/>)
-3. **Crazy Arcade BnB (Bomb and Bubbles)** (`maze-arcade/crazy-arcade-bnb`) — Character-select — 8 базових персонажів (Dao, Dizni, Ethen, Uni, Mos, Kephi, Marid, Bazzi) + Random (може випасти Lodumani чи Santa Claus). [Джерело](<https://en.wikipedia.org/wiki/Crazy_Arcade>)
-4. **The Bazaar** (`tower-lanes/the-bazaar`) — Character-select — герой (Vanessa, Pygmalien, Dooley, Mak, Stelle, Jules, Karnok, The Dragons) і стартовий предмет/бонус. [Джерело](<https://loadlastsave.substack.com/p/the-bazaar-review>)
-5. **Riftforce** · **Для першого прототипу** (`tower-lanes/riftforce`) — 10 призивачів, 1 прибрано, по 1 випадковому, решта 7 по черзі до 4 у кожного. [Джерело](<https://rulespal.com/riftforce/rulebook>)
+1. **Hearthstone Battlegrounds · знайомий приклад** (`tower-lanes/hearthstone-battlegrounds`) — У вікні видно картки героїв з їхніми здібностями, а пропозицію можна оновити. Обрана здібність може бути активною або пасивною у фазі найму, а деякі здібності спрацьовують перед боєм. [Джерело](<https://hearthstone.blizzard.com/en-us/news/23156373/introducing-hearthstone-battlegrounds>)
+2. **Cobalt Core** (`tower-lanes/cobalt-core`) — Гравець набирає трьох із восьми членів екіпажу й окремо обирає корабель. Кожен член екіпажу додає свої карти до спільної колоди. [Джерело](<https://store.steampowered.com/app/2179850/Cobalt_Core>)
+3. **Plants vs. Zombies Heroes** (`tower-lanes/plants-vs-zombies-heroes`) — Кожен герой належить до двох класів. У колоду з сорока карт можна включати лише карти цих класів, отже вибір обмежує ще й підготовку до матчу. [Джерело](<https://en.wikipedia.org/wiki/Plants_vs._Zombies_Heroes>)
+4. **Super Puzzle Fighter II Turbo · незвичний приклад** (`falling-match/super-puzzle-fighter-ii-turbo`) — Обраний боєць визначає розкладку кольорів каменів, які полетять на поле суперника. Оскільки малюнок постійний, опонент може заздалегідь залишити місце під знайомі кольори. [Джерело](<https://en.wikipedia.org/wiki/Super_Puzzle_Fighter_II_Turbo>)
+5. **Forbidden Island · для першого прототипу** (`board-digital/forbidden-island`) — Візьміть для вибору дві ролі: інженера, який укріплює дві плитки за дію, і посильного, який може передати карту скарбу на відстані. Поставте учасників на різні плитки й перевірте, що саме посильному доступна передача карти. [Джерело](<https://en.wikipedia.org/wiki/Forbidden_Island_(game)>)
 
 ## Ціна
-Каталог — ☘️. Окремої оцінки, однозначно прив’язаної до цієї механіки, у вибірці не знайдено.
+Каталог — ☘️. Окремої монетки за екран вибору з передаванням героя до партії у файлах не знайдено. У Bombergirl 🥈 стосується чотирьох ролей із двома вміннями кожна, у Monster Train 🥉 охоплює змішування карт двох кланів та місця для поліпшень.
 
 ## Сусіди
-`avatar-picker` — Скін чи вигляд гравця без впливу на гру.
+`avatar-picker` визначає зовнішність. Для вибору персонажа потрібна відмінність, яку можна побачити в дозволених діях або їхніх наслідках. Вибір складності змінює умови випробування для вже обраного героя.
 
 ## Непевне
-—
+У Forbidden Island точні стартові плитки ролей позначені як спогад. Відмінності інженера й посильного підтверджено окремими правилами дій.

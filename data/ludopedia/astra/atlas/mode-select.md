@@ -1,37 +1,41 @@
 ---
 id: mode-select
-written: template
+written: hand
 kind: catalog
-name_ua: "Вибір режиму чи складності"
+name_ua: Вибір режиму чи складності
 zone: interface/menus
-games: 205
+games: 204
 coin: wood
 coin_seen: {}
 ---
 # Вибір режиму чи складності
 
 ## Суть
-Екран-список варіантів перед грою: класика / на час / нескінченний / versus, легко–важко. Що змінює кожен варіант, платять його картки («Рівні складності», правила режиму); кілька налаштувань на одному екрані — «Налаштування партії».
+Перед партією гравець обирає набір правил або рівень складності. Дайте варіантам зрозумілі назви й передайте вибране значення в нову партію. Якщо є окремі списки режимів і складності, збережіть обидва значення. Перевірте два послідовні запуски з різними варіантами, щоб у другій грі випадково не залишилися правила першої.
 
 ## Як це буває
-| Вісь | Значення в іграх | Гра для кожного значення |
+| Вісь | Значення | Ігри |
 |---|---|---|
-| Які дані показано і що можна зробити з цього екрана | Skin-select — вибір відкритого скіна (Single Skin; Skin Edit — порядок скінів) · Game A (обраний рівень 0–9, рівень сталий), Game B (рівень росте кожні 10 петель, дві бонус-гри),… · місії рослин/зомбі | `falling-match/lumines` · `connect-rotate/loopz` · `tower-lanes/plants-vs-zombies-heroes` |
+| Де гравець робить вибір | просто в головному меню · після вибору міста · через перемикач між сторінками сайту | `chess-abstract/really-bad-chess` · `connect-rotate/mini-metro` · `word-number/mathler` |
+| Що позначають пункти списку | щоденне завдання або тренування · набір рівнів для одного-двох або для компанії до чотирьох · окремі групи режимів Classic, Relax, Focus і Adventurous | `word-number/quordle` · `thinky/death-squared` · `falling-match/tetris-effect` |
+| Чи потрібен попередній результат | для Extreme потрібно виконати умову міста · Vault відкривається після кампанії | `connect-rotate/mini-metro` · `thinky/death-squared` |
 
-У каталозі слотів немає. Для обговорення можна взяти вісь «які дані показано і що можна зробити з цього екрана».
+Слотів у каталозі немає. Задайте для кожного пункту назву, набір правил, який він запускає, і за потреби умову доступу.
 
 ## Приклади
-1. **Lumines (Люмінес)** (`falling-match/lumines`) — Skin-select — вибір відкритого скіна (Single Skin; Skin Edit — порядок скінів). [Джерело](<https://en.wikipedia.org/wiki/Lumines:_Puzzle_Fusion>)
-2. **Loopz** (`connect-rotate/loopz`) — Mode-select: Game A (обраний рівень 0–9, рівень сталий), Game B (рівень росте кожні 10 петель, дві бонус-гри), Game C (50 пазл-екранів). [Джерело](<https://en.wikipedia.org/wiki/Loopz>)
-3. **Plants vs. Zombies Heroes** (`tower-lanes/plants-vs-zombies-heroes`) — Main-menu → mode-select: місії рослин/зомбі (кампанія), multiplayer (casual, ranked), Today's Challenge (щоденний), Random Battle. [Джерело](<https://en.wikipedia.org/wiki/Plants_vs._Zombies_Heroes>)
-4. **Bookworm Adventures** (`word-number/bookworm-adventures`) — Mode-select: міні-ігри (3 в оригіналі, 6 у Vol. 2) — вгадати таємне слово / скласти якомога більше слів. [Джерело](<https://en.wikipedia.org/wiki/Bookworm_Adventures>)
-5. **Minesweeper Infinite** · **Для першого прототипу** (`hidden-deduction/minesweeper-infinite`) — Mode-select: Endless (за замовчуванням), Blitz, Time Trial, Survival, Classic. [Джерело](<https://store.steampowered.com/app/2842090/>)
+1. **Tetris Effect · знайомий приклад** (`falling-match/tetris-effect`) — У списку Effect Modes режим Sprint належить до групи Classic, а Chill Marathon — до Relax. У Journey є окремий вибір складності, від якого залежить потрібна кількість ліній: 30 у Beginner, 36 у Normal і 48 в Expert. [Джерело](<https://tetris.wiki/Tetris_Effect>)
+2. **Mini Metro · знайомий приклад** (`connect-rotate/mini-metro`) — Гравець спочатку обирає місто, а потім один із режимів Normal, Extreme, Endless або Creative. У Normal переповнення станції може закінчити партію, а в Endless цієї небезпеки немає. [Джерело](<https://en.wikipedia.org/wiki/Mini_Metro_(video_game)>)
+3. **Sandtrix · незвичний приклад** (`falling-match/sandtrix`) — Після Play гравець вибирає Endless, High Score або Clear 40, а вже потім бачить окремий список складності. Тому ліміт у три хвилини задає вибір High Score, а вужче й швидше поле — вибір Medium або Hard. [Джерело](<https://msky-dev.itch.io/sandtrix>)
+4. **Death Squared · незвичний приклад** (`thinky/death-squared`) — Story пропонує 80 рівнів для одного чи двох гравців, а Party — 40 рівнів для компанії до чотирьох. Окремий пункт Vault відкриває складніші задачі після завершення кампанії. [Джерело](<https://store.steampowered.com/app/471810/Death_Squared/>)
+5. **Mathler · для першого прототипу** (`word-number/mathler`) — Зробіть перемикач Easy, Normal, Hard і Extreme, у якому кожен пункт відкриває сторінку відповідної складності. Для перевірки перейдіть з Easy на Hard і звірте назву відкритої сторінки з вибором. [Джерело](<https://www.mathler.com/>)
 
 ## Ціна
-Каталог — ☘️. Окремої оцінки, однозначно прив’язаної до цієї механіки, у вибірці не знайдено.
+Каталог — ☘️. Окремої ціни за список і передавання вибору у гру серед оцінок корпусу не знайдено.
+
+**Варіанти правил.** Sandtrix оцінює звуження поля з прискоренням у ☘️, а режим Custom із параметрами симуляції — у 🌳. Це ціни за дію обраних правил.
 
 ## Сусіди
-`difficulty-levels` — Перед грою обираєш одну з щонайменше трьох складностей (сапер Beginner–Expert, швидкість 1–9 у Snake), і вона справді міняє гру: розмір поля, кількість мін чи ворогів, швидкість, силу AI-суперника.
+`main-menu` веде також до довідки, налаштувань чи виходу. `match-setup` дозволяє разом налаштувати кілька властивостей партії. У списку вибору режиму досить однієї дії, що задає варіант гри.
 
 ## Непевне
-—
+Для Mathler підтверджено назви сторінок. Точної довжини виразу в кожному варіанті файл гри не вказує.

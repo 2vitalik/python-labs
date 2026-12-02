@@ -1,0 +1,454 @@
+тег	гра	секція для читання	уривок із гри
++magnet-block	grid-platformer/quadrax	entities	Кам'яний блок — штовхається; падає, якщо нема опори; на нього залазять
++polyomino-push	push-slide/the-golem	proposals	`+card:grow-on-tile`, `+card:shrink-on-tile`, `+card:undo-last-push`, `+card:mechanic-per-zone` — див. «Мапа на каталог»
++pull-to-front	tower-lanes/darkest-dungeon	course	Шеренга як список: рух, knockback і pull як серії сусідніх обмінів; труп як «заглушка» в списку
++push-goal-to-target	thinky/push-the-cat-with-wasd	essence	Мета — загнати кота на ціль (або ціль на кота)
++spirit-power-card	board-digital/dragon-castle	catalog_map	Спільна сила на партію, оплачена ресурсом
++random-scoring-cards	board-digital/isle-of-skye	proposals	`+ui:price-tags` — ціна над тайлом · `+ui:scoring-schedule` — таблиця «плитка × раунд»
++one-shot-action-cards	board-digital/new-york-1901	entities	Картка дії — раз за гру; невикористана = 1 очко
++research-buy-cards	board-digital/terraforming-mars-board	controls	Фаза дослідження — вибір 0–4 карт з 4 (купівля по 3 M€)
++discard-marker	board-digital/isle-of-skye	entities	Ширма — за нею таємно ставиться ціна й маркер скидання
++card-reroll	falling-match/drop-duchy	entities	Картка — додає будівлю чи пасив у колоду
++faction-decks	tactics/summoner-wars	ui	`character-select` (цифрова версія): вибір фракції
++card-upgrade-by-use	tower-lanes/ironclad-tactics	proposals	`+card:comeback-ap` · `+card:card-expiry` — див. «Мапа на каталог»
++card-market	tower-lanes/artifact	proposals	`+card:combat-arrows` · `+card:initiative-pass` — див. «Мапа на каталог»
++superpower-cards	tower-lanes/plants-vs-zombies-heroes	course	Редактор колоди з обмеженнями (40 карт, ≤4 копії, класи героя)
++wild-card	tower-lanes/schotten-totten	course	Ранній захват із доказом: перебрати всі доповнення суперника з невидимих карт (повна колода − викладені на столі) і перевірити, що жодне не бʼє —  (комбінаторний перебір; з wild-картами і Mud — )
++reserved-cells	board-digital/terraforming-mars-board	essence	Ядро — двигун виробництва з карт проєктів (гроші, сталь, титан, рослини, енергія, тепло), а на карті — гексова сітка з бонусами клітин і сусідськими правилами: океан платить сусідам, місто рахує сусідні озеленення, озеленення тягнеться до своїх тайлів
++movement-cap-terrain	board-digital/flamme-rouge	proposals	`+card:slipstream-pack` · `+card:exhaustion-junk-card` · `+card:movement-cap-terrain` — див. «Мапа на каталог»
++largest-region-award	board-digital/planet-blue-orange	proposals	`+card:polyhedron-surface-grid` · `+card:largest-region-award` · `+card:award-schedule` — див. «Мапа на каталог»
++blind-tile-pool	board-digital/galaxy-trucker	catalog_map	Спільна купа закритих плиток, бери по одній
++revisit-resets-cell	chess-abstract/chessarama	catalog_map	Повторний візит скасовує позначку клітини
++launch-cell	connect-rotate/the-machines-garden	catalog_map	Клітина-запуск
++move-inhibitor-cell	connect-rotate/the-machines-garden	catalog_map	Клітина-гальмо руху
++shared-tile-quadrants	connect-rotate/pipeline-capstone	features	`hotseat` для 2–4; для 2–3 гравців частину місць закривають оверлеї ринку
++shared-border-cell	connect-rotate/solas-128	catalog_map	Спільна клітина двох рівнів
++expanding-wall	dig-gravity/emerald-mine	course	Магічна стіна як цикл перетворень камінь → смарагд → алмаз → камінь
++tile-mining-hold	dig-gravity/mine-blocks	controls	Ліва кнопка утриманням — копати блок / бити істоту; права — поставити блок із вибраного слота хотбару; права утриманням — вжити/зʼїсти
++edge-dot-match	falling-match/dissembler	catalog_map	Кольорові точки на сторонах плиток мають збігтися
++no-hint-tile	hidden-deduction/rock-paper-sweeper	catalog_map	Відкрита плитка без числа (?)
++cylinder-grid	pencil-logic/stencil-revamped	proposals	`+card:symbol-language-rules`, `+card:multi-grid-set`, `+card:folder-dialogue-tree`, `+card:folder-hint-system` — див. мапу
++checkpoint-cell	pencil-logic/counterfill	course	Шлях рівно з n кроків між двома клітинами з обовʼязковими клітинами — пошук з поверненням і відсіканням за відстанню
++unknown-cell-values	pencil-logic/domino-lockpicking-company	entities	Клітина `?` — значення виводять із сум рядка й стовпця
++edge-tick-clue	pencil-logic/counterfill	course	Шлях рівно з n кроків між двома клітинами з обовʼязковими клітинами — пошук з поверненням і відсіканням за відстанню
++velocity-wrap	program-robots/advent-of-code-grids	field	Топології: прямокутник з краєм-виходом (2024 D6), тор (2024 D14), нерегулярна мапа з обгортанням (2022 D22 ч.1) і розгорткою куба (ч.2), рекурсивні вкладені сітки (2019 D24 ч.2), вузька шахта ширини 7 (2022 D17)
++edge-io-pins	program-robots/kohctpyktop	entities	Клітина n-кремнію — проводить сигнал до сусідніх клітин n-типу
++resolution-floor	program-robots/fractal-factory		
++redirect-arrow-cell	push-slide/jetstream	catalog_map	Клітина-стрілка задає напрям руху
++bridge-box	push-slide/colorboration	catalog_map	Ящик стає шматком підлоги для іншого персонажа
++freeze-tile	push-slide/sokochess	catalog_map	Плитка заморожує фігуру
++repeat-tile	push-slide/e9uations	entities	Плитка повтору — символ на ній можна використати знову; червона зникає після першого споживання
++wallclock-mana	roguelike/jacobs-matrix	course	Реальний час у покроковій грі: мана за годинником, дедлайн = довжина треку, смерть = −15 с
++hyperbolic-grid	roguelike/hyperrogue	catalog_map	Гіперболічна сітка {7,3} як граф
++boarding-capture	tactics/wooden-ships-and-iron-men	course	Двогексова фігура: поворот навколо носа, корма замітає сусідній гекс
++cell-melee-pool	tactics/dreamblade	course	Пул кубиків = сума Power у клітині + ручний розподіл шкоди між ворогами
++terrain-unit-classes	tactics/massive-assault	course	Захоплення країни: «нема ворогів у зоні + твій юніт на столиці»
++objective-tiles	tactics/undaunted-normandy	field	Шари: тайл-місцевість → маркер контролю (бік «розвідано» / «під контролем») → маркери цілі, точки появи, ціль міномета → фішки юнітів
++bonus-maps	tactics/bahamut-lagoon		
++conductive-tile	thinky/0player		
++wall-rebuild	tower-lanes/castle-panic	entities	Castle-карта — Archer/Knight/Swordsman (колір або «Any Color»), Hero (колір, будь-яке з трьох кілець), Barbarian, Brick, Mortar, Nice Shot, Missing, Drive Him Back!, Tar, Fortify Wall, Scavenge, Draw 2
++status-tile	word-number/word-rpg-battlers	course	Шкода з довжини слова (поріг ≥3, бонус 8–10) і таблиця ваги літер
++backward-movers	board-digital/camel-up		
++rotate-no-flip	board-digital/happy-home	controls	Цифрова версія: клік по карті в кільці (підсвічено досяжні й ті, що вміщаються) → drag плитки в кімнату → поворот (без дзеркала) → підтвердити
++parameter-step-bonus	board-digital/terraforming-mars-board	entities	Глобальний параметр: температура — крок = +1 TR; на окремих поділках бонус (тепло-виробництво; океан при 0 °C)
++ship-transport	build-sim/settlers-2	ui	`custom-window` розподілу товарів (`+window:distribution-window`): частки шести товарів по споживачах; окремо — пріоритет інструментів і пріоритет транспорту
++auto-move	chess-abstract/pokemon-duel	essence	Хід — вивести фігуру з лави через свій вхід або пройти однією фігурою до MP кроків маршрутами поля; мета — поставити фігуру на ціль суперника
++twin-sync-move	chess-abstract/chessarama	catalog_map	Один хід рухає дві фігури синхронно
++flip-reveal-move	chess-abstract/banqi	catalog_map	Відкрити закриту фігуру як хід
++random-router	connect-rotate/freshly-frosted	catalog_map	Випадковий вихід
++forced-move-stream	connect-rotate/feed-all-monsters	essence	Ядро — розподіл ресурсів: працівники відрізняються довжиною ходу і порцією (довгий хід + мала порція проти короткого ходу + великої порції), лінії не можна перекривати, а місцевість змінює ціну кроку чи запас їжі
++fall-speed-setting	falling-match/drop-duchy	course	Падіння тетроміно з резервом, трьома наступними й затримкою фіксації —  (класика, але повна)
++transport-by-ticket	hidden-deduction/fury-of-dracula		
++split-move-points	hidden-deduction/top-secret-spies	course	Кільцевий трек і розподіл очок руху між багатьма фігурами
++ramp-direction-piece	program-robots/turing-tumble	controls	Фізично: повісити деталь на кілочок (рампи — оборотні, напрям обираєш, вішаючи); задати початковий стан біта; натиснути кнопку старту; не торкатись до зупинки
++relative-jump	program-robots/tis-100	entities	Переходи — стрибок на мітку (за умовою ACC = 0, ≠ 0, > 0, < 0) або відносний на N рядків
++no-free-fall-rule	program-robots/turing-tumble	rules	кулька має одразу потрапити на наступну деталь — вільне падіння заборонене
++skip-idle-steps	program-robots/infinite-turtles	course	Пропуск «порожніх» кроків візуалізації
++drone-path-plan	push-slide/hamstermind	course	Дрон з планованим шляхом, що руйнує «вразливі місця» —  (місток до `program-robots`)
++portal-pocket	push-slide/bunnys-flowers	catalog_map	Портал-кишеня: стоячи на ньому ігноруєш клітину під ним; заштовхнутий обʼєкт зберігається й проявляється пізніше
++type-cycle-per-move	push-slide/tactic-toe	course	Три типи блоків як стратегії над одним списком напрямків (крок / ковзання / «Г»)
++user-portals	roguelike/jacobs-matrix		
++shared-move-pool	tactics/yggdra-union	catalog_map	Спільний бюджет руху на загін
++suppressed-steps	tactics/unity-of-command	rules	активні кроки → у пул на наступний хід, пригнічені губляться
++surface-gravity	thinky/monument-valley	catalog_map	Аватар ходить по бічних гранях
++crush-by-falling	tower-lanes/cataclismo	course	Стійкість блоків: «опора знизу» як граф, від якого рахуємо, що впаде після руйнування —  (BFS від землі по деталях)
++side-path-stages	tower-lanes/my-life-as-a-darklord	entities	Сувій закляття — додаткова шкода ворогам; нагорода побічного шляху
++flying-enemy-type	tower-lanes/crystal-defenders-vanguard-storm	course	Форми атаки класів (клітина / лінія / група) + летючі й стійкі до фізики вороги —  (матриця «клас × тип ворога»)
++shield-zones	board-digital/moonsigil-atlas	rules	ефект руни (шкода, щит)
++boss-variants	board-digital/feed-the-scorchpot	entities	Temple · Altar · Casino · Tollhouse — бонуси наприкінці року / від сусідства
++overshoot-penalty	board-digital/formula-d	course	Правило зупинок у повороті: лічильник «закінчив хід у зоні» на кожен поворот + штраф за проскочені клітини
++skill-match	build-sim/tiny-tower-simtower	course	Призначення працівників за навичками 0–9 і бонус «мрія» — жадібний матчинг — ; оптимальний (угорський алгоритм)
++thorns-counter-damage	build-sim/niche	ui	`game-screen`: гекс-карта, над тваринами — `+ui:action-pips` (овали енергії), іконки станів (вагітна, хвора — червона/зелена пляма, кровотеча, отруєна), `turn-counter` (день), запас їжі й матеріалу для гнізд
++boss-gated-progress	build-sim/core-keeper	entities	Бос (Glurch, Ghorm, Hive Mother…) — перемога відкриває технології й наступні біоми
++stomp-kill	dig-gravity/downwell	course	Вороги «можна топтати / лише стріляти» як прапорець сутності
++boss-phases	dig-gravity/wall-world	entities	Бос — таймер угорі екрана; фази 1–2 — знищити нариви, фаза 3 — лазерне око; удар щупальцем підсвічує зону червоним
++paid-healing	dig-gravity/minervga		
++stomp-immune-enemy	dig-gravity/downwell	course	Вороги «можна топтати / лише стріляти» як прапорець сутності
++deathmatch-respawn	dig-gravity/liquid-war	rules	Рахунок: кількість бійців (LW6 deathmatch — фраги, чотири режими підрахунку)
++handstand-shield	grid-platformer/mario-vs-donkey-kong	entities	Brickman — кидає ряд із трьох цеглин під свою платформу; проти — стійка на руках
++death-cancel-by-clear	grid-platformer/burgertime	course	Скасування смерті, якщо фізика, що вже йде, завершила рівень —  (порядок обробки подій)
++monster-specials	roguelike/dungeonup	course	Процедурний поверх «Magic Tower», де маршрут проходить через монстрів, а ключів вистачає —  (генератор з перевіркою прохідності й бюджету ключів/HP)
++classless-skill-trees	roguelike/stoneshard	essence	Класів нема: 20 гілок умінь (216+ умінь) відкриті кожному
++throw-enemy	roguelike/zhp-unlosing-ranger	course	Підняти й кинути ворога (1 хід, з ношею не бʼєш)
++digger-enemy	roguelike/jacobs-matrix		
++multiplying-enemy	roguelike/jacobs-matrix		
++search-after-battle	roguelike/bards-tale	ui	`battle-screen`: портрет монстра, стеки груп, меню наказів; дії «повільно прокручуються» текстом
++enemy-trait-parts	roguelike/zhp-unlosing-ranger	entities	Ворог — бʼється; частину не можна підняти
++corpse-spawns-enemy	roguelike/quasimorph	entities	Труп — дефібрилятор/реаніматрон робить із ворожого трупа союзника
++combination-attack	tactics/super-robot-wars	catalog_map	Спільна атака двох юнітів
++combo-attack	tactics/final-fantasy-tactics-advance	essence	Дотримання законів і KO ворогів дають Judge Points, за які купують комбо-атаки й виклик тотемів
++kill-reward-pool	tactics/banner-saga	catalog_map	Спільний пул за вбивства (ріг)
++counterstrike	tactics/heroscape		
++heal	tactics/warhammer-underworlds		
++hub-between-battles	tactics/bahamut-lagoon	features	Хаб-корабель Fahrenheit: розмови з союзниками, пошук предметів, магазин, годування драконів
++indirect-fire-spotter	tactics/conflict-of-heroes	entities	Піхотне відділення — рухається в 3 передні гекси; стріляє в секторі; у ближньому бою +4 FP
++weapon-abilities	tactics/warhammer-underworlds	rules	атакер кидає Dice кубиків атаки, ціль — кубики захисту за Save; успіхи: Critical + символ зброї (Hammer чи Swords)
++damage-type-resistances	tactics/inkshade	course	Фігура без умінь — лише HP, рух, шкода, дальність, опір: мінімальна тактика, придатна для першої лаби
++kill-race-win	tactics/atlas-reactor	rules	Перемога: 5 вбивств або більше вбивств після 20 раундів
++weapon-grants-skills	tactics/the-last-spell	course	AP + MP як два окремі бюджети ходу, навички від зброї, перемикання сетів
++damage-type-resist	tactics/hero-academy	course	Фізична/магічна шкода проти двох опорів, предмети одного типу не складаються
++enemy-revive-timer	tactics/warhammer-40k-mechanicus	proposals	`+effect:revive(a)` — повалений встає; `+cond:downed(a)` — сутність повалена, не знищена
++ace-kills	tactics/blue-max	rules	червона фішка: вибух бака або пілот убитий
++stalker-enemy	thinky/causality	catalog_map	Ворог іде слідом
++firebreak-win	thinky/wildfire-swap	course	Перевірка перемоги «вогню нікуди йти / до будинків нема шляху» (BFS по горючих)
++repeat-on-kill	tower-lanes/riftforce	catalog_map	Повтор дії, якщо ціль знищено (раз)
++torch-heal	tower-lanes/what-did-i-do-to-deserve-this		
++enrage-on-damage	tower-lanes/mazing-td-modern	course	Ghoul (реген без шкоди), Boar (прискорення від шкоди) — /: стан з таймером «від останнього удару»
++escalating-fund-cost	board-digital/terraforming-mars-board	course	Віхи (перший заявив) і нагороди (ціна росте, рахунок з нічиїми й правилом «без 2-го місця вдвох»)
++gold-to-points	board-digital/isle-of-skye	field	Спільне: дошка з треком очок, треком раундів (A–D під кожним раундом) і 4 слотами рахункових плиток; мішок з 73 тайлами; банк золота
++level-cost-placement	board-digital/taluva	entities	Гекс місцевості — приймає будівлі; рівень = ціна розширення й умова вежі
++negative-contribution-item	board-digital/outpacked	features	`hint` — кнопка підказки, яка «підштовхує, не спойлерить» (за відгуками)
++tunnel-risk-cost	board-digital/ticket-to-ride	rules	ціна: 1-ша — 1 карта, 2-га — 2 однакові, 3-тя — 3 однакові
++resource-conversion	board-digital/terraforming-mars-board	course	Карти з вимогами й тегами, оплата сталлю/титаном за тегом —  (дані карт + перевірка вимог + оплата змішаними ресурсами)
++piece-supply-limit	board-digital/catan	field	Інформація часткова: ресурси й карти розвитку в руці закриті (кількість карт видно), колода розвитку закрита, переможні карти розвитку приховані до перемоги
++multi-currency-market	board-digital/alhambra	catalog_map	Слот ринку визначає валюту оплати
++bilateral-trade	build-sim/sugarscape	proposals	`+effect:barter(a, b, x, y)` — обмін ресурсами між двома сутностями за ціною
++crafting-workshop	build-sim/rebuild-3	features	`mod-support`: config-моди (числа складності) і мовні моди через Steam Workshop (з версії 1.5)
++hidden-resource-assay	build-sim/mule	field	Ділянка — клітина зі станом: власник (нема / гравець), тип рельєфу, встановлений M.U.L.E. і його ресурс, прихований запас криститу
++resource-depletion	build-sim/settlers-2	entities	Підземний ресурс — вода є завжди; риба, вугілля, залізо, золото, граніт вичерпуються
++resource-pool	build-sim/blockhood	catalog_map	Спільний запас ресурсів
++market-supply-demand	connect-rotate/pipeline-capstone	features	`hotseat` для 2–4; для 2–3 гравців частину місць закривають оверлеї ринку
++big-pickup-respawn	maze-arcade/maze-mice	catalog_map	Великий предмет переноситься й сипле дрібні
++payload-add	program-robots/hexahedra		
++collect-companions-ending	push-slide/the-legend-of-lumina	rules	Перемога: зібрати всіх тварин
++treasure-collection	push-slide/treasure-n-trio	proposals	`+window:treasure-showcase` — скарбниця зібраних предметів з описами
++restart-costs-life	push-slide/mazezam	catalog_map	Повтор рівня коштує життя
++coin-shop	push-slide/mr-swop		
++escape-item	roguelike/azure-dreams	proposals	`+effect:escape(keep)` — вийти з підземелля добровільно, зберігши лут (на відміну від `blown_out`)
++item-degradation	roguelike/adom		
++auto-pickup	roguelike/larn	controls	Автопідбір (вмикається/вимикається): лишений на клітині предмет підбирається знову, якщо стоїш
++non-renewable-resources	roguelike/magic-tower-legion		
++craft-combine	tactics/zombicide	entities	Коктейль Молотова — крафт: пляшка + бензин; знищує все в цільовій зоні
++energy-on-defeat	tactics/dofus	features	Енергія 10 000: поразка зменшує; до 3.2 на нулі персонаж ставав привидом і мусив дійти до статуї Фенікса
++multi-currency	tactics/fort-triumph	essence	Над боями — стратегічний шар у дусі Heroes: мапа світу, загони героїв, форт із будівлями, три валюти
++economy-buildings-income	tower-lanes/thronefall	rules	за кожну вцілілу економічну будівлю
++hover-collect	tower-lanes/space-run	course	Збір дропу наведенням курсора
++item-enchant	tower-lanes/the-bazaar		
++stage-energy	tower-lanes/the-battle-cats	field	Ворогів спавнить сценарій стадії: за часом і за порогами HP ворожої бази — пошкодження бази часто викликає сильніших ворогів
++color-spread-scoring	board-digital/happy-home	rules	Рахунок кольорів: за кожен з 5 кольорів 2 очки, якщо він є в 3 кімнатах, 5 — якщо в усіх 4
++completed-area-scoring	board-digital/isle-of-skye	proposals	`+cond:area_closed` — область оточена іншою місцевістю (Carcassonne-місто, Skye-область)
++empty-neighbor-scoring	board-digital/happy-home	rules	Вазон: `score(+1)` і `score(+1)` за кожну порожню ортогонально сусідню клітину підлоги (`adjacent_count(empty_floor, >=, n)`)
++round-start-bonus	board-digital/ganz-schon-clever	rules	бонус раунду з треку; у 4-му — вибір з двох
++row-column-bonus	board-digital/ganz-schon-clever	rules	заповнено клітинку з бонусом / повний ряд чи стовпець
++lap-bonus	board-digital/culdcept	features	The First (2026): `rewind` до будь-якого проходу форту/замку, quick save/load, перемикач «показувати руки обох», Bonus Pack (більше карт-нагород)
++race-shared-goals	board-digital/noch-mal	catalog_map	Спільні цілі: перший — більше, решта — менше, нічия в одному ході — усім більше
++repeat-round-scoring	board-digital/trails-of-tucana	catalog_map	Уже зароблені очки категорії рахуються в кожному раунді знову
++track-threshold-bonus	board-digital/cottage-garden	course	Три кубики на треку замість одного лічильника: вибір кубика, обрізання на 20, бонуси за перетин лінії й за звільнення старту —  (кілька каскадних подій)
++interchange-scoring	board-digital/next-station-london	proposals	`+card:no-crossing-edges` · `+card:district-product-scoring` · `+card:branch-switch` — див. «Мапа на каталог»
++cash-goal-win	build-sim/a-train	essence	Гроші вкладаються в дочірні бізнеси (житло, офіси, готелі, курорти), землю, акції; мета — $50 млн готівки, поразка — банкрутство
++shared-goal	connect-rotate/tsuro	catalog_map	Спільні ворота двох гравців
++bonus-after-n-drops	grid-platformer/burgertime	entities	Інгредієнт — після проходу всіх секцій падає на поверх нижче; несе на собі ворогів
++star-for-par-score	grid-platformer/mario-vs-donkey-kong	rules	зірки відкривають Expert-рівні
++missions	hidden-deduction/popsweeper		
++air-juggle-reward	tactics/valkyrie-profile-covenant-of-the-plume	course	Active Formation: оточення ворога з 4 боків до бою дає бонус
++artillery-request	tactics/combat-commander-europe		
++mission-objectives	tactics/zombicide	rules	Перемога: виконати всі цілі місії
++rigging-speed-loss	tactics/wooden-ships-and-iron-men	rules	втрата всього екіпажу — поразка
++once-per-mission-powers	tactics/warhammer-40k-mechanicus	course	Навички раз за місію, що відкриваються досягненнями
++command-points	tactics/heroquest-space-hulk	catalog_map	Спільний (прихований) запас бонус-дій
++scenario-victory	tactics/heroscape	course	Драфт армії за бюджетом очок з обмеженням унікальних
++ko-points-victory	tactics/heroclix	essence	Темп задає ліміт дій на хід (1 на кожні 100 очок), а повторна дія тим самим героєм два ходи поспіль коштує шкоди (pushing)
++delayed-activation	board-digital/cacao	proposals	`+card:edge-worker-activation` · `+card:checkerboard-tile-parity` · `+card:forced-fill-gap` · `+card:delayed-activation` — див. «Мапа на каталог»
++final-round-decay	board-digital/cottage-garden	field	Садівник крокує на одну стрілку за хід; на цільовому місці кубик садівника +1; на 6 починається фінальний раунд
++actions-per-turn	board-digital/terraforming-mars-board	field	У фазі дій гравці по колу роблять по 1–2 дії або пасують; фаза триває, доки всі не спасують
++rotating-color-rounds	board-digital/next-station-london	field	Тік = відкрита карта; раунд = від першої карти до 5-ї підземної; гра = 4 раунди; у кожному раунді новий колір і нова стартова станція
++no-return-to-land	board-digital/escape-from-atlantis	entities	Людина — ходить сушею, сідає в човен, плаває; з моря на сушу не повертається
++sickness-timer	build-sim/viva-pinata	course	Хвороба з таймером і «ворог-кат», якого відлякують певні мешканці
++waveform-spec	program-robots/kohctpyktop	ui	`game-screen`: сітка-кристал з пінами по краях; `layer-selector` (custom); `waveform-chart` (custom) — еталон і фактичні сигнали кожного піна в часі; текст специфікації
++clock-period	program-robots/silicon-zeroes		
++friend-solutions-delay	program-robots/infinite-turtles	features	Глобальні рекорди й рекорди друзів; рішення нових community-рівнів приховані від друзів тиждень
++infection-timer	roguelike/quasimorph		
++two-actions-per-turn	tactics/unmatched	field	Двостороннє поле — два бойовища; для гри вдвох на двох — окрема мапа на 4 стартові простори
++negotiation-phase	tactics/diplomacy	proposals	`+axis:turn-structure:simultaneous` — явне значення поряд з `wego`; `+axis:negotiation:non-binding` — нова вісь «переговори»: none · non-binding · binding
++running-aground	tactics/wooden-ships-and-iron-men		
++seasonal-phases	tactics/diplomacy	controls	Порядок: усі одночасно, без черги ходів; є дедлайни фаз
++trap-delayed	tactics/atlas-reactor	controls	Видно плани союзників: дуги, білі лінії руху, енергію; Alt — кулдауни й каталізатори ворогів
++lost-turn	tactics/heroscape	rules	кінець третього ходу
++time-of-day-option	thinky/croquet-conundrum	features	Опції: час доби; Android-порт; Unity
++egg-hatch-delay	tower-lanes/what-did-i-do-to-deserve-this	entities	Яйце ящера — вилуплюється з часом; герой може розбити
++thrust-speed	tower-lanes/space-run	features	`stars-rating` по місії + повтор пройдених місій із новими модулями, щоб пройти швидше й отримати більше (`replay`-мотив без запису)
++restore-after-wave	tower-lanes/thronefall	course	Дохід лише від вцілілих будівель + відновлення після ночі
++time-loop-unlocks	tower-lanes/cobalt-core	rules	петля часу відкриває нові спогади й варіанти)
++knockdown-to-respawn	board-digital/flash-point-fire-rescue	rules	йти за стрілками на полі до першої вільної клітини; нема — перекинути
++unique-legendary-buildings	board-digital/new-york-1901	entities	Стартова будівля — стоїть на стартовій 2-клітинній ділянці
++pyramid-build	board-digital/penguin-party	catalog_map	Спільна піраміда: місце вгорі відкривається, коли лягли дві опори
++owned-area-placement	board-digital/new-york-1901	proposals	`+cond:in_estate(shape)` — фігура цілком у зоні власника
++seed-drop	build-sim/core-keeper	essence	Особливість для корпусу — один і той самий тайловий світ є і шахтою (стіни з міцністю, руда), і фермою (зораний ґрунт, полив, ріст), і фабрикою (дрелі, конвеєри, роботизовані руки на тайлах під електрикою)
++timed-build	build-sim/tiny-tower-simtower	rules	час будівництва росте з висотою (Tiny Tower)
++place-plank	dig-gravity/teardown		
++style-modifies-generation	dig-gravity/downwell	features	`unlockables`: палітри й стилі руху відкриваються прогресом; стиль міняє рух на землі і генерацію (частоту й тип timevoid)
++position-swap	grid-platformer/clony	catalog_map	Обмін місцями двох тіл
++stacking-power-duration	maze-arcade/super-pac-man	catalog_map	Повторний підбір подовжує стан
++crossover-piece	program-robots/turing-tumble		
++first-person-builder	program-robots/infinifactory	entities	Зварювач (welder) — склеює блоки, що торкаються його, між собою; зварене не роз'єднати, хіба знищити частину
++structure-building	tactics/summoner-wars	entities	Ворота (2-ге вид.) — споруда-точка призову; будується поруч із призивачем або в 3 задніх рядах
++equipment-no-stack	tactics/hero-academy	field	Хід = 5 дій одного гравця; до відправлення хід можна скинути й переграти; відправлений хід не повертається
++building-upgrade-branch	tower-lanes/thronefall	entities	Castle Center — ядро; знищено — поразка; апгрейди
++no-refund-placement	tower-lanes/my-life-as-a-darklord	rules	лише верхній поверх із кристалом; стартовий запас NP; монстрів і пасток із минулого рівня нема
++slot-regrow	tower-lanes/pixeljunk-monsters	catalog_map	Слот відновлюється через t після продажу
++shared-draft-carousel	tower-lanes/teamfight-tactics	catalog_map	Спільний драфт із чергою від слабшого
++reveal-on-light	board-digital/the-night-cage	proposals	`+ui:light-overlay` — підсвітка освітлених клітин навколо свічок; `+ui:status-card` — картка стану гравця (Lit/Lights Out, жетони, ключ)
++spiral-core-detector	build-sim/greenberg-hastings		
++memory-marker-trap	hidden-deduction/dungeon-squire	catalog_map	Пастка-позначка, що лишає слід монстра
++shared-memory-comm	program-robots/bot-arenas	catalog_map	Спільна памʼять/масив команди
++block-subdivision	program-robots/fractal-factory	course	Блок як набір прямокутників, що ріжеться межами тайлів при масштабуванні —  (геометрія прямокутників, `SliceBlock`)
++result-preview-known	program-robots/word-factori	rules	будівля показує превʼю результату
++friend-design-inspect	program-robots/compressure	proposals	`+feature:score-modes` — кілька незалежних метрик одного розвʼязку; `+feature:design-slots` — слоти дизайнів на рівень + найкращий
++hidden-traps	roguelike/azure-dreams	entities	Пастка — warp (переносить; фамільяр «губиться»), іржа (−1 зброї/щиту) та інші
++invisibility	tactics/dofus		
++shared-vision	tactics/atlas-reactor	field	Огляд спільний на команду, у кожного обмежений радіус; поза оглядом ворог — маркер останнього відомого місця, його дії — «hidden action»
++ghost-preview	thinky/vext-edit	ui	`game-screen`: поле без HUD; лічильники — самі числа-обʼєкти на полі, примара взятого обʼєкта під курсором (`drag-ghost`), підсвітка пари «взірець + число» (`selection-highlight`)
++hidden-levels	thinky/wildfire-swap	ui	`map-window` / `level-select`: мапа світу з вузлами-рівнями, стежками, замками й горами; назва рівня — підказка до розвʼязку; приховані рівні показують назву після проходження
++stealth-detection	thinky/one-more-button	rules	гравця помітили в стелс-рівні
++presence-range-targeting	tower-lanes/spirit-island	rules	у фазі Fast або Slow; Range 0 — земля з власною присутністю
++audio-logs	program-robots/infinifactory		
++pixel-display-output	program-robots/tis-100	entities	Вихід OUT.x — приймає число; невідповідне — позначено помилкою
++story-dialogue	program-robots/silicon-zeroes	features	Секретні пазли, сюжет 1960-х у першому стартапі Кремнієвої долини (персонажі Alicia, Carol, Fred, Laszlo, Jack)
++drag-sideways	push-slide/lab-rat		
++mouse-only	push-slide/katti	entities	Плитка без доріжки (Normal) — перешкода-«стіна»; рухому можна відсунути
++control-markers	tactics/undaunted-normandy	course	Розвідка як дозвіл руху: маркер «розвідано / під контролем», контроль лише без ворога на тайлі
++party-control-room	thinky/can-of-wormholes	catalog_map	Пульт кількох аватарів
++blocked-square-stop-behind	board-digital/flamme-rouge	course	Ландшафт як модифікатор значення: стеля 5 на підйомі із зупинкою перед ним, підлога 5 на спуску, 4 у зоні постачання
++line-length-limit	board-digital/tiny-islands	catalog_map	Довжина лінії обмежена числом на карті
++number-modifier	board-digital/welcome-to	course	Bis і агенція як модифікатори легальності (дубль сусіда, ±2)
++best-color-set-win	board-digital/ubongo	catalog_map	Переможець — найбільше одного кольору
++dream-job-match	build-sim/tiny-tower-simtower	course	Симуляція ліфтів SimTower: черги на зупинках, алгоритм кабіни (SCAN/«ліфтовий»), стрес від очікування
++no-revisit-in-chain	chess-abstract/fanorona	rules	продовження необовʼязкове (`+effect:stop_chain`)
++laser-battery-link	dig-gravity/full-bore	catalog_map	Лазерні блоки, що працюють від батареї
++progression-gates	dig-gravity/silo-7	catalog_map	Ворота між блоками рівнів
++key-gate-final	dig-gravity/wall-world	entities	Скарбниця — апгрейд зброї/обладнання, креслення або крипто-ключ
++unlock-palettes-styles	dig-gravity/downwell	features	`unlockables`: палітри й стилі руху відкриваються прогресом; стиль міняє рух на землі і генерацію (частоту й тип timevoid)
++unlockable-characters	falling-match/intelligent-qube		
++unowned-colors	hidden-deduction/top-secret-spies	rules	кожен таємно записує, хто грає яким кольором (або «вільний
++laser-cutter	program-robots/infinifactory		
++target-state-match	program-robots/quantum-odyssey	course	Візуалізація амплітуд кульками: розмір = |a|, колір = фаза (4 кольори для 1, i, −1, −i)
++shared-words	program-robots/word-factori	ui	`main-menu`: play · type-a-word · журнали (recipes, sticker book, words) · Discord · options
++outnumber-attrition	tactics/yggdra-union	catalog_map	Повторний бій меншого загону з втратою воїна
++body-block	tactics/atlas-reactor	rules	ціль у смугастій частині зони AoE
++lightning-beam	thinky/triga	proposals	`+effect:emit_beam(a, dir)` — дія прямою лінією через поле (блискавка; повтор з інших файлів)
++companion-block	thinky/monument-valley	catalog_map	Супутник-блок, що ходить синхронно з аватаром
++disable-chain	tower-lanes/space-run	entities	Піратський бос — на підльоті «світловий ланцюг» вимикає всі двигуни; кружляє й стріляє, часто тікає за 1–2 хв
++letter-wear-clear	word-number/overwords	catalog_map	Повторно перекрита літера звільняє клітину
++lane-track	board-digital/formula-d	course	Порядок ходу за позицією в гонці з тай-брейками (передача → внутрішня смуга)
++modular-track	board-digital/flamme-rouge	proposals	`+card:slipstream-pack` · `+card:exhaustion-junk-card` · `+card:movement-cap-terrain` — див. «Мапа на каталог»
++target-wealth-race	board-digital/culdcept	entities	Замок — старт/фініш кола; бонус кола; перемога при цілі магії
++two-lane-track	board-digital/flamme-rouge	entities	Клітина траси — ≤2 вершники; порожня → права смуга; зміна смуги безкоштовна
++bankruptcy	board-digital/culdcept		
++gap-fill-later	board-digital/welcome-to	course	Вулиця як масив з дірками і перевірка «строго зростає з урахуванням порожніх»
++pit-stop-repair	board-digital/formula-d	entities	Чорний кубик d20 — старт, зіткнення, двигун, уламки, піт-стоп, погода
++redirect-arrows	board-digital/flash-point-fire-rescue	course	Кубики як координати (d6 × d8) + стрілки перенаправлення / перекид для зайнятої цілі
++standard-projects	board-digital/terraforming-mars-board		
++upgrade-track	board-digital/welcome-to	course	Треки-апгрейди: кожна дія змінює вартість майбутніх очок (таблиця «закреслено → ціна»)
++frontmost-first-resolution	board-digital/formula-d	entities	Фініш — перший, хто перетнув, перемагає
++completed-area-double	board-digital/isle-of-skye	proposals	`+cond:area_closed` — область оточена іншою місцевістю (Carcassonne-місто, Skye-область)
++shortage-no-one-gets	board-digital/catan	entities	Карта переможного очка — +1 ПО, прихована; можна відкрити в хід купівлі для перемоги
++checkpoint-forts	board-digital/culdcept	course	Rewind до «чекпойнта форту» — список знімків стану на подіях проходу
++power-radius	build-sim/terra-nil	course	Ланцюг перетворень клітин зоною будівлі (A → B → C) з умовою «джерело енергії в радіусі»
++arcology	build-sim/simcity-2000		
++bit-string-immunity	build-sim/sugarscape	rules	для кожного сусіда: випадкова позиція мітки; якщо в сусіда інший біт — він перевертає біт до мого
++bonds	build-sim/simcity-2000		
++climate-model	build-sim/simcity-2000		
++fiscal-year-taxes	build-sim/a-train		
++hybrid-breeding	build-sim/niche		
++land-ownership	build-sim/a-train		
++needs-wellbeing	build-sim/timberborn	entities	Будівля виробництва — перетворює ресурси; потребує бобрів і часто енергії
++neighbor-cities	build-sim/simcity-2000		
++ordinances	build-sim/simcity-2000		
++ore-vein	build-sim/core-keeper		
++pollution-diffusion	build-sim/sugarscape	course	Бій з перевіркою помсти —  (фільтр клітин за силою сусідів цілі)
++subsidiary-business	build-sim/a-train		
++tax-per-zone	build-sim/simcity-2000	entities	Морський / аеропорт — спец-зони; потрібне живлення; морський — на березі
++till-soil	build-sim/core-keeper	proposals	`+effect:mine` — удар по стіні · `+effect:till` — зорати клітину · `+effect:water` — полити · `+effect:transport` — предмет зсувається машиною (конвеєр/рука)
++weed-spread	build-sim/viva-pinata	entities	Бурʼян — проростає й поширюється; руйнує ряди овочів, якщо не прибрати
++helper-npc	build-sim/viva-pinata	entities	Помічник (Watchling тощо) — поливає, збирає плоди, вартує; будиночок і стежки — працює швидше
++spoilage	build-sim/mule		
++random-event	build-sim/tiny-tower-simtower	features	Завдання/місії (Tiny Tower), події року (Санта в SimTower — без ефекту)
++shared-pool	chess-abstract/zertz	catalog_map	Спільні фігури нікому не належать
++upgrade-tracks	connect-rotate/pipeline-capstone	entities	Карта апгрейда — $20; змінює правила дій (див. нижче)
++clone-on-pass	connect-rotate/freshly-frosted	catalog_map	Клонер на шляху
++bury-tank	dig-gravity/scorched-earth		
++homing-guidance	dig-gravity/scorched-earth		
++pick-1-of-3	dig-gravity/downwell	ui	`main-menu` → вибір стилю й палітри (`skin-select`) → забіг
++roll-downhill	dig-gravity/scorched-earth		
++tame-mount	dig-gravity/mine-blocks		
++voxel-destruction	dig-gravity/teardown	entities	Ціль із сигналізацією — взяти / знищити → вмикається тривога
++wiring-components	dig-gravity/mine-blocks	course	Копання утриманням із часом, що залежить від пари «блок × інструмент»
++booster-hammer	falling-match/x2-blocks	course	Бустери «молоток» і «swap» як разові дії гравця поза ходом
++guilds	falling-match/sdorica		
++weekly-ranked-challenge	falling-match/sdorica	ui	`mode-select`: сюжет · події · виклики · Fantasy World Trial · Dance with Heroes
++burning-jar	grid-platformer/fire-n-ice	entities	Глек — по холодному ходять; від дотику вогню спалахує; на палаючому стояти не можна, лід над ним тане
++observer-freeze	grid-platformer/mario-vs-donkey-kong	entities	Boo — наближається, коли Маріо дивиться геть; завмирає, коли дивиться
++timed-crusher	grid-platformer/miner-2049er	controls	ColecoVision: `#` — пауза й вимкнення часу, `0` — рестарт, `*` — звук
++carry-throw	grid-platformer/mario-vs-donkey-kong	controls	D-pad — рух, лазіння; A — стрибок; ↓+A — стійка на руках (A у стійці — стрибок, повтор після приземлення — подвійний); ←+A (обличчям вправо) — сальто назад; B — підняти / кинути
++race-track	hidden-deduction/geistertreppe	rules	Перемога: привид із твоєю фішкою першим нагорі
++mirrored-sample	hidden-deduction/metavaxx	rules	дзеркальні частини зразка теж зникають
++negative-space	hidden-deduction/top-secret-spies	essence	Сім агентів-фігур стоять на кільці з 12 будівель; кожен гравець таємно знає лише свій колір, решта кольорів можуть бути «вільними» — без власника
++road-vehicle	hidden-deduction/specter-ops	catalog_map	Спільний транспорт лише по дорогах, везе фігури
++neutral-runners	hidden-deduction/geistertreppe	entities	Нейтральний привид — бере участь в обмінах; його фініш гри не завершує
++add-token	pencil-logic/domino-lockpicking-company	field	Замок — поліоміно з квадратних клітин; у клітині 1–6 очок (як на доміно) або `?`
++archive-subscription	pencil-logic/inkwell-fields		
++multi-loop	pencil-logic/loopmaker	entities	Петля — замкнений контур; ребро — відрізок між двома точками
++accumulator-backup-register	program-robots/tis-100	entities	Інструкції даних — пересилання між регістрами/портами/ACC; обмін і копія ACC↔BAK
++component-inherits-quality	program-robots/compressure	course	Дизайн-як-компонент: стек вкладених схем, оновлення всіх використань, «customize» як копія
++drill-hole	program-robots/kaizen-a-factory-story	catalog_map	Позначка-отвір як властивість деталі
++overflow-metric	program-robots/word-factori	rules	Рахунок: три метрики (менше — краще), порівняння з гістограмою всіх гравців і своїм best
++qiskit-export	program-robots/quantum-odyssey		
++quantifier-signals	program-robots/factorio-circuit-network	catalog_map	Each/Everything/Anything
++recursive-output	program-robots/fractal-factory	catalog_map	Вихід, що діє в усіх копіях
++knight-relocate	push-slide/sokochess	catalog_map	Кінь переставляє фігуру
++leap-over-gap	push-slide/the-legend-of-lumina	entities	Яма (`HOLE`) — обʼєкт падає й засипає її; олень перестрибує
++light-count-melt	push-slide/headlong-hunt	catalog_map	Лічильник засвічених блоків знімає перешкоди
++mechanic-per-zone	push-slide/the-golem	proposals	`+card:grow-on-tile`, `+card:shrink-on-tile`, `+card:undo-last-push`, `+card:mechanic-per-zone` — див. «Мапа на каталог»
++activate-ally	push-slide/barrelbots	catalog_map	Дотик вмикає сплячого напарника
++opened-becomes-obstacle	push-slide/you-are-key	catalog_map	Використаний обʼєкт стає нерухомою перешкодою більшого розміру
++amputation	roguelike/quasimorph		
++clone-reprint	roguelike/quasimorph	course	Передрук клона: що лишається (ранг, навички) і що зникає (спорядження, імпланти) —  (поділ стану на постійний і ресурсний)
++follower-perks	roguelike/stoneshard	entities	Люди, нежить, прозеліти — Unaware → Suspicious (іде туди, де бачив/чув) → Hostile (атакує, доки не загине або не втратить з поля зору)
++intoxication-meter	roguelike/stoneshard	course	Психіка: дві шкали × три зважені компоненти (50/35/15 %), стан = квадрант × ситуація (12 станів) через невидимий лічильник прогресу —  (машина станів таблицею)
++salvage-parts	roguelike/gearhead	ui	`vehicle-design` — Field HQ: список wargear, передача предметів між мехами, ремонт, Examine Parts → Remove/Install Part з живими статами (швидкість, маневреність)
++smithing-upgrade	roguelike/adom	course	Два масштаби карти: оверворлд → локальний рівень зі збереженим станом
++swap-with-ally	roguelike/powder	course	Заступництво: гнів чужого бога гасить побожність твого, якщо її більше —  (порівняння двох лічильників, перенесення очок)
++talent-prereq	roguelike/gearhead	course	Годинник тривалостей: черга дій за часом завершення, перезарядка зброї в кліках
++corpse-to-ally	roguelike/quasimorph	entities	Труп — дефібрилятор/реаніматрон робить із ворожого трупа союзника
++equipment-appearance	roguelike/zhp-unlosing-ranger	ui	`inventory-window` + екран спорядження з 5 слотами; вигляд героя змінюється від частин
++xp-for-dodge	roguelike/gearhead	essence	Ядро — дві шкали одного світу: особиста (людина з HP, 8 статами й 30 навичками) і механічна (меха з модулів, кожен з власною бронею й функцією)
++explosion-adjacent	tactics/wooden-ships-and-iron-men	course	Двогексова фігура: поворот навколо носа, корма замітає сусідній гекс
++joint-cast	tactics/bahamut-lagoon	catalog_map	Спільна техніка однакових професій
++prize-crew	tactics/wooden-ships-and-iron-men		
++anchoring	tactics/wooden-ships-and-iron-men		
++branching-recruits	tactics/valkyrie-profile-covenant-of-the-plume	entities	Фіолетовий камінь (紫炎石) — з удару по поваленому ворогу; відновлює кількість атак
++clan-encounters	tactics/final-fantasy-tactics-advance		
++cloaking	tactics/star-fleet-battles		
++crew-quality	tactics/wooden-ships-and-iron-men	ui	`order-sheet` — журнал корабля: назва, гармати, клас, рухи за положеннями A–D, якість екіпажу, клітинки корпусу/екіпажу/гармат/карронад/такелажу, заряди
++critical-hit	tactics/wooden-ships-and-iron-men	rules	влучання H
++cross-platform-play	tactics/hero-academy	features	Асинхронний онлайн з крос-платформою; кілька партій одночасно
++decoy-summon	tactics/metal-slug-tactics	entities	Nadia Cassel — приманки, підтримка, керовані бомби; відкладена шкода
++evade-retreat	tactics/memoir-44	entities	Океан — рух на нього лише на 1 гекс; без бою; непрохідний для відступу
++focus-redraw	tactics/warhammer-underworlds	ui	`character-select`: вибір ворбенду (у цифровій — 14)
++fortifications	tactics/combat-commander-europe		
++gliding	tactics/blue-max		
++hero-aging	tactics/wildermyth	features	Герої старіють і йдуть на пенсію (передають 3/8 XP молодшому або 3 Legacy Points); стосунки (дружба, суперництво, кохання)
++mast-overside	tactics/wooden-ships-and-iron-men		
++melee-ratio	tactics/wooden-ships-and-iron-men		
++rear-gunner	tactics/blue-max		
++repairs	tactics/wooden-ships-and-iron-men		
++roll-off-ranking	tactics/warhammer-underworlds	rules	кидок одного кубика атаки: Critical > Swords > Hammer > Surrounded > Flanked; нічия — перекид
++split-coast	tactics/diplomacy	rules	два юніти міняються місцями без конвою
++support-conversations	tactics/rondo-of-swords	rules	відкрито розмову підтримки
++swap-ability	tactics/hero-academy	course	Фізична/магічна шкода проти двох опорів, предмети одного типу не складаються
++terraform	tactics/zero-orders-tactics	field	Інформація часткова: превʼю «show all plans» показує, куди підуть юніти, але ініціатива може змінити послідовність; нові вороги зʼявляються позаду загону
++throwable-objects	tactics/heroclix	rules	підрахунок: очки стартової лінії кожного ворожого KO + очки знищених ворожих обʼєктів
++treasure-tiebreak	tactics/warhammer-underworlds	entities	Територія — розстановка, нічия за скарбами
++orthogonal-only	tactics/summoner-wars	entities	Стіна (1-ше вид.) — точка призову; ставиться подією на своїй стороні; її можна атакувати
++unit-purchase	tactics/massive-assault	course	Захоплення країни: «нема ворогів у зоні + твій юніт на столиці»
++completion-tiers	thinky/0player	proposals	`+cond:has_cycle(net)` — у мережі (графі) є цикл; відрізняти від `single_loop` (рівно одна петля в пазлі)
++eater-clears-obstacle	thinky/ilomilo	catalog_map	Істота зʼїдає перешкоду, якщо її провести повз
++leave-double	thinky/altered	catalog_map	Лишити дубль себе
++meta-puzzles	thinky/theta-and-paralldox-on-worldlines	features	`collectibles`, мета-пазли, `achievements`, `cloud-save`; `localization` (EN, 简体, 日本語)
++split-into-pair	thinky/mimic	course	Пара в такт як велика тварина і зворотний розпад великого гравця на двох —  (запис спільних кроків для кожної пари сутностей)
++cargo-production	tower-lanes/space-run	proposals	`+card:adjacency-power` · `+card:outward-facing-slot` · `+card:cargo-occupies-cells` — див. «Мапа на каталог»
++class-pair-hero	tower-lanes/plants-vs-zombies-heroes	proposals	`+role:card` · `+role:hero` (герой поза смугами з HP) · `+role:lane`
++corpse-reanimate	tower-lanes/what-did-i-do-to-deserve-this	entities	Труп героя — дотик кайлом → скелет; насичений маною (червоний) → слуга демон-лорда
++explosive-cargo	tower-lanes/space-run	proposals	`+card:adjacency-power` · `+card:outward-facing-slot` · `+card:cargo-occupies-cells` — див. «Мапа на каталог»
++mana-from-spells	tower-lanes/what-did-i-do-to-deserve-this	entities	Елемент (Element) — мана-версія моху; ділиться, коли накопичив життєвість, і породжує нову ману
++mutation-by-stress	tower-lanes/what-did-i-do-to-deserve-this	variations	3D (2010; на Заході — No Heroes Allowed!): магічна вода з водяними монстрами, «інтелектуальна еволюція» через насіння лотоса, навички кайла за драконячі сфери (Hydroride, Navi Timer, Sleep, Dungeon Quake), мутація від «стресу» (смерті сусідів), класи Iron Warrior, Priest, Martial Artist, Shaman; 30 с на порятунок схопленого лорда
++pupate-in-corridor	tower-lanes/what-did-i-do-to-deserve-this		
++regen-when-unhit	tower-lanes/mazing-td-modern	rules	Перемога: пережити всі хвилі рівня / останнім вижити в PvP
++relocate-core	tower-lanes/what-did-i-do-to-deserve-this	course	Програш «ядро винесли»: герой несе Badman назад своїм шляхом, а гравець ще може відбити
++revive-once	tower-lanes/mazing-td-modern	course	Правила світів (вхід на чверті шляху, бос задом наперед, ×2 ворогів з ½ HP, одноразове воскресіння) —  кожне; набір модифікаторів як конфіг
++signature-spell	tower-lanes/artifact	entities	Закляття — одноразовий ефект (шкода, лікування, переміщення, видалення)
++spell-scroll	tower-lanes/my-life-as-a-darklord	entities	Сувій закляття — додаткова шкода ворогам; нагорода побічного шляху
++two-of-three-lanes	tower-lanes/artifact	proposals	`+ui:lane-overview` — мініатюра трьох смуг поруч із поточною
++double-definition	word-number/cryptic-crossword		
++robot-companion	word-number/spell-slide	catalog_map	Напарник-робот у рівні
++consume-and-refill	word-number/can-of-words	catalog_map	Використані клітини зникають, порожні заповнюються
++cover-penalty-marks	board-digital/happy-home	essence	Меблі кладуться лише у свою кімнату, деякі — впритул до стіни; рахунок — за набори типів меблів у кімнаті, кольори через кімнати, вазони з порожнім довкола, мінус за видимі подряпини підлоги
++jigsaw-interlude	board-digital/outpacked		
++refractory-state	build-sim/greenberg-hastings		
++procedural-world	dig-gravity/mine-blocks	field	Квадратна тайлова сітка бічного виду; світ генерується випадково, ширший за екран — камера за гравцем
++world-dimensions	dig-gravity/mine-blocks	field	Квадратна тайлова сітка бічного виду; світ генерується випадково, ширший за екран — камера за гравцем
++coop-editing	grid-platformer/levelhead	catalog_map	Спільне редагування рівня
++meeting-on-node	hidden-deduction/inkognito	rules	посол → Посольство або вільний кольоровий вузол
++data-driven-content	roguelike/gearhead	course	Дві шкали одного світу з пересадкою в меху —  (два набори правил руху й бою, спільний стан пілота)
++stability-rating	tactics/blue-max		
++relationship-levels	tactics/demonschool	features	Календар семестру: дні можна пропускати; активності (караоке, риболовля, готування) підвищують звʼязки; звʼязки → рівні, навички, здібності
++challenge-levels	thinky/push-the-cat-with-wasd	field	Розділи-історії + 13 окремих челендж-рівнів (Steam); основних рівнів у кілька разів більше, ніж 20 у джем-версії (4Gamer); 3–4 години (4Gamer)
++float-state	thinky/toroban	course	Регіони: обʼєкт переходить між двома топологіями (тор ↔ звичайна площина)
++duplicate-neighbor	board-digital/welcome-to	entities	Трек bis — у кінці мінус найменше незакреслене число
++shared-legend-pool	board-digital/tash-kalar	catalog_map	Спільна колода сильних карт для всіх
++finish-furthest-tiebreak	board-digital/flamme-rouge	ui	`end-screen`: порядок фінішу, переможець
++no-landing-occupied	board-digital/hare-and-tortoise	rules	можна повторювати хід за ходом
++pass-penalty	board-digital/my-city	proposals	`+effect:drop_out` — гравець виходить з поточного раунду/епізоду (My City; родич `pass_turn`, але назавжди до кінця епізоду)
++spin-out-reset	board-digital/formula-d	rules	Поразка: вибування (0 WP системи, провал повороту, 7+ клітин гальмування)
++achievement-race	board-digital/barenpark	catalog_map	Спільні досягнення 1-го/2-го/3-го
++global-parameters	board-digital/terraforming-mars-board	catalog_map	Спільні глобальні параметри з ціллю
++ferry-wild-quota	board-digital/ticket-to-ride	entities	Локомотив — замінює будь-який колір; з ринку — лише як єдина карта ходу
++neighbor-help	build-sim/mobile-farm-timers	entities	Сусід — FarmVille: відвідини до 5 разів на день, допомога, подарунки, кооператив
++use-order-frees-space	build-sim/save-room	catalog_map	Використання предмета звільняє клітини
++soldier-from-goods	build-sim/settlers-2	proposals	`+card:goods-priority` — порядок обробки черги на вузлі (S2, Factorio-фільтри)
++worker-pool	build-sim/kingdoms-and-castles	catalog_map	Спільний пул робочої сили, що розходиться по вакансіях
++evolve-on-win	chess-abstract/pokemon-duel	entities	Ціль (база) — ворожа фігура на ній — перемога її власника
++puzzle-mode-no-enemies	grid-platformer/lode-runner-sequels	catalog_map	Той самий рушій без ворогів як пазл-режим
++hourglass-flip	grid-platformer/kula-world	catalog_map	Перевернути таймер
++ruleset-swap	pencil-logic/sudoku-mansion	catalog_map	Той самий рівень за іншим набором правил
++cycle-limit-draw	program-robots/core-war	entities	`DJN` — зменшити B, стрибок, якщо не нуль — цикл-лічильник
++recursion-depth-limit	program-robots/infinite-turtles	course	Рекурсія через «downie» — поле, що містить себе, з лімітами глибини й кількості
++wrong-output-fail	program-robots/hexahedra	entities	Відвантажувач (Shipper) — приймає куб; не той — «Incorrect Ship», провал
++relative-addressing	program-robots/core-war		
++slot-machine-gamble	push-slide/kitten-kaboodle	catalog_map	Слот-машина: ставка грошей
++polymorph-self	roguelike/powder	course	Possess: керуєш іншою істотою, власне тіло лишається беззахисним
++basic-advanced-rules	tactics/heroscape	features	Турнірні правила з дробовим підрахунком очок за часом
++morale-abilities	tactics/battletech	catalog_map	Спільна шкала моралі на вміння
++day-limit	tactics/dynasty-tactics	proposals	`+trigger:day_start` — початок бойового дня (перерахунок черги)
++draw-by-agreement	tactics/diplomacy	ui	`end-screen` — переможець або нічия, таблиця центрів
++self-dislodge-ban	tactics/diplomacy	proposals	`+effect:dislodge(a)` — вибити юніт з регіону (стан «має відступити»); `+effect:retreat` — відступ на окремій фазі; `+effect:disband(a)` — розпустити юніт без бою; `+effect:build(unit, center)` — побудувати в домашньому центрі
++command-lag	tactics/wooden-ships-and-iron-men	rules	призова команда ≥ 1 клітинки на кожні 6 клітинок полонених
++semi-coop-competition	tactics/space-crusade	catalog_map	Спільний ворог, окремі очки
++shared-hp-duo	tower-lanes/dota-underlords	catalog_map	Спільні HP і ресурс пари
++elemental-thresholds	tower-lanes/spirit-island	course	Вроджені сили з порогами елементів (мультимножина ≥ поріг)
++false-call-penalty	word-number/krypto	course	Оцінка з подвоєнням серії і штрафом за хибний виклик
++lore-logs	board-digital/electrogical		
++shared-hazards-any-player	board-digital/escape-from-atlantis	essence	Хід: пересунути людей і човни (3 кроки на всіх), зняти одну плитку суші (від пляжів до гір) і глянути її спід — він дає акулу, кита, човен, вир або картку на потім, — і нарешті кинути кубик істоти та посунути будь-яку акулу, кита чи змія, найчастіше на чужих плавців
++policies	build-sim/rebuild-3		
++bounty	dig-gravity/mine-bombers		
++daily-gift	hidden-deduction/popsweeper	features	`unlockables` — косметика; щоденний подарунок, місії, сезонні події (перша — Pumpkin Hollow)
++flip-view-alternate	maze-arcade/flip-and-flop	catalog_map	Той самий рівень удруге — перевернутий, іншим героєм
++story-text-files	pencil-logic/stencil-revamped	entities	Аванпост — вибір теки = репліка; текстовий файл = відповідь-підказка
++narrative-scenes	program-robots/sushi-for-robots		
++schematic-physical-view	program-robots/turing-tumble	controls	Фізично: повісити деталь на кілочок (рампи — оборотні, напрям обираєш, вішаючи); задати початковий стан біта; натиснути кнопку старту; не торкатись до зупинки
++apple-counter	push-slide/kikos-apple-adventure		
++coil-counter	push-slide/magnet-block	catalog_map	Котушка з лічильником: умова виходу, яку можна перевантажити
++live-player-analytics	push-slide/lab-rat	course	ШІ-коментатор, що реагує на метрики гравця (ходи, час, undo) і опитування
++focus-learning	roguelike/cataclysm-dark-days-ahead	essence	Покроковий роглайк-пісочниця: персонаж виживає в процедурному світі після катастрофи — шукає їжу, воду, ліки, ховається від зомбі й мутантів, вчиться ремеслам і будує базу або машину
++ability-timing-windows	tactics/unmatched	rules	ефекти ПІСЛЯ БОЮ, здібності героїв, скинути карти
++wait-recovers-more	tactics/valkyrie-profile-covenant-of-the-plume	field	Покроково за фазами сторін: юніт рухається на свою дальність, потім атакує / вміння / предмет / чекає
++loop-difficulty	tactics/bokosuka-wars		
++smoke-zone	tactics/tannhauser	course	Дим як аура на стежці: −5 у своєму колі, −3 на всій стежці, мінімум 1
++vehicle-drive	tactics/zombicide		
++ammo-magazine	tactics/blue-max		
++level-up-choice	tactics/fort-triumph	ui	`+window:perk-select` — підвищення рівня: вибір 1 з 3 навичок
++highest-level-scaling	tactics/zombicide	ui	(цифрова версія) `main-menu` → `level-select` місій (мапа тайлів, цілі, складність) → `character-select` вцілілих (портрети, навички за рівнями) → `game-screen`
++multi-account-team	tactics/dofus	entities	Союзник — ходить у свою чергу
++triplicate-next	thinky/hat-stack	controls	Кнопки внизу: «prev» · «Reset the N-th show» · «next»
++draw-4-keep-1	tower-lanes/spirit-island	rules	draw 4 з колоди Minor або Major, лишити 1
++grapple-foul	tactics/wooden-ships-and-iron-men		

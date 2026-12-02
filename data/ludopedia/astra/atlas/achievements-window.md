@@ -1,8 +1,8 @@
 ---
 id: achievements-window
-written: template
+written: hand
 kind: catalog
-name_ua: "Вікно досягнень"
+name_ua: Вікно досягнень
 zone: interface/menus
 games: 166
 coin: wood
@@ -11,27 +11,28 @@ coin_seen: {}
 # Вікно досягнень
 
 ## Суть
-Вікно зі списком досягнень гри («Пройди рівень без втрат», «Збери 100 монет»): отримані позначені, в решти видно умову. Помітити виконання, сповістити й запамʼятати — картка «Досягнення».
+У вікні досягнень гравець бачить, які завдання вже виконав і які ще може спробувати. Для кожного рядка візьміть назву, умову та позначку виконання з поточного профілю. Відкривши список після партії, гравець має впізнати щойно отриману відзнаку й зрозуміти, за що її одержав.
 
 ## Як це буває
-| Вісь | Значення в іграх | Гра для кожного значення |
+| Вісь | Значення | Ігри |
 |---|---|---|
-| Які дані показано і що можна зробити з цього екрана | 7 досягнень Steam · загальне вікно досягнень гри (Dream Small I–III, Mountains out of Gil-hills) · трофеї (Incredible Alchemist, Ultimate Alchemist, #1 Alchemist…) | `push-slide/remote-planets` · `hidden-deduction/mini-cactpot` · `connect-rotate/puzzle-pirates-alchemistry` |
+| Де шукати перелік | у самій головоломці, клавіша M з ігрового поля · у переліку досягнень Steam · у спільному вікні всієї Final Fantasy XIV | `word-number/pool-letter` · `push-slide/prince-of-darkness-jr` · `hidden-deduction/mini-cactpot` |
+| Що розрізняють записи | стрічки за улюбленців третього рівня у переможній команді · зокрема відзнаки за секретні рівні · ступені однієї відзнаки за сумарний виграш | `tower-lanes/super-auto-pets` · `push-slide/prince-of-darkness-jr` · `hidden-deduction/mini-cactpot` |
 
-У каталозі слотів немає. Для обговорення можна взяти вісь «які дані показано і що можна зробити з цього екрана».
+У каталозі слотів немає. Для приймання підготуйте профіль з однією виконаною та однією доступною ціллю. Відкрийте вікно з обома й перевірте, чи можна відрізнити їхній стан.
 
 ## Приклади
-1. **Remote Planets** (`push-slide/remote-planets`) — Achievements-window — 7 досягнень Steam (Getting Started, Spaceship Pilot, Put It In Reverse, Grayed Out, Where's The Pilot?, Power Restored!, Puzzle Master). [Джерело](<https://store.steampowered.com/app/2197020/>)
-2. **Mini Cactpot (Final Fantasy XIV)** (`hidden-deduction/mini-cactpot`) — Achievements-window — загальне вікно досягнень гри (Dream Small I–III, Mountains out of Gil-hills). [Джерело](<https://ffxiv.consolegameswiki.com/wiki/Mini_Cactpot>)
-3. **Puzzle Pirates — Alchemistry (Алхімія)** (`connect-rotate/puzzle-pirates-alchemistry`) — Settings-window — призначення клавіш; achievements-window — трофеї (Incredible Alchemist, Ultimate Alchemist, #1 Alchemist…); leaderboard — рейтинги алхіміків по океанах. [Джерело](<https://yppedia.puzzlepirates.com/Alchemistry>)
-4. **WordJong** (`word-number/wordjong`) — Achievements-window: 39 медальйонів (як досягнення Xbox Live). [Джерело](<https://en.wikipedia.org/wiki/WordJong>)
-5. **Prince of Darkness Jr.** · **Для першого прототипу** (`push-slide/prince-of-darkness-jr`) — Achievements-window (Steam, 15 досягнень, частина — за секретні рівні). [Джерело](<https://store.steampowered.com/app/3716870/>)
+1. **Super Auto Pets · знайомий приклад** (`tower-lanes/super-auto-pets`) — Стрічку отримує улюбленець третього рівня, який опинився в команді-переможці. Стрічки видно наприкінці партії, а для досягнень «рівень 3» є окреме вікно. [Джерело](<https://en.wikipedia.org/wiki/Super_Auto_Pets>)
+2. **Prince of Darkness Jr.** (`push-slide/prince-of-darkness-jr`) — У списку Steam п’ятнадцять досягнень, частину яких присвячено секретним рівням. [Джерело](<https://store.steampowered.com/app/3716870/>)
+3. **Globesweeper** (`hidden-deduction/globesweeper`) — У грі є вікно досягнень, а виконання цілі також може відкрити тему оформлення. Уже відкриті теми обирають в іншому вікні серед чотирнадцяти. [Джерело](<https://store.steampowered.com/app/982220/>)
+4. **Pool Letter · незвичний приклад** (`word-number/pool-letter`) — Клавіша M відкриває з поля список семи досягнень, звідки також можна повернути основний рівень. У цьому ж вікні гравець може скинути прогрес кнопкою або подвійним натисканням T. [Джерело](<https://cisuthen.itch.io/pool-letter>)
+5. **WordJong · для першого прототипу** (`word-number/wordjong`) — У WordJong список має вигляд колекції з 39 медальйонів. Для прототипу візьміть із цієї колекції лише два медальйони й покажіть на одному з них отриману відзнаку. [Джерело](<https://en.wikipedia.org/wiki/WordJong>)
 
 ## Ціна
-Каталог — ☘️. Окремої оцінки, однозначно прив’язаної до цієї механіки, у вибірці не знайдено.
+Каталог — ☘️. Окремої оцінки екрана у файлах ігор не знайдено. У Pool Letter 🌳 стосується перевірок історії складених слів, у Globesweeper ☘️ — відкриття теми як нагороди.
 
 ## Сусіди
-`stats-window` — Екран з лічильниками за всі партії: зіграно, виграно, серії, середній час.
+`stats-window` показує виміряну величину, наприклад сумарний виграш. У списку досягнень одному й тому самому лічильнику можуть відповідати кілька нагород із різними порогами.
 
 ## Непевне
-—
+У файлі Unpacking самі досягнення Steam підтверджено, а прив’язку до конкретних дрібних дій позначено як спогад.
