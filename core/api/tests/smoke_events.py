@@ -22,6 +22,7 @@ from db import init_db  # noqa: E402
 
 settings.tg_bot_token = "fake"
 settings.site_url = "http://localhost:5030"  # not the one from .env
+settings.repos = True  # the digest asks for GitHub; ods turns it off in site.env
 sent, results = [], []
 
 
