@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перенос із Telegram #432 рев’ю</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* Layout: one reading column; maps, flows, cards and phones stack on narrow screens. Same look as the #126, #134, #352 and #354 review pages. */
+:root {
+  --bg: #f6f4f1; --surface: #ffffff; --ink: #1c2024; --muted: #5a6068; --line: #e3ded6;
+  --accent: #c94f18; --accent-soft: #fbe8dd; --brown: #b85a18;
+  --ok: #1d7448; --ok-soft: #e2f2e8; --warn: #96580a; --warn-soft: #f9eedb;
+  --bad: #b3302a; --bad-soft: #f9e3e1; --info: #2d5aa6; --info-soft: #e6edf8;
+  --code: #f1eee9; --shot-bg: #ffffff; --scrim: rgba(20, 22, 25, 0.88); --scrim-ink: #e8e6e3;
+  --font-head: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+    --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+    --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+    --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+    --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141619; --surface: #1c1f23; --ink: #e8e6e3; --muted: #a3a8ae; --line: #30353b;
+  --accent: #ff7f45; --accent-soft: #3a2418; --brown: #e0874a;
+  --ok: #5cc98f; --ok-soft: #173225; --warn: #f0b25a; --warn-soft: #3a2c14;
+  --bad: #ff8277; --bad-soft: #3d1c1a; --info: #8fb3f0; --info-soft: #1b2638;
+  --code: #181b1f; --scrim: rgba(8, 9, 10, 0.92); color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--font-body); }
+.page { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 72px; }
+h1, h2, h3, h4 { font-family: var(--font-head); text-wrap: balance; line-height: 1.25; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 1.5rem; margin: 56px 0 10px; display: flex; gap: 12px; align-items: baseline; }
+h3 { font-size: 1.12rem; margin: 28px 0 8px; }
+h4 { font-size: 0.98rem; margin: 0 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--accent); }
+code { font-family: var(--font-mono); font-size: 0.86em; background: var(--code); padding: 0.05em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+.num { font-family: var(--font-mono); font-size: 0.9rem; color: var(--surface); background: var(--brown); border-radius: 6px; padding: 2px 9px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.lead { color: var(--muted); max-width: 78ch; }
+.kicker { text-transform: uppercase; letter-spacing: 0.07em; font-size: 0.72rem; color: var(--muted); margin: 0 0 4px; font-weight: 600; }
+.verdict { border: 1px solid var(--line); border-left: 5px solid var(--ok); background: var(--surface); border-radius: 10px; padding: 16px 20px; }
+.verdict ul { margin: 6px 0 0; padding-left: 20px; }
+.verdict li { margin: 4px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 16px 0 0; }
+.tile { background: var(--ok-soft); border-radius: 10px; padding: 10px 14px; }
+.tile b { display: block; font: 800 1.9rem/1.1 var(--font-head); color: var(--ok); font-variant-numeric: tabular-nums; }
+.tile span { font-size: 0.88rem; }
+.wait { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; }
+.wait > b { font-family: var(--font-head); font-size: 0.85rem; margin-right: 4px; }
+nav.toc { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.92rem; }
+nav.toc a { text-decoration: none; border-bottom: 1px dashed currentColor; }
+.chip { display: inline-block; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 1px 9px; white-space: nowrap; }
+.chip.big { font-size: 0.85rem; padding: 3px 12px; white-space: normal; }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.bad { background: var(--bad-soft); color: var(--bad); }
+.chip.info { background: var(--info-soft); color: var(--info); }
+.chip.off { background: var(--code); color: var(--muted); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: stretch; margin: 14px 0; }
+.pair > * { min-width: 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.box.now { border-color: var(--ok); }
+.box.miss { border-color: var(--warn); }
+.box h4 { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.box ul { margin: 6px 0 0; padding-left: 18px; }
+.box li { margin: 3px 0; }
+.scroll { overflow-x: auto; max-width: 100%; }
+table.grid { border-collapse: collapse; width: 100%; font-size: 0.9rem; background: var(--surface); }
+table.grid th, table.grid td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+table.grid th { background: var(--code); font-family: var(--font-head); font-size: 0.82rem; }
+table.grid td.c { white-space: nowrap; }
+table.grid tr.first td { background: var(--warn-soft); }
+/* site map: a column per section, a node per address; new nodes green, gone ones struck */
+.maps { display: grid; gap: 14px; margin: 14px 0; }
+.map { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.map > header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 10px; }
+.map > header h4 { margin: 0; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.col { min-width: 0; }
+.col h5 { font: 700 0.82rem var(--font-head); margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.node { border: 1px solid var(--line); background: var(--code); border-radius: 8px; padding: 5px 9px; margin: 0 0 6px; font-size: 0.84rem; line-height: 1.35; }
+.node code { background: none; padding: 0; font-size: 0.8rem; }
+.node small { display: block; color: var(--muted); font-size: 0.76rem; }
+.node.new { border-color: var(--ok); background: var(--ok-soft); }
+.node.gone { color: var(--muted); border-style: dashed; }
+.node.gone code { text-decoration: line-through; }
+.node.lock { border-color: var(--warn); background: var(--warn-soft); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.8rem; color: var(--muted); margin: 10px 0 0; }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--line); background: var(--code); }
+.legend .l-new::before { border-color: var(--ok); background: var(--ok-soft); }
+.legend .l-lock::before { border-color: var(--warn); background: var(--warn-soft); }
+.legend .l-gone::before { border-style: dashed; }
+/* flow: a row per path, its steps as a chain of arrows */
+.flow { display: grid; grid-template-columns: 9rem 1fr; gap: 12px 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.flow > * { min-width: 0; }
+.flow .who { font-family: var(--font-head); font-weight: 700; font-size: 0.92rem; }
+.flow .who small { display: block; font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: 0.78rem; }
+.flow hr { grid-column: 1 / -1; border: 0; border-top: 1px dashed var(--line); margin: 2px 0; width: 100%; }
+ol.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; align-items: stretch; }
+ol.chain li { display: flex; align-items: center; }
+ol.chain li:not(:last-child)::after { content: "→"; color: var(--muted); font-weight: 600; padding: 0 8px; }
+.step { border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 8px; padding: 5px 10px; font-size: 0.88rem; line-height: 1.3; }
+.step b { display: block; font-weight: 600; }
+.step small { color: var(--muted); font-size: 0.76rem; }
+.step.gate { border-color: var(--warn); background: var(--warn-soft); }
+.was .step { border-color: var(--line); background: var(--code); }
+/* screenshots: one per card, stacked; a click opens the full picture */
+.shots { display: grid; gap: 22px; margin: 14px 0; }
+.shot { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 18px; min-width: 0; }
+.shot header { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.shot h4 { margin: 0; font-size: 1.02rem; }
+.shot dl { margin: 0 0 10px; display: grid; grid-template-columns: 6.5rem 1fr; gap: 3px 12px; font-size: 0.9rem; }
+.shot dt { color: var(--muted); font-weight: 600; font-size: 0.82rem; padding-top: 1px; }
+.shot dd { margin: 0; min-width: 0; }
+a.zoom { display: block; cursor: zoom-in; border-radius: 8px; }
+a.zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.zoom img { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--shot-bg); }
+a.zoom.tall img { max-height: 760px; object-fit: cover; object-position: top; }
+a.zoom.mid { max-width: 760px; }
+a.zoom.phone { max-width: 300px; }
+a.zoom.tiny { max-width: 240px; display: inline-block; vertical-align: middle; }
+.phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.phones figure { margin: 0; min-width: 0; }
+.phones figcaption { font-size: 0.82rem; color: var(--muted); margin: 0 0 6px; }
+.phones a.zoom.phone img { max-height: 620px; object-fit: cover; object-position: top; }
+.cut { color: var(--muted); font-size: 0.8rem; margin: 6px 0 0; }
+.zoombox { position: fixed; inset: 0; z-index: 50; background: var(--scrim); overflow: auto; cursor: zoom-out; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.zoombox img { display: block; margin: 0 auto; max-width: 100%; height: auto; background: var(--shot-bg); border-radius: 6px; }
+.zoombox p { color: var(--scrim-ink); text-align: center; font-size: 0.82rem; margin: 0 0 8px; }
+.honest { border-left: 5px solid var(--warn); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 14px 0; }
+.cards > * { min-width: 0; }
+.rough { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.rough header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.rough h4 { margin: 0; }
+.rough p { font-size: 0.88rem; margin: 0 0 6px; }
+.rough .do { color: var(--muted); font-size: 0.84rem; margin: 0; }
+ol.next { padding-left: 22px; } ol.next li { margin: 6px 0; }
+@media (max-width: 700px) {
+  .flow { grid-template-columns: 1fr; }
+  .shot dl { grid-template-columns: 1fr; } .shot dt { margin-top: 4px; }
+}
+footer { margin-top: 56px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 12px; }
+/* T367: the night as a timeline — one row per session, one scale for all rows (25 h from 00:00 of 19.11) */
+.tl { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.tl-row { display: grid; grid-template-columns: 12.5rem 1fr; gap: 2px 14px; align-items: center; padding: 6px 0; }
+.tl-row > * { min-width: 0; }
+.tl-row + .tl-row { border-top: 1px dashed var(--line); }
+.tl-name { font: 700 0.88rem/1.3 var(--font-head); }
+.tl-name small { display: block; font: 400 0.76rem/1.35 var(--font-body); color: var(--muted); }
+.tl-track { position: relative; height: 22px; background: var(--code); border-radius: 5px; }
+.tl-seg { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; background: var(--ok); min-width: 4px; }
+.tl-seg.cut { background: var(--bad); }
+.tl-seg.wake { background: var(--warn); }
+.tl-seg.aid { background: var(--info); }
+.tl-axis { position: relative; height: 18px; font: 0.72rem var(--font-mono); color: var(--muted); }
+.tl-axis span { position: absolute; transform: translateX(-50%); }
+.tl-axis span:first-child { transform: none; }
+.legend .l-ok::before { border-color: var(--ok); background: var(--ok); }
+.legend .l-cut::before { border-color: var(--bad); background: var(--bad); }
+.legend .l-wake::before { border-color: var(--warn); background: var(--warn); }
+.legend .l-aid::before { border-color: var(--info); background: var(--info); }
+/* a session as a card: the same five rows in the same order on each */
+.sess { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px 16px; min-width: 0; }
+.sess header { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 2px; }
+.sess h4 { margin: 0; font-size: 1.02rem; }
+.sess .when { color: var(--muted); font-size: 0.82rem; margin: 0 0 8px; }
+.sess dl { margin: 0; display: grid; grid-template-columns: 6.6rem 1fr; gap: 5px 12px; font-size: 0.9rem; }
+.sess dt { color: var(--muted); font-weight: 600; font-size: 0.8rem; padding-top: 2px; }
+.sess dd { margin: 0; min-width: 0; }
+.sess .links { margin: 10px 0 0; font-size: 0.88rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; margin: 14px 0; }
+/* steps of the night: a status, what to do, the command */
+ol.steps { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; counter-reset: st; }
+ol.steps > li { counter-increment: st; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px 10px 46px; position: relative; min-width: 0; }
+ol.steps > li::before { content: counter(st); position: absolute; left: 12px; top: 10px; width: 24px; height: 24px; border-radius: 50%; background: var(--code); color: var(--muted); font: 600 0.8rem/24px var(--font-mono); text-align: center; }
+ol.steps > li.done { border-color: var(--ok); }
+ol.steps > li.done::before { content: "✓"; background: var(--ok-soft); color: var(--ok); }
+ol.steps > li.ask { border-color: var(--warn); }
+ol.steps > li b { font-family: var(--font-head); }
+ol.steps > li p { margin: 2px 0 0; font-size: 0.9rem; }
+ol.steps > li .src { color: var(--muted); font-size: 0.78rem; }
+pre.cmd { font: 0.82rem/1.5 var(--font-mono); background: var(--code); border-radius: 6px; padding: 8px 10px; margin: 6px 0 0; overflow-x: auto; white-space: pre; }
+/* words to say: the text itself and a copy button */
+.say { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+.say header { display: flex; justify-content: space-between; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.say h4 { margin: 0; }
+.say pre { font: 0.95rem/1.6 var(--font-body); white-space: pre-wrap; margin: 0; background: var(--code); border-radius: 8px; padding: 12px 14px; }
+button.copy { font: 600 0.8rem var(--font-head); color: var(--accent); background: var(--accent-soft); border: 1px solid transparent; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+button.copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* what a wake-up cost: bars on one scale, the number at the end */
+.bars { display: grid; grid-template-columns: 12.5rem 1fr 4.2rem; gap: 7px 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; font-size: 0.88rem; }
+.bars > * { min-width: 0; }
+.bars i { display: block; height: 14px; border-radius: 4px; background: var(--warn); }
+.bars .n { font: 600 0.86rem var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.bars .sum { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 8px; color: var(--muted); }
+details.more { margin: 14px 0; }
+details.more > summary { cursor: pointer; font: 700 0.95rem var(--font-head); color: var(--accent); }
+.diff { font: 0.82rem/1.55 var(--font-mono); background: var(--code); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; margin: 8px 0 0; }
+.diff .del { color: var(--bad); } .diff .add { color: var(--ok); }
+a.zoom.strip img { aspect-ratio: 1200 / 60; object-fit: cover; object-position: top; }
+@media (max-width: 700px) {
+  .tl-row { grid-template-columns: 1fr; }
+  .sess dl { grid-template-columns: 1fr; } .sess dt { margin-top: 4px; }
+  .bars { grid-template-columns: 1fr 4.2rem; } .bars .who { grid-column: 1 / -1; margin-bottom: -4px; }
+}
+/* T432: tile tones; accent = added today, not pushed yet */
+.tile.info { background: var(--info-soft); } .tile.info b { color: var(--info); }
+.tile.new { background: var(--accent-soft); } .tile.new b { color: var(--accent); }
+.verdict .now-line { margin: 14px 0 0; font-weight: 600; }
+.chip.new { background: var(--accent-soft); color: var(--accent); }
+.legend .l-step::before { border-color: var(--ok); background: var(--ok-soft); }
+.legend .l-store::before { border-color: var(--info); background: var(--info-soft); }
+.legend .l-acc::before { border-color: var(--accent); background: var(--accent-soft); border-style: dashed; }
+/* path of a message: boxes top to bottom, then a fork into two branches */
+.vflow { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; }
+.vflow > *, .branch > * { min-width: 0; }
+.vbox { width: min(100%, 25rem); border: 1px solid var(--ok); background: var(--ok-soft); border-radius: 8px; padding: 7px 12px; text-align: center; font-size: 0.9rem; line-height: 1.35; }
+.vbox b { display: block; font-weight: 600; }
+.vbox small { display: block; color: var(--muted); font-size: 0.78rem; }
+.vbox.gate { border-color: var(--warn); background: var(--warn-soft); }
+.vbox.store { border-color: var(--info); background: var(--info-soft); }
+.vbox.new { border-color: var(--accent); background: var(--accent-soft); }
+.down { flex: none; width: 2px; height: 16px; background: var(--muted); margin: 3px auto 10px; position: relative; }
+.down::after { content: ""; position: absolute; left: -5px; bottom: -7px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--muted); }
+.stem { flex: none; width: 2px; height: 16px; background: var(--muted); margin-top: 3px; }
+.fork { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative; padding-top: 22px; align-items: start; }
+.fork::before { content: ""; position: absolute; top: 0; left: calc((100% - 16px) / 4); right: calc((100% - 16px) / 4); height: 2px; background: var(--muted); }
+.branch { position: relative; border: 1px dashed var(--line); border-radius: 12px; padding: 10px 12px 14px; display: flex; flex-direction: column; align-items: center; }
+.branch::before { content: ""; position: absolute; top: -23px; left: calc(50% - 1px); width: 2px; height: 15px; background: var(--muted); }
+.branch::after { content: ""; position: absolute; top: -9px; left: calc(50% - 6px); border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 7px solid var(--muted); }
+.branch.new { border: 2px dashed var(--accent); }
+.blabel { font: 700 0.74rem/1.3 var(--font-head); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 8px; text-align: center; }
+.branch.new .blabel { color: var(--accent); }
+.qs { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.q { border: 1px solid var(--ok); background: var(--surface); border-radius: 8px; padding: 8px 12px; font-size: 0.86rem; line-height: 1.4; min-width: 0; }
+.q h5 { margin: 0 0 4px; font: 700 0.95rem var(--font-head); }
+.q ol { margin: 0; padding-left: 18px; }
+.q li { margin: 2px 0; }
+.q li.you { color: var(--warn); font-weight: 600; }
+.vnote { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; text-align: center; }
+/* steps: a mock beside the text on wide screens, under it on narrow ones */
+.withmock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); gap: 14px; align-items: start; }
+.withmock > * { min-width: 0; }
+ol.steps .chain { margin: 8px 0 0; }
+ol.steps table.grid { margin: 8px 0 0; font-size: 0.86rem; }
+/* Telegram-like chat mock */
+.tgchat { background: var(--info-soft); border-radius: 12px; padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.tgchat .cap { align-self: center; }
+.bubble { background: var(--surface); border-radius: 14px 14px 14px 4px; padding: 7px 12px 8px; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08); font-size: 0.86rem; line-height: 1.45; max-width: 100%; }
+.bubble.out { align-self: flex-end; background: var(--ok-soft); border-radius: 14px 14px 4px 14px; max-width: 85%; }
+.bubble .from { font: 700 0.8rem var(--font-head); color: var(--accent); margin: 0 0 2px; }
+.bubble .fwd { font-size: 0.76rem; color: var(--info); border-left: 2px solid var(--info); padding-left: 6px; margin: 0 0 4px; }
+.bubble pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.react { display: inline-block; font-size: 0.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 4px 0 0; }
+/* whose student: a row per case; on a phone each row becomes a card with labels */
+.cases { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 14px 0; overflow: hidden; }
+.case { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 15rem; gap: 6px 16px; padding: 10px 16px; align-items: center; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.case > * { min-width: 0; }
+.case.head { border-top: 0; background: var(--code); font: 700 0.82rem var(--font-head); padding-block: 7px; }
+.case .c-who b { display: block; font-family: var(--font-head); }
+.case .c-who small { color: var(--muted); font-size: 0.78rem; }
+.case .lbl { display: none; }
+.case.later { box-shadow: inset 5px 0 0 var(--bad); }
+/* the students on the server as one bar */
+.meter { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+.meter h4 { margin: 0 0 8px; }
+.meter-bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; background: var(--code); }
+.meter-bar i { background: var(--ok); }
+.meter-bar s { background: var(--line); }
+/* added today: was → became */
+.balist { display: grid; gap: 14px; margin: 14px 0; }
+.ba { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; min-width: 0; }
+.ba header { display: flex; gap: 8px 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+.ba h4 { margin: 0; }
+.ba-grid { display: grid; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.ba-was, .ba-now { border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; line-height: 1.45; min-width: 0; }
+.ba-was { background: var(--code); color: var(--muted); }
+.ba-now { background: var(--accent-soft); border: 1px solid var(--accent); }
+.ba-was small, .ba-now small { display: block; font: 700 0.7rem var(--font-head); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
+.ba-arrow { display: flex; align-items: center; justify-content: center; color: var(--muted); font-weight: 700; font-size: 1.2rem; }
+.ba .where { color: var(--muted); font-size: 0.8rem; margin: 8px 0 0; }
+.feedmock { margin: 12px 0 0; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; }
+.feedmock .mocklabel { font-size: 0.8rem; color: var(--muted); margin: 0 0 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.feed-row { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 0.88rem; }
+.feed-row .t { font: 600 0.82rem var(--font-mono); color: var(--muted); }
+.feed-row .msg { flex-basis: 100%; padding-left: 2px; line-height: 1.45; }
+.feed-row .file { color: inherit; }
+/* roughness no. 1 spans the row and goes first */
+.cards.five { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.rough.top { grid-column: 1 / -1; border: 1px solid var(--warn); border-left: 5px solid var(--warn); padding: 14px 18px; }
+.rough.top h4 { font-size: 1.08rem; }
+.rough.top p { font-size: 0.92rem; }
+.mini { display: grid; gap: 6px; margin: 8px 0 10px; font-size: 0.86rem; }
+.mini > div { display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr); gap: 6px; align-items: center; }
+.mini span { border-radius: 6px; padding: 4px 9px; background: var(--code); min-width: 0; }
+.mini span.ok { background: var(--ok-soft); color: var(--ok); }
+.mini span.warn { background: var(--warn-soft); color: var(--warn); }
+.mini em { font-style: normal; text-align: center; color: var(--muted); font-weight: 700; }
+/* T433: a question, its options, the advised one first */
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 14px 0; }
+.qcard header { display: flex; gap: 8px 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.qcard h4 { margin: 0; font-size: 1.02rem; }
+.qcard > p { font-size: 0.9rem; }
+ul.opts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+ul.opts li { display: grid; grid-template-columns: 1.7rem minmax(0, 1fr); gap: 10px; align-items: baseline; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 0.9rem; }
+ul.opts li > b { font: 600 0.82rem/1.7rem var(--font-mono); width: 1.7rem; height: 1.7rem; text-align: center; border-radius: 50%; background: var(--code); color: var(--muted); }
+ul.opts li.rec { border-color: var(--ok); background: var(--ok-soft); }
+ul.opts li.rec > b { background: var(--ok); color: var(--surface); }
+.note { background: var(--info-soft); color: var(--ink); border-radius: 10px; padding: 8px 14px; font-size: 0.88rem; margin: 14px 0; }
+@media (max-width: 760px) {
+  .withmock { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .fork { grid-template-columns: 1fr; gap: 14px; }
+  .fork::before { display: none; }
+  .fork .branch + .branch::before, .fork .branch + .branch::after { display: none; }
+  .case { grid-template-columns: 1fr; gap: 4px; }
+  .case.head { display: none; }
+  .case .lbl { display: inline-block; min-width: 2.6rem; font: 700 0.7rem var(--font-head); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .ba-grid { grid-template-columns: 1fr; }
+  .ba-arrow { transform: rotate(90deg); height: 1.4rem; }
+  ol.steps > li { padding-left: 42px; padding-right: 12px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <p class="kicker">python-labs · T432 · перенос лаб 1–2 із Telegram: стан і твої кроки</p>
+  <h1>Перенос із Telegram #432</h1>
+  <p class="sub">гілка <code>ods</code> · 02.12.2026 · механізм на сервері з 20.11; дві правки цієї сесії закомічено, але ще без push</p>
+
+  <div class="verdict">
+    <p><b>Механізм готовий і з 20.11 стоїть на сервері. Жодного пересилання ще не було — перше заразом стане й першою перевіркою справжнім Telegram.</b></p>
+    <div class="tiles">
+      <div class="tile"><b>з 20.11</b><span>готово й на сервері: код переносу і бот ods</span></div>
+      <div class="tile info"><b>0 розмов</b><span>пересилань ще не було: на «Вхідних» сервера порожньо</span></div>
+      <div class="tile"><b>35 із 48</b><span>студентів привʼязали бота — їхні розмови стануть їхніми самі</span></div>
+      <div class="tile new"><b>без push</b><span>додано сьогодні: переслане в «Активності» і будь-який файл із «Вхідних»</span></div>
+    </div>
+    <p class="now-line">Пересилати боту ods можна вже зараз: нічого вмикати не треба.</p>
+    <div class="wait"><b>Чекає тебе</b><span class="chip big warn">переслати одну розмову</span><span class="chip big warn"><code>git push origin ods</code></span><span class="chip big warn">T433 — два вибори</span><span class="chip big warn">дедлайни лаб 1–2</span></div>
+  </div>
+
+  <nav class="toc" aria-label="Зміст">
+    <a href="#path">Шлях повідомлення</a>
+    <a href="#steps">Твої кроки</a>
+    <a href="#whose">Чий це студент</a>
+    <a href="#server">Сервер сьогодні</a>
+    <a href="#added">Що додано</a>
+    <a href="#shots">Як це виглядає</a>
+    <a href="#proof">Перевірено</a>
+    <a href="#rough">Шорсткості</a>
+    <a href="#q">Питання T433</a>
+    <a href="#wait">Чекає тебе</a>
+    <a href="#next">Що далі</a>
+  </nav>
+</header>
+
+<h2 id="path"><span class="num">1</span>Шлях повідомлення</h2>
+<p class="lead">Від чату зі студентом до версії на сайті. Гілка «ноутбук → версія» працює з 20.11; гілка в помаранчевій рамці — додана сьогодні.</p>
+<div class="vflow" role="img" aria-label="Схема: чат зі студентом, пересилання боту ods, зведення бота, запис у forwards; далі дві гілки: версія Моєї лаби і, нове сьогодні, журнал messages та Активність студента">
+  <div class="vbox"><b>Чат зі студентом</b><small>файли, текст, твої відповіді</small></div>
+  <div class="down"></div>
+  <div class="vbox gate"><b>Переслати боту ods</b><small>ти · не боту python</small></div>
+  <div class="down"></div>
+  <div class="vbox"><b>Бот: ✍ на кожне + одне зведення</b><small>через 3 секунди тиші</small></div>
+  <div class="down"></div>
+  <div class="vbox store"><b><code>forwards</code></b><small>хто, коли, текст, файл</small></div>
+  <div class="stem"></div>
+  <div class="fork">
+    <div class="branch">
+      <p class="blabel">ноутбук → версія · з 20.11</p>
+      <div class="qs">
+        <div class="q"><h5>Чий?</h5>
+          <ol>
+            <li>привʼязаний Telegram → сам</li>
+            <li>інакше — здогад за карткою, ніком або імʼям</li>
+            <li class="you">твій клік «це він»</li>
+          </ol>
+        </div>
+        <div class="q"><h5>Яка лаба?</h5>
+          <ol>
+            <li>рядок відповідей у ноутбуці</li>
+            <li>шаблон лаби</li>
+            <li>назва файла</li>
+            <li class="you">інакше — твій клік</li>
+          </ol>
+        </div>
+      </div>
+      <div class="down"></div>
+      <div class="vbox"><b>Версія «Моєї лаби»</b><small>з часом повідомлення й позначкою Telegram</small></div>
+      <p class="vnote">не стало версією саме → на «Вхідних» з причиною</p>
+    </div>
+    <div class="branch new">
+      <p class="blabel">з <code>forwards</code> · нове сьогодні</p>
+      <div class="vbox new"><b>журнал <code>messages</code></b><small>особистий чат, час оригіналу, «переслано», назва файла</small></div>
+      <div class="down"></div>
+      <div class="vbox new"><b>«Активність» студента</b><small>привʼяже бота пізніше — рядок знайдеться</small></div>
+    </div>
+  </div>
+  <div class="legend"><span class="l-lock">твоя дія</span><span class="l-step">працює з 20.11</span><span class="l-store">що зберігає бот</span><span class="l-acc">додано сьогодні, без push</span></div>
+</div>
+
+<h2 id="steps"><span class="num">2</span>Твої кроки</h2>
+<ol class="steps">
+  <li class="ask"><b>Переслати боту ods.</b>
+    <p>Відкрий у Telegram чат зі студентом, виділи його повідомлення з файлами й текстом (свої відповіді теж можна).</p>
+    <ol class="chain">
+      <li><span class="step"><b>чат зі студентом</b></span></li>
+      <li><span class="step"><b>виділити</b><small>файли й текст</small></span></li>
+      <li><span class="step"><b>«Переслати»</b></span></li>
+      <li><span class="step gate"><b>бот ods</b></span></li>
+    </ol>
+    <p><span class="chip bad">не бот python</span> той підключений до твого акаунта через Chat Automation і пересланого не розбирає.</p>
+  </li>
+  <li><b>Бот відповідає зведенням.</b>
+    <div class="withmock">
+      <div>
+        <p>Ставить ✍ на кожне повідомлення. Через 3 секунди тиші — одне зведення:</p>
+        <ul>
+          <li>хто;</li>
+          <li>рядок на кожен ноутбук;</li>
+          <li>скільки повідомлень;</li>
+          <li>чи просить час.</li>
+        </ul>
+      </div>
+      <div class="tgchat">
+        <span class="chip info cap">приклад, дані вигадані</span>
+        <div class="bubble out">
+          <p class="fwd">Переслано від: Антоненко Анна</p>
+          Здаю лабу 2<br>📎 lab2.ipynb<br>
+          <span class="react">✍</span>
+        </div>
+        <div class="bubble">
+          <p class="from">бот ods</p>
+<pre>📥 Записав повідомлень: 4
+
+🎓 Антоненко Анна · ПЗПІ-24-1
+📓 Лаба 2 · ПЗПІ-24-07 · 13/14 ✅ · 14.11 21:03 · на сайті
+📎 звіт.pdf · Не ноутбук
+💬 повідомлень: 3 · 🙋 просить час
+
+❓ Вася П. · не впізнаю · схоже, Пупкін Василь (за карткою)
+📓 Лаба 1 · ПЗПІ-24-12 · без рядка · 02.11 18:40
+💬 повідомлень: 1
+
+🌐 Вхідні</pre>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li class="ask"><b>Почни з однієї розмови.</b>
+    <ol class="chain">
+      <li><span class="step gate"><b>1 розмова</b></span></li>
+      <li><span class="step"><b>глянути зведення</b></span></li>
+      <li><span class="step gate"><b>далі пачками</b><small>до 100 повідомлень за раз</small></span></li>
+    </ol>
+    <p>100 — межа Telegram. Кількох студентів поспіль теж можна.</p>
+  </li>
+  <li class="ask"><b><a href="https://ods.labs.in.ua/intake"><code>ods.labs.in.ua/intake</code></a> — «Вхідні».</b>
+    <p>Розмови картками. Що не стало версією саме, там видно з причиною:</p>
+    <div class="scroll"><table class="grid">
+      <tr><th>На «Вхідних»</th><th>Що робиш</th></tr>
+      <tr><td>«не впізнаю · схоже, …»</td><td>клік «це він» або вибір зі списку</td></tr>
+      <tr><td>«Лаба ?»</td><td>вибери лабу</td></tr>
+      <tr><td>«За студентом не закріплено картки» або «У файлі картка X, а за студентом Y»</td><td>виправ на «Результатах», тоді «ще раз»</td></tr>
+    </table></div>
+  </li>
+  <li><b>Результат.</b>
+    <p>«Результати» лаби й «Моя лаба» студента — версія з часом його повідомлення й позначкою Telegram. Угорі «Вхідних» — смужка номерів по кожній лабі. <a href="#shots">Знімки нижче</a>.</p>
+  </li>
+</ol>
+
+<h2 id="whose"><span class="num">3</span>Чий це студент</h2>
+<p class="lead">Що робить сайт із розмовою, залежно від того, хто її автор.</p>
+<div class="cases">
+  <div class="case head"><span>Хто написав</span><span>Що робить сайт</span><span>Що робиш ти</span></div>
+  <div class="case">
+    <div class="c-who"><b>привʼязав бота</b><small>35 із 48</small></div>
+    <div><span class="lbl">сайт</span> розмова його одразу, ноутбук стає версією</div>
+    <div><span class="lbl">ти</span> <span class="chip big ok">нічого</span></div>
+  </div>
+  <div class="case">
+    <div class="c-who"><b>є у списку, бота не привʼязав</b></div>
+    <div><span class="lbl">сайт</span> здогад за карткою у файлі, ніком або імʼям</div>
+    <div><span class="lbl">ти</span> <span class="chip big warn">клік «це він»</span></div>
+  </div>
+  <div class="case later">
+    <div class="c-who"><b>привʼяже бота пізніше</b></div>
+    <div><span class="lbl">сайт</span> розмова стає його, коли він відкриє «Мою лабу» або ти — «Вхідні»</div>
+    <div><span class="lbl">ти</span> <span class="chip big ok">нічого</span> <span class="chip big bad">вдруге не пересилати</span></div>
+  </div>
+  <div class="case">
+    <div class="c-who"><b>акаунт схований за пересиланням</b></div>
+    <div><span class="lbl">сайт</span> Telegram дає лише імʼя — здогад за карткою або імʼям</div>
+    <div><span class="lbl">ти</span> <span class="chip big warn">клік «це він»</span></div>
+  </div>
+  <div class="case">
+    <div class="c-who"><b>нема у списку взагалі</b></div>
+    <div><span class="lbl">сайт</span> розмова чекає</div>
+    <div><span class="lbl">ти</span> <span class="chip big warn">додати студента, тоді клік</span></div>
+  </div>
+</div>
+<p class="lead">Розмова студента, якого ще нема на сайті, лежить під його Telegram-id і стає його, щойно він привʼяже бота або ти скажеш «це він».</p>
+
+<h2 id="server"><span class="num">4</span>Сервер сьогодні</h2>
+<p class="lead">Прочитано через API агента (<code>.site/.env</code>, ціль <code>ods</code>), лише числа.</p>
+<div class="meter" role="img" aria-label="48 студентів у списку: 35 заходили на сайт і привʼязали бота, 13 ще не заходили">
+  <h4>Студенти: 48 у списку</h4>
+  <div class="meter-bar"><i style="flex: 35"></i><s style="flex: 13"></s></div>
+  <div class="legend"><span class="l-ok">35 заходили й привʼязали бота</span><span>13 ще не заходили</span><span>+1 тестовий · «очікує» — 0</span></div>
+</div>
+<div class="scroll"><table class="grid">
+  <tr><th>Що</th><th>Стан</th></tr>
+  <tr><td class="c">Код переносу</td><td><span class="chip ok">на сервері</span> <code>/api/intake</code> відповідає 401 без входу; у GitHub — <code>ea10a4d</code> від 20.11</td></tr>
+  <tr><td class="c">Бот ods</td><td><span class="chip ok">працює</span> окремий бот зі своїм токеном: 35 студентів привʼязали його після 20.11</td></tr>
+  <tr><td class="c">Ти як адмін</td><td><span class="chip ok">привʼязав</span> бота — без цього бот пересланого не бере</td></tr>
+  <tr><td class="c">Студенти</td><td>48 у списку + 1 тестовий; 35 заходили на сайт, ті самі 35 привʼязали бота; 13 ще не заходили; «очікує» — 0</td></tr>
+  <tr><td class="c">Гейти лаб</td><td><span class="chip info">1–2 «Telegram»</span> <span class="chip ok">3 «сайт»</span> <span class="chip off">4–5 сховано</span></td></tr>
+  <tr><td class="c">Дедлайни</td><td><span class="chip warn">жодного</span> «вчасно / після дедлайну» сайт сказати не може</td></tr>
+  <tr><td class="c">Файли лаб</td><td>лаба 3 — у 2 студентів (26.11 і 30.11); лаби 1–2 — 0</td></tr>
+  <tr><td class="c">Переслане</td><td><span class="chip info">0 розмов, 0 рядків</span></td></tr>
+</table></div>
+<p class="note">Картки: двоє здали лабу 3, а без закріпленої картки файл не приймається — отже, картки на сервер приїхали. Скільки саме закріплено, агентові не видно: глянь «Результати» лаб 1 і 2.</p>
+
+<h2 id="added"><span class="num">5</span>Що додано сьогодні</h2>
+<p class="lead">Локально, закомічено: поїде з наступним <code>git push origin ods</code>.</p>
+<div class="balist">
+  <article class="ba">
+    <header><h4>Переслане — в «Активності» студента</h4><span class="chip new">нове · без push</span></header>
+    <div class="ba-grid">
+      <div class="ba-was"><small>було</small>переслане жило лише у <code>forwards</code>; в «Активності» студента його не було</div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-now"><small>стало</small>кожен рядок розмови — ще й рядок журналу <code>messages</code>: особистий чат, час оригіналу, значок «переслано», назва файла</div>
+    </div>
+    <p class="where">де: <code>intake_log.py</code> · <code>bot/intake.py</code> · <code>routes/intake.py</code> · <code>core/ui/activity.js</code></p>
+    <div class="feedmock">
+      <p class="mocklabel"><span class="chip info">макет, не знімок</span>так рядок виглядатиме в «Активності»; дані вигадані</p>
+      <div class="feed-row">
+        <span class="t">21:03</span><b>Антоненко Анна</b><span>💬</span><span class="chip off">особистий чат</span><span class="chip new">переслано</span>
+        <div class="msg">Здаю лабу 2<br><span class="file">📎 lab2.ipynb</span></div>
+      </div>
+    </div>
+  </article>
+  <article class="ba">
+    <header><h4>Привʼяже бота пізніше — рядок знайдеться</h4><span class="chip new">нове · без push</span></header>
+    <div class="ba-grid">
+      <div class="ba-was"><small>було</small>хто привʼяже бота пізніше — в «Активності» нічого</div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-now"><small>стало</small>рядок лежить під Telegram-id і знаходиться при читанні (T150)</div>
+    </div>
+    <p class="where">де: той самий журнал</p>
+  </article>
+  <article class="ba">
+    <header><h4>Старе пересилання — теж у журналі</h4><span class="chip new">нове · без push</span></header>
+    <div class="ba-grid">
+      <div class="ba-was"><small>було</small>пересланого до оновлення в журналі не буде</div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-now"><small>стало</small>«Вхідні» дописують у журнал усе, чого там нема: старе й пачку, яку обірвав перезапуск бота</div>
+    </div>
+    <p class="where">де: <code>intake_log.catch_up</code> · тому пересилати можна й до push</p>
+  </article>
+  <article class="ba">
+    <header><h4>Будь-який файл — з «Вхідних»</h4><span class="chip new">нове · без push</span></header>
+    <div class="ba-grid">
+      <div class="ba-was"><small>було</small>файл, що не ноутбук, — лише назва</div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-now"><small>стало</small>назва — посилання: файл тягнеться з Telegram за <code>file_id</code> (у базі не лежить, T139 Q3)</div>
+    </div>
+    <p class="where">де: <code>routes/intake.py</code> · <code>intake_view.py</code> · <code>IntakeFile.vue</code></p>
+  </article>
+</div>
+
+<h2 id="shots"><span class="num">6</span>Як це виглядає на сайті</h2>
+<p class="note"><b>Знімки зі стенда T368, люди й числа вигадані.</b> Нового з цієї сесії на них нема: посилання на файл і значок «переслано» в браузері ще не бачено.</p>
+<div class="shots">
+  <article class="shot">
+    <header><h4>«Вхідні»: смужки номерів, люди, файли</h4><span class="chip info">стенд T368, вигадані дані</span></header>
+    <dl><dt>Крок</dt><dd>4 і 5: розмови картками, причина біля всього, що не стало версією; угорі — смужка номерів по кожній лабі.</dd></dl>
+    <a class="zoom tall" href="#"><img src="img/intake.png" alt="Сторінка Вхідні: смужки номерів карток по лабах, фільтри, картки людей із рядками розмови і файлами"></a>
+    <p class="cut">знімок обрізано по висоті — клік відкриває повний</p>
+  </article>
+  <article class="shot">
+    <header><h4>Версія з Telegram у ряду версій</h4><span class="chip info">стенд T368, вигадані дані</span></header>
+    <dl><dt>Крок</dt><dd>5: версія з часом повідомлення студента й позначкою Telegram.</dd><dt>Де</dt><dd>праворуч унизу, блок «Версії»: пігулка зі знаком Telegram.</dd></dl>
+    <a class="zoom" href="#"><img src="img/versions.png" alt="Ряд версій файла: версія зі знаком Telegram і часом повідомлення"></a>
+  </article>
+  <article class="shot">
+    <header><h4>«Моя лаба» студента: файл із Telegram</h4><span class="chip info">стенд T368, вигадані дані</span></header>
+    <dl><dt>Увага</dt><dd>На стенді були дедлайни. На сервері їх нема — «після дедлайну» там не зʼявиться, лише дата.</dd></dl>
+    <a class="zoom tall mid" href="#"><img src="img/mylab-late.png" alt="Сторінка Моя лаба студента: файл, перенесений із Telegram"></a>
+    <p class="cut">знімок обрізано по висоті — клік відкриває повний</p>
+  </article>
+</div>
+
+<h2 id="proof"><span class="num">7</span>Перевірено і не перевірено</h2>
+<div class="pair">
+  <div class="box now"><h4>Перевірено</h4>
+    <div class="scroll"><table class="grid">
+      <tr><th>Що</th><th>Результат</th></tr>
+      <tr><td><code>smoke_intake</code>: журнал, чужа розмова, слово викладача, привʼязка пізніше, «нічий знову», пропущений рядок, файл із Telegram, 502 словами</td><td class="c">66 з 66<br><small>було 57</small></td></tr>
+      <tr><td>усі смоуки ods і платформні з теки ods</td><td class="c">33 файли ✅</td></tr>
+      <tr><td><code>vite build</code> сайту ods</td><td class="c">збирається</td></tr>
+      <tr><td>сервер</td><td>маршрути є; числа — з розділу 4</td></tr>
+    </table></div>
+  </div>
+  <div class="box miss"><h4>Не перевірено</h4>
+    <ul>
+      <li><b>Справжній Telegram:</b> пересилання, скачування файла ботом, ✍, зведення — на сервері цього ще ніхто не робив.</li>
+      <li>Справжні ноутбуки студентів — лише наші шаблони й розвʼязки.</li>
+      <li>Нове в браузері очима: посилання на файл і значок «переслано» — дві правки по рядку, стенда не піднімав.</li>
+      <li>Скачування файла з Telegram через API — лише з підставним ботом у смоуку.</li>
+    </ul>
+  </div>
+</div>
+
+<h2 id="rough"><span class="num">8</span>Шорсткості</h2>
+<div class="cards five">
+  <article class="rough top">
+    <header><h4>1 · Рядок відповідей текстом повідомлення сайт не рахує</h4><span class="chip warn">T433 Q1</span></header>
+    <p>Читає лише рядок у самому ноутбуці; текст зберігає.</p>
+    <div class="mini">
+      <div><span>рядок у ноутбуці</span><em>→</em><span class="ok">n/N ✅ рахується</span></div>
+      <div><span>рядок словами в повідомленні</span><em>→</em><span class="warn">«без рядка відповідей»; текст збережено</span></div>
+    </div>
+    <p class="do">→ доробити можна після перших пересилань, заднім числом: усе збережено.</p>
+  </article>
+  <article class="rough"><header><h4>2 · Дедлайнів на сервері нема</h4><span class="chip warn">твоє слово</span></header><p>Версія матиме дату, але не «вчасно / пізно».</p></article>
+  <article class="rough"><header><h4>3 · Посилання на Colab</h4><span class="chip info">стан на зараз</span></header><p>Читається таким, яким ноутбук є зараз, не на час повідомлення; закритий доступ — причина словами.</p></article>
+  <article class="rough"><header><h4>4 · ✍ не на всіх</h4><span class="chip info">межа Telegram</span></header><p>У великій пачці Telegram обмежує реакції. Збережене видно у зведенні й на «Вхідних».</p></article>
+  <article class="rough"><header><h4>5 · Файл із Telegram</h4><span class="chip info">до 20 МБ</span></header><p>Бот віддає до 20 МБ; більший — лише в самому Telegram.</p></article>
+  <article class="rough"><header><h4>6 · Решта — як у T368</h4><span class="chip off">відомо</span></header><p>«Не він» для привʼязаного за Telegram не тримається; 🙋 за словами дає хибні збіги.</p></article>
+</div>
+
+<h2 id="q"><span class="num">9</span>Питання T433</h2>
+<p class="lead">Обидва питання не заважають пересилати вже зараз: бот зберігає все, обробку можна доробити заднім числом. Відповідь — у <code>T433</code> після <code>&gt;</code>.</p>
+<article class="qcard">
+  <header><h4>Q1. Рядок відповідей текстом повідомлення</h4><span class="chip big warn">мовчання = a</span></header>
+  <p>Сайт читає рядок відповідей лише з самого ноутбука. Якщо студент написав <code>LAB2 ПЗПІ-24-07 …</code> словами в повідомленні, текст збережеться, але на «Вхідних» файл буде «без рядка відповідей», і n/N ✅ не порахується. Чи таке є — покажуть перші пересилання.</p>
+  <ul class="opts">
+    <li class="rec"><b>a</b><span><b>раджу:</b> спершу переслати кілька розмов і подивитись, чи таке трапляється; тоді вирішити</span></li>
+    <li><b>b</b><span>зробити одразу: рядок із тексту — спроба на картці студента з часом повідомлення (S–M)</span></li>
+    <li><b>c</b><span>не треба: рядок рахується лише з ноутбука</span></li>
+  </ul>
+</article>
+<article class="qcard">
+  <header><h4>Q2. Файли, що не ноутбуки</h4><span class="chip big warn">мовчання = a</span></header>
+  <p>PDF, знімки, архіви сайт у базу не кладе — лише назву й <code>file_id</code>; з «Вхідних» файл тягнеться з Telegram у момент кліку (як ти вирішив для журналу повідомлень, T139 Q3). Якщо видалити чат із ботом, такий файл зникне.</p>
+  <ul class="opts">
+    <li class="rec"><b>a</b><span><b>раджу:</b> лишити так — чат із ботом не видаляти</span></li>
+    <li><b>b</b><span>класти в базу кожен пересланий файл до 12 МБ: не залежить від Telegram, база росте</span></li>
+  </ul>
+</article>
+
+<h2 id="wait"><span class="num">10</span>Чекає тебе</h2>
+<ol class="steps">
+  <li class="ask"><b>Переслати одну розмову й глянути зведення.</b><p>Якщо бот мовчить або відповідає «Поки що більше нічого не вмію» — сказати мені.</p></li>
+  <li class="ask"><b>Push, коли зручно.</b>
+    <pre class="cmd">git push origin ods</pre>
+    <p>Поїде понад 200 комітів — ця правка і зміни ядра з 22.11, які на python-сервері вже є. Пересилати можна й до push: «Вхідні» допишуть журнал самі.</p></li>
+  <li class="ask"><b><a href="#q">T433</a> — два вибори.</b><p>Мовчання = «a».</p></li>
+  <li class="ask"><b>Дедлайни лаб 1–2 на «Строках».</b><p>Коли вирішиш (22.11: «потім»).</p></li>
+</ol>
+
+<h2 id="next"><span class="num">11</span>Що далі</h2>
+<ol class="next">
+  <li>Рядок відповідей із тексту повідомлення → спроба на картці <span class="chip info">S–M</span> <span class="chip off">після перших пересилань</span></li>
+  <li>Перенесено все — лаби 1–2 у стан «сайт» <span class="chip off">T371 Q3</span> <span class="chip off">клік на <code>/labs</code></span></li>
+  <li>Бот студентові: «файл лаби N перенесено» <span class="chip info">XS–S</span> <span class="chip off">T371 Q6</span></li>
+</ol>
+
+<footer>T432 · python-labs, гілка <code>ods</code> · коміти <code>51e427d</code>, <code>1934e12</code> · знімки — зі стенда T368 з вигаданими даними; імена в прикладах вигадані; листування студентів на цю сторінку не потрапляє</footer>
+</div>
+
+<div id="zoombox" class="zoombox" hidden tabindex="-1" role="dialog" aria-label="Знімок на весь екран"><p>клік або Esc — закрити</p><img id="zoomimg" alt=""></div>
+<script>
+const zoombox = document.getElementById("zoombox"), zoomimg = document.getElementById("zoomimg");
+document.querySelectorAll("a.zoom").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const img = a.querySelector("img");
+  zoomimg.src = img.src; zoomimg.alt = img.alt;
+  zoombox.hidden = false; zoombox.scrollTop = 0; zoombox.focus();
+}));
+zoombox.addEventListener("click", () => { zoombox.hidden = true; });
+document.addEventListener("keydown", e => { if (e.key === "Escape") zoombox.hidden = true; });
+</script>
+</body>
+</html>

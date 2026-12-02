@@ -2,7 +2,7 @@
 
 `2026-12-02` · закомічено, без push · план — [plan.md](plan.md) · механізм — [T368](../T368--lab-intake/report.md) · питання — [T433](../T433-Q--intake-go-choices.md)
 
-Сторінка зі схемами: [«Перенос із Telegram #432 рев’ю»](review.html) — джерело [review.src.html](review.src.html), збірка `python3 build_review.py`.
+Сторінка зі схемами: [«Перенос із Telegram #432 рев’ю»](https://claude.ai/artifact/8Yn6DUdyNe8M5sit6Abagd) — джерело [review.src.html](review.src.html), збірка `python3 build_review.py` → `review.html` (картинки всередині); знімки на ній — зі стенда T368, нового з цієї сесії на них нема.
 
 ## Коротко
 
