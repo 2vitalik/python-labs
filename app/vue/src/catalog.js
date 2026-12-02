@@ -105,6 +105,9 @@ export function loadCatalog() {
     tasks.value = t
     vocab.value = v
     templates.value = tp
+  }, (e) => {
+    loading = null  // a failed load is not kept: the next page asks again
+    throw e
   })
   return loading
 }

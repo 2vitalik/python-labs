@@ -16,9 +16,10 @@ async function handle(res) {
     throw fail('Потрібен вхід', 401)
   }
   const data = res.status === 204 ? null : await res.json().catch(() => undefined)
-  if (res.status >= 500) {
-    if (data !== undefined) throw fail(BROKEN, res.status)
-    down.value = true  // the proxy in front of a dead API answers without JSON
+  if (res.status >= 500 && data !== undefined) throw fail(BROKEN, res.status)
+  // no JSON: the proxy in front of a dead API, or a 200 cut off on the way (the network dropped mid-download, T434)
+  if (res.status >= 500 || (res.ok && data === undefined)) {
+    down.value = true
     throw fail(DOWN, 0)
   }
   down.value = false
