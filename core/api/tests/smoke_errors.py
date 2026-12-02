@@ -29,7 +29,7 @@ db.users.insert_many([
 
 class FakeBot:
     async def send_message(self, chat_id, text, message_thread_id=None):
-        if text.startswith("💥"):  # first sign-ins alert too
+        if text.startswith(("💥", "📶")):  # first sign-ins alert too
             sent.append(text)
 
 
@@ -86,6 +86,18 @@ with TestClient(main.app, raise_server_exceptions=False) as c:
     check("6th from one IP within a minute → 429, neither saved nor alerted",
           codes == [204, 204, 429] and db.errors.count_documents({}) == 5 and len(sent) == 4, (codes, sent))
     check("another IP is let in", tell(c, "flood 9", ip="10.0.0.2") == 204)
+
+    before = len(sent)
+    cut = lambda i, url="/api/tasks", path="/my/game?x=1": tell(c, f"Обірвалась відповідь {url}", ip=f"10.0.1.{i}", path=path, where="cut")
+    codes = [cut(i) for i in range(4)]
+    check("cut-off answers (T434): saved, no alert while fewer than 5 an hour",
+          codes == [204] * 4 and db.errors.count_documents({"where": "cut"}) == 4 and len(sent) == before, sent[before:])
+    cut(4, "/api/vocab", "/tasks")
+    check("the 5th in an hour: one alert — how many, of how many people, on which pages",
+          sent[before:] == ["📶 Сайт · обірвані відповіді: 5 за годину\n👥 людей: 1 · /my/game, /tasks\n💡 так часто — варто повторювати запит (T434)"],
+          sent[before:])
+    cut(5)
+    check("the 6th: no second alert", len(sent) == before + 1, sent[before:])
 
     sign_in(c, ADMIN)
     check("admin: into the test student", c.post("/api/me/as/test.student").status_code == 200)

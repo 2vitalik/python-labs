@@ -10,7 +10,7 @@ const TEXTS = { Forbidden: 'Нема доступу.', 'Not Found': 'Не зна
 // `status` tells a page «нема» (404) from «зламалось»; 0 = no answer at all
 const fail = (message, status) => Object.assign(new Error(message), { status })
 
-async function handle(res) {
+async function handle(res, url) {
   if (res.status === 401) {  // session gone mid-work: sign in and come back here
     location.assign(`/login?error=session&next=${encodeURIComponent(location.pathname + location.search)}`)
     throw fail('Потрібен вхід', 401)
@@ -20,7 +20,7 @@ async function handle(res) {
   // no JSON: the proxy in front of a dead API, or a 200 cut off on the way (the network dropped mid-download, T434)
   if (res.status >= 500 || (res.ok && data === undefined)) {
     down.value = true
-    throw fail(DOWN, 0)
+    throw Object.assign(fail(DOWN, 0), res.ok && { cut: url.split('?')[0] })  // a cut is counted quietly (problem.js)
   }
   down.value = false
   const detail = typeof data?.detail === 'string' ? data.detail : ''  // a list — pydantic's validation report
@@ -29,7 +29,7 @@ async function handle(res) {
 }
 
 function send(url, options) {
-  return fetch(url, options).then(handle, () => {
+  return fetch(url, options).then((res) => handle(res, url), () => {
     down.value = true
     throw fail(DOWN, 0)
   })
