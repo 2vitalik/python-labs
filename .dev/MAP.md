@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T435** · тікетів: 434 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T436** · тікетів: 435 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -442,3 +442,4 @@
 | ods | [T432](ods/.t/T432--intake-go/plan.md) | ⚙️ | intake-go | Перенос із Telegram: стан, кроки запуску, переслане в «Активності», будь-який файл із «Вхідних» — план | 🟢 🟩 |
 | ods | [T433](ods/.t/T433-Q--intake-go-choices.md) | ❓ | intake-go-choices | Перенос із Telegram: вибори після перших пересилань | 🔴 ⬜ |
 | platform | [T434](platform/.t/T434-C--cut-off-answer.md) | 🔆 | cut-off-answer | Помилки на /my/game — відповідь API обірвалась посеред завантаження | 🟢 ⬜ |
+| platform | [T435](platform/.t/T435-C--cut-offs-again.md) | 🔆 | cut-offs-again | Помилки бота 03–05.12 — обриви в одного студента щодня, гаманці-розширення | 🟢 ⬜ |

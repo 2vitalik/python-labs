@@ -94,7 +94,7 @@ with TestClient(main.app, raise_server_exceptions=False) as c:
           codes == [204] * 4 and db.errors.count_documents({"where": "cut"}) == 4 and len(sent) == before, sent[before:])
     cut(4, "/api/vocab", "/tasks")
     check("the 5th in an hour: one alert — how many, of how many people, on which pages",
-          sent[before:] == ["📶 Сайт · обірвані відповіді: 5 за годину\n👥 людей: 1 · /my/game, /tasks\n💡 так часто — варто повторювати запит (T434)"],
+          sent[before:] == ["📶 Сайт · обірвані відповіді: 5 за годину\n👥 людей: 1 · /my/game, /tasks\n💡 і після повтору запиту — хто саме, в «Активності» → 💥 Помилки (T435)"],
           sent[before:])
     cut(5)
     check("the 6th: no second alert", len(sent) == before + 1, sent[before:])

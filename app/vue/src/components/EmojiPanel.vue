@@ -20,6 +20,7 @@ const p = defineProps({ icon: String, fallback: String, hint: String, legend: Bo
 const emit = defineEmits(['pick'])
 const ed = useEd()
 const data = shallowRef(null)
+const failed = ref(false)  // the list did not come: the network broke it off (T435)
 const q = ref('')
 const color = ref('')
 const cursor = ref(-1)  // the cell the keys hold, an index in `flat`
@@ -45,7 +46,7 @@ watch([q, color], () => {
 })
 onMounted(async () => {
   if (!matchMedia('(pointer: coarse)').matches) input.value.focus({ preventScroll: true })  // a phone's keyboard would cover the sheet
-  data.value = await loadEmoji()
+  data.value = await loadEmoji().catch((e) => { failed.value = true; throw e })
 })
 
 function pick(char) {
@@ -97,7 +98,7 @@ watch(parts, () => nextTick(spy))
                   :class="{ on: it.char === icon, act: s.start + n === cursor, taken: taken.has(it.char) }">{{ it.char }}</button>
         </div>
       </section>
-      <div v-if="!data" class="note">завантажую значки…</div>
+      <div v-if="!data" class="note">{{ failed ? 'Значки не завантажились — закрий і відкрий ще раз.' : 'завантажую значки…' }}</div>
       <div v-else-if="own" class="note">Такого в переліку нема. <button type="button" class="own" @click.stop="pick(own)">взяти «{{ own }}» як є</button> — або Enter</div>
       <div v-else-if="!flat.length" class="note">Нічого не знайшлось{{ color ? ' цього кольору' : '' }} — спробуй інше слово.</div>
     </div>

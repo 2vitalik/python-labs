@@ -52,5 +52,5 @@ async def many_cuts(tasks: BackgroundTasks):
         return
     people, pages = {c.user or c.ip for c in cuts}, sorted({c.path.split("?")[0] for c in cuts})
     rows = [f"📶 Сайт · обірвані відповіді: {len(cuts)} за годину", f"👥 людей: {len(people)} · {html.quote(', '.join(pages))}",
-            "💡 так часто — варто повторювати запит (T434)"]
+            "💡 і після повтору запиту — хто саме, в «Активності» → 💥 Помилки (T435)"]
     tasks.add_task(notify.send, "error", "\n".join(rows))

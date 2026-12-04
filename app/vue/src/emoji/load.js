@@ -19,4 +19,7 @@ export function ready(d, max = 99, flags = true) {
   const items = [...new Set(groups.flatMap((g) => g.items))]
   return { items, groups, by: new Map(items.map((it) => [it.char, it])) }
 }
-export const loadEmoji = () => (loading ??= import('./data.json').then(({ default: d }) => ready(d, maxVersion(), draws('🇺🇦'))))
+export const loadEmoji = () => (loading ??= import('./data.json').then(({ default: d }) => ready(d, maxVersion(), draws('🇺🇦')), (e) => {
+  loading = null  // did not come (T435): the next opening asks again
+  throw e
+}))

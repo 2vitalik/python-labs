@@ -17,21 +17,23 @@ async function handle(res, url) {
   }
   const data = res.status === 204 ? null : await res.json().catch(() => undefined)
   if (res.status >= 500 && data !== undefined) throw fail(BROKEN, res.status)
-  // no JSON: the proxy in front of a dead API, or a 200 cut off on the way (the network dropped mid-download, T434)
-  if (res.status >= 500 || (res.ok && data === undefined)) {
-    down.value = true
-    throw Object.assign(fail(DOWN, 0), res.ok && { cut: url.split('?')[0] })  // a cut is counted quietly (problem.js)
-  }
+  // no JSON: the proxy in front of a dead API, or a 200 cut off on the way (the network dropped mid-download, T434);
+  // a cut is counted quietly (problem.js)
+  if (res.status >= 500 || (res.ok && data === undefined)) throw Object.assign(fail(DOWN, 0), res.ok && { cut: url.split('?')[0] })
   down.value = false
   const detail = typeof data?.detail === 'string' ? data.detail : ''  // a list — pydantic's validation report
   if (!res.ok) throw fail(TEXTS[detail] || detail || `Помилка ${res.status}`, res.status)
   return data
 }
 
-function send(url, options) {
-  return fetch(url, options).then((res) => handle(res, url), () => {
-    down.value = true
-    throw fail(DOWN, 0)
+const pause = (ms) => new Promise((ok) => setTimeout(ok, ms))
+
+// `again` — a GET: cut off on the way, it is asked once more a second later (T435: one student's network does it daily)
+function send(url, options, again = false) {
+  return fetch(url, options).then((res) => handle(res, url), () => { throw fail(DOWN, 0) }).catch((e) => {
+    if (again && e.cut) return pause(1000).then(() => send(url, options))
+    if (e.status === 0) down.value = true
+    throw e
   })
 }
 
@@ -40,7 +42,7 @@ export function request(url, method = 'GET', body) {
     method,
     headers: body ? { ...extra, 'Content-Type': 'application/json' } : { ...extra },
     body: body ? JSON.stringify(body) : undefined,
-  })
+  }, method === 'GET')
 }
 
 // `?a=1&b=2` out of an object; empty, false and undefined values are left out, 0 stays
