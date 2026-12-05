@@ -38,7 +38,8 @@ const md = new Marked({
     tablecell({ tokens, header, align }) {
       const html = this.parser.parseInline(tokens), tag = header ? 'th' : 'td'
       const short = !header && [...html.replace(/<[^>]+>/g, '')].length <= SHORT
-      return `<${tag}${align ? ` align="${align}"` : ''}${short ? ' class="text-nowrap"' : ''}>${html}</${tag}>\n`
+      // a style, not the align attribute: Bootstrap's `th { text-align: inherit }` beats the attribute, and the head stays left
+      return `<${tag}${align ? ` style="text-align:${align}"` : ''}${short ? ' class="text-nowrap"' : ''}>${html}</${tag}>\n`
     },
     link({ href, title, tokens }) {
       const text = this.parser.parseInline(tokens)
