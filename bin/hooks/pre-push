@@ -12,4 +12,5 @@ while read -r _local sha remote _old; do
     *) continue ;;
   esac
   bin/www "$site" "$sha" </dev/null
+  sleep 3  # GitHub once lost the pack of a push sent right after the www one
 done

@@ -18,6 +18,13 @@ git_dir=$(git rev-parse --absolute-git-dir)
 
 say() { echo "$branch: $*"; }
 
+# a retried push: the branch on GitHub is already this commit's dist
+there=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+if [ -n "$there" ] && [ "$(git log -1 --format=%s "$there" 2>/dev/null)" = "$sha" ]; then
+  say "origin/$branch is already the dist of ${sha:0:7}"
+  exit 0
+fi
+
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
