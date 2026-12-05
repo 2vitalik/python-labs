@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T436** · тікетів: 435 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T437** · тікетів: 436 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -443,3 +443,4 @@
 | ods | [T433](ods/.t/T433-Q--intake-go-choices.md) | ❓ | intake-go-choices | Перенос із Telegram: вибори після перших пересилань | 🔴 ⬜ |
 | platform | [T434](platform/.t/T434-C--cut-off-answer.md) | 🔆 | cut-off-answer | Помилки на /my/game — відповідь API обірвалась посеред завантаження | 🟢 ⬜ |
 | platform | [T435](platform/.t/T435-C--cut-offs-again.md) | 🔆 | cut-offs-again | Помилки бота 03–05.12 — обриви в одного студента щодня, гаманці-розширення | 🟢 ⬜ |
+| ods | [T436](ods/.t/T436--ods-labs-4-5-site/plan.md) | ⚙️ | ods-labs-4-5-site | Лаби 4 і 5 ods: причіпки, версія для сайту (сторінки, ноутбуки, картинки), будова ноутбука через API — план | 🟢 ⬜ |
