@@ -4,11 +4,13 @@
   bin/content -t <target> ls   [lectures | labs | old | <slug>…]                 what on disk differs from the site
   bin/content -t <target> push [lectures | labs | old | <slug>…] [--dry] [-m "нотатка"] [--anew]
 
-Nothing named = everything. Only what differs by sha1 goes: pages, their pictures and files; a lecture also takes its
+Nothing named = everything; a lab's word (lab4) is the whole lab — its page and every part (lab4-…), a part's own slug
+(lab3-case1) is that part alone. Only what differs by sha1 goes: pages, their pictures and files; a lecture also takes its
 slides as the lecturer made them (lecNN/orig/sKK.webp) and its catalogue of changes (changes/lecNN.json, bin/lecchanges),
-`lectures` (or nothing named) — the search data (search/*.json → media lecsearch/) too (T374); pushing a lab's page
-ends with the list of the labs' pages. A lecture's text goes as its history (lecsteps.py, T381): every version the
-site has not seen, from the lecturer's own text on; `--anew` — the whole of it even over a text written on the site.
+`lectures` (or nothing named) — the search data (search/*.json → media lecsearch/) too (T374); a lab with a page chosen —
+its notebook's shape (labs_shape.py, T436), after the pages; pushing a lab's page ends with the list of the labs' pages.
+A lecture's text goes as its history (lecsteps.py, T381): every version the site has not seen, from the lecturer's own
+text on; `--anew` — the whole of it even over a text written on the site.
 The target is a must — the scripts' default (bin/siteapi.py) is the python site's prod, no place for ods texts; its
 URL and an agent's token are in .site/.env (<TARGET>_URL, <TARGET>_TOKEN)."""
 import argparse
@@ -23,11 +25,16 @@ from siteapi import ROOT, SNAP, call, target
 
 sys.path.insert(0, str(ROOT / "sites/ods/api"))
 import content_disk as disk  # noqa: E402
+import labs_shape  # noqa: E402
 import lecsteps  # noqa: E402
 
 
 def sha(data: bytes) -> str:
     return hashlib.sha1(data).hexdigest()
+
+
+def sign(was, now) -> str:
+    return "" if was == now else "~" if was else "+"
 
 
 def put(to: str, path: str, data: bytes, kind: str) -> dict:
@@ -47,7 +54,7 @@ def pick(groups: dict[str, list], what: list[str]) -> list[dict]:
     every = [p for g in groups.values() for p in g]
     out = []
     for w in what or groups:
-        found = groups.get(w) or [p for p in every if p["slug"] == w]
+        found = groups.get(w) or [p for p in every if p["slug"] == w or p.get("lab") and w == f"lab{p['lab']}"]
         if not found:
             sys.exit(f"на диску нема: {w}")
         out += [p for p in found if p not in out]
@@ -58,8 +65,6 @@ def diff(chosen: list[dict], have: dict, extra: dict, lectures: list[dict], anew
     """(pages, files, catalogues of changes) that differ, each with its sign: + new · ~ changed; the same are left out.
     A page is its versions to send, oldest first: a lecture's history, one text for any other page.
     extra — files of no page (the search data). A catalogue's sha1 is the site's: of its JSON with sorted keys."""
-    def sign(was, now):
-        return "" if was == now else "~" if was else "+"
     texts, files, changes, media = [], [], [], dict(extra)
     for p in chosen:
         title, body, pics = disk.parse(p["slug"], p["file"])
@@ -78,6 +83,19 @@ def diff(chosen: list[dict], have: dict, extra: dict, lectures: list[dict], anew
     return texts, files, changes
 
 
+def shapes(chosen: list[dict], have: dict) -> list[tuple]:
+    """(sign, lab, shape as sent) of the chosen labs' notebooks that differ; a lab without a Jupyter template has none."""
+    if "shapes" not in have:
+        return []
+    out = []
+    for n in sorted({p["lab"] for p in chosen if p.get("lab")}):
+        if s := labs_shape.build(n, labs_shape.folder(disk.DATA, n)):
+            w = labs_shape.wire(s)
+            if mark := sign(have["shapes"].get(str(n)), labs_shape.sha(w)):
+                out.append((mark, n, w))
+    return out
+
+
 def labpages(labs: list[dict], chosen: list[dict], have: dict) -> list[dict] | None:
     """The disk's list of the labs' pages when one of them is chosen and the site's list differs; None — nothing to send."""
     rows = sorted((disk.row(p) for p in labs), key=lambda r: r["slug"])
@@ -86,7 +104,7 @@ def labpages(labs: list[dict], chosen: list[dict], have: dict) -> list[dict] | N
     return None
 
 
-def show(chosen: list, texts: list, files: list, changes: list, rows: list | None, have: dict):
+def show(chosen: list, texts: list, files: list, changes: list, shaped: list, rows: list | None, have: dict):
     count = lambda items, s: sum(i[0] == s for i in items)  # noqa: E731
     print(f"сторінок {len(chosen)}: нових {count(texts, '+')} · змінених {count(texts, '~')} · тих самих {len(chosen) - len(texts)}")
     print("".join(f"  {s} {slug}{f' · версій {len(steps)}' if len(steps) > 1 else ''}\n" for s, slug, steps in texts), end="")
@@ -97,6 +115,11 @@ def show(chosen: list, texts: list, files: list, changes: list, rows: list | Non
     elif any(p.get("changes") for p in chosen):
         print(f"каталогів змін до відправки: нових {count(changes, '+')} · змінених {count(changes, '~')}")
         print("".join(f"  {s} {slug}\n" for s, slug, _ in changes), end="")
+    if "shapes" not in have:
+        print("будова ноутбуків: сайт її ще не приймає (нема shapes у /api/content) — не шлемо")
+    elif any(p.get("lab") for p in chosen):
+        print(f"будова ноутбуків до відправки: нових {count(shaped, '+')} · змінених {count(shaped, '~')}")
+        print("".join(f"  {s} лаба {n}\n" for s, n, _ in shaped), end="")
     print(f"перелік сторінок лаб: {f'інший · рядків {len(rows)}' if rows else 'той самий або не чіпаємо'}")
     if not have.get("dated"):
         print("код сайту: старий — історію лекцій ще не приймає (після оновлення коду й перезапуску API цього рядка не буде)")
@@ -117,8 +140,9 @@ def main():
     groups = {"lectures": disk.lectures(), "labs": disk.lab_pages(), "old": disk.old_labs()}
     chosen = pick(groups, a.what)
     texts, files, changes = diff(chosen, have, disk.search() if not a.what or "lectures" in a.what else {}, groups["lectures"], a.anew)
+    shaped = shapes(chosen, have)
     rows = labpages(groups["labs"], chosen, have)
-    show(chosen, texts, files, changes, rows, have)
+    show(chosen, texts, files, changes, shaped, rows, have)
     if a.cmd == "ls" or a.dry:
         return
     if not have.get("dated") and any(v["at"] for _, _, steps in texts for v in steps):
@@ -132,6 +156,8 @@ def main():
         print(f"{slug}: {r['state']} · rev {r['rev']}{f' · версій {len(steps)}' if len(steps) > 1 else ''}")
     for _, slug, data in changes:
         print(f"{slug}: каталог змін · {call(a.target, 'PUT', f'/content/changes/{slug}', data)['state']}")
+    for _, n, w in shaped:
+        print(f"лаба {n}: будова ноутбука · {call(a.target, 'PUT', f'/content/shapes/{n}', w)['state']}")
     if rows:
         print(f"перелік сторінок лаб записано · рядків {call(a.target, 'PUT', '/content/labpages', rows)['count']}")
 

@@ -1,6 +1,7 @@
 """Smoke: import of the ods texts through the API (T357) — who may; pages new · updated · same; files, their reading and limits;
-the list of the labs' pages; what the site has; the staff's pages (`guide_staff`) and their files; «Очима студента» in one click.
-All data made up. Run from sites/ods/api: DB_NAME=ods_content_smoke SESSION_SECRET=x ~/.venvs/python-labs/bin/python tests/smoke_content.py"""
+the list of the labs' pages; a lab's notebook shape (T436); what the site has; the staff's pages (`guide_staff`) and their files;
+«Очима студента» in one click. All data made up.
+Run from sites/ods/api: DB_NAME=ods_content_smoke SESSION_SECRET=x ~/.venvs/python-labs/bin/python tests/smoke_content.py"""
 import hashlib
 import os
 import sys
@@ -8,7 +9,11 @@ import tempfile
 from pathlib import Path
 
 sys.path.insert(0, os.getcwd())
+sys.path.insert(0, str(Path(__file__).parent))
 from pymongo import MongoClient  # noqa: E402
+
+import labs_shape  # noqa: E402
+import nb_fixture as fx  # noqa: E402
 
 DB = os.environ["DB_NAME"]
 assert DB.endswith("_smoke"), "refuse to run on a non-smoke DB"
@@ -33,6 +38,19 @@ ROWS = [{"slug": "lab9", "kind": "lab", "lab": 9, "part": "", "nav": "Умова
 results = []
 
 
+def built() -> dict:
+    """A shape as bin/content builds it: the fixture's lab on disk → labs_shape.build."""
+    lab = Path(tempfile.mkdtemp()) / "labs/new/lab5"
+    (lab / "solved").mkdir(parents=True)
+    (lab / "lab5-jupyter.ipynb").write_bytes(fx.notebook(fx.TEMPLATE))
+    (lab / "solved/lab5-jupyter.hid.ipynb").write_bytes(fx.notebook(fx.solved()))
+    (lab / "lab5-marimo.py").write_text(fx.marimo(fx.TEMPLATE))
+    return labs_shape.build(5, lab)
+
+
+SHAPE = labs_shape.wire(built())
+
+
 def check(name, cond, extra=""):
     results.append((name, bool(cond)))
     print(("PASS " if cond else "FAIL ") + name + (f" · {extra}" if extra and not cond else ""))
@@ -46,7 +64,13 @@ def login(c, email, status):
 
 def calls(c, **kw):
     return [c.get("/api/content", **kw).status_code, c.put("/api/content/pages/lab9", json={"title": "x", "body": "y"}, **kw).status_code,
-            c.put("/api/content/media/lab9/x.png", content=PNG, **kw).status_code, c.put("/api/content/labpages", json=ROWS, **kw).status_code]
+            c.put("/api/content/media/lab9/x.png", content=PNG, **kw).status_code, c.put("/api/content/labpages", json=ROWS, **kw).status_code,
+            c.put("/api/content/shapes/5", json=SHAPE, **kw).status_code]
+
+
+def shape(c, lab, body):
+    r = c.put(f"/api/content/shapes/{lab}", json=body, headers=AGENT)
+    return r.json()["state"] if r.status_code == 200 else r.status_code
 
 
 def page(c, slug, title, body, note="", **kw):
@@ -66,10 +90,11 @@ def staff(c, **kw):
 
 
 with TestClient(main.app) as c:
-    check("guest: what the site has, a page, a file, the list → 401", calls(c) == [401] * 4, calls(c))
+    check("guest: what the site has, a page, a file, the list, a shape → 401", calls(c) == [401] * 5, calls(c))
     login(c, "stud@nure.ua", "student")
-    check("student: the same → 403", calls(c) == [403] * 4, calls(c))
-    check("student: nothing written", db.guide.count_documents({}) == db.media.count_documents({}) == db.lab_pages.count_documents({}) == 0)
+    check("student: the same → 403", calls(c) == [403] * 5, calls(c))
+    check("student: nothing written", db.guide.count_documents({}) == db.media.count_documents({}) == db.lab_pages.count_documents({})
+          == db.lab_shapes.count_documents({}) == 0)
     c.cookies.clear()
 
     check("agent: a new page", page(c, "lab9", " Лаба 9 ", "текст\n") == {"state": "new", "rev": 0})
@@ -121,7 +146,22 @@ with TestClient(main.app) as c:
     check("the list: a slug twice → 422, the old list stays", r.status_code == 422 and db.lab_pages.count_documents({}) == 2, r.text)
     c.put("/api/content/labpages", json=ROWS, headers=AGENT)
 
+    check("shapes: what the site has says them, none yet", c.get("/api/content", headers=AGENT).json().get("shapes") == {})
+    changed = SHAPE | {"live": True, "tasks": SHAPE["tasks"][:-1]}
+    sent = [shape(c, 5, SHAPE), shape(c, 5, SHAPE), shape(c, 5, changed), shape(c, 5, changed)]
+    check("shape: new · same · updated · same", sent == ["new", "same", "updated", "same"], sent)
+    s = db.lab_shapes.find_one({"lab": 5})
+    check("… kept whole: the template's bytes as on disk, the change", s["jupyter"] == fx.notebook(fx.TEMPLATE) and s["live"]
+          and len(s["tasks"]) == len(SHAPE["tasks"]) - 1 and db.lab_shapes.count_documents({}) == 1, {k: s[k] for k in ("live", "plots")})
+    bad = [shape(c, n, SHAPE) for n in (0, settings.labs + 1, "x")] + [shape(c, 4, {k: v for k, v in SHAPE.items() if k != "cells"})]
+    check("shape: lab 0, past the course's labs, not a number, a field missing → 422", bad == [422] * 4, bad)
+    check("… and nothing kept", db.lab_shapes.count_documents({}) == 1)
+
     have = c.get("/api/content", headers=AGENT).json()
+    check("what the site has: a shape's sha1 — of what was sent", have["shapes"] == {"5": labs_shape.sha(changed)}, have["shapes"])
+    shape(c, 5, SHAPE)
+    check("… the same bin/content counts from disk, after Mongo", c.get("/api/content", headers=AGENT).json()["shapes"]
+          == {"5": labs_shape.sha(labs_shape.wire(built()))})
     check("what the site has: a page's sha1 from title and body", have["pages"].get("lab9") == hashlib.sha1("Лаба 9\nтекст 2".encode()).hexdigest(), have)
     check("… a file's from its bytes", have["media"] == {"lab9/x.png": hashlib.sha1(PNG2).hexdigest(), "files/lab9/n.ipynb": hashlib.sha1(b"{}").hexdigest()})
     check("… the list as it was sent", sorted(have["labpages"], key=lambda r: r["slug"]) == sorted(ROWS, key=lambda r: r["slug"]), have["labpages"])

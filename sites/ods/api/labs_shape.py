@@ -1,5 +1,8 @@
 """A lab's notebook shape from its files on disk (T354 §2): the Jupyter and marimo templates keyed cell by cell, the tasks,
-which of them the solved notebook draws a plot in, whether the service cell reports to the site. lab_io.py stores it."""
+which of them the solved notebook draws a plot in, whether the service cell reports to the site. lab_io.py stores it
+straight into Mongo, bin/content sends it through the API (T436) — both compare it with the site's by sha()."""
+import hashlib
+import json
 from pathlib import Path
 
 import labs_align
@@ -10,6 +13,17 @@ import labs_out
 
 LIVE = "/api/variants/"  # the service cell of a lab whose check() reports to the site (T354 §9)
 SHOW = "plt.show("
+WIRE = ("cells", "mcells", "tasks", "plots", "jupyter", "marimo", "live")
+
+
+def wire(s: dict) -> dict:
+    """A shape as it goes through the API: build()'s fields or a LabShape's, without the lab, the Jupyter template as text."""
+    return {k: s[k] for k in WIRE} | {"jupyter": s["jupyter"].decode()}
+
+
+def sha(w: dict) -> str:
+    """Of a shape as wire() gives it: the same from disk and from the site's document read back from Mongo."""
+    return hashlib.sha1(json.dumps(w, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
 
 
 def folder(data: Path, n: int) -> Path:

@@ -1,5 +1,6 @@
 """Import of the site's texts through the API (T357, bin/content): guide pages, their pictures and files, the list of
-the labs' pages. Editors only — an admin or an agent with a token; what the site has goes back as sha1, so only what differs is sent."""
+the labs' pages; the labs' notebook shapes — routes/content_shapes.py. Editors only — an admin or an agent with a token;
+what the site has goes back as sha1, so only what differs is sent."""
 import hashlib
 import re
 from datetime import datetime, timezone
@@ -14,8 +15,10 @@ from core.models.user import User
 from models.lab_page import LabPage
 from models.lecture_change import LectureChanges
 from models.media import Media
+from routes import content_shapes
 
 router = APIRouter(prefix="/api/content")
+router.include_router(content_shapes.router)  # /api/content/shapes — the labs' notebooks (T436)
 SLUG = re.compile(r"[a-z0-9-]+")
 PATH = re.compile(r"[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*")
 MAX = 12 * 2**20
@@ -50,7 +53,7 @@ async def have(user: User = Depends(editor_user)):
     labpages = [p.model_dump(exclude={"id"}) for p in await LabPage.find_all().sort("lab", "order").to_list()]
     changes = {c.slug: c.sha for c in await LectureChanges.find_all().to_list()}  # the lectures' changes (routes/lecture_changes.py)
     # `dated` — put_page takes a version's own time: bin/content sends a lecture's history only to a site that says so
-    return {"pages": pages, "media": media, "labpages": labpages, "changes": changes, "dated": True}
+    return {"pages": pages, "media": media, "labpages": labpages, "changes": changes, "shapes": await content_shapes.shas(), "dated": True}
 
 
 @router.put("/pages/{slug}")
