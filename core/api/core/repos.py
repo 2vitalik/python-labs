@@ -8,7 +8,8 @@ from pathlib import Path
 GITHUB = re.compile(r"^https://github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?/?$")
 STAT = re.compile(r"(\d+) files? changed(?:, (\d+) insertions?\(\+\))?(?:, (\d+) deletions?\(-\))?")
 OFFLINE, TIMEOUT, EMPTY = "нема звʼязку з GitHub", "git не відповів за 3 хвилини", "репозиторій порожній: жодного коміту"
-TRANSIENT = {OFFLINE, TIMEOUT}  # this machine's trouble, not the student's: says nothing about access
+BROKEN = "клон на диску не читається як репозиторій"
+TRANSIENT = {OFFLINE, TIMEOUT, BROKEN}  # this machine's trouble, not the student's: says nothing about access
 REASONS = (("Repository not found", "репозиторій не знайдено або нема доступу"), ("Permission denied", "GitHub не прийняв SSH-ключ"),
            ("Could not resolve host", OFFLINE), ("Network is unreachable", OFFLINE), ("Connection timed out", OFFLINE),
            ("Cannot determine remote HEAD", EMPTY), ("invalid reference", EMPTY))
@@ -20,9 +21,20 @@ def ssh_url(url: str) -> str:
     return f"git@github.com:{m[1]}/{m[2]}.git" if m else url
 
 
+def env(cwd: Path | None = None) -> dict:
+    """Never wait for a password; never climb above cwd — a clone whose .git lost its HEAD (Dropbox does that for an hour)
+    must fail, not act on the repository around it (T439)."""
+    up = {"GIT_CEILING_DIRECTORIES": str(Path(cwd).resolve().parent)} if cwd else {}
+    return {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_SSH_COMMAND": "ssh -o BatchMode=yes", **up}
+
+
 def git(*args: str, cwd: Path | None = None, timeout: int = 180) -> subprocess.CompletedProcess:
-    env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_SSH_COMMAND": "ssh -o BatchMode=yes"}  # never wait for a password
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env)
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, timeout=timeout, env=env(cwd))
+
+
+def alive(folder: Path) -> bool:
+    """The folder itself is a repository — a .git inside it is not enough."""
+    return (folder / ".git").exists() and git("rev-parse", "--git-dir", cwd=folder).returncode == 0
 
 
 def reason(stderr: str) -> str:
@@ -35,6 +47,8 @@ def pull(url: str, folder: Path) -> str:
     try:
         if not (folder / ".git").exists():
             r = git("clone", "-q", ssh_url(url), str(folder))
+        elif not alive(folder):
+            return BROKEN
         else:
             if git("remote", "get-url", "origin", cwd=folder).stdout.strip() != ssh_url(url):
                 git("remote", "set-url", "origin", ssh_url(url), cwd=folder)  # the student renamed or moved it

@@ -41,7 +41,7 @@ def journal(home: Path, sha: str) -> dict:
 def read(home: Path, sha: str, head: bool) -> tuple[list[dict], dict]:
     """The findings on one commit's tree; for HEAD — how big the code is, too."""
     with tempfile.TemporaryDirectory() as tmp:
-        archive = subprocess.run(["git", "archive", sha], cwd=home, capture_output=True, check=True).stdout
+        archive = subprocess.run(["git", "archive", sha], cwd=home, capture_output=True, check=True, env=git.env(home)).stdout
         subprocess.run(["tar", "-x", "-C", tmp], input=archive, check=True)
         found = [f.api() for f in rules(Path(tmp), git=journal(home, sha))]
         tree = load(Path(tmp)) if head else None

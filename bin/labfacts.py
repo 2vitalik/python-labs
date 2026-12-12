@@ -3,6 +3,7 @@ the syntax lab 1's extra tasks name, junk committed — and the shape of the com
 nothing of the student's runs: `ast.parse` reads the code, git is asked for the log. bin/repos facts writes it as lab<N>.facts.json."""
 import ast
 import builtins
+import os
 import re
 import subprocess
 from collections import Counter
@@ -132,7 +133,8 @@ def code(tree: Path) -> dict:
 
 
 def run(cwd: Path, *args: str) -> str:
-    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False).stdout
+    env = {**os.environ, "GIT_CEILING_DIRECTORIES": str(cwd.resolve().parent)}  # the clone itself, never a repository above it
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, check=False, env=env).stdout
 
 
 def history(clone: Path, cut: str) -> dict:

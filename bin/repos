@@ -139,12 +139,14 @@ def pull(a) -> bool:
     return any(err not in git.TRANSIENT for _, _, err in results)
 
 
-def facts(r: dict, state: dict) -> dict:
-    """What `push` sends and `status` prints for one student."""
+def facts(r: dict, state: dict) -> dict | None:
+    """What `push` sends and `status` prints for one student; None while the clone is broken — the site keeps what it knows."""
     nick, home = r["nick"], folder(r)
     err = state.get(nick, {}).get("error", "")
     if not (home / ".git").exists():
         return {"nick": nick, "url": r["github"], "ok": False, "error": err or "ще не клоновано", "branch": "", "head": "", "commits": []}
+    if not git.alive(home):
+        return None
     seen = load(SEEN / f"{nick}.json", {})
     branch, head = git.head(home)
     return {"nick": nick, "url": r["github"], "ok": not err, "error": err, "branch": branch, "head": head,
@@ -157,7 +159,7 @@ def status(a):
         if not r["github"]:
             print(f"—  {r['nick']:16} {r['group']:10} без посилання")
             continue
-        f = facts(r, state)
+        f = facts(r, state) or {"error": git.BROKEN}
         if f["error"]:
             print(f"⚠️ {r['nick']:16} {r['group']:10} {f['error']} · {r['github']}")
             continue
@@ -168,7 +170,7 @@ def status(a):
 
 def push(a):
     state = load(STATE, {})
-    out = call(a.target, "PUT", "/repos", {"repos": [facts(r, state) for r in students(a.nicks) if r["github"]]})
+    out = call(a.target, "PUT", "/repos", {"repos": [f for r in students(a.nicks) if r["github"] and (f := facts(r, state))]})
     print(f"надіслано {out['saved']}" + (f" · сайт не знає: {', '.join(out['unknown'])}" if out["unknown"] else ""))
 
 
@@ -181,8 +183,8 @@ def cut(a):
         if not cell["due"]:
             print(f"—  {row['nick']:16} дедлайн не заданий")
             continue
-        if not (home / ".git").exists():
-            print(f"—  {row['nick']:16} не клоновано")
+        if not git.alive(home):
+            print(f"—  {row['nick']:16} нема цілого клону")
             continue
         due, sha = cell["due"][:16].replace("T", " "), git.cut(home, cell["due"])
         if not sha:
@@ -204,7 +206,7 @@ def measure(a):
     """Facts a script can see, per student: the cut's work tree when there is one, the clone's HEAD when nothing came before the deadline."""
     for r in students(a.nicks):
         home = folder(r)
-        if not r["github"] or not (home / ".git").exists():
+        if not r["github"] or not git.alive(home):
             continue
         tree, head = cut_tree(r, a.lab), git.head(home)[1]
         sha = git.git("rev-parse", "HEAD", cwd=tree).stdout.strip() if (tree / ".git").exists() else ""
