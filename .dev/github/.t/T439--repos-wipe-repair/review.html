@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аварія python-labs 12.12 #439 рев’ю</title>
+<meta name="claude:search" content="Звіт-розслідування аварії в навчальному проєкті python-labs 12 грудня 2026: щогодинна синхронізація студентських репозиторіїв через конфлікт Dropbox на .git/HEAD виконала git checkout у корені проєкту й стерла робоче дерево. Безповоротних втрат не знайдено — усе ціле в git; того ж дня відремонтовано: робоче дерево й дані сайту повернуто, додано латку. Сторінка: підсумок ремонту, вердикт із ключовими числами, хронологія з критичним вікном, схема, що де лежить, сайт, докази, план ремонту з командами. Інцидент-звіт, postmortem.">
+<style>
+/* style of the review series (taken from «Dropbox dev-system #194 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:8px 0 0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:13px/1.6 var(--fm);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.lost{background:var(--code);color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.chip.word{background:var(--bad);color:var(--sf)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile .mini{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:7px;background:var(--code)}
+.tile .mini i{display:block;background:var(--c)}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-bad{--c:var(--bad)}
+.k-gr{--c:var(--mu)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.cause{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:11px 16px 13px;margin-top:10px}
+.cause h3{color:var(--ac);margin-bottom:4px}
+.cause p{font-size:.95rem;margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:10px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd code{background:none;padding:0}
+.nd.x{background:var(--bad);color:var(--sf)}
+.nd.w{background:var(--ws);color:var(--warn)}
+.nd.word{box-shadow:inset 0 0 0 2px var(--bad)}
+.side{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.92rem}
+.side li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.side li>i{font-style:normal;font-weight:700;color:var(--mu)}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+
+/* timeline */
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl>li{display:grid;grid-template-columns:9.5em 22px minmax(0,1fr);grid-template-areas:"t d c";column-gap:12px}
+.tl .t{grid-area:t;text-align:right;font:700 .88rem/1.4 var(--fm);padding-top:11px;font-variant-numeric:tabular-nums}
+.tl .d{grid-area:d;position:relative}
+.tl .d::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--gr)}
+.tl .d::after{content:"";position:absolute;left:3px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--sf);border:3px solid var(--c,var(--mu))}
+.tl>li:first-child .d::before{top:14px}
+.tl>li:last-child .d::before{bottom:calc(100% - 20px)}
+.tl .c{grid-area:c;padding:9px 0 14px}
+.tl .c>b{display:block;font:700 1rem/1.35 var(--fh)}
+.tl .c>p{margin:4px 0 0;font-size:.9rem;color:var(--mu)}
+.tl .n{display:inline-block;font:800 .8rem/1.6 var(--fh);color:var(--mu);margin-right:6px}
+.tl>li.day .t{font:800 1rem/1.4 var(--fh);color:var(--ink);padding-top:12px}
+.tl>li.day .d::after{width:10px;height:10px;left:6px;top:17px;border:0;background:var(--mu)}
+.tl>li.day .c{padding:12px 0 6px;color:var(--mu);font-size:.88rem}
+.tl>li.crit{background:var(--bs);--c:var(--bad)}
+.tl>li.crit .d::after{background:var(--bad)}
+.tl>li.crit .c>b{color:var(--bad)}
+.tl>li.crit .c>p{color:var(--ink)}
+.tl>li.zone{border-radius:12px 12px 0 0;margin-top:4px}
+.tl>li.zone .d::after{display:none}
+.tl>li.zone .c{padding:12px 14px 6px 0}
+.tl>li.end{border-radius:0 0 12px 12px;margin-bottom:4px}
+.tl>li.zone .t{color:var(--bad)}
+.zh{font:800 1.05rem/1.3 var(--fh);color:var(--bad)}
+.win{margin:10px 0 2px}
+.win .bar{position:relative;height:26px;border-radius:7px;background:repeating-linear-gradient(135deg,var(--bad) 0 3px,var(--bs) 3px 9px);box-shadow:inset 0 0 0 2px var(--bad)}
+.win .bar i{position:absolute;top:-4px;bottom:-4px;left:42.3%;width:3.85%;min-width:7px;background:var(--ink);border-radius:3px}
+.win .bar span{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--sf);color:var(--bad);border-radius:4px;padding:0 6px;font:800 .82rem/1.5 var(--fh);white-space:nowrap}
+.win .ticks{position:relative;height:2.9em;margin-top:5px;font-size:.84rem;line-height:1.35}
+.win .ticks span{position:absolute;top:0;white-space:nowrap}
+.win .ticks span b{display:block;font:700 .86rem var(--fm)}
+.win .ticks .l{left:0}
+.win .ticks .m{left:44.2%;transform:translateX(-50%);text-align:center}
+.win .ticks .r{right:0;text-align:right}
+@media (max-width:560px){
+ .tl>li{grid-template-columns:22px minmax(0,1fr);grid-template-areas:"d t" "d c";column-gap:10px}
+ .tl .t{text-align:left;padding-top:10px}
+ .tl .c{padding-top:1px}
+ .tl>li.day .c{padding-top:0}
+ .tl>li.zone .c{padding:0 12px 6px 0}
+ .tl>li.crit .c{padding-right:12px}
+}
+
+/* climb */
+.climb{margin-top:12px}
+.dir{border-radius:12px;padding:10px 14px 12px;background:var(--sf);border:2px solid var(--ln)}
+.dir.root{position:relative;border-color:var(--bad);padding-left:52px}
+.dir.kid{margin-top:12px;border-style:dashed;border-color:var(--warn);background:var(--ws)}
+.dir b{font:700 .95rem/1.3 var(--fm)}
+.dir p{margin:4px 0 0;font-size:.9rem}
+.gt{display:inline-block;margin-top:4px;font:700 .84rem/1.5 var(--fm);border-radius:6px;padding:0 7px}
+.gt.ok{background:var(--os);color:var(--ok)}
+.gt.no{background:var(--bs);color:var(--bad)}
+.arr{position:absolute;left:21px;top:20px;bottom:44px;border-left:3px solid var(--bad)}
+.arr::before{content:"";position:absolute;top:-3px;left:-9.5px;border-style:solid;border-width:0 8px 12px 8px;border-color:transparent transparent var(--bad) transparent}
+.arrl{position:absolute;left:4px;bottom:16px;font:800 .8rem/1 var(--fh);color:var(--bad)}
+.res{margin-top:10px;font-size:.92rem}
+
+/* state rows */
+.lgd{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0}
+.rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.row{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 14px 10px}
+.row .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.row .rh b{font:700 1rem/1.35 var(--fh)}
+.row p{margin:4px 0 0;font-size:.92rem}
+.row .how{color:var(--mu)}
+.row .how::before{content:"Як відновити: ";font-weight:700}
+.bars{display:grid;gap:6px;margin:10px 0 0}
+.hr{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.hr>span{font:600 .87rem/1.3 var(--fm);overflow-wrap:anywhere}
+.hr>i{display:block;height:16px;min-width:4px;border-radius:4px;background:var(--warn);width:calc(var(--n) / var(--max) * 100%)}
+.hr>i.hot{background:var(--ac)}
+.hr>i.g{background:var(--ok)}
+.hr>b{font:800 .95rem var(--fh);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media (max-width:480px){.hr{grid-template-columns:8.6em minmax(0,1fr) 3.2em;gap:8px}}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 12px;margin-top:12px}
+.box h3{margin-bottom:2px}
+
+/* squares */
+.sq{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}
+.sq i{width:22px;height:22px;border-radius:5px;background:var(--c)}
+.sq i.k-fix{background:var(--warn)}
+.qlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.87rem;color:var(--mu)}
+.qlg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* cards */
+.cards{display:grid;gap:10px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--gr));border-radius:12px;padding:10px 14px 12px}
+.card h3{font-size:1.02rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.card ul{margin:4px 0 0;padding-left:1.1em;font-size:.92rem}
+.card li{margin:2px 0}
+.where{display:block;margin:2px 0 4px;font:600 .87rem/1.4 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}
+.ev .card{border-top-color:var(--info)}
+
+/* done / not checked */
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+
+/* plan */
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem}
+.plan>li>i{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 1rem/2.2rem var(--fh);font-style:normal;text-align:center}
+.plan>li.w>i{background:var(--bad)}
+.plan>li>div{padding-top:5px}
+.plan .hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.plan .hd b{font:700 1rem/1.35 var(--fh)}
+.plan p{margin:4px 0 0}
+.plan ul{margin:4px 0 0;padding-left:1.1em}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header id="verdict">
+<span class="kicker">python-labs · аварія 12.12.2026 · розслідування 17:35–18:30 · ремонт 19:00–19:25 EET · T439</span>
+<h1>Полагоджено: втрат нема, сайт показує правильне</h1>
+<nav>
+<a href="#repair">Ремонт</a><a href="#what">Що сталося</a><a href="#where">Що де лежить</a><a href="#site">Сайт</a><a href="#proof">Докази</a><a href="#done">Зроблено</a><a href="#unchecked">Не перевірено</a><a href="#plan">План ремонту</a><a href="#others">Інші проєкти</a>
+</nav>
+
+<section id="repair">
+<div class="vc">
+<b>Ремонт зроблено 12.12 о 19:00–19:25</b>
+<p>Робоче дерево знову <code>main</code>, <code>origin</code> — свій GitHub, сайт виправлено, щогодинний job працює вже з латкою. Лишився лише <code>git push</code> — за словом.</p>
+</div>
+<ul class="tiles">
+<li class="tile wide k-ok"><b>5537</b><span>із 5537 файлів <code>main</code> на диску; <code>git status</code> чистий, <code>fsck</code> — 0 помилок</span><div class="mini"><i style="width:100%"></i></div></li>
+<li class="tile k-ok"><b>88 / 88</b><span>репозиторіїв на сайті = локальні факти; хибне було в 19 студентів</span></li>
+<li class="tile k-ok"><b>10 / 10</b><span>смоук латки; старий код на тому ж сценарії стирає зовнішній репозиторій</span></li>
+<li class="tile k-fix"><b>759</b><span>чужих записів прибрано з <code>.seen</code>, 194 справжні повернуто з копій</span></li>
+<li class="tile k-gr"><b>480</b><span>файлів перенесено в <code>~/Recovery-2026-12-12</code>: 412 конфліктних копій, 68 зайвих у клонах</span></li>
+</ul>
+<div class="cause">
+<h3>Латка — git не виходить із теки клону</h3>
+<p>Коміт <code>e39d0928</code>: кожен виклик git у клоні студента йде з <code>GIT_CEILING_DIRECTORIES</code> = батько теки. Клон без <code>.git/HEAD</code> — біда цієї машини: не тягнеться й на сайт не шлеться.</p>
+<div class="chain">
+<span class="sp"><span class="nd w">Dropbox: <code>.git/HEAD</code> → «conflicted copy»</span><i>→</i></span>
+<span class="sp"><span class="nd"><code>bin/repos auto</code></span><i>→</i></span>
+<span class="sp"><span class="nd">git не бачить репозиторію й зупиняється</span><i>→</i></span>
+<span class="sp"><span class="nd">студента пропущено, сайт лишає, що знав</span></span>
+</div>
+<ul class="side">
+<li><i>1</i><span>job вимкнено → Dropbox затих (остання копія — 13:00) → <code>origin</code>, <code>fetch --prune</code>, <code>checkout -f main</code>, чужі теги видалено;</span></li>
+<li><i>2</i><span>латка й смоук → <code>.seen</code> злито → <code>sync</code> · <code>pull</code> (84 ✓, 4 ⚠️ — як до аварії) · <code>push</code> на сайт о 19:15 → звірка читанням сайту;</span></li>
+<li><i>3</i><span>job увімкнено о 19:18 — сьогодні о 23:59 дедлайн, <code>seen</code> має ставитись щогодини; перший запуск пройшов, репозиторій цілий.</span></li>
+</ul>
+</div>
+<p class="todo0"><b>Чекає тебе:</b> <code>git push</code> (9 комітів: 7 було до аварії, латка, тікет T439). Коли запуститься Dropbox другого користувача <code>v4u</code> — глянути <code>bin/repos status</code>. Повний звіт — <code>.dev/github/.t/T439--repos-wipe-repair/report.md</code>.</p>
+</section>
+<h2>Що показало розслідування (стан на 18:30)</h2>
+<div class="vc">
+<b>Код, тікети й історія — цілі в git</b>
+<p>Гілка <code>main</code> = <code>0b9be409</code> (05.12 06:34), <code>ods</code> = <code>94de681c</code>; <code>git fsck --full</code> — 0 помилок, 18 816 обʼєктів, жодного відсутнього.</p>
+</div>
+
+<ul class="tiles">
+<li class="tile wide k-fix"><b>5536</b><span>із 5537 відстежуваних файлів зникли з диска — усі цілі в git</span><div class="mini"><i style="width:99.98%"></i></div></li>
+<li class="tile k-gr"><b>1</b><span>незакомічений рядок у <code>.gitignore</code> — тестовий</span></li>
+<li class="tile k-ok"><b>16 768</b><span>невідстежуваних і ігнорованих файлів — на місці</span></li>
+<li class="tile k-fix"><b>425</b><span>конфліктних копій у <code>data/repos</code></span></li>
+<li class="tile k-bad"><b>~20</b><span>студентів з хибними даними на сайті; бачили лише викладач і адміни</span></li>
+</ul>
+
+<div class="cause">
+<h3>Причина</h3>
+<p>Видалив файли не Dropbox, а наш щогодинний <code>bin/repos auto</code>: через конфлікт Dropbox на <code>.git/HEAD</code> студентських тек він виконав <code>git checkout --force</code> чужих репозиторіїв у корені python-labs.</p>
+<div class="chain">
+<span class="sp"><span class="nd w">Dropbox: <code>.git/HEAD</code> → «conflicted copy»</span><i>→</i></span>
+<span class="sp"><span class="nd"><code>bin/repos auto</code></span><i>→</i></span>
+<span class="sp"><span class="nd">git іде вгору</span><i>→</i></span>
+<span class="sp"><span class="nd x"><code>checkout --force</code> у python-labs</span></span>
+</div>
+<ul class="side">
+<li><i>а</i><span>у корені лежить чужий проєкт (судоку), <code>.git/config</code> дивиться на чужий GitHub;</span></li>
+<li><i>б</i><span>425 конфліктних копій у <code>data/repos</code>;</span></li>
+<li><i>в</i><span>о 10:18 на прод-сайт пішли хибні факти про репозиторії ~20 студентів.</span></li>
+</ul>
+</div>
+<p class="todo0"><b>Було «спершу» (виконано, крім копії теки v4u — вона вже не потрібна):</b> вимкнути щогодинний job (<a href="#plan">крок 0</a>) — інакше він оживе, щойно повернеться <code>bin/repos</code>; окремо, до входу під <code>v4u</code>, — заморожена копія його теки <code>Dev</code> (крок 7). Обидва — за словом.</p>
+</header>
+
+<section id="what">
+<h2>Що сталося</h2>
+<p class="sub">Час — EET. Вісім кроків; критичний момент — 52 хвилини, коли студентські теки не були git-репозиторіями.</p>
+<ol class="tl">
+<li class="k-gr"><span class="t">30.11</span><span class="d"></span><div class="c"><b><span class="n">1</span>Dropbox у <code>v4u</code> востаннє синхронізувався</b><p>Особистий акаунт «Vitaliy Lyapota», та сама спільна тека <code>Dev</code>.</p></div></li>
+<li class="k-gr"><span class="t">08.12 ~20:03</span><span class="d"></span><div class="c"><b><span class="n">2</span>Остання вдала відправка з <code>v6u</code></b><p>Бізнес-акаунт «Vitalik», тека <code>Main Dropbox</code>. Того ж вечора Dropbox.app оновився (282.4.9012, 08.12 17:12 – 09.12 00:09). Далі 3,5 доби локальні зміни на сервер не йшли. Причина зупинки — невідома (логи Dropbox зашифровані).</p></div></li>
+<li class="k-fix"><span class="t">10.12 17:17 – 11.12 07:49</span><span class="d"></span><div class="c"><b><span class="n">3</span>Вхід під <code>v4u</code>: його Dropbox прокинувся після 10 днів і злив свій стан від 30.11</b><p>Залив 16 файлів «(Vitaliy Lyapota's conflicted copy 2026-12-11)» — у python-labs 11; <code>.git/index</code> залито 11.12 03:24. Повернув на сервер файли, видалені після 30.11: старі бекапи Mongo 23–29.11, <code>wikt/.venv</code>, розпаковані git-обʼєкти lang-labs, кеш <code>.vite</code>.</p></div></li>
+<li class="day"><span class="t">12.12</span><span class="d"></span><div class="c">день аварії</div></li>
+<li class="k-fix"><span class="t">06:57–07:16</span><span class="d"></span><div class="c"><b><span class="n">4</span>Dropbox під <code>v6u</code> перезапустився й заново привʼязав бізнес-акаунт</b><p><code>hostkeys</code> 07:15, <code>info.json</code> 07:16. База синхронізації не знала, що локальні файли — нащадки серверних, тож усе, що змінилось локально після 08.12, стало конфліктом: 502 файли «(Vitalik's conflicted copy 2026-12-12)» у <code>Dev.v4</code>.</p></div></li>
+<li class="crit zone"><span class="t">09:54 → 10:46</span><span class="d"></span><div class="c"><div class="zh">Критичний момент: 52 хвилини без <code>HEAD</code></div>
+<div class="win"><div class="bar"><i></i><span>без <code>HEAD</code></span></div>
+<div class="ticks"><span class="l"><b>09:54</b>HEAD → копія</span><span class="m"><b>10:16–10:18</b>job</span><span class="r"><b>10:46</b>HEAD повернувся</span></div></div></div></li>
+<li class="crit"><span class="t">09:54:03–09:54:12</span><span class="d"></span><div class="c"><b><span class="n">5</span>У 20 студентських репозиторіях Dropbox перейменував <code>.git/HEAD</code> на «conflicted copy»</b><p>Серверна версія <code>HEAD</code> приїхала лише о <b>10:46</b> — 52 хвилини ці теки не були git-репозиторіями.</p></div></li>
+<li class="crit end"><span class="t">10:16–10:18</span><span class="d"></span><div class="c"><b><span class="n">6</span>Щогодинний launchd-job <code>bin/repos auto</code> працює з <code>.git</code> самого python-labs</b><p><code>pull()</code> бачить <code>.git</code> (тека є) і запускає git з <code>cwd</code> = тека студента; git не знаходить <code>HEAD</code>, піднімається вгору: <code>remote set-url origin</code> → чужий GitHub, <code>fetch --prune</code>, <code>checkout --force --detach origin/HEAD</code> — 11 разів поспіль (reflog <code>.git/logs/HEAD</code>, 10:17:05–10:18:20). Перший же checkout стер 5536 файлів <code>main</code> з диска; останній лишив у корені проєкт-судоку. Потім «надіслано 88» — факти на прод.</p></div></li>
+<li class="k-fix"><span class="t">10:19–12:25</span><span class="d"></span><div class="c"><b><span class="n">7</span>Dropbox відправив видалення на сервер</b><p>Там python-labs тепер теж без коду; у «Deleted files» файли лежать 180 днів.</p></div></li>
+<li class="k-gr"><span class="t">11:17–17:18</span><span class="d"></span><div class="c"><b><span class="n">8</span>Job падає 7 разів: <code>can't open file bin/repos</code></b><p>Сам себе зупинив.</p></div></li>
+</ol>
+
+<h3 style="margin-top:28px">Як git піднявся вгору</h3>
+<div class="climb">
+<div class="dir root">
+<span class="arr"></span><span class="arrl">вгору</span>
+<b>python-labs/</b><br><span class="gt ok">.git · HEAD є</span>
+<p>Сюди дійшов git — і тут виконав <code>remote set-url origin</code>, <code>fetch --prune</code>, <code>checkout --force --detach origin/HEAD</code> × 11.</p>
+<div class="dir kid">
+<b>data/repos/&lt;тека студента&gt;/</b><br><span class="gt no">.git · HEAD нема</span>
+<p><code>pull()</code> бачить, що тека <code>.git</code> є, і запускає git тут (<code>cwd</code>). <code>HEAD</code> о 09:54 став «conflicted copy» — git не вважає теку репозиторієм і шукає вище.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="where">
+<h2>Що де лежить зараз</h2>
+<div class="lgd"><span class="chip ok">ціле</span><span class="chip fix">треба полагодити</span><span class="chip lost">втрачено, неважливо</span></div>
+<ul class="rows">
+<li class="row k-fix"><div class="rh"><b>5536 відстежуваних файлів</b><span class="chip fix">треба полагодити</span></div><p>нема на диску, цілі в git: увесь код, <code>.dev</code> з тікетами, <code>CLAUDE.md</code>, <code>bin/</code>, <code>core/</code>, <code>app/</code>, <code>sites/</code></p><p class="how"><code>git checkout -f main</code></p></li>
+<li class="row k-ok"><div class="rh"><b>Коміти</b><span class="chip ok">ціле</span></div><p><code>main</code> на 1 docs-коміт (T438) попереду GitHub <code>ods</code> (<code>06fee61f</code>), на 7 — попереду GitHub <code>main</code> (<code>94de681c</code>)</p><p class="how">копія <code>.git</code> і bundle вже поза Dropbox</p></li>
+<li class="row k-gr"><div class="rh"><b><code>.gitignore</code> +1 рядок</b><span class="chip lost">втрачено, неважливо</span></div><p>втрачено, тестовий: <code># phone session test 2026-11-21 (rollback me)</code></p><p class="how">не потрібен</p></li>
+<li class="row k-fix"><div class="rh"><b><code>.git/config</code></b><span class="chip fix">треба полагодити</span></div><p><code>origin</code> = чужий репозиторій</p><p class="how"><code>git remote set-url origin git@github.com:2vitalik/python-labs.git</code> + <code>git fetch</code></p></li>
+<li class="row k-fix"><div class="rh"><b><code>.git</code></b><span class="chip fix">треба полагодити</span></div><p>4 чужі теги (<code>lab1</code>, <code>lab2</code>, <code>lab3</code>, <code>LB4</code>), 8 чужих паків, <code>refs/remotes/origin/*</code> чужі</p><p class="how">видалити теги, <code>fetch --prune</code>, згодом <code>gc</code></p></li>
+<li class="row k-fix"><div class="rh"><b>Корінь</b><span class="chip fix">треба полагодити</span></div><p>20 файлів і теки <code>assets/ levels/ tests/ .vscode/</code> судоку</p><p class="how">зникнуть самі при <code>checkout -f main</code></p></li>
+<li class="row k-fix"><div class="rh"><b><code>data/repos</code></b><span class="chip fix">треба полагодити</span></div><p>425 конфліктних копій; 20 репозиторіїв з конфліктним <code>HEAD</code>; <code>.state.json</code> і <code>students.json</code> — версії 08.12, свіжі (з браком від 10:18) — у копіях</p><p class="how">видалити копії, перезапустити <code>pull</code></p></li>
+<li class="row k-fix"><div class="rh"><b>Конфлікти від <code>v4u</code> (11)</b><span class="chip fix">треба полагодити</span></div><p><code>.git/index</code>, <code>.dev/.sessions/.index.json</code>, <code>T428 plan.md</code>, <code>.site/dev/guide/score.md</code>, <code>app/vue/src/emoji/load.js</code> + 6 у <code>node_modules/.vite</code> — усе старіші версії від 16–30.11</p><p class="how">видалити після звірки</p></li>
+<li class="row k-ok"><div class="rh"><b>Невідстежуване / ігнороване</b><span class="chip ok">ціле</span></div><p>на місці</p></li>
+<li class="row k-fix"><div class="rh"><b>launchd-job</b><span><span class="chip hot">спершу — крок 0</span> <span class="chip fix">треба полагодити</span></span></div><p>завантажений, падає щогодини; оживе, щойно повернеться <code>bin/repos</code></p><p class="how">вимкнути до латки <code>pull()</code></p></li>
+</ul>
+
+<div class="box">
+<h3>Невідстежуване й ігнороване — на місці</h3>
+<p class="sub">16 768 файлів без <code>data/repos</code> і <code>node_modules</code>:</p>
+<div class="bars" style="--max:8298">
+<div class="hr"><span>.dev/.drafts</span><i class="g" style="--n:8298"></i><b>8298</b></div>
+<div class="hr"><span>sites/ods/data|orig|transcripts</span><i class="g" style="--n:3765"></i><b>3765</b></div>
+<div class="hr"><span>.site</span><i class="g" style="--n:2300"></i><b>2300</b></div>
+<div class="hr"><span>data/reviews</span><i class="g" style="--n:721"></i><b>721</b></div>
+<div class="hr"><span>.dev/.sessions</span><i class="g" style="--n:458"></i><b>458</b></div>
+<div class="hr"><span>.dev/.marks</span><i class="g" style="--n:85"></i><b>85</b></div>
+<div class="hr"><span>data/transcripts</span><i class="g" style="--n:42"></i><b>42</b></div>
+</div>
+<p class="note">А також <code>app/api/uploads</code>, три <code>.env</code>, 211 файлів <code>*.hid.*</code>.</p>
+</div>
+
+<div class="box">
+<h3>Конфліктні копії в <code>Dev.v4</code>: 539</h3>
+<div class="bars" style="--max:436">
+<div class="hr"><span>python-labs</span><i class="hot" style="--n:436"></i><b>436</b></div>
+<div class="hr"><span>Regiohelden/Stroeer-VSC</span><i style="--n:61"></i><b>61</b></div>
+<div class="hr"><span>wiktionary</span><i style="--n:20"></i><b>20</b></div>
+<div class="hr"><span>c-labs</span><i style="--n:7"></i><b>7</b></div>
+<div class="hr"><span>lang-labs-clean</span><i style="--n:6"></i><b>6</b></div>
+<div class="hr"><span>.dev/.sessions</span><i style="--n:4"></i><b>4</b></div>
+<div class="hr"><span>cup</span><i style="--n:2"></i><b>2</b></div>
+<div class="hr"><span>u-labs / gmail-helper / duolingo</span><i style="--n:1"></i><b>по 1</b></div>
+</div>
+</div>
+</section>
+
+<section id="site">
+<h2>Сайт (прод)</h2>
+<p class="sub">Код прочитано з <code>main</code>, прод не читано.</p>
+<div class="cards">
+<div class="card k-bad" style="--c:var(--bad)">
+<h3>Що пішло о 10:18</h3>
+<div class="sq"><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-fix"></i><i class="k-ok"></i></div>
+<div class="qlg"><span class="k-bad">11 — чужі 69 комітів, чужі гілка й head</span><span class="k-fix">8 — <code>ok=false</code> з текстом помилки git («noaccess»)</span><span class="k-ok">власниця репозиторію-судоку — її дані правильні</span></div>
+<p>Разом зачеплено 20 тек.</p>
+</div>
+<div class="card" style="--c:var(--info)">
+<h3>Хто бачив</h3>
+<p>Лише викладач і адміни (усі маршрути під <code>editor_user</code>): матриця <code>/labs</code>, картка студента, таблиця, команда бота <code>/due</code>. Студентам ці дані не показуються.</p>
+</div>
+<div class="card" style="--c:var(--ok)">
+<h3>Чому один правильний <code>push</code> усе прибирає</h3>
+<p><code>PUT /api/repos</code> (<code>core/api/core/routes/student_labs.py:111–126</code>) переписує документ студента <b>цілком</b> («a document per student, rewritten whole»), історії й злиття нема. Один правильний <code>pull</code> → <code>push</code> повністю прибирає хибне.</p>
+<p>У момент відправки сайт нічого не рахує й не розсилає: бали, зрізи дедлайнів, Telegram — усе рахується при читанні.</p>
+</div>
+<div class="card" style="--c:var(--warn)">
+<h3>Чого це не виправить</h3>
+<p>Те, що людина вирішила, дивлячись на хибну картину після 10:18 (позначки <code>LabMark</code>), — їх варто переглянути в журналі змін.</p>
+</div>
+<div class="card">
+<h3>Локально: <code>data/repos/.seen/</code></h3>
+<div class="sq"><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-bad"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i><i class="k-ok"></i></div>
+<div class="qlg"><span class="k-bad">11 копій — по 69 чужих sha зі штампом <code>2026-12-12T08:16:58</code> (разом 759)</span><span class="k-ok">13 копій чисті</span></div>
+<p>24 конфліктні копії; кожна містить усе з «живого» файла плюс новіші записи (живі файли відкочено до 08.12). Живі файли чужих sha не містять.</p>
+</div>
+</div>
+</section>
+
+<section id="proof">
+<h2>Докази</h2>
+<div class="ev">
+<div class="card"><h3>11 checkout у reflog</h3><span class="where">.git/logs/HEAD</span><p>11 записів <code>checkout: moving from … to origin/HEAD</code> 12.12 10:17:05–10:18:20, перший — <code>moving from main</code>.</p></div>
+<div class="card"><h3>Лог job-а</h3><span class="where">~/Library/Logs/python-labs-repos.log</span><p>Запуск 10:16 — <code>cannot lock ref … expected 94de681c</code> (це <code>ods</code> python-labs), «+69 комітів» в 11 студентів, «надіслано 88», далі 7 × <code>can't open file</code>.</p></div>
+<div class="card"><h3>Код, що робить checkout</h3><span class="where">core/api/core/repos.py:36–45 (з main)</span><p><code>if not (folder / ".git").exists()</code> → інакше <code>checkout -q --force --detach origin/HEAD</code> з <code>cwd=folder</code>.</p></div>
+<div class="card"><h3>Час конфлікту <code>HEAD</code></h3><span class="where">.git/HEAD студентської теки</span><p><code>HEAD (Vitalik's conflicted copy 2026-12-12)</code> ctime 09:54:06, новий <code>HEAD</code> ctime 10:46:43 (на прикладі одного студента; у 20 тек — 09:54:03–09:54:12).</p></div>
+<div class="card"><h3>Хто й коли заливав</h3><span class="where">метадані Dropbox (API)</span><ul><li><code>.git/index (Vitaliy Lyapota's …)</code> — залив «Vitaliy Lyapota» 11.12 01:24Z;</li><li><code>data/repos/.state.json</code> — остання серверна версія від «Vitalik» 08.12 05:50Z;</li><li><code>.git/HEAD</code> студента — 08.12 18:02Z.</li></ul></div>
+<div class="card"><h3>Перепривʼязка Dropbox</h3><span class="where">~/.dropbox</span><p><code>instance1/hostkeys</code> 12.12 07:15, <code>info.json</code> 07:16, процес Dropbox з 06:57.</p></div>
+<div class="card"><h3>Що Dropbox стер або замінив локально за 3 дні</h3><span class="where">.dropbox.cache/old_files</span><p>2816 файлів, з них 2737 — git-обʼєкти <code>naboo</code>/<code>neimoidian</code> (робочі проєкти), 41 пак, 27 Angular-файлів від 09.12 02:21; <b>файлів python-labs нема</b>.</p></div>
+<div class="card"><h3>Що було незакомічено</h3><span class="where">транскрипти сесій · git status --short</span><p>Останні сесії python-labs — 05.12 (транскрипти до 06:56); після останнього коміту <code>git status --short</code> показав лише <code> M .gitignore</code>. З 06.12 по 11.12 у проєкті не мінявся жоден файл, крім <code>data/repos</code>.</p></div>
+</div>
+</section>
+
+<section id="done">
+<h2>Що вже зроблено</h2>
+<p class="sub">Нічого в проєкті не змінено. Тека <code>/Users/v6u/Recovery-2026-12-12/</code> (поза Dropbox):</p>
+<ul class="kept">
+<li><code>python-labs/dot-git-2026-12-12_1750/</code><b>138 MB</b><span>повна копія <code>.git</code></span></li>
+<li><code>python-labs/python-labs-main-ods.bundle</code><b>86 MB</b><span>усі коміти <code>main</code> і <code>ods</code> одним файлом, <code>bundle verify</code> — ок</span></li>
+<li><code>main-dropbox.cache/</code><b>153 MB</b><span>копія кешу Dropbox (сам Dropbox чистить його через 3 доби)</span></li>
+<li><code>dbx-state/</code><span>історія синхронізації й <code>info.json</code></span></li>
+</ul>
+</section>
+
+<section id="unchecked">
+<h2>Чого не перевірено</h2>
+<ul class="nc">
+<li><b>Вміст кожного невідстежуваного файлу проти сервера (хеші).</b> Перевірено наявність, а розмір і дату — на вибірці. У 3003 старих файлів 12.12 о 10:43–10:45 і 11:26–11:30 змінився лише <code>ctime</code> (inode старі, теки не чіпано) — причина не зʼясована, вміст не мінявся.</li>
+<li><b>Копія в <code>/Users/v4u/Dropbox</code> — доступу нема.</b> Там лежить стан усієї теки <code>Dev</code> на 11.12 07:49 (≈ стан цієї машини на 08.12 20:03), ще з кодом python-labs.</li>
+<li><b>Чи Dropbox уже все досинхронізував.</b></li>
+<li><b>Стан прод-сайту після відправки о 10:18</b> — прод не читано.</li>
+<li><b>Чому 08.12 зупинилась відправка і чому 12.12 привʼязка пішла «з нуля».</b></li>
+</ul>
+</section>
+
+<section id="plan">
+<h2>План ремонту</h2>
+<p class="sub"><b>Виконано 12.12 о 19:00–19:25</b> — кроки 0–6 і 8; крок 7 для python-labs уже не потрібен; лишились <code>git push</code> і <code>git gc</code>. Підсумок — <a href="#repair">угорі</a>. <span class="chip word">за словом</span> — крок чи дія, що чекає твого слова.</p>
+<ol class="plan">
+<li class="w"><i>0</i><div><div class="hd"><b>Вимкнути щогодинний job</b><span class="chip word">за словом</span></div>
+<pre><code>launchctl bootout gui/$(id -u)/com.vitalik.python-labs-repos</code></pre>
+<p>Інакше він оживе, щойно повернеться <code>bin/repos</code>.</p></div></li>
+<li><i>1</i><div><div class="hd"><b>Дочекатися Dropbox</b></div>
+<p>Поки Dropbox покаже «Синхронізовано» й нові «conflicted copy» перестануть зʼявлятись.</p></div></li>
+<li><i>2</i><div><div class="hd"><b>Репозиторій</b></div>
+<pre><code>git remote set-url origin git@github.com:2vitalik/python-labs.git
+git fetch --prune origin
+git checkout -f main</code></pre>
+<p>Потім видалити теги <code>lab1 lab2 lab3 LB4</code>.</p>
+<p><b>Перевірка:</b> <code>git status</code> чистий, крім відомого; 5537 файлів на місці; у корені нема <code>board.py</code>, <code>main.py</code>, <code>levels/</code>, <code>assets/</code>, <code>tests/</code>, <code>.vscode/</code>.</p></div></li>
+<li><i>3</i><div><div class="hd"><b>Латка <code>core/api/core/repos.py</code></b></div>
+<p>У <code>git()</code> ставити <code>GIT_CEILING_DIRECTORIES</code> = батько <code>cwd</code>; <code>.git</code> без <code>HEAD</code> — тимчасова помилка, такого студента не слати.</p>
+<p><b>Тест:</b> тека з <code>.git</code> без <code>HEAD</code> → «not a git repository», <code>.git/logs/HEAD</code> python-labs не змінюється.</p></div></li>
+<li><i>4</i><div><div class="hd"><b><code>data/repos</code></b></div>
+<ul><li><code>.seen</code> — узяти записи з 24 копій, з 11 прибрати 69 чужих sha;</li><li>решту конфліктних копій (≈400) видалити;</li><li><code>.state.json</code> і <code>students.json</code> перепишуться самі.</li></ul></div></li>
+<li class="w"><i>5</i><div><div class="hd"><b>Свіжі факти на прод</b><span class="chip word">за словом: push</span></div>
+<div class="chain">
+<span class="sp"><span class="nd"><code>bin/repos sync</code></span><i>→</i></span>
+<span class="sp"><span class="nd"><code>pull</code></span><i>→</i></span>
+<span class="sp"><span class="nd"><code>status</code></span><i>→</i></span>
+<span class="sp"><span class="nd word"><code>push</code> на прод</span><i>→</i></span>
+<span class="sp"><span class="nd">GET <code>/api/labs</code></span></span>
+</div>
+<p><code>status</code>: ні в кого, крім власниці, нема 69 комітів; GET <code>/api/labs</code> — звірка.</p></div></li>
+<li class="w"><i>6</i><div><div class="hd"><b>Прибрати копії від <code>v4u</code>, запушити, увімкнути job</b><span class="chip word">за словом: git push</span></div>
+<p>Прибрати 11 копій «Vitaliy Lyapota's conflicted copy 2026-12-11», <code>git push</code> (за словом), увімкнути job.</p></div></li>
+<li class="w"><i>7</i><div><div class="hd"><b>Окремо, до входу під <code>v4u</code></b><span class="chip word">за словом: sudo</span></div>
+<pre><code>sudo cp -a /Users/v4u/Dropbox/… ~/Recovery-2026-12-12/v4u-Dev</code></pre>
+<p>Заморожена копія всієї теки <code>Dev</code> на 11.12; щойно під <code>v4u</code> запуститься Dropbox, він зітре там код python-labs слідом за сервером.</p></div></li>
+<li><i>8</i><div><div class="hd"><b>Після відновлення <code>.dev</code></b></div>
+<p>Тікет про аварію, CHANGELOG, STATUS.</p></div></li>
+</ol>
+</section>
+
+<section id="others">
+<h2>Інші проєкти</h2>
+<p class="sub">Побіжно, поза цим розслідуванням.</p>
+<div class="cards">
+<div class="card" style="--c:var(--warn)">
+<h3>Робочі <code>naboo</code> / <code>neimoidian</code> — варто звірити робочі дерева</h3>
+<p>У кеші Dropbox — 27 Angular-файлів з датою 09.12 02:21, які Dropbox 12.12 о 10–12 год замінив або стер локально, і 2737 git-обʼєктів тих самих репозиторіїв (обʼєкти в репозиторіях є). Копія кешу збережена.</p>
+</div>
+<div class="card">
+<h3>Конфліктні копії</h3>
+<p>Regiohelden/Stroeer-VSC 61, wiktionary 20, c-labs 7, lang-labs-clean 6, cup 2.</p>
+</div>
+</div>
+</section>
+
+<p class="foot">Розслідування: 2026-12-12, 17:35–18:30 EET. Усе на сторінці — факти з диска, git, логів і метаданих Dropbox; здогади позначено словом «ймовірно». Джерело — <code>findings.md</code>.</p>
+</main>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T439** · тікетів: 438 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T440** · тікетів: 439 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -446,3 +446,4 @@
 | ods | [T436](ods/.t/T436--ods-labs-4-5-site/plan.md) | ⚙️ | ods-labs-4-5-site | Лаби 4 і 5 ods: причіпки, версія для сайту (сторінки, ноутбуки, картинки), будова ноутбука через API — план | 🟢 ⬜ |
 | ods | [T437](ods/.t/T437-Q--ods-labs-4-5-choices.md) | ❓ | ods-labs-4-5-choices | ODS, лаби 4 і 5 у версії для сайту: вибори | 🔴 ⬜ |
 | ods | [T438](ods/.t/T438--ods-labs-4-5-open-check/plan.md) | ⚙️ | ods-labs-4-5-open-check | Лаби 4–5 на сервері: перевірка перед відкриттям — план | 🟢 ⬜ |
+| github | [T439](github/.t/T439--repos-wipe-repair/plan.md) | ⚙️ | repos-wipe-repair | Аварія 12.12: bin/repos стер робоче дерево через конфлікт Dropbox — ремонт і латка — план | 🟢 ⬜ |
