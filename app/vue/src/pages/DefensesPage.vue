@@ -15,7 +15,8 @@ const list = ref(null)
 const starting = ref(false)
 const error = ref('')
 const groups = computed(() => [
-  ['Тривають', list.value.filter((d) => !d.ended_at)],
+  ['Тривають', list.value.filter((d) => d.started_at && !d.ended_at)],
+  ['Заплановано', list.value.filter((d) => !d.started_at && !d.ended_at)],
   ['Сьогодні', list.value.filter((d) => d.ended_at && isToday(d.started_at))],
   ['Раніше', list.value.filter((d) => d.ended_at && !isToday(d.started_at))],
 ].filter(([, rows]) => rows.length))
@@ -39,7 +40,7 @@ onMounted(async () => {
       <span v-if="list && waiting" class="dhint"><Icon name="clock" /> відповідей чекають перевірки: {{ waiting }}</span>
       <button v-if="!starting" type="button" class="btn btn-sm btn-add" :disabled="!vocab" @click="starting = true"><Icon name="plus" /> Почати захист</button>
     </div>
-    <DefenseStart v-if="starting" @cancel="starting = false" />
+    <DefenseStart v-if="starting" @cancel="starting = false" @added="(d) => list?.unshift(d)" />
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
     <template v-if="list">

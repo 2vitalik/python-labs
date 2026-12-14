@@ -53,7 +53,8 @@ def defense(d: Defense, owner: User | None, remarks: list[Remark], reader: str =
     if reader == "student":
         return row
     who = owner.person() | {"github": owner.github} if owner else {"nick": d.student.split("@")[0], "name": d.student, "group": ""}
-    return row | {"student": who, "link": d.link} | ({k: getattr(d, k) for k in PRIVATE} if reader == "teacher" else {})
+    own = {k: getattr(d, k) for k in PRIVATE} | {"opened_at": when(d.opened_at)} if reader == "teacher" else {}
+    return row | {"student": who, "link": d.link} | own
 
 
 async def of_student(email: str, but=None) -> list[Defense]:

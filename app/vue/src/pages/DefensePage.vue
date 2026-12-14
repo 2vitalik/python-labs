@@ -12,6 +12,7 @@ import { lookAs } from '@core/user.js'
 import { deleteDefense, getDefense, putDefense } from '../api.js'
 import { COINS } from '../catalog.js'
 import DefenseClock from '../components/DefenseClock.vue'
+import DefenseGame from '../components/DefenseGame.vue'
 import DefenseHead from '../components/DefenseHead.vue'
 import DefenseRates from '../components/DefenseRates.vue'
 import DefenseResult from '../components/DefenseResult.vue'
@@ -81,6 +82,7 @@ onMounted(async () => {
     <template v-if="d && vocab">
       <DefenseHead :d @set="set" />
       <DefenseClock :d @set="set" />
+      <DefenseGame :nick="d.student.nick" />
 
       <details v-if="d.debts.length" class="debts" open>
         <summary>З минулих захистів не закрито: {{ d.debts.length }}</summary>

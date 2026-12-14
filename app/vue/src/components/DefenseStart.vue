@@ -12,7 +12,7 @@ import '../defense.css'
 
 // «Почати захист» (T327 §5): a few letters find the student, a click picks them, the labs and the kind are chips —
 // and the defense starts now, on its own page
-const emit = defineEmits(['cancel'])
+const emit = defineEmits(['cancel', 'added'])
 const router = useRouter()
 const students = ref([])
 const q = ref('')
@@ -23,10 +23,15 @@ const error = ref('')
 const vFocus = { mounted: (el) => el.focus() }
 const found = computed(() => (q.value.trim() ? students.value.filter((s) => matches(s, q.value)).slice(0, 7) : []))
 const lab = (n) => (labs.value = labs.value.includes(n) ? labs.value.filter((x) => x !== n) : [...labs.value, n])
-async function start() {
+// `now` false — into the plan: the list gets the row, the form stays for the next student with the same labs and kind
+async function start(now) {
   try {
-    const d = await postDefense({ nick: who.value.nick, labs: labs.value, kind: kind.value })
-    router.push(`/defenses/${d.id}`)
+    const d = await postDefense({ nick: who.value.nick, labs: labs.value, kind: kind.value, start: now })
+    if (now) return router.push(`/defenses/${d.id}`)
+    emit('added', d)
+    who.value = null
+    q.value = ''
+    error.value = ''
   } catch (e) {
     error.value = e.message
   }
@@ -55,8 +60,9 @@ onMounted(async () => { students.value = (await getStudents()).filter((s) => s.s
         <button v-for="k in vocab.kinds" :key="k.key" type="button" class="dchip" :class="{ on: kind === k.key }" @click="kind = k.key">{{ k.text }}</button></span></div>
     </template>
     <div class="d-flex gap-2 mt-2">
-      <button type="button" class="btn btn-sm btn-add" :disabled="!who" @click="start"><Icon name="play" /> Почати зараз</button>
-      <button type="button" class="btn btn-sm btn-outline-secondary" @click="emit('cancel')">Скасувати</button>
+      <button type="button" class="btn btn-sm btn-add" :disabled="!who" @click="start(true)"><Icon name="play" /> Почати зараз</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" :disabled="!who" title="Захист зʼявиться в списку; почнеш його на його сторінці" @click="start(false)"><Icon name="calendar" /> У план</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" @click="emit('cancel')">Закрити</button>
     </div>
     <div v-if="error" class="text-danger small mt-1">{{ error }}</div>
   </div></div>

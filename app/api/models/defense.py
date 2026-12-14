@@ -15,8 +15,9 @@ class Defense(Document):
     student: Annotated[str, Indexed()]  # email
     labs: list[int] = []
     kind: str = "online"  # defense_vocab.KINDS
-    started_at: datetime | None = None
+    started_at: datetime | None = None  # None — planned: the teacher starts it on its page
     ended_at: datetime | None = None
+    opened_at: datetime | None = None  # the teacher opened the page before the start: a guess for a start not clicked
     facts: dict = {}  # what happened: {key: yes | partly | no}
     rates: dict = {}  # the scales in words: {key: 1…4, a half — between two steps}
     marks: list[str] = []

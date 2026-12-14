@@ -24,6 +24,13 @@ const land = (to) => (to.split('#')[0] === location.pathname + location.search ?
 
 // «Очима студента»: the whole site answers as to a test student; the reload drops what was loaded for the admin
 export const lookAs = (nick, to = '/') => { keepFrom(null); return viewAs(nick).then(() => location.assign(to)) }  // `to` — where to land as them
+// …in a tab of its own, from a page that stays open (a defense's desk); the new tab gets a copy of sessionStorage, so
+// «Повернутись» in either tab leads back to that page
+export function lookAsBeside(nick, to) {
+  keepFrom(location.pathname)
+  const tab = window.open('', '_blank')  // opened at the click: after the request a browser would block it
+  return viewAs(nick).then(() => (tab.location = to), (e) => { tab.close(); throw e })
+}
 // …as the site's test student (the API finds or makes one), from any page (`route` — the caller's: the router imports
 // this module): stay on it unless a student may not open it
 export function lookAsTest(route) {

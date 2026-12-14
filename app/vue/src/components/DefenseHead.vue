@@ -1,6 +1,7 @@
 <script setup>
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
+import { lookAsBeside } from '@core/user.js'
 import { vocab } from '../defense.js'
 import '../defense.css'
 
@@ -19,7 +20,9 @@ const lab = (n) => emit('set', { labs: props.d.labs.includes(n) ? props.d.labs.f
         <h1 class="h4 mb-0">{{ d.student.name }}</h1>
         <div class="small text-secondary">{{ d.student.group }}<template v-if="d.game"> · гра «{{ d.game }}»</template></div>
       </div>
-      <a :href="`/students/${d.student.nick}`" target="_blank" class="btn btn-sm btn-outline-secondary" title="Сторінка гри — у сусідній вкладці"><Icon name="gamepad" /> Гра</a>
+      <a :href="`/students/${d.student.nick}`" target="_blank" class="btn btn-sm btn-outline-secondary" title="Сторінка гри в сусідній вкладці: приймати картки, редагувати за студента"><Icon name="gamepad" /> Гра</a>
+      <button type="button" class="btn btn-sm btn-outline-secondary" title="Його «Моя гра» в сусідній вкладці. Увесь сайт стає студентовим: перш ніж вернутись сюди, натисни там «Повернутись»"
+              @click="lookAsBeside(d.student.nick, '/my/game')"><Icon name="eye" /> Гра його очима</button>
       <a v-if="d.student.github" :href="d.student.github" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary"><Icon name="branch" /> Репозиторій</a>
     </div>
     <div class="drow">

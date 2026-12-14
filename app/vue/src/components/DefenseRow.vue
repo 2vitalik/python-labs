@@ -13,11 +13,12 @@ const length = computed(() => (props.d.started_at ? span(props.d.minutes ?? mins
 </script>
 
 <template>
-  <RouterLink :to="`/defenses/${d.id}`" class="row1" :class="{ live: !d.ended_at }">
+  <RouterLink :to="`/defenses/${d.id}`" class="row1" :class="{ live: d.started_at && !d.ended_at }">
     <Avatar :user="d.student" :size="28" />
     <span class="who"><b>{{ d.student.name }}</b> <span class="dim">{{ d.student.group }}</span><span v-if="d.marks?.includes('star')" title="еталон"> ⭐</span></span>
     <span class="dim">{{ labsText(d.labs) }}</span>
-    <span class="dim when">{{ dayOf(d.started_at) }}, {{ clock(d.started_at) }} · {{ d.ended_at ? length : `триває ${length}` }}</span>
+    <span v-if="d.started_at" class="dim when">{{ dayOf(d.started_at) }}, {{ clock(d.started_at) }} · {{ d.ended_at ? length : `триває ${length}` }}</span>
+    <span v-else class="dim when">ще не почато</span>
     <span class="res" :title="result ? `${result.text}` : 'результат ще не сказано'">{{ result?.icon || '·' }}<span v-if="face" title="загальне враження"> {{ face }}</span></span>
     <span class="cnt" :title="`зауважень прийнято ${d.counts.accepted} із ${d.counts.all}`">
       <template v-if="d.counts.all">{{ d.counts.accepted }}/{{ d.counts.all }}</template>

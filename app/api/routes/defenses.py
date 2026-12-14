@@ -1,6 +1,6 @@
 """Defenses (T327): the teacher's list, a defense's page, its time, impressions and result. An agent with a token reads
 the list and a page without the teacher's own fields; everything that changes a defense is the teacher's."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
@@ -18,12 +18,14 @@ from models.defense import Defense, Remark, now
 from models.game import Game
 
 router = APIRouter(prefix="/api/defenses")
+STALE = timedelta(hours=3)  # a look that old was not the one before the defense
 
 
 class NewIn(BaseModel):
     nick: str
     labs: list[int] = []
     kind: str = "online"
+    start: bool = True  # False — planned for later
 
 
 class PatchIn(BaseModel):
@@ -89,12 +91,12 @@ async def get_list(request: Request, nick: str = "", user: User = Depends(editor
 
 @router.post("")
 async def post_defense(data: NewIn, admin: User = Depends(admin_user)):
-    """A new defense starts now."""
+    """A new defense starts now — or waits in the plan till the teacher starts it."""
     owner = await User.by_nick(data.nick)
     if not owner:
         raise HTTPException(404, "Такого студента нема.")
     patch = clean({"labs": data.labs, "kind": data.kind})
-    d = Defense(student=owner.email, by=admin.email, started_at=now(), scale=V.SCALE, **patch)
+    d = Defense(student=owner.email, by=admin.email, started_at=now() if data.start else None, scale=V.SCALE, **patch)
     await d.insert()
     await record_new(d, actor=admin.email)
     return defenses.defense(d, owner, [])
@@ -104,6 +106,8 @@ async def post_defense(data: NewIn, admin: User = Depends(admin_user)):
 async def get_defense(id: PydanticObjectId, request: Request, user: User = Depends(editor_user)):
     """The page: the defense, its remarks, the student's game and other defenses, what is owed from them."""
     d, who = await get(id), reader(request)
+    if who == "teacher" and not d.started_at and (not d.opened_at or now() - d.opened_at > STALE):
+        await d.set({"opened_at": now()})
     owner = await User.find_one(User.email == d.student)
     remarks = await Remark.find(Remark.defense == d.id).sort("order", "created_at").to_list()
     game = await Game.find_one(Game.owner == d.student)
