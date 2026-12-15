@@ -14,6 +14,7 @@ from insides import insider
 from models.game import Claim, Game
 from models.rule import Rule
 from models.task import Task
+from own_cards import own
 from pricing import cap, repeatable
 from routes.my_game import author, in_sandbox, my_game
 from routes.my_parts import part_of
@@ -121,6 +122,8 @@ async def update_claim(id: PydanticObjectId, data: ClaimIn, tasks: BackgroundTas
         patch["why"] = clean_why(task, data.why, claim.auto or free(user))
         if claim.status == "returned" and task and not task.core and patch["why"] != claim.why:
             patch["status"] = "claimed"  # a returned request rewritten — back among the teacher's «Запити»; the verdict stays
+        if own(task, game.owner):  # an own card is what its claim says it is (T443)
+            await record(task, {"description": patch["why"]}, actor=user.email)
     if claim.auto:  # its anchor and value are the part's: only the note, the link and the line why are the student's
         if data.part not in (None, claim.part) or data.rule not in (None, claim.rule) or data.params not in (None, claim.params):
             raise HTTPException(422, HELD)

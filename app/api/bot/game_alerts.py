@@ -21,6 +21,7 @@ CLAIM = {"note": "📝 Нотатка", "why": "🙋 Запит", "link": "🔗 
 STATUS = {"claimed": "заявлено", "accepted": "✅ зараховано", "returned": "↩️ повернуто"}
 IDEA = {"idea": ("💡", "Ідея"), "fix": ("🛠", "Про картку"), "site": ("🐞", "Про сайт")}  # Ref.kind → icon, subject
 NEED = {"must": "обовʼязкове", "skip": "не потрібне", "": "як у всіх"}
+COINS = {"wood": "☘️", "tin": "🌳", "bronze": "🥉", "silver": "🥈", "gold": "🥇", "crown": "👑"}
 fmt = lambda v: html.quote(" → ".join(v) if isinstance(v, list) else str(v)) if v else ""  # noqa: E731 — phases are a list
 gone = lambda lvl: " → ✖️" if lvl == 2 else ""  # noqa: E731
 
@@ -38,6 +39,8 @@ async def claim(user: User, c: Claim, lvl: int, changes: dict | None = None) -> 
     """0 new · 1 edited (a row per changed field) · 2 deleted."""
     task = await Task.find_one(Task.slug == c.task)
     rows = [f"🎯 {html.quote(task.title if task else c.task)}{gone(lvl)}"]
+    if lvl == 0 and task and task.status == "idea":  # a student's own card (T443): its price is a guess, it waits on «Запити»
+        rows.append(f"💡 своя картка · {COINS.get(task.coin, task.coin)} — ціна попередня")
     if c.part and (part := await Part.get(PydanticObjectId(c.part))):
         rows.append(f"🧩 {PART[part.kind]} «{html.quote(part.title)}»")
     if c.rule and (r := await Rule.get(PydanticObjectId(c.rule))):

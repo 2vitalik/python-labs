@@ -139,7 +139,7 @@ with TestClient(main.app) as c:
     check("asks: by card, the most asked first", asks[0]["task"]["slug"] == "shop-sales" and by["shop-sales"]["games"] == 2
           and [g["games"] for g in asks] == sorted((g["games"] for g in asks), reverse=True), [(g["task"]["slug"], g["games"]) for g in asks])
     check("asks: the card's fields", set(by["shop-sales"]["task"]) == {"slug", "title", "icon", "zone", "subzone", "kind", "coin",
-                                                                       "amount", "description"}, by["shop-sales"]["task"])
+                                                                       "amount", "description", "status"}, by["shop-sales"]["task"])
     rows = [r for g in asks for r in g["claims"]]
     check("asks: no etalon, no sandbox, no core card", all(r["nick"] in ("stud", "stud2", "tester") for r in rows)
           and "game-pause" not in by and "hot-seat" in by, [r["nick"] for r in rows])

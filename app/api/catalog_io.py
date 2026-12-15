@@ -17,6 +17,7 @@ from core.models.history import record, record_new
 from db import init_db
 from models.base_game import BaseGame
 from models.task import LANGS, PROOFS, Task, langs
+from own_cards import IDEA
 from pricing import clean_tiers
 from taskline import parse_line, plain, render_line
 from zones import ZONES
@@ -52,7 +53,7 @@ def reads_back(t) -> bool:
 
 def task_node(t) -> dict | str:  # dict fallback for multi-line descriptions, slot specs, icons, opts, rule blanks, price steps; aliases, proofs, the core live apart
     if "\n" in t.description or t.slots or t.icon or t.opt or t.tiers or not plain(t.rule) or not reads_back(t):
-        node = dump(t, exclude=("id", "created_at", "slug", "zone", "subzone", "order", "parent", "aliases", "proof", "core"))
+        node = dump(t, exclude=("id", "created_at", "slug", "zone", "subzone", "order", "parent", "aliases", "proof", "core", "author"))
         return node | ({"tiers": Flow(node["tiers"])} if "tiers" in node else {})
     return render_line(t)
 
@@ -60,7 +61,7 @@ def task_node(t) -> dict | str:  # dict fallback for multi-line descriptions, sl
 async def render() -> dict[str, str]:
     """File name → its YAML: the catalog as it is in Mongo."""
     games = await BaseGame.find_all().sort("order", "slug").to_list()
-    tasks = await Task.find_all().sort("zone", "subzone", "order", "slug").to_list()
+    tasks = await Task.find({"status": {"$ne": IDEA}}).sort("zone", "subzone", "order", "slug").to_list()  # a student's own card is no part of it (T443)
     kids = {}
     for t in tasks:
         if t.parent:
@@ -170,7 +171,7 @@ async def import_():
 
 
 async def prune(slugs: set[str]) -> None:
-    gone = await Task.find({"slug": {"$nin": list(slugs)}, "status": {"$ne": "archived"}}).to_list()
+    gone = await Task.find({"slug": {"$nin": list(slugs)}, "status": {"$nin": ["archived", IDEA]}}).to_list()
     for t in gone:
         await record(t, {"status": "archived"}, actor="import")
         print(f"в архів: {t.slug} · {t.title}")

@@ -36,7 +36,8 @@ class Task(Document):
     rule: dict = {}  # a rule-card's blank: {when, cond, then} in the vocab's words, args optional
     aliases: dict = {k: [] for k in LANGS}  # other names people search by, per language — data/catalog/aliases.yaml
     proof: str = ""  # PROOFS: a hint to the claim, never a must — data/catalog/proof.yaml
-    status: str = "draft"  # draft | active | archived
+    status: str = "draft"  # draft | active | archived · idea — a student's own card, outside the catalog (own_cards.py, T443)
+    author: str = ""  # the student who proposed an own card (email); never in the catalog's YAML
     core: bool = False  # in the core: claimed at once; the rest of the active cards are «за запитом» (T319) — data/catalog/core.yaml
     order: int = 0  # manual order within subzone
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

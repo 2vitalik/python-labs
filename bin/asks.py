@@ -1,5 +1,6 @@
 """The requests for bin/catalog (T319): cards outside the core that students put in their games with a line why —
-read them, open cards for everyone, answer one."""
+read them, open cards for everyone, answer one. A student's own card (T443) comes as «💡 своя»: a card the catalog lacks,
+its price the student's guess; its price and the catalog are the teacher's word on the page «Запити»."""
 import json
 import re
 import sys
@@ -15,7 +16,8 @@ def show(to: str, find: str, raw: bool):
         return print(json.dumps(groups, ensure_ascii=False, indent=1))
     for g in groups:
         t = g["task"]
-        print(f"\n{t['icon'] or '·'} {t['title']} · {t['slug']} · {t['zone']}/{t['subzone']} · {t['coin'] or '—'} × {t['amount']}"
+        own = "💡 своя · " if t.get("status") == "idea" else ""
+        print(f"\n{own}{t['icon'] or '·'} {t['title']} · {t['slug']} · {t['zone']}/{t['subzone']} · {t['coin'] or '—'} × {t['amount']}"
               f" — ігор {g['games']}, запитів {len(g['claims'])}")
         for r in g["claims"]:
             whose = f"{r['name']} ({r['nick']}{', тест' if r['test'] else ''}) · «{r['game']}»"

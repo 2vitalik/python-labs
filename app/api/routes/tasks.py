@@ -5,6 +5,7 @@ from core.deps import editor_user, viewer
 from core.models.history import record, record_new
 from core.models.user import Status, User
 from models.task import Task
+from own_cards import IDEA
 from tasks_clean import TaskIn, clean
 
 router = APIRouter(prefix="/api/tasks")
@@ -12,7 +13,7 @@ router = APIRouter(prefix="/api/tasks")
 
 @router.get("")
 async def list_tasks(user: User | None = Depends(viewer)):
-    tasks = await Task.find_all().sort("zone", "subzone", "order", "slug").to_list()
+    tasks = await Task.find({"status": {"$ne": IDEA}}).sort("zone", "subzone", "order", "slug").to_list()  # own cards live on «Запити»
     if not user or user.status != Status.admin:  # guests see the catalog too, active only
         tasks = [t for t in tasks if t.status == "active"]
     return [t.api() for t in tasks]
