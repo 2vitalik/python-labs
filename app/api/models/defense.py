@@ -26,6 +26,11 @@ class Defense(Document):
     rank: float = 0  # the place among the defenses of one overall step, higher is better: the ladder
     scale: int = 1  # the wording of the scales these impressions were given by
     link: str = ""  # the recording of the talk
+    grade: int | None = None  # the teacher's word after the defense (T441); the student sees what was sent — `told`
+    grade_final: bool = False  # False — it may still go up: the teacher counts it again later
+    grade_note: str = ""  # a line to the student with the grade: what it is for, how to raise it
+    told: dict = {}  # the grade as «send» gave it to the student: {grade, final, note, at}
+    wish: dict = {}  # the student's answer to a grade that may go up: {state: take | raise, grade, at}
     sent_at: datetime | None = None  # from here on the student sees the remarks and the result
     by: str = ""  # the teacher
     created_at: datetime = Field(default_factory=now)

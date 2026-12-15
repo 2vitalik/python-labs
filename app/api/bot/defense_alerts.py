@@ -22,7 +22,7 @@ async def tell(owner: User, rows: list[str]) -> None:
     if local or owner.test or not owner.tg_chat_id or not settings.tg_bot_token:
         return
     try:
-        await notify.bot().send_message(owner.tg_chat_id, "\n".join(rows + [f'👉 <a href="{settings.site_url}{PAGE}">відкрити зауваження</a>']))
+        await notify.bot().send_message(owner.tg_chat_id, "\n".join(rows + [f'👉 <a href="{settings.site_url}{PAGE}">відкрити захист</a>']))
     except TelegramAPIError as e:
         logger.warning("defense line to %s failed: %s", owner.email, e.message)
 
@@ -31,10 +31,25 @@ async def left(r: Remark, states: tuple) -> int:
     return await Remark.find({"defense": r.defense, "state": {"$in": list(states)}, "kind": {"$ne": "tip"}}).count()
 
 
-async def sent(owner: User, d: Defense, n: int) -> None:
+def grade_line(d: Defense, was: int | None = None) -> list[str]:
+    """The grade as the student was sent it (T441): a line, and «була N» when it changed."""
+    t = d.told
+    if not t:
+        return ["🎓 Оцінку знято"] if was is not None else []
+    then = f" (була {was})" if was is not None and was != t["grade"] else ""
+    return [f"🎓 Оцінка: {t['grade']}{then} — {'остаточна' if t['final'] else 'може зрости'}"]
+
+
+async def sent(owner: User, d: Defense, n: int, was: int | None = None) -> None:
     result = " ".join(V.RESULTS[d.result]) if d.result else "результат ще не сказано"
-    await notify.send("defense", event(0, "Захист", owner, [f"📨 надіслано зауважень: {n}", f"🏁 {result}"]), owner.email)
-    await tell(owner, [f"🛡 Захист: {result}", f"📝 зауважень: {n} — на кожне потрібна відповідь"] if n else [f"🛡 Захист: {result}"])
+    grade = grade_line(d, was)
+    await notify.send("defense", event(0, "Захист", owner, [f"📨 надіслано зауважень: {n}", f"🏁 {result}", *grade]), owner.email)
+    await tell(owner, [f"🛡 Захист: {result}", *grade] + ([f"📝 зауважень: {n} — на кожне потрібна відповідь"] if n else []))
+
+
+async def wished(owner: User, d: Defense) -> None:
+    """The student's answer to a grade that may go up — the teacher's, the student knows what they chose."""
+    await notify.send("defense", event(1, "Захист", owner, [f"🎓 {d.told.get('grade')}: {V.WISHES[d.wish['state']]}"]), owner.email)
 
 
 async def replied(owner: User, r: Remark) -> None:

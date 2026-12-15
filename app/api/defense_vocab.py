@@ -26,6 +26,10 @@ RATES = {
 }
 MARKS = {"star": ("⭐", "еталон"), "idea": ("💡", "своя ідея"), "again": ("🔁", "потрібен повторний"),
          "slow": ("🐢", "затягнуто"), "nerves": ("😰", "хвилювався"), "tech": ("📡", "технічні проблеми")}
+# the grade after a defense (T441): whole points; one that may go up asks the student what they want
+GRADES = (0, 100)
+GRADE_NOTE = 500  # characters of the line to the student
+WISHES = {"take": "мене влаштовує", "raise": "покращуватиму"}
 
 TAGS = {
     "naming": ("Імена", "змінні, функції, класи названі незрозуміло чи не за змістом"),
@@ -66,4 +70,5 @@ def vocab() -> dict:
         "rates": [{"key": k, "text": title, "steps": [{"text": t, "hint": h} for t, h in steps]} for k, (title, steps) in RATES.items()],
         "tags": [{"key": k, "text": t, "hint": h} for k, (t, h) in TAGS.items()], "remark_kinds": pair(REMARK_KINDS), "paid": list(PAID),
         "replies": word(REPLIES), "linked": list(LINKED), "checks": word(CHECKS), "efforts": [{"coin": c, "text": t} for c, t in EFFORTS],
+        "grades": list(GRADES), "wishes": word(WISHES),
     }

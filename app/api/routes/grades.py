@@ -1,0 +1,46 @@
+"""The grade after a defense on the game's page (T441): the student's own — the one sent last — and the teacher's look at
+it; the student's answer to a grade that may go up: «мене влаштовує» or «покращуватиму». The grade itself is set on the
+defense's page (/api/defenses); the teacher's table gets its column from here."""
+from beanie import PydanticObjectId
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from pydantic import BaseModel
+
+import defense_grade
+import defense_vocab as V
+import options
+from bot import defense_alerts
+from core.deps import active_user
+from core.models.history import record
+from core.models.user import User
+from core.routes import students
+from defenses import stamped
+from models.defense import Defense, now
+
+router = APIRouter(prefix="/api/grades")
+students.TEACHER.append(defense_grade.overview)
+
+
+class WishIn(BaseModel):
+    state: str = ""  # "" — the answer taken back
+
+
+@router.get("/{nick}")
+async def get_grade(nick: str, user: User = Depends(active_user)):
+    """The owner and the teacher; null — no grade yet."""
+    owner = await User.by_nick(nick)
+    if not owner or (owner.email != user.email and not options.is_admin(user)):
+        raise HTTPException(404)
+    return await defense_grade.card(owner, options.is_admin(user))
+
+
+@router.put("/{id}/wish")
+async def put_wish(id: PydanticObjectId, data: WishIn, tasks: BackgroundTasks, user: User = Depends(active_user)):
+    d = await Defense.get(id)
+    if not d or d.student != user.email or not d.told:
+        raise HTTPException(404)
+    if d.told.get("final") or data.state not in ("", *V.WISHES):
+        raise HTTPException(422, "Оцінка вже остаточна." if d.told.get("final") else "Такої відповіді нема.")
+    wish = {"state": data.state, "grade": d.told["grade"], "at": now()} if data.state else {}
+    if await record(d, {"wish": wish}, actor=user.email) and wish:
+        tasks.add_task(defense_alerts.wished, user, d)
+    return {"wish": stamped(d.wish)}

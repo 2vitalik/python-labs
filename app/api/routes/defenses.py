@@ -6,6 +6,7 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel
 
+import defense_grade
 import defense_vocab as V
 import defenses
 import remark_ai
@@ -41,6 +42,9 @@ class PatchIn(BaseModel):
     result: str | None = None
     rank: float | None = None
     link: str | None = None
+    grade: int | None = None  # null — no grade
+    grade_final: bool | None = None
+    grade_note: str | None = None
 
 
 def reader(request: Request) -> str:
@@ -60,6 +64,13 @@ def clean(patch: dict) -> dict:
           and all(k in V.RATES and v in (1, 1.5, 2, 2.5, 3, 3.5, 4) for k, v in (patch.get("rates") or {}).items()))
     if not ok:
         raise HTTPException(422, "Такого значення в захисті нема.")
+    if patch.get("grade") is not None and not V.GRADES[0] <= patch["grade"] <= V.GRADES[1]:
+        raise HTTPException(422, f"Оцінка — від {V.GRADES[0]} до {V.GRADES[1]}.")
+    for key in ("grade_final", "grade_note"):
+        if key in patch and patch[key] is None:
+            del patch[key]
+    if "grade_note" in patch:
+        patch["grade_note"] = patch["grade_note"].strip()[:V.GRADE_NOTE]
     for key in ("started_at", "ended_at"):
         if patch.get(key):
             patch[key] = naive(patch[key])
@@ -132,14 +143,19 @@ async def put_defense(id: PydanticObjectId, data: PatchIn, admin: User = Depends
 
 @router.post("/{id}/send")
 async def send(id: PydanticObjectId, tasks: BackgroundTasks, admin: User = Depends(admin_user)):
-    """The student gets the result and every remark that is still a draft; a later send — the ones added since."""
+    """The student gets the result, the grade and every remark that is still a draft; a later send — what changed since.
+    A new grade or a word «остаточна» asks the student anew: their answer to the old one is dropped."""
     d = await get(id)
     drafts = await Remark.find(Remark.defense == d.id, Remark.state == "draft").to_list()
     for r in drafts:
         await record(r, {"state": "open"}, actor=admin.email)
-    await record(d, {"sent_at": now()} | ({} if d.ended_at else {"ended_at": now()}), actor=admin.email)
+    was, patch = d.told.get("grade"), {"sent_at": now()} | ({} if d.ended_at else {"ended_at": now()})
+    if defense_grade.unsent(d):
+        told = defense_grade.told(d)
+        patch |= {"told": told} | ({"wish": {}} if (told.get("grade"), told.get("final")) != (was, d.told.get("final")) else {})
+    await record(d, patch, actor=admin.email)
     if owner := await User.find_one(User.email == d.student):
-        tasks.add_task(defense_alerts.sent, owner, d, len(drafts))
+        tasks.add_task(defense_alerts.sent, owner, d, len(drafts), was)
     return {"sent": len(drafts)}
 
 

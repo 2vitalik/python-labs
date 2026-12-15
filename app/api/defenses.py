@@ -49,12 +49,14 @@ def minutes(d: Defense) -> int | None:
 def defense(d: Defense, owner: User | None, remarks: list[Remark], reader: str = "teacher") -> dict:
     """A row of the list; the page adds the remarks themselves."""
     row = {"id": str(d.id), "labs": d.labs, "kind": d.kind, "started_at": when(d.started_at), "ended_at": when(d.ended_at),
-           "minutes": minutes(d), "result": d.result, "sent_at": when(d.sent_at), "counts": counts(remarks)}
+           "minutes": minutes(d), "result": d.result, "sent_at": when(d.sent_at), "counts": counts(remarks),
+           "told": stamped(d.told), "wish": stamped(d.wish)}  # the grade as the student got it (T441), and their answer
     if reader == "student":
         return row
     who = owner.person() | {"github": owner.github} if owner else {"nick": d.student.split("@")[0], "name": d.student, "group": ""}
     own = {k: getattr(d, k) for k in PRIVATE} | {"opened_at": when(d.opened_at)} if reader == "teacher" else {}
-    return row | {"student": who, "link": d.link} | own
+    grade = {"grade": d.grade, "grade_final": d.grade_final, "grade_note": d.grade_note}  # the teacher's word, sent or not
+    return row | {"student": who, "link": d.link} | grade | own
 
 
 async def of_student(email: str, but=None) -> list[Defense]:
