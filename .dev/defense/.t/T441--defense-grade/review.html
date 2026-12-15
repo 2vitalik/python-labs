@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оцінка після захисту #441 рев’ю</title>
+<meta name="claude:search" content="Сторінка-звіт про нову можливість навчального сайту: викладач виставляє оцінку після захисту лабораторних, студент бачить надіслану оцінку й відповідає, чи вона його влаштовує. Схема кроків, знімки екранів викладача й студента, рішення з причинами, перевірка й питання на вибір. Схоже на рев’ю пул-реквесту або звіт про реалізацію.">
+<style>
+/* style of the review series (taken from «Dropbox dev-system #194 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:8px 0 0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:13px/1.6 var(--fm);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.lost{background:var(--code);color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.chip.word{background:var(--bad);color:var(--sf)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile .mini{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:7px;background:var(--code)}
+.tile .mini i{display:block;background:var(--c)}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-bad{--c:var(--bad)}
+.k-gr{--c:var(--mu)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.cause{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:11px 16px 13px;margin-top:10px}
+.cause h3{color:var(--ac);margin-bottom:4px}
+.cause p{font-size:.95rem;margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:10px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd code{background:none;padding:0}
+.nd.x{background:var(--bad);color:var(--sf)}
+.nd.w{background:var(--ws);color:var(--warn)}
+.nd.word{box-shadow:inset 0 0 0 2px var(--bad)}
+.side{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.92rem}
+.side li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.side li>i{font-style:normal;font-weight:700;color:var(--mu)}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+
+/* timeline */
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl>li{display:grid;grid-template-columns:9.5em 22px minmax(0,1fr);grid-template-areas:"t d c";column-gap:12px}
+.tl .t{grid-area:t;text-align:right;font:700 .88rem/1.4 var(--fm);padding-top:11px;font-variant-numeric:tabular-nums}
+.tl .d{grid-area:d;position:relative}
+.tl .d::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--gr)}
+.tl .d::after{content:"";position:absolute;left:3px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--sf);border:3px solid var(--c,var(--mu))}
+.tl>li:first-child .d::before{top:14px}
+.tl>li:last-child .d::before{bottom:calc(100% - 20px)}
+.tl .c{grid-area:c;padding:9px 0 14px}
+.tl .c>b{display:block;font:700 1rem/1.35 var(--fh)}
+.tl .c>p{margin:4px 0 0;font-size:.9rem;color:var(--mu)}
+.tl .n{display:inline-block;font:800 .8rem/1.6 var(--fh);color:var(--mu);margin-right:6px}
+.tl>li.day .t{font:800 1rem/1.4 var(--fh);color:var(--ink);padding-top:12px}
+.tl>li.day .d::after{width:10px;height:10px;left:6px;top:17px;border:0;background:var(--mu)}
+.tl>li.day .c{padding:12px 0 6px;color:var(--mu);font-size:.88rem}
+.tl>li.crit{background:var(--bs);--c:var(--bad)}
+.tl>li.crit .d::after{background:var(--bad)}
+.tl>li.crit .c>b{color:var(--bad)}
+.tl>li.crit .c>p{color:var(--ink)}
+.tl>li.zone{border-radius:12px 12px 0 0;margin-top:4px}
+.tl>li.zone .d::after{display:none}
+.tl>li.zone .c{padding:12px 14px 6px 0}
+.tl>li.end{border-radius:0 0 12px 12px;margin-bottom:4px}
+.tl>li.zone .t{color:var(--bad)}
+.zh{font:800 1.05rem/1.3 var(--fh);color:var(--bad)}
+.win{margin:10px 0 2px}
+.win .bar{position:relative;height:26px;border-radius:7px;background:repeating-linear-gradient(135deg,var(--bad) 0 3px,var(--bs) 3px 9px);box-shadow:inset 0 0 0 2px var(--bad)}
+.win .bar i{position:absolute;top:-4px;bottom:-4px;left:42.3%;width:3.85%;min-width:7px;background:var(--ink);border-radius:3px}
+.win .bar span{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--sf);color:var(--bad);border-radius:4px;padding:0 6px;font:800 .82rem/1.5 var(--fh);white-space:nowrap}
+.win .ticks{position:relative;height:2.9em;margin-top:5px;font-size:.84rem;line-height:1.35}
+.win .ticks span{position:absolute;top:0;white-space:nowrap}
+.win .ticks span b{display:block;font:700 .86rem var(--fm)}
+.win .ticks .l{left:0}
+.win .ticks .m{left:44.2%;transform:translateX(-50%);text-align:center}
+.win .ticks .r{right:0;text-align:right}
+@media (max-width:560px){
+ .tl>li{grid-template-columns:22px minmax(0,1fr);grid-template-areas:"d t" "d c";column-gap:10px}
+ .tl .t{text-align:left;padding-top:10px}
+ .tl .c{padding-top:1px}
+ .tl>li.day .c{padding-top:0}
+ .tl>li.zone .c{padding:0 12px 6px 0}
+ .tl>li.crit .c{padding-right:12px}
+}
+
+/* climb */
+.climb{margin-top:12px}
+.dir{border-radius:12px;padding:10px 14px 12px;background:var(--sf);border:2px solid var(--ln)}
+.dir.root{position:relative;border-color:var(--bad);padding-left:52px}
+.dir.kid{margin-top:12px;border-style:dashed;border-color:var(--warn);background:var(--ws)}
+.dir b{font:700 .95rem/1.3 var(--fm)}
+.dir p{margin:4px 0 0;font-size:.9rem}
+.gt{display:inline-block;margin-top:4px;font:700 .84rem/1.5 var(--fm);border-radius:6px;padding:0 7px}
+.gt.ok{background:var(--os);color:var(--ok)}
+.gt.no{background:var(--bs);color:var(--bad)}
+.arr{position:absolute;left:21px;top:20px;bottom:44px;border-left:3px solid var(--bad)}
+.arr::before{content:"";position:absolute;top:-3px;left:-9.5px;border-style:solid;border-width:0 8px 12px 8px;border-color:transparent transparent var(--bad) transparent}
+.arrl{position:absolute;left:4px;bottom:16px;font:800 .8rem/1 var(--fh);color:var(--bad)}
+.res{margin-top:10px;font-size:.92rem}
+
+/* state rows */
+.lgd{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0}
+.rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.row{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 14px 10px}
+.row .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.row .rh b{font:700 1rem/1.35 var(--fh)}
+.row p{margin:4px 0 0;font-size:.92rem}
+.row .how{color:var(--mu)}
+.row .how::before{content:"Як відновити: ";font-weight:700}
+.bars{display:grid;gap:6px;margin:10px 0 0}
+.hr{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.hr>span{font:600 .87rem/1.3 var(--fm);overflow-wrap:anywhere}
+.hr>i{display:block;height:16px;min-width:4px;border-radius:4px;background:var(--warn);width:calc(var(--n) / var(--max) * 100%)}
+.hr>i.hot{background:var(--ac)}
+.hr>i.g{background:var(--ok)}
+.hr>b{font:800 .95rem var(--fh);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media (max-width:480px){.hr{grid-template-columns:8.6em minmax(0,1fr) 3.2em;gap:8px}}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 12px;margin-top:12px}
+.box h3{margin-bottom:2px}
+
+/* squares */
+.sq{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}
+.sq i{width:22px;height:22px;border-radius:5px;background:var(--c)}
+.sq i.k-fix{background:var(--warn)}
+.qlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.87rem;color:var(--mu)}
+.qlg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* cards */
+.cards{display:grid;gap:10px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--gr));border-radius:12px;padding:10px 14px 12px}
+.card h3{font-size:1.02rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.card ul{margin:4px 0 0;padding-left:1.1em;font-size:.92rem}
+.card li{margin:2px 0}
+.where{display:block;margin:2px 0 4px;font:600 .87rem/1.4 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}
+.ev .card{border-top-color:var(--info)}
+
+/* done / not checked */
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+
+/* plan */
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem}
+.plan>li>i{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 1rem/2.2rem var(--fh);font-style:normal;text-align:center}
+.plan>li.w>i{background:var(--bad)}
+.plan>li>div{padding-top:5px}
+.plan .hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.plan .hd b{font:700 1rem/1.35 var(--fh)}
+.plan p{margin:4px 0 0}
+.plan ul{margin:4px 0 0;padding-left:1.1em}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+/* T441: shots one under another, the flow, the mini table, the choices */
+.scroll{overflow-x:auto}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot.narrow img{max-width:min(100%,390px)}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+details.box summary{cursor:pointer;font:700 .95rem var(--fh)}
+.flow{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.flow li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.flow li b{font-family:var(--fh);color:var(--c)}
+@media (max-width:560px){.flow li{grid-template-columns:minmax(0,1fr)}}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:baseline}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td.n{font:800 1.05rem var(--fh);font-variant-numeric:tabular-nums}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.qs li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.qs li b{font-family:var(--fh)}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · захисти · T441 · 15.12.2026</span>
+<h1>Оцінка після захисту: ставиш на захисті, студент бачить надіслане</h1>
+<p class="sub">Запит після перших трьох онлайн-захистів: оцінка остаточна або така, що «може покращитись за часом», і студента питають, чого він хоче.</p>
+<nav class="scroll"><a href="#flow">Як це йде</a><a href="#desk">Викладачеві</a><a href="#student">Студентові</a><a href="#overview">Огляд</a><a href="#why">Рішення</a><a href="#notes">Нотатки</a><a href="#more">Що ще</a><a href="#check">Перевірка</a><a href="#choices">Вибори</a></nav>
+
+<div class="vc">
+<b>Працює від початку до кінця</b>
+<p>Ставиш оцінку в «Підсумку» сторінки захисту. Студент бачить лише надіслане: вгорі «Моєї гри» і на сторінці «Після захисту». На оцінку, що «може зрости», він відповідає одним кліком, а ти бачиш відповідь у чотирьох місцях. Закомічено, без push; на сервері нічого.</p>
+</div>
+<ul class="tiles">
+<li class="tile k-ok"><b>27 / 27</b><span>смоук оцінки: межі, доступ, відповіді, скидання</span></li>
+<li class="tile k-ok"><b>42 + 10</b><span>старі смоуки захисту й плану — зелені</span></li>
+<li class="tile k-info"><b>3</b><span>тестові студенти з оцінками в дев-базі</span></li>
+<li class="tile k-gr"><b>15</b><span>знімків зі стенда: студенти й викладач</span></li>
+<li class="tile k-bad"><b>0</b><span>нотаток прочитано: Chrome не залогінений</span></li>
+</ul>
+<p class="todo0"><b>Чекає тебе:</b> <a href="#choices">T444</a>, насамперед Q1 — увійти в Chrome із розширенням Claude на <code>python.labs.in.ua</code>, тоді розберу нотатки окремою сесією. Погляд у деві — <code>http://localhost:5030/defenses</code> і «Очима студента» на <code>demo.tanks</code> (дев-сайт зараз не запущений). Деплой — бекенд із перезапуском API + фронт.</p>
+
+<h2 id="flow">Як це йде</h2>
+<p class="sub">Від числа на захисті до відповіді студента — п’ять кроків.</p>
+<ol class="flow">
+<li style="--c:var(--ac)"><b>Ти</b><span>число в полі або клік по чіпу «з монеток»; «може зрости» чи «остаточна»; рядок студентові. Зберігається одразу.</span></li>
+<li style="--c:var(--mu)"><b>Ще не надіслано</b><span>студент нічого не бачить; у списку захистів оцінка курсивом, на грі студента — «Не надіслано: 75». Клік не туди до студента не дійде.</span></li>
+<li style="--c:var(--ok)"><b>«Надіслати»</b><span>кнопка каже, що саме піде: «оцінку 86 (може зрости) замість 82». Студентові — знімок і рядок у Telegram «🎓 Оцінка: 86 (була 82) — може зрости».</span></li>
+<li style="--c:var(--info)"><b>Студент</b><span>«Тебе влаштовує 86?» — «Так, хай буде остаточною» або «Ні, покращуватиму». Передумав — клік ще раз.</span></li>
+<li style="--c:var(--ac)"><b>Ти</b><span>бачиш відповідь на захисті, у списку, на грі студента й у «Зводі». Остаточною оцінку робиш лише ти.</span></li>
+</ol>
+<p class="note">Нова оцінка чи «остаточна» скидає відповідь студента: питання постає знову. Новий рядок сам по собі її не скидає. Чинна оцінка студента — з останнього надісланого захисту.</p>
+
+<h2 id="desk">Викладачеві: «Підсумок» на сторінці захисту</h2>
+<p class="sub">Між результатом і «Надіслати». Чіпи поруч — що дають монетки під стелею виду цього захисту, уже з мінусом за дедлайни.</p>
+<figure class="shot"><img src="img/t3-result-tanks.png" alt="Підсумок: оцінка 82, може зрости, рядок студентові, студент відповів «мене влаштовує»" width="716" height="251"><figcaption>Надіслано 82 «може зрости»; студент відповів «мене влаштовує». Чіпи: 59 перевірено, 76 заявлено, уже мінус 12 за чотири дедлайни.</figcaption></figure>
+<figure class="shot"><img src="img/t4-result-edit.png" alt="Введено 86: кнопка каже, що студент побачить 86 замість 82" width="716" height="277"><figcaption>Введено 86 — нічого ще не пішло. Під кнопкою: «студент побачить оцінку 86 (може зрости) замість 82».</figcaption></figure>
+<figure class="shot"><img src="img/t5-result-sent.png" alt="Після надсилання: студент бачить 86, відповідь студента скинуто" width="716" height="220"><figcaption>Після «Надіслати зміни»: студент бачить 86. Відповідь «мене влаштовує» була до 82, тому скинута.</figcaption></figure>
+<div class="cause">
+<h3>«Гра в числах» тепер підказує оцінку чесніше</h3>
+<p>Оцінка за монетками — під стелею виду <b>цього</b> захисту, а не плану студента (план міг лишитися старим). Новий рядок «дедлайни»: «1 ❌ · 2 ❌ · 3 ❌ · 4 ❌ · 5 ⏳ — не вклався: 4, мінус 12».</p>
+</div>
+<details class="box"><summary>Сторінка захисту цілком (тестовий студент)</summary>
+<figure class="shot"><img src="img/t2-desk-tanks.png" alt="Сторінка захисту від шапки до «Надіслати»" width="716" height="1842" loading="lazy"></figure>
+</details>
+
+<h2 id="student">Студентові: вгорі гри й «Після захисту»</h2>
+<p class="sub">Синій блок — «може зрости», зелений — «остаточна». Над планом захисту, тож видно першим.</p>
+<figure class="shot"><img src="img/s1-game-tanks.png" alt="Моя гра: блок «Оцінка» 82 може зрости над планом захисту" width="812" height="819"><figcaption>«Моя гра»: оцінка, рядок викладача, питання й посилання «Зауваження чекають відповіді: 2 →».</figcaption></figure>
+<figure class="shot"><img src="img/s2-game-tanks-take.png" alt="Студент натиснув «Так, хай буде остаточною»" width="812" height="224"><figcaption>Натиснув «Так, хай буде остаточною»: кнопка залита, «викладач бачить твою відповідь · змінити можна будь-коли».</figcaption></figure>
+<figure class="shot"><img src="img/s4-game-chess.png" alt="Остаточна 91 зеленим; план захисту не червоний" width="812" height="758"><figcaption>Остаточна 91 — без питань. План без вибору більше не червоніє; «Оцінка — орієнтир» тепер «Орієнтир за монетками».</figcaption></figure>
+<figure class="shot"><img src="img/s5-game-sketch.png" alt="Студент бачить надіслані 72, а не робочі 75" width="812" height="224"><figcaption>Робоча 75 ще не надіслана — студент бачить 72 і свою відповідь «покращуватиму».</figcaption></figure>
+<figure class="shot"><img src="img/s3-remarks-tanks.png" alt="Сторінка «Після захисту»: результат, оцінка, зауваження" width="844" height="695"><figcaption><code>/my/remarks</code> тепер «Після захисту»: результат, той самий блок оцінки, зауваження з відповідями.</figcaption></figure>
+<figure class="shot narrow"><img src="img/s7-phone.png" alt="Телефон 390 px: блок оцінки над планом" width="370" height="1355" loading="lazy"><figcaption>Телефон, 390 px: кнопки стають одна під одною.</figcaption></figure>
+
+<h2 id="overview">Огляд: список, гра студента, «Звід»</h2>
+<figure class="shot"><img src="img/t1-list.png" alt="Список захистів: оцінки зі знаками, ненадіслана курсивом" width="844" height="276"><figcaption>Угорі — «↗ може зрости: 2 · ✓ просять остаточну: 1». У рядку: 75 курсивом — не надіслано; 🔒 — остаточна; ✓ — студента влаштовує.</figcaption></figure>
+<figure class="shot"><img src="img/t8-game-sketch-teacher.png" alt="Гра студента очима викладача: відповідь і ненадіслане" width="812" height="215"><figcaption>Гра студента очима викладача: той самий блок, відповідь студента і «Не надіслано: 75».</figcaption></figure>
+<table class="mt">
+<thead><tr><th>«Звід», колонка 🎓</th><th>число</th><th>підпис у клітинці</th></tr></thead>
+<tbody>
+<tr><td>demo.tanks</td><td class="n">86</td><td>↗ може зрости</td></tr>
+<tr><td>demo.sketch</td><td class="n">75</td><td>↗ може зрости · не надіслано, бачить 72 · ↗ покращує</td></tr>
+<tr><td>demo.chess</td><td class="n">91</td><td>🔒 остаточна</td></tr>
+</tbody>
+</table>
+<p class="note">Клітинки обчислено кодом сторінки на стенді. Клік веде на захист. Унизу колонки — скільком виставлено, а не сума.</p>
+
+<h2 id="why">Рішення й чому</h2>
+<div class="cards">
+<div class="card" style="--c:var(--ok)"><h3>Студент бачить лише надіслане</h3><p>Оцінка зберігається одразу, а студентові йде знімок на «Надіслати». Можна думати й правити посеред розмови: ні сторінка студента, ні Telegram не дізнаються про проміжне.</p></div>
+<div class="card" style="--c:var(--info)"><h3>Відповідь студента — сигнал, не перемикач</h3><p>«Так, хай буде остаточною» не закриває оцінку сам. Ти бачиш «просять остаточну: N» і вирішуєш. Так у плані: без автоматики. Інакше — <a href="#choices">Q2</a>.</p></div>
+<div class="card" style="--c:var(--ac)"><h3>Підказка — під стелею цього захисту</h3><p>План студента міг лишитися «лише демка», а захист був онлайн. Підказка рахує стелю за видом захисту, що відбувся, і мінус 3 за кожен ❌ дедлайн. Точніший підрахунок — <a href="#choices">Q3</a>.</p></div>
+<div class="card" style="--c:var(--warn)"><h3>Дві «оцінки» на одній сторінці</h3><p>На стенді поруч стояли «остаточна 91» і «Оцінка — орієнтир 69». Тепер нижній блок підписано «Орієнтир за монетками», а червоне «захист не обрано» після оцінки зникає. Сховати його зовсім — <a href="#choices">Q5</a>.</p></div>
+<div class="card" style="--c:var(--gr)"><h3>Формули «Балів» не чіпано</h3><p>Монетки, стеля й мінус за дедлайни лише підказують. Число ставиш ти, правила оцінювання ті самі.</p></div>
+</div>
+
+<h2 id="notes">Нотатки з захистів 14–15.12</h2>
+<div class="box">
+<h3>Не прочитано</h3>
+<p>Нотатки й враження віддаються лише викладачеві, агентський токен їх не бачить (так задумано). Chrome із розширенням на <code>python.labs.in.ua</code> показує сторінку входу. Входити за тебе я не став.</p>
+</div>
+<ul class="tiles">
+<li class="tile k-info"><b>3</b><span>онлайн-захисти, ПЗПІ-25-1</span></li>
+<li class="tile k-info"><b>2–4 год</b><span>кожен: 123, 132 і 259 хв</span></li>
+<li class="tile k-ok"><b>3 ✅</b><span>результат — «зараховано»</span></li>
+<li class="tile k-bad"><b>0</b><span>зауважень записано</span></li>
+<li class="tile k-bad"><b>0</b><span>захистів із заповненими лабами</span></li>
+</ul>
+<p class="note">Числа — з API агента, без імен. Висновок уже зараз: під час живої розмови зауваження не писались, усе пішло в нотатку руками. Оцінка, яку ти тримав у голові, тепер має своє місце. Решта — після розбору нотаток.</p>
+
+<h2 id="more">Що ще на сторінці захисту</h2>
+<p class="sub">Не роблю зараз: ти казав, великі штуки — окремим запитом. Розміри — мої оцінки.</p>
+<ol class="plan">
+<li><i>1</i><div><div class="hd"><b>Питання й відповіді</b><span class="chip">M</span></div><p>Питання одним рядком і ✓ / ½ / ✗ одним кліком; банк питань по лабі, щоб наступному студентові не набирати знову.</p></div></li>
+<li><i>2</i><div><div class="hd"><b>Нотатка → зауваження</b><span class="chip">S</span></div><p>Пишеш як звик, у нотатку; потім виділяєш рядки — «Зробити зауваженнями». Нотатка лишається, зауваження йдуть студентові з «Надіслати».</p></div></li>
+<li><i>3</i><div><div class="hd"><b>Лаби захисту — одразу з «Здачі»</b><span class="chip">XS</span></div><p>У всіх трьох захистах поле лаб лишилось порожнім: сторінка може заповнити його тим, що студент здав.</p></div></li>
+</ol>
+<p class="note">Що з цього справді потрібно, покажуть нотатки — <a href="#choices">Q1, Q7</a>.</p>
+
+<h2 id="check">Як перевірено</h2>
+<ul class="kept">
+<li><code>smoke_defense_grade</code> <b>27 / 27</b><span>межі 0–100, обрізання рядка, нічого до «Надіслати», чернетка викладача, однокурсник — 404, відповіді й скидання, агент читає, зняття оцінки, два захисти</span></li>
+<li><code>smoke_defense</code> · <code>smoke_defense_plan</code> <b>42 / 42 · 10 / 10</b><span>старе поводження захисту не змінилось</span></li>
+<li><code>vite build</code> на копії HEAD <b>✓</b><span>лише з файлами цієї сесії; сусідня сесія працювала паралельно</span></li>
+<li>стенд: три студенти, однокурсник, викладач <b>✓</b><span>копія дев-бази, API як на сервері; клік «так», нова оцінка, «Надіслати», відповідь скинуто; однокурсник блоку не бачить</span></li>
+</ul>
+<ul class="nc">
+<li><b>Telegram наживо</b> — у деві й тестовим студентам бот мовчить; рядки перевірено смоуком.</li>
+<li><b>Темна тема</b> — не дивився.</li>
+<li><b>Сервер</b> — нічого не відправлено.</li>
+</ul>
+
+<h2 id="choices">Вибори — T444</h2>
+<p class="sub">У коді зараз варіант «a»; мовчання = «a». Повний текст — <code>.dev/defense/.t/T444-Q--defense-grade-choices.md</code>.</p>
+<ul class="qs">
+<li><b>Q1 · Нотатки</b> — a) увійти в той Chrome і сказати «нотатки»; b) скопіювати їх у чат; c) не треба.</li>
+<li><b>Q2 · «Так, хай буде остаточною»</b> — a) лише сигнал, остаточною робиш ти; b) стає остаточною сама.</li>
+<li><b>Q3 · Мінус 3 у підказці</b> — a) за кожен ❌ дедлайн; b) точно за правилом, по монетках на кожен дедлайн (S).</li>
+<li><b>Q4 · Чіп нижче 60</b> — a) показувати; b) ховати.</li>
+<li><b>Q5 · «Орієнтир за монетками» після оцінки</b> — a) лишити; b) ховати, коли остаточна; c) ховати завжди.</li>
+<li><b>Q6 · Рядок у Telegram</b> — a) «🎓 Оцінка: 86 (була 82) — може зрости»; b) інакше.</li>
+<li><b>Q7 · Що ще на сторінку захисту</b> — a) після розбору нотаток; b) назви номери з <a href="#more">переліку</a>.</li>
+<li><b>Q8 · Тестовий demo.tanks</b> — план «лише демка» змінено на «онлайн»: a) лишити; b) повернути.</li>
+</ul>
+
+<p class="foot">Коміти: <code>30858dab</code> — бекенд, <code>5f7d7f71</code> — фронт, <code>d9b6e4ea</code> — звіт і вибори; без push. Звіт — <code>.dev/defense/.t/T441--defense-grade/report.md</code>; стенд і демо-дані — <code>.dev/.drafts/T441/stand/</code>. Знімки — стенд на копії дев-бази, тестові студенти.</p>
+</div>
+</body>
+</html>

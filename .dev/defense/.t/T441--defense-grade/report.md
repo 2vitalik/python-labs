@@ -1,6 +1,6 @@
 # T441 · Оцінка після захисту — звіт
 
-`2026-12-15` · план — [plan.md](plan.md) · вибори — [T444](../T444-Q--defense-grade-choices.md)
+`2026-12-15` · план — [plan.md](plan.md) · вибори — [T444](../T444-Q--defense-grade-choices.md) · сторінка [«Оцінка після захисту #441 рев’ю»](https://claude.ai/artifact/2LXjMmdCG3wokqzK1GLbTg) (джерело — `review.src.html`, `python3 -I build_review.py`)
 
 ## Вердикт
 
