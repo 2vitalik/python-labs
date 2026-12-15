@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T441** · тікетів: 440 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T442** · тікетів: 441 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -448,3 +448,4 @@
 | ods | [T438](ods/.t/T438--ods-labs-4-5-open-check/plan.md) | ⚙️ | ods-labs-4-5-open-check | Лаби 4–5 на сервері: перевірка перед відкриттям — план | 🟢 ⬜ |
 | github | [T439](github/.t/T439--repos-wipe-repair/plan.md) | ⚙️ | repos-wipe-repair | Аварія 12.12: bin/repos стер робоче дерево через конфлікт Dropbox — ремонт і латка — план | 🟢 ⬜ |
 | defense | [T440](defense/.t/T440--defense-plan-clock/plan.md) | ⚙️ | defense-plan-clock | Захист: план наперед, старт і кінець кліками, гра в числах — план | 🟢 🟩 |
+| defense | [T441](defense/.t/T441--defense-grade/plan.md) | ⚙️ | defense-grade | Оцінка після захисту — викладач ставить, студент бачить — план | 🟢 ⬜ |
