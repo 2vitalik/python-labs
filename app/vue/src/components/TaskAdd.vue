@@ -35,7 +35,7 @@ const moreTitle = computed(() => {
 })
 const isAsked = computed(() => asked(props.task))
 const addTitle = computed(() => [ctx.anchor ? 'Додати сюди' : `Додати у ${ctx.show ? 'гру' : 'мою гру'}\n${addsTo(props.task)}`,
-  isAsked.value && 'за запитом: монетка — коли викладач відкриє картку'].filter(Boolean).join('\n'))
+  isAsked.value && 'за запитом: монетка одразу в орієнтирі — зарахує викладач'].filter(Boolean).join('\n'))
 const free = computed(() => !!ctx.free || user.value?.status === 'admin')  // the server asks the teacher and a sandbox no sentence
 const shown = computed(() => ctx.has.value && (closed.value || (addable(props.task) && (props.inGame || canAdd.value))))
 const places = computed(() => (props.inGame ? ctx.places(props.task.slug) : []))

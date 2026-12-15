@@ -83,7 +83,7 @@ watch(order, (o) => { if (covers(scope.value)) open.value = o.open })
         <span v-if="admin && task.status !== 'active'"
               class="badge text-bg-light border text-secondary fw-normal ms-1">{{ STATUSES[task.status] }}</span>
         <span v-if="isAsked" class="ask-tag ms-1"
-              title="Цієї картки ще нема в основі курсу: додати можна з одним реченням, монетка — коли викладач відкриє картку">за запитом</span>
+              title="Цієї картки ще нема в основі курсу: додати можна з одним реченням, монетка одразу в орієнтирі — зарахує викладач">за запитом</span>
       </span>
       <TaskAdd v-if="!kids.length" :task :in-game="inGame" />
       <TaskKidsMark v-else :task />

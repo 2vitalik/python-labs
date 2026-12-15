@@ -6,7 +6,9 @@ import Icon from '@core/components/Icon.vue'
 import { user } from '@core/user.js'
 import { deleteRef } from '../api.js'
 import { KINDS, refKind } from '../ideas.js'
+import { insides } from '../insides.js'
 import IdeaForm from './IdeaForm.vue'
+import OwnCardForm from './OwnCardForm.vue'
 import RefChips from './RefChips.vue'
 import RefJudge from './RefJudge.vue'
 
@@ -20,6 +22,17 @@ const error = ref('')
 const kind = computed(() => refKind(props.r))
 const admin = computed(() => user.value?.status === 'admin')
 const canEdit = computed(() => props.r.mine || admin.value)
+// the author's idea that is in their game already: one click makes it their own card there (T443), counted at once
+const canOwn = computed(() => props.r.mine && kind.value === 'idea' && !props.r.task && insides.value && !admin.value)
+const owning = ref(false)
+const prefill = computed(() => ({ title: props.r.title || props.r.note.slice(0, 80), text: props.r.title ? props.r.note : '', zone: props.r.zone,
+                                  subzone: props.r.subzone, ref: props.r.id }))
+const owned = ref(null)  // the claim made: where it waits in the game
+function made(res) {
+  owning.value = false
+  owned.value = res.claim
+  emit('changed')
+}
 
 const ytId = (url) => url?.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{11})/)?.[1]
 const host = (url) => { try { return new URL(url).hostname.replace('www.', '') } catch { return url } }
@@ -40,6 +53,7 @@ async function remove() {
 <template>
   <div class="card">
     <div v-if="editing" class="card-body py-2"><IdeaForm :edit="r" compact @done="saved" @cancel="editing = false" /></div>
+    <div v-else-if="owning" class="card-body py-2"><OwnCardForm :prefill @done="made" @cancel="owning = false" /></div>
     <div v-else class="card-body py-2 d-flex gap-3 align-items-start">
       <a v-if="ytId(r.url)" :href="r.url" target="_blank" class="flex-shrink-0">
         <img :src="`https://i.ytimg.com/vi/${ytId(r.url)}/mqdefault.jpg`" class="rounded border thumb" alt="">
@@ -57,6 +71,9 @@ async function remove() {
           <span class="text-secondary">{{ r.author }} · {{ day(r.created_at) }}</span>
           <span class="d-flex align-items-center gap-1 ms-auto">
             <button v-if="kind === 'link'" type="button" class="iact add wide" @click="emit('idea')"><Icon name="plus" /> ідея до цієї знахідки</button>
+            <button v-if="canOwn" type="button" class="iact add wide" title="Це вже є у твоїй грі? Стане своєю карткою з попередньою ціною — одразу в орієнтирі оцінки"
+                    @click="owning = true"><Icon name="plus" /> у мою гру</button>
+            <RouterLink v-if="owned" :to="`/my/game#c-${owned.id}`" class="small">у грі ↗</RouterLink>
             <RefJudge v-if="admin" :r @changed="emit('changed')" />
             <template v-if="canEdit">
               <button type="button" class="iact" title="Редагувати" @click="editing = true"><Icon name="pencil" /></button>

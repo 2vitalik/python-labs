@@ -9,7 +9,7 @@ const coin = (t) => COINS[t.coin] || ''
 const home = (t) => [zones.value[t.zone]?.title, subzoneTitle(t)].filter(Boolean).join(' · ')
 
 // a card «за запитом» (T319): Picker dims a row with a `tag` and shows the word by its title
-const ASKED = { text: 'за запитом', title: 'картки ще нема в основі курсу: монетка — коли викладач відкриє картку' }
+const ASKED = { text: 'за запитом', title: 'картки ще нема в основі курсу: додаєш з реченням, монетка одразу в орієнтирі — зарахує викладач' }
 const tag = (on) => (on ? ASKED : null)
 // such rows after the core ones of their group, the groups as they come
 function coreFirst(items) {

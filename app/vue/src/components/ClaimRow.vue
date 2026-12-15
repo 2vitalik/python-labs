@@ -6,7 +6,7 @@ import Icon from '@core/components/Icon.vue'
 import Pop from '@core/components/Pop.vue'
 import { vPeek } from '@core/peek.js'
 import { deleteClaim } from '../api.js'
-import { asked, needsWhy } from '../asked.js'
+import { askMark, asked, needsWhy } from '../asked.js'
 import { missingParams, paramsText } from '../catalog.js'
 import { claimPlace } from '../claimPlace.js'
 import { useEd } from '../ed.js'
@@ -20,7 +20,7 @@ import CoinBadge from './CoinBadge.vue'
 // coin at the end, as on «Таски»; what does not fit ends in «…» — the card under the mouse has it all (T284 §2) and says
 // what a click opens. The owner's trash stands at the very end of every row, as on a card's head (T301 §2): quieter until
 // the mouse is over the row, never an empty gap. `where` — name the anchor too, a click on it jumps there.
-// A claim of a card «за запитом» (T319) says «запит» by its coin, which waits; its sentence stands by it, cut to the room
+// A claim of a card «за запитом» (T319) says «запит» by its coin, which waits — an own card (T443) «своя»; its sentence stands by it, cut to the room
 // left — whole under the mouse and in the panel (T386). The teacher's word shows under the line whatever the status
 const props = defineProps({ claim: Object, where: Boolean })
 const ed = useEd()
@@ -62,7 +62,7 @@ const hint = computed(() => (ed.editable ? 'Клік по рядку — тво�
               <span v-if="where && place" class="where" role="button" :title="place.full ? `показати: ${place.full}` : 'показати'" @click.stop="jump(place.id)">{{ place.text }}</span>
               <span v-if="claim.status === 'accepted'" class="text-success" title="зараховано"><Icon name="done" /></span>
               <span v-else-if="claim.status === 'returned'" class="text-danger" title="повернуто — доробити"><Icon name="back" /></span>
-              <span v-if="ask" class="ask" title="картка за запитом: монетка зарахується, коли викладач відкриє картку">запит</span>
+              <span v-if="ask" class="ask" :title="askMark(info).title">{{ askMark(info).text }}</span>
               <CoinBadge :coin="info?.coin" :amount="info?.amount" :factor :class="{ waits: ask }" />
             </span>
           </div>

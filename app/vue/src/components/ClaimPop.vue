@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import Icon from '@core/components/Icon.vue'
 import InlineText from '@core/components/InlineText.vue'
 import { user } from '@core/user.js'
-import { asked, needsWhy } from '../asked.js'
+import { askMark, asked, needsWhy, ownCard } from '../asked.js'
 import { kindOf, subzoneTitle, vocab, zoneOf } from '../catalog.js'
 import { useEd } from '../ed.js'
 import { factorsOf, repeatable } from '../tiers.js'
@@ -13,12 +13,14 @@ import ClaimJudge from './ClaimJudge.vue'
 import ClaimOwner from './ClaimOwner.vue'
 import ClaimShots from './ClaimShots.vue'
 import CoinBadge from './CoinBadge.vue'
+import OwnCardEdit from './OwnCardEdit.vue'
 import Md from '@core/components/Md.vue'
 
 // a claim's panel (T270 §7): the card it claims — what it is, where it lives, its description — then by who looks:
 // the owner edits, moves or drops it, the teacher gives the verdict, anyone else reads the note, the link and the verdict;
 // the teacher editing a student's game (T282) is both — the owner's fields, then the verdict. A card «за запитом» (T319):
-// the student's sentence — what it does in this game — the owner changes it in place
+// the student's sentence — what it does in this game — the owner changes it in place. An own card (T443): its name and
+// price under the head, its description is that sentence
 const props = defineProps({ claim: Object, linkFirst: Boolean })  // linkFirst — the owner's cursor starts in the link
 const emit = defineEmits(['close'])
 const ed = useEd()
@@ -46,9 +48,10 @@ const home = computed(() => {
       </div>
       <div class="text-secondary small">{{ home }}</div>
     </div>
-    <Md v-if="desc" :text="desc" class="desc" />
+    <OwnCardEdit v-if="ownCard(info) && ed.editable && !ed.teacher" :claim :card="info" />
+    <Md v-if="desc && desc !== claim.why" :text="desc" class="desc" />
     <div v-if="why" class="why">
-      <div class="why-cap">Що це робить у грі<template v-if="ask"> · запит: монетка — коли викладач відкриє картку</template></div>
+      <div class="why-cap">Що це робить у грі<template v-if="ask"> · {{ askMark(info).text }}: {{ askMark(info).note }}</template></div>
       <InlineText v-if="ed.editable" :value="claim.why" can multi block placeholder="що саме у твоїй грі це робить і як це побачити"
                   :save="(text) => ed.save.claim(claim.id, { why: text })">
         <template #empty><span class="miss">бракує пояснення — клік, щоб написати</span></template>

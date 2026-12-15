@@ -19,7 +19,7 @@ const shown = computed(() => ownAsked(ed, props.slug) && props.claim?.status !==
 </script>
 
 <template>
-  <span v-if="shown" class="asked-tag" title="Слово за запитом: обирається без пояснення, монетка зарахується, коли викладач відкриє картку">за запитом</span>
+  <span v-if="shown" class="asked-tag" title="Слово за запитом: обирається без пояснення, монетка одразу в орієнтирі — зарахує викладач">за запитом</span>
 </template>
 
 <style scoped>

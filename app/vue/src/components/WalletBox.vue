@@ -8,15 +8,20 @@ import { allOf, woodOf } from '../grade.js'
 
 // the wallet (T284 §4, T423, T425): a line per kind of coin — claimed (what the student described, not checked yet) and
 // checked (by the teacher and the AI) — and their sum in ☘️. The cards asked for are claimed too: their line says how much
-// waits for the card. What the columns mean and the prices — behind «ⓘ», as tall as its rows, not as the grade beside it
+// waits for the teacher, the own cards (T443) a line of their own — their price is a guess. What the columns mean and the
+// prices — behind «ⓘ», as tall as its rows, not as the grade beside it
 const props = defineProps({ coins: Object })
 const mine = computed(() => allOf(props.coins))
 const rows = computed(() => COIN_ORDER.filter((c) => mine.value[c] || props.coins?.accepted?.[c]))
-const sum = computed(() => ({ claimed: woodOf(mine.value), accepted: woodOf(props.coins?.accepted), asked: woodOf(props.coins?.asked) }))
+const sum = computed(() => {
+  const idea = woodOf(props.coins?.idea)
+  return { claimed: woodOf(mine.value), accepted: woodOf(props.coins?.accepted), asked: woodOf(props.coins?.asked) - idea, idea }
+})
 const fmt = (n) => (n ? String(+n.toFixed(1)).replace('.', ',') : '—')
-const CLAIMED = { title: 'Заявлено', text: 'описане в грі, ще не перевірене\n🔍 дублі, заглушки й те, чого нема в коді чи демці, не зарахуються\n🙋 картки «за запитом» — теж тут' }
+const CLAIMED = { title: 'Заявлено', text: 'описане в грі, ще не перевірене\n🔍 дублі, заглушки й те, чого нема в коді чи демці, не зарахуються\n🙋 картки «за запитом» і 💡 свої — теж тут' }
 const CHECKED = { title: 'Перевірено', text: 'викладачем і ШІ\n⏳ прочерк — ще не перевірено: перевірка буде згодом' }
 const ASKED = 'Картки поза основою каталогу: студент пояснює реченням, що саме в грі це робить. Рахуються як заявлені; зарахує викладач — запит або картку всім'
+const IDEA = 'Картки, яких у каталозі нема: назва, речення й ціна — студентові. Рахуються як заявлені; викладач перевірить ціну, зарахує, перенесе на картку каталогу чи покладе в каталог'
 </script>
 
 <template>
@@ -29,8 +34,11 @@ const ASKED = 'Картки поза основою каталогу: студе
       </tbody>
       <tfoot>
         <tr><td>разом у ☘️</td><td>{{ fmt(sum.claimed) }}</td><td class="ok">{{ fmt(sum.accepted) }}</td></tr>
-        <tr v-if="sum.asked" class="asked">
+        <tr v-if="sum.asked > 0.05" class="asked">
           <td v-hint="ASKED" colspan="3">з них за запитом · {{ fmt(sum.asked) }} ☘️ — чекає викладача</td>
+        </tr>
+        <tr v-if="sum.idea" class="asked">
+          <td v-hint="IDEA" colspan="3">з них свої картки · {{ fmt(sum.idea) }} ☘️ — ціна попередня</td>
         </tr>
       </tfoot>
     </table>

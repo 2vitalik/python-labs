@@ -10,6 +10,7 @@ import { useEd } from '../ed.js'
 import { cardItems } from '../items.js'
 import { landed } from '@core/jump.js'
 import Picker from '@core/components/Picker.vue'
+import OwnCardForm from './OwnCardForm.vue'
 import ProposeCard from './ProposeCard.vue'
 import SlotFields from './SlotFields.vue'
 import WhyField from './WhyField.vue'
@@ -20,7 +21,8 @@ import WhyField from './WhyField.vue'
 // `hold` — the anchor does not exist yet (a new rule's form, T291 §8): the card is only chosen — choose(task, params, why) —
 // and the caller claims it once the anchor is saved. `plus` — the trigger is a small violet «＋» by a block's caption (T294 §8),
 // the label under the mouse. Under the list — the way to the same cards with room to read them: the catalog's window
-// (T318, CatalogWindow), where several are added one after another; `catalog` — the section's own scope of it
+// (T318, CatalogWindow), where several are added one after another; `catalog` — the section's own scope of it.
+// Nothing fits — the owner makes their own card right here (T443, OwnCardForm); the rest send the teacher an idea (ProposeCard)
 const props = defineProps({ kinds: Array, anchor: { type: Object, default: () => ({}) }, label: String, suggest: Function, filter: Function,
                             hold: Boolean, plus: Boolean, catalog: Object })
 const emit = defineEmits(['choose'])
@@ -31,6 +33,9 @@ const params = ref({})
 const why = ref('')
 const asks = (t) => needsWhy(t, ed.teacher || ed.sandbox)
 const proposing = ref(false)
+const owning = ref(false)
+const canOwn = computed(() => ed.editable && !ed.teacher && !ed.sandbox && !props.hold)
+const zoneOk = (zone) => !props.filter || props.filter({ zone })
 const error = ref('')
 const here = (c) => (c.part || '') === (props.anchor.part || '') && (c.rule || '') === (props.anchor.rule || '')
 const items = computed(() => {
@@ -53,7 +58,7 @@ function roomy() {
   })
 }
 
-watch(open, () => { picked.value = null; proposing.value = false; error.value = '' })
+watch(open, () => { picked.value = null; proposing.value = false; owning.value = false; error.value = '' })
 
 function pick(it) {
   if (asks(it.task) || (anchored.value && missingParams(it.task, {}).length)) {
@@ -61,6 +66,15 @@ function pick(it) {
     params.value = {}
     why.value = ''
   } else send(it.task, {})
+}
+function owned(r) {
+  open.value = false
+  ed.changed()
+  landed(`c-${r.claim.id}`)
+}
+function instead(it) {
+  owning.value = false
+  pick(it)
 }
 async function send(task, p, w = '') {
   error.value = ''
@@ -86,7 +100,8 @@ async function send(task, p, w = '') {
       <button v-if="plus" type="button" class="iact add qtip" :data-tip="`＋ ${label}`" :aria-label="`додати: ${label}`" @click.stop="toggle"><Icon name="plus" /></button>
       <button v-else type="button" class="btn btn-sm btn-add" @click="toggle"><Icon name="plus" /> {{ label }}</button>
     </template>
-    <ProposeCard v-if="proposing" what="нову картку" @done="open = false" @cancel="proposing = false"
+    <OwnCardForm v-if="owning" :kinds :anchor :zone-ok @done="owned" @cancel="owning = false" @pick="instead" />
+    <ProposeCard v-else-if="proposing" what="нову картку" @done="open = false" @cancel="proposing = false"
                  :zone="ZONE[kinds[0]]"
                  :subzone="{ element: 'hud', field: 'render' }[kinds[0]]" />
     <div v-else-if="picked" class="vstack gap-2">
@@ -104,7 +119,8 @@ async function send(task, p, w = '') {
         <div class="foot">
           <a v-if="!hold" href="#" title="Ці самі картки у вікні над сторінкою: з описами, підкатегоріями — і додавати можна кілька поспіль" @click.prevent="roomy">Переглянути всі просторо</a>
           <RouterLink v-else to="/tasks" target="_blank">Увесь каталог ↗</RouterLink>
-          · нема потрібного — <a href="#" @click.prevent="proposing = true">запропонуй картку</a>
+          · нема потрібного — <a v-if="canOwn" href="#" title="Картка, якої нема в каталозі: одразу в грі з попередньою ціною" @click.prevent="owning = true">своя картка</a>
+          <a v-else href="#" @click.prevent="proposing = true">запропонуй картку</a>
         </div>
       </template>
     </Picker>

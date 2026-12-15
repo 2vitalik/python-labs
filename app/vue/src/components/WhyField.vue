@@ -18,7 +18,7 @@ onMounted(() => root.value.querySelector('textarea')?.focus())
     <Tip id="why-asked">Цієї картки ще нема в основі курсу
       <ul>
         <li>Додай — і напиши, що саме у твоїй грі це робить</li>
-        <li>Монетка зарахується, коли викладач відкриє картку</li>
+        <li>Монетка одразу йде в орієнтир оцінки — зарахує її викладач</li>
       </ul>
     </Tip>
     <label class="vstack gap-1 why">

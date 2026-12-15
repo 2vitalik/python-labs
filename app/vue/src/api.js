@@ -18,6 +18,7 @@ export const postTask = (data) => request('/api/tasks', 'POST', data)
 export const putTask = (id, data) => request(`/api/tasks/${id}`, 'PUT', data)
 export const getAsks = () => request('/api/asks')  // the cards «за запитом» someone added, the most asked first (T319)
 export const putAsk = (id, data) => request(`/api/asks/${id}`, 'PUT', data)  // { verdict?, status?, task? }: a reply, return, accept, move
+export const putAskCard = (slug, data) => request(`/api/asks/cards/${slug}`, 'PUT', data)  // an own card (T443): { coin?, open? }
 export const getCardHistory = (kind, slug) => request(`/api/catalog/history/${kind}${slug ? `?slug=${slug}` : ''}`)
 export const revertCard = (kind, id) => request(`/api/catalog/history/${kind}/${id}/revert`, 'POST')
 export const getMyGame = () => request('/api/my/game')
@@ -35,6 +36,8 @@ export const uploadShot = (id, file) => upload(`/api/my/game/parts/${id}/screens
 export const deleteShot = (id, name) => request(`/api/my/game/parts/${id}/screenshot/${name}`, 'DELETE')
 export const postClaim = (data) => request('/api/my/claims', 'POST', data)
 export const putClaim = (id, data) => request(`/api/my/claims/${id}`, 'PUT', data)
+export const postOwnCard = (data) => request('/api/my/own-cards', 'POST', data)  // a card the catalog lacks, claimed at once (T443)
+export const putOwnCard = (slug, data) => request(`/api/my/own-cards/${slug}`, 'PUT', data)  // { title?, coin? }
 export const deleteClaim = (id) => request(`/api/my/claims/${id}`, 'DELETE')
 export const uploadClaimShot = (id, file) => upload(`/api/my/claims/${id}/shot`, file)  // the claim's proof (T284 §7)
 export const deleteClaimShot = (id, name) => request(`/api/my/claims/${id}/shot/${name}`, 'DELETE')
