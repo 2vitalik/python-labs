@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T444** · тікетів: 443 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T445** · тікетів: 444 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -451,3 +451,4 @@
 | defense | [T441](defense/.t/T441--defense-grade/plan.md) | ⚙️ | defense-grade | Оцінка після захисту — викладач ставить, студент бачить — план | 🟢 ⬜ |
 | tasks | [T442](tasks/.t/T442--asks-ideas-review/plan.md) | ⚙️ | asks-ideas-review | Запити й ідеї студентів — попередній звіт і вердикти — план | 🟢 ⬜ |
 | tasks | [T443](tasks/.t/T443--own-cards/plan.md) | ⚙️ | own-cards | Свої картки — ідея студента одразу в грі з попередньою ціною — план | 🟢 ⬜ |
+| defense | [T444](defense/.t/T444-Q--defense-grade-choices.md) | ❓ | defense-grade-choices | Оцінка після захисту — вибори | 🟢 ⬜ |
