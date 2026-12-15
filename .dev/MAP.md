@@ -449,9 +449,9 @@
 | github | [T439](github/.t/T439--repos-wipe-repair/plan.md) | ⚙️ | repos-wipe-repair | Аварія 12.12: bin/repos стер робоче дерево через конфлікт Dropbox — ремонт і латка — план | 🟢 ⬜ |
 | defense | [T440](defense/.t/T440--defense-plan-clock/plan.md) | ⚙️ | defense-plan-clock | Захист: план наперед, старт і кінець кліками, гра в числах — план | 🟢 🟩 |
 | defense | [T441](defense/.t/T441--defense-grade/plan.md) | ⚙️ | defense-grade | Оцінка після захисту — викладач ставить, студент бачить — план | 🟢 🟩 |
-| tasks | [T442](tasks/.t/T442--asks-ideas-review/plan.md) | ⚙️ | asks-ideas-review | Запити й ідеї студентів — попередній звіт і вердикти — план | 🟢 ⬜ |
-| tasks | [T443](tasks/.t/T443--own-cards/plan.md) | ⚙️ | own-cards | Свої картки — ідея студента одразу в грі з попередньою ціною — план | 🟢 ⬜ |
+| tasks | [T442](tasks/.t/T442--asks-ideas-review/plan.md) | ⚙️ | asks-ideas-review | Запити й ідеї студентів — попередній звіт і вердикти — план | 🟢 🟩 |
+| tasks | [T443](tasks/.t/T443--own-cards/plan.md) | ⚙️ | own-cards | Свої картки — ідея студента одразу в грі з попередньою ціною — план | 🟢 🟩 |
 | defense | [T444](defense/.t/T444-Q--defense-grade-choices.md) | ❓ | defense-grade-choices | Оцінка після захисту — вибори | 🔴 ⬜ |
-| tasks | [T445](tasks/.t/T445-C--asks-verdicts.md) | 🔆 | asks-verdicts | Запити: вердикти по картках — коло T388 на сервері 15.12 | 🟢 ⬜ |
-| tasks | [T446](tasks/.t/T446-Q--asks-ideas-choices.md) | ❓ | asks-ideas-choices | Запити й ідеї — вибори після звіту T442 | 🟢 ⬜ |
-| tasks | [T447](tasks/.t/T447-Q--own-cards-choices.md) | ❓ | own-cards-choices | Свої картки — вибори: золото, видимість, ціна, ліміт, оголошення, старі ідеї | 🟢 ⬜ |
+| tasks | [T445](tasks/.t/T445-C--asks-verdicts.md) | 🔆 | asks-verdicts | Запити: вердикти по картках — коло T388 на сервері 15.12 | 🟢 🟩 |
+| tasks | [T446](tasks/.t/T446-Q--asks-ideas-choices.md) | ❓ | asks-ideas-choices | Запити й ідеї — вибори після звіту T442 | 🔴 🟩 |
+| tasks | [T447](tasks/.t/T447-Q--own-cards-choices.md) | ❓ | own-cards-choices | Свої картки — вибори: золото, видимість, ціна, ліміт, оголошення, старі ідеї | 🔴 🟩 |

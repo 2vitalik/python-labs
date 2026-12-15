@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запити й ідеї студентів #442 рев’ю</title>
+<meta name="claude:search" content="Попередній звіт про запити студентів на картки «за запитом» у навчальному проєкті python-labs: що вже рахується в оцінці, вердикти по 274 картках, перевірка за кодом на вибірці, де сумнівне золото змінює оцінку, план обробки, повідомлення студентам і вибори викладача. Рев’ю-звіт, аудит, розбір черги.">
+<style>
+/* style of the review series (taken from «Аварія python-labs 12.12 #439 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:8px 0 0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:13px/1.6 var(--fm);overflow-x:auto;white-space:pre}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.lost{background:var(--code);color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.chip.word{background:var(--bad);color:var(--sf)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile .mini{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:7px;background:var(--code)}
+.tile .mini i{display:block;background:var(--c)}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-bad{--c:var(--bad)}
+.k-gr{--c:var(--mu)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.cause{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:11px 16px 13px;margin-top:10px}
+.cause h3{color:var(--ac);margin-bottom:4px}
+.cause p{font-size:.95rem;margin:0}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:10px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd code{background:none;padding:0}
+.nd.x{background:var(--bad);color:var(--sf)}
+.nd.w{background:var(--ws);color:var(--warn)}
+.nd.word{box-shadow:inset 0 0 0 2px var(--bad)}
+.side{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.92rem}
+.side li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px}
+.side li>i{font-style:normal;font-weight:700;color:var(--mu)}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+
+/* timeline */
+.tl{list-style:none;margin:16px 0 0;padding:0}
+.tl>li{display:grid;grid-template-columns:9.5em 22px minmax(0,1fr);grid-template-areas:"t d c";column-gap:12px}
+.tl .t{grid-area:t;text-align:right;font:700 .88rem/1.4 var(--fm);padding-top:11px;font-variant-numeric:tabular-nums}
+.tl .d{grid-area:d;position:relative}
+.tl .d::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--gr)}
+.tl .d::after{content:"";position:absolute;left:3px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--sf);border:3px solid var(--c,var(--mu))}
+.tl>li:first-child .d::before{top:14px}
+.tl>li:last-child .d::before{bottom:calc(100% - 20px)}
+.tl .c{grid-area:c;padding:9px 0 14px}
+.tl .c>b{display:block;font:700 1rem/1.35 var(--fh)}
+.tl .c>p{margin:4px 0 0;font-size:.9rem;color:var(--mu)}
+.tl .n{display:inline-block;font:800 .8rem/1.6 var(--fh);color:var(--mu);margin-right:6px}
+.tl>li.day .t{font:800 1rem/1.4 var(--fh);color:var(--ink);padding-top:12px}
+.tl>li.day .d::after{width:10px;height:10px;left:6px;top:17px;border:0;background:var(--mu)}
+.tl>li.day .c{padding:12px 0 6px;color:var(--mu);font-size:.88rem}
+.tl>li.crit{background:var(--bs);--c:var(--bad)}
+.tl>li.crit .d::after{background:var(--bad)}
+.tl>li.crit .c>b{color:var(--bad)}
+.tl>li.crit .c>p{color:var(--ink)}
+.tl>li.zone{border-radius:12px 12px 0 0;margin-top:4px}
+.tl>li.zone .d::after{display:none}
+.tl>li.zone .c{padding:12px 14px 6px 0}
+.tl>li.end{border-radius:0 0 12px 12px;margin-bottom:4px}
+.tl>li.zone .t{color:var(--bad)}
+.zh{font:800 1.05rem/1.3 var(--fh);color:var(--bad)}
+.win{margin:10px 0 2px}
+.win .bar{position:relative;height:26px;border-radius:7px;background:repeating-linear-gradient(135deg,var(--bad) 0 3px,var(--bs) 3px 9px);box-shadow:inset 0 0 0 2px var(--bad)}
+.win .bar i{position:absolute;top:-4px;bottom:-4px;left:42.3%;width:3.85%;min-width:7px;background:var(--ink);border-radius:3px}
+.win .bar span{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--sf);color:var(--bad);border-radius:4px;padding:0 6px;font:800 .82rem/1.5 var(--fh);white-space:nowrap}
+.win .ticks{position:relative;height:2.9em;margin-top:5px;font-size:.84rem;line-height:1.35}
+.win .ticks span{position:absolute;top:0;white-space:nowrap}
+.win .ticks span b{display:block;font:700 .86rem var(--fm)}
+.win .ticks .l{left:0}
+.win .ticks .m{left:44.2%;transform:translateX(-50%);text-align:center}
+.win .ticks .r{right:0;text-align:right}
+@media (max-width:560px){
+ .tl>li{grid-template-columns:22px minmax(0,1fr);grid-template-areas:"d t" "d c";column-gap:10px}
+ .tl .t{text-align:left;padding-top:10px}
+ .tl .c{padding-top:1px}
+ .tl>li.day .c{padding-top:0}
+ .tl>li.zone .c{padding:0 12px 6px 0}
+ .tl>li.crit .c{padding-right:12px}
+}
+
+/* climb */
+.climb{margin-top:12px}
+.dir{border-radius:12px;padding:10px 14px 12px;background:var(--sf);border:2px solid var(--ln)}
+.dir.root{position:relative;border-color:var(--bad);padding-left:52px}
+.dir.kid{margin-top:12px;border-style:dashed;border-color:var(--warn);background:var(--ws)}
+.dir b{font:700 .95rem/1.3 var(--fm)}
+.dir p{margin:4px 0 0;font-size:.9rem}
+.gt{display:inline-block;margin-top:4px;font:700 .84rem/1.5 var(--fm);border-radius:6px;padding:0 7px}
+.gt.ok{background:var(--os);color:var(--ok)}
+.gt.no{background:var(--bs);color:var(--bad)}
+.arr{position:absolute;left:21px;top:20px;bottom:44px;border-left:3px solid var(--bad)}
+.arr::before{content:"";position:absolute;top:-3px;left:-9.5px;border-style:solid;border-width:0 8px 12px 8px;border-color:transparent transparent var(--bad) transparent}
+.arrl{position:absolute;left:4px;bottom:16px;font:800 .8rem/1 var(--fh);color:var(--bad)}
+.res{margin-top:10px;font-size:.92rem}
+
+/* state rows */
+.lgd{display:flex;flex-wrap:wrap;gap:6px 10px;margin:10px 0 0}
+.rows{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.row{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 14px 10px}
+.row .rh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px}
+.row .rh b{font:700 1rem/1.35 var(--fh)}
+.row p{margin:4px 0 0;font-size:.92rem}
+.row .how{color:var(--mu)}
+.row .how::before{content:"Як відновити: ";font-weight:700}
+.bars{display:grid;gap:6px;margin:10px 0 0}
+.hr{display:grid;grid-template-columns:11.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.hr>span{font:600 .87rem/1.3 var(--fm);overflow-wrap:anywhere}
+.hr>i{display:block;height:16px;min-width:4px;border-radius:4px;background:var(--warn);width:calc(var(--n) / var(--max) * 100%)}
+.hr>i.hot{background:var(--ac)}
+.hr>i.g{background:var(--ok)}
+.hr>b{font:800 .95rem var(--fh);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media (max-width:480px){.hr{grid-template-columns:8.6em minmax(0,1fr) 3.2em;gap:8px}}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 12px;margin-top:12px}
+.box h3{margin-bottom:2px}
+
+/* squares */
+.sq{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px}
+.sq i{width:22px;height:22px;border-radius:5px;background:var(--c)}
+.sq i.k-fix{background:var(--warn)}
+.qlg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.87rem;color:var(--mu)}
+.qlg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* cards */
+.cards{display:grid;gap:10px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--gr));border-radius:12px;padding:10px 14px 12px}
+.card h3{font-size:1.02rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.card ul{margin:4px 0 0;padding-left:1.1em;font-size:.92rem}
+.card li{margin:2px 0}
+.where{display:block;margin:2px 0 4px;font:600 .87rem/1.4 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media (max-width:640px){.ev{grid-template-columns:minmax(0,1fr)}}
+.ev .card{border-top-color:var(--info)}
+
+/* done / not checked */
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+
+/* plan */
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem}
+.plan>li>i{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 1rem/2.2rem var(--fh);font-style:normal;text-align:center}
+.plan>li.w>i{background:var(--bad)}
+.plan>li>div{padding-top:5px}
+.plan .hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.plan .hd b{font:700 1rem/1.35 var(--fh)}
+.plan p{margin:4px 0 0}
+.plan ul{margin:4px 0 0;padding-left:1.1em}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+/* T442: verdict stack, coin pairs, code sample, grade drops */
+.stk{display:flex;height:24px;border-radius:7px;overflow:hidden;margin:14px 0 0;background:var(--code)}
+.stk i{display:block;height:100%;background:var(--c);box-shadow:inset -2px 0 0 var(--sf)}
+.stk.sm{height:14px;margin:0;border-radius:4px}
+.row p.ex{color:var(--mu);font-size:.86rem}
+.duo,.cs,.gd{display:grid;gap:10px;align-items:center}
+.duo{grid-template-columns:2em minmax(0,1fr) 7.6em;margin-top:10px}
+.duo>span{font-size:1.2rem;line-height:1}
+.duo>div{display:grid;gap:3px}
+.duo i{display:block;height:11px;border-radius:3px;min-width:3px;background:var(--gr)}
+.duo i.v{background:var(--ac)}
+.duo>b,.cs>b,.gd>b{font:700 .9rem var(--fh);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cs{grid-template-columns:13em minmax(0,1fr) 6.4em;margin-top:8px;font-size:.92rem}
+.gd{grid-template-columns:3.4em minmax(0,1fr) 8.4em;margin-top:6px}
+.gd>span{font:700 .87rem var(--fm)}
+.tr{position:relative;height:16px;border-radius:4px;background:var(--code)}
+.tr::after{content:"";position:absolute;left:62.5%;top:-3px;bottom:-3px;border-left:2px dashed var(--mu)}
+.tr i{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--bad)}
+.tk>div{position:relative;height:1.3em}
+.tk s{position:absolute;transform:translateX(-50%);text-decoration:none;font:600 .78rem var(--fm);color:var(--mu)}
+@media (max-width:480px){.duo{grid-template-columns:1.6em minmax(0,1fr) 6.6em}.cs{grid-template-columns:7.4em minmax(0,1fr) 5.4em;gap:8px}.gd{grid-template-columns:2.9em minmax(0,1fr) 7.6em;gap:8px}}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header id="verdict">
+<span class="kicker">python-labs · запити й ідеї студентів · сервер 15.12.2026, 05:51 · T442 · лише читання</span>
+<h1>Запити вже рахуються — перевіряти варто лише золото й срібло</h1>
+<nav>
+<a href="#how">Як це працює</a><a href="#verdicts">Вердикти</a><a href="#stake">Ставка</a><a href="#code">Перевірка кодом</a><a href="#gold">Де рухається оцінка</a><a href="#finds">Знахідки</a><a href="#ideas">Ідеї</a><a href="#tell">Повідомлення</a><a href="#plan">План</a><a href="#choices">Вибори</a><a href="#fable">Для Fable</a><a href="#checked">Перевірено</a>
+</nav>
+
+<div class="vc">
+<b>Нічого не горить: запит рахується, як звичайна заявка</b>
+<p>З 22.11 запит іде в «оцінку зараз» і темп як заявлене, з рядком «чекає викладача». На сайті не зараховано жодної заявки з 6436, звичайних теж, а «повернути» оцінки не міняє. Остаточне — твоя оцінка на захисті.</p>
+</div>
+
+<ul class="tiles">
+<li class="tile wide k-info"><b>1399</b><span>запитів на 274 картки від 60 студентів; жодної відповіді ще нема</span></li>
+<li class="tile k-gr"><b>0 / 6436</b><span>заявок зараховано на сайті — і звичайних, і запитів</span></li>
+<li class="tile k-bad"><b>21 → 0</b><span>студентів ≥ 85 з запитами → без них: срібла й золота в основі нема</span></li>
+<li class="tile k-fix"><b>44 %</b><span>вартості запитів — у 🥈/🥇, хоча це лише 11 % запитів</span></li>
+<li class="tile k-ok"><b>77 %</b><span>запитів вибірки (34 з 44) код підтвердив; усі «ні» видно з тексту</span></li>
+</ul>
+
+<div class="cause">
+<h3>Що пропоную — одним рядком на крок</h3>
+<ul class="side">
+<li><i>1</i><span><b>Не перевіряти масово.</b> ☘️/🌳/🥉 (1250 запитів) — за описом: помилка коштує частку бала.</span></li>
+<li><i>2</i><span><b>🥈/🥇 (149) — поштучно перед захистом:</b> агент звіряє з кодом, на захисті одне питання «покажи». Змінює оцінку 24 студентам, 8 — на 4+ бали.</span></li>
+<li><i>3</i><span><b>Одне «так» — 66 карток ☘️/🌳 відкрити всім</b> (555 запитів): оцінка студентів не зміниться, «Запити» скоротяться вдвічі.</span></li>
+<li><i>4</i><span><b>Повідомлення студентам</b> (зараз вони не дізнаються нічого) — спершу на тестовому акаунті.</span></li>
+</ul>
+</div>
+<p class="todo0"><b>Чекає тебе:</b> вибори <a href="#choices">T446</a> — насамперед Q1–Q3; і <b>вхід у Chrome на python.labs.in.ua</b> — без нього ідеї не прочитати (токен агента їх не відкриває).</p>
+</header>
+
+<section id="how">
+<h2>Як запит доходить до оцінки</h2>
+<p class="sub">Код сайту, не задум: <code>passport.coins_of</code>, <code>grade.js</code>, <code>routes/asks.py</code>.</p>
+<div class="chain">
+<span class="sp"><span class="nd">картка поза основою + речення «що в моїй грі це робить»</span><i>→</i></span>
+<span class="sp"><span class="nd">«оцінка зараз» уже рахує (<code>asked</code>)</span><i>→</i></span>
+<span class="sp"><span class="nd w">твоє слово: відкрити · перенести · зарахувати · повернути</span><i>→</i></span>
+<span class="sp"><span class="nd word">оцінка на захисті</span></span>
+</div>
+<ul class="side">
+<li><i>а</i><span><b>Відкрити всім</b> — запит стає звичайною заявкою; число в оцінці те саме, зникає «чекає викладача».</span></li>
+<li><i>б</i><span><b>Перенести</b> на іншу картку того ж виду — ціна в оцінці міняється. Запит, який додав сам опис (тип, параметр), не переноситься — лише «повернути з рядком».</span></li>
+<li><i>в</i><span><b>Повернути</b> — лише позначка й рядок: гаманець рахує заявки всіх статусів.</span></li>
+<li><i>г</i><span><b>Застарілий текст:</b> підказка тегу «за запитом» досі каже «монетка — коли викладач відкриє картку» (так було до 22.11). Звідси, мабуть, і враження, що запити не рахуються.</span></li>
+</ul>
+</section>
+
+<section id="verdicts">
+<h2>Що робити з картками: 274 вердикти</h2>
+<p class="sub">Коло T388: вісім перевірок, один вердикт. Повна таблиця з причинами й новими описами — тікет T445.</p>
+<div class="stk"><i style="--c:var(--ok);width:27.59%" title="Відкрити для всіх"></i><i style="--c:light-dark(#5f9e7a,#3f8a62);width:22.73%" title="Переписати й відкрити"></i><i style="--c:var(--info);width:6.72%" title="Лишити за запитом назавжди"></i><i style="--c:var(--gr);width:37.53%" title="Лишити за запитом поки що"></i><i style="--c:var(--warn);width:2.00%" title="Перенести запити"></i><i style="--c:var(--br);width:3.43%" title="Розібрати сімʼю"></i></div><ul class="rows"><li class="row" style="--c:var(--ok)"><div class="rh"><b>Відкрити для всіх</b><span class="chip">53 картки · 386 запитів · 28 %</span></div><p>запити стають звичайними заявками: ☘️/🌳 — одним «так», 🥉/🥈 — після рішення про бронзу</p><p class="ex">Цикл: ввід → оновлення → вивід 🌳 24 · if __name__ == &#x27;__main__&#x27; ☘️ 22 · Збереження в один слот 🥈 22 · Константи замість магічних чисел ☘️ 21 · Таблиця рекордів 🌳 15 …</p></li><li class="row" style="--c:light-dark(#5f9e7a,#3f8a62)"><div class="rh"><b>Переписати й відкрити</b><span class="chip">29 карток · 318 запитів · 23 %</span></div><p>новий опис — для нових заявок; наявні запити судимо за тим, який студент бачив</p><p class="ex">Збереження рекордів і прогресу 🌳 24 · Стандартні колекції ☘️ 18 · Шкода ☘️ 18 · Валідація мапи 🌳 17 · Стан гри як дані 🥉 16 …</p></li><li class="row" style="--c:var(--info)"><div class="rh"><b>Лишити за запитом назавжди</b><span class="chip">16 карток · 94 запити · 7 %</span></div><p>переважно золото: його треба перевіряти в кожній грі</p><p class="ex">GUI-рендер 🥇 22 · Пошук шляху BFS / A* 🥇 14 · Генерація лабіринту 🥇 11 · Розвʼязувач 🥇 8 · Генерація підземель 🥇 7 …</p></li><li class="row" style="--c:var(--gr)"><div class="rh"><b>Лишити за запитом поки що</b><span class="chip">150 карток · 525 запитів · 38 %</span></div><p>рідкісні або нечисті; рахуються як є</p><p class="ex">Ресурс ☘️ 10 · Дальність дії ☘️ 9 · Постріл 🥉 9 · Снаряд ☘️ 9 · Вікно магазину 🌳 8 …</p></li><li class="row" style="--c:var(--warn)"><div class="rh"><b>Перенести запити</b><span class="chip">11 карток · 28 запитів · 2 %</span></div><p>студенти мали на увазі іншу картку</p><p class="ex">Патрулювання 🌳 6 → Поворот при упорі · Плитка ☘️ 5 → Підлога з властивістю · Орієнтація як стан 🥈 3 → Іконка за напрямом руху · Трасування променя по сітці 🥉 3 → Атака по лінії бачення · Голод як таймер 🌳 1 → Енергія / паливо …</p></li><li class="row" style="--c:var(--br)"><div class="rh"><b>Розібрати сімʼю</b><span class="chip">15 карток · 48 запитів · 3 %</span></div><p>межі в сімʼї нечіткі: налаштування, підсвітки, телепорти, лаби</p><p class="ex">Введення імені для рекорду ☘️ 6 · Ворог помічає гравця 🌳 5 · Вікно налаштувань 🌳 5 · Гучність 🌳 5 · Жадібна погоня (крок у бік цілі) 🥉 5 …</p></li></ul>
+<div class="box">
+<h3>Бронза й срібло в основі — твоє рішення, не рецензентів</h3>
+<p>16 карток 🥉/🥈 пройшли перевірки, але в основі досі нема ігрової бронзи (T412, T413 Q8). Частина рецензентів через це лишила чисту бронзу за запитом: «Постріл» (9 ігор), «Магазин між рівнями» (7), «Ворог оголошує хід наперед» (6). Моя порада — пускати 🥉 з ≥ 3 іграми, а 🥈/🥇 тримати за запитом назавжди: їх однаково треба перевіряти.</p>
+</div>
+<div class="box">
+<h3>Рендери (T388 радив першими)</h3>
+<p>«Консольний рендер» — переписати й відкрити: 5 з 13 заявили менше за мінімум (очищення екрана щокадру, print лаби 1). «GUI-рендер» — лишити за запитом: з 14.12 він 🥇 (твоя правка), і відкриття дало б кожній віконній грі золото без пояснення.</p>
+</div>
+</section>
+
+<section id="stake">
+<h2>Ставка: 11 % запитів тримають 44 % вартості</h2>
+<p class="sub">Сірий — частка запитів, помаранчевий — частка їхньої вартості в ☘️ (верхня межа, без сходинок ціни).</p>
+<div class="qlg"><span style="--c:var(--gr)">частка запитів</span><span style="--c:var(--ac)">частка вартості в ☘️</span></div><div class="duo"><span>☘️</span><div><i style="width:100.0%"></i><i class="v" style="width:33.6%"></i></div><b>44 % → 15 %</b></div><div class="duo"><span>🌳</span><div><i style="width:65.7%"></i><i class="v" style="width:44.1%"></i></div><b>29 % → 19 %</b></div><div class="duo"><span>🥉</span><div><i style="width:36.6%"></i><i class="v" style="width:49.1%"></i></div><b>16 % → 22 %</b></div><div class="duo"><span>🥈</span><div><i style="width:11.2%"></i><i class="v" style="width:30.0%"></i></div><b>5 % → 13 %</b></div><div class="duo"><span>🥇</span><div><i style="width:12.9%"></i><i class="v" style="width:69.6%"></i></div><b>6 % → 31 %</b></div>
+<p class="note">Понад 85 оцінку відкривають лише золоті картки, а вони всі за запитом. Тому перевірка 🥈/🥇 — єдина, що реально змінює оцінки.</p>
+</section>
+
+<section id="code">
+<h2>Перевірка за кодом: 44 запити, 25 студентів</h2>
+<p class="sub">Агент читав локальні клони <code>data/repos</code> (15.12), нічого не запускав; два висновки звірено мною.</p>
+<div class="qlg"><span style="--c:var(--ok)">так</span><span style="--c:var(--warn)">частково</span><span style="--c:var(--bad)">ні</span></div><div class="cs"><span>Картки коду · 16</span><div class="stk sm"><i style="--c:var(--ok);width:93.75%"></i><i style="--c:var(--warn);width:6.25%"></i><i style="--c:var(--bad);width:0.00%"></i></div><b>15 · 1 · 0</b></div><div class="cs"><span>Гра, інтерфейс, рівні · 28</span><div class="stk sm"><i style="--c:var(--ok);width:67.86%"></i><i style="--c:var(--warn);width:14.29%"></i><i style="--c:var(--bad);width:17.86%"></i></div><b>19 · 4 · 5</b></div><div class="cs"><span>Разом · 44</span><div class="stk sm"><i style="--c:var(--ok);width:77.27%"></i><i style="--c:var(--warn);width:11.36%"></i><i style="--c:var(--bad);width:11.36%"></i></div><b>34 · 5 · 5</b></div><div class="ev"><div class="card" style="border-top-color:var(--ok)"><h3>S79 · «Збереження рекордів і прогресу» 🌳 — так — код підтверджує</h3><span class="where">game/storage/records.py:36 — save_record пише топ-5 у records.txt поруч із грою</span><span class="where">game/app.py:139 — після перемоги показує таблицю рекордів</span><p>Рекорди й пройдені рівні справді живуть у файлах між запусками; pickle-слоти з пояснення — це вже інша картка (save-single-slot).</p></div><div class="card" style="border-top-color:var(--bad)"><h3>S44 · «Зіткнення снарядів» 🌳 — ні — видно вже з пояснення</h3><span class="where">game/elements.py:427 — Bullet.fly: снаряд б&#x27;ється лише об object_at (стіна, танк), інших снарядів не бачить</span><span class="where">game/engine.py:157 — end_turn рухає снаряди по черзі без перевірки зустрічі</span><p>Пояснення про снаряд об стіну, а картка — про зіткнення двох снарядів; у коді снаряди один одного не бачать.</p></div></div>
+<ul class="side">
+<li><i>1</i><span>Картки коду (константи, main-guard, pathlib…) — 15 з 16 «так». Ігрові — 19 з 28.</span></li>
+<li><i>2</i><span>Усі 5 «ні» — на рідкісних картках, і видно їх уже з тексту пояснення: студент зрозумів картку інакше або репозиторій порожній.</span></li>
+<li><i>3</i><span><b>Прапорці за текстом ловлять проблеми:</b> без прапорця — 27 з 28 «так», жодного «ні»; усі 5 «ні» мали прапорець («не та картка» чи «сумнів»). Тож дивитись варто лише позначене й 🥈/🥇.</span></li>
+<li><i>4</i><span>Сканер T401 для запитів поки не годиться: правила є для 8 з 31 картки, скани застарілі. Суддю можна навчити запитам (M).</span></li>
+</ul>
+</section>
+
+<section id="gold">
+<h2>Де сумнівне 🥈/🥇 рухає оцінку</h2>
+<p class="sub">«Оцінка зараз» → якщо жоден позначений сумнів у 🥈/🥇 не підтвердиться (верхня межа). Хто є хто — <code>.dev/.drafts/T442/out/by_student.md</code>, локально.</p>
+<div class="gd"><span>S11</span><div class="tr"><i style="left:52.0%;width:27.8%"></i></div><b>91,9 → 80,8</b></div><div class="gd"><span>S104</span><div class="tr"><i style="left:71.5%;width:17.8%"></i></div><b>95,7 → 88,6</b></div><div class="gd"><span>S03</span><div class="tr"><i style="left:39.3%;width:12.5%"></i></div><b>80,7 → 75,7</b></div><div class="gd"><span>S05</span><div class="tr"><i style="left:88.5%;width:11.5%"></i></div><b>100,0 → 95,4</b></div><div class="gd"><span>S79</span><div class="tr"><i style="left:80.5%;width:11.5%"></i></div><b>96,8 → 92,2</b></div><div class="gd"><span>S67</span><div class="tr"><i style="left:44.8%;width:10.0%"></i></div><b>81,9 → 77,9</b></div><div class="gd"><span>S38</span><div class="tr"><i style="left:41.5%;width:10.0%"></i></div><b>80,6 → 76,6</b></div><div class="gd"><span>S37</span><div class="tr"><i style="left:16.2%;width:10.0%"></i></div><b>70,5 → 66,5</b></div><div class="gd"><span>S73</span><div class="tr"><i style="left:78.2%;width:9.2%"></i></div><b>95,0 → 91,3</b></div><div class="gd"><span>S23</span><div class="tr"><i style="left:55.2%;width:8.0%"></i></div><b>85,3 → 82,1</b></div><div class="gd"><span>S53</span><div class="tr"><i style="left:46.5%;width:7.5%"></i></div><b>81,6 → 78,6</b></div><div class="gd"><span>S71</span><div class="tr"><i style="left:55.7%;width:7.0%"></i></div><b>85,1 → 82,3</b></div><div class="gd tk"><span></span><div><s style="left:0">60</s><s style="left:62.5%">85</s><s style="left:100%">100</s></div><b></b></div><p class="note">Ще 12 студентів — від −0,5 до −2,0. Разом 24, з них на 4 бали й більше — 8. Пунктир — 85: вище нього оцінку відкриває лише золото.</p>
+<p class="note">Тут же видно «одна робота — кілька карток»: один Дейкстра S11 заявлено в чотирьох картках. Гаманець цього не ловить — картки різні.</p>
+</section>
+
+<section id="finds">
+<h2>Знахідки поза вердиктами</h2>
+<div class="cards">
+<div class="card" style="--c:var(--bad)"><h3>Голови-заголовки сімей платять</h3><p>lab1–lab4 і «Збереження гри» 🥈 заявляються як картки — 9 запитів, а в еталоні chess голова навіть зарахована. Голови «свій спосіб» (погоня, рух за вводом) — за задумом. Не пускати заголовки (XS).</p></div>
+<div class="card" style="--c:var(--warn)"><h3>Слово опису не в тому значенні</h3><p>21 % auto-запитів параметрів і типів позначено: «Розмір» у пікселях, «Шкода» = мінус життя, «Ресурс» = ключ, «Плитка» = клітина tilemap. Ризик T413 Q1 — саме такий, і варіант «a» його не зловить.</p></div>
+<div class="card" style="--c:var(--warn)"><h3>ШІ бачить лише перше речення</h3><p>Помічник знає з опису картки до 200 знаків першого речення. Мінімум «Розвʼязувача» — у другому, і саме цю картку найчастіше заявлено нижче мінімуму.</p></div>
+<div class="card" style="--c:var(--info)"><h3>Діри каталогу — нові картки з запитів</h3><ul><li>миттєвий постріл (лазер без дзеркал);</li><li>property-тести правил гри;</li><li>«ящик у глухому куті» 🥉 — дешева сестра золотого deadlock;</li><li>огляд без памʼяті;</li><li>повʼязані клітини судоку;</li><li>числа рівня в його файлі;</li><li>відштовхування пострілом;</li><li>стрибок через перешкоду.</li></ul></div>
+<div class="card" style="--c:var(--info)"><h3>Назви ведуть не туди</h3><p>«Трасування променя» — 0 з 4 з дзеркалами; «Крива складності» — 0 з 3 за описом; «Checkpoint» — 1 з 5; «Орієнтація як стан» — 0 з 3. Нові назви — у T445.</p></div>
+<div class="card" style="--c:var(--gr)"><h3>Ціни чекають твого слова (T399)</h3><p>Q15: DFS-лабіринт — 2–5 годин, а коштує 🥇. Q16: «Два фронтенди» 🥈 поверх 🥇 і 🥉 (вивід — 28 ☘️ у пʼяти іграх), «Збереження в один слот» 🥈, «Онлайн-партія» 🥇.</p></div>
+</div>
+</section>
+
+<section id="ideas">
+<h2>Ідеї: не прочитано — нема доступу</h2>
+<p><code>GET /api/refs</code> пускає лише залогіненого (<code>active_user</code>): токен агента — 401, Chrome не був залогінений на сервері. Контракт рецензента готовий; розбір — 20–30 хвилин після входу.</p>
+<div class="chain">
+<span class="sp"><span class="nd">ідея у «Знахідках»</span><i>→</i></span>
+<span class="sp"><span class="nd w">сусідня сесія T443: «своя картка» з попередньою ціною</span><i>→</i></span>
+<span class="sp"><span class="nd">рахується як запит</span><i>→</i></span>
+<span class="sp"><span class="nd">ти: ціна · зарахувати · перенести · «В каталог»</span></span>
+</div>
+<ul class="side">
+<li><i>1</i><span>На кожну ідею — вердикт (є картка · нова картка з чернеткою · обʼєднати · не картка · про сайт) і рядок-відповідь, який ти лишиш пакетом.</span></li>
+<li><i>2</i><span>Сусідня сесія вже зробила «свою картку» (T443, у деві; на сервері ще нема): стару ідею автор переводить у свою гру кнопкою «＋ у мою гру». Що робити зі старими ідеями — її T447 Q7; мій розбір його підкаже.</span></li>
+<li><i>3</i><span>Автоматично в гру не додавати: заявка — це твердження студента, що це в грі є. Краще повідомити й дати один клік.</span></li>
+</ul>
+</section>
+
+<section id="tell">
+<h2>Повідомлення студентам і тест на собі</h2>
+<p>Зараз відповіді на запити й статуси ідей бот шле <b>лише тобі</b> (<code>notify.send</code> — «Admin alerts»). Напряму студентові пишуть тільки рядки захисту — і ті мовчать для тестових акаунтів і дев-сайту.</p>
+<ol class="plan">
+<li><i>1</i><div><div class="hd"><b>Рядок студентові на твоє слово</b><span class="chip fix">S</span></div><p>Відповідь, перенесення чи повернення запиту; статус ідеї; відкриття картки, яку він просив (одним повідомленням на всі).</p></div></li>
+<li><i>2</i><div><div class="hd"><b>Прапорець <code>STUDENT_WORDS=test</code></b><span class="chip fix">XS</span></div><p>Пише лише тестовим акаунтам — навпаки до сьогоднішнього правила захисту.</p></div></li>
+<li><i>3</i><div><div class="hd"><b>Тест: тестовий студент на сервері</b><span class="chip ok">вже є</span></div><p>Група TEST, Telegram привʼязано, на сайт ще не заходив. Ти входиш ним, мінігра з двома запитами й ідеєю, я відповідаю — ти дивишся телефон.</p></div></li>
+<li><i>4</i><div><div class="hd"><b><code>on</code> і оголошення</b></div><p>Студентів «чи отримали» питати не треба, якщо тест на собі пройшов.</p></div></li>
+</ol>
+<div class="box">
+<h3>Оголошення — чернетка</h3>
+<pre><code>📌 Картки «за запитом» уже рахуються в «оцінці зараз» — так само, як звичайні. «Чекає викладача» означає лише, що я ще не переглянув їх окремо
+📝 У поясненні назвіть файл і функцію, де це в коді, — так я перевірю за хвилину
+☝️ Одна робота — одна картка: та сама функція не йде під дві
+🥇 Золоті й срібні картки на захисті попрошу показати в коді</code></pre>
+</div>
+</section>
+
+<section id="plan">
+<h2>План: одне «так» на пакет</h2>
+<ol class="plan">
+<li><i>0</i><div><div class="hd"><b>Нічого не міняти</b><span class="chip ok">зараз</span></div><p>Запити рахуються; нічого не горить.</p></div></li>
+<li><i>1</i><div><div class="hd"><b>Пакет карток</b><span class="chip fix">XS–S</span></div><p>66 ☘️/🌳 відкрити (22 — з новим описом), 28 запитів перенести з рядками. Агент: <code>bin/catalog open</code> / <code>push</code> / <code>reply --to</code>, знімок у <code>data/catalog</code>, усе відкочується.</p></div></li>
+<li class="w"><i>2</i><div><div class="hd"><b>🥈/🥇 перед захистами</b><span class="chip fix">S</span></div><p>Агент звіряє 149 запитів з кодом → по студенту «підтверджено / спитати на захисті».</p></div></li>
+<li><i>3</i><div><div class="hd"><b>Повідомлення й тест</b><span class="chip fix">S</span></div><p>Як вище.</p></div></li>
+<li><i>4</i><div><div class="hd"><b>Ідеї</b><span class="chip word">потрібен вхід</span></div><p>Після входу в Chrome; разом із «своєю карткою» T443.</p></div></li>
+<li><i>5</i><div><div class="hd"><b>Дрібні правки</b><span class="chip fix">XS</span></div><p>Підказка тегу, голови сімей, <code>reply --accept</code>, «назви файл і функцію», лічильник 600 знаків.</p></div></li>
+</ol>
+<p class="note">Чого не раджу: перевіряти кожен запит; переписувати описи так, щоб наявні запити ставали «нижче мінімуму». Новий опис — для нових заявок, наявні запити — за тим описом, який студент бачив.</p>
+</section>
+
+<section id="choices">
+<h2>Вибори — T446</h2>
+<p class="sub">Мовчання = «як зараз»; без твого «так» на сервері нічого не роблю. Порада — «a».</p>
+<ul class="rows">
+<li class="row" style="--c:var(--ac)"><div class="rh"><b>Q1 · Як рахувати запити до кінця семестру</b><span><span class="chip hot">головне</span> <span class="chip">S</span></span></div><p><b>a</b> — як зараз, за описом; поштучно — лише 🥈/🥇 (149): агент звіряє з кодом перед захистом, на захисті — «покажи»</p></li>
+<li class="row" style="--c:var(--ac)"><div class="rh"><b>Q2 · Бронза й срібло в основі</b><span><span class="chip hot">головне</span> <span class="chip">XS</span></span></div><p><b>a</b> — чиста 🥉 з ≥ 3 іграми — в основу; 🥈/🥇 — за запитом назавжди</p></li>
+<li class="row" style="--c:var(--ac)"><div class="rh"><b>Q3 · Пакет карток ☘️/🌳</b><span><span class="chip hot">головне</span> <span class="chip">XS–S</span></span></div><p><b>a</b> — так, обидва списки: 44 відкрити + 22 з новим описом; усе відкочується</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q4 · Перенести 28 запитів, відповісти на повтори</b><span><span class="chip">XS</span></span></div><p><b>a</b> — так: агент складає рядок кожному, ти дивишся список</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q5 · Повідомлення студентам</b><span><span class="chip">S</span></span></div><p><b>a</b> — рядок у Telegram на відповідь, статус ідеї й відкриття картки; прапорець off · test · on</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q6 · Тест на собі</b><span><span class="chip">XS</span></span></div><p><b>a</b> — тестовий студент на сервері: група TEST, Telegram уже привʼязано</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q7 · Ідеї</b><span><span class="chip">S</span></span></div><p><b>a</b> — увійти в Chrome і сказати «ідеї»; відповіді пакетом, хороші — «В каталог» через «свою картку»</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q8 · Дрібні правки</b><span><span class="chip">XS</span></span></div><p><b>a</b> — усе разом: підказка тегу, голови сімей, reply --accept, «назви файл і функцію», лічильник 600 знаків</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q9 · «GUI-рендер» 🥇 — твоя правка 14.12</b><span><span class="chip">XS</span></span></div><p><b>a</b> — так і задумано; дописати мінімум «уся гра у вікні»</p></li>
+<li class="row" style="--c:var(--gr)"><div class="rh"><b>Q10 · Коли повторювати «подивись запити»</b><span><span class="chip">S</span></span></div><p><b>a</b> — перед кожною хвилею захистів — лише по тих, кого захищаєш</p></li>
+</ul>
+</section>
+
+<section id="fable">
+<h2>Для перевірки іншою моделлю</h2>
+<p>Звіт — <code>.dev/tasks/.t/T442--asks-ideas-review/report.md</code>; вердикти — T445; дані й скрипти — <code>.dev/.drafts/T442/</code> (поза git: <code>data/</code> з іменами, <code>out/merged.json</code>, <code>verdicts/*.json</code>, <code>out/impact.json</code>, <code>BRIEF.md</code>).</p>
+<ul class="nc">
+<li><b>1.</b> 16 карток 🥉/🥈 у «відкрити» — чи узгоджено з T412/T413 Q8 (пачки розійшлися).</li>
+<li><b>2.</b> 29 нових описів — чи не звужують межі заднім числом.</li>
+<li><b>3.</b> Сумнівне золото S11, S104, S79, S05 — за кодом у <code>data/repos</code>.</li>
+<li><b>4.</b> 20 випадкових прапорців — чи справедливі.</li>
+<li><b>5.</b> «Лишити поки що» з ≥ 5 іграми — чи не варто відкрити.</li>
+<li><b>6.</b> Висновок «перевіряти лише 🥈/🥇» — проти даних вибірки.</li>
+<li><b>Повтор скриптів:</b> з T443 у <code>GET /api/asks</code> є <code>task.status</code>: <code>idea</code> — своя картка студента; у цьому розборі їх не було (на сервері ще нема), при повторі — рахувати окремо.</li>
+</ul>
+</section>
+
+<section id="checked">
+<h2>Як перевірено і чого не перевірено</h2>
+<ul class="kept">
+<li>Сервер — лише читання <b>GET</b><span>/api/asks, /api/tasks, /api/students, історія картки «GUI-рендер»; нічого не змінено.</span></li>
+<li>Гаманець — функціями сайту <b>pricing · grading</b><span>«Оцінка зараз» і «без сумнівного» пораховано тими самими <code>worth</code> і <code>grade</code>.</span></li>
+<li>8 рецензентів Opus + вибірка коду <b>274 / 274</b><span>Один контракт; схему пачок звірено скриптом: усі картки, id запитів і цілі перенесень існують.</span></li>
+<li>Звірено мною з текстами <b>6 висновків</b><span>Консольний рендер, Дейкстра S11, голови сімей, GUI-рендер 🥇 від 14.12, перше речення для ШІ, «повернута» рахується.</span></li>
+</ul>
+<ul class="nc">
+<li><b>Ідеї</b> — нема доступу.</li>
+<li><b>Код студентів</b> — лише вибірка 44; вердикти карток — за текстами пояснень.</li>
+<li><b>Перевірка 6 T388</b> (місце на сторінці, закриті можливості) — поверхово; вікна — лише за назвою.</li>
+<li><b>Повідомлення</b> — лише читанням коду; нічого не надсилав.</li>
+</ul>
+</section>
+
+<p class="foot">T442 · сесія Opus 5.5 · 15.12.2026 · сервер прочитано о 05:51 · сторінка зібрана <code>build_review.py</code> з <code>review.src.html</code> і даних <code>.dev/.drafts/T442/out/</code></p>
+</main>
+</body>
+</html>
