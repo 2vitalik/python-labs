@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Свої картки #443 рев’ю</title>
+<meta name="claude:search" content="Огляд нової можливості навчального сайту: студент додає у свою гру картку, якої нема в каталозі завдань, з попередньою ціною в монетках, а викладач переглядає такі картки на сторінці запитів. Сторінка у вигляді рев’ю: вердикт, схема «було — стало», знімки екранів, перевірка і вибори для викладача.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap">
+<style>
+/* the review series (from «Оцінка після захисту #441 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.08;margin:0 0 8px}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1.02rem;margin:0 0 4px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;font:14px/1.65 var(--fm);overflow-x:auto;white-space:pre-wrap}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.95rem;margin:0}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+.scroll{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.scroll a{text-decoration:none;border-bottom:1px dashed currentColor}
+@media (min-width:900px){.scroll{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0}}
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 14px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.3rem,3.6vw,1.7rem)/1.15 var(--fh);color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.k-ok{--c:var(--ok)}.k-ac{--c:var(--ac)}.k-info{--c:var(--info)}.k-mu{--c:var(--mu)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px 12px;margin-top:12px}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:6px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .9rem/1.3 var(--fh);background:var(--code)}
+.nd.hot{background:var(--ac);color:var(--sf)}
+.nd.ok{background:var(--os);color:var(--ok)}
+table{width:100%;border-collapse:collapse;background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-top:12px;font-size:.93rem}
+th,td{padding:8px 12px;text-align:left;vertical-align:top;border-top:1px solid var(--ln)}
+th{background:var(--code);font:700 .88rem var(--fh);border-top:0}
+td.was{color:var(--mu)}
+td.now{background:var(--os)}
+figure{margin:14px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid var(--ln)}
+figure img+img{margin-top:10px}
+figcaption{margin-top:8px;font-size:.92rem}
+figcaption b{font-family:var(--fh)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--ac));border-radius:12px;padding:9px 14px 10px}
+.card p{margin:4px 0 0;font-size:.94rem}
+.checks{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.checks li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:7px 12px;display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:baseline}
+.checks b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.checks li.no b{color:var(--warn)}
+.q{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.q li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 14px 10px}
+.q li b{font-family:var(--fh)}
+.q li span{display:block;font-size:.93rem;color:var(--mu);margin-top:3px}
+.q li.top{border-left:6px solid var(--ac)}
+.copy{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+button{font:600 .9rem var(--fb);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · T443 · 15.12.2026</span>
+<h1>Свої картки: ідея студента одразу в грі з попередньою ціною</h1>
+<p class="sub">Студент додає те, чого нема в каталозі, — і бачить, що воно дає в орієнтирі оцінки. Ти вирішуєш ціну й долю картки на «Запитах».</p>
+<nav class="scroll"><a href="#flow">Як це йде</a><a href="#student">Студентові</a><a href="#teacher">Викладачеві</a><a href="#why">Рішення</a><a href="#demo">Подивитись</a><a href="#check">Перевірка</a><a href="#news">Оголошення</a><a href="#choices">Вибори</a></nav>
+
+<div class="vc">
+  <b>Варто — і зроблено. Закомічено, без push; на сервері нічого</b>
+  <p>Сильні роботи недооцінені саме там, де вони найкращі: фічі, яких каталог не передбачив, були «💡 ідеєю» — листом тобі, без монетки. Тепер це картка в грі студента: «своя» біля монетки, окремий рядок гаманця «ціна попередня», орієнтир рахує її одразу, як запит (T398). Остаточне — за тобою: ціна кліком, «зарахувати», «перенести на іншу картку» чи «В каталог».</p>
+</div>
+<ul class="tiles">
+  <li class="tile k-ac"><b>1 крок</b><span>від «нема в каталозі» до монетки в орієнтирі</span></li>
+  <li class="tile k-info"><b>3 дороги</b><span>«＋» у грі, «＋ картка» розділу, своя ідея зі «Знахідок»</span></li>
+  <li class="tile k-ok"><b>41 / 41</b><span>новий смоук; ще сім старих на цю ділянку — зелені</span></li>
+  <li class="tile k-mu"><b>T447</b><span>вісім виборів; найважливіші — золото понад 85 і деплой</span></li>
+</ul>
+
+<h2 id="flow">Як це йде</h2>
+<table>
+  <tr><th></th><th>Картка є в каталозі</th><th>Картки нема</th></tr>
+  <tr><td><b>Було</b></td><td>в основі — заявка одразу; «за запитом» — заявка з реченням, рахується одразу, зараховуєш ти</td><td class="was">«💡 ідея» на «Знахідках»: лист тобі, у грі нічого, у гаманці нічого — або неправда: заявити найближчу картку каталогу</td></tr>
+  <tr><td><b>Стало</b></td><td>без змін</td><td class="now"><b>своя картка</b>: назва, речення, місце в каталозі, ціна за законом часу; одразу в грі там, звідки додана, рахується одразу; ціну, зарахування й місце в каталозі вирішуєш ти</td></tr>
+</table>
+<div class="flow">
+  <h3>Студент</h3>
+  <div class="chain"><span class="sp"><span class="nd">«＋ механіка» чи інша</span><i>→</i></span><span class="sp"><span class="nd hot">нема потрібного — своя картка</span><i>→</i></span><span class="sp"><span class="nd">назва · речення · місце · ціна</span><i>→</i></span><span class="nd ok">у грі «своя» · в орієнтирі</span></div>
+  <h3 style="margin-top:12px">Викладач</h3>
+  <div class="chain"><span class="sp"><span class="nd">«Запити»</span><i>→</i></span><span class="sp"><span class="nd hot">💡 Свої картки — дорожчі зверху</span><i>→</i></span><span class="nd ok">ціна кліком · зарахувати · перенести · «В каталог»</span></div>
+</div>
+
+<h2 id="student">Студентові</h2>
+<figure>
+  <img src="img/a1-picker.png" width="400" height="164" alt="Пікер карток: пошук нічого не знайшов, унизу — нема потрібного — своя картка">
+  <figcaption><b>Не знайшов картки</b> — унизу того самого пікера «нема потрібного — своя картка». Раніше там була «запропонуй картку» (вона лишилась викладачеві, зразкам і формі нового правила).</figcaption>
+</figure>
+<figure>
+  <img src="img/x2-form.png" width="400" height="444" alt="Форма своєї картки: назва, схожі в каталозі, речення, місце, ціна з годинами">
+  <figcaption><b>Форма.</b> Під назвою — до трьох схожих карток каталогу: клік бере її замість своєї. Речення — від 20 знаків. Місце — лише підкатегорії, що пасують цьому «＋». Ціна — години першокурсника; наперед вибрано типову для підкатегорії (тут 🥉). На 🥇 — попередження: лише алгоритм на 10+ годин, від золота залежить оцінка понад 85.</figcaption>
+</figure>
+<figure>
+  <img src="img/x3-row.png" width="371" height="88" alt="Рядок заявки зі словом своя біля блідої монетки">
+  <img src="img/x5-zone-row.png" width="436" height="108" alt="Своя картка розділу Логіка гри в підкатегорії Історія ходів">
+  <figcaption><b>У грі</b> — на місці, звідки додано: на сутності чи в підкатегорії розділу. Біля блідої монетки — «своя» (у запиту — «запит»).</figcaption>
+</figure>
+<figure>
+  <img src="img/x4-pop.png" width="432" height="376" alt="Панель заявки своєї картки: назва в шапці, монетки ціни, речення">
+  <figcaption><b>Панель заявки.</b> Назва — клік у шапці; ціна — монетками; речення — це й опис картки. Рядок «Картка мала б бути деінде?» тут прибрано: картки в каталозі ще нема.</figcaption>
+</figure>
+<figure>
+  <img src="img/a5-wallet.png" width="411" height="236" alt="Гаманець: рядки з них за запитом і з них свої картки — ціна попередня">
+  <figcaption><b>Гаманець</b>: свої картки — окремим рядком «ціна попередня», під запитами. «Перевірено» їх не містить, поки ти не зарахуєш.</figcaption>
+</figure>
+<figure>
+  <img src="img/x5-idea.png" width="812" height="109" alt="Ідея студента на сторінці Знахідки з кнопкою у мою гру">
+  <img src="img/x5-idea-form.png" width="812" height="357" alt="Та сама форма своєї картки, заповнена з ідеї">
+  <img src="img/x9-idea-done.png" width="812" height="109" alt="Ідея з чипом своя картка в грі і посиланням у грі">
+  <figcaption><b>Старі ідеї</b>: у своєї 💡 автор бачить «＋ у мою гру» — форма заповнена з ідеї; заявка стає «ще без місця», на ідеї — чип «💡 своя картка в грі». Тобі ідея лишається «новою»: її статус — твій.</figcaption>
+</figure>
+
+<h2 id="teacher">Викладачеві</h2>
+<figure>
+  <img src="img/a6-asks.png" width="820" height="720" alt="Сторінка Запити: блок Свої картки з цінами і кнопкою В каталог над запитами">
+  <figcaption><b>«Запити» → «💡 Свої картки»</b> над запитами: ті, що чекають, і дорожчі — першими. У шапці картки — ціна (клік — твоя, до 👑) і «В каталог»; під нею — заявки з тими самими діями, що в запиту.</figcaption>
+</figure>
+<figure>
+  <img src="img/x6-price.png" width="812" height="210" alt="Своя картка після кліку по срібній монетці: рядок Ти: ціна — срібна">
+  <img src="img/x7-locked.png" width="432" height="441" alt="Панель студента: ціну вже вирішує викладач, рядок Викладач: ціна — срібна">
+  <figcaption><b>Ціна кліком</b> — на кожній заявці без слова рядок «ціна — 🥈 срібна». Студент бачить його, і далі ціну міняєш лише ти; не згоден — дописує в реченні.</figcaption>
+</figure>
+<figure>
+  <img src="img/x6-opened.png" width="812" height="48" alt="Картка у каталозі, за запитом для всіх, правити на Тасках">
+  <img src="img/x8-teacher-pop.png" width="432" height="289" alt="Гра студента очима викладача: своя картка, посилання запити">
+  <figcaption><b>«В каталог»</b> — картка стає «за запитом» для всіх, у студента «своя» → «запит»; назву й опис правиш на «Тасках». У грі студента замість «каталог» — «запити».</figcaption>
+</figure>
+
+<h2 id="why">Рішення й чому</h2>
+<div class="cards">
+  <div class="card"><h3>Рахується одразу, як запит</h3><p>З T398 запити вже в орієнтирі. Своя картка — той самий шлях на крок далі: «запит» — картки нема в основі, «своя» — нема в каталозі. Інакше студент не бачить оцінки, і саме це було проблемою.</p></div>
+  <div class="card"><h3>Межі завищення</h3><p>Ціна — за законом часу (☘️ … 🥇, корони нема), типова для підкатегорії вибрана наперед; на 🥇 — попередження; свої — окремим рядком і на «Запитах» дорожчі першими; «перевірено» їх не містить; остаточну оцінку ставиш ти (T441). Стелі для золота нема — T447 Q1.</p></div>
+  <div class="card"><h3>Бачать лише автор і ти</h3><p>Ціна неперевірена — розійшлася б групою; каталог свідомо мінімальний (T319). Хорошу відкриваєш «В каталог», дублікати зливає «перенести на іншу картку».</p></div>
+  <div class="card"><h3>Картка, а не окрема сутність</h3><p>Своя — це картка каталогу зі статусом «idea» і автором: гра, заявки, гаманець, «Запити» працюють без нових шляхів. Поза каталогом, поза знімком у git і поза <code>--prune</code>; автор не віддається нікому.</p></div>
+  <div class="card" style="--c:var(--mu)"><h3>Свідомо не зроблено</h3><p>Слова опису (тип сутності, параметр, властивість поля, тип вікна) — лишаються ідеєю: ☘️, «свій параметр» платить сам (T417). Форма нового правила, поки правила нема, — спершу зберегти правило. Своя картка з «Тасків» і з ШІ-помічника — T447 Q8. Видалена чи перенесена заявка лишає картку в базі невидимою.</p></div>
+</div>
+
+<h2 id="demo">Подивитись у деві</h2>
+<p>Три свої картки тестових студентів, створені тим самим маршрутом сайту, без сповіщень (копія до — <code>.dev/.drafts/T443/backup/</code>):</p>
+<table>
+  <tr><th>Студент</th><th>Картка</th><th>Ціна</th><th>Де в грі</th></tr>
+  <tr><td><code>demo.rogue</code></td><td>Вовча зграя оточує героя</td><td>🥈</td><td>сутність «Вовк»</td></tr>
+  <tr><td><code>demo.rogue</code></td><td>Щоденник походу після смерті</td><td>🥉</td><td>«Логіка гри» → «Історія ходів»</td></tr>
+  <tr><td><code>demo.tanks</code></td><td>Ремонт броні біля бази</td><td>🥉</td><td>сутність «Танк гравця»</td></tr>
+</table>
+<p class="note">Адреси: <code>http://localhost:5030/tasks/asks</code> — блок «💡 Свої картки»; <code>http://localhost:5030/students/demo.rogue</code> — гра й гаманець. Дев-сервер на час роботи не працював — після запуску API підхопить новий маршрут.</p>
+
+<h2 id="check">Як перевірено</h2>
+<ul class="checks">
+  <li><b>41 / 41</b><span>новий <code>smoke_own_cards</code>: створення й відмови, гаманець, правки, чужий студент, читач, ідея → картка, ціна й рядок, зарахування, перенесення, знімок і <code>--prune</code>, «В каталог»</span></li>
+  <li><b>7 смоуків</b><span>старі на ту саму ділянку — <code>asks</code> 74/74, <code>refs</code> 29/29, <code>reader</code> 17/17, <code>grading</code> 19/19, <code>catalog_emptied</code> 6/6, <code>card_history</code> 19/19, <code>teacher_edit</code> 23/23</span></li>
+  <li><b>стенд</b><span>копія дев-бази, headless Chrome: студент — пікер → форма → рядок → панель → перейменування; картка розділу; ідея → картка; викладач — ціна → у студента замок; «В каталог» → «запит». Гаманець зійшовся: 🥉 → 4 ☘️, ще 🥈 → 12 ☘️, після «В каталог» 8 ☘️ перейшли в запити</span></li>
+  <li><b>збірка</b><span><code>vite build</code> після кожного кроку; ruff <code>F,E9,B</code> — чисто</span></li>
+  <li class="no"><b>не перевірено</b><span><code>bin/catalog asks</code> проти живого сервера; телефон і темна тема; рядок у Telegram (токен бота був порожній); скільки ідей на сервері</span></li>
+</ul>
+
+<h2 id="news">Оголошення студентам</h2>
+<p class="sub">Чернетка твоїм стилем — T447 Q3: як є, зі змінами чи не оголошувати.</p>
+<div class="copy"><span class="note" id="cs">після деплою</span><button type="button" id="cp">Копіювати</button></div>
+<pre id="ann">💡 Нове в грі: своя картка
+🧩 Зробили в грі те, чого нема в каталозі? Додайте це своєю карткою
+➕ «＋ механіка» чи інша кнопка → унизу «нема потрібного — своя картка»
+✍️ Назва, речення — що це робить у вашій грі і як це побачити, ціна за часом: ☘️ до пів години … 🥇 10–12 год
+📈 Монетка одразу йде в орієнтир оцінки — ціна попередня, я перевірю й можу змінити
+🔁 Ідеї, які ви вже надіслали на «Знахідках», — кнопка «＋ у мою гру»
+🥇 Лише для алгоритмів на 10+ годин: від золота залежить оцінка понад 85, такі дивлюсь першими</pre>
+
+<h2 id="choices">Вибори — T447</h2>
+<p class="sub">У коді стоїть «a»; мовчання = «a».</p>
+<ul class="q">
+  <li class="top"><b>Q1 · Золоті свої й частина понад 85</b><span>a) лишити — орієнтир не оцінка, остаточну ставиш ти · b) своя 🥇 як 🥈, поки не підтвердиш · c) свої не відкривають «понад 85», поки не зараховані</span></li>
+  <li class="top"><b>Q2 · Деплой</b><span>a) одним деплоєм із T441, якнайшвидше — студенти вже на захистах · b) після розбору ідей і запитів (T442)</span></li>
+  <li><b>Q3 · Оголошення</b><span>a) як є · b) зі змінами · c) не оголошувати</span></li>
+  <li><b>Q4 · Хто ставить ціну</b><span>a) студент, ти виправляєш · b) рахувати лише після твоєї ціни · c) завжди типова</span></li>
+  <li><b>Q5 · Хто бачить</b><span>a) автор і ти · b) список «ідеї студентів» на «Тасках» · c) інші можуть узяти собі</span></li>
+  <li><b>Q6 · Ліміт</b><span>a) нема · b) до 5, що чекають · c) не більше 15 % гаманця</span></li>
+  <li><b>Q7 · Наявні ідеї</b><span>a) автор сам — «＋ у мою гру» · b) я перетворю всі нові сам · c) спершу розбір T442</span></li>
+  <li><b>Q8 · Наступний крок</b><span>a) своя картка з «Тасків» і ШІ-помічника (S) · b) не треба</span></li>
+</ul>
+<p class="note">Далі я, за словом: варіант Q1b/c чи Q6b (XS–S); своя картка з «Тасків» і ШІ-помічника (S); у пізнішому розборі «ідей і запитів» — свої картки тим самим <code>bin/catalog asks</code>.</p>
+</div>
+<script>
+{
+  const b = document.getElementById('cp'), s = document.getElementById('cs')
+  b.addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById('ann').textContent)
+      .then(() => { s.textContent = 'скопійовано' }, () => { s.textContent = 'не вдалося — виділи текст вручну' })
+  })
+}
+</script>
+</body>
+</html>

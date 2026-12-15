@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T447** · тікетів: 446 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T448** · тікетів: 447 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -454,3 +454,4 @@
 | defense | [T444](defense/.t/T444-Q--defense-grade-choices.md) | ❓ | defense-grade-choices | Оцінка після захисту — вибори | 🔴 ⬜ |
 | tasks | [T445](tasks/.t/T445-C--asks-verdicts.md) | 🔆 | asks-verdicts | Запити: вердикти по картках — коло T388 на сервері 15.12 | 🟢 ⬜ |
 | tasks | [T446](tasks/.t/T446-Q--asks-ideas-choices.md) | ❓ | asks-ideas-choices | Запити й ідеї — вибори після звіту T442 | 🟢 ⬜ |
+| tasks | [T447](tasks/.t/T447-Q--own-cards-choices.md) | ❓ | own-cards-choices | Свої картки — вибори: золото, видимість, ціна, ліміт, оголошення, старі ідеї | 🟢 ⬜ |
