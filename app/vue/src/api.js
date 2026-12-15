@@ -65,3 +65,5 @@ export const checkRemark = (id, data) => request(`/api/remarks/${id}/check`, 'PU
 export const deleteRemark = (id) => request(`/api/remarks/${id}`, 'DELETE')
 export const getMyRemarks = () => request('/api/my/remarks')
 export const replyRemark = (id, data) => request(`/api/my/remarks/${id}`, 'PUT', data)  // { state, note, link }
+export const getGrade = (nick) => request(`/api/grades/${nick}`)  // the grade after a defense on the game's page (T441); null — none
+export const putWish = (id, state) => request(`/api/grades/${id}/wish`, 'PUT', { state })  // take · raise · '' — to a grade that may go up

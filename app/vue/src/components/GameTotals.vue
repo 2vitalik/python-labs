@@ -1,18 +1,20 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 
 import { plural } from '@core/plural.js'
 import { vocab } from '../catalog.js'
 import { capOf, capped, needFor, usePlan } from '../defensePlan.js'
 import { useEd } from '../ed.js'
 import { allOf, goldOf, gradeOf, woodOf } from '../grade.js'
+import GameGrade from './GameGrade.vue'
 import GradeBox from './GradeBox.vue'
 import GradeNotice from './GradeNotice.vue'
 import PlanBox from './PlanBox.vue'
 import WalletBox from './WalletBox.vue'
 
-// a game in numbers (T284 §4, T423, T425). On top, the width of the page: the plan of defense — what each one wants by the
-// deadlines, red until the owner picks. Under it side by side, each as tall as itself — one under another on a phone: the
+// a game in numbers (T284 §4, T423, T425). First the grade after a defense, once there is one (T441): the owner's and the
+// teacher's. Then, the width of the page: the plan of defense — what each one wants by the deadlines, red until the
+// owner picks or a defense gives a grade. Under it side by side, each as tall as itself — one under another on a phone: the
 // wallet and the grade the coins give under the plan's ceiling; under both the grade's small print. The grade is the
 // owner's business and the teacher's, shown to whom the API hands the scale (GRADE_SCALE); a fellow student reads none of
 // it, the wallet neither (T409 Q4 «b»). Under them what is described — a tile each — and the slot: the editor's controls
@@ -30,6 +32,7 @@ const own = computed(() => ed.editable || ed.judge)
 const graded = computed(() => own.value && vocab.value.grade?.scale?.length > 0)
 const { plan, pick, saving } = usePlan(ed)
 const chosen = computed(() => ed.game?.defense || '')
+const defended = ref(false)  // a grade after a defense came (GameGrade, T441): the plan no longer asks in red
 const mine = computed(() => allOf(props.coins))
 // a base game's sample keeps its wallet — what a classic game is worth; a fellow's game comes with an empty one (T423)
 const wallet = computed(() => own.value || Object.keys(mine.value).length > 0)
@@ -44,11 +47,12 @@ const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, ne
 
 <template>
   <div class="totals">
+    <GameGrade v-if="own && ed.nick && !ed.sandbox" :nick="ed.nick" :mine="ed.editable && !ed.teacher" @graded="(v) => (defended = v)" />
     <template v-if="wallet">
-      <PlanBox v-if="graded" :coins :plan :chosen :saving :mine="ed.editable && !ed.teacher && !ed.sandbox" :teacher="ed.judge" @pick="pick" />
+      <PlanBox v-if="graded" :coins :plan :chosen :saving :mine="ed.editable && !ed.teacher && !ed.sandbox" :teacher="ed.judge" :defended @pick="pick" />
       <div class="money">
         <WalletBox :coins />
-        <GradeBox v-if="graded" :g :plan :chosen :due :wood="woodOf(mine)" :gold="goldOf(mine)" />
+        <GradeBox v-if="graded" :g :plan :chosen :due :wood="woodOf(mine)" :gold="goldOf(mine)" :defended />
       </div>
       <GradeNotice v-if="graded" />
     </template>

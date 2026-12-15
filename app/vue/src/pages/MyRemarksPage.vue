@@ -3,12 +3,13 @@ import { onMounted, ref } from 'vue'
 
 import Crumbs from '@core/components/Crumbs.vue'
 import { getMyRemarks } from '../api.js'
+import GradeGiven from '../components/GradeGiven.vue'
 import MyRemark from '../components/MyRemark.vue'
 import { dayOf, labsText, setVocab, span, word } from '../defense.js'
 import '../defense.css'
 
-// the student's remarks, a defense after a defense, the newest first (T328 §4): the result, what still waits for an
-// answer — and an answer to each remark right in it
+// the student's defenses, the newest first (T328 §4): the result, the grade with the answer to give to one that may go up
+// (T441), what still waits for an answer — and an answer to each remark right in it
 const data = ref(null)
 const error = ref('')
 const RESULTS = { passed: 'Захист зараховано.', cond: 'Зараховано з умовою: закрий усі борги — зауваження з червоною позначкою.',
@@ -34,10 +35,10 @@ onMounted(async () => {
 
 <template>
   <div>
-    <Crumbs :items="['Зауваження']" />
-    <h1 class="h3">Зауваження після захисту</h1>
-    <p class="text-secondary">На кожне зауваження потрібна відповідь: виправив — посилання на коміт, не виправляв — рядок чому.
-      Викладач перевірить і прийме або поверне.</p>
+    <Crumbs :items="['Після захисту']" />
+    <h1 class="h3">Після захисту</h1>
+    <p class="text-secondary">Результат, оцінка й зауваження викладача. На кожне зауваження потрібна відповідь: виправив — посилання на коміт,
+      не виправляв — рядок чому. Викладач перевірить і прийме або поверне.</p>
     <div v-if="error" class="alert alert-danger">{{ error }}</div>
 
     <template v-if="data">
@@ -46,13 +47,14 @@ onMounted(async () => {
           <span class="dhint">{{ labsText(d.labs) }} · {{ word('kinds', d.kind)?.text }}<template v-if="d.minutes"> · {{ span(d.minutes) }}</template></span></h2>
         <div v-if="d.result" class="result" :class="d.result">{{ word('results', d.result)?.icon }} {{ RESULTS[d.result] }}
           <template v-if="d.result === 'cond'"> Лишилось боргів: {{ debts(d) }}.</template></div>
+        <GradeGiven v-if="d.told?.grade !== undefined" :told="d.told" :wish="d.wish" :id="d.id" mine class="my-2" @wish="(w) => (d.wish = w)" />
         <div class="dhint mb-1">
           <template v-if="d.remarks.length">прийнято {{ d.counts.accepted }} із {{ d.counts.all }}<template v-if="left(d)"> · чекають твоєї відповіді: {{ left(d) }}</template></template>
           <template v-else>Зауважень нема</template>
         </div>
         <MyRemark v-for="(r, i) in d.remarks" :key="r.id" :r :n="i + 1" @changed="changed" />
       </section>
-      <p v-if="!data.defenses.length" class="text-secondary text-center mt-4">Зауважень поки нема — вони зʼявляться тут після захисту.</p>
+      <p v-if="!data.defenses.length" class="text-secondary text-center mt-4">Тут зʼявляться результат, оцінка й зауваження — після захисту.</p>
     </template>
   </div>
 </template>

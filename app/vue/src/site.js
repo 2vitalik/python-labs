@@ -95,6 +95,11 @@ export default {
       { key: 'coins', type: 'text', title: 'Монетки за заявками', short: '🪙', fam: 'coins', get: (s) => coins(s.game.coins) },
       { key: 'wood', type: 'number', title: 'Заявлено, у ☘️', short: '☘️', fam: 'coins', get: (s) => s.game.wood_claimed },
       { key: 'wood_ok', type: 'number', title: 'Зараховано, у ☘️', short: '☘️✓', fam: 'coins', get: (s) => s.game.wood_accepted },
+      // the grade after a defense (T441): the teacher's newest word — final or not, sent or not, the student's answer
+      { key: 'grade', type: 'number', sum: false, title: 'Оцінка після захисту', short: '🎓', fam: 'grade', get: (s) => s.grade?.value ?? undefined,
+        link: (s) => s.grade && `/defenses/${s.grade.defense}`,
+        sub: (s) => s.grade && [s.grade.final ? '🔒 остаточна' : '↗ може зрости', !s.grade.sent && `не надіслано${s.grade.told != null ? `, бачить ${s.grade.told}` : ''}`,
+          { take: '✓ влаштовує', raise: '↗ покращує' }[s.grade.wish]].filter(Boolean).join(' · ') },
     ],
   },
 }

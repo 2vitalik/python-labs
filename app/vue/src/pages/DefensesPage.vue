@@ -21,6 +21,9 @@ const groups = computed(() => [
   ['Раніше', list.value.filter((d) => d.ended_at && !isToday(d.started_at))],
 ].filter(([, rows]) => rows.length))
 const waiting = computed(() => list.value.reduce((n, d) => n + d.counts.answered, 0))
+// grades that may still go up (T441): to count again later — and how many students already said «мене влаштовує»
+const open = computed(() => list.value.filter((d) => d.told?.grade !== undefined && !d.told.final))
+const takes = computed(() => open.value.filter((d) => d.wish?.state === 'take').length)
 
 onMounted(async () => {
   try {
@@ -37,6 +40,8 @@ onMounted(async () => {
     <Crumbs :items="['Захисти']" />
     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
       <h1 class="h3 mb-0 me-auto">Захисти</h1>
+      <span v-if="list && open.length" class="dhint" title="Надіслані оцінки, що ще можуть зрости; ✓ — студент відповів «мене влаштовує»">
+        <Icon name="up" /> може зрости: {{ open.length }}<template v-if="takes"> · <Icon name="check" /> просять остаточну: {{ takes }}</template></span>
       <span v-if="list && waiting" class="dhint"><Icon name="clock" /> відповідей чекають перевірки: {{ waiting }}</span>
       <button v-if="!starting" type="button" class="btn btn-sm btn-add" :disabled="!vocab" @click="starting = true"><Icon name="plus" /> Почати захист</button>
     </div>

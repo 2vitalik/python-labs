@@ -12,7 +12,7 @@ import PlanRules from './PlanRules.vue'
 // game has enough and, on the picked card alone, a red cross when it has not; the same verdict in words is the first line
 // under the cards, the rule in a frame under it. Red all over while the owner has not chosen. The teacher looks at another
 // plan without saving (usePlan); a passed deadline — the number it had, no verdict (T423)
-const props = defineProps({ coins: Object, plan: String, chosen: String, saving: Boolean, mine: Boolean, teacher: Boolean })
+const props = defineProps({ coins: Object, plan: String, chosen: String, saving: Boolean, mine: Boolean, teacher: Boolean, defended: Boolean })
 defineEmits(['pick'])
 const fmt = (n) => String(+(+n).toFixed(1)).replace('.', ',')
 const now = computed(() => +woodOf(allOf(props.coins)).toFixed(1))  // as it is written: never «бракує 0»
@@ -23,7 +23,7 @@ const lackOf = (id) => (next.value ? needFor(id, next.value.lab) - now.value : 0
 const mark = (id, r) => (r !== next.value ? '' : lackOf(id) <= 0 ? 'good' : id === props.plan ? 'bad' : '')
 const cols = computed(() => PLANS.map((p) => ({ ...p, band: bandOf(p.id).join('–'), short: p.id === props.plan && lackOf(p.id) > 0,
   needs: ahead.value.map((r) => ({ lab: r.lab, need: needFor(p.id, r.lab), mark: mark(p.id, r) })) })))
-const red = computed(() => props.mine && !props.chosen)
+const red = computed(() => props.mine && !props.chosen && !props.defended)  // after a defense with a grade the question is answered (T441)
 const verdict = computed(() => {
   if (!props.mine || !props.chosen || !next.value) return null
   const need = needFor(props.plan, next.value.lab), lack = lackOf(props.plan), lab = next.value.lab, w = wordOf(props.plan)

@@ -11,7 +11,7 @@ import GradeBar from './GradeBar.vue'
 // the grade the coins give — a guide, not the grade (T423, T425). The plan of defense (PlanBox, over it) sets the ceiling;
 // what the coins give without it stays in sight, hatched on the strip. Two columns as the wallet's: claimed — if every
 // claim holds after the check; checked — a dash until the check reaches 60, not «< 60» (Vitalik, 2026-11-29)
-const props = defineProps({ g: Object, plan: String, chosen: String, wood: Number, gold: Number, due: Object })
+const props = defineProps({ g: Object, plan: String, chosen: String, wood: Number, gold: Number, due: Object, defended: Boolean })  // defended — a grade came after a defense (T441): this is the coins' word only
 const band = computed(() => bandOf(props.plan))
 const forWords = computed(() => (band.value[1] >= 100 ? 'без стелі' : `стеля ${band.value[1]}`))
 const next = computed(() => nextWords(props.wood, props.gold))
@@ -28,8 +28,8 @@ const CHECKED = { title: 'Перевірено', text: 'викладачем і 
 
 <template>
   <div class="group-box grade-box" data-dock>
-    <div class="group-cap">Оцінка — орієнтир<span class="tip-dock" /><span v-if="vocab.grade.draft" class="draft">· бачиш лише ти</span>
-      <span class="for" :class="{ none: !chosen }">{{ chosen ? `«${wordOf(plan)}» · ${forWords}` : `захист не обрано · ${forWords}` }}</span></div>
+    <div class="group-cap">{{ defended ? 'Орієнтир за монетками' : 'Оцінка — орієнтир' }}<span class="tip-dock" /><span v-if="vocab.grade.draft" class="draft">· бачиш лише ти</span>
+      <span class="for" :class="{ none: !chosen && !defended }">{{ chosen ? `«${wordOf(plan)}» · ${forWords}` : `захист не обрано · ${forWords}` }}</span></div>
     <table class="nums">
       <thead><tr><th /><th>заявлено</th><th v-hint="CHECKED" class="more" tabindex="0">перевірено</th></tr></thead>
       <tbody>

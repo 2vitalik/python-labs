@@ -76,7 +76,7 @@ const router = makeRouter([
   // defenses (T326): the teacher's list and the desk of one defense; a student's remarks with their answers
   { path: '/defenses', component: DefensesPage, meta: { title: 'Захисти', access: 'admin' } },
   { path: '/defenses/:id', component: DefensePage, meta: { title: 'Захисти', access: 'admin' } },
-  { path: '/my/remarks', component: MyRemarksPage, meta: { title: 'Зауваження', access: 'active' } },
+  { path: '/my/remarks', component: MyRemarksPage, meta: { title: 'Після захисту', access: 'active' } },  // the result, the grade (T441), the remarks
   { path: '/activity', component: ActivityPage, meta: { title: 'Активність', access: 'admin', filters: true } },
   { path: '/polls', component: PollsPage, meta: { title: 'Опитування', access: 'admin', filters: true } },
   { path: '/polls/new', component: PollEditPage, meta: { title: 'Нове опитування', access: 'admin' } },

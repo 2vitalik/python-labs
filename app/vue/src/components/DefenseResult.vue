@@ -4,18 +4,30 @@ import { computed, ref } from 'vue'
 import Icon from '@core/components/Icon.vue'
 import { fmtWhen } from '@core/labs.js'
 import { sendDefense } from '../api.js'
-import { vocab } from '../defense.js'
+import { unsent, vocab } from '../defense.js'
 import '../defense.css'
 
-// the word that ends a defense (T329 §4) and the one button that opens it to the student: the result and every remark
-// still a draft. Sent once, the button sends what was added since
+// the word that ends a defense (T329 §4), the grade under it (the slot, T441) and the one button that opens it to the
+// student: the result, the grade and every remark still a draft. Sent once, the button sends what changed since — and says
+// what exactly will go
 const props = defineProps({ d: Object })
 const emit = defineEmits(['set', 'sent'])
 const busy = ref(false)
 const error = ref('')
 const drafts = computed(() => props.d.remarks.filter((r) => r.state === 'draft').length)
 const debts = computed(() => props.d.remarks.filter((r) => r.kind === 'debt' && r.state !== 'accepted').length)
-const idle = computed(() => !!props.d.sent_at && !drafts.value)
+const graded = computed(() => unsent(props.d))
+const idle = computed(() => !!props.d.sent_at && !drafts.value && !graded.value)
+const gradeWords = (g, final) => `оцінку ${g} (${final ? 'остаточна' : 'може зрости'})`
+// what «send» gives now, in words: the result first time, a new grade, the remarks not sent yet
+const going = computed(() => {
+  const d = props.d, out = d.sent_at ? [] : ['результат']
+  if (graded.value) out.push(d.grade === null ? 'що оцінку знято' : gradeWords(d.grade, d.grade_final) + (d.told?.grade !== undefined && d.told.grade !== d.grade ? ` замість ${d.told.grade}` : ''))
+  if (drafts.value) out.push(`нові зауваження (${drafts.value})`)
+  return out.join(', ')
+})
+const seen = computed(() => ['результат', props.d.told?.grade !== undefined && gradeWords(props.d.told.grade, props.d.told.final), props.d.remarks.length && 'зауваження']
+  .filter(Boolean).join(', '))
 async function send() {
   busy.value = true
   try {
@@ -39,11 +51,12 @@ async function send() {
         <span v-if="debts && d.result !== 'again'" class="dhint ms-1">незакритих боргів: {{ debts }} — «зараховано» вони блокують</span>
       </span>
     </div>
+    <slot />
     <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-      <button type="button" class="btn btn-success" :disabled="busy || idle" @click="send"><Icon name="send" /> {{ d.sent_at ? 'Надіслати нові' : 'Надіслати студентові' }}</button>
+      <button type="button" class="btn btn-success" :disabled="busy || idle" @click="send"><Icon name="send" /> {{ d.sent_at ? 'Надіслати зміни' : 'Надіслати студентові' }}</button>
       <span class="dhint">
-        <template v-if="idle">надіслано {{ fmtWhen(d.sent_at, true) }} — студент бачить результат і зауваження</template>
-        <template v-else>студент побачить результат і нові зауваження ({{ drafts }}); враження й нотатка лишаються твоїми</template>
+        <template v-if="idle">надіслано {{ fmtWhen(d.sent_at, true) }} — студент бачить {{ seen }}</template>
+        <template v-else>студент побачить {{ going }}; враження й нотатка лишаються твоїми</template>
       </span>
     </div>
     <div v-if="error" class="text-danger small mt-1">{{ error }}</div>

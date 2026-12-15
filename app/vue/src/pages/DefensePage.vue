@@ -13,6 +13,7 @@ import { deleteDefense, getDefense, putDefense } from '../api.js'
 import { COINS } from '../catalog.js'
 import DefenseClock from '../components/DefenseClock.vue'
 import DefenseGame from '../components/DefenseGame.vue'
+import DefenseGrade from '../components/DefenseGrade.vue'
 import DefenseHead from '../components/DefenseHead.vue'
 import DefenseRates from '../components/DefenseRates.vue'
 import DefenseResult from '../components/DefenseResult.vue'
@@ -28,6 +29,7 @@ const route = useRoute()
 const router = useRouter()
 const d = ref(null)
 const error = ref('')
+const coinGrade = ref(null)  // what the coins give, from «Гра в числах» to the grade's row (T441)
 useTitle(() => d.value?.student.name)
 const load = async () => { d.value = await getDefense(route.params.id) }
 async function set(patch) {
@@ -82,7 +84,7 @@ onMounted(async () => {
     <template v-if="d && vocab">
       <DefenseHead :d @set="set" />
       <DefenseClock :d @set="set" />
-      <DefenseGame :nick="d.student.nick" />
+      <DefenseGame :nick="d.student.nick" :kind="d.kind" @grade="(g) => (coinGrade = g)" />
 
       <details v-if="d.debts.length" class="debts" open>
         <summary>З минулих захистів не закрито: {{ d.debts.length }}</summary>
@@ -102,7 +104,7 @@ onMounted(async () => {
       <GrowArea v-model="d.note" class="form-control" placeholder="своїми словами: що запамʼятати про цей захист" @input="note.touch()" />
 
       <h2 class="h6 mt-4 mb-1">Підсумок</h2>
-      <DefenseResult :d @set="set" @sent="load" />
+      <DefenseResult :d @set="set" @sent="load"><DefenseGrade :d :coins="coinGrade" @set="set" /></DefenseResult>
     </template>
   </div>
 </template>
