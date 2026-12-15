@@ -5,6 +5,7 @@ import DelButton from '@core/components/DelButton.vue'
 import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { deleteClaim, putClaim } from '../api.js'
+import { ownCard } from '../asked.js'
 import { kindOf } from '../catalog.js'
 import { useEd } from '../ed.js'
 import AskTeacher from './AskTeacher.vue'
@@ -93,7 +94,7 @@ function newRule() {
         </div>
         <MoveTo v-if="moving && !ruleDraft" :claim @pick="move" @rule="newRule" />
       </template>
-      <AskTeacher :task="claim.task" />
+      <AskTeacher v-if="!ownCard(info)" :task="claim.task" />
     </div>
   </div>
 </template>

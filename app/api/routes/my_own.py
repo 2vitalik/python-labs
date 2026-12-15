@@ -16,7 +16,7 @@ from routes.my_claims import check_place
 from routes.my_game import author, in_sandbox, my_game
 
 router = APIRouter(prefix="/api/my/own-cards", dependencies=[Depends(insider)])
-SAID = "Ціну вже вирішує викладач — напиши йому в рядку заявки."
+SAID = "Ціну вже вирішує викладач: не згоден — допиши чому в поясненні до картки."
 
 
 async def idea_of(id: str, user: User) -> Ref:

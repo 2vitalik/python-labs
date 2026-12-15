@@ -100,7 +100,7 @@ async function send(task, p, w = '') {
       <button v-if="plus" type="button" class="iact add qtip" :data-tip="`＋ ${label}`" :aria-label="`додати: ${label}`" @click.stop="toggle"><Icon name="plus" /></button>
       <button v-else type="button" class="btn btn-sm btn-add" @click="toggle"><Icon name="plus" /> {{ label }}</button>
     </template>
-    <OwnCardForm v-if="owning" :kinds :anchor :zone-ok @done="owned" @cancel="owning = false" @pick="instead" />
+    <OwnCardForm v-if="owning" :kinds :anchor :zone-ok take @done="owned" @cancel="owning = false" @pick="instead" />
     <ProposeCard v-else-if="proposing" what="нову картку" @done="open = false" @cancel="proposing = false"
                  :zone="ZONE[kinds[0]]"
                  :subzone="{ element: 'hud', field: 'render' }[kinds[0]]" />

@@ -1,39 +1,36 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-import InlineText from '@core/components/InlineText.vue'
 import { putOwnCard } from '../api.js'
 import { COIN_NAMES, COINS } from '../catalog.js'
 import { useEd } from '../ed.js'
 
-// the owner's own card in its claim's panel (T443): its name in place, its price by the coins — until the teacher's word
-// (a line, a return, an accept): from then on the price is the teacher's, the claim's line is the way to argue it
+// the price of the owner's own card in its claim's panel (T443), by the coins — until the teacher's word (a line, a return,
+// an accept): from then on the price is the teacher's, the claim's line is the way to argue it. The name — in the panel's head
 const props = defineProps({ claim: Object, card: Object })
 const ed = useEd()
 const OWN = ['wood', 'tin', 'bronze', 'silver', 'gold']
 const said = computed(() => props.claim.status !== 'claimed' || !!props.claim.verdict)
 const error = ref('')
-async function save(patch) {
+async function setCoin(coin) {
+  if (coin === props.card.coin) return
   error.value = ''
   try {
-    await putOwnCard(props.claim.task, patch)
+    await putOwnCard(props.claim.task, { coin })
     ed.changed()
   } catch (e) {
     error.value = e.message
-    throw e
   }
 }
-const setCoin = (c) => c !== props.card.coin && save({ coin: c }).catch(() => {})
 </script>
 
 <template>
   <div class="own vstack gap-1">
-    <div class="cap">💡 Своя картка — у каталозі такої нема · ціна попередня</div>
-    <InlineText :value="card.title" can placeholder="назва картки" :save="(title) => save({ title })" />
+    <div class="cap">💡 Своя картка — у каталозі такої нема<template v-if="!said"> · ціна попередня</template></div>
     <div class="d-flex flex-wrap align-items-center gap-1">
       <button v-for="c in OWN" :key="c" type="button" class="btn btn-sm chip" :class="card.coin === c ? 'btn-secondary' : 'btn-outline-secondary'"
               :disabled="said" :title="COIN_NAMES[c]" @click="setCoin(c)">{{ COINS[c] }}</button>
-      <span v-if="said" class="muted">ціну вже вирішує викладач — напиши йому в рядку нижче</span>
+      <span v-if="said" class="muted">ціну вже вирішує викладач: не згоден — допиши чому в поясненні нижче</span>
     </div>
     <div v-if="error" class="text-danger small">{{ error }}</div>
   </div>

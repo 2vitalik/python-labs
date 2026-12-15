@@ -12,10 +12,12 @@ import { TIPS } from '../taskTips.js'
 
 // «своя картка» (T443): what the catalog lacks, made and claimed in one go at `anchor` — its name, the sentence of what it
 // does in this game, its place in the catalog and a price by the law of time, the typical one here picked to start with.
-// Under the name — the catalog's cards like it: a click takes that card instead (`pick`, as the picker's own row).
-// `kinds` — what may stand at the anchor; `zoneOk(zone)` — the section's zones; `prefill` — an idea of /ideas it grows from
+// Under the name — the catalog's cards like it: in a picker (`take`) a click takes that card instead (`pick`, as the picker's
+// own row), elsewhere it opens the card on «Таски». `kinds` — what may stand at the anchor; `zoneOk(zone)` — the section's
+// zones; `prefill` — an idea of /ideas it grows from
 const props = defineProps({ kinds: { type: Array, default: () => ['mechanic', 'rule', 'element', 'field', 'level', 'game'] },
-                            anchor: { type: Object, default: () => ({}) }, zoneOk: { type: Function, default: () => true }, prefill: Object })
+                            anchor: { type: Object, default: () => ({}) }, zoneOk: { type: Function, default: () => true }, prefill: Object,
+                            take: Boolean })
 const emit = defineEmits(['done', 'cancel', 'pick'])
 const p = props.prefill || {}
 const OWN = ['wood', 'tin', 'bronze', 'silver', 'gold']
@@ -72,8 +74,12 @@ async function send() {
     <input v-model="form.title" class="form-control form-control-sm" maxlength="80" placeholder="Назва: що це за фішка">
     <div class="like">
       <template v-if="like.length">схожі в каталозі —
-        <button v-for="t in like" :key="t.slug" type="button" class="likecard" :title="`${t.description || t.title}\nКлік — узяти цю картку`"
-                @click="emit('pick', cardItem(t))">{{ COINS[t.coin] || '·' }} {{ t.title }}</button>
+        <template v-for="t in like" :key="t.slug">
+          <button v-if="take" type="button" class="likecard" :title="`${t.description || t.title}\nКлік — узяти цю картку`"
+                  @click="emit('pick', cardItem(t))">{{ COINS[t.coin] || '·' }} {{ t.title }}</button>
+          <RouterLink v-else :to="{ path: '/tasks', query: { q: t.title } }" target="_blank" class="likecard"
+                      :title="`${t.description || t.title}\nКлік — картка на «Тасках»`">{{ COINS[t.coin] || '·' }} {{ t.title }}</RouterLink>
+        </template>
       </template>
       <template v-else-if="form.title.trim().length >= 3">схожих у каталозі не видно</template>
       <template v-else>за назвою покажу схожі картки каталогу</template>
@@ -107,7 +113,8 @@ async function send() {
 .muted { font-size: .74rem; color: var(--bs-secondary-color); }
 /* one line whatever it holds: the form does not jump while the name is typed */
 .like { overflow: hidden; font-size: .74rem; color: var(--bs-secondary-color); text-overflow: ellipsis; white-space: nowrap; }
-.likecard { margin-left: .3rem; padding: 0 .3rem; border: 1px solid var(--bs-border-color); border-radius: .25rem; background: none; color: var(--bs-body-color); }
+.likecard { margin-left: .3rem; padding: 0 .3rem; border: 1px solid var(--bs-border-color); border-radius: .25rem; background: none; color: var(--bs-body-color);
+            text-decoration: none; }
 .likecard:hover { background: var(--bs-tertiary-bg); }
 .unset { color: var(--bs-secondary-color); }
 .chip { padding: .1rem .4rem; font-size: .8rem; }

@@ -4,6 +4,7 @@ import { computed } from 'vue'
 import Icon from '@core/components/Icon.vue'
 import InlineText from '@core/components/InlineText.vue'
 import { user } from '@core/user.js'
+import { putOwnCard } from '../api.js'
 import { askMark, asked, needsWhy, ownCard } from '../asked.js'
 import { kindOf, subzoneTitle, vocab, zoneOf } from '../catalog.js'
 import { useEd } from '../ed.js'
@@ -19,14 +20,16 @@ import Md from '@core/components/Md.vue'
 // a claim's panel (T270 §7): the card it claims — what it is, where it lives, its description — then by who looks:
 // the owner edits, moves or drops it, the teacher gives the verdict, anyone else reads the note, the link and the verdict;
 // the teacher editing a student's game (T282) is both — the owner's fields, then the verdict. A card «за запитом» (T319):
-// the student's sentence — what it does in this game — the owner changes it in place. An own card (T443): its name and
-// price under the head, its description is that sentence
+// the student's sentence — what it does in this game — the owner changes it in place. An own card (T443): the owner renames
+// it in the head, its price under it; its description is that sentence
 const props = defineProps({ claim: Object, linkFirst: Boolean })  // linkFirst — the owner's cursor starts in the link
 const emit = defineEmits(['close'])
 const ed = useEd()
 const info = computed(() => ed.info(props.claim.task))
 const ask = computed(() => asked(info.value) && props.claim.status !== 'accepted')
 const why = computed(() => !!props.claim.why || (ask.value && needsWhy(info.value)))
+const mineOwn = computed(() => ownCard(info.value) && ed.editable && !ed.teacher)
+const rename = (title) => putOwnCard(props.claim.task, { title }).then(() => ed.changed())
 const factor = computed(() => (repeatable(info.value) ? factorsOf(props.claim.task, info.value, ed.claims)[props.claim.id] ?? 1 : 1))
 const desc = computed(() => info.value?.description || (info.value?.parent && ed.info(info.value.parent)?.description) || '')
 const home = computed(() => {
@@ -40,15 +43,19 @@ const home = computed(() => {
     <div>
       <div class="d-flex align-items-baseline gap-2">
         <CardSign :task="info" class="align-self-center" />
-        <span class="fw-semibold">{{ info?.title || claim.task }}</span>
+        <InlineText v-if="mineOwn" :value="info.title" can required class="fw-semibold" :save="rename" />
+        <span v-else class="fw-semibold">{{ info?.title || claim.task }}</span>
         <CoinBadge :coin="info?.coin" :amount="info?.amount" :factor />
-        <RouterLink v-if="user?.status === 'admin'" :to="`/tasks?q=${claim.task}`" class="ms-auto small text-nowrap" title="картка в каталозі">
+        <RouterLink v-if="user?.status === 'admin' && ownCard(info)" to="/tasks/asks" class="ms-auto small text-nowrap" title="своя картка студента: ціна й «В каталог» — там">
+          <Icon name="open" /> запити
+        </RouterLink>
+        <RouterLink v-else-if="user?.status === 'admin'" :to="`/tasks?q=${claim.task}`" class="ms-auto small text-nowrap" title="картка в каталозі">
           <Icon name="open" /> каталог
         </RouterLink>
       </div>
       <div class="text-secondary small">{{ home }}</div>
     </div>
-    <OwnCardEdit v-if="ownCard(info) && ed.editable && !ed.teacher" :claim :card="info" />
+    <OwnCardEdit v-if="mineOwn" :claim :card="info" />
     <Md v-if="desc && desc !== claim.why" :text="desc" class="desc" />
     <div v-if="why" class="why">
       <div class="why-cap">Що це робить у грі<template v-if="ask"> · {{ askMark(info).text }}: {{ askMark(info).note }}</template></div>
