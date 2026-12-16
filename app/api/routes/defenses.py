@@ -7,6 +7,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel
 
 import defense_grade
+import defense_queue
 import defense_vocab as V
 import defenses
 import remark_ai
@@ -110,6 +111,7 @@ async def post_defense(data: NewIn, admin: User = Depends(admin_user)):
     d = Defense(student=owner.email, by=admin.email, started_at=now() if data.start else None, scale=V.SCALE, **patch)
     await d.insert()
     await record_new(d, actor=admin.email)
+    await defense_queue.link(d, admin.email)  # the student's turn in the queue, if one waits (T448)
     return defenses.defense(d, owner, [])
 
 
@@ -127,7 +129,7 @@ async def get_defense(id: PydanticObjectId, request: Request, user: User = Depen
         "remarks": [defenses.remark(r, who, repo) for r in remarks], "game": game.title if game else "",
         "others": [defenses.defense(o, owner, [], "agent") for o in await defenses.of_student(d.student, d.id)],
         "debts": [defenses.remark(r, who, repo) for r in await defenses.debts(d.student, d.id)],
-    }
+    } | ({"turn": await defense_queue.of_defense(d)} if who == "teacher" else {})  # the turn it started from (T448)
 
 
 @router.put("/{id}")
