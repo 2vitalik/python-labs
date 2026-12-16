@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Черга на захист #448 рев’ю</title>
+<meta name="claude:search" content="Сторінка-звіт про нову можливість навчального сайту: студенти записуються на захист лабораторних, обирають день і години, а викладач бачить чергу з іграми й оцінками, ставить порядок і починає захист з рядка. Схема кроків, таблиця «хто що бачить», знімки екранів студента й викладача, питання на вибір, перевірка й наступні кроки. Схоже на рев’ю реалізації задачі.">
+<style>
+/* style of the review series (taken from «Оцінка після захисту #441 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--easy:light-dark(#6fb592,#2f8a5c);--can:light-dark(#f8cb3e,#c9a227);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.lost{background:var(--code);color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.own{background:var(--is);color:var(--info)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.vc .st{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile b.sm{font-size:clamp(1.2rem,2.6vw,1.4rem);line-height:1.45}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-gr{--c:var(--mu)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.todo0 ol{margin:4px 0 0;padding-left:1.3em}
+.todo0 li{margin:2px 0}
+
+/* the flow: who does what, top to bottom */
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:22px}
+.steps>li{position:relative;display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 14px;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 14px 11px}
+.steps>li+li::before{content:"";position:absolute;left:3.4em;top:-21px;height:13px;border-left:2px solid var(--gr)}
+.steps>li+li::after{content:"";position:absolute;left:calc(3.4em - 5px);top:-9px;border-style:solid;border-width:7px 6px 0;border-color:var(--gr) transparent transparent}
+.steps .who{font:800 1rem/1.3 var(--fh);color:var(--c)}
+.steps .who small{display:block;font:600 .8rem/1.4 var(--fb);color:var(--mu)}
+.steps b{font-family:var(--fh)}
+.steps p{margin:2px 0 0;font-size:.92rem}
+.steps .row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.steps .tg{margin-top:6px;padding:4px 9px;border-radius:8px;background:var(--is);font-size:.86rem}
+@media (max-width:560px){.steps>li{grid-template-columns:minmax(0,1fr)}}
+
+/* who sees what */
+.wt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem;background:var(--sf);border:1px solid var(--ln);table-layout:fixed}
+.wt th,.wt td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:center;vertical-align:middle}
+.wt th{color:var(--mu);font-weight:600;font-size:.8rem;line-height:1.3}
+.wt th:first-child,.wt td:first-child{text-align:left;width:38%}
+.wt tr.aim td{background:var(--ws)}
+.wt .chip{font-size:12px;padding:0 7px}
+@media (max-width:480px){.wt{font-size:.84rem}.wt th,.wt td{padding:6px 3px}.wt th{font-size:.72rem}.wt th:first-child,.wt td:first-child{width:34%;padding-left:8px}}
+
+/* shots: one under another; phones may stand in pairs */
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+.shot figcaption b{color:var(--ink)}
+.crop{display:block}
+.crop img{width:100%;aspect-ratio:var(--ar);object-fit:cover;object-position:top}
+.zoom{display:block;overflow:hidden;aspect-ratio:var(--ar);border-radius:6px}
+.shot .zoom img{max-width:none;width:calc(100% * var(--k));margin:calc(-100% * var(--y0)) 0 0 calc(-100% * var(--x0));border-radius:0}
+.tall{max-height:var(--h,620px);overflow:auto;border-radius:6px;border:1px solid var(--ln)}
+.tall img{border-radius:0}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair .shot{margin:0}
+@media (max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+details.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 12px;margin-top:12px}
+details.box summary{cursor:pointer;font:700 .95rem var(--fh)}
+details.box .shot{border:0;padding:0}
+
+/* two limits, two colours: the strip as in the queue */
+.lanes{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 6px;margin-top:12px}
+.lanes h3{margin-bottom:2px}
+.lane{margin:12px 0 0}
+.lane>p{margin:0 0 4px;font:600 .88rem/1.4 var(--fm)}
+.axis,.trk,.cal{position:relative;margin:0 12px}
+.axis{height:1.3em;font:600 .72rem/1.3 var(--fm);color:var(--mu)}
+.axis span{position:absolute;left:var(--x);transform:translateX(-50%)}
+.trk{height:14px;border-radius:7px;background:var(--ln);overflow:hidden}
+.trk i{position:absolute;top:0;bottom:0;left:var(--a);right:calc(100% - var(--b));background:var(--c)}
+.trk i.fade{background:linear-gradient(90deg,var(--c) 80%,transparent)}
+.cal{height:calc(var(--rows) * 1.5em + 6px);font-size:.82rem}
+.cal span{position:absolute;left:var(--x);top:calc(var(--r) * 1.5em + 6px);padding-left:6px;border-left:2px solid var(--c);line-height:1.5em;white-space:nowrap}
+.cal span::before{content:"";position:absolute;left:-2px;bottom:100%;height:calc(var(--r) * 1.5em + 6px);border-left:2px solid var(--c)}
+.cal span.end{left:auto;right:0;padding:0 6px 0 0;border-left:0;border-right:2px solid var(--c)}
+.cal span.end::before{left:auto;right:-2px;border-left:0;border-right:2px solid var(--c)}
+.k-easy{--c:var(--easy)}
+.k-can{--c:var(--can)}
+.k-mu{--c:var(--gr)}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 0 4px;font-size:.87rem;color:var(--mu)}
+.key span::before{content:"";display:inline-block;width:22px;height:9px;border-radius:5px;margin-right:6px;vertical-align:1px;background:var(--c)}
+
+/* added on top, the plan list */
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem}
+.plan>li>i{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 1rem/2.2rem var(--fh);font-style:normal;text-align:center}
+.plan>li>div{padding-top:5px}
+.plan b{font:700 1rem/1.35 var(--fh)}
+.plan p{margin:3px 0 0}
+
+/* choices */
+.qcs{display:grid;gap:10px;margin-top:12px}
+.qc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--gr));border-radius:12px;padding:10px 14px 12px}
+.qc.first{--c:var(--ac)}
+.qc h3{font-size:1.02rem;margin:0}
+.qc h3 .chip{margin-left:6px;vertical-align:2px}
+.qc>p{margin:4px 0 0;font-size:.92rem}
+.opts{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.opts li{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:6px;padding:5px 9px;border-radius:8px;font-size:.92rem}
+.opts li>i{font-style:normal;font-weight:800;color:var(--mu)}
+.opts li.now{background:var(--code)}
+.opts li.rec{box-shadow:inset 0 0 0 2px var(--ac)}
+.opts .chip{margin-left:4px}
+.qc .none{color:var(--mu);font-size:.86rem;margin-top:6px}
+
+/* done / not checked */
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+ul.note{padding-left:1.2em}
+ul.note li{margin:3px 0}
+.next{margin:10px 0 0;padding-left:1.4em;font-size:.95rem}
+.next li{margin:5px 0}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · захисти · T448 · 16.12.2026</span>
+<h1>Черга на захист: студент обирає день, ти ставиш порядок</h1>
+<p class="sub">Запит у ніч на 16.12: запис на захист, який бачать і студенти, і викладач, а оцінка «на що йду» — лише тобі.</p>
+<nav><a href="#flow">Як це ходить</a><a href="#who">Хто що бачить</a><a href="#student">Очима студента</a><a href="#teacher">Очима викладача</a><a href="#extra">Понад запит</a><a href="#choices">Вибори</a><a href="#check">Перевірка</a><a href="#next">Що далі</a></nav>
+
+<div class="vc">
+<b>Запис на захист працює від початку до кінця</b>
+<p>Ти додаєш дні, студент обирає один і каже, коли може. Чергу бачать усі. Ти бачиш її з іграми, монетками й орієнтовною оцінкою, ставиш порядок і час і починаєш захист просто з рядка. На яку оцінку йде студент, бачать лише власник запису й ти.</p>
+<p class="st"><span class="chip ok">закомічено: бекенд і фронт</span><span class="chip">без push</span><span class="chip fix">на сервері нічого</span></p>
+</div>
+<ul class="tiles">
+<li class="tile k-ok"><b>74 / 74</b><span>смоук черги на копії HEAD</span></li>
+<li class="tile k-ok"><b class="sm">42 · 10 · 27</b><span>смоуки захисту, плану й оцінки — зелені</span></li>
+<li class="tile k-info"><b>5 · 7</b><span>днів і записів тестових студентів у дев-базі</span></li>
+<li class="tile k-gr"><b>17</b><span>знімків зі стенда: 8 студента, 9 викладача</span></li>
+<li class="tile k-fix wide"><b>6</b><span>питань у T450; мовчання = «a»</span></li>
+</ul>
+<div class="todo0"><b>Чекає тебе</b>
+<ol>
+<li>Подивитись у деві: <code>http://localhost:5030/defenses</code>.</li>
+<li>Деплой: бекенд із перезапуском API і фронт — разом із T441, T443 і T449.</li>
+<li>Додати на сервері дні 17–19.12. Доки днів нема, студенти бачать «Днів для захисту поки нема».</li>
+<li>Відповісти на <a href="#choices">T450</a>, насамперед на Q1: чи писати студентові в Telegram про «≈ час».</li>
+</ol>
+</div>
+
+<h2 id="flow">Як це ходить</h2>
+<p class="sub">П’ять кроків, від нового дня до кінця захисту. Усе на одній сторінці <code>/defenses</code>: пункт меню «Захисти» тепер бачать і студенти.</p>
+<ol class="steps">
+<li style="--c:var(--ac)"><span class="who">Ти<small>крок 1</small></span><div><b>«＋ День»</b><p>Дата, орієнтовні години (можна без них) і текст студентам своїми словами. День має один із чотирьох станів:</p>
+<div class="row"><span class="chip">звичайний</span><span class="chip lost">у крайньому разі</span><span class="chip">набір закрито</span><span class="chip">прихований</span></div></div></li>
+<li style="--c:var(--info)"><span class="who">Студент<small>крок 2</small></span><div><b>«Записатись»</b><p>Обирає один день і відповідає на три питання годинами: «Можу з», «Добре б закінчити до», «Найпізніше до». Нотатку бачать усі, оцінку «на що йду» — лише ти.</p>
+<p class="tg"><b>Telegram тобі:</b> новий запис, зміна дня чи часу, скасування. Оцінки в рядку нема.</p></div></li>
+<li style="--c:var(--ok)"><span class="who">Усі<small>крок 3</small></span><div><b>Черга за днями</b><p>Хто, смужка часу, нотатка, «≈ 18:30» і «зараз захищається». Свій запис студент бачить угорі з місцем у черзі.</p></div></li>
+<li style="--c:var(--ac)"><span class="who">Ти<small>крок 4</small></span><div><b>Порядок і час</b><p>Перетягуєш рядки, ставиш «≈ час», переносиш на інший день, прибираєш із черги, натискаєш «Почати захист».</p>
+<p class="tg"><b>Telegram студентові:</b> лише коли запис перенесено на інший день або прибрано з черги.</p></div></li>
+<li style="--c:var(--warn)"><span class="who">Сторінка захисту<small>крок 5</small></span><div><b>Рядок «Запис»</b><p>До котрої студент може, на що йде, нотатка. Після «Завершити» запис вибуває з черги.</p></div></li>
+</ol>
+<p class="note">Захист, початий звичайним пошуком, теж забирає запис студента з черги. Ніч до 06:00 належить попередньому дню: о другій ночі четвергова черга ще «сьогодні».</p>
+
+<h2 id="who">Хто що бачить</h2>
+<p class="sub">Вирішує сервер: чого читачеві не можна, того немає у відповіді API, а не просто на екрані.</p>
+<table class="wt">
+<thead><tr><th>Що</th><th>Власник запису</th><th>Інші студенти</th><th>Ти</th><th>Агент з токеном</th></tr></thead>
+<tbody>
+<tr><td>День і години (смужка)</td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td></tr>
+<tr><td>Нотатка</td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td></tr>
+<tr><td>Місце в черзі й «≈ час»</td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td></tr>
+<tr class="aim"><td><b>На яку оцінку йде</b></td><td><span class="chip own">свою</span></td><td><span class="chip lost">ні</span></td><td><span class="chip ok">так</span></td><td><span class="chip lost">ні</span></td></tr>
+<tr><td>Гра · монетки · оцінка · дедлайни</td><td><span class="chip lost">ні</span></td><td><span class="chip lost">ні</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так</span></td></tr>
+<tr><td>Уже захистились</td><td><span class="chip lost">ні</span></td><td><span class="chip lost">ні</span></td><td><span class="chip ok">так</span></td><td><span class="chip ok">так*</span></td></tr>
+</tbody>
+</table>
+<ul class="note">
+<li>Прихованих і минулих днів студенти не бачать. Свій день студент бачить завжди, навіть коли той минув чи схований, і тоді отримує «обери інший».</li>
+<li>Студента іншого потоку однокурсники бачать рядком «Студент іншого потоку»: з часом, нотаткою й місцем, але без імені. Так само працюють решта списків сайту (<a href="#choices">Q4</a>).</li>
+<li>Записів тестових студентів справжні студенти не бачать.</li>
+<li>* «Уже захистились» агент бачить не в черзі, а в наявному списку захистів, як і раніше (<code>routes/defenses.py</code>).</li>
+</ul>
+
+<h2 id="student">Очима студента</h2>
+<p class="sub">Імена на знімках вигадані: це тестові студенти стенда. Знято вночі 16.12, тому «сьогодні» там — вівторок 15-го. Частину знімків обрізано до головного: клік відкриває цілий.</p>
+<figure class="shot"><a class="crop" href="img/s1-first.png" style="--ar:844/735"><img src="img/s1-first.png" alt="Сторінка «Захисти» до запису: картки днів, кнопка «Записатись», під формою черга" width="844" height="1490"></a><figcaption><b>s1 · Ще не записано.</b> Форма відкрита одразу, під нею черга. День — карткою: дата, орієнтовні години, твій текст, «у черзі: N». Субота сіра — «у крайньому разі». Біля «Записатись» видно, чого бракує: «ще: день · з котрої години · до котрої».</figcaption></figure>
+<figure class="shot"><img src="img/s2-hard.png" alt="Обрано суботу: картка червона, блок «Зверни увагу» з текстом дня" width="812" height="905" loading="lazy"><figcaption><b>s2 · Обрано день «у крайньому разі».</b> Картка червоніє, під нею «Зверни увагу» твоїми словами з опису дня і «Записатись можна — на свій ризик». Тут же готові відповіді «будь-коли», «байдуже», «скільки треба», приклади до нотатки й окремий блок «На яку оцінку йдеш — бачить лише викладач».</figcaption></figure>
+<figure class="shot"><img src="img/s3-filled.png" alt="Години заповнено: рядок «Разом» показує смужку, як у черзі" width="812" height="948" loading="lazy"><figcaption><b>s3 · Години заповнено.</b> Одна вісь годин на всі питання, клік на кожне. Рядок «Разом — так тебе видно в черзі» малює ту саму смужку, що стоятиме в черзі, і пише підсумок словами.</figcaption></figure>
+
+<div class="lanes">
+<h3>«Добре б до» і «найпізніше до» — два різні значення</h3>
+<p class="sub">Їх розведено підписами й кольором. Та сама смужка стоїть і у формі, і в черзі.</p>
+<div class="key"><span class="k-easy">зручно</span><span class="k-can">ще можу, але вже важче</span><span class="k-mu">поза годинами студента</span></div>
+<div class="lane">
+<p>з 18:00 · добре б до 21:00 · найпізніше до 23:00</p>
+<div class="axis"><span style="--x:0%">16</span><span style="--x:16.67%">18</span><span style="--x:33.33%">20</span><span style="--x:50%">22</span><span style="--x:66.67%">00</span><span style="--x:83.33%">02</span><span style="--x:100%">04</span></div>
+<div class="trk"><i class="k-easy" style="--a:16.67%;--b:41.67%"></i><i class="k-can" style="--a:41.67%;--b:58.33%"></i></div>
+<div class="cal" style="--rows:3"><span class="k-can" style="--x:58.33%;--r:0">найпізніше до 23</span><span class="k-easy" style="--x:41.67%;--r:1">добре б до 21</span><span class="k-mu" style="--x:16.67%;--r:2">можу з 18</span></div>
+</div>
+<div class="lane">
+<p>з 19:00 · краще з 20:00 · скільки треба</p>
+<div class="axis"><span style="--x:0%">16</span><span style="--x:16.67%">18</span><span style="--x:33.33%">20</span><span style="--x:50%">22</span><span style="--x:66.67%">00</span><span style="--x:83.33%">02</span><span style="--x:100%">04</span></div>
+<div class="trk"><i class="k-can" style="--a:25%;--b:33.33%"></i><i class="k-easy fade" style="--a:33.33%;--b:100%"></i></div>
+<div class="cal" style="--rows:2"><span class="k-easy" style="--x:33.33%;--r:0">краще з 20</span><span class="k-can" style="--x:25%;--r:1">можу з 19</span><span class="k-easy end" style="--r:0">скільки треба</span></div>
+</div>
+<p class="note">Зелене тягнеться до «добре б до», жовте — далі, до «найпізніше». Четверте питання «Краще почати о» (за посиланням «＋ краще почати пізніше») дає жовте спереду. «Скільки треба» тягне смужку до кінця шкали.</p>
+</div>
+
+<figure class="shot"><div class="tall" style="--h:640px"><img src="img/s4-signed.png" alt="Записано: «Твій запис» угорі, свій рядок у черзі позначено «ти»" width="844" height="1496" loading="lazy"></div><figcaption><b>s4 · Записано.</b> Угорі «Твій запис»: день, місце в черзі, «орієнтовний час з’явиться тут, коли викладач його назве», години, нотатка й оцінка з підписом «бачить лише викладач». Поруч «Змінити» й кошик. У черзі свій рядок підсвічено й позначено «ти» (прокрути в рамці).</figcaption></figure>
+<figure class="shot"><a class="crop" href="img/s5-live-for-others.png" style="--ar:844/915"><img src="img/s5-live-for-others.png" alt="Перший у четвер зараз захищається: рядок зелений" width="844" height="1515" loading="lazy"></a><figcaption><b>s5 · Хтось зараз захищається.</b> Так це бачать ті, хто чекає: перший рядок четверга зелений, «зараз захищається · з 03:05».</figcaption></figure>
+<div class="pair">
+<figure class="shot"><div class="tall" style="--h:640px"><img src="img/s6-phone.png" alt="Телефон: свій запис і черга" width="402" height="1935" loading="lazy"></div><figcaption><b>s6 · Телефон, 390 px.</b> Свій запис угорі, смужка під іменем на всю ширину (прокрути в рамці).</figcaption></figure>
+<figure class="shot"><div class="tall" style="--h:640px"><img src="img/s7-phone-form.png" alt="Телефон: форма «Змінити запис»" width="370" height="1531" loading="lazy"></div><figcaption><b>s7 · «Змінити запис» на телефоні.</b> Клітинки годин переносяться рядками, готові відповіді стоять окремо.</figcaption></figure>
+</div>
+<details class="box"><summary>s8 · Темна тема</summary>
+<figure class="shot"><img src="img/s8-dark.png" alt="Сторінка студента в темній темі" width="844" height="1465" loading="lazy"><figcaption>Ті самі зелене й жовте, приглушені; «ти» й «сьогодні» лишаються помітними.</figcaption></figure>
+</details>
+
+<h2 id="teacher">Очима викладача</h2>
+<p class="sub">Та сама сторінка: черга над наявними списками. Під кожним рядком — те, що студентам не приходить.</p>
+<figure class="shot"><div class="tall" style="--h:700px"><img src="img/t1-teacher.png" alt="Сторінка викладача: черга з іграми й оцінками, прихований день, «Уже захистились»" width="844" height="2215" loading="lazy"></div><figcaption><b>t1 · Сторінка цілком.</b> Угорі «Почати захист» і «＋ День». Під рядком студента: гра («чекають слова»), монетки, оцінка «за заявленим · перевірено», мінус за дедлайни, «Йде на», «Уже має» — попередня оцінка. Прихований понеділок 21-го позначено «студенти не бачать». Унизу — «Уже захистились» (прокрути в рамці).</figcaption></figure>
+<figure class="shot"><a class="zoom" style="--ar:1020/410;--k:1.2549;--x0:0.2255;--y0:0.0588" href="img/t2-at.png"><img src="img/t2-at.png" alt="Віконце «≈ час»: півгодини, години студента зеленим" width="1280" height="1000" loading="lazy"></a><figcaption><b>t2 · «≈ час».</b> Віконце з півгодинами; зеленим — коли студент може (тут 18:00–22:00). Підпис нагадує: «Орієнтовний час — бачать і студент». Час поза годинами студента стає помаранчевим (за звітом; на знімку не видно).</figcaption></figure>
+<figure class="shot"><a class="zoom" style="--ar:820/515;--k:1.5610;--x0:0.2805;--y0:0.0732" href="img/t3-menu.png"><img src="img/t3-menu.png" alt="Меню рядка: вище, нижче, перенести на інший день, прибрати з черги" width="1280" height="1000" loading="lazy"></a><figcaption><b>t3 · Меню рядка «⋯».</b> «Вище», «Нижче», «Перенести на» інший день (стан дня видно поруч) і «Прибрати з черги».</figcaption></figure>
+<figure class="shot"><a class="zoom" style="--ar:820/435;--k:1.5610;--x0:0.2805;--y0:0.0732" href="img/t4-day.png"><img src="img/t4-day.png" alt="Форма нового дня: дата, години, текст студентам, чотири стани" width="1280" height="1000" loading="lazy"></a><figcaption><b>t4 · Новий день.</b> Швидкі дати і календар, «орієнтовно з … до …» («—» — не вказано), текст студентам, чотири стани з поясненням кожного.</figcaption></figure>
+<figure class="shot"><a class="zoom" style="--ar:820/483;--k:1.5610;--x0:0.2805;--y0:0.1366" href="img/t5-drag.png"><img src="img/t5-drag.png" alt="Рядок перетягують на останнє місце: синя лінія під третім рядком" width="1280" height="1000" loading="lazy"></a><figcaption><b>t5 · Перетягування.</b> Рядок, який тягнуть, блідне, а синя лінія показує, куди він стане. Порядок зберігається, щойно його відпустити.</figcaption></figure>
+<figure class="shot"><a class="zoom" style="--ar:820/752;--k:1.5610;--x0:0.2805;--y0:0.0732" href="img/t6-live.png"><img src="img/t6-live.png" alt="Захист почато з черги: «Тривають» угорі, рядок зелений, кнопка «Відкрити захист»" width="1280" height="1000" loading="lazy"></a><figcaption><b>t6 · Захист почато з рядка.</b> Угорі з’явилось «Тривають», рядок у черзі зелений, «зараз захищається · з 03:05», а кнопка тепер «Відкрити захист».</figcaption></figure>
+<figure class="shot"><a class="zoom" style="--ar:820/302;--k:1.5610;--x0:0.2805;--y0:0.0732" href="img/t7-desk.png"><img src="img/t7-desk.png" alt="Сторінка захисту: рядок «Запис» з годинами, оцінкою й нотаткою" width="1280" height="1000" loading="lazy"></a><figcaption><b>t7 · Сторінка захисту.</b> Рядок «Запис»: день, години («найпізніше до 23:00» жирним), «≈ 18:30», «йде на» із замком і нотатка. Під час розмови не треба вертатись у чергу. Решту сторінки тієї ж ночі оновлено в T449.</figcaption></figure>
+<p class="note">На знімках нема блоку «Заплановано» і дня, що минув без захисту. За звітом такі дні стоять угорі, з назвою дня помаранчевим.</p>
+<details class="box"><summary>t8 · Телефон викладача</summary>
+<figure class="shot"><div class="tall" style="--h:700px"><img src="img/t8-phone.png" alt="Сторінка викладача на телефоні" width="402" height="3527" loading="lazy"></div><figcaption>Усе стовпчиком: смужка під іменем, гра й монетки нижче, «Почати захист» — під ними.</figcaption></figure>
+</details>
+<details class="box"><summary>t9 · Темна тема викладача</summary>
+<figure class="shot"><div class="tall" style="--h:700px"><img src="img/t9-dark.png" alt="Сторінка викладача в темній темі" width="844" height="2215" loading="lazy"></div></figure>
+</details>
+
+<h2 id="extra">Що додано понад запит</h2>
+<p class="sub">Те, у чому план був упевнений. Чого без твого слова не роблено — у <a href="#choices">виборах</a>.</p>
+<ol class="plan">
+<li><i>1</i><div><b>Порядок і орієнтовний час ставиш ти</b><p>Рядок перетягнуто, дописано «≈ 21:00» — і студент бачить своє місце й час. Захисти 14–15.12 тривали по 2–4 години, тож черга без часу студентові мало що каже.</p></div></li>
+<li><i>2</i><div><b>«Зараз захищається»</b><p>Видно тим, хто чекає (s5), — тож зрозуміло, що черга рушила.</p></div></li>
+<li><i>3</i><div><b>День минув, а захисту не було</b><p>Студентові — «обери інший день», у тебе такі записи стоять окремо, а перенести на інший день можна кліком. Ніч після дня рахується цим самим днем до 06:00.</p></div></li>
+<li><i>4</i><div><b>Запис — на сторінці захисту</b><p>До котрої студент може, на що йде, нотатка (t7): під час розмови не треба вертатись у чергу.</p></div></li>
+<li><i>5</i><div><b>Рядки в Telegram</b><p>Тобі — про новий запис, зміну дня чи часу, скасування (вид <code>defense</code> уже був). Студентові — лише коли запис перенесено на інший день або прибрано з черги.</p></div></li>
+</ol>
+
+<h2 id="choices">Вибори — T450</h2>
+<p class="sub">У коді зараз скрізь «a»; мовчання = «a». Відповідати можна в чаті або в тікеті <code>.dev/defense/.t/T450-Q--defense-queue-choices.md</code>.</p>
+<div class="qcs">
+<div class="qc first"><h3>Q1 · Що студент чує в Telegram<span class="chip hot">насамперед</span></h3>
+<p>Зараз рядок приходить, лише коли запис перенесено на інший день або прибрано з черги. Про «≈ 21:00» і своє місце студент дізнається на сайті.</p>
+<ul class="opts">
+<li class="now"><i>a</i><span>так і лишити <span class="chip">зараз у коді</span></span></li>
+<li class="rec"><i>b</i><span>ще й рядок, коли «≈ час» поставлено або змінено <span class="chip">XS</span><span class="chip hot">рекомендую</span></span></li>
+<li><i>c</i><span>b і ще «твоя черга наступна», коли попередній захист завершено <span class="chip">S</span></span></li>
+</ul>
+<p class="none">Чому «b»: без цього студентові треба самому заходити й перевіряти.</p></div>
+
+<div class="qc"><h3>Q2 · Запит у чаті, а запису на сайті нема</h3>
+<p>Зараз записатись може лише сам студент. Почати захист без запису ти можеш, як і раніше, — пошуком.</p>
+<ul class="opts">
+<li class="now"><i>a</i><span>хай записується сам <span class="chip">зараз у коді</span></span></li>
+<li><i>b</i><span>кнопка «＋ студент» у дні черги: пошук, далі ті самі години <span class="chip">S</span></span></li>
+</ul>
+<p class="none">Рекомендації в тікеті нема.</p></div>
+
+<div class="qc"><h3>Q3 · Запис після захисту</h3>
+<p>Запис після захисту доступний: кнопка є, але форма сама не відкривається. Це для тих, хто хоче підняти оцінку.</p>
+<ul class="opts">
+<li class="now rec"><i>a</i><span>можна записатись знову <span class="chip">зараз у коді</span><span class="chip hot">рекомендую</span></span></li>
+<li><i>b</i><span>не можна, коли оцінка остаточна</span></li>
+<li><i>c</i><span>не можна нікому, повторний захист призначаєш ти</span></li>
+</ul>
+<p class="none">Чому «a»: оцінка, що «може зрости», саме цього й потребує.</p></div>
+
+<div class="qc"><h3>Q4 · Студенти різних потоків</h3>
+<p>Списки сайту показують студентові лише свій потік. У черзі інший потік видно рядком «Студент іншого потоку» — з часом, нотаткою й місцем, але без імені.</p>
+<ul class="opts">
+<li class="now rec"><i>a</i><span>так і лишити <span class="chip">зараз у коді</span><span class="chip hot">рекомендую</span></span></li>
+<li><i>b</i><span>у черзі показувати імена всіх</span></li>
+</ul>
+<p class="none">Чому «a»: те саме правило, що в решті списків.</p></div>
+
+<div class="qc"><h3>Q5 · Де студент дізнається про запис</h3>
+<p>Зараз — пункт меню «Захисти» і посилання на сторінці «Гра» в того, хто обрав онлайн-захист.</p>
+<ul class="opts">
+<li class="now"><i>a</i><span>цього досить, решту скажеш оголошенням <span class="chip">зараз у коді</span></span></li>
+<li><i>b</i><span>ще рядок на «Здачі»; текст покажу до правки <span class="chip">XS</span></span></li>
+</ul>
+<p class="none">Рекомендації в тікеті нема.</p></div>
+
+<div class="qc"><h3>Q6 · Черга текстом у чат</h3>
+<p>Щоб надіслати групі: «чт 17.12: 1. … ≈ 18:30, 2. …».</p>
+<ul class="opts">
+<li class="now"><i>a</i><span>не треба, є сторінка <span class="chip">зараз у коді</span></span></li>
+<li><i>b</i><span>кнопка «скопіювати чергу» в дні <span class="chip">XS</span></span></li>
+</ul>
+<p class="none">Рекомендації в тікеті нема.</p></div>
+</div>
+
+<h2 id="check">Як перевірено</h2>
+<ul class="kept">
+<li><div><code>smoke_defense_queue</code></div> <b>74 / 74</b><span>на копії HEAD</span></li>
+<li><div><code>smoke_defense</code> · <code>smoke_defense_plan</code> · <code>smoke_defense_grade</code></div> <b>42 · 10 · 27</b><span>старе поводження захисту не змінилось; усі зелені</span></li>
+<li>збірка фронту <b>✓</b><span>проходить</span></li>
+<li>стенд, справжні кліки в браузері <b>✓</b><span>запис, зміна, день «у крайньому разі»; «≈ час», «вище», перетягування мишкою, перенесення на інший день, новий день, правка й видалення дня, прибирання з черги, скасування свого запису; «Почати захист» з рядка і пошуком, «Завершити» — запис вибув. Помилок у консолі нема.</span></li>
+<li>приватність — відповіддю сервера <b>✓</b><span>тестовому студентові прийшло вісім записів: оцінка «на що йду» лише у власному, викладацьких полів нема, прихованих днів нема. Справжній студент тестових записів не бачить.</span></li>
+</ul>
+<h3 style="margin-top:18px">Чого не перевірено</h3>
+<ul class="nc">
+<li><b>Telegram наживо.</b> Дев-сайт студентам не пише; рядки викладачеві перевірено лише смоуком.</li>
+<li><b>Windows і справжній телефон.</b> Лише вікно 390 px.</li>
+<li><b>Сервер.</b> Нічого не відправлено.</li>
+</ul>
+
+<h2 id="next">Що далі</h2>
+<ol class="next">
+<li>Подивитись чергу в деві: <code>http://localhost:5030/defenses</code>. Там уже є дні 15, 17, 18, 19 і прихований 21 грудня та сім записів тестових студентів; тексти днів вигадані.</li>
+<li>Відповісти на <a href="#choices">T450</a>, насамперед Q1.</li>
+<li>Деплой: бекенд із перезапуском API і фронт.</li>
+<li>Додати на сервері дні 17–19.12 — інакше студенти бачать «Днів для захисту поки нема».</li>
+<li>Після першого справжнього запису — глянути, чи дійшов рядок у Telegram: наживо це не перевірено.</li>
+</ol>
+
+<p class="foot">Коміти: <code>994d2f69</code> — бекенд, <code>9f2ee461</code> — фронт, далі дві дрібні правки; без push. Звіт — <code>.dev/defense/.t/T448--defense-queue/report.md</code>, план і рішення — <code>plan.md</code> там само; демо-дані — <code>.dev/.drafts/T448/stand/seed.py</code>. Поруч сусідня сесія переробляла сторінку одного захисту (T449): у спільних файлах закомічено лише рядки черги. Знімки — стенд, тестові студенти.</p>
+</div>
+</body>
+</html>

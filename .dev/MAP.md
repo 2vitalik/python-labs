@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T448** · тікетів: 447 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T451** · тікетів: 450 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -455,3 +455,6 @@
 | tasks | [T445](tasks/.t/T445-C--asks-verdicts.md) | 🔆 | asks-verdicts | Запити: вердикти по картках — коло T388 на сервері 15.12 | 🟢 🟩 |
 | tasks | [T446](tasks/.t/T446-Q--asks-ideas-choices.md) | ❓ | asks-ideas-choices | Запити й ідеї — вибори після звіту T442 | 🔴 🟩 |
 | tasks | [T447](tasks/.t/T447-Q--own-cards-choices.md) | ❓ | own-cards-choices | Свої картки — вибори: золото, видимість, ціна, ліміт, оголошення, старі ідеї | 🔴 🟩 |
+| defense | [T448](defense/.t/T448--defense-queue/plan.md) | ⚙️ | defense-queue | Черга на захист: дні, запис студентів, черга викладача — план | 🟢 🟩 |
+| defense | [T449](defense/.t/T449--defense-desk-v2/plan.md) | ⚙️ | defense-desk-v2 | Сторінка захисту: проміжні градації, нові поля, позначки нового й «тоді не було» — план | 🟢 🟩 |
+| defense | [T450](defense/.t/T450-Q--defense-queue-choices.md) | ❓ | defense-queue-choices | Черга на захист — вибори | 🔴 ⬜ |
