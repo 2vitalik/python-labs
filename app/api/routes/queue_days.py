@@ -6,8 +6,10 @@ from beanie import PydanticObjectId
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from pydantic import BaseModel
 
+import defense_patch
 import defense_queue as Q
 import defense_vocab as V
+import defenses
 from bot import defense_alerts
 from core.deps import admin_user
 from core.models.history import record, record_delete, record_new
@@ -151,13 +153,14 @@ async def delete_turn(id: PydanticObjectId, tasks: BackgroundTasks, admin: User 
 @router.post("/turns/{id}/start")
 async def start(id: PydanticObjectId, admin: User = Depends(admin_user)):
     """The student's defense not ended yet goes on — started now if it waited in the plan; none — a new one, as «Почати»."""
-    turn, d = await turn_of(id)
-    d = d or await Defense.find({"student": turn.student, "ended_at": None}).sort("-created_at").first_or_none()
-    if d and not d.started_at:
-        await record(d, {"started_at": now()}, actor=admin.email)
-    if not d:
-        d = Defense(student=turn.student, by=admin.email, started_at=now(), scale=V.SCALE)
-        await d.insert()
-        await record_new(d, actor=admin.email)
-    await Q.link(d, admin.email, turn)
+    async with defenses.saving:  # a second click waits and finds the defense of the first
+        turn, d = await turn_of(id)
+        d = d or await Defense.find({"student": turn.student, "ended_at": None}).sort("-created_at").first_or_none()
+        if d and not d.started_at:
+            await record(d, defense_patch.merged(d, {"started_at": now()}), actor=admin.email)
+        if not d:
+            d = Defense(student=turn.student, by=admin.email, started_at=now(), scale=V.SCALE)
+            await d.insert()
+            await record_new(d, actor=admin.email)
+        await Q.link(d, admin.email, turn)
     return {"defense": str(d.id)}
