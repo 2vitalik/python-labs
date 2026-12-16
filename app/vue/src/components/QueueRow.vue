@@ -54,6 +54,9 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
 .qrow.live { border-color: var(--bs-success-border-subtle); background: color-mix(in srgb, var(--bs-success-bg-subtle) 60%, var(--bs-body-bg)); }
 .qrow.flash { --flash-bg: color-mix(in srgb, var(--bs-warning-bg-subtle) 60%, var(--bs-body-bg)); animation: card-flash 2.5s ease-out; }
 .qrow[draggable=true] { cursor: grabbing; }
+/* where it lands: a line in the gap — the teacher's zone would cover the shared inset one */
+.qrow.drop-before { box-shadow: 0 -4px 0 -1px var(--bs-primary); }
+.qrow.drop-after { box-shadow: 0 4px 0 -1px var(--bs-primary); }
 .qtop { display: grid; grid-template-columns: var(--q-cols); column-gap: var(--q-gap); row-gap: .1rem; align-items: center; }
 .qlead { grid-area: 1 / 1; display: flex; align-items: center; gap: .1rem; font-size: .85rem; font-weight: 600; color: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
 .qgrip { cursor: grab; opacity: .55; }
