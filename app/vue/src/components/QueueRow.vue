@@ -3,6 +3,7 @@ import { onBeforeUnmount, reactive, ref, watch } from 'vue'
 
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
+import { lookAs } from '@core/user.js'
 import { clock } from '../defense.js'
 import { timeWords } from '../queue.js'
 import QueueAt from './QueueAt.vue'
@@ -12,10 +13,12 @@ import QueueStrip from './QueueStrip.vue'
 
 // a turn in the queue (T448): who, when they can — the strip on the day's scale and its words — the note, and the
 // teacher's «≈». The teacher also gets the student in short, «Почати захист» and «⋯». The columns come from QueueDay
-// (--q-cols), the ruler stands in the same grid. A row is taken by its grip or its empty ground: the text stays selectable
+// (--q-cols), the ruler stands in the same grid. A row is taken by its grip or its empty ground: the text stays selectable.
+// To the teacher the student is a link to their game, and the eye shows this very page as that student has it
 const props = defineProps({ t: Object, n: Number, axis: Object, day: Object, teacher: Boolean, days: Array, today: String, busy: Boolean, last: Boolean })
 const emit = defineEmits(['start', 'at', 'move', 'up', 'down', 'remove', 'hold'])
 const BLANK = '.qrow, .qtop, .qlead, .qgrip, .qgrip *, .qstrip, .qstrip *, .qgame, .qblocks'
+const game = props.teacher ? { href: `/students/${props.t.student.nick}`, target: '_blank', title: 'Гра студента в сусідній вкладці', draggable: false } : {}
 const grab = ref(false)
 const down = (e) => (grab.value = props.teacher && e.button === 0 && e.target.matches(BLANK))
 const holds = reactive({ at: false, menu: false })
@@ -28,9 +31,9 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
        @pointerdown="down" @pointerup="grab = false" @dragend="grab = false">
     <div class="qtop">
       <span class="qlead"><Icon v-if="teacher" name="grip" class="qgrip" />{{ n }}</span>
-      <Avatar :user="t.student" :size="28" class="qav" draggable="false" />
+      <component :is="teacher ? 'a' : 'span'" v-bind="game" class="qav" :tabindex="teacher ? -1 : undefined"><Avatar :user="t.student" :size="28" draggable="false" /></component>
       <span class="qwho">
-        <b class="qname">{{ t.student.name }}</b><span v-if="t.mine" class="qyou">ти</span>
+        <component :is="teacher ? 'a' : 'b'" v-bind="game" class="qname">{{ t.student.name }}</component><span v-if="t.mine" class="qyou">ти</span>
         <span class="qgroup">{{ t.student.group }}</span>
       </span>
       <QueueStrip :t :axis class="qline" />
@@ -44,6 +47,8 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
     <QueueGame v-if="teacher" :t>
       <RouterLink v-if="t.live" :to="`/defenses/${t.defense}`" class="btn btn-sm btn-outline-success"><Icon name="goto" /> Відкрити захист</RouterLink>
       <button v-else type="button" class="btn btn-sm btn-add" :disabled="busy" @click="emit('start')"><Icon name="play" /> Почати захист</button>
+      <button type="button" class="btn btn-sm btn-outline-secondary" :title="`Черга очима студента${t.student.test ? '' : ' — лише перегляд'}. Назад — «Повернутись» угорі`"
+              @click="lookAs(t.student.nick, '/defenses', '/defenses')"><Icon name="eye" /> Очима студента</button>
     </QueueGame>
   </div>
 </template>
@@ -61,8 +66,10 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
 .qlead { grid-area: 1 / 1; display: flex; align-items: center; gap: .1rem; font-size: .85rem; font-weight: 600; color: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
 .qgrip { cursor: grab; opacity: .55; }
 .qgrip:hover { opacity: 1; }
-.qav { grid-area: 1 / 2; }
+.qav { grid-area: 1 / 2; display: flex; text-decoration: none; }
 .qwho { grid-area: 1 / 3 / 3; min-width: 0; line-height: 1.2; overflow-wrap: anywhere; }
+.qname { color: inherit; font-weight: 700; text-decoration: none; }
+a.qname:hover, .qav:hover + .qwho a.qname { text-decoration: underline; }
 .qyou { margin-left: .35rem; padding: 0 .35rem; border-radius: .6rem; background: var(--bs-primary); color: var(--bs-white); font-size: .68rem; font-weight: 600; vertical-align: .1em; }
 .qgroup { display: block; font-size: .75rem; color: var(--bs-secondary-color); }
 .other .qname { font-weight: 400; color: var(--bs-secondary-color); }

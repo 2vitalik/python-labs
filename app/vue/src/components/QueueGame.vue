@@ -63,12 +63,12 @@ const num = (v) => (v === null || v === undefined ? '—' : gradeText(v))
 .qnone { font-weight: 400; color: var(--bs-secondary-color); }
 .qw { font-size: .7rem; color: var(--bs-secondary-color); white-space: nowrap; }
 .qwait { font-weight: 600; color: var(--bs-warning-text-emphasis); }
-.qgo { grid-area: 1 / 2 / 4; align-self: center; }
+.qgo { grid-area: 1 / 2 / 4; align-self: center; display: flex; flex-direction: column; gap: .3rem; }
 .qaim { display: flex; align-items: baseline; gap: .35rem; margin-top: .3rem; }
 .qlock { margin-right: .2rem; }
 .qaimtext { white-space: pre-line; }
 @media (max-width: 575px) {
   .qgame { grid-template-columns: minmax(0, 1fr); }
-  .qgo { grid-area: auto; justify-self: start; margin-top: .4rem; }
+  .qgo { grid-area: auto; flex-flow: row wrap; justify-self: start; margin-top: .4rem; }
 }
 </style>

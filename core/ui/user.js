@@ -22,8 +22,9 @@ const takeFrom = () => { try { return sessionStorage.getItem(FROM) } catch { ret
 // assign() of this very page with another #hash would only scroll, without the reload
 const land = (to) => (to.split('#')[0] === location.pathname + location.search ? location.reload() : location.assign(to))
 
-// «Очима студента»: the whole site answers as to a test student; the reload drops what was loaded for the admin
-export const lookAs = (nick, to = '/') => { keepFrom(null); return viewAs(nick).then(() => location.assign(to)) }  // `to` — where to land as them
+// «Очима студента»: the whole site answers as to that student; the reload drops what was loaded for the admin.
+// `to` — where to land as them, `from` — the page «Повернутись» comes back to, /students without it
+export const lookAs = (nick, to = '/', from = null) => { keepFrom(from); return viewAs(nick).then(() => location.assign(to)) }
 // …in a tab of its own, from a page that stays open (a defense's desk); the new tab gets a copy of sessionStorage, so
 // «Повернутись» in either tab leads back to that page
 export function lookAsBeside(nick, to) {
