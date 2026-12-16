@@ -13,7 +13,7 @@ from core.deps import active_user
 from core.models.history import record
 from core.models.user import User
 from core.routes import students
-from defenses import stamped
+from defenses import saving, stamped
 from models.defense import Defense, now
 
 router = APIRouter(prefix="/api/grades")
@@ -35,12 +35,14 @@ async def get_grade(nick: str, user: User = Depends(active_user)):
 
 @router.put("/{id}/wish")
 async def put_wish(id: PydanticObjectId, data: WishIn, tasks: BackgroundTasks, user: User = Depends(active_user)):
-    d = await Defense.get(id)
-    if not d or d.student != user.email or not d.told:
-        raise HTTPException(404)
-    if d.told.get("final") or data.state not in ("", *V.WISHES):
-        raise HTTPException(422, "Оцінка вже остаточна." if d.told.get("final") else "Такої відповіді нема.")
-    wish = {"state": data.state, "grade": d.told["grade"], "at": now()} if data.state else {}
-    if await record(d, {"wish": wish}, actor=user.email) and wish:
+    async with saving:
+        d = await Defense.get(id)
+        if not d or d.student != user.email or not d.told:
+            raise HTTPException(404)
+        if d.told.get("final") or data.state not in ("", *V.WISHES):
+            raise HTTPException(422, "Оцінка вже остаточна." if d.told.get("final") else "Такої відповіді нема.")
+        wish = {"state": data.state, "grade": d.told["grade"], "at": now()} if data.state else {}
+        new = await record(d, {"wish": wish}, actor=user.email)
+    if new and wish:
         tasks.add_task(defense_alerts.wished, user, d)
     return {"wish": stamped(d.wish)}

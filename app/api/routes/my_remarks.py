@@ -17,7 +17,7 @@ from models.defense import Remark, now
 
 router = APIRouter(prefix="/api/my/remarks")
 NOTE_MAX, LINK_MAX = 1000, 500
-TEACHERS = ("facts", "rates", "marks", "answers", "scale")  # the words of what a student never sees
+TEACHERS = ("facts", "rates", "marks", "answers", "scale", "tones", "since", "versions", "new_days", "limits")  # the words of what a student never sees
 
 
 class ReplyIn(BaseModel):

@@ -1,5 +1,6 @@
 """Defenses and their remarks as the API gives them (T327, T328). Three readers: the teacher gets everything, an agent —
 all but the teacher's impressions and note, a student — own remarks once they are sent, in the student's words only."""
+import asyncio
 import re
 
 from core.config import settings
@@ -7,7 +8,8 @@ from core.models.history import when
 from core.models.user import User
 from models.defense import Defense, Remark
 
-PRIVATE = ("facts", "rates", "marks", "note", "rank", "scale")  # the teacher's own
+PRIVATE = ("facts", "rates", "marks", "note", "rank", "scale", "seen", "phrases", "asks")  # the teacher's own
+saving = asyncio.Lock()  # a save writes the whole defense: two at the same moment — the note and a click — must not undo each other
 OPEN = ("open", "answered", "returned")  # sent and not closed yet
 PIN = re.compile(r"^https://github\.com/[^/]+/[^/]+/(commit/[0-9a-f]{7,40}|blob/[0-9a-f]{40}/|pull/\d+)")
 

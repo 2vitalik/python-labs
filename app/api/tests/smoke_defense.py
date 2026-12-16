@@ -45,8 +45,8 @@ with TestClient(main.app) as c:
 
     login(c, "admin@nure.ua", "admin")
     v = c.get(f"{D}/vocab").json()
-    check("the words: tags, kinds, four-step scales, facts", {t["key"] for t in v["tags"]} >= {"naming", "dup", "other"} and len(v["remark_kinds"]) == 4
-          and all(len(r["steps"]) == 4 for r in v["rates"]) and v["facts"] and v["coins"] == "draft", v.keys())
+    check("the words: tags, kinds, scales with a half between two steps, facts", {t["key"] for t in v["tags"]} >= {"naming", "dup", "other"} and len(v["remark_kinds"]) == 4
+          and all([s["between"] for s in r["steps"]] == [False, True] * (len(r["steps"]) // 2) + [False] for r in v["rates"]) and v["facts"] and v["coins"] == "draft", v.keys())
     check("an unknown student → 404, an unknown lab or kind → 422", c.post(D, json={"nick": "nobody"}).status_code == 404
           and c.post(D, json={"nick": "stud", "labs": [9]}).status_code == 422 and c.post(D, json={"nick": "stud", "kind": "chat"}).status_code == 422)
     d = c.post(D, json={"nick": "stud", "labs": [3, 2, 3]}).json()

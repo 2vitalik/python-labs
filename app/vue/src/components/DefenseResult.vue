@@ -9,8 +9,8 @@ import '../defense.css'
 
 // the word that ends a defense (T329 §4), the grade under it (the slot, T441) and the one button that opens it to the
 // student: the result, the grade and every remark still a draft. Sent once, the button sends what changed since — and says
-// what exactly will go
-const props = defineProps({ d: Object })
+// what exactly will go. `before` — what is typed is saved first, or nothing goes (T449)
+const props = defineProps({ d: Object, before: Function })
 const emit = defineEmits(['set', 'sent'])
 const busy = ref(false)
 const error = ref('')
@@ -31,6 +31,7 @@ const seen = computed(() => ['результат', props.d.told?.grade !== undef
 async function send() {
   busy.value = true
   try {
+    if (props.before && !(await props.before())) throw new Error('Не все набране збереглось — надішли ще раз за мить')
     await sendDefense(props.d.id)
     error.value = ''
     emit('sent')

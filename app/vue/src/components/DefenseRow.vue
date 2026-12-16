@@ -8,7 +8,7 @@ import { clock, dayOf, labsText, mins, span, unsent, word } from '../defense.js'
 // a defense in the list (T327 §5): who · what and when · the result · the grade (T441) · how the remarks stand — the
 // whole row leads to its page
 const props = defineProps({ d: Object })
-const face = computed(() => { const v = props.d.rates?.all; return v ? word('rates', 'all').steps[Math.round(v) - 1].text : '' })
+const face = computed(() => { const v = props.d.rates?.all; return v ? word('rates', 'all').steps.find((s) => s.value === Math.round(v))?.text || '' : '' })
 const result = computed(() => word('results', props.d.result))
 const length = computed(() => (props.d.started_at ? span(props.d.minutes ?? mins(props.d.started_at)) : ''))
 // the grade: final or not, sent or not, and the student's answer to one that may go up

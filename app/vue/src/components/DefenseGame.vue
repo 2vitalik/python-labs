@@ -7,6 +7,7 @@ import { getStudentGame } from '../api.js'
 import { loadCatalog } from '../catalog.js'
 import { MISSED, PLAN_OF } from '../defense.js'
 import { bandOf, capped, wordOf } from '../defensePlan.js'
+import { fresh } from '../defenseSeen.js'
 import { allOf, goldOf, gradeOf, gradeText, woodOf } from '../grade.js'
 import WalletBox from './WalletBox.vue'
 
@@ -57,7 +58,7 @@ onMounted(async () => {
 <template>
   <details v-if="g" class="dgame" open>
     <summary>Гра в числах<template v-if="g.game.title"> · «{{ g.game.title }}»</template></summary>
-    <div v-for="[label, text, hint] in rows" :key="label" class="drow"><span class="dlbl">{{ label }}</span><span :title="hint">{{ text }}</span></div>
+    <div v-for="[label, text, hint] in rows" :key="label" class="drow"><span class="dlbl" v-bind="label === 'дедлайни' && fresh() ? { class: 'dnew', title: 'нове' } : {}">{{ label }}</span><span :title="hint">{{ text }}</span></div>
     <WalletBox :coins="g.coins" class="mt-2" />
   </details>
 </template>

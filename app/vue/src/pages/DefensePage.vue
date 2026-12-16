@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useAutosave } from '@core/autosave.js'
@@ -9,22 +9,25 @@ import GrowArea from '@core/components/GrowArea.vue'
 import Icon from '@core/components/Icon.vue'
 import { useTitle } from '@core/title.js'
 import { lookAs } from '@core/user.js'
-import { deleteDefense, getDefense, putDefense } from '../api.js'
+import { deleteDefense, getDefense, getDefenseBank } from '../api.js'
 import { COINS } from '../catalog.js'
+import DefenseAsks from '../components/DefenseAsks.vue'
 import DefenseClock from '../components/DefenseClock.vue'
 import DefenseGame from '../components/DefenseGame.vue'
 import DefenseGrade from '../components/DefenseGrade.vue'
 import DefenseHead from '../components/DefenseHead.vue'
 import DefenseRates from '../components/DefenseRates.vue'
 import DefenseResult from '../components/DefenseResult.vue'
+import DefenseScheme from '../components/DefenseScheme.vue'
 import DefenseTurn from '../components/DefenseTurn.vue'
 import RemarkInput from '../components/RemarkInput.vue'
 import RemarkRow from '../components/RemarkRow.vue'
-import { loadVocab, vocab } from '../defense.js'
+import { inLine, loadVocab, putInLine, stuck, vocab, waiting } from '../defense.js'
+import { merged, newer } from '../defenseSeen.js'
 import '../defense.css'
 
 // the teacher's desk for one defense (T327 §3), narrow enough to stand beside the game's tab: who and when · what is owed
-// from the defenses before · the remarks, dictated at the bottom of their list as in a chat · impressions in clicks ·
+// from the defenses before · the remarks, dictated at the bottom of their list as in a chat · the questions asked (T449) · impressions in clicks ·
 // a note · the result and «send». Every click is saved at once
 const route = useRoute()
 const router = useRouter()
@@ -32,18 +35,52 @@ const d = ref(null)
 const error = ref('')
 const coinGrade = ref(null)  // what the coins give, from «Гра в числах» to the grade's row (T441)
 useTitle(() => d.value?.student.name)
-const load = async () => { d.value = await getDefense(route.params.id) }
+const bank = ref(null)  // own phrases and questions of every defense (T449): read once, the page does without them
+const gradeBox = ref()
+const asksBox = ref()
+const shaped = (x) => ({ scale: 1, seen: {}, phrases: [], asks: [], ...x })
+const load = async () => { d.value = shaped(await getDefense(route.params.id)) }
+// a click shows at once and sends only what it changed, the saves one at a time (T449). An answer is taken only when no click
+// went after it — the first of two quick clicks would take the second back — and never over what is typed: the note, the
+// line to the student and the questions are newer here than in any answer
+const TYPED = ['note', 'grade_note', 'asks']
+const answered = (fresh) => ({ ...Object.fromEntries(Object.entries(fresh).filter(([k]) => !TYPED.includes(k))), seen: newer(d.value.seen, fresh.seen) })
+let clicks = 0
 async function set(patch) {
-  Object.assign(d.value, patch)  // at once: a click does not wait for the server
+  Object.assign(d.value, merged(d.value, patch))
+  const mine = ++clicks
   try {
-    Object.assign(d.value, await putDefense(d.value.id, patch))
+    const fresh = await putInLine(d.value.id, patch)
+    if (mine === clicks) Object.assign(d.value, answered(fresh))
     error.value = ''
   } catch (e) {
     error.value = e.message
-    load()
+    reread()
   }
 }
-const note = useAutosave(() => putDefense(d.value.id, { note: d.value.note }))
+// after a failed save and after «Надіслати»: the server's word, with what is typed here kept — a question it has not got too
+async function reread() {
+  const mine = clicks
+  try {
+    const fresh = shaped(await inLine(() => getDefense(d.value.id))), was = d.value, at = Object.fromEntries(was.asks.map((a) => [a.id, a]))
+    if (mine !== clicks) return Object.assign(was, { remarks: fresh.remarks, debts: fresh.debts })  // the newer click's answer brings the rest
+    const asks = fresh.asks.map((a) => (at[a.id] ? { ...a, q: at[a.id].q, note: at[a.id].note } : a))
+    Object.assign(was, answered(fresh), { asks: [...asks, ...was.asks.filter((a) => !fresh.asks.some((x) => x.id === a.id))] })
+  } catch (e) {
+    error.value = e.message
+  }
+}
+const hold = (e) => waiting.value && e.preventDefault()  // a click not on the server yet: closing the tab asks first
+window.addEventListener('beforeunload', hold)
+onBeforeUnmount(() => window.removeEventListener('beforeunload', hold))
+const note = useAutosave(() => putInLine(d.value.id, { note: d.value.note }))
+// «Надіслати» goes after what is typed and clicked: the student would get the line, the grade of a second ago
+async function typedSaved() {
+  const saves = [note, gradeBox.value?.note, asksBox.value?.save].filter((s) => s && s.state.value !== 'saved')
+  await Promise.all(saves.map((s) => s.flush()))
+  await inLine(() => {})
+  return saves.every((s) => s.state.value !== 'failed')
+}
 function changed(r) {
   for (const list of [d.value.remarks, d.value.debts]) {
     const i = list.findIndex((x) => x.id === r.id)
@@ -66,6 +103,7 @@ const coins = computed(() => {  // {coin: n} the remarks promise for the rework
 const drop = () => deleteDefense(d.value.id).then(() => router.push('/defenses'), (e) => (error.value = e.message))
 
 onMounted(async () => {
+  getDefenseBank().then((b) => (bank.value = b), () => (bank.value = { phrases: [], asks: [] }))
   try {
     await Promise.all([loadVocab(), load()])
   } catch (e) {
@@ -81,7 +119,8 @@ onMounted(async () => {
               @click="lookAs(d.student.nick, '/my/remarks')"><Icon name="eye" /> Очима студента</button>
       <DelButton v-if="d && !d.sent_at" what="захист із його зауваженнями" @yes="drop" />
     </Crumbs>
-    <div v-if="error" class="alert alert-danger py-2">{{ error }}</div>
+    <div v-if="error" class="alert alert-danger py-2 seen">{{ error }}</div>
+    <div v-if="stuck" class="alert alert-warning py-2 seen">Сервер не відповідає. Зміни чекають тут і збережуться самі — не закривай сторінку</div>
     <template v-if="d && vocab">
       <DefenseHead :d @set="set" />
       <DefenseClock :d @set="set" />
@@ -99,20 +138,24 @@ onMounted(async () => {
       <RemarkInput :id="d.id" class="mt-2" @added="added" />
       <div v-if="coins" class="dhint mt-1">Монетки за доробку, якщо прийняти все: {{ coins }} — у гаманець поки не входять</div>
 
+      <DefenseAsks ref="asksBox" :d :bank @set="set" />
+
       <h2 class="h6 mt-4 mb-1">Враження <span class="dhint">бачиш лише ти</span></h2>
-      <DefenseRates :d @set="set" />
+      <DefenseScheme :d />
+      <DefenseRates :d :bank @set="set" />
       <div class="dsub">Нотатка для себе
         <span class="saved">{{ { dirty: '…', saving: 'зберігаю', failed: 'не збереглось' }[note.state.value] }}</span></div>
       <GrowArea v-model="d.note" class="form-control" placeholder="своїми словами: що запамʼятати про цей захист" @input="note.touch()" />
 
       <h2 class="h6 mt-4 mb-1">Підсумок</h2>
-      <DefenseResult :d @set="set" @sent="load"><DefenseGrade :d :coins="coinGrade" @set="set" /></DefenseResult>
+      <DefenseResult :d :before="typedSaved" @set="set" @sent="reread"><DefenseGrade ref="gradeBox" :d :coins="coinGrade" @set="set" /></DefenseResult>
     </template>
   </div>
 </template>
 
 <style scoped>
 .desk { max-width: 44rem; }
+.seen { position: sticky; top: calc(var(--nav-h, 3.5rem) + .5rem); z-index: 5; }  /* the page is long: a save's trouble stays in sight */
 .debts { margin-top: .8rem; padding: .3rem .6rem; border: 1px solid var(--bs-warning-border-subtle); border-radius: .45rem;
          background: color-mix(in srgb, var(--bs-warning-bg-subtle) 45%, var(--bs-body-bg)); }
 .debts summary { font-size: .86rem; font-weight: 600; }

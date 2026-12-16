@@ -5,17 +5,20 @@ import { useAutosave } from '@core/autosave.js'
 import { fmtWhen } from '@core/labs.js'
 import GrowArea from '@core/components/GrowArea.vue'
 import Icon from '@core/components/Icon.vue'
-import { putDefense } from '../api.js'
-import { MISSED, vocab, word } from '../defense.js'
+import { MISSED, putInLine, vocab, word } from '../defense.js'
+import { chip, label, look, stamp } from '../defenseSeen.js'
 import '../defense.css'
 
 // the grade after the defense (T441), in «Підсумок» between the result and «send»: a number typed or taken from what the
 // coins give (`coins` — from «Гра в числах»: under this defense's ceiling, minus the deadlines missed), «може зрости» or
 // «остаточна», a line to the student. Saved at once, the student gets it with «Надіслати»; the student's answer to a grade
-// that may go up stands under it
+// that may go up stands under it. A field of the new desk (T449): dim on a defense filled before it, «лишаю» to keep
 const props = defineProps({ d: Object, coins: Object })
 const emit = defineEmits(['set'])
 const [lo, hi] = vocab.value.grades
+const since = vocab.value.since.grade
+const kind = (on, hint) => chip(props.d, 'grade', 1, on, hint, since)
+const late = computed(() => props.d.grade !== null && look(props.d, 'grade', since) === 'late')
 const typed = ref(props.d.grade ?? '')
 watch(() => props.d.grade, (v) => (typed.value = v ?? ''))
 const bad = ref(false)
@@ -37,20 +40,21 @@ const tips = computed(() => {
                title: `Що дають монетки: ${what}, під стелею цього захисту${minus ? `, мінус ${minus} за дедлайни` : ''}` }
     })
 })
-const note = useAutosave(() => putDefense(props.d.id, { grade_note: props.d.grade_note }))
+const note = useAutosave(() => putInLine(props.d.id, { grade_note: props.d.grade_note }))
+defineExpose({ note })  // «Надіслати» saves the line first
 const wish = computed(() => props.d.wish?.state && word('wishes', props.d.wish.state))
 </script>
 
 <template>
   <div class="dgrade">
     <div class="drow">
-      <span class="dlbl">Оцінка</span>
+      <span class="dlbl" v-bind="label(d, 'grade', since)">Оцінка</span>
       <span class="d-flex flex-wrap align-items-center gap-1">
         <input v-model="typed" type="number" inputmode="numeric" :min="lo" :max="hi" step="1" class="form-control num" :class="{ 'is-invalid': bad }"
                placeholder="—" aria-label="оцінка" @change="put" @keydown.enter="put" />
         <template v-if="tips.length">
           <span class="dhint ms-1">з монеток:</span>
-          <button v-for="t in tips" :key="t.k" type="button" class="dchip" :class="{ on: d.grade === t.value, near: t.up }" :title="t.title" @click="pick(t.value)">
+          <button v-for="t in tips" :key="t.k" type="button" class="dchip" :class="{ on: d.grade === t.value, near: t.up }" v-bind="kind(d.grade === t.value, t.title)" @click="pick(t.value)">
             <b>{{ t.value }}</b> {{ t.text }}<Icon v-if="t.up" name="up" class="ms-1" /></button>
           <span v-if="coins.missed" class="dhint">— уже мінус {{ MISSED * coins.missed }} за дедлайни</span>
         </template>
@@ -60,17 +64,18 @@ const wish = computed(() => props.d.wish?.state && word('wishes', props.d.wish.s
     <div class="drow">
       <span />
       <span class="d-flex flex-wrap align-items-center gap-1">
-        <button type="button" class="dchip" :class="{ on: d.grade !== null && !d.grade_final }" :disabled="d.grade === null" @click="emit('set', { grade_final: false })">
-          <Icon name="up" /> може зрости</button>
-        <button type="button" class="dchip" :class="{ on: d.grade !== null && d.grade_final }" :disabled="d.grade === null" @click="emit('set', { grade_final: true })">
-          <Icon name="lock" /> остаточна</button>
+        <button type="button" class="dchip" :class="{ on: d.grade !== null && !d.grade_final }" v-bind="kind(d.grade !== null && !d.grade_final)" :disabled="d.grade === null"
+                @click="emit('set', { grade_final: false })"><Icon name="up" /> може зрости</button>
+        <button type="button" class="dchip" :class="{ on: d.grade !== null && d.grade_final }" v-bind="kind(d.grade !== null && d.grade_final)" :disabled="d.grade === null"
+                @click="emit('set', { grade_final: true })"><Icon name="lock" /> остаточна</button>
         <span class="dhint ms-1">{{ d.grade === null ? 'спершу оцінка' : d.grade_final ? 'студент бачить її як підсумок' : 'студент скаже, чи вона його влаштовує' }}</span>
+        <button v-if="late" type="button" class="dkeep" title="Передивився з новими варіантами — відповідь та сама" @click="emit('set', { seen: ['grade'] })">лишаю</button>
       </span>
     </div>
     <div class="drow">
       <span class="dlbl">Рядок студентові <span class="saved">{{ { dirty: '…', saving: 'зберігаю', failed: 'не збереглось' }[note.state.value] }}</span></span>
-      <GrowArea v-model="d.grade_note" class="form-control form-control-sm" :disabled="d.grade === null" placeholder="за що оцінка і як її підняти — студент побачить поруч"
-                @input="note.touch()" />
+      <GrowArea v-model="d.grade_note" class="form-control form-control-sm" :maxlength="vocab.limits.grade_note" :disabled="d.grade === null" placeholder="за що оцінка і як її підняти — студент побачить поруч"
+                @input="note.touch(); stamp(d, 'grade')" />
     </div>
     <div v-if="wish" class="drow">
       <span class="dlbl">Студент</span>
