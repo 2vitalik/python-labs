@@ -73,8 +73,8 @@ const router = makeRouter([
   { path: '/deadlines', component: DeadlinesPage, meta: { title: 'Дедлайни', access: 'admin', wide: true, filters: true } },  // students × labs: who met which deadline (T235)
   { path: '/table', component: TablePage, meta: { title: 'Звід', access: 'admin', wide: 'table', filters: true } },  // students × anything, in views (T240, T315)
   { path: '/table/views', component: ViewsPage, meta: { title: 'Види', access: 'admin', filters: true } },  // the library of those views: folders, origin, versions
-  // defenses (T326): the teacher's list and the desk of one defense; a student's remarks with their answers
-  { path: '/defenses', component: DefensesPage, meta: { title: 'Захисти', access: 'admin' } },
+  // defenses (T326): the queue for everyone (T448) and the teacher's list, the desk of one defense; a student's remarks with their answers
+  { path: '/defenses', component: DefensesPage, meta: { title: 'Захисти', access: 'active' } },
   { path: '/defenses/:id', component: DefensePage, meta: { title: 'Захисти', access: 'admin' } },
   { path: '/my/remarks', component: MyRemarksPage, meta: { title: 'Після захисту', access: 'active' } },  // the result, the grade (T441), the remarks
   { path: '/activity', component: ActivityPage, meta: { title: 'Активність', access: 'admin', filters: true } },

@@ -46,6 +46,7 @@ const verdict = computed(() => {
       </button>
     </div>
     <p v-if="verdict" class="verdict" :class="verdict.mark"><Icon :name="verdict.mark" class="sign" /><span>{{ verdict.text }}</span></p>
+    <RouterLink v-if="mine && chosen === 'online'" to="/defenses" class="signup"><Icon name="calendar" /> Запис на захист: день і черга →</RouterLink>
     <p v-if="teacher" class="status">{{ chosen ? `Студент обрав «${wordOf(chosen)}»` : 'Студент ще не обрав' }}<template v-if="plan && plan !== chosen"> · дивишся «{{ wordOf(plan) }}», не зберігається</template></p>
     <PlanRules :next />
     <p v-for="r in past" :key="r.lab" class="status">Дедлайн {{ r.lab }} минув — тоді було {{ fmt(r.wood || 0) }} ☘️</p>
@@ -91,6 +92,7 @@ small { font-size: .68rem; font-weight: 400; color: var(--bs-secondary-color); }
 .verdict .sign { margin-top: .14em; }
 .verdict.bad { color: var(--act-miss); }
 .verdict.good { color: var(--act-met); }
+.signup { display: inline-flex; align-items: center; gap: .35rem; margin-top: .3rem; font-size: .9rem; }
 .status { margin: .3rem 0 0; font-size: .82rem; color: var(--bs-secondary-color); }
 .plan-box :deep(.tipbox) { margin-top: .4rem; font-size: .8rem; }
 @media (max-width: 575px) {

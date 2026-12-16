@@ -17,6 +17,7 @@ import DefenseGrade from '../components/DefenseGrade.vue'
 import DefenseHead from '../components/DefenseHead.vue'
 import DefenseRates from '../components/DefenseRates.vue'
 import DefenseResult from '../components/DefenseResult.vue'
+import DefenseTurn from '../components/DefenseTurn.vue'
 import RemarkInput from '../components/RemarkInput.vue'
 import RemarkRow from '../components/RemarkRow.vue'
 import { loadVocab, vocab } from '../defense.js'
@@ -84,6 +85,7 @@ onMounted(async () => {
     <template v-if="d && vocab">
       <DefenseHead :d @set="set" />
       <DefenseClock :d @set="set" />
+      <DefenseTurn v-if="d.turn" :turn="d.turn" />
       <DefenseGame :nick="d.student.nick" :kind="d.kind" @grade="(g) => (coinGrade = g)" />
 
       <details v-if="d.debts.length" class="debts" open>
