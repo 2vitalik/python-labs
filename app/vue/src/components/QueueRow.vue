@@ -3,21 +3,24 @@ import { onBeforeUnmount, reactive, ref, watch } from 'vue'
 
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
-import { lookAs } from '@core/user.js'
 import { clock } from '../defense.js'
 import { timeWords } from '../queue.js'
 import QueueAt from './QueueAt.vue'
+import QueueBrief from './QueueBrief.vue'
 import QueueGame from './QueueGame.vue'
+import QueueGo from './QueueGo.vue'
 import QueueMenu from './QueueMenu.vue'
 import QueueStrip from './QueueStrip.vue'
 
 // a turn in the queue (T448): who, when they can — the strip on the day's scale and its words — the note, and the
 // teacher's «≈». The teacher also gets the student in short, «Почати захист» and «⋯». The columns come from QueueDay
 // (--q-cols), the ruler stands in the same grid. A row is taken by its grip or its empty ground: the text stays selectable.
-// To the teacher the student is a link to their game, and the eye shows this very page as that student has it
-const props = defineProps({ t: Object, n: Number, axis: Object, day: Object, teacher: Boolean, days: Array, today: String, busy: Boolean, last: Boolean })
+// To the teacher the student is a link to their game, and the eye shows this very page as that student has it.
+// `short` (T451, the teacher's) — no grey block: the grade and the buttons join the first line, the rest — QueueBrief
+const props = defineProps({ t: Object, n: Number, axis: Object, day: Object, teacher: Boolean, days: Array, today: String, busy: Boolean, last: Boolean,
+                            short: Boolean })
 const emit = defineEmits(['start', 'at', 'move', 'up', 'down', 'remove', 'hold'])
-const BLANK = '.qrow, .qtop, .qlead, .qgrip, .qgrip *, .qstrip, .qstrip *, .qgame, .qblocks'
+const BLANK = '.qrow, .qtop, .qlead, .qgrip, .qgrip *, .qstrip, .qstrip *, .qgame, .qblocks, .qinfo'
 const game = props.teacher ? { href: `/students/${props.t.student.nick}`, target: '_blank', title: 'Гра студента в сусідній вкладці', draggable: false } : {}
 const grab = ref(false)
 const down = (e) => (grab.value = props.teacher && e.button === 0 && e.target.matches(BLANK))
@@ -27,7 +30,7 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
 </script>
 
 <template>
-  <div :id="`turn-${t.id}`" class="qrow" :class="{ mine: t.mine, live: t.live, other: !t.student.nick }" :draggable="grab"
+  <div :id="`turn-${t.id}`" class="qrow" :class="{ mine: t.mine, live: t.live, other: !t.student.nick, short }" :draggable="grab"
        @pointerdown="down" @pointerup="grab = false" @dragend="grab = false">
     <div class="qtop">
       <span class="qlead"><Icon v-if="teacher" name="grip" class="qgrip" />{{ n }}</span>
@@ -40,16 +43,14 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
       <QueueAt :t :axis :teacher class="qtime" @at="(h) => emit('at', h)" @hold="(v) => (holds.at = v)" />
       <QueueMenu v-if="teacher" :day :days :today :first="n === 1" :last :name="t.student.name" class="qmore"
                  @up="emit('up')" @down="emit('down')" @move="(id) => emit('move', id)" @remove="emit('remove')" @hold="(v) => (holds.menu = v)" />
-      <span class="qwords"><template v-for="(w, i) in timeWords(t)" :key="i">{{ i ? ' · ' : '' }}<span class="text-nowrap">{{ w }}</span></template></span>
-      <span v-if="t.live" class="qlive"><Icon name="play" /> зараз захищається · з {{ clock(t.live) }}</span>
-      <span v-if="t.note" class="qnote"><Icon name="note" class="qnote-i" /><span>{{ t.note }}</span></span>
+      <QueueBrief v-if="short" :t :busy @start="emit('start')" />
+      <template v-else>
+        <span class="qwords"><template v-for="(w, i) in timeWords(t)" :key="i">{{ i ? ' · ' : '' }}<span class="text-nowrap">{{ w }}</span></template></span>
+        <span v-if="t.live" class="qlive"><Icon name="play" /> зараз захищається · з {{ clock(t.live) }}</span>
+        <span v-if="t.note" class="qnote"><Icon name="note" class="qnote-i" /><span>{{ t.note }}</span></span>
+      </template>
     </div>
-    <QueueGame v-if="teacher" :t>
-      <RouterLink v-if="t.live" :to="`/defenses/${t.defense}`" class="btn btn-sm btn-outline-success"><Icon name="goto" /> Відкрити захист</RouterLink>
-      <button v-else type="button" class="btn btn-sm btn-add" :disabled="busy" @click="emit('start')"><Icon name="play" /> Почати захист</button>
-      <button type="button" class="btn btn-sm btn-outline-secondary" :title="`Черга очима студента${t.student.test ? '' : ' — лише перегляд'}. Назад — «Повернутись» угорі`"
-              @click="lookAs(t.student.nick, '/defenses', '/defenses')"><Icon name="eye" /> Очима студента</button>
-    </QueueGame>
+    <QueueGame v-if="teacher && !short" :t><QueueGo :t :busy @start="emit('start')" /></QueueGame>
   </div>
 </template>
 
@@ -81,6 +82,9 @@ a.qname:hover, .qav:hover + .qwho a.qname { text-decoration: underline; }
 .qlive { grid-area: 3 / 3 / 4 / -1; margin-top: .2rem; font-size: .86rem; font-weight: 600; color: var(--bs-success-text-emphasis); }
 .qnote { grid-area: 4 / 3 / 5 / -1; display: flex; gap: .3rem; margin-top: .2rem; font-size: .86rem; white-space: pre-line; overflow-wrap: anywhere; }
 .qnote-i { margin-top: .2rem; color: var(--bs-secondary-color); }
+.qrow.short { padding-block: .35rem; }
+.short .qwho { align-self: start; padding-top: .15rem; }
+.short .qmore { grid-column: 8; }
 @media (max-width: 575px) {
   .qwho { grid-row: 1; }
   .qtime { grid-column: 4; }
@@ -89,5 +93,9 @@ a.qname:hover, .qav:hover + .qwho a.qname { text-decoration: underline; }
   .qwords { grid-area: 3 / 1 / 4 / -1; }
   .qlive { grid-area: 4 / 1 / 5 / -1; }
   .qnote { grid-area: 5 / 1 / 6 / -1; }
+  /* the short row on a phone: who and the grade, then the strip with «≈», then the rest with the buttons */
+  .short .qmore { grid-column: 5; }
+  .short .qline { grid-area: 2 / 1 / 3 / 4; }
+  .short .qtime { grid-area: 2 / 4 / 3 / 6; margin-top: .3rem; }
 }
 </style>

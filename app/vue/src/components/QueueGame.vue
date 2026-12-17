@@ -4,20 +4,16 @@ import { computed } from 'vue'
 import { ANSWER } from '@core/dueCase.js'
 import Icon from '@core/components/Icon.vue'
 import { vHint } from '@core/hint.js'
-import { COIN_ORDER, COINS } from '../catalog.js'
 import { MISSED } from '../defense.js'
-import { gradeText } from '../grade.js'
+import { coins, fmt, num } from '../queueGame.js'
 
 // the student in short, the teacher's eyes only (T448): the game, the coins, the grade they give, the minus for the
 // deadlines, the last grade, and what the student says they are going for — enough to plan the queue by; the slot —
 // the row's way to the defense, at the right of the numbers
 const props = defineProps({ t: { type: Object, required: true } })
 const g = computed(() => props.t.game)
-const fmt = (n) => String(+(n || 0).toFixed(1)).replace('.', ',')
-const coins = (of) => COIN_ORDER.filter((c) => of?.[c]).map((c) => `${COINS[c]}${fmt(of[c])}`).join(' ')
 const checked = computed(() => `перевірено: ${coins(g.value.coins_accepted) || 'нічого'} · ${fmt(g.value.wood_accepted)} ☘️`)
 const labs = computed(() => Object.entries(props.t.labs || {}).map(([n, a]) => `лаба ${n} ${ANSWER[a]?.emoji || '·'} ${ANSWER[a]?.text || ''}`).join('\n'))
-const num = (v) => (v === null || v === undefined ? '—' : gradeText(v))
 </script>
 
 <template>

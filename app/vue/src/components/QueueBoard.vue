@@ -3,6 +3,7 @@ import { computed, nextTick, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { light } from '@core/anchors.js'
+import { load, save } from '@core/local.js'
 import Icon from '@core/components/Icon.vue'
 import Tip from '@core/components/Tip.vue'
 import { deleteMyTurn, deleteQueueDay, deleteTurn, postQueueDay, putMyTurn, putQueueDay, putQueueOrder, putTurn, startTurn } from '../api.js'
@@ -33,6 +34,9 @@ const signing = ref(false)  // the student's form; open at once to the one who h
 const adding = ref(false)  // the teacher's new day
 watch(() => !!q.value, () => (signing.value = !props.teacher && !mine.value && !q.value.been && choosable.value), { once: true })
 const holds = reactive(new Set())
+// the teacher's rows in full or short (T451), remembered in this browser
+const short = ref(props.teacher && load('queue-short') === '1')
+watch(short, (v) => save('queue-short', v ? '1' : ''))
 watch(() => holds.size > 0 || signing.value || adding.value, (v) => (hold.value = v))
 
 // the row lights up where it stands — only when it is in sight: the page does not move
@@ -70,13 +74,19 @@ async function start(t) {
       <div class="qbar">
         <h2 class="h5 mb-0">Черга<span class="tip-dock ms-1" /></h2>
         <span class="qlegend"><i class="ok" />зручно <i class="meh" />ще можу <i class="at" />орієнтовний час</span>
-        <button v-if="teacher" type="button" class="btn btn-sm btn-add ms-auto" :disabled="adding" @click="adding = true"><Icon name="plus" /> День</button>
+        <span v-if="teacher" class="btn-group btn-group-sm ms-auto" role="group" aria-label="вигляд черги">
+          <button type="button" class="btn" :class="short ? 'btn-outline-secondary' : 'btn-secondary'" title="Під кожним рядком — гра, монетки, оцінка, на що йде"
+                  @click="short = false"><Icon name="cardsopen" /> Повністю</button>
+          <button type="button" class="btn" :class="short ? 'btn-secondary' : 'btn-outline-secondary'" title="Рядок на студента: час, нотатка, оцінка, на що йде; решта — під мишкою на оцінці"
+                  @click="short = true"><Icon name="cardsshut" /> Коротко</button>
+        </span>
+        <button v-if="teacher" type="button" class="btn btn-sm btn-add" :disabled="adding" @click="adding = true"><Icon name="plus" /> День</button>
       </div>
       <Tip id="queue-order" folded class="mb-2">Порядок — як записались; викладач може переставити: хто коли може й хто довше чекатиме. Час «≈» — орієнтовний.</Tip>
       <div v-if="error && !signing && !adding" class="alert alert-danger py-2">{{ error }}</div>
       <QueueDayForm v-if="adding" :taken :today="q.today" :busy :error class="mb-3" @save="added" @cancel="adding = false" />
       <QueueDay v-for="d in days" :key="d.id" :day="d" :turns="turnsOf(d.id)" :days="ahead" :teacher :today="q.today" :busy :taken :error
-                :text="teacher || !signing" @start="start" @turn="(id, patch) => run(putTurn(id, patch))" @remove="(id) => run(deleteTurn(id))"
+                :text="teacher || !signing" :short @start="start" @turn="(id, patch) => run(putTurn(id, patch))" @remove="(id) => run(deleteTurn(id))"
                 @order="(ids) => run(putQueueOrder(d.id, ids))" @save="(patch, done) => saved(d, patch, done)" @del="run(deleteQueueDay(d.id))"
                 @hold="(on) => (on ? holds.add(d.id) : holds.delete(d.id))" />
       <p v-if="!days.length && !adding" class="qnone">{{ teacher ? 'Додай перший день — студенти побачать його на цій самій сторінці й зможуть записатись.'
