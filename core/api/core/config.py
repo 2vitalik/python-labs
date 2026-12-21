@@ -45,6 +45,10 @@ class Settings(BaseSettings):
     remark_coins: str = "off"  # a reward on a defense's remark (T329): off · draft — the teacher sees it · open — students too
     ai_remarks: str = "off"  # a model sorts a defense's remarks (T328 §6): off · on — once the key is there
     ai_remarks_model: str = "claude-haiku-5-5"  # a pick from a short list of tags: the cheapest model does it
+    ai_views: str = "off"  # a view of /table by a request in words (T475): off · on — once the key is there
+    ai_views_model: str = "claude-sonnet-5-5"
+    ai_views_effort: str = "low"
+    ai_views_chars: int = 2000  # the request's length
 
     model_config = {"env_file": ("site.env", ".env"), "extra": "ignore"}
 
