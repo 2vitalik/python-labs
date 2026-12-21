@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T455** · тікетів: 454 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T456** · тікетів: 455 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -461,4 +461,5 @@
 | defense | [T451](defense/.t/T451--queue-short/plan.md) | ⚙️ | queue-short | Черга коротко — рядок студента в один-два рядки, дні й кількість великим — план | 🟢 🟩 |
 | defense | [T452](defense/.t/T452-Q--queue-short-choices.md) | ❓ | queue-short-choices | Черга коротко — вибори | 🔴 ⬜ |
 | — | [T453](.t/T453--students-tables-plan/plan.md) | ⚙️ | students-tables-plan | Дані студентів і «Звід» — план сесій: таблиці, факти, перевірки — план | 🟢 ⬜ |
-| — | [T454](.t/T454-Q--students-tables-choices.md) | ❓ | students-tables-choices | Дані студентів і «Звід» — вибори перед великою роботою | 🟢 ⬜ |
+| — | [T454](.t/T454-Q--students-tables-choices.md) | ❓ | students-tables-choices | Дані студентів і «Звід» — вибори перед великою роботою | 🔴 ⬜ |
+| ods | [T455](ods/.t/T455--ods-facts/plan.md) | ⚙️ | ods-facts | ODS: факти про студента у «Зводі» й перенос із Telegram без мовчазних пропусків — план | 🟢 ⬜ |
