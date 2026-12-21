@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звід v3 #461 рев’ю</title>
+<meta name="claude:search" content="Сторінка-звіт про нічну роботу над таблицею студентів «Звід»: клік по заголовку сортує, «Студент» — колонка як усі, фільтр з «або», історія кроків на сервері, види деревом у лівій панелі. Схеми «було → стало», знімки, смоуки й збірки, вибори з варіантами, що лишилось.">
+<style>
+/* style of the review series (as in «Черга коротко #451 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.vc .eye{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .9rem/1.4 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:6px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd.ok{background:var(--os);color:var(--ok)}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);font-style:normal;text-align:center}
+.clk>li>div>b{display:block;font:700 .97rem/1.35 var(--fh);padding-top:4px}
+
+/* before → after cards */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;margin-top:14px}
+.bc>h3{display:flex;align-items:center;gap:9px;font-size:1.1rem;margin:0}
+.bc>h3>i{flex:none;font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/1.8rem var(--fh);text-align:center}
+.bc>p{margin:8px 0 0;font-size:.93rem}
+.bc.ghost{border-style:dashed;background:transparent}
+.where{display:block;margin:8px 0 0;font:600 .84rem/1.45 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.pn{margin-top:10px;border-radius:10px;padding:8px 10px 10px;background:var(--code)}
+.pn.now{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .8rem/1.4 var(--fh);color:var(--mu);margin-bottom:6px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:6px 0 -2px}
+.ui{font:13px/1.4 var(--fb);color:var(--ink);display:grid;gap:7px}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lg{font-size:12.5px;color:var(--mu)}
+.thr{display:flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden;background:var(--sf)}
+.th{flex:1 1 0;display:flex;align-items:center;gap:4px;padding:5px 8px;font-weight:700;border-right:1px solid var(--ln);white-space:nowrap;overflow:hidden}
+.th:last-child{border-right:0}
+.th.on{color:var(--ac);background:var(--as)}
+.th.lock{color:var(--mu);background:var(--code)}
+.th.mv{box-shadow:inset 0 0 0 2px var(--ac)}
+.th .cv{margin-left:auto;flex:none;color:var(--mu);font-weight:400;border:1px solid var(--gr);border-radius:4px;padding:0 4px;line-height:1.15;font-size:11px}
+.th small{font:600 10.5px var(--fh);color:var(--mu);border:1px solid var(--gr);border-radius:4px;padding:0 4px}
+.mn{display:inline-grid;justify-self:start;background:var(--sf);border:1px solid var(--ln);border-radius:8px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:4px 0;font-size:12.5px}
+.mn>span{padding:2px 12px;white-space:nowrap}
+.mn>span.on{background:var(--as);color:var(--ac);font-weight:700}
+.pl{display:inline-block;border-radius:8px;padding:3px 10px;background:var(--is);color:var(--info);font-size:12.5px;font-weight:600}
+.pl b{color:var(--ac);text-decoration:underline}
+.cp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gr);border-radius:999px;padding:1px 9px;background:var(--sf);font-size:12.5px;white-space:nowrap}
+.cp>u{text-decoration:none;color:var(--mu);font-weight:700}
+.cp.lit{border-color:var(--ac);color:var(--ac);font-weight:700;animation:lit 1s ease-in-out infinite alternate}
+@keyframes lit{from{box-shadow:0 0 0 0 var(--as)}to{box-shadow:0 0 0 5px var(--as)}}
+@media (prefers-reduced-motion:reduce){.cp.lit{animation:none;box-shadow:0 0 0 4px var(--as)}}
+.k{display:inline-block;font:700 11.5px/1.5 var(--fm);border:1px solid var(--gr);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sf);white-space:nowrap}
+.sg{display:inline-flex;border:1px solid var(--gr);border-radius:8px;overflow:hidden;font-size:12.5px}
+.sg>span{padding:2px 10px;white-space:nowrap}
+.sg>.on{background:var(--ink);color:var(--sf);font-weight:700}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-left:4px solid var(--info);border-radius:8px;background:var(--sf)}
+.cd{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border:1px solid var(--ln);border-radius:6px;padding:1px 8px;background:var(--code)}
+.or{font:italic 800 12px var(--fh);color:var(--info)}
+.and{font:800 12px var(--fh);color:var(--mu);padding-left:14px}
+.no{font:700 11px var(--fh);border:1px dashed var(--gr);border-radius:5px;padding:0 5px;color:var(--mu)}
+.no.on{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.add{color:var(--ac);font-weight:700;font-size:12.5px;white-space:nowrap}
+.ck{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ck::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--gr);border-radius:3px}
+.ck.on::before{background:var(--ac);border-color:var(--ac)}
+.ck.z{opacity:.5}
+.sen{padding:6px 10px;border-radius:8px;background:var(--is);font-size:13px}
+.sen b{color:var(--info)}
+.url{font:12px/1.5 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.setr{display:flex;flex-wrap:wrap;gap:5px}
+.str{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);min-height:40px}
+.bt{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--gr);border-radius:6px;font-weight:800;background:var(--sf)}
+.sx{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;border:1.5px solid var(--gr);font:700 12px var(--fh);padding:0 6px;background:var(--sf)}
+.sx.cur{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.sx.late{opacity:.45;border-style:dashed}
+.gap{flex:1 1 1em}
+.chg{color:var(--warn);font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv{background:var(--ok);color:var(--sf);border-radius:6px;padding:1px 9px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv.q{background:none;color:var(--mu);border:1px solid var(--gr)}
+.scd{justify-self:start;margin-left:clamp(0px,14%,90px);background:var(--sf);border:1px solid var(--ln);border-radius:9px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:6px 10px;font-size:12.5px;display:grid;gap:4px}
+.scd b{font-family:var(--fh)}
+.gph{display:grid;gap:4px}
+.gph i{display:block;height:9px;border-radius:3px;background:var(--gr);opacity:.55}
+.gph i:nth-child(2n){width:88%}
+.bump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--warn)}
+.bump em{font-style:normal;margin-left:auto;background:var(--bad);color:var(--sf);border-radius:5px;padding:0 6px}
+.tabs{display:flex;gap:4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.tabs.cut{-webkit-mask-image:none;mask-image:none}
+.tab{flex:none;border:1px solid var(--ln);border-bottom:0;border-radius:7px 7px 0 0;padding:2px 10px;background:var(--sf);white-space:nowrap;font-size:12.5px}
+.tab.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.tab.sb{border-radius:7px;border:1px solid var(--ac);color:var(--ac);font-weight:800}
+.sdw{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px;align-items:start}
+@media (max-width:540px){.sdw{grid-template-columns:minmax(0,1fr)}}
+.sd{border:1px solid var(--ln);border-radius:8px;background:var(--sf);padding:7px 9px 9px;font-size:12.5px;display:grid;gap:6px}
+.srch{border:1px solid var(--gr);border-radius:6px;padding:2px 8px;color:var(--mu)}
+.sh{font:800 11px var(--fh);color:var(--mu)}
+.tr{list-style:none;margin:2px 0 0;padding:0}
+.tr li{display:flex;align-items:center;gap:5px;padding:1px 4px 1px calc(4px + var(--l,0) * 13px);border-radius:4px;white-space:nowrap;overflow:hidden}
+.tr li.f{font-weight:700}
+.tr li.f::before{content:"▾";color:var(--mu);font-size:10px}
+.tr li.lit{background:var(--as);color:var(--ac);font-weight:700}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none}
+.pin{width:12px;height:12px;flex:none;fill:var(--ac)}
+.nt{justify-self:start;background:var(--ink);color:var(--sf);border-radius:8px;padding:3px 10px;font-size:12.5px}
+.nt b{color:var(--ac)}
+
+/* lists and tables */
+.ba{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.ba>li{display:grid;grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr);gap:2px 10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.ba>li.hd{background:none;border:0;padding:0 12px;font:700 .82rem var(--fh);color:var(--mu)}
+.ba .w{color:var(--mu)}
+.ba>li>i{font-style:normal;font-weight:800;color:var(--ok);text-align:center}
+@media (max-width:620px){.ba>li{grid-template-columns:minmax(0,1fr)}.ba>li>i,.ba>li.hd{display:none}.ba .w::before{content:"було: ";font-weight:700}.ba .n::before{content:"стало: ";font-weight:700;color:var(--ok)}}
+.scroll{overflow-x:auto}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+.shot figcaption b{color:var(--ink)}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:baseline}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td:first-child{font-weight:700;font-family:var(--fh)}
+@media (max-width:600px){.mt{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:2px 10px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mu);font:600 12px/1.6 var(--fh)}}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.kept li.wait{border-left-color:var(--warn)}
+.kept li.wait b{color:var(--warn)}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+.ch{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ch li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--warn);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 10px;font-size:.92rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu)}
+.opt li>i{font:800 .85rem/1.55 var(--fh);font-style:normal;text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px}
+.card .qh>b{font-size:.97rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.left{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.left li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.left li>i{font-style:normal;font-weight:800;color:var(--br)}
+.who{display:grid;gap:8px;margin-top:12px}
+.wb{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 13px 11px;font-size:.92rem}
+.wb>b{display:block;font:800 1rem/1.35 var(--fh);color:var(--c)}
+.wb p{margin:4px 0 0}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media (max-width:520px){.ops{grid-template-columns:minmax(0,1fr)}}
+.ops span{background:var(--code);border-radius:8px;padding:5px 9px;font-weight:600;font-size:.88rem}
+.wait{border:1.5px dashed var(--gr);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--mu);font-size:.93rem}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pin" viewBox="0 0 16 16"><path d="M10.6 1.2l4.2 4.2-1.6.9-2.6 2.6.4 3.2-1.4 1.4-3-3-3.8 3.8H1.9v-.9l3.8-3.8-3-3L4.1 5.2l3.2.4 2.6-2.6z"/></symbol><symbol id="undo" viewBox="0 0 16 16"><path d="M6 3L2.5 6.5 6 10M3 6.5h7a3.5 3.5 0 0 1 0 7H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="redo" viewBox="0 0 16 16"><path d="M10 3l3.5 3.5L10 10m3-3.5H6a3.5 3.5 0 0 0 0 7h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div class="page">
+<span class="kicker">python-labs · Звід · T461 · ніч на 21.12.2026</span>
+<h1>Звід v3: клік сортує, фільтр знає «або», кожна зміна — крок</h1>
+<p class="sub">Двигун таблиці студентів <code>/table</code>: порядок і групи без примусу, «Студент» — колонка як усі, фільтр-дерево, історія кроків на сервері, види деревом у лівій панелі.</p>
+<nav class="scroll"><a href="#verdict">Вердикт</a><a href="#done">Що зроблено</a><a href="#pass">З проходу</a><a href="#shots">Знімки</a><a href="#check">Перевірка</a><a href="#meant">Навмисно</a><a href="#ask">Вибори</a><a href="#moved">Що куди</a><a href="#others">Чужі файли</a><a href="#left">Далі</a><a href="#who">Хто що</a><a href="#budget">Бюджет</a></nav>
+
+<div class="vc" id="verdict">
+<b>Двигун зроблено й закомічено, смоуки й збірки зелені</b>
+<p>Без push і без сервера. Сиди обох сайтів читаються й пишуться без змін — наявні види поводяться, як поводились.</p>
+<span class="eye">Браузер: QA-агент іде другим колом по сценаріях A–K — поки вважати «очима не перевірено»</span>
+</div>
+<ul class="tiles">
+<li class="tile k-ok"><b>✓</b><span>закомічено, без push і без сервера</span></li>
+<li class="tile k-ok"><b>7 / 7</b><span>наборів смоуків зелені: фронт, ядро на обох сайтах, сайтові</span></li>
+<li class="tile k-ok"><b>2 / 2</b><span><code>vite build</code> — python і ods</span></li>
+<li class="tile k-info"><b>0</b><span>розбіжностей на сидах (14 python, 8 ods)</span></li>
+<li class="tile k-fix wide"><b>A–K</b><span>сценарії QA в браузері — друге коло триває</span></li>
+</ul>
+<p class="todo0"><b>Глянути:</b> <code>http://localhost:5030/table</code> — саме <code>localhost</code>, бо вхід Google.</p>
+
+<h3 style="margin-top:18px">Три речі, які варто клацнути</h3>
+<ol class="clk">
+<li><i>1</i><div><b>Порядок без примусу</b><div class="chain"><span class="sp"><span class="nd">згрупований вид</span><i>→</i></span><span class="sp"><span class="nd">клік по заголовку числової колонки</span><i>→</i></span><span class="sp"><span class="nd">підказка «Зняти групи»</span><i>→</i></span><span class="nd ok">усі одним списком за числом</span></div></div></li>
+<li><i>2</i><div><b>Фільтр з «або»</b><div class="chain"><span class="sp"><span class="nd">«Фільтри» → «＋ умова»: репозиторій «ні»</span><i>→</i></span><span class="sp"><span class="nd">«＋ або»: звіт «ні»</span><i>→</i></span><span class="sp"><span class="nd">«＋ умова»: «Група», галочка</span><i>→</i></span><span class="nd ok">унизу «(… або …) і Група …» і «лишилось N з M»</span></div></div></li>
+<li><i>3</i><div><b>Кроки й збереження</b><div class="chain"><span class="sp"><span class="nd">п’ять будь-яких змін</span><i>→</i></span><span class="sp"><span class="nd">клік по чипу другого кроку</span><i>→</i></span><span class="sp"><span class="nd"><svg class="ic"><use href="#redo"/></svg></span><i>→</i></span><span class="sp"><span class="nd">навести на чип → «Зберегти цей вигляд…»</span><i>→</i></span><span class="nd ok">новий вид у лівій панелі, не на вкладках</span></div></div></li>
+</ol>
+<p class="note">Контракт — T460 · «цеглинки» для сесії C — T462 · вибори — T463 (мовчання = «a»).</p>
+
+<h2 id="done">Що зроблено — за пунктами брифу</h2>
+<p class="sub">Шість карток: зверху — як було, знизу — як стало. Схеми умовні; назви видів, папок і груп у них — для прикладу.</p>
+
+<section class="bc">
+<h3><i>1</i>Порядок і групи без примусу</h3>
+<div class="pn"><span class="lb">Було · клік по заголовку відкриває меню</span>
+<div class="ui">
+<div class="thr"><span class="th">Студент</span><span class="th">Група</span><span class="th on">Комітів</span></div>
+<span class="mn" style="margin-left:auto;margin-right:4%"><span>Сортувати</span><span class="on">Групувати за цим ＋ рівнем</span><span>Сховати</span></span>
+<span class="lg">сортування — лише всередині груп; групи одним рухом не зняти; числа не групуються</span>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · клік сортує, групи лишаються, поки їх не зняти</span>
+<div class="ui">
+<div class="setr"><span class="cp lit">Групи: Група <u>×</u></span><span class="cp">Сортування: Комітів ↓</span></div>
+<div class="thr"><span class="th">Студент</span><span class="th">Група</span><span class="th on">Комітів ↓<span class="cv">⌄</span></span></div>
+<span class="pl" style="justify-self:end">Порядок — усередині груп · <b>Зняти групи</b></span>
+<div class="r lg"><span class="k">клік</span>більші згори <span class="k">клік</span>навпаки <span class="k">клік</span>зняти · <span class="k">Shift</span> — ще рівнем · меню — <span class="k">⌄</span> у кутку або правий клік</div>
+</div></div>
+<p>Групувати можна за будь-якою колонкою: число — за значенням, дата — по днях; кілька рівнів або жодного, × на чипі «Групи» знімає одним кліком.</p>
+<span class="where">tableActs.js · TableHead.vue · TableSortHint.vue · tableOrder.js · SetupGroups.vue · TableHeadOrder.vue</span>
+</section>
+
+<section class="bc">
+<h3><i>2</i>«Студент» — колонка як усі</h3>
+<div class="pn"><span class="lb">Було · вшита перша колонка</span>
+<div class="ui">
+<div class="thr"><span class="th lock">Студент <small>вшита</small></span><span class="th">Група</span><span class="th">Репо</span><span class="th">Звіт</span></div>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · колонка <code>name</code>: пересунути, сховати, прилипання — перемикач</span>
+<div class="ui">
+<div class="thr"><span class="th">Група</span><span class="th mv">Студент<span class="cv">⌄</span></span><span class="th">Репо</span><span class="th">Звіт</span></div>
+<span class="mn" style="margin-left:22%"><span>← пересунути →</span><span>Сховати</span><span class="on">☑ Прилипає зліва</span></span>
+<div class="r lg"><code>-name</code> — сховано, повернути з «Колонок» · <code>stick=0</code> — не прилипає</div>
+</div></div>
+<p>Вид, що її не називає, має «Студента» першим — як було. Академгрупа — окрема колонка.</p>
+<span class="where">tableName.js · tableViews.js · сітка · TableHeadShow.vue · SetupCols.vue</span>
+</section>
+
+<section class="bc">
+<h3><i>3</i>Фільтр з «або»</h3>
+<div class="pn"><span class="lb">Було · лише «і» між колонками, одна умова на колонку</span>
+<div class="ui">
+<div class="r"><span class="cd"><b>Репо</b> ні</span><span class="and" style="padding:0">і</span><span class="cd"><b>Група</b> <span class="url">[ текстове поле ]</span></span></div>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · дерево умов рядками</span>
+<div class="ui">
+<div class="r"><span class="sg"><span class="on">усі умови</span><span>будь-яка з умов</span></span><span class="lg">— рядки через «і», у рядку «або»</span></div>
+<div class="fr"><span class="no">не</span><span class="cd"><b>Репо</b> ні</span><span class="or">або</span><span class="no">не</span><span class="cd"><b>Звіт</b> ні</span><span class="add">＋ або</span></div>
+<span class="and">і</span>
+<div class="fr"><span class="no">не</span><span class="cd"><b>Група</b><span class="ck on">ПЗПІ-25-1</span><span class="ck">ПЗПІ-25-2</span><span class="ck z">ПЗПІ-25-3 · 0</span></span></div>
+<span class="add">＋ умова</span>
+<div class="sen"><b>(Репо ні або Звіт ні) і Група ПЗПІ-25-1</b> · лишилось N з M</div>
+<span class="url">адреса: w=repo=0|report=0;group==ПЗПІ-25-1</span>
+</div></div>
+<p>«Будь-яка з умов» — навпаки: (A і B) або C. «Не» на кожній умові; дві умови на одну колонку. Старі <code>f.&lt;колонка&gt;=…</code> читаються й пишуться як були; складне — одним ключем <code>w=</code>, адреса лишається посиланням.</p>
+<span class="where">tableWhere.js · SetupFilters.vue · Filter*.vue</span>
+</section>
+
+<section class="bc">
+<h3><i>4</i>Історія кроків</h3>
+<div class="pn"><span class="lb">Було · незбережене — у localStorage одного браузера; перша зміна зсуває таблицю</span>
+<div class="ui">
+<div class="setr"><span class="cp">Колонки</span><span class="cp">Фільтри</span><span class="cp">Групи</span></div>
+<div class="bump">змінено: … · Зберегти<em>+39 px — таблиця стрибає</em></div>
+<div class="gph"><i></i><i></i><i></i></div>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · рядок кроків сталої висоти над сіткою</span>
+<div class="ui">
+<div class="setr"><span class="cp">Колонки</span><span class="cp">Фільтри (2)</span><span class="cp">Групи</span></div>
+<div class="str"><span class="bt"><svg class="ic"><use href="#undo"/></svg></span><span class="bt"><svg class="ic"><use href="#redo"/></svg></span><span class="sx">1</span><span class="sx">2</span><span class="sx cur">3</span><span class="sx late">4</span><span class="sx late">5</span><span class="gap"></span><span class="chg">змінено</span><span class="sv">Зберегти</span></div>
+<div class="scd"><b>Крок 2 · фільтри (2)</b><span class="sv q">Зберегти цей вигляд…</span></div>
+<div class="gph"><i></i><i></i><i></i></div>
+<div class="r lg"><span class="k">⌘Z</span><span class="k">⇧⌘Z</span> — крок назад і вперед · пізніші кроки бліді, не стерті</div>
+</div></div>
+<p>Кожна зміна вигляду через 0,7 с — крок на сервері (людина × вид, останні 300) зі словами з <code>tableDiff</code>. Повернення на крок нічого не стирає. Незбережене відкривається з будь-якого браузера; старі чернетки з <code>localStorage</code> переїжджають самі. <b>«Назад» браузера по кроках не ходить</b> — веде на попередню сторінку (T463 Q2).</p>
+<span class="where">models/view.py (ViewStep) · routes/view_steps.py · viewTrail.js · ViewTrail.vue · ViewSteps.vue · ViewStepCard.vue</span>
+</section>
+
+<section class="bc">
+<h3><i>5</i>Види деревом</h3>
+<div class="pn"><span class="lb">Було · лише вкладки й бібліотека; новий вид — одразу на вкладки</span>
+<div class="ui">
+<div class="tabs cut"><span class="tab on">Усі</span><span class="tab">Лаба 3</span><span class="tab">Боржники лаби</span><span class="tab">Копія «Усі»</span><span class="tab">…</span></div>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · згортна ліва панель; смуга вкладок лишилась і гортається</span>
+<div class="ui">
+<div class="tabs"><span class="tab sb">≡</span><span class="tab on">Усі</span><span class="tab">Лаба 3</span><span class="tab">Боржники лаби</span><span class="tab">Дедлайн 2</span><span class="tab">Лаба 4</span></div>
+<div class="sdw">
+<div class="sd">
+<span class="srch">Пошук видів…</span>
+<span class="sh">Теги</span>
+<div class="setr"><span class="cp">лаби</span><span class="cp">захист</span></div>
+<span class="sh">Папки</span>
+<ul class="tr">
+<li class="f">Кінець семестру</li>
+<li class="f" style="--l:1">Лаба 3</li>
+<li style="--l:2">Боржники лаби <svg class="pin"><use href="#pin"/></svg></li>
+<li class="f">Чернетки</li>
+<li class="lit" style="--l:1">Копія «Усі»</li>
+</ul>
+<span class="sh">Нещодавні вигляди</span>
+<ul class="tr"><li>Усі · фільтри (2)</li><li>Лаба 3 · сортування</li></ul>
+</div>
+<div class="gph" style="padding-top:6px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<span class="nt">лежить у папці «Чернетки» · <b>на вкладки</b></span>
+</div></div>
+<p>Пошук, теги, папки деревом (вкладені — шляхом «А / Б»), шпилька «на вкладки», «Нещодавні вигляди» з кроків. Новий вид і копія — у папці поточного виду або в «Чернетках»: рядок блимає, смужка «на вкладки».</p>
+<span class="where">viewTree.js · ViewSide*.vue · ViewTabs.vue · ViewTabStrip.vue · ViewNew.vue · ViewFork.vue · routes/view_folders.py</span>
+</section>
+
+<section class="bc ghost">
+<h3><i>6</i>«Цеглинки» — лише контракт</h3>
+<div class="r" style="margin-top:10px"><span class="cp">колонки: «Контакти»</span><span class="cp">фільтр: «Боржники лаби»</span><span class="cp">групи: «За групою й станом»</span><span class="cp">сортування: «Останній коміт — згори»</span></div>
+<p>Іменований шматок вигляду одного роду, який кладуть у будь-який вид одним кліком. Раджу «копію з упізнаванням» (T463 Q6): частина лягає у вид звичайним кроком, вид лишається самодостатнім, а чип цеглинки світиться, поки частина з нею збігається. Коду нема — модель, API і фронт пише сесія C за T462, і вона ж додає назву кроку <code>trail.name(text)</code>.</p>
+</section>
+
+<h2 id="pass">З проходу в браузері</h2>
+<p class="sub">Що знайшлося й виправлено, поки ходили по сторінці.</p>
+<ul class="ba">
+<li class="hd"><span>Було</span><i></i><span>Стало</span></li>
+<li><span class="w">«Групувати за цим» додає рівень; числа не групуються</span><i>→</i><span class="n">замінює групи, «＋ рівнем» — поруч; групується будь-яка колонка</span></li>
+<li><span class="w">«Група» у фільтрі — текстове поле</span><i>→</i><span class="n">список груп галочками з лічильниками (текст із ≤ 14 значень)</span></li>
+<li><span class="w">тиха «ця лаба»</span><i>→</i><span class="n">чип «Лаба N · найближча» і речення в панелі; лаба, якої ніхто не обирав, не пишеться ні в адресу, ні в крок, ні у вид — вид лишається «на найближчій», доки лабу не оберуть</span></li>
+<li><span class="w">«Зберегти» мовчки пише у вид сайту</span><i>→</i><span class="n">головна зелена — «Зберегти як свій вид»; «змінити вид сайту» — тиха й питає</span></li>
+<li><span class="w">«В архів» без повернення</span><i>→</i><span class="n">смужка «повернути» (таблиця й бібліотека); «Дублювати» — смужка «на вкладки»</span></li>
+<li><span class="w">перша зміна зсуває таблицю на 39 px</span><i>→</i><span class="n">«змінено · Зберегти» стоїть у рядку кроків сталої висоти</span></li>
+<li><span class="w">900 px: вкладки обрізано, редактор лаби ширший за вікно</span><i>→</i><span class="n">вкладки гортаються, край згасає; редактор — завширшки з видиму частину сітки; панелі обрізає вікно</span></li>
+<li><span class="w">«🧪 🧪 …» після перейменування</span><i>→</i><span class="n">емодзі на початку назви — це значок (таблиця й бібліотека)</span></li>
+<li><span class="w">«незбережені зміни» під час старої версії</span><i>→</i><span class="n">не горить</span></li>
+<li><span class="w">у фільтра і ×, і «зняти»</span><i>→</i><span class="n">один ×</span></li>
+<li><span class="w">варіанти з нулем</span><i>→</i><span class="n">у кінці списку, бліді, не сховані</span></li>
+</ul>
+
+<h2 id="shots">Знімки</h2>
+<p class="sub">Стенд з копії <code>HEAD</code>, тестові дані.<!--shots-count--></p>
+<p class="note" id="noshots">Знімки ще робить QA-агент — з’являться тут.</p>
+<figure class="shot"><img src="img/01-side-and-steps.png" alt="Ліва панель видів і рядок кроків над сіткою"><figcaption><b>Ліва панель і рядок кроків.</b> Ліворуч — пошук, теги, папки деревом зі шпилькою, «Нещодавні вигляди»; над сіткою — <svg class="ic"><use href="#undo"/></svg> <svg class="ic"><use href="#redo"/></svg>, чипи кроків, праворуч «змінено · Зберегти».</figcaption></figure>
+<figure class="shot"><img src="img/02-filter-or.png" alt="Панель фільтра з умовами «або» в рядку"><figcaption><b>Фільтр з «або».</b> Дивитись на рядок «Репо ні або Звіт ні», «і» між рядками й речення внизу з «лишилось N з M».</figcaption></figure>
+<figure class="shot"><img src="img/03-student-menu.png" alt="Меню колонки «Студент»"><figcaption><b>«Студент» як колонка.</b> Меню колонки: пересунути, сховати, «Прилипає зліва».</figcaption></figure>
+<figure class="shot"><img src="img/04-sort-hint.png" alt="Підказка «Зняти групи» біля заголовка на згрупованому виді"><figcaption><b>Клік по заголовку на згрупованому виді.</b> Підказка «Порядок — усередині груп · Зняти групи», чип «Групи» блимає.</figcaption></figure>
+<figure class="shot"><img src="img/05-step-card.png" alt="Картка кроку під мишкою"><figcaption><b>Картка кроку.</b> Що змінилось — словами, і «Зберегти цей вигляд…».</figcaption></figure>
+<figure class="shot"><img src="img/06-site-save.png" alt="Збереження на виді сайту"><figcaption><b>«Зберегти» на виді сайту.</b> Головна зелена — «Зберегти як свій вид», «змінити вид сайту» — тиха й питає.</figcaption></figure>
+<figure class="shot"><img src="img/07-900px.png" alt="Таблиця у вікні 900 px"><figcaption><b>900 px.</b> Вкладки гортаються, край згасає; редактор лаби — в межах видимої сітки.</figcaption></figure>
+
+<h2 id="check">Як перевірено</h2>
+<ul class="kept">
+<li><code>node core/ui/tests/smoke_table.mjs</code><b>72/72</b><span>фільтр-дерево, «Студент», групи, порядок; також під <code>TZ=UTC</code></span></li>
+<li><code>node core/ui/tests/smoke_view_tree.mjs</code><b>14/14</b><span>новий</span></li>
+<li><code>core/api/tests/smoke_view_steps.py</code><b>18/18</b><span>новий: кроки, вкладені папки — python і ods</span></li>
+<li><code>core/api/tests/smoke_views.py</code> · <code>smoke_table.py</code><b>53/53 · 44/44</b><span>python і ods</span></li>
+<li><code>app/api/tests/smoke_views.py</code> · <code>sites/ods/api/tests/smoke_table.py</code><b>2/2 · 17/17</b></li>
+<li>Сиди обох сайтів (14 python, 8 ods): прочитати й записати назад<b>0 розбіжностей</b><span>жодного нового ключа</span></li>
+<li><code>vite build</code> python і ods<b>зібрано</b></li>
+</ul>
+<h3 style="margin-top:22px" id="browser">Перевірка в браузері</h3>
+<ul class="kept">
+<li class="wait">QA-агент на стенді з копії <code>HEAD</code><b>друге коло триває</b><span>порівняння кожного виду на старому й новому фронті, сценарії A–K — результат буде тут</span></li>
+</ul>
+<h3 style="margin-top:22px">Не перевірено</h3>
+<ul class="nc">
+<li><b>ods у браузері:</b> стенд лише python; ods ділить той самий <code>core/ui</code>, його збірка й смоуки зелені.</li>
+<li><b>Python-лінт:</b> <code>ruff</code> у venv нема, <code>uv run</code> не чіпали (venv спільний із дев-серверами).</li>
+<li><b>Тач і вузькі телефони;</b> Safari й Firefox.</li>
+<li><b>Сервери</b> не читали й не писали.</li>
+</ul>
+
+<h2 id="meant">Що змінилось у наявних видах — навмисно</h2>
+<ul class="ch">
+<li>Клік по заголовку тепер сортує, а не відкриває меню (T463 Q1).</li>
+<li>Тексти з числами йдуть, як рахують люди: <b>«25-2» перед «25-10»</b> — у сортуванні й порядку груп.</li>
+<li>Групи за колонкою-датою — по днях (були по місяцях); за мультивідповіддю — окремо на кожен набір відповідей.</li>
+<li>«Зберегти» більше не записує у вид лабу, якої ніхто не обирав.</li>
+</ul>
+<p class="note">Решта — як було: це стереже прогін сидів і порівняння старого фронту з новим.</p>
+
+<h2 id="ask">Вибори</h2>
+<p class="sub">Мовчання = «a» — так уже зроблено, нічого не чекає; критичних нема. Насамперед — Q1, Q3, Q4. Тікет — T463.</p>
+<p class="note">T454 без відповідей і сторінка виборів T453 без кліків → узято «раджу»: K9 — дерево й теги; K11 — кроки пишуться самі, будь-який можна зберегти видом.</p>
+<ol class="qs">
+<li class="top"><div class="qh"><b>Q1 · Клік по заголовку колонки</b><span class="chip hot">насамперед</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>сортує; меню — стрілочка в кутку або правий клік; у групах 7 с висить «Зняти групи»</li><li><i>b</i>сортує й одразу знімає групи; повернути — чипом «Групи»</li><li><i>c</i>як було: клік відкриває меню</li></ol></li>
+<li><div class="qh"><b>Q2 · «Назад» браузера і кроки</b><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>«Назад» по кроках не ходить; кроки — <svg class="ic"><use href="#undo"/></svg> <svg class="ic"><use href="#redo"/></svg> і ⌘Z / ⇧⌘Z</li><li><i>b</i>кожен крок — запис в історії браузера; після двадцяти кліків зі сторінки не вийти одним «Назад»</li></ol></li>
+<li class="top"><div class="qh"><b>Q3 · Куди лягає новий вид і копія</b><span class="chip hot">насамперед</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>у папку джерела, інакше в «Чернетки»; смужка «на вкладки» — один клік</li><li><i>b</i>як було: одразу на вкладки</li></ol></li>
+<li class="top"><div class="qh"><b>Q4 · «Зберегти» на виді сайту</b><span class="chip hot">насамперед</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>головна «Зберегти як свій вид»; змінити вид сайту — тиха, з «Цей вид бачать усі»</li><li><i>b</i>як було: пише поверх виду сайту без питань</li></ol></li>
+<li><div class="qh"><b>Q5 · Скільки кроків тримати</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>300 останніх на людину й вид</li><li><i>b</i>100</li><li><i>c</i>без межі — база росте, крок ≈ 0,5 КБ</li></ol></li>
+<li><div class="qh"><b>Q6 · «Цеглинки» — копія чи посилання</b><span class="chip info">для сесії C</span><span class="chip ok">a — раджу</span></div><ol class="opt"><li class="on"><i>a</i>копія з упізнаванням: вид самодостатній, зміна цеглинки наявних видів не чіпає</li><li><i>b</i>посилання: удвічі більше роботи й ризик «змінив в одному місці — поїхало десять видів»</li></ol></li>
+<li><div class="qh"><b>Q7 · Групування за числом і датою</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>за точним значенням; дата — за днем</li><li><i>b</i>число діапазонами (0 · 1–5 · 6–20 · 21+), дата — за тижнем</li></ol></li>
+<li><div class="qh"><b>Q8 · Варіанти фільтра з нулем студентів</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>лишаються в кінці списку, бліді</li><li><i>b</i>ховати зовсім</li></ol></li>
+<li><div class="qh"><b>Q9 · Типові групи виду, де про групи нічого</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>як було: за академгрупою; «без груп» — × на чипі «Групи»</li><li><i>b</i>новий вид стартує без груп</li></ol></li>
+</ol>
+
+<h2 id="moved">Що пересунулось куди — нічого не прибрано</h2>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Що</th><th>Було</th><th>Стало</th></tr></thead>
+<tbody>
+<tr><td data-l="Що">Меню колонки</td><td data-l="Було">клік по заголовку</td><td data-l="Стало">стрілочка в кутку заголовка й правий клік</td></tr>
+<tr><td data-l="Що">«змінено: … · Зберегти · Як новий вид · Скинути», «✓ збережено · версія N · ＋ нотатка»</td><td data-l="Було">під «для чого»</td><td data-l="Стало">правий кінець рядка кроків</td></tr>
+<tr><td data-l="Що">«Як новий вид» · «Скинути»</td><td data-l="Було">«Скинути» зі значком <svg class="ic"><use href="#undo"/></svg></td><td data-l="Стало">«Як новий вид» сіра, з полем папки; «Скинути» без <svg class="ic"><use href="#undo"/></svg> — <svg class="ic"><use href="#undo"/></svg> тепер крок назад</td></tr>
+<tr><td data-l="Що">Фільтр: прибрати умову</td><td data-l="Було">«зняти» під умовою · «зняти всі»</td><td data-l="Стало">× праворуч угорі · «Скинути все»</td></tr>
+<tr><td data-l="Що">Фільтр: варіанти й нова умова</td><td data-l="Було">галочка варіанта · «＋ фільтр»</td><td data-l="Стало">квадратик зліва · «＋ умова», список колонок плаває над панеллю</td></tr>
+<tr><td data-l="Що">Чип «Фільтри»</td><td data-l="Було">—</td><td data-l="Стало">каже все дерево словами</td></tr>
+<tr><td data-l="Що">Меню колонки: сортування</td><td data-l="Було">«＋ рівнем»</td><td data-l="Стало">«＋ ще рівнем»; новий пункт «Зняти сортування»</td></tr>
+<tr><td data-l="Що">Лічильник «N з M»</td><td data-l="Було">під заголовком «Студент»</td><td data-l="Стало">коли «Студента» сховано — зліва в рядку кроків</td></tr>
+<tr><td data-l="Що">Ліва панель · бібліотека</td><td data-l="Було">—</td><td data-l="Стало">кнопка панелі перед першою вкладкою; вкладені папки — під батьківською з відступом</td></tr>
+<tr><td data-l="Що">Позначка «на вкладках»</td><td data-l="Було">у макеті — зірка</td><td data-l="Стало">шпилька, як у бібліотеці: зірка там — «еталон»</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="others">Потрібно в чужих файлах</h2>
+<div class="cards">
+<div class="card"><div class="qh"><b>«Звід» не показує тестових студентів</b><span class="chip fix">сесія B</span></div><span class="where">core/api/core/table.py:39 — User.test != True</span><p>Демо на тестових неможливе (питала сесія D).</p></div>
+<div class="card"><div class="qh"><b><code>groupable</code> більше ніхто не імпортує</b><span class="chip fix">сесія B</span></div><span class="where">core/ui/table.js:14</span></div>
+<div class="card"><div class="qh"><b>Опис колонки «Студент»</b><span class="chip fix">сесія B</span></div><span class="where">core/ui/tableName.js — NAME_COL</span><p>«Студент» тепер колонка: якщо каталог матиме описи колонок, їй потрібен свій.</p></div>
+<div class="card"><div class="qh"><b>Esc закриває і список колонок, і панель «Фільтри»</b><span class="chip info">спільний</span></div><span class="where">core/ui/components/Pop.vue</span></div>
+<div class="card"><div class="qh"><b>Контракт «цеглинок» і назва кроку</b><span class="chip info">сесія C</span></div><p>T462; <code>trail.name(text)</code> додає C.</p></div>
+<div class="card"><div class="qh"><b>Назви видів з подвоєним значком</b><span class="chip">дані</span></div><p>Уже записані — не чистились (дев-базу не міняли): перейменувати або разовий скрипт.</p></div>
+</div>
+
+<h2 id="left">Що лишилось наступній хвилі</h2>
+<ul class="left">
+<li><i>→</i>Повернути закріпленому на лабі виду «найближчу»: зараз лабу можна змінити, але не зняти.</li>
+<li><i>→</i>Закріпити лабу, яка й так найближча, можна лише разом з іншою зміною: сам вибір не робить вид «зміненим».</li>
+<li><i>→</i>Перетягування умов між рядками фільтра; колесо миші над смужкою кроків; картка кроку на тачі.</li>
+<li><i>→</i>Підняти підпапку рівнем вище (зараз перейменовується лише власна назва).</li>
+<li><i>→</i>Варіанти T463.</li>
+</ul>
+
+<h2 id="who">Хто що робив</h2>
+<div class="who">
+<div class="wb" style="--c:var(--ac)"><b>Fable — головна сесія</b><p>Задум і контракт T460, шви двигуна (<code>tableWhere</code>, <code>tableViews</code>, <code>tableActs</code>, <code>tableCtx</code>, <code>viewTrail</code>, <code>tableSave</code>, сітка), бекенд кроків і вкладених папок, смоуки, інтеграція, рішення по відкритих питаннях авторів.</p></div>
+<div class="dn">↓</div>
+<div class="wb" style="--c:var(--info)"><b>Opus — чотири автори, один автор на файл</b><div class="ops"><span>панель фільтра</span><span>рядок налаштувань і меню колонки</span><span>рядок кроків і голова виду</span><span>ліва панель і бібліотека</span></div><p><b>Opus QA</b> — стенд і браузер.</p></div>
+<div class="dn">↓</div>
+<div class="wb" style="--c:var(--ok)"><b>Зі звітів авторів перевірено власноруч</b><p>Збірка на копії <code>HEAD</code> з їхніми файлами, смоуки, читання ключових компонентів (<code>SetupFilters</code>, <code>FilterCond</code>, <code>FilterControl</code>, <code>ViewSave</code>, <code>ViewSteps</code>, <code>ViewFork</code>, <code>tableOrder.js</code>).</p><p style="color:var(--mu)">Не читано рядок за рядком: <code>ViewSide*</code>, бібліотека, <code>TableHeadMenu</code> — їх бачить лише збірка й QA.</p></div>
+</div>
+
+<h2 id="budget">Бюджет · Обсяг · Effort</h2>
+<div class="wait">Допишеться наприкінці сесії.</div>
+
+<p class="foot">python-labs · T461 · у схемах — умовні назви, без справжніх студентів</p>
+</div>
+</body>
+</html>
