@@ -1,42 +1,50 @@
 <script setup>
-import { ref } from 'vue'
+import { computed } from 'vue'
 
-import { yes } from '../table.js'
+import { filterText } from '../tableFilter.js'
 import { useTable } from '../tableCtx.js'
-import ColPick from './ColPick.vue'
-import FilterControl from './FilterControl.vue'
-import Icon from './Icon.vue'
-import Reveal from './Reveal.vue'
-import SetupName from './SetupName.vue'
+import { addRow, condsOf, setAny, whereText } from '../tableWhere.js'
+import FilterAdd from './FilterAdd.vue'
+import { fresh } from './FilterCond.vue'
+import FilterRow from './FilterRow.vue'
 
-// the panel «Фільтри» (T315 §5): a line a filter — the column, its condition by the column's type, ✕; «＋ фільтр» picks a
-// column and starts it with «так» (a checkmark, a link) or «є» (anything else). With no filters the pick is open at once
+// the panel «Фільтри» (T460 §3): the conditions in rows, a line a row. «усі умови» — every row must hold, the conditions of
+// a row are alternatives: (A або B) і C; «будь-яка з умов» — the other way round: (A і B) або C. «＋ умова» — a new row;
+// with none the pick is open at once. Under them the filter in one sentence and how many it leaves
 const t = useTable()
-const adding = ref(!t.filters.length)
-function add(col) {
-  t.setFilter(col.id, yes(col) ? '1' : '+')
-  adding.value = false
-}
+const n = computed(() => condsOf(t.where).length)
+const MODES = [[false, 'усі умови', 'Лишити тих, для кого справджується кожен рядок; умови в рядку — «або»'],
+               [true, 'будь-яка з умов', 'Лишити тих, для кого справджується хоч один рядок; умови в рядку — «і»']]
+const word = (c) => (c.col ? `${c.col.short} ${filterText(c.col, c.spec)}` : `${c.id} ${c.spec}`)
+const sentence = computed(() => whereText(t.where, word))
+const add = (col) => t.setWhere(addRow(t.state.where, col.id, fresh(col)))
 </script>
 
 <template>
-  <div>
-    <div v-for="f in t.filters" :key="f.col.id" class="sf-row">
-      <div class="d-flex align-items-center gap-1">
-        <SetupName :col="f.col" class="fw-semibold" />
-        <button type="button" class="iact mini ms-auto" title="Прибрати фільтр" @click="t.setFilter(f.col.id, '')"><Icon name="x" /></button>
-      </div>
-      <FilterControl :col="f.col" :spec="f.spec" :rows="t.pool(f.col.id)" @set="(spec) => t.setFilter(f.col.id, spec)" />
+  <div class="sf">
+    <div class="btn-group btn-group-sm sf-mode" role="group" :title="n < 2 ? 'Вибір — від двох умов: усі разом чи досить будь-якої' : ''">
+      <button v-for="[any, label, hint] in MODES" :key="label" type="button" class="btn btn-outline-secondary py-0" :class="{ active: t.where.any === any }"
+              :aria-pressed="t.where.any === any" :disabled="n < 2" :title="hint" @click="t.setWhere(setAny(t.state.where, any))">{{ label }}</button>
     </div>
-    <div v-if="!t.filters.length" class="small text-secondary">Без фільтрів — видно всіх</div>
-    <div class="d-flex align-items-center gap-2 mt-2">
-      <button type="button" class="btn btn-sm btn-add py-0" :class="{ active: adding }" :aria-expanded="adding" @click="adding = !adding"><Icon name="plus" /> фільтр</button>
-      <button v-if="t.filters.length > 1" type="button" class="more-field ms-auto" @click="t.set({ filters: {} })">зняти всі</button>
+    <template v-for="(row, i) in t.where.rows" :key="`${i}:${row.map((c) => c.id).join()}`">
+      <div v-if="i" class="sf-join">{{ t.where.any ? 'або' : 'і' }}</div>
+      <FilterRow :row :i />
+    </template>
+    <FilterAdd word="умова" :start="!n" class="mt-2" title="Новий рядок умов" @pick="add" />
+    <div class="sf-sum">
+      <template v-if="n">
+        <span>{{ sentence }}</span>
+        <span class="text-secondary text-nowrap">· лишилось {{ t.rows.length }} з {{ t.data?.rows.length || 0 }}</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary py-0 ms-auto" title="Зняти всі умови фільтра" @click="t.setWhere({ any: false, rows: [] })">Скинути все</button>
+      </template>
+      <span v-else class="text-secondary">Без фільтрів — видно всіх</span>
     </div>
-    <Reveal :show="adding"><ColPick class="mt-2" :skip="t.filters.map((f) => f.col.id)" @pick="add" /></Reveal>
   </div>
 </template>
 
 <style scoped>
-.sf-row { padding: .3rem 0 .45rem; border-bottom: 1px solid var(--bs-border-color-translucent); }
+.sf-mode { margin-bottom: .5rem; }
+.sf-join { padding: .15rem .6rem; color: var(--bs-secondary-color); font-size: .75rem; }
+.sf-sum { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .4rem; margin-top: .6rem; padding-top: .45rem;
+          border-top: 1px solid var(--bs-border-color-translucent); font-size: .8rem; overflow-wrap: anywhere; }
 </style>

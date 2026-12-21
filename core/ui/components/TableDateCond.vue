@@ -23,7 +23,7 @@ function onDays(value) {
 
 <template>
   <div class="dc">
-    <div class="d-flex align-items-center gap-1">
+    <div class="d-flex flex-wrap align-items-center gap-1">
       <button v-for="[o, word] in [['>', 'від'], ['<', 'до']]" :key="o" type="button" class="opt" :class="{ on: side('<>') === o }" :disabled="!day"
               :title="day ? '' : 'Спершу вибери дату'" @click="toggle(o, day)">{{ word }}</button>
       <input v-model="day" type="date" class="form-control form-control-sm" @change="onDay">
@@ -32,7 +32,7 @@ function onDays(value) {
       <button v-for="[o, word] in [['~', 'за останні'], ['^', 'давніше']]" :key="o" type="button" class="opt" :class="{ on: side('~^') === o }"
               @click="toggle(o, n || '7')">{{ word }}</button>
     </div>
-    <div class="d-flex align-items-center gap-1 mt-1 mb-1">
+    <div class="d-flex flex-wrap align-items-center gap-1 mt-1 mb-1">
       <button v-for="q in QUICK" :key="q" type="button" class="opt" :class="{ on: !!side('~^') && n === q }" @click="onDays(q)">{{ q }}</button>
       <input v-model.trim="n" type="text" inputmode="numeric" class="form-control form-control-sm days" placeholder="N" @input="onDays(n)"> днів
     </div>
@@ -45,4 +45,5 @@ function onDays(value) {
 .opt:disabled { color: var(--bs-tertiary-color); }
 .opt.on { background: var(--bs-warning-bg-subtle); border-color: var(--bs-warning-border-subtle); }
 .days { width: 3.2rem; }
+.dc input[type=date] { width: auto; min-width: 0; flex: 1 1 8rem; }
 </style>
