@@ -84,7 +84,7 @@ function open(c, e) {
 /* the icon's line in every header, even when there is none: the icons stand level; a long word takes a second line, then «…» */
 .ic { display: block; height: 1.3rem; font-size: .95rem; line-height: 1.3rem; white-space: nowrap; }
 .wd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 5.5rem; margin: 0 auto; overflow: hidden; overflow-wrap: anywhere;
-      font-size: .68rem; font-weight: 500; line-height: 1.25; color: var(--bs-secondary-color); }
+      white-space: normal; font-size: .68rem; font-weight: 500; line-height: 1.25; color: var(--bs-secondary-color); }
 .wd.solo { font-size: .76rem; color: var(--bs-body-color); }  /* no icon over it: the word is the head */
 .hd.name .wd { margin: 0; }
 .mk { display: inline-flex; align-items: center; gap: .1rem; margin-left: .15rem; font-size: .68rem; color: var(--bs-secondary-color); vertical-align: middle; }

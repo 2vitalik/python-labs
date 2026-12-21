@@ -18,9 +18,11 @@ export async function editCell(c, row, value, touch = false) {
 }
 
 // an edit in a picked row goes to every picked row the table shows (tableSel.js): «записано N» lit for a moment (t.flash);
-// fewer than two — the row alone
+// fewer than two — the row alone; more than MANY — asked first: one click must not rewrite a whole group unseen
+const MANY = 10
 export async function editRows(t, rows, c, row, value, touch) {
   if (rows.length < 2) return editCell(c, row, value, touch)
+  if (rows.length > MANY && !confirm(`Записати це всім ${rows.length} вибраним рядкам?`)) return
   const done = await Promise.allSettled(rows.map((r) => editCell(c, r, value, touch)))
   const failed = done.filter((d) => d.status === 'rejected')
   t.flash(`wrote:${done.length - failed.length}`)

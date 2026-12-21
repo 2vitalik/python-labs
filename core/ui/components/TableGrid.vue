@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { groups } from '../tableOrder.js'
 import { useTable } from '../tableCtx.js'
@@ -20,6 +20,7 @@ import TableTests from './TableTests.vue'
 // every picked row at once, when its row is picked (T470 §5). Over the grid: the strip of the picked, the switch of test students
 const t = useTable()
 const sel = selection()
+watch(() => t.slug, () => sel.clear())  // another view — nothing picked: an edit there must not go to rows picked here
 const folded = ref(new Set())  // ids of the groups folded; a folded group hides the ones inside it too
 const picked = ref(null)  // { nick, lab, key } — the lab cell whose editor is open under its row
 const error = ref('')

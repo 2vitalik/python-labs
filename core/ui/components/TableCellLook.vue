@@ -23,9 +23,9 @@ const BS = { gray: 'gray-500' }  // a tone's name → Bootstrap's colour
 
 <style scoped>
 /* as wide as its parts, in the middle of the cell: in a wide column the strip and the corner stay by the value */
-.look { position: relative; display: inline-block; min-width: 3.8rem; padding: 0 1.05rem 0 .5rem; text-align: center; vertical-align: middle; }
-.bare .big { line-height: 2.02rem; }  /* nothing under: the value alone in the middle of the same height */
-.bare .under { display: none; }
+.look { position: relative; display: inline-flex; flex-direction: column; justify-content: center; min-width: 4.8rem; min-height: 2.05rem;
+        padding: 0 1.05rem 0 .5rem; text-align: center; vertical-align: middle; }
+.bare .under { display: none; }  /* nothing under: the value alone in the middle of the same height */
 .strip { position: absolute; top: .05rem; bottom: .05rem; left: 0; width: 3px; border-radius: 2px; background: var(--tone); }
 .big { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; line-height: 1.2; }
 .big.num { font-variant-numeric: tabular-nums; font-weight: 500; }

@@ -46,6 +46,6 @@ async function make() {
     <slot />
     <button type="submit" class="btn btn-sm btn-add" :disabled="busy || !!why" :title="why || null">Створити</button>
     <button type="button" class="btn btn-sm btn-outline-secondary" @click="emit('cancel')">Скасувати</button>
-    <div v-if="error" class="w-100 small text-danger">{{ error }}</div>
+    <div v-if="error" class="w-100 small text-danger text-wrap">{{ error }}</div>
   </form>
 </template>

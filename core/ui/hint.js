@@ -42,7 +42,10 @@ function hide() {
 }
 
 if (typeof document !== 'undefined') {
-  document.addEventListener('mousemove', (e) => (at = { x: e.screenX, y: e.screenY }), { passive: true })  // after the elements' own
+  document.addEventListener('mousemove', (e) => {  // after the elements' own
+    at = { x: e.screenX, y: e.screenY }
+    if (owner && !owner.isConnected) hide()  // its element is gone (a click took it away): nobody is left to say «mouseleave»
+  }, { passive: true })
   addEventListener('scroll', hide, { passive: true, capture: true })
   document.addEventListener('keydown', (e) => e.key === 'Escape' && hide())
   document.addEventListener('pointerdown', (e) => owner && !owner.contains(e.target) && hide(), { passive: true, capture: true })
