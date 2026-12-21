@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, provide, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { flash } from '../anchors.js'
+import BrickLib from '../components/BrickLib.vue'
 import Crumbs from '../components/Crumbs.vue'
 import Icon from '../components/Icon.vue'
 import ViewsArchive from '../components/ViewsArchive.vue'
@@ -11,7 +12,6 @@ import ViewsCompare from '../components/ViewsCompare.vue'
 import ViewsFolders from '../components/ViewsFolders.vue'
 import ViewNotice from '../components/ViewNotice.vue'
 import ViewTree from '../components/ViewTree.vue'
-import { plural } from '../plural.js'
 import { allColumns } from '../tableName.js'
 import { useTitle } from '../title.js'
 import { lastTouch } from '../viewStats.js'
@@ -20,7 +20,8 @@ import { hit } from '../viewTree.js'
 
 // the library of the views of /table (T315 §8): here they are put in order — in folders or by what each was made from —
 // and found by a word, a tag, ⭐. The switches live in the URL; what is open and what is marked for comparing — in `lib`,
-// which the rows below share; an action's error stands at the bottom of the window
+// which the rows below share; an action's error stands at the bottom of the window. The tab «Цеглинки» (T474, ?tab=bricks) —
+// the pieces of a look the views name
 const route = useRoute()
 const router = useRouter()
 useTitle('Види')
@@ -45,10 +46,9 @@ const SORT = { used: (a, b) => lastTouch(b).localeCompare(lastTouch(a)), name: (
 const ordered = computed(() => (SORT[f.value.order] ? [...liveViews()].sort(SORT[f.value.order]) : liveViews()))
 const shown = computed(() => ordered.value.filter(matches))
 const tags = computed(() => [...new Set(liveViews().flatMap((v) => v.tags))].sort((a, b) => a.localeCompare(b, 'uk')))
-const count = computed(() => {
-  const n = liveViews().length
-  return `${filtering.value ? `${shown.value.length} з ` : ''}${n} ${plural(n, 'вид', 'види', 'видів')}`
-})
+const count = computed(() => `${filtering.value ? `${shown.value.length} з ` : ''}${liveViews().length}`)
+const bricks = computed(() => route.query.tab === 'bricks')
+const liveBricks = computed(() => (store.data?.bricks || []).filter((b) => !b.archived_at).length)
 
 onMounted(load)  // fresh even when /table has read it: the use counts grow while a view is open there
 watch(() => store.versions, (v) => v === null && lib.act(loadVersions), { immediate: true })  // a save drops them: read again
@@ -66,19 +66,26 @@ watch([() => !!store.data, () => route.query.view], async ([data, slug]) => {
 <template>
   <div>
     <Crumbs :items="[['/students', 'Студенти'], ['/table', 'Звід'], 'Види']" />
-    <div class="d-flex flex-wrap align-items-baseline gap-2 mb-3">
-      <h1 class="h3 mb-0">Види</h1>
-      <span v-if="store.data" class="text-secondary">{{ count }}</span>
-    </div>
+    <h1 class="h3 mb-2">Види</h1>
     <div v-if="store.error" class="alert alert-danger">{{ store.error }}</div>
     <template v-if="store.data">
-      <ViewsBar :f :tags @set="set" />
-      <ViewsFolders v-if="f.mode === 'folders'" :views="shown" :filtering :can-drag="f.order === 'own'" />
-      <ViewTree v-else :views="ordered" :keep="filtering ? matches : null" :only="f.etalon" />
-      <p v-if="filtering && !shown.length" class="text-secondary my-3">
-        Нічого не знайдено · <a href="#" @click.prevent="set({ q: undefined, tag: undefined, etalon: undefined })">скинути пошук</a>
-      </p>
-      <ViewsArchive />
+      <nav class="nav nav-underline vtabs mb-3" aria-label="Види чи цеглинки">
+        <button type="button" class="nav-link" :class="{ active: !bricks }" :aria-current="bricks ? null : 'page'" @click="set({ tab: undefined })">
+          Види <span class="vtabs-n">{{ count }}</span></button>
+        <button type="button" class="nav-link" :class="{ active: bricks }" :aria-current="bricks ? 'page' : null"
+                title="Цеглинки — частини вигляду, які види називають: колонки, фільтри, групи, сортування" @click="set({ tab: 'bricks' })">
+          Цеглинки <span class="vtabs-n">{{ liveBricks }}</span></button>
+      </nav>
+      <BrickLib v-if="bricks" />
+      <template v-else>
+        <ViewsBar :f :tags @set="set" />
+        <ViewsFolders v-if="f.mode === 'folders'" :views="shown" :filtering :can-drag="f.order === 'own'" />
+        <ViewTree v-else :views="ordered" :keep="filtering ? matches : null" :only="f.etalon" />
+        <p v-if="filtering && !shown.length" class="text-secondary my-3">
+          Нічого не знайдено · <a href="#" @click.prevent="set({ q: undefined, tag: undefined, etalon: undefined })">скинути пошук</a>
+        </p>
+        <ViewsArchive />
+      </template>
       <div class="vlib-foot">
         <Transition name="vlib-err">
           <div v-if="lib.error" class="vlib-err alert alert-danger small mb-0" role="alert">
@@ -86,7 +93,7 @@ watch([() => !!store.data, () => route.query.view], async ([data, slug]) => {
             <button type="button" class="iact" title="Закрити" @click="lib.error = ''"><Icon name="x" /></button>
           </div>
         </Transition>
-        <ViewsCompare />
+        <ViewsCompare v-if="!bricks" />
       </div>
       <ViewNotice />
     </template>
@@ -95,6 +102,11 @@ watch([() => !!store.data, () => route.query.view], async ([data, slug]) => {
 </template>
 
 <style scoped>
+/* two quiet tabs: grey words, the one open in the text's colour over a line */
+.vtabs { --bs-nav-link-color: var(--bs-secondary-color); --bs-nav-link-hover-color: var(--bs-body-color); --bs-nav-underline-link-active-color: var(--bs-body-color);
+         --bs-nav-underline-gap: 1.25rem; border-bottom: 1px solid var(--bs-border-color-translucent); }
+.vtabs .nav-link { padding-top: .25rem; padding-bottom: .3rem; margin-bottom: -1px; }
+.vtabs-n { margin-left: .15rem; font-size: .8rem; font-weight: 400; color: var(--bs-secondary-color); }
 /* the comparison and an error hang at the bottom of the window over the list, and rest after it when it ends */
 .vlib-foot { position: sticky; bottom: .75rem; z-index: 30; display: grid; gap: .5rem; margin-top: 1rem; }
 .vlib-err { display: flex; align-items: center; gap: .5rem; padding: .35rem .5rem .35rem .75rem; box-shadow: 0 .2rem .8rem rgb(0 0 0 / .12); }
