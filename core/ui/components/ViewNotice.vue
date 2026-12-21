@@ -38,9 +38,10 @@ async function act() {
 </template>
 
 <style scoped>
-.vnotice { position: fixed; z-index: 1055; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem;
-           max-width: min(42rem, calc(100vw - 2rem)); padding: .45rem .7rem; border: 1px solid var(--bs-border-color); border-radius: .6rem;
+/* centred by its margins, not by a shift from the middle: that one leaves it half the window to grow in */
+.vnotice { position: fixed; z-index: 1055; inset-inline: 1rem; bottom: 1.25rem; width: fit-content; max-width: min(48rem, calc(100vw - 2rem)); margin-inline: auto; display: flex; flex-wrap: wrap;
+           align-items: center; gap: .3rem .7rem; padding: .45rem .7rem; border: 1px solid var(--bs-border-color); border-radius: .6rem;
            background: var(--bs-body-bg); font-size: .9rem; }
-.vnotice .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.vnotice .btn-close { font-size: .6rem; }
+.vnotice .btn { max-width: calc(100% - 1.8rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }  /* the cross stays beside it */
+.vnotice .btn-close { margin-left: auto; font-size: .6rem; }
 </style>
