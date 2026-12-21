@@ -26,6 +26,6 @@ views_seed.LAB_ABOUT |= {
 # «Кінець семестру» (T459): how each student defended or means to, who is lost, what they wrote — the columns of facts.py
 FACTS = {"slug": "defense-talk", "title": "Захист і звʼязок", "emoji": "🛡", "folder": "Кінець семестру",
          "about": "Хто захищався онлайн, на парі чи записом, хто лише збирається, хто ніяк і хто загубився; що писав у Telegram.",
-         "query": {"cols": "way,def.kind,def.at,def.n,queue,plan,grade,lost,msg.n,msg.first,msg.last,msg.gap,last,bot,tg", "group": "way"}}
+         "query": {"cols": "way,def.kind,def.at,def.n,queue,plan,grade,msg.n,msg.first,msg.last,msg.gap,lost,last,bot,tg", "group": "way"}}
 _core_seeds = views_seed.seeds
 views_seed.seeds = lambda labs: [*_core_seeds(labs), FACTS, CHECKS]  # the core keeps no list of a site's extra views: one on top of its own
