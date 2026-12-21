@@ -5,6 +5,8 @@ from pathlib import Path
 from core import fields_seed, table_catalog, views_seed
 from core.config import settings
 
+import table_bricks  # noqa: F401 — the site's bricks of views (T474)
+
 table_catalog.FILE = Path(__file__).with_name("table_cols.json")  # node core/ui/tools/catalog.mjs (T470 §3)
 fields_seed.WATCH = "fw.last"  # «Telegram оброблено» says «є нове» on a message forwarded after it (student_facts.py)
 

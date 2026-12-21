@@ -6,6 +6,7 @@ from pathlib import Path
 
 from core import fields_seed, table_catalog, views_seed
 
+import table_bricks  # noqa: F401 — the site's bricks of views (T474)
 from check_row import VIEW as CHECKS  # «Перевірки» (T456)
 
 table_catalog.FILE = Path(__file__).with_name("table_cols.json")  # node core/ui/tools/catalog.mjs (T470 §3)
