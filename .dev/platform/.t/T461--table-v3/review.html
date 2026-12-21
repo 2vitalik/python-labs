@@ -41,6 +41,7 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 .tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
 .tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
 .tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile b.sm{font-size:clamp(1.1rem,2.6vw,1.35rem);white-space:normal}
 .k-ok{--c:var(--ok)}
 .k-fix{--c:var(--warn)}
 .k-info{--c:var(--info)}
@@ -166,6 +167,7 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 .kept li code{font-size:.84rem}
 .kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
 .kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.left li>span{min-width:0}
 .kept li.wait{border-left-color:var(--warn)}
 .kept li.wait b{color:var(--warn)}
 .nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
@@ -210,16 +212,16 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 <nav class="scroll"><a href="#verdict">Вердикт</a><a href="#done">Що зроблено</a><a href="#pass">З проходу</a><a href="#shots">Знімки</a><a href="#check">Перевірка</a><a href="#meant">Навмисно</a><a href="#ask">Вибори</a><a href="#moved">Що куди</a><a href="#others">Чужі файли</a><a href="#left">Далі</a><a href="#who">Хто що</a><a href="#budget">Бюджет</a></nav>
 
 <div class="vc" id="verdict">
-<b>Двигун зроблено й закомічено, смоуки й збірки зелені</b>
-<p>Без push і без сервера. Сиди обох сайтів читаються й пишуться без змін — наявні види поводяться, як поводились.</p>
-<span class="eye">Браузер: QA-агент іде другим колом по сценаріях A–K — поки вважати «очима не перевірено»</span>
+<b>Двигун зроблено, смоуки й збірки зелені, QA в браузері пройдено</b>
+<p>Без push і без сервера. Сиди обох сайтів читаються й пишуться без змін. Кожен вид показує те саме, що на старому фронті (15 з 15), помилок консолі нуль. Дві вади QA знайшло — виправлено; дрібні вади, що лишились, — <a href="#bugs">нижче</a>.</p>
+<span class="eye">Остання правка — <svg class="ic"><use href="#redo"/></svg> після кліку на чип кроку — у браузері не перевірена: скінчився ліміт</span>
 </div>
 <ul class="tiles">
-<li class="tile k-ok"><b>✓</b><span>закомічено, без push і без сервера</span></li>
+<li class="tile k-ok"><b>19</b><span>комітів, без push і без сервера</span></li>
 <li class="tile k-ok"><b>7 / 7</b><span>наборів смоуків зелені: фронт, ядро на обох сайтах, сайтові</span></li>
 <li class="tile k-ok"><b>2 / 2</b><span><code>vite build</code> — python і ods</span></li>
 <li class="tile k-info"><b>0</b><span>розбіжностей на сидах (14 python, 8 ods)</span></li>
-<li class="tile k-fix wide"><b>A–K</b><span>сценарії QA в браузері — друге коло триває</span></li>
+<li class="tile k-ok wide"><b class="sm">9 ✅ · 2 ⚠️</b><span>сценарії A–K у браузері; ⚠️ — кроки (виправлено) і 900 px</span></li>
 </ul>
 <p class="todo0"><b>Глянути:</b> <code>http://localhost:5030/table</code> — саме <code>localhost</code>, бо вхід Google.</p>
 
@@ -227,7 +229,7 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 <ol class="clk">
 <li><i>1</i><div><b>Порядок без примусу</b><div class="chain"><span class="sp"><span class="nd">згрупований вид</span><i>→</i></span><span class="sp"><span class="nd">клік по заголовку числової колонки</span><i>→</i></span><span class="sp"><span class="nd">підказка «Зняти групи»</span><i>→</i></span><span class="nd ok">усі одним списком за числом</span></div></div></li>
 <li><i>2</i><div><b>Фільтр з «або»</b><div class="chain"><span class="sp"><span class="nd">«Фільтри» → «＋ умова»: репозиторій «ні»</span><i>→</i></span><span class="sp"><span class="nd">«＋ або»: звіт «ні»</span><i>→</i></span><span class="sp"><span class="nd">«＋ умова»: «Група», галочка</span><i>→</i></span><span class="nd ok">унизу «(… або …) і Група …» і «лишилось N з M»</span></div></div></li>
-<li><i>3</i><div><b>Кроки й збереження</b><div class="chain"><span class="sp"><span class="nd">п’ять будь-яких змін</span><i>→</i></span><span class="sp"><span class="nd">клік по чипу другого кроку</span><i>→</i></span><span class="sp"><span class="nd"><svg class="ic"><use href="#redo"/></svg></span><i>→</i></span><span class="sp"><span class="nd">навести на чип → «Зберегти цей вигляд…»</span><i>→</i></span><span class="nd ok">новий вид у лівій панелі, не на вкладках</span></div></div></li>
+<li><i>3</i><div><b>Кроки й збереження <span class="chip fix"><svg class="ic"><use href="#redo"/></svg> після чипа — очима не перевірено</span></b><div class="chain"><span class="sp"><span class="nd">п’ять будь-яких змін</span><i>→</i></span><span class="sp"><span class="nd">клік по чипу другого кроку</span><i>→</i></span><span class="sp"><span class="nd"><svg class="ic"><use href="#redo"/></svg></span><i>→</i></span><span class="sp"><span class="nd">навести на чип → «Зберегти цей вигляд…»</span><i>→</i></span><span class="nd ok">новий вид у лівій панелі, не на вкладках</span></div></div></li>
 </ol>
 <p class="note">Контракт — T460 · «цеглинки» для сесії C — T462 · вибори — T463 (мовчання = «a»).</p>
 
@@ -371,11 +373,14 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 </ul>
 
 <h2 id="shots">Знімки</h2>
-<p class="sub">Стенд з копії <code>HEAD</code>, тестові дані. Готові 4 з 7; решту QA ще робить.</p>
-<figure class="shot"><img src="img/01-side-and-steps.png" width="1400" height="1000" alt="Ліва панель видів і рядок кроків над сіткою"><figcaption><b>Ліва панель і рядок кроків.</b> Ліворуч — пошук, теги, папки деревом зі шпилькою, «Нещодавні вигляди»; над сіткою — <svg class="ic"><use href="#undo"/></svg> <svg class="ic"><use href="#redo"/></svg>, чипи кроків, праворуч «змінено · Зберегти».</figcaption></figure>
-<figure class="shot"><img src="img/02-filter-or.png" width="1400" height="1000" alt="Панель фільтра з умовами «або» в рядку"><figcaption><b>Фільтр з «або».</b> Дивитись на рядок «Репо ні або Звіт ні», «і» між рядками й речення внизу з «лишилось N з M».</figcaption></figure>
-<figure class="shot"><img src="img/04-sort-hint.png" width="1364" height="726" alt="Підказка «Зняти групи» біля заголовка на згрупованому виді"><figcaption><b>Клік по заголовку на згрупованому виді.</b> Підказка «Порядок — усередині груп · Зняти групи», чип «Групи» блимає.</figcaption></figure>
-<figure class="shot"><img src="img/05-step-card.png" width="1400" height="1000" alt="Картка кроку під мишкою"><figcaption><b>Картка кроку.</b> Що змінилось — словами, і «Зберегти цей вигляд…».</figcaption></figure>
+<p class="sub">Стенд QA з копії <code>HEAD</code>, база знеособлена: замість імен — <code>nick-NN</code>.</p>
+<figure class="shot"><img src="img/01-side-and-steps.png" width="1400" height="1000" alt="Ліва панель видів і рядок кроків над сіткою"><figcaption><b>Ліва панель і рядок кроків.</b> Ліворуч — «Знайти вид», види зі шпильками, вкладені папки «Кінець семестру / Лаба 9» і «Дедлайни» з лічильниками, крапка незбереженого на «Лаба 1», «Нещодавні вигляди», «Бібліотека видів». Над сіткою — <svg class="ic"><use href="#undo"/></svg> <svg class="ic"><use href="#redo"/></svg> і чипи кроків «1 версія 1 · 2 сортування · 3 сортування» (поточний обведено), праворуч «змінено: сортування · Зберегти як свій вид».</figcaption></figure>
+<figure class="shot"><img src="img/02-filter-or.png" width="1400" height="1000" alt="Панель фільтра з умовою «або» в рядку"><figcaption><b>Фільтр з «або».</b> «Усі умови»: перший рядок — «Посилання на GitHub: ні» <i>або</i> «Звіт агента: порожньо», далі «і» — «Група» галочками з лічильниками. Унизу — речення «(… ні або … порожньо) і Група ПЗПІ-25-2 · лишилось 4 з 108» і «Скинути все»; те саме речення — у чипі «Фільтри».</figcaption></figure>
+<figure class="shot"><img src="img/03-student-menu.png" width="1400" height="1000" alt="Меню колонки «Студент»"><figcaption><b>«Студент» як колонка.</b> Меню колонки на виді «Дедлайн 1»: сортувати за зростанням чи спаданням, «Групувати за цим ＋ рівнем», фільтр, перемикач «Прилипає зліва», «Сховати» з підказкою «повернути: Колонки → Профіль».</figcaption></figure>
+<figure class="shot"><img src="img/04-sort-hint.png" width="1364" height="829" alt="Підказка «Зняти групи» біля заголовка на згрупованому виді"><figcaption><b>Клік по заголовку на згрупованому виді «Усе».</b> Колонка «Σ» відсортована, біля заголовка — «Порядок — усередині груп: Група · Зняти групи», чип «Групи: Група» підсвічено; у рядку кроків з’явився крок «2 сортування».</figcaption></figure>
+<figure class="shot"><img src="img/05-step-card.png" width="1400" height="1000" alt="Картка кроку під мишкою"><figcaption><b>Картка кроку.</b> Чотири кроки; під мишкою на другому — «2 сортування · щойно», «цей крок → те, що на екрані: Сортування Σ ↓ → 💾 ↑», «Повернутись сюди» і «Зберегти цей вигляд…».</figcaption></figure>
+<figure class="shot"><img src="img/06-site-save.png" width="1400" height="1000" alt="Збереження на виді сайту з підтвердженням"><figcaption><b>«Зберегти» на виді сайту «Лаба 1».</b> Головна зелена — «Зберегти як свій вид»; поруч тиха «змінити вид сайту» — питає «Цей вид бачать усі. Змінити його?».</figcaption></figure>
+<figure class="shot"><img src="img/07-900px.png" width="900" height="1000" alt="Таблиця у вікні 900 px"><figcaption><b>900 px.</b> Смуга вкладок гортається, обидва краї згасають; ліва панель — над таблицею на всю ширину, у «Чернетках» — новий вид «QA ця лаба»; рядок кроків і «змінено · Зберегти як свій вид» вміщаються у вікно.</figcaption></figure>
 
 <h2 id="check">Як перевірено</h2>
 <ul class="kept">
@@ -387,10 +392,36 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 <li>Сиди обох сайтів (14 python, 8 ods): прочитати й записати назад<b>0 розбіжностей</b><span>жодного нового ключа</span></li>
 <li><code>vite build</code> python і ods<b>зібрано</b></li>
 </ul>
-<h3 style="margin-top:22px" id="browser">Перевірка в браузері</h3>
+<h3 style="margin-top:22px" id="browser">Перевірка в браузері — два кола QA</h3>
+<p class="note">QA-агент Opus на стенді з копії <code>HEAD</code>: знеособлена база, 108 студентів; старий фронт — коміт <code>2ff0d1be</code> поруч. Стенд зупинено.</p>
 <ul class="kept">
-<li class="wait">QA-агент на стенді з копії <code>HEAD</code><b>друге коло триває</b><span>порівняння кожного виду на старому й новому фронті, сценарії A–K — результат буде тут</span></li>
+<li>A · кожен вид на старому й новому фронті<b>✅ 15 з 15</b><span>однакові рядки, їх порядок, колонки, групи</span></li>
+<li>B · порядок і групи<b>✅</b><span>клік сортує всередині груп, підказка й блимання чипа; «Зняти групи» → 108 рядків одним списком, порядок звірено з даними; число — 26 груп за значенням, дата — 23 групи по днях; меню: «замінити», «＋ рівнем», «− рівень»</span></li>
+<li>C · фільтр<b>✅</b><span>«(🐙 ні або 🤖 порожньо) і Група ПЗПІ-25-2» → «лишилось 4 з 108», незалежний підрахунок скриптом той самий; <code>w=</code> тримається після перезавантаження; «не», «будь-яка з умов», дві умови на колонку, стара адреса <code>f.</code></span></li>
+<li>D · «Студент»<b>✅</b><span>сховати, повернути (стає першим), «прилипає» (1 px проти −184 px при прокрутці), перетягнути на третє місце</span></li>
+<li class="wait">E · кроки<b>⚠️ → виправлено</b><span>п’ять змін — п’ять чипів, клік на другий, картка, «Зберегти цей вигляд…» → новий вид не на вкладках; перезавантаження й другий браузер — вигляд на місці; перша зміна не зсуває сітку (0 px); ⌘Z і на українській розкладці. Вада: після кліку на чип <svg class="ic"><use href="#redo"/></svg> був вимкнений</span></li>
+<li>F · ліва панель<b>✅</b><span>стан тримається, вкладена папка «Кінець семестру / Лаба 9», згортання, пошук, шпилька, крапка незбереженого, «Нещодавні вигляди»</span></li>
+<li>G · збереження<b>✅</b><span>вид сайту: «Зберегти як свій вид» і «змінити вид сайту» з питанням; свій вид: «збережено · версія 2»</span></li>
+<li>H · архів, копія, значок, стара версія<b>✅</b></li>
+<li>I · «ця лаба»<b>✅</b><span>«Лаба 4 · найближча» тримається після зміни, <svg class="ic"><use href="#undo"/></svg> і <svg class="ic"><use href="#redo"/></svg>; <code>lab</code> нема ні в адресі, ні у збереженому виді; вибір лаби → <code>lab=2</code></span></li>
+<li class="wait">J · 900 px<b>⚠️</b><span>усе в межах вікна; редактор лаби в крайньому правому положенні прокрутки обрізається зліва на 42 px</span></li>
+<li>K · консоль і мережа<b>✅</b><span>після правки смуги вкладок: 0 помилок консолі за 8 прогонів, 0 відповідей 4xx/5xx</span></li>
 </ul>
+<h3 style="margin-top:22px">Знайдено в браузері й виправлено</h3>
+<div class="cards">
+<div class="card"><div class="qh"><b>Смуга вкладок перемальовувала себе по колу</b><span class="chip ok">1d94b236 · перевірено</span></div><p>Червона смуга «Щось пішло не так» на кожному відкритті <code>/table</code>, у зібраному фронті — ймовірне зависання вкладки. Знайдено в журналі помилок стенда; повторний прогін — чисто.</p></div>
+<div class="card"><div class="qh"><b>Після кліку на чип кроку <svg class="ic"><use href="#redo"/></svg> і ⇧⌘Z не вели вперед</b><span class="chip fix">68c9d159 · очима не перевірено</span></div></div>
+<div class="card"><div class="qh"><b>Коло 1: підказка на заголовках, «Студент» у кінці, зсув сітки</b><span class="chip ok">підтверджено колом 2</span></div><p>Підказка сортування лягала на заголовки, «Студент» повертався в кінець, перша зміна зсувала сітку.</p></div>
+<div class="card"><div class="qh"><b>Кнопка меню колонки — тепер три крапки</b><span class="chip fix">f5ca579f · очима не перевірено</span></div><p>Була тим самим значком, що й мітка сортування.</p></div>
+</div>
+<h3 style="margin-top:22px" id="bugs">Відомі дрібні вади — не виправлено</h3>
+<ul class="left">
+<li><i>1</i>Редактор лаби під рядком при прокрутці вбік до кінця обрізається зліва на 42 px.</li>
+<li><i>2</i>Підказка сортування сім секунд закриває рядок підсумків під заголовками.</li>
+<li><i>3</i>Коли «Студент» не перший, суми груп у колонках ліворуч від нього не показуються: їх місце займає підпис групи.</li>
+<li><i>4</i><span><code>POST /api/views</code> не атомарний: якщо у <code>view_versions</code> лишились версії видаленого виду з тим самим slug — 500. Через інтерфейс не відтворюється: вид не видаляється, лише архівується.</span></li>
+</ul>
+<p class="note"><b>Чого QA не побачило:</b> варіанти з нулем у списках фільтра й теги (на стенді таких даних нема), анімацію блимання. A, C, D, G, H пройдено до правки смуги вкладок — функціонально працювали; після неї повторено B, <svg class="ic"><use href="#redo"/></svg> з E, F, J і всі знімки.</p>
 <h3 style="margin-top:22px">Не перевірено</h3>
 <ul class="nc">
 <li><b>ods у браузері:</b> стенд лише python; ods ділить той самий <code>core/ui</code>, його збірка й смоуки зелені.</li>
@@ -469,7 +500,11 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 </div>
 
 <h2 id="budget">Бюджет · Обсяг · Effort</h2>
-<div class="wait">Допишеться наприкінці сесії.</div>
+<div class="who">
+<div class="wb" style="--c:var(--warn)"><b>Бюджет</b><p>Сесія ≈ 5.9 % Fable-тижня · ≈ 4.3 % загального тижня ($66.45 за цінами API) — на 05:08; загальний тиждень використано на 96 %, скидання о 13:00.</p><p>Зрізано через ліміт: третє коло QA (правка <svg class="ic"><use href="#redo"/></svg> і новий значок меню не перевірені в браузері), три дрібні вади лишились, ods у браузері й python-лінт. Ризик: <svg class="ic"><use href="#redo"/></svg> після кліку на чип може поводитись не так, як задумано, — це третя річ зі списку «клацнути».</p></div>
+<div class="wb" style="--c:var(--info)"><b>Обсяг</b><p>Контекст стискався двічі — на одну сесію забагато. Наступного разу: шви двигуна (контракт, бекенд, стан) — одна сесія; панелі, QA й документи — друга.</p></div>
+<div class="wb" style="--c:var(--ac)"><b>Effort (max)</b><p>Глибина дала: модель фільтра, що не чіпає старих <code>f.</code>; «чистий» крок без фантомних чернеток; правило «лаба, якої не обирали, не записується» — доведене до адреси, кроків і збереження; шпилька замість зірки; ⌘Z на українській розкладці; нескінченне перемальовування смуги вкладок знайдено в журналі помилок стенда раніше за звіт QA.</p><p>На рівень нижче вийшло б так само: брифи авторам, інтеграція, документи. Висновок: max виправданий на задум і шви (перша третина сесії), далі досить <code>xhigh</code>. Це оцінка, не замір.</p></div>
+</div>
 
 <p class="foot">python-labs · T461 · у схемах — умовні назви, без справжніх студентів</p>
 </div>
