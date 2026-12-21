@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T457** · тікетів: 456 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T459** · тікетів: 458 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -464,3 +464,5 @@
 | — | [T454](.t/T454-Q--students-tables-choices.md) | ❓ | students-tables-choices | Дані студентів і «Звід» — вибори перед великою роботою | 🔴 ⬜ |
 | ods | [T455](ods/.t/T455--ods-facts/plan.md) | ⚙️ | ods-facts | ODS: факти про студента у «Зводі» й перенос із Telegram без мовчазних пропусків — план | 🟢 ⬜ |
 | github | [T456](github/.t/T456--checks-metrics/plan.md) | ⚙️ | checks-metrics | Перевірки — безплатні метрики звіту й коду, ризик-група (сесія R плану T453) — план | 🟢 ⬜ |
+| platform | [T457](platform/.t/T457--server-backup-cmd/plan.md) | ⚙️ | server-backup-cmd | bin/backup — копія баз сервера (python, ods) однією командою з ноутбука — план | 🟢 ⬜ |
+| grading | [T458](grading/.t/T458--later-deadline/plan.md) | ⚙️ | later-deadline | Діючий строк — пізніший із двох: особисте подовження не скорочує загальний — план | 🟢 ⬜ |
