@@ -21,7 +21,12 @@ const error = ref('')
 // whatever grows above it (a line of «змінено», a version's bar) is seen through the page's size
 const wrap = ref()
 const room = ref('')
-const fit = () => wrap.value && (room.value = `${Math.max(360, innerHeight - (wrap.value.getBoundingClientRect().top + scrollY) - 28)}px`)
+const seen = ref('100%')  // how wide the box is: the lab's editor under a row takes that much, not the table's whole width
+function fit() {
+  if (!wrap.value) return
+  room.value = `${Math.max(360, innerHeight - (wrap.value.getBoundingClientRect().top + scrollY) - 28)}px`
+  seen.value = `${wrap.value.clientWidth}px`
+}
 const sized = new ResizeObserver(fit)
 onMounted(() => {
   fit()
@@ -54,7 +59,7 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
 
 <template>
   <div>
-    <div ref="wrap" class="wrap border rounded" :style="{ maxHeight: room }">
+    <div ref="wrap" class="wrap border rounded" :style="{ maxHeight: room, '--seen': seen }">
       <table class="table table-sm align-middle mb-0">
         <thead>
           <TableHead />
@@ -77,7 +82,9 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
               </tr>
               <tr v-if="picked?.nick === x.r.nick">
                 <td :colspan="t.shown.length" class="p-2 editor">
-                  <LabEdit :key="picked.lab" :nick="x.r.nick" :lab="picked.lab" :cell="x.r.labs[picked.lab]" @saved="x.r.labs[picked.lab] = $event" @close="picked = null" />
+                  <div class="editor-in">
+                    <LabEdit :key="picked.lab" :nick="x.r.nick" :lab="picked.lab" :cell="x.r.labs[picked.lab]" @saved="x.r.labs[picked.lab] = $event" @close="picked = null" />
+                  </div>
                 </td>
               </tr>
             </template>
@@ -104,6 +111,8 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
 .name a { color: inherit; text-decoration: none; }
 .name a:hover { text-decoration: underline; }
 .editor { white-space: normal; max-width: 0; }
+/* the editor is as wide as the part of the grid in sight and stays there while the table scrolls sideways */
+.editor-in { position: sticky; left: .5rem; width: calc(var(--seen) - 1.5rem); }
 .cell { padding: .1rem; text-align: center; }
 .cell.active { outline: 1px solid var(--bs-border-color); background: var(--bs-tertiary-bg); }
 @media (max-width: 576px) { .wrap :deep(.name) { min-width: 8rem; max-width: 10rem; } }

@@ -27,7 +27,7 @@ export function viewActs({ route, router, slug, view, peek, state, trail }) {
     const v = await createView({ folder: from.folder || DRAFTS, pinned: false, ...body, query: toSaved(state.value), parent: from.slug, parent_version: peek.value?.n || from.version })
     trail.rest()
     await router.push({ query: { view: v.slug } })
-    say(`«${v.title}» лежить у папці «${v.folder}»`, 'на вкладки', () => saveView(v.slug, { pinned: true }))
+    if (!v.pinned) say(`«${v.title}» — ${v.folder ? `у папці «${v.folder}»` : 'без папки'}, не на вкладках`, 'на вкладки', () => saveView(v.slug, { pinned: true }))
     return v
   }
   return { reset, save, fork, open: (next) => router.push({ query: { view: next } }), unpeek: () => bare(slug.value) }
