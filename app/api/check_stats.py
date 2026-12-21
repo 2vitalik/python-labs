@@ -2,7 +2,7 @@
 from collections import Counter
 from statistics import quantiles
 
-COLS = "group,risk,match,code.scan,rep.level,rep.text,code.size,code.span,grade,gname,gfill,claims,gh,commits"
+COLS = "group,risk,llm,match,code.scan,rep.level,rep.text,code.size,code.span,grade,gname,gfill,claims,gh,commits"
 VIEW = {"slug": "checks", "title": "Перевірки", "emoji": "🔎", "folder": "Кінець семестру",
         "about": "Безплатні метрики звіту й коду: обсяг опису, рядки коду, час роботи, що знайшов скан; 🚩 — кого варто дати "
                  "перевірити моделлю (оцінку не підтвердив живий захист, а числа розходяться із заявленим).",

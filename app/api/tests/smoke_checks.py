@@ -94,7 +94,9 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     check("match: 2 of 8, a returned claim and an auto one not counted", d["match"] == {"ok": 2, "part": 1, "of": 8}, d["match"])
     check("scan: counted by state", d["scan"] == {"full": 2, "part": 1, "none": 1}, d["scan"])
     check("risk: few claims confirmed, and code in one day", [w.split()[0] for w in d["risk"]["why"]] == ["заявлено", "99"], d["risk"])
-    check("a second run changes nothing", cl.portal.call(run)["at"] == d["at"] and db.checks.count_documents({}) == 1)
+    db.checks.update_one({"user": STUDENT}, {"$set": {"llm": {"of": 3}}})
+    again = cl.portal.call(run)
+    check("a second run changes nothing, the model's verdicts stay", again["at"] == d["at"] and again["llm"] == {"of": 3} and db.checks.count_documents({}) == 1)
 
     settings.fake_user_email = ADMIN
     cl.get("/api/auth/dev-login", follow_redirects=False)

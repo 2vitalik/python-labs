@@ -7,6 +7,7 @@ import os
 from collections import defaultdict
 from datetime import UTC, datetime
 
+OTHERS = ("at", "llm")  # not this run's: its date, the model's verdicts (session L of T453)
 TARGETS = {"dev": "python_labs"}  # any other name — a local base as it is (a copy of the server's: python_labs_prod)
 
 
@@ -64,9 +65,9 @@ async def run(a):
     await col.create_index("user", unique=True)
     docs = await gather(a.nicks, a.scans == "disk")
     for d in docs:
-        was = await col.find_one({"user": d["user"]}, {"_id": 0, "at": 0})
-        if was != d and not a.dry:
-            await col.replace_one({"user": d["user"]}, d | {"at": datetime.now(UTC)}, upsert=True)
+        was = await col.find_one({"user": d["user"]}, {"_id": 0, **dict.fromkeys(OTHERS, 0)})
+        if was != d and not a.dry:  # $set: what others add to the document (the model's verdicts) stays
+            await col.update_one({"user": d["user"]}, {"$set": d | {"at": datetime.now(UTC)}}, upsert=True)
         changed += was != d
     real = [d for d in docs if not d["test"]]
     print(f"{settings.db_name}: студентів {len(docs)} (тестових {len(docs) - len(real)}), змінено {changed}{' — сухо, нічого не записано' if a.dry else ''}")
