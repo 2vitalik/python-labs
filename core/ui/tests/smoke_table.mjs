@@ -143,5 +143,11 @@ eq('diff lines', d2.lines.map((l) => `${l.what}:${l.kind}:${l.text}`), ['Кол�
   'Сортування:chg:Σ ↓, 🤖 ↑ → без сортування', 'Фільтри:chg:🤖 так → 🤖 ні', 'Фільтри:add:Σ від 5'])
 eq('diff same', D.diff(base, { ...base }, cols).same, true)
 
+// any column groups (T460 §4): a number by its value, numbers as numbers, the empty last; a date by its day; texts as people count
+const gx = (list, col) => T.groups(list, [col]).map((x) => [x.text, x.rows.map((r) => r.name).join('')])
+eq('group by a number', gx([...rows, { name: 'Ґ', commits: 10 }, { name: 'Д' }], c('commits')), [['Σ 1', 'Б'], ['Σ 2', 'Г'], ['Σ 5', 'АВ'], ['Σ 10', 'Ґ'], ['Σ порожньо', 'Д']])
+eq('group by a day', gx([{ name: 'А', last: '2026-12-21T09:00:00' }, { name: 'Б', last: '2026-12-05T12:00:00' }, { name: 'В', last: '2026-12-21T18:30:00' }, { name: 'Г' }], c('last')).map((x) => x[1]), ['Б', 'АВ', 'Г'])
+eq('group texts as people count', gx([{ name: 'А', group: '25-10' }, { name: 'Б', group: '25-2' }, { name: 'В', group: '25-1' }], c('group')).map((x) => x[0]), ['25-1', '25-2', '25-10'])
+
 console.log(bad ? `${bad} of ${n} failed` : `ok ${n}/${n}`)
 process.exit(bad ? 1 : 0)

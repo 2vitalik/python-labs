@@ -2,17 +2,18 @@
 import { computed, ref } from 'vue'
 
 import { useTable } from '../tableCtx.js'
+import { NAME } from '../tableViews.js'
 import Icon from './Icon.vue'
 
 // a column of the catalog as a word: lit while the view shows that very column (whatever id put it there); a click adds it
-// at the end of the view or hides it. The grey number — in how many views it stands. Under the mouse a badge on its corner
-// makes it minor or not, for every view at once; the badge floats over the line, nothing moves
+// at the end of the view («Студент» — first) or hides it. The grey number — in how many views it stands. Under the mouse a
+// badge on its corner makes it minor or not, for every view at once; the badge floats over the line, nothing moves
 const props = defineProps({ col: { type: Object, required: true }, small: Boolean })
 const t = useTable()
 const bad = ref('')
 const shown = computed(() => t.shown.find((s) => s.key === props.col.key))
 // added to the state's own ids, not the shown ones: a family there (polls:lab) keeps growing with new polls
-const flip = () => (shown.value ? t.hide(shown.value.id) : t.setCols([...t.state.cols, props.col.id]))
+const flip = () => (shown.value ? t.hide(shown.value.id) : t.show(props.col.id))
 const quiet = computed(() => t.quiet(props.col))
 const mark = () => t.toggleQuiet(props.col).then(() => (bad.value = ''), (e) => (bad.value = e.message))
 </script>
@@ -23,7 +24,7 @@ const mark = () => t.toggleQuiet(props.col).then(() => (bad.value = ''), (e) => 
       <span v-if="col.short !== col.name" class="sw-short">{{ col.short }}</span><span class="sw-name">{{ col.name }}</span>
       <span v-if="t.used(col)" class="sw-used" :title="`стоїть у видах: ${t.used(col)}`">{{ t.used(col) }}</span>
     </button>
-    <button type="button" class="sw-quiet" :class="{ bad }" :aria-label="quiet ? 'не другорядна' : 'другорядна'"
+    <button v-if="col.key !== NAME" type="button" class="sw-quiet" :class="{ bad }" :aria-label="quiet ? 'не другорядна' : 'другорядна'"
             :title="bad || (quiet ? 'Не другорядна — назад нагору розділу' : 'Другорядна — у хвіст розділу, у таблиці блідіша; для всіх видів')" @click="mark">
       <Icon :name="quiet ? 'eye' : 'eyeoff'" /></button>
   </span>

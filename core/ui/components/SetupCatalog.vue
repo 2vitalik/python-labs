@@ -26,7 +26,7 @@ async function saved(f) {
   const was = t.ui.field
   t.ui.field = null
   await t.reload()
-  if (!was.key) t.shown.some((c) => c.field?.key === f.key) || t.setCols([...t.state.cols, idOf(f)])  // a family may have taken it in already
+  if (!was.key) t.shown.some((c) => c.field?.key === f.key) || t.show(idOf(f))  // a family may have taken it in already
   else if (was.scope !== f.scope) t.setCols(t.state.cols.map((id) => (id === idOf(was) ? idOf(f) : id)))
 }
 async function dropped() {
