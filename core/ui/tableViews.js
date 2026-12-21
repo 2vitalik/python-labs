@@ -1,8 +1,11 @@
+import { brickAt, idsOf, isBrick, token, whereOf } from './bricks.js'
 import { condsOf, hasWhere, plainOf, readWhere, writeWhere } from './tableWhere.js'
 
 // the state of a view of /table (T315 §12.1, T460 §1): columns, levels of grouping and sort, «this lab», the filter — carried by the
 // URL exactly as a saved view carries its `query`. A column's id may speak of «this lab»: lab · lab.before · f.<field>.lab · polls:lab ·
-// fields:lab read with lab=N as labN · labN.before · f.<field>.N · polls:labN · fields:labN — one view serves every lab
+// fields:lab read with lab=N as labN · labN.before · f.<field>.N · polls:labN · fields:labN — one view serves every lab.
+// An id may name a brick (bricks.js): b:<slug> among the columns opens into the brick's as a family does; the list of all
+// columns carries the bricks to open them by — `cols.bricks`, by slug (tableName.js)
 export const NAME = 'name'  // the column «Студент»
 
 // «lab1», «Лаба 1», «л1», «дедлайн 1» → lab1: a poll's tag names the lab its answers are about
@@ -38,6 +41,7 @@ export const colOf = (id, byKey, lab) => (byKey[abs(id, lab)] ? { ...byKey[abs(i
 // of the own fields only those said to stand «у всіх видах» (`spread`, T470 §5): a new one shows where it was added
 function open(id, cols, lab) {
   const a = abs(id, lab)
+  if (isBrick(a)) return idsOf(brickAt(a, cols.bricks, 'cols')).flatMap((k) => open(k, cols, lab))
   if (a.startsWith('polls:')) return cols.filter((c) => c.poll && (!a.slice(6) || c.tags.some((t) => normTag(t) === a.slice(6)))).map((c) => c.key)
   if (!a.startsWith('fields:')) return [id]
   const n = Number(a.slice(7).replace(/\D/g, '')) || 0
@@ -76,23 +80,37 @@ const readCols = (text) => {
 }
 const writeCols = (ids) => (!ids.includes(NAME) ? [`-${NAME}`, ...ids] : ids[0] === NAME ? ids.slice(1) : ids).join()
 
+// a grouping or a sort that is one brick's name reads as what the brick holds: [the levels, the brick's slug or '']
+function whole(text, kind, bricks) {
+  const ids = split(text === '-' ? '' : text)
+  const b = ids.length === 1 ? brickAt(ids[0], bricks, kind) : null
+  return b ? [idsOf(b), b.slug] : [ids.filter((k) => !isBrick(k)), '']
+}
+
 // the state out of the URL: a URL with `cols` says it all; one without takes the view's query and lays its own over it.
 // `where` — the filter (tableWhere.js); `filters` — its plain conditions by column, to read only; `stick` — «Студент»
-// stays at the left edge as the table scrolls
-export function readState(query, base = {}) {
+// stays at the left edge as the table scrolls; `bricks` — the bricks its names are read by, by slug; `of` — the brick
+// the whole grouping and the whole sort are, by slug: the levels are the brick's, the look keeps its name
+export function readState(query, base = {}, bricks = {}) {
   const own = 'cols' in query
   const where = readWhere(own || hasWhere(query) ? query : base)
   const pick = (k) => (query[k] !== undefined ? String(query[k]) : base[k])
-  const group = pick('group') ?? 'group'
-  return { cols: readCols(own ? query.cols : base.cols), stick: pick('stick') !== '0', group: group === '-' ? [] : split(group), sort: split(pick('sort')),
-           lab: Number(pick('lab')) || 0, q: String(query.q || ''), where, filters: plainOf(where) }
+  const [group, byGroup] = whole(pick('group') ?? 'group', 'group', bricks)
+  const [sort, bySort] = whole(pick('sort'), 'sort', bricks)
+  return { cols: readCols(own ? query.cols : base.cols), stick: pick('stick') !== '0', group, sort, of: { group: byGroup, sort: bySort },
+           lab: Number(pick('lab')) || 0, q: String(query.q || ''), where, filters: plainOf(where), bricks }
 }
 
-// does the state speak of «this lab» anywhere: only then its `lab` means something
-export const usesLab = (s) => [...s.cols, ...s.group, ...s.sort.map((x) => sortOf(x).id), ...condsOf(s.where).map((c) => c.id)].some(isRel)
+// does the state speak of «this lab» anywhere — in what its bricks hold too: only then its `lab` means something
+export function usesLab(s) {
+  const cols = s.cols.flatMap((k) => (isBrick(k) ? idsOf(brickAt(k, s.bricks, 'cols')) : [k]))
+  const conds = condsOf(s.where).flatMap((c) => (isBrick(c.id) ? condsOf(whereOf(brickAt(c.id, s.bricks, 'filter'))) : [c]))
+  return [...cols, ...s.group, ...s.sort.map((x) => sortOf(x).id), ...conds.map((c) => c.id)].some(isRel)
+}
 
 export function toQuery(state, view) {
-  return { view, cols: writeCols(state.cols), stick: state.stick ? undefined : '0', group: state.group.join() || '-', sort: state.sort.join() || undefined,
+  const levels = (kind) => (state.of?.[kind] ? token(state.of[kind]) : state[kind].join())
+  return { view, cols: writeCols(state.cols), stick: state.stick ? undefined : '0', group: levels('group') || '-', sort: levels('sort') || undefined,
            lab: (usesLab(state) && state.lab) || undefined, q: state.q || undefined, ...writeWhere(state.where) }
 }
 // what a view keeps: the same shape the URL has, less the view's name and the search
@@ -100,14 +118,15 @@ export const toSaved = (state) => Object.fromEntries(Object.entries(toQuery(stat
 
 // a query in one spelling, to compare two (tableDiff.js): ids said for «this lab» wherever they are of it — so «Лаба 1» and
 // its copy turned to lab 2 differ by the lab alone. `parts` — the columns as the view names them: { token, ids }, a family
-// with what it opens into now; `cols` — all of them opened
+// with what it opens into now — a brick too; `cols` — all of them opened; `of` — the bricks the grouping and the sort are
 export function canon(query, cols) {
-  const s = readState({}, query)
+  const s = readState({}, query, cols.bricks)
   const byKey = index(cols)
   const say = (id) => rel(abs(id, s.lab), s.lab)
   const family = (k) => abs(k, s.lab).replace(new RegExp(`^(polls|fields):lab${s.lab}$`), '$1:lab')
   const parts = s.cols.map((k) => ({ token: k.includes(':') ? family(k) : say(k), ids: open(k, cols, s.lab).filter((id) => colOf(id, byKey, s.lab)).map(say) }))
   const out = { cols: [...new Set(parts.flatMap((p) => p.ids))], group: s.group.map(say), sort: s.sort.map((x) => (sortOf(x).desc ? '-' : '') + say(sortOf(x).id)),
                 where: { any: s.where.any, rows: s.where.rows.map((r) => r.map((c) => ({ ...c, id: say(c.id) }))) } }
-  return { ...out, parts, stick: s.stick, name: s.cols.includes(NAME), lab: usesLab({ ...out, cols: [...out.cols, ...parts.map((p) => p.token)] }) ? s.lab : 0 }
+  return { ...out, parts, of: s.of, stick: s.stick, name: s.cols.includes(NAME),
+           lab: usesLab({ ...out, cols: [...out.cols, ...parts.map((p) => p.token)], bricks: s.bricks }) ? s.lab : 0 }
 }

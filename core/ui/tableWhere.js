@@ -41,10 +41,11 @@ export function writeWhere(w) {
 }
 
 // does a row of the table pass; the conditions come with their columns found (`col`) — one whose column is gone does not
-// count. `skip` — but for that column's own plain condition
+// count; one that names a brick (bricks.js) comes with the brick's own filter found (`in`) and holds when that passes.
+// `skip` — but for that column's own plain condition
 export function passesWhere(w, row, skip = '') {
-  const hit = (c) => passes(c.col, row, c.spec) !== c.not
-  const rows = w.rows.map((r) => r.filter((c) => c.col)).filter((r) => r.length && !(skip && r.length === 1 && !r[0].not && r[0].id === skip))
+  const hit = (c) => (c.in ? passesWhere(c.in, row) : passes(c.col, row, c.spec)) !== c.not
+  const rows = w.rows.map((r) => r.filter((c) => c.col || c.in)).filter((r) => r.length && !(skip && r.length === 1 && !r[0].not && r[0].id === skip))
   return !rows.length || (w.any ? rows.some((r) => r.every(hit)) : rows.every((r) => r.some(hit)))
 }
 

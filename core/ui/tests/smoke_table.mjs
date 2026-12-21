@@ -35,8 +35,8 @@ const cols = [mk('name', 'text', 'Студент', 'Студент'), mk('group'
 // state out of a URL and back
 const base = { cols: 'bot,lab,lab.before,polls:lab,fields:lab', group: 'group,lab', sort: '-commits,bot', lab: '2', 'f.bot': '1' }
 const s = V.readState({}, base)
-eq('state', s, { cols: ['name', 'bot', 'lab', 'lab.before', 'polls:lab', 'fields:lab'], stick: true, group: ['group', 'lab'], sort: ['-commits', 'bot'], lab: 2, q: '',
-  where: { any: false, rows: [[{ id: 'bot', spec: '1', not: false }]] }, filters: { bot: '1' } })
+eq('state', s, { cols: ['name', 'bot', 'lab', 'lab.before', 'polls:lab', 'fields:lab'], stick: true, group: ['group', 'lab'], sort: ['-commits', 'bot'], of: { group: '', sort: '' }, lab: 2, q: '',
+  where: { any: false, rows: [[{ id: 'bot', spec: '1', not: false }]] }, filters: { bot: '1' }, bricks: {} })
 eq('shown ids', V.shown(s, cols).map((c) => c.id), ['name', 'bot', 'lab', 'lab.before', 'poll.a', 'f.q.lab'])
 eq('shown keys', V.shown(s, cols).map((c) => c.key), ['name', 'bot', 'lab2', 'lab2.before', 'poll.a', 'f.q.2'])
 eq('saved round trip', V.toSaved(s), { cols: 'bot,lab,lab.before,polls:lab,fields:lab', group: 'group,lab', sort: '-commits,bot', lab: '2', 'f.bot': '1' })

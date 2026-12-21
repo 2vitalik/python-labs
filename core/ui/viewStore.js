@@ -13,8 +13,9 @@ export const TESTS = 'table-test'  // remembered by the browser: '1' — the inv
 
 export async function load() {
   try {
-    const [data, mine] = await Promise.all([api.getTable(recall(TESTS) === '1'), api.getMySteps().catch(() => ({ drafts: {}, recent: [] }))])
-    Object.assign(store, { drafts: mine.drafts, recent: mine.recent, data, error: '' })
+    const [data, mine, shelf] = await Promise.all([api.getTable(recall(TESTS) === '1'), api.getMySteps().catch(() => ({ drafts: {}, recent: [] })),
+                                             api.getBricks().catch(() => ({ bricks: [] }))])
+    Object.assign(store, { drafts: mine.drafts, recent: mine.recent, data: { ...data, bricks: shelf.bricks }, error: '' })  // the bricks its views name (T474)
     handOver()
   } catch (e) {
     store.error = e.message

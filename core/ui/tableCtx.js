@@ -1,9 +1,11 @@
 import { computed, inject, provide, reactive } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import { brickAt, whereOf } from './bricks.js'
 import { load as recall, save as remember } from './local.js'
 import { matches } from './studentSearch.js'
 import { lookActs } from './tableActs.js'
+import { brickActs } from './tableBricks.js'
 import { nearestLab } from './tableCols.js'
 import { changed } from './tableDiff.js'
 import { editCell } from './tableEdit.js'
@@ -38,18 +40,24 @@ export function createTable() {
   // a bare ?view=… opens the view where the person left it: the look of their last step, while it is not the saved one
   const left = computed(() => store.drafts[slug.value])
   const asked = computed(() => (route.query.v || says(route.query) || !left.value ? route.query : { ...left.value.query, q: route.query.q }))
-  const said = computed(() => readState(asked.value, (peek.value || view.value)?.query))  // as the address and the view say it: `lab` 0 — not said
+  // as the address and the view say it: `lab` 0 — not said; a brick named is read as what it holds now
+  const said = computed(() => readState(asked.value, (peek.value || view.value)?.query, cols.value.bricks))
   const state = computed(() => fill(said.value))
   // the state as it is said — no lab while nobody picked one: that is what the address, a step and the view keep, so a
   // view's «this lab» stays the nearest one until a lab is picked
   const told = computed(() => ({ ...state.value, lab: said.value.lab }))
-  const lookOf = (query) => keyOf(toSaved(readState({}, query)))
+  const lookOf = (query) => keyOf(toSaved(readState({}, query, cols.value.bricks)))
   const look = computed(() => keyOf(toSaved(told.value)))
   const col = (id) => colOf(id, byKey.value, state.value.lab)
   const shownCols = computed(() => shown(state.value, cols.value))
   const groupCols = computed(() => state.value.group.map(col).filter(Boolean))
-  // the filter with its columns found; a condition whose column is gone keeps its place and counts for nothing
-  const where = computed(() => ({ any: state.value.where.any, rows: state.value.where.rows.map((r) => r.map((c) => ({ ...c, col: col(c.id) }))) }))
+  // the filter with its columns found; a condition whose column is gone keeps its place and counts for nothing; one that
+  // names a brick comes with the brick and its filter found the same way (`in`)
+  const found = (w, deep) => ({ any: w.any, rows: w.rows.map((r) => r.map((c) => {
+    const brick = deep && brickAt(c.id, cols.value.bricks, 'filter')
+    return brick ? { ...c, brick, in: found(whereOf(brick), false) } : { ...c, col: col(c.id) }
+  })) })
+  const where = computed(() => found(state.value.where, true))
   // the rows left by the search and the filter; `skip` — but for that column's own plain condition (what its totals count
   // over); where any row is enough, a column that has one counts over everyone the search left
   function pool(skip = '') {
@@ -65,12 +73,20 @@ export function createTable() {
   const quietSet = computed(() => new Set(data.value?.prefs.quiet || []))
   const usage = computed(() => {  // in how many live views each column stands
     const n = {}
-    for (const v of liveViews()) for (const k of new Set(shown(fill(readState({}, v.query)), cols.value).map(generic))) n[k] = (n[k] || 0) + 1
+    for (const v of liveViews()) for (const k of new Set(shown(fill(readState({}, v.query, cols.value.bricks)), cols.value).map(generic))) n[k] = (n[k] || 0) + 1
     return n
   })
 
-  // a version looked at stays in the address while the look is changed: the bar over the table keeps saying which it is
-  const set = (patch) => router.replace({ query: { ...toQuery({ ...told.value, ...(patch.filters ? { where: fromPlain(patch.filters) } : {}), ...patch }, slug.value), v: route.query.v } })
+  // a version looked at stays in the address while the look is changed: the bar over the table keeps saying which it is.
+  // A grouping or a sort set by hand is no brick's any more: its name (`of`) goes unless the patch gives one
+  function set(patch) {
+    const of = { ...told.value.of, ...('group' in patch ? { group: '' } : {}), ...('sort' in patch ? { sort: '' } : {}), ...patch.of }
+    return router.replace({ query: { ...toQuery({ ...told.value, ...(patch.filters ? { where: fromPlain(patch.filters) } : {}), ...patch, of }, slug.value), v: route.query.v } })
+  }
+  // which panel of the setup line is open (lab · cols · filters · groups · sort) and the own field it edits; the side
+  // panel of views; what is lit for a moment — 'lab', 'groups', `view:<slug>`; `loose` — by kind, the brick untied here
+  // last: its panel offers to write the change back into it
+  const ui = reactive({ panel: '', field: null, side: recall(SIDE) === '1', lit: '', loose: {} })
   const trail = useTrail({ route, slug, view, look, lookOf, cols, own: () => says(route.query), lab: () => state.value.lab,
                            show: (query) => router.replace({ query: { ...query, view: slug.value, q: route.query.q } }) })
   const acts = viewActs({ route, router, slug, view, peek, state: told, trail })
@@ -81,12 +97,10 @@ export function createTable() {
     usesLab: computed(() => usesLab(state.value)),
     autoLab: computed(() => usesLab(state.value) && !said.value.lab),  // «ця лаба» is the nearest one, nobody picked it
     named: computed(() => state.value.cols.includes(NAME)),  // «Студент» is among the columns
-    // which panel of the setup line is open (lab · cols · filters · groups · sort) and the own field it edits; the side
-    // panel of views; what is lit for a moment — 'lab', 'groups', `view:<slug>`
-    ui: { panel: '', field: null, side: recall(SIDE) === '1', lit: '' },
-    col, pool, set, edit: editCell, reload: load,
+    ui, col, pool, set, edit: editCell, reload: load,
     filterOf: (id) => state.value.filters[id] || '',
     ...lookActs({ state, cols, col, set }),
+    ...brickActs({ state, cols, set, ui }),
     ...acts,
     fork: (body) => acts.fork(body).then((v) => (t.flash(`view:${v.slug}`), v)),  // the new view is lit where it lies
     // a look waits on a view unsaved: on the one open — what is on screen, on another — where the person left it

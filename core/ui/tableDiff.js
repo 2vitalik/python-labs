@@ -1,3 +1,4 @@
+import { BRICK, isBrick, slugOf, whereOf } from './bricks.js'
 import { plural } from './plural.js'
 import { filterText } from './tableFilter.js'
 import { NAME, canon, colOf, index, sortOf, toSaved } from './tableViews.js'
@@ -6,16 +7,20 @@ import { condsOf, whereText } from './tableWhere.js'
 // a view in words, and what differs between two (T315 §7–§8): both read queries as tableViews.js canon() spells them
 const count = (n) => `${n} ${plural(n, 'колонка', 'колонки', 'колонок')}`
 const arrow = (s) => (sortOf(s).desc ? '↓' : '↑')
+const brickTitle = (all, slug) => all.bricks?.[slug]?.title || slug
+// the bricks a query names among its columns, as its grouping and its sort; those of its filter are conditions, said there
+const tied = (q) => [...q.parts.map((p) => p.token).filter(isBrick).map(slugOf), q.of.group, q.of.sort].filter(Boolean)
 // how the ids of one query read: a column's mark, its full name, its filter in words
-function reader(all, lab) {
+export function reader(all, lab) {
   const byKey = index(all)
   const col = (id) => colOf(id, byKey, lab || 1)
-  const mark = (id) => col(id)?.short || id
+  const mark = (id) => (isBrick(id) ? `${BRICK} ${brickTitle(all, slugOf(id))}` : col(id)?.short || id)
   return {
     mark,
     // the sign before the name: a column of the catalog says its `icon` (T470 §1), a bare one — its short while that is not the name
     name: (id) => [col(id)?.icon ?? (col(id)?.short !== col(id)?.name ? col(id)?.short : ''), col(id)?.name || id].filter(Boolean).join(' '),
-    filter: (id, spec) => (col(id) ? `${mark(id)} ${filterText(col(id), spec)}` : `${id} ${spec}`),
+    filter: (id, spec) => (isBrick(id) ? mark(id) : col(id) ? `${mark(id)} ${filterText(col(id), spec)}` : `${id} ${spec}`),
+    col,
     path: (ids) => ids.map(mark).join(' › '),
     sort: (list) => list.map((s) => `${mark(sortOf(s).id)} ${arrow(s)}`).join(', '),
   }
@@ -31,6 +36,7 @@ export function describe(query, all) {
     q.group.length ? { what: 'group', text: r.path(q.group) } : null,
     q.where.rows.length ? { what: 'filters', text: whereText(q.where, (c) => r.filter(c.id, c.spec)) } : null,
     q.sort.length ? { what: 'sort', text: r.sort(q.sort) } : null,
+    tied(q).length ? { what: 'bricks', text: `${BRICK} ${tied(q).map((k) => brickTitle(all, k)).join(', ')}` } : null,
   ].filter(Boolean)
 }
 
@@ -46,6 +52,10 @@ export function diff(a, b, all, near = 0) {
   const lines = []
   const say = (what, kind, text) => lines.push({ what, kind, text })
   if (x.lab && y.lab && x.lab !== y.lab) brief.push(`лаба ${x.lab} → ${y.lab}`) && say('Лаба', 'chg', `${x.lab} → ${y.lab}`)
+  // a brick tied in or untied is a change even where the columns and the levels read the same
+  const title = (k) => `«${brickTitle(all, k)}»`
+  for (const k of tied(y).filter((k) => !tied(x).includes(k))) brief.push(`цеглинка ${title(k)}`) && say('Цеглинки', 'add', title(k))
+  for (const k of tied(x).filter((k) => !tied(y).includes(k))) brief.push(`без цеглинки ${title(k)}`) && say('Цеглинки', 'del', title(k))
   // what both name alike is the same column — a family too, whatever it opens into for each; the rest go one by one
   const tokens = (q) => q.parts.map((p) => p.token)
   const both = new Set(tokens(x).filter((k) => tokens(y).includes(k)))
@@ -77,7 +87,15 @@ export function diff(a, b, all, near = 0) {
     else say('Фільтри', 'chg', `${word(rx)(lost.splice(i, 1)[0])} → ${word(ry)(c)}`)
   }
   lost.forEach((c) => say('Фільтри', 'del', word(rx)(c)))
-  if (ids.length) brief.push(ids.length === 1 ? `фільтр ${ry.mark(ids[0])}` : `фільтри (${ids.length})`)
+  // a brick among the conditions is said as the others are — tied in, untied; what an untied one leaves in its place is no news
+  const [bx, by] = [fx, fy].map((list) => list.map((c) => c.id).filter(isBrick))
+  const tiedIn = by.filter((k) => !bx.includes(k))
+  const untied = bx.filter((k) => !by.includes(k))
+  tiedIn.forEach((k) => brief.push(`цеглинка ${title(slugOf(k))}`))
+  untied.forEach((k) => brief.push(`без цеглинки ${title(slugOf(k))}`))
+  const left = untied.flatMap((k) => condsOf(whereOf(all.bricks?.[slugOf(k)])).map((c) => c.id))
+  const plain = ids.filter((id) => ![...tiedIn, ...untied, ...left].includes(id))
+  if (plain.length) brief.push(plain.length === 1 ? `фільтр ${ry.mark(plain[0])}` : `фільтри (${plain.length})`)
   const mode = (w) => (w.any ? 'будь-яка з умов' : 'усі умови')
   const shape = (w) => JSON.stringify([w.any && condsOf(w).length > 1, w.rows.map((r) => r.map(sig))])
   if (x.where.any !== y.where.any && fx.length > 1 && fy.length > 1) brief.push(mode(y.where)) && say('Фільтри', 'chg', `${mode(x.where)} → ${mode(y.where)}`)
