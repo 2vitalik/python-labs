@@ -45,7 +45,7 @@ export function describe(cell, name, lab) {
   const f = cell.facts
   const lines = [`${name} · ${labName(lab)}`, `${st.emoji} ${st.text}`]
   if (cell.due) lines.push(`дедлайн ${fmtWhen(cell.due)}${extended(cell) ? (cell.base ? ` · подовжено, було ${fmtWhen(cell.base)}` : ' · особистий') : ''}`)
-  if (cell.mark?.until && !extended(cell)) lines.push(`подовження до ${fmtWhen(cell.mark.until)} — загальний дедлайн пізніший, діє він`)
+  if (cell.mark?.until && !extended(cell)) lines.push(`подовження до ${fmtWhen(cell.mark.until)} — дедлайн лаби пізніший, діє він`)
   if (cell.mark?.reason) lines.push(`причина: ${cell.mark.reason}`)
   if (cell.mark?.asked) lines.push(`просив подовжити${cell.mark.asked_for ? `: ${cell.mark.asked_for}` : ''}`)
   lines.push(f.before || f.after ? `комітів до дедлайну ${f.before}${f.window !== f.before ? ` (у вікні лаби ${f.window})` : ''} · після ${f.after}` : 'комітів нема')

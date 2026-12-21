@@ -41,7 +41,7 @@ function drop() {
     <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
       <b>{{ labName(lab) }}</b> <span>{{ st.emoji }} {{ st.text }}</span>
       <span class="text-secondary small">
-        <template v-if="cell.due">дедлайн {{ fmtWhen(cell.due) }}<template v-if="extended(cell) && cell.base"> · базовий {{ fmtWhen(cell.base) }}</template><template v-else-if="cell.mark?.until"> · подовження до {{ fmtWhen(cell.mark.until) }} — загальний пізніший, діє він</template></template>
+        <template v-if="cell.due">дедлайн {{ fmtWhen(cell.due) }}<template v-if="extended(cell) && cell.base"> · базовий {{ fmtWhen(cell.base) }}</template><template v-else-if="cell.mark?.until"> · подовження до {{ fmtWhen(cell.mark.until) }} — дедлайн лаби пізніший, діє він</template></template>
         <template v-else>дедлайн не заданий</template>
         · комітів до: {{ f.before }}<template v-if="f.window !== f.before"> (у вікні {{ f.window }})</template>, після: {{ f.after }}<template v-if="f.last"> · останній до дедлайну {{ fmtWhen(f.last) }}</template>
       </span>
