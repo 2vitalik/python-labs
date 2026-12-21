@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Цеглинки видів #474 рев’ю</title>
+<meta name="claude:search" content="Сторінка-рев’ю роботи «цеглинки видів» у таблиці студентів «Звід» на двох сайтах лабораторних: вид називає готові колонки, фільтр, групування чи порядок і читає їх щоразу. Вердикт, схема «було / стало» і як воно зшито, приймальний шлях у три кліки зі знімками, життя цеглинки й стартовий набір. Знахідки QA, як перевірено й чого ні, вибори з варіантами й що далі.">
+<style>
+/* style of the review series (as in «Черга коротко #451 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.vc .eye{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .9rem/1.4 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile b.sm{font-size:clamp(1.1rem,2.6vw,1.35rem);white-space:normal}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:6px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd.ok{background:var(--os);color:var(--ok)}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);font-style:normal;text-align:center}
+.clk>li>div>b{display:block;font:700 .97rem/1.35 var(--fh);padding-top:4px}
+
+/* before → after cards */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;margin-top:14px}
+.bc>h3{display:flex;align-items:center;gap:9px;font-size:1.1rem;margin:0}
+.bc>h3>i{flex:none;font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/1.8rem var(--fh);text-align:center}
+.bc>p{margin:8px 0 0;font-size:.93rem}
+.bc.ghost{border-style:dashed;background:transparent}
+.where{display:block;margin:8px 0 0;font:600 .84rem/1.45 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.pn{margin-top:10px;border-radius:10px;padding:8px 10px 10px;background:var(--code)}
+.pn.now{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .8rem/1.4 var(--fh);color:var(--mu);margin-bottom:6px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:6px 0 -2px}
+.ui{font:13px/1.4 var(--fb);color:var(--ink);display:grid;gap:7px}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lg{font-size:12.5px;color:var(--mu)}
+.thr{display:flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden;background:var(--sf)}
+.th{flex:1 1 0;display:flex;align-items:center;gap:4px;padding:5px 8px;font-weight:700;border-right:1px solid var(--ln);white-space:nowrap;overflow:hidden}
+.th:last-child{border-right:0}
+.th.on{color:var(--ac);background:var(--as)}
+.th.lock{color:var(--mu);background:var(--code)}
+.th.mv{box-shadow:inset 0 0 0 2px var(--ac)}
+.th .cv{margin-left:auto;flex:none;color:var(--mu);font-weight:400;border:1px solid var(--gr);border-radius:4px;padding:0 4px;line-height:1.15;font-size:11px}
+.th small{font:600 10.5px var(--fh);color:var(--mu);border:1px solid var(--gr);border-radius:4px;padding:0 4px}
+.mn{display:inline-grid;justify-self:start;background:var(--sf);border:1px solid var(--ln);border-radius:8px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:4px 0;font-size:12.5px}
+.mn>span{padding:2px 12px;white-space:nowrap}
+.mn>span.on{background:var(--as);color:var(--ac);font-weight:700}
+.pl{display:inline-block;border-radius:8px;padding:3px 10px;background:var(--is);color:var(--info);font-size:12.5px;font-weight:600}
+.pl b{color:var(--ac);text-decoration:underline}
+.cp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gr);border-radius:999px;padding:1px 9px;background:var(--sf);font-size:12.5px;white-space:nowrap}
+.cp>u{text-decoration:none;color:var(--mu);font-weight:700}
+.cp.lit{border-color:var(--ac);color:var(--ac);font-weight:700;animation:lit 1s ease-in-out infinite alternate}
+@keyframes lit{from{box-shadow:0 0 0 0 var(--as)}to{box-shadow:0 0 0 5px var(--as)}}
+@media (prefers-reduced-motion:reduce){.cp.lit{animation:none;box-shadow:0 0 0 4px var(--as)}}
+.k{display:inline-block;font:700 11.5px/1.5 var(--fm);border:1px solid var(--gr);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sf);white-space:nowrap}
+.sg{display:inline-flex;border:1px solid var(--gr);border-radius:8px;overflow:hidden;font-size:12.5px}
+.sg>span{padding:2px 10px;white-space:nowrap}
+.sg>.on{background:var(--ink);color:var(--sf);font-weight:700}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-left:4px solid var(--info);border-radius:8px;background:var(--sf)}
+.cd{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border:1px solid var(--ln);border-radius:6px;padding:1px 8px;background:var(--code)}
+.or{font:italic 800 12px var(--fh);color:var(--info)}
+.and{font:800 12px var(--fh);color:var(--mu);padding-left:14px}
+.no{font:700 11px var(--fh);border:1px dashed var(--gr);border-radius:5px;padding:0 5px;color:var(--mu)}
+.no.on{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.add{color:var(--ac);font-weight:700;font-size:12.5px;white-space:nowrap}
+.ck{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ck::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--gr);border-radius:3px}
+.ck.on::before{background:var(--ac);border-color:var(--ac)}
+.ck.z{opacity:.5}
+.sen{padding:6px 10px;border-radius:8px;background:var(--is);font-size:13px}
+.sen b{color:var(--info)}
+.url{font:12px/1.5 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.setr{display:flex;flex-wrap:wrap;gap:5px}
+.str{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);min-height:40px}
+.bt{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--gr);border-radius:6px;font-weight:800;background:var(--sf)}
+.sx{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;border:1.5px solid var(--gr);font:700 12px var(--fh);padding:0 6px;background:var(--sf)}
+.sx.cur{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.sx.late{opacity:.45;border-style:dashed}
+.gap{flex:1 1 1em}
+.chg{color:var(--warn);font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv{background:var(--ok);color:var(--sf);border-radius:6px;padding:1px 9px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv.q{background:none;color:var(--mu);border:1px solid var(--gr)}
+.scd{justify-self:start;margin-left:clamp(0px,14%,90px);background:var(--sf);border:1px solid var(--ln);border-radius:9px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:6px 10px;font-size:12.5px;display:grid;gap:4px}
+.scd b{font-family:var(--fh)}
+.gph{display:grid;gap:4px}
+.gph i{display:block;height:9px;border-radius:3px;background:var(--gr);opacity:.55}
+.gph i:nth-child(2n){width:88%}
+.bump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--warn)}
+.bump em{font-style:normal;margin-left:auto;background:var(--bad);color:var(--sf);border-radius:5px;padding:0 6px}
+.tabs{display:flex;gap:4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.tabs.cut{-webkit-mask-image:none;mask-image:none}
+.tab{flex:none;border:1px solid var(--ln);border-bottom:0;border-radius:7px 7px 0 0;padding:2px 10px;background:var(--sf);white-space:nowrap;font-size:12.5px}
+.tab.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.tab.sb{border-radius:7px;border:1px solid var(--ac);color:var(--ac);font-weight:800}
+.sdw{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px;align-items:start}
+@media (max-width:540px){.sdw{grid-template-columns:minmax(0,1fr)}}
+.sd{border:1px solid var(--ln);border-radius:8px;background:var(--sf);padding:7px 9px 9px;font-size:12.5px;display:grid;gap:6px}
+.srch{border:1px solid var(--gr);border-radius:6px;padding:2px 8px;color:var(--mu)}
+.sh{font:800 11px var(--fh);color:var(--mu)}
+.tr{list-style:none;margin:2px 0 0;padding:0}
+.tr li{display:flex;align-items:center;gap:5px;padding:1px 4px 1px calc(4px + var(--l,0) * 13px);border-radius:4px;white-space:nowrap;overflow:hidden}
+.tr li.f{font-weight:700}
+.tr li.f::before{content:"▾";color:var(--mu);font-size:10px}
+.tr li.lit{background:var(--as);color:var(--ac);font-weight:700}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none}
+.pin{width:12px;height:12px;flex:none;fill:var(--ac)}
+.nt{justify-self:start;background:var(--ink);color:var(--sf);border-radius:8px;padding:3px 10px;font-size:12.5px}
+.nt b{color:var(--ac)}
+
+/* lists and tables */
+.ba{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.ba>li{display:grid;grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr);gap:2px 10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.ba>li.hd{background:none;border:0;padding:0 12px;font:700 .82rem var(--fh);color:var(--mu)}
+.ba .w{color:var(--mu)}
+.ba>li>i{font-style:normal;font-weight:800;color:var(--ok);text-align:center}
+@media (max-width:620px){.ba>li{grid-template-columns:minmax(0,1fr)}.ba>li>i,.ba>li.hd{display:none}.ba .w::before{content:"було: ";font-weight:700}.ba .n::before{content:"стало: ";font-weight:700;color:var(--ok)}}
+.scroll{overflow-x:auto}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+.shot figcaption b{color:var(--ink)}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:baseline}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td:first-child{font-weight:700;font-family:var(--fh)}
+@media (max-width:600px){.mt{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:2px 10px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mu);font:600 12px/1.6 var(--fh)}}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.left li>span{min-width:0}
+.kept li.wait{border-left-color:var(--warn)}
+.kept li.wait b{color:var(--warn)}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+.ch{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ch li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--warn);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 10px;font-size:.92rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu)}
+.opt li>i{font:800 .85rem/1.55 var(--fh);font-style:normal;text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px}
+.card .qh>b{font-size:.97rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.left{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.left li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.left li>i{font-style:normal;font-weight:800;color:var(--br)}
+.who{display:grid;gap:8px;margin-top:12px}
+.wb{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 13px 11px;font-size:.92rem}
+.wb>b{display:block;font:800 1rem/1.35 var(--fh);color:var(--c)}
+.wb p{margin:4px 0 0}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media (max-width:520px){.ops{grid-template-columns:minmax(0,1fr)}}
+.ops span{background:var(--code);border-radius:8px;padding:5px 9px;font-weight:600;font-size:.88rem}
+.wait{border:1.5px dashed var(--gr);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--mu);font-size:.93rem}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+/* added for #471: tiles by four, header mock, flow of the catalog, diffs, the composed cell, the checkmark, folded block */
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th.ic1{justify-content:center;font-size:15px;padding:6px 4px}
+.th.iw{flex-direction:column;justify-content:flex-start;gap:1px;padding:5px 3px;font-size:15px;line-height:1.2;text-align:center}
+.th.iw>em{font:500 10.5px/1.2 var(--fb);font-style:normal;color:var(--mu);overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.th.iw.on>em{color:var(--ac);font-weight:700}
+.flow{display:grid;margin-top:12px}
+.flow>.dn{margin:3px 0 1px}
+.fs{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--info));border-radius:10px;padding:8px 12px;font-size:.92rem}
+.fs>b{font:800 .8rem/1.5 var(--fh);color:var(--c,var(--info))}
+.fs small{display:block;color:var(--mu);font-size:.85rem;line-height:1.45}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fork .fs{grid-template-columns:minmax(0,1fr)}
+@media (max-width:560px){.fs,.fork{grid-template-columns:minmax(0,1fr)}}
+.diff{margin:10px 0 0;padding:7px 0;border-radius:8px;background:var(--code);font:12px/1.55 var(--fm);overflow-x:auto}
+.diff>span{display:block;padding:0 10px;white-space:pre;min-width:max-content}
+.diff>.f{color:var(--mu);font-weight:700;padding-top:2px}
+.diff>.f~.f{margin-top:6px}
+.diff>.a{background:var(--os);color:var(--ok)}
+.diff>.d{background:var(--bs);color:var(--bad)}
+.fx{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.92rem}
+.fx>dt{color:var(--mu);font:700 .8rem/1.75 var(--fh)}
+.fx>dd{margin:0}
+@media (max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fx>dd{margin-bottom:4px}}
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:10px}
+@media (max-width:520px){.anat{grid-template-columns:minmax(0,1fr)}}
+.lks{display:flex;gap:8px}
+.lk{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:6.4rem;min-height:3.6rem;padding:4px 26px 4px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.lk>i{position:absolute;left:6px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--ok)}
+.lk.late>i{background:var(--warn)}
+.lk>b{font:700 1.3rem/1.2 var(--fh)}
+.lk>small{font:11px/1.3 var(--fb);color:var(--mu)}
+.lk>small>em{font-style:normal;font-weight:700;color:var(--warn)}
+.lk>span{position:absolute;right:5px;top:4px;font-size:11px;line-height:1.35;text-align:center}
+.gk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;min-width:5.6em;min-height:2.7em;border:1px dashed var(--gr);border-radius:7px;padding:1px 8px;font-weight:700;color:var(--mu);background:var(--sf)}
+.gk.on{color:var(--ok)}
+.gk.new{background:var(--ws);color:var(--warn);border:1px solid transparent}
+.gk>small{font-size:10.5px;font-weight:600;line-height:1.1}
+details.more{margin-top:22px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px}
+details.more>summary{cursor:pointer;font:700 1rem/1.35 var(--fh)}
+details.more[open]>summary{margin-bottom:8px}
+/* added for #474: tiles by three, strips, view mock, token rows, filter-panel mock, kind dots, alert */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:700px){.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot.strip .sc{overflow-x:auto;border-radius:6px}
+.shot.strip img{max-width:none;margin:0}
+.vws{display:grid;gap:6px}
+.vw{display:grid;gap:5px;background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:7px 9px 8px}
+.vw>b{font:800 .84rem/1.3 var(--fh)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+@media (max-width:560px){.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sl{border-radius:6px;padding:3px 7px 4px;font:12px/1.4 var(--fm);background:var(--code);border:1.5px solid transparent;overflow-wrap:anywhere}
+.sl>small{display:block;font:700 10.5px/1.4 var(--fh);color:var(--mu)}
+.sl.cpy{border:1.5px dashed var(--warn)}
+.sl.bk{background:var(--as);color:var(--ac);font:700 12.5px/1.4 var(--fb)}
+.lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:7px 9px 8px;border-radius:9px;border:1.5px solid var(--ac);background:var(--sf)}
+.lib>.lh{grid-column:1/-1;font:800 .84rem/1.3 var(--fh);color:var(--ac)}
+@media (max-width:560px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.up{text-align:center;font:800 .82rem/1.3 var(--fh);color:var(--ac);margin:1px 0}
+.tok{display:grid;gap:6px;margin-top:10px}
+.tk{display:grid;grid-template-columns:6.4em minmax(0,1.1fr) 1.1em minmax(0,1.25fr) 1.1em minmax(0,1fr);gap:4px 8px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:10px;padding:8px 10px;font-size:.88rem;line-height:1.4}
+.tk.hd{background:none;border:0;padding:0 10px 0 16px;font:700 .76rem/1.3 var(--fh);color:var(--mu)}
+.tk>.kd{font:800 .86rem/1.25 var(--fh);color:var(--c)}
+.tk>.kd small{display:block;font:600 11px var(--fm);color:var(--mu)}
+.tk>i{font-style:normal;font-weight:800;color:var(--c);text-align:center}
+.tk code{font-size:11.5px}
+.tk .tn{color:var(--ac);font-weight:800}
+.tk .bb{display:grid;gap:3px;justify-items:start}
+@media (max-width:640px){.tk{grid-template-columns:minmax(0,1fr)}.tk.hd{display:none}.tk>i{text-align:left;padding-left:4px}.tk>i::before{content:"↓";}.tk>i>span{display:none}.tk>[data-l]::before{content:attr(data-l);display:block;font:700 11px/1.5 var(--fh);color:var(--mu)}}
+.fp{display:grid;gap:3px;max-width:31rem;background:var(--sf);border:1px solid var(--ln);border-radius:9px;padding:7px 10px 9px;font-size:12.5px;box-shadow:0 4px 14px rgb(0 0 0 / .1)}
+.sh2{font:800 10.5px/1.6 var(--fh);color:var(--mu);letter-spacing:.03em}
+.stk{position:relative;display:grid;gap:2px}
+.row{display:flex;gap:7px;align-items:center;white-space:nowrap;overflow:hidden;border-radius:5px;padding:0 4px}
+.row>*{flex:none}
+.row em{flex:1 1 auto;font-style:normal;color:var(--mu);overflow:hidden;text-overflow:ellipsis}
+.row.wrap{flex-wrap:wrap;white-space:normal;overflow:visible;margin-top:3px}
+.row.on{background:var(--os)}
+.row.on .ck{color:var(--ok)}
+.ov{position:absolute;left:18%;top:17px;width:56%;display:grid;background:var(--sf);border:1px solid var(--gr);border-radius:8px;box-shadow:0 6px 18px rgb(0 0 0 / .25);padding:4px 0}
+.ov>span{padding:1px 10px;white-space:nowrap}
+.ov>span.hit{background:var(--bs);color:var(--bad);font-weight:700}
+.ov>span.hit u{text-decoration:none;font-weight:800}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.two>.wide{grid-column:1/-1}
+@media (max-width:640px){.cards.two{grid-template-columns:minmax(0,1fr)}}
+.card.top{box-shadow:inset 0 0 0 2px var(--warn);padding:11px 15px 13px}
+.card.top .qh>b{font-size:1.06rem}
+.card.quiet{background:transparent;border:1.5px dashed var(--gr)}
+.card.quiet ul{margin:6px 0 0;padding-left:1.2em;font-size:.92rem}
+.kept.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:560px){.kept.two{grid-template-columns:minmax(0,1fr)}}
+.kept li small{font:600 .78rem var(--fh);color:var(--info);margin-left:6px}
+.kd2{white-space:nowrap}
+.kd2::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:.05em}
+.bn{display:inline-block;background:var(--code);border-radius:6px;padding:0 7px;margin:1px 2px 1px 0;font-size:.88rem;white-space:nowrap}
+.mt td.ok1{white-space:nowrap;color:var(--ok);font-weight:800}
+.unv{margin-top:12px;border:1.5px dashed var(--warn);border-radius:12px;padding:10px 12px 12px;background:var(--ws)}
+.unv>b{display:block;font:800 1rem/1.35 var(--fh);color:var(--warn)}
+.alert{margin-top:12px;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--bad);border-radius:12px;padding:11px 14px 13px;font-size:.93rem}
+.alert>p{margin:10px 0 0}
+.nd.bad{background:var(--bs);color:var(--bad)}
+.nd.cl{background:var(--os);color:var(--ok)}
+.lbl{font:700 .82rem/1.3 var(--fh);color:var(--mu);margin-right:8px}
+.clk figure.shot{margin-top:8px}
+.clk>li>div>p{margin:3px 0 0;font-size:.92rem}
+.qs .why{margin:6px 0 0;color:var(--mu);font-size:.88rem}
+.clk.shots>li{row-gap:3px;padding:9px 10px 10px}
+.clk.shots>li>div{display:contents}
+.clk.shots>li>div>*{grid-column:2}
+.clk.shots>li>div>figure.shot,.clk.shots>li>div>.diff{grid-column:1/-1}
+.clk.shots .shot{margin-top:8px;padding:6px}
+.shot.crop .sc{overflow-x:auto;overflow-y:hidden;border-radius:6px}
+.shot.crop img{max-width:none;margin:0}
+.mt th.fl{width:15.5em}
+.mt td.fl code{display:inline-block;overflow-wrap:normal;white-space:nowrap;margin:1px 0}
+.opt li>i{align-self:start}
+.mt th.w1{width:9.5em}
+.mt th.w2{width:7.5em}
+.qs ul.doubt{margin:6px 0 0;padding-left:1.2em;color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T474 · сесія C плану T453 · 21.12.2026</span>
+<h1>Цеглинки видів #474 рев’ю</h1>
+<p class="sub">Таблиця студентів <code>/table</code> на python і ods: вид називає готову частину — колонки, фільтр, групування чи порядок — і читає її вміст щоразу. Полиця «🧱 Готові» в кожній панелі, «Зберегти як цеглинку», бібліотека й стартовий набір.</p>
+<nav class="scroll"><a href="#verdict">Вердикт</a><a href="#done">Було / стало</a><a href="#wire">Як зшито</a><a href="#path">Три кліки</a><a href="#life">Життя цеглинки</a><a href="#brief">Бриф</a><a href="#seed">Набір</a><a href="#accept">Приймання</a><a href="#qa">Знахідки QA</a><a href="#check">Перевірка</a><a href="#heed">Варте уваги</a><a href="#ask">Вибори</a><a href="#next">Далі</a><a href="#who">Хто що</a></nav>
+
+<div class="vc" id="verdict">
+<b>Цеглинки зроблено: смоуки зелені, обидва фронти збираються</b>
+<p>Зроблено й закомічено, без push і без сервера. Вид «Зводу» тепер називає цеглинку — готові колонки, фільтр, групування чи порядок — і читає її вміст щоразу: змінив цеглинку — змінились усі види, що її називають; «відвʼязати» лишає виду власну копію. «Без захисту, за оцінкою» з «Огляду лаб» — три кліки без панелі налаштувань. У браузері пройдено python, ods — лише смоуками й збіркою.</p>
+<span class="eye">Не перевірено: ods у браузері · справжні дані серверів</span>
+</div>
+<ul class="tiles t3">
+<li class="tile k-info"><b>4</b><span>роди цеглинок: колонки, фільтр, групування, порядок</span></li>
+<li class="tile k-info"><b>20 + 20</b><span>стартових цеглинок, python + ods; перевірка сервера — 20 з 20 на кожному</span></li>
+<li class="tile k-ok"><b>3</b><span>кліки: «без захисту, за оцінкою» з «Огляду лаб», без панелі налаштувань</span></li>
+<li class="tile k-ok"><b class="sm">50/50 · 37/37</b><span>новий <code>smoke_bricks</code>: фронт · бекенд обох сайтів; решта смоуків зелені</span></li>
+<li class="tile k-ok"><b>12</b><span>сценаріїв QA в браузері (A–L), консоль чиста</span></li>
+<li class="tile k-ok"><b>5 / 5</b><span>приймальних сценаріїв — ✅</span></li>
+</ul>
+<p class="todo0"><b>Бюджет:</b> сесія ≈ 5.4 % Fable-тижня · ≈ 3.9 % загального тижня ($61.13 за цінами API) — на час публікації сторінки; остаточний рядок — у звіті. Через бюджет нічого не зрізано; не зроблене (ods у браузері) — не через ліміт.</p>
+<p class="note">Двигун — T460 · план — <code>plan.md</code> поруч зі звітом · вибори — T476 (мовчання = «a») · що клацнути — <a href="#next">унизу</a>.</p>
+
+<h2 id="done">Що зроблено</h2>
+<p class="sub">Одне рішення: вид тримає <b>назву</b> цеглинки, а не її вміст. Далі — як це зшито, приймальний шлях і життя цеглинки зі знімками.</p>
+
+<section class="bc">
+<h3><i>1</i>Вид називає цеглинку, а не тримає копію</h3>
+<div class="pn"><span class="lb">Було · кожен вид тримає свої колонки, фільтр, групування, порядок</span>
+<div class="vws">
+<div class="vw"><b>вид «Огляд лаб»</b><div class="slots"><span class="sl cpy"><small>колонки</small>fio,tg,bot,…</span><span class="sl cpy"><small>фільтр</small>f.way = none</span><span class="sl cpy"><small>групи</small>way</span><span class="sl cpy"><small>порядок</small>-grade</span></div></div>
+<div class="vw"><b>вид «Старт»</b><div class="slots"><span class="sl cpy"><small>колонки</small>fio,tg,bot,…</span><span class="sl cpy"><small>фільтр</small>f.way = none</span><span class="sl"><small>групи</small>group</span><span class="sl"><small>порядок</small>—</span></div></div>
+<span class="lg">та сама частина — копією в кожному виді (пунктир): змінив в одному — в інших лишилась стара</span>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · вид називає цеглинку й читає її вміст щоразу</span>
+<div class="vws">
+<div class="vw"><b>вид «Огляд лаб»</b><div class="slots"><span class="sl bk"><small>колонки</small>🧱 Звʼязок</span><span class="sl bk"><small>фільтр</small>🧱 Без захисту</span><span class="sl bk"><small>групи</small>🧱 За шляхом захисту</span><span class="sl bk"><small>порядок</small>🧱 За оцінкою</span></div></div>
+<div class="vw"><b>вид «Старт»</b><div class="slots"><span class="sl bk"><small>колонки</small>🧱 Звʼязок</span><span class="sl bk"><small>фільтр</small>🧱 Без захисту</span><span class="sl"><small>групи</small>group</span><span class="sl"><small>порядок</small>—</span></div></div>
+<div class="up">↑ читають щоразу ↑</div>
+<div class="lib"><span class="lh">бібліотека цеглинок · <code>view_bricks</code></span><span class="sl"><small>🧱 Звʼязок · cols</small>{ cols: "tg,bot,…" }</span><span class="sl"><small>🧱 Без захисту · filter</small>{ "f.way": "none" }</span><span class="sl"><small>🧱 За шляхом захисту · group</small>{ group: "way" }</span><span class="sl"><small>🧱 За оцінкою · sort</small>{ sort: "-grade" }</span></div>
+<span class="lg">змінив цеглинку — одразу змінились обидва види, їхні версії й кроки; «відвʼязати» пише вміст на місце назви. Наявні види не чіпано: у них усе «власне»</span>
+</div></div>
+<p class="note">Схема умовна: вміст «Старту» тут вигаданий, щоб показати, що вид може назвати лише частину.</p>
+</section>
+
+<section class="bc" id="wire">
+<h3><i>2</i><span>Як зшито: назва <code>b:&lt;slug&gt;</code> на місці свого роду</span></h3>
+<div class="tok">
+<div class="tk hd"><span>рід</span><span>у виді (query)</span><span></span><span>цеглинка (view_bricks)</span><span></span><span>на екрані</span></div>
+<div class="tk" style="--c:var(--info)"><span class="kd">колонки<small>cols</small></span><span data-l="у виді (query)"><code>cols = fio,<span class="tn">b:contacts</span>,lab</code></span><i><span>►</span></i><span class="bb" data-l="цеглинка (view_bricks)"><code>contacts · cols</code><code>{ cols: "tg,bot,…" }</code></span><i><span>►</span></i><span data-l="на екрані">колонки цеглинки на її місці</span></div>
+<div class="tk" style="--c:var(--warn)"><span class="kd">фільтр<small>filter</small></span><span data-l="у виді (query)"><code>f.<span class="tn">b:no-defense</span> = 1</code></span><i><span>►</span></i><span class="bb" data-l="цеглинка (view_bricks)"><code>no-defense · filter</code><code>{ "f.way": "none" }</code></span><i><span>►</span></i><span data-l="на екрані">умова «🧱 Без захисту» (є «не», «або»)</span></div>
+<div class="tk" style="--c:var(--ok)"><span class="kd">групування<small>group</small></span><span data-l="у виді (query)"><code>group = <span class="tn">b:by-way</span></code></span><i><span>►</span></i><span class="bb" data-l="цеглинка (view_bricks)"><code>by-way · group</code><code>{ group: "way" }</code></span><i><span>►</span></i><span data-l="на екрані">ціле групування</span></div>
+<div class="tk" style="--c:var(--ac)"><span class="kd">порядок<small>sort</small></span><span data-l="у виді (query)"><code>sort = <span class="tn">b:by-grade</span></code></span><i><span>►</span></i><span class="bb" data-l="цеглинка (view_bricks)"><code>by-grade · sort</code><code>{ sort: "-grade" }</code></span><i><span>►</span></i><span data-l="на екрані">ціле сортування</span></div>
+</div>
+<ul class="left">
+<li><i>·</i><span>Назва розкривається так само, як родина колонок (<code>polls:lab</code>). Формат адреси, <code>w</code>, версій і кроків не змінився: вид без <code>b:</code> читається й пишеться як був.</span></li>
+<li><i>·</i><span>Групування чи порядок, змінені руками, перестають бути цеглинкою (назва йде з чипа). Колонки й фільтри — навпаки: цеглинка стоїть поруч зі своїми колонками й умовами, кілька разом.</span></li>
+<li><i>·</i><span>Цеглинка в цеглинці не буває: «Зберегти як цеглинку» розкладає названі. Фільтр, який так не розкласти у два рівні «і / або», зберегти не можна — кнопка каже чому.</span></li>
+</ul>
+<div class="scroll"><table class="mt">
+<thead><tr><th>Бекенд: <code>ViewBrick</code>, колекція <code>view_bricks</code></th><th>Що</th></tr></thead>
+<tbody>
+<tr><td><code>GET</code> / <code>POST /api/views/bricks</code></td><td>список і нова цеглинка</td></tr>
+<tr><td><code>PUT /{slug}</code></td><td>правка; старий вміст — у <code>past</code></td></tr>
+<tr><td><code>POST /{slug}/archive</code></td><td>409 зі списком видів, якщо її називають</td></tr>
+<tr><td><code>POST /order</code></td><td>порядок цеглинок (інтерфейсу ще нема)</td></tr>
+</tbody></table></div>
+<p class="note">Відхилення від плану: бібліотека — <code>/table/views?tab=bricks</code> (у плані <code>/views</code>); названі цеглинки малює <code>BrickTies.vue</code> (у плані <code>BrickNamed.vue</code>); дії в <code>t</code> — <code>tie</code>, <code>untie</code>, <code>makeBrick</code>, <code>rewriteBrick</code>.</p>
+<span class="where">bricks.js · brickLook.js · tableViews.js · tableCtx.js · tableWhere.js · routes/view_bricks.py</span>
+</section>
+
+<section class="bc" id="path">
+<h3><i>3</i>Приймальний шлях: «без захисту, за оцінкою» трьома кліками</h3>
+<div class="chain"><span class="sp"><span class="nd">«Огляд лаб»</span><i>→</i></span><span class="sp"><span class="nd">чип «Фільтри»</span><i>→</i></span><span class="sp"><span class="nd">рядок «Без захисту»</span><i>→</i></span><span class="sp"><span class="nd">заголовок «Оцінка»</span><i>=</i></span><span class="nd ok"><code>f.b:no-defense=1&amp;sort=-grade</code></span></div>
+<ol class="clk shots">
+<li><i>0</i><div><b>«Огляд лаб», як збережений</b><p>Рядок налаштування без фільтрів і без порядку.</p>
+<figure class="shot"><img src="img/01-start.png" alt="Вид «Огляд лаб»: рядок налаштування без фільтрів"><figcaption><b>Старт.</b> Чипи «Колонки 9 · Фільтри · Групи: Група · Сортування» — фільтрів нема.</figcaption></figure></div></li>
+<li><i>1</i><div><b>Клік 1 — чип «Фільтри»</b><p>Зверху панелі — полиця «🧱 Готові»: розділи, рядок на цеглинку з тихим описом і «ще ніде» / «1 вид».</p>
+<figure class="shot"><img src="img/02-filters-shelf.png" alt="Панель «Фільтри» з полицею «Готові»"><figcaption><b>Полиця «Готові».</b> Розділи «Захист · Звʼязок · Строки · QA»; список колонок сам не розкривається — див. <a href="#qa-top">першу знахідку</a>.</figcaption></figure></div></li>
+<li><i>2</i><div><b>Клік 2 — рядок «Без захисту»</b><p>Таблиця змінилась одразу, крок записано в історію.</p>
+<figure class="shot"><img src="img/03-tied.png" alt="Цеглинка «Без захисту» привʼязана"><figcaption><b>Привʼязано.</b> Галочка на полиці й «лише це»; нижче — умова-цеглинка з «не» і «або», вміст словами («Шлях захисту: 🚫»), «відвʼязати». «Лишилось 108 з 108»: у дев-базі всі 108 без захисту — фільтр нікого не відсіює; що він діє, показано інакше: «не Без захисту» → 0 з 108.</figcaption></figure></div></li>
+<li><i>3</i><div><b>Клік 3 — заголовок «Оцінка»</b><p>Другий шлях до того самого порядку: чип «Сортування» → «За оцінкою».</p>
+<figure class="shot"><img src="img/04-done.png" alt="«Огляд лаб» без захисту, за оцінкою"><figcaption><b>Готово.</b> Чипи «Фільтри: 🧱 Без захисту» і «Сортування: 🎖 Оцінка»; під рядком налаштування — кроки й «Зберегти як свій вид».</figcaption></figure></div></li>
+<li id="steps"><i>↶</i><div><b>Кожен крок — в історії й повертається</b><p>↶ двічі — чистий вид, ↷ двічі — назад.</p>
+<figure class="shot strip"><div class="sc"><img src="img/05-steps.png" alt="Смужка кроків: версія 1, фільтр, сортування"></div><figcaption><b>Кроки: «1 версія 1 · 2 … Без захисту · 3 сортування».</b> Другий крок на знімку стенда ще зі старими словами «фільтр 🧱 …»: його записано до зміни слів, а той самий вигляд удруге кроку не пише. Новий крок каже «цеглинка «Без захисту»».</figcaption></figure></div></li>
+</ol>
+</section>
+
+<section class="bc" id="life">
+<h3><i>4</i>Життя цеглинки</h3>
+<div class="chain"><span class="sp"><span class="nd">зберегти як цеглинку</span><i>→</i></span><span class="sp"><span class="nd">ужити в іншому виді</span><i>→</i></span><span class="sp"><span class="nd">змінити — змінилось у всіх</span><i>→</i></span><span class="sp"><span class="nd">відвʼязати — власна копія</span><i>→</i></span><span class="nd ok">архів, коли ніхто не називає</span></div>
+<ol class="clk shots">
+<li><i>1</i><div><b>Зберегти як цеглинку</b><p>Унизу кожної панелі: назва, опис одним рядком, розділ (з підказкою наявних) — або «оновити наявну». Частина вигляду, що збігається з готовою, каже «= така сама» й привʼязується кліком.</p>
+<figure class="shot crop"><div class="sc" style="height:610px"><img src="img/09-save-new.png" style="margin:-150px 0 0 0" alt="Форма «Зберегти як цеглинку»: нова"></div><figcaption><b>Нова цеглинка</b> з фільтра «Бот ні» у виді «Усе»: назва, опис — один рядок, розділ. Показано ліву частину знімка в натуральну величину; праворуч — гортати.</figcaption></figure>
+<figure class="shot"><img src="img/12-twin.png" alt="«= така сама» і «Така цеглинка вже є»"><figcaption><b>«= така сама».</b> Умова «Шлях захисту: без захисту» збігається з готовою — унизу «Така цеглинка вже є: „Без захисту“ · привʼязати». Знімок зроблено до заміни знака: у шапці полиці ще значок-сітка, тепер скрізь 🧱.</figcaption></figure></div></li>
+<li><i>2</i><div><b>Ужити в іншому виді</b><p>У «Колонках» і «Фільтрах» клік по готовій додає поруч (кілька — галочками), «лише це» замінює все однією; групування й порядок — цілі. QA: «Бот ні + група» → «QA без бота» → у виді «Старт» з полиці — ті самі 2 з 108, полиця каже «2 види».</p>
+<figure class="shot"><img src="img/08-cols.png" alt="Панель «Колонки» з полицею й названими цеглинками"><figcaption><b>Колонки.</b> Полиця з описами у два рядки; три названі цеглинки — «Звʼязок», «Гра», «Огляд лаб» — з «відвʼязати»; нижче — показані колонки й «Зберегти як цеглинку».</figcaption></figure>
+<figure class="shot"><img src="img/06-sort-tied.png" alt="Панель «Сортування»: «За оцінкою» обрано"><figcaption><b>Сортування.</b> «За оцінкою» обрано — ціле сортування названо цеглинкою, поруч «відвʼязати».</figcaption></figure>
+<figure class="shot strip"><div class="sc"><img src="img/07-setup-line.png" alt="Рядок налаштування: усі чотири частини — цеглинки"></div><figcaption><b>Рядок налаштування,</b> де всі чотири частини — цеглинки: чип каже назву («Фільтри: 🧱 Без захисту»).</figcaption></figure></div></li>
+<li><i>3</i><div><b>Змінити — змінилось у всіх</b><p>«Оновити наявну»: перед записом видно, що в ній зараз і які види зачепить. Старий вміст іде в історію цеглинки (20 останніх, «Повернути цей вміст»); видам нових версій зміна не додає. QA: «Зміниться в 2 видах: «Усе», «Старт»» — «Старт» показав нову групу, хоч у ньому нічого не робили.</p>
+<figure class="shot"><img src="img/10-save-into.png" alt="«Оновити наявну»: що зараз і які види зачепить"><figcaption><b>Оновити наявну.</b> «Зараз у ній: …» і «Зміниться в 1 виді: «Усе»»; список сам прокручено до обраної.</figcaption></figure></div></li>
+<li><i>4</i><div><b>Відвʼязати — власна копія</b><p>Вміст стає на місце назви — звичайний крок, ↶ повертає. QA: «Старт» відвʼязано; після наступної зміни цеглинки він тримає старе, «Усе» — нове.</p>
+<div class="diff"><span class="f">адреса виду · «відвʼязати» (приклад на «Без захисту»)</span><span class="d">-f.b:no-defense = 1</span><span class="a">+f.way = none</span></div></div></li>
+<li><i>5</i><div><b>Архів, коли ніхто не називає</b><p>Бібліотека — вкладка «Цеглинки» поруч із «Видами»: за родом і розділом, пошук (назва, опис, розділ, вміст), «ужито в N видах» зі списком, вміст словами; назва, опис і розділ правляться на місці. В архів — лише та, яку не називає жоден живий вид; видалення нема; архівна все одно розкривається.</p>
+<figure class="shot crop"><div class="sc" style="height:880px"><img src="img/11-library.png" style="margin:-60px 0 0 -300px" alt="Бібліотека цеглинок"></div><figcaption><b>Бібліотека.</b> «Види 16 · Цеглинки 21», роди-фільтри, розділи, вміст словами («6 колонок: 🔭 Огляд Л1, 🔭 Огляд Л2…»), значок архіву праворуч. Середина знімка в натуральну величину.</figcaption></figure></div></li>
+</ol>
+</section>
+
+<h3 id="brief" style="margin-top:26px">Шість пунктів брифу</h3>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Бриф</th><th>Що є</th><th class="fl">Де</th></tr></thead>
+<tbody>
+<tr><td data-l="Бриф">1 · Цеглинки й рядок налаштування</td><td data-l="Що є">Чотири роди: колонки, фільтр, групування, порядок. У кожній панелі зверху полиця «🧱 Готові»: рядок на цеглинку з тихим описом, розділи, пошук від восьми. Клік — таблиця змінилась одразу, крок записано в історію. Чип каже цеглинку назвою: «Фільтри: 🧱 Без захисту»</td><td class="fl" data-l="Де"><code>BrickShelf*.vue</code> <code>TableSetup.vue</code> <code>Setup*.vue</code> <code>tableBricks.js</code></td></tr>
+<tr><td data-l="Бриф">2 · «Зберегти як цеглинку»</td><td data-l="Що є">Унизу кожної панелі: назва, опис одним рядком, розділ. Або «оновити наявну» — перед записом видно, що в ній зараз і «Зміниться в N видах: …». Частина, що збігається з готовою, каже «= така сама» і привʼязується кліком</td><td class="fl" data-l="Де"><code>BrickSave*.vue</code> <code>brickLook.js</code></td></tr>
+<tr><td data-l="Бриф">3 · Звʼязок</td><td data-l="Що є">Вид тримає <b>назву</b> (<code>b:&lt;slug&gt;</code>), не вміст. Зміна цеглинки одразу видна в кожному виді, версії й кроці, що її називають. «Відвʼязати» пише вміст на місце назви — звичайний крок. Наявні види не чіпано</td><td class="fl" data-l="Де"><code>bricks.js</code> <code>tableViews.js</code> <code>tableCtx.js</code> <code>tableWhere.js</code></td></tr>
+<tr><td data-l="Бриф">4 · Порядок у бібліотеці</td><td data-l="Що є">Вкладка «Цеглинки» поруч із «Видами»: за родом і розділом, пошук, «ужито в N видах» зі списком, вміст словами. Назва, опис і розділ правляться на місці. В архів — лише не названа жодним живим видом; видалення нема. Історія вмісту (20 останніх) з «Повернути цей вміст»</td><td class="fl" data-l="Де"><code>BrickLib*.vue</code> <code>ViewsPage.vue</code> <code>routes/view_bricks.py</code></td></tr>
+<tr><td data-l="Бриф">5 · «Ця лаба»</td><td data-l="Що є">«Лаба детально», «Строк і вердикт», «Не вклався в строк» — одні на всі лаби: колонки сказано відносно (<code>lab</code>, <code>lab.before</code>), номер дає вид — слово «Лаба» в рядку налаштування зʼявляється саме</td><td class="fl" data-l="Де"><code>tableViews.js</code> (<code>usesLab</code> дивиться і в цеглинки)</td></tr>
+<tr><td data-l="Бриф">6 · Стартовий набір</td><td data-l="Що є">По 20 цеглинок на сайт, розкладено скриптом з видів сайту й переглянуто — <a href="#seed">список нижче</a>. Зʼявляються самі на першому відкритті «Зводу»</td><td class="fl" data-l="Де"><code>app/api/table_bricks.py</code> <code>sites/ods/api/table_bricks.py</code> <code>core/bricks_seed.py</code></td></tr>
+</tbody></table></div>
+<p class="note">Поза брифом нічого. Колонки й клітинки (B), ШІ (G), нові факти — не чіпано.</p>
+
+<h2 id="seed">Стартовий набір — по 20 на сайт</h2>
+<p class="sub">Скрипт пройшов види сайту; частини, що повторюються або мають власний сенс, стали цеглинками. Кожну перевірено тим самим кодом, що приймає цеглинку з інтерфейсу: 20 з 20 на кожному сайті.</p>
+<h3 style="margin-top:14px">python · 20</h3>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th class="w1">Рід</th><th class="w2">Розділ</th><th>Цеглинки</th></tr></thead>
+<tbody>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Лаба</td><td data-l="Цеглинки"><span class="bn">Лаба детально</span><span class="bn">Строк і вердикт</span><span class="bn">Огляд лаб</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Студент</td><td data-l="Цеглинки"><span class="bn">Реєстрація</span><span class="bn">Звʼязок</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Захист</td><td data-l="Цеглинки"><span class="bn">Захист</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Гра й код</td><td data-l="Цеглинки"><span class="bn">Гра</span><span class="bn">Звіт і код</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Захист</td><td data-l="Цеглинки"><span class="bn">Без захисту</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Звʼязок</td><td data-l="Цеглинки"><span class="bn">Загубився</span><span class="bn">Telegram не оброблено</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Строки</td><td data-l="Цеглинки"><span class="bn">Не вклався в строк</span><span class="bn">Не вклався хоч раз</span><span class="bn">Глянути очима</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--ok)">Групи</span></td><td data-l="Розділ">—</td><td data-l="Цеглинки"><span class="bn">За групою</span><span class="bn">За шляхом захисту</span><span class="bn">За вердиктом лаби</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--ac)">Сортування</span></td><td data-l="Розділ">—</td><td data-l="Цеглинки"><span class="bn">За оцінкою</span><span class="bn">Останній коміт</span><span class="bn">Останній візит</span></td></tr>
+</tbody></table></div>
+<h3 style="margin-top:18px">ods · 20</h3>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th class="w1">Рід</th><th class="w2">Розділ</th><th>Цеглинки</th></tr></thead>
+<tbody>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Лаба</td><td data-l="Цеглинки"><span class="bn">Лаба детально</span><span class="bn">Строк лаби</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Усі лаби</td><td data-l="Цеглинки"><span class="bn">Огляд лаб</span><span class="bn">Відповіді й бали</span><span class="bn">Здачі й відео</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--info)">Колонки</span></td><td data-l="Розділ">Студент</td><td data-l="Цеглинки"><span class="bn">Реєстрація</span><span class="bn">Звʼязок</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Захист</td><td data-l="Цеглинки"><span class="bn">Без захисту</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Звʼязок</td><td data-l="Цеглинки"><span class="bn">Загубився</span><span class="bn">Telegram не оброблено</span><span class="bn">Не розібрано переслане</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Строки</td><td data-l="Цеглинки"><span class="bn">Не вклався в строк</span><span class="bn">Є борги</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--warn)">Фільтри</span></td><td data-l="Розділ">Бали</td><td data-l="Цеглинки"><span class="bn">Чекає балів</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--ok)">Групи</span></td><td data-l="Розділ">—</td><td data-l="Цеглинки"><span class="bn">За групою</span><span class="bn">За шляхом захисту</span><span class="bn">За строком лаби</span></td></tr>
+<tr><td data-l="Рід"><span class="kd2" style="--c:var(--ac)">Сортування</span></td><td data-l="Розділ">—</td><td data-l="Цеглинки"><span class="bn">За балами лаби</span><span class="bn">Остання здача</span><span class="bn">Останній візит</span></td></tr>
+</tbody></table></div>
+<p class="note">«За сумою» з приймального сценарію на python — це «За оцінкою» (оцінка після захисту, найвища вгорі): суми курсу на python нема. Набір можна перейменувати, змінити й сховати в архів з бібліотеки — <a href="#ask">T476 Q3</a>.</p>
+
+<h2 id="accept">Приймальні сценарії — 5 з 5</h2>
+<p class="sub">Стенд python з копії дев-бази, headless Chrome, імена знеособлені.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Сценарій</th><th></th><th>Підсумок</th></tr></thead>
+<tbody>
+<tr><td data-l="Сценарій">«Огляд лаб» → «без захисту, за оцінкою» трьома кліками без панелі налаштувань</td><td class="ok1" data-l="">✅</td><td data-l="Підсумок">чип «Фільтри» → рядок «Без захисту» → заголовок «Оцінка». Адреса: <code>f.b:no-defense=1&amp;sort=-grade</code>. Другий шлях до порядку: чип «Сортування» → «За оцінкою»</td></tr>
+<tr><td data-l="Сценарій">Кожен крок є в історії й повертається</td><td class="ok1" data-l="">✅</td><td data-l="Підсумок">три кроки: «версія 1 · цеглинка «Без захисту» · сортування»; ↶ двічі — чистий вид, ↷ двічі — назад (<a href="#steps">знімок і примітка</a>)</td></tr>
+<tr><td data-l="Сценарій">Зберегти фільтр як цеглинку й ужити в іншому виді</td><td class="ok1" data-l="">✅</td><td data-l="Підсумок">«Бот ні + група» → «QA без бота» → у виді «Старт» з полиці: ті самі 2 з 108; полиця каже «2 види»</td></tr>
+<tr><td data-l="Сценарій">Змінити цеглинку — другий вид змінився</td><td class="ok1" data-l="">✅</td><td data-l="Підсумок">«оновити наявну»: «Зміниться в 2 видах: «Усе», «Старт»»; «Старт» показує нову групу, хоч у ньому нічого не робили</td></tr>
+<tr><td data-l="Сценарій">Відвʼязати — не змінився</td><td class="ok1" data-l="">✅</td><td data-l="Підсумок">«Старт» відвʼязано; після наступної зміни цеглинки він тримає старе, «Усе» — нове</td></tr>
+</tbody></table></div>
+
+<h2 id="qa">Знахідки QA</h2>
+<p class="sub">Десять вад — усі полагоджено. Перша — найважливіша: вона ламала саме приймальний шлях.</p>
+<div class="cards two">
+
+<div class="card top wide" id="qa-top"><div class="qh"><b>Список колонок лягав на полицю «Готові» й забирав клік</b><span class="chip fix">знайдено у власному проході</span><span class="chip ok">полагоджено · 9fad5089</span></div>
+<div class="pn"><span class="lb">Було · вікно заввишки 900 px, «Фільтри» без умов</span>
+<div class="fp">
+<span class="sh2">🧱 ГОТОВІ</span>
+<div class="stk">
+<span class="sh2">ЗАХИСТ</span>
+<span class="row"><span class="ck"><b>Без захисту</b></span><em>Ні захисту, ні запису в черзі, ні плану…</em></span>
+<span class="sh2">ЗВʼЯЗОК</span>
+<span class="row"><span class="ck"><b>Загубився</b></span><em>Захисту нема, і давно нічого нового…</em></span>
+<span class="row"><span class="ck"><b>Telegram не оброблено</b></span><em>Студент писав…</em></span>
+<span class="sh2">СТРОКИ</span>
+<span class="row"><span class="ck"><b>Не вклався в строк</b></span><em>Ця лаба: вердикт «ні»…</em></span>
+<span class="ov"><span class="hit">Студент <u>← клік сюди</u></span><span>Реєстрація</span><span>Заходив на сайт</span><span>Бот привʼязаний</span></span>
+</div>
+<span class="row wrap"><span class="sg"><span>усі умови</span><span>будь-яка з умов</span></span><span class="add">⊕ умова</span></span>
+</div>
+<span class="lg" style="display:block;margin-top:6px">список колонок розкривався сам і лягав на полицю: клік, призначений «Без захисту», давав умову «Студент є»</span>
+</div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · коли є готові фільтри, список сам не розкривається</span>
+<div class="fp">
+<span class="sh2">🧱 ГОТОВІ</span>
+<div class="stk">
+<span class="sh2">ЗАХИСТ</span>
+<span class="row on"><span class="ck on"><b>Без захисту</b></span><em>Ні захисту, ні запису в черзі, ні плану…</em></span>
+<span class="sh2">ЗВʼЯЗОК</span>
+<span class="row"><span class="ck"><b>Загубився</b></span><em>Захисту нема, і давно нічого нового…</em></span>
+<span class="row"><span class="ck"><b>Telegram не оброблено</b></span><em>Студент писав…</em></span>
+<span class="sh2">СТРОКИ</span>
+<span class="row"><span class="ck"><b>Не вклався в строк</b></span><em>Ця лаба: вердикт «ні»…</em></span>
+</div>
+<span class="row wrap"><span class="sg"><span>усі умови</span><span>будь-яка з умов</span></span><span class="add">⊕ умова</span><span class="lg">← список колонок — лише звідси</span></span>
+</div>
+</div>
+<dl class="fx"><dt>було</dt><dd>у низькому вікні «Фільтри» без умов одразу розкривали список колонок — він лягав на полицю й забирав клік, призначений цеглинці: приймальний сценарій давав «Студент є» замість «Без захисту»</dd><dt>знайдено</dt><dd>у власному проході головної сесії на вікні заввишки 900 px — після того як QA пройшло цей сценарій на 1000 px</dd><dt>зроблено</dt><dd>коли є готові фільтри, список сам не розкривається (<code>9fad5089</code>)</dd><dt>перевірено</dt><dd>три кліки пройдено знову, на кінцевому коді</dd></dl>
+<p class="note">Схема умовна; полиця, як вона є тепер, — на знімку <a href="#path">кліку 1</a>.</p>
+</div>
+
+<div class="card"><div class="qh"><b>Крок звався «фільтр 🧱 …», відвʼязання — «фільтри (3)»</b><span class="chip ok">полагоджено · смоук додано</span></div>
+<dl class="fx"><dt>стало</dt><dd>«цеглинка «…»» і «без цеглинки «…»», як для інших родів</dd><dt>доказ</dt><dd><a href="#steps">смужка кроків</a> — там старий крок, записаний до зміни</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Вміст словами губив номер лаби: «Огляд, Огляд, Огляд…»</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>«🔭 Огляд Л1, 🔭 Огляд Л2…»; у фільтрі — «Шлях захисту: …» повною назвою</dd><dt>доказ</dt><dd><a href="#life">бібліотека</a>, крок 5</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Два знаки цеглинки в одному рядку (значок-сітка і 🧱)</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>скрізь 🧱</dd><dt>доказ</dt><dd>знімок «= така сама» (крок 1 <a href="#life">життя цеглинки</a>) — ще до заміни</dd></dl></div>
+
+<div class="card"><div class="qh"><b>В «оновити наявну» обрана цеглинка була під згином списку</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>список сам прокручується до неї</dd><dt>доказ</dt><dd>знімок «Оновити наявну», крок 3</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Під «не» порада «зніми сусідні умови» не могла допомогти</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>текст каже правду: «зніми „не“ або лиши цеглинкою»</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Архівна цеглинка, яку вид іще називає, казала «ще ніде»</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>«в архіві» з поясненням</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Помилка консолі при зміні розділу в бібліотеці</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>полагоджено; консоль у QA чиста</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Панелі «Групи» й «Сортування» вузькі: опису видно чверть</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>28rem — видно більшу частину</dd><dt>доказ</dt><dd>знімок «Сортування», крок 2</dd></dl></div>
+
+<div class="card"><div class="qh"><b>Опис у полиці «Колонок» обрізаний</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>стало</dt><dd>у два рядки; сама полиця вища (15rem)</dd><dt>доказ</dt><dd>знімок «Колонки», крок 2</dd></dl></div>
+
+<div class="card quiet wide"><div class="qh"><b>Лишилось як є — дрібне</b><span class="chip">не виправляли</span></div>
+<ul>
+<li>Форма «Зберегти як цеглинку» розкривається поверх панелі й закриває умови.</li>
+<li>«＋ Зберегти як цеглинку» видно й тоді, коли вигляд називає архівну цеглинку.</li>
+<li>У полиці понад сім рядків — прокрутка без підказки.</li>
+<li>Кроки, записані на стенді до зміни слів, лишились зі старими (на справжніх базах таких нема).</li>
+</ul></div>
+
+</div>
+
+<h2 id="check">Як перевірено</h2>
+<h3 style="margin-top:12px">Смоуки фронту (Node)</h3>
+<ul class="kept two">
+<li><div><code>smoke_bricks</code><small>новий</small></div><b>50/50</b></li>
+<li><div><code>smoke_table</code></div><b>72/72</b></li>
+<li><div><code>smoke_cols</code></div><b>27/27</b></li>
+<li><div><code>smoke_catalog</code></div><b>37/37</b></li>
+<li><div><code>smoke_cells</code></div><b>26/26</b></li>
+<li><div><code>smoke_view_tree</code></div><b>14/14</b></li>
+</ul>
+<h3 style="margin-top:20px">Смоуки бекенду — обидва сайти</h3>
+<ul class="kept two">
+<li><div><code>smoke_bricks</code><small>новий</small></div><b>37/37</b></li>
+<li><div><code>smoke_views</code></div><b>53/53</b></li>
+<li><div><code>smoke_view_steps</code></div><b>18/18</b></li>
+<li><div><code>smoke_table</code></div><b>44/44</b></li>
+</ul>
+<p class="note">Копія <code>HEAD</code> лише з файлами цієї роботи, свої бази <code>*_t474c_*_smoke</code>, після — стерті. <code>smoke_bricks</code> — ще раз на кінцевому <code>HEAD</code>: 37/37 на обох.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Що</th><th>Як</th></tr></thead>
+<tbody>
+<tr><td data-l="Що">Збірка</td><td data-l="Як"><code>vite build</code> обох фронтів на чистій копії <code>HEAD</code> — після кожного з трьох комітів фронту, без помилок</td></tr>
+<tr><td data-l="Що">Стартовий набір</td><td data-l="Як">кожну цеглинку обох сайтів пропущено через перевірку сервера — 20 з 20</td></tr>
+<tr><td data-l="Що">QA в браузері</td><td data-l="Як">headless Chrome, стенд python з копії дев-бази, імена знеособлені: 12 сценаріїв A–L, консоль чиста. Після виправлень — три проходи головної сесії на кінцевому коді</td></tr>
+<tr><td data-l="Що">Власними очима</td><td data-l="Як">код усіх агентів, знімки кожного сценарію, приймальний шлях і полиці — після виправлень</td></tr>
+</tbody></table></div>
+
+<div class="unv"><b>Не перевірено</b>
+<ul class="nc">
+<li><b>ods у браузері</b> — стенда ods не піднімали: лише смоуки API, перевірка набору й збірка фронту.</li>
+<li><b>Справжні дані серверів</b> — не читано (слова не було). У дев-базі python усі 108 студентів без захисту й без оцінок: «Без захисту» там нікого не відсіює, порядок за оцінкою очима не видно. Що фільтр діє, показано інакше: «не Без захисту» → 0 з 108, «QA без бота» → 2 з 108.</li>
+<li><b>Телефон і вузьке вікно</b>, перетягування відвʼязаних колонок — ні.</li>
+<li><b><code>POST /api/views/bricks/order</code></b> — лише смоуком: перетягування цеглинок у бібліотеці нема.</li>
+</ul></div>
+
+<h2 id="heed">Варте уваги</h2>
+<div class="alert">
+<div class="chain"><span class="sp"><span class="nd"><code>sites/ods/api/.env</code></span><i>→</i></span><span class="sp"><span class="nd">вивід інструмента субагента</span><i>→</i></span><span class="nd bad">транскрипт цієї сесії на диску</span></div>
+<div class="chain" style="margin-top:8px"><span class="lbl">не потрапили в:</span><span class="nd cl">файли репо</span>&nbsp;<span class="nd cl">.dev</span>&nbsp;<span class="nd cl">git</span></div>
+<p>Субагент, що розкладав види, прочитав <code>sites/ods/api/.env</code> і вивів його вміст у власний вивід інструмента: Google client secret, session secret і токен агента <b>дев-сайту</b> ods лишились у транскрипті цієї сесії на диску. У файли репо, <code>.dev</code> і git вони не потрапили. Якщо транскрипти кудись ідуть далі — ці три значення варто замінити.</p>
+</div>
+
+<h2 id="ask">Вибори — T476</h2>
+<p class="sub">Мовчання = «a» — так уже зроблено, нічого не чекає. Найважливіше — Q1: від нього залежить, чи зміна цеглинки сама доходить до видів. Найпомітніші щодня — Q2 і Q3. Відповідь — у самому тікеті.</p>
+<ol class="qs">
+<li class="top"><div class="qh"><b>Q1 · Цеглинка у виді: посилання чи копія</b><span class="chip hot">найважливіше</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>посилання: вид тримає назву, не вміст; змінив цеглинку — одразу змінились усі види, що її називають, разом зі старими версіями й кроками; перед зміною видно, які види зачепить; «відвʼязати» лишає вміст як свій</li><li><i>b</i>копія з упізнаванням: клік копіює вміст у вид, змінена цеглинка пропонує «оновити N видів»; версії — точні знімки, зате «змінив в одному місці» — ще клік і рішення щоразу</li></ol><p class="why">Бриф сесії C просив посилання; сесія A в T462 радила копію, на її питання (T463 Q6) відповіді не було — зроблено за брифом.</p></li>
+<li class="top"><div class="qh"><b>Q2 · Клік по готовій у «Колонках» і «Фільтрах»</b><span class="chip hot">помітне</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>додає поруч: колонки — після наявних, фільтр — ще одним рядком умов («і»); кілька разом — галочками; «лише це» замінює все однією</li><li><i>b</i>завжди замінює, як у макеті: одна цеглинка колонок і один готовий фільтр на вид; простіше, але «Огляд лаб» + «Звʼязок» з готових уже не скласти</li></ol></li>
+<li class="top"><div class="qh"><b>Q3 · Стартовий набір</b><span class="chip hot">помітне</span><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>лишити 20 + 20 як є й правити по ходу з бібліотеки: перейменувати, змінити, в архів</li><li><i>b</i>скажи, що прибрати, додати чи перейменувати, — внесу в код, щоб і на сервері вони зʼявились такими</li></ol>
+<p class="why">Три місця сумніву:</p>
+<ul class="doubt">
+<li>python: «за сумою» з макета — це «За оцінкою» (оцінка після захисту): суми балів за лаби на сайті нема;</li>
+<li>ods: «Є борги» рахує лише тих, хто брав картку лаби: без картки сайт не знає строку студента;</li>
+<li>ods: «Остання здача» — дата останнього рядка відповідей, не ноутбука.</li>
+</ul></li>
+</ol>
+<h3 style="margin-top:20px">Решта вісім — коротко</h3>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Питання</th><th>Зроблено — «a»</th></tr></thead>
+<tbody>
+<tr><td data-l="Питання">Q4 · Клік по вже обраному групуванню чи сортуванню</td><td data-l="Зроблено">знімає його: «без груп» / «як у списку» — так само, як друга галочка знімає колонки чи фільтр</td></tr>
+<tr><td data-l="Питання">Q5 · Де змінювати вміст цеглинки</td><td data-l="Зроблено">у таблиці: «відвʼязати», змінити, «Зберегти як цеглинку → оновити наявну»; у бібліотеці — назва, опис, розділ, архів і «повернути вміст»</td></tr>
+<tr><td data-l="Питання">Q6 · Зміна цеглинки й історія видів</td><td data-l="Зроблено">у цеглинки власна історія (20 останніх, «повернути»); видам нових версій і кроків вона не пише</td></tr>
+<tr><td data-l="Питання">Q7 · Архів і видалення</td><td data-l="Зроблено">за брифом: в архів — лише та, яку не називає жоден живий вид; видалення нема</td></tr>
+<tr><td data-l="Питання">Q8 · Номер лаби в цеглинці</td><td data-l="Зроблено">за брифом: «Лаба детально» одна на всі лаби; номер — у слові «Лаба» рядка налаштування, один на вид</td></tr>
+<tr><td data-l="Питання">Q9 · Що зберігає «Зберегти як цеглинку» в «Колонках»</td><td data-l="Зроблено">усі показані колонки, крім «Студента»</td></tr>
+<tr><td data-l="Питання">Q10 · Цеглинка в цеглинці</td><td data-l="Зроблено">ні: нова бере вміст названих, а не назви; нерозкладний фільтр — відмова зі словами</td></tr>
+<tr><td data-l="Питання">Q11 · Наявні види</td><td data-l="Зроблено">за брифом: лишаються як є, усе «власне»; полиця підказує «= така сама» й привʼязує кліком</td></tr>
+</tbody></table></div>
+
+<h2 id="next">Що далі й де дивитись</h2>
+<p class="todo0"><b>Дев-сайт</b> зараз не запущений; код у дереві свіжий, цеглинки зʼявляться самі.</p>
+<h3 style="margin-top:18px">Показ</h3>
+<ol class="clk">
+<li><i>1</i><div><b>Три кліки</b><div class="chain"><span class="sp"><span class="nd"><code>http://localhost:5030/table?view=labs-look</code></span><i>→</i></span><span class="sp"><span class="nd">чип «Фільтри»</span><i>→</i></span><span class="sp"><span class="nd">«Без захисту»</span><i>→</i></span><span class="sp"><span class="nd">клік по заголовку «Оцінка»</span><i>→</i></span><span class="nd ok">під рядком — кроки; ↶ повертає</span></div></div></li>
+<li><i>2</i><div><b>Колонки з полиці</b><div class="chain"><span class="sp"><span class="nd">чип «Колонки»</span><i>→</i></span><span class="sp"><span class="nd">галочка «Звʼязок» і «Гра»</span><i>→</i></span><span class="sp"><span class="nd">«лише це»</span><i>→</i></span><span class="nd ok">«відвʼязати»</span></div></div></li>
+<li><i>3</i><div><b>«Ця лаба»</b><div class="chain"><span class="sp"><span class="nd">чип «Фільтри»</span><i>→</i></span><span class="sp"><span class="nd">«Не вклався в строк»</span><i>→</i></span><span class="nd ok">поруч слово «Лаба» з номером — та сама цеглинка для будь-якої лаби</span></div></div></li>
+<li><i>4</i><div><b>Бібліотека</b><div class="chain"><span class="sp"><span class="nd"><code>http://localhost:5030/table/views?tab=bricks</code></span><i>·</i></span><span class="nd">те саме на ods: <code>http://localhost:5035/table</code></span></div></div></li>
+</ol>
+
+<h3 style="margin-top:22px">Сервер (сесії V)</h3>
+<ul class="kept">
+<li><div>Бекенд мінявся → перезапуск API</div><b>міграцій нема</b><span>нова колекція <code>view_bricks</code> створиться сама</span></li>
+<li><div>Перше відкриття «Зводу» на кожному сайті</div><b>само</b><span>зʼявляться 20 стартових цеглинок (зайнятий slug не чіпається); види лишаються як є</span></li>
+<li><div>Node на сервері</div><b>не потрібен</b></li>
+</ul>
+
+<h3 style="margin-top:22px">Що лишилось</h3>
+<ul class="left">
+<li><i>→</i><span>За відповідями T476: насамперед Q1 (посилання чи копія), Q2 (клік додає поруч чи замінює), Q3 (стартовий набір).</span></li>
+<li><i>→</i><span>ods — пройти в браузері (S).</span></li>
+<li><i>→</i><span>Перетягування порядку цеглинок у бібліотеці: API є, інтерфейсу нема (S).</span></li>
+<li><i>→</i><span>Сесії G: пропонувати готові цеглинки у відповідь на запит словами (<code>GET /api/views/bricks</code>).</span></li>
+<li><i>→</i><span>Дрібне зі списку <a href="#qa">«лишилось як є»</a>.</span></li>
+</ul>
+
+<details class="more">
+<summary>У чужих файлах — точкові правки поза смугою C</summary>
+<p style="font-size:.92rem"><code>core/table_catalog.py</code> <code>known()</code> — один рядок (<code>b:</code> — відоме імʼя; файл сесії B). Двигун сесії A — <code>tableViews.js</code>, <code>tableCtx.js</code>, <code>tableWhere.js</code>, <code>tableDiff.js</code>, <code>tableName.js</code>, <code>viewStore.js</code> (цеглинки доходять до чистих функцій через <code>allColumns(data).bricks</code>; <code>readState(query, base, bricks = {})</code>). Панелі A — <code>TableSetup.vue</code>, <code>Setup*.vue</code>, <code>FilterRow.vue</code>, <code>FilterCond.vue</code>; <code>ViewsPage.vue</code> — дві вкладки, лічильник видів переїхав у вкладку. У спільних <code>app.py</code>, <code>db.py</code>, <code>api.js</code> — лише рядки цієї роботи.</p>
+<p style="font-size:.92rem;margin:0">Потрібно від інших: нічого. Сесія G уже передає цеглинки в <code>readState</code> і знімає <code>of</code> при заміні груп чи порядку.</p>
+</details>
+
+<h2 id="who">Хто що робив</h2>
+<div class="who">
+<div class="wb" style="--c:var(--ac)"><b>Fable — головна сесія, власноруч</b><div class="ops"><span>рішення й контракт</span><span>рушій фронту з його смоуком</span><span>спільні файли</span><span>читання коду всіх агентів</span><span>усі смоуки й збірки заново</span><span>три проходи в браузері на кінцевому коді</span><span>виправлення слів і знака</span><span>вада зі списком колонок</span><span>коміти</span></div></div>
+<div class="dn">↓</div>
+<div class="wb" style="--c:var(--info)"><b>Opus — агенти за контрактом</b><div class="ops"><span>бекенд</span><span>розклад видів і чернетка набору</span><span>полиці й форми збереження</span><span>бібліотека</span><span>QA на стенді</span><span>верстка сторінки</span></div></div>
+<div class="wb" style="--c:var(--warn)"><b>Обсяг</b><p>Контекст стискався двічі — після рушія й під час QA; тема та сама. Після другого стискання нового не починали: виправлення за QA, коміти, документи. Порада: бриф такого розміру (M–L, шість пунктів, приймання в браузері, здача зі сторінкою) — на межі однієї сесії; наступного разу стільки ж, а QA двох сайтів — окремою.</p></div>
+<div class="wb" style="--c:var(--ok)"><b>Effort</b><p>Сесія йшла не на найвищому рівні (бриф — <code>xhigh</code>). Глибина пішла на одне рішення — посилання всередині вигляду токеном <code>b:&lt;slug&gt;</code> замість окремого шару «вид = список цеглинок»: формат адреси, версій і кроків не змінився, а «змінив в одному місці» працює без міграції — і на власний прохід після QA, який упіймав ваду саме на приймальному шляху.</p></div>
+</div>
+
+<p class="foot">python-labs · T474 · імена на знімках знеособлені, стенд — з копії дев-бази python; схеми умовні</p>
+</div>
+</body>
+</html>
