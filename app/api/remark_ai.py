@@ -1,10 +1,11 @@
 """A model sorts a defense's remarks (T328 §6, step 2): one request for the lines just added — tags, kind, a cleaner text,
 «says the same as №…». Tags and kind land where the teacher has not set them; the text is only ever a proposal.
-No key or AI_REMARKS=off — nothing is asked: the first guess by words (remark_guess.py) stays."""
+No key, AI_REMARKS=off or the month's ceiling reached — nothing is asked: the first guess by words (remark_guess.py) stays.
+The call is a row of `ai_calls` and counts toward the ceiling (core/ai_call.py, T475)."""
 import logging
 
 import defense_vocab as V
-from core.ai_client import AskError, ask
+from core import ai_call, ai_client, ai_spend
 from core.config import settings
 from core.models.history import record
 from models.defense import Remark
@@ -27,7 +28,7 @@ RULES = """Ти допомагаєш викладачеві програмува
 
 
 def on() -> bool:
-    return settings.ai_remarks == "on" and bool(settings.anthropic_api_key)
+    return settings.ai_remarks == "on" and ai_client.ready()
 
 
 def system() -> str:
@@ -38,17 +39,15 @@ def system() -> str:
 
 async def sort(defense_id, fresh: list) -> None:
     """After the answer to the teacher: proposals for the remarks with the ids `fresh`."""
-    if not on():
+    if not on() or ai_spend.over(await ai_spend.spent()):
         return
     remarks = await Remark.find(Remark.defense == defense_id).sort("order", "created_at").to_list()
     by = {r.order: r for r in remarks}
     asked = "\n".join(f"№{r.order}{' (нове)' if r.id in fresh else ''}: {r.raw or r.text}" for r in remarks)
-    try:
-        answer, usage = await ask(settings.ai_remarks_model, system(), asked, SCHEMA)
-    except AskError as e:
-        logger.warning("remarks not sorted: %s", e.message)
+    answer, call, _ = await ai_call.ask("remark", ACTOR, settings.ai_remarks_model, system(), asked, SCHEMA)
+    if answer is None:
+        logger.warning("remarks not sorted: %s · %s", call.error, call.reason)
         return
-    logger.info("remarks sorted: %s", usage)
     for item in answer.get("remarks", []):
         r = by.get(item["n"])
         r = r and r.id in fresh and await Remark.get(r.id)  # as it is now: the teacher may have clicked meanwhile

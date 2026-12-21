@@ -3,6 +3,7 @@ from pymongo import AsyncMongoClient
 
 from core.config import settings
 from core.models.activity import Activity
+from core.models.ai_call import AiCall
 from core.models.attendance import Attendance
 from core.models.deadline import Deadline, LabMark
 from core.models.error import Error
@@ -25,7 +26,7 @@ from core.models.view import View, ViewBrick, ViewStep, ViewVersion
 from core.models.vote import TgChat, Vote
 from core.models.week import Week
 
-MODELS = [User, Change, Route, Activity, Guide, TgMessage, Note, Event, Error, PollTemplate, Poll, PollSend, Vote, TgChat, Week, Lesson, LessonFile, LessonClick, Attendance,
+MODELS = [User, Change, Route, Activity, AiCall, Guide, TgMessage, Note, Event, Error, PollTemplate, Poll, PollSend, Vote, TgChat, Week, Lesson, LessonFile, LessonClick, Attendance,
           Deadline, LabMark, Repo, Review, Field, FieldValue, View, ViewVersion, ViewStep, ViewBrick, Pref]
 mongo = AsyncMongoClient(settings.mongo_uri)  # connects lazily, so it is safe to build at import
 

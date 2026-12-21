@@ -1,13 +1,13 @@
 """Alerts of «Описати словами» (kind `ai`, T291 §14): every call to the model — who, the text, which step and what came of
-it (T392), how the questions went and how long it took (T400), its price and the month's sum; and once per step — when the
-month's spending reaches 50, 80, 100 % of the ceiling."""
+it (T392), how the questions went and how long it took (T400), its price and the month's sum. The ceiling's steps — 50, 80,
+100 % — are the core's (core/ai_spend.py): one ceiling for every call to the model (T475)."""
 from collections import Counter
 
 from aiogram import html
 
+from core.ai_spend import month_line, steps  # noqa: F401 — steps: ai/call.py alerts them through here
 from core.bot import notify
 from core.bot.alerts import who
-from core.config import settings
 from core.models.user import User
 from models.draft import SKIPS, Draft, counted
 
@@ -15,10 +15,6 @@ CUT = 700  # the text's quote: a long one is cut here
 STEP = {"outline": "конспект", "cards": "картки з конспекту"}  # the two steps' names; the direct path goes unnamed
 # how a question went → its word; «питання дивне» tells the teacher it was superfluous
 HOW = (("answer", "відповів"), ("skip", "пропустив"), ("later", "«ще не вирішив»"), ("odd", "«питання дивне»"), ("", "без відповіді"))
-
-
-def money(x: float) -> str:
-    return f"${x:.3f}" if x < 0.1 else f"${x:.2f}"
 
 
 def result(draft: Draft, call: dict) -> list[str]:
@@ -50,11 +46,6 @@ async def asked(user: User, draft: Draft, month: float) -> None:
     call, quote = draft.calls[-1], said(draft, draft.calls[-1])
     rows = [f"✨ Опис словами · {who(user)}", *([f"<blockquote>{html.quote(quote)}</blockquote>"] if quote else []), *result(draft, call),
             *([f"🩹 виправлено за формою: {call['repaired']}"] if call.get("repaired") else []),
-            f"⏱ {call['seconds']:.0f} с · 💵 {money(call['cost'])} · за місяць {money(month)} з ${settings.ai_budget_usd:g}"]
+            f"⏱ {call['seconds']:.0f} с · {month_line(call['cost'], month)}"]
     await notify.send("ai", "\n".join(rows), user.email)
 
-
-async def steps(crossed: list[int], month: float) -> None:
-    for p in crossed:
-        await notify.send("ai", f"💸 ШІ-помічник: витрачено {p} % місячної стелі · {money(month)} з ${settings.ai_budget_usd:g}"
-                          + ("\n⛔ Нові запити до кінця місяця не приймаються" if p >= 100 else ""))

@@ -1,14 +1,18 @@
 """The one call to the Claude API (T291 §14): the stable start cached, the answer as JSON, no streaming — held to a schema by
 the API's grammar, or, for a schema too big to compile (the proposals', T392), parsed from the text leniently. A failure
-comes back as AskError with a line for the student and the cause for the teacher; its `usage` is kept — it is paid for."""
+comes back as AskError with a line for the student and the cause for the teacher; its `usage` is kept — it is paid for.
+A site without the key or the package (ods, T475) has no model: ready() says so, ask() fails with a line."""
 import json
 import logging
 import re
 from functools import cache
 
-import anthropic
-
 from core.config import settings
+
+try:
+    import anthropic
+except ImportError:
+    anthropic = None
 
 FALLBACK = ("claude-sonnet-5-5", "claude-opus-5-5")  # the server retries a classifier's refusal on another model; Haiku has none
 TOKENS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
@@ -23,20 +27,24 @@ class AskError(Exception):
         self.message, self.usage, self.reason = message, usage or {}, reason
 
 
+def ready() -> bool:
+    return bool(anthropic and settings.anthropic_api_key)
+
+
 @cache
-def client(key: str) -> anthropic.AsyncAnthropic:
+def client(key: str):
     return anthropic.AsyncAnthropic(api_key=key, timeout=180, max_retries=1)
 
 
-def request(model: str, system: str, user: str, schema: dict | None) -> dict:
+def request(model: str, system: str, user: str, schema: dict | None, effort: str = "") -> dict:
     """The named arguments of messages.create — the smoke checks the SDK takes each of them. No schema — no grammar."""
-    out = {"effort": settings.ai_effort} | ({"format": {"type": "json_schema", "schema": schema}} if schema else {})
+    out = {"effort": effort or settings.ai_effort} | ({"format": {"type": "json_schema", "schema": schema}} if schema else {})
     kw = {"model": model, "max_tokens": 16000, "messages": [{"role": "user", "content": user}],
           "system": [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}], "output_config": out}
     return kw | ({"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"} if model in FALLBACK else {})
 
 
-def failed(e: anthropic.APIError) -> AskError:
+def failed(e) -> AskError:
     """The SDK's error → the student's line and the cause. Unpaid credits, spend limits and a key without a workspace have no
     error code of their own (the tier's cap has): the API's message tells them."""
     status, said = getattr(e, "status_code", 0), getattr(e, "api_message", None) or ""
@@ -76,9 +84,12 @@ def parsed(text: str) -> dict | None:
     return v if isinstance(v, dict) else None
 
 
-async def ask(model: str, system: str, user: str, schema: dict | None = None) -> tuple[dict, dict]:
-    """(the answer, usage with the model that answered). No schema — the caller fits the answer to its shape (schema.fit)."""
-    kw, api = request(model, system, user, schema), client(settings.anthropic_api_key)
+async def ask(model: str, system: str, user: str, schema: dict | None = None, effort: str = "") -> tuple[dict, dict]:
+    """(the answer, usage with the model that answered). No schema — the caller fits the answer to its shape (ai_schema.fit).
+    `effort` — this call's own; none — the site's."""
+    if not ready():
+        raise AskError(DOWN, reason="нема ключа API" if anthropic else "нема пакета anthropic")
+    kw, api = request(model, system, user, schema, effort), client(settings.anthropic_api_key)
     try:
         r = await (api.beta.messages.create(**kw) if "betas" in kw else api.messages.create(**kw))
     except anthropic.APIError as e:

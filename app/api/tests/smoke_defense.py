@@ -155,14 +155,14 @@ with TestClient(main.app) as c:
     c.post(f"{D}/{d2['id']}/remarks", json={"text": "чернетка"})
     check("a defense not sent yet goes away with its drafts", c.delete(f"{D}/{d2['id']}").status_code == 204 and c.get(f"{D}/{d2['id']}").status_code == 404
           and mongo[DB].remarks.count_documents({}) == 5)
-    import remark_ai  # noqa: E402
+    from core import ai_client  # noqa: E402
 
-    async def fake(model, system, user, schema):
+    async def fake(model, system, user, schema, effort=""):
         fake.asked = user
         return {"remarks": [{"n": 1, "tags": ["naming", "style", "dup"], "kind": "debt", "text": "Назви змінні за змістом", "like": 0},
                             {"n": 2, "tags": ["dup"], "kind": "better", "text": "те саме про назви", "like": 1}]}, {"model": model}
     check("no key — no model: the words say so", c.get(f"{D}/vocab").json()["ai"] is False)
-    remark_ai.ask, settings.ai_remarks, settings.anthropic_api_key = fake, "on", "key"
+    ai_client.ask, settings.ai_remarks, settings.anthropic_api_key = fake, "on", "key"
     d3 = c.post(D, json={"nick": "stud"}).json()
     c.post(f"{D}/{d3['id']}/remarks", json={"text": "ну оце назви змінних якісь не такі\nте саме про назви"})
     got = c.get(f"{D}/{d3['id']}").json()["remarks"]
@@ -170,10 +170,15 @@ with TestClient(main.app) as c:
           got[0]["tags"] == ["naming", "style"] and got[0]["kind"] == "debt" and got[0]["text"].startswith("ну оце")
           and got[0]["hint"] == {"text": "Назви змінні за змістом", "by": "model@agent"} and got[1]["hint"] == {"like": got[0]["id"], "by": "model@agent"}
           and "(нове)" in fake.asked and c.get(f"{D}/vocab").json()["ai"] is True, got)
+    calls = list(mongo[DB].ai_calls.find({}, {"_id": 0, "kind": 1, "by": 1, "model": 1, "error": 1}))
+    check("…the call is a row of ai_calls (T475)", calls == [{"kind": "remark", "by": "model@agent", "model": settings.ai_remarks_model, "error": ""}], calls)
     hist = mongo[DB].history.count_documents({"coll": {"$in": ["defenses", "remarks"]}})
     check("every change is in the history", hist > 20, hist)
     events = [e["text"] for e in mongo[DB].events.find({"kind": "defense"})]
     check("alerts: sent, and once the student answered them all", len(events) == 3 and "надіслано зауважень: 5" in events[0] and "відповів на всі" in events[1], events)
+    settings.ai_budget_usd, fake.asked = 0, None
+    c.post(f"{D}/{d3['id']}/remarks", json={"text": "і ще одне"})
+    check("the month's ceiling reached — the model is not asked (T475)", fake.asked is None and mongo[DB].ai_calls.count_documents({}) == 1)
 
 ok = sum(results)
 print(f"\n{ok}/{len(results)} PASS")
