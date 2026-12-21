@@ -3,11 +3,13 @@
 # found of what they claimed, and the risk group for a check by the model. Numbers only; no model, no grade.
 #
 #   bin/checks [-t dev|<база>] run [нік…] [--dry]   clones in data/repos + the base → its `checks` collection, a document
-#                                                    per student (replaced only when a number changed); the risk group counts
+#                                                    per student (replaced only when a number changed); the risk group counts;
+#              … run --scans disk                    the scan from data/reviews/<нік>/scan.json (bin/repos scan --dry)
+#                                                    instead of the base's `scans`: when the base has none or old ones
 #   bin/checks [-t …] stats                          quartiles and counts of what is stored, real students only, no names
 #   bin/checks [-t …] view                           the view «Перевірки» in the folder «Кінець семестру», once
 #
 # No -t = dev (python_labs); any other name — a local base, e.g. a copy of the server's restored as python_labs_prod.
 # Never the server: the code lives on this laptop. Thresholds — app/api/check_text.py, check_risk.py.
-case "$1" in -h|--help|"") sed -n '2,11p' "$0" | cut -c3-; exit 0 ;; esac
+case "$1" in -h|--help|"") sed -n '2,13p' "$0" | cut -c3-; exit 0 ;; esac
 cd "$(dirname "$0")/../app/api" && exec uv run --frozen python check_run.py "$@"

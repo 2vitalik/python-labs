@@ -2,6 +2,7 @@
 /table: own code without venv, libraries and generated files; the time the work took; own text without a reference's lines;
 claims the scan confirms; the risk group and a live defense that takes the student out of it; a second run changes nothing.
 Run from app/api: DB_NAME=python_labs_t456_checks_smoke ~/.venvs/python-labs/bin/python tests/smoke_checks.py"""
+import json
 import os
 import subprocess
 import sys
@@ -76,8 +77,8 @@ db.scans.insert_one({"user": STUDENT, "findings": [{"task": cards[0], "state": "
                                                    {"task": cards[2], "state": "part"}, {"task": "other", "state": "none"}]})
 
 
-async def run():
-    await check_run.run(Namespace(nicks=[], dry=False))
+async def run(scans="base"):
+    await check_run.run(Namespace(nicks=[], dry=False, scans=scans))
     return db.checks.find_one({"user": STUDENT})
 
 
@@ -101,6 +102,9 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     check("the teacher's row carries the checks", row.get("checks", {}).get("match") == {"ok": 2, "part": 1, "of": 8}, row.get("checks"))
     check("…with its date and the thresholds' version", row["checks"]["at"].endswith("+00:00") and row["checks"]["v"] == 1, row["checks"].get("at"))
 
+    (tmp / "reviews" / NICK).mkdir(parents=True)
+    (tmp / "reviews" / NICK / "scan.json").write_text(json.dumps({"findings": [{"task": t, "state": "full"} for t in cards[:5]]}))
+    check("--scans disk: the laptop's latest scan instead of the base's", cl.portal.call(run, "disk")["match"] == {"ok": 5, "part": 0, "of": 8})
     db.defenses.insert_one({"student": STUDENT, "kind": "online", "started_at": datetime.now(UTC)})
     check("a live defense takes the student out of the group", cl.portal.call(run)["risk"] == {"why": [], "soft": [], "wide": []})
     settings.fake_user_email = STUDENT
