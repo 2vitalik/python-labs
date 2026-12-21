@@ -63,7 +63,7 @@ function open(c, e) {
         <Icon v-if="marks[c.key].filter" name="filter" />
         <Icon v-if="marks[c.key].group" name="layers" />
       </span>
-      <button type="button" class="more" title="Меню колонки" aria-label="Меню колонки" @click.stop="open(c, $event)"><Icon name="down" /></button>
+      <button type="button" class="more" title="Меню колонки" aria-label="Меню колонки" @click.stop="open(c, $event)"><Icon name="more" /></button>
     </th>
   </tr>
   <TableHeadMenu v-if="menu" :key="menu.c.key" :c="menu.c" :anchor="menu.el" @close="menu = null" />
