@@ -1,6 +1,9 @@
-// the state of a view of /table (T315 §12.1): columns, levels of grouping and sort, «this lab», filters — carried by the URL exactly
-// as a saved view carries its `query`. A column's id may speak of «this lab»: lab · lab.before · f.<field>.lab · polls:lab ·
+import { condsOf, hasWhere, plainOf, readWhere, writeWhere } from './tableWhere.js'
+
+// the state of a view of /table (T315 §12.1, T460 §1): columns, levels of grouping and sort, «this lab», the filter — carried by the
+// URL exactly as a saved view carries its `query`. A column's id may speak of «this lab»: lab · lab.before · f.<field>.lab · polls:lab ·
 // fields:lab read with lab=N as labN · labN.before · f.<field>.N · polls:labN · fields:labN — one view serves every lab
+export const NAME = 'name'  // the column «Студент»
 
 // «lab1», «Лаба 1», «л1», «дедлайн 1» → lab1: a poll's tag names the lab its answers are about
 export const labTag = (t) => {
@@ -64,25 +67,32 @@ export function reorder(state, cols, id, before) {
   return list
 }
 
-export const filtersOf = (q) => Object.fromEntries(Object.entries(q).filter(([k, v]) => k.startsWith('f.') && v !== undefined && v !== '').map(([k, v]) => [k.slice(2), String(v)]))
+// «Студент» is a column like the others (T460 §2). A view that does not name it has it first, as it always stood; one
+// that names it has it there; «-name» says it is hidden
+const readCols = (text) => {
+  const ids = split(text)
+  return ids.includes(`-${NAME}`) ? ids.filter((k) => k !== `-${NAME}`) : ids.includes(NAME) ? ids : [NAME, ...ids]
+}
+const writeCols = (ids) => (!ids.includes(NAME) ? [`-${NAME}`, ...ids] : ids[0] === NAME ? ids.slice(1) : ids).join()
 
-// the state out of the URL: a URL with `cols` says it all; one without takes the view's query and lays its own over it
+// the state out of the URL: a URL with `cols` says it all; one without takes the view's query and lays its own over it.
+// `where` — the filter (tableWhere.js); `filters` — its plain conditions by column, to read only; `stick` — «Студент»
+// stays at the left edge as the table scrolls
 export function readState(query, base = {}) {
   const own = 'cols' in query
-  const filters = own || Object.keys(filtersOf(query)).length ? filtersOf(query) : filtersOf(base)
+  const where = readWhere(own || hasWhere(query) ? query : base)
   const pick = (k) => (query[k] !== undefined ? String(query[k]) : base[k])
   const group = pick('group') ?? 'group'
-  return { cols: split(own ? query.cols : base.cols), group: group === '-' ? [] : split(group), sort: split(pick('sort')),
-           lab: Number(pick('lab')) || 0, q: String(query.q || ''), filters }
+  return { cols: readCols(own ? query.cols : base.cols), stick: pick('stick') !== '0', group: group === '-' ? [] : split(group), sort: split(pick('sort')),
+           lab: Number(pick('lab')) || 0, q: String(query.q || ''), where, filters: plainOf(where) }
 }
 
 // does the state speak of «this lab» anywhere: only then its `lab` means something
-export const usesLab = (s) => [...s.cols, ...s.group, ...s.sort.map((x) => sortOf(x).id), ...Object.keys(s.filters)].some(isRel)
+export const usesLab = (s) => [...s.cols, ...s.group, ...s.sort.map((x) => sortOf(x).id), ...condsOf(s.where).map((c) => c.id)].some(isRel)
 
 export function toQuery(state, view) {
-  const f = Object.fromEntries(Object.entries(state.filters).map(([k, v]) => [`f.${k}`, v]))
-  return { view, cols: state.cols.join(), group: state.group.join() || '-', sort: state.sort.join() || undefined,
-           lab: (usesLab(state) && state.lab) || undefined, q: state.q || undefined, ...f }
+  return { view, cols: writeCols(state.cols), stick: state.stick ? undefined : '0', group: state.group.join() || '-', sort: state.sort.join() || undefined,
+           lab: (usesLab(state) && state.lab) || undefined, q: state.q || undefined, ...writeWhere(state.where) }
 }
 // what a view keeps: the same shape the URL has, less the view's name and the search
 export const toSaved = (state) => Object.fromEntries(Object.entries(toQuery(state)).filter(([k, v]) => k !== 'view' && k !== 'q' && v !== undefined).map(([k, v]) => [k, String(v)]))
@@ -97,6 +107,6 @@ export function canon(query, cols) {
   const family = (k) => abs(k, s.lab).replace(new RegExp(`^(polls|fields):lab${s.lab}$`), '$1:lab')
   const parts = s.cols.map((k) => ({ token: k.includes(':') ? family(k) : say(k), ids: open(k, cols, s.lab).filter((id) => colOf(id, byKey, s.lab)).map(say) }))
   const out = { cols: [...new Set(parts.flatMap((p) => p.ids))], group: s.group.map(say), sort: s.sort.map((x) => (sortOf(x).desc ? '-' : '') + say(sortOf(x).id)),
-                filters: Object.fromEntries(Object.entries(s.filters).map(([k, v]) => [say(k), v]).sort()) }
-  return { ...out, parts, lab: usesLab({ ...out, cols: [...out.cols, ...parts.map((p) => p.token)] }) ? s.lab : 0 }
+                where: { any: s.where.any, rows: s.where.rows.map((r) => r.map((c) => ({ ...c, id: say(c.id) }))) } }
+  return { ...out, parts, stick: s.stick, name: s.cols.includes(NAME), lab: usesLab({ ...out, cols: [...out.cols, ...parts.map((p) => p.token)] }) ? s.lab : 0 }
 }

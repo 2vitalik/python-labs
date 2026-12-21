@@ -33,6 +33,10 @@ const PATHS = {
   broom: '<path d="M13.5 2.5L8.6 7.4"/><path d="M6.4 6.6l3 3c-.4 1.9-1.6 3.4-3.6 4.4-1.4-.6-2.9-2-3.8-3.8 1-2 2.5-3.2 4.4-3.6z"/><path d="M4.6 12.3l1.6-1.6"/>',
   sliders: '<path d="M2.5 4.5h5.5M12 4.5h1.5M2.5 11.5H4M8 11.5h5.5"/><circle cx="10" cy="4.5" r="1.7"/><circle cx="6" cy="11.5" r="1.7"/>',
   back: '<path d="M5.5 3.5l-3 3 3 3"/><path d="M3 6.5h6a3.5 3.5 0 0 1 0 7H7"/>',
+  // a step forward again; a panel at the page's side; a look kept (T460)
+  fwd: '<path d="M10.5 3.5l3 3-3 3"/><path d="M13 6.5H7a3.5 3.5 0 0 0 0 7h2"/>',
+  side: '<rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="M6.3 3v10"/><path d="M3.8 5.8h.9M3.8 8h.9"/>',
+  disk: '<path d="M3.2 2.5h7.6l2.7 2.7v7.6a.7.7 0 0 1-.7.7H3.2a.7.7 0 0 1-.7-.7V3.2a.7.7 0 0 1 .7-.7z"/><path d="M5.2 2.5v3.3h4.6V2.5M5 13.5V9.3h6v4.2"/>',
   table: '<rect x="2.5" y="2.5" width="11" height="11" rx="1"/><path d="M2.5 6.5h11M2.5 10h11M6.5 2.5v11"/>',
   menu: '<path d="M3 4.5h10M3 8h10M3 11.5h10"/>',
   list: '<path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><path d="M2.5 4h.01M2.5 8h.01M2.5 12h.01" stroke-width="2"/>',

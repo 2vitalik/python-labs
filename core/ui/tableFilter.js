@@ -1,7 +1,8 @@
 import { answers, dayMonth, hasValue, numberOf, option, yes } from './table.js'
 
 // a column's filter, as the URL writes it (T315 §12.1): + has a value · - empty, for every type; bool/link 1|0 · answers: ids,
-// «-» among them = empty · number 3-5 3- -5 >3 <3 3 · text a substring · date >day <day ~N (the last N days) ^N (older)
+// «-» among them = empty · number 3-5 3- -5 >3 <3 3 · text a substring, or =a,b — one of these whole (T460: a list of
+// groups) · date >day <day ~N (the last N days) ^N (older)
 const DAY = 864e5
 const RANGE = /^(\d*\.?\d*)-(\d*\.?\d*)$/  // a-b · a- · -b: inclusive
 const p2 = (n) => String(n).padStart(2, '0')
@@ -26,7 +27,7 @@ export function passes(col, row, spec) {
     if (m && (m[1] || m[2])) return (!m[1] || n >= Number(m[1])) && (!m[2] || n <= Number(m[2]))
     return spec[0] === '>' ? n > Number(spec.slice(1)) : spec[0] === '<' ? n < Number(spec.slice(1)) : n === Number(spec)
   }
-  if (col.type === 'text') return hasValue(v) && String(v).toLowerCase().includes(spec.toLowerCase())
+  if (col.type === 'text') return hasValue(v) && (spec[0] === '=' ? spec.slice(1).split(',').includes(String(v)) : String(v).toLowerCase().includes(spec.toLowerCase()))
   const want = spec.split(',')
   const got = answers(v)
   return (want.includes('-') && !got.length) || got.some((id) => want.includes(id))
@@ -42,6 +43,6 @@ export function filterText(col, spec) {
     const m = spec.match(RANGE)
     return m && m[1] && m[2] ? `${m[1]}–${m[2]}` : m && m[1] ? `від ${m[1]}` : m && m[2] ? `до ${m[2]}` : spec.replace(/^([<>])/, '$1 ')
   }
-  if (col.type === 'text') return `«${spec}»`
+  if (col.type === 'text') return spec[0] === '=' ? spec.slice(1).split(',').join(', ') : `«${spec}»`
   return spec.split(',').map((id) => (id === '-' ? '∅' : option(col, id).emoji || option(col, id).text)).join(' ')
 }

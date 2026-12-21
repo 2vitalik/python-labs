@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 
 import { groups } from '../tableOrder.js'
 import { useTable } from '../tableCtx.js'
+import { NAME } from '../tableViews.js'
 import Avatar from './Avatar.vue'
 import LabEdit from './LabEdit.vue'
 import TableCell from './TableCell.vue'
@@ -64,16 +65,18 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
             <TableGroupRow v-if="x.g" :g="x.g" :level="x.level" :folded="folded.has(x.g.id)" @fold="fold(x.g.id)" />
             <template v-else>
               <tr>
-                <th class="name fw-normal">
-                  <Avatar :user="x.r" :size="20" /> <RouterLink :to="`/students/${x.r.nick}/edit`">{{ x.r.name || x.r.nick }}</RouterLink>
-                  <small v-if="!byGroup" class="text-secondary ms-1">{{ x.r.group }}</small>
-                </th>
-                <td v-for="c in t.shown" :key="c.key" class="cell" :class="{ quiet: t.quiet(c), active: picked?.nick === x.r.nick && picked.key === c.key }">
-                  <TableCell :col="c" :row="x.r" @pick="pick(x.r, c)" @save="edit(c, x.r, $event)" />
-                </td>
+                <template v-for="c in t.shown" :key="c.key">
+                  <th v-if="c.key === NAME" class="name fw-normal" :class="{ stuck: t.state.stick }">
+                    <Avatar :user="x.r" :size="20" /> <RouterLink :to="`/students/${x.r.nick}/edit`">{{ x.r.name || x.r.nick }}</RouterLink>
+                    <small v-if="!byGroup" class="text-secondary ms-1">{{ x.r.group }}</small>
+                  </th>
+                  <td v-else class="cell" :class="{ quiet: t.quiet(c), active: picked?.nick === x.r.nick && picked.key === c.key }">
+                    <TableCell :col="c" :row="x.r" @pick="pick(x.r, c)" @save="edit(c, x.r, $event)" />
+                  </td>
+                </template>
               </tr>
               <tr v-if="picked?.nick === x.r.nick">
-                <td :colspan="t.shown.length + 1" class="p-2 editor">
+                <td :colspan="t.shown.length" class="p-2 editor">
                   <LabEdit :key="picked.lab" :nick="x.r.nick" :lab="picked.lab" :cell="x.r.labs[picked.lab]" @saved="x.r.labs[picked.lab] = $event" @close="picked = null" />
                 </td>
               </tr>
@@ -82,6 +85,7 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
         </tbody>
       </table>
       <p v-if="!t.rows.length" class="text-secondary text-center my-3 mb-2">Під ці фільтри ніхто не підходить.</p>
+      <p v-else-if="!t.shown.length" class="text-secondary text-center my-3 mb-2">Жодної колонки — увімкни їх у «Колонки».</p>
     </div>
     <p v-if="error" class="text-danger small mt-1 mb-0">{{ error }}</p>
   </div>
@@ -91,9 +95,10 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
 .wrap { overflow: auto; }
 .wrap :deep(thead) { position: sticky; top: 0; z-index: 2; box-shadow: 0 1px 0 var(--bs-border-color); }
 .wrap :deep(th), .wrap :deep(td) { white-space: nowrap; }
-/* the name stays at the left as the table scrolls; its ground hides the cells that pass under it */
-.wrap :deep(.name) { position: sticky; left: 0; z-index: 1; min-width: 12rem; max-width: 18rem; overflow: hidden; text-overflow: ellipsis;
-                     background: var(--bs-table-bg, var(--bs-body-bg)); }
+.wrap :deep(.name) { min-width: 12rem; max-width: 18rem; overflow: hidden; text-overflow: ellipsis; }
+/* «Студент» — and a group's head — stays at the left as the table scrolls, while the view says so (T460 §2); its ground
+   hides the cells that pass under it */
+.wrap :deep(.stuck) { position: sticky; left: 0; z-index: 1; background: var(--bs-table-bg, var(--bs-body-bg)); }
 .wrap :deep(.quiet) { opacity: .55; transition: opacity .15s; }
 .wrap :deep(.quiet:hover) { opacity: 1; }
 .name a { color: inherit; text-decoration: none; }

@@ -1,44 +1,59 @@
 import { computed, inject, provide, reactive } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
+import { load as recall, save as remember } from './local.js'
 import { matches } from './studentSearch.js'
-import { columns, nearestLab } from './tableCols.js'
+import { lookActs } from './tableActs.js'
+import { nearestLab } from './tableCols.js'
 import { changed } from './tableDiff.js'
 import { editCell } from './tableEdit.js'
-import { passes } from './tableFilter.js'
+import { allColumns } from './tableName.js'
 import { sorter } from './tableOrder.js'
 import { viewActs } from './tableSave.js'
-import { colOf, index, readState, rel, reorder, shown, sortOf, toQuery, usesLab, without } from './tableViews.js'
-import { drafts } from './viewDrafts.js'
+import { NAME, colOf, index, readState, rel, shown, sortOf, toQuery, toSaved, usesLab } from './tableViews.js'
+import { fromPlain, passesWhere } from './tableWhere.js'
 import { liveViews, load, setQuiet, store, versionsOf, viewOf } from './viewStore.js'
+import { useTrail } from './viewTrail.js'
 
-// everything the parts of /table share (T315 §12.4): the page makes it once — createTable() — and each part takes it with
-// useTable(). The state lives in the URL; `set` and its kin write there, and all the rest follows
+// everything the parts of /table share (T315 §12.4, T460 §7): the page makes it once — createTable() — and each part takes
+// it with useTable(). The state lives in the URL; `set` and its kin write there, and all the rest follows
 const KEY = Symbol('table')
 export const useTable = () => inject(KEY)
 const generic = (c) => (c.lab ? rel(c.key, c.lab) : c.key)  // a column whatever the lab: «другорядна» and «скільки видів» are said of it
-const STATE = ['cols', 'group', 'sort', 'lab']
+const STATE = ['cols', 'group', 'sort', 'lab', 'w', 'stick']
 const says = (q) => STATE.some((k) => k in q) || Object.keys(q).some((k) => k.startsWith('f.'))  // the URL carries a state of its own
+const keyOf = (saved) => JSON.stringify(Object.entries(saved).sort())  // a look as one string: two looks are one when these are
+const SIDE = 'table-side'
 
 export function createTable() {
   const route = useRoute()
   const router = useRouter()
   const data = computed(() => store.data)
-  const cols = computed(() => (data.value ? columns(data.value) : []))
+  const cols = computed(() => (data.value ? allColumns(data.value) : []))
   const byKey = computed(() => index(cols.value))
   const slug = computed(() => String(route.query.view || liveViews()[0]?.slug || 'all'))
   const view = computed(() => viewOf(slug.value))
   const peek = computed(() => (route.query.v ? versionsOf(slug.value).find((x) => x.n === Number(route.query.v)) : null))  // a past version looked at
   const fill = (s) => ({ ...s, lab: s.lab || (data.value ? nearestLab(data.value.labs) : 1) })
-  // a bare ?view=… opens the view with what was changed on it and not saved (viewDrafts.js)
-  const asked = computed(() => (route.query.v || says(route.query) || !drafts[slug.value] ? route.query : { ...drafts[slug.value], q: route.query.q }))
-  const state = computed(() => fill(readState(asked.value, (peek.value || view.value)?.query)))
+  // a bare ?view=… opens the view where the person left it: the look of their last step, while it is not the saved one
+  const left = computed(() => store.drafts[slug.value])
+  const asked = computed(() => (route.query.v || says(route.query) || !left.value ? route.query : { ...left.value.query, q: route.query.q }))
+  const said = computed(() => readState(asked.value, (peek.value || view.value)?.query))  // as the address and the view say it: `lab` 0 — not said
+  const state = computed(() => fill(said.value))
+  const lookOf = (query) => keyOf(toSaved(fill(readState({}, query))))
+  const look = computed(() => keyOf(toSaved(state.value)))
   const col = (id) => colOf(id, byKey.value, state.value.lab)
   const shownCols = computed(() => shown(state.value, cols.value))
   const groupCols = computed(() => state.value.group.map(col).filter(Boolean))
-  const filters = computed(() => Object.entries(state.value.filters).map(([id, spec]) => ({ col: col(id), spec })).filter((f) => f.col))
-  // the rows left by the search and the filters; `skip` — but for that column's own filter (what its totals count over)
-  const pool = (skip = '') => (data.value?.rows || []).filter((r) => matches(r, state.value.q) && filters.value.every((f) => f.col.id === skip || passes(f.col, r, f.spec)))
+  // the filter with its columns found; a condition whose column is gone keeps its place and counts for nothing
+  const where = computed(() => ({ any: state.value.where.any, rows: state.value.where.rows.map((r) => r.map((c) => ({ ...c, col: col(c.id) }))) }))
+  // the rows left by the search and the filter; `skip` — but for that column's own plain condition (what its totals count
+  // over); where any row is enough, a column that has one counts over everyone the search left
+  function pool(skip = '') {
+    const found = (data.value?.rows || []).filter((r) => matches(r, state.value.q))
+    const own = !!skip && skip in state.value.filters
+    return own && where.value.any ? found : found.filter((r) => passesWhere(where.value, r, own ? skip : ''))
+  }
   const rows = computed(() => {
     const levels = state.value.sort.map(sortOf).map((s) => ({ col: col(s.id), desc: s.desc })).filter((l) => l.col)
     return levels.length ? [...pool()].sort(sorter(levels)) : pool()
@@ -52,25 +67,39 @@ export function createTable() {
   })
 
   // a version looked at stays in the address while the look is changed: the bar over the table keeps saying which it is
-  const set = (patch) => router.replace({ query: { ...toQuery({ ...state.value, ...patch }, slug.value), v: route.query.v } })
-  function sortBy(id, desc = false, add = false) {
-    const level = (desc ? '-' : '') + id
-    set({ sort: add ? [...state.value.sort.filter((s) => sortOf(s).id !== id), level] : [level] })
-  }
-
+  const set = (patch) => router.replace({ query: { ...toQuery({ ...state.value, ...(patch.filters ? { where: fromPlain(patch.filters) } : {}), ...patch }, slug.value), v: route.query.v } })
+  const trail = useTrail({ route, slug, view, look, lookOf, cols, own: () => says(route.query),
+                           show: (query) => router.replace({ query: { ...query, view: slug.value, q: route.query.q } }) })
+  const acts = viewActs({ route, router, slug, view, peek, state, trail })
+  let lit = 0
   const t = reactive({
-    data, cols, byKey, slug, view, peek, state, shown: shownCols, groupCols, filters, rows, dirty,
+    data, cols, byKey, slug, view, peek, state, shown: shownCols, groupCols, where, rows, dirty, trail,
+    filters: computed(() => Object.entries(state.value.filters).map(([id, spec]) => ({ col: col(id), spec })).filter((f) => f.col)),  // the plain ones
     usesLab: computed(() => usesLab(state.value)),
-    ui: { panel: '', field: null },  // which panel of the setup line is open (lab · cols · filters · groups · sort), and the own field it edits
-    col, pool, set, sortBy, edit: editCell, reload: load,
-    ...viewActs({ route, router, slug, view, peek, state, dirty }),
-    setCols: (list) => set({ cols: list }),
-    hide: (id) => set({ cols: without(state.value, cols.value, id) }),
-    move: (id, before) => set({ cols: reorder(state.value, cols.value, id, before) }),  // `before` — an id, '' — to the end
-    setFilter: (id, spec) => set({ filters: { ...state.value.filters, [id]: spec || undefined } }),
+    autoLab: computed(() => usesLab(state.value) && !said.value.lab),  // «ця лаба» is the nearest one, nobody picked it
+    named: computed(() => state.value.cols.includes(NAME)),  // «Студент» is among the columns
+    // which panel of the setup line is open (lab · cols · filters · groups · sort) and the own field it edits; the side
+    // panel of views; what is lit for a moment — 'lab', 'groups', `view:<slug>`
+    ui: { panel: '', field: null, side: recall(SIDE) === '1', lit: '' },
+    col, pool, set, edit: editCell, reload: load,
+    filterOf: (id) => state.value.filters[id] || '',
+    ...lookActs({ state, cols, col, set }),
+    ...acts,
+    fork: (body) => acts.fork(body).then((v) => (t.flash(`view:${v.slug}`), v)),  // the new view is lit where it lies
+    // a look waits on a view unsaved: on the one open — what is on screen, on another — where the person left it
+    waits: (v) => (v.slug === slug.value ? dirty.value && !peek.value : !!store.drafts[v.slug] && lookOf(store.drafts[v.slug].query) !== lookOf(v.query)),
     quiet: (c) => quietSet.value.has(generic(c)),
     toggleQuiet: (c) => setQuiet(quietSet.value.has(generic(c)) ? [...quietSet.value].filter((k) => k !== generic(c)) : [...quietSet.value, generic(c)]),
     used: (c) => usage.value[generic(c)] || 0,
+    toggleSide() {
+      t.ui.side = !t.ui.side
+      remember(SIDE, t.ui.side ? '1' : '')
+    },
+    flash(what) {
+      t.ui.lit = what
+      clearTimeout(lit)
+      lit = setTimeout(() => t.ui.lit === what && (t.ui.lit = ''), 2500)
+    },
   })
   provide(KEY, t)
   return t

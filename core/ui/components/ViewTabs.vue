@@ -3,7 +3,6 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 import { moved, useDragSort } from '../dragSort.js'
 import { useTable } from '../tableCtx.js'
-import { drafts } from '../viewDrafts.js'
 import { liveViews, orderViews } from '../viewStore.js'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
@@ -20,7 +19,7 @@ const pinned = computed(() => liveViews().filter((v) => v.pinned).sort((a, b) =>
 const loose = computed(() => (t.view && !pinned.value.some((v) => v.slug === t.slug) ? t.view : null))
 const tabs = computed(() => (loose.value ? [...pinned.value, loose.value] : pinned.value))
 const isLoose = (v) => v.slug === loose.value?.slug
-const waits = (v) => (v.slug === t.slug ? t.dirty : !!drafts[v.slug])
+const waits = (v) => t.waits(v)
 const adding = ref(false)
 const error = ref('')
 const drag = useDragSort((from, to) => {

@@ -1,4 +1,5 @@
-// Smoke: the screenless logic of /table (T315) — the state and «this lab», filters, groups, sort, a view in words, two compared.
+// Smoke: the screenless logic of /table (T315, T460) — the state and «this lab», filters, groups, sort, a view in words, two compared,
+// «Студент» as a column, the filter with «або» and «не».
 // Run: node core/ui/tests/smoke_table.mjs
 import { pathToFileURL } from 'node:url'
 import { resolve } from 'node:path'
@@ -25,7 +26,7 @@ eq('isRel', [V.isRel('lab'), V.isRel('lab.x'), V.isRel('lab2'), V.isRel('f.q.lab
 // columns to play with
 const opts = { ok: { emoji: '✅', text: 'вчасно' }, miss: { emoji: '❌', text: 'не вклався' } }
 const mk = (key, type, short, name, more = {}) => ({ key, type, short, name, title: name, get: (r) => r[key], ...more })
-const cols = [mk('group', 'text', 'Група', 'Група'), mk('bot', 'bool', '🤖', 'Бот'), mk('commits', 'number', 'Σ', 'Комітів'),
+const cols = [mk('name', 'text', 'Студент', 'Студент'), mk('group', 'text', 'Група', 'Група'), mk('bot', 'bool', '🤖', 'Бот'), mk('commits', 'number', 'Σ', 'Комітів'),
   mk('lab1', 'lab', '📅', 'Стан', { lab: 1, options: opts }), mk('lab2', 'lab', '📅', 'Стан', { lab: 2, options: opts }),
   mk('lab1.before', 'number', '⎇←', 'До', { lab: 1 }), mk('lab2.before', 'number', '⎇←', 'До', { lab: 2 }),
   mk('f.q.1', 'enum', '✨', 'Якість', { lab: 1, own: true, options: {} }), mk('f.q.2', 'enum', '✨', 'Якість', { lab: 2, own: true, options: {} }),
@@ -34,17 +35,18 @@ const cols = [mk('group', 'text', 'Група', 'Група'), mk('bot', 'bool',
 // state out of a URL and back
 const base = { cols: 'bot,lab,lab.before,polls:lab,fields:lab', group: 'group,lab', sort: '-commits,bot', lab: '2', 'f.bot': '1' }
 const s = V.readState({}, base)
-eq('state', s, { cols: ['bot', 'lab', 'lab.before', 'polls:lab', 'fields:lab'], group: ['group', 'lab'], sort: ['-commits', 'bot'], lab: 2, q: '', filters: { bot: '1' } })
-eq('shown ids', V.shown(s, cols).map((c) => c.id), ['bot', 'lab', 'lab.before', 'poll.a', 'f.q.lab'])
-eq('shown keys', V.shown(s, cols).map((c) => c.key), ['bot', 'lab2', 'lab2.before', 'poll.a', 'f.q.2'])
+eq('state', s, { cols: ['name', 'bot', 'lab', 'lab.before', 'polls:lab', 'fields:lab'], stick: true, group: ['group', 'lab'], sort: ['-commits', 'bot'], lab: 2, q: '',
+  where: { any: false, rows: [[{ id: 'bot', spec: '1', not: false }]] }, filters: { bot: '1' } })
+eq('shown ids', V.shown(s, cols).map((c) => c.id), ['name', 'bot', 'lab', 'lab.before', 'poll.a', 'f.q.lab'])
+eq('shown keys', V.shown(s, cols).map((c) => c.key), ['name', 'bot', 'lab2', 'lab2.before', 'poll.a', 'f.q.2'])
 eq('saved round trip', V.toSaved(s), { cols: 'bot,lab,lab.before,polls:lab,fields:lab', group: 'group,lab', sort: '-commits,bot', lab: '2', 'f.bot': '1' })
 eq('no groups', V.readState({ group: '-' }, base).group, [])
 eq('default group', V.readState({}, { cols: 'bot' }).group, ['group'])
 eq('url cols say it all', V.readState({ cols: 'bot' }, base).filters, {})
 eq('lab kept out without rel', V.toQuery(V.readState({}, { cols: 'bot,lab1', lab: '2' }), 'x').lab, undefined)
 eq('unchanged', D.changed(s, base, cols), false)
-eq('family vs explicit — same', D.changed({ ...s, cols: ['bot', 'lab', 'lab.before', 'poll.a', 'f.q.lab'] }, base, cols), false)
-eq('explicit lab — same', D.changed({ ...s, cols: ['bot', 'lab2', 'lab2.before', 'poll.a', 'f.q.2'] }, base, cols), false)
+eq('family vs explicit — same', D.changed({ ...s, cols: ['name', 'bot', 'lab', 'lab.before', 'poll.a', 'f.q.lab'] }, base, cols), false)
+eq('explicit lab — same', D.changed({ ...s, cols: ['name', 'bot', 'lab2', 'lab2.before', 'poll.a', 'f.q.2'] }, base, cols), false)
 eq('changed sort', D.changed({ ...s, sort: ['bot'] }, base, cols), true)
 eq('changed lab', D.changed({ ...s, lab: 1 }, base, cols), true)
 
@@ -66,15 +68,70 @@ eq('facets', [T.facets(c('bot'), rows), T.facets(c('lab1'), rows).map((f) => [f.
 eq('sorter', [...rows].sort(T.sorter([{ col: c('commits'), desc: true }, { col: c('bot'), desc: false }])).map((r) => r.name), ['В', 'А', 'Г', 'Б'])
 
 // a column hidden: only the family it stood in opens
-eq('hide one of a family', V.without(s, cols, 'poll.a'), ['bot', 'lab', 'lab.before', 'fields:lab'])
-eq('hide a plain column', V.without(s, cols, 'bot'), ['lab', 'lab.before', 'polls:lab', 'fields:lab'])
+eq('hide one of a family', V.without(s, cols, 'poll.a'), ['name', 'bot', 'lab', 'lab.before', 'fields:lab'])
+eq('hide a plain column', V.without(s, cols, 'bot'), ['name', 'lab', 'lab.before', 'polls:lab', 'fields:lab'])
 
 // a column dragged: a family opens only when the move takes one out of it or cuts into it
-eq('drag beside a family', V.reorder(s, cols, 'lab.before', 'bot'), ['lab.before', 'bot', 'lab', 'polls:lab', 'fields:lab'])
-eq('drag to the end', V.reorder(s, cols, 'bot', ''), ['lab', 'lab.before', 'polls:lab', 'fields:lab', 'bot'])
-eq('drag before a family', V.reorder(s, cols, 'bot', 'poll.a'), ['lab', 'lab.before', 'bot', 'polls:lab', 'fields:lab'])
-eq('drag out of a family', V.reorder(s, cols, 'poll.a', 'bot'), ['poll.a', 'bot', 'lab', 'lab.before', 'fields:lab'])
-eq('a family against itself opened', D.changed({ ...s, cols: ['bot', 'lab', 'lab.before', 'poll.a', 'fields:lab'] }, base, cols), false)
+eq('drag beside a family', V.reorder(s, cols, 'lab.before', 'bot'), ['name', 'lab.before', 'bot', 'lab', 'polls:lab', 'fields:lab'])
+eq('drag to the end', V.reorder(s, cols, 'bot', ''), ['name', 'lab', 'lab.before', 'polls:lab', 'fields:lab', 'bot'])
+eq('drag before a family', V.reorder(s, cols, 'bot', 'poll.a'), ['name', 'lab', 'lab.before', 'bot', 'polls:lab', 'fields:lab'])
+eq('drag out of a family', V.reorder(s, cols, 'poll.a', 'bot'), ['name', 'poll.a', 'bot', 'lab', 'lab.before', 'fields:lab'])
+eq('a family against itself opened', D.changed({ ...s, cols: ['name', 'bot', 'lab', 'lab.before', 'poll.a', 'fields:lab'] }, base, cols), false)
+
+// «Студент» is a column (T460 §2): first when a view does not name it, where it names it, hidden by «-name»; it sticks unless stick=0
+eq('name by default', V.readState({}, { cols: 'bot' }).cols, ['name', 'bot'])
+eq('name where it is put', V.readState({ cols: 'bot,name,commits' }).cols, ['bot', 'name', 'commits'])
+eq('name hidden', V.readState({ cols: '-name,bot' }).cols, ['bot'])
+eq('name written', [['name', 'bot'], ['bot', 'name'], ['bot']].map((list) => V.toQuery({ ...s, cols: list }, 'x').cols), ['bot', 'bot,name', '-name,bot'])
+eq('name dragged and hidden', [V.reorder(s, cols, 'name', 'lab.before'), V.without(s, cols, 'name')],
+  [['bot', 'lab', 'name', 'lab.before', 'polls:lab', 'fields:lab'], ['bot', 'lab', 'lab.before', 'polls:lab', 'fields:lab']])
+eq('stick', [s.stick, V.readState({ stick: '0' }, base).stick, V.toSaved({ ...s, stick: false }).stick, V.toSaved(s).stick], [true, false, '0', undefined])
+eq('name hidden, moved, unstuck — changed', [D.changed({ ...s, cols: s.cols.slice(1) }, base, cols), D.changed({ ...s, cols: [...s.cols.slice(1), 'name'] }, base, cols),
+  D.changed({ ...s, stick: false }, base, cols)], [true, true, true])
+eq('name in words', [D.describe({ ...base, cols: `-name,${base.cols}` }, cols)[1].text, D.diff(base, { ...base, cols: `-name,${base.cols}`, stick: '0' }, cols).brief],
+  ['5 колонок без «Студента»', ['−1 колонка', '«Студент» не прилипає']])
+
+// the filter with «або» and «не» (T460 §3): plain conditions stay f.<id>, anything more goes in `w`
+const W = await import(u('tableWhere.js'))
+const found = (w) => ({ ...w, rows: w.rows.map((r) => r.map((x) => ({ ...x, col: c(x.id) }))) })
+const who = (w, skip) => rows.filter((r) => W.passesWhere(found(w), r, skip)).map((r) => r.name).join('')
+const sig = (w) => [w.any, w.rows.map((r) => r.map((x) => `${x.not ? '!' : ''}${x.id}=${x.spec}`))]
+const plain = W.readWhere({ 'f.bot': '1', 'f.commits': '5-' })
+eq('plain read', sig(plain), [false, [['bot=1'], ['commits=5-']]])
+eq('plain written as it was', W.writeWhere(plain), { 'f.bot': '1', 'f.commits': '5-' })
+eq('plain passes', who(plain), 'В')
+const mix = W.readWhere({ w: 'bot=0|commits=-2;group==25-1' })  // (no bot or few commits) and the group
+eq('or inside and', [sig(mix), who(mix)], [[false, [['bot=0', 'commits=-2'], ['group==25-1']]], 'АГ'])
+eq('written in w', [W.writeWhere(mix), V.toSaved({ ...s, where: mix })['f.bot'], V.toSaved({ ...s, where: mix }).w], [{ w: 'bot=0|commits=-2;group==25-1' }, undefined, 'bot=0|commits=-2;group==25-1'])
+eq('w read back by the state', sig(V.readState({ w: 'bot=0|commits=-2;group==25-1' }, base).where), sig(mix))
+const any = W.readWhere({ w: 'any;bot=0|group==25-1;commits=1' })  // (no bot and the group) or one commit
+eq('and inside or', [any.any, who(any)], [true, 'БА'])
+eq('not', who(W.readWhere({ w: '!bot=1' })), 'А')
+eq('one column twice', [who(W.readWhere({ w: 'commits=2-;commits=-4' })), W.writeWhere(W.readWhere({ w: 'commits=2-;commits=-4' }))], ['Г', { w: 'commits=2-;commits=-4' }])
+eq('w and f. together', sig(W.readWhere({ w: '!bot=1', 'f.group': '25' })), [false, [['!bot=1'], ['group=25']]])
+const odd = W.setAny(W.addAlt(W.addRow(W.readWhere({}), 'group', 'a;b|c\\d'), 0, 'bot', '1'), true)
+eq('a spec with the separators in it', [W.writeWhere(odd).w, sig(W.readWhere(W.writeWhere(odd)))], ['any;group=a\\;b\\|c\\\\d|bot=1', [true, [['group=a;b|c\\d', 'bot=1']]]])
+eq('a column\'s own condition', [W.plainOf(mix), sig(W.setPlain(mix, 'group', '')), sig(W.setPlain(mix, 'bot', '1')), who(mix, 'group')],
+  [{ group: '=25-1' }, [false, [['bot=0', 'commits=-2']]], [false, [['bot=0', 'commits=-2'], ['group==25-1'], ['bot=1']]], 'БАГ'])
+eq('changed in place', [sig(W.setCond(mix, 0, 1, { not: true })), sig(W.setCond(mix, 0, 0, { spec: '' })), sig(W.dropCond(mix, 1, 0))],
+  [[false, [['bot=0', '!commits=-2'], ['group==25-1']]], [false, [['commits=-2'], ['group==25-1']]], [false, [['bot=0', 'commits=-2']]]])
+eq('a condition on a column that is gone counts for nothing', who(W.readWhere({ w: 'nope=1;bot=0' })), 'А')
+eq('exact text', [T.passes(c('group'), row, '=25-1,25-2'), T.passes(c('group'), row, '=25'), T.filterText(c('group'), '=25-1,25-2')], [true, false, '25-1, 25-2'])
+const ft = (k, spec) => `${c(k).short} ${T.filterText(c(k), spec)}`
+const say = (w) => W.whereText(found(w), (x) => ft(x.id, x.spec))
+eq('in words', [say(mix), say(any), say(W.readWhere({ w: '!bot=1' }))],
+  [`(${ft('bot', '0')} або ${ft('commits', '-2')}) і ${ft('group', '=25-1')}`, `(${ft('bot', '0')} і ${ft('group', '=25-1')}) або ${ft('commits', '1')}`, `не ${ft('bot', '1')}`])
+const tree = { ...base, 'f.bot': undefined, w: 'bot=1|commits=5-;!group==25-1' }
+eq('describe a tree', D.describe(tree, cols).find((p) => p.what === 'filters').text, `(${ft('bot', '1')} або ${ft('commits', '5-')}) і не ${ft('group', '=25-1')}`)
+const d3 = D.diff(base, tree, cols)
+eq('diff a tree', [d3.brief, d3.lines.map((l) => `${l.kind}:${l.text}`)], [['фільтри (2)'], [`add:${ft('commits', '5-')}`, `add:не ${ft('group', '=25-1')}`]])
+eq('diff regrouped', D.diff({ ...base, 'f.commits': '5-' }, { ...base, 'f.bot': undefined, w: 'bot=1|commits=5-' }, cols).brief, ['умови фільтра згруповано інакше'])
+eq('diff all → any', D.diff({ ...base, 'f.commits': '5-' }, { ...base, 'f.bot': undefined, w: 'any;bot=1;commits=5-' }, cols).brief, ['будь-яка з умов'])
+
+// the views saved before T460 read and write as they did: no new key appears in them
+const sorted = (o) => Object.entries(o).sort()
+for (const q of [base, { cols: 'fio,seen,bot,tg,gh,repo,commits,lab1,lab2,fields:', sort: 'fio' }, { cols: 'reg,fio', group: '-', 'f.seen': '0', 'f.lab': 'miss,-', lab: '3' }])
+  eq(`as it was: ${q.cols}`, sorted(V.toSaved(V.readState({}, q))), sorted({ group: 'group', ...q }))
 
 // a view in words, two views compared
 eq('describe', D.describe(base, cols).map((p) => p.text), ['лаба 2', '5 колонок', 'Група › 📅', '🤖 так', 'Σ ↓, 🤖 ↑'])

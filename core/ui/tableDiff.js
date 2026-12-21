@@ -1,6 +1,7 @@
 import { plural } from './plural.js'
 import { filterText } from './tableFilter.js'
-import { canon, colOf, index, sortOf, toSaved } from './tableViews.js'
+import { NAME, canon, colOf, index, sortOf, toSaved } from './tableViews.js'
+import { condsOf, whereText } from './tableWhere.js'
 
 // a view in words, and what differs between two (T315 §7–§8): both read queries as tableViews.js canon() spells them
 const count = (n) => `${n} ${plural(n, 'колонка', 'колонки', 'колонок')}`
@@ -25,9 +26,9 @@ export function describe(query, all) {
   const r = reader(all, q.lab)
   return [
     q.lab ? { what: 'lab', text: `лаба ${q.lab}` } : null,
-    { what: 'cols', text: count(q.cols.length) },
+    { what: 'cols', text: count(q.cols.filter((id) => id !== NAME).length) + (q.name ? '' : ' без «Студента»') },  // «Студент» is not counted, as before
     q.group.length ? { what: 'group', text: r.path(q.group) } : null,
-    Object.keys(q.filters).length ? { what: 'filters', text: Object.entries(q.filters).map(([id, spec]) => r.filter(id, spec)).join(', ') } : null,
+    q.where.rows.length ? { what: 'filters', text: whereText(q.where, (c) => r.filter(c.id, c.spec)) } : null,
     q.sort.length ? { what: 'sort', text: r.sort(q.sort) } : null,
   ].filter(Boolean)
 }
@@ -58,13 +59,30 @@ export function diff(a, b, all) {
   if (kept(seq(x), seq(y)) !== kept(seq(y), seq(x))) brief.push('порядок колонок') && say('Колонки', 'move', 'інший порядок')
   if (x.group.join() !== y.group.join()) brief.push('групи') && say('Групи', 'chg', `${rx.path(x.group) || 'без груп'} → ${ry.path(y.group) || 'без груп'}`)
   if (x.sort.join() !== y.sort.join()) brief.push('сортування') && say('Сортування', 'chg', `${rx.sort(x.sort) || 'без сортування'} → ${ry.sort(y.sort) || 'без сортування'}`)
-  const ids = [...new Set([...Object.keys(x.filters), ...Object.keys(y.filters)])].filter((id) => x.filters[id] !== y.filters[id])
-  for (const id of ids) {
-    if (!(id in x.filters)) say('Фільтри', 'add', ry.filter(id, y.filters[id]))
-    else if (!(id in y.filters)) say('Фільтри', 'del', rx.filter(id, x.filters[id]))
-    else say('Фільтри', 'chg', `${rx.filter(id, x.filters[id])} → ${ry.filter(id, y.filters[id])}`)
+  if (x.stick !== y.stick) brief.push(y.stick ? '«Студент» прилипає' : '«Студент» не прилипає') && say('Колонки', 'chg', y.stick ? '«Студент» прилипає зліва' : '«Студент» не прилипає')
+  // the filter: a condition is the same when its column, its «не» and what it asks are; one column's condition changed
+  // reads «було → стало»; the same conditions joined another way — one line with both
+  const sig = (c) => `${c.not ? '!' : ''}${c.id}=${c.spec}`
+  const word = (r) => (c) => `${c.not ? 'не ' : ''}${r.filter(c.id, c.spec)}`
+  const fx = condsOf(x.where)
+  const fy = condsOf(y.where)
+  const lost = fx.filter((c) => !fy.some((d) => sig(d) === sig(c)))
+  const came = fy.filter((c) => !fx.some((d) => sig(d) === sig(c)))
+  const ids = [...new Set([...lost, ...came].map((c) => c.id))]
+  for (const c of came) {
+    const i = lost.findIndex((d) => d.id === c.id)
+    if (i < 0) say('Фільтри', 'add', word(ry)(c))
+    else say('Фільтри', 'chg', `${word(rx)(lost.splice(i, 1)[0])} → ${word(ry)(c)}`)
   }
+  lost.forEach((c) => say('Фільтри', 'del', word(rx)(c)))
   if (ids.length) brief.push(ids.length === 1 ? `фільтр ${ry.mark(ids[0])}` : `фільтри (${ids.length})`)
+  const mode = (w) => (w.any ? 'будь-яка з умов' : 'усі умови')
+  const shape = (w) => JSON.stringify([w.any && condsOf(w).length > 1, w.rows.map((r) => r.map(sig))])
+  if (x.where.any !== y.where.any && fx.length > 1 && fy.length > 1) brief.push(mode(y.where)) && say('Фільтри', 'chg', `${mode(x.where)} → ${mode(y.where)}`)
+  else if (!ids.length && shape(x.where) !== shape(y.where)) {
+    brief.push('умови фільтра згруповано інакше')
+    say('Фільтри', 'chg', `${whereText(x.where, (c) => rx.filter(c.id, c.spec))} → ${whereText(y.where, (c) => ry.filter(c.id, c.spec))}`)
+  }
   return { brief, lines, same: !lines.length }
 }
 // is what is on screen another look than the view keeps

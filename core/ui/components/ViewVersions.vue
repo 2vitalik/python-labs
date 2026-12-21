@@ -2,7 +2,7 @@
 import { computed, inject, provide, reactive, ref } from 'vue'
 
 import { plural } from '../plural.js'
-import { columns } from '../tableCols.js'
+import { allColumns } from '../tableName.js'
 import { store, versionsOf } from '../viewStore.js'
 import ViewLibVersion from './ViewLibVersion.vue'
 
@@ -11,7 +11,7 @@ import ViewLibVersion from './ViewLibVersion.vue'
 // library — no marks for comparing — it brings its own columns and its own line for an error
 const props = defineProps({ view: { type: Object, required: true }, only: Boolean })
 const outer = inject('viewsLib', null)
-const lib = outer || reactive({ cols: computed(() => (store.data ? columns(store.data) : [])), error: '',
+const lib = outer || reactive({ cols: computed(() => (store.data ? allColumns(store.data) : [])), error: '',
                                 act: async (work) => { try { return await work() } catch (e) { lib.error = e.message } } })
 if (!outer) provide('viewsLib', lib)
 

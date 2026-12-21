@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import { facets, hasValue, picks, yes } from '../table.js'
 import { useTable } from '../tableCtx.js'
+import { NAME } from '../tableViews.js'
 
 // the line of totals under the headers (T315 §5) — the quick filter too. «✅ 84»: a click keeps those 84, again — those
 // without (struck, with their count), again — all; an answer's «🕒3»: a click adds it to the answers kept or takes it off.
@@ -26,12 +27,13 @@ function chipsOf(c) {
     .map((id) => (id === '-' ? { id, text: 'порожньо', n: rows.filter((r) => !hasValue(c.get(r))).length } : { id, text: c.options?.[id]?.emoji || id, n: 0 }))
   return [...list, ...gone].map((f) => ({ ...f, on: on.includes(f.id), title: `${f.title || f.text}: ${f.n} — клік лишає цих` }))
 }
-const chips = computed(() => Object.fromEntries(t.shown.map((c) => [c.key, chipsOf(c)])))
+const cols = computed(() => t.shown.filter((c) => c.key !== NAME))  // under «Студент» stands how many are left, not chips
+const chips = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, chipsOf(c)])))
 // a column of many answers would grow the head a dozen lines tall: the answers kept by the filter and the biggest stay,
 // the rest wait behind «ще N» — a click lays them all out
 const MOST = 4
 const all = ref(new Set())
-const few = computed(() => Object.fromEntries(t.shown.map((c) => {
+const few = computed(() => Object.fromEntries(cols.value.map((c) => {
   const list = chips.value[c.key]
   if (list.length <= MOST || all.value.has(c.key)) return [c.key, list]
   const keep = new Set([...list].sort((a, b) => !!b.on - !!a.on || b.n - a.n).slice(0, MOST - 1))
@@ -48,15 +50,18 @@ function flip(c, f) {
 
 <template>
   <tr class="facets">
-    <th class="name fw-normal">{{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
-    <td v-for="c in t.shown" :key="c.key" :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
-      <template v-for="f in few[c.key]" :key="f.id">
-        <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span>{{ f.n }}</button>
-        <span v-else class="sum" :title="f.title">{{ f.text }} {{ f.n }}</span>
-      </template>
-      <button v-if="chips[c.key].length > MOST" type="button" class="more" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
-        {{ all.has(c.key) ? 'згорнути' : `ще ${chips[c.key].length - few[c.key].length}` }}</button>
-    </td>
+    <template v-for="c in t.shown" :key="c.key">
+      <th v-if="c.key === NAME" class="name fw-normal" :class="{ stuck: t.state.stick }" title="Скільки студентів лишили пошук і фільтр">
+        {{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
+      <td v-else :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
+        <template v-for="f in few[c.key]" :key="f.id">
+          <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span>{{ f.n }}</button>
+          <span v-else class="sum" :title="f.title">{{ f.text }} {{ f.n }}</span>
+        </template>
+        <button v-if="chips[c.key].length > MOST" type="button" class="more" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
+          {{ all.has(c.key) ? 'згорнути' : `ще ${chips[c.key].length - few[c.key].length}` }}</button>
+      </td>
+    </template>
   </tr>
 </template>
 

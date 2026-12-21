@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 
-import { columns } from '../tableCols.js'
+import { allColumns } from '../tableName.js'
 import { describe } from '../tableDiff.js'
 import { originLine, workLine } from '../viewStats.js'
 import { store } from '../viewStore.js'
@@ -13,7 +13,7 @@ import ViewIcon from './ViewIcon.vue'
 // the card reads the same in the library. A line with nothing to say is not drawn
 const p = defineProps({ view: { type: Object, required: true } })
 const WHAT = { lab: 'лаба', cols: 'колонки', group: 'групи', filters: 'фільтри', sort: 'сортування' }
-const parts = computed(() => (store.data ? describe(p.view.query, columns(store.data)) : []))
+const parts = computed(() => (store.data ? describe(p.view.query, allColumns(store.data)) : []))
 const bare = (d) => (d.what === 'lab' || d.what === 'cols' ? d.text.match(/\d+/)?.[0] || d.text : d.text)  // «лаба 2» by «лаба» is 2
 const origin = computed(() => originLine(p.view))
 </script>

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 import { diff } from '../tableDiff.js'
-import { columns } from '../tableCols.js'
+import { allColumns } from '../tableName.js'
 import { store } from '../viewStore.js'
 import Icon from './Icon.vue'
 
@@ -11,7 +11,7 @@ import Icon from './Icon.vue'
 // removed, changed, moved. `cols` — the columns to read the queries with; the table's own when not given
 const props = defineProps({ a: { type: Object, required: true }, b: { type: Object, required: true }, cols: Array, full: Boolean })
 const SIGN = { add: ['plus', 'додано'], del: ['minus', 'прибрано'], chg: ['arrow', 'змінено'], move: ['sort', 'переставлено'] }
-const d = computed(() => diff(props.a.query, props.b.query, props.cols || columns(store.data)))
+const d = computed(() => diff(props.a.query, props.b.query, props.cols || allColumns(store.data)))
 const parts = computed(() => {
   const by = {}
   for (const l of d.value.lines) (by[l.what] ||= []).push(l)

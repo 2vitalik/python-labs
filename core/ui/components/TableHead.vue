@@ -3,20 +3,23 @@ import { computed, ref, watch } from 'vue'
 
 import { useDragSort } from '../dragSort.js'
 import { useTable } from '../tableCtx.js'
-import { sortOf } from '../tableViews.js'
+import { NAME, sortOf } from '../tableViews.js'
 import Icon from './Icon.vue'
 import TableHeadMenu from './TableHeadMenu.vue'
+import TableSortHint from './TableSortHint.vue'
 
-// the grid's head (T315 §3–4): a band over the columns of one group, then a header per column — its short name and only the
-// marks that say something: the sort's way (and its level, when there are several), a filter, a grouping. A click opens the
-// column's menu, one for the table; a drag puts the column in another place
+// the grid's head (T315 §3–4, T460 §4): a band over the columns of one group, then a header per column — its short name and
+// only the marks that say something: the sort's way (and its level, when there are several), a filter, a grouping. A click
+// sorts by the column — its first way, the other way, off; with Shift — as one more level. The small arrow (or the right
+// button) opens the column's menu, one for the table; a drag puts the column in another place
 const t = useTable()
 const menu = ref(null)  // { c, el } — the header whose menu is open
-let dropped = 0  // browsers send no click after a drag as a rule; this keeps a stray one from opening the menu
+const hint = ref(null)  // the header by which «усередині груп» is said
+let dropped = 0  // browsers send no click after a drag as a rule; this keeps a stray one from sorting
 const drag = useDragSort((from, to) => t.move(t.shown[from.i].id, t.shown[to.i]?.id || ''), { axis: 'x' })
 const bands = computed(() => t.shown.reduce((out, c) => {
-  if (out.at(-1)?.name === c.group) out.at(-1).span++
-  else out.push({ name: c.group, span: 1 })
+  if (c.key !== NAME && !out.at(-1)?.who && out.at(-1)?.name === c.group) out.at(-1).span++
+  else out.push({ name: c.group, span: 1, who: c.key === NAME })
   return out
 }, []))
 const levels = computed(() => t.state.sort.map(sortOf))
@@ -29,39 +32,58 @@ const marks = computed(() => Object.fromEntries(t.shown.map((c) => {
 const ended = () => (dropped = Date.now())
 watch(() => t.shown, (cols) => {  // its column hidden or turned to another lab: the header it hangs on is gone
   if (menu.value && !cols.some((c) => c.key === menu.value.c.key)) menu.value = null
-})
-function open(c, e) {
+  if (hint.value && !hint.value.isConnected) hint.value = null
+}, { flush: 'post' })
+watch(() => t.state.group.length, (n) => n || (hint.value = null))
+function sort(c, e) {
   if (Date.now() - dropped < 400) return
-  menu.value = menu.value?.c.key === c.key ? null : { c, el: e.currentTarget }
+  menu.value = null
+  t.sortClick(c.id, e.shiftKey)
+  // the groups stay and the order goes inside them: said by the header, with the way to have everyone in one list
+  hint.value = t.state.group.length && !levels.value.some((l) => l.id === c.id && l.desc !== ['number', 'date'].includes(c.type)) ? e.currentTarget : null
+  if (hint.value) t.flash('groups')
+}
+function open(c, e) {
+  hint.value = null
+  menu.value = menu.value?.c.key === c.key ? null : { c, el: e.currentTarget.closest('th') }
 }
 </script>
 
 <template>
   <tr class="bands">
-    <th class="name"></th>
-    <th v-for="(b, i) in bands" :key="i" :colspan="b.span">{{ b.name }}</th>
+    <th v-for="(b, i) in bands" :key="i" :colspan="b.span" :class="{ name: b.who, stuck: b.who && t.state.stick }">{{ b.name }}</th>
   </tr>
   <tr>
-    <th class="name">Студент</th>
-    <th v-for="(c, i) in t.shown" :key="c.key" v-bind="drag.item(i)" class="hd" :class="{ quiet: t.quiet(c), on: marks[c.key]?.filter, open: menu?.c.key === c.key }"
-        :title="`${c.title}\nклік — меню колонки, перетягни — на інше місце`" @click="open(c, $event)" @dragend="ended">
+    <th v-for="(c, i) in t.shown" :key="c.key" v-bind="drag.item(i)" class="hd"
+        :class="{ name: c.key === NAME, stuck: c.key === NAME && t.state.stick, quiet: t.quiet(c), on: marks[c.key]?.filter, open: menu?.c.key === c.key }"
+        :title="`${c.title}\nклік — порядок за колонкою (ще раз — навпаки, втретє — зняти; з Shift — ще одним рівнем)\nстрілочка або права кнопка — меню колонки · перетягни — на інше місце`"
+        @click="sort(c, $event)" @contextmenu.prevent="open(c, $event)" @dragend="ended">
       {{ c.short }}<span v-if="marks[c.key]" class="mk">
         <Icon v-if="marks[c.key].sort" :name="marks[c.key].sort" /><sub v-if="marks[c.key].sort && marks[c.key].level">{{ marks[c.key].level }}</sub>
         <Icon v-if="marks[c.key].filter" name="filter" />
         <Icon v-if="marks[c.key].group" name="layers" />
       </span>
+      <button type="button" class="more" title="Меню колонки" aria-label="Меню колонки" @click.stop="open(c, $event)"><Icon name="down" /></button>
     </th>
   </tr>
   <TableHeadMenu v-if="menu" :key="menu.c.key" :c="menu.c" :anchor="menu.el" @close="menu = null" />
+  <TableSortHint v-if="hint" :anchor="hint" @close="hint = null" />
 </template>
 
 <style scoped>
 .bands th { text-align: center; font-size: .72rem; font-weight: 500; color: var(--bs-secondary-color); border-bottom: 0; padding-bottom: 0; }
 .bands th + th { border-left: 1px solid var(--bs-border-color); }
-.hd { min-width: 2.6rem; text-align: center; font-size: .85rem; line-height: 1.2; vertical-align: bottom; cursor: pointer; user-select: none; }
+.hd { position: relative; min-width: 2.6rem; text-align: center; font-size: .85rem; line-height: 1.2; vertical-align: bottom; cursor: pointer; user-select: none; }
+.hd.name { text-align: start; }
 .hd:hover { --bs-table-bg: var(--bs-tertiary-bg); }
 .hd.on { --bs-table-bg: var(--bs-warning-bg-subtle); }
 .hd.open { --bs-table-bg: var(--bs-secondary-bg); }
 .mk { display: inline-flex; align-items: center; gap: .1rem; margin-left: .15rem; font-size: .68rem; color: var(--bs-secondary-color); vertical-align: middle; }
 .mk sub { bottom: 0; margin-left: -.1rem; font-size: .85em; }
+/* the menu's arrow lies over the header's corner and takes no room: the columns stay as wide as they were */
+.more { position: absolute; top: 0; right: 0; padding: 0 .05rem; border: 0; border-radius: 0 0 0 .3rem; background: var(--bs-secondary-bg);
+        color: var(--bs-secondary-color); font-size: .62rem; line-height: 1.5; opacity: 0; transition: opacity .12s; }
+.hd:hover .more, .hd.open .more, .more:focus-visible { opacity: 1; }
+.more:hover { color: var(--bs-body-color); }
+@media (hover: none) { .more { opacity: .55; } }
 </style>

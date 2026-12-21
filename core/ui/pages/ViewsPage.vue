@@ -11,7 +11,7 @@ import ViewsCompare from '../components/ViewsCompare.vue'
 import ViewsFolders from '../components/ViewsFolders.vue'
 import ViewTree from '../components/ViewTree.vue'
 import { plural } from '../plural.js'
-import { columns } from '../tableCols.js'
+import { allColumns } from '../tableName.js'
 import { useTitle } from '../title.js'
 import { lastTouch } from '../viewStats.js'
 import { liveViews, load, loadVersions, store, viewOf } from '../viewStore.js'
@@ -23,7 +23,7 @@ const route = useRoute()
 const router = useRouter()
 useTitle('Види')
 const lib = reactive({
-  cols: computed(() => (store.data ? columns(store.data) : [])),
+  cols: computed(() => (store.data ? allColumns(store.data) : [])),
   picks: [],  // marked for comparing: 'slug' — a view, 'slug@n' — its version
   hist: {},  // slug → its versions are open
   archive: false,

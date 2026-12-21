@@ -1,17 +1,30 @@
 import { reactive } from 'vue'
 
 import * as api from './api.js'
+import { dropLocal, localDrafts } from './viewDrafts.js'
 
 // what /table and its library of views share (T315 §7–§8): the table's payload — rows, columns' sources, views, the teacher's
-// prefs — read once; every change of a view goes to the API and its answer comes back into the list
-export const store = reactive({ data: null, error: '', versions: null })
+// prefs — read once; every change of a view goes to the API and its answer comes back into the list. `drafts` — by view,
+// the person's last step where its look is not the saved one; `recent` — their latest looks over all views (T460 §5)
+export const store = reactive({ data: null, error: '', versions: null, drafts: {}, recent: [] })
+export const DRAFTS = 'Чернетки'  // the folder new views and copies fall into when their source has none (T460 §6)
 
 export async function load() {
   try {
-    store.data = await api.getTable()
-    store.error = ''
+    const [data, mine] = await Promise.all([api.getTable(), api.getMySteps().catch(() => ({ drafts: {}, recent: [] }))])
+    Object.assign(store, { drafts: mine.drafts, recent: mine.recent, data, error: '' })
+    handOver()
   } catch (e) {
     store.error = e.message
+  }
+}
+// a draft this browser kept from before the steps becomes the person's step on its view; one that could not be written waits
+async function handOver() {
+  for (const [slug, query] of Object.entries(localDrafts())) {
+    try {
+      if (viewOf(slug) && !store.drafts[slug]) store.drafts[slug] = await api.postViewStep(slug, { query, kind: 'start', text: 'чернетка з цього браузера' })
+      dropLocal(slug)
+    } catch { /* next time */ }
   }
 }
 export const viewOf = (slug) => store.data?.views.find((v) => v.slug === slug)
@@ -26,10 +39,11 @@ function put(v) {
 }
 
 export const createView = async (body) => put(await api.postTableView(body))
-// a copy of a view as it is saved: it remembers what it was made from and stands right after it
+// a copy of a view as it is saved: it remembers what it was made from and stands right after it — in its folder, or in
+// «Чернетки»; it is not put on the tabs by itself
 export async function copyView(v) {
-  const c = await createView({ title: `${v.title} (копія)`, emoji: v.emoji, about: v.about, query: v.query, folder: v.folder, tags: v.tags,
-                               pinned: v.pinned, parent: v.slug, parent_version: v.version })
+  const c = await createView({ title: `${v.title} (копія)`, emoji: v.emoji, about: v.about, query: v.query, folder: v.folder || DRAFTS, tags: v.tags,
+                               pinned: false, parent: v.slug, parent_version: v.version })
   const order = liveViews().map((x) => x.slug).filter((s) => s !== c.slug)
   order.splice(order.indexOf(v.slug) + 1, 0, c.slug)
   await orderViews(order)
@@ -41,6 +55,7 @@ export async function removeView(slug) {
   await api.deleteTableView(slug)
   store.data.views = store.data.views.filter((v) => v.slug !== slug)
   store.versions = null
+  delete store.drafts[slug]
 }
 // the order of the tabs and of the library: the slugs given go first, in that order
 export async function orderViews(slugs) {
