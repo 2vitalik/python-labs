@@ -1,6 +1,6 @@
 from fastapi.staticfiles import StaticFiles
 
-import check_row  # noqa: F401 — the free checks of report and code in the teacher's /table rows (T456)
+import check_row  # the free checks of report and code: the teacher's /table rows, the push from the laptop (T456)
 import facts  # noqa: F401 — the defense, the queue, the chat and «загубився» in the teacher's /table rows
 import game_days
 import lesson_defenses  # noqa: F401 — defenses as parts of a lesson's day
@@ -17,6 +17,7 @@ app = create_app(models=MODELS, routers=[
     card_history.router, asks.router, vocab.router, features.router, my_game.router, my_parts.router, my_states.router, my_shots.router, my_claims.router,
     my_own.router, my_claim_shots.router, my_rules.router, my_template.router, my_videos.router, my_ai.router, refs.router, ludopedia.router,
     defenses.router, remarks.router, my_remarks.router, grades.router, scans.router, queue.router, queue_days.router,
+    check_row.router,
 ], jobs=[game_days.loop])  # every game's page at midnight (T425)
 uploads.ROOT.mkdir(parents=True, exist_ok=True)
 app.mount("/api/uploads", StaticFiles(directory=uploads.ROOT), name="uploads")

@@ -22,6 +22,7 @@ db = MongoClient()[DB]
 from core.config import settings
 from fastapi.testclient import TestClient
 
+import check_push
 import check_run
 import main
 from scan import judge_code
@@ -29,7 +30,7 @@ from scan.types import RULES
 from templates import DIR
 
 ADMIN, STUDENT, NICK = "admin@nure.ua", "stud.smoke@nure.ua", "stud.smoke"
-settings.admin_emails, settings.tg_bot_token, settings.labs = ADMIN, "", 5
+settings.admin_emails, settings.tg_bot_token, settings.labs, settings.agent_tokens = ADMIN, "", 5, "claude:tok-claude"
 T0 = datetime(2026, 11, 1, 10, tzinfo=UTC)
 results = []
 
@@ -103,6 +104,20 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     row = next(x for x in cl.get("/api/table").json()["rows"] if x["email"] == STUDENT)
     check("the teacher's row carries the checks", row.get("checks", {}).get("match") == {"ok": 2, "part": 1, "of": 8}, row.get("checks"))
     check("…with its date and the thresholds' version", row["checks"]["at"].endswith("+00:00") and row["checks"]["v"] == 1, row["checks"].get("at"))
+    view = next((v for v in cl.get("/api/table").json()["views"] if v["slug"] == "checks"), {})
+    check("the site's view «Перевірки» in «Кінець семестру», off the tabs", (view.get("folder"), view.get("pinned"), view.get("etalon")) == ("Кінець семестру", False, True), view)
+
+    agent = {"Authorization": "Bearer tok-claude"}
+    check_push.call = lambda to, method, path, data: cl.request(method, f"/api{path}", json=data, headers=agent).json()
+    db.checks.update_one({"user": STUDENT}, {"$set": {"risk.why": ["змінено вручну"]}, "$unset": {"llm": ""}})
+    was = db.checks.find_one({"user": STUDENT}, {"_id": 0})
+    db.checks.update_one({"user": STUDENT}, {"$set": {"risk.why": ["на сайті старе"], "llm": {"of": 7}}})
+    pushed = check_push.send(cl.portal.call(check_push.read), "prod")  # one base at both ends: what it holds goes back in whole
+    r = cl.put("/api/checks", json={"docs": [{"user": "ghost@nure.ua", "v": 1}, was | {"at": was["at"].isoformat() + "+00:00"}]}, headers=agent)
+    now = db.checks.find_one({"user": STUDENT}, {"_id": 0})
+    check("PUT /api/checks: the laptop's numbers in, a field it does not send stays, an unknown student skipped",
+          pushed == {"set": 1, "unknown": 0} and r.json() == {"set": 1, "unknown": 1} and now["risk"]["why"] == ["змінено вручну"] and now["llm"] == {"of": 7},
+          (pushed, r.json(), now["risk"], now.get("llm")))
 
     (tmp / "reviews" / NICK).mkdir(parents=True)
     (tmp / "reviews" / NICK / "scan.json").write_text(json.dumps({"findings": [{"task": t, "state": "full"} for t in cards[:5]]}))
@@ -113,6 +128,7 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     cl.get("/api/auth/dev-login", follow_redirects=False)
     r = cl.get("/api/students")
     check("a student's list does not", r.status_code == 403 or all("checks" not in x for x in r.json()), r.status_code)
+    check("…and a student cannot send checks", cl.put("/api/checks", json={"docs": []}).status_code in (401, 403))
 
 MongoClient().drop_database(DB)
 print(f"{sum(results)}/{len(results)} passed")

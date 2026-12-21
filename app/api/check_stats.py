@@ -1,12 +1,6 @@
-"""bin/checks stats — the spread of the stored checks, numbers only; bin/checks view — the view «Перевірки» of /table."""
+"""bin/checks stats — the spread of the stored checks, numbers only."""
 from collections import Counter
 from statistics import quantiles
-
-COLS = "group,risk,llm,match,code.scan,rep.level,rep.text,code.size,code.span,grade,gname,gfill,claims,gh,commits"
-VIEW = {"slug": "checks", "title": "Перевірки", "emoji": "🔎", "folder": "Кінець семестру",
-        "about": "Безплатні метрики звіту й коду: обсяг опису, рядки коду, час роботи, що знайшов скан; 🚩 — кого варто дати "
-                 "перевірити моделлю (оцінку не підтвердив живий захист, а числа розходяться із заявленим).",
-        "query": {"cols": COLS, "group": "-", "sort": "-risk,match"}}
 
 
 def q(xs: list[float]) -> str:
@@ -35,18 +29,3 @@ async def stats(a):
     print(f"  risk: {sum(bool(d['risk']['why']) for d in docs)} · м'якші {sum(bool(d['risk']['soft']) for d in docs)} · "
           f"суворіші {sum(bool(d['risk']['wide']) for d in docs)} · живий захист {sum(d['live'] for d in docs)}")
     print(f"  причини: {dict(Counter(w.split(' ')[0] + '…' for d in docs for w in d['risk']['why']))}")
-
-
-async def view(a):
-    """The view as the site's own would be — made once; one the teacher changed or archived stays as it is."""
-    from core.config import settings
-    from core.models.view import View, ViewVersion
-
-    from db import init_db
-
-    await init_db()
-    if await View.find_one(View.slug == VIEW["slug"]):
-        return print(f"{settings.db_name}: вид «{VIEW['title']}» уже є — не чіпаю")
-    v = await View(**VIEW, version=1, pinned=False).insert()
-    await ViewVersion(view=v.slug, n=1, title=v.title, emoji=v.emoji, query=v.query, at=v.created_at).insert()
-    print(f"{settings.db_name}: вид «{v.title}» у папці «{v.folder}» — /table?view={v.slug}")

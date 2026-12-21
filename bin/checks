@@ -7,9 +7,10 @@
 #              … run --scans disk                    the scan from data/reviews/<нік>/scan.json (bin/repos scan --dry)
 #                                                    instead of the base's `scans`: when the base has none or old ones
 #   bin/checks [-t …] stats                          quartiles and counts of what is stored, real students only, no names
-#   bin/checks [-t …] view                           the view «Перевірки» in the folder «Кінець семестру», once
+#   bin/checks [-t …] push [--to prod] [--dry]       the base's checks → a site of .site/.env through its API (PUT
+#                                                    /api/checks, the agent's token): the clones live on the laptop only
 #
 # No -t = dev (python_labs); any other name — a local base, e.g. a copy of the server's restored as python_labs_prod.
-# Never the server: the code lives on this laptop. Thresholds — app/api/check_text.py, check_risk.py.
-case "$1" in -h|--help|"") sed -n '2,13p' "$0" | cut -c3-; exit 0 ;; esac
+# The view «Перевірки» is the site's own (table_seed.py). Thresholds — app/api/check_text.py, check_risk.py.
+case "$1" in -h|--help|"") sed -n '2,14p' "$0" | cut -c3-; exit 0 ;; esac
 cd "$(dirname "$0")/../app/api" && exec uv run --frozen python check_run.py "$@"

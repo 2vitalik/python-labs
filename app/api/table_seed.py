@@ -4,6 +4,8 @@ from lab 3 on — the game's table filled, and a demo video for labs 3 and 4 (T3
 this is only where they start."""
 from core import views_seed
 
+from check_row import VIEW as CHECKS  # «Перевірки» (T456)
+
 MARKS = "lab.before,lab.last,lab.asked,lab.ext,lab.met,lab.note,fields:lab,polls:lab"
 GAME = "gname,gfill,gents,gwins,grules"
 views_seed.LAB_COLS |= {
@@ -26,4 +28,4 @@ FACTS = {"slug": "defense-talk", "title": "Захист і звʼязок", "emo
          "about": "Хто захищався онлайн, на парі чи записом, хто лише збирається, хто ніяк і хто загубився; що писав у Telegram.",
          "query": {"cols": "way,def.kind,def.at,def.n,queue,plan,grade,lost,msg.n,msg.first,msg.last,msg.gap,last,bot,tg", "group": "way"}}
 _core_seeds = views_seed.seeds
-views_seed.seeds = lambda labs: [*_core_seeds(labs), FACTS]  # the core keeps no list of a site's extra views: one on top of its own
+views_seed.seeds = lambda labs: [*_core_seeds(labs), FACTS, CHECKS]  # the core keeps no list of a site's extra views: one on top of its own

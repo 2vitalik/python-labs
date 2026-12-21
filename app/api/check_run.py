@@ -1,4 +1,4 @@
-"""The free checks of every student (T456) → the `checks` collection of a local base: one document per student, replaced
+"""The free checks of every student (T456) → the `checks` collection of a local base: one document per student, updated
 only when a number changed. Run as bin/checks (the help is there)."""
 import argparse
 import asyncio
@@ -78,16 +78,18 @@ async def run(a):
 def main():
     p = argparse.ArgumentParser(prog="bin/checks")
     p.add_argument("-t", "--target", default="dev")
-    p.add_argument("what", choices=("run", "stats", "view"))
+    p.add_argument("what", choices=("run", "stats", "push"))
     p.add_argument("nicks", nargs="*")
     p.add_argument("--dry", action="store_true")
     p.add_argument("--scans", choices=("base", "disk"), default="base")
+    p.add_argument("--to", default="prod")  # push: the site of .site/.env
     a = p.parse_args()
     if a.target == "prod":
-        raise SystemExit("лише локальна база: dev або назва копії (python_labs_prod) — на сервер checks не пише")
+        raise SystemExit("-t — лише локальна база: dev або назва копії (python_labs_prod); на сайт — push --to prod")
     os.environ["DB_NAME"] = TARGETS.get(a.target, a.target)  # before core.config is first imported
+    import check_push
     import check_stats
-    asyncio.run({"run": run, "stats": check_stats.stats, "view": check_stats.view}[a.what](a))
+    asyncio.run({"run": run, "stats": check_stats.stats, "push": check_push.push}[a.what](a))
 
 
 if __name__ == "__main__":
