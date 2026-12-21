@@ -91,7 +91,21 @@ export function useTrail({ route, slug, view, look, lookOf, own, cols, show, lab
     touch(s)
     show(s.query)
   }
-  const go = (n) => { const s = byN(n); if (s && (n !== tr.cur || look.value !== s.key)) land(s) }
+  // what ↷ leads to after a move by hand: back along the path — the steps passed wait; onto one that waits — the rest
+  // of them still do; anywhere else — nothing
+  function way(n) {
+    const at = tr.fwd.indexOf(n)
+    if (at >= 0) return tr.fwd.slice(0, at)
+    const passed = []
+    for (let s = byN(tr.cur); s && s.n !== n; s = byN(s.prev)) passed.push(s.n)
+    return passed.length && byN(passed.at(-1)).prev === n ? [...tr.fwd, ...passed] : []
+  }
+  function go(n) {
+    const s = byN(n)
+    if (!s || (n === tr.cur && look.value === s.key)) return
+    tr.fwd = way(n)
+    land(s, true)
+  }
   function undo() {
     const here = byN(tr.cur)
     const s = here && look.value !== here.key ? here : byN(here?.prev)  // a change not yet a step: back is where the person stood
