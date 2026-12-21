@@ -1,21 +1,19 @@
 """How late a lab came, in days (T455), for /table: the student's deadline is the platform's effective() (lab_my.due_at),
 the hand-ins are the notebook's versions and the last answer line. On time — some hand-in before the deadline; late — the
-days till the first one after it; nothing handed in — the days till now, `late_open`. No deadline — nothing to say."""
-import math
+days till the first one after it; nothing handed in — the days till now, `late_open`. No deadline — nothing to say. Days are
+the calendar's in Kyiv: 23:59 → 00:30 is a day, and a moment late on the deadline's own day is a day too."""
 from datetime import datetime, timezone
 
 from beanie.operators import In
 from pydantic import BaseModel
 
+from core.activity_people import TZ
 from core.labs import due_for, utc
 from core.models.deadline import Deadline, LabMark
 from core.models.user import User
 from lab_my import due_at
 from models.lab import LabVariant
 from models.lab_file import LabFile
-
-DAY = 86400
-
 
 class Handed(BaseModel):
     lab: int
@@ -29,7 +27,9 @@ def days(due: datetime | None, handed: list[datetime], now: datetime) -> dict:
     if not due or any(at <= due for at in handed):
         return {}
     end = min(handed, default=None) or now
-    return {} if end <= due else {"late_days": math.ceil((end - due).total_seconds() / DAY), "late_open": not handed}
+    if end <= due:
+        return {}
+    return {"late_days": max(1, (end.astimezone(TZ).date() - due.astimezone(TZ).date()).days), "late_open": not handed}
 
 
 async def lateness(users: list[User], cards: list[LabVariant]) -> dict:

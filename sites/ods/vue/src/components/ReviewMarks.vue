@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 
 import SaveCancel from '@core/components/SaveCancel.vue'
+import { vHint } from '@core/hint.js'
 
 import { putLabResult } from '../api.js'
 import ReviewHint from './ReviewHint.vue'

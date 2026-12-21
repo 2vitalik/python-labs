@@ -5,6 +5,7 @@ Run from sites/ods/api: DB_NAME=ods_t455_facts_smoke SESSION_SECRET=x ~/.venvs/p
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, os.getcwd())
 from pymongo import MongoClient  # noqa: E402
@@ -16,7 +17,9 @@ mongo.drop_database(DB)
 db = mongo[DB]
 os.environ["LAB_GATES"] = ""
 results = []
-NOW = datetime.now(timezone.utc).replace(microsecond=0, tzinfo=None)  # Mongo keeps naive UTC
+KYIV = ZoneInfo("Europe/Kyiv")
+# today's noon in Kyiv as Mongo keeps it (naive UTC): lateness counts calendar days, so the made-up moments sit mid-day
+NOW = datetime.now(KYIV).replace(hour=12, minute=0, second=0, microsecond=0).astimezone(timezone.utc).replace(tzinfo=None)
 VIDEO = "https://drive.google.com/file/d/1VVVVVVVVVVVV/view"
 
 
