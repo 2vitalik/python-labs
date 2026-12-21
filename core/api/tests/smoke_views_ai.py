@@ -193,6 +193,8 @@ check("an archived view, an unknown one — not ok", not x["ok"] and "в арх�
 labs = [it(answer(lab={"n": n, "quote": "по третій"}), text="по третій лабі") for n in ("3", "7", "три", "")]
 check("lab: 3 ok, 7 out of five, «три», none — no item", labs[0][1]["ok"] and labs[0][1]["n"] == 3 and labs[0][1]["said"] and not labs[1][1]["ok"]
       and labs[1][1]["why"] == "лаби 7 нема: у курсі 5" and not labs[2][1]["ok"] and len(labs[3]) == 1, [x[1:] for x in labs])
+both = [it(answer(lab={"n": "4", "quote": "по четвертій"}, cols=[col(k, quote="по четвертій")]), text="звіт по четвертій лабі")[1] for k in ("lab4.answer", "lab3.answer", "f.iakist.4")]
+check("lab: its number in another item's key — that column's lab, not ticked; another number — ticked", [x["sure"] for x in both] == [False, True, False], both)
 cs = it(answer(cols=[col("email"), col("xyz"), col("lab3.answer"), col("lab9.answer"), col("f.iakist.2"), col("polls:start", "drop"), col("b:mine"),
                      col("fields:", "drop"), col("email"), col("email", "drop")]))[1:]
 check("columns: known, unknown, labN of the catalog's lab.…, a lab out of range, a lab field, sets; a double dropped",

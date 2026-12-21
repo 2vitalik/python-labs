@@ -1,5 +1,5 @@
 import { filterText } from './tableFilter.js'
-import { abs, readState, shown, toSaved, without } from './tableViews.js'
+import { abs, readState, shown, toSaved, usesLab, without } from './tableViews.js'
 import { readWhere } from './tableWhere.js'
 
 // a view by a request in words (T475): the server lays the request out as items — the base, «this lab», columns ±,
@@ -43,10 +43,12 @@ export function build(base, items, cols, lab = 0, bricks = cols.bricks || {}) {
   return toSaved(s)
 }
 
-// an item that changes nothing on this base: a column already shown, a condition already standing
+// an item that changes nothing on this base: a column already shown, a condition already standing, «this lab» on a view
+// that is of that lab or never speaks of one
 export function have(base, item, cols, lab = 0, bricks = cols.bricks || {}) {
-  if (item.op !== 'add' || !['col', 'filter'].includes(item.kind)) return false
   const s = readState({}, base, bricks)
+  if (item.kind === 'lab') return !usesLab(s) || s.lab === Number(item.n)
+  if (item.op !== 'add' || !['col', 'filter'].includes(item.kind)) return false
   return item.kind === 'col' ? there(s, cols, s.lab || lab, item.key) : filter(s.where, s.lab || lab, item) === s.where
 }
 

@@ -27,7 +27,9 @@ const screen = computed(() => ({ slug: t.slug, query: toSaved({ ...t.state, lab:
 const base = computed(() => baseOf(p.answer.items, picked.value, screen.value, liveViews()))
 const chosen = computed(() => p.answer.items.filter((i) => picked.value.includes(i.id) && i.ok && i.kind !== 'unknown'))
 const ground = computed(() => turned(base.value.query, chosen.value))
-const there = (i) => have(ground.value, i, t.cols, t.state.lab)
+// the lab item is weighed on all that is offered but itself: does the view speak of «this lab» at all
+const spoken = computed(() => build(base.value.query, p.answer.items.filter((i) => i.ok && ['col', 'filter', 'group', 'sort'].includes(i.kind)), t.cols, t.state.lab))
+const there = (i) => have(i.kind === 'lab' ? spoken.value : ground.value, i, t.cols, t.state.lab)
 const taken = computed(() => chosen.value.filter((i) => !there(i)))
 const look = computed(() => build(base.value.query, taken.value, t.cols, t.state.lab))
 const brief = computed(() => diff(base.value.query, look.value, t.cols, t.state.lab).brief.join(' · ') || 'без змін')

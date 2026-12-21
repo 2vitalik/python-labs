@@ -41,6 +41,11 @@ eq('have — by the lab the items make', [A.have({ cols: 'lab', lab: '2' }, col(
   A.have(A.turned({ cols: 'lab', lab: '2' }, to1), col('lab1'), cols), A.turned({ cols: 'lab' }, [])], [true, false, true, { cols: 'lab' }])
 eq('lab turned, the column of the old lab beside', build({ cols: 'bot,lab', lab: '2' }, [...to1, col('lab2')]), { cols: 'bot,lab,lab2', group: 'group', lab: '1' })
 
+// a lab item on a view that never says «this lab», or is of that lab already, changes nothing
+const lab = (n) => ({ kind: 'lab', n, ok: true })
+eq('have — a lab item', [A.have({ cols: 'bot,lab1' }, lab(2), cols), A.have({ cols: 'bot,lab', lab: '2' }, lab(2), cols), A.have({ cols: 'bot,lab', lab: '2' }, lab(1), cols),
+  A.have({ cols: 'bot,lab' }, lab(1), cols), A.have({ cols: 'bot', 'f.lab.before': '>3', lab: '1' }, lab(2), cols)], [true, true, false, false, false])
+
 // columns
 eq('col add', build({ cols: 'bot' }, [col('email')]), { cols: 'bot,email', group: 'group' })
 eq('col add — shown as «this lab»', build({ cols: 'bot,lab' }, [col('lab2')]), { cols: 'bot,lab', group: 'group' })

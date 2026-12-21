@@ -3,7 +3,7 @@ its column's type (ai_view_spec.py), the quote against the request. No base here
 from core.ai_quote import found
 from core.ai_schema import fitted
 from core.ai_view import SCHEMA
-from core.ai_view_spec import column, spec_why, tidy
+from core.ai_view_spec import OF_LAB, column, spec_why, tidy
 
 
 def item(kind: str, op: str, quote: str, text: str, sure: bool, why: str = "", **more) -> dict:
@@ -44,6 +44,15 @@ def lab_item(lab: dict, text: str, labs: int) -> list[dict]:
     return [item("lab", "set", lab["quote"], text, True, why, n=int(n) if n.isdigit() else n)]
 
 
+def one_lab(out: list[dict]) -> None:
+    """«по четвертій лабі» beside one column is that column's lab, not the view's: a lab item whose number stands in another
+    item's key is left for the teacher to tick."""
+    lab = next((x for x in out if x["kind"] == "lab" and x["ok"]), None)
+    keys = [k.removeprefix("-") for x in out for k in (x.get("key"), *x.get("keys", []), *(c["key"] for c in x.get("alts", []))) if k]
+    if lab and any((m := OF_LAB.fullmatch(k)) and int(m[1] or m[4]) == lab["n"] for k in keys):
+        lab["sure"] = False
+
+
 def items(answer: dict, text: str, view: str, catalog: dict, views: list[dict], labs: int) -> list[dict]:
     """The items in their order — base, lab, columns, filters, groups, sort, not understood; the same item twice — the first."""
     a, cols = fitted(answer, SCHEMA), {c["key"]: c for c in catalog["cols"]}
@@ -56,6 +65,7 @@ def items(answer: dict, text: str, view: str, catalog: dict, views: list[dict], 
         out.append(keys_item("group", a["group"], a["group"]["keys"], text, cols, labs))
     if a["sort"]["set"]:
         out.append(keys_item("sort", a["sort"], [("-" if k["desc"] else "") + k["key"] for k in a["sort"]["keys"]], text, cols, labs))
+    one_lab(out)
     out += [item("unknown", "", u["quote"], text, False, u["why"] or "не зрозумів") for u in a["unknown"]]
     seen, kept = set(), []
     for x in out:
