@@ -16,7 +16,7 @@ const what = computed(() => say(i.value, p.col))
 // a base other than the view open says either way what the tick does: the line is there ticked or not, nothing jumps
 const off = computed(() => (i.value.kind === 'unknown' ? '' : !i.value.ok ? i.value.why : p.have ? (i.value.kind === 'lab' ? 'нічого не змінить: вид не каже про «цю лабу» або вже про неї' : 'вже є') : fixed.value ? 'те, що зараз на екрані'
   : i.value.kind === 'base' && i.value.slug !== p.open ? `${p.on ? 'зніми галочку' : 'знято'} — основою буде те, що на екрані` : ''))
-const warn = computed(() => (can.value ? [i.value.said ? '' : 'цих слів у запиті не було', i.value.sure ? '' : 'не впевнений — постав галочку, якщо так']
+const warn = computed(() => (can.value ? [i.value.said ? '' : 'цих слів у запиті не було', i.value.sure ? '' : p.on ? 'був не впевнений — ти підтвердив' : 'не впевнений — постав галочку, якщо так']
   .filter(Boolean).join(' · ') : ''))
 </script>
 
@@ -36,7 +36,7 @@ const warn = computed(() => (can.value ? [i.value.said ? '' : 'цих слів �
 <style scoped>
 .ask-item { display: flex; align-items: flex-start; gap: .5rem; padding: .3rem .4rem; border-radius: .35rem; cursor: pointer; }
 .ask-item:hover { background: var(--bs-tertiary-bg); }
-.ask-item.dim { color: var(--bs-secondary-color); }
+.ask-item.dim { color: var(--bs-tertiary-color); }
 .ask-item.dim, .ask-item.still { cursor: default; }
 .ask-item.dim:hover, .ask-item.still:hover { background: none; }
 .form-check-input, .box { flex-shrink: 0; width: 1em; height: 1em; margin-top: .2em; }

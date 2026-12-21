@@ -9,14 +9,15 @@ const busy = ref(false)
 const error = ref('')
 let timer = 0
 const hold = () => clearTimeout(timer)
-const wait = () => { hold(); if (notice.text) timer = setTimeout(hush, 9000) }
+const wait = () => { hold(); if (notice.text) timer = setTimeout(hush, notice.ms || 9000) }
 watch(() => notice.at, () => { error.value = ''; wait() })
 onBeforeUnmount(() => { hold(); hush() })
 async function act() {
   busy.value = true
   try {
+    const at = notice.at
     await notice.run()
-    hush()
+    if (notice.at === at) hush()  // the action may say a line of its own («у папці „Чернетки“ · на вкладки»): that one stays
   } catch (e) {
     error.value = e.message
   } finally {
@@ -37,9 +38,9 @@ async function act() {
 </template>
 
 <style scoped>
-.vnotice { position: fixed; z-index: 1055; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; align-items: center; gap: .7rem;
+.vnotice { position: fixed; z-index: 1055; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem;
            max-width: min(42rem, calc(100vw - 2rem)); padding: .45rem .7rem; border: 1px solid var(--bs-border-color); border-radius: .6rem;
            background: var(--bs-body-bg); font-size: .9rem; }
-.vnotice .btn { white-space: nowrap; }
+.vnotice .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .vnotice .btn-close { font-size: .6rem; }
 </style>

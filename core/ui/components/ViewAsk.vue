@@ -6,6 +6,7 @@ import { load, save } from '../local.js'
 import { useTable } from '../tableCtx.js'
 import { toSaved } from '../tableViews.js'
 import { pre } from '../viewAsk.js'
+import { hush, notice, say } from '../viewNotice.js'
 import GrowArea from './GrowArea.vue'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
@@ -33,11 +34,7 @@ const down = computed(() => DOWN[site.value?.why] || '')
 const blocked = computed(() => busy.value || !!down.value || !text.value.trim() || left.value < 0)
 onMounted(() => getViewAsk().then((s) => (site.value = s), () => {}))
 watch(text, (v) => save(KEY, v))
-watch(open, (on) => on && nextTick(() => {
-  const f = box.value?.querySelector('textarea')
-  f?.focus()
-  f?.setSelectionRange(f.value.length, f.value.length)
-}))
+watch(open, (on) => on && aim())
 
 async function propose() {
   if (blocked.value) return
@@ -54,10 +51,30 @@ async function propose() {
     busy.value = false
   }
 }
-function done() {
+const aim = () => nextTick(() => {
+  const f = box.value?.querySelector('textarea')
+  f?.focus()
+  f?.setSelectionRange(f.value.length, f.value.length)
+})
+// the look is on screen, unsaved: the offer to save it under its name waits a minute, and goes with the look — the view
+// left, the look saved into it or reset
+let offer = { run: null, slug: '' }
+function done({ slug, title, emoji }) {
   text.value = ''
   answer.value = null
   open.value = false
+  offer = { slug, run: () => t.slug === slug && t.fork({ title, emoji: emoji || t.view?.emoji }) }
+  say('Вид за запитом на екрані, ще не збережений', `зберегти як «${title}»`, offer.run, 60000)
+}
+const mine = () => notice.text && notice.run === offer.run
+watch(() => t.slug, (now) => {
+  answer.value = null  // an answer speaks of the view it was asked on
+  if (mine() && now !== offer.slug) hush()
+})
+watch(() => t.dirty, (on) => !on && mine() && hush())
+function restart() {
+  answer.value = null
+  aim()
 }
 </script>
 
@@ -69,12 +86,12 @@ function done() {
     </template>
     <div ref="box">
       <div class="small text-secondary mb-1">Вид за запитом</div>
-      <ViewAskResult v-if="answer" v-model:picked="picked" v-model:name="name" :answer @done="done" @restart="answer = null" />
+      <ViewAskResult v-if="answer" v-model:picked="picked" v-model:name="name" :answer @done="done" @restart="restart" />
       <template v-else>
         <GrowArea v-model="text" class="form-control form-control-sm words" :readonly="busy" aria-label="Що хочеш бачити"
                   @keydown.enter="(e) => (e.metaKey || e.ctrlKey) && propose()" />
-        <p class="small text-secondary mt-1 mb-2">Скажи чи напиши, що хочеш бачити: „як цей, але лише ПЗПІ-25-2, додай пошту, спочатку ті, хто давно
-          не писав“. Диктування — мікрофон клавіатури.</p>
+        <p class="small text-secondary mt-1 mb-2">Скажи чи напиши, що хочеш бачити: „як цей, але лише ПЗПІ-25-2, додай пошту й останнє повідомлення,
+          найсвіжіші зверху“. Диктування — мікрофон клавіатури.</p>
         <div class="d-flex align-items-center justify-content-end gap-2">
           <span v-if="left < 100" class="small" :class="left < 0 ? 'text-danger' : 'text-secondary'">{{ text.length }} / {{ max }} знаків</span>
           <button type="button" class="btn btn-sm btn-outline-primary go" :disabled="blocked" title="⌘/Ctrl+Enter" @click="propose">

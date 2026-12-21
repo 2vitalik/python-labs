@@ -7,7 +7,6 @@ import { useTable } from '../tableCtx.js'
 import { diff } from '../tableDiff.js'
 import { toSaved } from '../tableViews.js'
 import { baseOf, build, have, orJoined, turned } from '../viewAsk.js'
-import { say } from '../viewNotice.js'
 import { liveViews } from '../viewStore.js'
 import Icon from './Icon.vue'
 import ViewAskItem from './ViewAskItem.vue'
@@ -32,22 +31,22 @@ const spoken = computed(() => build(base.value.query, p.answer.items.filter((i) 
 const there = (i) => have(i.kind === 'lab' ? spoken.value : ground.value, i, t.cols, t.state.lab)
 const taken = computed(() => chosen.value.filter((i) => !there(i)))
 const look = computed(() => build(base.value.query, taken.value, t.cols, t.state.lab))
-const brief = computed(() => diff(base.value.query, look.value, t.cols, t.state.lab).brief.join(' · ') || 'без змін')
-const idle = computed(() => base.value.slug === t.slug && diff(screen.value.query, look.value, t.cols, t.state.lab).same)  // nothing would change
+// what changes is said the way the page will say it: against the screen where the look lands on the view open («з нуля»
+// too), against the other view as saved where it is the base
+const from = computed(() => (base.value.slug === t.slug ? screen.value.query : base.value.query))
+const change = computed(() => diff(from.value, look.value, t.cols, t.state.lab))
+const brief = computed(() => change.value.brief.join(' · ') || 'без змін')
+const idle = computed(() => change.value.same)  // nothing would change
 const toggle = (id) => (picked.value = picked.value.includes(id) ? picked.value.filter((x) => x !== id) : [...picked.value, id])
 const spent = computed(() => [p.answer.seconds && `${Math.round(p.answer.seconds)} с`, p.answer.cost && `$${Number(p.answer.cost).toFixed(3)}`]
   .filter(Boolean).join(' · '))
 
-// the offer to save stays good only while the base's view is the one open
-function create() {
+async function create() {
   const { emoji, title } = nameOf(name.value)
-  const as = title || 'Вид за запитом'
-  const slug = base.value.slug
-  router.push({ query: { ...look.value, view: slug } })
-  postViewAskPicked(p.answer.id, { ids: taken.value.map((i) => i.id), title: as }).catch(() => {})  // only for the record
-  emit('done')
-  const keep = () => t.slug === slug && t.fork({ title: as, emoji: emoji || t.view?.emoji })
-  say('Вид за запитом — на екрані, ще не збережений', `зберегти як «${as}»`, keep)
+  const made = { slug: base.value.slug, title: title || 'Вид за запитом', emoji }
+  postViewAskPicked(p.answer.id, { ids: taken.value.map((i) => i.id), title: made.title }).catch(() => {})  // only for the record
+  await router.push({ query: { ...look.value, view: made.slug } })
+  emit('done', made)
 }
 </script>
 
