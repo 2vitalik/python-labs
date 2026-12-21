@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T469** · тікетів: 468 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T470** · тікетів: 469 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -463,7 +463,7 @@
 | — | [T453](.t/T453--students-tables-plan/plan.md) | ⚙️ | students-tables-plan | Дані студентів і «Звід» — план сесій: таблиці, факти, перевірки — план | 🟢 ⬜ |
 | — | [T454](.t/T454-Q--students-tables-choices.md) | ❓ | students-tables-choices | Дані студентів і «Звід» — вибори перед великою роботою | 🔴 ⬜ |
 | ods | [T455](ods/.t/T455--ods-facts/plan.md) | ⚙️ | ods-facts | ODS: факти про студента у «Зводі» й перенос із Telegram без мовчазних пропусків — план | 🟢 ⬜ |
-| github | [T456](github/.t/T456--checks-metrics/plan.md) | ⚙️ | checks-metrics | Перевірки — безплатні метрики звіту й коду, ризик-група (сесія R плану T453) — план | 🟢 ⬜ |
+| github | [T456](github/.t/T456--checks-metrics/plan.md) | ⚙️ | checks-metrics | Перевірки — безплатні метрики звіту й коду, ризик-група (сесія R плану T453) — план | 🟢 🟩 |
 | platform | [T457](platform/.t/T457--server-backup-cmd/plan.md) | ⚙️ | server-backup-cmd | bin/backup — копія баз сервера (python, ods) однією командою з ноутбука — план | 🟢 ⬜ |
 | grading | [T458](grading/.t/T458--later-deadline/plan.md) | ⚙️ | later-deadline | Діючий строк — пізніший із двох: особисте подовження не скорочує загальний — план | 🟢 ⬜ |
 | journal | [T459](journal/.t/T459--python-facts/plan.md) | ⚙️ | python-facts | Факти про студента python — захист, черга, шлях, листування в «Зводі» — план | 🟢 🟩 |
@@ -471,8 +471,9 @@
 | platform | [T461](platform/.t/T461--table-v3/plan.md) | ⚙️ | table-v3 | Звід v3 — двигун: порядок і групи без примусу, «АБО» у фільтрі, історія кроків, дерево видів — план | 🟢 ⬜ |
 | platform | [T462](platform/.t/T462-P--view-bricks.md) | 💡 | view-bricks | «Цеглинки» видів — модель і контракт для сесії C | 🟢 ⬜ |
 | platform | [T463](platform/.t/T463-Q--table-v3-choices.md) | ❓ | table-v3-choices | Звід v3 — вибори після сесії A | 🟢 ⬜ |
-| ods | [T464](ods/.t/T464--labs-guests/plan.md) | ⚙️ | labs-guests | ODS: лаби без входу — умови й завдання видно гостю (перевіряльник курсу) — план | 🟢 ⬜ |
+| ods | [T464](ods/.t/T464--labs-guests/plan.md) | ⚙️ | labs-guests | ODS: лаби без входу — умови й завдання видно гостю (перевіряльник курсу) — план | 🟢 🟩 |
 | grading | [T465](grading/.t/T465-Q--later-deadline-choices.md) | ❓ | later-deadline-choices | Діючий строк — вибори після виправлення | 🔴 ⬜ |
 | ods | [T466](ods/.t/T466-Q--ods-facts-choices.md) | ❓ | ods-facts-choices | ODS: факти у «Зводі» й перенос із Telegram — вибори після сесії E | 🔴 ⬜ |
 | journal | [T467](journal/.t/T467-Q--python-facts-choices.md) | ❓ | python-facts-choices | Факти python у «Зводі» — вибори сесії D | 🔴 ⬜ |
-| github | [T468](github/.t/T468-Q--checks-choices.md) | ❓ | checks-choices | Перевірки — пороги, ризик-група, що бачить модель | 🟢 ⬜ |
+| github | [T468](github/.t/T468-Q--checks-choices.md) | ❓ | checks-choices | Перевірки — пороги, ризик-група, що бачить модель | 🔴 ⬜ |
+| platform | [T469](platform/.t/T469--table-v3-tail/plan.md) | ⚙️ | table-v3-tail | Хвіст «Зводу» v3 — ↷ після чипа в браузері, три дрібні вади — план | 🟢 ⬜ |
