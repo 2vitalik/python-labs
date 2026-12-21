@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Колонки Зводу #471 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про колонки таблиці студентів «Звід» на двох сайтах лабораторних. Каталог колонок з описами, джерелом і пошуком; складена клітинка «Огляд» — лаба однією клітинкою; своя галочка з датою й «є нове»; кілька рядків одним кліком. Знімки «було / стало», знахідки QA з дифами виправлень, таблиця перевірок, вибори з варіантами й що далі.">
+<style>
+/* style of the review series (as in «Черга коротко #451 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.vc .eye{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .9rem/1.4 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile b.sm{font-size:clamp(1.1rem,2.6vw,1.35rem);white-space:normal}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:6px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd.ok{background:var(--os);color:var(--ok)}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);font-style:normal;text-align:center}
+.clk>li>div>b{display:block;font:700 .97rem/1.35 var(--fh);padding-top:4px}
+
+/* before → after cards */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;margin-top:14px}
+.bc>h3{display:flex;align-items:center;gap:9px;font-size:1.1rem;margin:0}
+.bc>h3>i{flex:none;font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/1.8rem var(--fh);text-align:center}
+.bc>p{margin:8px 0 0;font-size:.93rem}
+.bc.ghost{border-style:dashed;background:transparent}
+.where{display:block;margin:8px 0 0;font:600 .84rem/1.45 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.pn{margin-top:10px;border-radius:10px;padding:8px 10px 10px;background:var(--code)}
+.pn.now{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .8rem/1.4 var(--fh);color:var(--mu);margin-bottom:6px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:6px 0 -2px}
+.ui{font:13px/1.4 var(--fb);color:var(--ink);display:grid;gap:7px}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lg{font-size:12.5px;color:var(--mu)}
+.thr{display:flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden;background:var(--sf)}
+.th{flex:1 1 0;display:flex;align-items:center;gap:4px;padding:5px 8px;font-weight:700;border-right:1px solid var(--ln);white-space:nowrap;overflow:hidden}
+.th:last-child{border-right:0}
+.th.on{color:var(--ac);background:var(--as)}
+.th.lock{color:var(--mu);background:var(--code)}
+.th.mv{box-shadow:inset 0 0 0 2px var(--ac)}
+.th .cv{margin-left:auto;flex:none;color:var(--mu);font-weight:400;border:1px solid var(--gr);border-radius:4px;padding:0 4px;line-height:1.15;font-size:11px}
+.th small{font:600 10.5px var(--fh);color:var(--mu);border:1px solid var(--gr);border-radius:4px;padding:0 4px}
+.mn{display:inline-grid;justify-self:start;background:var(--sf);border:1px solid var(--ln);border-radius:8px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:4px 0;font-size:12.5px}
+.mn>span{padding:2px 12px;white-space:nowrap}
+.mn>span.on{background:var(--as);color:var(--ac);font-weight:700}
+.pl{display:inline-block;border-radius:8px;padding:3px 10px;background:var(--is);color:var(--info);font-size:12.5px;font-weight:600}
+.pl b{color:var(--ac);text-decoration:underline}
+.cp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gr);border-radius:999px;padding:1px 9px;background:var(--sf);font-size:12.5px;white-space:nowrap}
+.cp>u{text-decoration:none;color:var(--mu);font-weight:700}
+.cp.lit{border-color:var(--ac);color:var(--ac);font-weight:700;animation:lit 1s ease-in-out infinite alternate}
+@keyframes lit{from{box-shadow:0 0 0 0 var(--as)}to{box-shadow:0 0 0 5px var(--as)}}
+@media (prefers-reduced-motion:reduce){.cp.lit{animation:none;box-shadow:0 0 0 4px var(--as)}}
+.k{display:inline-block;font:700 11.5px/1.5 var(--fm);border:1px solid var(--gr);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sf);white-space:nowrap}
+.sg{display:inline-flex;border:1px solid var(--gr);border-radius:8px;overflow:hidden;font-size:12.5px}
+.sg>span{padding:2px 10px;white-space:nowrap}
+.sg>.on{background:var(--ink);color:var(--sf);font-weight:700}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-left:4px solid var(--info);border-radius:8px;background:var(--sf)}
+.cd{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border:1px solid var(--ln);border-radius:6px;padding:1px 8px;background:var(--code)}
+.or{font:italic 800 12px var(--fh);color:var(--info)}
+.and{font:800 12px var(--fh);color:var(--mu);padding-left:14px}
+.no{font:700 11px var(--fh);border:1px dashed var(--gr);border-radius:5px;padding:0 5px;color:var(--mu)}
+.no.on{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.add{color:var(--ac);font-weight:700;font-size:12.5px;white-space:nowrap}
+.ck{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ck::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--gr);border-radius:3px}
+.ck.on::before{background:var(--ac);border-color:var(--ac)}
+.ck.z{opacity:.5}
+.sen{padding:6px 10px;border-radius:8px;background:var(--is);font-size:13px}
+.sen b{color:var(--info)}
+.url{font:12px/1.5 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.setr{display:flex;flex-wrap:wrap;gap:5px}
+.str{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);min-height:40px}
+.bt{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--gr);border-radius:6px;font-weight:800;background:var(--sf)}
+.sx{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;border:1.5px solid var(--gr);font:700 12px var(--fh);padding:0 6px;background:var(--sf)}
+.sx.cur{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.sx.late{opacity:.45;border-style:dashed}
+.gap{flex:1 1 1em}
+.chg{color:var(--warn);font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv{background:var(--ok);color:var(--sf);border-radius:6px;padding:1px 9px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv.q{background:none;color:var(--mu);border:1px solid var(--gr)}
+.scd{justify-self:start;margin-left:clamp(0px,14%,90px);background:var(--sf);border:1px solid var(--ln);border-radius:9px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:6px 10px;font-size:12.5px;display:grid;gap:4px}
+.scd b{font-family:var(--fh)}
+.gph{display:grid;gap:4px}
+.gph i{display:block;height:9px;border-radius:3px;background:var(--gr);opacity:.55}
+.gph i:nth-child(2n){width:88%}
+.bump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--warn)}
+.bump em{font-style:normal;margin-left:auto;background:var(--bad);color:var(--sf);border-radius:5px;padding:0 6px}
+.tabs{display:flex;gap:4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.tabs.cut{-webkit-mask-image:none;mask-image:none}
+.tab{flex:none;border:1px solid var(--ln);border-bottom:0;border-radius:7px 7px 0 0;padding:2px 10px;background:var(--sf);white-space:nowrap;font-size:12.5px}
+.tab.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.tab.sb{border-radius:7px;border:1px solid var(--ac);color:var(--ac);font-weight:800}
+.sdw{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px;align-items:start}
+@media (max-width:540px){.sdw{grid-template-columns:minmax(0,1fr)}}
+.sd{border:1px solid var(--ln);border-radius:8px;background:var(--sf);padding:7px 9px 9px;font-size:12.5px;display:grid;gap:6px}
+.srch{border:1px solid var(--gr);border-radius:6px;padding:2px 8px;color:var(--mu)}
+.sh{font:800 11px var(--fh);color:var(--mu)}
+.tr{list-style:none;margin:2px 0 0;padding:0}
+.tr li{display:flex;align-items:center;gap:5px;padding:1px 4px 1px calc(4px + var(--l,0) * 13px);border-radius:4px;white-space:nowrap;overflow:hidden}
+.tr li.f{font-weight:700}
+.tr li.f::before{content:"▾";color:var(--mu);font-size:10px}
+.tr li.lit{background:var(--as);color:var(--ac);font-weight:700}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none}
+.pin{width:12px;height:12px;flex:none;fill:var(--ac)}
+.nt{justify-self:start;background:var(--ink);color:var(--sf);border-radius:8px;padding:3px 10px;font-size:12.5px}
+.nt b{color:var(--ac)}
+
+/* lists and tables */
+.ba{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.ba>li{display:grid;grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr);gap:2px 10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.ba>li.hd{background:none;border:0;padding:0 12px;font:700 .82rem var(--fh);color:var(--mu)}
+.ba .w{color:var(--mu)}
+.ba>li>i{font-style:normal;font-weight:800;color:var(--ok);text-align:center}
+@media (max-width:620px){.ba>li{grid-template-columns:minmax(0,1fr)}.ba>li>i,.ba>li.hd{display:none}.ba .w::before{content:"було: ";font-weight:700}.ba .n::before{content:"стало: ";font-weight:700;color:var(--ok)}}
+.scroll{overflow-x:auto}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+.shot figcaption b{color:var(--ink)}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:baseline}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td:first-child{font-weight:700;font-family:var(--fh)}
+@media (max-width:600px){.mt{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:2px 10px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mu);font:600 12px/1.6 var(--fh)}}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.left li>span{min-width:0}
+.kept li.wait{border-left-color:var(--warn)}
+.kept li.wait b{color:var(--warn)}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+.ch{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ch li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--warn);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 10px;font-size:.92rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu)}
+.opt li>i{font:800 .85rem/1.55 var(--fh);font-style:normal;text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px}
+.card .qh>b{font-size:.97rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.left{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.left li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.left li>i{font-style:normal;font-weight:800;color:var(--br)}
+.who{display:grid;gap:8px;margin-top:12px}
+.wb{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 13px 11px;font-size:.92rem}
+.wb>b{display:block;font:800 1rem/1.35 var(--fh);color:var(--c)}
+.wb p{margin:4px 0 0}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media (max-width:520px){.ops{grid-template-columns:minmax(0,1fr)}}
+.ops span{background:var(--code);border-radius:8px;padding:5px 9px;font-weight:600;font-size:.88rem}
+.wait{border:1.5px dashed var(--gr);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--mu);font-size:.93rem}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+/* added for #471: tiles by four, header mock, flow of the catalog, diffs, the composed cell, the checkmark, folded block */
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th.ic1{justify-content:center;font-size:15px;padding:6px 4px}
+.th.iw{flex-direction:column;justify-content:flex-start;gap:1px;padding:5px 3px;font-size:15px;line-height:1.2;text-align:center}
+.th.iw>em{font:500 10.5px/1.2 var(--fb);font-style:normal;color:var(--mu);overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.th.iw.on>em{color:var(--ac);font-weight:700}
+.flow{display:grid;margin-top:12px}
+.flow>.dn{margin:3px 0 1px}
+.fs{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--info));border-radius:10px;padding:8px 12px;font-size:.92rem}
+.fs>b{font:800 .8rem/1.5 var(--fh);color:var(--c,var(--info))}
+.fs small{display:block;color:var(--mu);font-size:.85rem;line-height:1.45}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fork .fs{grid-template-columns:minmax(0,1fr)}
+@media (max-width:560px){.fs,.fork{grid-template-columns:minmax(0,1fr)}}
+.diff{margin:10px 0 0;padding:7px 0;border-radius:8px;background:var(--code);font:12px/1.55 var(--fm);overflow-x:auto}
+.diff>span{display:block;padding:0 10px;white-space:pre;min-width:max-content}
+.diff>.f{color:var(--mu);font-weight:700;padding-top:2px}
+.diff>.f~.f{margin-top:6px}
+.diff>.a{background:var(--os);color:var(--ok)}
+.diff>.d{background:var(--bs);color:var(--bad)}
+.fx{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.92rem}
+.fx>dt{color:var(--mu);font:700 .8rem/1.75 var(--fh)}
+.fx>dd{margin:0}
+@media (max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fx>dd{margin-bottom:4px}}
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:10px}
+@media (max-width:520px){.anat{grid-template-columns:minmax(0,1fr)}}
+.lks{display:flex;gap:8px}
+.lk{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:6.4rem;min-height:3.6rem;padding:4px 26px 4px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.lk>i{position:absolute;left:6px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--ok)}
+.lk.late>i{background:var(--warn)}
+.lk>b{font:700 1.3rem/1.2 var(--fh)}
+.lk>small{font:11px/1.3 var(--fb);color:var(--mu)}
+.lk>small>em{font-style:normal;font-weight:700;color:var(--warn)}
+.lk>span{position:absolute;right:5px;top:4px;font-size:11px;line-height:1.35;text-align:center}
+.gk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;min-width:5.6em;min-height:2.7em;border:1px dashed var(--gr);border-radius:7px;padding:1px 8px;font-weight:700;color:var(--mu);background:var(--sf)}
+.gk.on{color:var(--ok)}
+.gk.new{background:var(--ws);color:var(--warn);border:1px solid transparent}
+.gk>small{font-size:10.5px;font-weight:600;line-height:1.1}
+details.more{margin-top:22px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px}
+details.more>summary{cursor:pointer;font:700 1rem/1.35 var(--fh)}
+details.more[open]>summary{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T471 · сесія B плану T453 · 21.12.2026</span>
+<h1>Колонки Зводу: кожна каже, що вона таке</h1>
+<p class="sub">Таблиця студентів <code>/table</code> на python і ods: назва й опис у кожної колонки, каталог із пошуком, лаба однією клітинкою, своя галочка з датою, кілька рядків одним кліком.</p>
+<nav class="scroll"><a href="#verdict">Вердикт</a><a href="#done">Що зроблено</a><a href="#wire">Як зшито</a><a href="#qa">Знахідки QA</a><a href="#check">Перевірка</a><a href="#ask">Вибори</a><a href="#next">Далі</a><a href="#who">Хто що</a></nav>
+
+<div class="vc" id="verdict">
+<b>Колонки зроблено: смоуки, каталог і збірки зелені, QA пройдено</b>
+<p>Закомічено, без push і без сервера. Кожна колонка обох сайтів має назву, значок зі словом, опис і джерело. Каталог шукає й за описом і каже, чому знайшов. Лаба однією клітинкою («Огляд») є на обох сайтах. Своя галочка показує дату, автора й «є нове». Кілька рядків заповнюються одним кліком. QA пройшло всі сценарії приймання на обох сайтах, консоль чиста; знайдене полагоджено й переглянуто на стенді.</p>
+<span class="eye">Не зроблено: складання клітинки з інтерфейсу (T472 Q5). Виправлення після QA перевірено в браузері ще одним колом; завислу підказку олівця повторити не вдалося — стоїть запобіжник</span>
+</div>
+<ul class="tiles t4">
+<li class="tile k-info"><b>72</b><span>колонки python: назва, «значок слово», опис, джерело</span></li>
+<li class="tile k-info"><b>54</b><span>колонки ods — так само</span></li>
+<li class="tile k-ok"><b>0</b><span>порушень каталогу, <code>catalog.mjs --check</code>; файли свіжі</span></li>
+<li class="tile k-ok"><b>10</b><span>комітів, без push і без сервера</span></li>
+<li class="tile k-ok"><b>176</b><span>перевірок смоуків фронту в 5 файлах — усі зелені</span></li>
+<li class="tile k-ok"><b>15</b><span>файлів смоуків бекенду на 2 сайтах — зелені</span></li>
+<li class="tile k-ok"><b>11 + 9</b><span>сценаріїв QA: python + ods; консоль чиста</span></li>
+<li class="tile k-fix"><b class="sm">Q5</b><span>не зроблено: складання клітинки з інтерфейсу</span></li>
+</ul>
+<p class="todo0"><b>Бюджет:</b> сесія ≈ 5 % Fable-тижня · ≈ 4 % загального тижня (≈ $68 за цінами API) на час збирання сторінки; через бюджет нічого не зрізано.</p>
+<p class="note">Контракт — T470 · вибори — T472 (мовчання = «a») · що клацнути — <a href="#next">унизу</a>.</p>
+
+<h2 id="done">Що зроблено — за пунктами брифу</h2>
+<p class="sub">Шість пунктів одним поглядом, далі — кожен картою зі знімками «було / стало».</p>
+<ul class="ba">
+<li class="hd"><span>Було</span><i></i><span>Стало</span></li>
+<li><span class="w"><b>1 · Колонка зрозуміла.</b> Заголовок — самий значок; один значок — дві речі (🤖 «Бот» і 🤖 «Звіт агента»)</span><i>→</i><span class="n">у всіх 72 + 54: назва, «значок слово», опис, джерело; значок над словом; 10 значків замінено (Q12)</span></li>
+<li><span class="w"><b>2 · Каталог.</b> Чипи без описів, «Вклався Вклався в дедлайн», пошук — «назва чи значок»</span><i>→</i><span class="n">рядок на колонку з описом, джерелом і «у N видах»; пошук і за описом, і за відповідями — з причиною; родина «▸ ще N»; двійники й порожні на сайті позначено</span></li>
+<li><span class="w"><b>3 · Сервер.</b> Колонок не знав</span><i>→</i><span class="n"><code>table_cols.json</code> з того самого JS, <code>GET /api/table/catalog</code>; вид із новою невідомою колонкою — 422</span></li>
+<li><span class="w"><b>4 · Складена клітинка.</b> Лаба — кілька малих колонок поруч</span><i>→</i><span class="n">оголошення <code>cell</code>; «🔭 Огляд» і вид «Огляд лаб» на обох сайтах; малі колонки лишились</span></li>
+<li><span class="w"><b>5 · Свої колонки.</b> Галочка без дати; нове поле — одразу в усіх видах зі «Свої»; правка — рядок за рядком</span><i>→</i><span class="n">«✓ 21.12», хто й коли — під мишкою, «є нове»; тип «посилання», опис; кілька рядків одним кліком; чотири стандартні поля</span></li>
+<li><span class="w"><b>6 · З обходу в браузері.</b> Сім дрібних вад</span><i>→</i><span class="n">усі сім виправлено — <a href="#walk">список</a></span></li>
+</ul>
+
+<section class="bc">
+<h3><i>1</i>Кожна колонка каже, що вона таке</h3>
+<div class="pn"><span class="lb">Було · заголовок — самий значок</span>
+<div class="ui">
+<div class="thr"><span class="th ic1">🎫</span><span class="th ic1">🔑</span><span class="th ic1 mv">🤖</span><span class="th ic1">🐙</span><span class="th ic1">💾</span><span class="th ic1">📅</span><span class="th ic1 mv">🤖</span></div>
+<span class="lg">два 🤖 — «Бот» і «Звіт агента»; що означає кожен значок — треба пам’ятати</span>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · значок над словом; повна назва й опис — під мишкою</span>
+<div class="ui">
+<div class="thr"><span class="th iw">🎫<em>Реєстрація</em></span><span class="th iw">🔑<em>Заходив</em></span><span class="th iw">🤖<em>Бот</em></span><span class="th iw">🐙<em>GitHub</em></span><span class="th iw">💾<em>Клон</em></span><span class="th iw">📅<em>Стан</em></span><span class="th iw on">🔬<em>Звіт</em></span></div>
+<span class="lg">один значок — одна родина: скрипт каталогу не пропустить двох різних 🤖; довге слово — у два рядки, далі «…»</span>
+</div></div>
+<p>Поля колонки: <code>name</code>, <code>short</code> = «значок слово», <code>about</code>, <code>src</code> (<code>auto</code> · <code>hand</code> · <code>ai</code>); коли треба — <code>twin</code> (двійник) і <code>off</code> (чому на цьому сайті порожня).</p>
+<figure class="shot"><img src="img/09-heads.png" width="1344" height="155" alt="Заголовки виду «Лаба 1»: значок над словом"><figcaption><b>Заголовки виду «Лаба 1».</b> Значок над словом, родини розділено смугами «Профіль · Репозиторій · Лаба 1 · Опитування».</figcaption></figure>
+<span class="where">core/ui/tableCols*.js · колонки сайтів · TableHead.vue · core/ui/tools/catalog.mjs</span>
+</section>
+
+<section class="bc">
+<h3><i>2</i>Каталог колонок</h3>
+<div class="pn"><span class="lb">Було</span>
+<figure class="shot"><img src="img/00-before-catalog.png" width="1440" height="1000" alt="Старий каталог колонок: чипи без описів"><figcaption><b>Старий каталог.</b> Чипи без описів, «Вклався Вклався в дедлайн», пошук — лише «назва чи значок».</figcaption></figure>
+</div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало</span>
+<figure class="shot"><img src="img/03-catalog.png" width="876" height="589" alt="Новий каталог: рядок на колонку з описом"><figcaption><b>Рядок на колонку.</b> Галочка «показувати», назва, джерело «авто», «у N видах» чи «ще ніде», під нею — опис; родина — одним рядком «▸ ще N»; угорі фільтр «усі · авто · вручну · ШІ»; ліворуч — показані колонки.</figcaption></figure>
+<figure class="shot"><img src="img/04-search.png" width="876" height="540" alt="Пошук «вчасно» в каталозі"><figcaption><b>Пошук «вчасно».</b> Знайдено за текстом відповіді й за описом, збіг підсвічено; під рядком — «знайдено: відповідь „вчасно“»; у двійника — «≈ те саме в „Вклався в строк“».</figcaption></figure>
+</div>
+<p>Пошук іде за назвою, словом, описом, ключем і текстами відповідей. Розділи — в порядку сайту. Двійники — «≈ те саме в „…“», порожні на цьому сайті — у хвості з приміткою.</p>
+<span class="where">ColCatalog.vue · ColRow.vue · ColFamily.vue · ColSection.vue · tableCatalog.js</span>
+</section>
+
+<section class="bc" id="wire">
+<h3><i>3</i>Каталог знає сервер — як зшито</h3>
+<div class="flow">
+<div class="fs"><b>джерело правди</b><div><code>tableCols*.js</code> + колонки сайту<small><code>finish()</code>: icon, word, parts, stamp, news, супутник <code>.new</code></small></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>збирач</b><div><code>node core/ui/tools/catalog.mjs</code><small>перепише файл і скаже порушення; <code>--check</code> — код 1, якщо файл застарів чи є порушення</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ok)"><b>файл у git</b><div><code>app/api/table_cols.json</code> · <code>sites/ods/api/table_cols.json</code><small>python 72 · ods 54 · Node на сервері не потрібен</small></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>сервер</b><div><code>core/api/core/table_catalog.py</code><small>+ опитування й свої поля з бази</small></div></div>
+<div class="dn">↓</div>
+<div class="fork">
+<div class="fs" style="--c:var(--ok)"><b>читати</b><div><code>GET /api/table/catalog</code><small>викладач і агент; сесія G бере звідси перелік</small></div></div>
+<div class="fs" style="--c:var(--bad)"><b>стерегти</b><div><code>POST</code> / <code>PUT /api/views</code><small>422 «Колонок нема в каталозі: …» — лише на нову невідому колонку</small></div></div>
+</div>
+</div>
+<p style="margin-top:10px">Правила скрипта: є назва, розділ, опис від 15 знаків, заголовок «значок слово»; близнюк і частини складеної клітинки існують; один значок — одна родина. Старий вид із колонкою, що давно зникла, зберігається, як і зберігався; кроки не перевіряються.</p>
+<div class="diff"><span class="f">core/api/core/routes/views.py · 460d2d4f</span><span class="a">+from core.table_catalog import check</span><span>     fields, note, parent = clean(data), clean_note(data.note), data.parent.strip()</span><span class="a">+    await check(fields["query"], parent)</span></div>
+<span class="where">core/ui/tools/catalog.mjs · core/api/core/table_catalog*.py</span>
+</section>
+
+<section class="bc" id="look">
+<h3><i>4</i>Лаба однією клітинкою</h3>
+<div class="anat">
+<div class="lks"><span class="lk"><i></i><b>✅</b><small>26.10</small><span>🔬<br>🔗</span></span><span class="lk late"><i></i><b>12</b><small>04.12 <em>+3</em></small><span>🎤<br>🔗</span></span></div>
+<p class="lg" style="margin:0">Смужка — колір (<code>tone</code>), велике — <code>main</code>, під ним дата (<code>sub</code>) і «+N» (<code>late</code>), у куті — значок (<code>mark</code>) і 🔗 (<code>link</code>). Під мишкою — кожна частина рядком. Схема умовна.</p>
+</div>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Частина</th><th>python</th><th>ods</th></tr></thead>
+<tbody>
+<tr><td data-l="Частина">main</td><td data-l="python"><code>lab.answer</code>, без вердикту — стан</td><td data-l="ods"><code>lab.points</code>, без балів — <code>lab.ok</code></td></tr>
+<tr><td data-l="Частина">sub</td><td data-l="python"><code>lab.last</code> — останній коміт до строку</td><td data-l="ods"><code>lab.checked</code> — дата здачі</td></tr>
+<tr><td data-l="Частина">late</td><td data-l="python">—</td><td data-l="ods"><code>lab.late_days</code></td></tr>
+<tr><td data-l="Частина">tone</td><td data-l="python">за вердиктом, без нього — колір стану</td><td data-l="ods"><code>lab.timely</code> — чи вчасно</td></tr>
+<tr><td data-l="Частина">mark</td><td data-l="python"><code>lab.review</code> — звіт агента</td><td data-l="ods"><code>lab.way</code> — захист</td></tr>
+<tr><td data-l="Частина">link</td><td data-l="python"><code>gh</code></td><td data-l="ods"><code>lab.nb</code></td></tr>
+</tbody></table></div>
+<div class="diff"><span class="f">sites/ods/vue/src/labCols.js · 68761ac4 — нова складена клітинка — п’ять рядків коду</span><span class="a">+      cell: { main: ['lab.points', 'lab.ok'], sub: 'lab.checked', late: 'lab.late_days',</span><span class="a">+              tone: 'lab.timely', mark: 'lab.way', link: 'lab.nb' } }),</span></div>
+<figure class="shot"><img src="img/01-look-python.png" width="1280" height="1000" alt="Вид «Огляд лаб» на python"><figcaption><b>«Огляд лаб» на python.</b> Кожна лаба — одна клітинка: кольорова смужка, вердикт, під ним дата останнього коміту до строку, збоку — позначка звіту агента; далі оцінка, шлях захисту й нотатка.</figcaption></figure>
+<figure class="shot"><img src="img/02-look-ods.png" width="1244" height="413" alt="Вид «Огляд лаб» на ods"><figcaption><b>Те саме на ods.</b> Велике — бали, під ними дата здачі й «+N» днів запізнення, смужка — чи вчасно, збоку — значок захисту.</figcaption></figure>
+<p>Вид сайту «Огляд лаб» — п’ять таких клітинок, далі (на python) оцінка, шлях, нотатка. Малі колонки лишились у видах однієї лаби.</p>
+<span class="where">tableColsLab.js · labCols.js · tableCell.js · TableCellLook.vue · table_seed.py</span>
+</section>
+
+<section class="bc" id="own">
+<h3><i>5</i>Свої колонки</h3>
+<div class="pn"><span class="lb">Було</span>
+<figure class="shot"><img src="img/00-before-own-cols.png" width="1440" height="420" alt="Свої колонки до змін: заголовки самими значками"><figcaption><b>Свої колонки до змін.</b> Заголовки — самі значки, два однакові ✈️ поруч; галочка без дати; дата — «20.12».</figcaption></figure>
+</div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало · галочка з датою</span>
+<div class="ui">
+<div class="r"><span class="gk">·</span><span class="lg">порожня → клік ставить</span></div>
+<div class="r"><span class="gk on">✓ 21.12</span><span class="lg">стоїть, нового нема → клік знімає · під мишкою «позначив … · коли»</span></div>
+<div class="r"><span class="gk new">✓ 21.12<small>є нове</small></span><span class="lg">після позначки прийшло нове → клік ставить знову сьогоднішньою датою (<code>touch</code>)</span></div>
+</div>
+<figure class="shot"><img src="img/06-own-cells.png" width="1160" height="680" alt="Свої клітинки ods великим планом"><figcaption><b>ods великим планом.</b> «✓ 21.12» і «є нове» на жовтому; галочки — по центру пунктирних рамок; заголовки у два рядки, супутник — «Нове: Telegram…».</figcaption></figure>
+<figure class="shot"><img src="img/11-tests-on.png" width="1280" height="1000" alt="Звід з увімкненим перемикачем «тестові»"><figcaption><b>«тестові» ввімкнено.</b> Група тестових студентів у «Зводі»; у колонці «Telegram оброблено» — «✓ 21.12» і «є нове», поруч супутник «Нове: Telegram…».</figcaption></figure>
+<figure class="shot"><img src="img/07-form-taken.png" width="764" height="351" alt="Форма своєї колонки з попередженням про зайнятий значок"><figcaption><b>Форма своєї колонки.</b> «✈️ вже стоїть у „Нік у Telegram“» (зберегти не заважає), тип «галочка з датою», опис, «є нове, коли пізніша дата в колонці», перемикач «у всіх видах зі „Свої“».</figcaption></figure>
+</div>
+<div class="r" style="margin-top:10px"><span class="cp">📭 Telegram оброблено</span><span class="cp">📮 Пошта оброблена</span><span class="cp">🎞 Де відео</span><span class="cp">📌 Нотатка</span></div>
+<p>Чотири стандартні поля на обох сайтах, створюються раз. «Є нове» — коли дата в колонці-сторожі пізніша за галочку: python <code>msg.last</code>, ods <code>fw.last</code>. Нова своя колонка — лише у виді, де додана. Кілька рядків: клік по аватару (Shift — діапазон), смужка «Вибрано N» — <a href="#qa-many">знахідка QA</a>.</p>
+<span class="where">fields*.py · field_value.py · fields_seed.py · tableSel.js · TableSel.vue · FieldForm.vue</span>
+</section>
+
+<section class="bc" id="walk">
+<h3><i>6</i>З обходу в браузері</h3>
+<ul class="left">
+<li><i>✓</i><span>Нова своя колонка — лише там, де додана (<code>spread</code>); старі поля лишились «в усіх видах зі „Свої“».</span></li>
+<li><i>✓</i><span>Дата з голим днем — без «02:00».</span></li>
+<li><i>✓</i><span>Без «Вклався Вклався»: у підписах — значок і назва.</span></li>
+<li><i>✓</i><span>«у N видах» — словами.</span></li>
+<li><i>✓</i><span>Пошук за описом — і з причиною, чому знайдено.</span></li>
+<li><i>✓</i><span>Клітинка, яку можна правити, — пунктирна рамка в спокої.</span></li>
+<li><i>✓</i><span>Попередження про зайнятий значок — <a href="#own">форма вище</a>.</span></li>
+</ul>
+<div class="diff"><span class="f">core/ui/tableViews.js · d97129dd — родина fields: відкриває лише поля «в усіх видах»</span><span class="d">-  return cols.filter((c) =&gt; c.own &amp;&amp; (c.lab || 0) === n).map(…)</span><span class="a">+  return cols.filter((c) =&gt; c.own &amp;&amp; c.field?.spread !== false &amp;&amp; (c.lab || 0) === n).map(…)</span></div>
+<span class="where">tableViews.js · table.js · SetupName.vue · ColRow.vue · TableCell.vue · FieldMore.vue</span>
+</section>
+
+<h3 style="margin-top:22px">Понад бриф</h3>
+<ul class="ch">
+<li>Перемикач «тестові» над таблицею й <code>GET /api/table?test=1</code> (T467 Q5 «a», T466 Q3 «a»).</li>
+<li>«Подовження» й підрядок «Стану» рахують діючий строк через <code>extended()</code> — прохання сесії F, T458.</li>
+<li>«Загубився» — своїм знаком 🧭, а не зеленим ✅; «намір» — тихим — прохання сесії D, T459.</li>
+<li>Розділ фасетів ods названо «Усі лаби».</li>
+</ul>
+
+<h2 id="qa">Знахідки QA</h2>
+<p class="sub">Два QA-агенти на стендах з копій дев-баз, імена вигадані. Знайдене полагоджено й переглянуто на стенді; виправлення перевірено в браузері ще одним колом.</p>
+<div class="cards">
+
+<div class="card"><div class="qh"><b>Дата в «Огляді» двічі, рядки різної висоти (57 / 43 px)</b><span class="chip ok">полагоджено · перезнято</span></div>
+<dl class="fx"><dt>чому</dt><dd>звичайна клітинка дописувала свій підрядок дати під складеною, у якої дата вже є</dd><dt>зроблено</dt><dd>підрядок — лише в нескладеної; висота 44 px в усіх рядках, на обох сайтах</dd><dt>доказ</dt><dd>знімки «Огляду» — <a href="#look">картка 4</a></dd></dl>
+<div class="diff"><span class="f">core/ui/components/TableCell.vue · 67723bf7</span><span class="d">-    &lt;small v-if="v.subAt" class="sub"&gt;…&lt;/small&gt;</span><span class="d">-    &lt;small v-else-if="v.sub || v.keep" class="sub"&gt;{{ v.sub || '\u00a0' }}&lt;/small&gt;</span><span class="a">+    &lt;template v-if="!v.look"&gt;</span><span class="a">+      &lt;small v-if="v.subAt" class="sub"&gt;…&lt;/small&gt;</span><span class="a">+      &lt;small v-else-if="v.sub" class="sub"&gt;{{ v.sub }}&lt;/small&gt;</span><span class="a">+    &lt;/template&gt;</span></div></div>
+
+<div class="card"><div class="qh"><b>Частини «Огляду» роз’їжджались у широкій колонці</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>чому</dt><dd>клітинка була блоком на всю ширину колонки: смужка й значок у куті відходили від значення</dd><dt>зроблено</dt><dd>клітинка завширшки як її частини, посередині; смужки рівно</dd><dt>доказ</dt><dd><a href="#look">картка 4</a></dd></dl>
+<div class="diff"><span class="f">core/ui/components/TableCellLook.vue · 67723bf7, 3149584b</span><span class="d">-.look { position: relative; display: block; min-width: 3.8rem; …</span><span class="a">+/* as wide as its parts, in the middle of the cell: in a wide column the strip and the corner stay by the value */</span><span class="a">+.look { position: relative; display: inline-flex; flex-direction: column; justify-content: center; min-width: 4.8rem; min-height: 2.05rem;</span></div></div>
+
+<div class="card"><div class="qh"><b>Фільтр джерела «ШІ» в ods — заголовок розділу без рядків</b><span class="chip ok">полагоджено · смоук додано</span></div>
+<dl class="fx"><dt>чому</dt><dd>пошук показував усе знайдене одразу, а вибране джерело — ні: знайдене могло лягти в згорнутий хвіст розділу</dd><dt>зроблено</dt><dd>вибране джерело, як і пошук, показує все знайдене, без хвоста</dd></dl>
+<div class="diff"><span class="f">core/ui/tableCatalog.js · 67723bf7</span><span class="d">-    return qs.length ? { cat, n: list.length, lead: fams([...main, ...rest]), tail: [], minor: 0 }</span><span class="a">+    return qs.length || src ? { cat, n: list.length, lead: fams([...main, ...rest]), tail: [], minor: 0 }</span></div>
+<figure class="shot"><img src="img/10-ods-off-tail.png" width="1280" height="1000" alt="Каталог ods: порожні на цьому сайті колонки в хвості"><figcaption><b>Каталог ods.</b> Порожні на цьому сайті колонки — у хвості розділу з приміткою «На цьому сайті порожня: …»; позначка джерела «ШІ».</figcaption></figure></div>
+
+<div class="card"><div class="qh"><b>Вікно вибору однієї колонки пропонує порожні на сайті без позначки</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>чому</dt><dd>вікно не читало позначки <code>off</code> — «чому на цьому сайті порожня»</dd><dt>зроблено</dt><dd>такі колонки — останні в розділі, сірі, з приміткою замість опису</dd></dl>
+<div class="diff"><span class="f">core/ui/components/ColPick.vue · 67723bf7</span><span class="a">+  return bySection(all).map((s) =&gt; ({ ...s, cols: [...s.cols].sort((a, b) =&gt; !!a.off - !!b.off) }))  // those empty on this site — last, and said so</span><span class="a">+            &lt;span v-else-if="c.off" class="cp-sub"&gt;{{ c.off }}&lt;/span&gt;</span><span class="a">+.cp-row.off { opacity: .6; }</span></div>
+<figure class="shot"><img src="img/08-colpick.png" width="1280" height="1000" alt="Вікно вибору однієї колонки з пошуком за описом"><figcaption><b>Вибір однієї колонки (сортування).</b> Пошук і за описом; під назвою — опис одним сірим рядком.</figcaption></figure></div>
+
+<div class="card"><div class="qh"><b>Відмова збереження виду обрізана</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>зроблено</dt><dd>текст відмови переноситься й читається цілком</dd></dl>
+<div class="diff"><span class="f">core/ui/components/ViewName.vue · 3149584b</span><span class="d">-    &lt;div v-if="error" class="w-100 small text-danger"&gt;{{ error }}&lt;/div&gt;</span><span class="a">+    &lt;div v-if="error" class="w-100 small text-danger text-wrap"&gt;{{ error }}&lt;/div&gt;</span></div></div>
+
+<div class="card" id="qa-many"><div class="qh"><b>«Вибрати всіх показаних» + один клік = запис усім 119 без питання</b><span class="chip fix">полагоджено · перевірено в браузері</span></div>
+<dl class="fx"><dt>чому</dt><dd>правка у вибраному рядку пишеться всім вибраним — 119 так само, як 3; вибір жив і на іншому виді</dd><dt>зроблено</dt><dd>понад 10 рядків — перепитує; інший вид знімає вибір</dd><dt>перевірено</dt><dd>у браузері: відмова — записано 0; згода — «записано 119»; три рядки — без питання; інша вкладка — вибраних 0</dd></dl>
+<div class="diff"><span class="f">core/ui/tableEdit.js · 3149584b</span><span class="a">+const MANY = 10</span><span>   if (rows.length &lt; 2) return editCell(c, row, value, touch)</span><span class="a">+  if (rows.length &gt; MANY &amp;&amp; !confirm&#40;`Записати це всім ${rows.length} вибраним рядкам?`)) return</span><span class="f">core/ui/components/TableGrid.vue · 3149584b</span><span class="a">+watch(() =&gt; t.slug, () =&gt; sel.clear())  // another view — nothing picked</span></div>
+<figure class="shot"><img src="img/05-picked-three.png" width="1280" height="1000" alt="Три вибрані рядки і смужка «Вибрано 3»"><figcaption><b>Три рядки вибрано кліком по аватару.</b> Смужка «Вибрано 3 · правка клітинки у вибраному рядку запишеться всім 3».</figcaption></figure></div>
+
+<div class="card"><div class="qh"><b>Заголовки «Telegram обр…» і супутника однакові</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>чому</dt><dd>слово заголовка — один рядок із «…», а в супутника те саме слово</dd><dt>зроблено</dt><dd>слово — у два рядки; супутник — «Нове: …». Першим заходом слово рвалось посеред літер (<code>overflow-wrap: anywhere</code>) — видно було лише на знімку; тепер рветься між словами</dd><dt>доказ</dt><dd><a href="#own">картка 5</a>, знімок ods великим планом</dd></dl>
+<div class="diff"><span class="f">core/ui/tableCols.js · 67723bf7</span><span class="d">-  … `${c.field.title}: є нове`, `🆕 ${c.field.title}`, c.news,</span><span class="a">+  … `${c.field.title}: є нове`, `🆕 Нове: ${c.field.title}`, c.news,</span><span class="f">core/ui/components/TableHead.vue · 67723bf7 → dc5027b5</span><span class="d">-.wd { display: block; max-width: 5.5rem; margin: 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; …</span><span class="a">+.wd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 5.5rem; … overflow-wrap: break-word;</span></div></div>
+
+<div class="card"><div class="qh"><b>Галочка зі сторожем стояла вгорі вищої рамки</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>чому</dt><dd>клітинка, що може дістати «є нове», вища за сусідні, а знак стояв угорі</dd><dt>зроблено</dt><dd>знак по центру; клітинка одразу двох рядків, тож поява «є нове» нічого не зсуває</dd><dt>доказ</dt><dd><a href="#own">картка 5</a></dd></dl>
+<div class="diff"><span class="f">core/ui/components/TableCell.vue · 67723bf7</span><span class="a">+/* a cell that may get a line under (a checkmark watching a date) is two lines tall from the start, its one line in the middle */</span><span class="a">+.c.keep { display: flex; flex-direction: column; justify-content: center; min-height: 2.2rem; }</span></div></div>
+
+<div class="card"><div class="qh"><b>Підказка в пошуку каталогу обрізана</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>зроблено</dt><dd>панель «Колонки» ширша: 47 → 54rem</dd></dl>
+<div class="diff"><span class="f">core/ui/components/TableSetup.vue · 67723bf7</span><span class="d">-    &lt;SetupItem name="cols" :rem="47" class="fixed" icon="cols3" word="Колонки" …&gt;</span><span class="a">+    &lt;SetupItem name="cols" :rem="54" class="fixed" icon="cols3" word="Колонки" …&gt;</span></div></div>
+
+<div class="card"><div class="qh"><b>Підказка олівця зависала над формою після швидкого кліку</b><span class="chip fix">причину не знайдено</span></div>
+<dl class="fx"><dt>зроблено</dt><dd>запобіжник: підказка, чий елемент зник, іде з першим рухом миші</dd><dt>перевірено</dt><dd>сам випадок повторити не вдалося — після кліку олівця підказка зникає одразу; запобіжник — штучно: елемент прибрано скриптом, рух миші на 4 px — підказки нема</dd></dl>
+<div class="diff"><span class="f">core/ui/hint.js · 3149584b</span><span class="a">+    if (owner &amp;&amp; !owner.isConnected) hide()  // its element is gone (a click took it away): nobody is left to say «mouseleave»</span></div></div>
+
+</div>
+
+<h3 style="margin-top:22px">Лишилось як є</h3>
+<p class="note" style="margin-top:0">Косметика, не смуга B або свідомо.</p>
+<ul class="nc">
+<li>Помилка правки клітинки показується під сіткою, далеко від клітинки.</li>
+<li>Вузька смуга між заголовком і підсумками в липкій шапці.</li>
+<li>Чипи «Фільтри / Сортування» не кажуть номер лаби (так у T460).</li>
+<li>На 390 px у панелі «Колонки» — подвійна прокрутка.</li>
+<li>Редактор посилання перевіряє адресу засобами браузера.</li>
+</ul>
+
+<h2 id="check">Як перевірено</h2>
+<h3 style="margin-top:12px">Смоуки фронту (Node) — спільне ядро обох сайтів</h3>
+<ul class="kept">
+<li><code>smoke_table</code><b>72/72</b></li>
+<li><code>smoke_cols</code><b>27/27</b></li>
+<li><code>smoke_cells</code><b>26/26</b></li>
+<li><code>smoke_catalog</code><b>37/37</b></li>
+<li><code>smoke_view_tree</code><b>14/14</b></li>
+</ul>
+<h3 style="margin-top:22px">Бекенд, каталог, збірки, браузер</h3>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Що</th><th>python</th><th>ods</th></tr></thead>
+<tbody>
+<tr><td data-l="Що">Смоуки ядра</td><td data-l="python"><code>smoke_cols</code> 44/44 · <code>smoke_table</code> 44/44 · <code>smoke_views</code> 53/53 · <code>smoke_view_steps</code> 18/18</td><td data-l="ods">ті самі чотири — зелені</td></tr>
+<tr><td data-l="Що">Смоуки сайту</td><td data-l="python"><code>smoke_catalog</code> 17/17 · <code>smoke_views</code> 2/2 · <code>smoke_facts</code> 31/31 · <code>smoke_checks</code> 17/17</td><td data-l="ods"><code>smoke_catalog</code> 11/11 · <code>smoke_table</code> 17/17 · <code>smoke_facts</code> 20/20</td></tr>
+<tr><td data-l="Що">Каталог <code>--check</code></td><td data-l="python">72 колонки · 0 порушень · файл свіжий</td><td data-l="ods">54 · 0 · свіжий</td></tr>
+<tr><td data-l="Що"><code>vite build</code></td><td data-l="python">без помилок</td><td data-l="ods">без помилок</td></tr>
+<tr><td data-l="Що">QA в браузері</td><td data-l="python">11 сценаріїв + 1 додатковий · відкриваються всі 16 видів · консоль — 0 помилок</td><td data-l="ods">9 сценаріїв · всі 9 видів · консоль — 0</td></tr>
+</tbody></table></div>
+<p class="note">Кожен смоук бекенду — на своїй базі <code>*_t471_*_smoke</code>, після — стерті. QA — headless Chrome, два стенди з копій дев-баз, імена вигадані.</p>
+<p class="sub">Після виправлень — ще коло на python: широкий запис, зміна виду, розриви заголовків (заміряно по літерах), підказка. Основна дев-база python: «Звід» відкрито через копію <code>HEAD</code> — <code>GET /api/table</code> 200 (108 рядків, з «тестовими» — 119), чотири стандартні поля й види «Огляд лаб» і «Захист і зв’язок» створились, демо-клітинки на тестових видно.</p>
+<h3 style="margin-top:22px">Власними очима</h3>
+<p style="font-size:.93rem">Код усіх чотирьох агентів (каталог на сервері, поля, клітинки, вибір рядків, каталог у панелі); знімки «Огляду» обох сайтів до й після виправлень; каталог, пошук, свої клітинки, заголовки.</p>
+<h3 style="margin-top:22px">Не перевірено</h3>
+<ul class="nc">
+<li><b>Справжні дані серверів</b> — не читано (слова не було). На python — копія дев-бази на стенді; в ods дев-база майже без здач — QA дописало вигадані в базу стенда.</li>
+<li><b>Зависла підказка олівця</b> — сам випадок повторити не вдалося; перевірено лише запобіжник (<code>hint.js</code>).</li>
+<li><b>Телефон (390 px)</b> — лише побіжно в ods; перетягування заголовків і справжній Telegram — ні.</li>
+<li><b>Розділ «Опитування» в ods</b> — у базі нема опитувань.</li>
+</ul>
+
+<h2 id="ask">Вибори — T472</h2>
+<p class="sub">Мовчання = «a» — так уже зроблено, нічого не чекає; критичних нема. Найпомітніші — Q1, Q2, Q6, Q7. Відповідь — у самому тікеті.</p>
+<ol class="qs">
+<li class="top"><div class="qh"><b>Q1 · Заголовок колонки</b><span class="chip hot">помітне</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>значок, під ним дрібне слово; довга назва — у два рядки, далі «…»; повна назва й опис — під мишкою</li><li><i>b</i>лише значок, як було: таблиця нижча на рядок, але значки знову пам’ятати</li><li><i>c</i>слово в один рядок із «…»: колонки вужчі, «Telegram обр…»</li></ol></li>
+<li class="top"><div class="qh"><b>Q2 · Каталог: опис під назвою</b><span class="chip hot">помітне</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>під назвою опис одним рядком; на 1280×1000 без гортання ≈ 12 колонок із 72</li><li><i>b</i>лише назви, опис під мишкою — без гортання вдвічі більше</li><li><i>c</i>назви у дві колонки — ще вдвічі більше</li></ol></li>
+<li><div class="qh"><b>Q3 · Колонки-двійники</b><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>примітка «≈ те саме в „…“» на чотирьох парах; нічого не прибрано</li><li><i>b</i>те саме, і двійники — «другорядні» для всіх видів: у хвості розділу, у таблиці блідіші</li><li><i>c</i>об’єднати по-справжньому: чотири колонки на лабу менше, 12 видів переписати (S), без окремого сортування за ними</li></ol></li>
+<li><div class="qh"><b>Q4 · Колонки, порожні в ODS</b><span class="chip ok">a — зроблено</span><span class="chip info">b — раджу, щойно скажеш «так»</span></div><ol class="opt"><li class="on"><i>a</i>лишаються: у каталозі — у хвості «Лаби» з приміткою, у вікні вибору — останні й сірі</li><li><i>b</i>прибрати з каталогу ODS зовсім (XS); повернуться самі, коли ODS почне читати репозиторії</li></ol></li>
+<li><div class="qh"><b>Q5 · Скласти свою клітинку з інтерфейсу</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>готові шаблони: «🔭 Огляд» і вид «Огляд лаб»; нову складену клітинку оголошує код, п’ять рядків</li><li><i>b</i>конструктор у формі своєї колонки: кожна частина — вибір колонки з каталогу (M)</li><li><i>c</i>ще готові шаблони без конструктора — скажи які (XS кожен)</li></ol></li>
+<li class="top"><div class="qh"><b>Q6 · «є нове» в клітинці</b><span class="chip hot">помітне</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>«✓ 21.12», жовте тло й «є нове» рядком під датою; клітинка одразу двох рядків — нічого не зсувається</li><li><i>b</i>в один рядок «✓ 21.12 · є нове»: колонка ширшає й вужчає</li><li><i>c</i>«✓ 21.12 🆕» — коротко, але слова нема</li></ol></li>
+<li class="top"><div class="qh"><b>Q7 · Кілька рядків разом</b><span class="chip hot">помітне</span><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>клік по аватару (Shift — діапазон), смужка «Вибрано N»; понад 10 — перепитує; інший вид — вибір знято</li><li><i>b</i>окремий стовпчик галочок ліворуч: звичніше, але таблиця ширша на колонку</li><li><i>c</i>як «a», без перепитування</li></ol></li>
+<li><div class="qh"><b>Q8 · Де з’являється нова своя колонка</b><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>лише у виді, де додано; перемикач «у всіх видах зі „Свої“»; старі лишились «у всіх»</li><li><i>b</i>старі теж на «лише де додано» (у дев-базі python — одне поле «Якість»)</li></ol></li>
+<li><div class="qh"><b>Q9 · Стандартні свої поля</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>чотири: Telegram оброблено, Пошта оброблена, Де відео, Нотатка; створюються раз, видалене не вертається</li><li><i>b</i>додати ще — які?</li></ol></li>
+<li><div class="qh"><b>Q10 · Сервер і невідома колонка у виді</b><span class="chip ok">a — зроблено, раджу</span></div><ol class="opt"><li class="on"><i>a</i>вид, що приносить нову невідому колонку, не зберігається; старий — як і зберігався</li><li><i>b</i>суворо: і старі не зберігаються, доки колонку не прибрано</li><li><i>c</i>лише попередження, зберігається все</li></ol></li>
+<li><div class="qh"><b>Q11 · <code>polls:start</code> у виді «Старт»</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>лишено: з’явиться опитування з тегом — колонка відкриється сама</li><li><i>b</i>прибрати родину з виду сайту (XS)</li><li><i>c</i>дати тег <code>start</code> наявному опитуванню — якому?</li></ol></li>
+<li><div class="qh"><b>Q12 · Нові значки</b><span class="chip ok">a — зроблено</span></div><ol class="opt"><li class="on"><i>a</i>так: «Звіт агента» 🤖 → 🔬 · «Що за код» 🎮 → 🧬 · «Оцінка» 🎓 → 🎖 · «Заявок чекають» ⏳ → 🕰 · «Відео 1 / 2» → 📼 · коміти → ⎇ · ods: «Варіант» → 🃏, «Здано» 📨 → 📤, «Захист» 🎓 → 🎙, «До балів» → 🖊</li><li><i>b</i>назви, який не подобається, і на що</li></ol></li>
+</ol>
+
+<h2 id="next">Що далі й де дивитись</h2>
+<p class="todo0"><b>Дев-сайт:</b> <code>http://localhost:5030/table</code> (python) · <code>http://localhost:5035/table</code> (ods) — саме <code>localhost</code>, бо вхід Google. На дев-базі python стандартні поля й нові види вже є (створились під час перевірки), в ods з’являться при першому відкритті.</p>
+<p class="note">На тестових студентах дев-бази python лежить вигадане (<code>.dev/.drafts/T471/demo.py</code>, <code>--undo</code> забирає): дві галочки «Telegram оброблено» (одна з «є нове»), «Пошта оброблена», «Де відео», нотатка.</p>
+<h3 style="margin-top:18px">Три речі, які варто клацнути</h3>
+<ol class="clk">
+<li><i>1</i><div><b>Каталог шукає й пояснює</b><div class="chain"><span class="sp"><span class="nd">«Колонки»</span><i>→</i></span><span class="sp"><span class="nd">пошук «останній коміт» або «вчасно»</span><i>→</i></span><span class="sp"><span class="nd">знайдене підсвічено, під рядком — чому</span><i>→</i></span><span class="nd ok">«▸ ще N» розгортає родину</span></div></div></li>
+<li><i>2</i><div><b>Лаба однією клітинкою</b><div class="chain"><span class="sp"><span class="nd">вкладка «Огляд лаб»</span><i>→</i></span><span class="sp"><span class="nd">навести мишку на клітинку</span><i>→</i></span><span class="nd ok">усі частини рядками</span></div></div></li>
+<li><i>3</i><div><b>Кілька рядків разом</b><div class="chain"><span class="sp"><span class="nd">«тестові» над таблицею</span><i>→</i></span><span class="sp"><span class="nd">вид «Захист і зв’язок»</span><i>→</i></span><span class="sp"><span class="nd">клік по аватарах трьох студентів</span><i>→</i></span><span class="sp"><span class="nd">клік по «Telegram оброблено» в одному</span><i>→</i></span><span class="nd ok">дата в усіх трьох, «записано 3»; у <code>demo.sudoku</code> — «є нове»</span></div></div></li>
+</ol>
+
+<h3 style="margin-top:22px">Сервер (сесії V)</h3>
+<ul class="kept">
+<li><div>Бекенд мінявся → перезапуск API</div><b>міграцій нема</b><span>нові поля моделі мають типові значення</span></li>
+<li><div>Перше відкриття «Зводу» на кожному сайті</div><b>само</b><span>чотири стандартні поля (<code>tg-done</code>, <code>mail-done</code>, <code>video-where</code>, <code>note</code>; зайнятий ключ не чіпається) і вид «Огляд лаб»; види, яких на сервері ще нема («Захист і зв’язок», «ODS: здачі й відео»), створяться вже зі стандартними полями в кінці</span></li>
+<li class="wait"><div>Перед деплоєм: <code>node core/ui/tools/catalog.mjs --check</code></div><b>Node не треба</b><span><code>table_cols.json</code> лежить у git — на сервері Node не потрібен</span></li>
+</ul>
+
+<h3 style="margin-top:22px">Що лишилось</h3>
+<ul class="left">
+<li><i>→</i><span>Складання своєї клітинки з інтерфейсу — T472 Q5 (M).</span></li>
+<li><i>→</i><span>За відповідями T472: двійники (Q3), порожні колонки ODS (Q4), вигляд заголовка (Q1) і каталогу (Q2).</span></li>
+<li><i>→</i><span>Дрібне: <code>polls:start</code> у «Старті» (Q11); прибрати другу кнопку «своя колонка» в каталозі (є ⊕ біля «Свої» і кнопка внизу).</span></li>
+<li><i>→</i><span>Сесії A, за бажанням: номер лаби в чипах; помилка правки — біля клітинки.</span></li>
+</ul>
+
+<details class="more">
+<summary>У чужих файлах — точкові правки поза смугою B</summary>
+<p style="font-size:.92rem">Сесія A закінчила, сусідніх сесій не було. <code>tableViews.js</code> <code>open()</code> (поле зі <code>spread: false</code> не відкривається родиною <code>fields:</code>) · <code>tableDiff.js</code> (підпис — <code>icon</code> + <code>name</code>) · <code>viewStore.js</code> (<code>load()</code> читає «тестові») · <code>TableGrid.vue</code> (вибір рядків, смужка, перемикач) · <code>TableHead.vue</code> (два рядки) · <code>TableSetup.vue</code> (ширина панелі) · <code>SetupCols.vue</code> · <code>SetupName.vue</code> · <code>ViewName.vue</code> (перенос помилки) · <code>hint.js</code> (запобіжник) · <code>routes/views.py</code> (два виклики перевірки) · обидва <code>table_seed.py</code> · <code>core/api/tests/smoke_table.py</code> і <code>smoke_views.py</code> (очікування: чотири стандартні поля, <code>at</code>/<code>by</code> у відповіді, каталог вимкнено) · <code>core/api/tests/README.md</code> (рядок правила).</p>
+<p style="font-size:.92rem">Прибрано чотири компоненти старого каталогу (<code>SetupCatalog</code>, <code>SetupSection</code>, <code>SetupFamily</code>, <code>SetupWord</code>) — усе, що вони вміли, є в новому (звірено списком). <code>POST /api/fields/order</code> тепер ставить названі поля першими, решту — за ними.</p>
+<p style="font-size:.92rem;margin:0">Потрібно від інших: нічого обов’язкового.</p>
+</details>
+
+<h2 id="who">Хто що робив</h2>
+<div class="who">
+<div class="wb" style="--c:var(--ac)"><b>Fable — головна сесія</b><p>Контракт T470, спільні файли, читання коду всіх чотирьох авторів, усі смоуки й збірки заново, знімки до й після, виправлення за QA, документи.</p></div>
+<div class="dn">↓</div>
+<div class="wb" style="--c:var(--info)"><b>Opus — чотири автори за контрактом</b><div class="ops"><span>колонки й скрипт каталогу</span><span>бекенд</span><span>клітинки</span><span>каталог у панелі</span></div><p><b>Opus QA</b> — два агенти на стендах.</p></div>
+<div class="wb" style="--c:var(--warn)"><b>Обсяг</b><p>Контекст стискався двічі: після дизайну й під час здачі; тема та сама, втрат не помічено. Такий бриф (L, шість пунктів, QA двох сайтів, здача зі сторінкою) — на межі однієї сесії: наступного разу стільки ж або трохи менше; складання клітинки з інтерфейсу сюди вже не влізло б.</p></div>
+<div class="wb" style="--c:var(--ok)"><b>Effort</b><p>Не найвищий рівень. Глибина пішла на контракт (один перелік для фронту, сервера й моделі; м’яка перевірка видів; <code>spread</code> замість прибирання можливості) і на перевірку (подвійна дата й «розсипана» клітинка впіймані QA, виправлені й переглянуті очима). Код за контрактом рівнем нижче вийшов би так само.</p></div>
+</div>
+
+<p class="foot">python-labs · T471 · імена на знімках вигадані, стенди — з копій дев-баз; схеми умовні</p>
+</div>
+</body>
+</html>
