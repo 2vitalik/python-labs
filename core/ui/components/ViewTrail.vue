@@ -14,7 +14,8 @@ const KEY = MAC ? ['⌘Z', '⇧⌘Z'] : ['Ctrl+Z', 'Ctrl+Shift+Z']
 const forking = ref(false)  // the form «як новий вид»: a step's card opens it too
 
 function keys(e) {
-  if (e.key.toLowerCase() !== 'z' || !(MAC ? e.metaKey : e.ctrlKey) || e.altKey) return
+  const z = e.key.toLowerCase() === 'z' || (e.code === 'KeyZ' && !/^[a-z]$/i.test(e.key))  // «я» of a Ukrainian layout is that key
+  if (!z || !(MAC ? e.metaKey : e.ctrlKey) || e.altKey) return
   if (e.target.closest?.('input, textarea, select, [contenteditable]')) return  // a field undoes its own typing
   e.preventDefault()
   if (e.shiftKey) t.trail.redo()
