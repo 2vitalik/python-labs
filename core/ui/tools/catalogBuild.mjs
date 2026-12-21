@@ -24,9 +24,12 @@ export async function useSite(name) {
 }
 
 const label = (o) => [o.emoji, o.text].filter(Boolean).join(' ')
+// a composite's parts by their keys — as an own composite of the base has them (T473); a part that is a function has no key
+const keysOf = (cell) => Object.fromEntries(Object.entries(cell).map(([k, p]) => [k, Array.isArray(p) ? p.filter((x) => typeof x === 'string') : p])
+  .filter(([, p]) => (Array.isArray(p) ? p.length : typeof p === 'string')))
 const row = (c) => ({ key: c.key, ...(c.lab && { lab: true }), name: c.name, short: c.short, type: c.type, cat: c.cat, ...(c.fam && { fam: c.fam }),
   src: c.src, about: c.about, ...(c.options && { options: Object.fromEntries(Object.entries(c.options).map(([id, o]) => [id, label(o)])) }),
-  ...(c.edit && { edit: true }), ...(c.twin && { twin: c.twin }), ...(c.off && { off: c.off }) })
+  ...(c.edit && { edit: true }), ...(c.twin && { twin: c.twin }), ...(c.off && { off: c.off }), ...(c.cell && { cell: keysOf(c.cell) }) })
 
 // the rules of the catalog: each column named and explained, its header an icon and a word, one icon — one family
 export function faults(cols, all) {

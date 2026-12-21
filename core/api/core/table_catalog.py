@@ -33,7 +33,7 @@ def static() -> dict:
 async def catalog() -> dict:
     await ensure_fields()
     data = static()
-    return {**data, "cols": [*data["cols"], *await db_cols({c["key"]: c["name"] for c in data["cols"]})]}
+    return {**data, "cols": [*data["cols"], *await db_cols({c["key"]: c for c in data["cols"]})]}
 
 
 def cut(text: str, sep: str) -> list[str]:

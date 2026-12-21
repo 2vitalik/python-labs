@@ -445,6 +445,15 @@
         "no": "❌ ні",
         "ask": "❓ пограничне",
         "wait": "⏳ чекає"
+      },
+      "cell": {
+        "main": [
+          "lab.answer",
+          "lab"
+        ],
+        "sub": "lab.last",
+        "mark": "lab.review",
+        "link": "gh"
       }
     },
     {

@@ -1,14 +1,20 @@
 <script setup>
+import { nextTick, ref, watch } from 'vue'
+
 import IconChevron from './IconChevron.vue'
 import Pop from './Pop.vue'
 
 // the type of one's own column (T240, T470 §5): a word on a button, the list in a small panel. `open` is the form's: its Esc
-// shuts the list first. Locked — the column has values: grey, and `why` says so
+// shuts the list first; shut, the list hands the focus back to the button — the next Esc is the form's still. Locked — the
+// column has values: grey, and `why` says so
 const type = defineModel({ type: String, required: true })
 const open = defineModel('open', { type: Boolean, default: false })
 defineProps({ locked: Boolean, why: String })
+const btn = ref()
+watch(open, (on) => !on && nextTick(() => btn.value?.focus()))
 const TYPES = { bool: ['галочка з датою', 'так / ні, і коли поставлено'], select: ['вибір', 'один варіант зі списку'], multi: ['кілька', 'кілька варіантів зі списку'],
-                number: ['число', 'у підсумках — сума'], text: ['текст', 'нотатка'], date: ['дата', 'день'], link: ['посилання', 'адреса http(s)://…'] }
+                number: ['число', 'у підсумках — сума'], text: ['текст', 'нотатка'], date: ['дата', 'день'], link: ['посилання', 'адреса http(s)://…'],
+                look: ['складена', 'кілька колонок в одній клітинці'] }
 const pick = (k) => {
   type.value = k
   open.value = false
@@ -19,7 +25,7 @@ const pick = (k) => {
   <span :title="locked ? why : null">
     <Pop v-model="open" width="17rem">
       <template #trigger="{ toggle }">
-        <button type="button" class="btn btn-sm btn-outline-secondary ft" :disabled="locked" :aria-expanded="open" @click="toggle">
+        <button ref="btn" type="button" class="btn btn-sm btn-outline-secondary ft" :disabled="locked" :aria-expanded="open" @click="toggle">
           {{ TYPES[type]?.[0] || type }} <IconChevron :size="10" /></button>
       </template>
       <button v-for="([word, hint], k) in TYPES" :key="k" type="button" class="ft-opt" :class="{ on: type === k }" @click="pick(k)">{{ word }} <span>{{ hint }}</span></button>

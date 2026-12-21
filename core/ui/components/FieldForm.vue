@@ -6,7 +6,9 @@ import { vHint } from '../hint.js'
 import { parseOption } from '../polls.js'
 import { iconTaken } from '../tableCatalog.js'
 import { useTable } from '../tableCtx.js'
-import DelButton from './DelButton.vue'
+import { draft, toCell, toForm } from '../tableLook.js'
+import FieldCell from './FieldCell.vue'
+import FieldDel from './FieldDel.vue'
 import FieldMore from './FieldMore.vue'
 import FieldType from './FieldType.vue'
 import Icon from './Icon.vue'
@@ -15,8 +17,8 @@ import SetupOptions from './SetupOptions.vue'
 
 // a column of one's own (T240, T315 §3, T470 §5), made or changed in place and no bigger than what it edits: the icon, the
 // name and the type on one line — an icon another column wears is said under it, saving goes on — what it is on, a choice's
-// answers in rows (SetupOptions), its about and where it stands (FieldMore). A field with values keeps its type and what it
-// is on: they stay grey and say why. Esc goes back to the catalog, not out of the panel
+// answers in rows (SetupOptions), a composite's parts (FieldCell), its about and where it stands (FieldMore). A field with
+// values keeps its type and what it is on: they stay grey and say why. Esc goes back to the catalog, not out of the panel
 const props = defineProps({ field: { type: Object, required: true }, locked: Boolean })
 const emit = defineEmits(['saved', 'deleted', 'close'])
 const SCOPES = [['student', 'на студента'], ['lab', 'на кожну лабу']]
@@ -25,8 +27,13 @@ const t = useTable()
 const f = props.field
 const form = reactive({ title: f.title || '', emoji: f.emoji || '', type: f.type || 'bool', scope: f.scope || 'student', about: f.about || '', watch: f.watch || '',
                         spread: f.key ? f.spread ?? true : false,  // a new one stands only in the view it is added to
-                        options: (f.options || []).map((o) => ({ ...o, line: [o.emoji, o.text].filter(Boolean).join(' ') })) })
+                        options: (f.options || []).map((o) => ({ ...o, line: [o.emoji, o.text].filter(Boolean).join(' ') })), cell: toForm(f.cell) })
 const typing = ref(false)
+const picking = ref('')  // the part of a composite whose column is being picked
+const look = () => form.type === 'look'
+// what saving waits for: a name; a composite — a big value whose column the table has
+const lacks = computed(() => (!form.title.trim() ? 'Назви колонку'
+  : look() && !draft(form, t?.byKey || {}, t?.state.lab).parts.main ? 'Складеній клітинці потрібне велике значення — колонка, що є в таблиці' : ''))
 const busy = ref(false)
 const error = ref('')
 const name = ref()
@@ -42,19 +49,20 @@ async function run(work) {
 const save = () => run(async () => {
   const options = choice() ? form.options.map((o) => ({ id: o.id, color: o.color, ...parseOption(o.line) })) : []
   const watching = form.type === 'bool' && form.scope === 'student'
-  const data = { title: form.title, emoji: form.emoji, type: form.type, scope: form.scope, options, about: form.about, watch: watching ? form.watch : '', spread: form.spread }
+  const data = { title: form.title, emoji: form.emoji, type: form.type, scope: form.scope, options, about: form.about, watch: watching ? form.watch : '', spread: form.spread,
+                 cell: look() ? toCell(form.cell) : null }
   emit('saved', await (f.key ? putField(f.key, data) : postField(data)))
 })
 const drop = () => run(async () => {
   await deleteField(f.key)
   emit('deleted')
 })
-const esc = () => (typing.value ? (typing.value = false) : emit('close'))
+const esc = () => (typing.value ? (typing.value = false) : picking.value ? (picking.value = '') : emit('close'))
 onMounted(() => name.value?.focus({ preventScroll: true }))
 </script>
 
 <template>
-  <form class="ff editing" :class="{ new: !f.key }" @submit.prevent="save" @keydown.esc.stop="esc">
+  <form class="ff editing" :class="{ new: !f.key }" tabindex="-1" @submit.prevent="save" @keydown.esc.stop="esc">
     <div class="d-flex align-items-center gap-1">
       <input v-model="form.emoji" v-hint="'Значок — у заголовку колонки, над назвою'" class="form-control form-control-sm ff-emoji" placeholder="✨" aria-label="Значок">
       <input ref="name" v-model="form.title" class="form-control form-control-sm" placeholder="Назва колонки" aria-label="Назва" required>
@@ -65,18 +73,19 @@ onMounted(() => name.value?.focus({ preventScroll: true }))
       <button v-for="[v, w] in SCOPES" :key="v" type="button" :class="{ on: form.scope === v }" :disabled="locked" @click="form.scope = v">{{ w }}</button>
     </div>
     <SetupOptions v-if="choice()" :options="form.options" class="mt-2" />
+    <FieldCell v-if="look()" v-model:open="picking" :form="form" :self="f.key" class="mt-2" />
     <FieldMore :form="form" class="mt-2" />
     <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-      <button type="submit" class="btn btn-sm btn-success" :disabled="busy || !form.title.trim()">Зберегти</button>
+      <button type="submit" class="btn btn-sm btn-success" :disabled="busy || !!lacks" :title="lacks || null">Зберегти</button>
       <button type="button" class="btn btn-sm btn-outline-secondary" @click="emit('close')">Скасувати</button>
-      <DelButton v-if="f.key" class="ms-auto" title="Видалити колонку з усіма значеннями" :what="`поле «${f.title}»`" note="значення всіх студентів зникнуть" @yes="drop" />
+      <FieldDel v-if="f.key" :field="f" class="ms-auto" @yes="drop" />
       <div v-if="error" class="w-100 small text-danger">{{ error }}</div>
     </div>
   </form>
 </template>
 
 <style scoped>
-.ff { padding: .5rem .55rem; }
+.ff { padding: .5rem .55rem; outline: none; }  /* a click on its bare ground keeps the focus in it: Esc is the form's still */
 .ff-emoji { flex: 0 0 2.4rem; padding-inline: .2rem; text-align: center; }
 .ff-taken { display: flex; align-items: center; gap: .3rem; padding-top: .25rem; color: var(--bs-warning-text-emphasis); font-size: .76rem; }
 .ff-scope { display: inline-flex; overflow: hidden; border: 1px solid var(--bs-border-color); border-radius: .35rem; font-size: .78rem; }

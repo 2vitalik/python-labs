@@ -40,6 +40,7 @@ function told(c, row) {
   const v = c.get(row)
   return picks(c) ? answers(v).map((id) => optionLabel(option(c, id))).join(', ') : c.type === 'date' ? fullDate(v) : c.type === 'bool' ? 'так' : String(v)
 }
+const plus = (n) => `+${n < 10 ? Math.round(n * 10) / 10 : Math.round(n)}`  // a small sign: tenths only under ten (+0.4, +328)
 function look(col, row) {
   const p = col.parts
   const has = (x) => !!x && hasValue(valueOf(x, row))
@@ -50,7 +51,7 @@ function look(col, row) {
   const link = has(p.link) ? said(p.link, row).link || String(valueOf(p.link, row)) : ''
   const parts = [...new Set([...(p.main || []), p.sub, p.late, p.tone, p.mark, p.link])].filter((x) => typeof x === 'object' && has(x))
   return { look: true, text: main ? said(main, row).text : '·', cls: main ? 'some' : 'none', num: main?.type === 'number',
-    sub: sub && !sub.at ? sub.text : '', subAt: sub?.at || '', late: late > 0 ? `+${late}` : '', tone: tone || '',
+    sub: sub && !sub.at ? sub.text : '', subAt: sub?.at || '', late: late > 0 ? plus(late) : '', tone: tone || '',
     mark: has(p.mark) ? said(p.mark, row).text : '', link, linkIcon: p.link?.icon || '🔗',
     title: [col.title, ...parts.map((c) => `${c.name}: ${told(c, row)}`)].join('\n') }
 }

@@ -3,7 +3,8 @@ import { lab } from './tableColsLab.js'
 import { fields, siteCols } from './tableColsOwn.js'
 import { polls } from './tableColsPoll.js'
 import { col, profile, repo } from './tableColsProfile.js'
-import { abs, index } from './tableViews.js'
+import { compose } from './tableLook.js'
+import { index } from './tableViews.js'
 
 // the columns of /table (T240, T315 §3, T470): where a row's facts come from and how they read; the page picks and orders them.
 // The shape of a column — tableColsProfile.js; the catalog the server reads is built from these (core/ui/tools/catalog.mjs)
@@ -25,12 +26,6 @@ export function words(short) {
   return rest.length && !/[\p{L}\p{N}]/u.test(head) ? { icon: head, word: rest.join(' ') } : { icon: '', word: String(short ?? '') }
 }
 
-// a composite cell's parts (§4): keys to columns, a lab's said of the column's own lab; a key with no column drops out
-function parts(cell, n, byKey) {
-  const one = (p) => (typeof p === 'function' ? p : byKey[abs(p, n)])
-  return Object.fromEntries(Object.entries(cell).map(([k, p]) => [k, Array.isArray(p) ? p.map(one).filter(Boolean) : one(p)])
-    .filter(([, p]) => (Array.isArray(p) ? p.length : p)))
-}
 const later = (a, b) => !!a && !!b && new Date(a) > new Date(b)
 // an own checkmark that watches a date (§5): set, and the date is newer than the mark — and a column of its own, to filter by
 function watch(c, w) {
@@ -40,16 +35,18 @@ function watch(c, w) {
     `Після позначки зʼявилось нове: дата в колонці „${w.name}“ пізніша за галочку`, { fam: c.fam, src: 'auto' })
 }
 
-// what columns() adds once all are made (T470 §1): the header's icon and word, a composite cell's parts, an own column's
-// stamp { at, by } (row.stamps by the cell's name, as row.fields), «є нове» of an own checkmark that watches a date
+// what columns() adds once all are made (T470 §1): the header's icon and word, an own column's stamp { at, by } (row.stamps
+// by the cell's name, as row.fields), «є нове» of an own checkmark that watches a date; then, all of them there, a composite
+// cell's parts (tableLook.js)
 export function finish(cols) {
-  const out = cols.map((c) => ({ src: 'auto', ...c, ...(c.own ? { stamp: (r) => r.stamps?.[c.key.slice(2)] || null } : {}) }))
-  const byKey = index(out)
-  return out.flatMap((c) => {
-    if (c.cell) c.parts = parts(c.cell, c.lab, byKey)
-    const w = c.own && c.type === 'bool' && !c.lab && byKey[c.field.watch]
+  const made = cols.map((c) => ({ src: 'auto', ...c, ...(c.own ? { stamp: (r) => r.stamps?.[c.key.slice(2)] || null } : {}) }))
+  const first = index(made)
+  const out = made.flatMap((c) => {
+    const w = c.own && c.type === 'bool' && !c.lab && first[c.field.watch]
     return w ? [c, watch(c, w)] : [c]
-  }).map((c) => Object.assign(c, words(c.short)))
+  })
+  const byKey = index(out)
+  return out.map((c) => Object.assign(c.cell ? compose(c, byKey) : c, words(c.short)))
 }
 
 // the lab a view speaks of when it does not say: the one whose deadline is nearest to now

@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from core.config import settings
 from core.deps import editor_user
+from core.field_cell import part_of
 from core.field_value import clean_value
 from core.fields import FieldIn, clean, free_key, slugify
 from core.models.field import Field, FieldValue
@@ -27,6 +28,11 @@ class OrderIn(BaseModel):
     keys: list[str]
 
 
+def looks(own: str, fields: list[Field]) -> set[str]:
+    """The fields a composite may not be made of: itself and the other composites (T473)."""
+    return {own, *(f.key for f in fields if f.type == "look")}
+
+
 async def get_field(key: str) -> Field:
     f = await Field.find_one(Field.key == key)
     if not f:
@@ -45,7 +51,8 @@ async def create_field(data: FieldIn, user: User = Depends(editor_user)):
     they are added to unless said `spread`."""
     fields = await Field.find_all().to_list()
     key = free_key(slugify(data.title), {f.key for f in fields}, "pole")
-    f = await Field(key=key, **clean(data), order=max((x.order for x in fields), default=-1) + 1, by=user.email).insert()
+    made = clean(data, banned=looks(key, fields))
+    f = await Field(key=key, **made, order=max((x.order for x in fields), default=-1) + 1, by=user.email).insert()
     await record_new(f, user.email)
     return f.api()
 
@@ -53,7 +60,10 @@ async def create_field(data: FieldIn, user: User = Depends(editor_user)):
 @router.put("/fields/{key}")
 async def update_field(key: str, data: FieldIn, user: User = Depends(editor_user)):
     f = await get_field(key)
-    fields = clean(data, f)
+    all_ = await Field.find_all().to_list() if data.type == "look" else []
+    if f.type != "look" and (used := part_of(key, all_)):
+        raise HTTPException(422, f"«{f.title}» — частина складених: {', '.join(used)}; складеною її не зробити")
+    fields = clean(data, f, looks(key, all_))
     if any(fields[k] != getattr(f, k) for k in FROZEN) and await FieldValue.find(FieldValue.field == key).count():
         raise HTTPException(409, "У полі вже є значення — тип і «на що» не змінити; створи нове поле")
     await record(f, fields, user.email)
@@ -89,6 +99,8 @@ async def put_value(nick: str, key: str, data: ValueIn, user: User = Depends(edi
     if not u:
         raise HTTPException(404)
     f = await get_field(key)
+    if f.type == "look":
+        raise HTTPException(422, f"«{f.title}» — складена клітинка: своїх значень не має")
     lab = data.lab if f.scope == "lab" else 0
     if f.scope == "lab" and not 1 <= lab <= settings.labs:
         raise HTTPException(422, f"Поле «{f.title}» — на лабу: якої лаби значення?")

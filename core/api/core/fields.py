@@ -4,7 +4,8 @@ import re
 from fastapi import HTTPException
 from pydantic import BaseModel
 
-from core.models.field import COLORS, Field, Option, Scope, Type
+from core.field_cell import cell_of
+from core.models.field import COLORS, Cell, Field, Option, Scope, Type
 from core.table_catalog import watchable
 
 TRANSLIT = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяыэёъ", ["a", "b", "v", "h", "g", "d", "e", "ie", "zh", "z", "y", "i", "i", "i", "k", "l", "m",
@@ -29,6 +30,7 @@ class FieldIn(BaseModel):
     about: str = ""
     watch: str = ""
     spread: bool | None = None  # a new field: None — only where it is added
+    cell: Cell | None = None  # a `look`: what its cell is made of (field_cell.py)
 
 
 def slugify(text: str) -> str:
@@ -63,8 +65,8 @@ def clean_options(data: list[OptionIn]) -> list[Option]:
     return options
 
 
-def clean(data: FieldIn, now: Field | None = None) -> dict:
-    """A new field's own; a change to `now` — of LATER only those sent."""
+def clean(data: FieldIn, now: Field | None = None, banned: frozenset[str] | set[str] = frozenset()) -> dict:
+    """A new field's own; a change to `now` — of LATER only those sent. `banned` — what a composite may not be made of."""
     title, about = " ".join(data.title.split()), " ".join(data.about.split())
     if not title:
         raise HTTPException(422, "Назви поле")
@@ -74,7 +76,7 @@ def clean(data: FieldIn, now: Field | None = None) -> dict:
     if data.type in ("select", "multi") and not options:
         raise HTTPException(422, "Селекту потрібен хоча б один варіант")
     out = {"title": title, "emoji": data.emoji.strip(), "type": data.type, "options": options, "scope": data.scope, "about": about,
-           "watch": data.watch.strip(), "spread": bool(data.spread)}
+           "watch": data.watch.strip(), "spread": bool(data.spread), "cell": cell_of(data.type, data.cell, data.scope, now, banned)}
     if now:
         out = {k: v for k, v in out.items() if k not in LATER or (k in data.model_fields_set and getattr(data, k) is not None)}
     was = now.watch if now else ""
