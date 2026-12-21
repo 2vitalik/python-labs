@@ -4,13 +4,15 @@ import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useTable } from '../tableCtx.js'
 
 // by a header just clicked while the table stands in groups (T460 §4): the order is inside the groups — and the way to
-// have everyone in one list. It floats, moves nothing, and goes by itself; the mouse over it keeps it
+// have everyone in one list. It floats under the whole head — the line of totals stays free to click — moves nothing, and
+// goes by itself; the mouse over it keeps it
 const props = defineProps({ anchor: { type: Object, required: true } })
 const emit = defineEmits(['close'])
 const t = useTable()
 const at = computed(() => {
   const r = props.anchor.getBoundingClientRect()
-  return { top: `${r.bottom + 6}px`, left: `${Math.max(8, Math.min(r.left, innerWidth - 340))}px` }
+  const head = props.anchor.closest('thead').getBoundingClientRect()
+  return { top: `${head.bottom + 6}px`, left: `${Math.max(8, Math.min(r.left, innerWidth - 340))}px` }
 })
 let timer = 0
 const wait = () => (timer = setTimeout(() => emit('close'), 7000))
