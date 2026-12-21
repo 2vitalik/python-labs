@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T474** · тікетів: 473 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T475** · тікетів: 474 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -481,3 +481,4 @@
 | platform | [T471](platform/.t/T471--table-columns/plan.md) | ⚙️ | table-columns | Звід: колонки — назви, описи, каталог, складені клітинки, галочка з датою (сесія B плану T453) — план | 🟢 ⬜ |
 | platform | [T472](platform/.t/T472-Q--table-cols-choices.md) | ❓ | table-cols-choices | Колонки Зводу — вибори після сесії B | 🟢 ⬜ |
 | platform | [T473](platform/.t/T473--cell-builder/plan.md) | ⚙️ | cell-builder | Звід: скласти клітинку з інтерфейсу — конструктор у формі своєї колонки (T472 Q5b) — план | 🟢 ⬜ |
+| platform | [T474](platform/.t/T474--bricks/plan.md) | ⚙️ | bricks | Цеглинки видів — посилання, бібліотека, стартовий набір — план | 🟢 ⬜ |
