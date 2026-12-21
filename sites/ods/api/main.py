@@ -1,4 +1,5 @@
 import table_seed  # noqa: F401 — the site's views of /table
+import student_facts  # noqa: F401 — Telegram, the way of the defence and «lost» on a student's row
 from core.app import create_app
 from db import MODELS
 from routes import content, intake, lab_files, lab_gates, lab_live, lab_loose, lab_pages, lab_review, lab_run, lab_start, lab_stats, labs, lecture_changes, media, student_variants  # noqa: F401 — student_variants: lab cards on a student's row

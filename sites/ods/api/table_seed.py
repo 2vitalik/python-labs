@@ -16,3 +16,18 @@ views_seed.LAB_COLS |= {0: f"{VARIANT},{MARKS}"}
 views_seed.DUE = False  # «Дедлайн N» judges by repositories: here it would call a student with every answer right late
 views_seed.LAB_ABOUT |= {0: "Лаба: картка кожного студента, рядок відповідей і спроби, ноутбук і його файл, "
                                   "підказка за правилами, захист і зірочки, бали; подовження й відповіді опитувань."}
+
+# «ODS: здачі й відео» in the folder «Кінець семестру» (T455): per lab what came, how and how late, the recording, the defence
+END = "Кінець семестру"
+HANDINS = ",".join(f"lab{n}.ok,lab{n}.via,lab{n}.late_days,lab{n}.video,lab{n}.defended,lab{n}.points" for n in range(1, settings.labs + 1))
+_seeds = views_seed.seeds
+
+
+def seeds(labs: list[int]) -> list[dict]:
+    return [*_seeds(labs), {"slug": "ods-handins", "title": "ODS: здачі й відео", "emoji": "🎬", "folder": END,
+                            "about": "Кінець семестру: хто загубився, шлях захисту, переслане з Telegram; по кожній лабі — відповіді, "
+                                     "як здано, на скільки днів пізніше, запис, прийнятий захист і бали.",
+                            "query": {"cols": f"fio,lost,way,fw.n,fw.last,fw.open,{HANDINS}", "group": "group"}}]
+
+
+views_seed.seeds = seeds  # ensure_seeds() and forget_seed() read it by name
