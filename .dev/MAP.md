@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T472** · тікетів: 471 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T473** · тікетів: 472 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -479,3 +479,4 @@
 | platform | [T469](platform/.t/T469--table-v3-tail/plan.md) | ⚙️ | table-v3-tail | Хвіст «Зводу» v3 — ↷ після чипа в браузері, три дрібні вади — план | 🟢 ⬜ |
 | platform | [T470](platform/.t/T470-P--table-cols-design.md) | 💡 | table-cols-design | Звід: колонки — каталог з описами, складена клітинка, галочка з датою — дизайн і контракт | 🟢 ⬜ |
 | platform | [T471](platform/.t/T471--table-columns/plan.md) | ⚙️ | table-columns | Звід: колонки — назви, описи, каталог, складені клітинки, галочка з датою (сесія B плану T453) — план | 🟢 ⬜ |
+| platform | [T472](platform/.t/T472-Q--table-cols-choices.md) | ❓ | table-cols-choices | Колонки Зводу — вибори після сесії B | 🟢 ⬜ |
