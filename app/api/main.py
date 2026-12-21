@@ -1,5 +1,6 @@
 from fastapi.staticfiles import StaticFiles
 
+import check_row  # noqa: F401 — the free checks of report and code in the teacher's /table rows (T456)
 import game_days
 import lesson_defenses  # noqa: F401 — defenses as parts of a lesson's day
 import table_seed  # noqa: F401 — the site's views of /table
