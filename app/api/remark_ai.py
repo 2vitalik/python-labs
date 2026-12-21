@@ -4,7 +4,7 @@ No key or AI_REMARKS=off — nothing is asked: the first guess by words (remark_
 import logging
 
 import defense_vocab as V
-from ai.client import AskError, ask
+from core.ai_client import AskError, ask
 from core.config import settings
 from core.models.history import record
 from models.defense import Remark

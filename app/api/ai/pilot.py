@@ -10,7 +10,9 @@ import sys
 import time
 from pathlib import Path
 
-from ai import client, cost, outline, prompt, schema, source
+from ai import outline, prompt, schema, source
+from core import ai_client as client
+from core import ai_cost as cost
 from core.config import settings
 from db import init_db
 

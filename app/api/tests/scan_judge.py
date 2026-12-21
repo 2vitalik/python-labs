@@ -9,7 +9,7 @@ from argparse import Namespace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ai import client
+from core import ai_client as client
 from scan import judge
 from scan.rules import DOUBT, LLM
 

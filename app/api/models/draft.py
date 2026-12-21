@@ -50,7 +50,7 @@ class Draft(Document):
     model: str = ""
     calls: list[dict] = []  # every call to the model: {step, model, usage, cost, error, seconds, size} — ai/call.py
     usage: dict = {}  # the API's tokens, the calls summed; an error with a paid answer (a refusal) keeps them too
-    cost: float = 0  # USD, ai/cost.py — the calls summed
+    cost: float = 0  # USD, core/ai_cost.py — the calls summed
     items: list[dict] = []  # proposals: ai/normalize.py
     error: str = ""  # the first call failed: the student's line; such a request is not counted in the limits
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

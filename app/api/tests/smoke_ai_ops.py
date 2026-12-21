@@ -25,7 +25,8 @@ subprocess.run(["uv", "run", "python", "catalog_io.py", "import"], check=True, c
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from ai import client, context, normalize  # noqa: E402
+from ai import context, normalize  # noqa: E402
+from core import ai_client as client  # noqa: E402
 from core.config import settings  # noqa: E402
 settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 

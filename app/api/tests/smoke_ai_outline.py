@@ -32,7 +32,8 @@ import httpx2  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from ai import client, counts, limits, outline, pilot, prompt, source  # noqa: E402
+from ai import counts, limits, outline, pilot, prompt, source  # noqa: E402
+from core import ai_client as client  # noqa: E402
 from core.config import settings  # noqa: E402
 settings.game_insides = "students"  # the lock is smoke_insides's to check (T407): here a student has the game whole
 

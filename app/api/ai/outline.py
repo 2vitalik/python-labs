@@ -5,8 +5,9 @@ outline.md is the model's instruction; approved() is what step 2 gets."""
 import re
 from pathlib import Path
 
-from ai import quote, sections
+from ai import sections
 from ai.schema import S, arr, enum, obj
+from core import ai_quote as quote
 from models.draft import SKIPS
 
 KINDS = ("contradiction", "same", "unclear", "missing")  # also the order the student reads them in

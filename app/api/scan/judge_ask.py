@@ -2,7 +2,8 @@
 import time
 from pathlib import Path
 
-from ai import client, cost
+from core import ai_client as client
+from core import ai_cost as cost
 from scan.judge_code import MAX, code
 from scan.judge_prompt import asked, check, message, schema, system
 

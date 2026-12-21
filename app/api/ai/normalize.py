@@ -11,9 +11,9 @@ from ai.op_names import alias
 from ai.ops import ops
 from ai.out import Out, quote, text
 from ai.parts import entity, level
-from ai.quote import found
 from ai.rules import rule
 from ai.windows import windows
+from core.ai_quote import found
 from models.vocab import FIELD
 from parts_clean import kind_fields
 from zones import kind_of

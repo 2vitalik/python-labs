@@ -6,8 +6,10 @@ import time
 
 from fastapi import BackgroundTasks
 
-from ai import client, cost, counts, schema
+from ai import counts, schema
 from bot import ai_alerts
+from core import ai_client as client
+from core import ai_cost as cost
 from core.config import settings
 from core.models.user import User
 from models.draft import Draft
