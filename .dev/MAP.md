@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T467** · тікетів: 466 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T468** · тікетів: 467 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -472,5 +472,6 @@
 | platform | [T462](platform/.t/T462-P--view-bricks.md) | 💡 | view-bricks | «Цеглинки» видів — модель і контракт для сесії C | 🟢 ⬜ |
 | platform | [T463](platform/.t/T463-Q--table-v3-choices.md) | ❓ | table-v3-choices | Звід v3 — вибори після сесії A | 🟢 ⬜ |
 | ods | [T464](ods/.t/T464--labs-guests/plan.md) | ⚙️ | labs-guests | ODS: лаби без входу — умови й завдання видно гостю (перевіряльник курсу) — план | 🟢 ⬜ |
-| grading | [T465](grading/.t/T465-Q--later-deadline-choices.md) | ❓ | later-deadline-choices | Діючий строк — вибори після виправлення | 🟢 ⬜ |
-| ods | [T466](ods/.t/T466-Q--ods-facts-choices.md) | ❓ | ods-facts-choices | ODS: факти у «Зводі» й перенос із Telegram — вибори після сесії E | 🟢 ⬜ |
+| grading | [T465](grading/.t/T465-Q--later-deadline-choices.md) | ❓ | later-deadline-choices | Діючий строк — вибори після виправлення | 🔴 ⬜ |
+| ods | [T466](ods/.t/T466-Q--ods-facts-choices.md) | ❓ | ods-facts-choices | ODS: факти у «Зводі» й перенос із Telegram — вибори після сесії E | 🔴 ⬜ |
+| journal | [T467](journal/.t/T467-Q--python-facts-choices.md) | ❓ | python-facts-choices | Факти python у «Зводі» — вибори сесії D | 🟢 ⬜ |
