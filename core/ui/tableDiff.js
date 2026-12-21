@@ -13,7 +13,8 @@ function reader(all, lab) {
   const mark = (id) => col(id)?.short || id
   return {
     mark,
-    name: (id) => (col(id) && col(id).short !== col(id).name ? `${mark(id)} ${col(id).name}` : col(id)?.name || id),
+    // the sign before the name: a column of the catalog says its `icon` (T470 §1), a bare one — its short while that is not the name
+    name: (id) => [col(id)?.icon ?? (col(id)?.short !== col(id)?.name ? col(id)?.short : ''), col(id)?.name || id].filter(Boolean).join(' '),
     filter: (id, spec) => (col(id) ? `${mark(id)} ${filterText(col(id), spec)}` : `${id} ${spec}`),
     path: (ids) => ids.map(mark).join(' › '),
     sort: (list) => list.map((s) => `${mark(sortOf(s).id)} ${arrow(s)}`).join(', '),

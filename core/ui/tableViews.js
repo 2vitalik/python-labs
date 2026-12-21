@@ -34,13 +34,14 @@ export const index = (cols) => Object.fromEntries(cols.map((c) => [c.key, c]))
 // the column an id names now, wearing that id: the page sorts, filters and hides by it
 export const colOf = (id, byKey, lab) => (byKey[abs(id, lab)] ? { ...byKey[abs(id, lab)], id } : undefined)
 
-// a family grows on its own: polls:lab1 — polls tagged lab1 · fields:lab1 — own fields on lab 1 · fields: — on students
+// a family grows on its own: polls:lab1 — polls tagged lab1 · fields:lab1 — own fields on lab 1 · fields: — on students;
+// of the own fields only those said to stand «у всіх видах» (`spread`, T470 §5): a new one shows where it was added
 function open(id, cols, lab) {
   const a = abs(id, lab)
   if (a.startsWith('polls:')) return cols.filter((c) => c.poll && (!a.slice(6) || c.tags.some((t) => normTag(t) === a.slice(6)))).map((c) => c.key)
   if (!a.startsWith('fields:')) return [id]
   const n = Number(a.slice(7).replace(/\D/g, '')) || 0
-  return cols.filter((c) => c.own && (c.lab || 0) === n).map((c) => (a === id ? c.key : rel(c.key, n)))
+  return cols.filter((c) => c.own && c.field?.spread !== false && (c.lab || 0) === n).map((c) => (a === id ? c.key : rel(c.key, n)))
 }
 // the columns a state shows, families opened, each once
 export function shown(state, cols) {

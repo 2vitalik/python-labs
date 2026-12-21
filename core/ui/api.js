@@ -58,7 +58,7 @@ export const deleteDeadline = (id) => request(`/api/labs/deadlines/${id}`, 'DELE
 export const getStudentLabs = (nick) => request(`/api/students/${nick}/labs`)
 export const putStudentLab = (nick, n, data) => request(`/api/students/${nick}/labs/${n}`, 'PUT', data)
 export const getLabReview = (nick, n) => request(`/api/students/${nick}/labs/${n}/review`)
-export const getTable = () => request('/api/table')
+export const getTable = (test = false) => request(`/api/table${test ? '?test=1' : ''}`)  // test — with the invented students too
 export const postField = (data) => request('/api/fields', 'POST', data)
 export const putField = (key, data) => request(`/api/fields/${key}`, 'PUT', data)
 export const deleteField = (key) => request(`/api/fields/${key}`, 'DELETE')

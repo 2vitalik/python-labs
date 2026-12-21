@@ -30,6 +30,7 @@ export const site = {
   },
   table: {
     cols: [],  // /table (T240), the site's own columns: { key, type, title, short, get: (row) => …, link?: (row) => url }; `group` — the band above, default students.page; `fam` — like columns share a line of the catalog
+    cats: null,  // the sections of the column catalog in the site's order (T470 §1): ['Профіль', 'Лаба', …]; null — the platform's
     emojiPanel: null,  // a picker for a view's icon: a component with props `icon`, `hint` and the event `pick`; null — a small palette
   },
 }

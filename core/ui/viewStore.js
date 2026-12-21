@@ -1,6 +1,7 @@
 import { reactive } from 'vue'
 
 import * as api from './api.js'
+import { load as recall } from './local.js'
 import { dropLocal, localDrafts } from './viewDrafts.js'
 
 // what /table and its library of views share (T315 §7–§8): the table's payload — rows, columns' sources, views, the teacher's
@@ -8,10 +9,11 @@ import { dropLocal, localDrafts } from './viewDrafts.js'
 // the person's last step where its look is not the saved one; `recent` — their latest looks over all views (T460 §5)
 export const store = reactive({ data: null, error: '', versions: null, drafts: {}, recent: [] })
 export const DRAFTS = 'Чернетки'  // the folder new views and copies fall into when their source has none (T460 §6)
+export const TESTS = 'table-test'  // remembered by the browser: '1' — the invented students stand among the rows (T470 §5)
 
 export async function load() {
   try {
-    const [data, mine] = await Promise.all([api.getTable(), api.getMySteps().catch(() => ({ drafts: {}, recent: [] }))])
+    const [data, mine] = await Promise.all([api.getTable(recall(TESTS) === '1'), api.getMySteps().catch(() => ({ drafts: {}, recent: [] }))])
     Object.assign(store, { drafts: mine.drafts, recent: mine.recent, data, error: '' })
     handOver()
   } catch (e) {
