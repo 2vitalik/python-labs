@@ -15,7 +15,7 @@ const side = ref({})  // which way the panel hangs so that it stays inside the w
 const lift = ref('')
 
 const outside = (e) => !root.value?.contains(e.target) && (open.value = false)
-const esc = (e) => e.key === 'Escape' && (open.value = false)
+const esc = (e) => e.key === 'Escape' && !panel.value?.querySelector('.pop-panel') && (open.value = false)  // a panel open inside closes first
 function listen(on) {
   const f = on ? 'addEventListener' : 'removeEventListener'
   document[f]('mousedown', outside)
