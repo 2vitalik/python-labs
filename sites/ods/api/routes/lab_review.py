@@ -1,11 +1,12 @@
 """The teacher's side of a lab (T200, T354 §5): the table of the stream, one student's work for review, the marks;
 a card freed, pinned or passed to another student (T375: the cards are the teacher's to pin)."""
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from core.deps import admin_user
+from core.labs import naive
 from core.models.history import record
 from core.models.user import User
 from lab_claim import DEMO, may_demo, shelve, spread
@@ -23,6 +24,7 @@ class MarkIn(BaseModel):
     points: int | None = None
     note: str = ""
     defended: str = ""
+    defended_at: date | None = None
     stars: int | None = None
     student: str = ""
 
@@ -66,7 +68,7 @@ async def mark(lab: int, vid: str, data: MarkIn, user: User = Depends(admin_user
         raise HTTPException(422, "Захист — record або live")
     if data.stars is not None and not 0 <= data.stars <= 4:
         raise HTTPException(422, "Зірочок — від 0 до 4")
-    fields = {k: getattr(data, k) for k in ("points", "defended", "stars") if k in sent}
+    fields = {k: getattr(data, k) for k in ("points", "defended", "stars") if k in sent} | defended_on(v, data, sent)
     if "note" in sent:
         fields["note"] = data.note.strip()
     if "student" in sent and (email := data.student.strip()) != v.student:
@@ -75,6 +77,17 @@ async def mark(lab: int, vid: str, data: MarkIn, user: User = Depends(admin_user
     if fields.get("student") and v.group != DEMO:  # the demo is taken lab by lab
         await spread(v, await User.find_one(User.email == v.student), user.email)
     return v.row()
+
+
+def defended_on(v: LabVariant, data: MarkIn, sent: set) -> dict:
+    """The day of the defence: today when it is first accepted, the teacher's day when given, none once taken back."""
+    if not {"defended", "defended_at"} & sent:
+        return {}
+    if not (data.defended if "defended" in sent else v.defended):
+        return {"defended_at": None}
+    if "defended_at" in sent and data.defended_at:
+        return {"defended_at": naive(datetime.combine(data.defended_at, time(12), timezone.utc))}  # midday: the same day in Kyiv
+    return {} if v.defended_at else {"defended_at": naive(datetime.now(timezone.utc))}
 
 
 async def passed(v: LabVariant, email: str) -> dict:

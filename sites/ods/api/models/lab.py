@@ -8,7 +8,7 @@ from labs_grade import grade
 
 # a card as nobody worked on it: freed by the teacher or the demo taken over (history keeps what was)
 FRESH = {"line": "", "values": {}, "verdict": {}, "notebook": "", "attempts": 0, "checked_at": None, "points": None, "note": "",
-         "way": "", "video": "", "defended": "", "stars": None, "files": 0, "file": {}, "facts": {}, "live": {}, "live_at": None}
+         "way": "", "video": "", "defended": "", "defended_at": None, "stars": None, "files": 0, "file": {}, "facts": {}, "live": {}, "live_at": None}
 
 
 class LabVariant(Document):
@@ -35,6 +35,7 @@ class LabVariant(Document):
     way: str = ""  # how the student means to defend: none · record · live
     video: str = ""  # a link to the recording
     defended: str = ""  # the defence the teacher accepted: record · live
+    defended_at: datetime | None = None  # when: the day the teacher first set `defended`, the teacher may correct it (T455)
     stars: int | None = None  # the teacher's word on the stars; None — as the file shows
     files: int = 0  # versions of the notebook handed in
     file: dict = {}  # the last one: FILE (models/lab_file.py)
@@ -58,7 +59,7 @@ class LabVariant(Document):
         return {"lab": self.lab, "vid": self.vid, "card": self.card, "ask": self.ask, "verdict": self.verdict, "ok": self.right(),
                 "total": len(self.answers), "line": self.line, "notebook": self.notebook, "attempts": self.attempts,
                 "checked_at": when(self.checked_at), "points": self.points, "note": self.note, "way": self.way, "video": self.video,
-                "defended": self.defended, "stars": self.stars, "file": self.file or None}
+                "defended": self.defended, "defended_at": when(self.defended_at), "stars": self.stars, "file": self.file or None}
 
     def api(self) -> dict:
         """What the student sees: no answers, no traps."""
