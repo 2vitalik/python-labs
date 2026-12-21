@@ -76,6 +76,8 @@ g = student("empty_v"); db.videos.insert_one({"game": g, "slot": "defense1", "ve
 student("goes", plan="async"); turn("goes", DAY(0), defense("goes", "online", 0, ended=False))
 student("waits", plan="demo"); turn("waits", DAY(2))
 student("missed"); turn("missed", DAY(-3))
+student("again", plan="async"); turn("again", DAY(-3)); turn("again", DAY(1))  # missed a day, signed up anew
+student("gone", plan="async"); turn("gone", DAY(-2))  # missed and did not come back: the plan says
 student("left"); turn("left", DAY(-5), defense("left", "online", 5))  # the turn whose defense ended has left the queue
 student("pa", plan="async"), student("pd", plan="demo"), student("po", plan="online")
 # «загубився»
@@ -115,6 +117,8 @@ with TestClient(main.app) as c:
     check("the queue beats the plan: online, not a fact", w("goes") == ("online", False, "queue") and w("waits") == ("online", False, "queue"))
     check("a turn ahead waits, the teacher's hour comes along", rows["waits"]["queue"] == {"day": DAY(2), "state": "waits", "at": 19.5}, rows["waits"]["queue"])
     check("a past day with no defense — missed", rows["missed"]["queue"]["state"] == "missed")
+    check("a day ahead wins over a day missed", rows["again"]["queue"]["day"] == DAY(1) and rows["again"]["queue"]["state"] == "waits" and w("again") == ("online", False, "queue"))
+    check("a missed day is no plan: the plan says", w("gone") == ("record", False, "plan") and w("missed") == ("none", False, ""))
     check("a turn whose defense ended is gone; the fact stays", rows["left"]["queue"] is None and k("left") == ("online", 1))
     check("plans: async → record, demo → none, online → online", (w("pa"), w("pd"), w("po")) ==
           (("record", False, "plan"), ("none", False, "plan"), ("online", False, "plan")))

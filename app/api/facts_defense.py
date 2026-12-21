@@ -22,19 +22,19 @@ def facts(ended: list[Defense], videos: list[Video], turn: dict | None, plan: st
     at, kind = max(held, key=lambda h: h[0]) if held else (None, "none")
     tapes = sum(d.kind == "video" for d in ended)  # the teacher's page of a video defense and the video itself are one defense
     way = ({"word": kind, "fact": True, "from": "def"} if held
-           else {"word": "online", "fact": False, "from": "queue"} if turn
+           else {"word": "online", "fact": False, "from": "queue"} if turn and turn["state"] != "missed"  # a day missed: the plan says
            else {"word": PLAN[plan], "fact": False, "from": "plan"} if plan in PLAN
            else {"word": "none", "fact": False, "from": ""})
     return {"def": {"kind": kind, "at": when(at), "n": len(ended) - tapes + max(tapes, len(videos))}, "queue": turn, "way": way}
 
 
 async def queued(emails: list[str]) -> dict[str, dict]:
-    """email → the student's turn still in the queue, the nearest day: {day, state: waits · goes · missed, at}."""
+    """email → the student's turn still in the queue — the nearest day ahead, else a day missed: {day, state: waits · goes · missed, at}."""
     turns = await QueueTurn.find({"student": {"$in": emails}}).to_list()
     left = await defense_queue.standing(turns)
     days = {d.id: d.date for d in await QueueDay.find({"_id": {"$in": list({t.day for t in turns})}}).to_list()}
     today, out = defense_queue.today(), {}
-    for t in sorted((t for t in turns if t.id in left and t.day in days), key=lambda t: days[t.day]):
+    for t in sorted((t for t in turns if t.id in left and t.day in days), key=lambda t: (days[t.day] < today, days[t.day])):
         goes = left[t.id] is not None and left[t.id].started_at is not None
         state = "goes" if goes else "missed" if days[t.day] < today else "waits"
         out.setdefault(t.student, {"day": days[t.day], "state": state, "at": t.at})
