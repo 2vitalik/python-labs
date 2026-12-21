@@ -14,16 +14,19 @@ export const picks = (col) => PICK.includes(col.type)
 export const groupable = (col) => col.key === 'group' || yes(col) || picks(col) || col.type === 'date'  // rows may gather by it
 const p2 = (n) => String(n).padStart(2, '0')
 export const dayMonth = (iso) => { const d = new Date(iso); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}` }  // «27.11»
+export const fullDate = (v) => fmtWhen(v, String(v).length <= 10)  // a bare day has no hour to show
 
-// what the cell shows: the text, a colour, a line under it, the hover; a date goes as `at` — the cell draws it as a chip
+// what the cell shows: the text, a colour, a line under it, the hover; a date goes as `at` — the cell draws it as a chip.
+// A checkmark may be drawn by a sign and a colour of its own (`mark`, `tone`); `dim` — the value is quiet (an intent, no fact)
 export function view(col, row) {
   const v = col.get(row)
   const hint = [col.title, col.hint?.(row)].filter(Boolean)
   const sub = col.sub?.(row) || ''
   const when = typeof sub === 'object' ? sub : {}  // a line under the cell that is a date: { at, pre }
-  const out = { text: EMPTY, cls: 'none', sub: typeof sub === 'string' ? sub : '', subAt: when.at || '', subPre: when.pre || '', link: col.link?.(row) || '', title: '' }
-  if (col.type === 'bool') Object.assign(out, v === true ? { text: '✅', cls: 'yes' } : {})
-  else if (col.type === 'link' && hasValue(v)) Object.assign(out, { text: col.short, cls: 'yes', link: v })
+  const out = { text: EMPTY, cls: 'none', sub: typeof sub === 'string' ? sub : '', subAt: when.at || '', subPre: when.pre || '', link: col.link?.(row) || '', title: '',
+    dim: !!col.dim?.(row) }
+  if (col.type === 'bool') Object.assign(out, v === true ? { text: col.mark || '✅', cls: col.tone ? `tone-${col.tone}` : 'yes' } : {})
+  else if (col.type === 'link' && hasValue(v)) Object.assign(out, { text: col.icon || '🔗', cls: 'yes', link: v })
   else if (picks(col) && answers(v).length) {
     const picked = answers(v).map((id) => option(col, id))
     Object.assign(out, { text: picked.map((o) => o.emoji || o.text).join(' '), cls: picked.length === 1 && picked[0].color ? `tone-${picked[0].color}` : 'some' })
@@ -34,7 +37,7 @@ export function view(col, row) {
       if (doubt.length) hint.push(`⚖️ сайт не бачить: ${doubt.map((id) => option(col, id).emoji).join(' ')}`)
     }
   } else if (col.type === 'number' && hasValue(v)) Object.assign(out, { text: String(v), cls: Number(v) ? 'num' : 'zero' })
-  else if (col.type === 'date' && hasValue(v)) Object.assign(out, { text: dayMonth(v), at: v, cls: 'some' }) && hint.push(fmtWhen(v))
+  else if (col.type === 'date' && hasValue(v)) Object.assign(out, { text: dayMonth(v), at: v, cls: 'some' }) && hint.push(fullDate(v))
   else if (col.type === 'text' && hasValue(v)) Object.assign(out, { text: String(v), cls: 'some' }) && hint.push(String(v))
   if (out.sub) hint.push(out.sub)
   out.title = hint.join('\n')
@@ -47,7 +50,7 @@ export function view(col, row) {
 export function facets(col, rows) {
   const vs = rows.map((r) => col.get(r))
   if (col.type === 'number' && col.sum !== false) return [{ id: '', text: 'Σ', n: Math.round(vs.reduce((s, v) => s + (numberOf(v) || 0), 0) * 10) / 10 }]
-  if (yes(col)) return [{ id: '1', text: '✅', n: vs.filter(hasValue).length }]
+  if (yes(col)) return [{ id: '1', text: col.mark || '✅', n: vs.filter(hasValue).length }]
   if (!picks(col)) return [{ id: '', text: '', n: vs.filter(hasValue).length }]
   const n = {}
   for (const v of vs) for (const id of answers(v)) n[id] = (n[id] || 0) + 1

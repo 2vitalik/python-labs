@@ -4,7 +4,7 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import { optionLabel } from '../table.js'
 import Icon from './Icon.vue'
 
-// the small editor under an editable cell: a list of answers (one or many), or a field for a number, a text, a date; Esc or
+// the small editor under an editable cell: a list of answers (one or many), or a field for a number, a text, a date, an address; Esc or
 // a click outside closes it. It lives on the body, fixed under `anchor`: the table scrolls and would clip it, and a pale
 // (другорядна) column would pale it too
 const props = defineProps({ col: { type: Object, required: true }, row: { type: Object, required: true }, anchor: { type: Object, required: true } })
@@ -16,6 +16,7 @@ const value = props.col.get(props.row)
 const has = value !== null && value !== undefined && value !== ''
 const text = ref(value ?? '')
 const options = Object.entries(props.col.options || {})
+const INPUT = { number: 'number', date: 'date', link: 'url' }
 const picked = (id) => (props.col.type === 'multi' ? (value || []).includes(id) : value === id)
 function choose(id) {
   if (props.col.type === 'multi') emit('save', picked(id) ? value.filter((x) => x !== id) : [...(value || []), id])
@@ -44,7 +45,7 @@ onUnmounted(() => (document.removeEventListener('click', away), document.removeE
           <Icon name="eraser" /> очистити</button>
       </div>
       <form v-else class="p-2 d-flex gap-1" @submit.prevent="submit">
-        <input ref="input" v-model="text" :type="col.type === 'number' ? 'number' : col.type === 'date' ? 'date' : 'text'" step="any" class="form-control form-control-sm">
+        <input ref="input" v-model="text" :type="INPUT[col.type] || 'text'" :placeholder="col.type === 'link' ? 'https://…' : ''" step="any" class="form-control form-control-sm">
         <button type="submit" class="btn btn-sm btn-success" title="Зберегти"><Icon name="check" /></button>
         <button v-if="has" type="button" class="btn btn-sm btn-outline-secondary" title="Очистити" @click="emit('save', null)"><Icon name="eraser" /></button>
       </form>

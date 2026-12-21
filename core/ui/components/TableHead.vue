@@ -8,14 +8,16 @@ import Icon from './Icon.vue'
 import TableHeadMenu from './TableHeadMenu.vue'
 import TableSortHint from './TableSortHint.vue'
 
-// the grid's head (T315 §3–4, T460 §4): a band over the columns of one group, then a header per column — its short name and
-// only the marks that say something: the sort's way (and its level, when there are several), a filter, a grouping. A click
+// the grid's head (T315 §3–4, T460 §4, T470 §6): a band over the columns of one group, then a header per column — its icon
+// over its word, the full name and what it means under the mouse — and only the marks that say something next to the icon:
+// the sort's way (and its level, when there are several), a filter, a grouping. A click
 // sorts by the column — its first way, the other way, off; with Shift — as one more level. The small arrow (or the right
 // button) opens the column's menu, one for the table; a drag puts the column in another place
 const t = useTable()
 const menu = ref(null)  // { c, el } — the header whose menu is open
 const hint = ref(null)  // the header by which «усередині груп» is said
 let dropped = 0  // browsers send no click after a drag as a rule; this keeps a stray one from sorting
+const CLICK = 'клік — порядок за колонкою (ще раз — навпаки, втретє — зняти; з Shift — ще одним рівнем)\nстрілочка або права кнопка — меню колонки · перетягни — на інше місце'
 const drag = useDragSort((from, to) => t.move(t.shown[from.i].id, t.shown[to.i]?.id || ''), { axis: 'x' })
 const bands = computed(() => t.shown.reduce((out, c) => {
   if (c.key !== NAME && !out.at(-1)?.who && out.at(-1)?.name === c.group) out.at(-1).span++
@@ -56,13 +58,14 @@ function open(c, e) {
   <tr>
     <th v-for="(c, i) in t.shown" :key="c.key" v-bind="drag.item(i)" class="hd"
         :class="{ name: c.key === NAME, stuck: c.key === NAME && t.state.stick, quiet: t.quiet(c), on: marks[c.key]?.filter, open: menu?.c.key === c.key }"
-        :title="`${c.title}\nклік — порядок за колонкою (ще раз — навпаки, втретє — зняти; з Shift — ще одним рівнем)\nстрілочка або права кнопка — меню колонки · перетягни — на інше місце`"
+        :title="[c.title, c.about, CLICK].filter(Boolean).join('\n')"
         @click="sort(c, $event)" @contextmenu.prevent="open(c, $event)" @dragend="ended">
-      {{ c.short }}<span v-if="marks[c.key]" class="mk">
+      <span class="ic">{{ c.icon }}<span v-if="marks[c.key]" class="mk">
         <Icon v-if="marks[c.key].sort" :name="marks[c.key].sort" /><sub v-if="marks[c.key].sort && marks[c.key].level">{{ marks[c.key].level }}</sub>
         <Icon v-if="marks[c.key].filter" name="filter" />
         <Icon v-if="marks[c.key].group" name="layers" />
-      </span>
+      </span></span>
+      <span class="wd" :class="{ solo: !c.icon }">{{ c.word }}</span>
       <button type="button" class="more" title="Меню колонки" aria-label="Меню колонки" @click.stop="open(c, $event)"><Icon name="more" /></button>
     </th>
   </tr>
@@ -78,6 +81,12 @@ function open(c, e) {
 .hd:hover { --bs-table-bg: var(--bs-tertiary-bg); }
 .hd.on { --bs-table-bg: var(--bs-warning-bg-subtle); }
 .hd.open { --bs-table-bg: var(--bs-secondary-bg); }
+/* two lines in every header, the icon's even when there is none: the heads stand as tall, the words on one line */
+.ic { display: block; height: 1.3rem; font-size: .95rem; line-height: 1.3rem; white-space: nowrap; }
+.wd { display: block; max-width: 5.5rem; margin: 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem;
+      font-weight: 500; line-height: 1.25; color: var(--bs-secondary-color); }
+.wd.solo { font-size: .76rem; color: var(--bs-body-color); }  /* no icon over it: the word is the head */
+.hd.name .wd { margin: 0; }
 .mk { display: inline-flex; align-items: center; gap: .1rem; margin-left: .15rem; font-size: .68rem; color: var(--bs-secondary-color); vertical-align: middle; }
 .mk sub { bottom: 0; margin-left: -.1rem; font-size: .85em; }
 /* the menu's arrow lies over the header's corner and takes no room: the columns stay as wide as they were */

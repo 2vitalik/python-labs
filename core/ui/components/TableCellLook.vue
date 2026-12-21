@@ -1,0 +1,34 @@
+<script setup>
+import DateChip from './DateChip.vue'
+
+// a composite cell (T470 §4, K8 «a»; tableCell.js look()): the strip of its tone at the left, the big value, under it the date
+// and «+N»; the mark and the link in the top right corner. The line under stands even empty: cells with it and without are
+// as tall, and the corner keeps its room — the value does not shift as a mark comes
+defineProps({ v: { type: Object, required: true } })
+const BS = { gray: 'gray-500' }  // a tone's name → Bootstrap's colour
+</script>
+
+<template>
+  <span class="look" :class="v.cls" :style="v.tone ? { '--tone': `var(--bs-${BS[v.tone] || v.tone})` } : null">
+    <i v-if="v.tone" class="strip" />
+    <span class="big" :class="{ num: v.num }">{{ v.text }}</span>
+    <small class="under"><DateChip v-if="v.subAt" plain :at="v.subAt" /><template v-else>{{ v.sub || '\u00a0' }}</template><b v-if="v.late" class="late">{{ v.late }}</b></small>
+    <span v-if="v.mark || v.link" class="aside">
+      <span v-if="v.mark">{{ v.mark }}</span>
+      <RouterLink v-if="v.link.startsWith('/')" :to="v.link" @click.stop>{{ v.linkIcon }}</RouterLink>
+      <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" @click.stop>{{ v.linkIcon }}</a>
+    </span>
+  </span>
+</template>
+
+<style scoped>
+.look { position: relative; display: block; min-width: 3.8rem; padding: 0 1.05rem 0 .5rem; text-align: center; }
+.strip { position: absolute; top: .05rem; bottom: .05rem; left: 0; width: 3px; border-radius: 2px; background: var(--tone); }
+.big { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; line-height: 1.2; }
+.big.num { font-variant-numeric: tabular-nums; font-weight: 500; }
+.none .big { color: var(--bs-tertiary-color); }
+.under { display: block; font-size: .66rem; line-height: 1.15; color: var(--bs-secondary-color); white-space: nowrap; }
+.late { margin-left: .2rem; font-weight: 600; color: var(--bs-warning-text-emphasis); }
+.aside { position: absolute; top: 0; right: 0; display: flex; flex-direction: column; gap: .1rem; font-size: .68rem; line-height: 1; }
+.aside a { text-decoration: none; }
+</style>
