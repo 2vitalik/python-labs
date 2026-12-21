@@ -76,15 +76,15 @@ function open(c, e) {
 <style scoped>
 .bands th { text-align: center; font-size: .72rem; font-weight: 500; color: var(--bs-secondary-color); border-bottom: 0; padding-bottom: 0; }
 .bands th + th { border-left: 1px solid var(--bs-border-color); }
-.hd { position: relative; min-width: 2.6rem; text-align: center; font-size: .85rem; line-height: 1.2; vertical-align: bottom; cursor: pointer; user-select: none; }
-.hd.name { text-align: start; }
+.hd { position: relative; min-width: 2.6rem; text-align: center; font-size: .85rem; line-height: 1.2; vertical-align: top; cursor: pointer; user-select: none; }
+.hd.name { text-align: start; vertical-align: bottom; }
 .hd:hover { --bs-table-bg: var(--bs-tertiary-bg); }
 .hd.on { --bs-table-bg: var(--bs-warning-bg-subtle); }
 .hd.open { --bs-table-bg: var(--bs-secondary-bg); }
-/* two lines in every header, the icon's even when there is none: the heads stand as tall, the words on one line */
+/* the icon's line in every header, even when there is none: the icons stand level; a long word takes a second line, then «…» */
 .ic { display: block; height: 1.3rem; font-size: .95rem; line-height: 1.3rem; white-space: nowrap; }
-.wd { display: block; max-width: 5.5rem; margin: 0 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .68rem;
-      font-weight: 500; line-height: 1.25; color: var(--bs-secondary-color); }
+.wd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 5.5rem; margin: 0 auto; overflow: hidden; overflow-wrap: anywhere;
+      font-size: .68rem; font-weight: 500; line-height: 1.25; color: var(--bs-secondary-color); }
 .wd.solo { font-size: .76rem; color: var(--bs-body-color); }  /* no icon over it: the word is the head */
 .hd.name .wd { margin: 0; }
 .mk { display: inline-flex; align-items: center; gap: .1rem; margin-left: .15rem; font-size: .68rem; color: var(--bs-secondary-color); vertical-align: middle; }

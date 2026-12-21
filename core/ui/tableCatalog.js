@@ -54,7 +54,7 @@ export function families(list) {
 
 // what the catalog shows: the columns the query finds, of the source picked, by sections — in each the main families first,
 // the minor ones and those empty on this site (`off`) behind its tail link. A family stands open by itself while a column
-// of it but the first is shown; a search shows all it finds at once, main first, no tail.
+// of it but the first is shown; a search, and a source picked, show all they find at once, main first, no tail.
 // → [{ cat, n, lead: [fam], tail: [fam], minor }], fam — { key, cols (with `why`), auto }
 export function catalog(cols, { q = '', src = '', quiet = () => false, shown = () => false } = {}) {
   const qs = words(q)
@@ -67,7 +67,7 @@ export function catalog(cols, { q = '', src = '', quiet = () => false, shown = (
   return bySection(found).map(({ cat, cols: list }) => {
     const main = list.filter((c) => !minor(c))
     const rest = list.filter(minor)
-    return qs.length ? { cat, n: list.length, lead: fams([...main, ...rest]), tail: [], minor: 0 }
+    return qs.length || src ? { cat, n: list.length, lead: fams([...main, ...rest]), tail: [], minor: 0 }
       : { cat, n: list.length, lead: fams(main), tail: fams(rest), minor: rest.length }
   })
 }

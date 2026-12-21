@@ -75,6 +75,8 @@ eq('by source', [only('ai'), only('hand'), only('auto')], [['ai'], ['hand'], ['a
 const handPoints = catalog(ods, { src: 'hand', q: 'бали' }).flatMap((s) => s.lead.flatMap((f) => f.cols))
 eq('by source and search', [handPoints.every((c) => c.src === 'hand'), handPoints.some((c) => c.id === 'lab.points')], [true, true])
 eq('a source with nothing — no sections', catalog(ods, { src: 'nope' }), [])
+const ai = catalog(ods, { src: 'ai' })  // on ods every column of the model is empty: a tail alone would show a heading and no row
+eq('a source picked shows all it finds, no tail', [ai.every((s) => !s.tail.length && !s.minor), ai.flatMap((s) => s.lead).length > 0], [true, true])
 
 // the twin and the views it stands in
 const ob = index(ods)

@@ -36,7 +36,7 @@ const later = (a, b) => !!a && !!b && new Date(a) > new Date(b)
 function watch(c, w) {
   c.watch = w
   c.news = (r) => c.get(r) === true && later(w.get(r), c.stamp(r)?.at)
-  return col(`${c.key}.new`, c.cat, 'bool', `${c.field.title}: є нове`, `🆕 ${c.field.title}`, c.news,
+  return col(`${c.key}.new`, c.cat, 'bool', `${c.field.title}: є нове`, `🆕 Нове: ${c.field.title}`, c.news,
     `Після позначки зʼявилось нове: дата в колонці „${w.name}“ пізніша за галочку`, { fam: c.fam, src: 'auto' })
 }
 

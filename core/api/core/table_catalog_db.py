@@ -32,7 +32,7 @@ def field_cols(f: Field, names: dict[str, str]) -> list[dict]:
     col |= ({"lab": True} if lab else {}) | ({"options": {o.id: f"{o.emoji} {o.text}".strip() for o in f.options}} if f.options else {})
     if not (f.watch and f.type == "bool" and not lab):
         return [col]
-    return [col, {"key": f"{fam}.new", "name": f"{f.title}: є нове", "short": f"🆕 {f.title}", "type": "bool", "cat": "Свої", "src": "auto", "fam": fam,
+    return [col, {"key": f"{fam}.new", "name": f"{f.title}: є нове", "short": f"🆕 Нове: {f.title}", "type": "bool", "cat": "Свої", "src": "auto", "fam": fam,
                   "about": f"Після позначки зʼявилось нове: дата в колонці „{names.get(f.watch, f.watch)}“ пізніша за галочку"}]
 
 

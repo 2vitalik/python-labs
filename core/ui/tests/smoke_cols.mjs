@@ -59,7 +59,7 @@ eq('news', [tg.news(row(true, '2026-12-21T08:00:00Z', at)), tg.news(row(true, '2
   tg.news(row(false, '2026-12-21T08:00:00Z', at)), tg.watch.key], [true, false, false, false, 'msg.last'])
 const fresh = by['f.tg-done.new']
 eq('the companion', [fresh.type, fresh.own, fresh.edit, fresh.short, fresh.fam, fresh.about, fresh.get === tg.news, 'news' in by['f.mail']],
-  ['bool', undefined, undefined, '🆕 Telegram оброблено', 'f.tg-done', 'Після позначки зʼявилось нове: дата в колонці „Останнє повідомлення“ пізніша за галочку', true, false])
+  ['bool', undefined, undefined, '🆕 Нове: Telegram оброблено', 'f.tg-done', 'Після позначки зʼявилось нове: дата в колонці „Останнє повідомлення“ пізніша за галочку', true, false])
 eq('fields: opens the spread ones, no companion', keys(shown({ cols: ['fields:'], lab: 0 }, cols)), ['f.mail', 'f.site', 'f.old'])
 eq('fields:lab opens on the lab', keys(shown({ cols: ['fields:lab'], lab: 2 }, cols)), ['f.q.2'])
 eq('a bare watch field — no companion without the column', keys(columns({ ...data, fields: [field('x', 'bool', { watch: 'nope' })] }).filter((c) => c.key.startsWith('f.'))), ['f.x'])

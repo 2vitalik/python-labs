@@ -2,14 +2,14 @@
 import DateChip from './DateChip.vue'
 
 // a composite cell (T470 §4, K8 «a»; tableCell.js look()): the strip of its tone at the left, the big value, under it the date
-// and «+N»; the mark and the link in the top right corner. The line under stands even empty: cells with it and without are
-// as tall, and the corner keeps its room — the value does not shift as a mark comes
+// and «+N»; the mark and the link in the top right corner. Cells with a line under and without are as tall, and the corner
+// keeps its room — the value does not shift as a mark comes
 defineProps({ v: { type: Object, required: true } })
 const BS = { gray: 'gray-500' }  // a tone's name → Bootstrap's colour
 </script>
 
 <template>
-  <span class="look" :class="v.cls" :style="v.tone ? { '--tone': `var(--bs-${BS[v.tone] || v.tone})` } : null">
+  <span class="look" :class="[v.cls, { bare: !v.sub && !v.subAt && !v.late }]" :style="v.tone ? { '--tone': `var(--bs-${BS[v.tone] || v.tone})` } : null">
     <i v-if="v.tone" class="strip" />
     <span class="big" :class="{ num: v.num }">{{ v.text }}</span>
     <small class="under"><DateChip v-if="v.subAt" plain :at="v.subAt" /><template v-else>{{ v.sub || '\u00a0' }}</template><b v-if="v.late" class="late">{{ v.late }}</b></small>
@@ -22,7 +22,10 @@ const BS = { gray: 'gray-500' }  // a tone's name → Bootstrap's colour
 </template>
 
 <style scoped>
-.look { position: relative; display: block; min-width: 3.8rem; padding: 0 1.05rem 0 .5rem; text-align: center; }
+/* as wide as its parts, in the middle of the cell: in a wide column the strip and the corner stay by the value */
+.look { position: relative; display: inline-block; min-width: 3.8rem; padding: 0 1.05rem 0 .5rem; text-align: center; vertical-align: middle; }
+.bare .big { line-height: 2.02rem; }  /* nothing under: the value alone in the middle of the same height */
+.bare .under { display: none; }
 .strip { position: absolute; top: .05rem; bottom: .05rem; left: 0; width: 3px; border-radius: 2px; background: var(--tone); }
 .big { display: block; overflow: hidden; text-overflow: ellipsis; font-size: 1.05rem; line-height: 1.2; }
 .big.num { font-variant-numeric: tabular-nums; font-weight: 500; }

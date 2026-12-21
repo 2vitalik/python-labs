@@ -34,15 +34,17 @@ function save(value) {
 </script>
 
 <template>
-  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim }]" :title="v.title" @click="click">
+  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, keep: v.keep }]" :title="v.title" @click="click">
     <TableCellLook v-if="v.look" :v />
     <RouterLink v-else-if="inner" :to="v.link" class="lnk" @click.stop>{{ v.text }}</RouterLink>
     <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop>{{ v.text }}</a>
     <span v-else-if="v.parts" class="t"><span v-for="(p, i) in v.parts" :key="i" :class="p.cls">{{ p.text }}</span></span>
     <DateChip v-else-if="v.at" :at="v.at" />
     <span v-else class="t">{{ v.text }}</span>
-    <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
-    <small v-else-if="v.sub || v.keep" class="sub">{{ v.sub || '\u00a0' }}</small>
+    <template v-if="!v.look">
+      <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
+      <small v-else-if="v.sub" class="sub">{{ v.sub }}</small>
+    </template>
     <button v-if="pen" type="button" class="pen" title="Змінити посилання" aria-label="Змінити посилання" @click.stop="editing = !editing"><Icon name="pencil" /></button>
     <TableEdit v-if="editing" :col :row :anchor="el" @save="save" @close="editing = false" />
   </div>
@@ -53,6 +55,9 @@ function save(value) {
      font-size: .95rem; overflow: hidden; text-overflow: ellipsis; }
 .c.act { border-style: dashed; border-color: color-mix(in srgb, var(--bs-border-color) 70%, transparent); cursor: pointer; }
 .c.act.still { cursor: default; }
+/* a cell that may get a line under (a checkmark watching a date) is two lines tall from the start, its one line in the middle:
+   «є нове» coming or going moves no row, and the mark stands level with its neighbours */
+.c.keep { display: flex; flex-direction: column; justify-content: center; min-height: 2.2rem; }
 .c.act:hover, .c.open { border-style: solid; border-color: var(--bs-border-color); background: var(--bs-tertiary-bg); }
 .t { display: block; overflow: hidden; text-overflow: ellipsis; }
 .sub { display: block; font-size: .66rem; color: var(--bs-secondary-color); white-space: nowrap; }

@@ -43,7 +43,7 @@ const titles = computed(() => ({
       <template #value>{{ t.state.lab }}<span v-if="t.autoLab" class="setup-auto"> · найближча</span></template>
       <SetupLab @done="t.ui.panel = ''" />
     </SetupItem>
-    <SetupItem name="cols" :rem="47" class="fixed" icon="cols3" word="Колонки" :set="!!t.shown.length" bare :title="titles.cols">
+    <SetupItem name="cols" :rem="54" class="fixed" icon="cols3" word="Колонки" :set="!!t.shown.length" bare :title="titles.cols">
       <template #value>{{ t.shown.length }}</template>
       <SetupCols />
     </SetupItem>

@@ -160,7 +160,7 @@ with TestClient(main.app) as c:
     z, o, q2 = cols.get("f.zvit", {}), cols.get("f.obrobleno.new", {}), cols.get("f.iakist.lab", {})
     check("catalog: an own field — its «Опис», by hand", z.get("type") == "link" and z.get("about") == "Посилання на звіт" and z.get("src") == "hand"
           and z.get("short") == "🔗 Звіт" and z.get("edit") is True, z)
-    check("catalog: a watching checkmark has its «є нове», naming the date", o.get("short") == "🆕 Оброблено" and "Останнє повідомлення" in o.get("about", "")
+    check("catalog: a watching checkmark has its «є нове», naming the date", o.get("short") == "🆕 Нове: Оброблено" and "Останнє повідомлення" in o.get("about", "")
           and cols.get("f.obrobleno", {}).get("about") == "Своя колонка: галочка з датою", o)
     check("catalog: a field on labs once, as «this lab», its answers", q2.get("lab") is True and q2.get("type") == "enum" and q2.get("options") == {"dobre": "🟢 добре"}, q2)
     check("catalog: the standard ones too, «Telegram оброблено» with its «є нове»", "f.tg-done.new" in cols and "f.video-where" in cols and "f.note" not in cols)

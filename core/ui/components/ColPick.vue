@@ -26,7 +26,8 @@ const fit = (list) => list.flatMap((c) => {
 const inView = computed(() => fit(t.shown))
 const rest = computed(() => {
   const seen = new Set(t.shown.map((c) => c.key))
-  return bySection(fit(t.cols.filter((c) => !seen.has(c.key) && (!c.lab || c.lab === t.state.lab)).map((c) => ({ ...c, id: c.lab ? rel(c.key, c.lab) : c.key }))))
+  const all = fit(t.cols.filter((c) => !seen.has(c.key) && (!c.lab || c.lab === t.state.lab)).map((c) => ({ ...c, id: c.lab ? rel(c.key, c.lab) : c.key })))
+  return bySection(all).map((s) => ({ ...s, cols: [...s.cols].sort((a, b) => !!a.off - !!b.off) }))  // those empty on this site — last, and said so
 })
 const first = () => inView.value[0] || rest.value[0]?.cols[0]
 const enter = () => first() && emit('pick', first())
@@ -40,9 +41,10 @@ onMounted(() => find.value?.focus({ preventScroll: true }))
       <template v-for="s in [{ cat: 'у виді', cols: inView }, ...rest]" :key="s.cat">
         <template v-if="s.cols.length">
           <div class="cp-cap">{{ s.cat }}</div>
-          <button v-for="c in s.cols" :key="c.key" type="button" class="cp-row" @click="emit('pick', c)">
+          <button v-for="c in s.cols" :key="c.key" type="button" class="cp-row" :class="{ off: c.off }" @click="emit('pick', c)">
             <SetupName :col="c" :qs="qs" />
             <ColWhy v-if="c.why" :why="c.why" :qs="qs" class="cp-sub" />
+            <span v-else-if="c.off" class="cp-sub">{{ c.off }}</span>
             <span v-else-if="c.about" class="cp-sub" v-html="mark(c.about, qs)"></span>
           </button>
         </template>
@@ -59,6 +61,7 @@ onMounted(() => find.value?.focus({ preventScroll: true }))
           font-size: .82rem; text-align: start; }
 .cp-row:hover, .cp-row:focus-visible { background: var(--bs-tertiary-bg); }
 .cp-row > .sn { max-width: 100%; }
+.cp-row.off { opacity: .6; }
 .cp-sub { display: block; max-width: 100%; overflow: hidden; padding-left: 1.55rem; color: var(--bs-secondary-color); font-size: .72rem; line-height: 1.3;
           white-space: nowrap; text-overflow: ellipsis; }
 </style>
