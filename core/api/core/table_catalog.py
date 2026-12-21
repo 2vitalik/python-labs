@@ -66,7 +66,7 @@ def ids(query: dict) -> set[str]:
 
 def known(key: str, keys: set[str], labs: set[str]) -> bool:
     lab = OF_LAB.fullmatch(key)
-    return (key == "name" or key in keys or bool(FAMILY.fullmatch(key) or OF_BASE.fullmatch(key))
+    return (key == "name" or key in keys or key.startswith("b:") or bool(FAMILY.fullmatch(key) or OF_BASE.fullmatch(key))  # b:<slug> — a brick (T474)
             or bool(lab and 1 <= int(lab[1]) <= settings.labs and f"lab{lab[2] or ''}" in labs))
 
 

@@ -21,12 +21,12 @@ from core.models.poll_send import PollSend
 from core.models.repo import Repo, Review
 from core.models.user import User
 from core.models.pref import Pref
-from core.models.view import View, ViewStep, ViewVersion
+from core.models.view import View, ViewBrick, ViewStep, ViewVersion
 from core.models.vote import TgChat, Vote
 from core.models.week import Week
 
 MODELS = [User, Change, Route, Activity, Guide, TgMessage, Note, Event, Error, PollTemplate, Poll, PollSend, Vote, TgChat, Week, Lesson, LessonFile, LessonClick, Attendance,
-          Deadline, LabMark, Repo, Review, Field, FieldValue, View, ViewVersion, ViewStep, Pref]
+          Deadline, LabMark, Repo, Review, Field, FieldValue, View, ViewVersion, ViewStep, ViewBrick, Pref]
 mongo = AsyncMongoClient(settings.mongo_uri)  # connects lazily, so it is safe to build at import
 
 

@@ -85,3 +85,30 @@ class ViewStep(Document):
 
     def api(self) -> dict:
         return self.model_dump(exclude={"id", "revision_id", "by"}) | {"at": when(self.at), "on": when(self.on)}
+
+
+class ViewBrick(Document):
+    """A named piece of a look, of one kind (T474): a set of columns, a filter, a grouping, a sort. A view names it — `b:<slug>`
+    where that kind lives in its query — and reads what it holds each time, so a brick changed is changed in every view that
+    names it. Never deleted: the unused go to the archive."""
+    slug: str
+    title: str
+    about: str = ""  # what it is for, one line
+    section: str = ""  # where it stands in the lists
+    kind: str  # cols · filter · group · sort
+    part: dict = {}  # that kind's keys as a view's query keeps them: cols · w or f.<column> · group · sort
+    order: int = 0
+    by: str = ""  # "" — the site's own (bricks_seed.py)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime | None = None
+    archived_at: datetime | None = None
+    past: list[dict] = []  # what it held before each change: { part, at, by } — the latest ones
+
+    class Settings:
+        name = "view_bricks"
+        indexes = [IndexModel([("slug", 1)], unique=True)]
+
+    def api(self) -> dict:
+        out = self.model_dump(exclude={"id", "revision_id"})
+        past = [{"part": p["part"], "at": when(p["at"]), "by": p["by"].split("@")[0]} for p in self.past]
+        return out | {k: when(out[k]) for k in ("created_at", "updated_at", "archived_at")} | {"by": self.by.split("@")[0], "past": past}
