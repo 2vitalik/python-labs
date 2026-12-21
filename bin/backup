@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# bin/backup [python] [ods] — copy the server's databases to the laptop (default: both):
+#   on vv3: mongodump as root, MONGO_URI from the tenant's shared/env → ~/backups/<slug>-<stamp>.gz
+#   (the last $keep of each stay there); then scp → Dev.v4/backups/vv3/ here, nothing is deleted here.
+#   Asks for the ssh key passphrase and the sudo password, once each.
+#   Open a copy: mongorestore --gzip --archive=<file> --nsFrom='python_labs.*' --nsTo='python_labs_prod.*'
+set -euo pipefail
+
+host=vv3
+keep=5
+root=$(cd "$(dirname "$(realpath "$0")")/.." && pwd)
+dest=${BACKUP_DIR:-$(dirname "$(dirname "$root")")/backups/vv3}
+stamp=$(date +%F_%H%M)
+
+[ $# -gt 0 ] || set -- python ods
+slugs=()
+for site; do
+  case $site in
+    python) slugs+=(python-labs) ;;
+    ods) slugs+=(ods-labs) ;;
+    *) echo "usage: bin/backup [python] [ods]" >&2; exit 2 ;;
+  esac
+done
+
+# one connection for ssh and scp: the passphrase is asked once
+mux=(-o ControlMaster=auto -o ControlPath="$HOME/.ssh/backup-%C" -o ControlPersist=60)
+
+IFS= read -r -d '' remote <<'SH' || true
+set -eu
+umask 077
+command -v mongodump >/dev/null || { echo "no mongodump here: sudo apt install -y mongodb-database-tools"; exit 1; }
+mkdir -p backups
+cd backups
+sudo -v
+for slug in $slugs; do
+  f=$slug-$stamp
+  # the URI carries the password: through a root-only file, not argv;
+  # timeout: mongodump waits forever for a Mongo that does not answer and ignores TERM
+  sudo sh -ec 'c=$(mktemp); trap "rm -f $c" EXIT
+    sed -n "s/^MONGO_URI=/uri: /p" "$1" > $c
+    [ -s $c ] || { echo "no MONGO_URI in $1" >&2; exit 1; }
+    timeout --foreground -k 5 300 mongodump --config=$c --gzip --archive' sh /srv/$slug/shared/env > $f.gz 2> $f.log ||
+    { echo "$slug: mongodump failed"; tail -n 3 $f.log; rm -f $f.gz; exit 1; }
+  gunzip -t $f.gz
+  n=$(grep -c "done dumping" $f.log || true)
+  [ "$n" -gt 0 ] || { echo "$slug: nothing dumped, see ~/backups/$f.log"; exit 1; }
+  echo "$slug: $n collections, $(du -h $f.gz | cut -f1)"
+  ls -t $slug-*.gz | tail -n +$((keep + 1)) | while read -r old; do rm -f $old ${old%.gz}.log; done
+done
+SH
+
+ssh -t "${mux[@]}" "$host" "slugs='${slugs[*]}' stamp=$stamp keep=$keep
+$remote"
+
+mkdir -p "$dest"
+for slug in "${slugs[@]}"; do
+  scp -q "${mux[@]}" "$host:backups/$slug-$stamp.gz" "$dest/"
+  gunzip -t "$dest/$slug-$stamp.gz"
+done
+ls -lh "$dest"/*-"$stamp".gz
