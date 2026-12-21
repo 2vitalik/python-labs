@@ -16,7 +16,9 @@ async function handle(res, url) {
     throw fail('Потрібен вхід', 401)
   }
   const data = res.status === 204 ? null : await res.json().catch(() => undefined)
-  if (res.status >= 500 && data !== undefined) throw fail(BROKEN, res.status)
+  // a 502 or 503 the API raises itself says why in a line for the person: the model did not answer, Zoom is not set up
+  const own = [502, 503].includes(res.status) && typeof data?.detail === 'string' && data.detail
+  if (res.status >= 500 && data !== undefined) throw fail(own || BROKEN, res.status)
   // no JSON: the proxy in front of a dead API, or a 200 cut off on the way (the network dropped mid-download, T434);
   // a cut is counted quietly (problem.js)
   if (res.status >= 500 || (res.ok && data === undefined)) throw Object.assign(fail(DOWN, 0), res.ok && { cut: url.split('?')[0] })

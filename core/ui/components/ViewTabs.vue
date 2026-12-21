@@ -6,6 +6,7 @@ import { useTable } from '../tableCtx.js'
 import { liveViews, orderViews } from '../viewStore.js'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
+import ViewAsk from './ViewAsk.vue'
 import ViewCard from './ViewCard.vue'
 import ViewIcon from './ViewIcon.vue'
 import ViewNew from './ViewNew.vue'
@@ -73,6 +74,7 @@ onBeforeUnmount(hide)
         </template>
         <ViewNew @close="adding = false" />
       </Pop>
+      <ViewAsk />
       <RouterLink to="/table/views" class="all"><Icon name="grid" /> усі види</RouterLink>
     </div>
     <span v-if="error" class="small text-danger">{{ error }}</span>
