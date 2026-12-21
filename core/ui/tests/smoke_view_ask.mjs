@@ -106,6 +106,10 @@ eq('from scratch + a column', build(scratch.query, [col('email')]), { cols: 'ema
 eq('have', [A.have({ cols: 'bot' }, col('bot'), cols), A.have({ cols: 'bot' }, col('email'), cols), A.have({ cols: 'lab' }, col('lab2'), cols, 2),
   A.have({ cols: 'bot' }, col('bot', 'drop'), cols), A.have({ 'f.group': '=a' }, flt('add', [['group', '=a']]), cols),
   A.have({ 'f.group': '=a' }, flt('add', [['group', '=b']]), cols)], [true, false, true, false, true, false])
+const grp = (keys) => ({ kind: 'group', keys, ok: true }), ord = (keys) => ({ kind: 'sort', keys, ok: true })
+eq('have — the groups and the order as they are', [A.have({ cols: 'bot' }, grp(['group']), cols), A.have({ cols: 'bot', group: '-' }, grp(['group']), cols),
+  A.have({ cols: 'bot', group: '-' }, grp([]), cols), A.have({ cols: 'bot', sort: '-commits' }, ord(['-commits']), cols),
+  A.have({ cols: 'bot', sort: '-commits' }, ord(['commits']), cols), A.have({ cols: 'bot' }, ord([]), cols)], [true, false, true, true, false, true])
 if (opens) eq('have — a column of a brick', A.have({ cols: 'b:core' }, col('msg.last'), cols), true)
 eq('orJoined', [A.orJoined({ w: 'any;bot=1;commits=>3' }, [flt('add', [['group', '=a']])]), A.orJoined({ w: 'any;bot=1;commits=>3' }, [col('email')]),
   A.orJoined({ 'f.bot': '1' }, [flt('add', [['group', '=a']])])], [true, false, false])
@@ -119,6 +123,8 @@ eq('pre', [A.pre(it()), A.pre(it({ sure: false })), A.pre(it({ said: false })), 
 const byKey = V.index(cols)
 const c2 = (id) => V.colOf(id, byKey, 2)
 const say = (i) => A.say(i, c2)
+eq('say — a lab named by number', [say(col('lab2.before')), say(col('lab.before')), say(col('f.q.2')), say({ kind: 'sort', keys: ['-lab1'] })],
+  ['＋ колонка: ⎇← До (лаба 2)', '＋ колонка: ⎇← До', '＋ колонка: ✨ Якість (лаба 2)', 'порядок: 📅 Стан (лаба 1) ↓'])
 eq('say', [say({ kind: 'base', slug: 'due3', name: '🏁 Дедлайн 3' }), say({ kind: 'base', slug: '' }), say({ kind: 'lab', n: 3 }),
   say(col('email')), say(col('polls:lab', 'drop', { name: 'Опитування лаби' })), say(col('zzz', 'add', { name: 'Ззз' })),
   say(flt('add', [['group', '=ПЗПІ-25-2']])), say(flt('add', [['group', '=ПЗПІ-25-2'], ['bot', '1', true]])), say(flt('add', [['way', 'def,-'], ['msg.last', '^14']])),

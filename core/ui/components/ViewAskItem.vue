@@ -42,6 +42,7 @@ const warn = computed(() => (can.value ? [i.value.said ? '' : 'цих слів �
 .form-check-input, .box { flex-shrink: 0; width: 1em; height: 1em; margin-top: .2em; }
 .body { min-width: 0; overflow-wrap: anywhere; }
 .quote { color: var(--bs-secondary-color); font-style: italic; }
+.dim .quote { color: inherit; }
 .note { display: block; color: var(--bs-secondary-color); }
 .warn { color: var(--bs-warning-text-emphasis); }
 </style>

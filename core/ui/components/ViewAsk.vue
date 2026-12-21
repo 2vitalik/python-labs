@@ -90,8 +90,8 @@ function restart() {
       <template v-else>
         <GrowArea v-model="text" class="form-control form-control-sm words" :readonly="busy" aria-label="Що хочеш бачити"
                   @keydown.enter="(e) => (e.metaKey || e.ctrlKey) && propose()" />
-        <p class="small text-secondary mt-1 mb-2">Скажи чи напиши, що хочеш бачити: „як цей, але лише ПЗПІ-25-2, додай пошту й останнє повідомлення,
-          найсвіжіші зверху“. Диктування — мікрофон клавіатури.</p>
+        <p class="small text-secondary mt-1 mb-2">Скажи чи напиши, що хочеш бачити: „як цей, але лише ПЗПІ-25-2, додай пошту, відсортуй за останнім
+          повідомленням — нові зверху“. Диктування — мікрофон клавіатури.</p>
         <div class="d-flex align-items-center justify-content-end gap-2">
           <span v-if="left < 100" class="small" :class="left < 0 ? 'text-danger' : 'text-secondary'">{{ text.length }} / {{ max }} знаків</span>
           <button type="button" class="btn btn-sm btn-outline-primary go" :disabled="blocked" title="⌘/Ctrl+Enter" @click="propose">

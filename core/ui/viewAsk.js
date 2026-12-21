@@ -43,11 +43,12 @@ export function build(base, items, cols, lab = 0, bricks = cols.bricks || {}) {
   return toSaved(s)
 }
 
-// an item that changes nothing on this base: a column already shown, a condition already standing, «this lab» on a view
-// that is of that lab or never speaks of one
+// an item that changes nothing on this base: a column already shown, a condition already standing, the groups or the
+// order as they are, «this lab» on a view that is of that lab or never speaks of one
 export function have(base, item, cols, lab = 0, bricks = cols.bricks || {}) {
   const s = readState({}, base, bricks)
   if (item.kind === 'lab') return !usesLab(s) || s.lab === Number(item.n)
+  if (['group', 'sort'].includes(item.kind)) return JSON.stringify(build(base, [item], cols, lab, bricks)) === JSON.stringify(toSaved(s))
   if (item.op !== 'add' || !['col', 'filter'].includes(item.kind)) return false
   return item.kind === 'col' ? there(s, cols, s.lab || lab, item.key) : filter(s.where, s.lab || lab, item) === s.where
 }
@@ -79,8 +80,9 @@ export const pre = (i) => i.kind !== 'unknown' && i.ok && i.said && i.sure
 // what an item does, in the words of the line of setup; `col(id)` — the column an id names now (the page's own),
 // the server's names stand in where there is none
 const label = (c) => [c.icon ?? (c.short !== c.name ? c.short : ''), c.name].filter(Boolean).join(' ')
+const labOf = (key) => (/^lab(\d+)(?:\.|$)/.exec(key) || /^f\.[^.]+\.(\d+)$/.exec(key))?.[1]  // a lab named by number, not «this lab»
 export function say(i, col) {
-  const named = (key, name) => (col(key) ? label(col(key)) : name || key)
+  const named = (key, name) => (col(key) ? `${label(col(key))}${labOf(key) ? ` (лаба ${labOf(key)})` : ''}` : name || key)
   const word = (a) => `${a.not ? 'не ' : ''}${named(a.key, a.name)} — ${col(a.key) ? filterText(col(a.key), String(a.spec)) : a.spec}`
   const list = (sep, f = (k) => k) => i.keys.map((k, j) => f(named(k.replace(/^-/, ''), i.names?.[j]), k)).join(sep)
   if (i.kind === 'base') return i.slug ? `основа: ${i.name || i.slug}` : 'з нуля'

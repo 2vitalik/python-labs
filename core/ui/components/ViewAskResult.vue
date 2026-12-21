@@ -41,12 +41,13 @@ const toggle = (id) => (picked.value = picked.value.includes(id) ? picked.value.
 const spent = computed(() => [p.answer.seconds && `${Math.round(p.answer.seconds)} с`, p.answer.cost && `$${Number(p.answer.cost).toFixed(3)}`]
   .filter(Boolean).join(' · '))
 
-async function create() {
+function create() {
   const { emoji, title } = nameOf(name.value)
   const made = { slug: base.value.slug, title: title || 'Вид за запитом', emoji }
+  const to = { ...look.value, view: made.slug }
   postViewAskPicked(p.answer.id, { ids: taken.value.map((i) => i.id), title: made.title }).catch(() => {})  // only for the record
-  await router.push({ query: { ...look.value, view: made.slug } })
-  emit('done', made)
+  emit('done', made)  // before the view changes: ViewAsk drops the answer with it, and this panel is gone by then
+  router.push({ query: to })
 }
 </script>
 
