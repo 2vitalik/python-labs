@@ -2,6 +2,7 @@ import { COINS } from './catalog.js'
 import { CHECK_COLS } from './checkCols.js'
 import EmojiPanel from './components/EmojiPanel.vue'
 import StudentCards from './components/StudentCards.vue'
+import { FACT_COLS } from './tableFacts.js'
 
 // what this site is; the platform (core/ui) takes it through start() in main.js
 
@@ -102,6 +103,7 @@ export default {
         link: (s) => s.grade && `/defenses/${s.grade.defense}`,
         sub: (s) => s.grade && [s.grade.final ? '🔒 остаточна' : '↗ може зрости', !s.grade.sent && `не надіслано${s.grade.told != null ? `, бачить ${s.grade.told}` : ''}`,
           { take: '✓ влаштовує', raise: '↗ покращує' }[s.grade.wish]].filter(Boolean).join(' · ') },
+      ...FACT_COLS,  // the defense, the queue, the way, «загубився», the chat (T459)
       ...CHECK_COLS,  // the free checks of report and code, the risk group (T456)
     ],
   },
