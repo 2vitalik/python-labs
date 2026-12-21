@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T460** · тікетів: 459 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T464** · тікетів: 463 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -467,3 +467,7 @@
 | platform | [T457](platform/.t/T457--server-backup-cmd/plan.md) | ⚙️ | server-backup-cmd | bin/backup — копія баз сервера (python, ods) однією командою з ноутбука — план | 🟢 ⬜ |
 | grading | [T458](grading/.t/T458--later-deadline/plan.md) | ⚙️ | later-deadline | Діючий строк — пізніший із двох: особисте подовження не скорочує загальний — план | 🟢 ⬜ |
 | journal | [T459](journal/.t/T459--python-facts/plan.md) | ⚙️ | python-facts | Факти про студента python — захист, черга, шлях, листування в «Зводі» — план | 🟢 ⬜ |
+| platform | [T460](platform/.t/T460-P--table-v3-design.md) | 💡 | table-v3-design | Звід v3: порядок без примусу, фільтр з «АБО», кроки, дерево видів — дизайн і контракт | 🟢 ⬜ |
+| platform | [T461](platform/.t/T461--table-v3/plan.md) | ⚙️ | table-v3 | Звід v3 — двигун: порядок і групи без примусу, «АБО» у фільтрі, історія кроків, дерево видів — план | 🟢 ⬜ |
+| platform | [T462](platform/.t/T462-P--view-bricks.md) | 💡 | view-bricks | «Цеглинки» видів — модель і контракт для сесії C | 🟢 ⬜ |
+| platform | [T463](platform/.t/T463-Q--table-v3-choices.md) | ❓ | table-v3-choices | Звід v3 — вибори після сесії A | 🟢 ⬜ |
