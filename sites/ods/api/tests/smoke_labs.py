@@ -49,7 +49,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
 from core.config import settings  # noqa: E402
-from labs_pull import NOT_GOOGLE  # noqa: E402
+from labs_pull import FOLDER, NOT_GOOGLE  # noqa: E402
 
 
 def login(c, email, status, group=""):
@@ -174,6 +174,8 @@ with TestClient(main.app) as c:
     now = c.get("/api/variants/1/my").json()
     check("A: a notebook link not to Colab / Drive → 422 with the words, nothing saved — the old link stays", r.status_code == 422 and r.json()["detail"] == NOT_GOOGLE
           and (now["notebook"], now["way"]) == (COLAB2, ""), r.text)
+    r = c.put("/api/variants/1/my", json={"notebook": "https://drive.google.com/drive/folders/1XyZ_abcdefgh?usp=sharing"})
+    check("A: a Drive folder's link → 422 that says it is a folder, not «not Google» (T455)", r.status_code == 422 and r.json()["detail"] == FOLDER, r.text)
     alerts = [e["text"] for e in mongo[DB].events.find({"kind": "lab"})]
     check("an alert per checked line: 🟢 all right, 🟠 not yet", len(alerts) == 2 and alerts[0].startswith("🟢 Лаба 1") and "3 із 3" in alerts[0]
           and alerts[1].startswith("🟠 Лаба 1") and "спроба 2" in alerts[1], alerts)

@@ -72,8 +72,8 @@ async def put_my(lab: int, data: MyIn, tasks: BackgroundTasks, user: User = Depe
             fields[name] = link.strip()[:LINK]
             if fields[name] and not fields[name].startswith("https://"):
                 raise HTTPException(422, "Посилання має починатися з https://")
-            if name == "notebook" and fields[name] and not labs_pull.drive_id(fields[name]):
-                raise HTTPException(422, labs_pull.NOT_GOOGLE)
+            if name == "notebook" and fields[name] and (word := labs_pull.wrong(fields[name])):
+                raise HTTPException(422, word)
     if data.way is not None:
         if data.way not in WAYS:
             raise HTTPException(422, "Форма захисту — none, record або live")

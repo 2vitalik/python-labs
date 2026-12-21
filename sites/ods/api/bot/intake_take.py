@@ -1,5 +1,6 @@
-"""One forward → a `forwards` document (T368 §2.2): who wrote it and when, the words, the file — a notebook fetched from
-Telegram or by the Colab / Drive link in the text, then read (intake_read.py). The same message twice is stored once."""
+"""One forward → `forwards` documents (T368 §2.2): who wrote it and when, the words, the file — a notebook fetched from
+Telegram, then read (intake_read.py); and a row more for every Colab / Drive link in the words or the caption (T455) — a Drive
+folder's row says why there is no notebook. The same message twice is stored once."""
 import re
 
 from aiogram.types import Message
@@ -29,39 +30,60 @@ def media(message: Message) -> dict:
             "tg": m.file_id} if m else {}
 
 
-async def fetch(file: dict, text: str) -> tuple[dict, bytes | None, str]:
-    """(file, bytes, why there are none): a notebook from Telegram, or behind a Google link when no file came."""
-    if file:
-        if not intake_read.wanted(file["name"]):
-            return file, None, intake_read.NOT_NB
-        if file["size"] > MAX_BYTES:
-            return file, None, TOO_BIG
-        try:
-            return file, (await notify.bot().download(file["tg"])).read(), ""
-        except Exception as e:  # noqa: BLE001 — whatever Telegram says, the message is kept with the words
-            return file, None, intake_read.NO_FILE.format(getattr(e, "message", "") or type(e).__name__)
-    if not (link := next((u for u in URL.findall(text) if labs_pull.drive_id(u)), "")):
-        return {}, None, ""
+FOLDER = "Тека Google Drive, не файл: відкрий теку й перешли сам ноутбук"
+
+
+def links(text: str) -> list[str]:
+    """The Google links in the words, each file or folder once, in their order; a sentence's stop is not the link's."""
+    seen, out = set(), []
+    for u in (u.rstrip(".,;:!?)»\"'") for u in URL.findall(text)):
+        if (k := labs_pull.drive_id(u) or labs_pull.folder_id(u)) and k not in seen:
+            seen.add(k)
+            out.append(u)
+    return out
+
+
+async def fetch(file: dict) -> tuple[dict, bytes | None, str]:
+    """(file, bytes, why there are none): Telegram's file — a notebook only."""
+    if not intake_read.wanted(file["name"]):
+        return file, None, intake_read.NOT_NB
+    if file["size"] > MAX_BYTES:
+        return file, None, TOO_BIG
+    try:
+        return file, (await notify.bot().download(file["tg"])).read(), ""
+    except Exception as e:  # noqa: BLE001 — whatever Telegram says, the message is kept with the words
+        return file, None, intake_read.NO_FILE.format(getattr(e, "message", "") or type(e).__name__)
+
+
+async def pull(link: str) -> tuple[dict, bytes | None, str]:
+    """The same for a link: the notebook behind it, or why not."""
+    if labs_pull.folder_id(link):
+        return {"name": "тека Drive", "link": link}, None, FOLDER
     try:
         return {"name": "colab.ipynb", "link": link}, await labs_pull.pull(link), ""
     except ValueError as e:
         return {"name": "colab.ipynb", "link": link}, None, str(e)
 
 
-async def take(message: Message, admin: User) -> Forward | None:
-    """The forward of a person (not a chat or channel); None — this very message is here already: the same file of the same
-    writer, or, without a file, the same writer, moment and words (an album's files share the moment and have no words)."""
+async def take(message: Message, admin: User) -> list[Forward]:
+    """The rows of a person's forward (not a chat's or a channel's): the file, then the links, the words on the first one;
+    [] — this very message is here already: the same file of the same writer, or, without a file, the same writer, moment
+    and words (an album's files share the moment and have no words)."""
     o = message.forward_origin
     tg = o.sender_user if o.type == "user" else None
     name = tg.full_name if tg else o.sender_user_name
     text, file = message.text or message.caption or "", media(message)
     author = {"tg_id": tg.id} if tg else {"tg_id": None, "name": name}
     if await Forward.find_one(author | ({"file.uid": file["uid"]} if file else {"sent_at": o.date, "text": text})):
-        return None
-    file, data, why = await fetch(file, text)
-    got = await intake_read.read(file["name"], data) if data else {"why": why}
+        return []
     mine = bool(tg) and tg.id == message.from_user.id
     key = "" if mine else f"tg:{tg.id}" if tg else f"name:{name}"
-    return await Forward(key=key, tg_id=tg.id if tg else None, name=name, username=(tg.username if tg else None) or "", mine=mine,
-                         sent_at=o.date, by=admin.email, msg=message.message_id, text=text, file=file, asks=not mine and asks(text),
-                         **await intake_match.owner(key), **got).insert()
+    same = {"key": key, "tg_id": tg.id if tg else None, "name": name, "username": (tg.username if tg else None) or "", "mine": mine,
+            "sent_at": o.date, "by": admin.email, "msg": message.message_id, **await intake_match.owner(key)}
+    got = ([await fetch(file)] if file else []) + [await pull(u) for u in links(text)]
+    out = []
+    for i, (f, data, why) in enumerate(got or [({}, None, "")]):
+        words = "" if i else text
+        read = await intake_read.read(f["name"], data) if data else {"why": why}
+        out.append(await Forward(**same, text=words, file=f, asks=not mine and asks(words), **read).insert())
+    return out

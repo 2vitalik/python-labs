@@ -10,8 +10,10 @@ from models.lab_file import MAX_BYTES
 
 FAIL = "Не вдалося взяти файл за посиланням: відкрий доступ „Усі, хто має посилання“ або завантаж файл сюди"
 NOT_GOOGLE = "Посилання не з Google Colab чи Drive — завантаж файл сюди"
+FOLDER = "Це посилання на теку Google Drive — дай посилання на сам ноутбук: відкрий його, «Поділитися» → «Копіювати посилання»"
 IDS = (re.compile(r"colab\.research\.google\.com/drive/([\w-]{10,})"), re.compile(r"drive\.google\.com/file/d/([\w-]{10,})"),
        re.compile(r"drive\.google\.com/open\?(?:[^#]*&)?id=([\w-]{10,})"))
+FOLDERS = re.compile(r"drive\.google\.com/drive/(?:u/\d+/)?folders/([\w-]{10,})")
 URL = "https://drive.google.com/uc?export=download&id={}"
 HOSTS = ("google.com", "googleusercontent.com")
 TIMEOUT, HOPS = 15, 5
@@ -19,6 +21,15 @@ TIMEOUT, HOPS = 15, 5
 
 def drive_id(link: str) -> str | None:
     return next((m[1] for p in IDS if (m := p.search(link or ""))), None)
+
+
+def folder_id(link: str) -> str | None:
+    return (m := FOLDERS.search(link or "")) and m[1]
+
+
+def wrong(link: str) -> str:
+    """Why the link leads to no notebook file — a folder is not a file (T455); "" — it does."""
+    return "" if drive_id(link) else FOLDER if folder_id(link) else NOT_GOOGLE
 
 
 def google(url: httpx.URL) -> bool:
@@ -50,7 +61,7 @@ async def get(url: str) -> bytes:
 async def pull(link: str) -> bytes:
     """The .ipynb behind the link; a ValueError speaks to the student."""
     if not (file_id := drive_id(link)):
-        raise ValueError(NOT_GOOGLE)
+        raise ValueError(wrong(link))
     try:
         async with asyncio.timeout(TIMEOUT):
             data = await get(URL.format(file_id))

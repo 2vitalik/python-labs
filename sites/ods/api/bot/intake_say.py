@@ -18,6 +18,11 @@ def at(r: ForwardHead) -> str:
     return utc(r.sent_at).astimezone(TZ).strftime("%d.%m %H:%M")
 
 
+def messages(rows: list[ForwardHead]) -> int:
+    """A message with several links is several rows (T455), and still one message."""
+    return len({(r.by, r.msg) for r in rows})
+
+
 def notebook(r: ForwardHead) -> list[str]:
     """📓 Лаба 2 · КН-1-07 · 13/14 ✅ · 14.11 21:03 · на сайті — and the reason in words when it did not go over."""
     state = "на сайті" if r.version else "не перенесено" if r.lab and r.student else ""
@@ -43,7 +48,7 @@ def talk(rows: list[ForwardHead], user: User | None, clues: tuple) -> list[str]:
             lines += notebook(r)
         elif r.file:
             lines.append(f"📎 {html.quote(r.file.get('name', ''))} · {html.quote(r.why or 'без ноутбука')}")
-    lines.append(f"💬 повідомлень: {len(rows)}" + (" · 🙋 просить час" if any(r.asks for r in rows) else ""))
+    lines.append(f"💬 повідомлень: {messages(rows)}" + (" · 🙋 просить час" if any(r.asks for r in rows) else ""))
     return lines
 
 
@@ -56,7 +61,7 @@ def summary(rows: list[ForwardHead], users: dict[str, User], again: int = 0, oth
     blocks = ["\n".join(talk(rs, users.get(next((r.student for r in rs if r.student), "")), clues)) for rs in talks.values()]
     foot = ([f"♻️ вже були: {again}"] if again else []) + ([f"📢 з груп і каналів не беру: {other}"] if other else [])
     link = f'🌐 <b><a href="{settings.site_url}/intake">Вхідні</a></b>'
-    return "\n\n".join([f"📥 Записав повідомлень: {len(rows)}" if rows else "📥 Нового нема", *blocks, "\n".join([*foot, link])])
+    return "\n\n".join([f"📥 Записав повідомлень: {messages(rows)}" if rows else "📥 Нового нема", *blocks, "\n".join([*foot, link])])
 
 
 def pages(text: str) -> list[str]:

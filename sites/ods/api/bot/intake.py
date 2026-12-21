@@ -82,8 +82,8 @@ async def forwarded(message: Message, admin: User):
             if message.forward_origin.type not in ("user", "hidden_user"):
                 b.other += 1
                 return
-            if f := await take(message, admin):
-                b.ids.append(f.id)
+            if rows := await take(message, admin):
+                b.ids += [f.id for f in rows]
             else:
                 b.again += 1
             await react(message)
