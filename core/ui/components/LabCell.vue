@@ -1,13 +1,13 @@
 <script setup>
 import { computed } from 'vue'
 
-import { STATES, describe, hasWord } from '../labs.js'
+import { STATES, describe, extended, hasWord } from '../labs.js'
 import DateChip from './DateChip.vue'
 
 // one student × one lab: the state's emoji, under it the last commit before the deadline or the extension's date; ✍ — the teacher's word, 🙋 — they asked
 const props = defineProps({ cell: { type: Object, required: true }, name: String, lab: [Number, String], active: Boolean })
 const st = computed(() => STATES[props.cell.state])
-const sub = computed(() => (props.cell.mark?.until ? { pre: '→ ', at: props.cell.mark.until } : props.cell.facts.last ? { at: props.cell.facts.last } : null))
+const sub = computed(() => (extended(props.cell) ? { pre: '→ ', at: props.cell.mark.until } : props.cell.facts.last ? { at: props.cell.facts.last } : null))
 </script>
 
 <template>

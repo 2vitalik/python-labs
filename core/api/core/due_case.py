@@ -4,7 +4,7 @@ What the student says in the status poll never decides — it only raises a flag
 from datetime import datetime, timedelta, timezone
 
 from core.due_says import said, status_polls
-from core.labs import Index, due_for, effective, utc
+from core.labs import Index, due_for, effective, extended, utc
 from core.models.deadline import Deadline, LabMark
 from core.models.poll import Poll
 from core.models.repo import Repo, Review
@@ -48,14 +48,14 @@ def decide(u: User, repo: Repo | None, mark: LabMark | None, review: Review | No
     if mark and mark.open:
         return WAIT, "ext_open", None
     if due > now:
-        return WAIT, "ext_run" if mark and mark.until else "ahead", None
+        return WAIT, "ext_run" if extended(mark, base) else "ahead", None
     if not u.first_seen_at:
         return NO, "nosite", None
     if not u.github:
         return NO, "norepo", None
     at = sorted(utc(c.at) for c in repo.commits) if repo else []
     if review:  # «з подовженням» — work went on past the common deadline
-        return by_review(repo, review, due, bool(mark and mark.until) and any(t <= due and (not base or t > utc(base.at)) for t in at),
+        return by_review(repo, review, due, extended(mark, base) and any(t <= due and (not base or t > utc(base.at)) for t in at),
                          bool(since) and not any(since < t <= due for t in at))
     if not at and repo and (repo.ok or repo.error == EMPTY):  # the pull calls an empty repository a failure too
         return NO, "empty", None

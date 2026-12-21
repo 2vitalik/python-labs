@@ -2,7 +2,7 @@
 import { nextTick, onMounted, ref } from 'vue'
 
 import { getStudentLabs } from '../api.js'
-import { STATES, fmtWhen, labName, labPath } from '../labs.js'
+import { STATES, extended, fmtWhen, labName, labPath } from '../labs.js'
 import { site } from '../site.js'
 import HashLink from './HashLink.vue'
 import Icon from './Icon.vue'
@@ -40,7 +40,7 @@ onMounted(async () => {
               <th class="fw-normal"><RouterLink v-if="labPath(c.n)" :to="labPath(c.n)">{{ labName(c.n) }}</RouterLink><template v-else>{{ labName(c.n) }}</template></th>
               <td>{{ STATES[c.state].emoji }} {{ STATES[c.state].text }}<span v-if="c.mark?.met === true || c.mark?.met === false" class="text-secondary" title="слово викладача"> ✍</span></td>
               <td class="text-secondary small">
-                <template v-if="c.due">до {{ fmtWhen(c.due) }}<span v-if="c.mark?.until" title="подовжено"> ⏳</span><span v-if="c.mark?.reason"> · {{ c.mark.reason }}</span></template>
+                <template v-if="c.due">до {{ fmtWhen(c.due) }}<span v-if="extended(c)" title="подовжено"> ⏳</span><span v-if="c.mark?.reason"> · {{ c.mark.reason }}</span></template>
               </td>
               <td v-if="site.repos" class="text-secondary small">{{ facts(c) }}</td>
               <td class="text-end"><a href="#" class="ibtn" title="Подовження, вердикт, звіт" @click.prevent="open = open === c.n ? null : c.n"><Icon :name="open === c.n ? 'up' : 'pencil'" /></a></td>

@@ -22,6 +22,8 @@ export const labName = (n) => `Лаба ${n}`
 export const labPages = () => site.guide.filter((s) => s.n && (s.kind ?? 'labs') === 'labs')
 export const labPath = (n) => labPages().find((g) => g.n === Number(n))?.path || ''
 export const hasWord = (cell) => cell.mark?.met === true || cell.mark?.met === false  // the teacher's word stands on the cell
+// the student's own date is the one in force (core/labs.py extended): an extension shorter than the lab's deadline counts for nothing (T458)
+export const extended = (cell) => !!cell.mark?.until && cell.due !== cell.base
 
 // «5 лист., 23:59» local; `day` — the date alone
 export const fmtWhen = (iso, day = false) => (iso ? new Date(iso).toLocaleString('uk-UA',
@@ -42,7 +44,8 @@ export function describe(cell, name, lab) {
   const st = STATES[cell.state]
   const f = cell.facts
   const lines = [`${name} · ${labName(lab)}`, `${st.emoji} ${st.text}`]
-  if (cell.due) lines.push(`дедлайн ${fmtWhen(cell.due)}${cell.mark?.until ? ` · подовжено, було ${fmtWhen(cell.base)}` : ''}`)
+  if (cell.due) lines.push(`дедлайн ${fmtWhen(cell.due)}${extended(cell) ? (cell.base ? ` · подовжено, було ${fmtWhen(cell.base)}` : ' · особистий') : ''}`)
+  if (cell.mark?.until && !extended(cell)) lines.push(`подовження до ${fmtWhen(cell.mark.until)} — загальний дедлайн пізніший, діє він`)
   if (cell.mark?.reason) lines.push(`причина: ${cell.mark.reason}`)
   if (cell.mark?.asked) lines.push(`просив подовжити${cell.mark.asked_for ? `: ${cell.mark.asked_for}` : ''}`)
   lines.push(f.before || f.after ? `комітів до дедлайну ${f.before}${f.window !== f.before ? ` (у вікні лаби ${f.window})` : ''} · після ${f.after}` : 'комітів нема')

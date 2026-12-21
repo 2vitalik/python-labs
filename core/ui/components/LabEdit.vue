@@ -2,7 +2,7 @@
 import { computed, reactive, ref } from 'vue'
 
 import { putStudentLab } from '../api.js'
-import { STATES, VERDICTS, fmtWhen, fromInput, labName, reviewLine, toInput } from '../labs.js'
+import { STATES, VERDICTS, extended, fmtWhen, fromInput, labName, reviewLine, toInput } from '../labs.js'
 import LabReport from './LabReport.vue'
 
 // the teacher's word on one student × one lab: 🙋 they asked, an extension (a date, «поки невідомо», none), a verdict, a note — one save;
@@ -41,7 +41,7 @@ function drop() {
     <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
       <b>{{ labName(lab) }}</b> <span>{{ st.emoji }} {{ st.text }}</span>
       <span class="text-secondary small">
-        <template v-if="cell.due">дедлайн {{ fmtWhen(cell.due) }}<template v-if="cell.mark?.until"> · базовий {{ fmtWhen(cell.base) }}</template></template>
+        <template v-if="cell.due">дедлайн {{ fmtWhen(cell.due) }}<template v-if="extended(cell) && cell.base"> · базовий {{ fmtWhen(cell.base) }}</template><template v-else-if="cell.mark?.until"> · подовження до {{ fmtWhen(cell.mark.until) }} — загальний пізніший, діє він</template></template>
         <template v-else>дедлайн не заданий</template>
         · комітів до: {{ f.before }}<template v-if="f.window !== f.before"> (у вікні {{ f.window }})</template>, після: {{ f.after }}<template v-if="f.last"> · останній до дедлайну {{ fmtWhen(f.last) }}</template>
       </span>

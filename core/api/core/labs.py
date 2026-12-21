@@ -27,7 +27,15 @@ def due_for(deadlines: list[Deadline], lab: int, group: str) -> Deadline | None:
 
 
 def effective(mark: LabMark | None, base: Deadline | None) -> datetime | None:
-    return utc(mark.until) if mark and mark.until else utc(base.at) if base else None
+    """The later of the student's extension and the lab's deadline (T458): a deadline moved for all moves a shorter extension too.
+    `open` is the caller's to read."""
+    own, common = utc(mark.until) if mark and mark.until else None, utc(base.at) if base else None
+    return max(own, common) if own and common else own or common
+
+
+def extended(mark: LabMark | None, base: Deadline | None) -> bool:
+    """The student's own date is the one in force: later than the lab's deadline, or the lab has none."""
+    return bool(mark and mark.until) and (not base or utc(mark.until) > utc(base.at))
 
 
 def facts(repo: Repo | None, since: datetime | None, due: datetime | None) -> dict:
