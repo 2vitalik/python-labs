@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T478** · тікетів: 477 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T479** · тікетів: 478 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -485,3 +485,4 @@
 | platform | [T475](platform/.t/T475--ai-view/plan.md) | ⚙️ | ai-view | Вид за надиктованим запитом (ШІ): запит словами → пункти з галочками → вигляд на екрані — план | 🟢 ⬜ |
 | platform | [T476](platform/.t/T476-Q--bricks-choices.md) | ❓ | bricks-choices | Цеглинки видів — вибори після сесії C | 🟢 ⬜ |
 | platform | [T477](platform/.t/T477-Q--cell-builder-choices.md) | ❓ | cell-builder-choices | Складена клітинка з інтерфейсу — вибори після T473 | 🟢 ⬜ |
+| platform | [T478](platform/.t/T478-Q--ai-view-choices.md) | ❓ | ai-view-choices | Вид за запитом — вибори після сесії G | 🟢 ⬜ |
