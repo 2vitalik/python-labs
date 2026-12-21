@@ -13,8 +13,8 @@ import FilterRow from './FilterRow.vue'
 
 // the panel «Фільтри» (T460 §3): the conditions in rows, a line a row. «усі умови» — every row must hold, the conditions of
 // a row are alternatives: (A або B) і C; «будь-яка з умов» — the other way round: (A і B) або C. «＋ умова» — a new row;
-// with none the pick is open at once. Under them the filter in one sentence and how many it leaves. Over them the ready
-// filters, under all — the filter saved as a brick (T474)
+// with none the pick is open at once — unless there are ready filters over them (T474): the pick's list would lie on those.
+// Under the rows the filter in one sentence and how many it leaves, under all — the filter saved as a brick
 const t = useTable()
 const n = computed(() => condsOf(t.where).length)
 const MODES = [[false, 'усі умови', 'Лишити тих, для кого справджується кожен рядок; умови в рядку — «або»'],
@@ -36,7 +36,7 @@ const add = (col) => t.setWhere(addRow(t.state.where, col.id, fresh(col)))
       <div v-if="i" class="sf-join">{{ t.where.any ? 'або' : 'і' }}</div>
       <FilterRow :row :i />
     </template>
-    <FilterAdd word="умова" :start="!n" class="mt-2" title="Новий рядок умов" @pick="add" />
+    <FilterAdd word="умова" :start="!n && !t.ready('filter').length" class="mt-2" title="Новий рядок умов" @pick="add" />
     <div class="sf-sum">
       <template v-if="n">
         <span>{{ sentence }}</span>
