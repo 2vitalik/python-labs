@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вид за запитом #475 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про кнопку «вид за запитом словами» у таблиці студентів «Звід» сайту лабораторних: кажеш словами, який вид потрібен, модель розкладає запит на пункти з галочками, «Створити» кладе вигляд на екран. У ньому вердикт, схема від слів до вигляду, замір трьох моделей на трьох наборах запитів, знахідки з виправленнями, знімки панелі, одна місячна стеля витрат на ШІ, вибори й що далі.">
+<style>
+/* style of the review series (as in «Черга коротко #451 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.vc .eye{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .9rem/1.4 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile b.sm{font-size:clamp(1.1rem,2.6vw,1.35rem);white-space:normal}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:6px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd.ok{background:var(--os);color:var(--ok)}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);font-style:normal;text-align:center}
+.clk>li>div>b{display:block;font:700 .97rem/1.35 var(--fh);padding-top:4px}
+
+/* before → after cards */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;margin-top:14px}
+.bc>h3{display:flex;align-items:center;gap:9px;font-size:1.1rem;margin:0}
+.bc>h3>i{flex:none;font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/1.8rem var(--fh);text-align:center}
+.bc>p{margin:8px 0 0;font-size:.93rem}
+.bc.ghost{border-style:dashed;background:transparent}
+.where{display:block;margin:8px 0 0;font:600 .84rem/1.45 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.pn{margin-top:10px;border-radius:10px;padding:8px 10px 10px;background:var(--code)}
+.pn.now{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .8rem/1.4 var(--fh);color:var(--mu);margin-bottom:6px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:6px 0 -2px}
+.ui{font:13px/1.4 var(--fb);color:var(--ink);display:grid;gap:7px}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lg{font-size:12.5px;color:var(--mu)}
+.thr{display:flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden;background:var(--sf)}
+.th{flex:1 1 0;display:flex;align-items:center;gap:4px;padding:5px 8px;font-weight:700;border-right:1px solid var(--ln);white-space:nowrap;overflow:hidden}
+.th:last-child{border-right:0}
+.th.on{color:var(--ac);background:var(--as)}
+.th.lock{color:var(--mu);background:var(--code)}
+.th.mv{box-shadow:inset 0 0 0 2px var(--ac)}
+.th .cv{margin-left:auto;flex:none;color:var(--mu);font-weight:400;border:1px solid var(--gr);border-radius:4px;padding:0 4px;line-height:1.15;font-size:11px}
+.th small{font:600 10.5px var(--fh);color:var(--mu);border:1px solid var(--gr);border-radius:4px;padding:0 4px}
+.mn{display:inline-grid;justify-self:start;background:var(--sf);border:1px solid var(--ln);border-radius:8px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:4px 0;font-size:12.5px}
+.mn>span{padding:2px 12px;white-space:nowrap}
+.mn>span.on{background:var(--as);color:var(--ac);font-weight:700}
+.pl{display:inline-block;border-radius:8px;padding:3px 10px;background:var(--is);color:var(--info);font-size:12.5px;font-weight:600}
+.pl b{color:var(--ac);text-decoration:underline}
+.cp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gr);border-radius:999px;padding:1px 9px;background:var(--sf);font-size:12.5px;white-space:nowrap}
+.cp>u{text-decoration:none;color:var(--mu);font-weight:700}
+.cp.lit{border-color:var(--ac);color:var(--ac);font-weight:700;animation:lit 1s ease-in-out infinite alternate}
+@keyframes lit{from{box-shadow:0 0 0 0 var(--as)}to{box-shadow:0 0 0 5px var(--as)}}
+@media (prefers-reduced-motion:reduce){.cp.lit{animation:none;box-shadow:0 0 0 4px var(--as)}}
+.k{display:inline-block;font:700 11.5px/1.5 var(--fm);border:1px solid var(--gr);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sf);white-space:nowrap}
+.sg{display:inline-flex;border:1px solid var(--gr);border-radius:8px;overflow:hidden;font-size:12.5px}
+.sg>span{padding:2px 10px;white-space:nowrap}
+.sg>.on{background:var(--ink);color:var(--sf);font-weight:700}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-left:4px solid var(--info);border-radius:8px;background:var(--sf)}
+.cd{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border:1px solid var(--ln);border-radius:6px;padding:1px 8px;background:var(--code)}
+.or{font:italic 800 12px var(--fh);color:var(--info)}
+.and{font:800 12px var(--fh);color:var(--mu);padding-left:14px}
+.no{font:700 11px var(--fh);border:1px dashed var(--gr);border-radius:5px;padding:0 5px;color:var(--mu)}
+.no.on{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.add{color:var(--ac);font-weight:700;font-size:12.5px;white-space:nowrap}
+.ck{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ck::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--gr);border-radius:3px}
+.ck.on::before{background:var(--ac);border-color:var(--ac)}
+.ck.z{opacity:.5}
+.sen{padding:6px 10px;border-radius:8px;background:var(--is);font-size:13px}
+.sen b{color:var(--info)}
+.url{font:12px/1.5 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.setr{display:flex;flex-wrap:wrap;gap:5px}
+.str{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);min-height:40px}
+.bt{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--gr);border-radius:6px;font-weight:800;background:var(--sf)}
+.sx{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;border:1.5px solid var(--gr);font:700 12px var(--fh);padding:0 6px;background:var(--sf)}
+.sx.cur{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.sx.late{opacity:.45;border-style:dashed}
+.gap{flex:1 1 1em}
+.chg{color:var(--warn);font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv{background:var(--ok);color:var(--sf);border-radius:6px;padding:1px 9px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv.q{background:none;color:var(--mu);border:1px solid var(--gr)}
+.scd{justify-self:start;margin-left:clamp(0px,14%,90px);background:var(--sf);border:1px solid var(--ln);border-radius:9px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:6px 10px;font-size:12.5px;display:grid;gap:4px}
+.scd b{font-family:var(--fh)}
+.gph{display:grid;gap:4px}
+.gph i{display:block;height:9px;border-radius:3px;background:var(--gr);opacity:.55}
+.gph i:nth-child(2n){width:88%}
+.bump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--warn)}
+.bump em{font-style:normal;margin-left:auto;background:var(--bad);color:var(--sf);border-radius:5px;padding:0 6px}
+.tabs{display:flex;gap:4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.tabs.cut{-webkit-mask-image:none;mask-image:none}
+.tab{flex:none;border:1px solid var(--ln);border-bottom:0;border-radius:7px 7px 0 0;padding:2px 10px;background:var(--sf);white-space:nowrap;font-size:12.5px}
+.tab.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.tab.sb{border-radius:7px;border:1px solid var(--ac);color:var(--ac);font-weight:800}
+.sdw{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px;align-items:start}
+@media (max-width:540px){.sdw{grid-template-columns:minmax(0,1fr)}}
+.sd{border:1px solid var(--ln);border-radius:8px;background:var(--sf);padding:7px 9px 9px;font-size:12.5px;display:grid;gap:6px}
+.srch{border:1px solid var(--gr);border-radius:6px;padding:2px 8px;color:var(--mu)}
+.sh{font:800 11px var(--fh);color:var(--mu)}
+.tr{list-style:none;margin:2px 0 0;padding:0}
+.tr li{display:flex;align-items:center;gap:5px;padding:1px 4px 1px calc(4px + var(--l,0) * 13px);border-radius:4px;white-space:nowrap;overflow:hidden}
+.tr li.f{font-weight:700}
+.tr li.f::before{content:"▾";color:var(--mu);font-size:10px}
+.tr li.lit{background:var(--as);color:var(--ac);font-weight:700}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none}
+.pin{width:12px;height:12px;flex:none;fill:var(--ac)}
+.nt{justify-self:start;background:var(--ink);color:var(--sf);border-radius:8px;padding:3px 10px;font-size:12.5px}
+.nt b{color:var(--ac)}
+
+/* lists and tables */
+.ba{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.ba>li{display:grid;grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr);gap:2px 10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.ba>li.hd{background:none;border:0;padding:0 12px;font:700 .82rem var(--fh);color:var(--mu)}
+.ba .w{color:var(--mu)}
+.ba>li>i{font-style:normal;font-weight:800;color:var(--ok);text-align:center}
+@media (max-width:620px){.ba>li{grid-template-columns:minmax(0,1fr)}.ba>li>i,.ba>li.hd{display:none}.ba .w::before{content:"було: ";font-weight:700}.ba .n::before{content:"стало: ";font-weight:700;color:var(--ok)}}
+.scroll{overflow-x:auto}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+.shot figcaption b{color:var(--ink)}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:baseline}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td:first-child{font-weight:700;font-family:var(--fh)}
+@media (max-width:600px){.mt{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:2px 10px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mu);font:600 12px/1.6 var(--fh)}}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.left li>span{min-width:0}
+.kept li.wait{border-left-color:var(--warn)}
+.kept li.wait b{color:var(--warn)}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+.ch{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ch li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--warn);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 10px;font-size:.92rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu)}
+.opt li>i{font:800 .85rem/1.55 var(--fh);font-style:normal;text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px}
+.card .qh>b{font-size:.97rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.left{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.left li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.left li>i{font-style:normal;font-weight:800;color:var(--br)}
+.who{display:grid;gap:8px;margin-top:12px}
+.wb{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 13px 11px;font-size:.92rem}
+.wb>b{display:block;font:800 1rem/1.35 var(--fh);color:var(--c)}
+.wb p{margin:4px 0 0}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media (max-width:520px){.ops{grid-template-columns:minmax(0,1fr)}}
+.ops span{background:var(--code);border-radius:8px;padding:5px 9px;font-weight:600;font-size:.88rem}
+.wait{border:1.5px dashed var(--gr);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--mu);font-size:.93rem}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+/* added for #471: tiles by four, header mock, flow of the catalog, diffs, the composed cell, the checkmark, folded block */
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th.ic1{justify-content:center;font-size:15px;padding:6px 4px}
+.th.iw{flex-direction:column;justify-content:flex-start;gap:1px;padding:5px 3px;font-size:15px;line-height:1.2;text-align:center}
+.th.iw>em{font:500 10.5px/1.2 var(--fb);font-style:normal;color:var(--mu);overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.th.iw.on>em{color:var(--ac);font-weight:700}
+.flow{display:grid;margin-top:12px}
+.flow>.dn{margin:3px 0 1px}
+.fs{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--info));border-radius:10px;padding:8px 12px;font-size:.92rem}
+.fs>b{font:800 .8rem/1.5 var(--fh);color:var(--c,var(--info))}
+.fs small{display:block;color:var(--mu);font-size:.85rem;line-height:1.45}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fork .fs{grid-template-columns:minmax(0,1fr)}
+@media (max-width:560px){.fs,.fork{grid-template-columns:minmax(0,1fr)}}
+.diff{margin:10px 0 0;padding:7px 0;border-radius:8px;background:var(--code);font:12px/1.55 var(--fm);overflow-x:auto}
+.diff>span{display:block;padding:0 10px;white-space:pre;min-width:max-content}
+.diff>.f{color:var(--mu);font-weight:700;padding-top:2px}
+.diff>.f~.f{margin-top:6px}
+.diff>.a{background:var(--os);color:var(--ok)}
+.diff>.d{background:var(--bs);color:var(--bad)}
+.fx{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.92rem}
+.fx>dt{color:var(--mu);font:700 .8rem/1.75 var(--fh)}
+.fx>dd{margin:0}
+@media (max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fx>dd{margin-bottom:4px}}
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:10px}
+@media (max-width:520px){.anat{grid-template-columns:minmax(0,1fr)}}
+.lks{display:flex;gap:8px}
+.lk{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:6.4rem;min-height:3.6rem;padding:4px 26px 4px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.lk>i{position:absolute;left:6px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--ok)}
+.lk.late>i{background:var(--warn)}
+.lk>b{font:700 1.3rem/1.2 var(--fh)}
+.lk>small{font:11px/1.3 var(--fb);color:var(--mu)}
+.lk>small>em{font-style:normal;font-weight:700;color:var(--warn)}
+.lk>span{position:absolute;right:5px;top:4px;font-size:11px;line-height:1.35;text-align:center}
+.gk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;min-width:5.6em;min-height:2.7em;border:1px dashed var(--gr);border-radius:7px;padding:1px 8px;font-weight:700;color:var(--mu);background:var(--sf)}
+.gk.on{color:var(--ok)}
+.gk.new{background:var(--ws);color:var(--warn);border:1px solid transparent}
+.gk>small{font-size:10.5px;font-weight:600;line-height:1.1}
+details.more{margin-top:22px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px}
+details.more>summary{cursor:pointer;font:700 1rem/1.35 var(--fh)}
+details.more[open]>summary{margin-bottom:8px}
+/* added for #475: tiles by three, the ask panel mock, bars in the table, two columns, phone shots */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:420px){.tiles.t3{grid-template-columns:minmax(0,1fr)}}
+.kinds{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ask{display:grid;gap:6px;margin-top:10px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px 12px;font:13px/1.45 var(--fb)}
+.ask .in{border:1px solid var(--gr);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.ask q{quotes:"«" "»" "„" "“";font-weight:700}
+.it{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:6px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.it>.to{color:var(--mu)}
+.it>.to b{color:var(--ink)}
+.it>.why{margin-left:auto;font:700 12px var(--fh);color:var(--warn)}
+.it.z{opacity:.5;border-style:dashed}
+.it.z>.why{color:var(--mu)}
+.it>.dot{flex:none;width:15px;text-align:center;color:var(--mu);font-weight:800}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:2px 2px 0}
+.sum>span{color:var(--mu);font-size:12.5px}
+.sum>.sv{margin-left:auto}
+.rule{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--os);font-size:.9rem}
+.rule>b{font:800 .95rem var(--fh);color:var(--ok)}
+.bar{display:block;height:6px;margin-top:3px;border-radius:3px;background:var(--code);overflow:hidden;min-width:3.5em}
+.bar>i{display:block;height:100%;width:var(--p);background:var(--c,var(--ok))}
+.mt td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt tr.grp td{background:var(--code);color:var(--mu);font:800 .8rem/1.5 var(--fh);padding-block:4px}
+.mt tr.pick td{background:var(--os)}
+.mt tr.pick td:first-child{color:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h3{margin:0}
+.two .kept,.two .nc{margin-top:8px}
+.shot.ph img{max-width:min(100%,390px)}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T475 · сесія G плану T453 · 21.12.2026</span>
+<h1>Вид за запитом: сказав словами — вид на екрані</h1>
+<p class="sub">Таблиця студентів <code>/table</code>: поруч із «+» — ✨. Кажеш або пишеш, який вид потрібен; модель розкладає слова на пункти, кожен показує, з яких слів узявся; сервер перевіряє кожен ключ; «Створити» кладе вибране на екран.</p>
+<nav class="scroll"><a href="#verdict">Вердикт</a><a href="#how">Як працює</a><a href="#shots">Знімки</a><a href="#bench">Замір</a><a href="#finds">Знахідки</a><a href="#cap">Стеля</a><a href="#check">Перевірка</a><a href="#next">Далі</a></nav>
+
+<div class="vc" id="verdict">
+<b>Зроблено: на відкладеному наборі Sonnet 5.5 — жодної впевненої помилки</b>
+<p>✨ поруч із «+» у «Зводі»: сказав словами → пункти з галочками → «Створити» кладе вигляд на екран <b>незбереженим</b>; сподобалось — «зберегти як». Вигляд складається лише з пунктів, які видно в панелі, тож тихих підмін нема.</p>
+<p>Закомічено, без push, сервер не чіпано. На python увімкнено (<code>AI_VIEWS=on</code>), в ods вимкнено — кнопки там нема.</p>
+<span class="eye">Від тебе: подивитись на <code>localhost:5030/table</code> · T478 — мовчання = «a»</span>
+</div>
+<ul class="tiles t4">
+<li class="tile k-ok"><b>100 %</b><span>пунктів правильні — 52 з 52 у відкладеному наборі</span></li>
+<li class="tile k-ok"><b>96 %</b><span>одразу з галочкою — 50 з 52; два — без, сумнів моделі</span></li>
+<li class="tile k-ok"><b>0</b><span>впевнених помилок: зайвих пунктів із галочкою</span></li>
+<li class="tile k-info"><b class="sm">$0.011 · 2–3 с</b><span>за запит, Sonnet 5.5</span></li>
+</ul>
+<p class="todo0"><b>Що від тебе:</b> відкрити <code>http://localhost:5030/table</code> → ✨ → сказати вид словами (<a href="#next">кроки внизу</a>); вибори T478 — мовчання = «a», так уже зроблено.</p>
+<p class="note">Справжніх запитів через маршрут сайту на стенді — 335 (замір 304, QA й проби 31), $3.78 разом, помилок API 0 · контракт — <code>plan.md</code> · вибори — T478.</p>
+
+<h2 id="how">Як це працює</h2>
+<p class="sub">Від слів до вигляду — вісім кроків; модель лише пропонує, решту роблять сервер і браузер.</p>
+<div class="flow">
+<div class="fs"><b>слова</b><div>Викладач каже або пише в панелі ✨<small>до 2000 знаків; мікрофон клавіатури чи Wispr Flow — просто в поле</small></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>запит</b><div><code>POST /api/views/ai</code> <code>{text, view, query}</code><small><code>query</code> — вигляд, що зараз на екрані · system = інструкція + каталог колонок сервера (≈ 13.6 тис. токенів, у кеші) · message = види, відкритий вид, групи, сьогодні, запит (≈ 3 тис.)</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ac)"><b>модель</b><div>Sonnet 5.5, строга схема відповіді<small>розкладає слова на пункти й до кожного дає цитату</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--warn)"><b>перевірка сервера</b><div><code>ai_view_check</code><small>ключ є в каталозі? умова підходить до типу колонки? цитата справді є в запиті? + запобіжник «ця лаба» · рядок <code>ai_calls</code> з ціною · рядок у Telegram</small></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>пункти</b><div><code>quote · said · sure · ok</code> (+ <code>why</code>)<small><code>quote</code> — слова викладача · <code>said</code> — цитата є в запиті · <code>sure</code> — модель упевнена · <code>ok</code> — сервер знайшов ключ, умова підходить</small><div class="kinds"><span class="chip">base</span><span class="chip">lab</span><span class="chip">col ±</span><span class="chip">filter</span><span class="chip">group</span><span class="chip">sort</span><span class="chip">unknown</span></div></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>панель</b><div>Пункти з галочками<small>галочка наперед — лише <code>ok ∧ said ∧ sure</code>; без галочки — з причиною; «не зрозумів», «вже є», відхилене сервером — сірі</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ok)"><b>«Створити»</b><div>Вигляд збирає браузер — лише з узятих пунктів<small><code>build(основа, взяті пункти)</code> функціями рушія «Зводу» → URL · <code>/{id}/picked</code> записує, що взято</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ok)"><b>на екрані</b><div>Вид-основа з незбереженим виглядом<small>сповіщення хвилину пропонує «зберегти як „назва“»; не сподобалось — нічого по собі не лишилось</small></div></div>
+</div>
+
+<h3 style="margin-top:22px">Чому тихих підмін нема</h3>
+<ul class="left">
+<li><i>1</i><span>Сервер нічого не зберігає й нічого не складає: вигляд збирає браузер <b>лише з пунктів, які стоять у панелі</b>.</span></li>
+<li><i>2</i><span>Кожен пункт має цитату. Пункт, чиєї цитати в запиті нема (<code>said: false</code>), і пункт, у якому модель сумнівалась, приходять без галочки.</span></li>
+<li><i>3</i><span>Ключ, якого нема в каталозі, і умова не того типу галочки не мають узагалі — їх не взяти.</span></li>
+</ul>
+
+<h3 style="margin-top:22px">Пункт у панелі — три випадки</h3>
+<div class="ask">
+<div class="in">як цей, але лише ПЗПІ-25-2, спочатку ті, хто давно не писав, і середній бал у школі</div>
+<div class="it"><span class="ck on"></span><q>лише ПЗПІ-25-2</q><span class="to">→ <b>фільтр: Група</b></span></div>
+<div class="it"><span class="ck"></span><q>спочатку ті, хто давно не писав</q><span class="to">→ <b>порядок…</b></span><span class="why">не впевнений</span></div>
+<div class="it z"><span class="dot">·</span><q>середній бал у школі</q><span class="to">→ не зрозумів</span><span class="why">такої колонки нема</span></div>
+<div class="sum"><span>разом: …</span><span class="sv">Створити</span></div>
+</div>
+<div class="rule"><b>галочка наперед = <code>ok ∧ said ∧ sure</code></b><span>решта — без галочки, з причиною; поставити її можна самому</span></div>
+<p class="note">Схема умовна; справжня панель — <a href="#shots">знімки</a>.</p>
+<span class="where">core/api/core/ai_view*.py · routes/views_ai.py · core/ui/viewAsk.js · components/ViewAsk*.vue · ViewTabs.vue</span>
+
+<h2 id="shots">Знімки</h2>
+<p class="sub">Стенд із копії <code>HEAD</code>, імена знеособлені — «Студент0NN».<!--shots-count--></p>
+<p class="note" id="noshots">Знімки ще робить QA-агент — з’являться тут.</p>
+<figure class="shot"><img src="img/01-panel-empty.png" alt="Порожня панель ✨: поле й підказка"><figcaption><b>Панель ✨.</b> Поле й підказка, що можна сказати.</figcaption></figure>
+<figure class="shot"><img src="img/02-waiting.png" alt="Панель під час розбору запиту"><figcaption><b>«Розбираю запит…»</b> Нічого не стрибає.</figcaption></figure>
+<figure class="shot"><img src="img/03-items.png" alt="Пункти з галочками, цитатами й тим, що зробить"><figcaption><b>Пункти.</b> Галочка, цитата, що зробить; унизу «разом» і назва.</figcaption></figure>
+<figure class="shot"><img src="img/04-created.png" alt="Вигляд на екрані після «Створити» і сповіщення «зберегти як»"><figcaption><b>Після «Створити».</b> Вигляд на екрані, сповіщення «зберегти як …».</figcaption></figure>
+<figure class="shot"><img src="img/05-saved.png" alt="Сповіщення після «зберегти як»: у папці «Чернетки»"><figcaption><b>Після «зберегти як».</b> «у папці „Чернетки“ · на вкладки».</figcaption></figure>
+<figure class="shot"><img src="img/06-base-panel.png" alt="Модель запропонувала основою інший вид"><figcaption><b>Інша основа.</b> Модель запропонувала основою інший вид.</figcaption></figure>
+<figure class="shot"><img src="img/07-base-created.png" alt="Той самий запит після «Створити»"><figcaption><b>Той самий запит після «Створити».</b></figcaption></figure>
+<figure class="shot"><img src="img/08-unknown.png" alt="Пункти «не зрозумів» і «не впевнений» окремо"><figcaption><b>«Не зрозумів» і «не впевнений»</b> — окремо.</figcaption></figure>
+<figure class="shot"><img src="img/09-already.png" alt="Пункт «вже є» для колонки, яка вже стоїть"><figcaption><b>«Вже є».</b> Попросили колонку, яка вже стоїть.</figcaption></figure>
+<figure class="shot"><img src="img/10-dark.png" alt="Панель у темній темі"><figcaption><b>Темна тема.</b></figcaption></figure>
+<figure class="shot ph"><img src="img/11-phone-items.png" alt="Телефон 390 px: панель аркушем"><figcaption><b>Телефон, 390 px.</b> Панель — аркушем.</figcaption></figure>
+<figure class="shot ph"><img src="img/12-phone-notice.png" alt="Телефон: сповіщення вміщається в екран"><figcaption><b>Телефон.</b> Сповіщення вміщається.</figcaption></figure>
+
+<h2 id="bench">Замір на справжній моделі</h2>
+<p class="sub">Через маршрут сайту на стенді (копія <code>HEAD</code>, копія дев-бази зі знеособленими іменами), три моделі, effort <code>low</code>.</p>
+<ul class="tiles t3">
+<li class="tile k-info"><b>335</b><span>справжніх запитів через <code>POST /api/views/ai</code>: замір 304, QA й проби 31</span></li>
+<li class="tile k-info"><b>$3.78</b><span>разом за всі прогони й QA</span></li>
+<li class="tile k-ok"><b>0</b><span>помилок API</span></li>
+</ul>
+<dl class="fx" style="margin-top:12px"><dt>одиниця</dt><dd>пункт еталона: основа, лаба, кожна колонка ±, кожна умова, групи, порядок</dd><dt>з галочкою</dt><dd>пункт прийшов правильним і з галочкою наперед</dd><dt>разом</dt><dd>правильний — з галочкою чи без (без — модель чесно позначила сумнів)</dd><dt>впевнена помилка</dt><dd>пункт із галочкою, якого в еталоні нема</dd></dl>
+
+<h3 style="margin-top:18px">Останній прогін — код як у <code>HEAD</code></h3>
+<div class="scroll"><table class="mt">
+<thead><tr><th>Модель</th><th>З галочкою</th><th>Разом</th><th>Впевнених помилок</th><th>Зайвих без галочки</th><th>$ / запит</th><th>с / запит</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="7">основний · 14 запитів · 54 пункти</td></tr>
+<tr><td data-l="Модель">Haiku 5.5</td><td data-l="З галочкою" class="num">98 %<span class="bar"><i style="--p:98%"></i></span></td><td data-l="Разом" class="num">100 %<span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num">0</td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.0009</td><td data-l="с / запит" class="num">3.1</td></tr>
+<tr class="pick"><td data-l="Модель">Sonnet 5.5 ✓</td><td data-l="З галочкою" class="num"><b>100 %</b><span class="bar"><i style="--p:100%"></i></span></td><td data-l="Разом" class="num"><b>100 %</b><span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num"><b>0</b></td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.013</td><td data-l="с / запит" class="num">2.3</td></tr>
+<tr><td data-l="Модель">Opus 5.5</td><td data-l="З галочкою" class="num">100 %<span class="bar"><i style="--p:100%"></i></span></td><td data-l="Разом" class="num">100 %<span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num">0</td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.027</td><td data-l="с / запит" class="num">2.8</td></tr>
+<tr class="grp"><td colspan="7">відкладений · 12 запитів · 52 пункти</td></tr>
+<tr><td data-l="Модель">Haiku 5.5</td><td data-l="З галочкою" class="num">92 %<span class="bar"><i style="--p:92%"></i></span></td><td data-l="Разом" class="num">98 %<span class="bar"><i style="--p:98%"></i></span></td><td data-l="Впевнених" class="num">0</td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.0009</td><td data-l="с / запит" class="num">3.7</td></tr>
+<tr class="pick"><td data-l="Модель">Sonnet 5.5 ✓</td><td data-l="З галочкою" class="num"><b>96 %</b><span class="bar"><i style="--p:96%"></i></span></td><td data-l="Разом" class="num"><b>100 %</b><span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num"><b>0</b></td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.011</td><td data-l="с / запит" class="num">2.3</td></tr>
+<tr><td data-l="Модель">Opus 5.5</td><td data-l="З галочкою" class="num">96 %<span class="bar"><i style="--p:96%"></i></span></td><td data-l="Разом" class="num">100 %<span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num">0</td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.023</td><td data-l="с / запит" class="num">3.0</td></tr>
+<tr class="grp"><td colspan="7">брудна диктовка · 10 запитів · 47 пунктів</td></tr>
+<tr><td data-l="Модель">Haiku 5.5</td><td data-l="З галочкою" class="num">87 %<span class="bar"><i style="--p:87%;--c:var(--warn)"></i></span></td><td data-l="Разом" class="num">96 %<span class="bar"><i style="--p:96%"></i></span></td><td data-l="Впевнених" class="num">0</td><td data-l="Зайвих" class="num">2</td><td data-l="$ / запит" class="num">0.0009</td><td data-l="с / запит" class="num">3.6</td></tr>
+<tr class="pick"><td data-l="Модель">Sonnet 5.5 ✓</td><td data-l="З галочкою" class="num"><b>96 %</b><span class="bar"><i style="--p:96%"></i></span></td><td data-l="Разом" class="num"><b>100 %</b><span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num"><b>0</b></td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.011</td><td data-l="с / запит" class="num">2.5</td></tr>
+<tr><td data-l="Модель">Opus 5.5</td><td data-l="З галочкою" class="num">100 %<span class="bar"><i style="--p:100%"></i></span></td><td data-l="Разом" class="num">100 %<span class="bar"><i style="--p:100%"></i></span></td><td data-l="Впевнених" class="num">0</td><td data-l="Зайвих" class="num">0</td><td data-l="$ / запит" class="num">0.023</td><td data-l="с / запит" class="num">3.1</td></tr>
+</tbody></table></div>
+<p class="note">Смужка — частка від усіх пунктів еталона, шкала 0–100 %. ✓ — вибрана модель (T478 Q2).</p>
+
+<ul class="kept" style="margin-top:14px">
+<li><div><strong>Відкладений, Sonnet: 52 з 52 правильні, 50 — одразу з галочкою</strong></div><b>96 / 100 %</b><span>Два без галочки — «менше половини заявленого» (<code>match &lt; 50</code>) і «шосту групу не показуй» (сумнів, чи це ПЗПІ-25-6): обидва правильні, сумнів модель позначила сама. Так само в усіх чотирьох прогонах Sonnet на цьому наборі.</span></li>
+<li><div><strong>Незрозуміле не стає вигаданим</strong></div><b>0 з галочкою</b><span>Усі три частини «такої колонки нема» / «це не про вид» у кожному наборі стали «не зрозумів» або пунктом без галочки; двозначне («хто не здав», «зроблена частково», «давно не з’являвся») жодна модель не поставила з галочкою.</span></li>
+</ul>
+
+<h3 style="margin-top:22px">Три набори</h3>
+<div class="cards">
+<div class="card"><div class="qh"><b>Основний · 14 запитів · 54 пункти</b><span class="chip">з еталонами</span></div><p>Надиктовані запити. Інструкцію на ньому налаштовувати не довелось: перша ж версія дала 98–100 %.</p></div>
+<div class="card"><div class="qh"><b>Відкладений · 12 запитів · 52 пункти</b><span class="chip ok">сліпий</span></div><p>Те саме іншими словами; автор не бачив основного. Нічого не підказував — його числа сліпі.</p></div>
+<div class="card"><div class="qh"><b>Брудна диктовка · 10 запитів · 47 пунктів</b><span class="chip fix">підказав запобіжник</span></div><p>«дед лайн чотири» · «пзпі 25 тире 2» · «огляд лап» · «отсортіруй по убиванію» · «по третій. тьфу по четвертій» · стороння фраза «так стоп кава холоне». Sonnet і Opus розбирають; Haiku плутає колонку (<code>firstc</code> замість <code>lastc</code>), вигадує ключі (<code>phone</code>), бере не те опитування — усе без галочки або відхилено сервером.</p></div>
+</div>
+
+<h3 style="margin-top:22px">Ціна й час</h3>
+<div class="who">
+<div class="wb" style="--c:var(--mu)"><b>Haiku 5.5 · $0.0009 · 3.1–3.7 с</b><p>Удесятеро дешевше. На брудній диктовці — 87 % з галочкою, 2 зайві пункти без галочки.</p></div>
+<div class="wb" style="--c:var(--ok)"><b>Sonnet 5.5 · $0.011–0.013 · 2.3–2.5 с · вибрано</b><p>96–100 % з галочкою, 100 % разом, 0 впевнених помилок на всіх трьох наборах. Перший запит після паузи — $0.04 (запис кешу).</p></div>
+<div class="wb" style="--c:var(--info)"><b>Opus 5.5 · $0.023–0.027 · 2.8–3.1 с</b><p>Так само точно в межах розкиду; удвічі дорожче й трохи повільніше.</p></div>
+</div>
+<p class="note">Інструкція з каталогом ≈ 13.6 тис. токенів лежить у кеші (13 604 токени з кешу в кожному запиті після першого), повідомлення ≈ 3 тис.</p>
+
+<h3 style="margin-top:22px">Історія прогонів — що мінялось</h3>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Прогін</th><th>Код</th><th>Що показав</th></tr></thead>
+<tbody>
+<tr><td data-l="Прогін">1 · три моделі, три набори</td><td data-l="Код">перша версія</td><td data-l="Показав">основний 98 / 100 / 100 %, відкладений 94 / 96 / 96 % з галочкою; впевнених помилок 0; на брудній диктовці Sonnet двічі дав зайвий пункт «ця лаба» з галочкою</td></tr>
+<tr><td data-l="Прогін">2 · Haiku й Sonnet</td><td data-l="Код">та сама</td><td data-l="Показав">розкид між прогонами ±2–4 %; Haiku раз додав з галочкою колонку, яка вже стоїть (сторінка показує «вже є»)</td></tr>
+<tr><td data-l="Прогін">3 · Sonnet</td><td data-l="Код">+ запобіжник «ця лаба»</td><td data-l="Показав">100 / 96 / 96 %, впевнених помилок 0</td></tr>
+<tr><td data-l="Прогін">4 · три моделі, три набори</td><td data-l="Код">+ правило 4 (після QA)</td><td data-l="Показав">таблиця вище</td></tr>
+</tbody></table></div>
+<p class="todo0"><b>Чесно:</b> змін після першого прогону дві, обидві не під слова випадків. Брудна диктовка підказала запобіжник «ця лаба» — її числа після нього не сліпі. Відкладений набір нічого не підказував — після обох змін лишився 96 / 100 %.</p>
+
+<details class="more">
+<summary>Відкладений набір по запитах — правильних із галочкою / усього</summary>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Запит</th><th>Haiku</th><th>Sonnet</th><th>Opus</th><th>Що не так</th></tr></thead>
+<tbody>
+<tr><td data-l="Запит">h01</td><td data-l="Haiku" class="num">2/2</td><td data-l="Sonnet" class="num">2/2</td><td data-l="Opus" class="num">2/2</td><td data-l="Що не так">—</td></tr>
+<tr><td data-l="Запит">h02</td><td data-l="Haiku" class="num">4/4</td><td data-l="Sonnet" class="num">4/4</td><td data-l="Opus" class="num">4/4</td><td data-l="Що не так">—</td></tr>
+<tr><td data-l="Запит">h03</td><td data-l="Haiku" class="num">4/5 ☐</td><td data-l="Sonnet" class="num">4/5 ☐</td><td data-l="Opus" class="num">4/5 ☐</td><td data-l="Що не так">усі три: «менше половини» → <code>match &lt; 50</code> без галочки</td></tr>
+<tr><td data-l="Запит">h04</td><td data-l="Haiku" class="num">7/7</td><td data-l="Sonnet" class="num">7/7</td><td data-l="Opus" class="num">7/7</td><td data-l="Що не так">—</td></tr>
+<tr><td data-l="Запит">h05</td><td data-l="Haiku" class="num">3/4 ✖</td><td data-l="Sonnet" class="num">4/4</td><td data-l="Opus" class="num">4/4</td><td data-l="Що не так">Haiku: ключ опитування із зайвим <code>f.</code> — сервер відкинув</td></tr>
+<tr><td data-l="Запит">h06</td><td data-l="Haiku" class="num">3/3 ✖</td><td data-l="Sonnet" class="num">3/3</td><td data-l="Opus" class="num">3/3</td><td data-l="Що не так">Haiku: зайвий фільтр з порожньою умовою — сервер відкинув</td></tr>
+<tr><td data-l="Запит">h07</td><td data-l="Haiku" class="num">3/4 ☐</td><td data-l="Sonnet" class="num">4/4</td><td data-l="Opus" class="num">4/4</td><td data-l="Що не так">Haiku: своя колонка без галочки</td></tr>
+<tr><td data-l="Запит">h08</td><td data-l="Haiku" class="num">6/7 ☐</td><td data-l="Sonnet" class="num">7/7</td><td data-l="Opus" class="num">7/7</td><td data-l="Що не так">Haiku: порядок <code>-lab5.late</code> без галочки</td></tr>
+<tr><td data-l="Запит">h09</td><td data-l="Haiku" class="num">4/4</td><td data-l="Sonnet" class="num">3/4 ☐</td><td data-l="Opus" class="num">3/4 ☐</td><td data-l="Що не так">Sonnet, Opus: «шосту групу не показуй» без галочки</td></tr>
+<tr><td data-l="Запит">h10</td><td data-l="Haiku" class="num">4/4</td><td data-l="Sonnet" class="num">4/4</td><td data-l="Opus" class="num">4/4</td><td data-l="Що не так">—</td></tr>
+<tr><td data-l="Запит">h11</td><td data-l="Haiku" class="num">3/3</td><td data-l="Sonnet" class="num">3/3</td><td data-l="Opus" class="num">3/3</td><td data-l="Що не так">—</td></tr>
+<tr><td data-l="Запит">h12</td><td data-l="Haiku" class="num">5/5</td><td data-l="Sonnet" class="num">5/5</td><td data-l="Opus" class="num">5/5</td><td data-l="Що не так">—</td></tr>
+</tbody></table></div>
+<p class="note">☐ — правильний пункт прийшов без галочки · ✖ — пункт відкинув сервер. Таблиці по випадках усіх наборів — <code>pilot/score-cases.md</code>, <code>score-held.md</code>, <code>score-noisy.md</code>; повторити: <code>stand/up.sh</code> → <code>run.py &lt;набір&gt; &lt;модель&gt;</code> → <code>score.py &lt;набір&gt; &lt;моделі…&gt;</code>.</p>
+</details>
+
+<h2 id="finds">Знахідки</h2>
+<p class="sub">Від важливішої: що видно · чому · що зроблено.</p>
+<div class="cards">
+
+<div class="card"><div class="qh"><b>1 · Брудна диктовка: зайвий пункт «ця лаба» з галочкою</b><span class="chip info">пілот</span><span class="chip ok">полагоджено · перепрогнано</span></div>
+<dl class="fx"><dt>що видно</dt><dd>Sonnet двічі дав пункт «ця лаба» з галочкою, якого в еталоні нема. На тих видах він нічого не міняв, але на виді з «цією лабою» перевернув би весь вид на іншу лабу.</dd><dt>чому</dt><dd>номер лаби вже стоїть у ключі сусіднього пункту (<code>lab4.review</code> поруч із «ця лаба: 4») — модель повторює його окремим пунктом</dd><dt>зроблено</dt><dd>запобіжник на сервері й у панелі: такий пункт приходить без галочки; на виді, де «цієї лаби» нема, панель пише «нічого не змінить». Прогін 3: 100 / 96 / 96 %, впевнених помилок 0</dd></dl>
+<div class="diff"><span class="f">сервер, пункт «ця лаба» · суть правки</span><span class="a">+if lab and any(OF_LAB.fullmatch(k) … == lab["n"] for k in keys): lab["sure"] = False</span></div></div>
+
+<div class="card"><div class="qh"><b>2 · Після «зберегти як» сповіщення одразу стиралось</b><span class="chip info">QA</span><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>що видно</dt><dd>«у папці „Чернетки“ · на вкладки» зникало, щойно з’явившись, — викладач не дізнавався, де новий вид</dd><dt>чому</dt><dd>після дії сповіщення гасилось завжди, навіть коли дія щойно поставила своє; вада спільного <code>ViewNotice.vue</code> — для будь-якої дії з власним сповіщенням, була й до T475</dd><dt>зроблено</dt><dd>гасне, лише якщо дія свого не поставила</dd></dl>
+<div class="diff"><span class="f">core/ui/components/ViewNotice.vue · суть правки</span><span class="a">+  const at = notice.at; await notice.run(); if (notice.at === at) hush()</span></div></div>
+
+<div class="card"><div class="qh"><b>3 · Колонку, яка вже стоїть, модель губила</b><span class="chip info">QA</span><span class="chip ok">полагоджено · повний повторний прогін</span></div>
+<dl class="fx"><dt>що видно</dt><dd>«додай X», коли X в основі вже стоїть, — модель казала «не зрозумів» або мовчки губила частину запиту</dd><dt>чому</dt><dd>правило 4 інструкції: «колонку, яка вже стоїть, не додавай»</dd><dt>зроблено</dt><dd>модель дає пункт <code>add</code> усе одно, панель сама каже «вже є» (знімок 09). Далі — повний повторний прогін усіх наборів трьома моделями (прогін 4); відкладений лишився 96 / 100 %</dd></dl>
+<div class="diff"><span class="f">інструкція моделі · правило 4</span><span class="d">-колонку, яка вже стоїть, не додавай</span><span class="a">+А сказаного не губи: просить додати колонку, яка в основі вже стоїть, —</span><span class="a">+усе одно дай пункт add, сайт сам покаже, що вона вже є</span></div></div>
+
+<div class="card"><div class="qh"><b>4 · Телефон 390 px: сповіщення вилазило за екран</b><span class="chip info">QA</span><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>чому</dt><dd>кнопка «зберегти як „назва“» — 304 px і <code>nowrap</code></dd><dt>зроблено</dt><dd><code>flex-wrap</code>, довга назва обрізається «…», хрестик лишається поруч із дією (знімок 12)</dd></dl></div>
+
+<div class="card"><div class="qh"><b>5 · Стара відповідь на іншій вкладці; «Створити» без ефекту</b><span class="chip info">QA</span><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>що видно</dt><dd>відповідь моделі лишалась у панелі на іншій вкладці виду; «Створити» активна, коли нічого не зміниться</dd><dt>зроблено</dt><dd>відповідь скидається при переході на інший вид; «Створити» неактивна з підписом «Нічого не зміниться»</dd></dl></div>
+
+<div class="card"><div class="qh"><b>6 · «Вже є» рахувалось за лабою основи</b><span class="chip info">автор основного набору</span><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>що видно</dt><dd>«вже є» перевірялось за лабою виду-основи, а не за взятим пунктом «ця лаба»</dd><dt>зроблено</dt><dd><code>turned()</code> — основа з лабою взятого пункту; «вже є» рахується вже по ній</dd></dl></div>
+
+<div class="card"><div class="qh"><b>7 · Власний текст помилки 502 / 503 не доходив до панелі</b><span class="chip ok">полагоджено</span></div>
+<dl class="fx"><dt>що видно</dt><dd>замість «ШІ ще не підключено» чи «бюджет вичерпано» — загальне «Щось пішло не так на сервері»</dd><dt>чому</dt><dd><code>core/ui/http.js</code> підміняв будь-яку відповідь ≥ 500 загальною фразою</dd><dt>зроблено</dt><dd>502 / 503, які API дає сам (<code>detail</code> рядком), показують свій рядок. Зачіпає ще Zoom (<code>core/zoom.py</code>) і помічника гри — там тепер теж видно причину</dd></dl></div>
+
+<div class="card"><div class="qh"><b>8 · «Створити» на іншій основі: панель лишалась відкритою, сповіщення не було</b><span class="chip info">QA, коло 2</span><span class="chip ok">полагоджено · коло 3 чисте</span></div>
+<dl class="fx"><dt>що видно</dt><dd>модель запропонувала основою інший вид → «Створити» відкривала його зі змінами, але панель ✨ лишалась зі старим запитом і сповіщення «зберегти як» не зʼявлялось</dd><dt>чому</dt><dd>вада від власного виправлення кола 1: панель скидає відповідь, щойно змінився вид, — а слово «готово» від уже прибраної панелі нікуди не доходило</dd><dt>зроблено</dt><dd>панель каже «готово» <b>до</b> переходу на вид; перевірено на іншій основі, на тому ж виді й «з нуля» (знімки 6–7)</dd></dl></div>
+
+<div class="card"><div class="qh"><b>9 · Дрібне з QA</b><span class="chip info">QA</span><span class="chip ok">полагоджено</span></div>
+<ul class="left" style="margin-top:6px">
+<li><i>·</i><span>Сповіщення жило 9 с → тепер хвилину й зникає разом із виглядом.</span></li>
+<li><i>·</i><span>«Разом» у панелі каже те саме, що потім покаже сторінка.</span></li>
+<li><i>·</i><span>Поставив галочку на «не впевнений» → «був не впевнений — ти підтвердив»; рядок не стрибає.</span></li>
+<li><i>·</i><span>Сірі пункти — блідіші.</span></li>
+<li><i>·</i><span>«Спочатку» повертає курсор у поле.</span></li>
+<li><i>·</i><span>Групи й порядок, що вже стоять, — теж «вже є» (знімок 9).</span></li>
+<li><i>·</i><span>Пункт називає лабу колонки: «Звіт агента (лаба 4)».</span></li>
+<li><i>·</i><span>Приклад у підказці під полем — такий, де модель упевнена в кожному пункті (знімок 3).</span></li>
+</ul></div>
+
+</div>
+
+<h2 id="cap">Одна стеля на все</h2>
+<p class="sub">Місячна стеля <code>AI_BUDGET_USD</code> ($30) тепер бачить кожен виклик моделі, а не лише гру.</p>
+<div class="pn"><span class="lb">Було</span>
+<div class="ui">
+<div class="r"><span class="nd">чернетки гри «Описати словами»</span><i class="lg">→</i><span class="nd">стеля $30</span></div>
+<div class="r"><span class="nd">розбір зауважень захисту</span><i class="lg">→</i><span class="no on">повз стелю</span></div>
+</div></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало</span>
+<div class="flow" style="margin-top:0">
+<div class="fs"><b>кожен виклик</b><div><code>ai_call.ask()</code> → рядок <code>ai_calls</code><small>ціна й токени · гра, розбір зауважень захисту, вид за запитом</small></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>сума місяця</b><div><code>ai_spend.spent()</code> = <code>ai_calls</code> + джерела сайту<small>python додає чернетки «Описати словами»</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--warn)"><b>кроки</b><div><div class="chain"><span class="sp"><span class="nd">50 %</span><i>→</i></span><span class="sp"><span class="nd">80 %</span><i>→</i></span><span class="nd">100 %</span></div><small>кожен — один раз, у Telegram «💸 ШІ: витрачено N %» (було «ШІ-помічник»)</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--bad)"><b>100 %</b><div>нові запити не приймаються<small>503 зі своїм рядком; без пакета чи ключа — «не підключено», не падіння</small></div></div>
+</div></div>
+<p class="note">Суддя заявок із коду — пакетний скрипт зі своїм обліком — поза стелею (T478 Q7). В ods стеля своя, типово $30.</p>
+
+<h3 style="margin-top:22px">Рядок у Telegram на кожен запит виду</h3>
+<div class="fr" style="margin-top:8px"><span class="cp">✨ ШІ</span><span class="cp">хто</span><span class="cp">слова</span><span class="cp">пунктів</span><span class="cp">без галочки</span><span class="cp">час</span><span class="cp">ціна</span><span class="cp">за місяць</span></div>
+<p class="note">Склад рядка (T478 Q6); текст перевірено лише смоуком — справжній бот на стенді вимкнений. Вид сповіщень «✨ ШІ» вимикається там само, де решта.</p>
+
+<h2 id="check">Як перевірено · чого не перевірено</h2>
+<div class="two">
+<div>
+<h3>Перевірено</h3>
+<ul class="kept">
+<li><div><code>smoke_ai_spend</code> · <code>smoke_views_ai</code></div><b>15/15 · 46/46</b><span>обидва сайти, власноруч</span></li>
+<li><div><code>smoke_notify</code></div><b>28/28</b><span>обидва сайти</span></li>
+<li><div><code>smoke_defense</code></div><b>44/44</b></li>
+<li><div>гра: <code>smoke_ai</code> · <code>_fit</code> · <code>_ops</code></div><b>67 · 39 · 122</b><span>після перенесення клієнта в ядро — усі шість <code>smoke_ai*</code>: 67, 39, 53, 80, 44, 122</span></li>
+<li><div><code>smoke_view_ask.mjs</code> · <code>smoke_table.mjs</code></div><b>47/47 · 72/72</b><span>кожен рід пункту, «ця лаба», фільтр на основі з «або», основа «з нуля» й інший вид, «вже є»; <code>vite build</code> на копії <code>HEAD</code></span></li>
+<li><div>справжня модель</div><b>335 · 0 помилок</b><span>рядки <code>ai_calls</code> з ціною й токенами; кеш читається</span></li>
+<li><div>браузер</div><b>QA, три кола</b><span>на стенді з копії <code>HEAD</code>: 14 перевірок, далі 13 і 7 на виправленому; третє коло — без нових вад; знайдене — <a href="#finds">вище</a>. Ключові знімки переглянуто власноруч</span></li>
+<li class="wait"><div>від агентів, не перепрогнано</div><b>зелені</b><span><code>smoke_views</code> 53 · <code>smoke_view_steps</code> 18 · <code>smoke_cols</code> 44 (обидва сайти) · <code>smoke_defense_grade</code> 27 · <code>_plan</code> 10 · <code>_queue</code> 74 · <code>_scheme</code> 42</span></li>
+</ul>
+<p class="note">Машина була перевантажена (load 120–250) — смоуки однак зелені.</p>
+</div>
+<div>
+<h3>Не перевірено</h3>
+<ul class="nc">
+<li><b>Основний дев-сайт 5030</b> — очима не дивились: він не був запущений; усе бачене — на стенді з копії <code>HEAD</code>.</li>
+<li><b>Рядок у Telegram</b> — лише смоуком; справжній бот на стенді вимкнений.</li>
+<li><b>Справжнє диктування голосом</b> — набори писали агенти «під диктовку», мікрофона ніхто не вмикав.</li>
+<li><b>ods зі справжньою моделлю</b> — там вимкнено; смоуками — що з вимкненим і без ключа сайт каже «не підключено» й кнопки нема.</li>
+<li><b>Стеля зі справжніми сумами</b> — лише смоуком: кроки 50 / 80 / 100 %, відмова 503.</li>
+<li><b>Дві галочки за одну мить</b> — скриптом друга перезаписує першу; рукою так не клацнути, лишено як є.</li>
+<li><b>Opus і Haiku на правилі 4</b> — один прогін; Sonnet — чотири прогони основного й відкладеного, три — брудної диктовки.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="next">Що від тебе й що далі</h2>
+<h3 style="margin-top:12px">Подивитись</h3>
+<ol class="clk">
+<li><i>1</i><div><b>Вид словами</b><div class="chain"><span class="sp"><span class="nd"><code>http://localhost:5030/table</code></span><i>→</i></span><span class="sp"><span class="nd">✨ праворуч від «+»</span><i>→</i></span><span class="sp"><span class="nd">«як цей, але лише ПЗПІ-25-2, додай пошту й останнє повідомлення, найсвіжіші зверху»</span><i>→</i></span><span class="sp"><span class="nd">«Запропонувати»</span><i>→</i></span><span class="sp"><span class="nd">галочки</span><i>→</i></span><span class="sp"><span class="nd">«Створити»</span><i>→</i></span><span class="nd ok">«зберегти як …» у сповіщенні</span></div></div></li>
+</ol>
+<p class="note">Саме <code>localhost</code> — вхід Google. Потрібні запущений дев-сайт і ключ у <code>app/api/.env</code> (він там є).</p>
+
+<h3 style="margin-top:22px">ods — якщо вмикати (T478 Q3)</h3>
+<ol class="clk">
+<li><i>1</i><div><b><code>uv add anthropic</code> у <code>sites/ods/api</code></b><span class="lg">пакет зараз лише в python</span></div></li>
+<li><i>2</i><div><b><code>ANTHROPIC_API_KEY</code> у його <code>.env</code></b></div></li>
+<li><i>3</i><div><b><code>AI_VIEWS=on</code> у <code>site.env</code></b><span class="lg">стеля місяця в ods своя (<code>AI_BUDGET_USD</code>, типово $30)</span></div></li>
+</ol>
+
+<h3 style="margin-top:22px">Вибори — T478</h3>
+<p class="sub">Мовчання = «a» — так уже зроблено, нічого не чекає. Критичних нема; помітні — Q1, Q2, Q3. Відповідь — у самому тікеті.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Питання</th><th>Зроблено (a)</th><th>Інший варіант</th></tr></thead>
+<tbody>
+<tr><td data-l="Питання">Q1 · «Створити» <span class="chip hot">помітне</span></td><td data-l="зроблено">незбережений вигляд на основі; «зберегти як» у сповіщенні</td><td data-l="інакше">b — одразу зберігати в «Чернетки»: на клік менше, але кожна проба лишає вид</td></tr>
+<tr><td data-l="Питання">Q2 · Модель <span class="chip hot">помітне</span></td><td data-l="зроблено">Sonnet 5.5</td><td data-l="інакше">b — Opus: те саме, удвічі дорожче · c — Haiku: удесятеро дешевше, слабше на брудній диктовці</td></tr>
+<tr><td data-l="Питання">Q3 · ods <span class="chip hot">помітне</span></td><td data-l="зроблено">ключ і пакет у себе; вимкнено до твоїх трьох кроків</td><td data-l="інакше">b — ods кличе python: один ключ і одна стеля · c — не вмикати</td></tr>
+<tr><td data-l="Питання">Q4 · Де кнопка</td><td data-l="зроблено">✨ поруч із «+»</td><td data-l="інакше">b — рядок «або скажи словами» в панелі «+ Новий вид»</td></tr>
+<tr><td data-l="Питання">Q5 · Цеглинки</td><td data-l="зроблено">модель їх не складає й не розбирає</td><td data-l="інакше">b — складати вид із цеглинок (S), коли бібліотека встоїться</td></tr>
+<tr><td data-l="Питання">Q6 · Telegram</td><td data-l="зроблено">рядок на кожен запит</td><td data-l="інакше">b — лише помилки моделі й кроки стелі</td></tr>
+<tr><td data-l="Питання">Q7 · Стеля</td><td data-l="зроблено">одна $30 на все через сайт; суддя заявок — поза нею</td><td data-l="інакше">b — суддю теж під стелю (S)</td></tr>
+<tr><td data-l="Питання">Q8 · Обмеження</td><td data-l="зроблено">до 2000 знаків, без денної межі</td><td data-l="інакше">b — денна межа, напр. 50 запитів</td></tr>
+<tr><td data-l="Питання">Q9 · Диктування</td><td data-l="зроблено">системне: мікрофон клавіатури, Wispr Flow</td><td data-l="інакше">b — своя кнопка-мікрофон (S)</td></tr>
+<tr><td data-l="Питання">Q10 · Галочка наперед</td><td data-l="зроблено">лише коли збіглося все</td><td data-l="інакше">b — і «не впевнена», якщо перевірку пройдено (0–11 % пунктів)</td></tr>
+</tbody></table></div>
+
+<h3 style="margin-top:22px">Сервер (сесії V)</h3>
+<ul class="kept">
+<li><div>python: перезапуск API, збірка фронту</div><b>міграцій нема</b><span>колекція <code>ai_calls</code> створиться сама; <code>AI_VIEWS=on</code> і <code>AI_VIEWS_MODEL=claude-sonnet-5-5</code> уже в <code>site.env</code>; ключ на сервері є (гра). Після деплою ✨ з’явиться у викладача й агента з токеном; студентам маршрут закритий (<code>editor_user</code>)</span></li>
+<li><div>ods: перезапуск API</div><b>нічого не вмикається</b><span>змінилось ядро</span></li>
+<li class="wait"><div>Стеля</div><b>$30 на все</b><span>тепер у неї входять і розбір зауважень, і вид за запитом; сповіщення про кроки — «💸 ШІ: витрачено N %»</span></li>
+</ul>
+
+<h3 style="margin-top:22px">Що лишилось</h3>
+<ul class="left">
+<li><i>→</i><span>Назва з панелі живе в сповіщенні хвилину; пропустив — форма «Як новий вид» її не знає (XS: підставити в <code>ViewFork</code>).</span></li>
+<li><i>→</i><span>Скласти вид із цеглинок словами — T478 Q5 «b» (S), після того як бібліотека встоїться.</span></li>
+<li><i>→</i><span>Суддя заявок із коду поза спільною стелею — T478 Q7.</span></li>
+<li><i>→</i><span>Заміряти на твоїх справжніх надиктованих запитах: рядки <code>ai_calls</code> зберігають запит, відповідь моделі й що взято (<code>out.picked</code>) — через тиждень видно, що ти знімаєш і що дописуєш руками.</span></li>
+<li><i>→</i><span>Дрібне в коді: <code>smoke_ai_fit.py</code> покладається на ключ із <code>.env</code> — ставити ключ-заглушку в самому смоуку; <code>app/api/ai/limits.py</code> повторює <code>ai_spend.over()</code> — можна замінити.</span></li>
+</ul>
+
+<p class="foot">python-labs · T475 · імена на знімках знеособлені («Студент0NN»), стенд — з копії дев-бази; схеми умовні</p>
+</div>
+</body>
+</html>
