@@ -6,9 +6,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
 from core.config import settings
-from core.deps import editor_user, lister
+from core.deps import editor_user
 from core.models.history import record, record_new
 from core.models.user import User
+from core.routes.guide import reader
 from lab_gates import STATES, gates, teacher
 from models.lab_gate import LabGate
 
@@ -20,8 +21,8 @@ class GateIn(BaseModel):
 
 
 @router.get("")
-async def list_gates(user: User = Depends(lister)):
-    """{lab: state}; a student's answer has no hidden lab in it."""
+async def list_gates(user: User | None = Depends(reader)):
+    """{lab: state} — to whoever reads the labs' texts, a guest too (T464); a student's answer has no hidden lab in it."""
     return {n: s for n, s in (await gates()).items() if teacher(user) or s != "hidden"}
 
 

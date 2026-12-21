@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
+import { useRouter } from 'vue-router'
 
 import StartSteps from '@core/components/StartSteps.vue'
 import { loadGuide, pages } from '@core/guide.js'
@@ -13,15 +14,17 @@ import { KINDS } from '../site.js'
 
 // the home page: the first steps, the lectures and the labs, and — for a student with cards — their own labs, each in a
 // few words (LabMine): where it is handed in, the deadline, what the site has
-const active = computed(() => canAccess('active'))
+const router = useRouter()
+// the cards this reader may open: a guest — the labs only (T464)
+const kinds = computed(() => Object.entries(KINDS).filter(([kind]) => canAccess(router.resolve(`/${kind}`).meta.access)))
 const known = ref(false)  // the guide's list is here: a number counts the pages this reader has — a hidden lab is not one
 const mine = ref([])
 const loose = ref(false)  // a student no card is pinned to: said here too, not only on «Моя лаба»
 const count = (kind) => site.guide.filter((s) => s.kind === kind && pages.value[s.slug]).length
 const firstName = computed(() => user.value.first_name || user.value.name?.split(' ')[0] || user.value.email)
 const labTitle = (n) => (pages.value[`lab${n}`]?.title || '').replace(/^(Лабораторна|Завдання)\s+\d+\.\s*/, '')
-watch(active, async (a) => {
-  if (!a) return
+watch(() => kinds.value.length, async (open) => {
+  if (!open) return
   const [, labs] = await Promise.all([loadGuide(), labsWithCards()])
   mine.value = labs.filter((l) => l.mine)
   loose.value = labs.length > 0 && !mine.value.length && user.value.status === 'student' && !user.value.test
@@ -34,8 +37,8 @@ watch(active, async (a) => {
     <h1 class="mb-1">Основи Data Science</h1>
     <p class="text-secondary mb-4">Лекції, слайди й лабораторні курсу<template v-if="user">. Привіт, {{ firstName }}!</template></p>
     <StartSteps />
-    <div v-if="active" class="row g-3">
-      <div v-for="(title, kind) in KINDS" :key="kind" class="col-sm-6">
+    <div v-if="kinds.length" class="row g-3">
+      <div v-for="[kind, title] in kinds" :key="kind" class="col-sm-6">
         <RouterLink :to="`/${kind}`" class="card h-100 text-decoration-none">
           <div class="card-body">
             <div class="h4 mb-1">{{ title }}</div>

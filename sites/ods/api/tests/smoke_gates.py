@@ -113,7 +113,9 @@ with TestClient(main.app) as c:
     c.cookies.clear()
     check("agent: every lab, and the switch", c.get("/api/labgates", headers=AGENT).json()["3"] == "telegram"
           and c.put("/api/labgates/3", json={"state": "hidden"}, headers=AGENT).json()["3"] == "hidden")
-    check("guest: 401", c.get("/api/labgates").status_code == 401 and c.put("/api/labgates/3", json={"state": "site"}).status_code == 401)
+    check("guest: the gates as a student's, without the hidden lab (T464); the switch — 401",
+          c.get("/api/labgates").json() == {"1": "site", "2": "site", "4": "site", "5": "site"}
+          and c.put("/api/labgates/3", json={"state": "site"}).status_code == 401, c.get("/api/labgates").text)
 
 print(f"\n{sum(ok for _, ok in results)}/{len(results)} PASS")
 sys.exit(not all(ok for _, ok in results))

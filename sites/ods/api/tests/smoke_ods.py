@@ -1,4 +1,5 @@
-"""Smoke: lectures and labs for signed-in students (guide_readers=active), slide borders are not drafts, pictures behind sign-in.
+"""Smoke: lectures for signed-in students (guide_readers=active; the labs a guest reads too — smoke_guests.py), slide borders
+are not drafts, pictures behind sign-in.
 Run from sites/ods/api: DB_NAME=ods_smoke uv run python tests/smoke_ods.py"""
 import os
 import sys
@@ -40,12 +41,12 @@ with TestClient(main.app) as c:
     db.guide.insert_one({"slug": "lec01", "title": "Тема 1. Вступ", "body": BODY, "rev": 0, "updated_by": "import"})
     db.guide.insert_one({"slug": "changes-draft", "title": "Чернетка", "body": "- рядок", "rev": 0, "updated_by": "x"})
     db.media.insert_one({"path": "lec01/cloud.png", "type": "image/png", "data": b"\x89PNG"})
-    check("guest: list, page and picture 401",
-          all(c.get(p).status_code == 401 for p in ("/api/guide", "/api/guide/lec01", "/api/media/lec01/cloud.png")))
+    check("guest: no lecture in the list, its page and picture 401", c.get("/api/guide").json() == []
+          and all(c.get(p).status_code == 401 for p in ("/api/guide/lec01", "/api/media/lec01/cloud.png")))
 
     login(c, "new@nure.ua", "pending")
-    check("pending: 403 until the teacher lets them in",
-          all(c.get(p).status_code == 403 for p in ("/api/guide", "/api/guide/lec01", "/api/media/lec01/cloud.png")))
+    check("pending: a guest until the teacher lets them in", c.get("/api/guide").json() == []
+          and all(c.get(p).status_code == 401 for p in ("/api/guide/lec01", "/api/media/lec01/cloud.png")))
 
     login(c, "stud@nure.ua", "student")
     page = c.get("/api/guide/lec01").json()

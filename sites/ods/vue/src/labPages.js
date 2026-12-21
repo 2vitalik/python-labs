@@ -1,6 +1,7 @@
 import { ref } from 'vue'
 
 import { request } from '@core/http.js'
+import { user } from '@core/user.js'
 
 import { getLabs } from './api.js'
 
@@ -17,6 +18,6 @@ export const pathOf = (p) => (p.kind === 'common' ? `/labs/about/${p.part}` : `/
 export const lineOf = (n) => [...(n ? partsOf(n) : commons())].sort((a, b) => a.order - b.order)
 export const pageWord = (p) => (p.kind === 'lab' && !p.part ? 'Огляд' : p.nav)
 
-// the labs with cards (T200) — «Моя лаба» — asked once a page load
+// the labs with cards (T200) — «Моя лаба» — asked once a page load; a guest has none (their 401 would send them to sign in)
 let cards
-export const labsWithCards = () => (cards ??= getLabs().catch(() => []))
+export const labsWithCards = () => (cards ??= user.value ? getLabs().catch(() => []) : Promise.resolve([]))

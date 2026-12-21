@@ -35,7 +35,8 @@ import MyNotebookPage from './pages/MyNotebookPage.vue'
 import OldLabsPage from './pages/OldLabsPage.vue'
 
 // the platform's pages stand here with the same addresses and meta as on the python site (app/vue/src/router.js);
-// lectures and labs are for signed-in NURE students (T166 Q4)
+// lectures are for signed-in NURE students (T166 Q4); the labs' texts — for a guest too, the course's reviewer (T464,
+// GUIDE_GUESTS in site.env); «Моя лаба» stays the student's
 export default makeRouter([
   { path: '/', component: HomePage },
   { path: '/lectures', component: LecturesPage, meta: { title: 'Лекції', access: 'active' } },
@@ -43,7 +44,7 @@ export default makeRouter([
   { path: '/lectures/changes', component: LectureChangesPage, meta: { title: 'Зміни в лекціях', access: 'admin', wide: 'admin', filters: true } },
   // filters: a change of ?slide keeps the scroll — the text comes back to the slide's place (LecturePage)
   { path: '/lectures/:n', component: LecturePage, meta: { title: 'Лекції', access: 'active', filters: true } },
-  { path: '/labs', component: LabsPage, meta: { title: 'Лаби', access: 'active' } },
+  { path: '/labs', component: LabsPage, meta: { title: 'Лаби' } },
   { path: '/labs/old', component: OldLabsPage, meta: { title: 'Архів', access: 'admin' } },  // the labs as they were (old-labN)
   { path: '/labs/old/:n(\\d+)', component: OldLabsPage, meta: { title: 'Архів', access: 'admin' } },
   { path: '/labs/:n/my', component: MyLabPage, meta: { title: 'Моя лаба', access: 'active' } },
@@ -52,9 +53,9 @@ export default makeRouter([
   { path: '/labs/:n/results/:vid', component: LabReviewPage, meta: { title: 'Перевірка', access: 'admin', wide: 'table' } },  // the notebook next to the key and the marks
   // a lab's pages (labPages.js): /labs/3 — its own, /labs/3/case1 — a part of it, /labs/about/grading — common to all labs.
   // `:n` without (\\d+): a pattern would outrank the plain `:n` of /labs/:n/my and /labs/:n/results above
-  { path: '/labs/about/:part', component: LabPage, meta: { title: 'Лаби', access: 'active', about: true } },
-  { path: '/labs/:n', component: LabPage, meta: { title: 'Лаби', access: 'active' } },
-  { path: '/labs/:n/:part', component: LabPage, meta: { title: 'Лаби', access: 'active' } },
+  { path: '/labs/about/:part', component: LabPage, meta: { title: 'Лаби', about: true } },
+  { path: '/labs/:n', component: LabPage, meta: { title: 'Лаби' } },
+  { path: '/labs/:n/:part', component: LabPage, meta: { title: 'Лаби' } },
   { path: '/intake', component: IntakePage, meta: { title: 'Вхідні', access: 'admin', filters: true } },  // what the teacher forwarded to the bot (T368)
   { path: '/lessons', component: LessonsPage, meta: { title: 'Пари', access: 'active', filters: true } },
   { path: '/lessons/new', component: LessonEditPage, meta: { title: 'Нова пара', access: 'admin' } },

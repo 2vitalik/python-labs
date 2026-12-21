@@ -2,8 +2,8 @@
 (T153, `bin/guide`); every save goes to `history` with a note, and a note also lands in the «Що змінилось» draft page
 until published — by an admin only.
 Who reads is the site's `guide_readers`: admins and agents only while the guide is unfinished (T136), students too (`active`),
-or anyone, a guest too (`all`, T214); a non-admin gets `public` as the body and 404 for DRAFT (T157, drafts.py)
-and for the staff's pages (`guide_staff`, T357)."""
+or anyone, a guest too (`all`, T214); a guest elsewhere reads the pages of `guide_guests` only (ods: the labs, T464);
+a non-admin gets `public` as the body and 404 for DRAFT (T157, drafts.py) and for the staff's pages (`guide_staff`, T357)."""
 from datetime import date
 
 from fastapi import APIRouter, Depends, HTTPException, Request
@@ -38,11 +38,22 @@ async def page(slug: str) -> Guide:
 
 
 async def reader(request: Request, user: User | None = Depends(current_user)) -> User | None:
+    """None — a guest; one signed in but not let in reads as a guest too where some pages are open to anyone."""
     if settings.guide_readers == "all":
         return agent(request) or user
-    if settings.guide_readers == "active":
-        return agent(request) or allow(user, user and user.status != Status.pending)
-    return await editor_user(request, user)
+    try:
+        if settings.guide_readers == "active":
+            return agent(request) or allow(user, user and user.status != Status.pending)
+        return await editor_user(request, user)
+    except HTTPException:
+        if settings.guest_pages:
+            return None
+        raise
+
+
+def foreign(user: User | None, slug: str) -> bool:
+    """A page a guest asks for in vain: the guide is not open to all, and the page is not one of `guide_guests`."""
+    return not user and settings.guide_readers != "all" and not slug.startswith(settings.guest_pages)
 
 
 STAFF = []  # a site's own rules on pages for the teacher only: async () → (slug → bool), asked once a request; ods — hidden labs
@@ -63,7 +74,7 @@ async def closed():
 async def list_pages(user: User | None = Depends(reader)):
     staff = user and user.status == Status.admin
     shut = await closed()
-    pages = [g for g in await Guide.find(Guide.slug != DRAFT).to_list() if staff or not shut(g.slug)]
+    pages = [g for g in await Guide.find(Guide.slug != DRAFT).to_list() if staff or not (shut(g.slug) or foreign(user, g.slug))]
     return [{"slug": g.slug, "title": g.title, "updated": stamp(g.updated_at)} for g in pages]
 
 
@@ -85,6 +96,8 @@ async def history(slug: str = "", user: User = Depends(editor_user)):
 async def get_page(slug: str, user: User | None = Depends(reader)):
     if user and user.status == Status.admin:
         return (await page(slug)).api()
+    if foreign(user, slug):
+        raise HTTPException(401)  # the SPA asks to sign in
     if slug == DRAFT or (await closed())(slug):
         raise HTTPException(404)
     data = (await page(slug)).api()
