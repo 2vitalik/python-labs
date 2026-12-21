@@ -25,7 +25,8 @@ ADMIN, VASYA = "admin@nure.ua", "vasya@nure.ua"
 settings.admin_emails, settings.tg_bot_token, settings.agent_tokens, settings.labs = ADMIN, "", "claude:tok", 5
 AGENT = {"Authorization": "Bearer tok"}
 views_seed.DUE = True  # a site may turn «Дедлайн N» off
-SEEDS = ["all", "start", "lab1", "lab2", "lab3", "lab4", "lab5", "due1", "due2", "due3", "due4", "due5"]
+SEEDS = [s["slug"] for s in views_seed.seeds(views_seed.course_labs())]  # the core's own and what the site adds to them
+EXTRA = [f for f in dict.fromkeys(s.get("folder", "") for s in views_seed.seeds(views_seed.course_labs())) if f and f != "Дедлайни"]  # the folders of the site's
 now = datetime.now(timezone.utc)
 results = []
 
@@ -86,7 +87,7 @@ with TestClient(main.app) as c:
 
     check("view needs a title → 422", c.post("/api/views", json={"title": " "}).status_code == 422)
     check("13 tags, a long «для чого» or folder → 422", c.post("/api/views", json={"title": "x", "tags": [str(i) for i in range(13)]}).status_code == 422
-          and c.post("/api/views", json={"title": "x", "about": "a" * 501}).status_code == 422 and c.post("/api/views", json={"title": "x", "folder": "f" * 61}).status_code == 422)
+          and c.post("/api/views", json={"title": "x", "about": "a" * 501}).status_code == 422 and c.post("/api/views", json={"title": "x", "folder": "f" * 121}).status_code == 422)
     r = c.post("/api/views", json={"title": "Боржники", "emoji": "🔥", "query": {"cols": "fio", "lab": 2, "junk": 1}, "about": " для дедлайну ", "folder": "  Дедлайни ",
                                    "tags": ["a", " a ", "", "#b"], "etalon": True, "parent": "lab2", "parent_version": 1, "note": "перша"}).json()
     check("made: cleaned, from «Лаба 2» v1, version 1 with its note", r["slug"] == "borzhnyky" and r["query"] == {"cols": "fio", "lab": "2"} and r["about"] == "для дедлайну"
@@ -143,17 +144,17 @@ with TestClient(main.app) as c:
           and c.post("/api/views/nope/seen", json={}).status_code == 404)
 
     r = c.post("/api/views/folders", json={"folders": ["Порожня"]}).json()
-    check("folders: the order kept, a folder in use not lost", r["folders"] == ["Порожня", "Дедлайни"] and len(r["views"]) == db.views.count_documents({}), r["folders"])
+    check("folders: the order kept, a folder in use not lost", r["folders"] == ["Порожня", "Дедлайни", *EXTRA] and len(r["views"]) == db.views.count_documents({}), r["folders"])
     r = c.post("/api/views/folders", json={"rename": ["Дедлайни", "Строки"]}).json()
-    check("rename: the list and the views", r["folders"] == ["Порожня", "Строки"] and db.views.find_one({"slug": "borzhnyky"})["folder"] == "Строки", r["folders"])
+    check("rename: the list and the views", r["folders"] == ["Порожня", "Строки", *EXTRA] and db.views.find_one({"slug": "borzhnyky"})["folder"] == "Строки", r["folders"])
     r = c.post("/api/views/folders", json={"rename": ["Строки", ""]}).json()
-    check("rename to nothing: the folder goes, its views go up", r["folders"] == ["Порожня"] and db.views.find_one({"slug": "borzhnyky"})["folder"] == "", r["folders"])
+    check("rename to nothing: the folder goes, its views go up", r["folders"] == ["Порожня", *EXTRA] and db.views.find_one({"slug": "borzhnyky"})["folder"] == "", r["folders"])
     c.put("/api/views/old", json={"folder": "Нова"})
-    check("a view saved into a new folder → it goes last", pref("table.folders") == ["Порожня", "Нова"], pref("table.folders"))
+    check("a view saved into a new folder → it goes last", pref("table.folders") == ["Порожня", *EXTRA, "Нова"], pref("table.folders"))
     check("a bad rename → 422", c.post("/api/views/folders", json={"rename": ["x"]}).status_code == 422)
 
     r = c.put("/api/table/prefs", json={"quiet": ["lab.after", " lab.after ", "", "commits"]}).json()
-    check("prefs: quiet cleaned", r == {"quiet": ["lab.after", "commits"], "folders": ["Порожня", "Нова"]}, r)
+    check("prefs: quiet cleaned", r == {"quiet": ["lab.after", "commits"], "folders": ["Порожня", *EXTRA, "Нова"]}, r)
     check("prefs: nothing sent → nothing changed", c.put("/api/table/prefs", json={}).json()["quiet"] == ["lab.after", "commits"])
     check("prefs in the table", c.get("/api/table").json()["prefs"]["quiet"] == ["lab.after", "commits"])
 

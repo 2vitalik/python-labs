@@ -23,7 +23,7 @@ settings.admin_emails, settings.tg_bot_token, settings.agent_tokens, settings.la
 AGENT = {"Authorization": "Bearer tok"}
 REPO = "https://github.com/vasya/game"
 views_seed.DUE = True  # a site may turn «Дедлайн N» off
-SEEDS = ["all", "start", "lab1", "lab2", "lab3", "lab4", "lab5", "due1", "due2", "due3", "due4", "due5"]  # core/views_seed.py
+SEEDS = [s["slug"] for s in views_seed.seeds(views_seed.course_labs())]  # core/views_seed.py and what the site adds to it
 now = datetime.now(timezone.utc)
 results = []
 
