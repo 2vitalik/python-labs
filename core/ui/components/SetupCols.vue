@@ -2,8 +2,8 @@
 import { useDragSort } from '../dragSort.js'
 import { useTable } from '../tableCtx.js'
 import { NAME } from '../tableViews.js'
+import ColCatalog from './ColCatalog.vue'
 import Icon from './Icon.vue'
-import SetupCatalog from './SetupCatalog.vue'
 import SetupName from './SetupName.vue'
 import SetupRow from './SetupRow.vue'
 
@@ -29,7 +29,7 @@ const drag = useDragSort((from, to) => t.move(t.shown[from.i].id, t.shown[to.i]?
         <div v-if="!t.shown.length" class="small text-secondary">Нічого — увімкни колонки в каталозі</div>
       </div>
     </div>
-    <SetupCatalog />
+    <ColCatalog />
   </div>
 </template>
 
