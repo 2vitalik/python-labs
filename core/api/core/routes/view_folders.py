@@ -22,8 +22,18 @@ class FoldersIn(BaseModel):
     rename: list[str] | None = None  # [old, new]; new "" — the folder goes, its views go up
 
 
+SEP = " / "  # a folder inside a folder is told by its path: «Кінець семестру / Лаба 3» (T460 §6)
+
+
 def folder(name: str) -> str:
     return short(words(name), FOLDER, "Назва папки")
+
+
+def moved(name: str, old: str, new: str) -> str:
+    """A folder's name after `old` became `new` — its own or of one inside it; new "" — `old` goes, what it held goes up."""
+    if name != old and not name.startswith(old + SEP):
+        return name
+    return ((new or old.rpartition(SEP)[0]) + name[len(old):]).removeprefix(SEP)
 
 
 @router.post("/order")
@@ -37,15 +47,17 @@ async def order_views(data: OrderIn, user: User = Depends(editor_user)):
 
 @router.post("/folders")
 async def set_folders(data: FoldersIn, user: User = Depends(editor_user)):
-    """The order, or a folder renamed with all its views; a folder some view is in stays in the list, last if not sent."""
+    """The order, or a folder renamed with all its views and the folders inside it; a folder some view is in stays in the
+    list, last if not sent."""
     folders = (await prefs())["folders"] if data.folders is None else [folder(f) for f in data.folders]
     if data.rename is not None:
         if len(data.rename) != 2 or not words(data.rename[0]):
             raise HTTPException(422, "Перейменування: [стара назва, нова]")
         old, new = words(data.rename[0]), folder(data.rename[1])
-        folders = [new if f == old else f for f in folders]
-        for v in await View.find(View.folder == old).to_list():
-            await record(v, {"folder": new}, user.email)
+        folders = [moved(f, old, new) for f in folders]
+        for v in await View.find_all().to_list():
+            if moved(v.folder, old, new) != v.folder:
+                await record(v, {"folder": moved(v.folder, old, new)}, user.email)
     views = await all_views()
     folders = list(dict.fromkeys(f for f in [*folders, *(v.folder for v in views)] if f))
     await set_pref(FOLDERS, folders)

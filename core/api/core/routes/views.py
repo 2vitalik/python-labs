@@ -8,7 +8,7 @@ from core.deps import editor_user
 from core.fields import free_key, slugify
 from core.models.history import record, record_delete, record_new
 from core.models.user import User
-from core.models.view import View, ViewVersion
+from core.models.view import View, ViewStep, ViewVersion
 from core.views import add_folder, all_views, get_view, save_version
 from core.views_in import ViewIn, clean, clean_note
 from core.views_seed import ensure_seeds, forget_seed
@@ -71,9 +71,10 @@ async def archive_view(slug: str, data: ArchiveIn, user: User = Depends(editor_u
 
 @router.delete("/{slug}")
 async def delete_view(slug: str, user: User = Depends(editor_user)):
-    """For good, with its versions; the site's own is not made again."""
+    """For good, with its versions and everyone's steps on it; the site's own is not made again."""
     await record_delete(await get_view(slug), user.email)
     await ViewVersion.find(ViewVersion.view == slug).delete()
+    await ViewStep.find(ViewStep.view == slug).delete()
     await forget_seed(slug)
     return {"ok": True}
 

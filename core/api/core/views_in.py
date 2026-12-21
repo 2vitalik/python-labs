@@ -2,8 +2,8 @@
 from fastapi import HTTPException
 from pydantic import BaseModel
 
-KEYS = ("cols", "group", "sort", "lab", "q")  # plus f.<column>: a filter
-ABOUT, FOLDER, TAG, TAGS, NAME, NOTE = 500, 60, 30, 12, 80, 500
+KEYS = ("cols", "group", "sort", "lab", "q", "w", "stick")  # plus f.<column>: a plain filter; `w` — the filter with «або» and «не» (T460 §3)
+ABOUT, FOLDER, TAG, TAGS, NAME, NOTE = 500, 120, 30, 12, 80, 500  # a folder's name is its path: «Кінець семестру / Лаба 3»
 EDITABLE = ("title", "emoji", "about", "folder", "tags", "etalon", "pinned", "query")
 
 

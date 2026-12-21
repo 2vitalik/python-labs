@@ -63,3 +63,25 @@ class ViewVersion(Document):
 
     def api(self) -> dict:
         return self.model_dump(exclude={"id", "revision_id"}) | {"by": self.by.split("@")[0], "at": when(self.at)}
+
+
+class ViewStep(Document):
+    """A person's step on a view (T460 §5): the look whole after a change and the change in words. The step touched last
+    (`on`) is where the person is — a bare /table?view= opens there, in any browser; `prev` is the step it was made from."""
+    by: str
+    view: str  # slug
+    n: int
+    prev: int = 0
+    kind: str = "change"  # start — a look written as the place the changes began from: the saved one, a browser's old draft
+    text: str = ""
+    query: dict = {}
+    clean: bool = False  # it was the view's saved look when the person was last on it: nothing waits unsaved
+    at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    on: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+    class Settings:
+        name = "view_steps"
+        indexes = [IndexModel([("by", 1), ("view", 1), ("n", 1)], unique=True), IndexModel([("by", 1), ("on", -1)])]
+
+    def api(self) -> dict:
+        return self.model_dump(exclude={"id", "revision_id", "by"}) | {"at": when(self.at), "on": when(self.on)}
