@@ -9,6 +9,7 @@ from core.fields import free_key, slugify
 from core.models.history import record, record_delete, record_new
 from core.models.user import User
 from core.models.view import View, ViewStep, ViewVersion
+from core.table_catalog import check
 from core.views import add_folder, all_views, get_view, save_version
 from core.views_in import ViewIn, clean, clean_note
 from core.views_seed import ensure_seeds, forget_seed
@@ -35,6 +36,7 @@ async def list_views(user: User = Depends(editor_user)):
 async def create_view(data: ViewIn, user: User = Depends(editor_user)):
     """The slug is the title in Latin; one taken, the site's own too, gets `-2`. Version 1 is what it is now."""
     fields, note, parent = clean(data), clean_note(data.note), data.parent.strip()
+    await check(fields["query"], parent)
     await ensure_seeds()
     views = await View.find_all().to_list()
     slug = free_key(slugify(fields["title"]), {v.slug for v in views}, "vyd")
@@ -51,6 +53,7 @@ async def update_view(slug: str, data: ViewIn, user: User = Depends(editor_user)
     """Only the fields sent; a new look (`query`) or a `note` — a version (save_version)."""
     v = await get_view(slug)
     fields, note = clean(data, data.model_fields_set), clean_note(data.note)
+    await check(fields.get("query", {}), slug)
     new_look = "query" in fields and fields["query"] != v.query
     changed = await record(v, fields, user.email)
     if new_look or note:

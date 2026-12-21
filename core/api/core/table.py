@@ -1,8 +1,10 @@
 """The table of students (T240): a row per student with all the site knows about them, read once — the profile, the repository,
-the cells of the labs, the latest vote in every poll, the teacher's own fields, the site's part (students.EXTRAS)."""
+the cells of the labs, the latest vote in every poll, the teacher's own fields with who put each and when, the site's part
+(students.EXTRAS)."""
 from core.attendance_read import summary
 from core.config import settings
 from core.due_case import fill
+from core.fields_seed import ensure_fields
 from core.labs import Index
 from core.models.field import Field, FieldValue
 from core.models.history import stamp, when
@@ -34,13 +36,18 @@ def profile(u: User) -> dict:
             "tg_linked": u.tg_chat_id is not None, "tg_linked_at": when(u.tg_linked_at)}
 
 
-async def table() -> dict:
-    users = await User.find(User.status == Status.student, User.test != True).sort("group", "last_name", "first_name").to_list()  # noqa: E712
+async def table(test: bool = False) -> dict:
+    """`test` — the made-up students too (their rows say `test: true`): the page's «🧪 тестові»."""
+    await ensure_fields()
+    real = {} if test else {"test": {"$ne": True}}
+    users = await User.find(User.status == Status.student, real).sort("group", "last_name", "first_name").to_list()
     index = await Index.load()
     polls, votes = await answers(users)
     values: dict[str, dict] = {}
+    stamps: dict[str, dict] = {}
     for v in await FieldValue.find_all().to_list():
         values.setdefault(v.user, {})[v.column] = v.value
+        stamps.setdefault(v.user, {})[v.column] = v.stamp()
     extras: dict[str, dict] = {}
     for parts in [extra(users, None) for extra in students.EXTRAS] + [extra(users) for extra in students.TEACHER]:
         for email, more in (await parts).items():
@@ -51,7 +58,7 @@ async def table() -> dict:
         repo = index.repos.get(u.email)
         rows.append(u.person() | profile(u) | extras.get(u.email, {}) | {
             "repo": repo.api() if repo else None, "labs": index.cells(u.email, u.github, u.group, settings.labs),
-            "polls": votes.get(u.email, {}), "fields": values.get(u.email, {}), "attendance": att.get(u.email)})
+            "polls": votes.get(u.email, {}), "fields": values.get(u.email, {}), "stamps": stamps.get(u.email, {}), "attendance": att.get(u.email)})
     says = {p.id: n for n, p in fill(rows, users, index, polls, votes, settings.labs).items()}  # the verdict of each deadline (T340)
     return {"rows": rows, "labs": labs_api(index.deadlines), "polls": [p.api() | {"says_lab": says.get(p.id)} for p in polls],
             "fields": [f.api() for f in await Field.find_all().sort("order", "created_at").to_list()],

@@ -1,16 +1,16 @@
-"""The teacher's own columns (T240): a new field cleaned, its key made of its title, a value checked against the field's type."""
+"""The teacher's own columns (T240): a new field cleaned, its key made of its title; a value — field_value.py."""
 import re
-from datetime import date
-from typing import Any
 
 from fastapi import HTTPException
 from pydantic import BaseModel
 
 from core.models.field import COLORS, Field, Option, Scope, Type
+from core.table_catalog import watchable
 
 TRANSLIT = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяыэёъ", ["a", "b", "v", "h", "g", "d", "e", "ie", "zh", "z", "y", "i", "i", "i", "k", "l", "m",
                                                            "n", "o", "p", "r", "s", "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "iu", "ia", "y", "e", "e", ""]))
-TEXT = 500  # characters a text value keeps
+ABOUT = 300  # characters of a field's «Опис»
+LATER = ("about", "watch", "spread")  # since T470: a change that does not send one leaves it be — an older form knows nothing of them
 
 
 class OptionIn(BaseModel):
@@ -26,6 +26,9 @@ class FieldIn(BaseModel):
     type: Type = "bool"
     options: list[OptionIn] = []
     scope: Scope = "student"
+    about: str = ""
+    watch: str = ""
+    spread: bool | None = None  # a new field: None — only where it is added
 
 
 def slugify(text: str) -> str:
@@ -60,39 +63,24 @@ def clean_options(data: list[OptionIn]) -> list[Option]:
     return options
 
 
-def clean(data: FieldIn) -> dict:
-    title = " ".join(data.title.split())
+def clean(data: FieldIn, now: Field | None = None) -> dict:
+    """A new field's own; a change to `now` — of LATER only those sent."""
+    title, about = " ".join(data.title.split()), " ".join(data.about.split())
     if not title:
         raise HTTPException(422, "Назви поле")
+    if len(about) > ABOUT:
+        raise HTTPException(422, f"Опис — до {ABOUT} символів")
     options = clean_options(data.options) if data.type in ("select", "multi") else []
     if data.type in ("select", "multi") and not options:
         raise HTTPException(422, "Селекту потрібен хоча б один варіант")
-    return {"title": title, "emoji": data.emoji.strip(), "type": data.type, "options": options, "scope": data.scope}
+    out = {"title": title, "emoji": data.emoji.strip(), "type": data.type, "options": options, "scope": data.scope, "about": about,
+           "watch": data.watch.strip(), "spread": bool(data.spread)}
+    if now:
+        out = {k: v for k, v in out.items() if k not in LATER or (k in data.model_fields_set and getattr(data, k) is not None)}
+    was = now.watch if now else ""
+    if out.get("watch", was) and (out["type"] != "bool" or out["scope"] != "student"):
+        raise HTTPException(422, "Стежити за датою може лише галочка на студента")
+    if out.get("watch", was) != was and out["watch"] and not watchable(out["watch"]):  # one set before stays, gone from the catalog or not
+        raise HTTPException(422, f"Колонки-дати «{out['watch']}» нема в каталозі (лабові не годяться)")
+    return out
 
-
-def clean_value(field: Field, value: Any) -> Any:
-    """The value as it is stored; None — the cell is cleared."""
-    if value is None or value == "" or value == []:
-        return None
-    if field.type == "bool":
-        return bool(value) if not isinstance(value, str) else value.lower() in ("1", "true", "yes", "так")
-    if field.type == "number":
-        try:
-            n = float(value)
-        except (TypeError, ValueError):
-            raise HTTPException(422, f"«{value}» — не число")
-        return int(n) if n.is_integer() else n
-    if field.type == "text":
-        return str(value).strip()[:TEXT] or None
-    if field.type == "date":
-        try:
-            return date.fromisoformat(str(value)[:10]).isoformat()
-        except ValueError:
-            raise HTTPException(422, f"«{value}» — не дата (рік-місяць-день)")
-    ids = [o.id for o in field.options]
-    picked = [str(v) for v in (value if isinstance(value, list) else [value])]
-    if unknown := [v for v in picked if v not in ids]:
-        raise HTTPException(422, f"У поля «{field.title}» нема варіанта {', '.join(unknown)}")
-    if field.type == "select":
-        return picked[-1]
-    return [i for i in ids if i in picked]  # multi: in the field's own order, no twins

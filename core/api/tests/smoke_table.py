@@ -15,7 +15,7 @@ db = MongoClient()[DB]
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from core import views_seed  # noqa: E402
+from core import fields_seed, table_catalog, views_seed  # noqa: E402
 from core.config import settings  # noqa: E402
 
 ADMIN, VASYA, PETYA, TEST = "admin@nure.ua", "vasya@nure.ua", "petya@nure.ua", "tst@nure.ua"
@@ -24,6 +24,8 @@ AGENT = {"Authorization": "Bearer tok"}
 REPO = "https://github.com/vasya/game"
 views_seed.DUE = True  # a site may turn «Дедлайн N» off
 SEEDS = [s["slug"] for s in views_seed.seeds(views_seed.course_labs())]  # core/views_seed.py and what the site adds to it
+STD = [s["key"] for s in fields_seed.STANDARD]  # made by the first read of the table (T470 §5)
+table_catalog.FILE = None  # the views below name columns of either site: no site's catalog checks them
 now = datetime.now(timezone.utc)
 results = []
 
@@ -64,7 +66,8 @@ with TestClient(main.app) as c:
     check("petya: nothing yet, no repo", not p["seen"] and not p["tg_linked"] and p["repo"] is None and p["polls"] == {}, p)
     check("five lab cells, nodue", list(v["labs"]) == ["1", "2", "3", "4", "5"] and v["labs"]["1"]["state"] == "nodue", v["labs"].keys())
     check("vasya's vote found by Telegram id", v["polls"][str(pid)]["ids"] == [0, 1] and v["polls"][str(pid)]["at"], v["polls"])
-    check("polls, deadlines, no fields, only the site's own views", t["polls"][0]["title"] == "Перший дедлайн" and len(t["labs"]) == 5 and t["fields"] == []
+    check("polls, deadlines, the standard fields, only the site's own views", t["polls"][0]["title"] == "Перший дедлайн" and len(t["labs"]) == 5
+          and [f["key"] for f in t["fields"]] == STD
           and [x["slug"] for x in t["views"]] == SEEDS, t["polls"])
     c.put("/api/repos", json={"repos": [{"nick": "vasya", "url": REPO, "branch": "main", "head": "c2",
                                          "commits": [commit("c2", "2026-10-22T10:00:00+03:00"), commit("c1", "2026-10-10T10:00:00+03:00")]}]}, headers=AGENT)
@@ -79,15 +82,15 @@ with TestClient(main.app) as c:
     f = c.post("/api/fields", json={"title": "Якість коду", "emoji": "✨", "type": "select", "scope": "lab",
                                     "options": [{"text": "добре", "emoji": "🟢", "color": "green"}, {"text": "так собі", "emoji": "🟡", "color": "yellow"}]}).json()
     check("select on labs: key in Latin, option ids from the texts, first in order",
-          f["key"] == "iakist-kodu" and [o["id"] for o in f["options"]] == ["dobre", "tak-sobi"] and f["order"] == 0 and f["scope"] == "lab" and f["by"] == "admin", f)
+          f["key"] == "iakist-kodu" and [o["id"] for o in f["options"]] == ["dobre", "tak-sobi"] and f["order"] == len(STD) and f["scope"] == "lab" and f["by"] == "admin", f)
     f2 = c.post("/api/fields", json={"title": "Якість коду", "type": "bool"}).json()
-    check("the same title again → key -2, next in order", f2["key"] == "iakist-kodu-2" and f2["order"] == 1, f2)
+    check("the same title again → key -2, next in order", f2["key"] == "iakist-kodu-2" and f2["order"] == len(STD) + 1, f2)
     for title, kind, more in (("Бали", "number", {}), ("Коментар", "text", {}), ("Захист", "date", {}), ("Теги", "multi", {"options": [{"text": "a"}, {"text": "b"}, {"text": "c"}]})):
         c.post("/api/fields", json={"title": title, "type": kind} | more)
     check("history: a row per field", hist("fields") == 6, hist("fields"))
 
     r = put(c, "vasya", "iakist-kodu", {"value": "dobre", "lab": 2}).json()
-    check("a select on lab 2 → column key.2", r == {"column": "iakist-kodu.2", "value": "dobre"}, r)
+    check("a select on lab 2 → column key.2, who and when", (r | {"at": 1}) == {"column": "iakist-kodu.2", "value": "dobre", "at": 1, "by": "admin"} and r["at"], r)
     check("lab field without the lab → 422", put(c, "vasya", "iakist-kodu", {"value": "dobre"}).status_code == 422)
     check("unknown option → 422", put(c, "vasya", "iakist-kodu", {"value": "x", "lab": 1}).status_code == 422)
     check("bool: «1» is true, false stays", put(c, "vasya", "iakist-kodu-2", {"value": "1"}).json()["value"] is True
@@ -100,14 +103,14 @@ with TestClient(main.app) as c:
           and put(c, "vasya", "tehy", {"value": ["x"]}).status_code == 422)
     n = hist("field_values")
     r = put(c, "vasya", "komentar", {"value": None}).json()
-    check("null clears: the document goes, history keeps the row", r == {"column": "komentar", "value": None}
+    check("null clears: the document goes, history keeps the row", r == {"column": "komentar", "value": None, "at": None, "by": None}
           and db.field_values.count_documents({"field": "komentar"}) == 0 and hist("field_values") == n + 1, r)
     check("the same value again → no history", put(c, "vasya", "baly", {"value": 3}).status_code == 200 and hist("field_values") == n + 1)
     check("unknown field or nick → 404", put(c, "vasya", "nope", {"value": 1}).status_code == 404 and put(c, "nobody", "baly", {"value": 1}).status_code == 404)
     t = c.get("/api/table").json()
     v = {r["nick"]: r for r in t["rows"]}["vasya"]
     check("the row carries the values by column", v["fields"] == {"iakist-kodu.2": "dobre", "iakist-kodu-2": False, "baly": 3, "zakhyst": "2026-11-05", "tehy": ["a", "c"]}, v["fields"])
-    check("fields in order of making", [f["key"] for f in t["fields"]] == ["iakist-kodu", "iakist-kodu-2", "baly", "komentar", "zakhyst", "tehy"])
+    check("fields in order of making", [f["key"] for f in t["fields"]] == [*STD, "iakist-kodu", "iakist-kodu-2", "baly", "komentar", "zakhyst", "tehy"])
     r = c.post("/api/fields/order", json={"keys": ["tehy", "iakist-kodu"]}).json()
     check("reorder: the named ones first", [f["key"] for f in r["fields"]][:2] == ["tehy", "iakist-kodu"], [f["key"] for f in r["fields"]])
     r = c.put("/api/fields/iakist-kodu", json={"title": "Якість", "emoji": "✨", "type": "select", "scope": "lab",

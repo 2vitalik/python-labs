@@ -12,7 +12,7 @@ export const siteCols = () => {
 
 // the teacher's own columns (T470 §5): a field on a student, or on each lab; its stamp and «є нове» — tableCols.js finish()
 const TYPE = { bool: 'bool', select: 'enum', multi: 'multi', number: 'number', text: 'text', date: 'date', link: 'link' }
-const WORD = { bool: 'галочка з датою', select: 'вибір', multi: 'кілька з вибору', number: 'число', text: 'текст', date: 'дата', link: 'посилання' }
+const WORD = { bool: 'галочка з датою', select: 'вибір', multi: 'кілька варіантів', number: 'число', text: 'текст', date: 'дата', link: 'посилання' }
 export function fields(list, labs) {
   const make = (f, n) => {
     const at = n ? `${f.key}.${n}` : f.key  // the cell's name in row.fields and row.stamps

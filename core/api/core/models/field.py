@@ -7,7 +7,7 @@ from pymongo import IndexModel
 
 from core.models.history import when
 
-Type = Literal["bool", "select", "multi", "number", "text", "date"]
+Type = Literal["bool", "select", "multi", "number", "text", "date", "link"]
 Scope = Literal["student", "lab"]  # a value per student, or per student × lab
 COLORS = ("gray", "red", "orange", "yellow", "green", "teal", "blue", "purple", "pink")
 
@@ -28,6 +28,9 @@ class Field(Document):
     type: Type
     options: list[Option] = []  # select and multi only
     scope: Scope = "student"
+    about: str = ""
+    watch: str = ""  # a checkmark on a student: the catalog's date column whose later date says «є нове» (T470 §5)
+    spread: bool = True  # in every view with «Свої» (`fields:`); one made since T470 stands only where it was added
     order: int = 0
     by: str = ""
     created_at: datetime = Attr(default_factory=lambda: datetime.now(timezone.utc))
@@ -38,7 +41,8 @@ class Field(Document):
 
     def api(self) -> dict:
         return {"key": self.key, "title": self.title, "emoji": self.emoji, "type": self.type, "options": [o.model_dump() for o in self.options],
-                "scope": self.scope, "order": self.order, "by": self.by.split("@")[0], "created_at": when(self.created_at)}
+                "scope": self.scope, "about": self.about, "watch": self.watch, "spread": self.spread, "order": self.order,
+                "by": self.by.split("@")[0], "created_at": when(self.created_at)}
 
 
 class FieldValue(Document):
@@ -59,3 +63,7 @@ class FieldValue(Document):
     def column(self) -> str:
         """The row's key of this value: `done` or `quality.2`."""
         return f"{self.field}.{self.lab}" if self.lab else self.field
+
+    def stamp(self) -> dict:
+        """Who put the value and when: «✓ 21.12» on the table, the name under the mouse."""
+        return {"at": when(self.at), "by": self.by.split("@")[0]}

@@ -1,7 +1,12 @@
 """The site's own views of /table (T352): ODS has no repositories — a lab is a card, an answer line and the teacher's points.
 The teacher edits the views afterwards: this is only where they start."""
-from core import views_seed
+from pathlib import Path
+
+from core import fields_seed, table_catalog, views_seed
 from core.config import settings
+
+table_catalog.FILE = Path(__file__).with_name("table_cols.json")  # node core/ui/tools/catalog.mjs (T470 §3)
+fields_seed.WATCH = "fw.last"  # «Telegram оброблено» says «є нове» on a message forwarded after it (student_facts.py)
 
 # «Усе»: the answers and the points of every lab — a lab's state says little here till the site reads it off the answer line
 LABS = ",".join(f"lab{n}.ok,lab{n}.points" for n in range(1, settings.labs + 1))
@@ -27,7 +32,10 @@ def seeds(labs: list[int]) -> list[dict]:
     return [*_seeds(labs), {"slug": "ods-handins", "title": "ODS: здачі й відео", "emoji": "🎬", "folder": END,
                             "about": "Кінець семестру: хто загубився, шлях захисту, переслане з Telegram; по кожній лабі — відповіді, "
                                      "як здано, на скільки днів пізніше, запис, прийнятий захист і бали.",
-                            "query": {"cols": f"fio,lost,way,fw.n,fw.last,fw.open,{HANDINS}", "group": "group"}}]
+                            "query": {"cols": f"fio,lost,way,fw.n,fw.last,fw.open,{HANDINS},{fields_seed.COLS}", "group": "group"}},
+            {"slug": "labs-look", "title": "Огляд лаб", "emoji": "🔭", "folder": END,  # T470 §4
+             "about": "Кожна лаба однією клітинкою: бали, дата здачі й запізнення, захист; поруч шлях захисту й нотатка.",
+             "query": {"cols": ",".join([*(f"lab{n}.look" for n in labs), "way", "f.note"]), "group": "group"}}]
 
 
 views_seed.seeds = seeds  # ensure_seeds() and forget_seed() read it by name

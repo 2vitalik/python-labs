@@ -7,7 +7,8 @@ from pydantic import BaseModel
 
 from core.config import settings
 from core.deps import editor_user
-from core.fields import FieldIn, clean, clean_value, free_key, slugify
+from core.field_value import clean_value
+from core.fields import FieldIn, clean, free_key, slugify
 from core.models.field import Field, FieldValue
 from core.models.history import record, record_delete, record_new
 from core.models.user import User
@@ -19,6 +20,7 @@ FROZEN = ("type", "scope")  # once a value is written, these stay: the values wo
 class ValueIn(BaseModel):
     value: Any = None  # None clears the cell
     lab: int = 0  # for a field on labs
+    touch: bool = False  # the same value put again: its date and who moved to now — a checkmark «оброблено» set anew today (T470 §5)
 
 
 class OrderIn(BaseModel):
@@ -39,7 +41,8 @@ async def list_fields(user: User = Depends(editor_user)):
 
 @router.post("/fields")
 async def create_field(data: FieldIn, user: User = Depends(editor_user)):
-    """The key is the title in Latin; a second «Якість» becomes `iakist-2`. New fields go last."""
+    """The key is the title in Latin; a second «Якість» becomes `iakist-2`. New fields go last, and stand only in the view
+    they are added to unless said `spread`."""
     fields = await Field.find_all().to_list()
     key = free_key(slugify(data.title), {f.key for f in fields}, "pole")
     f = await Field(key=key, **clean(data), order=max((x.order for x in fields), default=-1) + 1, by=user.email).insert()
@@ -50,7 +53,7 @@ async def create_field(data: FieldIn, user: User = Depends(editor_user)):
 @router.put("/fields/{key}")
 async def update_field(key: str, data: FieldIn, user: User = Depends(editor_user)):
     f = await get_field(key)
-    fields = clean(data)
+    fields = clean(data, f)
     if any(fields[k] != getattr(f, k) for k in FROZEN) and await FieldValue.find(FieldValue.field == key).count():
         raise HTTPException(409, "У полі вже є значення — тип і «на що» не змінити; створи нове поле")
     await record(f, fields, user.email)
@@ -71,14 +74,17 @@ async def delete_field(key: str, user: User = Depends(editor_user)):
 
 @router.post("/fields/order")
 async def order_fields(data: OrderIn, user: User = Depends(editor_user)):
-    for i, key in enumerate(data.keys):
+    """The named ones first, the rest after them as they stood."""
+    rest = [f.key for f in await Field.find_all().sort("order", "created_at").to_list() if f.key not in data.keys]
+    for i, key in enumerate([*data.keys, *rest]):
         await Field.find(Field.key == key).update({"$set": {"order": i}})
     return {"fields": [f.api() for f in await Field.find_all().sort("order", "created_at").to_list()]}
 
 
 @router.put("/students/{nick}/fields/{key}")
 async def put_value(nick: str, key: str, data: ValueIn, user: User = Depends(editor_user)):
-    """One cell: the value checked against the field's type, written with history; None deletes the cell."""
+    """One cell: the value checked against the field's type, written with history; None deletes the cell. With it — who and
+    when (`at`, `by`), as the table's `stamps` have them."""
     u = await User.by_nick(nick)
     if not u:
         raise HTTPException(404)
@@ -92,11 +98,11 @@ async def put_value(nick: str, key: str, data: ValueIn, user: User = Depends(edi
     if value is None:
         if cell:
             await record_delete(cell, user.email)
-        return {"column": column, "value": None}
+        return {"column": column, "value": None, "at": None, "by": None}
     if cell:
-        if cell.value != value:  # the same value again is not a change
+        if cell.value != value or data.touch:  # the same value again is not a change, unless touched
             await record(cell, {"value": value, "by": user.email, "at": datetime.now(timezone.utc)}, user.email)
     else:
         cell = await FieldValue(user=u.email, field=key, lab=lab, value=value, by=user.email).insert()
         await record_new(cell, user.email)
-    return {"column": column, "value": cell.value}
+    return {"column": column, "value": cell.value, **cell.stamp()}

@@ -18,13 +18,14 @@ db = MongoClient()[DB]
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from core import views_seed  # noqa: E402
+from core import table_catalog, views_seed  # noqa: E402
 from core.config import settings  # noqa: E402
 
 ADMIN, VASYA = "admin@nure.ua", "vasya@nure.ua"
 settings.admin_emails, settings.tg_bot_token, settings.agent_tokens, settings.labs = ADMIN, "", "claude:tok", 5
 AGENT = {"Authorization": "Bearer tok"}
 views_seed.DUE = True  # a site may turn «Дедлайн N» off
+table_catalog.FILE = None  # the views below name columns of either site (gh on ods too): no site's catalog checks them
 SEEDS = [s["slug"] for s in views_seed.seeds(views_seed.course_labs())]  # the core's own and what the site adds to them
 EXTRA = [f for f in dict.fromkeys(s.get("folder", "") for s in views_seed.seeds(views_seed.course_labs())) if f and f != "Дедлайни"]  # the folders of the site's
 now = datetime.now(timezone.utc)
