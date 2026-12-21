@@ -34,7 +34,7 @@ export const CHECK_COLS = [
   // the model's word (session L of T453, `checks.llm`: {ok, part, no, of, missing: [{title, why}], file, model, at}) — a hint, not a grade
   col('llm', 'number', 'Підтверджено моделлю', '🧠 Модель', 'Скільки заявок модель знайшла в коді студента: відсоток, під ним — «N з M»; '
     + 'чого не знайдено — у підказці. Лише для ризик-групи.', (s) => (c(s)?.llm?.of ? Math.round((c(s).llm.ok / c(s).llm.of) * 100) : undefined),
-  { sum: false, sub: (s) => c(s)?.llm?.of && `${c(s).llm.ok} з ${c(s).llm.of}${c(s).llm.part ? `, частково ${c(s).llm.part}` : ''}`,
+  { src: 'ai', sum: false, sub: (s) => c(s)?.llm?.of && `${c(s).llm.ok} з ${c(s).llm.of}${c(s).llm.part ? `, частково ${c(s).llm.part}` : ''}`,
     hint: (s) => c(s)?.llm && [...(c(s).llm.missing || []).map((m) => `✗ ${m.title}${m.why ? ` — ${m.why}` : ''}`), c(s).llm.file && `докази: ${c(s).llm.file}`]
       .filter(Boolean).join('\n') }),
   col('risk', 'enum', 'Ризик-група', '🚩 Ризик', 'Кого дати перевірити моделлю: живого захисту не було, і заявлено ≥ 6 карток коду, '

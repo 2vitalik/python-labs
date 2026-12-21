@@ -15,11 +15,12 @@ const hour = (h) => `${String(Math.floor(h) % 24).padStart(2, '0')}:${String(Mat
 const day = (iso) => new Date(iso).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })
 const whence = (s) => ({ queue: s.queue && `записаний у чергу на ${day(s.queue.day)}`, plan: `план у «Моїй грі»: ${PLAN[s.game?.defense]?.text}`,
                          def: s.def?.n > 1 && `захистів: ${s.def.n}` }[s.way?.from] || '')
+const intent = (s) => !!(s.way?.from && !s.way.fact)  // no defense yet: the way is what the student means to do
 
 const C = (key, group, type, name, short, get, about, more = {}) => ({ key, group, cat: group, type, name, title: name, short, get, about, ...more })
 export const FACT_COLS = [
   C('way', D, 'enum', 'Шлях захисту', '🛤 Шлях', (s) => s.way?.word,
-    'Як студент захистився; факту нема — намір: запис у черзі чи план у «Моїй грі»', { options: WAY, sub: (s) => (s.way?.from && !s.way.fact ? 'намір' : ''), hint: whence }),
+    'Як студент захистився; факту нема — намір: запис у черзі чи план у «Моїй грі»', { options: WAY, sub: (s) => (intent(s) ? 'намір' : ''), dim: intent, hint: whence }),
   C('def.kind', D, 'enum', 'Вид захисту', '🛡 Вид', (s) => s.def?.kind,
     'Останній завершений захист: онлайн, наживо на парі (якщо внесено на сайт) чи відео-захист з посиланням', { fam: 'def', options: KIND }),
   C('def.at', D, 'date', 'Дата захисту', '🛡 Коли', (s) => s.def?.at,
@@ -33,7 +34,7 @@ export const FACT_COLS = [
     'Що студент обрав у «Моїй грі»: онлайн, асинхронний (відео) чи лише демку; порожньо — ще не обрав', { options: PLAN }),
   C('lost', 'Профіль', 'bool', 'Загубився', '🧭 Загубився', (s) => !!s.lost,
     'Захисту нема, і студент не заходив на сайт, або без бота, GitHub і гри, або нічого нового понад 21 день (візит, коміт, повідомлення); причина — у підказці',
-    { sub: (s) => s.lost?.last && { pre: 'дія ', at: s.lost.last }, hint: (s) => s.lost?.why.join('\n') }),
+    { mark: '🧭', tone: 'orange', sub: (s) => s.lost?.last && { pre: 'дія ', at: s.lost.last }, hint: (s) => s.lost?.why.join('\n') }),
   C('msg.n', TG, 'number', 'Повідомлень', '💬 Скільки', (s) => s.msg?.n || null,
     'Скільки повідомлень студента в Telegram знає сайт: з чату через Chat Automation і вставлені руками', { fam: 'msg' }),
   C('msg.first', TG, 'date', 'Перше повідомлення', '💬 Перше', (s) => s.msg?.first, 'Коли студент написав уперше — з того, що знає сайт', { fam: 'msg' }),

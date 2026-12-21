@@ -22,5 +22,5 @@ export default {
   history: { path: '/history', place },  // no «Методичка» here: a page's history hangs under the page itself
   colls: { variants: 'варіант лаби', lab_gates: 'доступ до лаби' },
   students: { page: 'Лаби', cols: STUDENT_COLS, facets: FACETS },
-  table: { cols: TABLE_COLS },
+  table: { cols: TABLE_COLS, cats: ['Профіль', 'Лаба', 'Усі лаби', 'Захист', 'Telegram', 'Опитування'] },
 }

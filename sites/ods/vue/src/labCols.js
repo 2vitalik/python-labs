@@ -11,6 +11,10 @@ const WAYS = { none: { emoji: '🚫', text: 'без захисту', color: 'gra
                live: { emoji: '🎤', text: 'наживо', color: 'green' } }
 const VIA = { site: { emoji: '🌐', text: 'на сайті', color: 'green' }, telegram: { emoji: '✈️', text: 'з Telegram', color: 'blue' } }
 const DEFENDED = { record: WAYS.record, live: WAYS.live }
+// the line of answers against the student's deadline (late_days, late_open — routes/student_variants.py)
+const TIMELY = { ok: { emoji: '✅', text: 'вчасно', color: 'green' }, late: { emoji: '🐢', text: 'із запізненням', color: 'orange' },
+                 none: { emoji: '❌', text: 'не здано, строк минув', color: 'red' } }
+const timely = (v) => (v?.late_open ? 'none' : v?.late_days > 0 ? 'late' : v?.attempts ? 'ok' : null)
 
 // a lab's columns stand in its band next to the platform's, and a view says them of «this lab»: lab.vid → lab3.vid;
 // `about` — what a column means and where it comes from, one line (T453)
@@ -20,38 +24,44 @@ function lab(n) {
   const L = (key, type, name, short, get, more = {}) => ({ key: `lab${n}.${key}`, type, name, title: `${g}: ${name.toLowerCase()}`, short, get,
     group: g, cat: 'Лаба', lab: n, ...more })
   return [
-    L('vid', 'text', 'Варіант', '🎴', (r) => v(r)?.vid, { fam: 'variant', link: (r) => v(r) && `/labs/${n}/results/${v(r).vid}`,  // the teacher's desk for this work
+    L('vid', 'text', 'Варіант', '🃏 Варіант', (r) => v(r)?.vid, { fam: 'variant', link: (r) => v(r) && `/labs/${n}/results/${v(r).vid}`,  // the teacher's desk for this work
       hint: (r) => v(r)?.assigned_at && `картку взято ${fmtWhen(v(r).assigned_at)}`, about: 'Картка лаби, закріплена за студентом; клік — його робота на «Результатах»' }),
-    L('ok', 'enum', 'Відповіді', '🎯', (r) => right(v(r)), { fam: 'variant', options: ANSWERS, sub: (r) => (right(v(r)) ? `${v(r).ok}/${v(r).total}` : ''),
+    L('ok', 'enum', 'Відповіді', '🎯 Відповіді', (r) => right(v(r)), { fam: 'variant', options: ANSWERS, sub: (r) => (right(v(r)) ? `${v(r).ok}/${v(r).total}` : ''),
       about: 'Скільки відповідей рядка правильні за ключем картки — з останньої здачі рядка' }),
-    L('tries', 'number', 'Спроб', '🔁', (r) => v(r)?.attempts, { fam: 'variant', about: 'Скільки разів студент здавав рядок відповідей' }),
-    L('checked', 'date', 'Здано', '📨', (r) => v(r)?.checked_at, { fam: 'variant', title: `${g}: коли перевірено останній рядок`,
+    L('tries', 'number', 'Спроб', '🔁 Спроб', (r) => v(r)?.attempts, { fam: 'variant', about: 'Скільки разів студент здавав рядок відповідей' }),
+    L('checked', 'date', 'Здано', '📤 Здано', (r) => v(r)?.checked_at, { fam: 'variant', title: `${g}: коли перевірено останній рядок`,
       about: 'Коли сайт перевірив останній рядок відповідей' }),
-    L('nb', 'link', 'Ноутбук', '📓', (r) => v(r)?.notebook, { fam: 'variant', about: 'Посилання на Colab чи Drive, яке студент зберіг на «Моїй лабі»' }),
-    L('file', 'date', 'Файл', '📎', (r) => v(r)?.file_at, { fam: 'variant', title: `${g}: коли завантажено останню версію ноутбука`,
+    L('nb', 'link', 'Ноутбук', '📓 Ноутбук', (r) => v(r)?.notebook, { fam: 'variant', about: 'Посилання на Colab чи Drive, яке студент зберіг на «Моїй лабі»' }),
+    L('file', 'date', 'Файл', '📎 Файл', (r) => v(r)?.file_at, { fam: 'variant', title: `${g}: коли завантажено останню версію ноутбука`,
       sub: (r) => (v(r)?.files > 1 ? `версій ${v(r).files}` : ''), about: 'Коли прийшла остання версія ноутбука: з сайту — час завантаження, з Telegram — час повідомлення' }),
     L('via', 'enum', 'Як здано', '📥 Канал', (r) => v(r)?.via, { fam: 'variant', options: VIA, title: `${g}: як прийшла остання версія ноутбука`,
       about: 'Остання версія ноутбука: студент завантажив на сайт або викладач переніс із Telegram (переслав боту)' }),
     L('late_days', 'number', 'Запізнення, днів', '🐢 Днів пізно', (r) => v(r)?.late_days, { fam: 'variant', sum: false,
       sub: (r) => (v(r)?.late_open ? 'не здано' : ''), title: `${g}: на скільки днів пізніше за строк`,
       about: 'Днів від строку студента (з подовженням) до першої здачі після нього; порожньо — вчасно або строку нема; «не здано» — дні до сьогодні' }),
+    L('timely', 'enum', 'Вчасно', '⏱ Вчасно', (r) => timely(v(r)), { fam: 'variant', options: TIMELY,
+      about: 'Чи здано рядок відповідей у строк студента; на скільки днів пізніше — у „Днів пізно“' }),
     // what the rules of the lab give for this work: the hint is never the mark (sum: false — a total of hints says nothing)
-    L('work', 'number', 'Рівень роботи', '🪜', (r) => v(r)?.work, { fam: 'points', sum: false, title: `${g}: якого рівня сягає сама робота`,
+    L('work', 'number', 'Рівень роботи', '🪜 Рівень', (r) => v(r)?.work, { fam: 'points', sum: false, title: `${g}: якого рівня сягає сама робота`,
       about: 'Якого рівня сягає робота за правилами лаби: відповіді, ноутбук, зірочки' }),
-    L('hint', 'number', 'Підказка', '💡', (r) => v(r)?.hint, { fam: 'points', sum: false, title: `${g}: підказка оцінки — рівень роботи й форма захисту`,
+    L('hint', 'number', 'Підказка', '💡 Підказка', (r) => v(r)?.hint, { fam: 'points', sum: false, title: `${g}: підказка оцінки — рівень роботи й форма захисту`,
       about: 'Підказка оцінки: рівень роботи, обмежений формою захисту; не оцінка' }),
-    L('way', 'enum', 'Захист', '🎓', (r) => v(r)?.defended || v(r)?.way || null, { fam: 'points', options: WAYS,
+    L('way', 'enum', 'Захист', '🎙 Захист', (r) => v(r)?.defended || v(r)?.way || null, { fam: 'points', options: WAYS,
       sub: (r) => (v(r)?.defended ? 'прийнято' : v(r)?.way ? 'намір' : ''), about: 'Захист, прийнятий викладачем, а без нього — форма, яку студент обрав на «Моїй лабі»' }),
-    L('defended', 'enum', 'Захист прийнято', '🛡 Прийнято', (r) => v(r)?.defended || null, { fam: 'defence', options: DEFENDED,
+    L('defended', 'enum', 'Захист прийнято', '🛡 Прийнято', (r) => v(r)?.defended || null, { fam: 'defence', src: 'hand', options: DEFENDED,
       sub: (r) => v(r)?.defended_at && { at: v(r).defended_at }, about: 'Захист, який прийняв викладач на «Результатах»: записом чи наживо' }),
-    L('defended_at', 'date', 'Дата захисту', '🗓 Захищено', (r) => v(r)?.defended_at, { fam: 'defence',
+    L('defended_at', 'date', 'Дата захисту', '🗓 Захищено', (r) => v(r)?.defended_at, { fam: 'defence', src: 'hand',
       about: 'Коли прийнято захист: день, коли викладач уперше його поставив, або виправлений ним на «Результатах»' }),
     L('video', 'link', 'Запис захисту', '📹 Запис', (r) => v(r)?.video, { fam: 'defence',
       about: 'Посилання на запис, яке студент дав на «Моїй лабі»; відео, надіслане в Telegram, тут не видно' }),
-    L('stars', 'number', 'Зірочок', '⭐', (r) => v(r)?.stars, { fam: 'points', sum: false, sub: (r) => (v(r)?.stars_file && v(r).stars ? 'з файла' : ''),
+    L('stars', 'number', 'Зірочок', '⭐ Зірочок', (r) => v(r)?.stars, { fam: 'points', src: 'hand', sum: false, sub: (r) => (v(r)?.stars_file && v(r).stars ? 'з файла' : ''),
       title: `${g}: зірочки, що враховуються — слово викладача, а без нього — з файла`, about: 'Зірочки: слово викладача, а без нього — скільки їх у файлі' }),
-    L('points', 'number', 'Бали', '💯', (r) => v(r)?.points, { fam: 'points', hint: (r) => v(r)?.note, about: 'Бали за лабу, які поставив викладач (0–20)' }),
-    L('pnote', 'text', 'Нотатка до балів', '🗒', (r) => v(r)?.note, { fam: 'points', about: 'Нотатка викладача до балів' }),
+    L('points', 'number', 'Бали', '💯 Бали', (r) => v(r)?.points, { fam: 'points', src: 'hand', hint: (r) => v(r)?.note, about: 'Бали за лабу, які поставив викладач (0–20)' }),
+    L('pnote', 'text', 'Нотатка до балів', '🖊 До балів', (r) => v(r)?.note, { fam: 'points', src: 'hand', about: 'Нотатка викладача до балів' }),
+    // the lab at a glance (T470 §4): the points, else the answers; the day handed in and how late; the defence and the notebook aside
+    L('look', 'number', 'Огляд', '🔭 Огляд', (r) => v(r)?.points, { fam: 'look', about: 'Лаба одним поглядом: бали (без них — скільки '
+      + 'відповідей правильні), під ними дата здачі й запізнення в днях, збоку захист і посилання на ноутбук; колір — чи вчасно',
+      cell: { main: ['lab.points', 'lab.ok'], sub: 'lab.checked', late: 'lab.late_days', tone: 'lab.timely', mark: 'lab.way', link: 'lab.nb' } }),
   ]
 }
 export const TABLE_COLS = [...LABS.flatMap(lab), ...FACT_COLS]
@@ -61,7 +71,9 @@ const word = (n, v) => `Л${n} ${v.points !== null ?`${v.points}б` : v.attempts
 const held = (s) => Object.entries(s.variants || {}).sort(([a], [b]) => a - b)  // the teacher's rows carry them, a student's do not
 export const STUDENT_COLS = [{ title: 'Лаби', text: (s) => held(s).map(([n, v]) => word(n, v)).join(' · '),
                                to: (s) => `/labs/${held(s).at(-1)?.[0]}/results` }]
+const ALL = 'Усі лаби'  // their section of the column catalog: «Лаби» next to «Лаба» reads as one
 export const FACETS = [
-  { key: 'card', text: '🎴 картка', title: 'Взяв картку хоч однієї лаби', has: (s) => held(s).length },
-  { key: 'line', text: '📨 рядок', title: 'Здав рядок відповідей хоч однієї лаби', has: (s) => held(s).some(([, v]) => v.attempts) },
+  { key: 'card', text: '🎴 картка', title: 'Взяв картку хоч однієї лаби', about: 'Чи взяв картку хоч однієї лаби', cat: ALL, has: (s) => held(s).length },
+  { key: 'line', text: '📨 рядок', title: 'Здав рядок відповідей хоч однієї лаби', about: 'Чи здав рядок відповідей хоч однієї лаби', cat: ALL,
+    has: (s) => held(s).some(([, v]) => v.attempts) },
 ]
