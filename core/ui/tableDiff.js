@@ -35,11 +35,12 @@ export function describe(query, all) {
 
 // from query `a` to query `b`: `brief` — a few words for one line («＋2 колонки», «фільтр 🤖», «лаба 1 → 2»), `lines` —
 // every change by name: { what, kind: add | del | chg | move, text }; `same` — nothing differs
-export function diff(a, b, all) {
+// `near` — the lab the columns of «this lab» are named by where neither query says one
+export function diff(a, b, all, near = 0) {
   const x = canon(a, all)
   const y = canon(b, all)
-  const rx = reader(all, x.lab || y.lab)
-  const ry = reader(all, y.lab || x.lab)
+  const rx = reader(all, x.lab || y.lab || near)
+  const ry = reader(all, y.lab || x.lab || near)
   const brief = []
   const lines = []
   const say = (what, kind, text) => lines.push({ what, kind, text })

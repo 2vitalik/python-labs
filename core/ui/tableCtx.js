@@ -40,8 +40,11 @@ export function createTable() {
   const asked = computed(() => (route.query.v || says(route.query) || !left.value ? route.query : { ...left.value.query, q: route.query.q }))
   const said = computed(() => readState(asked.value, (peek.value || view.value)?.query))  // as the address and the view say it: `lab` 0 — not said
   const state = computed(() => fill(said.value))
-  const lookOf = (query) => keyOf(toSaved(fill(readState({}, query))))
-  const look = computed(() => keyOf(toSaved(state.value)))
+  // the state as it is said — no lab while nobody picked one: that is what the address, a step and the view keep, so a
+  // view's «this lab» stays the nearest one until a lab is picked
+  const told = computed(() => ({ ...state.value, lab: said.value.lab }))
+  const lookOf = (query) => keyOf(toSaved(readState({}, query)))
+  const look = computed(() => keyOf(toSaved(told.value)))
   const col = (id) => colOf(id, byKey.value, state.value.lab)
   const shownCols = computed(() => shown(state.value, cols.value))
   const groupCols = computed(() => state.value.group.map(col).filter(Boolean))
@@ -67,10 +70,10 @@ export function createTable() {
   })
 
   // a version looked at stays in the address while the look is changed: the bar over the table keeps saying which it is
-  const set = (patch) => router.replace({ query: { ...toQuery({ ...state.value, ...(patch.filters ? { where: fromPlain(patch.filters) } : {}), ...patch }, slug.value), v: route.query.v } })
-  const trail = useTrail({ route, slug, view, look, lookOf, cols, own: () => says(route.query),
+  const set = (patch) => router.replace({ query: { ...toQuery({ ...told.value, ...(patch.filters ? { where: fromPlain(patch.filters) } : {}), ...patch }, slug.value), v: route.query.v } })
+  const trail = useTrail({ route, slug, view, look, lookOf, cols, own: () => says(route.query), lab: () => state.value.lab,
                            show: (query) => router.replace({ query: { ...query, view: slug.value, q: route.query.q } }) })
-  const acts = viewActs({ route, router, slug, view, peek, state, trail })
+  const acts = viewActs({ route, router, slug, view, peek, state: told, trail })
   let lit = 0
   const t = reactive({
     data, cols, byKey, slug, view, peek, state, shown: shownCols, groupCols, where, rows, dirty, trail,

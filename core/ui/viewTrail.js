@@ -15,8 +15,8 @@ const later = (a, b) => Date.parse(a.on) - Date.parse(b.on) || a.n - b.n
 const latest = (steps) => steps.reduce((a, s) => (!a || later(s, a) > 0 ? s : a), null)
 
 // `look` — the look on screen as one string, `lookOf(query)` — the same of any query; `own()` — the address says a look
-// of its own; `show(query)` puts a look on screen
-export function useTrail({ route, slug, view, look, lookOf, own, cols, show }) {
+// of its own; `show(query)` puts a look on screen; `lab()` — the lab «this lab» is now, for a step's words
+export function useTrail({ route, slug, view, look, lookOf, own, cols, show, lab = () => 0 }) {
   const tr = reactive({ at: '', steps: [], more: 0, cur: 0, fwd: [], ready: false, error: '' })
   let settled = ''  // the look the last step — or the load — left on screen
   let pend = ''  // the look that waits to become a step
@@ -70,7 +70,7 @@ export function useTrail({ route, slug, view, look, lookOf, own, cols, show }) {
     chain = chain.then(async () => {
       const base = byN(cur, steps)?.key === from ? cur
         : (holding(from, steps) || await put({ query: unkey(from), kind: 'start', clean: from === saved, text: from === saved ? `версія ${viewOf(at).version}` : '' })).n
-      const s = await put({ query: unkey(key), prev: base, clean: key === saved, text: diff(unkey(from), unkey(key), cols.value).brief.join(' · ') })
+      const s = await put({ query: unkey(key), prev: base, clean: key === saved, text: diff(unkey(from), unkey(key), cols.value, lab()).brief.join(' · ') })
       recent(s)
       if (tr.at !== at || moves !== mine) return
       draft(s)
