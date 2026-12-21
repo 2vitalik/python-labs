@@ -2,15 +2,18 @@
 import { inject, ref } from 'vue'
 
 import { setFolders } from '../viewStore.js'
+import { renamed } from '../viewTree.js'
 import DelButton from './DelButton.vue'
 import Icon from './Icon.vue'
 import InlineText from './InlineText.vue'
 import ViewRow from './ViewRow.vue'
 
-// one folder of the library (T315 §8): its name renamed in place with all its views, the count; an empty one can go.
+// one folder of the library (T315 §8): its name renamed in place with all its views and the folders inside it, the count —
+// with theirs; an empty one can go. `name` — its path, `label` — its own name, `depth` — how deep it stands (T460 §6);
 // `name` '' — the views in no folder: no head. The whole section takes a drop (`drag` — the folders' one useDragSort);
 // a row is draggable only while its grip is held, so its words can still be selected and edited
-const props = defineProps({ name: { type: String, default: '' }, list: { type: Array, required: true }, total: Number, drag: { type: Object, required: true }, canDrag: Boolean })
+const props = defineProps({ name: { type: String, default: '' }, label: String, depth: { type: Number, default: 0 }, inner: Number,
+                            list: { type: Array, required: true }, total: Number, drag: { type: Object, required: true }, canDrag: Boolean })
 const lib = inject('viewsLib')
 const armed = ref('')  // the row whose grip is down
 function grab(slug) {
@@ -23,17 +26,17 @@ function guard(e) {
   e.preventDefault()
   e.stopPropagation()
 }
-const rename = (to) => setFolders({ rename: [props.name, to] })
+const rename = (to) => setFolders({ rename: [props.name, renamed(props.name, to)] })
 const remove = () => lib.act(() => setFolders({ rename: [props.name, ''] }))
 </script>
 
 <template>
-  <section class="vfold" v-bind="drag.zone(name, list.length)" @dragstart.capture="guard">
-    <h2 v-if="name" :id="`folder-${name}`" class="vfold-head">
+  <section class="vfold" :class="{ deep: depth }" :style="{ '--depth': depth }" v-bind="drag.zone(name, list.length)" @dragstart.capture="guard">
+    <h2 v-if="name" :id="`folder-${name}`" class="vfold-head" :title="depth ? name : null">
       <Icon name="folder" />
-      <InlineText :value="name" :save="rename" can required />
-      <span class="vfold-n">{{ total }}</span>
-      <DelButton v-if="!total" :what="`папку «${name}»`" note="у ній нема жодного виду" title="Прибрати порожню папку" @yes="remove" />
+      <InlineText :value="label || name" :save="rename" can required />
+      <span class="vfold-n" :title="inner ? 'видів у папці й вкладених' : null">{{ total }}</span>
+      <DelButton v-if="!total && !inner" :what="`папку «${name}»`" note="у ній нема жодного виду" title="Прибрати порожню папку" @yes="remove" />
     </h2>
     <TransitionGroup tag="ul" name="vrows" class="vfold-list">
       <ViewRow v-for="(v, i) in list" :key="v.slug" :view="v" :can-drag v-bind="drag.item(i, name)" :draggable="armed === v.slug"
@@ -46,6 +49,9 @@ const remove = () => lib.act(() => setFolders({ rename: [props.name, ''] }))
 <style scoped>
 .vfold { padding-bottom: .25rem; border-radius: .4rem; }
 .vfold + .vfold { margin-top: 1.1rem; }
+/* a folder inside a folder: a step in, a thin line down its side ties it to the one over it */
+.vfold.deep { margin-left: calc(var(--depth) * 1.4rem); padding-left: .7rem; border-left: 2px solid var(--bs-border-color-translucent); border-radius: 0 .4rem .4rem 0; }
+.vfold + .vfold.deep { margin-top: .6rem; }
 .vfold-head { display: flex; align-items: center; gap: .4rem; margin: 0 0 .15rem; font-size: 1rem; font-weight: 600; }
 .vfold-head > .icon { color: var(--bs-secondary-color); }
 .vfold-n { font-size: .8rem; font-weight: 400; color: var(--bs-secondary-color); }

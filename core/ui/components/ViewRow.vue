@@ -10,6 +10,7 @@ import Reveal from './Reveal.vue'
 import ViewIcon from './ViewIcon.vue'
 import ViewLibActs from './ViewLibActs.vue'
 import ViewLibTags from './ViewLibTags.vue'
+import { nameOf } from './ViewName.vue'
 import ViewVersions from './ViewVersions.vue'
 
 // one view in the library (T315 §8), two levels of text: its icon and name (both changed in place), and under them,
@@ -20,6 +21,11 @@ const props = defineProps({ view: { type: Object, required: true }, canDrag: Boo
 const emit = defineEmits(['grab'])
 const lib = inject('viewsLib')
 const save = (patch) => saveView(props.view.slug, patch)
+// an emoji typed at the name's start is the icon, not a part of the name
+function rename(line) {
+  const { emoji, title } = nameOf(line)
+  return save({ ...(title ? { title } : {}), ...(emoji ? { emoji } : {}) })
+}
 const made = computed(() => describe(props.view.query, lib.cols).map((x) => x.text).join(' · '))
 </script>
 
@@ -31,7 +37,7 @@ const made = computed(() => describe(props.view.query, lib.cols).map((x) => x.te
       <ViewIcon :view can class="vrow-icon" />
       <div class="vrow-body">
         <div class="vrow-l1">
-          <InlineText class="vrow-title" :value="view.title" :save="(title) => save({ title })" can required />
+          <InlineText class="vrow-title" :value="view.title" :save="rename" can required />
           <RouterLink :to="`/table?view=${view.slug}`" class="iact mini" title="Відкрити в таблиці"><Icon name="open" /></RouterLink>
         </div>
         <InlineText class="vrow-about" :value="view.about" :save="(about) => save({ about })" can multi block placeholder="Для чого цей вид">

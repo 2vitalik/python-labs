@@ -2,6 +2,7 @@
 import { inject, nextTick } from 'vue'
 
 import { flash } from '../anchors.js'
+import { say } from '../viewNotice.js'
 import { archiveView, copyView } from '../viewStore.js'
 import Icon from './Icon.vue'
 import ViewLibFlag from './ViewLibFlag.vue'
@@ -18,6 +19,12 @@ const copy = () => lib.act(async () => {
   await nextTick()
   flash(`view-${c.slug}`, { near: true })
 })
+// put away, with a line at the page's foot that brings it back (T460 §6)
+const archive = () => lib.act(async () => {
+  const { slug, title } = props.view
+  await archiveView(slug)
+  say(`«${title}» — в архіві`, 'повернути', () => archiveView(slug, false))
+})
 </script>
 
 <template>
@@ -31,7 +38,7 @@ const copy = () => lib.act(async () => {
     <button type="button" class="iact" :class="{ lit: picked() }" :aria-pressed="picked()" title="Порівняти — відміть два види чи версії"
             @click="lib.pick(view.slug)"><Icon name="compare" /></button>
     <button type="button" class="iact" title="В архів: зникне з вкладок і звідси, повернути можна з «Архіву» внизу"
-            @click="lib.act(() => archiveView(view.slug))"><Icon name="archive" /></button>
+            @click="archive"><Icon name="archive" /></button>
   </div>
 </template>
 

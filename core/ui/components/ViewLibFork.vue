@@ -1,9 +1,10 @@
 <script setup>
-import { inject, nextTick, ref } from 'vue'
+import { computed, inject, nextTick, ref } from 'vue'
 
 import { flash } from '../anchors.js'
 import { createView } from '../viewStore.js'
 import Icon from './Icon.vue'
+import { nameOf } from './ViewName.vue'
 import Pop from './Pop.vue'
 
 // «новий вид звідси» (T315 §7): a version becomes a view of its own that remembers which view and version it came from —
@@ -19,8 +20,9 @@ async function show(toggle) {
   await nextTick()
   field.value?.select()
 }
-const start = () => title.value.trim() && lib.act(async () => {
-  const v = await createView({ title: title.value.trim(), emoji: props.view.emoji, query: props.ver.query, parent: props.view.slug, parent_version: props.ver.n })
+const name = computed(() => nameOf(title.value))  // an emoji typed at the start is the icon, else the view's goes
+const start = () => name.value.title && lib.act(async () => {
+  const v = await createView({ title: name.value.title, emoji: name.value.emoji || props.view.emoji, query: props.ver.query, parent: props.view.slug, parent_version: props.ver.n })
   open.value = false
   await nextTick()
   flash(`view-${v.slug}`, { near: true })
@@ -36,7 +38,7 @@ const start = () => title.value.trim() && lib.act(async () => {
       <label class="small text-secondary mb-1" :for="`fork-${view.slug}-${ver.n}`">Новий вид з версії {{ ver.n }}</label>
       <input :id="`fork-${view.slug}-${ver.n}`" ref="field" v-model="title" class="form-control form-control-sm mb-2">
       <div class="d-flex gap-2">
-        <button type="submit" class="btn btn-sm btn-add" :disabled="!title.trim()"><Icon name="plus" /> Створити</button>
+        <button type="submit" class="btn btn-sm btn-add" :disabled="!name.title"><Icon name="plus" /> Створити</button>
         <button type="button" class="btn btn-sm btn-outline-secondary" @click="open = false">Скасувати</button>
       </div>
     </form>

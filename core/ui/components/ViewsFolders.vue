@@ -4,20 +4,33 @@ import { computed, inject, nextTick, ref } from 'vue'
 import { flash } from '../anchors.js'
 import { useDragSort } from '../dragSort.js'
 import { liveViews, load, orderViews, saveView, setFolders, store, viewOf } from '../viewStore.js'
+import { counts, tree } from '../viewTree.js'
 import Icon from './Icon.vue'
 import InlineText from './InlineText.vue'
 import ViewFolder from './ViewFolder.vue'
 
-// the library in folders (T315 §8): the views in no folder first, then the folders in their order. A view is dragged within
-// a folder and between them; its new place is told for all the live views at once (the tabs of /table keep the same order).
-// A search hides the folders it finds nothing in; «＋ папка» — a new folder is named right where it will stand
+// the library in folders (T315 §8): the views in no folder first, then the folders in their order — a folder inside a
+// folder (T460 §6) stands under it, a step in, after its views. A view is dragged within a folder and between them; its new
+// place is told for all the live views at once (the tabs of /table keep the same order). A search hides the folders it
+// finds nothing in, but keeps the ones over a find; «＋ папка» — a new folder is named right where it will stand
 const props = defineProps({ views: { type: Array, required: true }, filtering: Boolean, canDrag: Boolean })
 const lib = inject('viewsLib')
-const folderOf = (v) => v.folder || ''
-const names = computed(() => [...new Set(['', ...store.data.prefs.folders, ...liveViews().map(folderOf)])])
-const sections = computed(() => names.value
-  .map((name) => ({ name, list: props.views.filter((v) => folderOf(v) === name), total: liveViews().filter((v) => folderOf(v) === name).length }))
-  .filter((s) => s.list.length || (!props.filtering && (s.name || names.value.length > 1))))  // «no folder» stays, empty, as a place to drop on
+const all = computed(() => counts(liveViews()))
+const found = computed(() => counts(props.views))
+// one flat list, each folder at its depth: a drop zone inside another would take its drops
+const sections = computed(() => {
+  const t = tree(props.views, [...store.data.prefs.folders, ...liveViews().map((v) => v.folder)])
+  const out = []
+  const walk = (list, depth) => list.forEach((f) => {
+    if (props.filtering && !found.value[f.path]) return
+    out.push({ name: f.path, label: f.name, depth, list: f.views, total: all.value[f.path] || 0, inner: f.kids.length })
+    walk(f.kids, depth + 1)
+  })
+  walk(t.folders, 0)
+  // «no folder» stays, empty, as a place to drop on
+  if (t.root.length || (!props.filtering && out.length)) out.unshift({ name: '', list: t.root, total: liveViews().filter((v) => !v.folder).length })
+  return out
+})
 
 function move(from, to) {
   const zone = (name) => sections.value.find((s) => s.name === name)?.list || []

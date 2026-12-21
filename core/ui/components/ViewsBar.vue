@@ -16,7 +16,7 @@ const chip = (on) => (on ? 'btn-secondary' : 'btn-outline-secondary')
   <div class="vbar d-flex flex-wrap align-items-center gap-2 mb-2">
     <label class="vbar-q">
       <Icon name="search" />
-      <input type="search" class="form-control form-control-sm" :value="f.q" placeholder="назва, для чого, тег" aria-label="Пошук видів"
+      <input type="search" class="form-control form-control-sm" :value="f.q" placeholder="назва, для чого, тег, папка" aria-label="Пошук видів"
              @input="emit('set', { q: $event.target.value || undefined })">
     </label>
     <div class="btn-group btn-group-sm" role="group" aria-label="Як показати види">

@@ -1,0 +1,41 @@
+<script setup>
+import { onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue'
+
+// the row of the tabs when they do not fit (T460): it scrolls sideways, an edge fades where more tabs hide behind it, and
+// the tab open (`.on`) is kept in sight — `at` names it, a new one is brought in
+const p = defineProps({ at: { type: String, default: '' } })
+const strip = ref()
+const more = ref({ l: false, r: false })
+function edges() {
+  const s = strip.value
+  if (s) more.value = { l: s.scrollLeft > 1, r: s.scrollLeft + s.clientWidth < s.scrollWidth - 1 }
+}
+function reveal() {
+  const s = strip.value
+  const el = s?.querySelector('.on')
+  if (!el) return edges()
+  if (el.offsetLeft < s.scrollLeft) s.scrollLeft = el.offsetLeft - 24
+  else if (el.offsetLeft + el.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollLeft = el.offsetLeft + el.offsetWidth - s.clientWidth + 24
+  edges()
+}
+let sized
+onMounted(() => {
+  sized = new ResizeObserver(edges)
+  sized.observe(strip.value)
+  reveal()
+})
+onUpdated(edges)  // a tab put on or taken off
+onBeforeUnmount(() => sized?.disconnect())
+watch(() => p.at, reveal, { flush: 'post' })
+</script>
+
+<template>
+  <div ref="strip" class="tstrip" :class="{ l: more.l, r: more.r }" @scroll.passive="edges"><slot /></div>
+</template>
+
+<style scoped>
+.tstrip { position: relative; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: thin; }
+.tstrip.l { mask-image: linear-gradient(to right, transparent, #000 2.5rem); }
+.tstrip.r { mask-image: linear-gradient(to left, transparent, #000 2.5rem); }
+.tstrip.l.r { mask-image: linear-gradient(to right, transparent, #000 2.5rem, #000 calc(100% - 2.5rem), transparent); }
+</style>

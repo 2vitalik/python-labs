@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 
 import { moved, useDragSort } from '../dragSort.js'
 import { useTable } from '../tableCtx.js'
@@ -9,11 +9,13 @@ import Pop from './Pop.vue'
 import ViewCard from './ViewCard.vue'
 import ViewIcon from './ViewIcon.vue'
 import ViewNew from './ViewNew.vue'
+import ViewTabStrip from './ViewTabStrip.vue'
 
 // the tabs of the views (T315 §2.1): the pinned ones in their order, dragged to a new one; the view open, when it is not on
 // the tabs, stands last in a dashed frame. A dot — a change waits unsaved. Too many — the row scrolls, it does not wrap.
 // The mouse held on a tab brings the view's card under it; it stays while the mouse is on the tab or the card, and half a
-// second after — a card that runs from under the cursor annoys. At the end: a new view, the library of all of them
+// second after — a card that runs from under the cursor annoys. At the start: the side panel of all the views (T460 §6);
+// at the end: a new view, the library of all of them
 const t = useTable()
 const pinned = computed(() => liveViews().filter((v) => v.pinned).sort((a, b) => a.order - b.order))
 const loose = computed(() => (t.view && !pinned.value.some((v) => v.slug === t.slug) ? t.view : null))
@@ -32,7 +34,6 @@ function go(e, v) {
 }
 
 const wrap = ref()
-const strip = ref()
 const card = ref(null)  // { view, x } — x from the row's left edge
 let showing, hiding
 function enter(v, e) {
@@ -53,25 +54,19 @@ function hide() {
   card.value = null
 }
 onBeforeUnmount(hide)
-// the view open is in sight in a scrolled row
-function reveal() {
-  const s = strip.value
-  const el = s?.querySelector('.on')
-  if (el && (el.offsetLeft < s.scrollLeft || el.offsetLeft + el.offsetWidth > s.scrollLeft + s.clientWidth)) s.scrollLeft = el.offsetLeft - 24
-}
-onMounted(reveal)
-watch(() => t.slug, reveal, { flush: 'post' })
 </script>
 
 <template>
   <div ref="wrap" class="vtabs mb-2">
     <div class="d-flex align-items-center gap-1">
-      <div ref="strip" class="strip">
+      <button type="button" class="iact sidetg" :class="{ lit: t.ui.side }" :aria-pressed="t.ui.side" title="Усі види: папки, теги, пошук"
+              @click="t.toggleSide()"><Icon name="side" /></button>
+      <ViewTabStrip :at="t.slug">
         <a v-for="(v, i) in tabs" :key="v.slug" v-bind="isLoose(v) ? {} : drag.item(i)" :href="`?view=${v.slug}`" class="vtab"
            :class="{ on: v.slug === t.slug, loose: isLoose(v) }" @click="go($event, v)" @pointerenter="enter(v, $event)" @pointerleave="leave" @pointerdown="hide">
           <ViewIcon :view="v" /><span class="name">{{ v.title }}</span><span v-if="waits(v)" class="dot" title="Тут є незбережені зміни" />
         </a>
-      </div>
+      </ViewTabStrip>
       <Pop v-model="adding" width="22rem">
         <template #trigger="{ toggle }">
           <button type="button" class="iact add" title="Новий вид" :aria-expanded="adding" @click="toggle"><Icon name="plus" /></button>
@@ -89,7 +84,7 @@ watch(() => t.slug, reveal, { flush: 'post' })
 
 <style scoped>
 .vtabs { position: relative; border-bottom: 1px solid var(--bs-border-color); }
-.strip { position: relative; display: flex; min-width: 0; overflow: auto hidden; scrollbar-width: thin; }
+.sidetg.lit { background: var(--bs-tertiary-bg); color: var(--bs-primary); }
 .vtab { display: inline-flex; align-items: center; gap: .35rem; flex-shrink: 0; max-width: 16rem; padding: .35rem .65rem; border-bottom: 2px solid transparent;
         color: var(--bs-secondary-color); font-size: .9rem; text-decoration: none; white-space: nowrap; }
 .vtab:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }

@@ -9,12 +9,14 @@ import ViewsArchive from '../components/ViewsArchive.vue'
 import ViewsBar from '../components/ViewsBar.vue'
 import ViewsCompare from '../components/ViewsCompare.vue'
 import ViewsFolders from '../components/ViewsFolders.vue'
+import ViewNotice from '../components/ViewNotice.vue'
 import ViewTree from '../components/ViewTree.vue'
 import { plural } from '../plural.js'
 import { allColumns } from '../tableName.js'
 import { useTitle } from '../title.js'
 import { lastTouch } from '../viewStats.js'
 import { liveViews, load, loadVersions, store, viewOf } from '../viewStore.js'
+import { hit } from '../viewTree.js'
 
 // the library of the views of /table (T315 §8): here they are put in order — in folders or by what each was made from —
 // and found by a word, a tag, ⭐. The switches live in the URL; what is open and what is marked for comparing — in `lib`,
@@ -38,9 +40,7 @@ const f = computed(() => ({ q: String(route.query.q || ''), mode: route.query.mo
                             tag: String(route.query.tag || ''), order: ORDERS.includes(route.query.order) ? route.query.order : 'own' }))
 const set = (patch) => router.replace({ query: { ...route.query, ...patch } })
 const filtering = computed(() => !!(f.value.q.trim() || f.value.tag || f.value.etalon))
-const low = (s) => s.toLocaleLowerCase('uk')
-const matches = (v) => (!f.value.q.trim() || [v.title, v.about, ...v.tags].some((s) => low(s).includes(low(f.value.q.trim()))))
-  && (!f.value.etalon || v.etalon) && (!f.value.tag || v.tags.includes(f.value.tag))
+const matches = (v) => hit(v, f.value.q, f.value.tag) && (!f.value.etalon || v.etalon)  // the word is looked for in the folder too
 const SORT = { used: (a, b) => lastTouch(b).localeCompare(lastTouch(a)), name: (a, b) => a.title.localeCompare(b.title, 'uk') }
 const ordered = computed(() => (SORT[f.value.order] ? [...liveViews()].sort(SORT[f.value.order]) : liveViews()))
 const shown = computed(() => ordered.value.filter(matches))
@@ -88,6 +88,7 @@ watch([() => !!store.data, () => route.query.view], async ([data, slug]) => {
         </Transition>
         <ViewsCompare />
       </div>
+      <ViewNotice />
     </template>
     <p v-else-if="!store.error" class="text-secondary">Завантажую…</p>
   </div>
