@@ -110,9 +110,10 @@ const edit = (c, r, value) => t.edit(c, r, value).then(() => (error.value = ''),
 .wrap :deep(.quiet:hover) { opacity: 1; }
 .name a { color: inherit; text-decoration: none; }
 .name a:hover { text-decoration: underline; }
-.editor { white-space: normal; max-width: 0; }
-/* the editor is as wide as the part of the grid in sight and stays there while the table scrolls sideways */
-.editor-in { position: sticky; left: .5rem; width: calc(var(--seen) - 1.5rem); }
+.editor { max-width: 0; }
+/* the editor is as wide as the part of the grid in sight and stays there while the table scrolls sideways; its lines wrap
+   (the cells' nowrap is stronger on the td itself): a long one would widen the scroll and leave the editor behind */
+.editor-in { position: sticky; left: .5rem; width: calc(var(--seen) - 1.5rem); white-space: normal; }
 .cell { padding: .1rem; text-align: center; }
 .cell.active { outline: 1px solid var(--bs-border-color); background: var(--bs-tertiary-bg); }
 @media (max-width: 576px) { .wrap :deep(.name) { min-width: 8rem; max-width: 10rem; } }
