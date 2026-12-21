@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 
+import { BRICK, isBrick, slugOf } from '../bricks.js'
 import { filterText } from '../tableFilter.js'
 import { useTable } from '../tableCtx.js'
 import { sortOf } from '../tableViews.js'
@@ -15,7 +16,8 @@ import SetupSort from './SetupSort.vue'
 
 // the line that says how the view is set (T315 §2.4, T460): Лаба · Колонки · Фільтри · Групи · Сортування. Each word shows
 // what is set — grey while nothing is — and opens its small panel over the page; its × takes off what is set at once.
-// A column's header menu opens «Колонки» too. One line on a laptop, the words cut with «…»; a narrower window wraps them whole
+// A column's header menu opens «Колонки» too. One line on a laptop, the words cut with «…»; a narrower window wraps them whole.
+// A brick the look names is said by its name (T474)
 const t = useTable()
 const line = ref()
 // opened from far down the table (a header's menu): the line comes into sight with its panel
@@ -24,16 +26,21 @@ watch(() => t.ui.panel, (p) => p && nextTick(() => {
   if (top < 60 || top > innerHeight * 0.6) line.value.scrollIntoView({ block: 'start', behavior: 'smooth' })
 }))
 const cut = (s, n) => ([...s].length > n ? `${[...s].slice(0, n - 1).join('').trimEnd()}…` : s)
-const said = (c, long) => (!c.col ? `${c.id} (колонки нема)` : `${long ? `${c.col.title}:` : c.col.short} ${filterText(c.col, c.spec)}`)
+const said = (c, long) => (c.brick ? `${BRICK} ${c.brick.title}` : isBrick(c.id) ? `${BRICK} ${slugOf(c.id)} (цеглинки нема)`
+  : !c.col ? `${c.id} (колонки нема)` : `${long ? `${c.col.title}:` : c.col.short} ${filterText(c.col, c.spec)}`)
 const conds = computed(() => t.where.rows.flat().length)
 const filterWords = computed(() => cut(whereText(t.where, (c) => said(c)), 40))
 const sorts = computed(() => t.state.sort.map(sortOf).map((s) => ({ ...s, col: t.col(s.id) })).filter((s) => s.col))
+const titleOf = (slug) => t.brick(slug)?.title || slug
+const tiedCols = computed(() => t.tied.cols.map(titleOf).join(', '))
+// the first line of a tooltip: the bricks that part is
+const bricksLine = (slugs) => (slugs.length ? `${slugs.length > 1 ? 'Цеглинки' : 'Цеглинка'} ${slugs.map((s) => `„${titleOf(s)}“`).join(', ')}\n` : '')
 const titles = computed(() => ({
   lab: t.autoLab ? AUTO : `Колонки «цієї лаби» показують лабу ${t.state.lab} — клік: інша лаба`,
-  cols: t.shown.map((c) => c.title).join('\n') || 'Колонок нема',
+  cols: bricksLine(t.tied.cols) + (t.shown.map((c) => c.title).join('\n') || 'Колонок нема'),
   filters: conds.value ? `Умов: ${conds.value}\n${whereText(t.where, (c) => said(c, true))}` : 'Без фільтрів',
-  groups: t.groupCols.map((c) => c.title).join(' › ') || 'Без груп',
-  sort: sorts.value.map((s) => `${s.col.title} ${s.desc ? '↓' : '↑'}`).join('\n') || 'Як у списку: за групою й прізвищем',
+  groups: bricksLine([t.tied.group].filter(Boolean)) + (t.groupCols.map((c) => c.title).join(' › ') || 'Без груп'),
+  sort: bricksLine([t.tied.sort].filter(Boolean)) + (sorts.value.map((s) => `${s.col.title} ${s.desc ? '↓' : '↑'}`).join('\n') || 'Як у списку: за групою й прізвищем'),
 }))
 </script>
 
@@ -43,8 +50,8 @@ const titles = computed(() => ({
       <template #value>{{ t.state.lab }}<span v-if="t.autoLab" class="setup-auto"> · найближча</span></template>
       <SetupLab @done="t.ui.panel = ''" />
     </SetupItem>
-    <SetupItem name="cols" :rem="54" class="fixed" icon="cols3" word="Колонки" :set="!!t.shown.length" bare :title="titles.cols">
-      <template #value>{{ t.shown.length }}</template>
+    <SetupItem name="cols" :rem="54" :class="{ fixed: !tiedCols }" icon="cols3" word="Колонки" :set="!!t.shown.length" bare :title="titles.cols">
+      <template #value>{{ t.shown.length }}<template v-if="tiedCols"> · {{ BRICK }} {{ tiedCols }}</template></template>
       <SetupCols />
     </SetupItem>
     <SetupItem name="filters" :rem="40" icon="filter" word="Фільтри" :set="!!conds" :title="titles.filters" clear="Зняти всі фільтри"
@@ -52,13 +59,15 @@ const titles = computed(() => ({
       <template #value><span v-if="conds > 1" class="setup-n">{{ conds }}</span>{{ filterWords }}</template>
       <SetupFilters />
     </SetupItem>
-    <SetupItem name="groups" :rem="22" icon="layers" word="Групи" :set="!!t.groupCols.length" :lit="t.ui.lit === 'groups'" :title="titles.groups"
+    <SetupItem name="groups" :rem="28" icon="layers" word="Групи" :set="!!t.groupCols.length || !!t.tied.group" :lit="t.ui.lit === 'groups'" :title="titles.groups"
                clear="Зняти групи — усі одним списком" @clear="t.set({ group: [] })">
-      <template #value>{{ t.groupCols.map((c) => c.short).join(' › ') }}</template>
+      <template #value><template v-if="t.tied.group">{{ BRICK }} {{ titleOf(t.tied.group) }}</template>
+        <template v-else>{{ t.groupCols.map((c) => c.short).join(' › ') }}</template></template>
       <SetupGroups />
     </SetupItem>
-    <SetupItem name="sort" :rem="25" icon="sort" word="Сортування" :set="!!sorts.length" :title="titles.sort" clear="Зняти сортування" @clear="t.set({ sort: [] })">
-      <template #value><template v-for="(s, i) in sorts" :key="s.id">{{ i ? ' · ' : '' }}{{ s.col.short }} <Icon :name="s.desc ? 'down' : 'up'" /></template></template>
+    <SetupItem name="sort" :rem="28" icon="sort" word="Сортування" :set="!!sorts.length || !!t.tied.sort" :title="titles.sort" clear="Зняти сортування" @clear="t.set({ sort: [] })">
+      <template #value><template v-if="t.tied.sort">{{ BRICK }} {{ titleOf(t.tied.sort) }}</template>
+        <template v-else><template v-for="(s, i) in sorts" :key="s.id">{{ i ? ' · ' : '' }}{{ s.col.short }} <Icon :name="s.desc ? 'down' : 'up'" /></template></template></template>
       <SetupSort />
     </SetupItem>
   </div>

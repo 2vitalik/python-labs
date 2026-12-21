@@ -1,27 +1,33 @@
 <script setup>
 import { computed } from 'vue'
 
+import { BRICK, isBrick, slugOf } from '../bricks.js'
 import { filterText } from '../tableFilter.js'
 import { useTable } from '../tableCtx.js'
 import { addRow, condsOf, setAny, whereText } from '../tableWhere.js'
+import BrickSave from './BrickSave.vue'
+import BrickShelf from './BrickShelf.vue'
 import FilterAdd from './FilterAdd.vue'
 import { fresh } from './FilterCond.vue'
 import FilterRow from './FilterRow.vue'
 
 // the panel «Фільтри» (T460 §3): the conditions in rows, a line a row. «усі умови» — every row must hold, the conditions of
 // a row are alternatives: (A або B) і C; «будь-яка з умов» — the other way round: (A і B) або C. «＋ умова» — a new row;
-// with none the pick is open at once. Under them the filter in one sentence and how many it leaves
+// with none the pick is open at once. Under them the filter in one sentence and how many it leaves. Over them the ready
+// filters, under all — the filter saved as a brick (T474)
 const t = useTable()
 const n = computed(() => condsOf(t.where).length)
 const MODES = [[false, 'усі умови', 'Лишити тих, для кого справджується кожен рядок; умови в рядку — «або»'],
                [true, 'будь-яка з умов', 'Лишити тих, для кого справджується хоч один рядок; умови в рядку — «і»']]
-const word = (c) => (c.col ? `${c.col.short} ${filterText(c.col, c.spec)}` : `${c.id} ${c.spec}`)
+const word = (c) => (c.brick ? `${BRICK} ${c.brick.title}` : c.col ? `${c.col.short} ${filterText(c.col, c.spec)}`
+  : isBrick(c.id) ? `${BRICK} ${slugOf(c.id)} (цеглинки нема)` : `${c.id} ${c.spec}`)
 const sentence = computed(() => whereText(t.where, word))
 const add = (col) => t.setWhere(addRow(t.state.where, col.id, fresh(col)))
 </script>
 
 <template>
   <div class="sf">
+    <BrickShelf kind="filter" />
     <div class="btn-group btn-group-sm sf-mode" role="group" :title="n < 2 ? 'Вибір — від двох умов: усі разом чи досить будь-якої' : ''">
       <button v-for="[any, label, hint] in MODES" :key="label" type="button" class="btn btn-outline-secondary py-0" :class="{ active: t.where.any === any }"
               :aria-pressed="t.where.any === any" :disabled="n < 2" :title="hint" @click="t.setWhere(setAny(t.state.where, any))">{{ label }}</button>
@@ -39,6 +45,7 @@ const add = (col) => t.setWhere(addRow(t.state.where, col.id, fresh(col)))
       </template>
       <span v-else class="text-secondary">Без фільтрів — видно всіх</span>
     </div>
+    <BrickSave kind="filter" class="mt-2" />
   </div>
 </template>
 

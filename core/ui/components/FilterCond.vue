@@ -8,6 +8,7 @@ export const fresh = (col) => (yes(col) ? '1' : '+')
 <script setup>
 import { computed } from 'vue'
 
+import { BRICK, isBrick, slugOf } from '../bricks.js'
 import { matches } from '../studentSearch.js'
 import { useTable } from '../tableCtx.js'
 import { dropCond, passesWhere, setCond } from '../tableWhere.js'
@@ -17,7 +18,7 @@ import SetupName from './SetupName.vue'
 
 // one condition of «Фільтри» (T460 §3): «не», its column, ✕, what it asks. It counts over the rows the rest of the filter
 // leaves — its alternatives do not narrow what it adds — so its numbers hold still while it is clicked. Emptied, it goes
-// back to its start instead of vanishing under the mouse: ✕ alone takes it off. A condition whose column is gone — pale
+// back to its start instead of vanishing under the mouse: ✕ alone takes it off. A condition whose column (or brick) is gone — pale
 const props = defineProps({ c: { type: Object, required: true }, i: { type: Number, required: true }, j: { type: Number, required: true } })
 const t = useTable()
 const base = computed(() => {
@@ -26,6 +27,7 @@ const base = computed(() => {
   return (t.data?.rows || []).filter((r) => matches(r, t.state.q) && passesWhere({ any: false, rows: rest }, r))
 })
 const put = (patch) => t.setWhere(setCond(t.state.where, props.i, props.j, patch))
+const lost = computed(() => (isBrick(props.c.id) ? `Цеглинки «${slugOf(props.c.id)}»` : `Колонки ${props.c.id}`))  // what is gone
 </script>
 
 <template>
@@ -36,7 +38,7 @@ const put = (patch) => t.setWhere(setCond(t.state.where, props.i, props.j, patch
                 :title="c.not ? '«не»: лишає тих, хто під умову не підходить — клік: як є' : '«не» — навпаки: лишити тих, хто під умову не підходить'">не</button>
         <SetupName :col="c.col" class="fw-semibold" />
       </template>
-      <span v-else class="text-truncate" :title="`Колонки ${c.id} уже нема — умова нічого не важить`">{{ c.not ? 'не ' : '' }}{{ c.id }} {{ c.spec }}</span>
+      <span v-else class="text-truncate" :title="`${lost} уже нема — умова нічого не важить`">{{ c.not ? 'не ' : '' }}<template v-if="isBrick(c.id)">{{ BRICK }} {{ slugOf(c.id) }}</template><template v-else>{{ c.id }} {{ c.spec }}</template></span>
       <button type="button" class="iact mini ms-auto" title="Зняти умову" @click="t.setWhere(dropCond(t.state.where, i, j))"><Icon name="x" /></button>
     </div>
     <FilterControl v-if="c.col" :col="c.col" :spec="c.spec" :rows="base" bare @set="(spec) => put({ spec: spec || fresh(c.col) })" />
