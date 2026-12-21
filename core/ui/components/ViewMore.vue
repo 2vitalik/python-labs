@@ -2,12 +2,14 @@
 import { ref } from 'vue'
 
 import { useTable } from '../tableCtx.js'
+import { say } from '../viewNotice.js'
 import { archiveView, copyView, liveViews, saveView } from '../viewStore.js'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
 
 // «⋯» in the view's head (T315 §7): what is done to the whole view — a copy of it as saved, on or off the tabs, its history
-// in the library, the archive. Nothing is deleted from here: only the library does it, out of the archive
+// in the library, the archive. Nothing is deleted from here: only the library does it, out of the archive. The copy and the
+// archive leave a quiet line with a way back (T460 §6): a copy lies in a folder, not on the tabs
 const t = useTable()
 const open = ref(false)
 const busy = ref(false)
@@ -27,11 +29,16 @@ async function run(work) {
   }
 }
 const copy = () => run(async () => {
-  t.open((await copyView(t.view)).slug)
+  const c = await copyView(t.view)
+  t.open(c.slug)
+  t.flash(`view:${c.slug}`)
+  say(`Копія лежить у папці «${c.folder}»`, 'на вкладки', () => saveView(c.slug, { pinned: true }))
 })
 const pin = () => run(() => saveView(t.slug, { pinned: !t.view.pinned }))
 const archive = () => run(async () => {
-  await archiveView(t.slug)
+  const { slug, title } = t.view
+  await archiveView(slug)
+  say(`«${title}» — в архіві`, 'повернути', () => archiveView(slug, false).then(() => t.open(slug)))
   const live = liveViews()
   const next = live.filter((v) => v.pinned).sort((a, b) => a.order - b.order)[0] || live[0]
   if (next) t.open(next.slug)
