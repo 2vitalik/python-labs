@@ -8,7 +8,10 @@ const strip = ref()
 const more = ref({ l: false, r: false })
 function edges() {
   const s = strip.value
-  if (s) more.value = { l: s.scrollLeft > 1, r: s.scrollLeft + s.clientWidth < s.scrollWidth - 1 }
+  if (!s) return
+  const l = s.scrollLeft > 1
+  const r = s.scrollLeft + s.clientWidth < s.scrollWidth - 1
+  if (l !== more.value.l || r !== more.value.r) more.value = { l, r }  // only a change: it runs after every update, and a new object would ask for one more
 }
 function reveal() {
   const s = strip.value
