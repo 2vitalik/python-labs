@@ -23,7 +23,7 @@ export const profile = () => [
     { title: `Реєстрація: ${regWhat()}`, options: { ...REG, full: { ...REG.full, text: `усе: ${regWhat()}` } }, sub: (r) => (reg(r) === 'part' ? `без ${missing(r).join(' ')}` : '') }),
   col('group', P, 'text', 'Група', '👥 Група', (r) => r.group, 'Академічна група з профілю', { fam: 'who' }),
   col('fio', P, 'bool', 'ПІБ заповнено', '🪪 ПІБ', (r) => r.fio, 'Чи вписані в профілі прізвище й імʼя; без них у списках стоїть нік', { fam: 'who' }),
-  col('email', P, 'text', 'Пошта', '📧 Пошта', (r) => r.email, 'Пошта, з якою студент входить на сайт', { fam: 'who' }),
+  col('email', P, 'text', 'Пошта', '📧 Пошта', (r) => r.email, 'Пошта, з якою студент входить на сайт', { fam: 'who', wide: true }),
   col('seen', P, 'bool', 'Заходив на сайт', '🔑 Заходив', (r) => r.seen, 'Чи входив на сайт хоч раз; перший вхід — у підказці',
     { fam: 'site', hint: (r) => r.seen_at && `перший вхід ${fmtWhen(r.seen_at)}` }),
   col('last', P, 'date', 'Останній візит', '👁 Візит', (r) => r.last_seen_at, 'Коли востаннє відкривав сайт', { fam: 'site' }),

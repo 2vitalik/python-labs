@@ -34,7 +34,7 @@ function save(value) {
 </script>
 
 <template>
-  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, keep: v.keep }]" :title="v.title" @click="click">
+  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, keep: v.keep, wide: col.wide }]" :title="v.title" @click="click">
     <TableCellLook v-if="v.look" :v />
     <RouterLink v-else-if="inner" :to="v.link" class="lnk" @click.stop>{{ v.text }}</RouterLink>
     <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop>{{ v.text }}</a>
@@ -53,6 +53,8 @@ function save(value) {
 <style scoped>
 .c { position: relative; display: block; min-width: 2.4rem; max-width: 11rem; margin-inline: auto; padding: .15rem .3rem; border: 1px solid transparent; border-radius: .35rem; line-height: 1.15;
      font-size: .95rem; overflow: hidden; text-overflow: ellipsis; }
+/* an address cut in its middle is no address: for some the only way to reach them */
+.c.wide { max-width: 20rem; }
 .c.act { border-style: dashed; border-color: color-mix(in srgb, var(--bs-border-color) 70%, transparent); cursor: pointer; }
 .c.act.still { cursor: default; }
 /* a cell that may get a line under (a checkmark watching a date) is two lines tall from the start, its one line in the middle:
