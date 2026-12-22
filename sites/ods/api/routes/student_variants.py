@@ -5,7 +5,7 @@ from core.routes import students
 from lab_late import lateness
 from models.lab import LabVariant
 
-KEYS = ("vid", "ok", "total", "attempts", "checked_at", "notebook", "points", "note", "assigned_at", "way", "defended", "defended_at",
+KEYS = ("vid", "ok", "total", "attempts", "checked_at", "line_at", "notebook", "points", "note", "assigned_at", "way", "defended", "defended_at",
         "stars", "files", "video")
 
 

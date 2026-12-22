@@ -5,7 +5,7 @@ import { fmtWhen } from '@core/labs.js'
 
 // a lab among the student's own, in a few quiet words (BRIEF of GET /api/variants): where it is handed in, the deadline,
 // what the site has, the mark. A lab handed in by Telegram says nothing of «not yet» nor of a missed deadline: the
-// site cannot know. Red — as on «Моя лаба»: past the deadline with no version in time
+// site cannot know. Red — as on «Моя лаба»: past the deadline with nothing in time
 const props = defineProps({ m: Object })
 const words = computed(() => {
   const m = props.m, out = []

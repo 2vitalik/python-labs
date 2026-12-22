@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 
 from fastapi import HTTPException
 
+from core.labs import utc
 from labs_check import parse_line, verdict
 from models.lab import LabVariant
 
@@ -21,5 +22,7 @@ def judge(v: LabVariant, line: str) -> tuple[dict, dict]:
 def attempt(v: LabVariant, line: str, at: datetime | None = None) -> tuple[dict, str]:
     """The fields of one more attempt and the note for history: «9/13»; `at` — when the line was handed in, if not now."""
     got, values = judge(v, line)
-    fields = {"line": line, "values": values, "verdict": got, "attempts": v.attempts + 1, "checked_at": at or datetime.now(timezone.utc)}
+    at = at or datetime.now(timezone.utc)
+    first = min(v.first_line() or at, at, key=utc)  # a message brought over later may be the earlier one
+    fields = {"line": line, "values": values, "verdict": got, "attempts": v.attempts + 1, "checked_at": at, "line_at": first}
     return fields, f"{sum(x['ok'] for x in got.values())}/{len(v.answers)}"

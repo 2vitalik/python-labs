@@ -7,7 +7,7 @@ from core.models.history import when
 from labs_grade import grade
 
 # a card as nobody worked on it: freed by the teacher or the demo taken over (history keeps what was)
-FRESH = {"line": "", "values": {}, "verdict": {}, "notebook": "", "attempts": 0, "checked_at": None, "points": None, "note": "",
+FRESH = {"line": "", "values": {}, "verdict": {}, "notebook": "", "attempts": 0, "checked_at": None, "line_at": None, "points": None, "note": "",
          "way": "", "video": "", "defended": "", "defended_at": None, "stars": None, "files": 0, "file": {}, "facts": {}, "live": {}, "live_at": None}
 
 
@@ -29,7 +29,8 @@ class LabVariant(Document):
     verdict: dict = {}  # name → {ok, why}
     notebook: str = ""
     attempts: int = 0
-    checked_at: datetime | None = None
+    checked_at: datetime | None = None  # when the last line was handed in
+    line_at: datetime | None = None  # when the first one was: what the deadline is held against (T483)
     points: int | None = None
     note: str = ""
     way: str = ""  # how the student means to defend: none · record · live
@@ -52,6 +53,10 @@ class LabVariant(Document):
     def right(self) -> int:
         return sum(v["ok"] for v in self.verdict.values())
 
+    def first_line(self) -> datetime | None:
+        """A card without `line_at` (lab_first.py has not come to it) — by its last line."""
+        return self.line_at or self.checked_at
+
     def grade(self) -> dict:
         return grade(self.right(), len(self.answers), self.attempts > 0, self.facts, self.stars, self.defended or self.way)
 
@@ -70,4 +75,4 @@ class LabVariant(Document):
         """A line of the teacher's table."""
         g = self.grade()
         return self.base() | {"group": self.group, "n": self.n, "student": self.student, "assigned_at": when(self.assigned_at),
-                              "files": self.files, "count": self.facts.get("count"), "grade": {k: g[k] for k in ("work", "cap", "hint")}}
+                              "line_at": when(self.first_line()), "files": self.files, "count": self.facts.get("count"), "grade": {k: g[k] for k in ("work", "cap", "hint")}}

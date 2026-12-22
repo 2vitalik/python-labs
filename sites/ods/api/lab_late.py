@@ -1,7 +1,8 @@
 """How late a lab came, in days (T455), for /table: the student's deadline is the platform's effective() (lab_my.due_at),
-the hand-ins are the notebook's versions and the last answer line. On time — some hand-in before the deadline; late — the
-days till the first one after it; nothing handed in — the days till now, `late_open`. No deadline — nothing to say. Days are
-the calendar's in Kyiv: 23:59 → 00:30 is a day, and a moment late on the deadline's own day is a day too."""
+the hand-ins are the notebook's versions and the first answer line (a later one is a redo, T483). On time — some hand-in
+before the deadline; late — the days till the first one after it; nothing handed in — the days till now, `late_open`. No
+deadline — nothing to say. Days are the calendar's in Kyiv: 23:59 → 00:30 is a day, and a moment late on the deadline's own
+day is a day too."""
 from datetime import datetime, timezone
 
 from beanie.operators import In
@@ -45,6 +46,6 @@ async def lateness(users: list[User], cards: list[LabVariant]) -> dict:
     out = {}
     for v in cards:
         due = utc(due_at(marks.get((v.student, v.lab)), due_for(deadlines, v.lab, group.get(v.student, ""))))
-        handed = files.get((v.student, v.lab, v.vid), []) + ([utc(v.checked_at)] if v.checked_at else [])
+        handed = files.get((v.student, v.lab, v.vid), []) + ([utc(v.first_line())] if v.first_line() else [])
         out[(v.student, v.lab)] = days(due, handed, now)
     return out

@@ -51,11 +51,11 @@ async def card_of(v: LabVariant, live: bool) -> str:
 
 async def times(v: LabVariant, user: User, files: list[FileHead]) -> dict:
     """The deadline against what is handed in: `late` — the latest of it (or, with nothing handed in, this very moment)
-    is past the deadline; `in_time` — some version of the file came before it."""
+    is past the deadline; `in_time` — the first line or some version of the file came before it."""
     due = await due_of(v.lab, user)
     handed = max((utc(at) for at in (v.checked_at, files[0].at if files else None) if at), default=None)
     return {"due": when(due), "late": None if not due else (handed or datetime.now(timezone.utc)) > due,
-            "in_time": None if not due else any(utc(f.at) <= due for f in files)}
+            "in_time": None if not due else any(utc(at) <= due for at in (v.first_line(), *(f.at for f in files)) if at)}
 
 
 async def my(v: LabVariant, user: User) -> dict:

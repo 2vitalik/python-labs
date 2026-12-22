@@ -16,6 +16,9 @@ const TIMELY = { ok: { emoji: '✅', text: 'вчасно', color: 'green' }, lat
                  none: { emoji: '❌', text: 'не здано, строк минув', color: 'red' } }
 const timely = (v) => (v?.late_open ? 'none' : v?.late_days > 0 ? 'late' : v?.attempts ? 'ok' : null)
 
+// the first line came another day than the last
+const again = (v) => !!v?.line_at && fmtWhen(v.line_at, true) !== fmtWhen(v.checked_at, true)
+
 // a lab's columns stand in its band next to the platform's, and a view says them of «this lab»: lab.vid → lab3.vid;
 // `about` — what a column means and where it comes from, one line (T453)
 function lab(n) {
@@ -30,7 +33,8 @@ function lab(n) {
       about: 'Скільки відповідей рядка правильні за ключем картки — з останньої здачі рядка' }),
     L('tries', 'number', 'Спроб', '🔁 Спроб', (r) => v(r)?.attempts, { fam: 'variant', about: 'Скільки разів студент здавав рядок відповідей' }),
     L('checked', 'date', 'Здано', '📤 Здано', (r) => v(r)?.checked_at, { fam: 'variant', title: `${g}: коли перевірено останній рядок`,
-      about: 'Коли сайт перевірив останній рядок відповідей' }),
+      sub: (r) => again(v(r)) && { pre: 'вперше', at: v(r).line_at },
+      about: 'Коли сайт перевірив останній рядок відповідей; під датою — коли здано перший, якщо іншого дня: запізнення рахується від нього' }),
     L('nb', 'link', 'Ноутбук', '📓 Ноутбук', (r) => v(r)?.notebook, { fam: 'variant', about: 'Посилання на Colab чи Drive, яке студент зберіг на «Моїй лабі»' }),
     L('file', 'date', 'Файл', '📎 Файл', (r) => v(r)?.file_at, { fam: 'variant', title: `${g}: коли завантажено останню версію ноутбука`,
       sub: (r) => (v(r)?.files > 1 ? `версій ${v(r).files}` : ''), about: 'Коли прийшла остання версія ноутбука: з сайту — час завантаження, з Telegram — час повідомлення' }),
