@@ -12,6 +12,8 @@ const W = await import(u('tableWhere.js'))
 const B = await import(u('bricks.js'))
 const L = await import(u('brickLook.js'))
 const D = await import(u('tableDiff.js'))
+const F = await import(u('fieldUses.js'))
+const S = await import(u('brickWords.js'))
 
 let n = 0, bad = 0
 const eq = (name, got, want) => { n++; const a = JSON.stringify(got), b = JSON.stringify(want); if (a !== b) { bad++; console.log(`FAIL ${name}\n  got  ${a}\n  want ${b}`) } }
@@ -114,6 +116,21 @@ eq('a filter brick untied says so, not what it leaves', [D.diff({ 'f.b:no-bot': 
   [['без цеглинки «Без бота»'], ['без цеглинки «Без бота»', 'фільтр ✈']])
 eq('the same look is the same', D.diff({ cols: 'b:contacts', sort: 'b:by-sum' }, { cols: 'b:contacts', sort: 'b:by-sum' }, cols).same, true)
 eq('describe', D.describe({ cols: 'b:contacts,commits', sort: 'b:by-sum', 'f.b:no-bot': '1' }, cols).map((x) => x.text), ['3 колонки', 'Група', '🧱 Без бота', 'Σ ↓, 🤖 ↑', '🧱 Контакти, За комітами'])
+
+// how much a brick holds, before it is written over
+eq('sizes', [S.sizeText('cols', bricks.contacts.part), S.sizeText('filter', bricks.both.part), S.sizeText('group', bricks['by-way'].part), S.sizeText('group', bricks.flat.part), S.sizeText('sort', null)],
+  ['2 колонки', '3 умови', '2 рівні', '0 рівнів', '0 рівнів'])
+
+// where a field of one's own is used: shown in «Свої», in a brick, a level, a condition — and in a brick of conditions
+const own = Object.assign([...cols, mk('f.q', 'bool', '✨', 'Якість', { own: true, field: { key: 'q' } }), mk('f.qq', 'bool', '🧪', 'Інша', { own: true, field: { key: 'qq', spread: false } })],
+  { bricks: B.shelf([...Object.values(bricks), brick('good', 'filter', { 'f.f.q': '1' }, 'Якісні'), brick('q-cols', 'cols', { cols: 'bot,f.q' }, 'З якістю')]) })
+const views = Object.entries({ fam: { cols: 'fields:' }, set: { cols: 'b:q-cols' }, sort: { cols: 'bot', sort: '-f.q' }, cond: { cols: 'bot', 'f.f.q': '1' }, brick: { cols: 'bot', 'f.b:good': '1' }, other: { cols: 'f.qq', 'f.bot': '1' } })
+  .map(([slug, query]) => ({ slug, title: slug, query }))
+const uses = (key) => F.fieldUses(key, views, Object.values(own.bricks), own)
+eq('field uses', [uses('q').views.map((v) => v.slug), uses('q').bricks.map((b) => b.slug), uses('qq').views.map((v) => v.slug)], [['fam', 'set', 'sort', 'cond', 'brick'], ['good', 'q-cols'], ['other']])
+eq('uses in words', [F.usesText(uses('q')), F.usesText(uses('qq')), F.usesText(uses('none'))],
+  ['ужито в 5 видах і 2 цеглинках: «fam», «set», «sort», «cond» і ще 3', 'ужито в 1 виді: «other»', 'не вжито в жодному виді'])
+eq('a column that is gone is never said by its key', [S.partText('cols', { cols: 'bot,f.zzz' }, cols), S.partText('filter', { 'f.f.zzz': '1' }, cols)], ['🤖 Бот, видалена колонка', 'видалена колонка'])
 
 console.log(bad ? `${bad} of ${n} failed` : `ok ${n}/${n}`)
 process.exit(bad ? 1 : 0)

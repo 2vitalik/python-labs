@@ -1,8 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 
-import { partSize, partText } from '../brickWords.js'
-import { plural } from '../plural.js'
+import { partText, sizeText } from '../brickWords.js'
 import { useTable } from '../tableCtx.js'
 import BrickSaveInto from './BrickSaveInto.vue'
 import BrickSaveNew from './BrickSaveNew.vue'
@@ -11,7 +10,8 @@ import Pop from './Pop.vue'
 
 // «＋ Зберегти як цеглинку» at the foot of a panel of the setup line (T474): what is set here becomes a brick — a new one
 // (BrickSaveNew) or written into one there is (BrickSaveInto). A brick holds just this already: named here — nothing to
-// save; not named — a click names it. Untied here and changed since: the form opens on writing the change back into that brick
+// save; not named — a click names it. The form opens on «нова» always (T481): writing into a brick changes every view that
+// names it, so it is asked for; one untied here is the one picked there
 const props = defineProps({ kind: { type: String, required: true } })
 const t = useTable()
 const open = ref(false)
@@ -25,10 +25,9 @@ const loose = computed(() => {
 })
 const why = computed(() => (part.value ? '' : props.kind === 'filter' && t.tied.filter.length
   ? 'Цей фільтр не записати однією цеглинкою: у ньому цеглинка, яку тут не розкласти' : 'Нема чого зберігати'))
-const n = computed(() => partSize(props.kind, part.value))
-const kept = computed(() => (props.kind === 'cols' ? `${n.value} ${plural(n.value, 'колонка', 'колонки', 'колонок')}: ` : '') + partText(props.kind, part.value, t.cols, t.state.lab))
+const kept = computed(() => (props.kind === 'cols' ? `${sizeText(props.kind, part.value)}: ` : '') + partText(props.kind, part.value, t.cols, t.state.lab))
 const SIDES = [[false, 'нова', 'Нова цеглинка з того, що налаштовано тут'], [true, 'оновити наявну', 'Записати це в цеглинку, що вже є: зміниться кожен вид, що її називає']]
-watch(open, (on) => on && (into.value = !!loose.value))
+watch(open, (on) => on && (into.value = false))
 </script>
 
 <template>

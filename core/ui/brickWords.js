@@ -27,5 +27,9 @@ export function partText(kind, part, all, lab = 0) {
 }
 // in how many live views a brick stands: «3 види», «ще ніде»
 export const viewsText = (n) => (n ? `${n} ${plural(n, 'вид', 'види', 'видів')}` : 'ще ніде')
-// how many columns a brick of them holds, a family as one
-export const partSize = (kind, part) => (kind === 'cols' ? split(part?.cols).length : 0)
+// how much a brick holds: «9 колонок» — a family as one — «2 умови», «1 рівень»
+const UNIT = { cols: ['колонка', 'колонки', 'колонок'], filter: ['умова', 'умови', 'умов'], group: ['рівень', 'рівні', 'рівнів'], sort: ['рівень', 'рівні', 'рівнів'] }
+export function sizeText(kind, part) {
+  const n = kind === 'filter' ? condsOf(readWhere(part || {})).length : split(part?.[kind]).filter((k) => k !== '-').length
+  return `${n} ${plural(n, ...UNIT[kind])}`
+}

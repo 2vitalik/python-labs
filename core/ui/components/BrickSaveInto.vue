@@ -1,12 +1,13 @@
 <script setup>
 import { computed, onMounted, ref, useId } from 'vue'
 
-import { partText, viewsText } from '../brickWords.js'
+import { partText, sizeText, viewsText } from '../brickWords.js'
 import { plural } from '../plural.js'
 import { useTable } from '../tableCtx.js'
 
 // «оновити наявну» of «Зберегти як цеглинку» (T474): a ready brick of the kind picked to take what is set here instead of
-// what it holds — and before it is written, what it holds now and the views that change with it. `first` — picked at start
+// what it holds — and before it is written, how much it held and will hold, what is in it now and the views that change
+// with it. `first` — picked at start
 const props = defineProps({ kind: { type: String, required: true }, first: { type: String, default: '' } })
 const emit = defineEmits(['done'])
 const t = useTable()
@@ -54,7 +55,10 @@ async function save() {
       </label>
     </div>
     <div class="bsi-say">
-      <template v-if="picked"><div>Зараз у ній: {{ says(picked) }}</div><div class="bsi-change">{{ change }}</div></template>
+      <template v-if="picked">
+        <div class="bsi-change">Було {{ sizeText(kind, picked.part) }} → стане {{ sizeText(kind, t.cut(kind)) }}. {{ change }}</div>
+        <div class="bsi-now">Зараз у ній: {{ says(picked) }}</div>
+      </template>
       <template v-else>Обери цеглинку — тут буде, у яких видах вона зміниться</template>
     </div>
     <div class="d-flex gap-2 mt-2">
@@ -73,5 +77,6 @@ async function save() {
 .bsi-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .bsi-n { flex-shrink: 0; margin-left: auto; color: var(--bs-secondary-color); font-size: .7rem; white-space: nowrap; }
 .bsi-say { margin-top: .4rem; color: var(--bs-secondary-color); font-size: .76rem; line-height: 1.35; overflow-wrap: anywhere; }
-.bsi-change { margin-top: .15rem; color: var(--bs-body-color); }
+.bsi-change { color: var(--bs-body-color); }
+.bsi-now { margin-top: .15rem; }
 </style>

@@ -3,9 +3,8 @@ import { computed, inject } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { KINDS } from '../bricks.js'
-import { KIND, partSize, partText } from '../brickWords.js'
+import { KIND, partText, sizeText } from '../brickWords.js'
 import { words } from '../pick.js'
-import { plural } from '../plural.js'
 import { norm } from '../search.js'
 import { store } from '../viewStore.js'
 import BrickLibBar from './BrickLibBar.vue'
@@ -24,10 +23,7 @@ const filtering = computed(() => !!(f.value.q.trim() || f.value.kind))
 
 const all = computed(() => [...(store.data.bricks || [])].sort((a, b) => a.order - b.order))
 const archived = computed(() => all.value.filter((b) => b.archived_at).length)
-function said(b) {
-  const n = partSize(b.kind, b.part)
-  return `${b.kind === 'cols' ? `${n} ${plural(n, 'колонка', 'колонки', 'колонок')}: ` : ''}${partText(b.kind, b.part, lib.cols, 0)}`
-}
+const said = (b) => `${b.kind === 'cols' ? `${sizeText(b.kind, b.part)}: ` : ''}${partText(b.kind, b.part, lib.cols, 0)}`
 const shown = computed(() => {
   const qs = words(f.value.q)
   return all.value.filter((b) => (f.value.arch || !b.archived_at) && (!f.value.kind || b.kind === f.value.kind))
