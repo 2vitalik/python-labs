@@ -14,10 +14,12 @@ function edges() {
   const r = s.scrollLeft + s.clientWidth < s.scrollWidth - 1
   if (l !== more.value.l || r !== more.value.r) more.value = { l, r }  // only a change: it runs after every update, and a new object would ask for one more
 }
+let wide = 0  // of the tab open, as last brought in
 function reveal() {
   const s = strip.value
   const el = s?.querySelector('.on')
   if (!el) return edges()
+  wide = el.offsetWidth
   const clear = Math.min(FADE, Math.max(0, (s.clientWidth - el.offsetWidth) / 2))  // a phone's row: the tab in its middle
   const left = el.offsetLeft - clear
   const right = el.offsetLeft + el.offsetWidth + clear - s.clientWidth
@@ -31,7 +33,8 @@ onMounted(() => {
   sized.observe(strip.value)
   reveal()
 })
-onUpdated(edges)  // a tab put on or taken off
+// a tab put on or taken off; the open one grown by its dot of a change is brought in whole
+onUpdated(() => (strip.value?.querySelector('.on')?.offsetWidth === wide ? edges() : reveal()))
 onBeforeUnmount(() => sized?.disconnect())
 watch(() => p.at, reveal, { flush: 'post' })
 </script>

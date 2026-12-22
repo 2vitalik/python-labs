@@ -53,7 +53,7 @@ watch(() => t.state, place, { flush: 'post' })
 
 <style scoped>
 .hmenu { position: fixed; z-index: 1030; width: 20rem; padding: .35rem; overflow-y: auto; font-size: .85rem; text-align: start; white-space: normal; }
-.ttl { padding: .15rem .5rem .35rem; font-weight: 600; }
+.ttl { flex-shrink: 0; padding: .15rem .5rem .35rem; font-weight: 600; }
 .hmenu :deep(.it) { display: flex; align-items: center; gap: .5rem; flex: 1; width: 100%; min-width: 0; margin: 0; padding: .25rem .5rem; border: 0; border-radius: .3rem;
                     background: none; color: var(--bs-body-color); text-align: start; white-space: nowrap; cursor: pointer; }
 .hmenu :deep(.it:hover) { background: var(--bs-tertiary-bg); }
