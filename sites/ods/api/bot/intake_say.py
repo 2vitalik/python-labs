@@ -8,7 +8,7 @@ from core.config import settings
 from core.labs import utc
 from core.models.user import User
 from intake_match import guess
-from models.forward import ForwardHead
+from models.forward import LINE, ForwardHead
 
 LIMIT = 4096  # Telegram's longest message
 WHY = {"card": "за карткою", "username": "за ніком", "name": "за імʼям"}
@@ -24,11 +24,13 @@ def messages(rows: list[ForwardHead]) -> int:
 
 
 def notebook(r: ForwardHead) -> list[str]:
-    """📓 Лаба 2 · КН-1-07 · 13/14 ✅ · 14.11 21:03 · на сайті — and the reason in words when it did not go over."""
-    state = "на сайті" if r.version else "не перенесено" if r.lab and r.student else ""
+    """📓 Лаба 2 · КН-1-07 · 13/14 ✅ · 14.11 21:03 · на сайті — and the reason in words when it did not go over; 📨 — an answer
+    line of the words."""
+    line = r.kind == LINE
+    state = ("зараховано" if line else "на сайті") if r.version else ("не зараховано" if line else "не перенесено") if r.lab and r.student else ""
     score = f"{r.ok}/{r.total} ✅" if r.total else "" if r.line else "без рядка"
     parts = [f"Лаба {r.lab}" if r.lab else "Лаба ?", html.quote(r.vid), score, at(r), state]
-    return [f"📓 {' · '.join(p for p in parts if p)}"] + ([f"⚠️ {html.quote(r.trouble)}"] if r.trouble else [])
+    return [f"{'📨 Рядок ·' if line else '📓'} {' · '.join(p for p in parts if p)}"] + ([f"⚠️ {html.quote(r.trouble)}"] if r.trouble else [])
 
 
 def talk(rows: list[ForwardHead], user: User | None, clues: tuple) -> list[str]:

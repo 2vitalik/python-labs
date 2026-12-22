@@ -10,7 +10,7 @@ from core.models.user import User
 from intake_match import clues, guess, who
 from lab_claim import DEMO
 from lab_my import due_at
-from models.forward import Forward, ForwardHead
+from models.forward import LINE, Forward, ForwardHead
 from models.lab import LabVariant
 
 
@@ -27,7 +27,7 @@ def file(r: ForwardHead, due) -> dict | None:
     if not r.file:
         return None
     f = r.file
-    return {"name": f.get("name", ""), "size": f.get("size"), "link": f.get("link", ""), "raw": bool(r.kind or f.get("tg")), "kind": r.kind, "lab": r.lab, "vid": r.vid,
+    return {"name": f.get("name", ""), "size": f.get("size"), "link": f.get("link", ""), "raw": bool((r.kind and r.kind != LINE) or f.get("tg")), "kind": r.kind, "lab": r.lab, "vid": r.vid,
             "line": bool(r.line), "ok": r.ok, "total": r.total, "why": r.why, "version": r.version, "trouble": r.trouble,
             "due": when(due), "late": utc(r.sent_at) > due if due else None}
 
@@ -36,7 +36,7 @@ def strips(rows: list[ForwardHead], cards: dict, files: dict, names: dict, dues:
     """Per lab with a notebook from a real stream (not the demo): the newest file of each card number; `top` — the stream's last."""
     newest: dict[int, dict[int, ForwardHead]] = {}
     for r in rows:
-        c = cards.get((r.lab, r.vid)) if r.kind and not r.mine and not r.skip else None
+        c = cards.get((r.lab, r.vid)) if r.kind not in ("", LINE) and not r.mine and not r.skip else None
         if c and c.group != DEMO:
             got = newest.setdefault(r.lab, {})
             got[c.n] = r if c.n not in got or utc(got[c.n].sent_at) <= utc(r.sent_at) else got[c.n]

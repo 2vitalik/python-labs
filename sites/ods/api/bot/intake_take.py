@@ -1,12 +1,14 @@
 """One forward → `forwards` documents (T368 §2.2): who wrote it and when, the words, the file — a notebook fetched from
 Telegram, then read (intake_read.py); and a row more for every Colab / Drive link in the words or the caption (T455) — a Drive
-folder's row says why there is no notebook. The same message twice is stored once."""
+folder's row says why there is no notebook — and for every answer line that no notebook of the message carries (T483). The
+same message twice is stored once."""
 import re
 
 from aiogram.types import Message
 
 import intake_match
 import intake_read
+import intake_words
 import labs_pull
 from core.bot import notify
 from core.models.user import User
@@ -66,9 +68,9 @@ async def pull(link: str) -> tuple[dict, bytes | None, str]:
 
 
 async def take(message: Message, admin: User) -> list[Forward]:
-    """The rows of a person's forward (not a chat's or a channel's): the file, then the links, the words on the first one;
-    [] — this very message is here already: the same file of the same writer, or, without a file, the same writer, moment
-    and words (an album's files share the moment and have no words)."""
+    """The rows of a person's forward (not a chat's or a channel's): the file, then the links and the answer lines, the words on
+    the first one; [] — this very message is here already: the same file of the same writer, or, without a file, the same
+    writer, moment and words (an album's files share the moment and have no words)."""
     o = message.forward_origin
     tg = o.sender_user if o.type == "user" else None
     name = tg.full_name if tg else o.sender_user_name
@@ -81,9 +83,8 @@ async def take(message: Message, admin: User) -> list[Forward]:
     same = {"key": key, "tg_id": tg.id if tg else None, "name": name, "username": (tg.username if tg else None) or "", "mine": mine,
             "sent_at": o.date, "by": admin.email, "msg": message.message_id, **await intake_match.owner(key)}
     got = ([await fetch(file)] if file else []) + [await pull(u) for u in links(text)]
-    out = []
-    for i, (f, data, why) in enumerate(got or [({}, None, "")]):
-        words = "" if i else text
-        read = await intake_read.read(f["name"], data) if data else {"why": why}
-        out.append(await Forward(**same, text=words, file=f, asks=not mine and asks(words), **read).insert())
-    return out
+    rows = [{"file": f, **(await intake_read.read(f["name"], data) if data else {"why": why})} for f, data, why in got]
+    said = [] if mine else intake_words.lines(text, [r.get("line", "") for r in rows])
+    rows += [await intake_words.read(x) for x in said]
+    first = {"text": text, "asks": not mine and asks(text)}
+    return [await Forward(**same, **({} if i else first), **r).insert() for i, r in enumerate(rows or [{}])]

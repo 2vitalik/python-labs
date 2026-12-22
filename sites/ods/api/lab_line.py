@@ -20,9 +20,11 @@ def judge(v: LabVariant, line: str) -> tuple[dict, dict]:
 
 
 def attempt(v: LabVariant, line: str, at: datetime | None = None) -> tuple[dict, str]:
-    """The fields of one more attempt and the note for history: «9/13»; `at` — when the line was handed in, if not now."""
+    """The fields of one more attempt and the note for history: «9/13»; `at` — when the line was handed in, if not now: one
+    older than the card's last line (a message brought over later) moves the first time, not what the card says."""
     got, values = judge(v, line)
     at = at or datetime.now(timezone.utc)
-    first = min(v.first_line() or at, at, key=utc)  # a message brought over later may be the earlier one
-    fields = {"line": line, "values": values, "verdict": got, "attempts": v.attempts + 1, "checked_at": at, "line_at": first}
+    fields = {"attempts": v.attempts + 1, "line_at": min(v.first_line() or at, at, key=utc)}
+    if not v.checked_at or utc(at) >= utc(v.checked_at):
+        fields |= {"line": line, "values": values, "verdict": got, "checked_at": at}
     return fields, f"{sum(x['ok'] for x in got.values())}/{len(v.answers)}"

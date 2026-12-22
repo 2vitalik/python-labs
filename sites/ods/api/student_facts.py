@@ -10,7 +10,7 @@ from core.labs import utc
 from core.models.history import when
 from core.models.user import User
 from core.routes import students
-from models.forward import Forward
+from models.forward import LINE, Forward
 from models.lab import LabVariant
 
 LOST_DAYS = 21  # as python's; the words below say «21 день»
@@ -24,6 +24,7 @@ class Fwd(BaseModel):
     sent_at: datetime
     got_at: datetime
     file: dict = {}
+    kind: str = ""
     version: str = ""
     skip: bool = False
 
@@ -39,8 +40,9 @@ class Card(BaseModel):
 
 
 def forwarded(rows: list[Fwd]) -> dict:
-    """FW = {n — messages, files, last — forwarded last, sent — the student wrote last, open — files not yet a version nor set aside}."""
-    return {"n": len({(r.by, r.msg) for r in rows}), "files": sum(bool(r.file) for r in rows), "last": max(utc(r.got_at) for r in rows),
+    """FW = {n — messages, files, last — forwarded last, sent — the student wrote last,
+    open — files and answer lines not yet a version nor set aside}."""
+    return {"n": len({(r.by, r.msg) for r in rows}), "files": sum(bool(r.file) and r.kind != LINE for r in rows), "last": max(utc(r.got_at) for r in rows),
             "sent": max(utc(r.sent_at) for r in rows), "open": sum(bool(r.file) and not r.version and not r.skip for r in rows)}
 
 

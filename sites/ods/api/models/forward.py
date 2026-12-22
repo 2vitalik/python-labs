@@ -3,6 +3,8 @@ from datetime import datetime, timezone
 from beanie import Document, PydanticObjectId
 from pydantic import BaseModel, Field
 
+LINE = "line"
+
 
 class Forward(Document):
     """A message the teacher forwarded to the bot from a student's chat (T368 §2.1): who wrote it and when, the words,
@@ -18,7 +20,7 @@ class Forward(Document):
     msg: int = 0  # the forward's message_id in the bot's chat: the order within a burst
     text: str = ""
     file: dict = {}  # {name, size, uid, tg} — Telegram's document: uid is file_unique_id, tg — file_id; {name, link} — a notebook taken by the Colab / Drive link in the text
-    kind: str = ""  # ipynb · marimo — a notebook read; "" — none
+    kind: str = ""  # ipynb · marimo — a notebook read; LINE — an answer line of the words (intake_words.py); "" — neither
     sha: str = ""
     raw: bytes = b""  # zlib of the notebook
     lab: int | None = None  # what the notebook is: by its answer line, else by the lab's template; the teacher's word goes over
@@ -29,7 +31,7 @@ class Forward(Document):
     why: str = ""  # why there is no notebook here though a file came: too big, not one, Telegram did not give it
     student: str = ""  # email, once known
     how: str = ""  # tg — by the Telegram account · hand — the teacher said
-    version: str = ""  # the LabFile it became
+    version: str = ""  # the LabFile it became; a LINE — the card it was counted on
     trouble: str = ""  # why it did not: the words for the teacher
     asks: bool = False  # reads as asking for more time; the teacher's click flips it
     skip: bool = False  # set aside by the teacher

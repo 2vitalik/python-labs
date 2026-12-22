@@ -10,7 +10,7 @@ export const LAB_NUMS = LABS.map((l) => l.n)
 export const SHOWS = {
   all: ['усі', 'усі повідомлення'],
   nobody: ['без студента', 'повідомлення людей, чий студент ще невідомий'],
-  todo: ['не перенесено', 'ноутбуки, файли й посилання, що ще не стали версією «Моєї лаби» і не відкладені'],
+  todo: ['не перенесено', 'файли, посилання й рядки відповідей, що ще не стали здачею на «Моїй лабі» і не відкладені'],
   asks: ['просять час', 'повідомлення, де просять більше часу'],
 }
 const FITS = {
@@ -36,7 +36,9 @@ export const GUESS = {
   name: ['за імʼям', 'імʼя в Telegram схоже на імʼя студента'],
 }
 
-// what a file is to the site now: site — a version of «Моя лаба» · none — not a notebook · nolab — which lab is unknown ·
+export const isLine = (file) => file.kind === 'line'  // an answer line of the message's words (intake_words.py)
+
+// what a file is to the site now: site — a version of «Моя лаба», a line — counted on the card · none — not a notebook · nolab — which lab is unknown ·
 // nobody — whose is unknown · mine — the teacher's own notebook: the site never brings it over by itself · trouble —
 // it did not become a version · move — it can
 export function stateOf(file, student, mine) {
@@ -61,7 +63,7 @@ export function factsOf(file) {
   if (!file.kind) return []
   const late = lateOf(file)
   return [
-    file.lab && { text: `Лаба ${file.lab}`, lab: !file.version },
+    file.lab && { text: `Лаба ${file.lab}`, lab: !file.version && !isLine(file) },  // a line names its lab itself
     file.vid && { text: `варіант ${short(file.vid)}`, hint: `картка ${file.vid}` },
     !file.line ? { text: 'без рядка відповідей', cls: 'quiet' }
       : score(file) ? { text: score(file) } : { text: 'рядок є', hint: 'ключа картки нема — перевірити нема з чим' },

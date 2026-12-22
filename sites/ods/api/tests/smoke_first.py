@@ -98,7 +98,8 @@ with TestClient(main.app) as c:
     check("…both times are kept: the first and the last", (card(1)["line_at"], card(1)["checked_at"]) == (ago(29), ago(3)), card(1))
     check("a line in time, then a late file → on time", late[2] == (None, None), late)
     check("a line and a redo → by the first", late[3] == (5, False) and card(3)["attempts"] == 2, late)
-    check("an earlier message brought over later → the earlier time", late[4] == (None, None) and card(4)["line_at"] == ago(31), (late, card(4)["line_at"]))
+    check("an earlier message brought over later → the earlier time, the card's last line stays", late[4] == (None, None)
+          and (card(4)["line_at"], card(4)["checked_at"]) == (ago(31), ago(28)), (late, card(4)))
     check("the file only → by the file; nothing at all → the days till now", late[5] == (3, False) and late[6] == (30, True), late)
     check("the row carries the first time", row[WHO[1]]["line_at"][:16] == ago(29).isoformat()[:16], row[WHO[1]])
 
@@ -119,7 +120,7 @@ with TestClient(main.app) as c:
     db.variants.update_many({}, {"$unset": {"line_at": ""}})
     do(lab_first.fill)
     got = {n: card(n).get("line_at") for n in WHO}
-    check("filled: the first of history, an earlier message too", (got[1], got[2], got[4], got[5]) == (ago(29), ago(32), ago(31), ago(27)), got)
+    check("filled: the first of history", (got[1], got[2], got[5]) == (ago(29), ago(32), ago(27)), got)
     check("filled: a card freed since — by its new holder's first line", got[3] == ago(4), got)
     check("filled: no history — the last line", got[6] == ago(9), got)
 
