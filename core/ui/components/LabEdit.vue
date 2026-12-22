@@ -3,10 +3,11 @@ import { computed, reactive, ref } from 'vue'
 
 import { putStudentLab } from '../api.js'
 import { STATES, VERDICTS, extended, fmtWhen, fromInput, labName, reviewLine, toInput } from '../labs.js'
+import { site } from '../site.js'
 import LabReport from './LabReport.vue'
 
 // the teacher's word on one student × one lab: 🙋 they asked, an extension (a date, «поки невідомо», none), a verdict, a note — one save;
-// below, the agent's review with the full report on demand
+// below, the agent's review with the full report on demand. A site without repositories has no state, commits or report to say
 const props = defineProps({ nick: { type: String, required: true }, lab: { type: [Number, String], required: true }, cell: { type: Object, required: true } })
 const emit = defineEmits(['saved', 'close'])
 const m = props.cell.mark || {}
@@ -39,11 +40,11 @@ function drop() {
 <template>
   <div class="edit rounded p-3">
     <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
-      <b>{{ labName(lab) }}</b> <span>{{ st.emoji }} {{ st.text }}</span>
+      <b>{{ labName(lab) }}</b> <span v-if="site.repos">{{ st.emoji }} {{ st.text }}</span>
       <span class="text-secondary small">
         <template v-if="cell.due">дедлайн {{ fmtWhen(cell.due) }}<template v-if="extended(cell) && cell.base"> · базовий {{ fmtWhen(cell.base) }}</template><template v-else-if="cell.mark?.until"> · подовження до {{ fmtWhen(cell.mark.until) }} — дедлайн лаби пізніший, діє він</template></template>
         <template v-else>дедлайн не заданий</template>
-        · комітів до: {{ f.before }}<template v-if="f.window !== f.before"> (у вікні {{ f.window }})</template>, після: {{ f.after }}<template v-if="f.last"> · останній до дедлайну {{ fmtWhen(f.last) }}</template>
+        <template v-if="site.repos">· комітів до: {{ f.before }}<template v-if="f.window !== f.before"> (у вікні {{ f.window }})</template>, після: {{ f.after }}<template v-if="f.last"> · останній до дедлайну {{ fmtWhen(f.last) }}</template></template>
       </span>
       <button type="button" class="btn-close btn-sm ms-auto" title="Згорнути" @click="emit('close')"></button>
     </div>
@@ -85,7 +86,7 @@ function drop() {
       </div>
     </div>
     <div v-if="error" class="text-danger small mt-2">{{ error }}</div>
-    <div class="small mt-3">
+    <div v-if="site.repos" class="small mt-3">
       <template v-if="cell.review">
         🤖 звіт: <b>{{ reviewLine(cell.review) }}</b> на зрізі <code>{{ cell.review.commit || '—' }}</code><template v-if="cell.review.head"> · HEAD — {{ VERDICTS[cell.review.head_verdict] || '?' }}</template>
         <span v-if="cell.review.stale" class="text-warning"> · зріз уже інший</span> · {{ cell.review.by }}, {{ fmtWhen(cell.review.at) }}

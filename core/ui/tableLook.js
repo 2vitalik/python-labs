@@ -14,12 +14,12 @@ function parts(spec, n, byKey) {
 
 // one's own composite sorts, filters and sums as the first column of its big value does (a lab's state — as a plain choice:
 // its click is the lab editor's); with no about of its own it names its parts
-const lead = (m) => (m ? { type: m.type === 'lab' ? 'enum' : m.type, get: m.get, options: m.options } : { type: 'text', get: () => null })
+const lead = ([m, or]) => (m ? { type: m.type === 'lab' ? 'enum' : m.type, get: m.get, options: m.options, off: (or || m).off && m.off } : { type: 'text', get: () => null })
 const named = (p) => [...new Set(Object.values(p).flat().map((c) => c.name))].join(' · ')
 export function compose(c, byKey) {
   c.parts = parts(c.cell, c.lab, byKey)
   if (c.field?.type !== 'look') return c
-  return Object.assign(c, lead(c.parts.main?.[0]), c.about ? {} : { about: `Складена клітинка: ${named(c.parts) || 'частин нема'}` })
+  return Object.assign(c, lead(c.parts.main || []), c.about ? {} : { about: `Складена клітинка: ${named(c.parts) || 'частин нема'}` })
 }
 
 // the parts as the form lists them (`or` — the second of `main`); `fits` — the columns that will do, where not any

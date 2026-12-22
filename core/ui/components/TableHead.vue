@@ -58,7 +58,7 @@ function open(c, e) {
   <tr>
     <th v-for="(c, i) in t.shown" :key="c.key" v-bind="drag.item(i)" class="hd"
         :class="{ name: c.key === NAME, stuck: c.key === NAME && t.state.stick, quiet: t.quiet(c), on: marks[c.key]?.filter, open: menu?.c.key === c.key }"
-        :title="[c.title, c.about, CLICK].filter(Boolean).join('\n')"
+        :title="[c.title, c.about, c.off, CLICK].filter(Boolean).join('\n')"
         @click="sort(c, $event)" @contextmenu.prevent="open(c, $event)" @dragend="ended">
       <span class="ic">{{ c.icon }}<span v-if="marks[c.key]" class="mk">
         <Icon v-if="marks[c.key].sort" :name="marks[c.key].sort" /><sub v-if="marks[c.key].sort && marks[c.key].level">{{ marks[c.key].level }}</sub>

@@ -4,7 +4,7 @@ import { useSite } from '../tools/catalogBuild.mjs'
 import { ANSWER } from '../dueCase.js'
 import { facets } from '../table.js'
 import { cell } from '../tableCell.js'
-import { SLOTS, draft, fits, partOf, samples, toCell, toForm } from '../tableLook.js'
+import { SLOTS, compose, draft, fits, partOf, samples, toCell, toForm } from '../tableLook.js'
 import { allColumns } from '../tableName.js'
 import { index, shown } from '../tableViews.js'
 
@@ -54,6 +54,8 @@ eq('«+N»: tenths only under ten', [328.3, 0.44, 4, 0].map((seen) => cell(who, 
 const fresh = person({ fields: { 'tg-done': true }, stamps: { 'tg-done': { at: '2026-12-01T10:00:00Z' } }, msg: { last: at } })
 eq('student look: «є нове» as the mark', cell(who, fresh).mark, '✅')
 eq('totals as the lead\'s', facets(who, [person({ fields: { q: 'a' } }), person({ fields: { q: 'a' } }), person()]).map((f) => [f.id, f.n]), [['a', 2]])
+const led = (...main) => compose({ cell: { main }, field: { type: 'look' } }, { x: { key: 'x', name: 'X', type: 'number', get: () => null, off: 'порожня' }, y: { key: 'y', name: 'Y', type: 'number', get: () => 1 } })
+eq('led by a column this site has nothing for: empty too, unless another stands in for it', [facets(led('x'), [person()]), led('x', 'y').off], [[], undefined])
 
 // a part whose column is gone drops out; nothing big left — an empty text column
 const gone = by['f.gone']
