@@ -30,6 +30,7 @@ from core.config import settings  # noqa: E402
 ADMIN = "admin@example.com"
 settings.admin_emails, settings.tg_bot_token, settings.agent_tokens, settings.labs = ADMIN, "", "claude:tok", 5
 settings.ai_views, settings.anthropic_api_key, settings.ai_budget_usd = "on", "k", 30
+ai_client.anthropic = ai_client.anthropic or object()  # ods has no package: the model is faked here, only ready() asks for it
 AGENT = {"Authorization": "Bearer tok"}
 COLS = [{"key": "name", "name": "Студент", "short": "Студент", "type": "text", "cat": "Профіль"},
         {"key": "group", "name": "Група", "short": "👥 Група", "type": "text", "cat": "Профіль", "about": "Академічна група"},
