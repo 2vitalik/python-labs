@@ -57,12 +57,13 @@ const aim = () => nextTick(() => {
   f?.setSelectionRange(f.value.length, f.value.length)
 })
 // the look is on screen, unsaved: the offer to save it under its name waits a minute, and goes with the look — the view
-// left, the look saved into it or reset
+// left, the look saved into it or reset. The form «Як новий вид» has that name typed for as long (`ui.named`, T481)
 let offer = { run: null, slug: '' }
 function done({ slug, title, emoji }) {
   text.value = ''
   answer.value = null
   open.value = false
+  t.ui.named = { slug, name: `${emoji || ''} ${title}`.trim() }
   offer = { slug, run: () => t.slug === slug && t.fork({ title, emoji: emoji || t.view?.emoji }) }
   say('Вид за запитом на екрані, ще не збережений', `зберегти як «${title}»`, offer.run, 60000)
 }
@@ -70,8 +71,13 @@ const mine = () => notice.text && notice.run === offer.run
 watch(() => t.slug, (now) => {
   answer.value = null  // an answer speaks of the view it was asked on
   if (mine() && now !== offer.slug) hush()
+  if (t.ui.named?.slug !== now) t.ui.named = null
 })
-watch(() => t.dirty, (on) => !on && mine() && hush())
+watch(() => t.dirty, (on) => {
+  if (on) return
+  if (mine()) hush()
+  t.ui.named = null
+})
 function restart() {
   answer.value = null
   aim()

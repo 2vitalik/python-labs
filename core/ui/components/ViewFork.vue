@@ -3,6 +3,7 @@ import { computed, ref, useId, watch } from 'vue'
 
 import { useTable } from '../tableCtx.js'
 import { DRAFTS, liveViews } from '../viewStore.js'
+import { pathOf, paths, tree } from '../viewTree.js'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
 import ViewName from './ViewName.vue'
@@ -15,12 +16,12 @@ defineProps({ label: { type: String, default: 'Як новий вид' }, tip: {
 const t = useTable()
 const id = useId()
 const folder = ref('')
-const folders = computed(() => [...new Set([DRAFTS, ...(t.data.prefs.folders || []), ...liveViews().map((v) => v.folder).filter(Boolean)])])
-const path = (s) => s.split('/').map((p) => p.trim()).filter(Boolean).join(' / ')  // «Кінець семестру/Лаба 3» as the server spells it
+const folders = computed(() => [...new Set([DRAFTS, ...paths(tree(liveViews(), t.data.prefs.folders).folders)])])
+const named = computed(() => (t.ui.named?.slug === t.slug ? t.ui.named.name : ''))  // the look came from ✨ with a name of its own
 watch(open, (on) => on && (folder.value = t.view.folder || DRAFTS), { immediate: true })
 
 async function fork({ title, emoji }) {
-  await t.fork({ title, emoji: emoji || t.view.emoji, folder: path(folder.value) || DRAFTS })
+  await t.fork({ title, emoji: emoji || t.view.emoji, folder: pathOf(folder.value, folders.value) || DRAFTS })
   open.value = false
 }
 </script>
@@ -31,7 +32,7 @@ async function fork({ title, emoji }) {
       <button type="button" class="btn btn-sm" :class="main ? 'btn-success' : 'btn-outline-secondary'" :title="tip" @click="toggle">
         <Icon name="plus" /> <span class="lbl">{{ label }}</span></button>
     </template>
-    <ViewName :go="fork" @cancel="open = false">
+    <ViewName :go="fork" :start="named" @cancel="open = false">
       <div class="input-group input-group-sm" title="Папка; вкладена — шляхом: «Кінець семестру / Лаба 3»">
         <span class="input-group-text"><Icon name="folder" /></span>
         <input v-model="folder" class="form-control" :list="id" placeholder="Папка" aria-label="Папка">
