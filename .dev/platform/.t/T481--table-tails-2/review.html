@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звід: вади й хвости #481 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про виправлені вади таблиці студентів «Звід» сайтів лабораторних: шістнадцять пунктів із проходів у браузері, по кожному — що було видно й що стало, зі знімками. Вердикт угорі, далі головне на екрані, решта таблицею, як перевірено, чого не перевірено, вибори й що далі.">
+<style>
+/* style of the review series (as in «Вид за запитом #475 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:920px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1.1rem;margin:0}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub,.note{color:var(--mu);font-size:.95rem}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.vc{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.25rem,4.2vw,1.7rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:8px 0 0}
+.eye{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .92rem/1.45 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tiles li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 11px 10px;color:var(--mu);font-size:.88rem;line-height:1.35}
+.tiles b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);color:var(--ink)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 14px 16px;margin-top:16px}
+.bc h3 small{font:600 .8rem var(--fb);color:var(--mu);margin-left:6px}
+.fx{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 10px;margin:8px 0 0}
+.fx dt{font:800 .85rem/1.85 var(--fh);color:var(--mu)}
+.fx dt.n{color:var(--ok)}
+.fx dd{margin:0}
+.shot{margin:12px 0 0}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--ln);border-radius:8px}
+.shot figcaption{color:var(--mu);font-size:.9rem;margin:5px 2px 0}
+.shot.ph img{max-width:min(100%,390px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{padding:8px 10px 8px 0;border-top:1px solid var(--ln);text-align:left;vertical-align:top}
+thead th{border-top:0;color:var(--mu);font:700 .85rem var(--fh)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp{table-layout:fixed}.cmp td,.cmp th{text-align:center;padding:7px 2px}.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .bad{color:var(--bad);font-weight:700}.cmp .z{color:var(--mu)}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-top:1px solid var(--ln)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T481 · сесія H плану T479 · 22.12.2026</span>
+<h1>«Звід»: вади з проходів у браузері виправлено</h1>
+<p class="sub">Таблиця студентів <code>/table</code> на обох сайтах, python і ods. Шістнадцять пунктів брифу й косметика; нових можливостей нема, жодної не прибрано.</p>
+<nav><a href="#verdict">Вердикт</a><a href="#main">Головне на екрані</a><a href="#rest">Решта пунктів</a><a href="#found">Знайдено дорогою</a><a href="#check">Перевірка</a><a href="#next">Що від тебе й далі</a></nav>
+
+<div class="vc" id="verdict">
+<b>Усі 16 пунктів зроблено й перевірено</b>
+<p>Два нові проходи в браузері, python і ods, підтвердили виправлене й знайшли ще десяток дрібних вад. Майже всі з них виправлено тут же, решта — списком унизу. Закомічено, без push; сервер не чіпано. Бекенд змінювався, тож під час деплою потрібен перезапуск API.</p>
+<span class="eye">Подивитись: <code>http://localhost:5030/table</code> і <code>http://localhost:5035/table</code>. Вибори — T486, мовчання = «a»</span>
+</div>
+<ul class="tiles">
+<li><b>16 / 16</b>пунктів брифу й косметика, крім висоти шапки</li>
+<li><b>11</b>нових вад із двох проходів виправлено</li>
+<li><b>121 / 121</b>файл смоуків бекенда зелений</li>
+<li><b>4</b>питання в T486, критичних нема</li>
+</ul>
+
+<h2 id="main">Головне на екрані</h2>
+<p class="sub">Знімки — зі стенда, люди на них вигадані. Угорі «було», під ним «стало».</p>
+
+<section class="bc">
+<h3>ods: колонки «з репозиторіїв» більше не кажуть хибного <small>п. 1</small></h3>
+<dl class="fx"><dt>Було</dt><dd>На сайті без репозиторіїв «Стан» стояв 🚫, а «Вклався в строк» — ❌ у кожного, хоч сусідня «⏱ Вчасно» казала, що здали.</dd><dt class="n">Стало</dt><dd>Порожньо в рядках, у підсумку шапки й у рядку групи. «💯 Бали» та решта колонок рахуються, як рахувались. Редактор лаби на ods теж більше не каже «без репозиторію», «комітів до» й «звіту агента ще нема».</dd></dl>
+<table class="cmp"><thead><tr><th>Вид «Лаба», 24 студенти</th><th>📅 Стан</th><th>🏁 Вклався</th><th>💯 Бали</th></tr></thead>
+<tbody><tr><td>було: підсумок</td><td class="bad">🚫 24</td><td class="bad">❌ 24</td><td>Σ 114</td></tr><tr><td>стало: підсумок</td><td class="z">порожньо</td><td class="z">порожньо</td><td>Σ 114</td></tr><tr><td>було: заповнено рядків</td><td class="bad">24</td><td class="bad">24</td><td>9</td></tr><tr><td>стало: заповнено рядків</td><td>0</td><td>0</td><td>9</td></tr></tbody></table>
+</section>
+
+<section class="bc">
+<h3>Панелі не накривають власну кнопку <small>п. 5</small></h3>
+<dl class="fx"><dt>Було</dt><dd>На вікні 900 і 1000 px «Колонки» відкривались поверх свого чипа. Другий клік, щоб закрити, потрапляв у полицю «Готові» й мовчки міняв вид. «Фільтри» з двома-трьома умовами робили те саме.</dd><dt class="n">Стало</dt><dd>«Колонки» беруть рівно ту висоту, що є під кнопкою, а прокручуються списки всередині. У «Фільтрах» спершу стискається полиця «Готові»; не вистачає й тоді — панель стає поруч із чипом. Другий клік закриває, адреса та сама.</dd></dl>
+<figure class="shot"><img src="img/05-cols-was.png" width="1180" height="840" alt="Було: панель «Колонки» лежить поверх рядка чипів"><figcaption>Було, вікно 1440 × 900: чипа «Колонки» під панеллю не видно.</figcaption></figure>
+<figure class="shot"><img src="img/05-cols-now.png" width="1180" height="840" alt="Стало: панель висить під чипом «Колонки»"><figcaption>Стало: панель від чипа до низу вікна, «Зберегти як цеглинку» і «своя колонка» завжди на місці.</figcaption></figure>
+<figure class="shot"><img src="img/05-filters-was.png" width="1320" height="840" alt="Було: «Фільтри» з трьома умовами поверх чипів, низ за краєм вікна"><figcaption>Було, «Фільтри» з трьома умовами: чипа не видно, низ панелі — за краєм вікна (1055 px із 900).</figcaption></figure>
+<figure class="shot"><img src="img/05-filters-now.png" width="1320" height="840" alt="Стало: «Фільтри» стоять поруч зі своїм чипом, уся панель у вікні"><figcaption>Стало: чип вільний, «Зберегти як цеглинку» видно.</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Рядок кроків читається на телефоні й планшеті <small>п. 10, 9</small></h3>
+<dl class="fx"><dt>Було</dt><dd>На 390 px від стрічки кроків лишалось 58 px, зелена кнопка була голим «⊕». На 768 px стрічка — 62 px. Дерево видів, увімкнене на широкому екрані, з'їдало пів екрана.</dd><dt class="n">Стало</dt><dd>Стрічка 280 px на телефоні й 268–471 px на планшеті; кнопки з підписами, на телефоні — другим рядком. Дерево на вузькому вікні згорнуте, доки його не відкрили тут.</dd></dl>
+<figure class="shot ph"><img src="img/10-phone-now.png" width="390" height="844" alt="Телефон 390 px: кроки рядком, під ними кнопки «Зберегти», «Як новий вид», «Скинути»"><figcaption>Стало, 390 px: поточний крок каже, за чим сортування.</figcaption></figure>
+<figure class="shot"><img src="img/09-tree-was.png" width="798" height="780" alt="Було, 800 px: дерево видів над таблицею"><figcaption>Було, 800 px: таблиця починається з 622-го пікселя.</figcaption></figure>
+<figure class="shot"><img src="img/09-tree-now.png" width="798" height="500" alt="Стало, 800 px: таблиця одразу під чипами"><figcaption>Стало: рядок чипів — на 250-му пікселі, таблиця одразу під ним.</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Своя колонка: нічого не губиться і видно, де вона вжита <small>п. 7, 8</small></h3>
+<dl class="fx"><dt>Було</dt><dd>Заповнена форма зникала на Esc чи клік повз. Видалення питало лише про значення, а після нього в чипі, на полиці й у бібліотеці лишався ключ <code>f.na-vykyd</code>.</dd><dt class="n">Стало</dt><dd>У каталозі стоїть «незбережена „X“», клік — дописати. Видалення каже, де колонку вжито; після нього на її місці «видалена колонка», і її можна прибрати ✕ з фільтра, груп і сортування.</dd></dl>
+<figure class="shot"><img src="img/07-draft-now.png" width="900" height="670" alt="Каталог колонок після Esc: поруч із «своя колонка» стоїть «незбережена „Не губись“»"><figcaption>Після Esc: введене чекає поруч із кнопкою.</figcaption></figure>
+<figure class="shot"><img src="img/08-ask-now.png" width="1110" height="500" alt="Питання перед видаленням: ужито в 1 виді і 1 цеглинці"><figcaption>Перед видаленням: у скількох видах і цеглинках, і в яких саме.</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Цеглинку не перезаписати випадково <small>п. 6</small></h3>
+<dl class="fx"><dt>Було</dt><dd>Після «відвʼязати» форма збереження одразу стояла на «оновити наявну»: один клік переписував цеглинку для всіх видів, що її називають.</dd><dt class="n">Стало</dt><dd>Типово — «нова». «Оновити наявну» каже наперед: було 12 колонок → стане 13, і в скількох видах зміниться.</dd></dl>
+<figure class="shot"><img src="img/06-brick-now.png" width="1000" height="670" alt="«Оновити наявну»: було 12 колонок → стане 13 колонок"><figcaption>«Оновити наявну» — до кліку видно, що зміниться.</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Лабу видно в кожному чипі, «найближчу» можна повернути <small>п. 11, 13</small></h3>
+<dl class="fx"><dt>Було</dt><dd>«📅 Стан 🕒 і 📅 Стан ✅» — без номерів лаб; чип кроку — просто «сортування». Вид, закріплений на лабі, вже не міг знову стежити за найближчою.</dd><dt class="n">Стало</dt><dd>«📅 Стан Л1 🕒 і 📅 Стан Л2 ✅», крок — «сортування 🔑 ↑, 🤖 ↑». У панелі лаби перший рядок — «Найближча».</dd></dl>
+<figure class="shot"><img src="img/13-lab-now.png" width="900" height="420" alt="Панель лаби: перший рядок «Найближча»"><figcaption>Обрати найближчу руками тепер теж зміна: «змінено: лаба найближча → 4».</figcaption></figure>
+</section>
+
+<h2 id="rest">Решта пунктів</h2>
+<table class="stack"><thead><tr><th>Пункт</th><th>Було</th><th>Стало</th></tr></thead><tbody>
+<tr><td>2. Голий <code>/table</code></td><td>Відкривав перший вид за порядком, навіть незакріплену чернетку</td><td>Відкриває вид, який ти бачив останнім, на будь-якому пристрої; вперше — перший закріплений</td></tr>
+<tr><td>3. Картка вкладки</td><td>Лежала на рядку налаштувань і забирала клік по «Сортуванню»</td><td>Прозора для мишки, гасне, щойно мишка зійшла з вкладки</td></tr>
+<tr><td>4. ↷ «вперед»</td><td>Сіріла після перезавантаження й після іншої вкладки</td><td>Жива в обох випадках, ⇧⌘Z теж: дорога вперед читається з кроків на сервері</td></tr>
+<tr><td>12. Порядок студентів</td><td>Є, І, Ї перед А, Ґ у самому кінці</td><td>Українська абетка: А, Б, В, Г, Ґ, Д, Е, Є…</td></tr>
+<tr><td>14. Назва від ✨</td><td>Форма «Як новий вид» відкривалась порожня</td><td>У ній уже стоїть назва, яку запропонувала модель, і виділена</td></tr>
+<tr><td>15. Створення й видалення виду</td><td>Обрив посередині лишав версії без виду; дві однакові назви водночас — помилка 500</td><td>Обірване видалення можна просто повторити; два однакові види отримують різні адреси</td></tr>
+<tr><td>16. Дрібне в коді</td><td>Мертвий <code>groupable</code>, два невживані імпорти, <code>smoke_ai_fit</code> падав без ключа</td><td>Прибрано; смоук ставить ключ сам; стеля витрат ШІ питається в одному місці</td></tr>
+<tr><td>Косметика</td><td>Активна вкладка під згасанням, чип «🚩 Ризик 🚩», «нема» замість «порожньо», обрізані описи цеглинок, зникле «записано N», сума першої колонки в рядку групи</td><td>Виправлено все, крім висоти підсумку в шапці: лічильники там — кнопки фільтра, тож це твій вибір, T486 Q4</td></tr>
+</tbody></table>
+
+<h2 id="found">Що ще знайшли проходи й виправлено тут</h2>
+<table class="stack"><thead><tr><th>Де</th><th>Було</th><th>Стало</th></tr></thead><tbody>
+<tr><td>Рядок кроків, 901–946 px з деревом</td><td>Сторінка ширша за вікно на 46 px, «Скинути» за краєм</td><td>Стискається стрічка кроків, за краєм нічого від 901 до 1100 px</td></tr>
+<tr><td>Сортування чи групи за видаленою колонкою</td><td>Чип мовчав, зняти нема чим, а «змінено» про них казало</td><td>Чип і панель кажуть «видалена колонка (не діє)», поруч ✕</td></tr>
+<tr><td>Чип кроку</td><td>«4 фільтр 👥 Група», «5 фільтр 👥 Група»; після видалення колонки — «зміна»</td><td>«фільтр 👥 Група ПЗПІ-25-1», «без фільтра 👥 Група», «−1 колонка»</td></tr>
+<tr><td>Нова колонка, повільна мережа</td><td>Закрив панель, поки зберігалось, — колонка є, а у виді її нема, і про це ні слова</td><td>Стає у вид, хоч панель уже закрито</td></tr>
+<tr><td>Кольорова клітинка в широкій колонці</td><td>Притиснута вліво, не під заголовком</td><td>По центру, під заголовком</td></tr>
+<tr><td>Складена клітинка на ods</td><td>«Σ 0» у колонки, для якої на ods нема даних</td><td>Порожньо</td></tr>
+<tr><td>Меню заголовка, 900 px</td><td>Обрізало назву колонки</td><td>Назва цілком</td></tr>
+<tr><td>Крайня вкладка</td><td>Крапка «змінено» ховалась під згасанням</td><td>Вкладка під'їжджає, крапку видно</td></tr>
+</tbody></table>
+
+<h2 id="check">Як перевірено</h2>
+<table class="stack"><thead><tr><th>Що</th><th>Результат</th></tr></thead><tbody>
+<tr><td>Смоуки ядра з python і з ods</td><td>33 з 33 файлів на кожному, по 949 перевірок</td></tr>
+<tr><td>Смоуки сайту python</td><td>40 з 40 файлів, 1554 перевірки</td></tr>
+<tr><td>Смоуки сайту ods</td><td>15 з 15 файлів, 442 перевірки</td></tr>
+<tr><td>Смоуки фронту, вісім файлів</td><td>321 перевірка, усі зелені</td></tr>
+<tr><td>Збірки й каталог колонок</td><td>обидва сайти зібрались; python 72 колонки, ods 54, порушень 0</td></tr>
+<tr><td>Браузер</td><td>два проходи агентів Opus (python і ods, вікна 900 і 1000 px, планшет, телефон); кожну знайдену ними й виправлену ваду переміряно окремо тими самими сценаріями</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:10px">Смоуки бекенда йшли на робочому дереві, де лежать і незакомічені правки паралельної сесії S (сиди видів), — тобто на тому, що поїде разом.</p>
+<h3 style="margin-top:18px">Чого не перевірено</h3>
+<ul>
+<li>Назва від ✨ (п. 14) — на підставній відповіді моделі, не на справжній.</li>
+<li>Обрив видалення виду посередині (п. 15) — лише смоуком, не в браузері.</li>
+<li>Перетягування виду в папку й увесь прохід qa-b на висоті 1000 px: сценарії обірвались, цього коду сесія не міняла.</li>
+<li>Справжні дані сервера: усе на стендах із вигаданими людьми.</li>
+</ul>
+
+<h2 id="next">Що від тебе й що далі</h2>
+<table class="stack"><thead><tr><th>Від тебе</th><th></th></tr></thead><tbody>
+<tr><td>T486</td><td>Чотири вибори, мовчання = «a»: що відкриває голий <code>/table</code>; види з видаленою колонкою; чернетка колонки після перезавантаження; висота підсумку в шапці</td></tr>
+<tr><td>Деплой</td><td>Сесія V, з тобою. Потрібен перезапуск API: змінились маршрути видів і порядок студентів</td></tr>
+</tbody></table>
+<h3 style="margin-top:18px">Лишилось, за словом</h3>
+<ul>
+<li>«Фільтри» з чотирма й більше умовами-списками вищі за вікно: низ — прокруткою сторінки (S).</li>
+<li>На 900 px з відкритим деревом підказка «Порядок — усередині груп» лягає на назву виду (XS).</li>
+<li>Один раз на знімку між шапкою й підсумком просвітили рядки таблиці; повторити не вдалось — стежити.</li>
+<li>У чужому файлі: <code>views_seed.py</code> вставляє вид і його першу версію двома записами, обрив лишить вид без версії. Сесії S сказано.</li>
+</ul>
+
+</div>
+</body>
+</html>

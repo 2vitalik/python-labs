@@ -495,4 +495,4 @@
 | ods | [T485](ods/.t/T485-Q--ods-first-hand-in-choices.md) | ❓ | ods-first-hand-in-choices | ODS: перша здача, рядки словами, «Вхідні» — вибори після сесії N | 🔴 ⬜ |
 | platform | [T486](platform/.t/T486-Q--table-tails-2-choices.md) | ❓ | table-tails-2-choices | «Звід» — вади й хвости, сесія H: вибори | 🟢 ⬜ |
 | platform | [T487](platform/.t/T487-Q--deploy-rehearsal-2-choices.md) | ❓ | deploy-rehearsal-2-choices | Деплой обох сайтів — вибори після репетиції | 🔴 ⬜ |
-| journal | [T488](journal/.t/T488-Q--real-data-choices.md) | ❓ | real-data-choices | «Звід» на справжніх даних — вибори після сесії S | 🟢 ⬜ |
+| journal | [T488](journal/.t/T488-Q--real-data-choices.md) | ❓ | real-data-choices | «Звід» на справжніх даних — вибори після сесії S | 🔴 ⬜ |
