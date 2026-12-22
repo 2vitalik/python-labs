@@ -113,7 +113,7 @@ eq('tied in: lines', d.lines.map((l) => `${l.what}:${l.kind}:${l.text}`), ['Це
   'Сортування:chg:без сортування → Σ ↓, 🤖 ↑', 'Фільтри:add:🧱 Без бота'])
 eq('untied is a change', D.diff({ cols: 'b:contacts', group: 'b:by-way' }, { cols: 'bot,tg', group: 'group,lab' }, cols).brief, ['без цеглинки «Контакти»', 'без цеглинки «За групою й станом»'])
 eq('a filter brick untied says so, not what it leaves', [D.diff({ 'f.b:no-bot': '1' }, { 'f.bot': '0' }, cols).brief, D.diff({ 'f.b:no-bot': '1', 'f.tg': '1' }, { 'f.bot': '0' }, cols).brief],
-  [['без цеглинки «Без бота»'], ['без цеглинки «Без бота»', 'фільтр ✈']])
+  [['без цеглинки «Без бота»'], ['без цеглинки «Без бота»', 'без фільтра ✈']])
 eq('the same look is the same', D.diff({ cols: 'b:contacts', sort: 'b:by-sum' }, { cols: 'b:contacts', sort: 'b:by-sum' }, cols).same, true)
 eq('describe', D.describe({ cols: 'b:contacts,commits', sort: 'b:by-sum', 'f.b:no-bot': '1' }, cols).map((x) => x.text), ['3 колонки', 'Група', '🧱 Без бота', 'Σ ↓, 🤖 ↑', '🧱 Контакти, За комітами'])
 

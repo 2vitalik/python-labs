@@ -151,6 +151,10 @@ const d2 = D.diff(base, { ...base, cols: 'lab,bot,commits', sort: '', 'f.bot': '
 eq('diff words', [D.diff(base, { ...base, sort: '-lab1.before', group: '-' }, cols).brief, D.diff(base, { ...base, group: 'lab', sort: 'f.gone' }, cols).brief],
   [['без груп', 'сортування ⎇← Л1 ↓'], ['групи 📅', 'сортування видалена колонка ↑']])
 eq('diff brief', d2.brief, ['＋1 колонка', '−3 колонки', 'порядок колонок', 'без сортування', 'фільтри (2)'])
+const d4 = D.diff({ ...base, cols: `${base.cols},f.gone` }, base, cols)
+eq('a column deleted: the step says it, the look is the same', [d4.brief, d4.same], [['−1 колонка'], true])
+eq('one condition said whole, or taken off', [D.diff(base, { ...base, 'f.group': '=25-1' }, cols).brief, D.diff({ ...base, 'f.group': '=25-1' }, base, cols).brief],
+  [[`фільтр ${ft('group', '=25-1')}`], ['без фільтра Група']])
 eq('diff lines', d2.lines.map((l) => `${l.what}:${l.kind}:${l.text}`), ['Колонки:add:Σ Комітів', 'Колонки:del:⎇← До', 'Колонки:del:P Опит', 'Колонки:del:✨ Якість', 'Колонки:move:інший порядок',
   'Сортування:chg:Σ ↓, 🤖 ↑ → без сортування', 'Фільтри:chg:🤖 так → 🤖 ні', 'Фільтри:add:Σ від 5'])
 eq('diff same', D.diff(base, { ...base }, cols).same, true)

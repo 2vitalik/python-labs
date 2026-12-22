@@ -71,7 +71,10 @@ export function diff(a, b, all, near = 0) {
   const added = rest(y).filter((id) => !rest(x).includes(id))
   const gone = rest(x).filter((id) => !rest(y).includes(id))
   if (added.length) brief.push(`＋${count(added.length)}`)
-  if (gone.length) brief.push(`−${count(gone.length)}`)
+  // a column deleted from the table and now out of the look: a step says it, yet the look is the same
+  const dead = (q) => tokens(q).filter((k) => !k.includes(':') && !ry.col(k))
+  const less = gone.length + dead(x).filter((k) => !dead(y).includes(k)).length
+  if (less) brief.push(`−${count(less)}`)
   added.forEach((id) => say('Колонки', 'add', ry.name(id)))
   gone.forEach((id) => say('Колонки', 'del', rx.name(id)))
   const kept = (list, other) => list.filter((id) => other.includes(id)).join()
@@ -102,7 +105,9 @@ export function diff(a, b, all, near = 0) {
   untied.forEach((k) => brief.push(`без цеглинки ${title(slugOf(k))}`))
   const left = untied.flatMap((k) => condsOf(whereOf(all.bricks?.[slugOf(k)])).map((c) => c.id))
   const plain = ids.filter((id) => ![...tiedIn, ...untied, ...left].includes(id))
-  if (plain.length) brief.push(plain.length === 1 ? `фільтр ${ry.mark(plain[0])}` : `фільтри (${plain.length})`)
+  const asks = came.filter((c) => c.id === plain[0])
+  if (plain.length > 1) brief.push(`фільтри (${plain.length})`)
+  else if (plain.length) brief.push(asks.length === 1 ? `фільтр ${word(ry)(asks[0])}` : asks.length ? `фільтр ${ry.mark(plain[0])}` : `без фільтра ${ry.mark(plain[0])}`)
   const mode = (w) => (w.any ? 'будь-яка з умов' : 'усі умови')
   const shape = (w) => JSON.stringify([w.any && condsOf(w).length > 1, w.rows.map((r) => r.map(sig))])
   if (x.where.any !== y.where.any && fx.length > 1 && fy.length > 1) brief.push(mode(y.where)) && say('Фільтри', 'chg', `${mode(x.where)} → ${mode(y.where)}`)
