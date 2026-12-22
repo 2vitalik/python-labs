@@ -27,7 +27,7 @@ function pick(n) {
   <div>
     <p class="sl-say">{{ t.autoLab ? AUTO : `Вид каже „ця лаба“ — зараз це лаба ${t.state.lab}. Клік — обрати іншу` }}</p>
     <button type="button" class="sl-row" :class="{ on: t.autoLab }" title="Вид сам переходитиме на лабу з найближчим дедлайном" @click="pick(0)">
-      <span>Найближча</span><span class="sl-near">сама, за дедлайном · зараз лаба {{ near }}</span></button>
+      <span>Найближча</span><span class="sl-near">за дедлайном, зараз — {{ near }}</span></button>
     <button v-for="l in t.data.labs" :key="l.n" type="button" class="sl-row" :class="{ on: !t.autoLab && l.n === t.state.lab }" @click="pick(l.n)">
       <span>Лаба {{ l.n }}</span><span v-if="l.n === near" class="sl-near" title="Найближча за дедлайном">найближча</span>
       <template v-if="due(l)"><span class="sl-due">дедлайн</span><DateChip :at="due(l)" /></template>
