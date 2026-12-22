@@ -2,6 +2,7 @@ import { computed, onBeforeUnmount, reactive, watch } from 'vue'
 
 import * as api from './api.js'
 import { diff } from './tableDiff.js'
+import { ahead, latest } from './viewAhead.js'
 import { store, viewOf } from './viewStore.js'
 
 // the steps of a view (T460 §5): every change of the look is written to the server as this person's step on this view —
@@ -11,8 +12,6 @@ import { store, viewOf } from './viewStore.js'
 const QUIET = 700  // ms a look must stand before it is a step: a number typed is one change
 const RETRY = 4000
 const unkey = (key) => Object.fromEntries(JSON.parse(key))
-const later = (a, b) => Date.parse(a.on) - Date.parse(b.on) || a.n - b.n
-const latest = (steps) => steps.reduce((a, s) => (!a || later(s, a) > 0 ? s : a), null)
 
 // `look` — the look on screen as one string, `lookOf(query)` — the same of any query; `own()` — the address says a look
 // of its own; `show(query)` puts a look on screen; `lab()` — the lab «this lab» is now, for a step's words
@@ -46,11 +45,11 @@ export function useTrail({ route, slug, view, look, lookOf, own, cols, show, lab
     settled = look.value
     const here = holding(settled)
     if (here && here !== last) touch(here)  // a link to an older look: that is where the person is now
-    else tr.cur = here?.n || 0
+    else if (here) Object.assign(tr, { cur: here.n, fwd: ahead(tr.steps, here.n) })
   }
-  function touch(s) {  // a step that is there becomes the place again
+  function touch(s, fwd = ahead(tr.steps, s.n)) {  // a step that is there becomes the place again
     moves++
-    tr.cur = s.n
+    Object.assign(tr, { cur: s.n, fwd })
     Object.assign(s, { on: new Date().toISOString(), clean: s.key === savedKey(s.view) })
     draft(s)
     recent(s)
@@ -84,36 +83,33 @@ export function useTrail({ route, slug, view, look, lookOf, own, cols, show, lab
     })
   }
   // a step's look on screen; the other steps stay where they are
-  function land(s, keep = false) {
+  function land(s, fwd) {
     if (timer) settle()  // a change still waiting becomes a step first: nothing is lost by going away
-    if (!keep) tr.fwd = []
     settled = s.key
-    touch(s)
+    touch(s, fwd)
     show(s.query)
   }
   // what ↷ leads to after a move by hand: back along the path — the steps passed wait; onto one that waits — the rest
-  // of them still do; anywhere else — nothing
+  // of them still do; anywhere else — what was made from there
   function way(n) {
     const at = tr.fwd.indexOf(n)
     if (at >= 0) return tr.fwd.slice(0, at)
     const passed = []
     for (let s = byN(tr.cur); s && s.n !== n; s = byN(s.prev)) passed.push(s.n)
-    return passed.length && byN(passed.at(-1)).prev === n ? [...tr.fwd, ...passed] : []
+    return passed.length && byN(passed.at(-1)).prev === n ? [...tr.fwd, ...passed] : ahead(tr.steps, n)
   }
   function go(n) {
     const s = byN(n)
     if (!s || (n === tr.cur && look.value === s.key)) return
-    tr.fwd = way(n)
-    land(s, true)
+    land(s, way(n))
   }
   function undo() {
     const here = byN(tr.cur)
     const s = here && look.value !== here.key ? here : byN(here?.prev)  // a change not yet a step: back is where the person stood
     if (!s) return
-    if (s !== here) tr.fwd.push(here.n)
-    land(s, true)
+    land(s, s === here ? tr.fwd : [...tr.fwd, here.n])
   }
-  const redo = () => { const s = byN(tr.fwd.pop()); if (s) land(s, true) }
+  const redo = () => { const s = byN(tr.fwd.at(-1)); if (s) land(s, tr.fwd.slice(0, -1)) }
   // the saved look is where the person is again — the caller puts it on screen (tableSave.js)
   function rest() {
     if (timer) settle()

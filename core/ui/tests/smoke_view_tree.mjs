@@ -33,5 +33,14 @@ eq('hit by name, about, folder, tag — any case', [found('LATE'), found('бот
 eq('hit by a tag, and a word with it', [found('', 'лаба'), found('l4', 'лаба'), found('bot', 'лаба')], [['late', 'l4'], ['l4'], []])
 eq('tags with counts, by the alphabet', T.tagsOf(views), [{ tag: 'борг', n: 1 }, { tag: 'бот', n: 1 }, { tag: 'лаба', n: 2 }])
 
+// where «вперед» leads: of the steps made from this one — the way of the one touched last
+const { ahead, latest } = await import(pathToFileURL(resolve(import.meta.dirname, '..', 'viewAhead.js')).href)
+const at = (n, prev, on) => ({ n, prev, on: `2026-12-22T10:00:${String(on).padStart(2, '0')}Z` })
+const line = [at(1, 0, 9), at(2, 1, 8), at(3, 2, 7), at(4, 3, 6)]  // undone from 4 back to 1
+eq('ahead: the way back, the next last', [ahead(line, 1), ahead(line, 3), ahead(line, 4)], [[4, 3, 2], [4], []])
+const fork = [at(1, 0, 9), at(2, 1, 3), at(3, 2, 2), at(4, 1, 5), at(5, 4, 4)]
+eq('ahead: of two roads the one gone last', [ahead(fork, 1), ahead(fork, 2)], [[5, 4], [3]])
+eq('ahead: nothing there, a ring', [ahead([], 1), ahead([at(1, 2, 1), at(2, 1, 2)], 1), latest([])], [[], [1, 2], null])
+
 console.log(bad ? `${bad} of ${n} failed` : `ok ${n}/${n}`)
 process.exit(bad ? 1 : 0)
