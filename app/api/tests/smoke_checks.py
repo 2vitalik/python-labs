@@ -26,6 +26,7 @@ import check_push
 import check_run
 import main
 from scan import judge_code
+from scan.rules import LLM
 from scan.types import RULES
 from templates import DIR
 
@@ -64,16 +65,17 @@ judge_code.REPOS = tmp / "repos"
 subprocess.run(["git", "clone", "-q", str(origin), str(judge_code.REPOS / "ПЗПІ-25-9" / NICK)], check=True)
 
 poured = yaml.safe_load((DIR / "2048.yaml").read_text())["entities"][0]["description"]
-own = "Мій опис гри. " * 260  # 3640 characters with the spaces, 3639 once trimmed
+own = "Мій опис гри. " * 460  # 6440 characters with the spaces, 6439 once trimmed
 db.users.insert_many([{"email": STUDENT, "status": "student", "group": "ПЗПІ-25-9", "first_name": "С", "last_name": "С"},
                       {"email": ADMIN, "status": "admin"}])
 db.deadlines.insert_one({"lab": 1, "at": (T0 + timedelta(days=30, hours=2)).replace(tzinfo=None), "groups": []})
 gid = db.student_games.insert_one({"owner": STUDENT, "title": "Гра", "description": own, "moments": "**Кадр** [мапа](https://x.y/z.png)"}).inserted_id
 db.game_parts.insert_one({"game": gid, "kind": "entity", "title": "Плитка", "description": poured})
 db.rules.insert_one({"game": gid, "when": {"kind": "tick"}, "then": [], "note": "  моя   нотатка  "})
-cards = sorted(RULES)[:9]
+cards, BLIND = sorted(RULES)[:9], sorted(LLM)[0]  # a card only a model reads
 db.claims.insert_many([{"game": gid, "task": t, "status": "returned" if i == 8 else "claimed", "note": "", "why": ""} for i, t in enumerate(cards)]
-                      + [{"game": gid, "task": "x-auto", "auto": True, "note": "не рахується", "status": "claimed"}])
+                      + [{"game": gid, "task": "x-auto", "auto": True, "note": "не рахується", "status": "claimed"},
+                         {"game": gid, "task": BLIND, "status": "claimed", "note": "", "why": ""}])
 db.scans.insert_one({"user": STUDENT, "findings": [{"task": cards[0], "state": "full"}, {"task": cards[1], "state": "full"},
                                                    {"task": cards[2], "state": "part"}, {"task": "other", "state": "none"}]})
 
@@ -90,10 +92,10 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     check("code: 30 days, 2 commits, 1 in the day before the deadline", (c["days"], c["commits"], c["rush"]) == (30.0, 2, 1), c)
     check("code: the largest one-day share", c["day"] == 0.99, c["day"])  # (1179 + 140) of 1338 added lines
     check("report: own words counted, a reference's line not, the markdown's address not", (r["by"]["game"], r["by"]["moments"], r["by"]["rules"],
-          r["by"]["parts"], r["by"]["claims"], r["poured"] > 0) == (3639, 9, 11, 0, 0, True), r)
+          r["by"]["parts"], r["by"]["claims"], r["poured"] > 0) == (6439, 9, 11, 0, 0, True), r)
     check("report: level by the thresholds", r["level"] == "full", r["level"])
-    check("match: 2 of 8, a returned claim and an auto one not counted", d["match"] == {"ok": 2, "part": 1, "of": 8}, d["match"])
-    check("scan: counted by state", d["scan"] == {"full": 2, "part": 1, "none": 1}, d["scan"])
+    check("match: 2 of 8 — a returned claim, an auto one and a card the scan has no word of not counted", d["match"] == {"ok": 2, "part": 1, "of": 8}, d["match"])
+    check("scan: counted by state; no head in it — not called old", d["scan"] == {"full": 2, "part": 1, "none": 1, "stale": False}, d["scan"])
     check("risk: few claims confirmed, and code in one day", [w.split()[0] for w in d["risk"]["why"]] == ["заявлено", "99"], d["risk"])
     db.checks.update_one({"user": STUDENT}, {"$set": {"llm": {"of": 3}}})
     again = cl.portal.call(run)
@@ -103,7 +105,7 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     cl.get("/api/auth/dev-login", follow_redirects=False)
     row = next(x for x in cl.get("/api/table").json()["rows"] if x["email"] == STUDENT)
     check("the teacher's row carries the checks", row.get("checks", {}).get("match") == {"ok": 2, "part": 1, "of": 8}, row.get("checks"))
-    check("…with its date and the thresholds' version", row["checks"]["at"].endswith("+00:00") and row["checks"]["v"] == 1, row["checks"].get("at"))
+    check("…with its date and the thresholds' version", row["checks"]["at"].endswith("+00:00") and row["checks"]["v"] == 2, row["checks"].get("at"))
     view = next((v for v in cl.get("/api/table").json()["views"] if v["slug"] == "checks"), {})
     check("the site's view «Перевірки» in «Кінець семестру», off the tabs", (view.get("folder"), view.get("pinned"), view.get("etalon")) == ("Кінець семестру", False, True), view)
 
@@ -122,8 +124,12 @@ with TestClient(main.app) as cl:  # one event loop for the app and the runs: the
     (tmp / "reviews" / NICK).mkdir(parents=True)
     (tmp / "reviews" / NICK / "scan.json").write_text(json.dumps({"findings": [{"task": t, "state": "full"} for t in cards[:5]]}))
     check("--scans disk: the laptop's latest scan instead of the base's", cl.portal.call(run, "disk")["match"] == {"ok": 5, "part": 0, "of": 8})
+    (tmp / "reviews" / NICK / "scan.json").write_text(json.dumps({"head": {"sha": "0" * 40}, "findings": [{"task": BLIND, "state": "full"}]}))
+    d = cl.portal.call(run, "disk")
+    check("a card only a model reads counts with its verdict in the scan", d["match"] == {"ok": 1, "part": 0, "of": 9}, d["match"])
+    check("a scan of another commit than the clone's HEAD is called old", d["scan"]["stale"])
     db.defenses.insert_one({"student": STUDENT, "kind": "online", "started_at": datetime.now(UTC)})
-    check("a live defense takes the student out of the group", cl.portal.call(run)["risk"] == {"why": [], "soft": [], "wide": []})
+    check("a live defense takes the student out of the group", cl.portal.call(run)["risk"] == {"why": [], "narrow": [], "wide": []})
     settings.fake_user_email = STUDENT
     cl.get("/api/auth/dev-login", follow_redirects=False)
     r = cl.get("/api/students")

@@ -15,8 +15,8 @@ export const CHECK_COLS = [
     + 'рядок, перенесений з еталона, не рахується. Рахує bin/checks.', (s) => c(s)?.rep.text, { fam: 'rep', sum: false,
     hint: (s) => c(s) && [Object.entries(c(s).rep.by).filter(([, n]) => n).map(([k, n]) => `${WHERE[k]} ${n}`).join(' · '),
       c(s).rep.poured && `з еталона ${c(s).rep.poured} — не враховано`].filter(Boolean).join('\n') }),
-  col('rep.level', 'enum', 'Рівень опису', '🧾 Опис', 'За обсягом власного тексту: порожній — до 100 знаків, поверхневий — до 800, '
-    + 'нормальний — до 3000, докладний — від 3000.', (s) => c(s)?.rep.level, { fam: 'rep', options: LEVEL }),
+  col('rep.level', 'enum', 'Рівень опису', '🧾 Опис', 'За обсягом власного тексту: порожній — до 100 знаків, поверхневий — до 1500, '
+    + 'нормальний — до 6000, докладний — від 6000.', (s) => c(s)?.rep.level, { fam: 'rep', options: LEVEL }),
   col('code.size', 'number', 'Обсяг коду', '📏 Код', 'Непорожніх рядків власного коду Python на останньому коміті; без venv, кешів, '
     + 'бібліотек (lib, vendor…) і згенерованого. Під числом — файлів.', (s) => (c(s)?.code.clone ? c(s).code.lines : undefined),
   { fam: 'code', sum: false, sub: (s) => c(s)?.code.clone && `файлів: ${c(s).code.files}` }),
@@ -26,10 +26,12 @@ export const CHECK_COLS = [
     sub: (s) => c(s)?.code.commits && `комітів: ${c(s).code.commits}${c(s).code.rush ? `, за добу до строку ${c(s).code.rush}` : ''}`,
     hint: (s) => c(s)?.code.commits && `${day(c(s).code.first)} – ${day(c(s).code.last)}; за одну добу — ${Math.round(c(s).code.day * 100)} % коду` }),
   col('code.scan', 'number', 'Знайдено сканом', '🔍 Скан', 'Картки «Коду», які скан (bin/repos scan) знайшов у репозиторії повністю; '
-    + 'під числом — частково й ніде.', (s) => (c(s) && c(s).scan.full + c(s).scan.part + c(s).scan.none ? c(s).scan.full : undefined),
-  { fam: 'code', sum: false, sub: (s) => c(s) && c(s).scan.full + c(s).scan.part + c(s).scan.none && `частково ${c(s).scan.part} · нема ${c(s).scan.none}` }),
+    + 'під числом — частково й ніде. Скан, старіший за останній коміт, названо в підказці.',
+  (s) => (c(s) && c(s).scan.full + c(s).scan.part + c(s).scan.none ? c(s).scan.full : undefined),
+  { fam: 'code', sum: false, sub: (s) => c(s) && c(s).scan.full + c(s).scan.part + c(s).scan.none && `частково ${c(s).scan.part} · нема ${c(s).scan.none}`,
+    hint: (s) => c(s)?.scan.stale && 'скан старіший за останній коміт: числа занижені, доки не пройде новий' }),
   col('match', 'number', 'Заявлене є в коді', '🔗 Збіг', 'Скільки заявок студента на картки «Коду» скан підтверджує повністю: '
-    + 'відсоток, під ним — «14 з 17». Повернуті заявки не рахуються.', (s) => (c(s)?.match.of ? Math.round((c(s).match.ok / c(s).match.of) * 100) : undefined),
+    + 'відсоток, під ним — «14 з 17». Повернуті заявки не рахуються; картка, яку читає лише модель, — коли в скані є її слово.', (s) => (c(s)?.match.of ? Math.round((c(s).match.ok / c(s).match.of) * 100) : undefined),
   { sum: false, sub: (s) => c(s)?.match.of && `${c(s).match.ok} з ${c(s).match.of}${c(s).match.part ? `, частково ${c(s).match.part}` : ''}` }),
   // the model's word (session L of T453, `checks.llm`: {ok, part, no, of, missing: [{title, why}], file, model, at}) — a hint, not a grade
   col('llm', 'number', 'Підтверджено моделлю', '🧠 Модель', 'Скільки заявок модель знайшла в коді студента: відсоток, під ним — «N з M»; '

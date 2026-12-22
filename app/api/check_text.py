@@ -8,7 +8,8 @@ import yaml
 from templates import DIR
 
 # rep.level by own characters; the words of these lines are in app/vue/src/checkCols.js — change both
-EMPTY, THIN, FULL = 100, 800, 3000  # < EMPTY порожній · < THIN поверхневий · < FULL нормальний · else докладний
+# measured on a copy of the server's base with every text in (T484): of 109 students 33 · 24 · 23 · 29
+EMPTY, THIN, FULL = 100, 1500, 6000  # < EMPTY порожній · < THIN поверхневий · < FULL нормальний · else докладний
 LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")  # a picture or a link counts by its words, not its address
 URL = re.compile(r"https?://\S+")
 MARKS = re.compile(r"[#*_>`|~-]{2,}|^[#>*\-\s]+", re.MULTILINE)

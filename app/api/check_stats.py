@@ -25,7 +25,8 @@ async def stats(a):
     print(f"  rep.text: {q([d['rep']['text'] for d in docs])}")
     print(f"  rep.level: {dict(Counter(d['rep']['level'] for d in docs))}")
     m = [d["match"] for d in docs if d["match"]["of"]]
-    print(f"  match: з заявками на картки коду {len(m)}; підтверджено частка {q([x['ok'] / x['of'] for x in m])}")
-    print(f"  risk: {sum(bool(d['risk']['why']) for d in docs)} · м'якші {sum(bool(d['risk']['soft']) for d in docs)} · "
-          f"суворіші {sum(bool(d['risk']['wide']) for d in docs)} · живий захист {sum(d['live'] for d in docs)}")
+    print(f"  match: з заявками на картки коду {len(m)}; підтверджено частка {q([x['ok'] / x['of'] for x in m])}"
+          f"; скан старіший за код — {sum(bool(d['scan'].get('stale')) for d in docs)}")
+    print(f"  risk: {sum(bool(d['risk']['why']) for d in docs)} · вужча (пороги вдвічі суворіші) {sum(bool(d['risk'].get('narrow')) for d in docs)} · "
+          f"ширша (вдвічі м'якші) {sum(bool(d['risk']['wide']) for d in docs)} · живий захист {sum(d['live'] for d in docs)}")
     print(f"  причини: {dict(Counter(w.split(' ')[0] + '…' for d in docs for w in d['risk']['why']))}")

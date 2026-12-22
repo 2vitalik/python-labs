@@ -16,7 +16,7 @@ async def gather(nicks: list[str], disk: bool = False) -> list[dict]:
     from core.models.deadline import Deadline, LabMark
     from core.models.user import Status, User
 
-    from check_code import log, size, span
+    from check_code import git, log, size, span
     from check_risk import LIVE, V, match, risk, scanned
     from check_text import measure
     from models.defense import Defense
@@ -31,9 +31,9 @@ async def gather(nicks: list[str], disk: bool = False) -> list[dict]:
     for model, key in ((Part, "parts"), (Rule, "rules"), (Claim, "claims")):
         for x in await model.find({"game": {"$in": [g.id for g in games.values()]}}).to_list():
             by_game[x.game][key].append(x)
-    scans = {s.user: s.findings for s in await Scan.find_all().to_list()}
+    scans = {s.user: s.api() for s in await Scan.find_all().to_list()}
     if disk:  # the latest `bin/repos scan --dry` on this laptop, not what the base was sent: rules only, no judge
-        scans = {u.email: json.loads(f.read_text())["findings"] for u in users if (f := judge_code.REPOS.parent / "reviews" / u.nick / "scan.json").exists()}
+        scans = {u.email: json.loads(f.read_text()) for u in users if (f := judge_code.REPOS.parent / "reviews" / u.nick / "scan.json").exists()}
     live = {d.student for d in await Defense.find({"kind": {"$in": list(LIVE)}, "started_at": {"$ne": None}}).to_list()}
     deadlines, now = await Deadline.find_all().to_list(), datetime.now(UTC)
     marks = {(m.user, m.lab): m for m in await LabMark.find_all().to_list()}
@@ -46,10 +46,13 @@ async def gather(nicks: list[str], disk: bool = False) -> list[dict]:
                 "due": due.isoformat() if due else None}
         mine = by_game[g.id] if g else {}
         rep = measure(g, mine.get("parts", []), mine.get("rules", []), mine.get("claims", []))
-        m = match(mine.get("claims", []), scans.get(u.email, []))
-        out.append({"user": u.email, "v": V, "test": bool(u.test), "rep": rep, "code": code, "scan": scanned(scans.get(u.email, [])),
+        scan = scans.get(u.email, {})
+        found, read = scan.get("findings", []), scan.get("head", {}).get("sha")
+        stale = bool(home and read and git(home, "rev-parse", "HEAD").strip() != read)  # commits came after the scan: its numbers are old
+        m = match(mine.get("claims", []), found)
+        out.append({"user": u.email, "v": V, "test": bool(u.test), "rep": rep, "code": code, "scan": scanned(found) | {"stale": stale},
                     "match": m, "live": u.email in live,
-                    "risk": {"why": risk(rep, code, m, u.email in live), "soft": risk(rep, code, m, u.email in live, 0.5),
+                    "risk": {"why": risk(rep, code, m, u.email in live), "narrow": risk(rep, code, m, u.email in live, 0.5),
                              "wide": risk(rep, code, m, u.email in live, 2)}})
     return out
 
@@ -71,8 +74,10 @@ async def run(a):
         changed += was != d
     real = [d for d in docs if not d["test"]]
     print(f"{settings.db_name}: студентів {len(docs)} (тестових {len(docs) - len(real)}), змінено {changed}{' — сухо, нічого не записано' if a.dry else ''}")
-    print(f"ризик-група серед справжніх: {sum(bool(d['risk']['why']) for d in real)}; вдвічі м'якші пороги — "
-          f"{sum(bool(d['risk']['soft']) for d in real)}; вдвічі суворіші — {sum(bool(d['risk']['wide']) for d in real)}")
+    if stale := sum(d["scan"]["stale"] for d in real):
+        print(f"⚠️ скан старіший за код у {stale} студентів: «Збіг» і ризик-група за ним занижені — спершу bin/repos scan --dry")
+    print(f"ризик-група серед справжніх: {sum(bool(d['risk']['why']) for d in real)}; вужча (пороги вдвічі суворіші) — "
+          f"{sum(bool(d['risk']['narrow']) for d in real)}; ширша (вдвічі м'якші) — {sum(bool(d['risk']['wide']) for d in real)}")
 
 
 def main():
