@@ -118,7 +118,7 @@ with TestClient(main.app) as c:
     check("lost: A is not", a["lost"] == [], a["lost"])
     check("lost: B never on the site, no bot, nothing", b["lost"][:2] == ["не заходив на сайт", "нема бота й жодної здачі: ні файла, ні рядка, ні пересланого"], b["lost"])
     check("lost: C on the site, no bot, nothing handed in", cc["lost"] == ["нема бота й жодної здачі: ні файла, ні рядка, ні пересланого"], cc["lost"])
-    check("lost: D handed in once, nothing for 25 days", len(d["lost"]) == 1 and d["lost"][0].startswith("нічого нового понад 21 днів"), d["lost"])
+    check("lost: D handed in once, nothing for 25 days", len(d["lost"]) == 1 and d["lost"][0].startswith("нічого нового понад 21 день"), d["lost"])
 
     views = {v["slug"]: v for v in data["views"]}
     h = views.get("ods-handins") or {}

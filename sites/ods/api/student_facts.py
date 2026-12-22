@@ -13,7 +13,7 @@ from core.routes import students
 from models.forward import Forward
 from models.lab import LabVariant
 
-LOST_DAYS = 21  # as python's
+LOST_DAYS = 21  # as python's; the words below say «21 день»
 WAYS = ("live", "record", "none")  # the stronger first; ods tells no Zoom from the pair: «live» is either
 
 
@@ -61,7 +61,7 @@ def lost(u: User, cards: list[Card], fw: dict | None, now: datetime) -> list[str
     why = ["не заходив на сайт"] if not u.first_seen_at else []
     why += ["нема бота й жодної здачі: ні файла, ні рядка, ні пересланого"] if not u.tg_chat_id and not handed else []
     if last and now - last > timedelta(days=LOST_DAYS):
-        why.append(f"нічого нового понад {LOST_DAYS} днів: остання дія {last.astimezone(TZ):%d.%m}")
+        why.append(f"нічого нового понад {LOST_DAYS} день: остання дія {last.astimezone(TZ):%d.%m}")
     return why
 
 
