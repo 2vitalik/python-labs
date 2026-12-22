@@ -75,7 +75,7 @@ async def run(a):
     real = [d for d in docs if not d["test"]]
     print(f"{settings.db_name}: студентів {len(docs)} (тестових {len(docs) - len(real)}), змінено {changed}{' — сухо, нічого не записано' if a.dry else ''}")
     if stale := sum(d["scan"]["stale"] for d in real):
-        print(f"⚠️ скан старіший за код у {stale} студентів: «Збіг» і ризик-група за ним занижені — спершу bin/repos scan --dry")
+        print(f"⚠️ скан старіший за код у {stale} студентів: «Збіг» занижений, ризик-група за ним завелика — спершу bin/repos scan --dry")
     print(f"ризик-група серед справжніх: {sum(bool(d['risk']['why']) for d in real)}; вужча (пороги вдвічі суворіші) — "
           f"{sum(bool(d['risk']['narrow']) for d in real)}; ширша (вдвічі м'якші) — {sum(bool(d['risk']['wide']) for d in real)}")
 
