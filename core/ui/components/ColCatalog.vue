@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 
+import { allDrafts } from '../fieldDraft.js'
 import { vHint } from '../hint.js'
 import { words } from '../pick.js'
 import { SRC, catalog } from '../tableCatalog.js'
@@ -31,7 +32,7 @@ onMounted(() => find.value?.focus({ preventScroll: true }))
   <div class="cat">
     <Transition name="cat-swap" mode="out-in">
       <ColOwn v-if="t.ui.field" :key="t.ui.field.key || '+'" />
-      <div v-else>
+      <div v-else class="cat-all">
         <div class="cat-top">
           <input ref="find" v-model="q" type="search" class="form-control form-control-sm cat-find" placeholder="Знайти колонку: назва, опис, значок">
           <div class="cat-chips"><span class="cat-cap">джерело:</span>
@@ -47,7 +48,11 @@ onMounted(() => find.value?.focus({ preventScroll: true }))
           </ColSection>
           <div v-if="!sections.length" class="small text-secondary mt-2">Нічого не знайдено</div>
         </div>
-        <button type="button" class="btn btn-sm btn-add mt-2" @click="t.ui.field = {}"><Icon name="plus" /> своя колонка</button>
+        <div class="cat-foot mt-2">
+          <button type="button" class="btn btn-sm btn-add" @click="t.ui.field = {}"><Icon name="plus" /> своя колонка</button>
+          <button v-for="d in allDrafts()" :key="d.field.key || '+'" type="button" class="cat-kept" title="Почате й не збережене — клік: дописати" @click="t.ui.field = d.field">
+            незбережена „{{ d.form.title.trim() || 'без назви' }}“</button>
+        </div>
       </div>
     </Transition>
   </div>
@@ -63,6 +68,17 @@ onMounted(() => find.value?.focus({ preventScroll: true }))
 .cat-chips button { padding: 0 .4rem; border: 1px solid transparent; border-radius: .3rem; background: none; color: var(--bs-secondary-color); }
 .cat-chips button:hover { background: var(--bs-tertiary-bg); }
 .cat-chips button.on { border-color: var(--bs-border-color); background: var(--bs-secondary-bg); color: var(--bs-body-color); }
+.cat-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .7rem; }
+.cat-kept { max-width: 16rem; padding: 0; overflow: hidden; border: 0; background: none; color: var(--bs-secondary-color); font-size: .78rem; text-decoration: underline dotted;
+            text-overflow: ellipsis; text-underline-offset: .2em; white-space: nowrap; }
+.cat-kept:hover { color: var(--bs-body-color); }
+@media (min-width: 720.02px) {  /* in SetupCols: the list takes the height the panel has left */
+  .cat, .cat-all { display: flex; flex-direction: column; min-height: 0; }
+  .cat-all { flex: 0 1 auto; }
+  .cat-all > * { flex-shrink: 0; }
+  .cat-all > .cat-list { flex: 0 1 auto; max-height: none; }
+  .cat-foot { align-self: flex-start; }
+}
 .cat-swap-enter-active, .cat-swap-leave-active { transition: opacity .15s ease; }
 .cat-swap-enter-from, .cat-swap-leave-to { opacity: 0; }
 </style>

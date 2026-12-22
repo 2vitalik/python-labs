@@ -1,6 +1,7 @@
 <script setup>
 import { ref, watch } from 'vue'
 
+import { draftOf } from '../fieldDraft.js'
 import { useTable } from '../tableCtx.js'
 import Pop from './Pop.vue'
 import SetupChip from './SetupChip.vue'
@@ -16,7 +17,7 @@ const width = ref(`${props.rem}rem`)
 function turn(on) {
   if (on) t.ui.panel = props.name
   else if (t.ui.panel === props.name) t.ui.panel = ''
-  if (!on && props.name === 'cols') t.ui.field = null
+  if (!on && props.name === 'cols' && !draftOf(t.ui.field)) t.ui.field = null  // a form left half-typed is there when the panel opens again
 }
 watch(() => t.ui.panel === props.name, (on) => {
   const r = on && pop.value?.$el.getBoundingClientRect()
