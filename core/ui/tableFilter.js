@@ -44,5 +44,7 @@ export function filterText(col, spec) {
     return m && m[1] && m[2] ? `${m[1]}–${m[2]}` : m && m[1] ? `від ${m[1]}` : m && m[2] ? `до ${m[2]}` : spec.replace(/^([<>])/, '$1 ')
   }
   if (col.type === 'text') return spec[0] === '=' ? spec.slice(1).split(',').join(', ') : `«${spec}»`
-  return spec.split(',').map((id) => (id === '-' ? '∅' : option(col, id).emoji || option(col, id).text)).join(' ')
+  // an answer by its emoji — but for one the column itself wears: «🚩 Ризик 🚩» says nothing
+  const word = ({ emoji, text }) => (emoji && emoji !== col.icon ? emoji : text)
+  return spec.split(',').map((id) => (id === '-' ? '∅' : word(option(col, id)))).join(' ')
 }

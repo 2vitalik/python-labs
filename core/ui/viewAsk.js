@@ -1,5 +1,5 @@
 import { filterText } from './tableFilter.js'
-import { abs, readState, shown, toSaved, usesLab, without } from './tableViews.js'
+import { abs, gone, labOf, readState, shown, toSaved, usesLab, without } from './tableViews.js'
 import { readWhere } from './tableWhere.js'
 
 // a view by a request in words (T475): the server lays the request out as items — the base, «this lab», columns ±,
@@ -80,9 +80,8 @@ export const pre = (i) => i.kind !== 'unknown' && i.ok && i.said && i.sure
 // what an item does, in the words of the line of setup; `col(id)` — the column an id names now (the page's own),
 // the server's names stand in where there is none
 const label = (c) => [c.icon ?? (c.short !== c.name ? c.short : ''), c.name].filter(Boolean).join(' ')
-const labOf = (key) => (/^lab(\d+)(?:\.|$)/.exec(key) || /^f\.[^.]+\.(\d+)$/.exec(key))?.[1]  // a lab named by number, not «this lab»
 export function say(i, col) {
-  const named = (key, name) => (col(key) ? `${label(col(key))}${labOf(key) ? ` (лаба ${labOf(key)})` : ''}` : name || key)
+  const named = (key, name) => (col(key) ? `${label(col(key))}${labOf(key) ? ` (лаба ${labOf(key)})` : ''}` : name || gone(key))
   const word = (a) => `${a.not ? 'не ' : ''}${named(a.key, a.name)} — ${col(a.key) ? filterText(col(a.key), String(a.spec)) : a.spec}`
   const list = (sep, f = (k) => k) => i.keys.map((k, j) => f(named(k.replace(/^-/, ''), i.names?.[j]), k)).join(sep)
   if (i.kind === 'base') return i.slug ? `основа: ${i.name || i.slug}` : 'з нуля'

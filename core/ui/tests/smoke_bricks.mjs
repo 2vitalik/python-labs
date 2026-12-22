@@ -106,7 +106,7 @@ eq('the look that is one brick is its twin', L.twin(L.partOf(read({ cols: 'b:con
 // in words
 const a = { cols: 'bot,tg,commits', group: 'group,lab', lab: '1' }
 const d = D.diff(a, { cols: 'b:contacts,commits', group: 'b:by-way', sort: 'b:by-sum', lab: '1', 'f.b:no-bot': '1' }, cols)
-eq('tied in: brief', d.brief, ['цеглинка «Контакти»', 'цеглинка «За групою й станом»', 'цеглинка «За комітами»', 'сортування', 'цеглинка «Без бота»'])
+eq('tied in: brief', d.brief, ['цеглинка «Контакти»', 'цеглинка «За групою й станом»', 'цеглинка «За комітами»', 'сортування Σ ↓, 🤖 ↑', 'цеглинка «Без бота»'])
 eq('tied in: lines', d.lines.map((l) => `${l.what}:${l.kind}:${l.text}`), ['Цеглинки:add:«Контакти»', 'Цеглинки:add:«За групою й станом»', 'Цеглинки:add:«За комітами»',
   'Сортування:chg:без сортування → Σ ↓, 🤖 ↑', 'Фільтри:add:🧱 Без бота'])
 eq('untied is a change', D.diff({ cols: 'b:contacts', group: 'b:by-way' }, { cols: 'bot,tg', group: 'group,lab' }, cols).brief, ['без цеглинки «Контакти»', 'без цеглинки «За групою й станом»'])

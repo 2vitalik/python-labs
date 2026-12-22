@@ -25,7 +25,7 @@ const watching = computed(() => props.form.type === 'bool' && props.form.scope =
         <select v-model="form.watch" class="form-select form-select-sm fm-watch">
           <option value="">не стежити</option>
           <option v-for="c in dates" :key="c.key" :value="c.key">{{ c.icon }} {{ c.name }}</option>
-          <option v-if="gone" :value="form.watch">{{ form.watch }} — колонки вже нема</option>
+          <option v-if="gone" :value="form.watch">видалена колонка</option>
         </select></label>
     </Reveal>
     <label v-hint="'Увімкнено — колонка стоїть у кожному виді, де є «Свої»; вимкнено — лише там, куди її додано'" class="fm-line fm-spread">

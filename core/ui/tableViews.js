@@ -21,6 +21,12 @@ export const abs = (id, lab) => (!lab ? id
   : /^(polls|fields):lab$/.test(id) ? `${id}${lab}`
   : /^f\.[^.]+\.lab$/.test(id) ? `${id.slice(0, -3)}${lab}` : id)
 export const isRel = (id) => abs(id, 1) !== id
+// the lab an id names outright — «Л3»; one of «this lab» names none
+export const labOf = (id) => /^lab(\d+)(?:\.|$)/.exec(id)?.[1] || /^f\.[^.]+\.(\d+)$/.exec(id)?.[1] || ''
+// a column in a chip: its short — and its lab, where the id names one outright or `several` labs stand side by side
+export const shortOf = (c, several = false) => c.short + (c.lab && (several || !isRel(c.id)) ? ` Л${c.lab}` : '')
+// said in place of a column that is no more: a key says nothing to the one who reads
+export const gone = (id) => (id.startsWith('f.') ? 'видалена колонка' : 'колонка, якої тут нема')
 // a column of lab N, said as «this lab»
 export function rel(key, lab) {
   const n = String(lab)

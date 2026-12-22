@@ -1,7 +1,7 @@
 import { BRICK, isBrick, slugOf, whereOf } from './bricks.js'
 import { plural } from './plural.js'
 import { filterText } from './tableFilter.js'
-import { NAME, canon, colOf, index, sortOf, toSaved } from './tableViews.js'
+import { NAME, canon, colOf, gone as lostName, index, labOf, sortOf, toSaved } from './tableViews.js'
 import { condsOf, whereText } from './tableWhere.js'
 
 // a view in words, and what differs between two (T315 §7–§8): both read queries as tableViews.js canon() spells them
@@ -10,19 +10,25 @@ const arrow = (s) => (sortOf(s).desc ? '↓' : '↑')
 const brickTitle = (all, slug) => all.bricks?.[slug]?.title || slug
 // the bricks a query names among its columns, as its grouping and its sort; those of its filter are conditions, said there
 const tied = (q) => [...q.parts.map((p) => p.token).filter(isBrick).map(slugOf), q.of.group, q.of.sort].filter(Boolean)
-// how the ids of one query read: a column's mark, its full name, its filter in words
+// how the ids of one query read: a column's mark, its full name — a lab named outright by its number — its filter in words
 export function reader(all, lab) {
   const byKey = index(all)
   const col = (id) => colOf(id, byKey, lab || 1)
-  const mark = (id) => (isBrick(id) ? `${BRICK} ${brickTitle(all, slugOf(id))}` : col(id)?.short || id)
+  const sign = (id) => (labOf(id) ? ` Л${labOf(id)}` : '')
+  const mark = (id) => (isBrick(id) ? `${BRICK} ${brickTitle(all, slugOf(id))}` : col(id) ? col(id).short + sign(id) : lostName(id))
   return {
     mark,
     // the sign before the name: a column of the catalog says its `icon` (T470 §1), a bare one — its short while that is not the name
-    name: (id) => [col(id)?.icon ?? (col(id)?.short !== col(id)?.name ? col(id)?.short : ''), col(id)?.name || id].filter(Boolean).join(' '),
-    filter: (id, spec) => (isBrick(id) ? mark(id) : col(id) ? `${mark(id)} ${filterText(col(id), spec)}` : `${id} ${spec}`),
+    name: (id) => (col(id) ? [col(id).icon ?? (col(id).short !== col(id).name ? col(id).short : ''), col(id).name].filter(Boolean).join(' ') + sign(id) : lostName(id)),
+    filter: (id, spec) => (isBrick(id) ? mark(id) : col(id) ? `${mark(id)} ${filterText(col(id), spec)}` : lostName(id)),
     col,
     path: (ids) => ids.map(mark).join(' › '),
     sort: (list) => list.map((s) => `${mark(sortOf(s).id)} ${arrow(s)}`).join(', '),
+    // for a chip: several levels by their icons, so that two of them do not read the same once cut
+    tight: (list, sep, tail = () => '') => list.map((s) => {
+      const id = sortOf(s).id
+      return (list.length > 1 && col(id)?.icon ? col(id).icon + sign(id) : mark(id)) + tail(s)
+    }).join(sep),
   }
 }
 
@@ -40,7 +46,7 @@ export function describe(query, all) {
   ].filter(Boolean)
 }
 
-// from query `a` to query `b`: `brief` — a few words for one line («＋2 колонки», «фільтр 🤖», «лаба 1 → 2»), `lines` —
+// from query `a` to query `b`: `brief` — a few words for one line («＋2 колонки», «сортування Σ ↓», «лаба 1 → 2»), `lines` —
 // every change by name: { what, kind: add | del | chg | move, text }; `same` — nothing differs
 // `near` — the lab the columns of «this lab» are named by where neither query says one
 export function diff(a, b, all, near = 0) {
@@ -69,8 +75,8 @@ export function diff(a, b, all, near = 0) {
   gone.forEach((id) => say('Колонки', 'del', rx.name(id)))
   const kept = (list, other) => list.filter((id) => other.includes(id)).join()
   if (kept(seq(x), seq(y)) !== kept(seq(y), seq(x))) brief.push('порядок колонок') && say('Колонки', 'move', 'інший порядок')
-  if (x.group.join() !== y.group.join()) brief.push('групи') && say('Групи', 'chg', `${rx.path(x.group) || 'без груп'} → ${ry.path(y.group) || 'без груп'}`)
-  if (x.sort.join() !== y.sort.join()) brief.push('сортування') && say('Сортування', 'chg', `${rx.sort(x.sort) || 'без сортування'} → ${ry.sort(y.sort) || 'без сортування'}`)
+  if (x.group.join() !== y.group.join()) brief.push(y.group.length ? `групи ${ry.tight(y.group, ' › ')}` : 'без груп') && say('Групи', 'chg', `${rx.path(x.group) || 'без груп'} → ${ry.path(y.group) || 'без груп'}`)
+  if (x.sort.join() !== y.sort.join()) brief.push(y.sort.length ? `сортування ${ry.tight(y.sort, ', ', (s) => ` ${arrow(s)}`)}` : 'без сортування') && say('Сортування', 'chg', `${rx.sort(x.sort) || 'без сортування'} → ${ry.sort(y.sort) || 'без сортування'}`)
   if (x.stick !== y.stick) brief.push(y.stick ? '«Студент» прилипає' : '«Студент» не прилипає') && say('Колонки', 'chg', y.stick ? '«Студент» прилипає зліва' : '«Студент» не прилипає')
   // the filter: a condition is the same when its column, its «не» and what it asks are; one column's condition changed
   // reads «було → стало»; the same conditions joined another way — one line with both

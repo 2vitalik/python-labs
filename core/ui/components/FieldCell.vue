@@ -4,7 +4,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { vHint } from '../hint.js'
 import { useTable } from '../tableCtx.js'
 import { SLOTS, draft, fits, samples } from '../tableLook.js'
-import { abs, isRel, rel } from '../tableViews.js'
+import { abs, gone, isRel, rel } from '../tableViews.js'
 import ColPick from './ColPick.vue'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
@@ -48,7 +48,7 @@ watch(() => props.form.scope, (s) => s === 'student' && SLOTS.forEach(({ k }) =>
           <button type="button" class="fc-pick" :class="{ none: !form.cell[s.k], gone: form.cell[s.k] && !colOf(form.cell[s.k]) }" :data-part="s.k"
                   :aria-expanded="open === s.k" @click="toggle">
             <template v-if="colOf(form.cell[s.k])">{{ colOf(form.cell[s.k]).icon }} {{ colOf(form.cell[s.k]).name }}</template>
-            <template v-else-if="form.cell[s.k]"><Icon name="warn" /> {{ form.cell[s.k] }} — колонки вже нема</template>
+            <template v-else-if="form.cell[s.k]"><Icon name="warn" /> {{ gone(form.cell[s.k]) }}</template>
             <template v-else>＋ колонка</template>
           </button>
         </template>

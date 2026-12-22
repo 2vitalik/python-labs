@@ -100,6 +100,8 @@ const plain = W.readWhere({ 'f.bot': '1', 'f.commits': '5-' })
 eq('plain read', sig(plain), [false, [['bot=1'], ['commits=5-']]])
 eq('plain written as it was', W.writeWhere(plain), { 'f.bot': '1', 'f.commits': '5-' })
 eq('plain passes', who(plain), 'В')
+eq('an answer the column itself wears is said in words', T.filterText({ ...c('lab1'), icon: '❌' }, 'ok,miss'), '✅ не вклався')
+eq('a column this site has nothing for adds up to nothing', [T.facets({ ...c('commits'), off: 'порожня' }, [row]), T.facets(c('commits'), [row]).length], [[], 1])
 const mix = W.readWhere({ w: 'bot=0|commits=-2;group==25-1' })  // (no bot or few commits) and the group
 eq('or inside and', [sig(mix), who(mix)], [[false, [['bot=0', 'commits=-2'], ['group==25-1']]], 'АГ'])
 eq('written in w', [W.writeWhere(mix), V.toSaved({ ...s, where: mix })['f.bot'], V.toSaved({ ...s, where: mix }).w], [{ w: 'bot=0|commits=-2;group==25-1' }, undefined, 'bot=0|commits=-2;group==25-1'])
@@ -138,7 +140,9 @@ eq('describe', D.describe(base, cols).map((p) => p.text), ['лаба 2', '5 ко
 const d1 = D.diff(base, { ...base, lab: '1' }, cols)
 eq('diff lab only', [d1.brief, d1.lines.length], [['лаба 2 → 1'], 1])  // the poll of lab 2 is of the same family: nothing was taken out
 const d2 = D.diff(base, { ...base, cols: 'lab,bot,commits', sort: '', 'f.bot': '0', 'f.commits': '5-' }, cols)
-eq('diff brief', d2.brief, ['＋1 колонка', '−3 колонки', 'порядок колонок', 'сортування', 'фільтри (2)'])
+eq('diff words', [D.diff(base, { ...base, sort: '-lab1.before', group: '-' }, cols).brief, D.diff(base, { ...base, group: 'lab', sort: 'f.gone' }, cols).brief],
+  [['без груп', 'сортування ⎇← Л1 ↓'], ['групи 📅', 'сортування видалена колонка ↑']])
+eq('diff brief', d2.brief, ['＋1 колонка', '−3 колонки', 'порядок колонок', 'без сортування', 'фільтри (2)'])
 eq('diff lines', d2.lines.map((l) => `${l.what}:${l.kind}:${l.text}`), ['Колонки:add:Σ Комітів', 'Колонки:del:⎇← До', 'Колонки:del:P Опит', 'Колонки:del:✨ Якість', 'Колонки:move:інший порядок',
   'Сортування:chg:Σ ↓, 🤖 ↑ → без сортування', 'Фільтри:chg:🤖 так → 🤖 ні', 'Фільтри:add:Σ від 5'])
 eq('diff same', D.diff(base, { ...base }, cols).same, true)

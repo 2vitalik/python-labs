@@ -1,8 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 
-import { BRICK, isBrick, slugOf } from '../bricks.js'
-import { filterText } from '../tableFilter.js'
+import { condText, manyLabs } from '../condWords.js'
 import { useTable } from '../tableCtx.js'
 import { addRow, condsOf, setAny, whereText } from '../tableWhere.js'
 import BrickSave from './BrickSave.vue'
@@ -19,9 +18,10 @@ const t = useTable()
 const n = computed(() => condsOf(t.where).length)
 const MODES = [[false, 'усі умови', 'Лишити тих, для кого справджується кожен рядок; умови в рядку — «або»'],
                [true, 'будь-яка з умов', 'Лишити тих, для кого справджується хоч один рядок; умови в рядку — «і»']]
-const word = (c) => (c.brick ? `${BRICK} ${c.brick.title}` : c.col ? `${c.col.short} ${filterText(c.col, c.spec)}`
-  : isBrick(c.id) ? `${BRICK} ${slugOf(c.id)} (цеглинки нема)` : `${c.id} ${c.spec}`)
-const sentence = computed(() => whereText(t.where, word))
+const sentence = computed(() => {
+  const several = manyLabs(condsOf(t.where).map((c) => c.col))
+  return whereText(t.where, (c) => condText(c, several))
+})
 const add = (col) => t.setWhere(addRow(t.state.where, col.id, fresh(col)))
 </script>
 

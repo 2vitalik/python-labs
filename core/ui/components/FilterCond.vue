@@ -8,7 +8,8 @@ export const fresh = (col) => (yes(col) ? '1' : '+')
 <script setup>
 import { computed } from 'vue'
 
-import { BRICK, isBrick, slugOf } from '../bricks.js'
+import { isBrick } from '../bricks.js'
+import { condText } from '../condWords.js'
 import { matches } from '../studentSearch.js'
 import { useTable } from '../tableCtx.js'
 import { dropCond, passesWhere, setCond } from '../tableWhere.js'
@@ -27,7 +28,7 @@ const base = computed(() => {
   return (t.data?.rows || []).filter((r) => matches(r, t.state.q) && passesWhere({ any: false, rows: rest }, r))
 })
 const put = (patch) => t.setWhere(setCond(t.state.where, props.i, props.j, patch))
-const lost = computed(() => (isBrick(props.c.id) ? `Цеглинки «${slugOf(props.c.id)}»` : `Колонки ${props.c.id}`))  // what is gone
+const lost = computed(() => (isBrick(props.c.id) ? 'Цеглинки' : 'Колонки цієї умови'))  // what is gone
 </script>
 
 <template>
@@ -38,7 +39,7 @@ const lost = computed(() => (isBrick(props.c.id) ? `Цеглинки «${slugOf(
                 :title="c.not ? '«не»: лишає тих, хто під умову не підходить — клік: як є' : '«не» — навпаки: лишити тих, хто під умову не підходить'">не</button>
         <SetupName :col="c.col" class="fw-semibold" />
       </template>
-      <span v-else class="text-truncate" :title="`${lost} уже нема — умова нічого не важить`">{{ c.not ? 'не ' : '' }}<template v-if="isBrick(c.id)">{{ BRICK }} {{ slugOf(c.id) }}</template><template v-else>{{ c.id }} {{ c.spec }}</template></span>
+      <span v-else class="text-truncate" :title="`${lost} уже нема — умова нічого не важить`">{{ c.not ? 'не ' : '' }}{{ condText(c) }}</span>
       <button type="button" class="iact mini ms-auto" title="Зняти умову" @click="t.setWhere(dropCond(t.state.where, i, j))"><Icon name="x" /></button>
     </div>
     <FilterControl v-if="c.col" :col="c.col" :spec="c.spec" :rows="base" bare @set="(spec) => put({ spec: spec || fresh(c.col) })" />
