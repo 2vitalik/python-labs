@@ -93,6 +93,11 @@ with TestClient(main.app) as c:
           and put({"defended": "record"})["defended_at"].startswith("2026-12-15"), r2)
     check("taken back: no day; accepted again: today", put({"defended": ""})["defended_at"] is None
           and put({"defended": "live", "defended_at": None})["defended_at"][:10] == today)
+    ahead = (datetime.now(KYIV).date() + timedelta(days=1)).isoformat()
+    r3 = c.put("/api/variants/1/results/КН-1-01", json={"defended_at": ahead, "points": 5})
+    kept = db.variants.find_one({"lab": 1, "vid": "КН-1-01"})
+    check("a day still ahead → 422, nothing of the request is kept; today in Kyiv goes", r3.status_code == 422 and "ще не настала" in r3.json()["detail"]
+          and kept.get("points") is None and put({"defended_at": datetime.now(KYIV).date().isoformat()})["defended_at"] is not None, r3.text)
     check("a day without a defence is not kept", c.put("/api/variants/1/results/КН-1-02", json={"defended_at": "2026-12-01"}).json()["defended_at"] is None)
 
     data = c.get("/api/table").json()

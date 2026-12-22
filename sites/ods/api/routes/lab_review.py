@@ -5,6 +5,7 @@ from datetime import date, datetime, time, timezone
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
+from core.activity_people import TZ
 from core.deps import admin_user
 from core.labs import naive
 from core.models.history import record
@@ -86,6 +87,8 @@ def defended_on(v: LabVariant, data: MarkIn, sent: set) -> dict:
     if not (data.defended if "defended" in sent else v.defended):
         return {"defended_at": None}
     if "defended_at" in sent and data.defended_at:
+        if data.defended_at > datetime.now(TZ).date():
+            raise HTTPException(422, "Дата захисту ще не настала: постав сьогодні або раніше")
         return {"defended_at": naive(datetime.combine(data.defended_at, time(12), timezone.utc))}  # midday: the same day in Kyiv
     return {} if v.defended_at else {"defended_at": naive(datetime.now(timezone.utc))}
 

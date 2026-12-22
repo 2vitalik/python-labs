@@ -17,11 +17,13 @@ const draft = reactive({})
 const busy = ref(false)
 const error = ref('')
 const day = (iso) => (iso ? new Date(iso).toLocaleDateString('sv-SE') : null)  // YYYY-MM-DD in the browser's zone
+const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Kyiv' })
 const base = (k) => (k === 'defended_at' ? day(props.doc.defended_at) : props.doc[k] ?? { points: null, note: '', defended: '', stars: null }[k])
 const reset = () => KEYS.forEach((k) => (draft[k] = base(k)))
 watch(() => props.doc, reset, { immediate: true })
 const norm = (k, v) => (k === 'points' ? (v === '' || v === null ? null : Number(v)) : k === 'defended_at' ? v || null : v)
 const changed = computed(() => KEYS.filter((k) => norm(k, draft[k]) !== base(k) && (k !== 'defended_at' || draft.defended)))
+const ahead = computed(() => changed.value.includes('defended_at') && draft.defended_at > today())  // the API refuses it too
 const fileStars = computed(() => props.doc.facts?.count?.stars?.[0] ?? 0)
 defineExpose({ dirty: () => changed.value.length > 0 })
 
@@ -52,8 +54,8 @@ async function save() {
         <button v-for="[k, t] in DEFENDED" :key="k" type="button" class="btn btn-outline-secondary" :class="{ active: draft.defended === k }"
                 @click="draft.defended = k">{{ t }}</button>
       </div>
-      <input v-if="draft.defended" v-model="draft.defended_at" type="date" class="form-control form-control-sm mk-date" aria-label="Дата захисту"
-             v-hint="'Коли прийнято захист; порожньо — сьогодні'">
+      <input v-if="draft.defended" v-model="draft.defended_at" type="date" :max="today()" class="form-control form-control-sm mk-date"
+             :class="{ 'is-invalid': ahead }" aria-label="Дата захисту" v-hint="'Коли прийнято захист; порожньо — сьогодні'">
     </div>
     <div class="mk-row">
       <span class="mk-lbl">Зірочок</span>
@@ -63,8 +65,9 @@ async function save() {
                 @click="draft.stars = k - 1">{{ k - 1 }}</button>
       </div>
     </div>
-    <SaveCancel class="mt-1" :class="{ invisible: !changed.length }" :disabled="busy" @save="save" @cancel="reset">
-      <span v-if="error" class="small text-danger">{{ error }}</span>
+    <SaveCancel class="mt-1" :class="{ invisible: !changed.length }" :disabled="busy || ahead" @save="save" @cancel="reset">
+      <span v-if="ahead" class="small text-danger">Дата захисту ще не настала</span>
+      <span v-else-if="error" class="small text-danger">{{ error }}</span>
     </SaveCancel>
   </div>
 </template>
