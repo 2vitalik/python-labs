@@ -50,7 +50,7 @@ const listed = computed(() => props.col.type === 'text' && !typed && (props.spec
         <TableDateCond v-else-if="col.type === 'date'" :spec @set="set" />
         <div class="d-flex gap-1">
           <button type="button" class="opt" :class="{ on: spec === '+' }" @click="flip('+')">є <i>{{ rows.length - empty }}</i></button>
-          <button type="button" class="opt" :class="{ on: spec === '-' }" @click="flip('-')">{{ col.type === 'date' ? 'нема' : 'порожньо' }} <i>{{ empty }}</i></button>
+          <button type="button" class="opt" :class="{ on: spec === '-' }" @click="flip('-')">порожньо <i>{{ empty }}</i></button>
         </div>
       </template>
     </div>
