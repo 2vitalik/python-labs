@@ -26,6 +26,7 @@ const STATE = ['cols', 'group', 'sort', 'lab', 'w', 'stick']
 const says = (q) => STATE.some((k) => k in q) || Object.keys(q).some((k) => k.startsWith('f.'))  // the URL carries a state of its own
 const keyOf = (saved) => JSON.stringify(Object.entries(saved).sort())  // a look as one string: two looks are one when these are
 const SIDE = 'table-side'
+const NARROW = '(max-width: 900px)'  // the side panel stands over the table there (TablePage.vue)
 
 export function createTable() {
   const route = useRoute()
@@ -35,8 +36,8 @@ export function createTable() {
   const byKey = computed(() => index(cols.value))
   const slug = computed(() => String(route.query.view || homeView()?.slug || 'all'))
   const view = computed(() => viewOf(slug.value))
-  const peek = computed(() => (route.query.v ? versionsOf(slug.value).find((x) => x.n === Number(route.query.v)) : null))  // a past version looked at
   watch(() => view.value?.slug, (s) => s && (store.last = s), { immediate: true })
+  const peek = computed(() => (route.query.v ? versionsOf(slug.value).find((x) => x.n === Number(route.query.v)) : null))  // a past version looked at
   const fill = (s) => ({ ...s, lab: s.lab || (data.value ? nearestLab(data.value.labs) : 1) })
   // a bare ?view=… opens the view where the person left it: the look of their last step, while it is not the saved one
   const left = computed(() => store.drafts[slug.value])
@@ -84,10 +85,16 @@ export function createTable() {
     const of = { ...told.value.of, ...('group' in patch ? { group: '' } : {}), ...('sort' in patch ? { sort: '' } : {}), ...patch.of }
     return router.replace({ query: { ...toQuery({ ...told.value, ...(patch.filters ? { where: fromPlain(patch.filters) } : {}), ...patch, of }, slug.value), v: route.query.v } })
   }
+  // the side panel of views as this browser left it — on a narrow window shut till opened there, and that is not remembered
+  const narrow = matchMedia(NARROW)
+  const aside = () => !narrow.matches && recall(SIDE) === '1'
   // which panel of the setup line is open (lab · cols · filters · groups · sort) and the own field it edits; the side
   // panel of views; what is lit for a moment — 'lab', 'groups', `view:<slug>`; `loose` — by kind, the brick untied here
-  // last: its panel offers to write the change back into it
-  const ui = reactive({ panel: '', field: null, side: recall(SIDE) === '1', lit: '', loose: {} })
+  // last: its panel offers to write the change back into it; `named` — the name ✨ gave the look on screen: { slug, name }
+  const ui = reactive({ panel: '', field: null, side: aside(), lit: '', loose: {}, named: null })
+  const resized = () => (ui.side = aside())
+  narrow.addEventListener('change', resized)
+  onBeforeUnmount(() => narrow.removeEventListener('change', resized))
   const trail = useTrail({ route, slug, view, look, lookOf, cols, own: () => says(route.query), lab: () => state.value.lab,
                            show: (query) => router.replace({ query: { ...query, view: slug.value, q: route.query.q } }) })
   const acts = viewActs({ route, router, slug, view, peek, state: told, trail })
@@ -111,7 +118,7 @@ export function createTable() {
     used: (c) => usage.value[generic(c)] || 0,
     toggleSide() {
       t.ui.side = !t.ui.side
-      remember(SIDE, t.ui.side ? '1' : '')
+      if (!narrow.matches) remember(SIDE, t.ui.side ? '1' : '')
     },
     flash(what) {
       t.ui.lit = what
