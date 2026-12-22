@@ -1,6 +1,6 @@
 <script>
 // said where the view's «this lab» was taken for the person: on the chip of the setup line and over the labs here
-export const AUTO = 'Вид каже „ця лаба“. Її ніхто не обирав, тож узято найближчу за дедлайном. Клік — обрати іншу'
+export const AUTO = 'Вид каже „ця лаба“. Її ніхто не обирав, тож узято найближчу за дедлайном. Клік — обрати саме одну'
 </script>
 
 <script setup>
@@ -11,7 +11,8 @@ import { nearestLab } from '../tableCols.js'
 import DateChip from './DateChip.vue'
 
 // which lab «this lab» of the view is (T460 §7): a line of how it was taken, then the labs in rows with their deadline (the
-// one for everyone, else the first), the current one lit, the nearest marked; a click turns the view to that lab
+// one for everyone, else the first), the one picked lit; a click turns the view to that lab. The first row gives the choice
+// back: the nearest one, whichever it is on the day the view is opened
 const emit = defineEmits(['done'])
 const t = useTable()
 const near = computed(() => nearestLab(t.data.labs))
@@ -25,7 +26,9 @@ function pick(n) {
 <template>
   <div>
     <p class="sl-say">{{ t.autoLab ? AUTO : `Вид каже „ця лаба“ — зараз це лаба ${t.state.lab}. Клік — обрати іншу` }}</p>
-    <button v-for="l in t.data.labs" :key="l.n" type="button" class="sl-row" :class="{ on: l.n === t.state.lab }" @click="pick(l.n)">
+    <button type="button" class="sl-row" :class="{ on: t.autoLab }" title="Вид сам переходитиме на лабу з найближчим дедлайном" @click="pick(0)">
+      <span>Найближча</span><span class="sl-near">сама, за дедлайном · зараз лаба {{ near }}</span></button>
+    <button v-for="l in t.data.labs" :key="l.n" type="button" class="sl-row" :class="{ on: !t.autoLab && l.n === t.state.lab }" @click="pick(l.n)">
       <span>Лаба {{ l.n }}</span><span v-if="l.n === near" class="sl-near" title="Найближча за дедлайном">найближча</span>
       <template v-if="due(l)"><span class="sl-due">дедлайн</span><DateChip :at="due(l)" /></template>
     </button>

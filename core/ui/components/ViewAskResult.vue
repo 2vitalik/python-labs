@@ -22,7 +22,7 @@ const emit = defineEmits(['done', 'restart'])
 const t = useTable()
 const router = useRouter()
 // what is on screen as the view says it: no lab while nobody picked one — else the look would pin the nearest
-const screen = computed(() => ({ slug: t.slug, query: toSaved({ ...t.state, lab: t.autoLab ? 0 : t.state.lab }) }))
+const screen = computed(() => ({ slug: t.slug, query: toSaved(t.told) }))
 const base = computed(() => baseOf(p.answer.items, picked.value, screen.value, liveViews()))
 const chosen = computed(() => p.answer.items.filter((i) => picked.value.includes(i.id) && i.ok && i.kind !== 'unknown'))
 const ground = computed(() => turned(base.value.query, chosen.value))

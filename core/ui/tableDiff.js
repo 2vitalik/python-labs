@@ -57,7 +57,8 @@ export function diff(a, b, all, near = 0) {
   const brief = []
   const lines = []
   const say = (what, kind, text) => lines.push({ what, kind, text })
-  if (x.lab && y.lab && x.lab !== y.lab) brief.push(`лаба ${x.lab} → ${y.lab}`) && say('Лаба', 'chg', `${x.lab} → ${y.lab}`)
+  const turn = `${x.lab || 'найближча'} → ${y.lab || 'найближча'}`  // a lab picked is a change even where it is the nearest now
+  if (x.rel && y.rel && x.lab !== y.lab) brief.push(`лаба ${turn}`) && say('Лаба', 'chg', turn)
   // a brick tied in or untied is a change even where the columns and the levels read the same
   const title = (k) => `«${brickTitle(all, k)}»`
   for (const k of tied(y).filter((k) => !tied(x).includes(k))) brief.push(`цеглинка ${title(k)}`) && say('Цеглинки', 'add', title(k))
@@ -111,5 +112,5 @@ export function diff(a, b, all, near = 0) {
   }
   return { brief, lines, same: !lines.length }
 }
-// is what is on screen another look than the view keeps
+// is what is on screen — as it is said: a lab nobody picked is none — another look than the view keeps
 export const changed = (state, query, all) => !diff(query, toSaved(state), all).same

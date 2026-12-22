@@ -16,7 +16,7 @@ import ViewSaved from './ViewSaved.vue'
 const t = useTable()
 const forking = defineModel('forking', { type: Boolean, default: false })
 const changed = computed(() => t.dirty && !t.peek)
-const brief = computed(() => (changed.value ? diff(t.view.query, toSaved(t.state), t.cols).brief.join(' · ') || 'є зміни' : ''))
+const brief = computed(() => (changed.value ? diff(t.view.query, toSaved(t.told), t.cols, t.state.lab).brief.join(' · ') || 'є зміни' : ''))
 const site = computed(() => !t.view.by)
 const busy = ref(false)
 const error = ref('')

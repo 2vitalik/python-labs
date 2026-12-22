@@ -16,7 +16,7 @@ const t = useTable()
 const MOST = 8
 const W = 336
 const SIGN = { add: ['plus', 'додано'], del: ['minus', 'прибрано'], chg: ['arrow', 'змінено'], move: ['sort', 'переставлено'] }
-const d = computed(() => diff(p.s.query, toSaved(t.state), t.cols))
+const d = computed(() => diff(p.s.query, toSaved(t.told), t.cols, t.state.lab))
 const when = computed(() => (Date.now() - Date.parse(p.s.at) < 3600e3 ? ago(p.s.at) : fmtWhen(p.s.at)))
 // under the chip, or over it where the window ends
 const place = computed(() => ({

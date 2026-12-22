@@ -69,7 +69,7 @@ export function createTable() {
     const levels = state.value.sort.map(sortOf).map((s) => ({ col: col(s.id), desc: s.desc })).filter((l) => l.col)
     return levels.length ? [...pool()].sort(sorter(levels)) : pool()
   })
-  const dirty = computed(() => !!view.value && changed(state.value, view.value.query, cols.value))
+  const dirty = computed(() => !!view.value && changed(told.value, view.value.query, cols.value))
   const quietSet = computed(() => new Set(data.value?.prefs.quiet || []))
   const usage = computed(() => {  // in how many live views each column stands
     const n = {}
@@ -92,7 +92,7 @@ export function createTable() {
   const acts = viewActs({ route, router, slug, view, peek, state: told, trail })
   let lit = 0
   const t = reactive({
-    data, cols, byKey, slug, view, peek, state, shown: shownCols, groupCols, where, rows, dirty, trail,
+    data, cols, byKey, slug, view, peek, state, told, shown: shownCols, groupCols, where, rows, dirty, trail,
     filters: computed(() => Object.entries(state.value.filters).map(([id, spec]) => ({ col: col(id), spec })).filter((f) => f.col)),  // the plain ones
     usesLab: computed(() => usesLab(state.value)),
     autoLab: computed(() => usesLab(state.value) && !said.value.lab),  // «ця лаба» is the nearest one, nobody picked it

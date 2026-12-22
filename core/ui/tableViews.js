@@ -93,14 +93,15 @@ function whole(text, kind, bricks) {
   return b ? [idsOf(b), b.slug] : [ids.filter((k) => !isBrick(k)), '']
 }
 
-// the state out of the URL: a URL with `cols` says it all; one without takes the view's query and lays its own over it.
+// the state out of the URL: a URL with `cols` says it all — a sort or a lab it does not name is none, whatever the view
+// keeps; one without takes the view's query and lays its own over it.
 // `where` — the filter (tableWhere.js); `filters` — its plain conditions by column, to read only; `stick` — «Студент»
 // stays at the left edge as the table scrolls; `bricks` — the bricks its names are read by, by slug; `of` — the brick
 // the whole grouping and the whole sort are, by slug: the levels are the brick's, the look keeps its name
 export function readState(query, base = {}, bricks = {}) {
   const own = 'cols' in query
   const where = readWhere(own || hasWhere(query) ? query : base)
-  const pick = (k) => (query[k] !== undefined ? String(query[k]) : base[k])
+  const pick = (k) => (query[k] !== undefined ? String(query[k]) : own ? undefined : base[k])
   const [group, byGroup] = whole(pick('group') ?? 'group', 'group', bricks)
   const [sort, bySort] = whole(pick('sort'), 'sort', bricks)
   return { cols: readCols(own ? query.cols : base.cols), stick: pick('stick') !== '0', group, sort, of: { group: byGroup, sort: bySort },
@@ -124,7 +125,8 @@ export const toSaved = (state) => Object.fromEntries(Object.entries(toQuery(stat
 
 // a query in one spelling, to compare two (tableDiff.js): ids said for «this lab» wherever they are of it — so «Лаба 1» and
 // its copy turned to lab 2 differ by the lab alone. `parts` — the columns as the view names them: { token, ids }, a family
-// with what it opens into now — a brick too; `cols` — all of them opened; `of` — the bricks the grouping and the sort are
+// with what it opens into now — a brick too; `cols` — all of them opened; `of` — the bricks the grouping and the sort are;
+// `rel` — it speaks of «this lab»: only then its `lab` says something, 0 — the nearest one
 export function canon(query, cols) {
   const s = readState({}, query, cols.bricks)
   const byKey = index(cols)
@@ -133,6 +135,6 @@ export function canon(query, cols) {
   const parts = s.cols.map((k) => ({ token: k.includes(':') ? family(k) : say(k), ids: open(k, cols, s.lab).filter((id) => colOf(id, byKey, s.lab)).map(say) }))
   const out = { cols: [...new Set(parts.flatMap((p) => p.ids))], group: s.group.map(say), sort: s.sort.map((x) => (sortOf(x).desc ? '-' : '') + say(sortOf(x).id)),
                 where: { any: s.where.any, rows: s.where.rows.map((r) => r.map((c) => ({ ...c, id: say(c.id) }))) } }
-  return { ...out, parts, of: s.of, stick: s.stick, name: s.cols.includes(NAME),
-           lab: usesLab({ ...out, cols: [...out.cols, ...parts.map((p) => p.token)], bricks: s.bricks }) ? s.lab : 0 }
+  const speaks = usesLab({ ...out, cols: [...out.cols, ...parts.map((p) => p.token)], bricks: s.bricks })
+  return { ...out, parts, of: s.of, stick: s.stick, name: s.cols.includes(NAME), rel: speaks, lab: speaks ? s.lab : 0 }
 }

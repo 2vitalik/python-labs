@@ -43,11 +43,19 @@ eq('saved round trip', V.toSaved(s), { cols: 'bot,lab,lab.before,polls:lab,field
 eq('no groups', V.readState({ group: '-' }, base).group, [])
 eq('default group', V.readState({}, { cols: 'bot' }).group, ['group'])
 eq('url cols say it all', V.readState({ cols: 'bot' }, base).filters, {})
+eq('url cols: a sort, a lab, a stick taken off stay off', [V.readState({ cols: 'bot' }, { ...base, stick: '0' })].map((x) => [x.sort, x.lab, x.stick, x.group]), [[[], 0, true, ['group']]])
+eq('labs named outright', [V.labOf('lab3'), V.labOf('lab3.x'), V.labOf('f.q.2'), V.labOf('lab.x'), V.labOf('f.q.lab'), V.labOf('labour')], ['3', '3', '2', '', '', ''])
+eq('a chip’s word', [V.shortOf({ id: 'lab2.x', lab: 2, short: 'X' }), V.shortOf({ id: 'lab.x', lab: 2, short: 'X' }), V.shortOf({ id: 'lab.x', lab: 2, short: 'X' }, true), V.shortOf({ id: 'bot', short: '🤖' }, true)],
+  ['X Л2', 'X', 'X Л2', '🤖'])
 eq('lab kept out without rel', V.toQuery(V.readState({}, { cols: 'bot,lab1', lab: '2' }), 'x').lab, undefined)
 eq('unchanged', D.changed(s, base, cols), false)
 eq('family vs explicit — same', D.changed({ ...s, cols: ['name', 'bot', 'lab', 'lab.before', 'poll.a', 'f.q.lab'] }, base, cols), false)
 eq('explicit lab — same', D.changed({ ...s, cols: ['name', 'bot', 'lab2', 'lab2.before', 'poll.a', 'f.q.2'] }, base, cols), false)
 eq('changed sort', D.changed({ ...s, sort: ['bot'] }, base, cols), true)
+const free = { ...base, lab: undefined }  // «this lab» left to the nearest one
+eq('the nearest lab picked is a change', [D.changed({ ...s, lab: 0 }, free, cols), D.changed({ ...s, lab: 2 }, free, cols), D.diff(free, base, cols, 2).brief, D.diff(base, free, cols, 2).brief],
+  [false, true, ['лаба найближча → 2'], ['лаба 2 → найближча']])
+eq('no «this lab» — a lab says nothing', D.diff({ cols: 'bot' }, { cols: 'bot', lab: '2' }, cols).same, true)
 eq('changed lab', D.changed({ ...s, lab: 1 }, base, cols), true)
 
 // filters
@@ -92,6 +100,8 @@ eq('name in words', [D.describe({ ...base, cols: `-name,${base.cols}` }, cols)[1
   ['5 колонок без «Студента»', ['−1 колонка', '«Студент» не прилипає']])
 
 // the filter with «або» and «не» (T460 §3): plain conditions stay f.<id>, anything more goes in `w`
+eq('an answer the column itself wears is said in words', T.filterText({ ...c('lab1'), icon: '❌' }, 'ok,miss'), '✅ не вклався')
+eq('a column this site has nothing for adds up to nothing', [T.facets({ ...c('commits'), off: 'порожня' }, [row]), T.facets(c('commits'), [row]).length], [[], 1])
 const W = await import(u('tableWhere.js'))
 const found = (w) => ({ ...w, rows: w.rows.map((r) => r.map((x) => ({ ...x, col: c(x.id) }))) })
 const who = (w, skip) => rows.filter((r) => W.passesWhere(found(w), r, skip)).map((r) => r.name).join('')
@@ -100,8 +110,6 @@ const plain = W.readWhere({ 'f.bot': '1', 'f.commits': '5-' })
 eq('plain read', sig(plain), [false, [['bot=1'], ['commits=5-']]])
 eq('plain written as it was', W.writeWhere(plain), { 'f.bot': '1', 'f.commits': '5-' })
 eq('plain passes', who(plain), 'В')
-eq('an answer the column itself wears is said in words', T.filterText({ ...c('lab1'), icon: '❌' }, 'ok,miss'), '✅ не вклався')
-eq('a column this site has nothing for adds up to nothing', [T.facets({ ...c('commits'), off: 'порожня' }, [row]), T.facets(c('commits'), [row]).length], [[], 1])
 const mix = W.readWhere({ w: 'bot=0|commits=-2;group==25-1' })  // (no bot or few commits) and the group
 eq('or inside and', [sig(mix), who(mix)], [[false, [['bot=0', 'commits=-2'], ['group==25-1']]], 'АГ'])
 eq('written in w', [W.writeWhere(mix), V.toSaved({ ...s, where: mix })['f.bot'], V.toSaved({ ...s, where: mix }).w], [{ w: 'bot=0|commits=-2;group==25-1' }, undefined, 'bot=0|commits=-2;group==25-1'])
