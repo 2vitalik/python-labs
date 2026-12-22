@@ -18,7 +18,7 @@ db = MongoClient()[DB]
 from fastapi.testclient import TestClient  # noqa: E402
 
 import main  # noqa: E402
-from core import table_catalog, views_seed  # noqa: E402
+from core import table_catalog, views_make, views_seed  # noqa: E402
 from core.config import settings  # noqa: E402
 
 ADMIN, VASYA = "admin@nure.ua", "vasya@nure.ua"
@@ -166,6 +166,32 @@ with TestClient(main.app) as c:
     check("order: the named ones first", [v["slug"] for v in r["views"]][:2] == ["borzhnyky", "all"], [v["slug"] for v in r["views"]])
     check("deleted for good with all 12 versions; not a site's view", c.delete("/api/views/borzhnyky").json() == {"ok": True} and vers("borzhnyky") == []
           and pref("table.seeds_gone") == ["lab5"] and c.delete("/api/views/borzhnyky").status_code == 404)
+
+    # what a broken delete left under a slug does not stand in the way of a new view with it (T481)
+    db.view_versions.insert_many([{"view": "syrota", "n": n, "title": "Сирота", "emoji": "", "query": {"cols": "fio"}, "name": "", "note": "", "star": False,
+                                   "by": ADMIN, "at": now} for n in (1, 2)])
+    db.view_steps.insert_one({"by": ADMIN, "view": "syrota", "n": 7, "prev": 0, "kind": "change", "text": "", "query": {}, "clean": False, "at": now, "on": now})
+    r = c.post("/api/views", json={"title": "Сирота", "query": {"cols": "seen"}, "note": "нова"})
+    check("a view over orphans → 200, one version of its own, no steps", r.status_code == 200 and r.json()["slug"] == "syrota" and r.json()["version"] == 1
+          and [(v["n"], v["query"], v["note"]) for v in vers("syrota")] == [(1, {"cols": "seen"}, "нова")] and not db.view_steps.count_documents({"view": "syrota"}), r.text)
+    find, stale = views_make.View.find_all, iter([1])  # a parallel request took the slug between the look and the insert
+    def raced(*a, **k):  # noqa: E306
+        if next(stale, None):
+            db.views.insert_one({"slug": "honka", "title": "Гонка", "query": {}, "version": 1, "order": 99, "by": ADMIN, "created_at": now})
+            return views_make.View.find(views_make.View.slug == "нема")
+        return find(*a, **k)
+    views_make.View.find_all = raced
+    r = c.post("/api/views", json={"title": "Гонка", "query": {"cols": "fio"}})
+    views_make.View.find_all = find
+    check("two made at once → the next free slug, not a 500", r.status_code == 200 and r.json()["slug"] == "honka-2", r.text)
+    drop, views_make.record_delete = views_make.record_delete, None  # the delete breaks at its last write
+    try:
+        c.delete("/api/views/syrota")
+    except TypeError:
+        pass
+    views_make.record_delete = drop
+    check("a delete cut short leaves the view; asked again — gone, nothing left under it", db.views.count_documents({"slug": "syrota"}) == 1
+          and c.delete("/api/views/syrota").json() == {"ok": True} and not db.views.count_documents({"slug": "syrota"}) and vers("syrota") == [])
 
     settings.fake_user_email = VASYA
     c.get("/api/auth/dev-login", follow_redirects=False)
