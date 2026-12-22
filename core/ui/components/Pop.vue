@@ -6,7 +6,8 @@ import Icon from './Icon.vue'
 // a floating panel at its trigger: it opens over the page, so nothing around shifts; Esc or a click outside closes it.
 // It hangs under the trigger, or over it where the window ends. A panel with long lists takes `--pop-room` for its height —
 // what the window has under the trigger — and stays clear of it, so a second click there shuts it (T481). One that fits
-// neither way slides up over its trigger as far as the window asks — never under the shelf at the top (T344) — with its own ✕
+// neither way slides up over its trigger as far as the window asks — never under the shelf at the top (T344) — with its own ✕;
+// so does one that has grown past the window while open; shrunk again, it hangs under
 // <Pop v-model="open"><template #trigger="{ toggle }">…</template> panel content </Pop>
 const open = defineModel({ type: Boolean, default: false })
 defineProps({ width: { type: String, default: '22rem' }, block: Boolean })
@@ -44,13 +45,17 @@ async function fit() {
   if (slid) lift.value = `0 -${Math.round(Math.max(0, Math.min(over + CROSS, r.top - shelf)))}px`
   if (under < LEAST || at.top < shelf) addEventListener('scrollend', fit, { once: true })  // its owner may be bringing the trigger into sight
 }
+const past = () => panel.value.getBoundingClientRect().bottom > innerHeight && root.value.getBoundingClientRect().bottom < innerHeight
+const grown = new ResizeObserver(() => panel.value && (side.value.slid || past()) && fit())
 watch(open, async (on) => {
   listen(on)
+  grown.disconnect()
   if (!on) return removeEventListener('scrollend', fit)
   await nextTick()
-  fit()
+  await fit()
+  if (panel.value) grown.observe(panel.value)
 }, { immediate: true })  // a panel may be born open
-onBeforeUnmount(() => { listen(false); removeEventListener('scrollend', fit) })
+onBeforeUnmount(() => { listen(false); grown.disconnect(); removeEventListener('scrollend', fit) })
 </script>
 
 <template>
