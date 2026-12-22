@@ -11,7 +11,6 @@ export const optionLabel = (o) => [o.emoji, o.text].filter(Boolean).join(' ')
 export const numberOf = (v) => (hasValue(v) && !Number.isNaN(Number(v)) ? Number(v) : null)
 export const yes = (col) => col.type === 'bool' || col.type === 'link'  // a cell says yes or nothing
 export const picks = (col) => PICK.includes(col.type)
-export const groupable = (col) => col.key === 'group' || yes(col) || picks(col) || col.type === 'date'  // rows may gather by it
 const p2 = (n) => String(n).padStart(2, '0')
 export const dayMonth = (iso) => { const d = new Date(iso); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}` }  // «27.11»
 export const fullDate = (v) => fmtWhen(v, String(v).length <= 10)  // a bare day has no hour to show
@@ -48,8 +47,8 @@ export function view(col, row) {
 // a checkmark, an answer's id); a number sums and a text counts into a chip without an id. `sum: false` on a number
 // column — its sum says nothing (hours late): the filled cells are counted. `word` — the chip is a word, not an emoji.
 // A column this site has nothing for (`off`) adds up to nothing, not to a zero
-  if (col.off) return []
 export function facets(col, rows) {
+  if (col.off) return []
   const vs = rows.map((r) => col.get(r))
   if (col.type === 'number' && col.sum !== false) return [{ id: '', text: 'Σ', n: Math.round(vs.reduce((s, v) => s + (numberOf(v) || 0), 0) * 10) / 10 }]
   if (yes(col)) return [{ id: '1', text: col.mark || '✅', n: vs.filter(hasValue).length }]

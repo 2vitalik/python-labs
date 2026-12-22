@@ -2,7 +2,6 @@
 by Telegram id at reading (T150), so votes cast before the bot was linked count as theirs."""
 from collections import defaultdict
 
-from core.models.history import stamp
 from core.models.poll import Poll
 from core.models.poll_send import PollSend
 from core.models.user import Status, User

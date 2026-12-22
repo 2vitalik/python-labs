@@ -13,6 +13,9 @@ from ai import schema  # noqa: E402
 from ai.schema import S, arr, enum, obj  # noqa: E402
 from ai.source import Source  # noqa: E402
 from core import ai_client as client  # noqa: E402
+from core.config import settings  # noqa: E402
+
+settings.anthropic_api_key = "x"  # the client is made with a key; no call leaves this file
 
 BIG = [f"w{i}" for i in range(20)]
 SCH = obj(field=obj(size=S, wrap=enum(["", "on"]), control=arr(enum(["direct", "mouse"]))),

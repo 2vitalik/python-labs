@@ -9,6 +9,7 @@ from fastapi import HTTPException
 import options
 from ai import eta
 from ai.counts import spent, used
+from core.ai_spend import over
 from core.config import settings
 from core.models.user import Status, User
 
@@ -27,7 +28,7 @@ async def why(user: User) -> str:
         return "soon" if settings.ai_describe == "soon" else "off"
     if not settings.anthropic_api_key:
         return "nokey"
-    return "budget" if await spent() >= settings.ai_budget_usd else ""
+    return "budget" if over(await spent()) else ""
 
 
 async def state(user: User) -> dict:

@@ -3,7 +3,7 @@ import re
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from core.deps import active_user, admin_user, lister
+from core.deps import admin_user, lister
 from core.models.history import record, record_new
 from core.models.user import Status, User
 from core.routes.profile import ProfileIn, clean
