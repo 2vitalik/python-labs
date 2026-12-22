@@ -4,7 +4,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { BRICK } from '../bricks.js'
 import { condText, manyLabs } from '../condWords.js'
 import { useTable } from '../tableCtx.js'
-import { shortOf, sortOf } from '../tableViews.js'
+import { gone, shortOf, sortOf } from '../tableViews.js'
 import { whereText } from '../tableWhere.js'
 import Icon from './Icon.vue'
 import SetupCols from './SetupCols.vue'
@@ -31,7 +31,9 @@ const filterWords = computed(() => {
   const several = manyLabs(t.where.rows.flat().map((c) => c.col))
   return cut(whereText(t.where, (c) => condText(c, several)), 40)
 })
-const groupWords = computed(() => t.groupCols.map((c) => shortOf(c, manyLabs(t.groupCols))).join(' › '))
+// what is left of a grouping or a sort by a column that is no more: said while no level of it holds
+const lost = (kind) => (t.lost[kind].length ? `${gone(sortOf(t.lost[kind][0]).id)} (не діє)` : '')
+const groupWords = computed(() => t.groupCols.map((c) => shortOf(c, manyLabs(t.groupCols))).join(' › ') || lost('group'))
 const sorts = computed(() => t.state.sort.map(sortOf).map((s) => ({ ...s, col: t.col(s.id) })).filter((s) => s.col))
 const titleOf = (slug) => t.brick(slug)?.title || slug
 const tiedCols = computed(() => t.tied.cols.map(titleOf).join(', '))
@@ -61,14 +63,15 @@ const titles = computed(() => ({
       <template #value><span v-if="conds > 1" class="setup-n">{{ conds }}</span>{{ filterWords }}</template>
       <SetupFilters />
     </SetupItem>
-    <SetupItem name="groups" :rem="28" icon="layers" word="Групи" :set="!!t.groupCols.length || !!t.tied.group" :lit="t.ui.lit === 'groups'" :title="titles.groups"
+    <SetupItem name="groups" :rem="28" icon="layers" word="Групи" :set="!!groupWords || !!t.tied.group" :lit="t.ui.lit === 'groups'" :title="titles.groups"
                clear="Зняти групи — усі одним списком" @clear="t.set({ group: [] })">
       <template #value><template v-if="t.tied.group">{{ BRICK }} {{ titleOf(t.tied.group) }}</template>
         <template v-else>{{ groupWords }}</template></template>
       <SetupGroups />
     </SetupItem>
-    <SetupItem name="sort" :rem="28" icon="sort" word="Сортування" :set="!!sorts.length || !!t.tied.sort" :title="titles.sort" clear="Зняти сортування" @clear="t.set({ sort: [] })">
+    <SetupItem name="sort" :rem="28" icon="sort" word="Сортування" :set="!!sorts.length || !!t.tied.sort || !!lost('sort')" :title="titles.sort" clear="Зняти сортування" @clear="t.set({ sort: [] })">
       <template #value><template v-if="t.tied.sort">{{ BRICK }} {{ titleOf(t.tied.sort) }}</template>
+        <template v-else-if="!sorts.length">{{ lost('sort') }}</template>
         <template v-else><template v-for="(s, i) in sorts" :key="s.id">{{ i ? ' · ' : '' }}{{ shortOf(s.col, manyLabs(sorts.map((x) => x.col))) }} <Icon :name="s.desc ? 'down' : 'up'" /></template></template></template>
       <SetupSort />
     </SetupItem>

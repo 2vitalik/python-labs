@@ -53,6 +53,7 @@ export function createTable() {
   const col = (id) => colOf(id, byKey.value, state.value.lab)
   const shownCols = computed(() => shown(state.value, cols.value))
   const groupCols = computed(() => state.value.group.map(col).filter(Boolean))
+  const lost = computed(() => ({ group: state.value.group.filter((id) => !col(id)), sort: state.value.sort.filter((s) => !col(sortOf(s).id)) }))  // the levels whose column is no more
   // the filter with its columns found; a condition whose column is gone keeps its place and counts for nothing; one that
   // names a brick comes with the brick and its filter found the same way (`in`)
   const found = (w, deep) => ({ any: w.any, rows: w.rows.map((r) => r.map((c) => {
@@ -100,7 +101,7 @@ export function createTable() {
   const acts = viewActs({ route, router, slug, view, peek, state: told, trail })
   let lit = 0
   const t = reactive({
-    data, cols, byKey, slug, view, peek, state, told, shown: shownCols, groupCols, where, rows, dirty, trail,
+    data, cols, byKey, slug, view, peek, state, told, shown: shownCols, groupCols, lost, where, rows, dirty, trail,
     filters: computed(() => Object.entries(state.value.filters).map(([id, spec]) => ({ col: col(id), spec })).filter((f) => f.col)),  // the plain ones
     usesLab: computed(() => usesLab(state.value)),
     autoLab: computed(() => usesLab(state.value) && !said.value.lab),  // «ця лаба» is the nearest one, nobody picked it

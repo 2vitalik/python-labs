@@ -10,6 +10,7 @@ import BrickTies from './BrickTies.vue'
 import ColPick from './ColPick.vue'
 import Icon from './Icon.vue'
 import Reveal from './Reveal.vue'
+import SetupLost from './SetupLost.vue'
 import SetupName from './SetupName.vue'
 import SetupRow from './SetupRow.vue'
 
@@ -37,6 +38,7 @@ function add(col) {
       <button type="button" class="lv-dir" :title="l.desc ? 'Від більшого до меншого — клік: навпаки' : 'Від меншого до більшого — клік: навпаки'" @click="turn(l)">
         <Icon :name="l.desc ? 'down' : 'up'" />{{ l.desc ? 'спадання' : 'зростання' }}</button>
     </SetupRow>
+    <SetupLost kind="sort" />
     <div v-if="!levels.length" class="small text-secondary">Як у списку: за групою й прізвищем</div>
     <button type="button" class="btn btn-sm btn-add py-0 mt-2" :class="{ active: adding }" :aria-expanded="adding" @click="adding = !adding"><Icon name="plus" /> ще за…</button>
     <Reveal :show="adding"><ColPick class="mt-2" :skip="levels.map((s) => s.id)" @pick="add" /></Reveal>

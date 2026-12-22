@@ -24,7 +24,7 @@ const bands = computed(() => t.shown.reduce((out, c) => {
   else out.push({ name: c.group, span: 1, who: c.key === NAME })
   return out
 }, []))
-const levels = computed(() => t.state.sort.map(sortOf))
+const levels = computed(() => t.state.sort.map(sortOf).filter((l) => t.col(l.id)))
 const marks = computed(() => Object.fromEntries(t.shown.map((c) => {
   const n = levels.value.findIndex((l) => l.id === c.id)
   const m = { sort: n < 0 ? '' : levels.value[n].desc ? 'down' : 'up', level: levels.value.length > 1 ? n + 1 : 0,

@@ -9,6 +9,7 @@ import BrickTies from './BrickTies.vue'
 import ColPick from './ColPick.vue'
 import Icon from './Icon.vue'
 import Reveal from './Reveal.vue'
+import SetupLost from './SetupLost.vue'
 import SetupName from './SetupName.vue'
 import SetupRow from './SetupRow.vue'
 
@@ -33,6 +34,7 @@ function add(col) {
     <SetupRow v-for="(c, i) in t.groupCols" :key="c.id" v-bind="drag.item(i)" off="Прибрати рівень" @off="t.set({ group: ids().filter((x) => x !== c.id) })">
       <span class="lv-n">{{ i + 1 }}</span><SetupName :col="c" />
     </SetupRow>
+    <SetupLost kind="group" />
     <div v-if="!t.groupCols.length" class="small text-secondary">Без груп — усі одним списком</div>
     <div class="d-flex align-items-center gap-2 mt-2">
       <button type="button" class="btn btn-sm btn-add py-0" :class="{ active: adding }" :aria-expanded="adding" @click="adding = !adding"><Icon name="plus" /> рівень</button>
