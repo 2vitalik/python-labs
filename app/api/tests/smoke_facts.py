@@ -79,6 +79,8 @@ student("missed"); turn("missed", DAY(-3))
 student("again", plan="async"); turn("again", DAY(-3)); turn("again", DAY(1))  # missed a day, signed up anew
 student("gone", plan="async"); turn("gone", DAY(-2))  # missed and did not come back: the plan says
 student("left"); turn("left", DAY(-5), defense("left", "online", 5))  # the turn whose defense ended has left the queue
+student("done"), defense("done", "online", 8); turn("done", DAY(-3))  # defended, yet a turn of a later day still stands
+student("more"), defense("more", "online", 8); turn("more", DAY(2))  # defended and signed up for one more
 student("pa", plan="async"), student("pd", plan="demo"), student("po", plan="online")
 # «загубився»
 student("ghost", seen=None, github="", game=False)
@@ -120,6 +122,8 @@ with TestClient(main.app) as c:
     check("a day ahead wins over a day missed", rows["again"]["queue"]["day"] == DAY(1) and rows["again"]["queue"]["state"] == "waits" and w("again") == ("online", False, "queue"))
     check("a missed day is no plan: the plan says", w("gone") == ("record", False, "plan") and w("missed") == ("none", False, ""))
     check("a turn whose defense ended is gone; the fact stays", rows["left"]["queue"] is None and k("left") == ("online", 1))
+    check("a day missed after a defense held is no debt; a day ahead stays", rows["done"]["queue"] is None and k("done") == ("online", 1)
+          and rows["more"]["queue"]["state"] == "waits", (rows["done"]["queue"], rows["more"]["queue"]))
     check("plans: async → record, demo → none, online → online", (w("pa"), w("pd"), w("po")) ==
           (("record", False, "plan"), ("none", False, "plan"), ("online", False, "plan")))
     check("no plan, no fact — none from nowhere", w("stale") == ("none", False, ""))

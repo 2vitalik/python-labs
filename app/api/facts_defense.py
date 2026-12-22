@@ -25,7 +25,8 @@ def facts(ended: list[Defense], videos: list[Video], turn: dict | None, plan: st
            else {"word": "online", "fact": False, "from": "queue"} if turn and turn["state"] != "missed"  # a day missed: the plan says
            else {"word": PLAN[plan], "fact": False, "from": "plan"} if plan in PLAN
            else {"word": "none", "fact": False, "from": ""})
-    return {"def": {"kind": kind, "at": when(at), "n": len(ended) - tapes + max(tapes, len(videos))}, "queue": turn, "way": way}
+    owed = turn if not (held and turn and turn["state"] == "missed") else None  # a day missed is a debt only while no defense is held
+    return {"def": {"kind": kind, "at": when(at), "n": len(ended) - tapes + max(tapes, len(videos))}, "queue": owed, "way": way}
 
 
 async def queued(emails: list[str]) -> dict[str, dict]:
