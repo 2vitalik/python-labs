@@ -4,6 +4,7 @@ import { onBeforeUnmount, onMounted, onUpdated, ref, watch } from 'vue'
 // the row of the tabs when they do not fit (T460): it scrolls sideways, an edge fades where more tabs hide behind it, and
 // the tab open (`.on`) is kept in sight — `at` names it, a new one is brought in
 const p = defineProps({ at: { type: String, default: '' } })
+const FADE = 44  // px: the tab open stands clear of the edge that fades (2.5rem)
 const strip = ref()
 const more = ref({ l: false, r: false })
 function edges() {
@@ -17,13 +18,16 @@ function reveal() {
   const s = strip.value
   const el = s?.querySelector('.on')
   if (!el) return edges()
-  if (el.offsetLeft < s.scrollLeft) s.scrollLeft = el.offsetLeft - 24
-  else if (el.offsetLeft + el.offsetWidth > s.scrollLeft + s.clientWidth) s.scrollLeft = el.offsetLeft + el.offsetWidth - s.clientWidth + 24
+  const clear = Math.min(FADE, Math.max(0, (s.clientWidth - el.offsetWidth) / 2))  // a phone's row: the tab in its middle
+  const left = el.offsetLeft - clear
+  const right = el.offsetLeft + el.offsetWidth + clear - s.clientWidth
+  if (s.scrollLeft > left) s.scrollLeft = left
+  else if (s.scrollLeft < right) s.scrollLeft = right
   edges()
 }
 let sized
 onMounted(() => {
-  sized = new ResizeObserver(edges)
+  sized = new ResizeObserver(reveal)  // the row narrows as its neighbours come (✨ asks the server first)
   sized.observe(strip.value)
   reveal()
 })

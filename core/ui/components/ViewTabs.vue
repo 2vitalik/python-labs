@@ -14,8 +14,8 @@ import ViewTabStrip from './ViewTabStrip.vue'
 
 // the tabs of the views (T315 §2.1): the pinned ones in their order, dragged to a new one; the view open, when it is not on
 // the tabs, stands last in a dashed frame. A dot — a change waits unsaved. Too many — the row scrolls, it does not wrap.
-// The mouse held on a tab brings the view's card under it; it stays while the mouse is on the tab or the card, and half a
-// second after — a card that runs from under the cursor annoys. At the start: the side panel of all the views (T460 §6);
+// The mouse held on a tab brings the view's card under it, to read only: the mouse goes through it, and off the tab it is
+// gone — it lies over the setup line, where the way down from a tab leads (T481). At the start: the side panel of all the views (T460 §6);
 // at the end: a new view, the library of all of them
 const t = useTable()
 const pinned = computed(() => liveViews().filter((v) => v.pinned).sort((a, b) => a.order - b.order))
@@ -46,9 +46,8 @@ function enter(v, e) {
 }
 function leave() {
   clearTimeout(showing)
-  hiding = setTimeout(() => (card.value = null), 500)
+  hiding = setTimeout(() => (card.value = null), 80)  // on to the next tab — the card moves over, without a blink
 }
-const stay = () => clearTimeout(hiding)
 function hide() {
   clearTimeout(showing)
   clearTimeout(hiding)
@@ -79,7 +78,7 @@ onBeforeUnmount(hide)
     </div>
     <span v-if="error" class="small text-danger">{{ error }}</span>
     <Transition name="vcard">
-      <ViewCard v-if="card" :view="card.view" class="card-at" :style="{ left: `clamp(0px, ${card.x}px, calc(100% - 20rem))` }" @mouseenter="stay" @mouseleave="leave" />
+      <ViewCard v-if="card" :view="card.view" class="card-at" :style="{ left: `clamp(0px, ${card.x}px, calc(100% - 20rem))` }" />
     </Transition>
   </div>
 </template>
@@ -96,7 +95,7 @@ onBeforeUnmount(hide)
 .dot { width: .45rem; height: .45rem; flex-shrink: 0; border-radius: 50%; background: var(--act-edit); }
 .all { display: inline-flex; align-items: center; gap: .3rem; padding: 0 .4rem; color: var(--bs-secondary-color); font-size: .8rem; text-decoration: none; white-space: nowrap; }
 .all:hover { color: var(--bs-body-color); }
-.card-at { position: absolute; z-index: 35; top: calc(100% + 2px); }
+.card-at { position: absolute; z-index: 35; top: calc(100% + 2px); pointer-events: none; }
 .vcard-enter-active, .vcard-leave-active { transition: opacity .15s ease, transform .15s ease; }
 .vcard-enter-from, .vcard-leave-to { opacity: 0; transform: translateY(-.25rem); }
 @media (prefers-reduced-motion: reduce) { .vcard-enter-active, .vcard-leave-active { transition: none; } }
