@@ -10,6 +10,7 @@ from core.views_seed import ensure_seeds
 
 AMEND = timedelta(minutes=15)  # the same person's saves within it rewrite their last version (T315 §7)
 FOLDERS, QUIET = "table.folders", "table.quiet"
+LAST = "table.last:"  # + the email — the view the person had open last: a bare /table opens it (T481)
 
 
 async def ensure_version(v: View) -> View:
@@ -61,6 +62,14 @@ async def save_version(v: View, actor: str, note: str = ""):
 
 async def prefs() -> dict:
     return {"quiet": await get_pref(QUIET, []), "folders": await get_pref(FOLDERS, [])}
+
+
+async def last_view(email: str) -> str:
+    return await get_pref(LAST + email, "")
+
+
+async def remember(email: str, slug: str):
+    await set_pref(LAST + email, slug)
 
 
 async def add_folder(name: str):

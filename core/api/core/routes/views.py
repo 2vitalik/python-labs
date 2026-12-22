@@ -10,7 +10,7 @@ from core.models.history import record, record_delete, record_new
 from core.models.user import User
 from core.models.view import View, ViewStep, ViewVersion
 from core.table_catalog import check
-from core.views import add_folder, all_views, get_view, save_version
+from core.views import add_folder, all_views, get_view, remember, save_version
 from core.views_in import ViewIn, clean, clean_note
 from core.views_seed import ensure_seeds, forget_seed
 
@@ -83,6 +83,7 @@ async def delete_view(slug: str, user: User = Depends(editor_user)):
 
 
 @router.post("/{slug}/seen")
+        await remember(user.email, slug)
 async def seen_view(slug: str, request: Request, user: User = Depends(editor_user)):
     """The use count (T315 §9), no history. The body is read by hand: navigator.sendBeacon sends JSON as text/plain."""
     try:

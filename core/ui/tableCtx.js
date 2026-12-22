@@ -1,4 +1,4 @@
-import { computed, inject, provide, reactive } from 'vue'
+import { computed, inject, onBeforeUnmount, provide, reactive, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
 import { brickAt, whereOf } from './bricks.js'
@@ -14,7 +14,7 @@ import { sorter } from './tableOrder.js'
 import { viewActs } from './tableSave.js'
 import { NAME, colOf, index, readState, rel, shown, sortOf, toQuery, toSaved, usesLab } from './tableViews.js'
 import { fromPlain, passesWhere } from './tableWhere.js'
-import { liveViews, load, setQuiet, store, versionsOf, viewOf } from './viewStore.js'
+import { homeView, liveViews, load, setQuiet, store, versionsOf, viewOf } from './viewStore.js'
 import { useTrail } from './viewTrail.js'
 
 // everything the parts of /table share (T315 §12.4, T460 §7): the page makes it once — createTable() — and each part takes
@@ -33,9 +33,10 @@ export function createTable() {
   const data = computed(() => store.data)
   const cols = computed(() => (data.value ? allColumns(data.value) : []))
   const byKey = computed(() => index(cols.value))
-  const slug = computed(() => String(route.query.view || liveViews()[0]?.slug || 'all'))
+  const slug = computed(() => String(route.query.view || homeView()?.slug || 'all'))
   const view = computed(() => viewOf(slug.value))
   const peek = computed(() => (route.query.v ? versionsOf(slug.value).find((x) => x.n === Number(route.query.v)) : null))  // a past version looked at
+  watch(() => view.value?.slug, (s) => s && (store.last = s), { immediate: true })
   const fill = (s) => ({ ...s, lab: s.lab || (data.value ? nearestLab(data.value.labs) : 1) })
   // a bare ?view=… opens the view where the person left it: the look of their last step, while it is not the saved one
   const left = computed(() => store.drafts[slug.value])

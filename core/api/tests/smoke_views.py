@@ -53,6 +53,7 @@ with TestClient(main.app) as c:
     t = c.get("/api/table").json()
     views = {v["slug"]: v for v in t["views"]}
     check("the site's own views made, first in order, then the old one", [v["slug"] for v in t["views"]] == [*SEEDS, "old"], list(views))
+    check("nobody opened a view yet: no last one", t["last"] == "", t["last"])
     check("prefs ride in the table", t["prefs"] == {"quiet": [], "folders": []}, t["prefs"])
     a, l2 = views["all"], views["lab2"]
     seed = {s["slug"]: s for s in views_seed.seeds(views_seed.course_labs())}  # the site may replace the columns, so they come from there
@@ -140,6 +141,8 @@ with TestClient(main.app) as c:
     after = db.views.find_one({"slug": "borzhnyky"})
     check("count: opened, used (text/plain body), seconds capped at an hour", after["opens"] == 1 and after["uses"] == 1 and after["seconds"] == 3600
           and after["opened_at"] and after["used_at"], after)
+    check("opened → the last one of that person, not of another", c.get("/api/table").json()["last"] == "borzhnyky"
+          and c.get("/api/table", headers=AGENT).json()["last"] == "")
     check("count: no history, no updated_at", hist() == h0 and after["updated_at"] == before["updated_at"])
     check("count: not JSON → 422, unknown view → 404", c.post("/api/views/borzhnyky/seen", content="nope", headers={"Content-Type": "text/plain"}).status_code == 422
           and c.post("/api/views/nope/seen", json={}).status_code == 404)

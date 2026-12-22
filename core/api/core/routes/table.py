@@ -7,7 +7,7 @@ from core.models.pref import set_pref
 from core.models.user import User
 from core.table import table
 from core.table_catalog import catalog
-from core.views import QUIET, prefs
+from core.views import QUIET, last_view, prefs
 
 router = APIRouter(prefix="/api/table")
 
@@ -18,7 +18,7 @@ class PrefsIn(BaseModel):
 
 @router.get("")
 async def get_table(test: bool = False, user: User = Depends(editor_user)):
-    return await table(test)
+    return await table(test) | {"last": await last_view(user.email)}
 
 
 @router.get("/catalog")

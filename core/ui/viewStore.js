@@ -6,8 +6,9 @@ import { dropLocal, localDrafts } from './viewDrafts.js'
 
 // what /table and its library of views share (T315 §7–§8): the table's payload — rows, columns' sources, views, the teacher's
 // prefs — read once; every change of a view goes to the API and its answer comes back into the list. `drafts` — by view,
-// the person's last step where its look is not the saved one; `recent` — their latest looks over all views (T460 §5)
-export const store = reactive({ data: null, error: '', versions: null, drafts: {}, recent: [] })
+// the person's last step where its look is not the saved one; `recent` — their latest looks over all views (T460 §5);
+// `last` — the view they have open, or had last on this page
+export const store = reactive({ data: null, error: '', versions: null, drafts: {}, recent: [], last: '' })
 export const DRAFTS = 'Чернетки'  // the folder new views and copies fall into when their source has none (T460 §6)
 export const TESTS = 'table-test'  // remembered by the browser: '1' — the invented students stand among the rows (T470 §5)
 
@@ -32,6 +33,12 @@ async function handOver() {
 }
 export const viewOf = (slug) => store.data?.views.find((v) => v.slug === slug)
 export const liveViews = () => (store.data?.views || []).filter((v) => !v.archived_at)
+// what a bare /table opens: the view this person had open last — on this page, else as the server remembers it — else the first tab
+export function homeView() {
+  const live = liveViews()
+  const at = (slug) => live.find((v) => v.slug === slug)
+  return at(store.last) || at(store.data?.last) || live.filter((v) => v.pinned).sort((a, b) => a.order - b.order)[0] || live[0]
+}
 function put(v) {
   const i = store.data.views.findIndex((x) => x.slug === v.slug)
   if (i < 0) store.data.views.push(v)

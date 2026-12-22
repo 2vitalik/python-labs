@@ -5,7 +5,8 @@ from pymongo import IndexModel
 
 
 class Pref(Document):
-    """The teacher's setting for the whole site (T315): `table.quiet`, `table.folders`, `table.seeds_gone`."""
+    """The teacher's setting for the whole site (T315): `table.quiet`, `table.folders`, `table.seeds_gone`; `table.last:<email>` — one
+    person's own."""
     key: str
     value: Any = None
 

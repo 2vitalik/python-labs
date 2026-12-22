@@ -12,7 +12,7 @@ import ViewTabs from '../components/ViewTabs.vue'
 import ViewTrail from '../components/ViewTrail.vue'
 import { createTable } from '../tableCtx.js'
 import { useTitle } from '../title.js'
-import { liveViews, load, store } from '../viewStore.js'
+import { homeView, load, store } from '../viewStore.js'
 import { useViewWork } from '../viewWork.js'
 
 // the table of students (T240, T315, T460): one page, many views. The state lives in the URL, tableCtx.js reads it for every
@@ -42,7 +42,7 @@ onMounted(load)
           <TableGrid />
         </div>
         <p v-else class="text-secondary tpage-main">Виду «{{ t.slug }}» нема.
-          <RouterLink v-if="liveViews().length" :to="{ query: { view: liveViews()[0].slug } }">Відкрити «{{ liveViews()[0].title }}»</RouterLink>
+          <RouterLink v-if="homeView()" :to="{ query: { view: homeView().slug } }">Відкрити «{{ homeView().title }}»</RouterLink>
         </p>
       </div>
       <ViewNotice />
