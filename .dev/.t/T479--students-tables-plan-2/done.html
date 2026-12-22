@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звід: що зроблено #479 рев’ю</title>
+<meta name="claude:search" content="Що зроблено з плану T453 про дані студентів і «Звід»: вісім сесій із десяти, перевірка 22.12.2026, знайдені вади.">
+<style>
+/* the review series look (T451, T453): warm paper, orange accent, one column */
+:root{color-scheme:light;
+ --bg:#f6f4f1;--sf:#fff;--sf2:#faf8f5;--ink:#1c2024;--mu:#5a6068;--ln:#e3ded6;--gr:#d3cdc4;--code:#f1eee9;
+ --ac:#c94f18;--as:#fbe8dd;--ok:#1d7448;--os:#e2f2e8;--warn:#96580a;--ws:#f9eedb;--bad:#b3302a;--bs:#f9e3e1;
+ --info:#2d5aa6;--is:#e6edf8;--add:#6a3fc2;--ads:#f0eafb;--ast:#0b7a75;--asts:#dcf2f0;
+ --on:#fff;--flash:#ffe97a;--shade:rgba(28,32,36,.18);
+ --fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.page{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3,h4,h5{font-family:var(--fh);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 8px}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:12px/1.55 var(--fm);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note,.quiet{color:var(--mu);font-size:.84rem}
+.q{color:var(--mu)}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer}
+[hidden]{display:none!important}
+
+/* icons, chips, buttons */
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
+.ic.fill{fill:currentColor}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 12.5px/1.55 var(--fh);border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip .ic{width:12px;height:12px}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.bad{background:var(--bs);color:var(--bad)}
+.chip.info{background:var(--is);color:var(--info)}
+.chip.no{background:none;color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 .84rem/1.2 var(--fh);border-radius:8px;padding:6px 11px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gr)}
+.btn.copy{color:var(--info);border-color:var(--info)}
+.btn.copy .i2{display:none}
+.btn.done{color:var(--ok);border-color:var(--ok)}
+.btn.done .i1{display:none}
+.btn.done .i2{display:inline}
+.btn.ghost{background:none;border-color:transparent;color:var(--mu)}
+.btn.ghost:hover{color:var(--ink)}
+.mic{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mu);place-items:center;cursor:pointer}
+body.has-mic .mic{display:inline-grid}
+.mic.rec{background:var(--ac);border-color:var(--ac);color:var(--on);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--as)}}
+.cpfb{margin-top:8px}
+.cpfb textarea{width:100%;font:12px/1.5 var(--fm);border:1px solid var(--ln);border-radius:8px;padding:6px 8px;background:var(--bg)}
+@keyframes fl{from{background-color:var(--flash)}to{background-color:var(--fto,transparent)}}
+.flash{animation:fl 1.8s ease-out}
+
+/* summary */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc b b{color:var(--ac)}
+.vc>b{display:block;font:700 clamp(1.02rem,2.8vw,1.22rem)/1.42 var(--fh)}
+.nums{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.nums li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px 10px}
+.nums b{display:block;font:800 1.5rem/1.15 var(--fh);color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums span{display:block;color:var(--mu);font-size:.84rem;line-height:1.3;margin-top:2px}
+.tiles{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--info);border-radius:12px;padding:9px 12px 11px}
+.tile h3{font-size:.98rem}
+.tile p{margin:3px 0 0;font-size:.87rem;color:var(--mu)}
+
+/* sessions */
+.wave{margin-top:16px}
+.wh{display:flex;gap:10px;align-items:flex-start}
+.wn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 .9rem var(--fh)}
+.wh h3{font-size:1.05rem;margin-top:4px}
+.wh .sub{margin:2px 0 0;font-size:.86rem}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.ses{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--mc,var(--gr));border-radius:12px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.m-fable{--mc:var(--ac)}.m-opus{--mc:var(--info)}.m-astra{--mc:var(--ast)}
+.ses header{display:flex;gap:8px;align-items:baseline}
+.sid{font:800 1.1rem var(--fh);color:var(--mc)}
+.ses header b{font:700 .98rem/1.3 var(--fh)}
+.sm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.mp{display:inline-flex;align-items:center;gap:5px;font:700 .78rem/1.6 var(--fh);border-radius:999px;padding:0 9px 0 7px;background:var(--code);color:var(--mu);white-space:nowrap}
+.mp i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.mp.m-fable{background:var(--as);color:var(--ac)}.mp.m-opus{background:var(--is);color:var(--info)}.mp.m-astra{background:var(--asts);color:var(--ast)}
+.eff{font:600 .74rem/1.5 var(--fm);color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:0 5px}
+.dep{font-size:.78rem;color:var(--mu)}
+.ses>p{margin:0;font-size:.87rem}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0;font-size:.8rem}
+.meta dt{color:var(--mu)}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.sa{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.sa .btn.ghost{padding:6px 6px}
+.wsep{display:flex;justify-content:center;color:var(--gr);margin:10px 0 -6px}
+.wsep .ic{width:22px;height:22px}
+.sref{font:800 .78rem/1.5 var(--fh);border-radius:6px;padding:0 7px;border:0;cursor:pointer;background:var(--code);color:var(--mc,var(--mu))}
+.sref:not([class*="-"]){color:var(--mu)}
+.srefs{display:inline-flex;flex-wrap:wrap;gap:3px}
+
+/* decisions */
+.sv{font:600 .8rem var(--fb);color:var(--mu);display:inline-flex;align-items:center;gap:5px}
+.sv i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.sv.ok i{background:var(--ok)}
+.sv.busy i{background:var(--warn)}
+.grp-h{margin:18px 0 0;font:800 .82rem var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.grp-h.crit{color:var(--warn)}
+.grp-h span{font:400 .84rem var(--fb);text-transform:none;letter-spacing:0}
+.dc{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px}
+.dc.is-crit{border-left:5px solid var(--warn)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.did{font:800 .78rem/1.6 var(--fm);background:var(--code);color:var(--mu);border-radius:6px;padding:0 6px}
+.dh h3{font-size:1.05rem}
+.critb{font:700 .74rem/1.6 var(--fh);color:var(--warn);background:var(--ws);border-radius:999px;padding:0 8px;white-space:nowrap}
+.whenb{font:700 .74rem/1.6 var(--fh);color:var(--mu);border-radius:999px;padding:0 8px;box-shadow:inset 0 0 0 1.2px var(--gr);white-space:nowrap}
+.dst{margin-left:auto;font-size:.82rem;color:var(--mu)}
+.dst b{color:var(--ac)}
+.why{color:var(--mu);font-size:.88rem;margin:4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.op{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:8px 10px 10px;cursor:pointer;color:var(--ink)}
+.op:hover{border-color:var(--gr)}
+.op.sel{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac);background:var(--sf)}
+.ov{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--ln)}
+.ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:3px;padding-right:26px}
+.ol b{font:700 .95rem/1.3 var(--fh)}
+.okey{font:700 .74rem var(--fm);color:var(--mu)}
+.recb{font:700 .7rem/1.6 var(--fh);color:var(--ok);background:var(--os);border-radius:999px;padding:0 7px}
+.od{font-size:.82rem;color:var(--mu);line-height:1.38}
+.osz{font:600 .74rem var(--fm);color:var(--mu)}
+.tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.op:has(.ov) .tick{top:12px;right:12px}
+.tick .ic{stroke-width:2.4}
+.op.sel .tick{opacity:1;transform:none}
+.lnk{background:none;border:0;padding:0;margin-top:8px;color:var(--mu);font-size:.84rem;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.lnk:hover{color:var(--ac)}
+.free{margin-top:8px}
+.fw{display:flex;gap:6px;align-items:flex-start}
+.fw textarea{flex:1;font-size:.9rem;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;background:var(--bg);resize:vertical;min-height:58px}
+.partial{font-size:.82rem;color:var(--mu);font-style:italic;margin:4px 0 0}
+.partial:empty{display:none}
+.rk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.rk li{--fto:var(--bg);display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px 8px;cursor:grab}
+.rk li.drag{opacity:.4}
+.rn{font:800 .95rem var(--fh);color:var(--ac);text-align:center}
+.rh{color:var(--gr);display:grid}
+.rt b{font:700 .92rem var(--fh)}
+.rt small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}
+.rb{display:flex;gap:4px}
+.rb button{width:30px;height:30px;border:1px solid var(--ln);background:var(--sf);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.rb button:disabled{opacity:.3;cursor:default}
+.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ans .cpfb{flex-basis:100%}
+
+/* your steps */
+.steps2{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;counter-reset:t}
+.steps2>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;counter-increment:t}
+.steps2>li::before{content:counter(t);width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg);font:800 .9rem/2rem var(--fh);text-align:center}
+.steps2 p{margin:5px 0 6px;font-weight:600}
+.cmd{display:flex;gap:6px;align-items:flex-start}
+.cmd pre{flex:1;white-space:pre;overflow-x:auto;overflow-wrap:normal;max-height:none;padding:7px 10px}
+
+/* shots of today */
+.shots{display:grid;gap:12px;margin:10px 0 14px}
+.shot{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--ln)}
+.shot figcaption{color:var(--mu);font-size:.84rem;margin:6px 4px 0}
+
+/* svg sketches */
+.vsk{display:block;width:100%;height:auto}
+.vsk text{font-family:var(--fb)}
+.v-bg{fill:var(--sf)}
+.vt{font-size:8.5px;font-weight:600;fill:var(--ink)}
+.vq{font-size:7.5px;fill:var(--mu)}
+.vbig{font-size:17px;font-weight:800;fill:var(--ink);font-family:var(--fh)}
+.vp{font-size:7px;font-weight:700}
+.f-sf{fill:var(--sf)}.f-bg{fill:var(--bg)}.f-code{fill:var(--code)}.f-gr{fill:var(--gr)}.f-mu{fill:var(--mu)}.f-ink{fill:var(--ink)}
+.f-ok{fill:var(--ok)}.f-os{fill:var(--os)}.f-w{fill:var(--warn)}.f-ws{fill:var(--ws)}.f-bad{fill:var(--bad)}.f-bs{fill:var(--bs)}
+.f-in{fill:var(--info)}.f-is{fill:var(--is)}.f-ac{fill:var(--ac)}.f-as{fill:var(--as)}.f-ast{fill:var(--ast)}.f-asts{fill:var(--asts)}
+.s-ln{stroke:var(--ln)}.s-gr{stroke:var(--gr)}.s-mu{stroke:var(--mu)}.s-ok{stroke:var(--ok)}.s-bad{stroke:var(--bad)}.s-ink{stroke:var(--ink)}.s-in{stroke:var(--info)}.s-ac{stroke:var(--ac)}.s-on{stroke:var(--on)}
+.nf{fill:none}
+
+/* what is done: cards like the sessions, coloured by state */
+.st-ok{--mc:var(--ok)}.st-fix{--mc:var(--warn)}.st-bad{--mc:var(--bad)}.st-no{--mc:var(--mu)}
+.brief{font:11.5px/1.45 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.ses>.brief{margin:0;font-size:11.5px}
+.pr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:2px 7px;margin:0;font-size:.82rem;color:var(--mu)}
+.pr .ic{margin-top:.2em}
+.pr b{font-weight:600;color:var(--ink)}
+.pr .y{color:var(--ok)}
+.pr .n{color:var(--bad)}
+.lks{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:auto;padding-top:4px;font-size:.82rem}
+.lks a{color:var(--info);display:inline-flex;gap:4px;align-items:center;overflow-wrap:anywhere}
+.lks .ic{width:13px;height:13px}
+
+/* findings */
+.fnd{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--mc,var(--gr));border-radius:14px;padding:12px 14px;margin-top:10px}
+.fnd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:.92rem}
+.fnd dt{color:var(--mu);font-size:.84rem;padding-top:.1em}
+.fnd dd{margin:0;overflow-wrap:anywhere}
+.fnd .shot{margin:10px 0 0;background:var(--bg)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{max-height:420px}
+.big{border:0;outline:0;padding:0;background:var(--sf);border-radius:10px;max-width:96vw;max-height:94vh;overflow:auto;cursor:zoom-out}
+.big::backdrop{background:rgba(0,0,0,.72)}
+.big img{display:block;max-width:max(100%,900px);height:auto}
+
+/* tooltip */
+.tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:.8rem;line-height:1.4;pointer-events:none;box-shadow:0 8px 24px var(--shade)}
+
+/* tables of the report */
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+.tb{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--sf)}
+.tb th,.tb td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.tb tr:last-child td{border-bottom:0}
+.tb th{color:var(--mu);font:600 .8rem var(--fh);white-space:nowrap}
+.tb .n{font:800 .95rem var(--fh);color:var(--mu)}
+.tb tr.gh td{background:var(--code);font:700 .84rem var(--fh)}
+.tb.wish{min-width:680px}
+.tb.tails{min-width:600px}
+.tb.tails .chip{margin-right:6px}
+.tb.facts{min-width:520px}
+.q2{color:var(--mu);font-size:.84rem}
+.q2 i{font-style:normal;color:var(--gr);font-weight:800}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;flex:none}
+.d-auto{background:var(--ok)}
+.d-partial{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.d-manual{background:var(--warn)}
+.d-none{box-shadow:inset 0 0 0 1.5px var(--gr)}
+.na{display:inline-block;width:12px;margin-right:6px;color:var(--mu);font-weight:800;text-align:center}
+.fc{display:flex;align-items:baseline}
+.fc small{color:var(--mu);font-size:.8rem;line-height:1.35}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:.84rem;color:var(--mu)}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 12px;margin-top:12px}
+.fun{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.fun li{display:grid;justify-items:center;text-align:center}
+.fb{width:var(--w);min-width:min(220px,100%);max-width:100%;display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--fc);color:var(--ft);border-radius:10px;padding:7px 12px}
+.fb b{font:700 .92rem var(--fh);text-align:left}
+.fn{font:800 1rem var(--fh);white-space:nowrap}
+.fun li p{font-size:.82rem;color:var(--mu);margin:3px 0 0;max-width:640px}
+.fun li:nth-child(5n+1) .fb{--fc:var(--code);--ft:var(--ink)}
+.fun li:nth-child(5n+2) .fb{--fc:var(--os);--ft:var(--ok)}
+.fun li:nth-child(5n+3) .fb{--fc:var(--ws);--ft:var(--warn)}
+.fun li:nth-child(5n+4) .fb{--fc:var(--is);--ft:var(--info)}
+.fun li:nth-child(5n+5) .fb{--fc:var(--as);--ft:var(--ac)}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.kept li span,.nc li span{display:block;color:var(--mu);font-size:.86rem}
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;counter-reset:p}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem;counter-increment:p}
+.plan>li::before{content:counter(p);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--on);font:800 1rem/2.2rem var(--fh);text-align:center}
+.plan>li>div{padding-top:6px}
+.plan b{font-family:var(--fh)}
+.plan span{display:block;color:var(--mu);font-size:.86rem}
+.budget{border-left:6px solid var(--warn)}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+@media (max-width:520px){
+ .dst{margin-left:0;flex-basis:100%}
+ .opts,.lanes{grid-template-columns:minmax(0,1fr)}
+ .cmd{flex-direction:column;align-items:stretch}
+ .cmd pre{width:100%}
+ .cmd .btn{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<span class="kicker" id="kicker"></span>
+<h1 id="h1"></h1>
+<p class="sub" id="lead"></p>
+<nav id="nav"></nav>
+
+<section id="sum" data-nav="Коротко"></section>
+
+<section id="ledger" data-nav="Зроблено">
+<h2>Що зроблено</h2>
+<div id="ledger-b"></div>
+</section>
+
+<section id="wishes" data-nav="Що не так">
+<h2>Що не так сьогодні</h2>
+<div id="shots-b"></div>
+<div id="wishes-b"></div>
+</section>
+
+<section id="findings" data-nav="Знахідки">
+<h2>Знахідки</h2>
+<div id="findings-b"></div>
+</section>
+
+<section id="sessions" data-nav="Сесії">
+<h2>Сесії</h2>
+<p class="sub">Хвилі — одна під одною; сесії однієї хвилі можна запускати разом. Колір — модель.</p>
+<div id="waves"></div>
+</section>
+
+<section id="decide" data-nav="Вирішити">
+<h2>Вирішити зараз <span class="sv" id="sv"><i></i><span></span></span></h2>
+<p class="sub">Клік — вибір, ще клік — зняти. Мовчання = „раджу“.</p>
+<div id="dec"></div>
+</section>
+
+<section id="todo" data-nav="Твої кроки">
+<h2>Твої кроки</h2>
+<div id="todo-b"></div>
+</section>
+
+<section id="tails" data-nav="Хвости">
+<h2>Що лишилось</h2>
+<div id="tails-b"></div>
+</section>
+
+<section id="facts" data-nav="Що знаємо">
+<h2>Що знаємо про студента</h2>
+<div id="facts-b"></div>
+</section>
+
+<section id="checks" data-nav="Перевірки">
+<h2>Перевірки</h2>
+<div id="checks-b"></div>
+</section>
+
+<section id="models" data-nav="Моделі">
+<h2>Моделі: кому що</h2>
+<div id="models-b"></div>
+</section>
+
+<section id="verified" data-nav="Як перевірено">
+<h2>Як перевірено й чого ні</h2>
+<div id="verified-b"></div>
+</section>
+
+<section id="next" data-nav="Далі">
+<h2>Що далі</h2>
+<div id="next-b"></div>
+</section>
+
+<section id="budget">
+<h2>Бюджет</h2>
+<div id="budget-b"></div>
+</section>
+
+<p class="foot" id="foot"></p>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<dialog id="big" class="big"></dialog>
+
+<script type="application/json" id="content">{"meta":{"pageTitle":"Звід: що зроблено #479 рев’ю","search":"Що зроблено з плану T453 про дані студентів і «Звід»: вісім сесій із десяти, перевірка 22.12.2026, знайдені вади.","kicker":"python-labs · дані студентів і «Звід» · 22.12.2026","title":"Що зроблено з плану: вісім сесій із десяти","sub":"Стисло: що зробили сесії плану T453 за 21.12, що показала сьогоднішня перевірка і чого ще нема. Що робити далі — окрема сторінка «План 2».","foot":"T479 · перевірено на коміті cdeb40ee · на знімках — вигадані й знеособлені студенти стенда","ticket":"T479"},"summary":{"verdict":"Вісім сесій із десяти зроблено й закомічено, усі чотирнадцять побажань працюють. Не запускались дві: V (кінець семестру на справжніх даних) і L (перевірка моделлю). На сервері python з цього нема нічого, на ods — лише перша хвиля; на справжніх даних нову таблицю ще ніхто не бачив.","numbers":[{"n":"8 з 10","label":"сесій плану зроблено"},{"n":"14 з 14","label":"побажань працюють у браузері"},{"n":"117","label":"смоуків зелені · обидві збірки"},{"n":"101","label":"коміт чекає деплою на python · 64 на ods"},{"n":"3 + 20","label":"вади, що дають хибне · дрібних"}],"tiles":[{"title":"Що зʼявилось","text":"У «Зводі»: «АБО» й «НЕ» у фільтрах, сортування без груп, кроки ↶↷, дерево видів, каталог колонок з описами, складена клітинка, галочка з датою, цеглинки, ✨ вид за запитом. У даних: захист, черга й листування (python), здачі й відео (ods), безплатні метрики звіту й коду."},{"title":"Чого нема","text":"Справжніх даних у новій таблиці — ні на ноутбуці, ні на сервері. Видів кінця семестру. Перевірки моделлю. Твоїх ручних записів про захисти. Відповідей на шістдесят питань у десяти Q-тікетах — скрізь діє «a»."},{"title":"Що показала перевірка","text":"Три проходи в браузері й дві ревізії звітів проти коду. Наскрізь нічого не зламано: 0 відповідей 5xx, консоль чиста. Три вади дають хибне на екрані, ще два десятки дратують — усі розписані по сесіях плану 2."}]},"ledger":{"title":"Сесії плану T453","nav":"Сесії","note":"«Тоді» — що сесія зробила проти свого брифу; «сьогодні» — що показала перевірка 22.12.","groups":[{"title":"Хвиля 1 · 21.12, перша половина дня","rows":[{"id":"A","title":"«Звід»: двигун","ticket":"T461 · T469","state":"готово","what":"«АБО» й «НЕ» у фільтрах, сортування без груп, «Студент» — звичайна колонка, історія кроків ↶↷, дерево видів із папками й архівом.","proof":"бриф 18 з 18; три вади першого проходу закрила T469","today":"побажання 1–4, 6, 7, 14 пройдено в браузері — працюють; дрібне: «вперед» гасне після перезавантаження","todayOk":true,"links":[{"label":"Звід v3 #461","url":"https://claude.ai/artifact/NW5xzcbVq2XctYBajNRAcP"}]},{"id":"F","title":"Строк: пізніший із двох","ticket":"T458","state":"готово","what":"Особисте подовження, коротше за загальний строк, його більше не скорочує — на сайтах, у боті й у таблиці.","proof":"бриф 8 з 9: на `/deadlines` дев-сайту не подивились — там нема тестових","today":"у таблиці: строк 08.12, подовження до 05.12 — строк не змінився, «Подовження» порожнє","todayOk":true},{"id":"D","title":"Python: факти","ticket":"T459","state":"з хвостами","what":"Захист (вид, дата, скільки разів), черга, шлях, листування в Telegram, «загубився» — колонками; вид «Захист і звʼязок».","proof":"бриф 19 з 20; на справжніх даних не бачено","today":"у кожної колонки значок, слово й опис; у того, хто вже захистився, «Черга» каже «день минув, захисту нема»","todayOk":true},{"id":"E","title":"ODS: факти й перенос","ticket":"T455","state":"з хвостами","what":"Здачі, відео, запізнення, захист — колонками; `/intake` приймає теку Drive, кілька посилань в одному повідомленні, посилання з підпису.","proof":"бриф 21 з 21","today":"перенос працює, але пізніше пересилання затирає дату здачі: «🐢 27 днів» замість одного","todayOk":false},{"id":"R","title":"Перевірки: метрики","ticket":"T456","state":"з хвостами","what":"Безплатні метрики звіту й коду, ризик-група, вид «Перевірки», команда `bin/checks`.","proof":"бриф 16 з 17: пороги на справжніх даних не міряно","today":"вид відкривається, суми сходяться; сортує навпаки — ризикові внизу","todayOk":false}]},{"title":"Хвиля 2 · 21.12, після обіду","rows":[{"id":"B","title":"Колонки й клітинки","ticket":"T471","state":"з хвостами","what":"Каталог: у кожної колонки значок, слово й опис; складена клітинка; галочка з датою; групове заповнення; вид «Огляд лаб».","proof":"бриф 14 з 15","today":"python — 72 колонки, ods — 54, порушень каталогу 0; на ods колонки «з репозиторіїв» показують хибне замість порожнього","todayOk":false,"links":[{"label":"Колонки #471","url":"https://claude.ai/artifact/A2uQfEsU73qDcQJw6kxyuW"}]},{"id":"C","title":"«Цеглинки»","ticket":"T474","state":"готово","what":"Готові шматки налаштувань: вид називає цеглинку, бібліотека з пошуком, по 20 стартових на сайт.","proof":"бриф 11 з 12: на ods у браузері не дивились","today":"пройдено на обох сайтах: 20 цеглинок, двійників нема; «оновити» попереджає, скільки видів зміниться","todayOk":true,"links":[{"label":"Цеглинки #474","url":"https://claude.ai/artifact/8YGq6RKEfWkdPqGnHWeFNA"}]}]},{"title":"Хвиля 3 · 21.12, вечір","rows":[{"id":"G","title":"Вид за запитом (ШІ)","ticket":"T475","state":"з хвостами","what":"Запит словами → пункти з галочками → вигляд на екрані; облік викликів і стеля витрат.","proof":"бриф 6 з 8: суддя заявок поза спільною стелею; на ods вимкнено","today":"панель і стани «без ключа» та «вимкнено» працюють; саму модель сьогодні не кликали","links":[{"label":"Вид за запитом #475","url":"https://claude.ai/artifact/FRexN5z5C7qkdaXzSUntcF"}]},{"id":"V","title":"Кінець семестру","state":"не запускалась","what":"Справжні дані в таблиці, види кінця семестру, деплой, твої ручні записи.","today":"у плані 2 розділена на три: S (дані й види), P (репетиція), V (деплой з тобою)"},{"id":"L","title":"Перевірка моделлю","state":"не запускалась","what":"Заявлене проти коду — на ризик-групі.","today":"чекає на метрики зі справжніх даних (сесія S) і твій вибір, кого перевіряти"}]},{"title":"Поза планом, тієї ж доби","rows":[{"id":"T473","title":"Складена клітинка з форми","state":"готово","what":"Конструктор у формі своєї колонки: частини, порядок, що головне.","today":"сім частин; сортування, фільтр і групи за нею — працюють","todayOk":true,"links":[{"label":"Конструктор #473","url":"https://claude.ai/artifact/9vtJyDrjTerJUjzpkDLfS7"}]},{"id":"T464","title":"ODS: лаби без входу","state":"готово","what":"Умови й завдання лаб видно гостю — перевіряльникові курсу.","today":"гість бачить умови; прихована лаба — 404, решта — 401, даних студентів у відповідях нема","todayOk":true},{"id":"T457","title":"`bin/backup`","state":"є","what":"Копія баз сервера однією командою.","today":"копії обох баз від 21.12 лежать на ноутбуці: python 12 МБ, ods 110 МБ"}]}]},"wishesTitle":"Чотирнадцять побажань: що з кожним","wishesNav":"Побажання","wishesHead":["№","Побажання","Стан","Що показала перевірка → що лишилось","Хвіст","Сесія плану 2"],"wishes":[{"n":1,"wish":"«АБО» у фільтрах","state":"працює","today":"«будь-яка з» — 22 зі 108; «НЕ» й дати — теж","fix":"чип умови не каже номер лаби","size":"XS","session":"H"},{"n":2,"wish":"Сортувати без груп","state":"працює","today":"сортування й групи незалежні"},{"n":3,"wish":"Обовʼязкові перші колонки","state":"працює","today":"«Студент» пересувається й ховається","fix":"без нього сума першої колонки в групі зникає","size":"XS","session":"H"},{"n":4,"wish":"Нові вигляди й копії","state":"працює","today":"новий вид не закріплюється, лягає в «Чернетки»","fix":"голий `/table` може відкрити чернетку","size":"S","session":"H"},{"n":5,"wish":"Хаос колонок","state":"працює","today":"жодної шапки без слова й опису","fix":"на ods 45 колонок «з репозиторіїв» показують хибне","size":"S","session":"H"},{"n":6,"wish":"Вигляди не списком","state":"працює","today":"дерево, папки, теги, архів із поверненням","fix":"на вузькому вікні дерево зʼїдає екран","size":"XS","session":"H"},{"n":7,"wish":"Повернутись до попереднього вигляду","state":"працює","today":"↶↷ і ⌘Z, також в українській розкладці; кроки живуть після перезавантаження","fix":"«вперед» після перезавантаження гасне","size":"S","session":"H"},{"n":8,"wish":"Готові шматки налаштувань","state":"працює","today":"цеглинка у двох видах: «оновити» міняє обидва й попереджає","fix":"після «відвʼязати» типове — «оновити наявну»","size":"XS","session":"H"},{"n":9,"wish":"Складена клітинка","state":"працює","today":"сім частин; сортування, фільтр, групи","fix":"заповнена форма зникає на Esc без питання","size":"S","session":"H"},{"n":10,"wish":"Ручні колонки й галочка з датою","state":"працює","today":"«✓ 22.12», «є нове» після нового повідомлення; заповнення 108 рядків питає","fix":"«є нове» від справжнього повідомлення не бачено","size":"—","session":"S"},{"n":11,"wish":"Вид за запитом через ШІ","state":"є, але","today":"панель працює; модель сьогодні не кликали (21.12 — міряли)","fix":"назва з панелі не доходить до форми нового виду","size":"XS","session":"H"},{"n":12,"wish":"Строк після подовження","state":"працює","today":"коротке подовження строк не скорочує","fix":"на сервері ще старе правило","size":"—","session":"деплой"},{"n":13,"wish":"Завантаження в ODS","state":"з хвостами","today":"тека Drive; два посилання → два рядки","fix":"пересилання затирає дату здачі; «не перенесено» показує 0","size":"S","session":"N"},{"n":14,"wish":"Дрібне, знайдене в браузері","state":"працює","today":"пʼять дрібних вад закрито"}],"shots":[{"src":"img/or-filter.png","caption":"Фільтр з «АБО»: полиця готових цеглинок, умови «будь-яка з» — 4 зі 108"},{"src":"img/labs-look.png","caption":"Вид «Огляд лаб»: складена клітинка на кожну лабу"}],"findings":{"title":"Що знайшла перевірка","nav":"Вади","note":"Вісім головних. Повний список із місцями в коді — таблиця хвостів на сторінці плану 2.","items":[{"id":"1","title":"ODS: колонки «з репозиторіїв» показують хибне","sev":"заважає","seen":"45 колонок (9 на лабу): «Стан» — 🚫 у всіх, «Вклався» — «❌ без репозиторію», хоч поруч «⏱ Вчасно».","why":"`core/ui/tableColsLab.js:14` лише сірить колонку, значення лишаються. У видах сайту цих колонок нема — видно, коли додаєш сам.","fix":"порожні клітинки й підсумок","session":"H"},{"id":"2","title":"ODS: пересилання затирає дату здачі","sev":"заважає","seen":"Здав вчасно, потім переслав ще раз — «🐢 27 днів пізно» замість одного.","why":"`sites/ods/api/lab_line.py:24` переписує час здачі; перша здача ніде не зберігається.","fix":"зберігати першу здачу","session":"N"},{"id":"3","title":"«Перевірки» ставлять ризикових унизу","sev":"заважає","seen":"Спершу «ні», 🚩 — під ними.","why":"У сиді виду `sort: \"-risk,match\"` (`app/api/check_row.py:20`): мінус перевертає порядок варіантів. На сервері вид ще не створено — до деплою виправлення безплатне.","shot":{"src":"img/checks-sort.png","caption":"«Перевірки»: 🚩 унизу, а мали б бути зверху"},"fix":"`risk,match`","session":"S"},{"id":"4","title":"Голий `/table` відкриває не те","sev":"дратує","seen":"Нові види сайту стають перед «Усе»; перетягнута вгору чернетка відкривається першою.","why":"Порядок один на всі папки; нові види сайту дістають місце перед усіма (`views_seed.py:48`).","shot":{"src":"img/first-open.png","caption":"Перше відкриття на базі з уже переставленими вкладками: «Захист і звʼязок» — перед «Усе»"},"fix":"останній відкритий або перший закріплений","session":"H"},{"id":"5","title":"«Вперед» (↷) гасне після перезавантаження","sev":"дратує","seen":"Пізніші кроки видно блідими чипами, але «вперед» вимкнено; клік по чипу працює.","why":"`core/ui/viewTrail.js:39` обнуляє чергу «вперед». Знайшли всі три проходи.","shot":{"src":"img/redo-off.png","caption":"Після F5: кроки 3–4 бліді, ↷ неактивна"},"fix":"відновлювати чергу з кроків","session":"H"},{"id":"6","title":"Картка вкладки накриває рядок налаштувань","sev":"дратує","seen":"Ведеш мишку з вкладки до «Фільтри» — картка лишається й забирає клік.","why":"`ViewTabs.vue:82`: картка тримається, поки мишка на ній.","shot":{"src":"img/tab-card.png","caption":"Картка «Старт» поверх «Фільтри» й стрічки кроків"},"fix":"картка не перехоплює кліки","session":"H"},{"id":"7","title":"Телефон: стрічка кроків у щілині 58 px","sev":"дратує","seen":"«чаток» замість «12 початок»; «Скинути» виходить за край; зелена кнопка — голий «⊕».","shot":{"src":"img/phone.png","caption":"390 px: рядок «змінено» не вміщається"},"fix":"поточний крок читається, нічого за краєм","session":"H"},{"id":"8","title":"Цеглинку можна перезаписати одним кліком","sev":"дратує","seen":"Після «відвʼязати» форма «Зберегти як цеглинку» відкривається на «оновити наявну»: 9 колонок цеглинки стали б 28 — у всіх видах, що її називають.","why":"`BrickSave.vue:31` пам'ятає стару цеглинку.","fix":"типове — «нова»; «оновити» каже «було → стане»","session":"H"}]},"verified":{"done":[{"title":"Смоуки й збірки на `cdeb40ee`","text":"117 прогонів: ядро з обох сайтів 32 + 32, python 40, ods 13 — зелені (один падає лише без ключа Anthropic у середовищі); обидві збірки; каталог колонок — 0 порушень"},{"title":"Три проходи в браузері","text":"python — приймання за побажаннями (12 сценаріїв), python — шви вчорашніх паралельних сесій (10), ods; вікно 1440×900 і 1440×1000, телефон 390, темна тема"},{"title":"Дві ревізії звітів проти коду","text":"кожен пункт восьми брифів звірено з `HEAD`: A 18/18, B 14/15, C 11/12, G 6/8, D 19/20, E 21/21, F 8/9, R 16/17"},{"title":"Власними очима","text":"девʼять знімків проходів, правило строку в коді, одноразовість сидів, механізм деплою, місця в коді для головних вад"}],"notdone":["Справжні дані: усе дивились на вигаданих і знеособлених студентах стенда.","Сервери не читались, нічого не надсилалось; push і деплою не було.","Відповідь моделі у ✨ сьогодні не кликали.","Safari, Firefox, справжній дотик на телефоні; перетягування видів і умов мишкою.","Виправлень коду в цій сесії нема — усе знайдене пішло в брифи плану 2."]},"next":[{"title":"Відкрити «План 2»","text":"сесії, хвилі, промпти й вибори кліком — [сторінка «План 2»](https://claude.ai/artifact/FBugfoUHFSXXmPKeccHJKE)"}],"budget":"**Ця сесія:** сесія ≈ 2.8 % Fable-тижня · ≈ 2.5 % загального тижня ($40.44 за цінами API) — стан на 05:45, до фінальних кроків.\n**Доручено Opus:** дві ревізії звітів проти коду, прогін смоуків і збірок, три проходи в браузері, шаблон цих сторінок.\n**Власноруч:** девʼять знімків проходів, місця в коді головних вад, правило строку, одноразовість сидів, механізм деплою, зведення смоуків.\n**Зрізано:** місця в коді дрібних вад звірено вибірково — кожне перевірить сесія, що його виправляє."}</script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const arr=x=>Array.isArray(x)?x:[];
+const two=n=>String(n).padStart(2,"0");
+const hm=d=>two(d.getHours())+":"+two(d.getMinutes());
+const plural=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let K={};
+
+/* ---------- icons: one stroke set ---------- */
+const IC={
+ down:'<path d="M4 6l4 4 4-4"/>',
+ up:'<path d="M4 10l4-4 4 4"/>',
+ check:'<path d="M3 8.5l3 3 7-7"/>',
+ x:'<path d="M4 4l8 8M12 4l-8 8"/>',
+ mic:'<rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/>',
+ copy:'<rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/>',
+ link:'<path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9 7a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8"/>',
+ pen:'<path d="M10.5 2.5l3 3L6 13H3v-3z"/>',
+ drag:'<path d="M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01" stroke-width="2.4"/>',
+ arrow:'<path d="M8 3v10M4 9l4 4 4-4"/>',
+};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 16 16" aria-hidden="true">${IC[n]||""}</svg>`;
+const copyIcons=()=>`<span class="i1">${ic("copy")}</span><span class="i2">${ic("check")}</span>`;
+
+/* ---------- models and references ---------- */
+const modelKey=m=>{m=String(m||"").toLowerCase();return m.includes("fable")?"fable":m.includes("opus")?"opus":m.includes("astra")?"astra":"other"};
+const mpill=m=>m?`<span class="mp m-${modelKey(m)}"><i></i>${esc(m)}</span>`:"";
+const SES={},LED={};
+function sref(v){
+ const known=id=>SES[id]||LED[id]||arr(K.decisions).some(x=>x.id===id);
+ // "A, B" and "A · B" are references, "План 2 · M" stays one phrase
+ const ids=(Array.isArray(v)?v:String(v||"").split(",")).map(x=>String(x).trim()).filter(Boolean).flatMap(p=>{const w=p.split(/[\s·]+/);return w.every(known)?w:[p]});
+ if(!ids.length)return "";
+ return `<span class="srefs">${ids.map(id=>{const s=SES[id];if(s)return `<button class="sref m-${modelKey(s.model)}" data-go="s-${esc(id)}" title="${esc(s.title)}">${esc(id)}</button>`;const l=LED[id];if(l)return `<button class="sref st-${stKey(l.state)}" data-go="l-${esc(id)}" title="${esc(l.title)}">${esc(id)}</button>`;const d=arr(K.decisions).find(x=>x.id===id);return d?`<button class="sref" data-go="d-${esc(id)}" title="${esc(d.title)}">${esc(id)}</button>`:`<span class="sref">${esc(id)}</span>`}).join("")}</span>`;
+}
+
+/* ---------- states: one palette for every section ---------- */
+const ST={"готово":"ok","працює":"ok","є":"ok","з хвостами":"fix","частково":"fix","є, але":"fix","вада":"bad","зламано":"bad","нема":"no","не запускалась":"no","не перевірено":"no"};
+const stKey=s=>ST[String(s||"").trim().toLowerCase()]||"";
+const stChip=s=>s?`<span class="chip ${stKey(s)}">${esc(s)}</span>`:"";
+const shotFig=s=>`<figure class="shot"><button type="button" class="zoom" data-zoom="${esc(s.src)}" title="відкрити більшим"><img src="${esc(s.src)}" alt="${esc(s.caption||"")}"></button>${s.caption?`<figcaption>${rich(s.caption)}</figcaption>`:""}</figure>`;
+const noteP=t=>t?`<p class="sub">${rich(t)}</p>`:"";
+
+/* ---------- copy with a manual fallback ---------- */
+function copyText(text,btn,fb){
+ const manual=()=>{if(!fb)return;fb.hidden=false;fb.innerHTML='<p class="note">Буфер не дався — виділи й скопіюй вручну:</p><textarea readonly rows="5"></textarea>';const t=fb.querySelector("textarea");t.value=text;t.focus();t.select()};
+ const ok=()=>{if(fb)fb.hidden=true;btn.classList.add("done");setTimeout(()=>btn.classList.remove("done"),1500)};
+ try{const p=navigator.clipboard&&navigator.clipboard.writeText(text);if(!p){manual();return}p.then(ok,manual)}catch(e){manual()}
+}
+function flashEl(el){if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+
+/* ---------- static sections from content.json ---------- */
+function hideSec(id){$("#"+id).hidden=true}
+function nameSec(id,title,nav){if(title)$(`#${id} h2`).innerHTML=rich(title);if(nav)$("#"+id).dataset.nav=nav}
+function renderHead(){
+ const m=K.meta||{};
+ $("#kicker").textContent=m.kicker||"python-labs";
+ $("#h1").innerHTML=rich(m.title||m.pageTitle||"Сторінка-звіт");
+ if(m.sub)$("#lead").innerHTML=rich(m.sub);else $("#lead").hidden=true;
+ $("#foot").innerHTML=rich(m.foot||"python-labs");
+}
+function renderNav(){
+ $("#nav").innerHTML=$$("section[data-nav]").filter(s=>!s.hidden).map(s=>`<a data-go="${s.id}">${esc(s.dataset.nav)}</a>`).join("");
+}
+function renderSummary(){
+ const s=K.summary;if(!s)return hideSec("sum");
+ $("#sum").innerHTML=(s.verdict?`<div class="vc"><b>${rich(s.verdict)}</b></div>`:"")
+  +(arr(s.numbers).length?`<ul class="nums">${s.numbers.map(n=>`<li><b>${rich(n.n)}</b><span>${rich(n.label)}</span></li>`).join("")}</ul>`:"")
+  +(arr(s.tiles).length?`<ul class="tiles">${s.tiles.map(t=>`<li class="tile"><h3>${rich(t.title)}</h3><p>${rich(t.text)}</p></li>`).join("")}</ul>`:"");
+}
+const waveHead=(i,t,note)=>`${i?`<div class="wsep">${ic("arrow")}</div>`:""}<div class="wave"><div class="wh"><span class="wn">${i+1}</span><div><h3>${rich(t)}</h3>${noteP(note)}</div></div>`;
+function renderLedger(){
+ const D=K.ledger;if(!D||!arr(D.groups).length)return hideSec("ledger");
+ nameSec("ledger",D.title,D.nav);
+ const mark=ok=>ok===true?`<span class="y">${ic("check")}</span>`:ok===false?`<span class="n">${ic("x")}</span>`:"<span></span>";
+ const card=r=>`<article class="ses st-${stKey(r.state)}" id="l-${esc(r.id)}">
+  <header><span class="sid">${esc(r.id)}</span><b>${rich(r.title)}</b></header>
+  <div class="sm">${stChip(r.state)}${r.ticket?`<span class="eff">${esc(r.ticket)}</span>`:""}</div>
+  ${r.what?`<p>${rich(r.what)}</p>`:""}
+  ${r.proof||r.today?`<div class="pr">${r.proof?`<span></span><span>тоді перевірено: ${rich(r.proof)}</span>`:""}${r.today?`${mark(r.todayOk)}<span><b>сьогодні:</b> ${rich(r.today)}</span>`:""}</div>`:""}
+  ${arr(r.links).length?`<div class="lks">${r.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${ic("link")}${esc(l.label||l.url)}</a>`).join("")}</div>`:""}
+ </article>`;
+ $("#ledger-b").innerHTML=noteP(D.note)+D.groups.map((g,i)=>`${waveHead(i,g.title,g.note)}<div class="lanes">${arr(g.rows).map(card).join("")}</div></div>`).join("");
+}
+function renderSessions(){
+ const W=arr(K.waves);if(!W.length)return hideSec("sessions");
+ const meta=s=>[["агенти",s.agents],["файли",Array.isArray(s.files)?s.files.join(", "):s.files],["розмір",s.size],["час",s.time],["ціна",s.cost]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${rich(v)}</dd>`).join("");
+ const card=s=>`<article class="ses m-${modelKey(s.model)}" id="s-${esc(s.id)}">
+  <header><span class="sid">${esc(s.id)}</span><b>${rich(s.title)}</b></header>
+  <div class="sm">${mpill(s.model)}${s.effort?`<span class="eff">${esc(s.effort)}</span>`:""}${stChip(s.state)}<span class="dep">${arr(s.depends).length?"після "+s.depends.map(esc).join(", "):"одразу"}</span></div>
+  ${s.what?`<p>${rich(s.what)}</p>`:""}
+  ${meta(s)?`<dl class="meta">${meta(s)}</dl>`:""}
+  ${s.brief?`<p class="brief">${esc(s.brief)}</p>`:""}
+  ${s.prompt?`<div class="sa"><button class="btn copy" data-copy="prompt" data-s="${esc(s.id)}">${copyIcons()} Скопіювати промпт</button><button class="btn ghost" data-act="showprompt">показати</button></div><pre class="prompt" data-prompt="${esc(s.id)}" hidden></pre><div class="cpfb" hidden></div>`:""}
+ </article>`;
+ $("#waves").innerHTML=W.map((w,i)=>`${waveHead(i,w.title,w.note)}<div class="lanes">${arr(w.sessions).map(card).join("")}</div></div>`).join("");
+ $$("[data-prompt]").forEach(p=>{p.textContent=SES[p.dataset.prompt]?.prompt||""});
+}
+function renderTodo(){
+ const t=K.todo;if(!t||!arr(t.steps).length)return hideSec("todo");
+ nameSec("todo",t.title,t.nav);
+ $("#todo-b").innerHTML=(t.note?`<p class="sub">${rich(t.note)}</p>`:"")+`<ol class="steps2">${t.steps.map((s,i)=>`<li><div><p>${rich(s.text||"")}</p>${s.cmd?`<div class="cmd"><pre data-cmd="${i}"></pre><button class="btn copy" data-copy="cmd" data-i="${i}">${copyIcons()} Скопіювати</button></div><div class="cpfb" hidden></div>`:""}</div></li>`).join("")}</ol>`;
+ $$("[data-cmd]").forEach(p=>{p.textContent=t.steps[+p.dataset.cmd].cmd});
+}
+const WH=["№","Бажання","Стан","Сьогодні → як виправити","Розмір","Сесія"];
+function renderWishes(){
+ nameSec("wishes",K.wishesTitle,K.wishesNav);
+ const S=arr(K.shots).filter(s=>s&&s.src);
+ if(S.length)$("#shots-b").innerHTML=`<div class="shots">${S.map(shotFig).join("")}</div>`;
+ const W=arr(K.wishes);
+ if(!W.length){if(!S.length)hideSec("wishes");return}
+ $("#wishes-b").innerHTML=`<div class="tw"><table class="tb wish"><thead><tr>${WH.map((h,i)=>`<th>${esc(arr(K.wishesHead)[i]??h)}</th>`).join("")}</tr></thead><tbody>${W.map(w=>`<tr><td class="n">${esc(w.n)}</td><td><b>${rich(w.wish)}</b></td><td>${stChip(w.state)}</td><td class="q2">${rich(w.today||"—")}${w.fix?` <i>→</i> ${rich(w.fix)}`:""}</td><td class="q2">${rich(w.size||"")}</td><td>${sref(w.session)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const SEV={"заважає":"bad","дратує":"fix","косметика":"no"};
+function renderFindings(){
+ const F=K.findings;if(!F||!arr(F.items).length)return hideSec("findings");
+ nameSec("findings",F.title,F.nav);
+ $("#findings-b").innerHTML=noteP(F.note)+F.items.map(f=>{
+  const sv=SEV[f.sev]||"",fix=(f.fix?rich(f.fix):"")+(f.session?`${f.fix?" → ":""}сесія ${sref(f.session)}`:"");
+  return `<article class="fnd st-${sv}" id="f-${esc(f.id)}"><header class="dh"><span class="did">${esc(f.id)}</span><h3>${rich(f.title)}</h3>${f.sev?`<span class="chip ${sv}">${esc(f.sev)}</span>`:""}</header>
+  <dl>${[["видно",f.seen&&rich(f.seen)],["чому",f.why&&rich(f.why)],["виправити",fix]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${f.shot&&f.shot.src?shotFig(f.shot):""}</article>`}).join("");
+}
+function renderTails(){
+ const D=K.tails;if(!D||!arr(D.groups).length)return hideSec("tails");
+ nameSec("tails",D.title,D.nav);
+ $("#tails-b").innerHTML=noteP(D.note)+`<div class="tw" style="margin-top:8px"><table class="tb tails"><thead><tr><th>Що</th><th>Де</th><th>Розмір</th><th>Сесія</th></tr></thead><tbody>${D.groups.map(g=>`<tr class="gh"><td colspan="4">${rich(g.title)}</td></tr>${arr(g.rows).map(r=>`<tr><td>${r.block?'<span class="chip bad">до деплою</span>':""}${rich(r.what)}</td><td class="q2">${rich(r.where||"")}</td><td class="q2">${rich(r.size||"")}</td><td>${sref(r.session)}</td></tr>`).join("")}`).join("")}</tbody></table></div>`;
+}
+const FS={auto:"є автоматично",partial:"частково",manual:"вноситься руками",none:"нема",na:"не стосується"};
+function renderFacts(){
+ const F=K.facts;if(!F||!arr(F.groups).length)return hideSec("facts");
+ nameSec("facts",F.title,F.nav);
+ const cols=arr(F.cols),n=cols.length+2;
+ const mark=s=>s==="na"?'<i class="na">—</i>':`<i class="dot d-${s}"></i>`;
+ $("#facts-b").innerHTML=`<div class="lgd">${Object.entries(FS).map(([k,v])=>`<span>${mark(k)}${v}</span>`).join("")}</div>
+ <div class="tw" style="margin-top:8px"><table class="tb facts"><thead><tr><th>Факт</th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Сесія</th></tr></thead><tbody>${F.groups.map(g=>`<tr class="gh"><td colspan="${n}">${rich(g.title)}</td></tr>${arr(g.rows).map(r=>`<tr><td>${rich(r.fact)}</td>${cols.map((c,i)=>{const x=arr(r.cells)[i]||{},s=FS[x.s]?x.s:"none",note=x.note||(s==="na"?"не стосується":"");return `<td><span class="fc" data-tip="${esc(FS[s]+(x.note?": "+x.note:""))}">${mark(s)}<small>${rich(note)}</small></span></td>`}).join("")}<td>${sref(r.session)}</td></tr>`).join("")}`).join("")}</tbody></table></div>`;
+}
+function renderChecks(){
+ const c=K.checks;if(!c)return hideSec("checks");
+ nameSec("checks",c.title,c.nav);
+ const st=arr(c.stages).map(s=>({...s,cost:/^[\s—–-]*$/.test(s.cost||"")?"":(s.cost==="0"?"ціна 0":s.cost)})),step=st.length>1?56/(st.length-1):0;
+ $("#checks-b").innerHTML=(c.verdict?`<div class="vc" style="border-left-color:var(--info)"><b>${rich(c.verdict)}</b></div>`:"")
+  +`<ol class="fun">${st.map((s,i)=>`<li><div class="fb" style="--w:${(100-i*step).toFixed(1)}%"><b>${rich(s.title)}</b><span class="fn">${rich(s.n)}</span></div><p>${s.cost?`<b>${rich(s.cost)}</b>`:""}${s.cost&&s.note?" · ":""}${rich(s.note||"")}</p></li>`).join("")}</ol>`
+  +(arr(c.notes).length?`<ul class="nc">${c.notes.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:"");
+}
+function renderModels(){
+ const L=arr(K.models);if(!L.length)return hideSec("models");
+ $("#models-b").innerHTML=`<div class="tw"><table class="tb"><thead><tr><th>Робота</th><th>Модель</th><th>Чому</th></tr></thead><tbody>${L.map(m=>`<tr><td><b>${rich(m.work)}</b></td><td>${mpill(m.model)}${m.effort?`<br><span class="eff">${esc(m.effort)}</span>`:""}</td><td class="q2">${rich(m.why||"")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const item=x=>typeof x==="string"?rich(x):`<b>${rich(x.title||"")}</b>${x.text?`<span>${rich(x.text)}</span>`:""}`;
+function renderVerified(){
+ const v=K.verified;if(!v||(!arr(v.done).length&&!arr(v.notdone).length))return hideSec("verified");
+ $("#verified-b").innerHTML=(arr(v.done).length?`<ul class="kept">${v.done.map(x=>`<li>${item(x)}</li>`).join("")}</ul>`:"")+(arr(v.notdone).length?`<ul class="nc">${v.notdone.map(x=>`<li>${item(x)}</li>`).join("")}</ul>`:"");
+}
+function renderNext(){
+ const n=arr(K.next);if(!n.length)return hideSec("next");
+ $("#next-b").innerHTML=`<ol class="plan">${n.map(x=>`<li><div>${item(x)}</div></li>`).join("")}</ol>`;
+}
+function renderBudget(){
+ if(!String(K.budget||"").trim())return hideSec("budget");
+ $("#budget-b").innerHTML=`<div class="box budget">${rich(K.budget)}</div>`;
+}
+
+/* ---------- choices: one flat document choices/main (K1, K1_note, K6_rank, K7_text) ---------- */
+let C={};
+let LS="";
+const P={ref:null,loaded:false,dirty:false,writing:false,again:false,timer:0,waiting:false};
+const noteKey=d=>d.id+((d.type||"pick")==="text"?"_text":"_note");
+function cleanChoices(d){
+ const o={};if(!d||typeof d!=="object")return o;
+ for(const x of arr(K.decisions)){
+  const t=x.type||"pick",v=d[x.id],r=d[x.id+"_rank"],n=d[noteKey(x)];
+  if(t==="pick"&&typeof v==="string"&&arr(x.options).some(op=>op.key===v))o[x.id]=v;
+  if(t==="rank"&&Array.isArray(r))o[x.id+"_rank"]=r.filter(k=>typeof k==="string");
+  if(typeof n==="string"&&n.trim())o[noteKey(x)]=n;
+ }
+ return o;
+}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){}}
+function lsLoad(){try{const s=localStorage.getItem(LS);return s?JSON.parse(s):null}catch(e){return null}}
+function setSaveState(kind,when){
+ const el=$("#sv"),t=el.querySelector("span");
+ el.className="sv"+(kind==="saved"?" ok":kind==="saving"?" busy":"");
+ t.textContent=kind==="saved"?"збережено"+(when?" · "+hm(when):""):kind==="saving"?"зберігаю…":kind==="ready"?"збережеться, щойно обереш":kind==="wait"?"підключаю збереження…":"зберігається лише в цьому браузері";
+}
+function changed(){
+ P.dirty=true;lsSave();
+ if(!P.ref){if(!P.waiting)setSaveState("local");return}
+ if(!P.loaded)return;
+ setSaveState("saving");clearTimeout(P.timer);P.timer=setTimeout(flush,600);
+}
+async function flush(){
+ if(P.writing){P.again=true;return}
+ P.writing=true;setSaveState("saving");
+ try{await P.ref.set({...C,updated:new Date().toISOString()});P.dirty=false;setSaveState("saved",new Date())}
+ catch(e){setSaveState("local")}
+ finally{P.writing=false;if(P.again){P.again=false;flush()}}
+}
+async function initDb(){
+ P.waiting=true;setSaveState("wait");
+ let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ P.waiting=false;
+ if(!db){setSaveState("local");return}
+ try{
+  P.ref=db.doc("choices/main");
+  const snap=await P.ref.get();
+  let when=null;
+  if(snap.exists){const d=clone(snap.data());when=d.updated?new Date(d.updated):null;if(!P.dirty){C=cleanChoices(d);lsSave();renderDecisions()}}
+  P.loaded=true;
+  if(P.dirty)flush();else setSaveState(snap.exists?"saved":"ready",when&&!isNaN(when)?when:null);
+ }catch(e){P.ref=null;setSaveState("local")}
+}
+
+/* ---------- decisions ---------- */
+const UI={free:new Set()};
+const decById=id=>arr(K.decisions).find(d=>d.id===id);
+function rankOrder(d){const keys=arr(d.items).map(i=>i.key),s=C[d.id+"_rank"];if(!s)return keys;const o=s.filter(k=>keys.includes(k));keys.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+function dstHtml(d){
+ const t=d.type||"pick";
+ if(t==="pick"){const o=arr(d.options).find(o=>o.key===C[d.id]);if(o)return `обрано: <b>${esc(o.key)} · ${esc(o.label)}</b>`;const r=arr(d.options).find(o=>o.recommended);return `мовчання = „раджу“${r?": "+esc(r.label):""}`}
+ if(t==="rank")return C[d.id+"_rank"]?"порядок твій":"▲▼ або перетягни";
+ return C[noteKey(d)]?"є відповідь":"";
+}
+function optCard(d,o){
+ const sel=C[d.id]===o.key;
+ return `<button type="button" class="op${sel?" sel":""}" data-act="pick" data-d="${esc(d.id)}" data-k="${esc(o.key)}" aria-pressed="${sel}">${o.svg?`<span class="ov"><svg viewBox="0 0 200 110" class="vsk" role="img"><rect width="200" height="110" class="v-bg"/>${o.svg}</svg></span>`:""}<span class="ol"><span class="okey">${esc(o.key)}</span><b>${rich(o.label)}</b>${o.recommended?'<span class="recb">раджу</span>':""}</span>${o.desc?`<span class="od">${rich(o.desc)}</span>`:""}${o.size?`<span class="osz">${rich(o.size)}</span>`:""}<span class="tick">${ic("check")}</span></button>`;
+}
+function rankItems(d){
+ const by=Object.fromEntries(arr(d.items).map(i=>[i.key,i])),o=rankOrder(d);
+ return o.map((k,i)=>`<li draggable="true" data-k="${esc(k)}"><span class="rn">${i+1}</span><span class="rh">${ic("drag")}</span><span class="rt"><b>${rich(by[k].label)}</b>${by[k].desc?`<small>${rich(by[k].desc)}</small>`:""}</span><span class="rb"><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="-1" title="вище" ${i?"":"disabled"}>${ic("up")}</button><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="1" title="нижче" ${i===o.length-1?"disabled":""}>${ic("down")}</button></span></li>`).join("");
+}
+function decCard(d){
+ const id=esc(d.id),t=d.type||"pick",isText=t==="text",nk=esc(noteKey(d)),open=isText||UI.free.has(d.id)||!!C[noteKey(d)];
+ const body=t==="pick"?`<div class="opts">${arr(d.options).map(o=>optCard(d,o)).join("")}</div>`:t==="rank"?`<ol class="rk" data-d="${id}">${rankItems(d)}</ol>`:"";
+ const ph=typeof d.free==="string"?d.free:isText?"текстом або голосом":"як ти це бачиш — текстом або голосом";
+ const free=d.free===false&&!isText?"":(isText?"":`<button type="button" class="lnk" data-act="free" data-d="${id}">${ic("pen")} сказати своїми словами</button>`)+`<div class="free" data-free="${id}" ${open?"":"hidden"}><div class="fw"><textarea rows="${isText?4:3}" data-note="${nk}" data-dec="${id}" placeholder="${esc(ph)}"></textarea><button type="button" class="mic" data-mic="${nk}" title="надиктувати">${ic("mic")}</button></div><p class="partial" data-partial="${nk}"></p></div>`;
+ const badge=d.when?`<span class="${d.critical?"critb":"whenb"}">${esc(d.when)}</span>`:d.critical?'<span class="critb">вирішити до запуску</span>':"";
+ return `<article class="dc${d.critical?" is-crit":""}" id="d-${id}"><header class="dh"><span class="did">${id}</span><h3>${rich(d.title)}</h3>${badge}<span class="dst" data-dst="${id}">${dstHtml(d)}</span></header>${d.why?`<p class="why">${rich(d.why)}</p>`:""}${body}${free}</article>`;
+}
+function renderDecisions(){
+ const D=arr(K.decisions);if(!D.length)return hideSec("decide");
+ const crit=D.filter(d=>d.critical),mid=D.filter(d=>!d.critical&&d.when),rest=D.filter(d=>!d.critical&&!d.when);
+ $("#dec").innerHTML=(crit.length?`<p class="grp-h crit">Вирішити до запуску <span>${crit.length} ${plural(crit.length,["рішення","рішення","рішень"])}</span></p>${crit.map(decCard).join("")}`:"")
+  +(mid.length?`<p class="grp-h">Вирішити пізніше</p>${mid.map(decCard).join("")}`:"")
+  +(rest.length?`<p class="grp-h">Можна пролистати <span>мовчання = „раджу“</span></p>${rest.map(decCard).join("")}`:"")
+  +`<div class="ans"><button type="button" class="btn copy" data-act="copyans">${copyIcons()} Скопіювати мої відповіді</button><span class="quiet">запасний шлях — вставити в чат</span><div class="cpfb" hidden></div></div>`;
+ $$("[data-note]").forEach(t=>{t.value=C[t.dataset.note]||""});
+}
+function updDst(id){const d=decById(id),el=$(`[data-dst="${CSS.escape(id)}"]`);if(d&&el)el.innerHTML=dstHtml(d)}
+function pick(id,k){
+ if(C[id]===k)delete C[id];else C[id]=k;
+ $$(`#d-${CSS.escape(id)} .op`).forEach(b=>{const on=C[id]===b.dataset.k;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on)});
+ updDst(id);changed();
+}
+function setRank(id,o,moved){
+ C[id+"_rank"]=o;
+ const ol=$(`ol.rk[data-d="${CSS.escape(id)}"]`);ol.innerHTML=rankItems(decById(id));
+ flashEl(ol.querySelector(`li[data-k="${CSS.escape(moved)}"]`));updDst(id);changed();
+}
+function answersText(){
+ const D=arr(K.decisions),parts=[],notes=[];
+ for(const d of D){
+  const t=d.type||"pick";
+  if(t==="pick"&&C[d.id])parts.push(`${d.id}: ${C[d.id]}`);
+  if(t==="rank"&&C[d.id+"_rank"])parts.push(`${d.id} порядок: ${rankOrder(d).join(" > ")}`);
+  if(C[noteKey(d)])notes.push(`${d.id} — ${C[noteKey(d)].trim()}`);
+ }
+ const silent=D.filter(d=>(d.type||"pick")==="pick"&&!C[d.id]).map(d=>d.id);
+ let s=(K.meta?.ticket?K.meta.ticket+" · ":"")+"мої відповіді: "+(parts.join("; ")||"нічого не обрано");
+ if(silent.length)s+=`; мовчання = „раджу“: ${silent.join(", ")}`;
+ if(notes.length)s+="\nнотатки:\n"+notes.join("\n");
+ return s;
+}
+
+/* ---------- dictation ---------- */
+const DI={d:null,target:null,on:false};
+const dTarget=()=>$(`[data-note="${CSS.escape(DI.target||"")}"]`);
+const dPartial=()=>$(`[data-partial="${CSS.escape(DI.target||"")}"]`);
+function micMarks(){$$("[data-mic]").forEach(b=>b.classList.toggle("rec",DI.on&&b.dataset.mic===DI.target))}
+async function initDictation(){
+ let d=null;try{d=await window.claude?.use?.("dictation")}catch(e){}
+ if(!d)return;
+ DI.d=d;document.body.classList.add("has-mic");
+ d.onPartial?.(({text})=>{const p=dPartial();if(p)p.textContent=text||""});
+ d.onFinal?.(({text})=>{const t=dTarget();if(t&&text){t.value=(t.value&&!/\s$/.test(t.value)?t.value+" ":t.value)+text;t.dispatchEvent(new Event("input",{bubbles:true}))}const p=dPartial();if(p)p.textContent=""});
+ d.onState?.(({state})=>{DI.on=state==="listening";micMarks()});
+}
+function micClick(id){
+ const d=DI.d;if(!d)return;
+ if(DI.on&&DI.target===id){try{const p=d.stop();p?.catch?.(()=>{})}catch(e){}return}
+ if(DI.on){DI.target=id;micMarks();return}
+ DI.target=id;
+ try{const p=d.start();p?.catch?.(()=>{DI.on=false;micMarks()})}catch(e){DI.on=false;micMarks()}
+}
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function showTip(el){
+ tip.textContent=el.dataset.tip;tip.hidden=false;
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+ let x=r.left,y=r.bottom+6;
+ if(x+w>innerWidth-8)x=innerWidth-8-w;if(x<8)x=8;if(y+hh>innerHeight-8)y=r.top-6-hh;
+ tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.hidden=true}
+
+/* ---------- events ---------- */
+let dragK=null;
+function bind(){
+ document.addEventListener("click",e=>{
+  const t=e.target;
+  if(!t.closest("[data-tip]"))hideTip();
+  const go=t.closest("[data-go]");if(go){const id=go.dataset.go,el=document.getElementById(id),card=/^[sdlf]-/.test(id);if(el){el.scrollIntoView({behavior:"smooth",block:card&&el.offsetHeight<innerHeight?"center":"start"});if(card)flashEl(el)}return}
+  const mic=t.closest("[data-mic]");if(mic){micClick(mic.dataset.mic);return}
+  const cp=t.closest("[data-copy]");
+  if(cp){if(cp.dataset.copy==="prompt")copyText(SES[cp.dataset.s]?.prompt||"",cp,cp.closest(".ses").querySelector(".cpfb"));else copyText(arr(K.todo?.steps)[+cp.dataset.i]?.cmd||"",cp,cp.closest("li").querySelector(".cpfb"));return}
+  const z=t.closest("[data-zoom]");if(z){const b=$("#big");b.innerHTML=`<img src="${esc(z.dataset.zoom)}" alt="">`;b.showModal();return}
+  if(t.closest("#big")){$("#big").close();return}
+  const a=t.closest("[data-act]");if(!a)return;
+  const d=a.dataset;
+  if(d.act==="pick")pick(d.d,d.k);
+  else if(d.act==="free"){const f=$(`[data-free="${CSS.escape(d.d)}"]`);f.hidden=!f.hidden;if(f.hidden)UI.free.delete(d.d);else{UI.free.add(d.d);f.querySelector("textarea").focus()}}
+  else if(d.act==="rmove"){const o=rankOrder(decById(d.d)),i=o.indexOf(d.k),j=i+ +d.dir;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];setRank(d.d,o,d.k)}
+  else if(d.act==="copyans")copyText(answersText(),a,a.parentElement.querySelector(".cpfb"));
+  else if(d.act==="showprompt"){const p=a.closest(".ses").querySelector(".prompt");p.hidden=!p.hidden;a.textContent=p.hidden?"показати":"сховати"}
+ });
+ document.addEventListener("input",e=>{
+  const k=e.target.dataset.note;if(k==null)return;
+  const v=e.target.value;if(v.trim())C[k]=v;else delete C[k];
+  updDst(e.target.dataset.dec);changed();
+ });
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+ document.addEventListener("mouseover",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el)});
+ document.addEventListener("mouseout",e=>{const el=e.target.closest?.("[data-tip]");if(el&&!el.contains(e.relatedTarget))hideTip()});
+ document.addEventListener("focusin",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el);else hideTip()});
+ addEventListener("scroll",hideTip,{passive:true});
+ const dec=$("#dec");
+ dec.addEventListener("dragstart",e=>{const li=e.target.closest(".rk li");if(!li)return;dragK=li.dataset.k;li.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragK)}catch(x){}});
+ dec.addEventListener("dragend",()=>{$$(".rk li.drag").forEach(x=>x.classList.remove("drag"));dragK=null});
+ dec.addEventListener("dragover",e=>{if(dragK&&e.target.closest(".rk li"))e.preventDefault()});
+ dec.addEventListener("drop",e=>{
+  const li=e.target.closest(".rk li");if(!li||!dragK)return;e.preventDefault();
+  if(li.dataset.k===dragK)return;
+  const id=li.closest(".rk").dataset.d,o=rankOrder(decById(id)).filter(k=>k!==dragK),r=li.getBoundingClientRect();
+  let i=o.indexOf(li.dataset.k);if(i<0)return;if(e.clientY>r.top+r.height/2)i++;
+  o.splice(i,0,dragK);setRank(id,o,dragK);
+ });
+}
+
+/* ---------- start ---------- */
+let started=false;
+function start(data){
+ if(started)return;started=true;data=data||{};
+ try{K=JSON.parse($("#content").textContent||"{}")||{}}catch(e){K={}}
+ arr(K.waves).forEach(w=>arr(w.sessions).forEach(s=>{SES[s.id]=s}));
+ arr(K.ledger?.groups).forEach(g=>arr(g.rows).forEach(r=>{LED[r.id]=r}));
+ const choose=arr(K.decisions).length>0;
+ LS=(K.meta?.storage||location.pathname)+".choices";
+ if(choose){C=cleanChoices(data.choices||lsLoad());P.dirty=!!data.dirty}
+ renderHead();renderSummary();renderLedger();renderWishes();renderFindings();renderSessions();renderDecisions();renderTodo();renderTails();renderFacts();renderChecks();renderModels();renderVerified();renderNext();renderBudget();
+ renderNav();bind();
+ if(choose){initDb();initDictation()}
+}
+window.claude?.hot?.snapshot?.(()=>({choices:C,dirty:P.dirty}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "meta": {"kicker": "python-labs · дані студентів · зразок", "title": "План 2: хвости, перевірка, деплой", "sub": "Зразкові дані — лише для перевірки вигляду.", "foot": "Зразок · усі дані вигадані", "pageTitle": "План 2 (зразок) #479", "search": "Зразок сторінки плану.", "storage": "T479.sample", "ticket": "T479"},
+ "summary": {"verdict": "Дві хвилі: спершу хвости, тоді деплой."},
+ "waves": [
+  {"title": "Хвиля 1 · хвости", "note": "Можна запускати разом.", "sessions": [
+   {"id": "M", "title": "Таблиця: чотири вади", "what": "Каталог на телефоні, стрибок фільтра, підписи.", "model": "Opus", "effort": "xhigh", "state": "готово", "agents": "QA на стенді", "files": ["core/ui/src/components/table", "core/ui/src/style.css"], "size": "M", "time": "2 год", "cost": "≈ 2 % тижня", "brief": ".dev/.t/T479--students-tables-plan-2/sessions/M-table.md", "prompt": "Сесія M плану T479. Прочитай бриф і виконай.\nПитання — у Q-тікет."},
+   {"id": "N", "title": "ods: прохід у браузері", "what": "Усе, що пропустили попередні сесії.", "model": "Opus", "effort": "high", "state": "не запускалась", "size": "S", "brief": ".dev/.t/T479--students-tables-plan-2/sessions/N-ods.md", "prompt": "Сесія N плану T479."}]},
+  {"title": "Хвиля 2 · деплой", "sessions": [{"id": "V", "title": "Деплой разом із тобою", "model": "Fable", "effort": "max", "depends": ["M", "N"], "size": "L", "prompt": "Сесія V плану T479."}]}],
+ "decisions": [
+  {"id": "P1", "title": "Коли деплой", "why": "Після нього два дні краще нічого не міняти.", "critical": true, "when": "до запуску", "type": "pick", "options": [
+   {"key": "a", "label": "Одразу після хвостів", "desc": "Менше чекати.", "recommended": true, "size": "S", "svg": "<rect x=\"14\" y=\"40\" width=\"74\" height=\"22\" rx=\"6\" class=\"f-is\"/><text x=\"51\" y=\"54\" text-anchor=\"middle\" class=\"vt f-in\">хвости</text><path d=\"M92 51h18M106 47l4 4-4 4\" class=\"s-mu nf\"/><rect x=\"114\" y=\"40\" width=\"72\" height=\"22\" rx=\"6\" class=\"f-os\"/><text x=\"150\" y=\"54\" text-anchor=\"middle\" class=\"vt f-ok\">деплой</text>"},
+   {"key": "b", "label": "Після сесії студентів", "desc": "Спокійніше, але пізніше."}]},
+  {"id": "P2", "title": "Чи чіпати ods", "when": "до хвилі 2", "type": "pick", "options": [{"key": "a", "label": "Так", "recommended": true}, {"key": "b", "label": "Ні"}]},
+  {"id": "P3", "title": "Що важливіше", "type": "rank", "items": [{"key": "x", "label": "Телефон"}, {"key": "y", "label": "Швидкість", "desc": "таблиця на 110 рядків"}]},
+  {"id": "P4", "title": "Чого бракує", "type": "text"}],
+ "todo": {"title": "Твої кроки", "note": "П'ять хвилин.", "steps": [{"text": "Копія баз", "cmd": "bin/backup"}, {"text": "Запустити M і N"}]},
+ "tails": {"title": "Що лишилось", "nav": "Хвости", "note": "З дванадцяти звітів; великі — вгорі.", "groups": [
+  {"title": "Таблиця", "rows": [
+   {"what": "Каталог колонок порожній на телефоні", "where": "`core/ui/src/components/table/catalog/ColumnCatalogDialog.vue`", "size": "S", "session": "M", "block": true},
+   {"what": "Рядок фільтра стрибає", "where": "«Звід», обидва сайти", "size": "XS", "session": "M"}]},
+  {"title": "Сервер", "rows": [
+   {"what": "Копія баз перед деплоєм", "where": "vv3", "size": "XS", "session": "V", "block": true},
+   {"what": "Прибрати старі види", "where": "Mongo", "size": "S", "session": "після деплою"}]}]},
+ "facts": {"cols": ["Python", "ODS"], "groups": [{"title": "Студент", "rows": [{"fact": "Академгрупа", "cells": [{"s": "auto"}, {"s": "partial", "note": "не всі"}], "session": "M"}]}]},
+ "checks": {"verdict": "Спершу безплатне.", "stages": [{"title": "Усі", "n": "110", "cost": "0", "note": "смоуки"}, {"title": "Ризик-група", "n": "20", "note": "очима"}], "notes": ["Сервер — лише читання."]},
+ "models": [{"work": "Хвости", "model": "Opus", "effort": "xhigh", "why": "чіткий контракт"}],
+ "verified": {"done": ["Смуги файлів не перетинаються."], "notdone": ["Час сесій — оцінка."]},
+ "next": ["Вибори вгорі.", "Промпти M і N."],
+ "budget": "сесія ≈ 1.8 % Fable-тижня (зразок)."
+}
