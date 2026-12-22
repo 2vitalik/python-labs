@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T487** · тікетів: 486 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T489** · тікетів: 488 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -490,7 +490,9 @@
 | — | [T480](.t/T480-Q--students-tables-plan-2-choices.md) | ❓ | students-tables-plan-2-choices | Дані студентів і «Звід», план 2 — вибори перед хвилею 1 і деплоєм | 🔴 ⬜ |
 | platform | [T481](platform/.t/T481--table-tails-2/plan.md) | ⚙️ | table-tails-2 | «Звід» — вади з проходів у браузері й хвости (сесія H плану T479) — план | 🟢 ⬜ |
 | platform | [T482](platform/.t/T482--deploy-rehearsal-2/plan.md) | ⚙️ | deploy-rehearsal-2 | Репетиція деплою обох сайтів — python і ods (сесія P плану T479) — план | 🟢 ⬜ |
-| ods | [T483](ods/.t/T483--ods-first-hand-in/plan.md) | ⚙️ | ods-first-hand-in | ODS: перша здача рядка, «не перенесено», дата захисту — вади з проходу в браузері — план | 🟢 ⬜ |
+| ods | [T483](ods/.t/T483--ods-first-hand-in/plan.md) | ⚙️ | ods-first-hand-in | ODS: перша здача рядка, «не перенесено», дата захисту — вади з проходу в браузері — план | 🟢 🟩 |
 | journal | [T484](journal/.t/T484--real-data/plan.md) | ⚙️ | real-data | «Звід» на справжніх даних: склад сидів і види кінця семестру (сесія S плану T479) — план | 🟢 ⬜ |
 | ods | [T485](ods/.t/T485-Q--ods-first-hand-in-choices.md) | ❓ | ods-first-hand-in-choices | ODS: перша здача, рядки словами, «Вхідні» — вибори після сесії N | 🔴 ⬜ |
 | platform | [T486](platform/.t/T486-Q--table-tails-2-choices.md) | ❓ | table-tails-2-choices | «Звід» — вади й хвости, сесія H: вибори | 🟢 ⬜ |
+| platform | [T487](platform/.t/T487-Q--deploy-rehearsal-2-choices.md) | ❓ | deploy-rehearsal-2-choices | Деплой обох сайтів — вибори після репетиції | 🔴 ⬜ |
+| journal | [T488](journal/.t/T488-Q--real-data-choices.md) | ❓ | real-data-choices | «Звід» на справжніх даних — вибори після сесії S | 🟢 ⬜ |
