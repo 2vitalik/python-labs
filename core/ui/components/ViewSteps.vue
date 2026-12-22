@@ -69,5 +69,7 @@ const keep = (n) => { away(); emit('keep', n) }
 .chip:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
 .chip.cur { border-color: var(--bs-secondary-color); background: var(--bs-secondary-bg); color: var(--bs-body-color); }
 .chip.off { opacity: .5; }
+/* the side panel open on a small laptop: the steps give their room before the buttons do */
+@media (max-width: 1099px) { .vsteps { flex-shrink: 20; min-width: 6rem; } }
 @media (max-width: 575px) { .vsteps { min-width: 0; } }
 </style>

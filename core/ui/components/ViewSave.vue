@@ -76,6 +76,6 @@ async function save() {
 .quiet { padding: 0 .2rem; border: 0; background: none; color: var(--bs-secondary-color); font-size: .8rem;
          text-decoration: underline dotted; text-underline-offset: .2em; }
 .quiet:hover { color: var(--bs-body-color); }
-@media (max-width: 900px) { .what { display: none; } }  /* the step's chip beside it says the same: it gets the room */
+@media (max-width: 1099px) { .what { display: none; } }  /* the step's chip beside it says the same: it gets the room */
 @media (max-width: 575px) { .vsave { flex-wrap: wrap; } }
 </style>
