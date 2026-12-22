@@ -7,7 +7,8 @@ import ViewSave from './ViewSave.vue'
 import ViewSteps from './ViewSteps.vue'
 
 // the row of steps over the grid (T460 §5): ↶ ↷ and ⌘Z / ⇧⌘Z, every change of the look as a chip, and on the right what
-// waits unsaved. One line of a height kept whatever it holds: the first change moves nothing under it
+// waits unsaved. One line of a height kept whatever it holds: the first change moves nothing under it. A phone has no
+// room for both: there the ways on stand under the steps, with their words (T481)
 const t = useTable()
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform)
 const KEY = MAC ? ['⌘Z', '⇧⌘Z'] : ['Ctrl+Z', 'Ctrl+Shift+Z']
@@ -44,5 +45,10 @@ function keep(n) {
 .vtrail { display: flex; align-items: center; gap: .35rem; min-height: 2.2rem; margin: .25rem 0; white-space: nowrap; }
 .count { flex-shrink: 0; margin-right: .25rem; font-size: .8rem; color: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
 .iact:disabled { opacity: .35; background: none; }
+@media (max-width: 575px) {
+  .vtrail { flex-wrap: wrap; }
+  .vtrail > .vsave { flex: 1 0 100%; }
+  .vtrail > .vsave:empty { display: none; }
+}
 .err { flex-shrink: 0; font-size: .75rem; color: var(--bs-danger); cursor: help; }
 </style>

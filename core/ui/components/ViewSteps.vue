@@ -59,7 +59,7 @@ const keep = (n) => { away(); emit('keep', n) }
 </template>
 
 <style scoped>
-.vsteps { position: relative; flex: 1 1 4rem; display: flex; align-items: center; gap: .25rem; height: 2.2rem; min-width: 3rem; overflow-x: auto; overflow-y: hidden;
+.vsteps { position: relative; flex: 1 1 14rem; display: flex; align-items: center; gap: .25rem; height: 2.2rem; min-width: 11rem; overflow-x: auto; overflow-y: hidden;
           scrollbar-width: thin; white-space: nowrap; }
 .hint { flex-shrink: 0; font-size: .8rem; color: var(--bs-secondary-color); }
 .hint.alone { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -69,4 +69,5 @@ const keep = (n) => { away(); emit('keep', n) }
 .chip:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
 .chip.cur { border-color: var(--bs-secondary-color); background: var(--bs-secondary-bg); color: var(--bs-body-color); }
 .chip.off { opacity: .5; }
+@media (max-width: 575px) { .vsteps { min-width: 0; } }
 </style>
