@@ -51,7 +51,7 @@ function save(value) {
 </template>
 
 <style scoped>
-.c { position: relative; display: block; min-width: 2.4rem; max-width: 11rem; padding: .15rem .3rem; border: 1px solid transparent; border-radius: .35rem; line-height: 1.15;
+.c { position: relative; display: block; min-width: 2.4rem; max-width: 11rem; margin-inline: auto; padding: .15rem .3rem; border: 1px solid transparent; border-radius: .35rem; line-height: 1.15;
      font-size: .95rem; overflow: hidden; text-overflow: ellipsis; }
 .c.act { border-style: dashed; border-color: color-mix(in srgb, var(--bs-border-color) 70%, transparent); cursor: pointer; }
 .c.act.still { cursor: default; }
