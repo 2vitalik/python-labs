@@ -21,8 +21,9 @@ import SetupOptions from './SetupOptions.vue'
 // answers in rows (SetupOptions), a composite's parts (FieldCell), its about and where it stands (FieldMore). A field with
 // values keeps its type and what it is on: they stay grey and say why. Esc goes back to the catalog, not out of the panel.
 // What is typed and not saved waits (fieldDraft.js) — only «Скасувати» lets it go
-const props = defineProps({ field: { type: Object, required: true }, locked: Boolean })
-const emit = defineEmits(['saved', 'deleted', 'close'])
+// `@saved`, `@deleted` come as props: an answer that finds the form already shut must still reach the view, an emit would not
+const props = defineProps({ field: { type: Object, required: true }, locked: Boolean, onSaved: { type: Function, required: true }, onDeleted: { type: Function, required: true } })
+const emit = defineEmits(['close'])
 const SCOPES = [['student', 'на студента'], ['lab', 'на кожну лабу']]
 const WHY = 'У колонці вже є значення — тип і «на що» не змінити; створи нову'
 const t = useTable()
@@ -63,12 +64,12 @@ const save = () => run(async () => {
                  cell: look() ? toCell(form.cell) : null }
   const saved = await (f.key ? putField(f.key, data) : postField(data))
   dropDraft(f)
-  emit('saved', saved)
+  props.onSaved(saved)
 })
 const drop = () => run(async () => {
   await deleteField(f.key)
   dropDraft(f)
-  emit('deleted')
+  props.onDeleted()
 })
 function cancel() {
   dropDraft(f)
