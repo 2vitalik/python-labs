@@ -9,7 +9,7 @@ import Icon from './Icon.vue'
 // a ready brick on a line of «Готові» (T474): a box where several may be tied (columns, filter), a dot where one is (grouping,
 // sort), its name, what it is for, in how many views it stands. A click ties it in or takes it out; «лише це» — it alone in
 // place of all that kind holds. `same` — the look's own part already is what it holds: a click names it. `narrow` — what it
-// is for goes under the name
+// is for goes under the name and the count
 const props = defineProps({ b: { type: Object, required: true }, same: Boolean, narrow: Boolean, qs: { type: Array, default: () => [] } })
 const t = useTable()
 const many = computed(() => ['cols', 'filter'].includes(props.b.kind))
@@ -48,10 +48,9 @@ const hint = computed(() => [props.b.about, partText(props.b.kind, props.b.part,
 .brow-title { flex-shrink: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .brow.on .brow-title { font-weight: 600; }
 .brow-about { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bs-secondary-color); font-size: .74rem; }
-.brow.narrow .brow-b { align-items: flex-start; }
-.brow.narrow .brow-mark { margin-top: .2em; }
-.brow.narrow .brow-text { flex-direction: column; align-items: stretch; gap: 0; }
-.brow.narrow .brow-about { display: -webkit-box; font-size: .7rem; line-height: 1.3; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.brow.narrow .brow-b { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 .35rem; }
+.brow.narrow .brow-text { display: contents; }
+.brow.narrow .brow-about { display: -webkit-box; grid-area: 2 / 2 / auto / -1; font-size: .7rem; line-height: 1.3; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .brow-same { flex-shrink: 0; color: var(--bs-secondary-color); font-size: .7rem; font-style: italic; white-space: nowrap; }
 .brow-n { flex-shrink: 0; min-width: 4.2rem; color: var(--bs-secondary-color); font-size: .7rem; text-align: right; white-space: nowrap; }
 /* lies over the count while the mouse or the focus is on the line: nothing in the line moves */
