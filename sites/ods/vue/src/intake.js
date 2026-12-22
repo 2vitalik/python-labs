@@ -10,13 +10,15 @@ export const LAB_NUMS = LABS.map((l) => l.n)
 export const SHOWS = {
   all: ['усі', 'усі повідомлення'],
   nobody: ['без студента', 'повідомлення людей, чий студент ще невідомий'],
-  todo: ['не перенесено', 'ноутбуки, що ще не стали версією «Моєї лаби»'],
+  todo: ['не перенесено', 'ноутбуки, файли й посилання, що ще не стали версією «Моєї лаби» і не відкладені'],
   asks: ['просять час', 'повідомлення, де просять більше часу'],
 }
 const FITS = {
   all: () => true,
   nobody: (p) => !p.student,
-  todo: (p, r) => !!r.file?.kind && !r.file.version,
+  // whatever came and is no version yet, as «📬 Не розібрано» of /table counts: a closed Colab, a Drive folder, a photo;
+  // of the teacher's own — notebooks only
+  todo: (p, r) => !!r.file && !r.file.version && (!!r.file.kind || !r.mine),
   asks: (p, r) => r.asks,
 }
 export const filterOf = (q) => ({ show: FITS[q.show] ? q.show : 'all', lab: Number(q.lab) || null, skipped: q.skipped === '1' })
