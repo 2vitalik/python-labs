@@ -129,7 +129,7 @@ with TestClient(main.app) as c:
     h = views.get("ods-handins") or {}
     cols = h.get("query", {}).get("cols", "").split(",")
     check("view «ODS: здачі й відео» in «Кінець семестру»", h.get("title") == "ODS: здачі й відео" and h.get("folder") == table_seed.END, h)
-    check("…the student's facts, then every lab's", cols[:6] == ["fio", "lost", "way", "fw.n", "fw.last", "fw.open"]
+    check("…the student's facts, then every lab's", cols[:5] == ["lost", "way", "fw.n", "fw.last", "fw.open"]
           and all(f"lab{n}.{k}" in cols for n in range(1, settings.labs + 1) for k in ("via", "late_days", "video", "defended")), cols)
 
     login(c, "a@nure.ua", "student")

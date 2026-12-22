@@ -24,20 +24,34 @@ views_seed.DUE = False  # «Дедлайн N» judges by repositories: here it w
 views_seed.LAB_ABOUT |= {0: "Лаба: картка кожного студента, рядок відповідей і спроби, ноутбук і його файл, "
                                   "підказка за правилами, захист і зірочки, бали; подовження й відповіді опитувань."}
 
-# «ODS: здачі й відео» in the folder «Кінець семестру» (T455): per lab what came, how and how late, the recording, the defence
+# the folder «Кінець семестру» (T455, T484): per lab what came, how and how late, the recording, the defence; the labs at a
+# glance; what was forwarded in Telegram and is still neither a hand-in nor set aside; who is lost — the last two from the
+# site's bricks (table_bricks.py): a brick changed changes them too
 END = "Кінець семестру"
 HANDINS = ",".join(f"lab{n}.ok,lab{n}.via,lab{n}.late_days,lab{n}.video,lab{n}.defended,lab{n}.points" for n in range(1, settings.labs + 1))
-_seeds = views_seed.seeds
 
 
-def seeds(labs: list[int]) -> list[dict]:
-    return [*_seeds(labs), {"slug": "ods-handins", "title": "ODS: здачі й відео", "emoji": "🎬", "folder": END,
-                            "about": "Кінець семестру: хто загубився, шлях захисту, переслане з Telegram; по кожній лабі — відповіді, "
-                                     "як здано, на скільки днів пізніше, запис, прийнятий захист і бали.",
-                            "query": {"cols": f"fio,lost,way,fw.n,fw.last,fw.open,{HANDINS},{fields_seed.COLS}", "group": "group"}},
-            {"slug": "labs-look", "title": "Огляд лаб", "emoji": "🔭", "folder": END,  # T470 §4
-             "about": "Кожна лаба однією клітинкою: бали, дата здачі й запізнення, захист; поруч шлях захисту й нотатка.",
-             "query": {"cols": ",".join([*(f"lab{n}.look" for n in labs), "way", "f.note"]), "group": "group"}}]
+def view(slug: str, title: str, emoji: str, about: str, query: dict, pinned: bool = True) -> dict:
+    return {"slug": slug, "title": title, "emoji": emoji, "folder": END, "about": about, "query": query, "pinned": pinned}
 
 
-views_seed.seeds = seeds  # ensure_seeds() and forget_seed() read it by name
+def views(labs: list[int]) -> list[dict]:
+    return [view("ods-handins", "ODS: здачі й відео", "🎬",
+                 "Кінець семестру: хто загубився, шлях захисту, переслане з Telegram; по кожній лабі — відповіді, як здано, "
+                 "на скільки днів пізніше, запис, прийнятий захист і бали.",
+                 {"cols": f"lost,way,fw.n,fw.last,fw.open,{HANDINS},{fields_seed.COLS}", "group": "group"}),
+            view("labs-look", "Огляд лаб", "🔭",  # T470 §4
+                 "Кожна лаба однією клітинкою: бали, дата здачі й запізнення, захист; поруч шлях захисту й нотатка.",
+                 {"cols": ",".join([*(f"lab{n}.look" for n in labs), "way", "f.note"]), "group": "group"}),
+            view("fw-open", "Переслане: не розібрано", "📬",
+                 "Хто переслав у Telegram файл, посилання чи рядок відповідей, а здачею лаби це ще не стало й не відкладено: "
+                 "найсвіжіше вгорі; розібрав у «Вхідних» — рядок пішов.",
+                 {"cols": "b:contacts", "w": "b:fw-open=1", "group": "-", "sort": "b:last-forward"}),
+            view("lost", "Загублені", "🧭",
+                 "Не заходив на сайт, або без бота й жодної здачі, або нічого нового понад 21 день: причина — у підказці, "
+                 "поруч те, чим до студента дістатись.",
+                 {"cols": "lost,seen,last,tg,bot,email,card,line,way,f.note", "w": "b:lost=1", "group": "b:by-group", "sort": "b:last-visit"},
+                 pinned=False)]
+
+
+views_seed.SITE.append(views)
