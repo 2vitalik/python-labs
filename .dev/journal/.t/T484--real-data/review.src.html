@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кінець семестру #484 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про таблицю студентів «Звід», відкриту на копіях баз двох сайтів лабораторних. У ньому вердикт із чотирма числами, головна знахідка про ризик-групу зі смужками, картки видів «Кінця семестру» зі знімками, вердикти за дедлайнами до й після звітів агента, таблиці аномалій даних, склад видів було і стало, список дій після деплою, дванадцять питань із варіантами та що перевірено.">
+<style>
+/* style of the review series (as in «Вид за запитом #475 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+/* chart fills: checked for colour-blind separation, every part also carries its number and sign */
+--g1:light-dark(#1d7448,#45b58a);--t1:light-dark(#fff,#101418);--g2:light-dark(#e2695f,#c4433c);--t2:light-dark(#1c0f0e,#fff);--g3:light-dark(#e0a030,#c8902f);--t3:light-dark(#201503,#14100a);--g0:light-dark(#ddd7ce,#4b535c);--t0:light-dark(#1c2024,#e8e6e3);--g4:light-dark(#2d5aa6,#5b8de0);--t4:light-dark(#fff,#0d1420);--g5:light-dark(#c94f18,#e07a3f);--t5:light-dark(#fff,#1a0d05)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:980px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1.05rem;margin:28px 0 6px}
+p{margin:0 0 10px;max-width:76ch}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+.chip.bad{background:var(--bs);color:var(--bad)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok);text-wrap:balance}
+.vc p{margin:6px 0 0;font-size:.97rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.7rem,5vw,2.3rem)/1.1 var(--fh);color:var(--c,var(--ink));white-space:nowrap}
+.tile b small{font:700 .95rem/1 var(--fh);color:var(--mu)}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:4px}
+.k-ok{--c:var(--ok)}.k-fix{--c:var(--warn)}.k-info{--c:var(--info)}
+.state{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.state b{font-family:var(--fh)}
+
+/* before → after: tab strips, session steps */
+.pn{margin-top:12px;border-radius:12px;padding:10px 12px 12px;background:var(--code)}
+.pn.now{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .86rem/1.4 var(--fh);color:var(--mu);margin-bottom:8px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:8px 0 -4px}
+.strip{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
+.strip li{border:1px solid var(--gr);border-radius:7px;padding:4px 10px;background:var(--sf);font-size:13px;line-height:1.4;white-space:nowrap}
+.strip li.new{border:2px solid var(--ac);background:var(--as);color:var(--ac);font-weight:700;padding:3px 9px}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{position:relative;display:grid;grid-template-columns:2rem 6.5em minmax(0,1fr);gap:0 12px;align-items:start;padding-bottom:12px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:calc(1rem - 1px);top:2rem;bottom:0;width:2px;background:var(--gr)}
+.steps i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);text-align:center}
+.steps b{font:800 1rem/2rem var(--fh)}
+.steps span{padding-top:.25rem;font-size:.93rem}
+@media (max-width:560px){.steps li{grid-template-columns:2rem minmax(0,1fr)}.steps span{grid-column:2;padding-top:0}}
+
+/* charts */
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 16px 14px;margin-top:12px}
+.fig>h3{margin:0 0 2px}
+.bars{display:grid;gap:12px;margin-top:12px}
+.br .tx{display:block;font-size:.92rem;line-height:1.4;margin-bottom:4px}
+.br .tx small{color:var(--mu);font-size:.87rem}
+.tr{display:flex;align-items:center;gap:9px}
+.tr>b{flex:none;width:1.6em;font:800 1.15rem/1 var(--fh)}
+.tr>div{flex:1 1 0;display:flex;gap:2px}
+.f{flex:none;width:var(--w);height:22px;border-radius:0 4px 4px 0;background:var(--g0)}
+.f.x{background:var(--g5)}
+.seg{display:flex;gap:2px;height:28px;margin-top:6px}
+.seg>span{flex:var(--v) 1 0;border-radius:4px;display:flex;align-items:center;gap:4px;padding-left:6px;font:700 13px/1 var(--fb);white-space:nowrap;overflow:hidden;background:var(--g0);color:var(--t0)}
+.seg>.s{padding-left:0;justify-content:center}
+.y{background:var(--g1)!important;color:var(--t1)!important}.n{background:var(--g2)!important;color:var(--t2)!important}.q{background:var(--g3)!important;color:var(--t3)!important}.a{background:var(--g4)!important;color:var(--t4)!important}.b{background:var(--g5)!important;color:var(--t5)!important}
+.key{display:flex;flex-wrap:wrap;gap:3px 14px;list-style:none;margin:8px 0 0;padding:0;font-size:.88rem;color:var(--mu)}
+.key li{display:flex;align-items:center;gap:6px}
+.key u{flex:none;width:12px;height:12px;border-radius:3px;background:var(--g0)}
+.pair{margin-top:14px}
+.pair>b{display:block;font:700 .97rem/1.35 var(--fh)}
+.pair .l2{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:0 10px;align-items:center;font-size:.88rem;color:var(--mu)}
+.pair .l2 .seg{margin-top:5px}
+@media (max-width:560px){.pair .l2{grid-template-columns:minmax(0,1fr)}.pair .l2 .seg{margin:1px 0 6px}}
+.rng{position:relative;margin:30px 14px 0;padding-bottom:22px}
+.rng .row{position:relative;height:56px;border-top:1px solid var(--ln)}
+.rng .nm{position:absolute;left:0;top:5px;font-size:.88rem;line-height:1.2;color:var(--mu)}
+.rng .bx{position:absolute;top:32px;height:12px;border-radius:4px;left:var(--l);width:var(--w);background:var(--g0)}
+.rng .md{position:absolute;top:28px;width:4px;height:20px;border-radius:2px;left:var(--l);margin-left:-2px;background:var(--ink)}
+.rng .vl{position:absolute;top:7px;transform:translateX(-50%);font:700 .92rem/1.2 var(--fh);white-space:nowrap}
+.rng .cut{position:absolute;left:50%;top:-20px;bottom:20px;border-left:2px dashed var(--bad)}
+.rng .cut em{position:absolute;left:7px;top:-3px;font:700 .82rem/1.2 var(--fh);font-style:normal;color:var(--bad);white-space:nowrap}
+.rng .ax{position:absolute;left:0;right:0;bottom:0;height:20px;border-top:1px solid var(--gr);font-size:.82rem;color:var(--mu)}
+.rng .ax span{position:absolute;top:2px;transform:translateX(-50%)}
+
+/* view cards, shots */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 15px 15px;margin-top:14px}
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.vh>i{font-size:1.7rem;line-height:1;font-style:normal}
+.vh>div b{display:block;font:800 1.12rem/1.25 var(--fh)}
+.vh>strong{text-align:right;font:800 1.7rem/1 var(--fh);color:var(--info)}
+.vh>strong small{display:block;font:600 .8rem/1.4 var(--fb);color:var(--mu)}
+.bc>p{margin:9px 0 0;font-size:.95rem}
+.bc>.key{margin-top:7px}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.bc .shot{background:var(--code);border:0}
+.pan{overflow-x:auto;border-radius:6px;border:1px solid var(--ln)}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.shot.full img{width:1440px;max-width:none;cursor:zoom-out}
+@media (max-width:760px){.shot img{width:860px;max-width:none}}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:7px 4px 0;line-height:1.5}
+.shot figcaption b{color:var(--ink)}
+.z{font:600 13px/1.5 var(--fb);color:var(--ac);background:none;border:0;border-bottom:1px dashed currentColor;padding:0;margin-left:6px;cursor:pointer;white-space:nowrap}
+
+/* tables, lists, questions */
+.scroll{overflow-x:auto}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem;line-height:1.45;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td.no{color:var(--mu);font-weight:700;width:2.2em}
+.mt.an th:nth-child(3),.mt.an td:nth-child(3){width:33%}
+.mt.an th:nth-child(4),.mt.an td:nth-child(4){width:27%}
+.mt.ba td:first-child{width:22%;font-weight:700;font-family:var(--fh)}
+.mt.ba td:nth-child(2){color:var(--mu);width:34%}
+@media (max-width:640px){.mt{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td,.mt.stack td:nth-child(n){display:flow-root;width:auto;border:0;padding:2px 10px 2px 70px}.stack td::before{content:attr(data-l);float:left;width:58px;margin-left:-60px;color:var(--mu);font:600 12px/1.65 var(--fh)}.stack td.no{display:none!important}.mt.stack td.hd{padding-left:10px;font-weight:700}.stack td.hd::before{display:none}}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li.key1{box-shadow:inset 0 0 0 2px var(--ac)}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);text-align:center}
+.clk b{font:700 .99rem/1.4 var(--fh);padding-right:6px}
+.clk div>span.d{display:block;margin-top:3px;font-size:.92rem;color:var(--mu)}
+.clk .cmd{display:block;margin-top:6px;padding:5px 9px;border-radius:7px;overflow-wrap:normal}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px;font-size:.93rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:4px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu);align-items:start}
+.opt li>i{font:800 .85rem/1.55 var(--fh);text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.opt em{font:700 12.5px/1.5 var(--fb);color:var(--ok);background:var(--os);border-radius:999px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.small{font-size:.9rem}
+.kept,.nc,.left{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:.9rem;line-height:1.5}
+.kept li,.nc li,.left li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:7px 12px}
+.kept li{border-left:5px solid var(--ok)}
+.kept li.ag{border-left-color:var(--info)}
+.nc li{border:1.5px dashed var(--gr)}
+.fx{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:7px 12px;margin:10px 0 0;font-size:.9rem;line-height:1.5}
+.fx>dt{font:700 .88rem/1.6 var(--fh);color:var(--mu)}
+.fx>dd{margin:0}
+@media (max-width:520px){.fx{grid-template-columns:minmax(0,1fr);gap:0}.fx>dd{margin-bottom:8px}}
+details.more{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px}
+details.more>summary{cursor:pointer;font:700 1rem/1.35 var(--fh)}
+details.more .shot{padding:0;border:0}
+.foot{margin:56px 0 0;max-width:none;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T484 · сесія S плану T479 · 22.12.2026</span>
+<h1>Кінець семестру: «Звід» на справжніх даних</h1>
+<p class="sub">Таблиця студентів <code>/table</code> на копіях баз обох серверів від 21.12: python — 109 студентів, ods — 48. Що показують дані, які види стоять у папці «Кінець семестру», що зробити після деплою.</p>
+<nav><a href="#verdict">Вердикт</a><a href="#done">Що зроблено</a><a href="#risk">Ризик-група</a><a href="#py">Види python</a><a href="#ods">Види ods</a><a href="#due">Дедлайни</a><a href="#odd">Аномалії</a><a href="#seeds">Склад сидів</a><a href="#after">Після деплою</a><a href="#ask">Питання</a><a href="#check">Перевірка</a></nav>
+
+<div class="vc" id="verdict">
+<b>«Звід» відкривається на копіях обох серверів без жодної помилки</b>
+<p>Головна знахідка — у даних, не в коді: ризик-група для моделі — <b>9 студентів, а не 41</b>. «Дедлайни» й «Каже сам» на сервері python оживуть лише після <a href="#after">двох дій із даними</a>.</p>
+</div>
+<ul class="tiles">
+<li class="tile k-ok"><b>9 <small>було 41</small></b><span>студентів у ризик-групі для моделі</span></li>
+<li class="tile k-info"><b>9 + 4</b><span>видів кінця семестру: 9 python · 4 ods; кожен відкрито на копії</span></li>
+<li class="tile k-ok"><b>121</b><span>смоук зелений: повний прогін обох сайтів після правок</span></li>
+<li class="tile k-fix"><b>2</b><span>дії з даними на python після деплою: звіти агента лаб 1–2 і теги опитувань</span></li>
+</ul>
+<div class="state"><b>Закомічено, без push; сервери не читано.</b><span>Від тебе: <a href="#ask">T488</a> — мовчання = «a»; від Q1–Q2 залежить, що читає модель у сесії L.</span></div>
+
+<h2 id="done">Що зроблено</h2>
+<h3 style="margin-top:12px">Куди стають нові види на базі в ужитку</h3>
+<p class="sub">На прикладі ods, де вісім видів уже є. Помаранчеве — те, що додає сайт.</p>
+<div class="pn"><span class="lb">Було: перед «Усе» — новий вид відкривався першим</span>
+<ul class="strip"><li class="new">🎬 ODS: здачі й відео</li><li>📋 Усе</li><li>📋 1</li><li>🚀 Старт</li><li>📅 Лаба 1</li><li>📅 Лаба 2</li><li>📅 Лаба 3</li><li>📅 Лаба 4</li><li>📅 Лаба 5</li></ul></div>
+<div class="dn">↓</div>
+<div class="pn now"><span class="lb">Стало: після всього, що вже є</span>
+<ul class="strip"><li>📋 Усе</li><li>📋 1</li><li>🚀 Старт</li><li>📅 Лаба 1</li><li>📅 Лаба 2</li><li>📅 Лаба 3</li><li>📅 Лаба 4</li><li>📅 Лаба 5</li><li class="new">🎬 ODS: здачі й відео</li><li class="new">🔭 Огляд лаб</li><li class="new">📬 Переслане: не розібрано</li></ul></div>
+<p class="note">Порядок нового виду: <code>-100 + i</code> → <code>max(order) + 1</code>. Те саме на python: нові — після ядра.</p>
+
+<h3>Кроки сесії</h3>
+<ol class="steps">
+<li><i>1</i><b>копії</b><span>архіви від 21.12 → <code>python_labs_prod</code>, <code>ods_prod</code>; дев-бази не чіпано</span></li>
+<li><i>2</i><b>стенди</b><span>перше відкриття: консоль, 4xx / 5xx, биті клітинки — 0 на обох сайтах</span></li>
+<li><i>3</i><b>факти</b><span>кожну колонку пораховано на справжніх даних: 32 рядки таблиці python, 19 — ods</span></li>
+<li><i>4</i><b>перевірки</b><span>ризик-група 41 → 9: вада була в старих сканах</span></li>
+<li><i>5</i><b>сиди</b><span>порядок і склад видів виправлено до деплою; цеглинок 23 на python, 21 на ods</span></li>
+<li><i>6</i><b>види</b><span>папка «Кінець семестру»: 9 і 4; рядки на python збіглися з підрахунком із бази в усіх девʼяти</span></li>
+<li><i>7</i><b>звіт</b><span><code>T484</code> і 12 питань <code>T488</code></span></li>
+</ol>
+
+<h2 id="risk">🚩 Ризик-група: 9, а не 41</h2>
+<p class="sub">Кого варто дати прочитати моделі: оцінку не підтвердив живий захист, а числа розходяться із заявленим.</p>
+<div class="fig">
+<h3>Студентів у групі — залежно від сканів коду</h3>
+<div class="bars">
+<div class="br"><span class="tx">Скани від 22.11, як було</span><div class="tr"><b>41</b><div><span class="f" style="--w:100%" title="41 студент"></span></div></div></div>
+<div class="br"><span class="tx">Ті самі скани, правило виправлено</span><div class="tr"><b>38</b><div><span class="f" style="--w:92.7%" title="38 студентів"></span></div></div></div>
+<div class="br"><span class="tx">Без сканів <small>— стан сервера сьогодні; лише «≥&nbsp;90&nbsp;% коду за одну добу»</small></span><div class="tr"><b>5</b><div><span class="f" style="--w:12.2%" title="5 студентів"></span></div></div></div>
+<div class="br"><span class="tx"><b>Свіжі скани, за правилами</b> <small>— 4 «заявлено багато, знайдено менше половини» + 5 «код за одну добу»</small></span><div class="tr"><b>9</b><div><span class="f x" style="--w:9.76%;border-radius:0" title="4 — заявлено багато, знайдено менше половини"></span><span class="f x" style="--w:12.2%" title="5 — код за одну добу"></span></div></div></div>
+</div>
+</div>
+<div class="fig">
+<h3>Збіг: яку частку заявленого підтвердив скан коду</h3>
+<p class="sub">Медіана 0,41 → 0,77. Поріг ризику — менше 0,5 — лишився.</p>
+<div class="rng" role="img" aria-label="Збіг на старих сканах: перша чверть 0,30, медіана 0,41. На свіжих: перша чверть 0,68, медіана 0,77, третя чверть 0,85. Поріг ризику 0,5.">
+<div class="row"><span class="nm">скани від 22.11</span><span class="bx" style="--l:30%;--w:20%"></span><span class="md" style="--l:41%"></span><span class="vl" style="left:41%">0,41</span></div>
+<div class="row"><span class="nm">свіжі скани</span><span class="bx b" style="--l:68%;--w:17%"></span><span class="md" style="--l:77%"></span><span class="vl" style="left:77%">0,77</span></div>
+<div class="cut"><em>поріг 0,5</em></div>
+<div class="ax"><span style="left:0">0</span><span style="left:25%">0,25</span><span style="left:50%">0,5</span><span style="left:75%">0,75</span><span style="left:100%">1</span></div>
+</div>
+<p class="note">Риска — медіана, смужка — від першої чверті до третьої: на сканах від 22.11 — 0,30…0,50, на свіжих — 0,68…0,85.</p>
+</div>
+<div class="fig">
+<h3>Чому: скан старіший за код у 71 із 84</h3>
+<div class="seg" role="img" aria-label="Із 84 сканів на диску 71 старіший за код, решта 13"><span class="q" style="--v:71">71 — скан старіший за код</span><span style="--v:13">13</span></div>
+<p style="margin-top:10px">Старий скан не бачив того, що студенти дописали після 22.11, — «Збіг» виходив заниженим, а група завеликою. Тепер картка, яку читає лише модель, рахується, коли в скані є її слово; без скану ніхто не «не підтверджений»; скан, старіший за код, названо в підказці клітинки «Скан» (<code>2a991bfb</code>). Дев’ятеро — із 94 без живого захисту; 15 із живим у групу не йдуть.</p>
+</div>
+<figure class="shot"><div class="pan"><img src="img/py-checks.png" alt="Вид «Перевірки»: дев’ять рядків із червоним прапорцем угорі, далі студенти з найменшим збігом"></div><figcaption><b>🚩 тепер угорі, їх 9.</b> Далі — за найменшим збігом; замість групи — шлях захисту. Копія зі свіжими сканами, стан на 22.12.</figcaption></figure>
+
+<h2 id="py">Види «Кінця семестру» · python</h2>
+<p class="sub">Девʼять видів, 109 студентів. На всіх знімках імена, ніки й пошти вигадані, а студентів між групами перемішано — на обох сайтах; на знімках python вигадано ще й оцінки та назви ігор.</p>
+<figure class="shot"><div class="pan"><img src="img/py-tabs.png" alt="Смуга вкладок python: Усе, Старт, Лаба 1–5, Дедлайн 1–2, Захист і зв’язок, Оцінити після захисту й далі"></div><figcaption><b>Смуга вкладок.</b> Відкриває «Усе», види кінця семестру — після «Дедлайн 2». Вкладок 13: на 1728 px видно всі, на 1440 — 11, на 1280 — 10; решта гортається.</figcaption></figure>
+<details class="more"><summary>Бібліотека: папка «Кінець семестру», 9 видів</summary>
+<figure class="shot"><div class="pan"><img src="img/py-library.png" alt="Бібліотека видів python: папка «Кінець семестру» з дев’ятьма видами"></div><figcaption>Синя шпилька — вид стоїть вкладкою, чорна — лише в бібліотеці.</figcaption></figure></details>
+
+<div class="bc"><div class="vh"><i>🛡</i><div><b>Захист і звʼязок</b><span class="chip info">вкладка</span></div><strong>109<small>рядків</small></strong></div>
+<p>Хто захищався онлайн чи записом, хто лише збирається, хто ніяк, і що писав у Telegram.</p>
+<div class="seg"><span class="a" style="--v:15" title="онлайн — 15">15</span><span class="b" style="--v:17" title="записом — 17">17</span><span style="--v:77" title="ще не захищався — 77">77</span></div>
+<ul class="key"><li><u class="a"></u>онлайн</li><li><u class="b"></u>записом</li><li><u></u>ще не захищався: 7 онлайн → 24 записом → 46 ніяк</li></ul>
+<figure class="shot"><div class="pan"><img src="img/py-defense-talk.png" alt="Вид «Захист і зв’язок»: групи за видом захисту"></div><figcaption>Групи — за захистом, що вже був; раніше «онлайн 22» за шляхом читалось як «захистились 22». Чотири свої поля праворуч порожні; сітка ширша за екран: 1584 із 1390 px.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🎖</i><div><b>Оцінити після захисту</b><span class="chip info">вкладка</span></div><strong>27<small>рядків</small></strong></div>
+<p>Захист був, а оцінки ще нема: твоя черга на перегляд, найдавніші вгорі.</p>
+<div class="seg"><span class="a" style="--v:10" title="онлайн — 10">10</span><span class="b" style="--v:17" title="записом — 17">17</span></div>
+<ul class="key"><li><u class="a"></u>онлайн</li><li><u class="b"></u>записом: відео надіслано, ще не переглянуто (T488 Q5)</li></ul>
+<figure class="shot"><div class="pan"><img src="img/py-to-grade.png" alt="Вид «Оцінити після захисту»: 27 студентів у двох групах"></div><figcaption>Поруч — плани, відео, заповненість гри й скільки заявок чекає.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🚫</i><div><b>Без захисту</b><span class="chip info">вкладка</span></div><strong>77<small>рядків</small></strong></div>
+<p>Кого ще чекати й звідки: хто збирається онлайн, хто записом, хто ніяк; поруч останній візит, коміт і повідомлення.</p>
+<div class="seg"><span class="a s" style="--v:7" title="онлайн — 7">7</span><span class="b" style="--v:24" title="записом — 24">24</span><span style="--v:46" title="без захисту — 46">46</span></div>
+<ul class="key"><li><u class="a"></u>намір онлайн</li><li><u class="b"></u>намір записом</li><li><u></u>без захисту</li></ul>
+<figure class="shot"><div class="pan"><img src="img/py-not-defended.png" alt="Вид «Без захисту»: групи за шляхом, у чотирьох — «день минув, захисту нема»"></div><figcaption><b>Чотири записи черги 17–18.12</b> стоять «день минув, захисту нема» — їх пересаджуєш ти (T488 Q6).</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🔭</i><div><b>Огляд лаб</b><span class="chip info">вкладка</span></div><strong>109<small>рядків</small></strong></div>
+<p>Кожна лаба однією клітинкою: вклався чи ні, останній коміт до строку, звіт агента; 8 груп. Окремого знімка нема; такі самі клітинки видно в «Боргах».</p></div>
+
+<div class="bc"><div class="vh"><i>📬</i><div><b>Telegram: черга обробки</b><span class="chip">бібліотека</span></div><strong>63<small>рядки</small></strong></div>
+<p>Хто писав у Telegram, а позначки «оброблено» нема: найсвіжіші вгорі, без груп. Чи зникає рядок після галочки — ще не перевірено.</p>
+<figure class="shot"><div class="pan"><img src="img/py-tg-queue.png" alt="Вид «Telegram: черга обробки»: 63 студенти за датою останнього повідомлення"></div><figcaption>63 студенти, 312 повідомлень. Свої поля праворуч заповнюєш у клітинці.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🧭</i><div><b>Загублені</b><span class="chip">бібліотека</span></div><strong>23<small>рядки</small></strong></div>
+<p>Захисту нема, і давно нічого нового: поруч те, чим до студента дістатись; 8 груп.</p>
+<figure class="shot"><div class="pan"><img src="img/py-lost.png" alt="Вид «Загублені»: дата останньої дії, реєстрація, контакти"></div><figcaption>У 13 із 23 пошта — єдиний контакт; тепер адреса стоїть у клітинці цілою (<code>d8704dac</code>, сесія H).</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🧾</i><div><b>Борги</b><span class="chip">бібліотека</span></div><strong>20 → 30<small>після звітів лаб 1–2</small></strong></div>
+<p>Хоч одна лаба з вердиктом «ні»: усі лаби поруч, оцінка, шлях захисту, чи не загубився; 8 груп.</p>
+<figure class="shot"><div class="pan"><img src="img/py-debts.png" alt="Вид «Борги»: п’ять лаб клітинками, 30 студентів"></div><figcaption>На знімку — уже після звітів: 30 рядків. «Оцінка» й «Нотатка» порожні.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>⏰</i><div><b>Не вклався в строк</b><span class="chip">бібліотека</span></div><strong>20<small>рядків, лаба 4</small></strong></div>
+<p>Одна лаба: у кого «ні» й чому. Лаба 2 — 30 рядків, лаба 1 — 20.</p>
+<div class="seg"><span class="s" style="--v:2" title="репозиторій порожній — 2">2</span><span style="--v:8" title="без репозиторію — 8">8</span><span style="--v:10" title="не був на сайті — 10">10</span></div>
+<ul class="key"><li>групи за випадком, зліва направо: репозиторій порожній · без репозиторію · не був на сайті</li></ul>
+<figure class="shot"><div class="pan"><img src="img/py-missed.png" alt="Вид «Не вклався в строк», лаба 4: групи за випадком"></div><figcaption>Лаба 4: 7 колонок із 12 порожні. Лабу обираєш кнопкою вгорі.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🔎</i><div><b>Перевірки</b><span class="chip">бібліотека</span></div><strong>109<small>рядків, 🚩 9 угорі</small></strong></div>
+<p>Безплатні числа про опис гри й код: кого варто дати моделі; без груп. Колонка «Модель» порожня — модель ще не читала. Знімок — вище, у <a href="#risk">«Ризик-групі»</a>.</p></div>
+
+<h2 id="ods">Види «Кінця семестру» · ods</h2>
+<p class="sub">Чотири види, 48 студентів.</p>
+<figure class="shot"><div class="pan"><img src="img/ods-tabs.png" alt="Смуга вкладок ods: вісім наявних видів, далі ODS: здачі й відео, Огляд лаб, Переслане: не розібрано"></div><figcaption><b>Смуга вкладок.</b> Вісім наявних видів на місці, три нові — після них.</figcaption></figure>
+<details class="more"><summary>Бібліотека: папка «Кінець семестру», 4 види</summary>
+<figure class="shot"><div class="pan"><img src="img/ods-library.png" alt="Бібліотека видів ods: папка «Кінець семестру» з чотирма видами"></div><figcaption>Три з чотирьох — вкладками; «Загублені» — лише в бібліотеці.</figcaption></figure></details>
+
+<div class="bc"><div class="vh"><i>🎬</i><div><b>ODS: здачі й відео</b><span class="chip info">вкладка</span></div><strong>48<small>рядків</small></strong></div>
+<p>Усе про кожну лабу поруч: відповіді, канал, запізнення, запис, захист, бали.</p>
+<figure class="shot"><div class="pan"><img src="img/ods-handins.png" alt="Вид «ODS: здачі й відео»: колонки за лабами"></div><figcaption>40 колонок, 19 порожніх: строків, прийнятих захистів і балів на сервері ще нема. Сітка 2296 px — гортається вбік.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🔭</i><div><b>Огляд лаб</b><span class="chip info">вкладка</span></div><strong>48<small>рядків</small></strong></div>
+<p>Кожна лаба однією клітинкою: бали, дата здачі й запізнення, захист. Окремого знімка нема.</p></div>
+
+<div class="bc"><div class="vh"><i>📬</i><div><b>Переслане: не розібрано</b><span class="chip info">вкладка</span></div><strong>12<small>рядків</small></strong></div>
+<p>Що переслано з Telegram, а здачею лаби ще не стало: найсвіжіше вгорі, без груп.</p>
+<figure class="shot"><div class="pan"><img src="img/ods-fw-open.png" alt="Вид «Переслане: не розібрано»: 12 студентів, 28 одиниць"></div><figcaption>28 одиниць. Після першого відкриття «Вхідних» лишиться 6 студентів і 9 одиниць — розрахунок, не прогін.</figcaption></figure></div>
+
+<div class="bc"><div class="vh"><i>🧭</i><div><b>Загублені</b><span class="chip">бібліотека</span></div><strong>10<small>рядків</small></strong></div>
+<p>Не заходив на сайт, або без бота й жодної здачі, або нічого нового понад 21 день; 5 груп.</p>
+<figure class="shot"><div class="pan"><img src="img/ods-lost.png" alt="Вид «Загублені» на ods: 10 студентів у 5 групах"></div><figcaption>Причина — у підказці клітинки, поруч контакти.</figcaption></figure></div>
+
+<h2 id="due">«Дедлайн 1 і 2»: до й після звітів агента</h2>
+<p class="sub">Зіграно на копії. На сервері станеться після <a href="#after">двох дій сесії V</a>: звіти агента й теги опитувань.</p>
+<div class="fig">
+<h3>Чи вклався · 109 студентів</h3>
+<ul class="key"><li><u class="y"></u>✅ так</li><li><u class="n"></u>❌ ні</li><li><u class="q"></u>❓ пограничне</li><li><u></u>⏳ чекає звіту</li></ul>
+<div class="pair"><b>Лаба 1</b>
+<div class="l2"><span>зараз</span><div class="seg" role="img" aria-label="Лаба 1 зараз: так 0, ні 20, пограничних 10, чекає 79"><span class="n" style="--v:20" title="ні — 20">20</span><span class="q" style="--v:10" title="пограничне — 10">10</span><span style="--v:79" title="чекає звіту — 79">79 чекає</span></div></div>
+<div class="l2"><span>після звітів</span><div class="seg" role="img" aria-label="Лаба 1 після звітів: так 64, ні 20, пограничних 25, чекає 0"><span class="y" style="--v:64" title="так — 64">64 так</span><span class="n" style="--v:20" title="ні — 20">20</span><span class="q" style="--v:25" title="пограничне — 25">25</span></div></div></div>
+<div class="pair"><b>Лаба 2</b>
+<div class="l2"><span>зараз</span><div class="seg" role="img" aria-label="Лаба 2 зараз: так 0, ні 20, пограничних 8, чекає 81"><span class="n" style="--v:20" title="ні — 20">20</span><span class="q s" style="--v:8" title="пограничне — 8">8</span><span style="--v:81" title="чекає звіту — 81">81 чекає</span></div></div>
+<div class="l2"><span>після звітів</span><div class="seg" role="img" aria-label="Лаба 2 після звітів: так 49, ні 30, пограничних 30, чекає 0"><span class="y" style="--v:49" title="так — 49">49 так</span><span class="n" style="--v:30" title="ні — 30">30</span><span class="q" style="--v:30" title="пограничне — 30">30</span></div></div></div>
+<p class="note">Лаба 2: десять нових «ні» — без нового коду між строками; девʼятьом із них агент поставив «частково» (T488 Q12). Лаби 3–4 лишаться «чекає звіту» в 82, лаба 5 — «дедлайн не заданий».</p>
+</div>
+<div class="fig">
+<h3>«Каже сам» · скільки студентів має відповідь</h3>
+<ul class="key"><li><u class="a"></u>є відповідь з опитування</li><li><u></u>порожньо</li></ul>
+<div class="pair"><b>Лаба 1: 0 → 83</b><div class="seg" role="img" aria-label="Лаба 1: 83 зі 109"><span class="a" style="--v:83">83</span><span style="--v:26">26</span></div></div>
+<div class="pair"><b>Лаба 2: 0 → 66</b><div class="seg" role="img" aria-label="Лаба 2: 66 зі 109"><span class="a" style="--v:66">66</span><span style="--v:43">43</span></div></div>
+<p class="note">Голоси вже є, але опитування без тегів <code>lab1</code> / <code>lab2</code> — тож зараз колонка порожня в усіх 109.</p>
+</div>
+
+<h2 id="odd">Аномалії даних</h2>
+<h3 style="margin-top:12px">python</h3>
+<table class="mt stack an">
+<thead><tr><th>#</th><th>Що</th><th>Розмір</th><th>Де</th></tr></thead>
+<tbody>
+<tr><td class="no">1</td><td class="hd">Звітів агента на сервері нема → «Дедлайн 1–4» майже без вердиктів</td><td data-l="розмір">«так» 0, «чекає» 79–82 зі 109</td><td data-l="де"><span class="chip fix">після деплою, крок 2</span></td></tr>
+<tr><td class="no">2</td><td class="hd">Опитування про дедлайн без тегів → «Каже сам» порожня</td><td data-l="розмір">109 зі 109; голосів 84 і 70</td><td data-l="де"><span class="chip fix">після деплою, крок 3</span></td></tr>
+<tr><td class="no">3</td><td class="hd">Скан від 22.11 старіший за код → «Збіг» занижений, ризик-група завелика</td><td data-l="розмір">71 із 84 сканів; збіг 0,41 замість 0,77; група 41 замість 9</td><td data-l="де"><span class="chip ok">виправлено</span> <code>2a991bfb</code></td></tr>
+<tr><td class="no">4</td><td class="hd">Захист є, оцінки нема</td><td data-l="розмір">27 із 32</td><td data-l="де">вид «Оцінити після захисту»</td></tr>
+<tr><td class="no">5</td><td class="hd">Відео зараховано як захист, жодне не переглянуто</td><td data-l="розмір">17 студентів, 25 відео «заявлено»</td><td data-l="де"><span class="chip info">T488 Q5</span></td></tr>
+<tr><td class="no">6</td><td class="hd">Записи черги «день минув, захисту нема»; наперед записів нема</td><td data-l="розмір">4 (17–18.12)</td><td data-l="де"><span class="chip info">T488 Q6</span></td></tr>
+<tr><td class="no">7</td><td class="hd">Звітів агента для лаб 3–4 нема взагалі</td><td data-l="розмір">по 82 «чекає» й після кроків із даними</td><td data-l="де"><span class="chip info">T488 Q10</span></td></tr>
+<tr><td class="no">8</td><td class="hd">Після звітів лаби 2: «ні» за правилом «нічого нового між строками», хоча агент каже «частково»</td><td data-l="розмір">10 нових «ні»: 9 «частково», 4 комітили після строку</td><td data-l="де"><span class="chip info">T488 Q12</span> <code>due_case.py</code></td></tr>
+<tr><td class="no">9</td><td class="hd">«💬 До бота» майже стала</td><td data-l="розмір">91 «не видно» · 4 «так»</td><td data-l="де"><span class="chip ok">прибрано з сидів</span> <span class="chip info">Q8</span></td></tr>
+<tr><td class="no">10</td><td class="hd">Запис без позначки «тестовий» у групі з одного студента</td><td data-l="розмір">1 зі 109</td><td data-l="де"><span class="chip info">T488 Q9</span></td></tr>
+<tr><td class="no">11</td><td class="hd">Захист із черги 17.12 почався після півночі — дата 18.12</td><td data-l="розмір">5</td><td data-l="де"><span class="chip">дрібне</span></td></tr>
+<tr><td class="no">12</td><td class="hd">Видалені повідомлення рахуються в «Скільки»</td><td data-l="розмір">11 із 312</td><td data-l="де"><span class="chip">дрібне</span></td></tr>
+<tr><td class="no">13</td><td class="hd">«Загублені», що недавно реагували в групі</td><td data-l="розмір">3 із 23</td><td data-l="де"><span class="chip">дрібне</span></td></tr>
+<tr><td class="no">14</td><td class="hd">Клон є, а GitHub у профілі не вказано: «без репозиторію» в «Боргах» і 🚩 у «Перевірках» водночас</td><td data-l="розмір">1</td><td data-l="де"><span class="chip">дані</span></td></tr>
+<tr><td class="no">15</td><td class="hd">«Днів» і «Комітів» розходяться на один коміт</td><td data-l="розмір">5</td><td data-l="де">клони новіші за <code>repos</code> у копії</td></tr>
+<tr><td class="no">16</td><td class="hd">Черга: «день минув» у того, хто вже захистився</td><td data-l="розмір">0 на копії</td><td data-l="де"><span class="chip ok">правило додано</span> <code>38560ec3</code></td></tr>
+</tbody></table>
+<h3>ods</h3>
+<table class="mt stack an">
+<thead><tr><th>#</th><th>Що</th><th>Розмір</th><th>Де</th></tr></thead>
+<tbody>
+<tr><td class="no">1</td><td class="hd">Дедлайнів нема, а «⏱ Вчасно» каже «вчасно» кожному, хто здав</td><td data-l="розмір">26 / 27 / 26 / 23 / 16 за лабами 1–5</td><td data-l="де"><span class="chip bad">чужий файл</span> <code>labCols.js:17</code></td></tr>
+<tr><td class="no">2</td><td class="hd">Значення «Огляду» — лише бали: фільтр «є» дає 0 рядків, сортування нічого не міняє</td><td data-l="розмір">48</td><td data-l="де"><span class="chip bad">чужий файл</span> <code>labCols.js:66</code></td></tr>
+<tr><td class="no">3</td><td class="hd">Не розібране переслане</td><td data-l="розмір">12 студентів, 28 одиниць; після «Вхідних» — 6 і 9 (розрахунок)</td><td data-l="де">вид «Переслане: не розібрано»</td></tr>
+<tr><td class="no">4</td><td class="hd">Перша здача ≠ остання</td><td data-l="розмір">9 пар у 6 студентів, різниця 1–22 дні</td><td data-l="де"><span class="chip ok">виправлено</span> <code>70ee151d</code>, сесія N</td></tr>
+<tr><td class="no">5</td><td class="hd">Рядки відповідей текстом у повідомленнях</td><td data-l="розмір">40 повідомлень, 19 студентів, 41 пара; без рядка на сайті — 8 пар у 3 студентів</td><td data-l="де"><code>bec6dd63</code>, сесія N</td></tr>
+<tr><td class="no">6</td><td class="hd">Два ноутбуки (лаби 1 і 2) з розмови одного студента — версіями на картці іншого</td><td data-l="розмір">1 пара</td><td data-l="де"><span class="chip info">T488 Q7</span> імена — <code>bash .dev/.drafts/T484/ods/who.sh</code> на твоєму екрані</td></tr>
+<tr><td class="no">7</td><td class="hd">Студенти без жодного рядка відповідей</td><td data-l="розмір">18, з них 8 заявили намір</td><td data-l="де"><span class="chip">дані</span></td></tr>
+<tr><td class="no">8</td><td class="hd">«Канал» у межах лаби однаковий</td><td data-l="розмір">лаби 1–2 — Telegram, 3–5 — сайт</td><td data-l="де"><span class="chip">не розрізняє</span></td></tr>
+<tr><td class="no">9</td><td class="hd">Якщо «Звід» на сервері вже відкривали старим кодом (<code>dfbdb17d</code>), «ODS: здачі й відео» — перша вкладка, з «ПІБ», без чотирьох полів</td><td data-l="розмір">1 вид</td><td data-l="де"><span class="chip fix">після деплою, крок 1</span></td></tr>
+</tbody></table>
+
+<h2 id="seeds">Склад сидів: було → стало</h2>
+<p class="sub">Сид — вид, цеглинка чи поле, які сайт кладе в базу сам при першому відкритті «Зводу».</p>
+<table class="mt stack ba">
+<thead><tr><th></th><th>Було</th><th>Стало</th></tr></thead>
+<tbody>
+<tr><td class="hd">Як сайт додає свої види</td><td data-l="було">підміна <code>views_seed.seeds</code> лямбдою</td><td data-l="стало">гачок <code>views_seed.SITE</code></td></tr>
+<tr><td class="hd">Порядок нових сидів</td><td data-l="було"><code>-100 + i</code>: на базі в ужитку — перед «Усе»</td><td data-l="стало">після всього, що є: <code>max(order) + 1</code></td></tr>
+<tr><td class="hd">Запис сиду</td><td data-l="було">вид і версія двома записами</td><td data-l="стало">один запис; версію 1 робить <code>ensure_version</code></td></tr>
+<tr><td class="hd">«Перевірки»</td><td data-l="було">🚩 унизу, «група» двічі</td><td data-l="стало">🚩 угорі, далі найменший збіг; замість групи — шлях захисту</td></tr>
+<tr><td class="hd">«Захист і звʼязок»</td><td data-l="було">групи за шляхом: «онлайн 22» читається як «захистились 22»</td><td data-l="стало">групи за захистом: онлайн 15 · записом 17 · ще не захищався 77; усередині — за наміром</td></tr>
+<tr><td class="hd">Цеглинка «Звʼязок»</td><td data-l="було">з «До бота»</td><td data-l="стало">без неї</td></tr>
+<tr><td class="hd">Цеглинки python</td><td data-l="було">20</td><td data-l="стало">23: + «Ще не захистився», «Захист без оцінки», «Останнє повідомлення»; «Без захисту» названо «Без захисту й наміру»</td></tr>
+<tr><td class="hd">«ODS: здачі й відео»</td><td data-l="було">з «ПІБ» (✅ × 48), без чотирьох полів</td><td data-l="стало">без «ПІБ», з полями</td></tr>
+<tr><td class="hd">Цеглинки ods</td><td data-l="було">20</td><td data-l="стало">21: + «Останнє переслане»</td></tr>
+<tr><td class="hd">Перевірка складу</td><td data-l="було">лише рядки в <code>smoke_views.py</code></td><td data-l="стало"><code>smoke_seeds.py</code>: кожен вид і цеглинка проти каталогу, порядок на свіжій базі й на базі в ужитку</td></tr>
+</tbody></table>
+
+<h2 id="after">Після деплою (сесія V)</h2>
+<p class="sub">Рамкою — дві дії з даними, без яких «Дедлайни» й «Каже сам» порожні.</p>
+<h3 style="margin-top:14px">python</h3>
+<ol class="clk">
+<li><i>1</i><div><b>Відкрити «Звід»</b><span class="d">Сіє 21 вид, 23 цеглинки, 4 поля — ≈&nbsp;4 с. Обірветься — оновити сторінку, досіється решта.</span></div></li>
+<li class="key1"><i>2</i><div><b>Звіти агента лаб 1–2</b><span class="chip hot">дія з даними</span><code class="cmd">bin/repos -t prod reviews</code><span class="d">Очікувано: «Дедлайн 1» так 64 · ні 20 · пограничні 25; «Дедлайн 2» так 49 · ні 30 · пограничні 30; «чекає» 0.</span></div></li>
+<li class="key1"><i>3</i><div><b>Теги на сторінці опитувань</b><span class="chip hot">дія з даними</span><span class="d">«Дедлайн 1: Статус» + <code>lab1</code>, «Дедлайн 2: Статус» + <code>lab2</code> → «Каже сам» у 83 і 66. За бажанням «Перший дедлайн» + <code>start</code>.</span></div></li>
+<li><i>4</i><div><b>Скани й перевірки</b><span class="chip info">після відповіді на Q2</span><code class="cmd">bin/repos scan</code><span class="d">↓ свіжа копія бази</span><code class="cmd">bin/checks -t &lt;копія&gt; run --scans disk</code><code class="cmd">bin/checks -t &lt;копія&gt; stats</code><code class="cmd">bin/checks -t &lt;копія&gt; push --to prod</code><span class="d">Без свіжих сканів <code>run</code> друкує попередження, а «Збіг» на сервері порожній.</span></div></li>
+<li><i>5</i><div><b>Що лишиться порожнім</b><span class="d">Лаби 3–4 — «чекає звіту» в 82 (Q10); лаба 5 — «дедлайн не заданий».</span></div></li>
+</ol>
+<h3>ods</h3>
+<ol class="clk">
+<li><i>1</i><div><b>Свіжа копія скаже, чи вид уже посіяно старим кодом</b><code class="cmd">bin/backup ods</code><span class="d">Є в базі <code>ods-handins</code> — вона перша вкладка: перетягнути за «Усе»; стрілочка «ПІБ» → «Сховати»; «Колонки» → «вручну» → чотири поля; «змінити вид сайту» → «Так, змінити». Це 1 перетягування й 10 кліків, перевірено на копії. Не видаляти «назавжди»: сайт його більше не створить.</span></div></li>
+<li><i>2</i><div><b>Раз відкрити «Вхідні»</b><span class="d">19 рядків відповідей зарахуються; у «Переслане: не розібрано» лишиться 6 студентів.</span></div></li>
+<li><i>3</i><div><b>Строки лаб 1–5</b><span class="chip info">P6</span><span class="d">Без них «Днів пізно» порожня, а «Вчасно» неправдива.</span></div></li>
+</ol>
+
+<h2 id="ask">Питання T488</h2>
+<p class="sub">Мовчання = «a»: усе, крім дій у Q2, Q6, Q7 і Q9, уже працює саме так. Помаранчева рамка — від цих двох залежить, що читає модель у сесії L.</p>
+<ul class="qs">
+<li class="top"><div class="qh"><b>Q1 · Кого читає модель</b></div><ul class="opt"><li class="on"><i>a</i><span>ці 9 із ризик-групи<em>раджу a</em></span></li><li><i>b</i><span>ще й 17 із відео-захистом без оцінки — разом до 26</span></li><li><i>c</i><span>ширший поріг збігу, менше 65&nbsp;% замість 50&nbsp;%, — група 15</span></li></ul></li>
+<li class="top"><div class="qh"><b>Q2 · Свіжі скани перед перевірками</b></div><ul class="opt"><li class="on"><i>a</i><span>перед деплоєм — свіжий скан за правилами, безплатно; суддю-модель не запускати<em>раджу a</em></span></li><li><i>b</i><span>свіжий скан і суддя на всіх змінених — назвеш стелю витрат</span></li><li><i>c</i><span>не сканувати: на сервері «Збіг» порожній, у ризик-групі лишаться 5</span></li></ul><p class="note">Скан перезаписує <code>scan.json</code>, куди 22.11 вписано вердикти судді; вони лишаються в <code>judge.json</code>, але чинні лише для незмінених репозиторіїв — 13 із 84.</p></li>
+<li><div class="qh"><b>Q3 · Рівні опису гри</b></div><ul class="opt"><li class="on"><i>a</i><span>нові пороги 100 / 1500 / 6000 знаків: порожній 33 · поверхневий 24 · нормальний 23 · докладний 29<em>раджу a</em></span></li><li><i>b</i><span>старі 100 / 800 / 3000: «докладних» 43 зі 109</span></li><li><i>c</i><span>свої числа — назвеш</span></li></ul></li>
+<li><div class="qh"><b>Q4 · Що з «Кінця семестру» стоїть вкладками</b></div><ul class="opt"><li class="on"><i>a</i><span>як є: чотири вкладками, пʼять у бібліотеці; разом вкладок 13<em>раджу a</em></span></li><li><i>b</i><span>«Старт» і «Лаба 1–5» на python сіяти в бібліотеку</span></li><li><i>c</i><span>усі девʼять — вкладками</span></li></ul></li>
+<li><div class="qh"><b>Q5 · Відео з посиланням — уже захист?</b></div><ul class="opt"><li class="on"><i>a</i><span>так; «Оцінити після захисту» — твоя черга перегляду<em>раджу a</em></span></li><li><i>b</i><span>лише переглянуте; до того — «намір записом»</span></li></ul></li>
+<li><div class="qh"><b>Q6 · Черга python і Zoom ODS</b></div><ul class="opt"><li class="on"><i>a</i><span>python — пересаджуєш чотирьох сам, «Звід» підхопить; ODS — чекаю твого списку<em>раджу a</em></span></li><li><i>b</i><span>ODS — складу список твоїх Zoom-записів за семестр; потрібне твоє слово на читання Zoom</span></li></ul></li>
+<li><div class="qh"><b>Q7 · ODS: два ноутбуки на чужій картці</b></div><ul class="opt"><li class="on"><i>a</i><span>подивишся й скажеш, чиї вони, — перенесу на копії, на сервері зробиш сам або зі словом<em>раджу a</em></span></li><li><i>b</i><span>лишити як є</span></li></ul></li>
+<li><div class="qh"><b>Q8 · Колонка «💬 До бота»</b></div><ul class="opt"><li class="on"><i>a</i><span>прибрано з виду й цеглинки; у каталозі колонок лишилась<em>раджу a</em></span></li><li><i>b</i><span>повернути у вид</span></li></ul></li>
+<li><div class="qh"><b>Q9 · Запис, схожий на тестовий</b></div><ul class="opt"><li class="on"><i>a</i><span>позначиш його тестовим у картці на сервері<em>раджу a</em></span></li><li><i>b</i><span>лишити: це справжній студент</span></li></ul></li>
+<li><div class="qh"><b>Q10 · Звіти агента для лаб 3 і 4</b></div><ul class="opt"><li class="on"><i>a</i><span>лишити: вердикт — твоїм словом або пізніше<em>раджу a</em></span></li><li><i>b</i><span>окрема сесія: хвиля на ~170 звітів, спершу оцінка ціни</span></li></ul></li>
+<li><div class="qh"><b>Q11 · ods: «Борги» й «Не вклався в строк»</b></div><ul class="opt"><li class="on"><i>a</i><span>додати, коли на «Строках» зʼявляться дати<em>раджу a</em></span></li><li><i>b</i><span>сіяти зараз, хай чекають порожні</span></li></ul></li>
+<li><div class="qh"><b>Q12 · «Нічого нового між строками» проти звіту агента</b></div><ul class="opt"><li class="on"><i>a</i><span>без нового коду до строку — «ні»; твоє слово в клітинці важить більше<em>раджу a</em></span></li><li><i>b</i><span>у таких випадках — «пограничне», вердикт ставиш сам</span></li></ul></li>
+</ul>
+<div class="state"><span>Відповіді — у файлі <code>T488</code> після <code>&gt;</code>: <code>.dev/journal/.t/T488-Q--real-data-choices.md</code></span></div>
+
+<h2 id="check">Як перевірено</h2>
+<ul class="kept">
+<li><b>121 файл смоуків</b> обох сайтів на власному <code>mongod</code> — усі зелені після правок; <code>smoke_seeds</code> — окремо на копії <code>HEAD</code>.</li>
+<li><b>Перевірки в трьох станах сканів</b> — <code>bin/checks run</code> і <code>stats</code>.</li>
+<li><b>Копії</b> — <code>mongorestore --dryRun</code> і лічильники; збірка фронту python на копії <code>HEAD</code>; <code>catalog.mjs --check</code>.</li>
+<li><b>Клітинки проти бази</b> — «Захист і звʼязок» і «Перевірки» python: 109 × 15, 0 розбіжностей; ods: 1968 клітинок, 0 розбіжностей.</li>
+<li class="ag"><b>Від субагентів, звірено числами</b> — обидва стенди (перше відкриття, кожен вид, сортування, смуга вкладок), розподіли фактів, «старий код на сервері ods».</li>
+</ul>
+<h3>Чого не перевірено</h3>
+<ul class="nc">
+<li>Час відкриття на зібраному фронті й на серверах. На ноутбуці python — 2,1–3,5 с до рядків, при навантаженні 60 — до 22 с.</li>
+<li>Телефон і темна тема «Зводу».</li>
+<li>Правка клітинок: чи рядок зникає з черги Telegram після галочки.</li>
+<li><code>/intake</code> ods не викликано: «12 → 6» — розрахунок.</li>
+<li>Сервери не читано: чи відкривали «Звід» на ods після 04:02 21.12, невідомо.</li>
+</ul>
+<h3>Що лишилось</h3>
+<ul class="left">
+<li>Відповіді T488; від Q1–Q2 залежить, що читає сесія L.</li>
+<li>«Борги» й «Не вклався в строк» для ods — коли будуть строки (Q11).</li>
+<li>Прийняті захисти ods і нотатки онлайн-захистів 14–15.12 — чекають твоїх записів.</li>
+<li>Чужі файли: <code>labCols.js:17</code> і <code>:66</code> (сесія N), <code>due_case.py</code> (сесія F, Q12); у звіті T456 ризик-група «41» — застаріла.</li>
+<li><code>python_labs_prod</code> і <code>ods_prod</code> лишаються в локальній Mongo: перша — для сесії L, друга — для команди з Q7; знеособлені копії стерто, стенди зупинено.</li>
+<li>Дев-сайт: «Захист і звʼязок» і «Перевірки» оновлено до нового складу; решта досіється, щойно відкриєш <code>http://localhost:5030/table</code>.</li>
+</ul>
+<dl class="fx">
+<dt>Коміти</dt><dd><code>38560ec3</code> черга після захисту · <code>2a991bfb</code>, <code>676c433e</code> пороги перевірок · <code>46a710e5</code> сиди ядра й python · <code>0364a2cb</code> сиди ods · <code>58023713</code> T488. Без push.</dd>
+<dt>Доручено Opus</dt><dd>Обидва стенди на копіях (два кола кожен), розподіли фактів python, зведення таблиць фактів, знеособлення й знімки, верстка цієї сторінки. Власноруч: задум і код сидів, правила перевірок, свіжі скани й три заміри ризик-групи, смоуки, коміти, звірка чисел субагентів із базою.</dd>
+<dt>Бюджет</dt><dd>Сесія ≈&nbsp;5.3&nbsp;% Fable-тижня · ≈&nbsp;4.0&nbsp;% загального тижня ($62.65 за цінами API) на момент звіту; залишок Fable-тижня ≈&nbsp;64&nbsp;%. Зрізано: час відкриття на серверах і зібраному фронті не міряно; правку клітинок не клацано.</dd>
+<dt>Обсяг</dt><dd>Контекст стискався двічі: три різнотемні шматки (стенди, перевірки, сиди) та ще здача зі сторінкою на одну сесію — забагато. Наступного разу: «дані й заміри» — одна сесія, «сиди й види» — друга.</dd>
+</dl>
+
+<p class="foot">python-labs · T484 · знімки — зі знеособлених копій баз; повний звіт — <code>.dev/journal/.t/T484--real-data/report.md</code></p>
+</div>
+<script>
+// a shot opens at its real 1440 px inside its own scrolling frame
+for (const fig of document.querySelectorAll('.shot')) {
+  const btn = document.createElement('button')
+  btn.className = 'z'
+  btn.type = 'button'
+  const turn = () => { btn.textContent = fig.classList.contains('full') ? 'вмістити' : 'повний розмір' }
+  const flip = () => { fig.classList.toggle('full'); turn() }
+  btn.onclick = flip
+  fig.querySelector('img').onclick = flip
+  fig.querySelector('figcaption').append(btn)
+  turn()
+}
+</script>
+</body>
+</html>
