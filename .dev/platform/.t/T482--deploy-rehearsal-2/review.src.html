@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репетиція деплою #482 рев’ю</title>
+<meta name="claude:search" content="Звіт про репетицію деплою двох сайтів лабораторних на ноутбуці: вердикт, кроки деплою з тим, що має надрукувати, що змінюється в даних само, знайдені вади з вагою, відкат, замір пам’яті, що перевірено й чого ні, вибори.">
+<!--style-->
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · деплой · T482 · сесія P плану T479 · 22.12.2026</span>
+<h1>Обидва сайти готові до деплою</h1>
+<p class="sub">Репетиція на ноутбуці: копії справжніх баз від 21.12, справжній хук, справжній скрипт сервера. GitHub і сервер не чіпались.</p>
+<nav class="scroll"><a href="#verdict">Вердикт</a><a href="#steps">Кроки</a><a href="#data">Що зміниться само</a><a href="#finds">Знахідки</a><a href="#back">Відкат</a><a href="#check">Перевірка</a><a href="#next">Вибори</a></nav>
+
+<div class="vc" id="verdict">
+<b>Блокерів нема</b>
+<p>Старий код → push → новий код → відкат → знову новий: python (151 коміт) і ods (114) пройшли весь шлях. Старі сторінки відповідають так само, як до деплою.</p>
+<p>Дві речі треба знати наперед: під час перезапуску кожен сайт мовчить 10–15 секунд, а після відкату ods потрібен один скрипт — інакше «Моя лаба» частини студентів не відкриється.</p>
+<span class="eye">Від тебе: <code>bin/backup</code> і слово на push — у сесії V</span>
+</div>
+<ul class="tiles t4">
+<li class="tile k-ok"><b>1318</b><span>запитів до нового коду чотирма ролями, жодної відповіді 5xx</span></li>
+<li class="tile k-ok"><b>77</b><span>сторінок у браузері на справжніх даних, без помилок</span></li>
+<li class="tile k-ok"><b>121 із 121</b><span>смоуків обох сайтів зелені на Python 3.12</span></li>
+<li class="tile k-info"><b>12 хв</b><span>уся репетиція однією командою; під навантаженням — до 25</span></li>
+</ul>
+
+<h2 id="steps">Кроки деплою</h2>
+<p class="sub">Повністю, з усім, що має надрукувати, — у <code>deploy.md</code> тікета. Без <code>--go</code> помічник лише каже, що зробив би.</p>
+<div class="flow">
+<div class="fs"><b>перед</b><div>Репетиція зелена на останньому коміті<small><code>bash .dev/.drafts/T482/reh/all.sh</code> → «✅ РЕПЕТИЦІЯ ЗЕЛЕНА» · робить сесія V</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ac)"><b>копія · ти</b><div><code>bin/backup</code><small>по рядку на базу: «python-labs: 47 collections…», «ods-labs: 34 collections…». Без неї не пушити</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ac)"><b>python · за словом</b><div><code>python3 .dev/.drafts/T482/deploy.py push python --go</code><small>за 1–3 хвилини: «✅ python: сервер на …, API відповідає» → відкрити «Звід», <code>/deadlines</code> лаба 3, ✨</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ac)"><b>ods · за словом</b><div><code>python3 .dev/.drafts/T482/deploy.py push ods --go</code><small>відкрити «Вхідні» — зарахуються рядки з повідомлень → «Звід» → <code>/labs</code> у приватному вікні</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ok)"><b>після</b><div>Перевірки звітів, зріз репозиторіїв, строки й захисти ods<small>лише коли сервер уже на новому коді; кожен запис на сервер — окреме слово</small></div></div>
+</div>
+
+<h2 id="data">Що зміниться в даних само</h2>
+<p class="sub">Скриптів і міграцій нема. Числа — з копій від 21.12.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Коли</th><th>python</th><th>ods</th></tr></thead>
+<tbody>
+<tr><td data-l="Коли">Старт API</td><td data-l="python">нічого</td><td data-l="ods">перша здача проставлена 118 карткам; 19 рядків відповідей знайдено в повідомленнях</td></tr>
+<tr><td data-l="Коли">Перше відкриття «Вхідних»</td><td data-l="python">—</td><td data-l="ods">18 рядків зараховано, 1 чекає з причиною; 8 карток уперше «здано»; правильних відповідей ні в кого не поменшало</td></tr>
+<tr><td data-l="Коли">Перше відкриття «Зводу»</td><td data-l="python">21 вид, 4 поля, 23 цеглинки — на сервері не було жодного</td><td data-l="ods">після 8 наявних видів — чотири нові; 4 поля, 21 цеглинка</td></tr>
+</tbody></table></div>
+
+<h2 id="finds">Знахідки</h2>
+<p class="sub">Жодна не блокує деплой.</p>
+<div class="cards">
+<div class="card"><div class="qh"><b>1 · Звичайний відкат не піднімає сайту, який ліг</b><span class="chip fix">лише відкат</span><span class="chip ok">обійдено</span></div>
+<dl class="fx"><dt>що видно</dt><dd>новий коміт не стартував → на GitHub повернуто попередній → сервер каже «без змін», API лежить далі</dd><dt>чому</dt><dd>таймер порівнює гілку з останнім вдалим деплоєм — а це і є попередній коміт</dd><dt>зроблено</dt><dd><code>deploy.py back</code> кладе старий код <b>новим</b> комітом — таймер його бере. Правка самого скрипта — T487 Q3</dd></dl></div>
+<div class="card"><div class="qh"><b>2 · Після відкату ods падає «Моя лаба»</b><span class="chip fix">лише відкат</span><span class="chip ok">є скрипт</span></div>
+<dl class="fx"><dt>що видно</dt><dd>500 на «Моїй лабі» студента з незарахованим рядком; на «Вхідних» — якщо їх ще не відкривали</dd><dt>чому</dt><dd>новий код при старті сам додає записи «рядок відповідей», а старий читає кожен такий запис як ноутбук</dd><dt>зроблено</dt><dd><code>back.js</code> відкладає такі рядки, <code>forth.js</code> повертає</dd></dl></div>
+<div class="card"><div class="qh"><b>3 · Після відкату падає весь «Звід»</b><span class="chip fix">лише відкат</span><span class="chip ok">є скрипт</span></div>
+<dl class="fx"><dt>що видно</dt><dd>500 на <code>/api/table</code></dd><dt>чому</dt><dd>лише якщо вже зроблено поле-посилання чи складену клітинку: старий код не знає цих типів. Те, що створюється само, йому не заважає</dd><dt>зроблено</dt><dd>той самий <code>back.js</code>, значення лишаються</dd></dl></div>
+<div class="card"><div class="qh"><b>4 · Коміт, який не стартує, лишає API лежати</b><span class="chip info">як і було</span></div>
+<dl class="fx"><dt>що видно</dt><dd>сторінка є, дані — 502; таймер цей коміт удруге не бере</dd><dt>що робити</dt><dd><code>deploy.py back</code> — хвилини дві. Чи хай сервер повертається сам — T487 Q3</dd></dl></div>
+<div class="card"><div class="qh"><b>5 · Опис деплою вів не туди</b><span class="chip ok">виправлено</span></div>
+<dl class="fx"><dt>що видно</dt><dd>у README стояло <code>git push origin ods:main</code> — локальна гілка <code>ods</code> застигла на 5 грудня</dd><dt>чим загрожувало</dt><dd>GitHub такий push відхилив би, але з <code>-f</code> python поїхав би на 37 комітів назад</dd></dl></div>
+<div class="card"><div class="qh"><b>6 · «ODS: здачі й відео» може лишитись без чотирьох колонок</b><span class="chip info">глянути після</span></div>
+<dl class="fx"><dt>коли</dt><dd>якщо «Звід» ods відкривали після 21.12 04:02: вид уже створив старий код, а наявні види сид не чіпає</dd><dt>що робити</dt><dd>додати їх у самому «Зводі» — десяток кліків, кроки в <code>deploy.md</code>. Вид не видаляти: вдруге він не створиться</dd></dl></div>
+<div class="card"><div class="qh"><b>7 · Смоук «виду за запитом» падав на ods</b><span class="chip ok">полагоджено · сесія H</span></div>
+<dl class="fx"><dt>чому</dt><dd>у venv ods нема пакета <code>anthropic</code>, у дев-venv він є. Сам сайт без нього стартує, ✨ на ods вимкнено</dd><dt>перевірено</dt><dd>виправлений смоук на venv репетиції — 46 із 46</dd></dl></div>
+</div>
+
+<h2 id="back">Відкат</h2>
+<p class="sub">Повертається лише код; копія бази потрібна, тільки якщо зіпсувались самі дані.</p>
+<ol class="clk">
+<li><i>1</i><div><b><code>python3 .dev/.drafts/T482/deploy.py back ods --go</code></b><span class="lg">кладе на GitHub код, на якому сайт стояв до push, новим комітом — теж за словом</span></div></li>
+<li><i>2</i><div><b>На сервері: <code>sudo sh data.sh ods-labs back GO=1</code></b><span class="lg">три файли туди кладе <code>scp</code> — команди в <code>deploy.md</code>. Для ods потрібно завжди, для python — лише якщо були поле-посилання чи складена клітинка</span></div></li>
+<li><i>3</i><div><b>Коли новий код повернувся: <code>… forth GO=1</code></b><span class="lg">усе відкладене стає на місце</span></div></li>
+</ol>
+
+<h2 id="check">Як перевірено · чого не перевірено</h2>
+<div class="two">
+<div>
+<h3>Перевірено</h3>
+<ul class="kept">
+<li><div>шлях туди, назад і знову</div><b>обидва сайти</b><span>скрипт <code>deploy</code> із vps-infra, Python 3.12, без ключів</span></li>
+<li><div>усі <code>GET</code></div><b>0 × 5xx</b><span>1318 запитів до нового коду (python 780, ods 538), жодного 5xx; старі маршрути відповідають так само, як до деплою</span></li>
+<li><div>браузер</div><b>0 помилок</b><span>41 сторінка python і 36 сторінок ods, викладач, студент і гість, 0 помилок; у «Зводі» python 109–118 рядків, ods — 48–55</span></li>
+<li><div>смоуки на 3.12</div><b>121 із 121</b><span>python 73 із 73, ods 48 із 48 — 3874 перевірки</span></li>
+<li><div>пам’ять у Linux, стеля 384 МБ</div><b>не зросла</b><span>пік python 344 → 347 МБ, ods 245 → 243 МБ. У python запас малий, але він такий і зараз</span></li>
+<li><div>«Звід» python, одне ядро</div><b>0,84 с</b><span>старий код — 0,80 с</span></li>
+<li><div>✨ без ключа</div><b>не падає</b><span>«ШІ ще не підключено»</span></li>
+</ul>
+</div>
+<div>
+<h3>Не перевірено</h3>
+<ul class="nc">
+<li><b>Сам сервер</b> — на vv3 нічого не запускалось; <code>data.sh</code> пройдено з підставним <code>systemd-run</code>.</li>
+<li><b>Помічник проти справжнього GitHub</b> — лише проти репетиційного.</li>
+<li><b>Ключ моделі на сервері</b> — чи він там є, не знаю.</li>
+<li><b>Бази новіші за 21.12</b> — повтор візьме свіжу копію сам.</li>
+<li><b>Коміти після <code>d8704dac</code></b> — для них і потрібен повтор.</li>
+<li><b>Telegram</b> — боти стартують до перевірки токена, далі не йдуть.</li>
+</ul>
+</div>
+</div>
+
+<h2 id="next">Вибори — T487</h2>
+<p class="sub">Мовчання = «a». Відповідь — у самому тікеті.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Питання</th><th>Зроблено (a)</th><th>Інший варіант</th></tr></thead>
+<tbody>
+<tr><td data-l="Питання">Q1 · Порядок</td><td data-l="Зроблено">по одному: python, погляд, тоді ods</td><td data-l="Інакше">обидва одним push</td></tr>
+<tr><td data-l="Питання">Q2 · Хто пушить</td><td data-l="Зроблено">сесія V після твого «так» на саме цей push</td><td data-l="Інакше">ти зі свого термінала</td></tr>
+<tr><td data-l="Питання">Q3 · Коміт не стартував</td><td data-l="Зроблено">назад — рукою, <code>deploy.py back</code></td><td data-l="Інакше">b — звичайний відкат теж працює (XS, vps-infra) · c — сервер повертається сам (S) — раджу після сесії</td></tr>
+<tr><td data-l="Питання">Q4 · Де живе репетиція</td><td data-l="Зроблено">у <code>.dev/.drafts</code>, поза git</td><td data-l="Інакше">команда <code>bin/rehearsal</code> у git (S)</td></tr>
+</tbody></table></div>
+<p class="foot">Джерела — <code>.dev/platform/.t/T482--deploy-rehearsal-2/</code>: <code>report.md</code>, <code>deploy.md</code>, <code>back.js</code>, <code>forth.js</code>, <code>data.sh</code>.</p>
+</div>
+</body>
+</html>
