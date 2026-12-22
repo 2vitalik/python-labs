@@ -46,7 +46,9 @@ export function view(col, row) {
 
 // what a column adds up to over some rows, as chips: { id, text, n } — `id` is the filter that keeps those rows («1» for
 // a checkmark, an answer's id); a number sums and a text counts into a chip without an id. `sum: false` on a number
-// column — its sum says nothing (hours late): the filled cells are counted. `word` — the chip is a word, not an emoji
+// column — its sum says nothing (hours late): the filled cells are counted. `word` — the chip is a word, not an emoji.
+// A column this site has nothing for (`off`) adds up to nothing, not to a zero
+  if (col.off) return []
 export function facets(col, rows) {
   const vs = rows.map((r) => col.get(r))
   if (col.type === 'number' && col.sum !== false) return [{ id: '', text: 'Σ', n: Math.round(vs.reduce((s, v) => s + (numberOf(v) || 0), 0) * 10) / 10 }]

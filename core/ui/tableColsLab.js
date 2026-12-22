@@ -10,9 +10,10 @@ export const VERDICT = { done: { emoji: '🟢', text: 'зроблено', color:
 export const KIND = { game: { emoji: '🎮', text: 'гра на клітинках', color: 'green' }, tasks: { emoji: '📝', text: 'вправи без гри', color: 'yellow' }, other: { emoji: '🧩', text: 'інший код', color: 'orange' }, none: { emoji: '∅', text: 'коду нема', color: 'red' } }
 const TONE = { ok: 'green', bad: 'red', meh: 'yellow' }
 const LAB = Object.fromEntries(Object.entries(STATES).map(([k, s]) => [k, { emoji: s.emoji, text: s.text, color: TONE[s.cls] }]))
-// what reads repositories and the agent's reports: on a site without them these stand empty (ODS keeps them, T454 K14)
+// what reads repositories and the agent's reports: on a site without them these stand empty — no value, no line under it, no
+// hint: «🚫 без репозиторію» there would be a lie (ODS keeps them in its catalog, T454 K14)
 const REPOS = ['', '.answer', '.case', '.late', '.says', '.flags', '.review', '.required', '.kind']
-const OFF = 'На цьому сайті порожня: читає репозиторії й звіти агента, яких тут нема'
+const OFF = { off: 'На цьому сайті порожня: читає репозиторії й звіти агента, яких тут нема', get: () => null, sub: undefined, hint: undefined }
 
 export function lab(n) {
   const g = labName(n)
@@ -21,7 +22,7 @@ export function lab(n) {
   const k = (r) => c(r).case || {}  // the verdict of the deadline (T340, core/due_case.py)
   const ext = (r) => extended(c(r))  // an extension in force: a shorter one counts for nothing (T458)
   const L = (key, type, name, short, get, about, more = {}) => ({ ...col(`lab${n}${key}`, 'Лаба', type, name, short, get, about, more),
-    group: g, lab: n, title: `${g}: ${name.toLowerCase()}`, ...(!site.repos && REPOS.includes(key) ? { off: OFF } : {}) })
+    group: g, lab: n, title: `${g}: ${name.toLowerCase()}`, ...(!site.repos && REPOS.includes(key) ? OFF : {}) })
   return [
     L('', 'lab', 'Стан', '📅 Стан', (r) => c(r).state, 'Стан лаби на строк студента: зроблено, частково, нема, подовжено; під значком — '
       + 'останній коміт до строку або дата подовження. Клік — редактор лаби', { fam: 'state', options: LAB,
