@@ -52,7 +52,7 @@ with TestClient(main.app) as c:
 
     t = c.get("/api/table").json()
     views = {v["slug"]: v for v in t["views"]}
-    check("the site's own views made, first in order, then the old one", [v["slug"] for v in t["views"]] == [*SEEDS, "old"], list(views))
+    check("the site's own views made, after the one that was there", [v["slug"] for v in t["views"]] == ["old", *SEEDS], list(views))
     check("nobody opened a view yet: no last one", t["last"] == "", t["last"])
     check("prefs ride in the table", t["prefs"] == {"quiet": [], "folders": []}, t["prefs"])
     a, l2 = views["all"], views["lab2"]

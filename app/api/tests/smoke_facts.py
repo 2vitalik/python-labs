@@ -147,8 +147,8 @@ with TestClient(main.app) as c:
     check("a line 2 days ago counts for «загубився» and as the last", rows["writer"]["msg"]["last"][:10] == ago(2).date().isoformat())
 
     view = next((v for v in t["views"] if v["slug"] == "defense-talk"), None)
-    check("the view «Захист і звʼязок» in «Кінець семестру», grouped by the way", view and view["folder"] == "Кінець семестру"
-          and view["query"]["group"] == "way" and view["query"]["cols"].startswith("way,def.kind"), view)
+    check("the view «Захист і звʼязок» in «Кінець семестру», grouped by the defense held, the way inside", view and view["folder"] == "Кінець семестру"
+          and (view["query"]["group"], view["query"]["sort"]) == ("def.kind", "way") and view["query"]["cols"].startswith("way,def.kind"), view)
     check("the agent's table carries the facts too", "way" in c.get("/api/table", headers={"Authorization": "Bearer tok"}).json()["rows"][0])
 
     settings.fake_user_email = "on@nure.ua"

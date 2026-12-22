@@ -4,9 +4,10 @@ from pymongo.errors import DuplicateKeyError
 
 from core.config import settings
 from core.models.pref import get_pref, set_pref
-from core.models.view import View, ViewVersion
+from core.models.view import View
 
 GONE = "table.seeds_gone"
+SITE: list = []  # a site's own views after these: functions of the course's labs, each gives a list of views (table_seed.py)
 # the columns of «Усе» and «Старт»; `{labs}` — the state of every lab. A site whose row differs puts its own here
 ALL_COLS = "fio,seen,bot,tg,gh,repo,commits,{labs},fields:"
 START_COLS = "reg,fio,seen,last,bot,tg,gh,repo,commits,lastc,polls:start"
@@ -35,20 +36,21 @@ def seeds(labs: list[int]) -> list[dict]:
             *({"slug": f"lab{n}", "title": f"Лаба {n}", "emoji": "📅", "about": LAB_ABOUT.get(n, LAB_ABOUT[0]),
                "query": {"lab": str(n), "cols": LAB_COLS.get(n, LAB_COLS[0]), "group": "group"}} for n in labs),
             *({"slug": f"due{n}", "title": f"Дедлайн {n}", "emoji": "🏁", "about": DUE_ABOUT, "folder": "Дедлайни", "pinned": n <= DUE_PINNED,
-               "query": {"lab": str(n), "cols": DUE_COLS, "group": "lab.answer,lab.case"}} for n in labs if DUE)]
+               "query": {"lab": str(n), "cols": DUE_COLS, "group": "lab.answer,lab.case"}} for n in labs if DUE),
+            *(v for more in SITE for v in more(labs))]
 
 
 async def ensure_seeds():
-    """The missing ones made, first in order: a view that is there, archived too, stays as the teacher left it."""
-    skip = {*await View.get_pymongo_collection().distinct("slug"), *await get_pref(GONE, [])}
-    for i, s in enumerate(seeds(course_labs())):
-        if s["slug"] in skip:
-            continue
+    """The missing ones made, after what is there: a view that is there, archived too, stays as the teacher left it, and no
+    new one steps in front of the tabs in use. Their version 1 is core.views.ensure_version's — one write here, none to lose."""
+    views = View.get_pymongo_collection()
+    skip = {*await views.distinct("slug"), *await get_pref(GONE, [])}
+    order = max(await views.distinct("order"), default=-1) + 1
+    for i, s in enumerate(s for s in seeds(course_labs()) if s["slug"] not in skip):
         try:
-            v = await View(**s, etalon=True, version=1, order=-100 + i).insert()
+            await View(**s, etalon=True, order=order + i).insert()
         except DuplicateKeyError:  # a parallel request made it first
-            continue
-        await ViewVersion(view=v.slug, n=1, title=v.title, emoji=v.emoji, query=v.query, at=v.created_at).insert()
+            pass
 
 
 async def forget_seed(slug: str):

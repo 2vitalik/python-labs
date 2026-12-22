@@ -26,7 +26,7 @@ bricks_seed.SEEDS += [
     brick("cols", "registration", "Реєстрація", WHO, "Лійка старту: ПІБ, сайт, бот, Telegram, GitHub, клон у тебе, коміти й останній з них",
           {"cols": "reg,fio,seen,last,bot,tg,gh,repo,commits,lastc"}),
     brick("cols", "contacts", "Звʼязок", WHO, "Telegram і бот, останній візит і повідомлення, твої галочки «оброблено» й нотатка",
-          {"cols": "tg,bot,last,msg.n,msg.last,msg.gap,f.tg-done,f.mail-done,f.note"}),
+          {"cols": "tg,bot,last,msg.n,msg.last,f.tg-done,f.mail-done,f.note"}),
     brick("cols", "defense", "Захист", DEF, "Шлях захисту — факт чи намір, останній захист, запис у черзі, план у «Моїй грі» й оцінка",
           {"cols": "way,def.kind,def.at,def.n,queue,plan,grade"}),
     brick("cols", "game", "Гра", CODE, "Гра з «Моєї гри»: назва, повнота опису, сутності, вікна, правила й заявки на картки",
@@ -34,7 +34,11 @@ bricks_seed.SEEDS += [
     brick("cols", "report-code", "Звіт і код", CODE, "Обсяг опису, репозиторій, рядки й час роботи над кодом, що з заявленого є в коді, ризик-група",
           {"cols": "rep.level,rep.text,gh,commits,code.size,code.span,code.scan,match,llm,risk"}),
 
-    brick("filter", "no-defense", "Без захисту", DEF, "Ні захисту, ні запису в черзі, ні плану — або в плані лише демка", {"f.way": "none"}),
+    brick("filter", "not-defended", "Ще не захистився", DEF, "Завершеного захисту нема — ні онлайн, ні на парі, ні відео; хто збирається, видно в «Шляху»",
+          {"f.def.kind": "none"}),
+    brick("filter", "no-defense", "Без захисту й наміру", DEF, "Ні захисту, ні запису в черзі, ні плану — або в плані лише демка", {"f.way": "none"}),
+    brick("filter", "to-grade", "Захист без оцінки", DEF, "Захист був — онлайн, на парі чи відео з посиланням, — а оцінки після нього ще нема",
+          {"w": "def.kind=online,live,record;grade=-"}),
     brick("filter", "lost", "Загубився", TALK, "Захисту нема, і давно нічого нового: ні візиту, ні коміту, ні повідомлення; причина — у підказці", {"f.lost": "1"}),
     brick("filter", "tg-unread", "Telegram не оброблено", TALK, "Студент писав, а галочки «оброблено» нема або після неї є нове",
           {"w": "msg.n=+;f.tg-done=0|f.tg-done.new=1"}),
@@ -50,4 +54,5 @@ bricks_seed.SEEDS += [
     brick("sort", "by-grade", "За оцінкою", "", "Сума курсу тут — оцінка після захисту: найвища вгорі", {"sort": "-grade"}),
     brick("sort", "last-commit", "Останній коміт", "", "Хто комітив найпізніше, за всі лаби разом, — угорі", {"sort": "-lastc"}),
     brick("sort", "last-visit", "Останній візит", "", "Хто заходив на сайт найпізніше — угорі", {"sort": "-last"}),
+    brick("sort", "last-message", "Останнє повідомлення", "", "Хто писав у Telegram найпізніше — угорі", {"sort": "-msg.last"}),
 ]
