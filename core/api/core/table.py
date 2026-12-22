@@ -1,6 +1,8 @@
 """The table of students (T240): a row per student with all the site knows about them, read once — the profile, the repository,
 the cells of the labs, the latest vote in every poll, the teacher's own fields with who put each and when, the site's part
 (students.EXTRAS)."""
+from pymongo.collation import Collation
+
 from core.attendance_read import summary
 from core.config import settings
 from core.due_case import fill
@@ -15,6 +17,9 @@ from core.polls_read import latest, votes_of
 from core.routes import students
 from core.routes.labs import labs_api
 from core.views import all_views, prefs
+
+
+UK = Collation("uk", numericOrdering=True)  # Є, І, Ї, Ґ in their places — the order the page itself sorts by
 
 
 async def answers(users: list[User]) -> tuple[list[Poll], dict[str, dict]]:
@@ -40,7 +45,7 @@ async def table(test: bool = False) -> dict:
     """`test` — the made-up students too (their rows say `test: true`): the page's «🧪 тестові»."""
     await ensure_fields()
     real = {} if test else {"test": {"$ne": True}}
-    users = await User.find(User.status == Status.student, real).sort("group", "last_name", "first_name").to_list()
+    users = await User.find(User.status == Status.student, real, collation=UK).sort("group", "last_name", "first_name").to_list()
     index = await Index.load()
     polls, votes = await answers(users)
     values: dict[str, dict] = {}
