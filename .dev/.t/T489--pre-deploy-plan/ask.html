@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перед деплоєм: питання #489 рев’ю</title>
+<meta name="claude:search" content="Питання викладачеві перед деплоєм двох сайтів лабораторних: два критичні, вісім важливих і решта, яку можна пролистати. Кожне питання — картка з варіантами, клік зберігає вибір, мовчання означає варіант «раджу»; можна відповісти своїми словами або голосом. Сторінка-опитувальник, одна колонка.">
+<style>
+/* the review series look (T451, T453): warm paper, orange accent, one column */
+:root{color-scheme:light;
+ --bg:#f6f4f1;--sf:#fff;--sf2:#faf8f5;--ink:#1c2024;--mu:#5a6068;--ln:#e3ded6;--gr:#d3cdc4;--code:#f1eee9;
+ --ac:#c94f18;--as:#fbe8dd;--ok:#1d7448;--os:#e2f2e8;--warn:#96580a;--ws:#f9eedb;--bad:#b3302a;--bs:#f9e3e1;
+ --info:#2d5aa6;--is:#e6edf8;--add:#6a3fc2;--ads:#f0eafb;--ast:#0b7a75;--asts:#dcf2f0;
+ --on:#fff;--flash:#ffe97a;--shade:rgba(28,32,36,.18);
+ --fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.page{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3,h4,h5{font-family:var(--fh);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 8px}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:12px/1.55 var(--fm);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note,.quiet{color:var(--mu);font-size:.84rem}
+.q{color:var(--mu)}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer}
+[hidden]{display:none!important}
+
+/* icons, chips, buttons */
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
+.ic.fill{fill:currentColor}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 12.5px/1.55 var(--fh);border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip .ic{width:12px;height:12px}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.bad{background:var(--bs);color:var(--bad)}
+.chip.info{background:var(--is);color:var(--info)}
+.chip.no{background:none;color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 .84rem/1.2 var(--fh);border-radius:8px;padding:6px 11px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gr)}
+.btn.copy{color:var(--info);border-color:var(--info)}
+.btn.copy .i2{display:none}
+.btn.done{color:var(--ok);border-color:var(--ok)}
+.btn.done .i1{display:none}
+.btn.done .i2{display:inline}
+.btn.ghost{background:none;border-color:transparent;color:var(--mu)}
+.btn.ghost:hover{color:var(--ink)}
+.mic{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mu);place-items:center;cursor:pointer}
+body.has-mic .mic{display:inline-grid}
+.mic.rec{background:var(--ac);border-color:var(--ac);color:var(--on);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--as)}}
+.cpfb{margin-top:8px}
+.cpfb textarea{width:100%;font:12px/1.5 var(--fm);border:1px solid var(--ln);border-radius:8px;padding:6px 8px;background:var(--bg)}
+@keyframes fl{from{background-color:var(--flash)}to{background-color:var(--fto,transparent)}}
+.flash{animation:fl 1.8s ease-out}
+
+/* summary */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc b b{color:var(--ac)}
+.vc>b{display:block;font:700 clamp(1.02rem,2.8vw,1.22rem)/1.42 var(--fh)}
+.nums{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.nums li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px 10px}
+.nums b{display:block;font:800 1.5rem/1.15 var(--fh);color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nums span{display:block;color:var(--mu);font-size:.84rem;line-height:1.3;margin-top:2px}
+.tiles{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--info);border-radius:12px;padding:9px 12px 11px}
+.tile h3{font-size:.98rem}
+.tile p{margin:3px 0 0;font-size:.87rem;color:var(--mu)}
+
+/* sessions */
+.wave{margin-top:16px}
+.wh{display:flex;gap:10px;align-items:flex-start}
+.wn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:800 .9rem var(--fh)}
+.wh h3{font-size:1.05rem;margin-top:4px}
+.wh .sub{margin:2px 0 0;font-size:.86rem}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:10px}
+.ses{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--mc,var(--gr));border-radius:12px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.m-fable{--mc:var(--ac)}.m-opus{--mc:var(--info)}.m-astra{--mc:var(--ast)}
+.ses header{display:flex;gap:8px;align-items:baseline}
+.sid{font:800 1.1rem var(--fh);color:var(--mc)}
+.ses header b{font:700 .98rem/1.3 var(--fh)}
+.sm{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.mp{display:inline-flex;align-items:center;gap:5px;font:700 .78rem/1.6 var(--fh);border-radius:999px;padding:0 9px 0 7px;background:var(--code);color:var(--mu);white-space:nowrap}
+.mp i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.mp.m-fable{background:var(--as);color:var(--ac)}.mp.m-opus{background:var(--is);color:var(--info)}.mp.m-astra{background:var(--asts);color:var(--ast)}
+.eff{font:600 .74rem/1.5 var(--fm);color:var(--mu);border:1px solid var(--ln);border-radius:5px;padding:0 5px}
+.dep{font-size:.78rem;color:var(--mu)}
+.ses>p{margin:0;font-size:.87rem}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;margin:0;font-size:.8rem}
+.meta dt{color:var(--mu)}
+.meta dd{margin:0;overflow-wrap:anywhere}
+.sa{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.sa .btn.ghost{padding:6px 6px}
+.wsep{display:flex;justify-content:center;color:var(--gr);margin:10px 0 -6px}
+.wsep .ic{width:22px;height:22px}
+.sref{font:800 .78rem/1.5 var(--fh);border-radius:6px;padding:0 7px;border:0;cursor:pointer;background:var(--code);color:var(--mc,var(--mu))}
+.sref:not([class*="-"]){color:var(--mu)}
+.srefs{display:inline-flex;flex-wrap:wrap;gap:3px}
+
+/* decisions */
+.sv{font:600 .8rem var(--fb);color:var(--mu);display:inline-flex;align-items:center;gap:5px}
+.sv i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.sv.ok i{background:var(--ok)}
+.sv.busy i{background:var(--warn)}
+.grp-h{margin:18px 0 0;font:800 .82rem var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.grp-h.crit{color:var(--warn)}
+.grp-h span{font:400 .84rem var(--fb);text-transform:none;letter-spacing:0}
+.dc{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px}
+.dc.is-crit{border-left:5px solid var(--warn)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.did{font:800 .78rem/1.6 var(--fm);background:var(--code);color:var(--mu);border-radius:6px;padding:0 6px}
+.dh h3{font-size:1.05rem}
+.critb{font:700 .74rem/1.6 var(--fh);color:var(--warn);background:var(--ws);border-radius:999px;padding:0 8px;white-space:nowrap}
+.whenb{font:700 .74rem/1.6 var(--fh);color:var(--mu);border-radius:999px;padding:0 8px;box-shadow:inset 0 0 0 1.2px var(--gr);white-space:nowrap}
+.dst{margin-left:auto;font-size:.82rem;color:var(--mu)}
+.dst b{color:var(--ac)}
+.why{color:var(--mu);font-size:.88rem;margin:4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.op{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:8px 10px 10px;cursor:pointer;color:var(--ink)}
+.op:hover{border-color:var(--gr)}
+.op.sel{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac);background:var(--sf)}
+.ov{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--ln)}
+.ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:3px;padding-right:26px}
+.ol b{font:700 .95rem/1.3 var(--fh)}
+.okey{font:700 .74rem var(--fm);color:var(--mu)}
+.recb{font:700 .7rem/1.6 var(--fh);color:var(--ok);background:var(--os);border-radius:999px;padding:0 7px}
+.od{font-size:.82rem;color:var(--mu);line-height:1.38}
+.osz{font:600 .74rem var(--fm);color:var(--mu)}
+.tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.op:has(.ov) .tick{top:12px;right:12px}
+.tick .ic{stroke-width:2.4}
+.op.sel .tick{opacity:1;transform:none}
+.lnk{background:none;border:0;padding:0;margin-top:8px;color:var(--mu);font-size:.84rem;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.lnk:hover{color:var(--ac)}
+.free{margin-top:8px}
+.fw{display:flex;gap:6px;align-items:flex-start}
+.fw textarea{flex:1;font-size:.9rem;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;background:var(--bg);resize:vertical;min-height:58px}
+.partial{font-size:.82rem;color:var(--mu);font-style:italic;margin:4px 0 0}
+.partial:empty{display:none}
+.rk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.rk li{--fto:var(--bg);display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px 8px;cursor:grab}
+.rk li.drag{opacity:.4}
+.rn{font:800 .95rem var(--fh);color:var(--ac);text-align:center}
+.rh{color:var(--gr);display:grid}
+.rt b{font:700 .92rem var(--fh)}
+.rt small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}
+.rb{display:flex;gap:4px}
+.rb button{width:30px;height:30px;border:1px solid var(--ln);background:var(--sf);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.rb button:disabled{opacity:.3;cursor:default}
+.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ans .cpfb{flex-basis:100%}
+
+/* your steps */
+.steps2{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px;counter-reset:t}
+.steps2>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;counter-increment:t}
+.steps2>li::before{content:counter(t);width:2rem;height:2rem;border-radius:50%;background:var(--ink);color:var(--bg);font:800 .9rem/2rem var(--fh);text-align:center}
+.steps2 p{margin:5px 0 6px;font-weight:600}
+.cmd{display:flex;gap:6px;align-items:flex-start}
+.cmd pre{flex:1;white-space:pre;overflow-x:auto;overflow-wrap:normal;max-height:none;padding:7px 10px}
+
+/* shots of today */
+.shots{display:grid;gap:12px;margin:10px 0 14px}
+.shot{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--ln)}
+.shot figcaption{color:var(--mu);font-size:.84rem;margin:6px 4px 0}
+
+/* svg sketches */
+.vsk{display:block;width:100%;height:auto}
+.vsk text{font-family:var(--fb)}
+.v-bg{fill:var(--sf)}
+.vt{font-size:8.5px;font-weight:600;fill:var(--ink)}
+.vq{font-size:7.5px;fill:var(--mu)}
+.vbig{font-size:17px;font-weight:800;fill:var(--ink);font-family:var(--fh)}
+.vp{font-size:7px;font-weight:700}
+.f-sf{fill:var(--sf)}.f-bg{fill:var(--bg)}.f-code{fill:var(--code)}.f-gr{fill:var(--gr)}.f-mu{fill:var(--mu)}.f-ink{fill:var(--ink)}
+.f-ok{fill:var(--ok)}.f-os{fill:var(--os)}.f-w{fill:var(--warn)}.f-ws{fill:var(--ws)}.f-bad{fill:var(--bad)}.f-bs{fill:var(--bs)}
+.f-in{fill:var(--info)}.f-is{fill:var(--is)}.f-ac{fill:var(--ac)}.f-as{fill:var(--as)}.f-ast{fill:var(--ast)}.f-asts{fill:var(--asts)}
+.s-ln{stroke:var(--ln)}.s-gr{stroke:var(--gr)}.s-mu{stroke:var(--mu)}.s-ok{stroke:var(--ok)}.s-bad{stroke:var(--bad)}.s-ink{stroke:var(--ink)}.s-in{stroke:var(--info)}.s-ac{stroke:var(--ac)}.s-on{stroke:var(--on)}
+.nf{fill:none}
+
+/* what is done: cards like the sessions, coloured by state */
+.st-ok{--mc:var(--ok)}.st-fix{--mc:var(--warn)}.st-bad{--mc:var(--bad)}.st-no{--mc:var(--mu)}
+.brief{font:11.5px/1.45 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.ses>.brief{margin:0;font-size:11.5px}
+.pr{display:grid;grid-template-columns:16px minmax(0,1fr);gap:2px 7px;margin:0;font-size:.82rem;color:var(--mu)}
+.pr .ic{margin-top:.2em}
+.pr b{font-weight:600;color:var(--ink)}
+.pr .y{color:var(--ok)}
+.pr .n{color:var(--bad)}
+.lks{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:auto;padding-top:4px;font-size:.82rem}
+.lks a{color:var(--info);display:inline-flex;gap:4px;align-items:center;overflow-wrap:anywhere}
+.lks .ic{width:13px;height:13px}
+
+/* findings */
+.fnd{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--mc,var(--gr));border-radius:14px;padding:12px 14px;margin-top:10px}
+.fnd dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:.92rem}
+.fnd dt{color:var(--mu);font-size:.84rem;padding-top:.1em}
+.fnd dd{margin:0;overflow-wrap:anywhere}
+.fnd .shot{margin:10px 0 0;background:var(--bg)}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{max-height:420px}
+.big{border:0;outline:0;padding:0;background:var(--sf);border-radius:10px;max-width:96vw;max-height:94vh;overflow:auto;cursor:zoom-out}
+.big::backdrop{background:rgba(0,0,0,.72)}
+.big img{display:block;max-width:max(100%,900px);height:auto}
+
+/* tooltip */
+.tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:.8rem;line-height:1.4;pointer-events:none;box-shadow:0 8px 24px var(--shade)}
+
+/* tables of the report */
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+.tb{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--sf)}
+.tb th,.tb td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.tb tr:last-child td{border-bottom:0}
+.tb th{color:var(--mu);font:600 .8rem var(--fh);white-space:nowrap}
+.tb .n{font:800 .95rem var(--fh);color:var(--mu)}
+.tb tr.gh td{background:var(--code);font:700 .84rem var(--fh)}
+.tb.wish{min-width:680px}
+.tb.tails{min-width:600px}
+.tb.tails .chip{margin-right:6px}
+.tb.facts{min-width:520px}
+.q2{color:var(--mu);font-size:.84rem}
+.q2 i{font-style:normal;color:var(--gr);font-weight:800}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;flex:none}
+.d-auto{background:var(--ok)}
+.d-partial{background:linear-gradient(90deg,var(--ok) 50%,transparent 50%);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.d-manual{background:var(--warn)}
+.d-none{box-shadow:inset 0 0 0 1.5px var(--gr)}
+.na{display:inline-block;width:12px;margin-right:6px;color:var(--mu);font-weight:800;text-align:center}
+.fc{display:flex;align-items:baseline}
+.fc small{color:var(--mu);font-size:.8rem;line-height:1.35}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:.84rem;color:var(--mu)}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px 12px;margin-top:12px}
+.fun{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.fun li{display:grid;justify-items:center;text-align:center}
+.fb{width:var(--w);min-width:min(220px,100%);max-width:100%;display:flex;justify-content:space-between;gap:10px;align-items:baseline;background:var(--fc);color:var(--ft);border-radius:10px;padding:7px 12px}
+.fb b{font:700 .92rem var(--fh);text-align:left}
+.fn{font:800 1rem var(--fh);white-space:nowrap}
+.fun li p{font-size:.82rem;color:var(--mu);margin:3px 0 0;max-width:640px}
+.fun li:nth-child(5n+1) .fb{--fc:var(--code);--ft:var(--ink)}
+.fun li:nth-child(5n+2) .fb{--fc:var(--os);--ft:var(--ok)}
+.fun li:nth-child(5n+3) .fb{--fc:var(--ws);--ft:var(--warn)}
+.fun li:nth-child(5n+4) .fb{--fc:var(--is);--ft:var(--info)}
+.fun li:nth-child(5n+5) .fb{--fc:var(--as);--ft:var(--ac)}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.kept li span,.nc li span{display:block;color:var(--mu);font-size:.86rem}
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;counter-reset:p}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem;counter-increment:p}
+.plan>li::before{content:counter(p);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--on);font:800 1rem/2.2rem var(--fh);text-align:center}
+.plan>li>div{padding-top:6px}
+.plan b{font-family:var(--fh)}
+.plan span{display:block;color:var(--mu);font-size:.86rem}
+.budget{border-left:6px solid var(--warn)}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+@media (max-width:520px){
+ .dst{margin-left:0;flex-basis:100%}
+ .opts,.lanes{grid-template-columns:minmax(0,1fr)}
+ .cmd{flex-direction:column;align-items:stretch}
+ .cmd pre{width:100%}
+ .cmd .btn{align-self:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<span class="kicker" id="kicker"></span>
+<h1 id="h1"></h1>
+<p class="sub" id="lead"></p>
+<nav id="nav"></nav>
+
+<section id="sum" data-nav="Коротко"></section>
+
+<section id="ledger" data-nav="Зроблено">
+<h2>Що зроблено</h2>
+<div id="ledger-b"></div>
+</section>
+
+<section id="wishes" data-nav="Що не так">
+<h2>Що не так сьогодні</h2>
+<div id="shots-b"></div>
+<div id="wishes-b"></div>
+</section>
+
+<section id="findings" data-nav="Знахідки">
+<h2>Знахідки</h2>
+<div id="findings-b"></div>
+</section>
+
+<section id="sessions" data-nav="Сесії">
+<h2>Сесії</h2>
+<p class="sub">Хвилі — одна під одною; сесії однієї хвилі можна запускати разом. Колір — модель.</p>
+<div id="waves"></div>
+</section>
+
+<section id="decide" data-nav="Вирішити">
+<h2>Вирішити зараз <span class="sv" id="sv"><i></i><span></span></span></h2>
+<p class="sub">Клік — вибір, ще клік — зняти. Мовчання = „раджу“.</p>
+<div id="dec"></div>
+</section>
+
+<section id="todo" data-nav="Твої кроки">
+<h2>Твої кроки</h2>
+<div id="todo-b"></div>
+</section>
+
+<section id="tails" data-nav="Хвости">
+<h2>Що лишилось</h2>
+<div id="tails-b"></div>
+</section>
+
+<section id="facts" data-nav="Що знаємо">
+<h2>Що знаємо про студента</h2>
+<div id="facts-b"></div>
+</section>
+
+<section id="checks" data-nav="Перевірки">
+<h2>Перевірки</h2>
+<div id="checks-b"></div>
+</section>
+
+<section id="models" data-nav="Моделі">
+<h2>Моделі: кому що</h2>
+<div id="models-b"></div>
+</section>
+
+<section id="verified" data-nav="Як перевірено">
+<h2>Як перевірено й чого ні</h2>
+<div id="verified-b"></div>
+</section>
+
+<section id="next" data-nav="Далі">
+<h2>Що далі</h2>
+<div id="next-b"></div>
+</section>
+
+<section id="budget">
+<h2>Бюджет</h2>
+<div id="budget-b"></div>
+</section>
+
+<p class="foot" id="foot"></p>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<dialog id="big" class="big"></dialog>
+
+<script type="application/json" id="content">{"meta":{"pageTitle":"Перед деплоєм: питання #489 рев’ю","search":"Питання викладачеві перед деплоєм двох сайтів лабораторних: два критичні, вісім важливих і решта, яку можна пролистати. Кожне питання — картка з варіантами, клік зберігає вибір, мовчання означає варіант «раджу»; можна відповісти своїми словами або голосом. Сторінка-опитувальник, одна колонка.","kicker":"python-labs · перед деплоєм · 23.12.2026","title":"Перед деплоєм: питання","sub":"План і сесії — окремою сторінкою: [«Перед деплоєм: план #489»](https://claude.ai/artifact/EXPY4i92n6X24JT1Q1NBAZ). Клік — вибір, ще клік — зняти; зберігається саме. Мовчання = «раджу».","foot":"T489 · ті самі питання текстом — T490 · номери в дужках — звідки питання: T485–T488, T480","storage":"T489.ask","ticket":"T490","groups":["Критичні · до деплою","Важливі · до кроку, названого на картці","Не критичні · можна пролистати"],"decideTitle":"Питання","order":["sum","decide","budget"]},"summary":{"verdict":"Критичних — два: коли деплой і чи зараховувати рядки відповідей ODS без твого кліку. На решту вже є відповідь «раджу» — мовчання означає саме її.","numbers":[{"n":"2","label":"критичні — до деплою"},{"n":"8","label":"важливі — до свого кроку"},{"n":"10","label":"можна пролистати"}]},"decisions":[{"id":"Q1","title":"Коли деплой: до завтрашніх захистів чи після","critical":true,"when":"до деплою","why":"Деплой — це ≈ година з тобою: копія баз, повтор репетиції, push python, погляд, push ods, погляд, дані. Під час перезапуску кожен сайт мовчить 10–15 секунд. Сторінок захистів, черги й оцінювання деплой не змінює, відкат — одна команда, ≈ 2 хвилини. Але нової таблиці ти ще не дивився, тож на завтрашніх захистах вона тобі не потрібна.","options":[{"key":"a","label":"Після захистів","recommended":true,"size":"ризик на захистах — нуль","desc":"Захисти йдуть на коді, який працює з 17.12. Деплой — того ж вечора або наступного дня, без поспіху.","svg":"\u003crect x='6' y='42' width='56' height='24' rx='6' class='f-is'/>\u003ctext x='34' y='58' text-anchor='middle' class='vt f-in'>захисти\u003c/text>\u003cpath d='M64 54h6M67 51l3 3-3 3' class='s-mu nf'/>\u003crect x='72' y='42' width='56' height='24' rx='6' class='f-os'/>\u003ctext x='100' y='58' text-anchor='middle' class='vt f-ok'>деплой\u003c/text>\u003cpath d='M130 54h6M133 51l3 3-3 3' class='s-mu nf'/>\u003crect x='138' y='42' width='56' height='24' rx='6' class='f-code'/>\u003ctext x='166' y='58' text-anchor='middle' class='vt f-ink'>1-й день\u003c/text>"},{"key":"b","label":"До захистів, із запасом дві години","size":"≈ 1 год + запас","desc":"Нова таблиця вже під рукою: «Захист і звʼязок», «Оцінити після захисту». Щось не так — відкат іще до початку захистів.","svg":"\u003crect x='6' y='42' width='56' height='24' rx='6' class='f-os'/>\u003ctext x='34' y='58' text-anchor='middle' class='vt f-ok'>деплой\u003c/text>\u003cpath d='M64 54h6M67 51l3 3-3 3' class='s-mu nf'/>\u003crect x='72' y='42' width='56' height='24' rx='6' class='f-code'/>\u003ctext x='100' y='58' text-anchor='middle' class='vt f-ink'>2 год\u003c/text>\u003cpath d='M130 54h6M133 51l3 3-3 3' class='s-mu nf'/>\u003crect x='138' y='42' width='56' height='24' rx='6' class='f-is'/>\u003ctext x='166' y='58' text-anchor='middle' class='vt f-in'>захисти\u003c/text>"},{"key":"c","label":"Не завтра — наступного дня","size":"+1 день","desc":"День захистів без деплою взагалі; деплой на свіжу голову.","svg":"\u003crect x='6' y='42' width='56' height='24' rx='6' class='f-is'/>\u003ctext x='34' y='58' text-anchor='middle' class='vt f-in'>захисти\u003c/text>\u003cpath d='M64 54h6M67 51l3 3-3 3' class='s-mu nf'/>\u003crect x='72' y='42' width='56' height='24' rx='6' class='f-code'/>\u003ctext x='100' y='58' text-anchor='middle' class='vt f-ink'>ніч\u003c/text>\u003cpath d='M130 54h6M133 51l3 3-3 3' class='s-mu nf'/>\u003crect x='138' y='42' width='56' height='24' rx='6' class='f-os'/>\u003ctext x='166' y='58' text-anchor='middle' class='vt f-ok'>деплой\u003c/text>"}],"free":"о котрій завтра захисти й скільки їх"},{"id":"Q2","title":"ODS: рядки відповідей зарахуються самі, щойно відкриєш «Вхідні»","critical":true,"when":"до push ods","why":"Після деплою ods перше відкриття «Вхідних» зарахує рядки `LABn …`, які студенти писали словами в Telegram: на копії 21.12 — 18 із 19. Вісім карток уперше стануть «здано», на девʼяти додасться спроба; правильних відповідей ні в кого не поменшає. 22.12 ти сказав: «я ж його просив, щоб воно зарахувалось». Назад — це вже правка даних на сервері, тому питаю ще раз. (T485 Q1)","options":[{"key":"a","label":"Так, самі","recommended":true,"desc":"Як ти й просив; те саме правило, що для ноутбуків. Чужа картка чи незнайомий автор однаково чекають у «Вхідних» із причиною.","svg":"\u003crect x='10' y='42' width='78' height='24' rx='6' class='f-code'/>\u003ctext x='49' y='58' text-anchor='middle' class='vt f-ink'>«Вхідні»\u003c/text>\u003cpath d='M92 54h12M101 51l3 3-3 3' class='s-mu nf'/>\u003crect x='108' y='42' width='82' height='24' rx='6' class='f-os'/>\u003ctext x='149' y='58' text-anchor='middle' class='vt f-ok'>18 зараховано\u003c/text>"},{"key":"b","label":"Чекають мого кліку «зарахувати»","size":"S, до push ods","desc":"Кожен рядок стоїть у «Вхідних», доки не клацнеш. Переробка на пів години плюс повтор репетиції.","svg":"\u003crect x='10' y='42' width='78' height='24' rx='6' class='f-code'/>\u003ctext x='49' y='58' text-anchor='middle' class='vt f-ink'>«Вхідні»\u003c/text>\u003cpath d='M92 54h12M101 51l3 3-3 3' class='s-mu nf'/>\u003crect x='108' y='42' width='82' height='24' rx='6' class='f-is'/>\u003ctext x='149' y='58' text-anchor='middle' class='vt f-in'>19 чекають\u003c/text>"}]},{"id":"Q3","title":"Цеглинка у виді: посилання чи копія","when":"дешевше до деплою","why":"Зараз вид називає цеглинку й читає її щоразу: змінив цеглинку — змінились усі види, що її вживають. Після деплою переробка зачепить ще й дані на сервері. (T480 P8)","options":[{"key":"a","label":"Посилання, як зроблено","recommended":true,"desc":"Одна правка цеглинки доходить до всіх видів. Перед зміною сайт каже, у скількох видах вона вжита."},{"key":"b","label":"Копія","size":"M, тоді деплой на день пізніше","desc":"Вид бере вміст цеглинки один раз і далі живе сам; цеглинка — лише заготовка."}]},{"id":"Q4","title":"Відео з посиланням — це вже захист?","when":"до першого погляду на «Звід»","why":"Зараз так: 17 студентів із відео рахуються як «захистився записом», хоча жодне з 25 відео ти ще не дивився. Тому вид «Оцінити після захисту» показує 27: 17 відео й 10 онлайн-захистів без оцінки. (T488 Q5)","options":[{"key":"a","label":"Так: надіслав відео — захист є","recommended":true,"desc":"Як зроблено. «Оцінити після захисту» — твоя черга перегляду."},{"key":"b","label":"Захист — лише переглянуте відео","size":"S","desc":"До перегляду — «намір записом»; у «захистились» лишаться 15 онлайн."}]},{"id":"Q5","title":"Кого читає модель: заявлене проти коду","when":"до запуску сесії L","why":"На свіжих сканах ризик-група — 9 із 94 студентів без живого захисту: у чотирьох заявлено багато, а скан знайшов менше половини; у пʼятьох понад 90 % коду зʼявилось за одну добу. Число 41 з минулого звіту було вадою даних. (T488 Q1)","options":[{"key":"a","label":"Цих девʼятьох","recommended":true,"desc":"Найдешевше; безплатні метрики — усім у будь-якому разі."},{"key":"b","label":"Ще й 17 із відео-захистом без оцінки","size":"до 26 студентів","desc":"Тих, кого ніхто не бачив наживо."},{"key":"c","label":"Ширший поріг збігу","size":"15 студентів","desc":"Збіг менше 65 % замість 50 %."}]},{"id":"Q6","title":"Свіжі скани перед перевірками","when":"до кроку «дані» сесії V","why":"`bin/repos scan` перечитує код за правилами безплатно, але перезаписує файли, у які 22.11 вписано вердикти судді-моделі. Вердикти лишаються окремо, та чинні лише для 13 репозиторіїв із 84, що не змінились. (T488 Q2)","options":[{"key":"a","label":"Свіжий скан за правилами, суддю не запускати","recommended":true,"size":"безплатно","desc":"Так пораховано девʼятьох. «Збіг» на сервері зʼявиться."},{"key":"b","label":"Скан і суддя на всіх змінених","size":"гроші моделі — назви стелю","desc":"Суддя перечитає 71 репозиторій."},{"key":"c","label":"Нічого не сканувати","desc":"«Збіг» на сервері порожній, у ризик-групі лишаться пʼятеро."}]},{"id":"Q7","title":"«Нічого нового між строками»: «ні» чи «пограничне»","when":"до звітів лаби 2 на сервері","why":"Коли на сервер приїдуть звіти агента лаби 2, «ні» на ній стане 30 замість 20: десятеро не мають жодного коміту між строками лаб 1 і 2. Але девʼятьом із них агент поставив «частково», а четверо комітили вже після строку. Це про бал, тому варте твого слова. (T488 Q12)","options":[{"key":"a","label":"Як є: без нового коду до строку — «ні»","recommended":true,"desc":"Правило строку як у курсі; твоє слово в клітинці важить більше за автомат."},{"key":"b","label":"У таких випадках — «пограничне»","size":"S","desc":"Дивишся очима, вердикт ставиш сам — десять студентів на лабі 2."}]},{"id":"Q8","title":"ODS: строки лаб 1–5","when":"до сесії O","type":"text","why":"На сервері ods немає жодного строку, тому «🐢 Днів пізно», «Вклався» й «Борги» порожні. Ти збирався скинути Telegram-чат з оголошеннями. Можна вставити сюди — або в промпт сесії O. (T480 P6)","free":"дати по лабах і групах — або оголошення з чату як є"},{"id":"Q9","title":"ODS: захисти, які ти проводив у Zoom","when":"до сесії O","why":"Прийнятих захистів ODS на сайті — 0: ти проводив Zoom-зустрічі й збирався їх систематизувати. Без них порожні «Прийнято», «Шлях», 💯. (T488 Q6)","options":[{"key":"a","label":"Складу список сам","recommended":true,"desc":"Чекаю твого списку: хто, коли, скільки балів."},{"key":"b","label":"Склади список моїх Zoom-записів за семестр","desc":"Дата, тривалість, назва — через підключений Zoom, щоб ти лише розставив студентів. Це читання твого Zoom: потрібне саме це слово."}]},{"id":"Q10","title":"Звіти агента для лаб 3 і 4","when":"до кінця семестру","why":"Звіти є лише для лаб 1–2. Після деплою «Дедлайн 3» і «Дедлайн 4» покажуть «чекає звіту» у 82 студентів зі 109. (T488 Q10)","options":[{"key":"a","label":"Лишити","recommended":true,"desc":"Вердикт лаб 3–4 — твоїм словом у клітинці або пізніше."},{"key":"b","label":"Окрема сесія: зрізи й ≈ 170 звітів","size":"хвиля Opus; спершу оцінка ціни","desc":"Після деплою й `bin/repos cut 3`, `cut 4`."}]},{"id":"Q11","title":"Сайти по одному чи одним push","why":"Репетиція проходить обома способами, часу однаково. (T487 Q1)","options":[{"key":"a","label":"По одному","recommended":true,"desc":"python, погляд три хвилини, тоді ods: якщо щось не так, видно, де."},{"key":"b","label":"Обидва одним push","desc":"На один крок менше."}]},{"id":"Q12","title":"Хто запускає push","why":"Команда одна, друкує те саме. (T487 Q2)","options":[{"key":"a","label":"Сесія V після мого «так»","recommended":true,"desc":"Слово — на кожен push окремо."},{"key":"b","label":"Я сам зі свого термінала","desc":"Сесія лише дивиться й каже, що має надрукувати."}]},{"id":"Q13","title":"Оголошення студентам про нове правило строку","why":"Після деплою діє пізніший із двох строків — груповий чи особистий. Правило лише на користь студента: на сервері таких пар дві, і вердикт не міняється в жодній.","options":[{"key":"a","label":"Без оголошення","recommended":true,"desc":"Нічого не погіршилось ні для кого."},{"key":"b","label":"Підготуй текст","desc":"У стилі твоїх повідомлень; надсилаєш сам."}]},{"id":"Q14","title":"✨ «вид за запитом» на ods","why":"На python увімкнено. На ods потрібні три твої кроки на сервері: пакет `anthropic`, ключ у `.env`, `AI_VIEWS=on`. (T480 P7)","options":[{"key":"a","label":"Поки ні","recommended":true,"desc":"На ods 48 студентів і 12 видів — вистачає готових."},{"key":"b","label":"Увімкнути під час сесії V","size":"3 кроки на сервері","desc":"Кроки дасть сесія."}]},{"id":"Q15","title":"Що з «Кінця семестру» стоїть вкладками","why":"Вкладками: «Захист і звʼязок», «Оцінити після захисту», «Без захисту», «Огляд лаб»; ще пʼять — у бібліотеці. Разом із вкладками ядра їх 13. (T488 Q4)","options":[{"key":"a","label":"Як є","recommended":true,"desc":"Зайве знімаєш із вкладок сам — один клік на вид."},{"key":"b","label":"«Старт» і «Лаба 1–5» — у бібліотеку","desc":"Наприкінці семестру вони рідко потрібні; вкладок стане 7."},{"key":"c","label":"Усі девʼять — вкладками","desc":"Вкладок стане 18."}]},{"id":"Q16","title":"ODS: закритий Colab після того, як студент відкрив доступ","why":"Переслати те саме повідомлення вдруге не допоможе: бот вважає його повтором. Зараз вихід — попросити студента надіслати посилання новим повідомленням. (T485 Q4)","options":[{"key":"a","label":"Як є","desc":"Студент надсилає посилання ще раз."},{"key":"b","label":"Кнопка «ще раз» у «Вхідних»","recommended":true,"size":"S, сесія W","desc":"Сайт знову пробує взяти те саме посилання."}]},{"id":"Q17","title":"ODS: «🔭 Огляд» — дата першої чи останньої здачі","why":"Зараз у клітинці дата останньої здачі, а «+N» рахується від першої: «19.12 +1» при строку 22.11 виглядає дивно. (T485 Q5)","options":[{"key":"a","label":"Остання, як є","desc":"У колонці «📤 Здано» під датою вже стоїть «вперше 23.11»."},{"key":"b","label":"Перша","recommended":true,"size":"XS, сесія W","desc":"Дата й «+N» кажуть про те саме."}]},{"id":"Q18","title":"ODS: два ноутбуки на чужій картці","why":"Два ноутбуки (лаби 1 і 2) з розмови, записаної на одного студента, лежать версіями на картці іншого. Хто з двох їх здав — знаєш лише ти; імена покаже на твоєму екрані команда зі звіту T484. (T488 Q7)","options":[{"key":"a","label":"Подивлюсь і скажу, чиї","recommended":true,"desc":"`bash .dev/.drafts/T484/ods/who.sh` — перенесу на копії, на сервері зі словом."},{"key":"b","label":"Лишити як є","desc":""}]},{"id":"Q19","title":"Запис, схожий на тестовий","why":"Єдиний студент у групі ПЗПІ-25-0 не має позначки «тестовий» і входить у всі підрахунки: 109, а не 108. (T488 Q9)","options":[{"key":"a","label":"Позначу тестовим у картці на сервері","recommended":true,"desc":"Один клік після деплою."},{"key":"b","label":"Це справжній студент","desc":"Лишити."}]},{"id":"Q20","title":"Серверний скрипт деплою: сайт, що ліг, сам не підіймається","why":"Якщо новий коміт не стартує, API лежить, доки не поїде інший коміт; звичайний відкат на GitHub таймер не бере. Обхід готовий і зіграний: `deploy.py back`, ≈ 2 хвилини. (T487 Q3)","options":[{"key":"a","label":"До деплою не чіпати; після — навчити скрипт відкочуватись самому","recommended":true,"size":"S у vps-infra, після деплою","desc":"Серверний скрипт напередодні не міняємо."},{"key":"b","label":"Лишити як є назавжди","desc":"Відкат — лише `deploy.py back`."}]},{"id":"Q21","title":"Що ще дратує або чого бракує","type":"text","why":"Надиктуй усе, що побачиш на сторінках чи в новій таблиці, — прочитають сесії V і W. Ще десять дрібних питань (T485 Q2–Q3, T486 Q1–Q4, T487 Q4, T488 Q3, Q8, Q11) лишаються з відповіддю «a».","free":"своїми словами — текстом або голосом"}]}</script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+const arr=x=>Array.isArray(x)?x:[];
+const two=n=>String(n).padStart(2,"0");
+const hm=d=>two(d.getHours())+":"+two(d.getMinutes());
+const plural=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let K={};
+
+/* ---------- icons: one stroke set ---------- */
+const IC={
+ down:'<path d="M4 6l4 4 4-4"/>',
+ up:'<path d="M4 10l4-4 4 4"/>',
+ check:'<path d="M3 8.5l3 3 7-7"/>',
+ x:'<path d="M4 4l8 8M12 4l-8 8"/>',
+ mic:'<rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/>',
+ copy:'<rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/>',
+ link:'<path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9 7a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8"/>',
+ pen:'<path d="M10.5 2.5l3 3L6 13H3v-3z"/>',
+ drag:'<path d="M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01" stroke-width="2.4"/>',
+ arrow:'<path d="M8 3v10M4 9l4 4 4-4"/>',
+};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 16 16" aria-hidden="true">${IC[n]||""}</svg>`;
+const copyIcons=()=>`<span class="i1">${ic("copy")}</span><span class="i2">${ic("check")}</span>`;
+
+/* ---------- models and references ---------- */
+const modelKey=m=>{m=String(m||"").toLowerCase();return m.includes("fable")?"fable":m.includes("opus")?"opus":m.includes("astra")?"astra":"other"};
+const mpill=m=>m?`<span class="mp m-${modelKey(m)}"><i></i>${esc(m)}</span>`:"";
+const SES={},LED={};
+function sref(v){
+ const known=id=>SES[id]||LED[id]||arr(K.decisions).some(x=>x.id===id);
+ // "A, B" and "A · B" are references, "План 2 · M" stays one phrase
+ const ids=(Array.isArray(v)?v:String(v||"").split(",")).map(x=>String(x).trim()).filter(Boolean).flatMap(p=>{const w=p.split(/[\s·]+/);return w.every(known)?w:[p]});
+ if(!ids.length)return "";
+ return `<span class="srefs">${ids.map(id=>{const s=SES[id];if(s)return `<button class="sref m-${modelKey(s.model)}" data-go="s-${esc(id)}" title="${esc(s.title)}">${esc(id)}</button>`;const l=LED[id];if(l)return `<button class="sref st-${stKey(l.state)}" data-go="l-${esc(id)}" title="${esc(l.title)}">${esc(id)}</button>`;const d=arr(K.decisions).find(x=>x.id===id);return d?`<button class="sref" data-go="d-${esc(id)}" title="${esc(d.title)}">${esc(id)}</button>`:`<span class="sref">${esc(id)}</span>`}).join("")}</span>`;
+}
+
+/* ---------- states: one palette for every section ---------- */
+const ST={"готово":"ok","працює":"ok","є":"ok","з хвостами":"fix","частково":"fix","є, але":"fix","вада":"bad","зламано":"bad","нема":"no","не запускалась":"no","не перевірено":"no"};
+const stKey=s=>ST[String(s||"").trim().toLowerCase()]||"";
+const stChip=s=>s?`<span class="chip ${stKey(s)}">${esc(s)}</span>`:"";
+const shotFig=s=>`<figure class="shot"><button type="button" class="zoom" data-zoom="${esc(s.src)}" title="відкрити більшим"><img src="${esc(s.src)}" alt="${esc(s.caption||"")}"></button>${s.caption?`<figcaption>${rich(s.caption)}</figcaption>`:""}</figure>`;
+const noteP=t=>t?`<p class="sub">${rich(t)}</p>`:"";
+
+/* ---------- copy with a manual fallback ---------- */
+function copyText(text,btn,fb){
+ const manual=()=>{if(!fb)return;fb.hidden=false;fb.innerHTML='<p class="note">Буфер не дався — виділи й скопіюй вручну:</p><textarea readonly rows="5"></textarea>';const t=fb.querySelector("textarea");t.value=text;t.focus();t.select()};
+ const ok=()=>{if(fb)fb.hidden=true;btn.classList.add("done");setTimeout(()=>btn.classList.remove("done"),1500)};
+ try{const p=navigator.clipboard&&navigator.clipboard.writeText(text);if(!p){manual();return}p.then(ok,manual)}catch(e){manual()}
+}
+function flashEl(el){if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+
+/* ---------- static sections from content.json ---------- */
+function hideSec(id){$("#"+id).hidden=true}
+function nameSec(id,title,nav){if(title)$(`#${id} h2`).innerHTML=rich(title);if(nav)$("#"+id).dataset.nav=nav}
+function renderHead(){
+ const m=K.meta||{};
+ $("#kicker").textContent=m.kicker||"python-labs";
+ $("#h1").innerHTML=rich(m.title||m.pageTitle||"Сторінка-звіт");
+ if(m.sub)$("#lead").innerHTML=rich(m.sub);else $("#lead").hidden=true;
+ $("#foot").innerHTML=rich(m.foot||"python-labs");
+}
+function renderNav(){
+ $("#nav").innerHTML=$$("section[data-nav]").filter(s=>!s.hidden).map(s=>`<a data-go="${s.id}">${esc(s.dataset.nav)}</a>`).join("");
+}
+function renderSummary(){
+ const s=K.summary;if(!s)return hideSec("sum");
+ $("#sum").innerHTML=(s.verdict?`<div class="vc"><b>${rich(s.verdict)}</b></div>`:"")
+  +(arr(s.numbers).length?`<ul class="nums">${s.numbers.map(n=>`<li><b>${rich(n.n)}</b><span>${rich(n.label)}</span></li>`).join("")}</ul>`:"")
+  +(arr(s.tiles).length?`<ul class="tiles">${s.tiles.map(t=>`<li class="tile"><h3>${rich(t.title)}</h3><p>${rich(t.text)}</p></li>`).join("")}</ul>`:"");
+}
+const waveHead=(i,t,note)=>`${i?`<div class="wsep">${ic("arrow")}</div>`:""}<div class="wave"><div class="wh"><span class="wn">${i+1}</span><div><h3>${rich(t)}</h3>${noteP(note)}</div></div>`;
+function renderLedger(){
+ const D=K.ledger;if(!D||!arr(D.groups).length)return hideSec("ledger");
+ nameSec("ledger",D.title,D.nav);
+ const mark=ok=>ok===true?`<span class="y">${ic("check")}</span>`:ok===false?`<span class="n">${ic("x")}</span>`:"<span></span>";
+ const card=r=>`<article class="ses st-${stKey(r.state)}" id="l-${esc(r.id)}">
+  <header><span class="sid">${esc(r.id)}</span><b>${rich(r.title)}</b></header>
+  <div class="sm">${stChip(r.state)}${r.ticket?`<span class="eff">${esc(r.ticket)}</span>`:""}</div>
+  ${r.what?`<p>${rich(r.what)}</p>`:""}
+  ${r.proof||r.today?`<div class="pr">${r.proof?`<span></span><span>тоді перевірено: ${rich(r.proof)}</span>`:""}${r.today?`${mark(r.todayOk)}<span><b>сьогодні:</b> ${rich(r.today)}</span>`:""}</div>`:""}
+  ${arr(r.links).length?`<div class="lks">${r.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${ic("link")}${esc(l.label||l.url)}</a>`).join("")}</div>`:""}
+ </article>`;
+ $("#ledger-b").innerHTML=noteP(D.note)+D.groups.map((g,i)=>`${waveHead(i,g.title,g.note)}<div class="lanes">${arr(g.rows).map(card).join("")}</div></div>`).join("");
+}
+function renderSessions(){
+ const W=arr(K.waves);if(!W.length)return hideSec("sessions");
+ const meta=s=>[["агенти",s.agents],["файли",Array.isArray(s.files)?s.files.join(", "):s.files],["розмір",s.size],["час",s.time],["ціна",s.cost]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${rich(v)}</dd>`).join("");
+ const card=s=>`<article class="ses m-${modelKey(s.model)}" id="s-${esc(s.id)}">
+  <header><span class="sid">${esc(s.id)}</span><b>${rich(s.title)}</b></header>
+  <div class="sm">${mpill(s.model)}${s.effort?`<span class="eff">${esc(s.effort)}</span>`:""}${stChip(s.state)}<span class="dep">${arr(s.depends).length?"після "+s.depends.map(esc).join(", "):"одразу"}</span></div>
+  ${s.what?`<p>${rich(s.what)}</p>`:""}
+  ${meta(s)?`<dl class="meta">${meta(s)}</dl>`:""}
+  ${s.brief?`<p class="brief">${esc(s.brief)}</p>`:""}
+  ${s.prompt?`<div class="sa"><button class="btn copy" data-copy="prompt" data-s="${esc(s.id)}">${copyIcons()} Скопіювати промпт</button><button class="btn ghost" data-act="showprompt">показати</button></div><pre class="prompt" data-prompt="${esc(s.id)}" hidden></pre><div class="cpfb" hidden></div>`:""}
+ </article>`;
+ $("#waves").innerHTML=W.map((w,i)=>`${waveHead(i,w.title,w.note)}<div class="lanes">${arr(w.sessions).map(card).join("")}</div></div>`).join("");
+ $$("[data-prompt]").forEach(p=>{p.textContent=SES[p.dataset.prompt]?.prompt||""});
+}
+function renderTodo(){
+ const t=K.todo;if(!t||!arr(t.steps).length)return hideSec("todo");
+ nameSec("todo",t.title,t.nav);
+ $("#todo-b").innerHTML=(t.note?`<p class="sub">${rich(t.note)}</p>`:"")+`<ol class="steps2">${t.steps.map((s,i)=>`<li><div><p>${rich(s.text||"")}</p>${s.cmd?`<div class="cmd"><pre data-cmd="${i}"></pre><button class="btn copy" data-copy="cmd" data-i="${i}">${copyIcons()} Скопіювати</button></div><div class="cpfb" hidden></div>`:""}</div></li>`).join("")}</ol>`;
+ $$("[data-cmd]").forEach(p=>{p.textContent=t.steps[+p.dataset.cmd].cmd});
+}
+const WH=["№","Бажання","Стан","Сьогодні → як виправити","Розмір","Сесія"];
+function renderWishes(){
+ nameSec("wishes",K.wishesTitle,K.wishesNav);
+ const S=arr(K.shots).filter(s=>s&&s.src);
+ if(S.length)$("#shots-b").innerHTML=`<div class="shots">${S.map(shotFig).join("")}</div>`;
+ const W=arr(K.wishes);
+ if(!W.length){if(!S.length)hideSec("wishes");return}
+ $("#wishes-b").innerHTML=`<div class="tw"><table class="tb wish"><thead><tr>${WH.map((h,i)=>`<th>${esc(arr(K.wishesHead)[i]??h)}</th>`).join("")}</tr></thead><tbody>${W.map(w=>`<tr><td class="n">${esc(w.n)}</td><td><b>${rich(w.wish)}</b></td><td>${stChip(w.state)}</td><td class="q2">${rich(w.today||"—")}${w.fix?` <i>→</i> ${rich(w.fix)}`:""}</td><td class="q2">${rich(w.size||"")}</td><td>${sref(w.session)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const SEV={"заважає":"bad","дратує":"fix","косметика":"no"};
+function renderFindings(){
+ const F=K.findings;if(!F||!arr(F.items).length)return hideSec("findings");
+ nameSec("findings",F.title,F.nav);
+ $("#findings-b").innerHTML=noteP(F.note)+F.items.map(f=>{
+  const sv=SEV[f.sev]||"",fix=(f.fix?rich(f.fix):"")+(f.session?`${f.fix?" → ":""}сесія ${sref(f.session)}`:"");
+  return `<article class="fnd st-${sv}" id="f-${esc(f.id)}"><header class="dh"><span class="did">${esc(f.id)}</span><h3>${rich(f.title)}</h3>${f.sev?`<span class="chip ${sv}">${esc(f.sev)}</span>`:""}</header>
+  <dl>${[["видно",f.seen&&rich(f.seen)],["чому",f.why&&rich(f.why)],["виправити",fix]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>${f.shot&&f.shot.src?shotFig(f.shot):""}</article>`}).join("");
+}
+function renderTails(){
+ const D=K.tails;if(!D||!arr(D.groups).length)return hideSec("tails");
+ nameSec("tails",D.title,D.nav);
+ $("#tails-b").innerHTML=noteP(D.note)+`<div class="tw" style="margin-top:8px"><table class="tb tails"><thead><tr><th>Що</th><th>Де</th><th>Розмір</th><th>Сесія</th></tr></thead><tbody>${D.groups.map(g=>`<tr class="gh"><td colspan="4">${rich(g.title)}</td></tr>${arr(g.rows).map(r=>`<tr><td>${r.block?'<span class="chip bad">до деплою</span>':""}${rich(r.what)}</td><td class="q2">${rich(r.where||"")}</td><td class="q2">${rich(r.size||"")}</td><td>${sref(r.session)}</td></tr>`).join("")}`).join("")}</tbody></table></div>`;
+}
+const FS={auto:"є автоматично",partial:"частково",manual:"вноситься руками",none:"нема",na:"не стосується"};
+function renderFacts(){
+ const F=K.facts;if(!F||!arr(F.groups).length)return hideSec("facts");
+ nameSec("facts",F.title,F.nav);
+ const cols=arr(F.cols),n=cols.length+2;
+ const mark=s=>s==="na"?'<i class="na">—</i>':`<i class="dot d-${s}"></i>`;
+ $("#facts-b").innerHTML=`<div class="lgd">${Object.entries(FS).map(([k,v])=>`<span>${mark(k)}${v}</span>`).join("")}</div>
+ <div class="tw" style="margin-top:8px"><table class="tb facts"><thead><tr><th>Факт</th>${cols.map(c=>`<th>${esc(c)}</th>`).join("")}<th>Сесія</th></tr></thead><tbody>${F.groups.map(g=>`<tr class="gh"><td colspan="${n}">${rich(g.title)}</td></tr>${arr(g.rows).map(r=>`<tr><td>${rich(r.fact)}</td>${cols.map((c,i)=>{const x=arr(r.cells)[i]||{},s=FS[x.s]?x.s:"none",note=x.note||(s==="na"?"не стосується":"");return `<td><span class="fc" data-tip="${esc(FS[s]+(x.note?": "+x.note:""))}">${mark(s)}<small>${rich(note)}</small></span></td>`}).join("")}<td>${sref(r.session)}</td></tr>`).join("")}`).join("")}</tbody></table></div>`;
+}
+function renderChecks(){
+ const c=K.checks;if(!c)return hideSec("checks");
+ nameSec("checks",c.title,c.nav);
+ const st=arr(c.stages).map(s=>({...s,cost:/^[\s—–-]*$/.test(s.cost||"")?"":(s.cost==="0"?"ціна 0":s.cost)})),step=st.length>1?56/(st.length-1):0;
+ $("#checks-b").innerHTML=(c.verdict?`<div class="vc" style="border-left-color:var(--info)"><b>${rich(c.verdict)}</b></div>`:"")
+  +`<ol class="fun">${st.map((s,i)=>`<li><div class="fb" style="--w:${(100-i*step).toFixed(1)}%"><b>${rich(s.title)}</b><span class="fn">${rich(s.n)}</span></div><p>${s.cost?`<b>${rich(s.cost)}</b>`:""}${s.cost&&s.note?" · ":""}${rich(s.note||"")}</p></li>`).join("")}</ol>`
+  +(arr(c.notes).length?`<ul class="nc">${c.notes.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`:"");
+}
+function renderModels(){
+ const L=arr(K.models);if(!L.length)return hideSec("models");
+ $("#models-b").innerHTML=`<div class="tw"><table class="tb"><thead><tr><th>Робота</th><th>Модель</th><th>Чому</th></tr></thead><tbody>${L.map(m=>`<tr><td><b>${rich(m.work)}</b></td><td>${mpill(m.model)}${m.effort?`<br><span class="eff">${esc(m.effort)}</span>`:""}</td><td class="q2">${rich(m.why||"")}</td></tr>`).join("")}</tbody></table></div>`;
+}
+const item=x=>typeof x==="string"?rich(x):`<b>${rich(x.title||"")}</b>${x.text?`<span>${rich(x.text)}</span>`:""}`;
+function renderVerified(){
+ const v=K.verified;if(!v||(!arr(v.done).length&&!arr(v.notdone).length))return hideSec("verified");
+ $("#verified-b").innerHTML=(arr(v.done).length?`<ul class="kept">${v.done.map(x=>`<li>${item(x)}</li>`).join("")}</ul>`:"")+(arr(v.notdone).length?`<ul class="nc">${v.notdone.map(x=>`<li>${item(x)}</li>`).join("")}</ul>`:"");
+}
+function renderNext(){
+ const n=arr(K.next);if(!n.length)return hideSec("next");
+ $("#next-b").innerHTML=`<ol class="plan">${n.map(x=>`<li><div>${item(x)}</div></li>`).join("")}</ol>`;
+}
+function renderBudget(){
+ if(!String(K.budget||"").trim())return hideSec("budget");
+ $("#budget-b").innerHTML=`<div class="box budget">${rich(K.budget)}</div>`;
+}
+
+/* ---------- choices: one flat document choices/main (K1, K1_note, K6_rank, K7_text) ---------- */
+let C={};
+let LS="";
+const P={ref:null,loaded:false,dirty:false,writing:false,again:false,timer:0,waiting:false};
+const noteKey=d=>d.id+((d.type||"pick")==="text"?"_text":"_note");
+function cleanChoices(d){
+ const o={};if(!d||typeof d!=="object")return o;
+ for(const x of arr(K.decisions)){
+  const t=x.type||"pick",v=d[x.id],r=d[x.id+"_rank"],n=d[noteKey(x)];
+  if(t==="pick"&&typeof v==="string"&&arr(x.options).some(op=>op.key===v))o[x.id]=v;
+  if(t==="rank"&&Array.isArray(r))o[x.id+"_rank"]=r.filter(k=>typeof k==="string");
+  if(typeof n==="string"&&n.trim())o[noteKey(x)]=n;
+ }
+ return o;
+}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){}}
+function lsLoad(){try{const s=localStorage.getItem(LS);return s?JSON.parse(s):null}catch(e){return null}}
+function setSaveState(kind,when){
+ const el=$("#sv"),t=el.querySelector("span");
+ el.className="sv"+(kind==="saved"?" ok":kind==="saving"?" busy":"");
+ t.textContent=kind==="saved"?"збережено"+(when?" · "+hm(when):""):kind==="saving"?"зберігаю…":kind==="ready"?"збережеться, щойно обереш":kind==="wait"?"підключаю збереження…":"зберігається лише в цьому браузері";
+}
+function changed(){
+ P.dirty=true;lsSave();
+ if(!P.ref){if(!P.waiting)setSaveState("local");return}
+ if(!P.loaded)return;
+ setSaveState("saving");clearTimeout(P.timer);P.timer=setTimeout(flush,600);
+}
+async function flush(){
+ if(P.writing){P.again=true;return}
+ P.writing=true;setSaveState("saving");
+ try{await P.ref.set({...C,updated:new Date().toISOString()});P.dirty=false;setSaveState("saved",new Date())}
+ catch(e){setSaveState("local")}
+ finally{P.writing=false;if(P.again){P.again=false;flush()}}
+}
+async function initDb(){
+ P.waiting=true;setSaveState("wait");
+ let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ P.waiting=false;
+ if(!db){setSaveState("local");return}
+ try{
+  P.ref=db.doc("choices/main");
+  const snap=await P.ref.get();
+  let when=null;
+  if(snap.exists){const d=clone(snap.data());when=d.updated?new Date(d.updated):null;if(!P.dirty){C=cleanChoices(d);lsSave();renderDecisions()}}
+  P.loaded=true;
+  if(P.dirty)flush();else setSaveState(snap.exists?"saved":"ready",when&&!isNaN(when)?when:null);
+ }catch(e){P.ref=null;setSaveState("local")}
+}
+
+/* ---------- decisions ---------- */
+const UI={free:new Set()};
+const decById=id=>arr(K.decisions).find(d=>d.id===id);
+function rankOrder(d){const keys=arr(d.items).map(i=>i.key),s=C[d.id+"_rank"];if(!s)return keys;const o=s.filter(k=>keys.includes(k));keys.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+function dstHtml(d){
+ const t=d.type||"pick";
+ if(t==="pick"){const o=arr(d.options).find(o=>o.key===C[d.id]);if(o)return `обрано: <b>${esc(o.key)} · ${esc(o.label)}</b>`;const r=arr(d.options).find(o=>o.recommended);return `мовчання = „раджу“${r?": "+esc(r.label):""}`}
+ if(t==="rank")return C[d.id+"_rank"]?"порядок твій":"▲▼ або перетягни";
+ return C[noteKey(d)]?"є відповідь":"";
+}
+function optCard(d,o){
+ const sel=C[d.id]===o.key;
+ return `<button type="button" class="op${sel?" sel":""}" data-act="pick" data-d="${esc(d.id)}" data-k="${esc(o.key)}" aria-pressed="${sel}">${o.svg?`<span class="ov"><svg viewBox="0 0 200 110" class="vsk" role="img"><rect width="200" height="110" class="v-bg"/>${o.svg}</svg></span>`:""}<span class="ol"><span class="okey">${esc(o.key)}</span><b>${rich(o.label)}</b>${o.recommended?'<span class="recb">раджу</span>':""}</span>${o.desc?`<span class="od">${rich(o.desc)}</span>`:""}${o.size?`<span class="osz">${rich(o.size)}</span>`:""}<span class="tick">${ic("check")}</span></button>`;
+}
+function rankItems(d){
+ const by=Object.fromEntries(arr(d.items).map(i=>[i.key,i])),o=rankOrder(d);
+ return o.map((k,i)=>`<li draggable="true" data-k="${esc(k)}"><span class="rn">${i+1}</span><span class="rh">${ic("drag")}</span><span class="rt"><b>${rich(by[k].label)}</b>${by[k].desc?`<small>${rich(by[k].desc)}</small>`:""}</span><span class="rb"><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="-1" title="вище" ${i?"":"disabled"}>${ic("up")}</button><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="1" title="нижче" ${i===o.length-1?"disabled":""}>${ic("down")}</button></span></li>`).join("");
+}
+function decCard(d){
+ const id=esc(d.id),t=d.type||"pick",isText=t==="text",nk=esc(noteKey(d)),open=isText||UI.free.has(d.id)||!!C[noteKey(d)];
+ const body=t==="pick"?`<div class="opts">${arr(d.options).map(o=>optCard(d,o)).join("")}</div>`:t==="rank"?`<ol class="rk" data-d="${id}">${rankItems(d)}</ol>`:"";
+ const ph=typeof d.free==="string"?d.free:isText?"текстом або голосом":"як ти це бачиш — текстом або голосом";
+ const free=d.free===false&&!isText?"":(isText?"":`<button type="button" class="lnk" data-act="free" data-d="${id}">${ic("pen")} сказати своїми словами</button>`)+`<div class="free" data-free="${id}" ${open?"":"hidden"}><div class="fw"><textarea rows="${isText?4:3}" data-note="${nk}" data-dec="${id}" placeholder="${esc(ph)}"></textarea><button type="button" class="mic" data-mic="${nk}" title="надиктувати">${ic("mic")}</button></div><p class="partial" data-partial="${nk}"></p></div>`;
+ const badge=d.when?`<span class="${d.critical?"critb":"whenb"}">${esc(d.when)}</span>`:d.critical?'<span class="critb">вирішити до запуску</span>':"";
+ return `<article class="dc${d.critical?" is-crit":""}" id="d-${id}"><header class="dh"><span class="did">${id}</span><h3>${rich(d.title)}</h3>${badge}<span class="dst" data-dst="${id}">${dstHtml(d)}</span></header>${d.why?`<p class="why">${rich(d.why)}</p>`:""}${body}${free}</article>`;
+}
+function renderDecisions(){
+ const D=arr(K.decisions);if(!D.length)return hideSec("decide");
+ const crit=D.filter(d=>d.critical),mid=D.filter(d=>!d.critical&&d.when),rest=D.filter(d=>!d.critical&&!d.when);
+ $("#dec").innerHTML=(crit.length?`<p class="grp-h crit">${esc(arr(K.meta?.groups)[0]||"Вирішити до запуску")} <span>${crit.length} ${plural(crit.length,["рішення","рішення","рішень"])}</span></p>${crit.map(decCard).join("")}`:"")
+  +(mid.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[1]||"Вирішити пізніше")} <span>${mid.length}</span></p>${mid.map(decCard).join("")}`:"")
+  +(rest.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[2]||"Можна пролистати")} <span>мовчання = „раджу“</span></p>${rest.map(decCard).join("")}`:"")
+  +`<div class="ans"><button type="button" class="btn copy" data-act="copyans">${copyIcons()} Скопіювати мої відповіді</button><span class="quiet">запасний шлях — вставити в чат</span><div class="cpfb" hidden></div></div>`;
+ $$("[data-note]").forEach(t=>{t.value=C[t.dataset.note]||""});
+}
+function updDst(id){const d=decById(id),el=$(`[data-dst="${CSS.escape(id)}"]`);if(d&&el)el.innerHTML=dstHtml(d)}
+function pick(id,k){
+ if(C[id]===k)delete C[id];else C[id]=k;
+ $$(`#d-${CSS.escape(id)} .op`).forEach(b=>{const on=C[id]===b.dataset.k;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on)});
+ updDst(id);changed();
+}
+function setRank(id,o,moved){
+ C[id+"_rank"]=o;
+ const ol=$(`ol.rk[data-d="${CSS.escape(id)}"]`);ol.innerHTML=rankItems(decById(id));
+ flashEl(ol.querySelector(`li[data-k="${CSS.escape(moved)}"]`));updDst(id);changed();
+}
+function answersText(){
+ const D=arr(K.decisions),parts=[],notes=[];
+ for(const d of D){
+  const t=d.type||"pick";
+  if(t==="pick"&&C[d.id])parts.push(`${d.id}: ${C[d.id]}`);
+  if(t==="rank"&&C[d.id+"_rank"])parts.push(`${d.id} порядок: ${rankOrder(d).join(" > ")}`);
+  if(C[noteKey(d)])notes.push(`${d.id} — ${C[noteKey(d)].trim()}`);
+ }
+ const silent=D.filter(d=>(d.type||"pick")==="pick"&&!C[d.id]).map(d=>d.id);
+ let s=(K.meta?.ticket?K.meta.ticket+" · ":"")+"мої відповіді: "+(parts.join("; ")||"нічого не обрано");
+ if(silent.length)s+=`; мовчання = „раджу“: ${silent.join(", ")}`;
+ if(notes.length)s+="\nнотатки:\n"+notes.join("\n");
+ return s;
+}
+
+/* ---------- dictation ---------- */
+const DI={d:null,target:null,on:false};
+const dTarget=()=>$(`[data-note="${CSS.escape(DI.target||"")}"]`);
+const dPartial=()=>$(`[data-partial="${CSS.escape(DI.target||"")}"]`);
+function micMarks(){$$("[data-mic]").forEach(b=>b.classList.toggle("rec",DI.on&&b.dataset.mic===DI.target))}
+async function initDictation(){
+ let d=null;try{d=await window.claude?.use?.("dictation")}catch(e){}
+ if(!d)return;
+ DI.d=d;document.body.classList.add("has-mic");
+ d.onPartial?.(({text})=>{const p=dPartial();if(p)p.textContent=text||""});
+ d.onFinal?.(({text})=>{const t=dTarget();if(t&&text){t.value=(t.value&&!/\s$/.test(t.value)?t.value+" ":t.value)+text;t.dispatchEvent(new Event("input",{bubbles:true}))}const p=dPartial();if(p)p.textContent=""});
+ d.onState?.(({state})=>{DI.on=state==="listening";micMarks()});
+}
+function micClick(id){
+ const d=DI.d;if(!d)return;
+ if(DI.on&&DI.target===id){try{const p=d.stop();p?.catch?.(()=>{})}catch(e){}return}
+ if(DI.on){DI.target=id;micMarks();return}
+ DI.target=id;
+ try{const p=d.start();p?.catch?.(()=>{DI.on=false;micMarks()})}catch(e){DI.on=false;micMarks()}
+}
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function showTip(el){
+ tip.textContent=el.dataset.tip;tip.hidden=false;
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+ let x=r.left,y=r.bottom+6;
+ if(x+w>innerWidth-8)x=innerWidth-8-w;if(x<8)x=8;if(y+hh>innerHeight-8)y=r.top-6-hh;
+ tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.hidden=true}
+
+/* ---------- events ---------- */
+let dragK=null;
+function bind(){
+ document.addEventListener("click",e=>{
+  const t=e.target;
+  if(!t.closest("[data-tip]"))hideTip();
+  const go=t.closest("[data-go]");if(go){const id=go.dataset.go,el=document.getElementById(id),card=/^[sdlf]-/.test(id);if(el){el.scrollIntoView({behavior:"smooth",block:card&&el.offsetHeight<innerHeight?"center":"start"});if(card)flashEl(el)}return}
+  const mic=t.closest("[data-mic]");if(mic){micClick(mic.dataset.mic);return}
+  const cp=t.closest("[data-copy]");
+  if(cp){if(cp.dataset.copy==="prompt")copyText(SES[cp.dataset.s]?.prompt||"",cp,cp.closest(".ses").querySelector(".cpfb"));else copyText(arr(K.todo?.steps)[+cp.dataset.i]?.cmd||"",cp,cp.closest("li").querySelector(".cpfb"));return}
+  const z=t.closest("[data-zoom]");if(z){const b=$("#big");b.innerHTML=`<img src="${esc(z.dataset.zoom)}" alt="">`;b.showModal();return}
+  if(t.closest("#big")){$("#big").close();return}
+  const a=t.closest("[data-act]");if(!a)return;
+  const d=a.dataset;
+  if(d.act==="pick")pick(d.d,d.k);
+  else if(d.act==="free"){const f=$(`[data-free="${CSS.escape(d.d)}"]`);f.hidden=!f.hidden;if(f.hidden)UI.free.delete(d.d);else{UI.free.add(d.d);f.querySelector("textarea").focus()}}
+  else if(d.act==="rmove"){const o=rankOrder(decById(d.d)),i=o.indexOf(d.k),j=i+ +d.dir;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];setRank(d.d,o,d.k)}
+  else if(d.act==="copyans")copyText(answersText(),a,a.parentElement.querySelector(".cpfb"));
+  else if(d.act==="showprompt"){const p=a.closest(".ses").querySelector(".prompt");p.hidden=!p.hidden;a.textContent=p.hidden?"показати":"сховати"}
+ });
+ document.addEventListener("input",e=>{
+  const k=e.target.dataset.note;if(k==null)return;
+  const v=e.target.value;if(v.trim())C[k]=v;else delete C[k];
+  updDst(e.target.dataset.dec);changed();
+ });
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+ document.addEventListener("mouseover",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el)});
+ document.addEventListener("mouseout",e=>{const el=e.target.closest?.("[data-tip]");if(el&&!el.contains(e.relatedTarget))hideTip()});
+ document.addEventListener("focusin",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el);else hideTip()});
+ addEventListener("scroll",hideTip,{passive:true});
+ const dec=$("#dec");
+ dec.addEventListener("dragstart",e=>{const li=e.target.closest(".rk li");if(!li)return;dragK=li.dataset.k;li.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragK)}catch(x){}});
+ dec.addEventListener("dragend",()=>{$$(".rk li.drag").forEach(x=>x.classList.remove("drag"));dragK=null});
+ dec.addEventListener("dragover",e=>{if(dragK&&e.target.closest(".rk li"))e.preventDefault()});
+ dec.addEventListener("drop",e=>{
+  const li=e.target.closest(".rk li");if(!li||!dragK)return;e.preventDefault();
+  if(li.dataset.k===dragK)return;
+  const id=li.closest(".rk").dataset.d,o=rankOrder(decById(id)).filter(k=>k!==dragK),r=li.getBoundingClientRect();
+  let i=o.indexOf(li.dataset.k);if(i<0)return;if(e.clientY>r.top+r.height/2)i++;
+  o.splice(i,0,dragK);setRank(id,o,dragK);
+ });
+}
+
+/* ---------- start ---------- */
+let started=false;
+function start(data){
+ if(started)return;started=true;data=data||{};
+ try{K=JSON.parse($("#content").textContent||"{}")||{}}catch(e){K={}}
+ arr(K.waves).forEach(w=>arr(w.sessions).forEach(s=>{SES[s.id]=s}));
+ arr(K.ledger?.groups).forEach(g=>arr(g.rows).forEach(r=>{LED[r.id]=r}));
+ const choose=arr(K.decisions).length>0;
+ LS=(K.meta?.storage||location.pathname)+".choices";
+ if(choose){C=cleanChoices(data.choices||lsLoad());P.dirty=!!data.dirty}
+ renderHead();renderSummary();renderLedger();renderWishes();renderFindings();renderSessions();renderDecisions();renderTodo();renderTails();renderFacts();renderChecks();renderModels();renderVerified();renderNext();renderBudget();
+ // meta.order: the sections named, in this order, after the rest; meta.decideTitle: the choices' heading and nav word
+ arr(K.meta?.order).forEach(id=>{const s=document.getElementById(id);if(s)$("#foot").before(s)});
+ if(K.meta?.decideTitle){$("#decide h2").firstChild.textContent=K.meta.decideTitle+" ";$("#decide").dataset.nav=K.meta.decideNav||K.meta.decideTitle}
+ renderNav();bind();
+ if(choose){initDb();initDictation()}
+}
+window.claude?.hot?.snapshot?.(()=>({choices:C,dirty:P.dirty}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
