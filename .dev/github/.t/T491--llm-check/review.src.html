@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевірка моделлю #491 рев’ю</title>
+<meta name="claude:search" content="Звіт про те, як модель прочитала код студентів ризик-групи й сказала про кожну з 265 заявок, чи є заявлене в коді. На сторінці — вердикт із трьома числами, ланцюжок кроків, рядок зі смугою на кожного з девʼяти студентів під псевдонімами, картки знахідок, знімки виду «Перевірки». Далі — таблиця за групами заявок, що перевірено й чого ні, вартість, десять питань і що далі.">
+<style>
+/* style of the review series (T475, T484): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+/* chart fills: checked for colour-blind separation, every part also carries its number and sign */
+--g1:light-dark(#1d7448,#45b58a);--t1:light-dark(#fff,#101418);--g2:light-dark(#e2695f,#c4433c);--t2:light-dark(#1c0f0e,#fff);--g3:light-dark(#e0a030,#c8902f);--t3:light-dark(#201503,#14100a);--g0:light-dark(#ddd7ce,#4b535c);--t0:light-dark(#1c2024,#e8e6e3);--g4:light-dark(#2d5aa6,#5b8de0);--t4:light-dark(#fff,#0d1420);--g5:light-dark(#c94f18,#e07a3f);--t5:light-dark(#fff,#1a0d05)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:980px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1.05rem;margin:28px 0 6px}
+p{margin:0 0 10px;max-width:76ch}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+.chip.bad{background:var(--bs);color:var(--bad)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok);text-wrap:balance}
+.vc p{margin:6px 0 0;font-size:.97rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.7rem,5vw,2.3rem)/1.1 var(--fh);color:var(--c,var(--ink));white-space:nowrap}
+.tile b small{font:700 .95rem/1 var(--fh);color:var(--mu)}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:4px}
+.k-ok{--c:var(--ok)}.k-fix{--c:var(--warn)}.k-info{--c:var(--info)}
+.state{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;padding:9px 14px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.state b{font-family:var(--fh)}
+
+/* before → after: tab strips, session steps */
+.pn{margin-top:12px;border-radius:12px;padding:10px 12px 12px;background:var(--code)}
+.pn.now{background:var(--sf);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .86rem/1.4 var(--fh);color:var(--mu);margin-bottom:8px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:8px 0 -4px}
+.strip{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:0;padding:0}
+.strip li{border:1px solid var(--gr);border-radius:7px;padding:4px 10px;background:var(--sf);font-size:13px;line-height:1.4;white-space:nowrap}
+.strip li.new{border:2px solid var(--ac);background:var(--as);color:var(--ac);font-weight:700;padding:3px 9px}
+.steps{list-style:none;margin:12px 0 0;padding:0}
+.steps li{position:relative;display:grid;grid-template-columns:2rem 6.5em minmax(0,1fr);gap:0 12px;align-items:start;padding-bottom:12px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:calc(1rem - 1px);top:2rem;bottom:0;width:2px;background:var(--gr)}
+.steps i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);text-align:center}
+.steps b{font:800 1rem/2rem var(--fh)}
+.steps span{padding-top:.25rem;font-size:.93rem}
+@media (max-width:560px){.steps li{grid-template-columns:2rem minmax(0,1fr)}.steps span{grid-column:2;padding-top:0}}
+
+/* charts */
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 16px 14px;margin-top:12px}
+.fig>h3{margin:0 0 2px}
+.bars{display:grid;gap:12px;margin-top:12px}
+.br .tx{display:block;font-size:.92rem;line-height:1.4;margin-bottom:4px}
+.br .tx small{color:var(--mu);font-size:.87rem}
+.tr{display:flex;align-items:center;gap:9px}
+.tr>b{flex:none;width:1.6em;font:800 1.15rem/1 var(--fh)}
+.tr>div{flex:1 1 0;display:flex;gap:2px}
+.f{flex:none;width:var(--w);height:22px;border-radius:0 4px 4px 0;background:var(--g0)}
+.f.x{background:var(--g5)}
+.seg{display:flex;gap:2px;height:28px;margin-top:6px}
+.seg>span{flex:var(--v) 1 0;border-radius:4px;display:flex;align-items:center;gap:4px;padding-left:6px;font:700 13px/1 var(--fb);white-space:nowrap;overflow:hidden;background:var(--g0);color:var(--t0)}
+.seg>.s{padding-left:0;justify-content:center}
+.y{background:var(--g1)!important;color:var(--t1)!important}.n{background:var(--g2)!important;color:var(--t2)!important}.q{background:var(--g3)!important;color:var(--t3)!important}.a{background:var(--g4)!important;color:var(--t4)!important}.b{background:var(--g5)!important;color:var(--t5)!important}
+.key{display:flex;flex-wrap:wrap;gap:3px 14px;list-style:none;margin:8px 0 0;padding:0;font-size:.88rem;color:var(--mu)}
+.key li{display:flex;align-items:center;gap:6px}
+.key u{flex:none;width:12px;height:12px;border-radius:3px;background:var(--g0)}
+.pair{margin-top:14px}
+.pair>b{display:block;font:700 .97rem/1.35 var(--fh)}
+.pair .l2{display:grid;grid-template-columns:7.4em minmax(0,1fr);gap:0 10px;align-items:center;font-size:.88rem;color:var(--mu)}
+.pair .l2 .seg{margin-top:5px}
+@media (max-width:560px){.pair .l2{grid-template-columns:minmax(0,1fr)}.pair .l2 .seg{margin:1px 0 6px}}
+
+/* view cards, shots */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:13px 15px 15px;margin-top:14px}
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center}
+.vh>i{font-size:1.7rem;line-height:1;font-style:normal}
+.vh>div b{display:block;font:800 1.12rem/1.25 var(--fh)}
+.vh>strong{text-align:right;font:800 1.7rem/1 var(--fh);color:var(--info)}
+.vh>strong small{display:block;font:600 .8rem/1.4 var(--fb);color:var(--mu)}
+.bc>p{margin:9px 0 0;font-size:.95rem}
+.bc>.key{margin-top:7px}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.bc .shot{background:var(--code);border:0}
+.pan{overflow-x:auto;border-radius:6px;border:1px solid var(--ln)}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.shot.full img{width:1440px;max-width:none;cursor:zoom-out}
+@media (max-width:760px){.shot img{width:860px;max-width:none}}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:7px 4px 0;line-height:1.5}
+.shot figcaption b{color:var(--ink)}
+.z{font:600 13px/1.5 var(--fb);color:var(--ac);background:none;border:0;border-bottom:1px dashed currentColor;padding:0;margin-left:6px;cursor:pointer;white-space:nowrap}
+
+/* tables, lists, questions */
+.scroll{overflow-x:auto}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.9rem;line-height:1.45;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td.no{color:var(--mu);font-weight:700;width:2.2em}
+.mt.an th:nth-child(3),.mt.an td:nth-child(3){width:33%}
+.mt.an th:nth-child(4),.mt.an td:nth-child(4){width:27%}
+.mt.ba td:first-child{width:22%;font-weight:700;font-family:var(--fh)}
+.mt.ba td:nth-child(2){color:var(--mu);width:34%}
+@media (max-width:640px){.mt{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td,.mt.stack td:nth-child(n){display:flow-root;width:auto;border:0;padding:2px 10px 2px 70px}.stack td::before{content:attr(data-l);float:left;width:58px;margin-left:-60px;color:var(--mu);font:600 12px/1.65 var(--fh)}.stack td.no{display:none!important}.mt.stack td.hd{padding-left:10px;font-weight:700}.stack td.hd::before{display:none}}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li.key1{box-shadow:inset 0 0 0 2px var(--ac)}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);text-align:center}
+.clk b{font:700 .99rem/1.4 var(--fh);padding-right:6px}
+.clk div>span.d{display:block;margin-top:3px;font-size:.92rem;color:var(--mu)}
+.clk .cmd{display:block;margin-top:6px;padding:5px 9px;border-radius:7px;overflow-wrap:normal}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px;font-size:.93rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:4px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu);align-items:start}
+.opt li>i{font:800 .85rem/1.55 var(--fh);text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.opt em{font:700 12.5px/1.5 var(--fb);color:var(--ok);background:var(--os);border-radius:999px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.small{font-size:.9rem}
+.kept,.nc,.left{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:.9rem;line-height:1.5}
+.kept li,.nc li,.left li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:7px 12px}
+.kept li{border-left:5px solid var(--ok)}
+.kept li.ag{border-left-color:var(--info)}
+.nc li{border:1.5px dashed var(--gr)}
+.fx{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:7px 12px;margin:10px 0 0;font-size:.9rem;line-height:1.5}
+.fx>dt{font:700 .88rem/1.6 var(--fh);color:var(--mu)}
+.fx>dd{margin:0}
+@media (max-width:520px){.fx{grid-template-columns:minmax(0,1fr);gap:0}.fx>dd{margin-bottom:8px}}
+details.more{margin-top:14px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px}
+details.more>summary{cursor:pointer;font:700 1rem/1.35 var(--fh)}
+details.more .shot{padding:0;border:0}
+.foot{margin:56px 0 0;max-width:none;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+/* T491: the group strip, findings in the verdict, the chain, student rows, the ladder, commit ribbons */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k-bad{--c:var(--bad)}
+.grp{margin-top:12px;font-size:.93rem}
+.nine{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;list-style:none;margin:5px 0 0;padding:0}
+.nine li{height:28px;border-radius:6px;background:var(--g4);color:var(--t4);font:800 .88rem/28px var(--fh);text-align:center}
+.nine li.void{background:none;border:1.5px dashed var(--gr);color:var(--mu);line-height:25px}
+.hat{background:repeating-linear-gradient(135deg,var(--g0) 0 7px,var(--code) 7px 14px)!important;color:var(--ink)!important}
+.finds{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.finds li{display:grid;grid-template-columns:4.6rem minmax(0,1fr);gap:0 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 13px 9px}
+.finds i{font:800 1rem/1.35 var(--fh);color:var(--ac)}
+.finds b{display:block;font:700 1rem/1.35 var(--fh)}
+.finds b a{color:inherit;text-decoration-color:var(--gr);text-underline-offset:3px}
+.finds span{font-size:.92rem;line-height:1.45;color:var(--mu)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px;align-items:start}
+@media (min-width:860px){.duo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.flow{list-style:none;margin:12px 0 0;padding:0}
+.flow li{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 13px 9px}
+.flow li+li{margin-top:24px}
+.flow li+li::before{content:"↓";position:absolute;left:0;right:0;top:-24px;text-align:center;font:800 1rem/22px var(--fh);color:var(--mu)}
+.flow div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px}
+.flow b{font:700 1rem/1.4 var(--fh)}
+.flow p{margin:2px 0 0;font-size:.9rem;line-height:1.45;color:var(--mu)}
+.sts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.st{display:grid;grid-template-columns:2.3rem minmax(0,1fr) auto;gap:0 12px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px 12px}
+.st>i{font:800 1.3rem/1 var(--fh)}
+.st>div:not(.seg)>b{display:block;font:700 .97rem/1.35 var(--fh)}
+.st>div:not(.seg)>span{display:block;color:var(--mu);font-size:.87rem;line-height:1.4}
+.st>strong{text-align:right;font:800 1.55rem/1 var(--fh)}
+.st>strong.e{font:700 .92rem/1.3 var(--fh);color:var(--mu)}
+.st>strong small{display:block;font:600 .8rem/1.4 var(--fb);color:var(--mu)}
+.st>.seg,.st>.note{grid-column:1/-1}
+.st>.seg{margin-top:9px}
+.st>.note{margin-top:5px}
+.st .seg>span,.nest .seg>span,.mt .seg>span{min-width:30px;padding:0 2px;justify-content:center}
+.st.sum{border:2px solid var(--gr)}
+.seg>.void{background:none;border:1.5px dashed var(--gr);color:var(--mu);font-weight:600}
+.seg>.hat em{font-style:normal;background:var(--sf);border-radius:999px;padding:4px 9px}
+.nest{border:1.5px solid var(--gr);border-radius:12px;padding:9px 11px 11px;margin-top:11px;background:var(--code)}
+.nest .nest{background:var(--sf);margin-top:0}
+.nest>.nest+.hd{margin-top:9px}
+.nest .nest .nest{border:2px solid var(--ok);background:var(--os)}
+.nest>.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;font-size:.92rem;line-height:1.4}
+.nest>.hd b{font:800 1.25rem/1.3 var(--fh);white-space:nowrap}
+.nest>.hd small{font:600 .85rem/1 var(--fb);color:var(--mu)}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:2.3rem minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:10px 0;border-top:1px solid var(--ln)}
+.tl li>i{font:800 1.15rem/1.3 var(--fh)}
+.tl li>strong{font:800 1.15rem/1.3 var(--fh);text-align:right}
+.tl li>strong small{display:block;font:600 .8rem/1.3 var(--fb);color:var(--mu)}
+.day{display:flex;gap:6px}
+.day>span{flex:var(--n) 1 0;border-radius:8px;background:var(--code);padding:7px 9px;font-size:.87rem;line-height:1.4}
+.day>span.one{background:var(--as)}
+.day u{display:flex;gap:5px;margin-bottom:4px;text-decoration:none}
+.day u s{width:11px;height:11px;border-radius:50%;background:var(--gr)}
+.day .one u s{background:var(--ac)}
+.miss{display:flex;flex-wrap:wrap;gap:5px;list-style:none;margin:6px 0 0;padding:0}
+.bc h4{font:700 .97rem/1.4 var(--fh);margin:13px 0 0}
+.bc h4 small{font:600 .87rem/1.4 var(--fb);color:var(--mu)}
+.neq{text-align:center;font:800 1.2rem/1 var(--fh);color:var(--bad);margin:9px 0 -3px}
+.mt.wide{min-width:680px}
+.mt .seg{height:24px;margin-top:0}
+.mt td.num{white-space:nowrap;font:700 1rem/1.45 var(--fh)}
+.mt td .f{display:block;height:14px;margin-top:5px}
+.sg li{display:grid;grid-template-columns:1.1rem minmax(0,1fr);gap:8px}
+.sg li::before{content:"✓";font:800 .95rem/1.45 var(--fh);color:var(--ok)}
+.nc.sg li::before{content:"○";color:var(--mu)}
+.qs .opt li{font-size:.92rem}
+.cmd{display:block;margin-top:6px;padding:6px 10px;border-radius:7px}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Перевірки · T491 · сесія L плану T479 · 23.12.2026</span>
+<h1>Перевірка моделлю: заявлено ↔ є в коді</h1>
+<p class="sub">Модель прочитала код ризик-групи й на кожну заявку відповіла: є, частково чи нема. Студенти — під псевдонімами <code>s1…s9</code>.</p>
+<nav><a href="#verdict">Вердикт</a><a href="#done">Що зроблено</a><a href="#nine">Девʼять рядків</a><a href="#found">Знахідки</a><a href="#view">Вид «Перевірки»</a><a href="#groups">Групи заявок</a><a href="#check">Перевірка</a><a href="#cost">Вартість</a><a href="#ask">Питання</a><a href="#next">Що далі</a></nav>
+
+<div class="vc" id="verdict">
+<b>Із 265 заявок у коді повністю є 169</b>
+<p>Числа — підказка, куди дивитись. Важливіші три знахідки під ними: у двох студентів справа в репозиторії, у трьох — в авторстві, якого модель не бачить.</p>
+</div>
+<ul class="tiles t3">
+<li class="tile k-ok"><b>169</b><span>є</span></li>
+<li class="tile k-fix"><b>48</b><span>частково; 11 із них — про стару копію s5</span></li>
+<li class="tile k-bad"><b>48</b><span>нема; 21 із них — про стару копію s5</span></li>
+</ul>
+<div class="grp"><b>9 студентів у ризик-групі → 7 прочитано, у 2 судити нічого</b>
+<ul class="nine"><li>s1</li><li class="void" title="судити нічого">s2</li><li>s3</li><li>s4</li><li class="hat" title="прочитано стару копію">s5</li><li>s6</li><li>s7</li><li>s8</li><li class="void" title="судити нічого">s9</li></ul></div>
+<ol class="finds">
+<li><i>s5</i><div><b><a href="#f5">Стара копія</a></b><span>Репозиторій недоступний, клон застиг на 25.10. Вердикти — не про роботу студента, тому клітинка порожня.</span></div></li>
+<li><i>s6</i><div><b><a href="#f6">Код не там, де читає сайт</a></b><span>В основній гілці повністю є 20 із 75 заявок, разом з іншою гілкою — 43, ще й з архівом — 56.</span></div></li>
+<li><i>s1 s3 s8</i><div><b><a href="#f1">Модель каже «чи є», а не «хто писав»</a></b><span>Заявлене є на 91, 88 і 100&nbsp;%, але майже весь код зʼявився за одну добу. Потрібен живий захист.</span></div></li>
+</ol>
+<div class="state"><b>Оцінок нема, на сервер нічого не надіслано, push не було.</b><span>Від тебе: <a href="#ask">T492</a> — мовчання = «a»; насамперед Q1 і Q2.</span></div>
+
+<h2 id="done">Що зроблено</h2>
+<p class="sub">Вердикти — в копії <code>python_labs_prod</code> і в дев-базі. Студентського коду ніхто не запускав: усе — з читання.</p>
+<div class="duo">
+<ol class="flow">
+<li><div><b>Ризик-група</b><span class="chip">9 студентів</span></div><p>4 — «заявлено багато, скан знайшов мало», 5 — «код за одну добу».</p></li>
+<li><div><b><code>prep.py</code></b><span class="chip">скрипт</span></div><p>Вхід на кожного студента: заявки з текстом карток — і його код у теці.</p></li>
+<li><div><b>Агент Opus, ≤ 40 заявок на агента</b><span class="chip info">модель</span></div><p>Читає, нічого не запускає. Вердикт, рядок пояснення й до трьох посилань <code>файл:рядок</code>. Разом 9 агентів і 4 повторні кола.</p></li>
+<li><div><b><code>check.py</code></b><span class="chip">скрипт</span></div><p>Кожна заявка є рівно раз, кожне посилання веде на наявний рядок.</p></li>
+<li><div><b>Звірка очима</b><span class="chip ok">головна сесія</span></div><p>Усі 48 «нема» і ще близько сотні вердиктів — проти коду. Розбіжностей нема.</p></li>
+<li><div><b><code>apply.py</code></b><span class="chip">скрипт</span></div><p>Пише лише поле <code>llm</code>; другий запуск — «змінено 0».</p></li>
+<li><div><b><code>checks.llm</code></b><span class="chip">база</span></div><p>Копія <code>python_labs_prod</code> і дев-база. На сервері — нічого.</p></li>
+<li><div><b>Колонка «🧠 Модель»</b><span class="chip hot">сайт</span></div><p>Вид «Перевірки»: частка «є» і підказка з рядками, яких бракує.</p></li>
+</ol>
+<div>
+<div class="fig"><h3>Що судила модель: 265 заявок</h3>
+<div class="bars">
+<div class="br"><span class="tx"><b>A</b> — код, який скан не знайшов повністю</span><div class="tr"><b>100</b><div><span class="f a" style="--w:100%"></span></div></div></div>
+<div class="br"><span class="tx"><b>M</b> — код, якого правила не читають зовсім</span><div class="tr"><b>33</b><div><span class="f a" style="--w:33%"></span></div></div></div>
+<div class="br"><span class="tx"><b>D</b> — скан знайшов, але правило сумнівне</span><div class="tr"><b>50</b><div><span class="f a" style="--w:50%"></span></div></div></div>
+<div class="br"><span class="tx"><b>B</b> — картка про поведінку гри</span><div class="tr"><b>82</b><div><span class="f a" style="--w:82%"></span></div></div></div>
+</div></div>
+<div class="fig"><h3>Чого не питали: 356 із 621</h3>
+<div class="seg" role="img" aria-label="Із 621 заявки сімох модель судила 265; не питали 275 автоматичних, 75 підтверджених правилом, 5 про історію git і 1 ручну"><span class="a s" style="--v:265">265</span><span class="s" style="--v:275">275</span><span class="s" style="--v:75">75</span><span class="s" style="--v:6"></span></div>
+<ul class="key"><li><u class="a"></u>265 судила модель</li><li><u></u>275 автоматичних</li><li><u></u>75 підтверджених правилом без сумніву</li><li><u></u>5 про історію git</li><li><u></u>1 ручна</li></ul></div>
+<div class="fig"><h3>Спершу пілот</h3><p class="small" style="margin:4px 0 0">Почали з пʼяти студентів: s1, s4, s5, s7, s8. Після них завдання агентам змінено в пʼятьох місцях, далі — s3 і s6 та друге коло для s1 і s6. Додані правила суду — у <a href="#ask">Q5</a>.</p></div>
+</div>
+</div>
+
+<h2 id="nine">Девʼять рядків</h2>
+<p class="sub">Смуга — як розійшлися заявки студента, праворуч — клітинка колонки «🧠 Модель»: частка «є».</p>
+<ul class="key"><li><u class="y"></u>✓ є</li><li><u class="q"></u>◐ частково</li><li><u class="n"></u>✗ нема</li></ul>
+<ul class="sts">
+<li class="st"><i>s1</i><div><b>94 % коду — за одну добу</b><span>1080 рядків · 5 комітів · 57 днів · 45 заявок</span></div><strong>91 %</strong><div class="seg" role="img" aria-label="є 41, частково 4, нема 0"><span class="y" style="--v:41">✓ 41</span><span class="q" style="--v:4">◐ 4</span></div></li>
+<li class="st"><i>s2</i><div><b>100 % — за одну добу</b><span>2178 рядків · 2 коміти · 0 днів</span></div><strong class="e">порожня</strong><div class="seg"><span class="void" style="--v:1">гри на сайті нема — судити нічого</span></div></li>
+<li class="st"><i>s3</i><div><b>100 % — за одну добу</b><span>2655 рядків · 2 коміти · 0 днів · 32 заявки</span></div><strong>88 %</strong><div class="seg" role="img" aria-label="є 28, частково 3, нема 1"><span class="y" style="--v:28">✓ 28</span><span class="q" style="--v:3">◐ 3</span><span class="n" style="--v:1">✗ 1</span></div></li>
+<li class="st"><i>s4</i><div><b>Заявлено 28, скан знайшов 12</b><span>359 рядків · 7 комітів · 22 дні · 32 заявки</span></div><strong>38 %</strong><div class="seg" role="img" aria-label="є 12, частково 6, нема 14"><span class="y" style="--v:12">✓ 12</span><span class="q" style="--v:6">◐ 6</span><span class="n" style="--v:14">✗ 14</span></div></li>
+<li class="st"><i>s5</i><div><b>Заявлено 28, скан знайшов 0</b><span>209 рядків · 1 коміт · 0 днів · 32 заявки</span></div><strong class="e">порожня</strong><div class="seg"><span class="hat" style="--v:1"><em>читано стару копію — клітинка порожня</em></span></div><p class="note">За старою копією: є 0, частково 11, нема 21. У суму 265 ці числа входять, на роботу студента не вказують.</p></li>
+<li class="st"><i>s6</i><div><b>Заявлено 43, скан знайшов 18</b><span>1341 рядок · 12 комітів · 49 днів · 75 заявок</span></div><strong>75 %</strong><div class="seg" role="img" aria-label="є 56, частково 18, нема 1"><span class="y" style="--v:56">✓ 56</span><span class="q" style="--v:18">◐ 18</span><span class="n" style="--v:1">✗ 1</span></div><p class="note">Разом з іншою гілкою й архівом. Лише в основній гілці, яку читає сайт, повністю є 20 із 75.</p></li>
+<li class="st"><i>s7</i><div><b>Заявлено 34, скан знайшов 16</b><span>314 рядків · 13 комітів · 58 днів · 30 заявок</span></div><strong>43 %</strong><div class="seg" role="img" aria-label="є 13, частково 6, нема 11"><span class="y" style="--v:13">✓ 13</span><span class="q" style="--v:6">◐ 6</span><span class="n" style="--v:11">✗ 11</span></div></li>
+<li class="st"><i>s8</i><div><b>100 % — за одну добу</b><span>521 рядок · 4 коміти · 0,4 дня · 19 заявок</span></div><strong>100 %</strong><div class="seg" role="img" aria-label="є 19, частково 0, нема 0"><span class="y" style="--v:19">✓ 19</span></div></li>
+<li class="st"><i>s9</i><div><b>100 % — за одну добу</b><span>774 рядки · 2 коміти · 0,1 дня</span></div><strong class="e">порожня</strong><div class="seg"><span class="void" style="--v:1">заявок нема — судити нічого</span></div></li>
+<li class="st sum"><i>Σ</i><div><b>Разом: 265 заявок</b><span>Без s5 — 233: є 169 (73 %), частково 37, нема 27</span></div><strong>169</strong><div class="seg" role="img" aria-label="є 169, частково 48, нема 48"><span class="y" style="--v:169">✓ 169</span><span class="q" style="--v:48">◐ 48</span><span class="n" style="--v:48">✗ 48</span></div></li>
+</ul>
+<p class="note">Рядки коду — непорожні. «Заявлено … скан знайшов …» рахує лише картки коду; модель судила ще й поведінку гри, а підтверджене правилом не судила, тож заявок у неї інша кількість. Найвужчі частини смуг трохи розширено, щоб умістилось число.</p>
+<p class="note">Хто за псевдонімами — лише на твій екран, з кореня репозиторію:<code class="cmd">~/.venvs/python-labs/bin/python -I .dev/.drafts/T491/who.py</code></p>
+
+<h2 id="found">Знахідки</h2>
+
+<div class="bc" id="f5"><div class="vh"><i>🗄</i><div><b>s5 · модель читала стару копію</b><span class="chip fix">Q1 · потрібен доступ</span></div><strong style="color:var(--mu)">0<small>із 32</small></strong></div>
+<div class="pn"><span class="lb">Клон на диску — його читала модель</span><span class="small">Одна гілка першої лаби, один коміт від 25.10, жодного класу.</span></div>
+<div class="neq">≠</div>
+<div class="pn now"><span class="lb">Заявки студента</span><span class="small">Створені 30.11–07.12. Посилаються на три інші гілки того самого репозиторію, яких у клоні нема, і на рядки до 1112-го.</span></div>
+<dl class="fx">
+<dt>Чому</dt><dd>Клон не оновлюється: «репозиторій не знайдено або нема доступу». Причина ризику «скан знайшов 0» — теж слід недоступного репозиторію, а не студента.</dd>
+<dt>Що робити</dt><dd>Студент повертає доступ → клон оновлюється → один агент читає наново (≈&nbsp;$2,5). До того клітинка порожня, у підказці — застереження.</dd>
+</dl></div>
+
+<div class="bc" id="f6"><div class="vh"><i>🪜</i><div><b>s6 · код є, але не там, де читає сайт</b><span class="chip fix">Q2 · що рахувати кодом</span></div><strong>56<small>із 75</small></strong></div>
+<div class="nest"><div class="nest"><div class="nest">
+<div class="hd"><span>Основна гілка — її читає сайт</span><b>20 <small>є · 27 %</small></b></div>
+<div class="seg" role="img" aria-label="Лише основна гілка: є 20, частково 6, решта 49 — нема або менше"><span class="y" style="--v:20">✓ 20</span><span class="q" style="--v:6">◐ 6</span><span style="--v:49">49 — нема або менше</span></div></div>
+<div class="hd"><span>+ гілка, якої сайт не читає</span><b>43 <small>є · 57 %</small></b></div>
+<div class="seg" role="img" aria-label="Разом із гілкою: є 43, частково 21, нема 11"><span class="y" style="--v:43">✓ 43</span><span class="q" style="--v:21">◐ 21</span><span class="n" style="--v:11">✗ 11</span></div></div>
+<div class="hd"><span>+ zip-архів, що лежить в основній гілці</span><b>56 <small>є · 75 %</small></b></div>
+<div class="seg" role="img" aria-label="Разом із гілкою й архівом: є 56, частково 18, нема 1"><span class="y" style="--v:56">✓ 56</span><span class="q" style="--v:18">◐ 18</span><span class="n" style="--v:1">✗ 1</span></div></div>
+<p>Із 74 знайдених повністю чи частково <b>31 вердикт стоїть на гілці, 17 — на архіві</b> (сім із сімнадцяти частково є і в гілці, в архіві — повніше). Це кажуть два перші рядки підказки в колонці.</p>
+<dl class="fx">
+<dt>Що видно</dt><dd>В основній гілці — два великі файли й три zip-архіви. В іншій гілці — 16 модулів і тести. Версія четвертої лаби, пакет із 35 файлів, лежить лише в архіві; README описує саме її.</dd>
+<dt>Чому</dt><dd>Сайт і скан читають лише основну гілку, тому скан і знайшов 18 із 43.</dd>
+<dt>Що робити</dt><dd>Студентові — розпакувати код в основну гілку, тоді його побачать і скан, і сайт. Тобі — вирішити, що рахувати до того.</dd>
+</dl></div>
+
+<div class="bc" id="f1"><div class="vh"><i>⏱</i><div><b>s1, s3, s8 · код за одну добу</b><span class="chip fix">Q3 · живий захист</span></div></div>
+<ul class="tl">
+<li><i>s1</i><div class="day"><span style="--n:1"><u><s></s></u><b>21.10</b> — перший коміт, 157 рядків у файлах</span><span class="one" style="--n:4"><u><s></s><s></s><s></s><s></s></u><b>17.12</b> — чотири коміти: 314 → 739 → 1371 → 1399</span></div><strong>91 %<small>є в коді</small></strong></li>
+<li><i>s3</i><div class="day"><span class="one" style="--n:1"><u><s></s><s></s></u><b>18–19.12</b> — два коміти; історію переписано</span></div><strong>88 %<small>є в коді</small></strong></li>
+<li><i>s8</i><div class="day"><span class="one" style="--n:1"><u><s></s><s></s><s></s><s></s></u><b>21.12</b> — чотири коміти; історію переписано. У репозиторії — теки з «доказами» й готовим описом лаб 1–4</span></div><strong>100 %<small>є в коді</small></strong></li>
+</ul>
+<dl class="fx">
+<dt>Що видно</dt><dd>Майже все заявлене в коді є; модель підтвердила й картки, які скан пропустив.</dd>
+<dt>Чому мало</dt><dd>Це відповідь на «чи є», а не на «хто писав». Авторства з коду не видно.</dd>
+<dt>Що робити</dt><dd>Живий захист. Посилання <code>файл:рядок</code> із відповідей моделі — готові місця для питань.</dd>
+</dl>
+<p class="note"><b>s2 і s9</b> — теж «за одну добу», але судити нічого: у s2 нема гри на сайті, 2 коміти від 20.12; у s9 гра є, заявок нуль, 2 коміти від 26.10 і відтоді нічого (Q4).</p></div>
+
+<div class="bc" id="f4"><div class="vh"><i>✗</i><div><b>s4 і s7 · заявлено більше, ніж зроблено</b><span class="chip fix">Q10 · твоє рішення</span></div></div>
+<h4>s4 — 38 % <small>· 14 «нема» із 32</small></h4>
+<ul class="miss"><li class="chip bad">✗ класи</li><li class="chip bad">✗ @property</li><li class="chip bad">✗ міксини</li><li class="chip bad">✗ контейнер</li><li class="chip bad">✗ тести</li></ul>
+<p class="small" style="margin-top:6px">Заявлено картки ООП, а в коді нема жодного <code>class</code> і жодного тесту.</p>
+<h4>s7 — 43 % <small>· 11 «нема» із 30</small></h4>
+<ul class="miss"><li class="chip bad">✗ множини</li><li class="chip bad">✗ замикання</li><li class="chip bad">✗ pickle</li><li class="chip bad">✗ parametrize</li></ul>
+<dl class="fx">
+<dt>Чому</dt><dd>Скан тут не помилився: заявленого справді нема.</dd>
+<dt>Що робити</dt><dd>Модель лише показує місця. Дивишся підказки й повертаєш заявки сам — або береш готовий список «заявка → чому нема».</dd>
+</dl></div>
+
+<h2 id="view">Вид «Перевірки»</h2>
+<p class="sub">Перед кожним знімком сторінку звірено з 838 справжніми словами — іменами, ніками, поштами: у тексті, підказках і посиланнях 0 збігів.</p>
+<p class="sub">На дев-сайті: <code>http://localhost:5030/table?view=checks</code>, сортування за «🧠 Модель».<!--shots-count--></p>
+<p class="note" id="noshots">Знімки ще робить QA.</p>
+<figure class="shot"><div class="pan"><img src="img/checks-risk.png" alt="Вид «Перевірки»: девʼять рядків ризик-групи з колонкою «🧠 Модель»"></div><figcaption><b>Ризик-група, девʼять рядків згори.</b> Порядок — за ризиком і «Збігом», а не за псевдонімами: s5, s6, s4, s7, s1, s3, s8, s2, s9. У колонці «🧠 Модель» — частка «є» й під нею «N з M, частково K»; у s2, s5 і s9 клітинка порожня.</figcaption></figure>
+<figure class="shot"><div class="pan"><img src="img/checks-hint-branch.png" alt="Підказка клітинки s6: скільки знайденого стоїть не на HEAD, а на гілці чи на архіві"></div><figcaption><b>Підказка s6.</b> Перші рядки — «не на HEAD: … стоять на гілці / на архіві». Далі йдуть рядки окремих карток — знімок обрізано перед ними; назву гілки замінено.</figcaption></figure>
+<figure class="shot"><div class="pan"><img src="img/checks-hint-stale.png" alt="Порожня клітинка s5 з підказкою «не перевірено по суті»"></div><figcaption><b>Підказка s5.</b> Клітинка порожня, а підказка пояснює: «не перевірено по суті».</figcaption></figure>
+<p class="note">Знімки — зі знеособленої копії: імена й назви ігор вигадано, групи перемішано. Пояснення в підказках приховано: вони описують гру. Самі підказки на знімках домальовано рамкою з тим самим текстом: це підказка браузера, знімок сторінки її не захоплює. Довгу підказку браузер може обрізати — застереження тому стоять першими; повний список — <code>show.py</code>.</p>
+
+<h2 id="groups">За групами заявок</h2>
+<div class="scroll"><table class="mt wide">
+<thead><tr><th style="width:27%">група</th><th style="width:9%">заявок</th><th style="width:32%">✓ є · ◐ частково · ✗ нема</th><th>що видно</th></tr></thead>
+<tbody>
+<tr><td><b>A</b> — скан не знайшов повністю</td><td class="num">100</td><td><div class="seg" role="img" aria-label="є 34, частково 23, нема 43"><span class="y" style="--v:34">✓ 34</span><span class="q" style="--v:23">◐ 23</span><span class="n" style="--v:43">✗ 43</span></div></td><td>Без s5 і s6, де скан читав не той код, — 49 заявок, із них 15 є повністю: скан пропускає близько третини</td></tr>
+<tr><td><b>M</b> — правила не читають</td><td class="num">33</td><td><div class="seg" role="img" aria-label="є 24, частково 8, нема 1"><span class="y" style="--v:24">✓ 24</span><span class="q" style="--v:8">◐ 8</span><span class="n" style="--v:1">✗ 1</span></div></td><td>«Нема» — одне на всю групу</td></tr>
+<tr><td><b>D</b> — правило сумнівне</td><td class="num">50</td><td><div class="seg" role="img" aria-label="є 49, частково 1, нема 0"><span class="y" style="--v:49">✓ 49</span><span class="q" style="--v:1">◐ 1</span></div></td><td>Сумнівні правила тут не підвели: 49 із 50 є, жодного «нема»</td></tr>
+<tr><td><b>B</b> — поведінка гри</td><td class="num">82</td><td><div class="seg" role="img" aria-label="є 62, частково 16, нема 4"><span class="y" style="--v:62">✓ 62</span><span class="q" style="--v:16">◐ 16</span><span class="n" style="--v:4">✗ 4</span></div></td><td>«Нема» — лише 4 із 82; «частково» — переважно в s6 (10 із 16)</td></tr>
+<tr><td><b>Разом</b></td><td class="num">265</td><td><div class="seg" role="img" aria-label="є 169, частково 48, нема 48"><span class="y" style="--v:169">✓ 169</span><span class="q" style="--v:48">◐ 48</span><span class="n" style="--v:48">✗ 48</span></div></td><td>43 із 48 «нема» — у групі A</td></tr>
+</tbody></table></div>
+
+<h2 id="check">Як перевірено</h2>
+<ul class="kept sg">
+<li><span><b>Усі 48 «нема» — очима:</b> хибних 0. Із них 21 (s5) правдиві лише щодо старої копії.</span></li>
+<li><span><b>Пілот:</b> код s4, s5, s7 і s8 прочитано цілком до звірки — збіг у всіх 113 вердиктах. Код s1 — на 80 %, теж збіг.</span></li>
+<li><span><b>Решта вибірково:</b> s3 — 7 вердиктів із 32, s6 — 7 із 75; збіг, зокрема обидва «нема».</span></li>
+<li><span><b>Межові:</b> близько двадцяти вердиктів із 265 (7 %) агенти самі назвали двозначними. Усі, крім одного, — між сусідніми вердиктами; у сумніві між «є» і «частково» стоїть «частково».</span></li>
+<li><span><b>Формат:</b> <code>check.py</code> зелений на всіх 9 файлах відповідей.</span></li>
+<li><span><b>Імена:</b> у відповідях агентів і файлах під git — 0 збігів з іменами, ніками, поштами й власниками репозиторіїв девʼятьох.</span></li>
+<li><span><b>Запис:</b> <code>apply.py</code> ставить лише поле <code>llm</code>, а <code>bin/checks run</code> його не чіпає. Тіло <code>push</code> складено без мережі: 110 документів, із <code>llm</code> — 7.</span></li>
+<li><span><b>Колонка:</b> код сайту на рядках копії й дев-бази дає ті самі девʼять клітинок, що вище.</span></li>
+</ul>
+<h3>Чого не перевірено</h3>
+<ul class="nc sg">
+<li><span>Чи код запускається й чи зелені тести: нічого студентського не запускалось.</span></li>
+<li><span>Авторство: модель його не бачить.</span></li>
+<li><span>Справжній <code>bin/checks run</code> на копії: він оновив би 2 документи, це крок сесії V. Пробний, <code>--dry</code>, проходить.</span></li>
+<li><span>Два інші архіви s6 не розпаковано: за переліком файлів вони повторюють другий файл основної гілки й іншу гілку.</span></li>
+</ul>
+
+<h2 id="cost">Вартість</h2>
+<p class="sub">За цінами API: ≈&nbsp;6 центів на заявку, ≈&nbsp;$2,3 на студента. Два нижні рядки — оцінка, не запущено (Q9).</p>
+<div class="scroll"><table class="mt">
+<thead><tr><th>кого читати</th><th style="width:34%">ціна API</th><th style="width:24%">загального тижня</th></tr></thead>
+<tbody>
+<tr><td><b>Ця перевірка</b> — 7 студентів, 265 заявок</td><td class="num">≈ $16<span class="f a" style="--w:10.7%"></span></td><td class="num">≈ 0,9 %</td></tr>
+<tr><td>Ще 17 — із відео-захистом</td><td class="num">≈ $40<span class="f" style="--w:26.7%"></span></td><td class="num">≈ 2 %</td></tr>
+<tr><td>Усі 66 — із заявками на картки коду</td><td class="num">≈ $150<span class="f" style="--w:100%"></span></td><td class="num">≈ 8 %</td></tr>
+</tbody></table></div>
+
+<h2 id="ask">Питання T492</h2>
+<p class="sub">Під кожним — варіант «a»: так буде, якщо промовчиш. Помаранчева рамка — ці два чекають на тебе насамперед. Інші варіанти — у тікеті.</p>
+<ul class="qs">
+<li class="top"><div class="qh"><b>Q1 · Репозиторій s5 недоступний</b></div><ul class="opt"><li class="on"><i>a</i><span>пишеш студентові сам, щоб повернув доступ; клон оновиться — один агент читає наново. До того клітинка порожня</span></li></ul></li>
+<li class="top"><div class="qh"><b>Q2 · Що рахувати кодом у s6</b></div><ul class="opt"><li class="on"><i>a</i><span>усе, що знайдено будь-де, — 75 %; підказка каже, скільки вердиктів стоїть на гілці й на архіві. Студентові пишеш сам: розпакувати в основну гілку</span></li></ul></li>
+<li><div class="qh"><b>Q3 · s1, s3, s8: код за добу, а заявлене є</b></div><ul class="opt"><li class="on"><i>a</i><span>нічого не добудовувати: троє — на живий захист, питаєш сам</span></li></ul></li>
+<li><div class="qh"><b>Q4 · s2 і s9: заявок нема</b></div><ul class="opt"><li class="on"><i>a</i><span>лишаються в ризик-групі з порожньою колонкою; рішення — на захисті</span></li></ul></li>
+<li><div class="qh"><b>Q5 · Пʼять правил суду, доданих після пілота</b></div><ul class="opt"><li class="on"><i>a</i><span>лишити так; вони вже діють у всіх 265 вердиктах</span></li></ul></li>
+<li><div class="qh"><b>Q6 · Коли вердикти йдуть на сервер</b></div><ul class="opt"><li class="on"><i>a</i><span>у сесії V, після деплою й свіжих сканів, з твоїм словом на цю команду; копію <code>python_labs_prod</code> до того не стирати</span></li></ul></li>
+<li><div class="qh"><b>Q7 · Підказка колонки ставить «✗» і перед застереженням</b></div><ul class="opt"><li class="on"><i>a</i><span>поправити в наступній сесії інтерфейсу: застереження — своїм знаком і першими, «частково» — своїм, під рядком — посилання</span></li></ul></li>
+<li><div class="qh"><b>Q8 · Недоступний репозиторій виглядає як «скан знайшов 0»</b></div><ul class="opt"><li class="on"><i>a</i><span>зробити окремою причиною: «репозиторій недоступний / код не в тій гілці»</span></li></ul></li>
+<li><div class="qh"><b>Q9 · Кого ще дати моделі</b></div><ul class="opt"><li class="on"><i>a</i><span>нікого: група — 9</span></li></ul></li>
+<li><div class="qh"><b>Q10 · Що з s4 і s7</b></div><ul class="opt"><li class="on"><i>a</i><span>дивишся підказки сам і повертаєш заявки на сайті, як вважаєш за потрібне</span></li></ul></li>
+</ul>
+<div class="state"><span>Відповіді — у файлі <code>T492</code> після <code>&gt;</code>: <code>.dev/github/.t/T492-Q--llm-check-choices.md</code></span></div>
+
+<h2 id="others">Потрібно в чужих файлах</h2>
+<p class="sub">Код сайту ця сесія не чіпала: нічого з цього не зроблено.</p>
+<ul class="left">
+<li><b><code>check_risk.py</code></b> · сесія S — клон із помилкою доступу чи одним старим комітом має давати причину «репозиторій недоступний з <i>дата</i>», а не «скан знайшов 0». Так само новіша гілка чи архів із кодом: назвати їх у рядку.</li>
+<li><b><code>checkCols.js</code></b>, колонка <code>llm</code> · сесія H — застереження без «✗» і першими, «частково» — іншим знаком; показати посилання, які в базі вже є. Порожня клітинка «не перевірено по суті» (s5) зараз не відрізняється від «не перевіряли» (s2, s9) — різниця лише в підказці. Підказка — <code>title</code> браузера: довгий список (до 4 тис. знаків) він може обрізати.</li>
+<li><b><code>scan/rules</code></b> — правила пропускають те саме, записане інакше: декоратор з обгорткою через <code>cast</code>, <code>super()</code> у міксинах, атрибути рівня класу та ще кілька; повний перелік — у звіті. «Запуск однією командою» зараховано там, де команда з README кличе файл, якого в гілці нема.</li>
+</ul>
+
+<h2 id="next">Що далі</h2>
+<ul class="left">
+<li><b>Ти:</b> T492, насамперед Q1 — доступ до репозиторію s5 — і Q2 — що рахувати в s6. Подивитись колонку на дев-сайті.</li>
+<li><b>Я, за словом:</b> s5 наново після доступу; питання на захист із доказів моделі для s1, s3, s8; ширша група (Q9).</li>
+<li><b>Сесія V, після деплою:</b> вердикти на сервер — <code>bin/checks -t python_labs_prod push --to prod</code>, лише з твоїм словом. До того копію <code>python_labs_prod</code> не стирати.</li>
+</ul>
+<dl class="fx">
+<dt>Доручено Opus</dt><dd>Читання коду й вердикти, стенд і знімки, верстка цієї сторінки. Головна сесія сама: завдання агентам, скрипти, повне читання коду чотирьох студентів і вибіркове — трьох, усі «нема», запис у бази, звірка колонки.</dd>
+<dt>Бюджет</dt><dd>сесія ≈ 4.3 % Fable-тижня · ≈ 2.8 % загального тижня ($48.30 за цінами API) — на час публікації сторінки. Нічого не зрізано: усі «нема» звірено очима, а не кожне десяте.</dd>
+<dt>Обсяг</dt><dd>Контекст стискався двічі. Наступного разу пілот і хвилю агентів краще давати окремо від звіту й сторінки.</dd>
+</dl>
+
+<p class="foot">python-labs · T491 · студенти — під псевдонімами; повний звіт — <code>.dev/github/.t/T491--llm-check/report.md</code></p>
+</div>
+<script>
+// a shot opens at its real size inside its own scrolling frame
+for (const fig of document.querySelectorAll('.shot')) {
+  const btn = document.createElement('button')
+  btn.className = 'z'
+  btn.type = 'button'
+  const turn = () => { btn.textContent = fig.classList.contains('full') ? 'вмістити' : 'повний розмір' }
+  const flip = () => { fig.classList.toggle('full'); turn() }
+  btn.onclick = flip
+  fig.querySelector('img').onclick = flip
+  fig.querySelector('figcaption').append(btn)
+  turn()
+}
+</script>
+</body>
+</html>

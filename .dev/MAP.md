@@ -498,5 +498,5 @@
 | journal | [T488](journal/.t/T488-Q--real-data-choices.md) | ❓ | real-data-choices | «Звід» на справжніх даних — вибори після сесії S | 🔴 ⬜ |
 | — | [T489](.t/T489--pre-deploy-plan/plan.md) | ⚙️ | pre-deploy-plan | Перед деплоєм — хвости, перевірка, сесії далі й питання — план | 🟢 ⬜ |
 | — | [T490](.t/T490-Q--pre-deploy-choices.md) | ❓ | pre-deploy-choices | Перед деплоєм — питання: критичні, важливі, решта | 🟢 ⬜ |
-| github | [T491](github/.t/T491--llm-check/plan.md) | ⚙️ | llm-check | Перевірка моделлю «заявлено ↔ є в коді» — ризик-група (сесія L плану T479) — план | 🟢 ⬜ |
-| github | [T492](github/.t/T492-Q--llm-check-choices.md) | ❓ | llm-check-choices | Перевірка моделлю — вибори після сесії L | 🟢 ⬜ |
+| github | [T491](github/.t/T491--llm-check/plan.md) | ⚙️ | llm-check | Перевірка моделлю «заявлено ↔ є в коді» — ризик-група (сесія L плану T479) — план | 🟢 🟩 |
+| github | [T492](github/.t/T492-Q--llm-check-choices.md) | ❓ | llm-check-choices | Перевірка моделлю — вибори після сесії L | 🔴 ⬜ |
