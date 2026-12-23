@@ -2,6 +2,7 @@
 // they keep, what finish() adds: the icon and the word, a composite cell's parts, an own column's stamp and «є нове».
 // Run: node core/ui/tests/smoke_cols.mjs
 import { build, faults, useSite } from '../tools/catalogBuild.mjs'
+import { facets } from '../table.js'
 import { columns, finish, words } from '../tableCols.js'
 import { allColumns } from '../tableName.js'
 import { index, shown } from '../tableViews.js'
@@ -70,8 +71,15 @@ const ods = index(allColumns({ ...data, fields: [] }))
 const ol = ods['lab3.look']
 eq('ods look parts', [keys(ol.parts.main), ol.parts.sub.key, ol.parts.late.key, ol.parts.tone.key, ol.parts.mark.key, ol.parts.link.key],
   [['lab3.points', 'lab3.ok'], 'lab3.checked', 'lab3.late_days', 'lab3.timely', 'lab3.way', 'lab3.nb'])
-const timely = (v) => ods['lab1.timely'].get({ variants: { 1: v } })
+const due = { due: '2026-12-10', mark: null }
+const timely = (v, c = due) => ods['lab1.timely'].get({ variants: { 1: v }, labs: { 1: c } })
 eq('ods timely', [timely({ late_open: true, late_days: 4 }), timely({ late_days: 2, attempts: 1 }), timely({ attempts: 1 }), timely({}), timely(undefined)], ['none', 'late', 'ok', null, null])
+const open = (until) => ({ due: '2026-12-10', mark: { open: true, until } })
+eq('ods timely: no deadline — nothing', [timely({ attempts: 1 }, { due: null, mark: null }), timely({ attempts: 1 }, open(null)), timely({ attempts: 1 }, open('2026-12-10'))], [null, null, 'ok'])
+const card = (v) => ({ variants: { 1: { points: null, attempts: 0, ok: 0, ...v } } })
+const handed = [card({ points: 14, attempts: 1, ok: 3 }), card({ attempts: 2, ok: 2 }), card({ attempts: 1 }), card({}), { variants: {} }]
+eq('ods look: the points, else the answers right', handed.map(ods['lab1.look'].get), [14, 2, 0, null, null])
+eq('ods look: filled, not Σ', facets(ods['lab1.look'], handed), [{ id: '', text: '', n: 3 }])
 eq('ods off', ['lab1', 'lab1.answer', 'lab1.kind', 'lab1.due', 'lab1.note'].map((k) => !!ods[k].off), [true, true, true, false, false])
 eq('ods dim and mark', [ods.way.dim({ way: { intent: true } }), ods.way.dim({ way: {} }), ods.lost.mark, ods.lost.tone], [true, false, '🧭', 'orange'])
 eq('ods: no lab.last, no repo', [!!ods['lab1.last'], !!ods.gh], [false, false])

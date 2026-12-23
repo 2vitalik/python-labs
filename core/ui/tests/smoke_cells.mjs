@@ -54,12 +54,13 @@ eq('dim', [cell(by.way, { way: { word: 'def', from: 'plan' } }).dim, cell(by.way
 // ods: the points big (no points — the answers), the day handed in and «+N» days late, the defence and the notebook aside
 await useSite('ods')
 const ods = index(allColumns({ labs, polls: [], fields: [] }))
-const v3 = (v) => ({ nick: 'a', variants: { 3: v } })
+const v3 = (v, due = at) => ({ nick: 'a', variants: { 3: v }, labs: { 3: { due, mark: null } } })
 const handed = { points: 14, ok: 2, total: 3, attempts: 1, checked_at: at, late_days: 3, way: 'live', notebook: 'https://colab/x' }
 const ol = cell(ods['lab3.look'], v3(handed))
 eq('ods look', pick(ol, [...LOOK, 'num']), ['14', 'some', '', at, '+3', 'orange', '🎤', 'https://colab/x', '📓', true])
 eq('ods look hover', ol.title.split('\n')[1], 'Бали: 14')
 eq('ods look: answers, on time', pick(cell(ods['lab3.look'], v3({ ok: 3, total: 3, attempts: 1 })), LOOK), ['✅', 'some', '', '', '', 'green', '', '', '📓'])
+eq('ods look: no deadline — no colour', cell(ods['lab3.look'], v3({ ok: 3, total: 3, attempts: 1 }, null)).tone, '')
 eq('ods look: empty', pick(cell(ods['lab3.look'], v3(undefined)), [...LOOK, 'title']), ['·', 'none', '', '', '', '', '', '', '📓', 'Лаба 3: огляд'])
 
 // the picked rows

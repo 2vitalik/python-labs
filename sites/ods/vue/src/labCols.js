@@ -14,7 +14,9 @@ const DEFENDED = { record: WAYS.record, live: WAYS.live }
 // the line of answers against the student's deadline (late_days, late_open — routes/student_variants.py)
 const TIMELY = { ok: { emoji: '✅', text: 'вчасно', color: 'green' }, late: { emoji: '🐢', text: 'із запізненням', color: 'orange' },
                  none: { emoji: '❌', text: 'не здано, строк минув', color: 'red' } }
-const timely = (v) => (v?.late_open ? 'none' : v?.late_days > 0 ? 'late' : v?.attempts ? 'ok' : null)
+// no deadline in force — nothing to be on time for; an extension with no date yet is none (due_at, lab_my.py)
+const due = (c) => c?.due && !(c.mark?.open && !c.mark.until)
+const timely = (v, c) => (v?.late_open ? 'none' : v?.late_days > 0 ? 'late' : v?.attempts && due(c) ? 'ok' : null)
 
 // the first line came another day than the last
 const again = (v) => !!v?.line_at && fmtWhen(v.line_at, true) !== fmtWhen(v.checked_at, true)
@@ -43,7 +45,7 @@ function lab(n) {
     L('late_days', 'number', 'Запізнення, днів', '🐢 Днів пізно', (r) => v(r)?.late_days, { fam: 'variant', sum: false,
       sub: (r) => (v(r)?.late_open ? 'не здано' : ''), title: `${g}: на скільки днів пізніше за строк`,
       about: 'Днів від строку студента (з подовженням) до першої здачі після нього; порожньо — вчасно або строку нема; «не здано» — дні до сьогодні' }),
-    L('timely', 'enum', 'Вчасно', '⏱ Вчасно', (r) => timely(v(r)), { fam: 'variant', options: TIMELY,
+    L('timely', 'enum', 'Вчасно', '⏱ Вчасно', (r) => timely(v(r), r.labs?.[n]), { fam: 'variant', options: TIMELY,
       about: 'Чи здано рядок відповідей у строк студента; на скільки днів пізніше — у „Днів пізно“' }),
     // what the rules of the lab give for this work: the hint is never the mark (sum: false — a total of hints says nothing)
     L('work', 'number', 'Рівень роботи', '🪜 Рівень', (r) => v(r)?.work, { fam: 'points', sum: false, title: `${g}: якого рівня сягає сама робота`,
@@ -63,7 +65,8 @@ function lab(n) {
     L('points', 'number', 'Бали', '💯 Бали', (r) => v(r)?.points, { fam: 'points', src: 'hand', hint: (r) => v(r)?.note, about: 'Бали за лабу, які поставив викладач (0–20)' }),
     L('pnote', 'text', 'Нотатка до балів', '🖊 До балів', (r) => v(r)?.note, { fam: 'points', src: 'hand', about: 'Нотатка викладача до балів' }),
     // the lab at a glance (T470 §4): the points, else the answers; the day handed in and how late; the defence and the notebook aside
-    L('look', 'number', 'Огляд', '🔭 Огляд', (r) => v(r)?.points, { fam: 'look', about: 'Лаба одним поглядом: бали (без них — скільки '
+    // as a value — what the cell says big, points or answers right: two scales, so no Σ of them
+    L('look', 'number', 'Огляд', '🔭 Огляд', (r) => v(r)?.points ?? (v(r)?.attempts ? v(r).ok : null), { fam: 'look', sum: false, about: 'Лаба одним поглядом: бали (без них — скільки '
       + 'відповідей правильні), під ними дата здачі й запізнення в днях, збоку захист і посилання на ноутбук; колір — чи вчасно',
       cell: { main: ['lab.points', 'lab.ok'], sub: 'lab.checked', late: 'lab.late_days', tone: 'lab.timely', mark: 'lab.way', link: 'lab.nb' } }),
   ]
