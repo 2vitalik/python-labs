@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T489** · тікетів: 488 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T491** · тікетів: 490 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -496,3 +496,5 @@
 | platform | [T486](platform/.t/T486-Q--table-tails-2-choices.md) | ❓ | table-tails-2-choices | «Звід» — вади й хвости, сесія H: вибори | 🟢 ⬜ |
 | platform | [T487](platform/.t/T487-Q--deploy-rehearsal-2-choices.md) | ❓ | deploy-rehearsal-2-choices | Деплой обох сайтів — вибори після репетиції | 🔴 ⬜ |
 | journal | [T488](journal/.t/T488-Q--real-data-choices.md) | ❓ | real-data-choices | «Звід» на справжніх даних — вибори після сесії S | 🔴 ⬜ |
+| — | [T489](.t/T489--pre-deploy-plan/plan.md) | ⚙️ | pre-deploy-plan | Перед деплоєм — хвости, перевірка, сесії далі й питання — план | 🟢 ⬜ |
+| — | [T490](.t/T490-Q--pre-deploy-choices.md) | ❓ | pre-deploy-choices | Перед деплоєм — питання: критичні, важливі, решта | 🟢 ⬜ |
