@@ -49,8 +49,9 @@ for slug in $slugs; do
 done
 SH
 
-ssh -t "${mux[@]}" "$host" "slugs='${slugs[*]}' stamp=$stamp keep=$keep
-$remote"
+# the login shell on vv3 is zsh, it does not split $slugs: the script runs under sh
+q="'" esc="'\\''"
+ssh -t "${mux[@]}" "$host" "slugs='${slugs[*]}' stamp=$stamp keep=$keep sh -c '${remote//$q/$esc}'"
 
 mkdir -p "$dest"
 for slug in "${slugs[@]}"; do
