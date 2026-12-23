@@ -37,10 +37,20 @@ onMounted(() => {
 onUpdated(() => (strip.value?.querySelector('.on')?.offsetWidth === wide ? edges() : reveal()))
 onBeforeUnmount(() => sized?.disconnect())
 watch(() => p.at, reveal, { flush: 'post' })
+
+// a mouse wheel moves the tabs that do not fit; at their end the page scrolls on, as it does when its own scroll has run
+// onto the strip (not cancelable) and on a pinch (ctrlKey)
+function wheel(e) {
+  const s = strip.value, d = e.deltaY
+  const room = d > 0 ? s.scrollWidth - s.clientWidth - s.scrollLeft : s.scrollLeft
+  if (!e.cancelable || e.ctrlKey || Math.abs(e.deltaX) >= Math.abs(d) || room <= 1) return  // a pixel: as in edges()
+  e.preventDefault()
+  s.scrollLeft += d
+}
 </script>
 
 <template>
-  <div ref="strip" class="tstrip" :class="{ l: more.l, r: more.r }" @scroll.passive="edges"><slot /></div>
+  <div ref="strip" class="tstrip" :class="{ l: more.l, r: more.r }" @scroll.passive="edges" @wheel="wheel"><slot /></div>
 </template>
 
 <style scoped>
