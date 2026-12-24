@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T495** · тікетів: 494 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T496** · тікетів: 495 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -502,3 +502,4 @@
 | github | [T492](github/.t/T492-Q--llm-check-choices.md) | ❓ | llm-check-choices | Перевірка моделлю — вибори після сесії L | 🔴 ⬜ |
 | platform | [T493](platform/.t/T493--deploy-ready/plan.md) | ⚙️ | deploy-ready | Готовність до деплою — перевірка перед push — план | 🟢 ⬜ |
 | platform | [T494](platform/.t/T494--deploy-done/plan.md) | ⚙️ | deploy-done | Деплой 24.12 — обидва сайти на новому коді; push ods висів у less хука — план | 🟢 ⬜ |
+| journal | [T495](journal/.t/T495--post-deploy-data/plan.md) | ⚙️ | post-deploy-data | Дані після деплою — що поїде на сервер python — план | 🟢 ⬜ |
