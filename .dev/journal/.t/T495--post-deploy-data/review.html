@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дані на сервер #495 рев’ю</title>
+<meta name="claude:search" content="Огляд для викладача перед заливкою даних на сайт лабораторних python: які три набори поїдуть на сервер — звіти агента за лабами 1 і 2, скани коду, перевірки з вердиктами моделі. Що зміниться на сайті, діаграми «вклався в строк» зараз і після, по групах. Що викладач вносить сам, чого в заливці нема, як перевірено і що далі.">
+<style>
+/* style of the review series (as in «Дані справжні #484 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--info:light-dark(#2d5aa6,#8fb3f0);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+/* chart fills: checked for colour-blind separation, every part also carries its number */
+--g1:light-dark(#1d7448,#45b58a);--t1:light-dark(#fff,#101418);--g2:light-dark(#e2695f,#c4433c);--t2:light-dark(#1c0f0e,#fff);--g3:light-dark(#e0a030,#c8902f);--t3:light-dark(#201503,#14100a);--g0:light-dark(#ddd7ce,#4b535c);--t0:light-dark(#1c2024,#e8e6e3)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1rem;margin:0 0 2px}
+p{margin:0 0 10px;max-width:76ch}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:break-word}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.wait{display:inline-block;font:600 .85rem/1.6 var(--fb);color:var(--t0);background:var(--g0);border-radius:999px;padding:0 10px;white-space:nowrap}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:14px}
+.vc>b{display:block;font:800 clamp(1.2rem,4.2vw,1.6rem)/1.2 var(--fh);color:var(--ok);text-wrap:balance}
+.vc p{margin:6px 0 0;font-size:1rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--info));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:flex;align-items:center;min-height:2.5rem;font:800 clamp(1.7rem,5vw,2.3rem)/1.1 var(--fh);color:var(--c,var(--info));white-space:nowrap}
+.tile>span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:2px}
+.k-ok{--c:var(--ok)}
+.oks{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:10px 0 0;padding:0}
+.oks li{background:var(--os);color:var(--ok);font:700 .9rem/1.4 var(--fh);border-radius:999px;padding:5px 13px}
+.oks li::before{content:"✓ "}
+
+/* laptop → server → site: the same three columns in every panel */
+.pn{margin-top:12px;border-radius:12px;padding:11px 14px 13px;background:var(--code);border:1px solid var(--ln)}
+.pn.now{background:var(--sf);border:1.5px solid var(--ok)}
+.pn>h3{color:var(--mu);margin-bottom:8px}
+.pn.now>h3{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px}
+.tri>div{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:0 9px;align-items:start;font-size:.92rem;line-height:1.45}
+.no{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .86rem/1.6rem var(--fh);text-align:center;font-style:normal}
+.tri b{display:block;font:700 .97rem/1.6rem var(--fh)}
+.tri small{display:block;font-size:.88rem;color:var(--mu)}
+.tri strong{display:block;font:800 1.35rem/1.3 var(--fh);color:var(--ok);white-space:nowrap}
+.tri strong s{text-decoration:none;color:var(--mu);font-weight:700}
+.tri ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.tri li{line-height:1.6rem}
+.tri .wait{vertical-align:middle}
+@media (max-width:700px){.tri{grid-template-columns:minmax(0,1fr)}.tri>div+div{border-top:1px solid var(--ln);padding-top:8px}}
+.dn{display:flex;justify-content:center;align-items:center;gap:8px;font:800 1.5rem/1 var(--fh);color:var(--ok);margin:9px 0 -3px}
+.dn small{font:600 .88rem/1 var(--fb);color:var(--mu)}
+
+/* the three uploads */
+.up{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px 16px;margin-top:16px}
+.vh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--ln)}
+.vh .no{width:2.1rem;height:2.1rem;font-size:1.05rem;line-height:2.1rem}
+.vh h3{font-size:1.2rem;margin:0}
+.vh>strong{font:800 1.7rem/1 var(--fh);color:var(--info);text-align:right}
+.fx{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:9px 12px;margin:11px 0 0;font-size:.94rem;line-height:1.5}
+.fx>dt{font:700 .88rem/1.6 var(--fh);color:var(--mu)}
+.fx>dd{margin:0}
+.fx dd p:not([class]){margin:0 0 7px}
+.fx>dd.wide{grid-column:1/-1}
+@media (max-width:560px){.fx{grid-template-columns:minmax(0,1fr);gap:0}.fx>dd{margin-bottom:10px}}
+.fx b.g{color:var(--ok)}
+.cmd{display:block;padding:7px 11px;border-radius:7px;font-size:.88rem;border:1px solid var(--ln)}
+.warn{background:var(--ws);border-left:5px solid var(--g3);border-radius:10px;padding:9px 13px 10px;font-size:.94rem;line-height:1.5}
+.warn>b{display:block;font:800 1rem/1.4 var(--fh);color:var(--warn)}
+.gray{background:var(--code);border-left:5px solid var(--gr);border-radius:10px;padding:8px 13px;font-size:.9rem;line-height:1.5;color:var(--mu)}
+
+/* charts */
+.fig{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 14px}
+.fig>h3+p{margin:0}
+.fig>h3:not(:first-child){margin-top:20px}
+.seg{display:flex;height:26px;margin:3px 0}
+.seg>span{flex:none;width:var(--p);background:var(--g0) padding-box;color:var(--t0);border-right:2px solid transparent;border-radius:5px;font:700 13px/26px var(--fb);text-align:center;white-space:nowrap;overflow:hidden}
+.y{background-color:var(--g1)!important;color:var(--t1)!important}.n{background-color:var(--g2)!important;color:var(--t2)!important}.q{background-color:var(--g3)!important;color:var(--t3)!important}
+.key{display:flex;flex-wrap:wrap;gap:3px 14px;list-style:none;margin:6px 0 2px;padding:0;font-size:.88rem;color:var(--mu)}
+.key li{display:flex;align-items:center;gap:6px}
+.key u{flex:none;width:12px;height:12px;border-radius:3px;background:var(--g0)}
+.pair{margin-top:12px}
+.pair>b{display:block;font:700 .97rem/1.35 var(--fh)}
+.l2{display:grid;grid-template-columns:3.7em minmax(0,1fr);gap:0 10px;align-items:center;font-size:.88rem;color:var(--mu)}
+.grs{display:grid;gap:7px;margin-top:8px}
+.gr{display:grid;grid-template-columns:7.4em repeat(2,minmax(0,1fr));gap:0 14px;align-items:center}
+.gr>b{font:700 .9rem/1.3 var(--fh);white-space:nowrap}
+.gr small{font:600 .82rem/1 var(--fb);color:var(--mu)}
+.gb{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;align-items:center}
+.gb em{font:600 .8rem/1 var(--fb);color:var(--mu);white-space:nowrap}
+.gr .seg{height:22px;margin:2px 0}
+.gr .seg>span{font-size:12px;line-height:22px}
+@media (max-width:700px){.gr{grid-template-columns:minmax(0,1fr)}.grs{gap:11px}}
+.nb{white-space:nowrap}
+.src{color:var(--mu);font-size:.86rem;margin:10px 0 0}
+
+/* understanding, yours, lists */
+.un{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.un>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:11px;background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--c);border-radius:12px;padding:10px 14px 11px;--c:var(--ok);--b:var(--os)}
+.un>li.w{--c:var(--warn);--b:var(--ws)}
+.un>li.me{--c:var(--info);--b:var(--code)}
+.un>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--b);color:var(--c);font:800 1.05rem/2rem var(--fh);text-align:center}
+.un b.t{display:block;font:700 1.02rem/1.4 var(--fh)}
+.un div{font-size:.94rem;line-height:1.5}
+.un em{font-style:normal;font-weight:700;color:var(--c)}
+.un ol{margin:5px 0 0;padding-left:1.3em;display:grid;gap:4px}
+.un p{margin:4px 0 0}
+.tag{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:5px}
+.kept,.nc{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:.93rem;line-height:1.5}
+.kept li,.nc li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:7px 12px}
+.kept li{border-left:5px solid var(--ok)}
+.nc li{border:1.5px dashed var(--gr)}
+.h{margin-top:20px}
+
+/* what next */
+.go{background:var(--os);border:2px solid var(--ok);border-radius:16px;padding:18px 18px 20px;margin-top:12px;text-align:center}
+.go>b{display:block;font:800 clamp(1.5rem,6vw,2.2rem)/1.2 var(--fh);color:var(--ok)}
+.go ol{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;list-style:none;margin:14px 0 0;padding:0}
+.go li{background:var(--sf);border:1px solid var(--ln);border-radius:999px;padding:5px 15px;font:700 .95rem/1.4 var(--fh)}
+.go li.ar{background:none;border:0;padding:0;color:var(--ok)}
+.go p{margin:13px auto 0;font-size:.93rem;color:var(--mu)}
+.foot{margin:44px 0 0;max-width:none;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · дані після деплою · T495 · 24.12.2026</span>
+<h1>Що поїде на сервер python — і що це змінить</h1>
+
+<div class="vc">
+<b>Ти зрозумів правильно: це моя локальна робота</b>
+<p>Вона нічого твого не видаляє й не перекриває, оновити її можна будь-коли.</p>
+<p><a href="#mine">Три уточнення — нижче.</a></p>
+</div>
+<ul class="tiles">
+<li class="tile"><b>168</b><span>звітів — лаби 1 і 2, по 84 студенти</span></li>
+<li class="tile"><b>92</b><span>скани коду</span></li>
+<li class="tile"><b>110</b><span>перевірок «заявлено ↔ є в коді»; 7 студентів і 265 заявок звірила модель</span></li>
+<li class="tile k-ok"><b>0</b><span>твоїх записів зачеплено: три колекції на сервері зараз порожні</span></li>
+</ul>
+<ul class="oks"><li>Студенти не побачать нічого</li><li>Нічого не видаляється</li><li>Повтор = оновлення</li><li>Копія баз — сьогодні 21:46</li></ul>
+
+<h2 id="map">Зараз → після</h2>
+<div class="pn"><h3>💻 На ноутбуці</h3>
+<div class="tri">
+<div><i class="no">1</i><div><b>Звіти</b><small>168, написані 02–21.11</small></div></div>
+<div><i class="no">2</i><div><b>Скани</b><small>свіжі, 24.12</small></div></div>
+<div><i class="no">3</i><div><b>Перевірки й вердикти моделі</b><small>22–24.12</small></div></div>
+</div></div>
+<div class="dn">↓ <small>три команди, запускаю я</small></div>
+<div class="pn now"><h3>🗄 У базі сервера</h3>
+<div class="tri">
+<div><i class="no">1</i><div><code>reviews</code><strong><s>0 →</s> 168</strong></div></div>
+<div><i class="no">2</i><div><code>scans</code><strong><s>0 →</s> 92</strong></div></div>
+<div><i class="no">3</i><div><code>checks</code><strong><s>нема →</s> 110</strong></div></div>
+</div></div>
+<div class="dn">↓ <small>сайт показує сам</small></div>
+<div class="pn now"><h3>👁 На сайті, лише тобі</h3>
+<div class="tri">
+<div><i class="no">1</i><ul><li>види <span class="nb">«Дедлайн 1»</span> і <span class="nb">«Дедлайн 2»</span></li><li><code>/deadlines</code></li><li>картка студента</li><li>«Борги»</li><li>«Не вклався в строк»</li></ul></div>
+<div><i class="no">2</i><ul><li>панель «У твоєму коді»</li></ul></div>
+<div><i class="no">3</i><ul><li>вид «Перевірки»</li></ul></div>
+</div></div>
+
+<h2 id="ups">Три заливки</h2>
+
+<section class="up" id="up1">
+<div class="vh"><i class="no">1</i><h3>Звіти агента, лаби 1–2</h3><strong>168</strong></div>
+<dl class="fx">
+<dt>що це</dt><dd>Мій розбір репозиторію кожного студента на дедлайн: що зроблено з обов’язкового, вердикт, короткий підсумок.</dd>
+<dt>скільки</dt><dd>168 = 84 × 2. Мої вердикти:<div class="pair"><b>Лаба 1</b><div class="seg" role="img" aria-label="Лаба 1: зроблено 63 · частково 17 · нема 4"><span class="y" style="--p:75.000%" title="зроблено — 63">63</span><span class="q" style="--p:20.238%" title="частково — 17">17</span><span class="n" style="--p:4.762%" title="нема — 4">4</span></div><ul class="key"><li><u class="y"></u>зроблено <b>63</b></li><li><u class="q"></u>частково <b>17</b></li><li><u class="n"></u>нема <b>4</b></li></ul></div><div class="pair"><b>Лаба 2</b><div class="seg" role="img" aria-label="Лаба 2: зроблено 49 · частково 34 · нема 1"><span class="y" style="--p:58.333%" title="зроблено — 49">49</span><span class="q" style="--p:40.476%" title="частково — 34">34</span><span class="n" style="--p:1.190%" title="нема — 1"></span></div><ul class="key"><li><u class="y"></u>зроблено <b>49</b></li><li><u class="q"></u>частково <b>34</b></li><li><u class="n"></u>нема <b>1</b></li></ul></div></dd>
+<dt>що побачиш</dt><dd>Замість «чекає звіту» — відповідь за кожним студентом.</dd>
+<dd class="wide"><div class="fig">
+<h3>«Вклався в строк?» — відповідь сайту, 109 студентів</h3>
+<ul class="key"><li><u class="y"></u>✅ так</li><li><u class="n"></u>❌ ні</li><li><u class="q"></u>❓ пограничні</li><li><u class=""></u>⏳ чекає звіту</li></ul><div class="pair"><b>Лаба 1</b><div class="l2"><span>зараз</span><div class="seg" role="img" aria-label="Лаба 1, зараз: ✅ так 0 · ❌ ні 16 · ❓ пограничні 16 · ⏳ чекає звіту 77"><span class="n" style="--p:14.679%" title="❌ ні — 16">16</span><span class="q" style="--p:14.679%" title="❓ пограничні — 16">16</span><span class="" style="--p:70.642%" title="⏳ чекає звіту — 77">77</span></div><span>після</span><div class="seg" role="img" aria-label="Лаба 1, після: ✅ так 64 · ❌ ні 16 · ❓ пограничні 29 · ⏳ чекає звіту 0"><span class="y" style="--p:58.716%" title="✅ так — 64">64</span><span class="n" style="--p:14.679%" title="❌ ні — 16">16</span><span class="q" style="--p:26.606%" title="❓ пограничні — 29">29</span></div></div></div><div class="pair"><b>Лаба 2</b><div class="l2"><span>зараз</span><div class="seg" role="img" aria-label="Лаба 2, зараз: ✅ так 0 · ❌ ні 16 · ❓ пограничні 15 · ⏳ чекає звіту 78"><span class="n" style="--p:14.679%" title="❌ ні — 16">16</span><span class="q" style="--p:13.761%" title="❓ пограничні — 15">15</span><span class="" style="--p:71.560%" title="⏳ чекає звіту — 78">78</span></div><span>після</span><div class="seg" role="img" aria-label="Лаба 2, після: ✅ так 49 · ❌ ні 25 · ❓ пограничні 35 · ⏳ чекає звіту 0"><span class="y" style="--p:44.954%" title="✅ так — 49">49</span><span class="n" style="--p:22.936%" title="❌ ні — 25">25</span><span class="q" style="--p:32.110%" title="❓ пограничні — 35">35</span></div></div></div>
+<h3>Після — по групах</h3>
+<p class="sub">Довжина смуги — кількість студентів.</p>
+<div class="grs"><div class="gr"><b>ПЗПІ-25-1 <small>22</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="ПЗПІ-25-1, Лаба 1: ✅ так 14 · ❌ ні 4 · ❓ пограничні 4"><span class="y" style="--p:60.870%" title="✅ так — 14">14</span><span class="n" style="--p:17.391%" title="❌ ні — 4">4</span><span class="q" style="--p:17.391%" title="❓ пограничні — 4">4</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="ПЗПІ-25-1, Лаба 2: ✅ так 11 · ❌ ні 4 · ❓ пограничні 7"><span class="y" style="--p:47.826%" title="✅ так — 11">11</span><span class="n" style="--p:17.391%" title="❌ ні — 4">4</span><span class="q" style="--p:30.435%" title="❓ пограничні — 7">7</span></div></div></div><div class="gr"><b>ПЗПІ-25-2 <small>16</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="ПЗПІ-25-2, Лаба 1: ✅ так 9 · ❌ ні 1 · ❓ пограничні 6"><span class="y" style="--p:39.130%" title="✅ так — 9">9</span><span class="n" style="--p:4.348%" title="❌ ні — 1">1</span><span class="q" style="--p:26.087%" title="❓ пограничні — 6">6</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="ПЗПІ-25-2, Лаба 2: ✅ так 6 · ❌ ні 2 · ❓ пограничні 8"><span class="y" style="--p:26.087%" title="✅ так — 6">6</span><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span><span class="q" style="--p:34.783%" title="❓ пограничні — 8">8</span></div></div></div><div class="gr"><b>ПЗПІ-25-3 <small>18</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="ПЗПІ-25-3, Лаба 1: ✅ так 15 · ❌ ні 1 · ❓ пограничні 2"><span class="y" style="--p:65.217%" title="✅ так — 15">15</span><span class="n" style="--p:4.348%" title="❌ ні — 1">1</span><span class="q" style="--p:8.696%" title="❓ пограничні — 2">2</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="ПЗПІ-25-3, Лаба 2: ✅ так 10 · ❌ ні 2 · ❓ пограничні 6"><span class="y" style="--p:43.478%" title="✅ так — 10">10</span><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span><span class="q" style="--p:26.087%" title="❓ пограничні — 6">6</span></div></div></div><div class="gr"><b>ПЗПІ-25-4 <small>23</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="ПЗПІ-25-4, Лаба 1: ✅ так 14 · ❌ ні 2 · ❓ пограничні 7"><span class="y" style="--p:60.870%" title="✅ так — 14">14</span><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span><span class="q" style="--p:30.435%" title="❓ пограничні — 7">7</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="ПЗПІ-25-4, Лаба 2: ✅ так 13 · ❌ ні 8 · ❓ пограничні 2"><span class="y" style="--p:56.522%" title="✅ так — 13">13</span><span class="n" style="--p:34.783%" title="❌ ні — 8">8</span><span class="q" style="--p:8.696%" title="❓ пограничні — 2">2</span></div></div></div><div class="gr"><b>ПЗПІ-25-5 <small>11</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="ПЗПІ-25-5, Лаба 1: ✅ так 7 · ❌ ні 4 · ❓ пограничні 0"><span class="y" style="--p:30.435%" title="✅ так — 7">7</span><span class="n" style="--p:17.391%" title="❌ ні — 4">4</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="ПЗПІ-25-5, Лаба 2: ✅ так 4 · ❌ ні 5 · ❓ пограничні 2"><span class="y" style="--p:17.391%" title="✅ так — 4">4</span><span class="n" style="--p:21.739%" title="❌ ні — 5">5</span><span class="q" style="--p:8.696%" title="❓ пограничні — 2">2</span></div></div></div><div class="gr"><b>ПЗПІ-25-6 <small>17</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="ПЗПІ-25-6, Лаба 1: ✅ так 5 · ❌ ні 2 · ❓ пограничні 10"><span class="y" style="--p:21.739%" title="✅ так — 5">5</span><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span><span class="q" style="--p:43.478%" title="❓ пограничні — 10">10</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="ПЗПІ-25-6, Лаба 2: ✅ так 5 · ❌ ні 2 · ❓ пограничні 10"><span class="y" style="--p:21.739%" title="✅ так — 5">5</span><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span><span class="q" style="--p:43.478%" title="❓ пограничні — 10">10</span></div></div></div><div class="gr"><b>інші <small>2</small></b><div class="gb"><em>Лаба 1</em><div class="seg" role="img" aria-label="інші, Лаба 1: ✅ так 0 · ❌ ні 2 · ❓ пограничні 0"><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span></div></div><div class="gb"><em>Лаба 2</em><div class="seg" role="img" aria-label="інші, Лаба 2: ✅ так 0 · ❌ ні 2 · ❓ пограничні 0"><span class="n" style="--p:8.696%" title="❌ ні — 2">2</span></div></div></div></div>
+<p class="src">Розрахунок на копії сервера 21:46; на сервері звірю після заливки.</p>
+</div></dd>
+<dt>що зачепить</dt><dd><b class="g">Нічого введеного тобою.</b> Подовження (їх 98) і рішення ✍ лежать окремо, і твоє слово старше за звіт.</dd>
+<dd class="wide warn"><b>⚠ Зміниться те, що сайт рахує</b>Де відповідь «ні» (16 на лабі 1 і 25 на лабі 2), на сторінці захисту й у черзі з’явиться підказка «мінус 3». Бачиш її лише ти, збережених оцінок вона не міняє. Нових «ні» проти сьогоднішнього — 9, усі на лабі 2: випадок «нічого нового між строками».</dd>
+<dt>повтор</dt><dd>Той самий звіт удруге нічого не міняє; змінений — оновиться з історією.</dd>
+<dt>як прибрати</dt><dd>Кнопки «видалити» нема: назад — лише з копії бази.</dd>
+<dt>команда</dt><dd><code class="cmd">bin/repos -t prod reviews</code></dd>
+</dl>
+</section>
+
+<section class="up" id="up2">
+<div class="vh"><i class="no">2</i><h3>Скани коду</h3><strong>92</strong></div>
+<dl class="fx">
+<dt>що це</dt><dd>Автоматичний пошук у коді студента того, що він заявив картками. Правила, без моделі.</dd>
+<dt>скільки</dt><dd>92 студенти, свіжі на 24.12. Попередні скани — від 22.11: із 84 лише 12 відповідали теперішньому коду. Свіжий скан перевірено: жоден не старіший за код, який лежить у нас на ноутбуці (92 з 92).<div class="l2"><span>22.11</span><div class="seg" role="img" aria-label="Скани 22.11: для теперішнього коду 12 · для старого коду 72"><span class="y" style="--p:13.043%" title="для теперішнього коду — 12">12</span><span class="" style="--p:78.261%" title="для старого коду — 72">72</span></div><span>24.12</span><div class="seg" role="img" aria-label="Скани 24.12: для теперішнього коду 92 · для старого коду 0"><span class="y" style="--p:100.000%" title="для теперішнього коду — 92">92</span></div></div><ul class="key"><li><u class="y"></u>для теперішнього коду</li><li><u class=""></u>для старого коду</li></ul></dd>
+<dt>що побачиш</dt><dd>Панель «У твоєму коді» на картці студента — лише тобі. І це сировина для «Перевірок».</dd>
+<dt>що зачепить</dt><dd><b class="g">Нічого.</b> Скан сам заявок не створює.</dd>
+<dt>повтор</dt><dd>Скан студента замінюється цілим — це мій же скан.</dd>
+<dt>як прибрати</dt><dd>Так само: лише з копії бази.</dd>
+<dd class="wide gray">Вердикти «судді» (мала модель) до сумнівних знахідок цього разу не їдуть: їх зроблено для старого коду. Сумнівні стоятимуть «сумнівно». Перепрогін — за словом, ≈ $0,3–0,7.</dd>
+<dt>команда</dt><dd><code class="cmd">bin/repos -t prod scan</code></dd>
+</dl>
+</section>
+
+<section class="up" id="up3">
+<div class="vh"><i class="no">3</i><h3>Перевірки й вердикти моделі</h3><strong>110</strong></div>
+<dl class="fx">
+<dt>що це</dt><dd>Числа по кожному студенту: скільки написав, скільки коду, за який час, що скан знайшов із заявленого — і група ризику. Частині студентів код прочитала модель.</dd>
+<dt>скільки</dt><dd><p>110 документів: 109 студентів і 1 тестовий.</p>
+<p>У групі ризику зараз 9. Модель прочитала код 7 студентів: 5 із теперішньої групи і 2, що після свіжого скану з неї вийшли. Ще 4 з групи вона не читала — це окремий прогін, за словом.</p>
+Звірено 265 заявок:<div class="seg" role="img" aria-label="Заявки, які читала модель: є в коді 169 · частково 48 · нема 48"><span class="y" style="--p:63.774%" title="є в коді — 169">169</span><span class="q" style="--p:18.113%" title="частково — 48">48</span><span class="n" style="--p:18.113%" title="нема — 48">48</span></div><ul class="key"><li><u class="y"></u>є в коді</li><li><u class="q"></u>частково</li><li><u class="n"></u>нема</li></ul></dd>
+<dt>що побачиш</dt><dd>Вид «Перевірки» в папці «Кінець семестру» — зараз порожній.</dd>
+<dt>що зачепить</dt><dd><b class="g">Нічого.</b> Колекції <code>checks</code> на сервері ще нема.</dd>
+<dt>повтор</dt><dd>Оновлює поля за студентом; ненадіслане лишається.</dd>
+<dt>як прибрати</dt><dd>Так само: лише з копії бази.</dd>
+<dt>команда</dt><dd><code class="cmd">bin/checks -t python_labs_t495_prod push --to prod</code></dd>
+</dl>
+</section>
+
+<h2 id="mine">Твоє розуміння — і три уточнення</h2>
+<ul class="un">
+<li><i>✓</i><div><b class="t">«Це вже зроблена робота, перероблювати не треба»</b><em>Так.</em></div></li>
+<li><i>✓</i><div><b class="t">«Не видаляє й не перекриває моє»</b><em>Так.</em> Три маршрути запису прочитано в коді: видалень нема, колекції порожні.</div></li>
+<li class="w"><i>!</i><div><b class="t">«Цілком безпечно»</b><em>Майже:</em>
+<ol><li>Кнопки «прибрати залите» нема — назад лише з копії бази. Вона є, 21:46.</li><li>Звіти змінять те, що сайт рахує: відповіді дедлайнів і підказку «мінус 3». Оцінок не чіпають.</li><li>Повторний скан замінює попередній цілим.</li></ol></div></li>
+<li class="w"><i>!</i><div><b class="t">«Після цього на сайті буде все, що в нас є»</b><em>Не все:</em> частину <a href="#yours">вносиш ти</a>, а звітів лаб 3–4 <a href="#not">ще не існує</a>.</div></li>
+</ul>
+
+<h2 id="yours">Це вносиш ти</h2>
+<ul class="un">
+<li class="me"><i>🏷</i><div><b class="t">Теги опитувань</b>
+<div class="tag">«Дедлайн 1: Статус» + <code>lab1</code></div>
+<div class="tag">«Дедлайн 2: Статус» + <code>lab2</code></div>
+<p>Дасть колонку «Каже сам»: 83 і 66 відповідей. Де: <code>/polls</code> → опитування → редагувати → додати тег. Тег <code>дедлайн</code> лишити. Токен агента цього не може.</p></div></li>
+<li class="me"><i>📅</i><div><b class="t">ods: строки лаб 1–5</b>Даєш дати — вношу я, або сам на <code>/deadlines</code>.<p><em style="color:var(--warn)">⚠ Студенти побачать строк і «після дедлайну» одразу.</em></p></div></li>
+<li class="me"><i>🎓</i><div><b class="t">ods: захисти й бали</b>Лише ти, на сторінці результатів лаби.</div></li>
+</ul>
+
+<h2 id="not">Чого в цій заливці нема</h2>
+<ul class="nc">
+<li><b>Звітів лаб 3–4.</b> Їх ще не написано, це окрема велика робота. «Дедлайн 3» і «Дедлайн 4» лишаться «чекає звіту» — по 79.</li>
+<li><b><code>bin/repos cut 3</code>, <code>cut 4</code>.</b> Підготовка до тієї роботи, на сервер нічого не пише.</li>
+<li><b>Лаби 5.</b> Дедлайн не заданий.</li>
+<li><b>Свіжого коду 5 студентів.</b> Їхні репозиторії недоступні, тож скани — зі старих клонів.</li>
+</ul>
+
+<h2 id="how">Як перевірено · чого не перевірено</h2>
+<h3 class="h">Перевірено</h3>
+<ul class="kept">
+<li><b>Три маршрути запису</b> прочитано в коді: <code>student_labs.py</code>, <code>scans.py</code>, <code>check_row.py</code>.</li>
+<li><b>Сухі прогони:</b> звіти — 168, скани — 92, перевірки — 110.</li>
+<li><b>Копія сервера 21:46</b> у локальній базі: <code>reviews</code> 0, <code>scans</code> 0, <code>checks</code> нема.</li>
+<li><b>Хто що бачить</b> — з коду маршрутів і сторінок.</li>
+<li><b>Сервер відповів сам:</b> скан бачить лише викладач (режим <code>admin</code>); гостю звіти й скани — 401.</li>
+</ul>
+<h3 class="h">Не перевірено</h3>
+<ul class="nc">
+<li><b>Числа «після»</b> — розрахунок, не сервер.</li>
+<li><b>Сторінки очима студента</b> не відкривала — гляну одразу після заливки.</li>
+</ul>
+
+<h2 id="go">Що далі</h2>
+<div class="go"><b>Скажи в чаті: «заливай»</b>
+<ol><li>звіти</li><li class="ar" aria-hidden="true">→</li><li>скани</li><li class="ar" aria-hidden="true">→</li><li>перевірки</li><li class="ar" aria-hidden="true">→</li><li>звірка на сайті</li></ol>
+<p>≈ 10 хв. Можна й частинами — «заливай без сканів».</p></div>
+<p class="foot">Джерела — <code>.dev/journal/.t/T495--post-deploy-data/</code>: числа в <code>content.json</code>, сторінку збирає <code>build_review.py</code>.</p>
+</div>
+</body>
+</html>

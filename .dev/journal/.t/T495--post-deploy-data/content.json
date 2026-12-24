@@ -1,0 +1,55 @@
+{
+  "copy_time": "21:46",
+  "students": 84,
+  "reviews": 168,
+  "scans": 92,
+  "scans_fresh": 92,
+  "checks": 110,
+  "checks_test": 1,
+  "risk": 9,
+  "touched": 0,
+
+  "server_now": {"reviews": 0, "scans": 0, "checks": "нема"},
+
+  "my_verdicts": {
+    "lab1": {"yes": 63, "part": 17, "none": 4},
+    "lab2": {"yes": 49, "part": 34, "none": 1}
+  },
+
+  "due_now": {
+    "lab1": {"yes": 0, "no": 16, "ask": 16, "wait": 77},
+    "lab2": {"yes": 0, "no": 16, "ask": 15, "wait": 78}
+  },
+  "due_after": {
+    "lab1": {"yes": 64, "no": 16, "ask": 29, "wait": 0},
+    "lab2": {"yes": 49, "no": 25, "ask": 35, "wait": 0}
+  },
+  "due_total": 109,
+  "due_groups": [
+    {"name": "ПЗПІ-25-1", "size": 22, "lab1": {"yes": 14, "no": 4, "ask": 4}, "lab2": {"yes": 11, "no": 4, "ask": 7}},
+    {"name": "ПЗПІ-25-2", "size": 16, "lab1": {"yes": 9, "no": 1, "ask": 6}, "lab2": {"yes": 6, "no": 2, "ask": 8}},
+    {"name": "ПЗПІ-25-3", "size": 18, "lab1": {"yes": 15, "no": 1, "ask": 2}, "lab2": {"yes": 10, "no": 2, "ask": 6}},
+    {"name": "ПЗПІ-25-4", "size": 23, "lab1": {"yes": 14, "no": 2, "ask": 7}, "lab2": {"yes": 13, "no": 8, "ask": 2}},
+    {"name": "ПЗПІ-25-5", "size": 11, "lab1": {"yes": 7, "no": 4, "ask": 0}, "lab2": {"yes": 4, "no": 5, "ask": 2}},
+    {"name": "ПЗПІ-25-6", "size": 17, "lab1": {"yes": 5, "no": 2, "ask": 10}, "lab2": {"yes": 5, "no": 2, "ask": 10}},
+    {"name": "інші", "size": 2, "lab1": {"yes": 0, "no": 2, "ask": 0}, "lab2": {"yes": 0, "no": 2, "ask": 0}}
+  ],
+  "due_source": "Розрахунок на копії сервера 21:46; на сервері звірю після заливки.",
+  "extensions": 98,
+
+  "old_scans": {"date": "22.11", "total": 84, "fresh": 12},
+  "judge_cost": "≈ $0,3–0,7",
+
+  "llm": {"students": 7, "in_risk": 5, "left_risk": 2, "claims": 265, "yes": 169, "part": 48, "none": 48},
+
+  "polls": {"lab1": 83, "lab2": 66},
+  "wait_34": 79,
+  "repos_shut": 5,
+  "minutes": "≈ 10 хв",
+
+  "cmd": {
+    "reviews": "bin/repos -t prod reviews",
+    "scans": "bin/repos -t prod scan",
+    "checks": "bin/checks -t python_labs_t495_prod push --to prod"
+  }
+}
