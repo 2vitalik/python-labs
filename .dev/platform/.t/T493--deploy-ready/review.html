@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готовність до деплою #493 рев’ю</title>
+<meta name="claude:search" content="Перевірка готовності двох сайтів лабораторних до деплою 24.12: вердикт, чому не досить простого git push, кроки з командами, що перевірено повтором репетиції на копіях баз 23.12, знахідки про види «Зводу» на серверах, чого не видно з ноутбука, дані після деплою, відкат.">
+<style>
+/* style of the review series (as in «Черга коротко #451 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:880px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 72px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 6px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note{color:var(--mu);font-size:.88rem;margin:8px 0 0}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor}
+.chip{display:inline-block;font-size:13px;line-height:1.5;font-weight:700;border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.hot{background:var(--ac);color:var(--sf)}
+.chip.info{background:var(--is);color:var(--info)}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.3rem,4.4vw,1.75rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:6px 0 0;font-size:.95rem}
+.vc .eye{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .9rem/1.4 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ink));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);font-variant-numeric:tabular-nums;color:var(--c,var(--ink));white-space:nowrap}
+.tile span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:3px}
+.tile b.sm{font-size:clamp(1.1rem,2.6vw,1.35rem);white-space:normal}
+.k-ok{--c:var(--ok)}
+.k-fix{--c:var(--warn)}
+.k-info{--c:var(--info)}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.wide{grid-column:span 2}}
+.todo0{margin-top:10px;padding:10px 14px 11px;border-radius:10px;background:var(--ws);font-size:.93rem}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:6px 0 0}
+.sp{display:inline-flex;align-items:center}
+.sp>i{font:800 1.05rem var(--fh);font-style:normal;color:var(--mu);padding:0 7px}
+.nd{display:inline-block;border-radius:8px;padding:5px 10px;font:700 .88rem/1.3 var(--fh);background:var(--code);color:var(--ink)}
+.nd.ok{background:var(--os);color:var(--ok)}
+.clk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.clk>li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 12px 11px}
+.clk>li>i{width:2rem;height:2rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/2rem var(--fh);font-style:normal;text-align:center}
+.clk>li>div>b{display:block;font:700 .97rem/1.35 var(--fh);padding-top:4px}
+
+/* before → after cards */
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;margin-top:14px}
+.bc>h3{display:flex;align-items:center;gap:9px;font-size:1.1rem;margin:0}
+.bc>h3>i{flex:none;font-style:normal;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/1.8rem var(--fh);text-align:center}
+.bc>p{margin:8px 0 0;font-size:.93rem}
+.bc.ghost{border-style:dashed;background:transparent}
+.where{display:block;margin:8px 0 0;font:600 .84rem/1.45 var(--fm);color:var(--info);overflow-wrap:anywhere}
+.pn{margin-top:10px;border-radius:10px;padding:8px 10px 10px;background:var(--code)}
+.pn.now{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ok)}
+.pn>.lb{display:block;font:800 .8rem/1.4 var(--fh);color:var(--mu);margin-bottom:6px}
+.pn.now>.lb{color:var(--ok)}
+.dn{text-align:center;font:800 1.1rem/1 var(--fh);color:var(--mu);margin:6px 0 -2px}
+.ui{font:13px/1.4 var(--fb);color:var(--ink);display:grid;gap:7px}
+.r{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lg{font-size:12.5px;color:var(--mu)}
+.thr{display:flex;border:1px solid var(--ln);border-radius:7px;overflow:hidden;background:var(--sf)}
+.th{flex:1 1 0;display:flex;align-items:center;gap:4px;padding:5px 8px;font-weight:700;border-right:1px solid var(--ln);white-space:nowrap;overflow:hidden}
+.th:last-child{border-right:0}
+.th.on{color:var(--ac);background:var(--as)}
+.th.lock{color:var(--mu);background:var(--code)}
+.th.mv{box-shadow:inset 0 0 0 2px var(--ac)}
+.th .cv{margin-left:auto;flex:none;color:var(--mu);font-weight:400;border:1px solid var(--gr);border-radius:4px;padding:0 4px;line-height:1.15;font-size:11px}
+.th small{font:600 10.5px var(--fh);color:var(--mu);border:1px solid var(--gr);border-radius:4px;padding:0 4px}
+.mn{display:inline-grid;justify-self:start;background:var(--sf);border:1px solid var(--ln);border-radius:8px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:4px 0;font-size:12.5px}
+.mn>span{padding:2px 12px;white-space:nowrap}
+.mn>span.on{background:var(--as);color:var(--ac);font-weight:700}
+.pl{display:inline-block;border-radius:8px;padding:3px 10px;background:var(--is);color:var(--info);font-size:12.5px;font-weight:600}
+.pl b{color:var(--ac);text-decoration:underline}
+.cp{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--gr);border-radius:999px;padding:1px 9px;background:var(--sf);font-size:12.5px;white-space:nowrap}
+.cp>u{text-decoration:none;color:var(--mu);font-weight:700}
+.cp.lit{border-color:var(--ac);color:var(--ac);font-weight:700;animation:lit 1s ease-in-out infinite alternate}
+@keyframes lit{from{box-shadow:0 0 0 0 var(--as)}to{box-shadow:0 0 0 5px var(--as)}}
+@media (prefers-reduced-motion:reduce){.cp.lit{animation:none;box-shadow:0 0 0 4px var(--as)}}
+.k{display:inline-block;font:700 11.5px/1.5 var(--fm);border:1px solid var(--gr);border-bottom-width:2px;border-radius:4px;padding:0 5px;background:var(--sf);white-space:nowrap}
+.sg{display:inline-flex;border:1px solid var(--gr);border-radius:8px;overflow:hidden;font-size:12.5px}
+.sg>span{padding:2px 10px;white-space:nowrap}
+.sg>.on{background:var(--ink);color:var(--sf);font-weight:700}
+.fr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-left:4px solid var(--info);border-radius:8px;background:var(--sf)}
+.cd{display:inline-flex;flex-wrap:wrap;gap:4px 8px;align-items:center;border:1px solid var(--ln);border-radius:6px;padding:1px 8px;background:var(--code)}
+.or{font:italic 800 12px var(--fh);color:var(--info)}
+.and{font:800 12px var(--fh);color:var(--mu);padding-left:14px}
+.no{font:700 11px var(--fh);border:1px dashed var(--gr);border-radius:5px;padding:0 5px;color:var(--mu)}
+.no.on{border-style:solid;border-color:var(--bad);color:var(--bad)}
+.add{color:var(--ac);font-weight:700;font-size:12.5px;white-space:nowrap}
+.ck{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.ck::before{content:"";flex:none;width:11px;height:11px;border:1.5px solid var(--gr);border-radius:3px}
+.ck.on::before{background:var(--ac);border-color:var(--ac)}
+.ck.z{opacity:.5}
+.sen{padding:6px 10px;border-radius:8px;background:var(--is);font-size:13px}
+.sen b{color:var(--info)}
+.url{font:12px/1.5 var(--fm);color:var(--mu);overflow-wrap:anywhere}
+.setr{display:flex;flex-wrap:wrap;gap:5px}
+.str{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);min-height:40px}
+.bt{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid var(--gr);border-radius:6px;font-weight:800;background:var(--sf)}
+.sx{display:inline-grid;place-items:center;min-width:23px;height:23px;border-radius:999px;border:1.5px solid var(--gr);font:700 12px var(--fh);padding:0 6px;background:var(--sf)}
+.sx.cur{background:var(--ac);border-color:var(--ac);color:var(--sf)}
+.sx.late{opacity:.45;border-style:dashed}
+.gap{flex:1 1 1em}
+.chg{color:var(--warn);font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv{background:var(--ok);color:var(--sf);border-radius:6px;padding:1px 9px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.sv.q{background:none;color:var(--mu);border:1px solid var(--gr)}
+.scd{justify-self:start;margin-left:clamp(0px,14%,90px);background:var(--sf);border:1px solid var(--ln);border-radius:9px;box-shadow:0 4px 14px rgb(0 0 0 / .13);padding:6px 10px;font-size:12.5px;display:grid;gap:4px}
+.scd b{font-family:var(--fh)}
+.gph{display:grid;gap:4px}
+.gph i{display:block;height:9px;border-radius:3px;background:var(--gr);opacity:.55}
+.gph i:nth-child(2n){width:88%}
+.bump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:5px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font-size:12.5px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--warn)}
+.bump em{font-style:normal;margin-left:auto;background:var(--bad);color:var(--sf);border-radius:5px;padding:0 6px}
+.tabs{display:flex;gap:4px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
+.tabs.cut{-webkit-mask-image:none;mask-image:none}
+.tab{flex:none;border:1px solid var(--ln);border-bottom:0;border-radius:7px 7px 0 0;padding:2px 10px;background:var(--sf);white-space:nowrap;font-size:12.5px}
+.tab.on{border-color:var(--ac);color:var(--ac);font-weight:700}
+.tab.sb{border-radius:7px;border:1px solid var(--ac);color:var(--ac);font-weight:800}
+.sdw{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px;align-items:start}
+@media (max-width:540px){.sdw{grid-template-columns:minmax(0,1fr)}}
+.sd{border:1px solid var(--ln);border-radius:8px;background:var(--sf);padding:7px 9px 9px;font-size:12.5px;display:grid;gap:6px}
+.srch{border:1px solid var(--gr);border-radius:6px;padding:2px 8px;color:var(--mu)}
+.sh{font:800 11px var(--fh);color:var(--mu)}
+.tr{list-style:none;margin:2px 0 0;padding:0}
+.tr li{display:flex;align-items:center;gap:5px;padding:1px 4px 1px calc(4px + var(--l,0) * 13px);border-radius:4px;white-space:nowrap;overflow:hidden}
+.tr li.f{font-weight:700}
+.tr li.f::before{content:"▾";color:var(--mu);font-size:10px}
+.tr li.lit{background:var(--as);color:var(--ac);font-weight:700}
+.ic{width:1.05em;height:1.05em;vertical-align:-.18em;flex:none}
+.pin{width:12px;height:12px;flex:none;fill:var(--ac)}
+.nt{justify-self:start;background:var(--ink);color:var(--sf);border-radius:8px;padding:3px 10px;font-size:12.5px}
+.nt b{color:var(--ac)}
+
+/* lists and tables */
+.ba{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.ba>li{display:grid;grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr);gap:2px 10px;align-items:start;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.ba>li.hd{background:none;border:0;padding:0 12px;font:700 .82rem var(--fh);color:var(--mu)}
+.ba .w{color:var(--mu)}
+.ba>li>i{font-style:normal;font-weight:800;color:var(--ok);text-align:center}
+@media (max-width:620px){.ba>li{grid-template-columns:minmax(0,1fr)}.ba>li>i,.ba>li.hd{display:none}.ba .w::before{content:"було: ";font-weight:700}.ba .n::before{content:"стало: ";font-weight:700;color:var(--ok)}}
+.scroll{overflow-x:auto}
+.shot{margin:12px 0 0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px}
+.shot figcaption{color:var(--mu);font-size:.88rem;margin:6px 4px 0}
+.shot figcaption b{color:var(--ink)}
+.mt{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem;background:var(--sf);border:1px solid var(--ln)}
+.mt th,.mt td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:baseline}
+.mt th{color:var(--mu);font-weight:600;font-size:.85rem}
+.mt td:first-child{font-weight:700;font-family:var(--fh)}
+@media (max-width:600px){.mt{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:2px 10px;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;color:var(--mu);font:600 12px/1.6 var(--fh)}}
+.kept{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.kept li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ok);border-radius:10px;padding:8px 12px}
+.kept li code{font-size:.84rem}
+.kept li span{font-size:.9rem;color:var(--mu);grid-column:1/-1}
+.kept li b{font:800 .95rem var(--fh);color:var(--ok);white-space:nowrap}
+.left li>span{min-width:0}
+.kept li.wait{border-left-color:var(--warn)}
+.kept li.wait b{color:var(--warn)}
+.nc{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.nc li{background:var(--sf);border:1.5px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.92rem}
+.nc li b{font-family:var(--fh)}
+.ch{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ch li{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--warn);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.qs>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 10px;font-size:.92rem}
+.qs>li.top{box-shadow:inset 0 0 0 2px var(--ac)}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.qh>b{font:700 1rem/1.35 var(--fh);margin-right:auto}
+.opt{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px}
+.opt li{display:grid;grid-template-columns:1.5rem minmax(0,1fr);gap:8px;color:var(--mu)}
+.opt li>i{font:800 .85rem/1.55 var(--fh);font-style:normal;text-align:center;border-radius:6px;background:var(--code);color:var(--mu)}
+.opt li.on{color:var(--ink)}
+.opt li.on>i{background:var(--ok);color:var(--sf)}
+.cards{display:grid;gap:8px;margin-top:12px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px}
+.card .qh>b{font-size:.97rem}
+.card p{margin:4px 0 0;font-size:.92rem}
+.left{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.left li{display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:8px;background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:8px 12px;font-size:.93rem}
+.left li>i{font-style:normal;font-weight:800;color:var(--br)}
+.who{display:grid;gap:8px;margin-top:12px}
+.wb{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:12px;padding:9px 13px 11px;font-size:.92rem}
+.wb>b{display:block;font:800 1rem/1.35 var(--fh);color:var(--c)}
+.wb p{margin:4px 0 0}
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+@media (max-width:520px){.ops{grid-template-columns:minmax(0,1fr)}}
+.ops span{background:var(--code);border-radius:8px;padding:5px 9px;font-weight:600;font-size:.88rem}
+.wait{border:1.5px dashed var(--gr);border-radius:12px;padding:12px 14px;margin-top:12px;color:var(--mu);font-size:.93rem}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+/* added for #471: tiles by four, header mock, flow of the catalog, diffs, the composed cell, the checkmark, folded block */
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.tiles.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th.ic1{justify-content:center;font-size:15px;padding:6px 4px}
+.th.iw{flex-direction:column;justify-content:flex-start;gap:1px;padding:5px 3px;font-size:15px;line-height:1.2;text-align:center}
+.th.iw>em{font:500 10.5px/1.2 var(--fb);font-style:normal;color:var(--mu);overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.th.iw.on>em{color:var(--ac);font-weight:700}
+.flow{display:grid;margin-top:12px}
+.flow>.dn{margin:3px 0 1px}
+.fs{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 12px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--info));border-radius:10px;padding:8px 12px;font-size:.92rem}
+.fs>b{font:800 .8rem/1.5 var(--fh);color:var(--c,var(--info))}
+.fs small{display:block;color:var(--mu);font-size:.85rem;line-height:1.45}
+.fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fork .fs{grid-template-columns:minmax(0,1fr)}
+@media (max-width:560px){.fs,.fork{grid-template-columns:minmax(0,1fr)}}
+.diff{margin:10px 0 0;padding:7px 0;border-radius:8px;background:var(--code);font:12px/1.55 var(--fm);overflow-x:auto}
+.diff>span{display:block;padding:0 10px;white-space:pre;min-width:max-content}
+.diff>.f{color:var(--mu);font-weight:700;padding-top:2px}
+.diff>.f~.f{margin-top:6px}
+.diff>.a{background:var(--os);color:var(--ok)}
+.diff>.d{background:var(--bs);color:var(--bad)}
+.fx{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.92rem}
+.fx>dt{color:var(--mu);font:700 .8rem/1.75 var(--fh)}
+.fx>dd{margin:0}
+@media (max-width:520px){.fx{grid-template-columns:minmax(0,1fr)}.fx>dd{margin-bottom:4px}}
+.anat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:10px}
+@media (max-width:520px){.anat{grid-template-columns:minmax(0,1fr)}}
+.lks{display:flex;gap:8px}
+.lk{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;min-width:6.4rem;min-height:3.6rem;padding:4px 26px 4px 16px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.lk>i{position:absolute;left:6px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--ok)}
+.lk.late>i{background:var(--warn)}
+.lk>b{font:700 1.3rem/1.2 var(--fh)}
+.lk>small{font:11px/1.3 var(--fb);color:var(--mu)}
+.lk>small>em{font-style:normal;font-weight:700;color:var(--warn)}
+.lk>span{position:absolute;right:5px;top:4px;font-size:11px;line-height:1.35;text-align:center}
+.gk{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex:none;min-width:5.6em;min-height:2.7em;border:1px dashed var(--gr);border-radius:7px;padding:1px 8px;font-weight:700;color:var(--mu);background:var(--sf)}
+.gk.on{color:var(--ok)}
+.gk.new{background:var(--ws);color:var(--warn);border:1px solid transparent}
+.gk>small{font-size:10.5px;font-weight:600;line-height:1.1}
+details.more{margin-top:22px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px}
+details.more>summary{cursor:pointer;font:700 1rem/1.35 var(--fh)}
+details.more[open]>summary{margin-bottom:8px}
+/* added for #475: tiles by three, the ask panel mock, bars in the table, two columns, phone shots */
+.tiles.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:420px){.tiles.t3{grid-template-columns:minmax(0,1fr)}}
+.kinds{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ask{display:grid;gap:6px;margin-top:10px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 12px 12px;font:13px/1.45 var(--fb)}
+.ask .in{border:1px solid var(--gr);border-radius:8px;padding:6px 10px;background:var(--bg)}
+.ask q{quotes:"«" "»" "„" "“";font-weight:700}
+.it{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;padding:6px 9px;border:1px solid var(--ln);border-radius:8px;background:var(--sf)}
+.it>.to{color:var(--mu)}
+.it>.to b{color:var(--ink)}
+.it>.why{margin-left:auto;font:700 12px var(--fh);color:var(--warn)}
+.it.z{opacity:.5;border-style:dashed}
+.it.z>.why{color:var(--mu)}
+.it>.dot{flex:none;width:15px;text-align:center;color:var(--mu);font-weight:800}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:2px 2px 0}
+.sum>span{color:var(--mu);font-size:12.5px}
+.sum>.sv{margin-left:auto}
+.rule{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--os);font-size:.9rem}
+.rule>b{font:800 .95rem var(--fh);color:var(--ok)}
+.bar{display:block;height:6px;margin-top:3px;border-radius:3px;background:var(--code);overflow:hidden;min-width:3.5em}
+.bar>i{display:block;height:100%;width:var(--p);background:var(--c,var(--ok))}
+.mt td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt tr.grp td{background:var(--code);color:var(--mu);font:800 .8rem/1.5 var(--fh);padding-block:4px}
+.mt tr.pick td{background:var(--os)}
+.mt tr.pick td:first-child{color:var(--ok)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+@media (max-width:640px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h3{margin:0}
+.two .kept,.two .nc{margin-top:8px}
+.shot.ph img{max-width:min(100%,390px)}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · деплой · T493 · 24.12.2026</span>
+<h1>До деплою готові. Лишились три твої кроки</h1>
+<p class="sub">Перевірка перед push: git, сервери очима гостя, твої відповіді, залежності й повтор репетиції на копіях баз від 23.12. На GitHub і сервери нічого не пішло.</p>
+<nav class="scroll"><a href="#verdict">Вердикт</a><a href="#push">Чому не просто push</a><a href="#steps">Кроки</a><a href="#check">Що перевірено</a><a href="#finds">Знахідки</a><a href="#after">Після деплою</a><a href="#back">Відкат</a></nav>
+
+<div class="vc" id="verdict">
+<b>Блокерів нема, нових сесій до деплою не треба</b>
+<p>Код сайтів той самий, на якому репетиція була зелена 23.12: відтоді змінився лише <code>bin/backup</code>. Сьогодні пройшла її ще раз — уже на копіях баз від 23.12, яких вона досі не бачила: зелена, червоних кроків 0.</p>
+<p>Але «просто push» замало: спершу копія баз, і звичайний <code>git push</code> везе лише python — ods їде окремою командою.</p>
+<span class="eye">Від тебе: <code>bin/backup</code> → слово на push python → слово на push ods</span>
+</div>
+<ul class="tiles t4">
+<li class="tile k-ok"><b>0</b><span>червоних кроків у репетиції: старий код → push → новий → відкат → знову новий; 27 хв на завантаженому ноутбуці</span></li>
+<li class="tile k-ok"><b>1318</b><span>запитів до нового коду чотирма ролями на базах 23.12, жодної відповіді 5xx</span></li>
+<li class="tile k-ok"><b>121 із 121</b><span>смоуків обох сайтів зелені на Python 3.12</span></li>
+<li class="tile k-info"><b>0</b><span>нових пакетів, ключів і скриптів для сервера: усе їде самим кодом</span></li>
+</ul>
+
+<h2 id="push">Чому не просто push</h2>
+<p class="sub">Що куди їде. Хук перед push сам збирає сторінки сайту й кладе їх на GitHub — руками нічого збирати не треба.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Команда</th><th>Що станеться</th><th></th></tr></thead>
+<tbody>
+<tr><td data-l="Команда"><code>git push</code> на гілці <code>main</code></td><td data-l="Що станеться">поїде <b>лише python</b> — усе, що назбиралось із 17.12, близько 170 комітів; ods лишиться на старому коді</td><td data-l=""><span class="chip info">пів діла</span></td></tr>
+<tr><td data-l="Команда"><code>git push origin main:ods</code></td><td data-l="Що станеться">поїде ods — близько 130 комітів, із 21.12</td><td data-l=""><span class="chip ok">так</span></td></tr>
+<tr><td data-l="Команда"><code>deploy.py push python --go</code>, потім <code>… push ods --go</code></td><td data-l="Що станеться">ті самі два push, але помічник ще й чекає на сервер і каже «✅ сервер на …, API відповідає» — або що робити, якщо не доїхало</td><td data-l=""><span class="chip ok">раджу</span></td></tr>
+<tr><td data-l="Команда"><code>git push origin ods</code> чи <code>ods:main</code></td><td data-l="Що станеться">локальна гілка <code>ods</code> застигла на 5 грудня. GitHub такий push відхилить; з <code>-f</code> сайт поїхав би назад</td><td data-l=""><span class="chip fix">не робити</span></td></tr>
+<tr><td data-l="Команда">будь-який push без <code>bin/backup</code></td><td data-l="Що станеться">код відкочується однією командою, а дані — лише з копії. Остання копія — 23.12 06:27</td><td data-l=""><span class="chip fix">не робити</span></td></tr>
+</tbody></table></div>
+
+<h2 id="steps">Кроки</h2>
+<p class="sub">Копія й два push із поглядом — ≈ 20 хвилин твого часу; дані після деплою — окремо. Повністю, з усім, що має надрукувати, — <code>deploy.md</code> тікета T482; тут — із поправками сьогоднішньої перевірки.</p>
+<div class="flow">
+<div class="fs" style="--c:var(--ac)"><b>1 · копія · ти</b><div><code>bin/backup</code><small>зі свого термінала, 1–2 хв, пароль ключа й sudo. Має надрукувати «python-labs: 47 collections…», «ods-labs: 34 collections…»</small></div></div>
+<div class="dn">↓</div>
+<div class="fs"><b>за бажанням · я</b><div>Репетиція ще раз, на копії з кроку 1<small>15–25 хв, одна команда. Сьогоднішня вже зелена на копії 23.12; свіжа додасть лише останню добу даних</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ac)"><b>2 · python · за словом</b><div><code>python3 .dev/.drafts/T482/deploy.py push python --go</code><small>сайт мовчить 10–15 с; за 1–3 хв — «✅ python: сервер на …». Тоді відкрити <code>/table</code>: до 12 наявних видів стануть 9 нових, папка «Кінець семестру»; <code>/deadlines</code> лаба 3; <code>/defenses</code>; ✨</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ac)"><b>3 · ods · за словом</b><div><code>python3 .dev/.drafts/T482/deploy.py push ods --go</code><small>відкрити «Вхідні» — зарахуються 18 рядків із 19; «Звід» — чотири нові види; <code>/labs</code> у приватному вікні. До цього push «Звід» на ods не відкривати</small></div></div>
+<div class="dn">↓</div>
+<div class="fs" style="--c:var(--ok)"><b>після · за словом</b><div>Дані: звіти лаб 1–2, теги опитувань, скани й перевірки, зрізи лаб 3–4; ods — строки й захисти<small>кожен запис на сервер — окреме слово; список нижче</small></div></div>
+</div>
+
+<h2 id="check">Що перевірено сьогодні</h2>
+<div class="two">
+<div>
+<h3>Перевірено</h3>
+<ul class="kept">
+<li><div>git</div><b>чисто</b><span>дерево без незакомічених змін; на GitHub ніхто не пушив повз нас: <code>main</code> = <code>45415032</code>, <code>ods</code> = <code>dfbdb17d</code> — саме з них помічник зробить відкат</span></li>
+<li><div>сервери очима гостя</div><b>живі</b><span>обидва відповідають, сторінки — своєї гілки, API старий: python на коді 17.12, ods — 21.12</span></li>
+<li><div>код після зеленої репетиції 23.12</div><b>той самий</b><span>із того, що їде на сервер, не змінилось нічого; решта — документи й <code>bin/backup</code></span></li>
+<li><div>репетиція на копіях 23.12</div><b>0 червоних</b><span>справжній хук, справжній скрипт сервера, Python 3.12; старий код → push → новий → відкат → <code>back.js</code> → знову новий → <code>forth.js</code>; коміт, що не стартує, піднімає <code>deploy.py back</code></span></li>
+<li><div>усі <code>GET</code> нового коду</div><b>0 × 5xx</b><span>python 780 запитів, ods 538; старі маршрути відповідають як до деплою</span></li>
+<li><div>браузер</div><b>0 помилок</b><span>41 сторінка python і 36 ods — викладач, студент і гість на справжніх даних</span></li>
+<li><div>смоуки на 3.12</div><b>121 із 121</b><span>python 73 із 73 (2493 перевірки), ods 48 із 48 (1381)</span></li>
+<li><div>пакети й налаштування</div><b>нічого нового</b><span><code>pyproject</code> і <code>uv.lock</code> обох сайтів не мінялись; нові налаштування мають типові значення; <code>data/</code> не мінялась — імпорту каталогу нема</span></li>
+<li><div>каталог колонок</div><b>0 порушень</b><span>python 72 колонки, ods 54</span></li>
+<li><div>помічник проти справжнього GitHub</div><b>сухо</b><span><code>deploy.py push</code> без <code>--go</code>: показав <code>git push origin main main:ods</code>, нічого не надіслав</span></li>
+<li><div>твої відповіді</div><b>нема</b><span>T490 порожній, на сторінці питань жодного кліку — діють «раджу»: деплой після захистів 23.12, рядки ods зараховуються самі, сайти по одному</span></li>
+</ul>
+</div>
+<div>
+<h3>Чого не видно з ноутбука</h3>
+<ul class="nc">
+<li><b>Сам сервер</b> — диск, пам’ять, таймер деплою: на vv3 не заходила. Якщо таймер стоїть, помічник за 7 хвилин скаже, що робити.</li>
+<li><b>Дані після 23.12 06:27</b> — їх покаже лише свіжа копія.</li>
+<li><b>Ключ моделі на сервері python</b> — є він — ✨ запрацює одразу; нема — «ШІ ще не підключено», решта працює.</li>
+<li><b>Telegram і вхід через Google</b> на новому коді — в репетиції ключів нема; погляд після push.</li>
+<li><b>Сервери токеном агента</b> — не читала навмисно: на старому коді такий запит сам створює види «Зводу» (знахідка 1).</li>
+</ul>
+</div>
+</div>
+
+<h2 id="finds">Знахідки</h2>
+<p class="sub">Жодна не блокує деплой; дві уточнюють <code>deploy.md</code>.</p>
+<div class="cards">
+<div class="card"><div class="qh"><b>1 · На сервері python уже є 12 видів «Зводу»</b><span class="chip ok">робити нічого</span></div>
+<dl class="fx"><dt>що видно</dt><dd>у копії 23.12 — «Усе», «Старт», «Лаба 1–5», «Дедлайн 1–5», створені 21.12 о 03:36. У <code>deploy.md</code> стоїть «на сервері не було жодного»</dd><dt>чому</dt><dd>того дня сесія читала сервер токеном агента (<code>GET /api/table</code>), а старий код на такий запит сам сіє види</dd><dt>доказ</dt><dd>усі 12 слово в слово збігаються з тим, що посіяв би новий код; жоден не відкривали й не правили. Репетиція на цій копії: видів 12 → 21, вкладок 13 — як і мало бути</dd></dl></div>
+<div class="card"><div class="qh"><b>2 · ods: «Звід» до push не відкривати</b><span class="chip info">до кроку 3</span></div>
+<dl class="fx"><dt>що видно</dt><dd>виду «ODS: здачі й відео» на сервері станом на 23.12 06:27 нема: видів 8, як і 21.12</dd><dt>що це дає</dt><dd>ручний крок із <code>deploy.md</code> (перетягнути вид, сховати «ПІБ», додати чотири колонки) не потрібен — новий код створить вид одразу правильним</dd><dt>умова</dt><dd>якщо до push відкрити «Звід» на ods, вид створить старий код, без чотирьох колонок — тоді ті десять кліків повертаються</dd></dl></div>
+<div class="card"><div class="qh"><b>3 · Копії баз понад добу</b><span class="chip fix">твій крок</span></div>
+<dl class="fx"><dt>що видно</dt><dd>остання — 23.12 06:27; помічник просить свіжішу за 12 годин</dd><dt>чому важить</dt><dd>це єдина дорога назад для даних: ods при старті сам проставляє першу здачу 132 карткам і зараховує рядки відповідей</dd></dl></div>
+<div class="card"><div class="qh"><b>4 · Помічник казав «код змінився: повтори репетицію»</b><span class="chip ok">знято</span></div>
+<dl class="fx"><dt>чому</dt><dd>після зеленого прогону 23.12 виправлено <code>bin/backup</code> — помічник рахує всю теку <code>bin</code></dd><dt>зроблено</dt><dd>повтор на теперішньому <code>main</code>; документи після нього помічник кодом не вважає</dd></dl></div>
+</div>
+
+<h2 id="after">Після деплою — дані</h2>
+<p class="sub">Без цього частина колонок нового «Зводу» порожня. Нічого з цього не робиться само; порядок і очікувані числа — звіт T484, розділ 9.</p>
+<div class="scroll"><table class="mt stack">
+<thead><tr><th>Що</th><th>Навіщо</th><th>Хто</th></tr></thead>
+<tbody>
+<tr><td data-l="Що">python · звіти агента лаб 1–2 → на сервер</td><td data-l="Навіщо">інакше «Дедлайн 1», «Дедлайн 2» — «чекає звіту»</td><td data-l="Хто">я, за словом</td></tr>
+<tr><td data-l="Що">python · теги <code>lab1</code>, <code>lab2</code> на двох опитуваннях</td><td data-l="Навіщо">колонка «Каже сам»</td><td data-l="Хто">ти на сторінці опитувань</td></tr>
+<tr><td data-l="Що">python · свіжі скани, перевірки, вердикти моделі → на сервер</td><td data-l="Навіщо">вид «Перевірки», «Збіг», «🧠 Модель»</td><td data-l="Хто">я, за словом</td></tr>
+<tr><td data-l="Що">python · <code>bin/repos cut 3</code>, <code>cut 4</code></td><td data-l="Навіщо">зріз бере строк із сервера, а нове правило строку приїде щойно з деплоєм</td><td data-l="Хто">я, за словом</td></tr>
+<tr><td data-l="Що">ods · строки лаб 1–5</td><td data-l="Навіщо">«Днів пізно», «Вклався», «Борги»</td><td data-l="Хто">дати — від тебе</td></tr>
+<tr><td data-l="Що">ods · захисти із Zoom</td><td data-l="Навіщо">«Прийнято», «Шлях», 💯</td><td data-l="Хто">список — від тебе</td></tr>
+</tbody></table></div>
+
+<h2 id="back">Відкат</h2>
+<p class="sub">Зіграно в репетиції сьогодні. Повертається лише код.</p>
+<ol class="clk">
+<li><i>1</i><div><b><code>python3 .dev/.drafts/T482/deploy.py back python --go</code></b><span class="lg">код, на якому сайт стояв до push, новим комітом — хвилини дві; для ods — <code>back ods</code></span></div></li>
+<li><i>2</i><div><b>Для ods — ще <code>sudo sh data.sh ods-labs back GO=1</code> на сервері</b><span class="lg">інакше «Моя лаба» частини студентів на старому коді не відкриється; команди — <code>deploy.md</code>, «Відкат»</span></div></li>
+</ol>
+<p class="foot">Джерела — <code>.dev/platform/.t/T493--deploy-ready/report.md</code>; кроки — <code>.dev/platform/.t/T482--deploy-rehearsal-2/deploy.md</code>; питання — T490.</p>
+</div>
+</body>
+</html>
