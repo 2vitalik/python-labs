@@ -43,7 +43,7 @@ tree=$(GIT_INDEX_FILE=$tmp/index git write-tree)
 commit=$(git commit-tree "$tree" -m "$sha")
 
 say "commit ${commit:0:7} (tree ${tree:0:7}) = dist of ${sha:0:7}"
-git show --stat --format='%h %s · parents: [%p]' "$commit"
+git --no-pager show --stat --format='%h %s · parents: [%p]' "$commit"  # in a terminal the pager would hold the push till `q`
 
 git push -f origin "$commit:refs/heads/$branch"
 say "origin/$branch ← ${commit:0:7}"
