@@ -52,7 +52,7 @@ function flip(c, f) {
                 :aria-expanded="open" aria-label="Підсумки колонок" @click="flipSee('sums')"><IconChevron :dir="open ? 'down' : 'right'" :size="10" /></button>
         {{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
       <td v-else :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
-        <div class="flow" :class="{ shut: !open }">
+        <div class="flow" :class="{ shut: !open, signs: !laid[c.key].some((f) => f.word) }">
           <template v-for="f in laid[c.key]" :key="f.id">
             <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></button>
             <span v-else class="sum" :title="f.title"><span v-if="f.text" class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></span>
@@ -73,10 +73,10 @@ thead tr.facets > * { padding: .15rem .1rem .2rem; font-size: .75rem; color: var
 .fold:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
 /* the signs stand one under another and widen no column (`.flow`, TableGrid.vue). Where the whole table still fits with two
    of them in a line the box is marked roomy (tableFit.js) and they stand so: four signs in a column cost a row of students.
-   Folded, the line keeps its chips unseen — the columns stay as wide, nothing moves sideways */
+   Words keep the flow — in a grid each would take a line. Folded, the line keeps its chips unseen: the columns stay as wide */
 .flow { justify-content: center; gap: .05rem; }
-[data-roomy] tr.facets .flow { display: grid; grid-template-columns: repeat(2, max-content); width: auto; min-width: 0; }
-[data-roomy] .flow > :is(.word, .less, .word + .more) { grid-column: 1 / -1; justify-self: center; }
+[data-roomy] tr.facets .flow.signs { display: grid; grid-template-columns: repeat(2, max-content); width: auto; min-width: 0; }
+[data-roomy] .flow.signs > .less { grid-column: 1 / -1; justify-self: center; }
 tr.facets .flow.shut { height: 0; overflow: hidden; visibility: hidden; }
 .chip { padding: 0 .15rem; border: 1px solid transparent; border-radius: .35rem; background: none; color: var(--bs-body-color); line-height: 1.2; }
 .chip:hover { background: var(--bs-tertiary-bg); border-color: var(--bs-border-color); }
