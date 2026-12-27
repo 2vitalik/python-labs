@@ -70,7 +70,10 @@ function took(e, root, q, seeking) {
   }
   if (e.shiftKey) return false
   if (field && e.key === 'Enter' && seeking) {
-    rowsOf(root)[0]?.click()
+    const rows = rowsOf(root), word = q.value.trim().toLowerCase()
+    const named = rows.find((r) => r.textContent.toLowerCase().includes(word))  // a view named so, before one that only tells of it
+    const row = named || rows[0]
+    row?.click()
     return true
   }
   return walk(root, el, e.key)
