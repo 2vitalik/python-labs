@@ -6,7 +6,7 @@ from collections import Counter
 import cardstore
 from course import LABS
 from siteapi import call
-from sitefields import FIELDS, view
+from sitefields import FIELDS, slug, view
 
 EMPTY = (None, "", [])
 
@@ -41,15 +41,15 @@ def stale(now: dict, f) -> bool:
 
 def push(to: str, dry: bool) -> None:
     led, table = json.loads(cardstore.LEDGER.read_text()), call(to, "GET", "/table")
-    site, views = {f["key"]: f for f in table["fields"]}, {v["title"] for v in table["views"]}
+    site, views = {f["key"]: f for f in table["fields"]}, {v["slug"] for v in table["views"]}
     make, fix = [f for f in FIELDS if f.key not in site], [f for f in FIELDS if f.key in site and stale(site[f.key], f)]
     todo, n, lost = plan(led, table)
-    looks = [v for v in map(view, LABS) if v["title"] not in views]  # one that is there is the teacher's: its look is not sent again
+    looks = [n for n in LABS if slug(n) not in views]  # a view that is there is the teacher's, renamed or not: not sent again
     print(f"{to}: карток у зведенні {len(led['rows'])} (копія {led['src'].get('copy')}), студентів на сайті {len(table['rows'])}, сайт не знає: {len(lost)}")
     print(f"поля: створити {len(make)} з {len(FIELDS)}, оновити опис чи варіанти {len(fix)}" + (f" — {', '.join(f.key for f in make + fix)}" if make or fix else ""))
     for f in FIELDS:
         print(f"  {f.key:15} {f.type:7} нових {n[f.key, 'new']:3} · змінити {n[f.key, 'change']:3} · стерти {n[f.key, 'clear']:3} · без змін {n[f.key, 'same']:3}  {f.emoji} {f.title}")
-    print(f"значень записати: {len(todo)} · види: " + (", ".join(f"«{v['title']}» — створити" for v in looks) or "обидва вже є, не чіпаю"))
+    print(f"значень записати: {len(todo)} · види: " + (", ".join(f"«{view(n)['title']}» — створити" for n in looks) or "обидва вже є, не чіпаю"))
     if dry:
         return print("сухо — на сайт нічого не надіслано")
     for f in make:  # under its key first: the site makes a key of the first title; then the title people read
@@ -62,6 +62,7 @@ def push(to: str, dry: bool) -> None:
         call(to, "PUT", f"/students/{nick}/fields/{key}", {"value": value, "lab": lab})
         if i % 200 == 0:
             print(f"  … {i} з {len(todo)}")
-    for v in looks:
-        call(to, "POST", "/views", v)
+    for n in looks:
+        if (made := call(to, "POST", "/views", view(n)))["slug"] != slug(n):
+            print(f"⚠️ сайт дав виду адресу «{made['slug']}», а не «{slug(n)}»: наступний запис створить його ще раз")
     print(f"надіслано: полів нових {len(make)}, оновлених {len(fix)}, значень {len(todo)}, видів {len(looks)}")

@@ -8,7 +8,7 @@ from course import LABS, PLANS
 SIGN = {"ok": "✅", "late": "🐢", "no": "❌", "look": "❓", "wait": "⏳"}
 LEVEL = {"": "нема", "demo": "🟣", "async": "🔵", "online": "🟢"}
 BY = {"fact": "факт", "rules": "правила", "review": "звіт агента"}
-STEPS = ((1, "≤1"), (2, "≤2"), (7, "≤7"), (10 ** 6, ">7"))  # days late
+STEPS = ((1, "1 день"), (2, "2"), (7, "3–7"), (10 ** 6, ">7"))  # days late
 
 
 def step(days: int) -> str:
