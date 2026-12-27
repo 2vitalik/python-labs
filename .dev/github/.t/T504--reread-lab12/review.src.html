@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перечитування лаб 1–2 #504 рев’ю</title>
+<meta name="claude:search" content="Звіт для викладача про перечитування звітів агента по коду лабораторних 1–2 курсу python: 42 пари «студент × лаба», де код був новіший за звіт. Угорі — вердикт і звірка таблиць «Дедлайн 1» і «Дедлайн 2»: було → стало. Далі — кроки роботи, одинадцять нових «так» із поясненням сумніву, перевірки та їхні межі, особливі випадки. Наприкінці — картки трьох рішень за викладачем: що вирішити, що раджу і що буде, якщо мовчати.">
+<style>
+/* style of the review series (as in «Звіти лаб 3–4 #501 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--info:light-dark(#2d5aa6,#8fb3f0);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+/* chart fills: g1 так · g2 ні · g4 пограничні, пізніше · g5 neutral counts · g0 the rest; every part also carries its number */
+--g1:light-dark(#1d7448,#45b58a);--t1:light-dark(#fff,#101418);--g2:light-dark(#e2695f,#c4433c);--t2:light-dark(#1c0f0e,#fff);--g4:light-dark(#7a5cc0,#8f78dc);--t4:light-dark(#fff,#101418);--g0:light-dark(#ddd7ce,#4b535c);--t0:light-dark(#1c2024,#e8e6e3);--g5:light-dark(#8b929b,#7d858f)}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1rem;margin:0 0 2px}
+p{margin:0 0 10px;max-width:76ch}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+
+/* verdict */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c,var(--ok));border-radius:12px;padding:12px 16px 13px;margin-top:14px}
+.vc>b{display:block;font:800 clamp(1.2rem,4.2vw,1.6rem)/1.2 var(--fh);color:var(--c,var(--ok));text-wrap:balance}
+.vc p{margin:6px 0 0;font-size:1rem}
+.vc.w{--c:var(--warn);background:var(--ws)}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:first-child{grid-column:1/-1}}
+.tile{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--info));border-radius:12px;padding:8px 11px 10px}
+.tile b{display:flex;align-items:center;min-height:2.5rem;font:800 clamp(1.7rem,5vw,2.3rem)/1.1 var(--fh);color:var(--c,var(--info));white-space:nowrap}
+.tile>span{display:block;color:var(--mu);font-size:.87rem;line-height:1.35;margin-top:2px}
+.k-ok{--c:var(--ok)}
+.k-late{--c:light-dark(#7a5cc0,#a793ea)}
+.k-same{--c:var(--mu)}
+.no{width:1.9rem;height:1.9rem;border-radius:50%;background:var(--br);color:var(--sf);font:800 .95rem/1.9rem var(--fh);text-align:center;font-style:normal}
+
+/* tables: a narrow screen scrolls the block, not the page; the shade at an edge says there is more */
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;margin-top:12px;background:linear-gradient(90deg,var(--sf) 40%,transparent) 0 0/44px 100% no-repeat local,linear-gradient(270deg,var(--sf) 40%,transparent) 100% 0/44px 100% no-repeat local,linear-gradient(90deg,var(--gr),transparent) 0 0/16px 100% no-repeat,linear-gradient(270deg,var(--gr),transparent) 100% 0/16px 100% no-repeat,var(--sf)}
+table{width:100%;min-width:var(--tw,460px);border-collapse:collapse;font-size:.93rem;line-height:1.45}
+th,td{padding:8px 12px;text-align:left;vertical-align:top}
+tr+tr>*,tbody>tr:first-child>*{border-top:1px solid var(--ln)}
+thead th{font:700 .85rem/1.4 var(--fh);color:var(--mu);white-space:nowrap}
+tbody th{font:700 .95rem/1.45 var(--fh)}
+.num :is(th,td):not(:first-child){text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+td s{text-decoration:none;color:var(--mu)}
+td b{font:800 1.12rem/1.3 var(--fh)}
+td .up{color:var(--ok)}
+.flat{color:var(--mu)}
+tr.sum>*{border-top:2px solid var(--gr);font-weight:700}
+
+/* the chain of steps */
+.flow{list-style:none;margin:10px 0 0;padding:0}
+.flow>li{position:relative;display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;gap:0 13px;align-items:center;padding:0 0 16px}
+.flow>li:not(:last-child)::before{content:"";position:absolute;left:calc(.95rem - 1px);top:1.9rem;bottom:0;border-left:2px solid var(--br)}
+.flow>li>.no{align-self:start}
+.flow b.t{display:block;font:700 1.02rem/1.9rem var(--fh)}
+.flow small{display:block;font-size:.9rem;line-height:1.45;color:var(--mu)}
+.flow strong{font:800 1.5rem/1.1 var(--fh);color:var(--info);text-align:right;white-space:nowrap}
+.flow strong small{font:600 .82rem/1.3 var(--fb)}
+.flow>li.g .no{background:var(--ok)}
+.flow>li.g strong{color:var(--ok)}
+
+/* charts */
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 16px 15px;margin-top:12px}
+.fig>h3+p{margin:0}
+.seg{display:flex;height:26px;margin:3px 0}
+.seg>span{flex:none;width:var(--p);background:var(--g0) padding-box;color:var(--t0);border-right:2px solid transparent;border-radius:5px;font:700 13px/26px var(--fb);text-align:center;white-space:nowrap;overflow:hidden}
+.y{background-color:var(--g1)!important;color:var(--t1)!important}.n{background-color:var(--g2)!important;color:var(--t2)!important}.a{background-color:var(--g4)!important;color:var(--t4)!important}.s{background-color:var(--g5)!important}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;list-style:none;margin:5px 0 2px;padding:0;font-size:.88rem;color:var(--mu)}
+.key li{display:flex;align-items:center;gap:6px}
+.key u{flex:none;width:12px;height:12px;border-radius:3px;background:var(--g0)}
+.key b{color:var(--ink);white-space:nowrap}
+.pair{margin-top:14px}
+.pair+.pair{padding-top:12px;border-top:1px solid var(--ln)}
+.pair>b{display:block;font:700 .97rem/1.35 var(--fh)}
+.pair>b small{font:600 .85rem/1 var(--fb);color:var(--mu)}
+.l2{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 10px;align-items:center;font-size:.88rem;color:var(--mu)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+@media (min-width:701px){.two>.pair+.pair{padding-top:0;border-top:0}}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+/* days: min — median — max; the axis is 60 days */
+.rng{position:relative;height:46px;margin:2px 0 4px}
+.rng>*{position:absolute}
+.rng u{top:0;bottom:0;border-left:1px solid var(--ln)}
+.rng s{top:32px;height:2px;margin-top:-1px;background:var(--g4)}
+.rng em{top:22px;height:20px;width:3px;margin-left:-1.5px;background:var(--g4)}
+.rng em b{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font:800 .95rem/1.4 var(--fh)}
+.five{display:flex;flex-wrap:wrap;gap:2px clamp(12px,3.4vw,28px);list-style:none;margin:0;padding:0;font-size:.86rem;line-height:1.35;color:var(--mu)}
+.five b{display:block;color:var(--ink);font-size:.95rem}
+.scale{position:relative;height:1.4em;margin-top:8px;border-top:1px solid var(--gr);font-size:.82rem;color:var(--mu)}
+.scale span{position:absolute;top:2px;transform:translateX(-50%)}
+.scale span:first-child{transform:none}
+/* rows with a bar and its number */
+.hb{display:grid;align-content:start;grid-template-columns:minmax(0,11.6em) minmax(0,1fr);gap:5px 10px;align-items:center;margin-top:7px;font-size:.88rem;line-height:1.3;color:var(--mu)}
+.hb.long{grid-template-columns:minmax(0,18.5em) minmax(0,1fr)}
+@media (max-width:560px){.hb,.hb.long{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.hb>div{display:flex;align-items:center;gap:7px}
+.hb i{flex:none;height:15px;width:calc(var(--w)*(100% - 2.2em));border-radius:0 4px 4px 0}
+.hb b{color:var(--ink)}
+.src{color:var(--mu);font-size:.88rem;margin:12px 0 0}
+
+/* cards */
+.cards{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards>.wide{grid-column:1/-1}
+@media (max-width:700px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--c);border-radius:12px;padding:11px 15px 13px;font-size:.93rem;line-height:1.5;--c:var(--ok)}
+.card.w{--c:var(--warn)}
+.card.i{--c:var(--info)}
+.card>small{display:block;font:600 .85rem/1.4 var(--fb);color:var(--mu)}
+.card>h3{line-height:1.35}
+.card>strong{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .45rem;font:800 1.5rem/1.35 var(--fh);color:var(--c)}
+.card>strong small{font:600 .92rem/1.3 var(--fb);color:var(--mu)}
+.card p{margin:3px 0 0}
+.card.hot{background:var(--as);border:2px solid var(--ac);border-left-width:7px;--c:var(--ac);padding:13px 16px 15px}
+.card.hot h3{font-size:1.1rem}
+.cmd{display:block;font:600 .88rem/1.5 var(--fm);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 11px;margin-top:8px;overflow-wrap:anywhere}
+.nc{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px;font-size:.93rem;line-height:1.5}
+.nc li{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:7px 12px}
+
+/* decisions */
+.dec{background:var(--as);border:2px solid var(--ac);border-radius:16px;padding:14px 16px 16px;margin-top:12px}
+.dec ol{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.dec li{display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:0 12px;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px 14px 12px;font-size:.94rem;line-height:1.5}
+.dec .no{background:var(--ac)}
+.dec b.t{display:block;font:700 1.05rem/1.9rem var(--fh)}
+.fx{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:6px 12px;margin:2px 0 0}
+.fx>dt{font:700 .88rem/1.6 var(--fh);color:var(--mu)}
+.fx>dd{margin:0}
+.fx>dt.r{color:var(--ok)}
+@media (max-width:560px){.fx{grid-template-columns:minmax(0,1fr);gap:0}.fx>dd{margin-bottom:8px}}
+.foot{margin:44px 0 0;max-width:none;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · звіти агента по коду · T504 · 27.12.2026</span>
+<h1>Перечитування лаб 1–2 #504 рев’ю</h1>
+
+<div class="vc">
+<b>Усі 42 пари перечитано, перевірено й записано на сервер — на сайті змінились рівно ці 42 клітинки</b>
+<p>Пара — це студент × лаба, де код був новіший за звіт агента. <a href="#decide">Три рішення за тобою</a>, перше — про <a href="#p11">№ 11</a>.</p>
+</div>
+<ul class="tiles">
+<li class="tile"><b>42</b><span>пари перечитано й записано, 33 студенти</span></li>
+<li class="tile k-ok"><b>11</b><span>стали «так»</span></li>
+<li class="tile k-late"><b>5</b><span>«ні» → «пограничне · значно пізніше»</span></li>
+<li class="tile k-late"><b>14</b><span>«частково» / «майже» → «значно пізніше»</span></li>
+<li class="tile k-same"><b>12</b><span>відповідь та сама: 4 досі частково, у 8 — та сама дата доробки</span></li>
+</ul>
+<div class="tw" tabindex="0" role="region" aria-label="Дедлайн 1 і Дедлайн 2: було і стало">
+<table class="num">
+<thead><tr><th>було → стало</th><th>так</th><th>ні</th><th>пограничні</th><th>чекає</th><th>🆕</th></tr></thead>
+<tbody>
+<tr><th>Дедлайн 1</th><td><s>64 →</s> <b class="up">70</b></td><td class="flat">15</td><td><s>31 →</s> <b>25</b></td><td class="flat">0</td><td><s>15 →</s> <b>7</b></td></tr>
+<tr><th>Дедлайн 2</th><td><s>49 →</s> <b class="up">54</b></td><td><s>25 →</s> <b>20</b></td><td class="flat">36</td><td class="flat">0</td><td><s>27 →</s> <b>17</b></td></tr>
+</tbody>
+</table>
+</div>
+<p class="src">Сіре число без стрілки не змінилось. 🆕 — прапорець <code>fresh</code>: код новіший за звіт.</p>
+
+<h2 id="done">Що зроблено</h2>
+<ol class="flow">
+<li><i class="no">1</i><div><b class="t">Список із сервера</b><small>Пари з прапорцем 🆕 у <code>/table</code>, лише читання. Локальні звіти й клони збігались із сервером у всіх.</small></div><strong>42<small>пари: 15 + 27,<br>33 студенти</small></strong></li>
+<li><i class="no">2</i><div><b class="t">Перше коло</b><small>30 — зріз той самий, є нові коміти; 2 — зріз змінився; 4 — попередній звіт бачив лабу зробленою після строку, але не шукав перший коміт доробки.</small></div><strong>36<small>пар</small></strong></li>
+<li><i class="no">3</i><div><b class="t">Друге коло</b><small>Коміт доробки тут уже був відомий, і рецепт T384 каже таких не чіпати. Але правило межі могло підняти й їхній зріз — і в двох підняло до «так».</small></div><strong>6<small>пар</small></strong></li>
+<li><i class="no">4</i><div><b class="t">Рецензенти Opus</b><small>На вході — попередній звіт, оцінка зрізу переноситься. Головне питання: що на HEAD і який перший коміт, де зроблено всі шість обов’язкових.</small></div><strong>1<small>рецензент на пару,<br>до 20 разом</small></strong></li>
+<li><i class="no">5</i><div><b class="t">Межа — на користь студента</b><small>Пункт є й працює, але бракує форми чи текст лаби читається двояко → <code>done</code> з позначкою про сумнів. Явна відсутність лишається <code>partial</code> або <code>none</code>.</small></div><strong>29<small>пар із сумнівом,<br>43 пункти</small></strong></li>
+<li><i class="no">6</i><div><b class="t">Перевірка</b><small>Скрипти, другий читач наосліп і очі головної сесії — <a href="#how">таблицею нижче</a>.</small></div><strong>27 із 27<small>думки збіглись</small></strong></li>
+<li class="g"><i class="no">7</i><div><b class="t">Запис на сервер</b><small>Лише ці пари, двома заходами: 36 і 6. Лаби 3–4 і решта пар лаб 1–2 не чіпались.</small></div><strong>42<small>записано</small></strong></li>
+<li class="g"><i class="no">8</i><div><b class="t">Звірка до й після</b><small>220 клітинок лаб 1–2: змінились рівно записані пари, кожна — так, як очікувалось.</small></div><strong>0<small>інших відповідей<br>змінилось</small></strong></li>
+</ol>
+
+<h2 id="site">Що змінилось на сайті</h2>
+<div class="fig">
+<h3>Куди перейшли 42 пари</h3>
+<p class="sub">Лаби 1 і 2 разом.</p>
+<div class="hb long">
+<span>майже / частково / значно пізніше → <b>так</b></span><div><i class="y" style="--w:calc(11/11)"></i><b>11</b></div>
+<span>ні → значно пізніше</span><div><i class="a" style="--w:calc(5/11)"></i><b>5</b></div>
+<span>частково → значно пізніше</span><div><i class="a" style="--w:calc(10/11)"></i><b>10</b></div>
+<span>майже: один пункт → значно пізніше</span><div><i class="a" style="--w:calc(4/11)"></i><b>4</b></div>
+<span>частково → частково</span><div><i class="s" style="--w:calc(4/11)"></i><b>4</b></div>
+<span>дата доробки та сама</span><div><i class="s" style="--w:calc(8/11)"></i><b>8</b></div>
+</div>
+</div>
+<div class="tw" tabindex="0" role="region" aria-label="Переходи по лабах">
+<table class="num" style="--tw:330px">
+<thead><tr><th>було → стало</th><th>лаба 1</th><th>лаба 2</th></tr></thead>
+<tbody>
+<tr><td>майже / частково / значно пізніше → <strong>так</strong></td><td>6</td><td>5</td></tr>
+<tr><td>ні · нічого нового → пограничне · значно пізніше</td><td class="flat">—</td><td>5</td></tr>
+<tr><td>частково → значно пізніше</td><td>2</td><td>8</td></tr>
+<tr><td>майже: один пункт → значно пізніше</td><td>2</td><td>2</td></tr>
+<tr><td>частково → частково</td><td>1</td><td>3</td></tr>
+<tr><td>дата доробки та сама: «до доби», «день–три», «значно пізніше»</td><td>4</td><td>4</td></tr>
+<tr class="sum"><td>разом</td><td>15</td><td>27</td></tr>
+</tbody>
+</table>
+</div>
+<div class="fig">
+<h3>«Вклався в строк?» — відповідь сайту</h3>
+<div class="two">
+<div class="pair"><b>Дедлайн 1</b><div class="l2">
+<span>було</span><div class="seg" role="img" aria-label="Дедлайн 1, було: так 64, ні 15, пограничні 31"><span class="y" style="--p:calc(64/110*100%)">64</span><span class="n" style="--p:calc(15/110*100%)">15</span><span class="a" style="--p:calc(31/110*100%)">31</span></div>
+<span>стало</span><div class="seg" role="img" aria-label="Дедлайн 1, стало: так 70, ні 15, пограничні 25"><span class="y" style="--p:calc(70/110*100%)">70</span><span class="n" style="--p:calc(15/110*100%)">15</span><span class="a" style="--p:calc(25/110*100%)">25</span></div>
+</div></div>
+<div class="pair"><b>Дедлайн 2</b><div class="l2">
+<span>було</span><div class="seg" role="img" aria-label="Дедлайн 2, було: так 49, ні 25, пограничні 36"><span class="y" style="--p:calc(49/110*100%)">49</span><span class="n" style="--p:calc(25/110*100%)">25</span><span class="a" style="--p:calc(36/110*100%)">36</span></div>
+<span>стало</span><div class="seg" role="img" aria-label="Дедлайн 2, стало: так 54, ні 20, пограничні 36"><span class="y" style="--p:calc(54/110*100%)">54</span><span class="n" style="--p:calc(20/110*100%)">20</span><span class="a" style="--p:calc(36/110*100%)">36</span></div>
+</div></div>
+</div>
+<ul class="key"><li><u class="y"></u>так</li><li><u class="n"></u>ні</li><li><u class="a"></u>пограничні</li></ul>
+</div>
+<div class="fig">
+<h3>Нові «доробив пізніше»: на скільки днів</h3>
+<p class="sub">Від свого строку до коміту доробки. <b>Жодної — ближче ніж за два тижні.</b></p>
+<div class="pair"><b>Лаба 1 <small>4 пари</small></b>
+<div class="rng" aria-hidden="true"><u style="left:0"></u><u style="left:calc(14/60*100%)"></u><u style="left:calc(28/60*100%)"></u><u style="left:calc(42/60*100%)"></u><u style="left:calc(56/60*100%)"></u><s style="left:calc(13.8/60*100%);width:calc((59.6 - 13.8)/60*100%)"></s><em style="left:calc(37.2/60*100%)"><b>37,2</b></em></div>
+<ul class="five"><li>найменше <b>13,8</b></li><li>медіана <b>37,2</b></li><li>найбільше <b>59,6</b></li></ul></div>
+<div class="pair"><b>Лаба 2 <small>15 пар</small></b>
+<div class="rng" aria-hidden="true"><u style="left:0"></u><u style="left:calc(14/60*100%)"></u><u style="left:calc(28/60*100%)"></u><u style="left:calc(42/60*100%)"></u><u style="left:calc(56/60*100%)"></u><s style="left:calc(14.5/60*100%);width:calc((39.8 - 14.5)/60*100%)"></s><em style="left:calc(29/60*100%)"><b>29,0</b></em></div>
+<ul class="five"><li>найменше <b>14,5</b></li><li>медіана <b>29,0</b></li><li>найбільше <b>39,8</b></li></ul></div>
+<div class="scale" aria-hidden="true"><span style="left:0">0</span><span style="left:calc(14/60*100%)">14</span><span style="left:calc(28/60*100%)">28</span><span style="left:calc(42/60*100%)">42</span><span style="left:calc(56/60*100%)">56</span></div>
+</div>
+<div class="fig">
+<h3>Сумнів на користь студента: 29 пар, 43 пункти</h3>
+<p class="sub">Де він траплявся найчастіше.</p>
+<div class="two">
+<div class="pair"><b>Лаба 1</b><div class="hb">
+<span>умова виграшу чи програшу</span><div><i class="s" style="--w:1"></i><b>7</b></div>
+<span>клітинка під гравцем</span><div><i class="s" style="--w:calc(4/7)"></i><b>4</b></div>
+</div></div>
+<div class="pair"><b>Лаба 2</b><div class="hb">
+<span>словник елементів</span><div><i class="s" style="--w:1"></i><b>7</b></div>
+<span>кортежі напрямків</span><div><i class="s" style="--w:1"></i><b>7</b></div>
+<span>поле-матриця</span><div><i class="s" style="--w:calc(4/7)"></i><b>4</b></div>
+<span>рівень із файла</span><div><i class="s" style="--w:calc(4/7)"></i><b>4</b></div>
+</div></div>
+</div>
+</div>
+<ul class="cards">
+<li class="card"><h3>Зріз піднято в 20 парах</h3>
+<div class="seg" role="img" aria-label="Зріз піднято: 10 стали «так», 7 однаково дороблено пізніше, 3 лишились «частково»"><span class="y" style="--p:calc(10/20*100%)">10</span><span class="a" style="--p:calc(7/20*100%)">7</span><span class="s" style="--p:calc(3/20*100%)">3</span></div>
+<ul class="key"><li><u class="y"></u>стали «так» <b>10</b></li><li><u class="a"></u>лаба однаково дороблена пізніше <b>7</b></li><li><u class="s"></u>лишились «частково» <b>3</b></li></ul></li>
+<li class="card i"><h3>🆕 лишився на 24 парах</h3>
+<p>Усі вони вже перечитані. Прапорець звіряє <code>head</code> — коміт доробки, а студент комітив і далі; «до якого коміту читано» сайт не дивиться. Відоме з T385 — <a href="#decide">рішення 3</a>.</p></li>
+</ul>
+
+<h2 id="yes">Одинадцять нових «так»</h2>
+<p class="sub">Сумніви — про форму, а не про відсутність. У кожній парі другий читач наосліп дав ті самі шість слів.</p>
+<ul class="cards">
+<li class="card"><h3>№ 3 · лаба 1</h3><strong>5/6 → 6/6</strong><p>Клітинку перевіряють під курсором під час будівництва, а не на кроці гравця.</p></li>
+<li class="card"><h3>№ 4 · лаба 2</h3><strong>5/6 → 6/6</strong><p>З текстового файла читається збережена карта; нова гра генерує поле, готового файла рівня нема.</p></li>
+<li class="card wide hot" id="p11"><h3>№ 11 · лаба 1 — питання не про код, а про правило курсу</h3><strong>2/6 → 6/6</strong>
+<p><b>Чи зараховується лаба 1 грою не на клітинному полі?</b> Під гравцем тут перевіряється не клітинка, є лише програш.</p>
+<p>Обидва читачі дали 6/6. Код прочитала й головна сесія: цикл, клавіші, рух, перевірка під гравцем і функції є. За суворого читання лаба дороблена 08.11.</p>
+<p>Повернути «пограничне» — одна команда:</p>
+<span class="cmd">python3 .dev/.drafts/T504/send12.py prod --back 11</span></li>
+<li class="card"><h3>№ 16 · лаба 2</h3><strong>5/6 → 6/6</strong><p>Словник «символ → вигляд» є; прохідність — множина, бали — <code>if</code> / <code>elif</code>.</p></li>
+<li class="card"><h3>№ 18 · лаба 2</h3><strong>2/6 → 6/6 <small>інший зріз</small></strong><p>Сумніву нема: зріз змінився, на новому — усі шість.</p></li>
+<li class="card"><h3>№ 20 · лаба 2</h3><strong>5/6 → 6/6</strong><p>Рівень читається з файла, але файл гра створює сама із запасного поля в коді.</p></li>
+<li class="card"><h3>№ 22 · лаба 1</h3><strong>5/6 → 6/6</strong><p>Під гравцем перевіряється лише приз — стін і балів нема.</p></li>
+<li class="card"><h3>№ 27 · лаба 1</h3><strong>5/6 → 6/6</strong><p>Виграш є, програшу нема, а лаба просить «виграшу або програшу». Історію репозиторію згодом переписано.</p></li>
+<li class="card"><h3>№ 33 · лаба 2</h3><strong>4/6 → 6/6</strong><p>Словник — стан клітинки, у файлі — параметри поля, а не карта. На самому зрізі — незняті маркери злиття; той самий код без них — у двох комітах того ж дня до строку.</p></li>
+<li class="card"><h3>№ 40 · лаба 1</h3><strong>5/6 → 6/6</strong><p>Власних функцій лише дві; зчитування клавіші й рух — у тілі <code>main</code>.</p></li>
+<li class="card"><h3>№ 42 · лаба 1</h3><strong>5/6 → 6/6</strong><p>Виграш показано написом, але цикл після нього не спиняється; програшу нема.</p></li>
+</ul>
+
+<h2 id="how">Як перевірено</h2>
+<div class="tw" tabindex="0" role="region" aria-label="Перевірки">
+<table style="--tw:680px">
+<thead><tr><th>перевірка</th><th>на чому</th><th>результат</th></tr></thead>
+<tbody>
+<tr><th>Контракт: шапка × профіль × виклик × git <br><code>check.py</code></th><td>42 пари</td><td><b class="up">0</b> жорстких розбіжностей: шість слів дають вердикт, <code>done_at</code> — справжній коміт із тим самим часом і предок HEAD, <code>read_head</code> = HEAD, докази «файл:рядок» є в прочитаних комітах</td></tr>
+<tr><th><code>bin/repos digest 1</code>, <code>digest 2</code></th><td>усі звіти лаб</td><td>лаба 2 — <b class="up">0</b> проблем; лаба 1 — 13 м’яких «у <code>extra_missing</code> те, що лічильник бачить у дереві», відомих із T384</td></tr>
+<tr><th>Друга думка наосліп: інший Opus, першого звіту не бачить</th><td>27 пар: 11 нових «так» — зріз; 16 доробок, що спираються на сумнів чи міняють «ні», — коміт доробки</td><td>шість слів збіглись у <b class="up">27 із 27</b></td></tr>
+<tr><th>Чи міг бути раніший коміт доробки</th><td>перше коло — 23 доробки скриптом; друге — рецензент сам дивився коміти між зрізом і відомою доробкою</td><td>лише в одній парі між зрізом і доробкою є коміти в межах 72 год після строку; другий читач оцінив обидва — 4/6, дата стоїть; у другому колі дати ті самі</td></tr>
+<tr><th>Очима головної сесії</th><td>№ 11 і № 22 — код спірних пунктів на зрізі; № 40 і № 42 — рядки звіту й кістяк коду; № 33 — маркери злиття й сусідні коміти скриптом; 6 доробок без сумнівів — лічильниками</td><td>розбіжностей зі звітами нема</td></tr>
+<tr><th>Сервер до й після</th><td>220 клітинок лаб 1–2</td><td>змінилось <b class="up">42</b> — рівно записані пари; відповідь і години запізнення очікувані; поза ними відповідь не змінилась ніде</td></tr>
+</tbody>
+</table>
+</div>
+<div class="vc w">
+<b>Чого перевірка не каже</b>
+<p><b>27 із 27 — про одностайність, а не про суворість.</b> Другий читач мав те саме правило «сумнів — на користь». У десяти парах суворе читання, попередній звіт, давало 5/6 чи менше.</p>
+<p><b>Код студентів не запускався.</b></p>
+</div>
+
+<h2 id="cases">Особливі випадки</h2>
+<ul class="cards">
+<li class="card w"><h3>Історію репозиторію переписано</h3><small>2 студенти, 3 пари</small><p>Коміту зрізу в теперішній історії нема, сайт бачить «до строку комітів не було». Чинним лишено зріз, який ми прочитали тоді: в одній парі це «так» (№ 27), у двох — «значно пізніше» за новою історією.</p></li>
+<li class="card i"><h3>Зроблено на зрізі, зламано на HEAD</h3><small>3 пари</small><p>На зрізі 6/6, зараз гра не стартує чи пункт зник. Сайт каже «так».</p></li>
+<li class="card i"><h3>Правки головної сесії у звітах</h3><small>3 пари</small><p>Рецензент підняв пункт на зрізі, але не сказав про це, — додано рядок «виправлено проти попереднього звіту…».</p></li>
+<li class="card i"><h3>Не перечитано</h3><small>2 пари</small><p>Зріз змінився, але нових комітів нема. Обидві — «так», прапорця 🆕 на них нема.</p></li>
+</ul>
+
+<h2 id="decide">Рішення за Vitalik-ом</h2>
+<div class="dec"><ol>
+<li><i class="no">1</i><div><b class="t">№ 11: гра не на клітинках, лаба 1 — «так»</b>
+<dl class="fx">
+<dt>вирішити</dt><dd>Лишити «так» чи повернути «пограничне».</dd>
+<dt class="r">раджу</dt><dd>Лишити «так»: шість пунктів у коді є, а часу на апеляції мало. Якщо гра не на клітинному полі для лаби 1 не зараховується — одна команда назад:<span class="cmd">python3 .dev/.drafts/T504/send12.py prod --back 11</span></dd>
+<dt>якщо мовчати</dt><dd>Лишається «так».</dd>
+</dl></div></li>
+<li><i class="no">2</i><div><b class="t">Те саме м’яке читання — решті</b>
+<dl class="fx">
+<dt>вирішити</dt><dd>Чи перечитати ще 6 пар без нових комітів: вони лишились «майже» чи «частково» за суворим читанням. Лаба 1 — 4, лаба 2 — 2; у трьох до «так» бракує одного пункту.</dd>
+<dt class="r">раджу</dt><dd>Перечитати зріз за тим самим правилом, щоб усі були в рівних умовах. XS, шість рецензентів.</dd>
+<dt>якщо мовчати</dt><dd>Лишаються як є.</dd>
+</dl></div></li>
+<li><i class="no">3</i><div><b class="t">🆕 на 24 парах — шум</b>
+<dl class="fx">
+<dt>вирішити</dt><dd>Чи міняти, з чим сайт звіряє прапорець (T385, питання 3).</dd>
+<dt class="r">раджу</dt><dd>Звіряти з <code>read_head</code> замість <code>head</code>: правка сайту, S. Місце — <code>core/api/core/due_case.py:77</code>; <code>read_head</code> поки лежить лише в профілі.</dd>
+<dt>якщо мовчати</dt><dd>Прапорець і далі світиться там, де все вже прочитано.</dd>
+</dl></div></li>
+</ol></div>
+
+<h2 id="next">Далі</h2>
+<ul class="nc">
+<li><b>За твоїм словом</b> — рішення 1 і 2.</li>
+<li><b>Дев-база</b> — звіти лаб 1–2 там старі; оновити разом із наступною копією сервера.</li>
+</ul>
+
+<h2 id="budget">Бюджет і обсяг</h2>
+<ul class="nc">
+<li><b>Opus, разом ≈ 9 млн токенів:</b> 42 рецензенти (100–212 тис., 1–3,5 хв), 27 других читачів (72–131 тис., до 1,5 хв) і сторінка.</li>
+<li><b>Власноруч:</b> список і режими, правило межі, контракт скриптом, порівняння читачів, код і рядки звітів чотирьох пар, звірка сервера, три правки у звітах. Бюджет і обсяг самої сесії — у її фінальній відповіді й CHANGELOG.</li>
+</ul>
+<p class="foot">Джерело — <code>report.md</code> у <code>.dev/github/.t/T504--reread-lab12/</code>; рецепт — T384, попереднє — T501, план — T498. Імен на сторінці нема: кого глянути поіменно — <code>.dev/.drafts/T504/look.md</code>, поза git.</p>
+</div>
+</body>
+</html>
