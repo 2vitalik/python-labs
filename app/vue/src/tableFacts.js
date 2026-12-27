@@ -1,3 +1,5 @@
+import { EXT } from '@core/tableColsLab.js'
+
 import { PLANS } from './defensePlan.js'
 
 // /table: a student's defense and chat as facts (T459) — the row's def, queue, way, lost, msg (app/api/facts*.py, the teacher's
@@ -16,6 +18,9 @@ const day = (iso) => new Date(iso).toLocaleDateString('uk-UA', { day: 'numeric',
 const whence = (s) => ({ queue: s.queue && `записаний у чергу на ${day(s.queue.day)}`, plan: `план у «Моїй грі»: ${PLAN[s.game?.defense]?.text}`,
                          def: s.def?.n > 1 && `захистів: ${s.def.n}` }[s.way?.from] || '')
 const intent = (s) => !!(s.way?.from && !s.way.fact)  // no defense yet: the way is what the student means to do
+// the async defense moved for a student (/due a, T512): as a lab's «Подовження», and «лише просив» is a state too
+const DUE = { ...EXT, asked: { emoji: '🙋', text: 'просив, не подовжено', color: 'gray' } }
+const due = (s) => (s.defdue?.until ? 'until' : s.defdue?.open ? 'open' : s.defdue?.asked ? 'asked' : null)
 
 const C = (key, group, type, name, short, get, about, more = {}) => ({ key, group, cat: group, type, name, title: name, short, get, about, ...more })
 export const FACT_COLS = [
@@ -32,6 +37,9 @@ export const FACT_COLS = [
     { sub: (s) => QUEUE[s.queue?.state] || '', hint: (s) => s.queue?.at != null && `викладач розраховує на ${hour(s.queue.at)}` }),
   C('plan', D, 'enum', 'План захисту', '🗒 План', (s) => s.game?.defense || null,
     'Що студент обрав у «Моїй грі»: онлайн, асинхронний (відео) чи лише демку; порожньо — ще не обрав', { options: PLAN }),
+  C('defdue', D, 'enum', 'Подовження асинхронного захисту', '🔵 Подовження', due,
+    'Слово викладача про асинхронний захист студента (/due a в боті): подовжено до дати (під значком), без дати або студент лише просив; причина — у підказці',
+    { options: DUE, sub: (s) => (s.defdue?.until ? { at: s.defdue.until } : s.defdue?.asked_for || ''), hint: (s) => s.defdue?.reason && `💬 ${s.defdue.reason}` }),
   C('lost', 'Профіль', 'bool', 'Загубився', '🧭 Загубився', (s) => !!s.lost,
     'Захисту нема, і студент не заходив на сайт, або без бота, GitHub і гри, або нічого нового понад 21 день (візит, коміт, повідомлення); причина — у підказці',
     { mark: '🧭', tone: 'orange', sub: (s) => s.lost?.last && { pre: 'дія ', at: s.lost.last }, hint: (s) => s.lost?.why.join('\n') }),

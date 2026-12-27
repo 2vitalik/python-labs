@@ -3,6 +3,8 @@ none yet — when and how many; the turn still in the queue; the way in one word
 says (`fact: False`). The words are both sites' (T453): online · live · record · none."""
 from collections import defaultdict
 
+from core.labs import DEFENSE
+from core.models.deadline import LabMark
 from core.models.history import when
 from core.models.user import User
 
@@ -15,6 +17,11 @@ from models.video import Video
 KIND = {"online": "online", "live": "live", "video": "record"}  # Defense.kind → the word
 PLAN = {"online": "online", "async": "record", "demo": "none"}  # Game.defense → the word; "" — no plan
 SLOTS = ("defense1", "defense2")  # the async defenses: a video with a link is one held (videos.FIXED)
+
+
+def own_due(mark: LabMark | None) -> dict | None:
+    """The async defense moved for this student, or only asked for (/due a, T512); None — the teacher said nothing."""
+    return mark and {"until": when(mark.until), "open": mark.open, "asked": mark.asked, "asked_for": mark.asked_for, "reason": mark.reason}
 
 
 def facts(ended: list[Defense], videos: list[Video], turn: dict | None, plan: str) -> dict:
@@ -54,4 +61,5 @@ async def of(users: list[User]) -> dict[str, dict]:
     for v in await Video.find({"game": {"$in": list(owner)}, "slot": {"$in": SLOTS}, "versions.0": {"$exists": True}}).to_list():
         videos[owner[v.game]].append(v)
     turns = await queued(emails)
-    return {e: facts(ended[e], videos[e], turns.get(e), games[e].defense if e in games else "") for e in emails}
+    marks = {m.user: m for m in await LabMark.find({"user": {"$in": emails}, "lab": DEFENSE}).to_list()}
+    return {e: facts(ended[e], videos[e], turns.get(e), games[e].defense if e in games else "") | {"defdue": own_due(marks.get(e))} for e in emails}

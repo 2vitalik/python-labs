@@ -1,6 +1,7 @@
 """Smoke: the facts of a student in the teacher's table (T459) — the defense held (online, at a lesson, a video), when and how
 many; the turn in the queue; the way: the fact, else the queue, else the plan; «загубився» and its reasons; the chat in
-Telegram — how many lines, the first, the last, the gap before the bot; a student's own list carries none of it; the view.
+Telegram — how many lines, the first, the last, the gap before the bot; the async defense moved (T512); a student's own list carries
+none of it; the view.
 Run from app/api: DB_NAME=python_labs_t459_facts_smoke TG_BOT_TOKEN= uv run python tests/smoke_facts.py"""
 import os
 import sys
@@ -64,6 +65,10 @@ def line(nick, days, chat, kind="", user=None, from_id=None):
                             "text": "привіт", "kind": kind, "about": f"{nick}@nure.ua" if kind == "import" else "", "at": ago(days)})
 
 
+def mark(nick, lab, **said):
+    db.lab_marks.insert_one({"user": f"{nick}@nure.ua", "lab": lab, **said})
+
+
 # the defense held
 student("on"), defense("on", "online", 7)
 student("live"), defense("live", "live", 5)
@@ -96,6 +101,11 @@ line("chat", 4, 777, kind="edit"), line("chat", 3, 777, user="admin@nure.ua", fr
 student("after", tg=778, linked=ago(10)); line("after", 2, 778)
 student("paste", game=False); line("paste", 30, 0, kind="import")
 student("nodate", tg=779); line("nodate", 1, 779)
+# the async defense moved by the teacher: a mark of lab 0
+UNTIL = datetime(2026, 12, 30, 21, 59)
+student("moved"); mark("moved", 0, until=UNTIL, asked=True, reason="хворів"); mark("moved", 1, until=ago(1), open=False, asked_for="на тиждень", reason="лаба")
+student("lab_only"); mark("lab_only", 1, until=UNTIL, asked=True, reason="лаба")
+student("someday"); mark("someday", 0, open=True)
 
 settings.agent_tokens = "claude:tok"
 with TestClient(main.app) as c:
@@ -146,6 +156,12 @@ with TestClient(main.app) as c:
     check("linked with no date of it — empty", rows["nodate"]["msg"]["gap"] == "")
     check("a line 2 days ago counts for «загубився» and as the last", rows["writer"]["msg"]["last"][:10] == ago(2).date().isoformat())
 
+    due = lambda n: rows[n]["defdue"]
+    check("the async defense not moved — None, a mark of lab 1 is not it", due("on") is None and due("lab_only") is None, (due("on"), due("lab_only")))
+    check("moved: the date, 🙋, the reason — of the defense, not of lab 1",
+          due("moved") == {"until": "2026-12-30T21:59:00+00:00", "open": False, "asked": True, "asked_for": "", "reason": "хворів"}, due("moved"))
+    check("moved with no date yet — open", due("someday") == {"until": None, "open": True, "asked": False, "asked_for": "", "reason": ""}, due("someday"))
+
     view = next((v for v in t["views"] if v["slug"] == "defense-talk"), None)
     check("the view «Захист і звʼязок» in «Кінець семестру», grouped by the defense held, the way inside", view and view["folder"] == "Кінець семестру"
           and (view["query"]["group"], view["query"]["sort"]) == ("def.kind", "way") and view["query"]["cols"].startswith("way,def.kind"), view)
@@ -154,7 +170,7 @@ with TestClient(main.app) as c:
     settings.fake_user_email = "on@nure.ua"
     c.get("/api/auth/dev-login")
     mine = c.get("/api/students").json()
-    check("a student's list carries no facts", mine and not any(k in r for r in mine for k in ("def", "way", "lost", "msg", "queue")), mine[:1])
+    check("a student's list carries no facts", mine and not any(k in r for r in mine for k in ("def", "way", "lost", "msg", "queue", "defdue")), mine[:1])
 
 print(f"\n{sum(results)}/{len(results)} passed")
 mongo.drop_database(DB)
