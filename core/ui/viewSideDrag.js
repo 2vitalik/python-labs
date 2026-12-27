@@ -16,6 +16,11 @@ export const row = (slug) => ({
   },
   onDragend: end,
 })
+// still over the place? — by where the pointer is: an older WebKit names no relatedTarget on dragleave
+const inside = ({ currentTarget: el, clientX: x, clientY: y }) => {
+  const r = el.getBoundingClientRect()
+  return x > r.left && x < r.right && y > r.top && y < r.bottom
+}
 export const into = (path, done) => ({
   class: { 'drop-into': !!s.slug && s.over === path },
   onDragover: (e) => {
@@ -24,7 +29,7 @@ export const into = (path, done) => ({
     e.stopPropagation()
     s.over = path
   },
-  onDragleave: (e) => e.currentTarget.contains(e.relatedTarget) || (s.over = null),
+  onDragleave: (e) => inside(e) || (s.over = null),
   onDrop: (e) => {
     if (!s.slug) return
     e.preventDefault()

@@ -32,7 +32,7 @@ const shut = computed(() => isFolded(p.node.path))
 
 <style scoped>
 .vs-fold { margin-top: .15rem; }
-.vs-fold.drop-into { outline-offset: -1px; border-radius: .3rem; }
+.vs-fold.drop-into { outline-offset: -2px; border-radius: .3rem; }
 .vs-head { display: flex; align-items: center; gap: .3rem; width: 100%; padding: .18rem .3rem; border: 0; border-radius: .3rem; background: none;
            color: var(--bs-body-color); font-weight: 600; text-align: start; }
 .vs-head:hover { background: var(--bs-tertiary-bg); }
