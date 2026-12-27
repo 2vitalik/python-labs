@@ -13,13 +13,14 @@ import ViewCard from './ViewCard.vue'
 import ViewIcon from './ViewIcon.vue'
 import ViewNew from './ViewNew.vue'
 import ViewTabStrip from './ViewTabStrip.vue'
+import ViewTrail from './ViewTrail.vue'
 
 // the tabs of the views (T315 §2.1): the pinned ones in their order, dragged to a new one; the view open, when it is not on
 // the tabs, stands last in a dashed frame. A dot — a change waits unsaved. Too many — the row scrolls, it does not wrap.
 // The mouse held on a tab brings the view's card under it, to read only: the mouse goes through it, and off the tab it is
 // gone — it lies over the setup line, where the way down from a tab leads (T481). At the start: the side panel of all the views (T460 §6);
-// at the end: a new view, the library of all of them — or, while the page is «лише таблиця» (T510), the search and the way
-// back to the whole page: the head that holds them is put away, and the library is a link of the side panel too
+// at the end: a new view, the library of all of them — or, while the page is «лише таблиця» (T510), the steps with the ways on, the search
+// and the way back to the whole page: the head that holds them is put away, and the library is a link of the side panel too
 const t = useTable()
 const pinned = computed(() => liveViews().filter((v) => v.pinned).sort((a, b) => a.order - b.order))
 const loose = computed(() => (t.view && !pinned.value.some((v) => v.slug === t.slug) ? t.view : null))
@@ -61,7 +62,7 @@ onBeforeUnmount(hide)
 
 <template>
   <div ref="wrap" class="vtabs mb-2">
-    <div class="d-flex align-items-center gap-1">
+    <div class="bar d-flex align-items-center gap-1" :class="{ slim: focus }">
       <button type="button" class="iact sidetg" :class="{ lit: t.ui.side }" :aria-pressed="t.ui.side" title="Усі види: папки, теги, пошук (V)"
               @click="t.toggleSide()"><Icon name="side" /></button>
       <ViewTabStrip :at="t.slug">
@@ -78,6 +79,7 @@ onBeforeUnmount(hide)
       </Pop>
       <ViewAsk />
       <template v-if="focus">
+        <ViewTrail v-if="t.view" slim class="ms-auto" />
         <TableSearch class="find" />
         <button type="button" class="iact lit" aria-pressed="true" title="Показати шапку сторінки (F)" @click="toggleFocus"><Icon name="full" /></button>
       </template>
@@ -101,11 +103,18 @@ onBeforeUnmount(hide)
 .name { overflow: hidden; text-overflow: ellipsis; }
 .dot { width: .45rem; height: .45rem; flex-shrink: 0; border-radius: 50%; background: var(--act-edit); }
 .find { flex: 0 0 11rem; min-width: 0; margin-left: auto; }
+.vtrail + .find { margin-left: 0; }  /* the steps and the ways on stand before it: the tabs give them their room, no line moves */
 .all { display: inline-flex; align-items: center; gap: .3rem; padding: 0 .4rem; color: var(--bs-secondary-color); font-size: .8rem; text-decoration: none; white-space: nowrap; }
 .all:hover { color: var(--bs-body-color); }
 .card-at { position: absolute; z-index: 35; top: calc(100% + 2px); pointer-events: none; }
 .vcard-enter-active, .vcard-leave-active { transition: opacity .15s ease, transform .15s ease; }
 .vcard-enter-from, .vcard-leave-to { opacity: 0; transform: translateY(-.25rem); }
-@media (max-width: 575px) { .find { flex-basis: 6.5rem; } }
+@media (max-width: 575px) {
+  .find { flex-basis: 6.5rem; }
+  /* a phone: the steps and the ways on take a line of their own under the tabs — there before the first change */
+  .bar.slim { flex-wrap: wrap; }
+  .bar.slim > .tstrip { flex: 1 1 0; }
+  .bar.slim > .vtrail { order: 1; flex: 1 0 100%; }
+}
 @media (prefers-reduced-motion: reduce) { .vcard-enter-active, .vcard-leave-active { transition: none; } }
 </style>

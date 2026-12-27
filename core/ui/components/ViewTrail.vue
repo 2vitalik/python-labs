@@ -9,7 +9,7 @@ import ViewSteps from './ViewSteps.vue'
 // the row of steps over the grid (T460 §5): ↶ ↷ and ⌘Z / ⇧⌘Z, every change of the look as a chip, and on the right what
 // waits unsaved. One line of a height kept whatever it holds: the first change moves nothing under it. A phone has no
 // room for both: there the ways on stand under the steps, with their words (T481). `slim` — no row of its own: ↶ ↷ and the
-// ways on at the end of the setup line, while the page is «лише таблиця» (T510)
+// ways on stand on the tabs, while the page is «лише таблиця» (T510)
 defineProps({ slim: Boolean })
 const t = useTable()
 const MAC = /Mac|iPhone|iPad/.test(navigator.platform)

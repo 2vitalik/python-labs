@@ -13,7 +13,7 @@ import ViewSaved from './ViewSaved.vue'
 // the ways on: save it (a version), make a view of its own of it, put back the saved. A site's view is seen by everyone:
 // there the green way is a view of one's own, changing the site's one is quiet and asks first. A past version looked at
 // has its own bar (ViewPeekBar), not this. `v-model:forking` — the form «як новий вид» open (a step's card opens it too).
-// `slim` — at the end of the setup line (T510): the buttons alone, no taller than the line; what changed is under the mouse
+// `slim` — on the tabs (T510): the buttons alone, no taller than that line; what changed is under the mouse
 const props = defineProps({ slim: Boolean })
 const t = useTable()
 const forking = defineModel('forking', { type: Boolean, default: false })

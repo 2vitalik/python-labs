@@ -11,7 +11,9 @@ export function useFit(wrap) {
     room.value = `${Math.max(360, innerHeight - (wrap.value.getBoundingClientRect().top + scrollY) - 28)}px`
     seen.value = `${wrap.value.clientWidth}px`
   }
-  const sized = new ResizeObserver(fit)
+  // fit() sets the box's own height: off the observer's turn, or WebKit says «ResizeObserver loop»
+  let due = 0
+  const sized = new ResizeObserver(() => { cancelAnimationFrame(due); due = requestAnimationFrame(fit) })
   onMounted(() => {
     fit()
     addEventListener('resize', fit)
@@ -19,10 +21,13 @@ export function useFit(wrap) {
     sized.observe(wrap.value)  // as wide as its columns: it narrows and widens with them, the page does not
     const shelf = document.querySelector('header.sticky-top')  // the menu gets low a moment after the page changed: the box moves up again
     if (shelf) sized.observe(shelf)
+    const over = wrap.value.parentElement?.parentElement  // a line over the grid wraps, the page as tall as before: a side panel holds it
+    if (over) sized.observe(over)
   })
   onBeforeUnmount(() => {
     removeEventListener('resize', fit)
     sized.disconnect()
+    cancelAnimationFrame(due)
   })
   return { room, seen }
 }

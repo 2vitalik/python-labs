@@ -44,7 +44,6 @@ onMounted(load)
           <ViewHead v-else />
           <div class="setrow">
             <TableSetup class="words mb-0" />
-            <ViewTrail v-if="focus" slim />
             <CopyNicks :people="t.rows" />  <!-- whoever the filters left: to call them in a chat -->
             <TableTests class="small" />
           </div>
@@ -67,7 +66,7 @@ onMounted(load)
 .setrow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem; margin-bottom: .5rem; }
 .setrow > .words { flex: 1 1 100%; }
 /* a laptop: one line, the words of the setup give their room to what stands after them — down to 26.5rem, narrower they would
-   lie over it: with no room even for that (the side panel open, a change unsaved) what does not fit goes under */
+   lie over it: with no room even for that what does not fit goes under */
 @media (min-width: 992px) { .setrow > .words { flex-basis: 26.5rem; } .setrow > :not(.words) { flex-shrink: 0; } }
 @media (max-width: 900px) { .tpage.sided { grid-template-columns: minmax(0, 1fr); } }
 </style>
