@@ -28,7 +28,8 @@ def said(nick: str, lab: int, cut: dict | None, due: datetime) -> dict | None:
     done = profile.get("done_at") or {}
     at = datetime.fromisoformat(done["at"]) if done.get("at") else None
     at = at.replace(tzinfo=UTC) if at and not at.tzinfo else at
-    return {"same": head.get("commit", "") == (cut or {}).get("sha", ""), "verdict": head.get("verdict", ""),
-            "required": head.get("required", "").split(), "kind": head.get("kind", ""), "head_verdict": head.get("head_verdict", ""),
+    return {"same": head.get("commit", "") == (cut or {}).get("sha", ""), "commit": head.get("commit", ""), "verdict": head.get("verdict", ""),
+            "required": head.get("required", "").split(), "head_required": profile.get("head_required") or [],
+            "kind": head.get("kind", ""), "head_verdict": head.get("head_verdict", ""),
             "ready": {"sha": done.get("sha", ""), "at": iso(at)} if at else None, "late": late(at, due) if at else None,
             "confidence": profile.get("confidence", ""), "dates": (profile.get("process") or {}).get("dates", "")}

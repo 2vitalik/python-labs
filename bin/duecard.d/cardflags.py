@@ -1,10 +1,9 @@
 """What on a card is worth the teacher's look before the hint is believed: each flag — one doubt, named in sitefields.FLAG."""
 from datetime import datetime, timedelta
 
-from course import PLANS
+from course import PLANS, slipped
 
 SLOW = timedelta(hours=24)  # a cut the site first saw this long after the deadline: pushed late, or dated back
-SLIP = timedelta(hours=1)  # as core/due_case.py: a clock or a slow push
 
 
 def differ(c: dict, l: dict, agent: dict, light: dict) -> bool:
@@ -24,10 +23,10 @@ def flags(card: dict, three: dict) -> list[str]:
     seen, repo = ((datetime.fromisoformat(x) if x else None) for x in ((c.get("cut") or {}).get("seen"), c.get("repo_seen")))
     aim = max(w["plan"] or "demo", l["plan"] or "demo", key=PLANS.index)  # the highest defense the student ever meant
     ready = (agent.get("ready") if three["code"]["by"] == "review" else l["code"].get("ready")) or {}
-    came = [x for k, x in (("code", ready.get("at")), ("demo", l["demo"]["first"])) if three[k]["light"] == "late" and x]
     ahead = any(b["k"] > c.get("k", 0) for b in c.get("side") or [])  # another branch held more of the lab by the deadline
     return [f for f, on in (
-        ("slip", any(datetime.fromisoformat(x) - at <= SLIP for x in came)),  # within the hour after: the site's «на хвилини пізніше»
+        ("slip", any(slipped(x, due["own"]) for x in (ready.get("at"), l["demo"]["first"]))),  # counted on time: the site's «на хвилини пізніше»
+        ("almost", bool(three["code"].get("almost"))),  # three of the four required: counted for the student
         ("price", lw["now"] is not None and lw["now_level"] != w["level"]),  # today's prices give another level than the page did
         ("aim", PLANS.index(aim) > PLANS.index(l["defense"]["own"]) and not lw["plans"][aim]["on_due"]),  # going higher would miss it
         ("side", ahead and three["code"]["light"] != "ok"),

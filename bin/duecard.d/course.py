@@ -1,6 +1,6 @@
 """The rule of deadlines 3 and 4 as «Бали» announces it (data/guide/score.md #pace, #deadlines) and the clock it goes by."""
 import math
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from itertools import pairwise
 from zoneinfo import ZoneInfo
 
@@ -11,6 +11,11 @@ NEED = {3: {"demo": 15, "async": 45, "online": 90}, 4: {"demo": 20, "async": 60,
 REQUIRED = {3: ("lab3-classes", "lab3-base-class", "lab3-init-str", "logic-render-split"),  # a scan card per required task
             4: ("lab4-package", "custom-exceptions", "lab4-type-hints", "unit-tests")}
 SCRIPT = 1  # bump when «by the deadline» is counted another way: a card says which script froze it
+SLIP = timedelta(hours=1)  # as core/due_case.py: a clock or a slow push — still on time (T502 Q3)
+
+
+def slipped(at: str | None, due: str) -> bool:
+    return bool(at) and timedelta(0) < datetime.fromisoformat(at) - datetime.fromisoformat(due) <= SLIP
 
 
 def iso(t: datetime | None) -> str | None:

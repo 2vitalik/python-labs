@@ -37,6 +37,8 @@ def drift(old: dict | None, new: dict) -> list[str]:
 def keep(old: dict, new: dict, lines: list[str]) -> dict:
     """The fresh card with the kept «by the deadline»: the hint is counted anew, the difference stays written in the card."""
     card = new | {k: old[k] for k in FROZEN} | {"drift": lines}
+    if agent := card.get("agent"):  # the review answers for the cut that is kept, not for the one a rewritten history leaves
+        card["agent"] = agent | {"same": agent["commit"] == (old["at_due"]["code"].get("cut") or {}).get("sha", "")}
     return card | {"hint": lights.of(card)}
 
 
