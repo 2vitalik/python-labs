@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T520** · тікетів: 519 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T521** · тікетів: 520 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -526,4 +526,5 @@
 | reports | [T516](reports/.t/T516-C--video-download-probe.md) | 🔆 | video-download-probe | Відео студентів на ноутбук — наскільки реально: проба на справжніх посиланнях | 🟢 ⬜ |
 | reports | [T517](reports/.t/T517-C--defense-transcripts.md) | 🔆 | defense-transcripts | Транскрипти відео захистів — наскільки реально: рушії, ціна, проба на справжніх відео | 🟢 ⬜ |
 | reports | [T518](reports/.t/T518-C--video-triage.md) | 🔆 | video-triage | Аналіз відео захистів — сортувати перед переглядом, не оцінювати | 🟢 ⬜ |
-| reports | [T519](reports/.t/T519--videos-get/plan.md) | ⚙️ | videos-get | bin/videos: відео студентів на ноутбук — скачати все, статус, колонки у «Зводі» — план | 🟢 ⬜ |
+| reports | [T519](reports/.t/T519--videos-get/plan.md) | ⚙️ | videos-get | bin/videos: відео студентів на ноутбук — скачати все, статус, колонки у «Зводі» | 🟢 ⬜ |
+| platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🟢 ⬜ |
