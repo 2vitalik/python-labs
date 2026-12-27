@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблички кінця семестру #513 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про таблички кінця семестру у «Зводі» python-labs: колонка опитування «Статус», підпапка «За статусом», де кожен студент рівно в одній із чотирьох табличок, і колонка «Орієнтовно» — оцінка за монетками. Вердикт, схема поділу, картки чотирнадцяти табличок, знімки, як додати колонку самому, перевірка, деплой і шість виборів.">
+<style>
+/* style of the review series (as in «Папки видів #497 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--vio:light-dark(#7a3fb0,#c79af0);--vs:light-dark(#f0e6f9,#2d1f3b);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:920px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3,h4{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1.1rem;margin:0}
+h4{font-size:1rem;margin:0}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+ul,ol{padding-left:1.2em}li{margin:4px 0}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub,.note{color:var(--mu);font-size:.95rem}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 14px 16px;margin-top:14px}
+.bc p:last-child,.bc ul:last-child{margin-bottom:0}
+
+/* verdict */
+.vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.vt>div{border-radius:12px;padding:12px 14px 14px;background:var(--sf);border:1px solid var(--ln);line-height:1.45;font-size:.95rem}
+.vt b{display:block;font:800 1.15rem/1.2 var(--fh);margin-bottom:6px}
+.vt .g{background:var(--os);border-color:transparent}.vt .g b{color:var(--ok)}
+.vt .w{background:var(--ws);border-color:transparent}.vt .w b{color:var(--warn)}
+.vt .m{background:var(--as);border-color:transparent}.vt .m b{color:var(--ac)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.two>div{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px}
+.two h3{margin-bottom:6px}.two ul{margin:0}
+.now3 li b{font-weight:600}
+@media (max-width:640px){.vt,.two{grid-template-columns:minmax(0,1fr)}}
+
+/* the split */
+.ask{width:fit-content;max-width:100%;margin:4px auto 0;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font:800 1.1rem/1.3 var(--fh);text-align:center}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1.3fr) 24px minmax(0,1fr);align-items:stretch;margin-top:10px}
+.fr>i{align-self:center;text-align:center;font:700 1.1rem/1 var(--fb);color:var(--mu)}
+.legs{margin-top:0}
+.leg{text-align:center;font-size:.92rem;color:var(--mu);line-height:1.35;padding-top:6px}
+.leg b{display:block;font:800 1.05rem/1.3 var(--fh);color:var(--ink)}
+.leg::before{content:"↓";display:block;font-size:1.1rem;line-height:1;margin-bottom:4px}
+.src{display:flex;align-items:center;gap:10px;border:1px dashed var(--gr);border-radius:10px;padding:8px 12px;font-size:.93rem;line-height:1.35}
+.src span{flex:1}
+.src strong{font:800 1.35rem/1 var(--fh);font-variant-numeric:tabular-nums}
+.src.no{color:var(--mu);border-color:transparent}
+.dst{display:flex;align-items:center;gap:10px;border-radius:10px;padding:10px 12px;font:700 .98rem/1.25 var(--fh)}
+.dst span{flex:1}
+.dst strong{font:800 1.7rem/1 var(--fh);font-variant-numeric:tabular-nums}
+.s1{background:var(--os);color:var(--ok)}.s2{background:var(--is);color:var(--info)}.s3{background:var(--vs);color:var(--vio)}.s4{background:var(--bs);color:var(--bad)}
+.all{display:flex;gap:3px;margin-top:16px;font:800 .95rem/1 var(--fh)}
+.all span{padding:9px 0;text-align:center;border-radius:5px}
+@media (max-width:640px){.fr{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.fr>i,.legs>div:empty{display:none}.fr .dst{grid-column:1/-1;order:-1}.src{padding:8px 10px}.legs{display:grid}}
+
+/* the tree */
+.tree{list-style:none;margin:8px 0 0;padding:0;font-size:.95rem;line-height:1.4}
+.tree ul{list-style:none;margin:0 0 0 9px;padding:0 0 0 12px;border-left:1.5px solid var(--ln)}
+.tree li{margin:0;padding:3px 0}
+.tree .dir{font-weight:700}
+.tree em{font-style:normal;font-size:.8rem;color:var(--mu);white-space:nowrap}
+.tree mark{background:var(--os);color:var(--ok);font-weight:700;border-radius:5px;padding:1px 6px}
+.tag{display:inline-block;font:700 .78rem/1.5 var(--fh);border-radius:6px;padding:0 7px;white-space:nowrap}
+.tag.o{background:var(--os);color:var(--ok)}.tag.w{background:var(--ws);color:var(--warn)}
+
+/* the cards of the tables */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 13px 12px;font-size:.93rem;line-height:1.45}
+.card h4{display:flex;gap:8px;align-items:baseline;margin-bottom:5px}
+.card h4 strong{margin-left:auto;font:800 1.3rem/1 var(--fh);font-variant-numeric:tabular-nums}
+.card p{margin:0}.card p+p{margin-top:4px;color:var(--mu)}
+.card.s1,.card.s2,.card.s3,.card.s4{border-color:transparent}.card.s1{background:var(--os)}.card.s2{background:var(--is)}.card.s3{background:var(--vs)}.card.s4{background:var(--bs)}
+.card.s1 p,.card.s2 p,.card.s3 p,.card.s4 p{color:var(--ink)}
+@media (max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.gh{margin-top:20px}
+
+/* the estimate */
+.scale{margin:14px 0 0}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr);gap:0 12px;align-items:center;margin-top:8px}
+.row>span{font-weight:600;font-size:.95rem;line-height:1.25}
+.track{height:32px;border-radius:7px;background:repeating-linear-gradient(90deg,var(--ln) 0 1px,transparent 1px 20%),var(--code);position:relative}
+.track b{position:absolute;inset:0 auto 0 0;border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;font:800 1rem/1 var(--fh);white-space:nowrap}
+.axis{display:flex;justify-content:space-between;color:var(--mu);font-size:.82rem;font-variant-numeric:tabular-nums;margin-top:4px}
+.axis span{width:0;display:flex;justify-content:center}
+.axis span:first-child{justify-content:flex-start}.axis span:last-child{justify-content:flex-end}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.cells>div{text-align:center;font-size:.88rem;color:var(--mu);line-height:1.4}
+.cell{display:grid;place-content:center;height:78px;margin-bottom:6px;border:1px solid var(--gr);border-radius:9px;background:var(--bg);color:var(--ink)}
+.cell b{font:600 1.35rem/1.1 var(--fb)}.cell small{color:var(--mu);font-size:.8rem;line-height:1.25}
+.ceil{background:var(--ws);border-color:var(--warn)}
+.ceil h3{color:var(--warn);margin-bottom:6px}
+@media (max-width:520px){.row{grid-template-columns:minmax(0,1fr);gap:2px}.axis{margin-top:6px}}
+
+/* shots */
+.shot{margin:20px 0 0}
+.shot a{display:block;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto;border:1px solid var(--ln);border-radius:8px}
+.shot figcaption{color:var(--mu);font-size:.93rem;line-height:1.45;margin:6px 2px 0}
+.shot figcaption b{color:var(--ink)}
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:light-dark(#fff,#0d0f11);overflow:auto;cursor:zoom-out}
+dialog img{display:block;margin:0 auto;width:min(2160px,max(100vw - 24px,1100px));height:auto}
+
+/* the rest */
+.wd{width:100%;border-collapse:collapse;margin-top:8px;font-size:.95rem}.wd th,.wd td{padding:6px 0;border-top:1px solid var(--ln);text-align:left}.wd thead th{border-top:0;color:var(--mu);font:700 .85rem var(--fh)}.wd .n{text-align:right;font-variant-numeric:tabular-nums;width:5em}.wd td:last-child{font-weight:700;color:var(--warn)}
+.how li{margin:7px 0}.how b{font-weight:700}
+.fx{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 10px;margin:8px 0 0}
+.fx dt{font:800 .85rem/1.85 var(--fh);color:var(--mu)}
+.fx dt.n{color:var(--ok)}
+.fx dd{margin:0}
+.late:empty{display:none}.late p:last-child{margin-bottom:0}.late ul{margin:10px 0}.late ul:last-child{margin-bottom:0}
+.late{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 14px 16px;margin-top:14px}
+.steps{list-style:none;counter-reset:s;padding:0;margin:10px 0 0}
+.steps li{counter-increment:s;position:relative;margin:0;padding:0 0 12px 36px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--as);color:var(--ac);font:800 .9rem/25px var(--fh);text-align:center}
+pre{margin:4px 0 0;padding:9px 12px;background:var(--code);border:1px solid var(--ln);border-radius:8px;font:.88rem/1.5 var(--fm);overflow-x:auto}
+.q h3{display:flex;gap:8px;line-height:1.35}
+.q h3 span{color:var(--ac);flex:none}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0 8px;margin-top:8px;padding:8px 10px;border:1px solid var(--ln);border-radius:9px;font-size:.95rem;line-height:1.45}
+.opt>b{font:800 1.05rem/1.4 var(--fh);text-align:center}
+.opt.rec{border-color:var(--ok);background:var(--os)}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T513 · 28.12.2026</span>
+<h1>Таблички кінця семестру #513 рев’ю</h1>
+<p class="sub">Відповідь на опитування «Статус» — у кожній табличці кінця семестру; студенти поділені за статусом без перетинів; орієнтовна оцінка за монетками — після деплою.</p>
+<nav><a href="#split">Поділ</a><a href="#tree">Папка</a><a href="#cards">14 табличок</a><a href="#truth">Опитування чи сайт</a><a href="#est">Орієнтовно</a><a href="#look">Знімки</a><a href="#how">Додати колонку</a><a href="#check">Перевірка</a><a href="#next">Що далі</a></nav>
+
+<div class="vt" id="verdict">
+<div class="g"><b>Уже на сервері, без push</b>Колонка «Статус» у девʼяти табличках, нова «🗳 Статус: усі» і підпапка «За статусом» із чотирьох. Нічого не видалено.</div>
+<div class="w"><b>Чекає деплою: 🧮&nbsp;Орієнтовно</b>Єдине, чого API сайту не дає. Закомічено, без push. Після деплою скрипт сам допише колонку в усі чотирнадцять.</div>
+<div class="m"><b>Твоє: погляд, деплой, 6&nbsp;виборів</b><a href="https://python.labs.in.ua/table">Таблички на сервері</a> → «Шаблони / Кінець семестру»; <a href="#deploy">команди деплою</a>; <a href="#choices">вибори</a>, мовчання = «a».</div>
+</div>
+<div class="two now3">
+<div><h3>Зараз на сервері</h3><ul>
+<li><b>14 табличок</b>: девʼять давніх і пʼять нових</li>
+<li><b>«Статус»</b> — відповідь студента в опитуванні від 27.12</li>
+<li><b>«За статусом»</b>: 102 студенти, кожен рівно в одній із чотирьох</li>
+</ul></div>
+<div><h3>Після деплою</h3><ul>
+<li><b>«🧮 Орієнтовно»</b> — у всіх чотирнадцяти табличках</li>
+<li><b>Підпис «🪙 Монетки»</b> каже правду: там заявлені</li>
+</ul></div>
+</div>
+<p class="note" style="margin-top:10px"><b>Дев-база</b>: девʼять давніх табличок уже з «🧮 Орієнтовно» — <a href="http://localhost:5030/table">localhost:5030/table</a>. Опитування «Статус» там нема, тож нема і його колонки й табличок за статусом.</p>
+
+<h2 id="split">Як поділено «За статусом»</h2>
+<p class="sub">Сказав сам — вирішує відповідь. Мовчить — вирішує те, що знає сайт. Числа — сервер, 28.12 01:10.</p>
+<div class="bc">
+<div class="ask">Відповів в опитуванні «Статус»?</div>
+<div class="fr legs">
+<div class="leg"><b>так · 59</b>іде за відповіддю</div><i></i><div></div><i></i>
+<div class="leg"><b>мовчить або 👁️ · 43</b>що знає сайт</div>
+</div>
+<div class="fr">
+<div class="src"><span>✅ був онлайн-захист</span><strong>16</strong></div><i>→</i>
+<div class="dst s1"><span>🟢 Онлайн-захист&nbsp;· 80+</span><strong>20</strong></div><i>←</i>
+<div class="src"><span>онлайн-захист чи запис у чергу</span><strong>4</strong></div>
+</div>
+<div class="fr">
+<div class="src"><span>☑️ асинхронний захист</span><strong>29</strong></div><i>→</i>
+<div class="dst s2"><span>🔵 Асинхронний захист&nbsp;·&nbsp;70+</span><strong>45</strong></div><i>←</i>
+<div class="src"><span>відео-захист чи такий план</span><strong>16</strong></div>
+</div>
+<div class="fr">
+<div class="src"><span>✔︎ без захисту</span><strong>10</strong></div><i>→</i>
+<div class="dst s3"><span>🟣 Без захисту · 60+</span><strong>33</strong></div><i>←</i>
+<div class="src"><span>ні захисту, ні наміру</span><strong>23</strong></div>
+</div>
+<div class="fr">
+<div class="src"><span>⏱️ ⭕ 😱 💬</span><strong>4</strong></div><i>→</i>
+<div class="dst s4"><span>🆘 Подовження, мінімум, інше</span><strong>4</strong></div><i></i>
+<div class="src no"><span>сюди сайт сам нікого не ставить</span></div>
+</div>
+<div class="all" role="img" aria-label="102 студенти: 20 онлайн, 45 асинхронно, 33 без захисту, 4 інше"><span class="s1" style="flex:20">20</span><span class="s2" style="flex:45">45</span><span class="s3" style="flex:33">33</span><span class="s4" style="flex:4">4</span></div>
+<p class="note" style="margin-top:8px"><b>Кожен студент рівно в одній із чотирьох</b> — перевірено кодом фільтра сайту на рядках сервера: двічі 0, в жодній 0.</p>
+</div>
+<p class="note" style="margin-top:10px">👁️ — «лише подивитись». У кожній із чотирьох групи — за відповіддю: хто сказав сам; «порожньо» — кого сюди поставив сайт. О 00:02 мовчав 51, о 01:10 — 43.</p>
+
+<h2 id="tree">Папка «Кінець семестру»: було і стало</h2>
+<div class="two">
+<div><h3>Було</h3>
+<ul class="tree"><li><span class="dir">📁 Шаблони / Кінець семестру</span> <em>9</em>
+<ul>
+<li>🛡 Захист і звʼязок</li>
+<li>🎖 Оцінити після захисту</li>
+<li>🚫 Без захисту</li>
+<li>🔭 Огляд лаб</li>
+<li>📬 Telegram: черга обробки</li>
+<li>🧭 Загублені</li>
+<li>🧾 Борги</li>
+<li>⏰ Не вклався в строк</li>
+<li>🔎 Перевірки</li>
+</ul></li></ul></div>
+<div><h3>Стало</h3>
+<ul class="tree"><li><span class="dir">📁 Шаблони / Кінець семестру</span> <em>14</em>
+<ul>
+<li><mark>🗳 Статус: усі</mark></li>
+<li>🛡 Захист і звʼязок</li>
+<li>🎖 Оцінити після захисту</li>
+<li>🚫 Без захисту</li>
+<li>🔭 Огляд лаб</li>
+<li>📬 Telegram: черга обробки</li>
+<li>🧭 Загублені</li>
+<li>🧾 Борги</li>
+<li>⏰ Не вклався в строк</li>
+<li>🔎 Перевірки</li>
+<li><span class="dir">📁 За статусом</span> <em>4</em>
+<ul>
+<li><mark>🟢 Онлайн-захист · 80+</mark></li>
+<li><mark>🔵 Асинхронний захист · 70+</mark></li>
+<li><mark>🟣 Без захисту · 60+</mark></li>
+<li><mark>🆘 Подовження, мінімум, інше</mark></li>
+</ul></li>
+</ul></li></ul></div>
+</div>
+<p class="note" style="margin-top:10px">Девʼять давніх: <span class="tag o">+ колонка «Статус»</span> вже є. Усі чотирнадцять: <span class="tag w">+ 🧮</span> після деплою. У давніх змінено лише список колонок; заводська версія 1 лишилась у кожній.</p>
+
+<h2 id="cards">Чотирнадцять табличок: хто в ній і навіщо</h2>
+<h3 class="gh">За статусом — без перетинів</h3>
+<div class="cards">
+<div class="card s1"><h4><span>🟢</span>Онлайн-захист · 80+<strong>20</strong></h4><p>Відповів ✅; або мовчить і сайт бачить онлайн-захист чи запис у чергу.</p></div>
+<div class="card s2"><h4><span>🔵</span>Асинхронний захист · 70+<strong>45</strong></h4><p>Відповів ☑️; або мовчить і сайт бачить відео-захист чи такий план.</p></div>
+<div class="card s3"><h4><span>🟣</span>Без захисту · 60+<strong>33</strong></h4><p>Відповів ✔︎; або мовчить і сайт не бачить ні захисту, ні наміру.</p></div>
+<div class="card s4"><h4><span>🆘</span>Подовження, мінімум, інше<strong>4</strong></h4><p>Відповів ⏱️, ⭕, 😱 або 💬.</p></div>
+</div>
+<h3 class="gh">Решта десять — перетинаються вільно</h3>
+<div class="cards">
+<div class="card"><h4><span>🗳</span>Статус: усі <span class="tag o">нова</span></h4><p>Усі, групами за відповіддю; дві останні групи про себе не сказали — «👁️ лише подивитись» і «порожньо» (ще не відповіли).</p><p>Хто що сказав про себе й кого ще не чути.</p></div>
+<div class="card"><h4><span>🛡</span>Захист і звʼязок</h4><p>Усі, групами за видом останнього захисту: онлайн · наживо · записом · ще не захищався.</p><p>Загальна картина: хто як захистився і чи на звʼязку.</p></div>
+<div class="card"><h4><span>🎖</span>Оцінити після захисту</h4><p>Лише ті, в кого захист уже був, а оцінки ще нема; найдавніші вгорі.</p><p>Твоя черга на оцінювання.</p></div>
+<div class="card"><h4><span>🚫</span>Без захисту</h4><p>Лише ті, в кого завершеного захисту нема (факт сайту); групами за наміром.</p><p>Кого ще чекати на захист.</p></div>
+<div class="card"><h4><span>🔭</span>Огляд лаб</h4><p>Усі; кожна лаба однією клітинкою, оцінка, шлях.</p><p>Лаби студента одним поглядом.</p></div>
+<div class="card"><h4><span>📬</span>Telegram: черга обробки</h4><p>Хто писав, а галочки «оброблено» нема або після неї є нове.</p><p>На що ще не відповів.</p></div>
+<div class="card"><h4><span>🧭</span>Загублені</h4><p>Без захисту й давно без жодного сліду.</p><p>Кого шукати.</p></div>
+<div class="card"><h4><span>🧾</span>Борги</h4><p>Хоч одна лаба з вердиктом «ні».</p><p>Хто що винен.</p></div>
+<div class="card"><h4><span>⏰</span>Не вклався в строк</h4><p>Одна лаба (обирається поруч): у кого «ні» й чому.</p><p>Розбір одного дедлайну.</p></div>
+<div class="card"><h4><span>🔎</span>Перевірки</h4><p>Усі; «заявлено ↔ є в коді», ризик-група, вердикт моделі.</p><p>Кому не вірити на слово.</p></div>
+</div>
+<p class="note" style="margin-top:10px">Із давніх взаємовиключні лише «Оцінити після захисту» й «Без захисту», і разом вони не всі: хто захистився й уже має оцінку, не потрапляє в жодну. Тому в підпапку пішли чотири нові, давні лишились на місці.</p>
+
+<h2 id="truth">Опитування — мірило істини?</h2>
+<div class="two">
+<div><h3>Для наміру — опитування</h3><p>Відповів — іде за відповіддю, що б не казав його план у «Моїй грі». Поділ так і зроблено.</p></div>
+<div><h3>Для факту — сайт</h3><p>«Був онлайн-захист» без захисту на сайті — розбіжність. Її видно в тому ж рядку: «🛤 Шлях» і «🛡 Вид» поруч із відповіддю.</p></div>
+</div>
+<div class="bc"><h3>Де слова й сайт розходяться, 28.12 01:10</h3>
+<ul style="margin-bottom:0">
+<li>✅ <b>0 із 16</b> — усі мають онлайн-захист на сайті</li>
+<li>☑️ <b>3 з 29</b> — відео-захисту на сайті ще нема</li>
+<li>✔︎ <b>3 з 10</b> — на сайті план чи відео «асинхронний»</li>
+<li>🆘 <b>4 з 4</b> — без наміру захисту на сайті</li>
+</ul></div>
+
+<h2 id="est">🧮 Орієнтовно: оцінка за монетками</h2>
+<p class="sub">Оцінка за шкалою «Балів» від усього заявленого разом із запитами — те саме, що студент бачить як «оцінка зараз» у «Моїй грі». Вище за стелю свого шляху захисту вона не піде.</p>
+<div class="bc">
+<h3>Три стелі</h3>
+<div class="scale">
+<div class="row"><span>🚫 без захисту</span><div class="track"><b class="s3" style="width:38%">до 69</b></div></div>
+<div class="row"><span>🎥 записом</span><div class="track"><b class="s2" style="width:58%">до 79</b></div></div>
+<div class="row"><span>💻 онлайн чи наживо</span><div class="track"><b class="s1" style="width:100%">до 100</b></div></div>
+<div class="row" style="margin-top:0"><span></span><div class="axis"><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div></div>
+</div>
+<p class="note" style="margin-top:8px">Менше 60 — число є, але це ще не оцінка.</p>
+</div>
+<div class="bc">
+<h3>Що в клітинці</h3>
+<div class="cells">
+<div><div class="cell"><b>79</b><small>зарах. 61 · стеля 79</small></div>щось уже зараховано; стеля зрізала заявлене</div>
+<div><div class="cell"><b>98</b></div>зарахованого ще нема, стеля не заважає</div>
+<div><div class="cell"><small>·</small></div>гаманець порожній або гри нема</div>
+</div>
+<p style="margin-top:12px"><b>«зарах. N»</b> — та сама оцінка за вже зарахованими монетками. Зараз на сервері зарахованого нема ні в кого, тож підрядок буде лише зі стелею або порожній.</p>
+<p><b>У підказці</b> — скільки ☘️ заявлено й зараховано, яку смугу відкрив шлях і чи це лише намір.</p>
+</div>
+<div class="bc ceil">
+<h3>Стеля йде за шляхом сайту, не за опитуванням</h3>
+<p>Колонка не знає, яке опитування «те саме». Троє відповіли «✔︎ без захисту», а на сайті в них план чи відео «асинхронний»: у табличці «Без захисту · 60+» їхня стеля — <b>79, не 69</b>. Це видно в підказці. Міняти чи ні — <a href="#q1">вибір Q1</a>.</p>
+</div>
+
+<h2 id="look">Як це виглядає</h2>
+<p class="sub">Знімки — зі стенда: імена вигадані; «зарах. N» — від штучного зарахування шістьом, на сервері зарахованого ще нема. Клік відкриває знімок на все вікно.</p>
+<figure class="shot"><a href="img/01-tree.png"><img src="img/01-tree.png" width="2160" height="1740" alt="Ліва панель «Зводу»: папка «Кінець семестру» з чотирнадцятьма табличками"></a><figcaption><b>Папка.</b> «Статус: усі» — першою, підпапка «За статусом» — унизу.</figcaption></figure>
+<figure class="shot"><a href="img/02-status-all.png"><img src="img/02-status-all.png" width="2160" height="2379" alt="Табличка «Статус: усі», групи за відповіддю в опитуванні"></a><figcaption><b>🗳 Статус: усі.</b> Групи — в порядку варіантів опитування; поруч із відповіддю те, що знає сайт: шлях, вид, черга, план.</figcaption></figure>
+<figure class="shot"><a href="img/03-online.png"><img src="img/03-online.png" width="2160" height="1968" alt="Табличка «Онлайн-захист · 80+»"></a><figcaption><b>🟢 Онлайн-захист · 80+.</b> Угорі — хто відповів ✅, унизу, в «порожньо», — кого поставив сайт. Там само видно «100» із «зарах. 93».</figcaption></figure>
+<figure class="shot"><a href="img/04-async.png"><img src="img/04-async.png" width="2160" height="2379" alt="Табличка «Асинхронний захист · 70+»"></a><figcaption><b>🔵 Асинхронний захист · 70+.</b> «стеля 79» під числом — заявлено більше, ніж відкриває запис. У «порожньо» є «75» із «зарах. 61».</figcaption></figure>
+<figure class="shot"><a href="img/05-none.png"><img src="img/05-none.png" width="2160" height="2379" alt="Табличка «Без захисту · 60+»"></a><figcaption><b>🟣 Без захисту · 60+.</b> Синій «намір» у колонці «🛤 Шлях» поруч із ✔︎ — ті самі, в кого стеля 79, а не 69. Праворуч «Нотатка» — за краєм вікна (<a href="#q6">Q6</a>).</figcaption></figure>
+<figure class="shot"><a href="img/06-rest.png"><img src="img/06-rest.png" width="2160" height="1275" alt="Табличка «Подовження, мінімум, інше»"></a><figcaption><b>🆘 Подовження, мінімум, інше.</b> Кожному потрібне твоє слово; поруч — лаби, гра й останні сліди. Колонки після «Останнє» — за краєм вікна (<a href="#q6">Q6</a>).</figcaption></figure>
+<figure class="shot"><a href="img/07-defense-talk.png"><img src="img/07-defense-talk.png" width="2160" height="2379" alt="Табличка «Захист і звʼязок» з колонками «Статус» і «Орієнтовно»"></a><figcaption><b>🛡 Захист і звʼязок</b> — давня табличка з двома новими колонками: «Статус» одразу після імені, «🧮 Орієнтовно» — біля оцінки. Праворуч «Нотатка» — за краєм вікна (<a href="#q6">Q6</a>).</figcaption></figure>
+<figure class="shot"><a href="img/08-est-hint.png"><img src="img/08-est-hint.png" width="2160" height="1560" alt="Клітинка «Орієнтовно» з підказкою"></a><figcaption><b>🧮 Клітинка з підказкою</b>, великим планом: «69», під ним «зарах. 69 · стеля 69»; у підказці — звідки: заявлено на 76, шлях «без захисту» відкриває 60–69. Текст підказки домальовано поверх знімка: браузер її на знімок не кладе.</figcaption></figure>
+
+<h2 id="how">Як додати колонку опитування самому</h2>
+<ol class="how">
+<li>«Звід» → відкрити табличку.</li>
+<li>Над таблицею — <b>«Колонки N»</b>.</li>
+<li>У полі «Знайти колонку: назва, опис, значок» набрати <b>«статус»</b> або прогорнути до розділу <b>«Опитування»</b>.</li>
+<li>Клікнути рядок <b>«Статус»</b>. Колонка стане останньою; перетягнути — у списку «Показані» ліворуч або за заголовок у таблиці. «› ще 1» поруч — це «⚖️ Розбіжність», <a href="#found">її не вмикати</a>.</li>
+<li>Закрити панель (Esc); над таблицею — «змінено: ＋1 колонка».</li>
+<li>Зберегти: у своїй табличці — <b>«Зберегти»</b>; у табличці сайту — <b>«Зберегти як свій вид»</b> або <b>«змінити вид сайту» → «Так, змінити»</b>.</li>
+</ol>
+<figure class="shot"><a href="img/09-picker-polls.png"><img src="img/09-picker-polls.png" width="2160" height="1650" alt="Панель «Колонки»: розділ «Опитування», позначено «Статус»"></a><figcaption><b>Кроки 3–4.</b> Праворуч — розділ «Опитування» з позначеним «Статус», ліворуч унизу — «Показані».</figcaption></figure>
+<p style="margin-top:14px"><b>Після нового опитування про стан</b> (тег <code>status</code>) — одна команда, і всі чотирнадцять переходять на найновіше. Змінені руками скрипт не чіпає й називає.</p>
+<pre>python3 .dev/.drafts/T513/apply.py prod --go</pre>
+
+<h2 id="found">Знайдене дорогою</h2>
+<div class="bc"><h3>«⚖️ Розбіжність» звіряє не те в опитуваннях не про факти</h3>
+<dl class="fx">
+<dt>Видно</dt><dd>Поруч зі «Статусом» у всіх чотирнадцяти табличках зʼявилась зайва колонка. Знайшов тестувальник на стенді.</dd>
+<dt>Чому</dt><dd>Сайт вважає ✅ за «зробив усе» (зайшов, бот, GitHub, коміт), як у «Першому дедлайні», і додає таку колонку кожному опитуванню з ✅ чи 💬 — «Пара …», «Статус». Перше коло записало у види всю родину <code>polls:status</code>, вона й привела.</dd>
+<dt class="n">Зроблено</dt><dd>Того ж дня у видах стоїть сама відповідь (<code>poll.&lt;id&gt;</code>). У виборі колонок «Розбіжність» лишилась — <a href="#q2">вибір Q2</a>.</dd>
+</dl></div>
+<div class="bc"><h3>Підпис «🪙 Монетки» казав не те, що колонка показує</h3>
+<dl class="fx">
+<dt>Видно</dt><dd>У підписі — «за зарахованими заявками», у клітинці — заявлені.</dd>
+<dt>Чому</dt><dd>Хибним був сам підпис, не числа.</dd>
+<dt class="n">Зроблено</dt><dd>Підпис виправлено; на сервері — після деплою.</dd>
+</dl></div>
+<div class="bc"><h3>Три таблички з «🧮 Орієнтовно» ширші за вікно 1440 px</h3>
+<table class="wd"><thead><tr><th>Ліва панель закрита, місця 1390 px</th><th class="n">ширина</th><th class="n">зайве</th></tr></thead><tbody>
+<tr><td>🛡 Захист і звʼязок</td><td class="n">1423</td><td class="n">+33</td></tr>
+<tr><td>🟣 Без захисту · 60+</td><td class="n">1425</td><td class="n">+35</td></tr>
+<tr><td>🆘 Подовження, мінімум, інше</td><td class="n">1511</td><td class="n">+121</td></tr>
+</tbody></table>
+<dl class="fx">
+<dt>Чому</dt><dd>«Орієнтовно» — 72 px, «Статус» — 79 px. Без «Орієнтовно», як зараз на сервері, «Захист і звʼязок» — рівно 1390.</dd>
+<dt>Решта</dt><dd>Вміщаються; «🔎 Перевірки» гортались і до змін (1415 → 1574).</dd>
+<dt>Лишено</dt><dd>Колонок не прибрано — <a href="#q6">вибір Q6</a>.</dd>
+</dl></div>
+<div class="bc"><h3>Помічник деплою може сказати «✅» до перезапуску API</h3>
+<dl class="fx">
+<dt>Видно</dt><dd>У репетиції на завантаженій машині він сказав «✅ API відповідає», а відповідав ще старий процес.</dd>
+<dt>Чому</dt><dd>Ознака нового API в <code>deploy.py</code> — маршрут <code>/api/views/bricks</code>, а він на сервері вже є.</dd>
+<dt class="n">Перевірка</dt><dd>Після деплою — пробний <code>python3 .dev/.drafts/T513/apply.py prod</code>: у першому рядку має бути «est у каталозі: так». Це <a href="#deploy">крок 4 деплою</a>.</dd>
+</dl></div>
+<div class="bc"><h3>Смоук ods <code>site-facts</code> червоний щоночі між 00:00 і 02:00</h3>
+<dl class="fx">
+<dt>Видно</dt><dd>20 із 21 о 01:17 за Києвом; із годинником на дві години вперед — 21 із 21.</dd>
+<dt>Чому</dt><dd>«Сьогодні» він бере за UTC, а день захисту ставить за Києвом.</dd>
+<dt>Лишено</dt><dd>Не чіпано: ods — не ділянка цієї сесії.</dd>
+</dl></div>
+<p class="note" style="margin-top:10px"><b>Дрібне, лишено</b>: останній рядок підказки повторює підрядок клітинки, бо підказку складає сама таблиця; довгі назви груп обрізаються разом із лічильником («70+: Асинхронний захист (…») — ділянка T510.</p>
+
+<h2 id="check">Як перевірено</h2>
+<div class="bc"><h3>Перевірено</h3>
+<ul>
+<li><b>Поділ</b> — справжнім кодом фільтра сайту на рядках сервера, двічі (00:02 і 01:10): 102 рядки, у чотирьох табличках 102, двічі 0, в жодній 0.</li>
+<li><b>Запис на сервер</b> — читанням до й після кожного прогону: змінились рівно ті види, що в плані, і лише названі поля. Повторний прогін — «0 PUT, 0 POST». Родини <code>polls:status</code> нема в жодному виді.</li>
+<li><b>Числа «🧮 Орієнтовно»</b> — проти <code>grading.py</code>: 13 випадків і 5000 випадкових гаманців, розбіжностей 0.</li>
+<li><b>Смоуки</b> — субагент: 21 файл зелений; після моїх правок власноруч перегнано <code>catalog</code>, <code>facts</code>, <code>views</code>, <code>reader</code>, <code>asks</code>, <code>checks</code> сайту й <code>seeds</code>, <code>table</code>, <code>cols</code>, <code>views</code> ядра — зелені; <code>vite build</code> на копії пройшов.</li>
+<li><b>Браузер</b> — субагент, стенд на копії <code>HEAD</code> зі знеособленою копією бази сервера, Chromium і WebKit: 14 табличок без помилок, групи в порядку варіантів, «порожньо» остання; «🧮 Орієнтовно» в усіх 110 рядках = <code>grading.py</code>; сортування й фільтр <code>60-69</code> працюють.</li>
+</ul></div>
+<div class="late" id="qa2"><h3>Друге коло в браузері, після виправлень</h3>
+<ul>
+<li>Субагент, Chromium, стенд на копії <code>HEAD</code>.</li>
+<li>«⚖️ Розбіжність» нема в жодній із 14 табличок, «Статус» на місці.</li>
+<li>Рядки чотирьох табличок = <code>part.mjs</code>: 21 · 45 · 38 · 6 зі 110 на стенді.</li>
+<li>«🧮 Орієнтовно» = <code>grading.py</code> у 110 зі 110 — до штучного зарахування й після.</li>
+<li>Без зарахованого під числом порожньо або «стеля 79», із зарахованим — «зарах. N».</li>
+<li>Девʼять знімків перезнято.</li>
+</ul></div>
+<div class="late" id="reh"><h3>Репетиція деплою</h3>
+<ul>
+<li>Субагент; копія рецепта T482 з іншими портами: <code>8032/5032</code> тримав стенд T514.</li>
+<li>Зі смоуками, на <code>555f0563</code>: python 73 із 73 файлів, ods 47 із 48. Два червоні кроки — не від цієї роботи, обидва у <a href="#found">«Знайденому дорогою»</a>.</li>
+<li>Без смоуків, на <code>2f621f4d</code>: зелений.</li>
+</ul>
+<p id="reh2">Повний прогін зі смоуками на остаточному коді — іде; результат допишу сюди.</p>
+</div>
+<div class="bc"><h3>Не перевірено</h3>
+<ul>
+<li>Сервер у браузері не відкривав ніхто: вхід — лише твій Google. Перший погляд на справжні таблички — твій.</li>
+<li>Шлях «наживо» (🎤) у браузері: на стенді таких студентів не було; число перевірено скриптом.</li>
+<li>Телефон і вузькі вікна; друге опитування з тегом <code>status</code>.</li>
+</ul></div>
+
+<h2 id="next">Що далі</h2>
+<div class="bc" id="deploy"><h3>Погляд і деплой python</h3>
+<p class="note" style="margin:4px 0 0">Бекенд змінився, API перезапуститься.</p>
+<ol class="steps">
+<li><b>Погляд</b> — <a href="https://python.labs.in.ua/table">python.labs.in.ua/table</a> → «Шаблони / Кінець семестру» → «Статус: усі» й підпапка «За статусом».</li>
+<li><b>Копія бази</b><pre>bin/backup python</pre></li>
+<li><b>Деплой</b>: перша команда лише каже, що зробить; друга робить<pre>python3 .dev/.drafts/T482/deploy.py push python
+python3 .dev/.drafts/T482/deploy.py push python --go</pre></li>
+<li><b>Чи API вже новий</b>: у першому рядку має бути «est у каталозі: так». Каже «ні» — API ще не перезапустився: зачекай пів хвилини й повтори<pre>python3 .dev/.drafts/T513/apply.py prod</pre></li>
+<li><b>«🧮 Орієнтовно» в усі чотирнадцять</b> — лише після «так»; або слово мені<pre>python3 .dev/.drafts/T513/apply.py prod --go</pre></li>
+</ol></div>
+
+<h3 id="choices" style="margin-top:28px">Шість виборів (T520)</h3>
+<p class="note" style="margin-top:4px">Мовчання = «a»: так зараз і зроблено. Де раджу «b» — позначено.</p>
+<div class="bc q" id="q1"><h3><span>Q1</span>За чим рахувати стелю орієнтовної оцінки?</h3>
+<div class="opt rec"><b>a</b><div>За шляхом сайту, як зараз; смугу й «намір» видно в підказці. <span class="tag o">раджу, поки відповіли не всі</span></div></div>
+<div class="opt"><b>b</b><div>За відповіддю в останньому опитуванні «Статус», коли вона є; мовчить — за сайтом. S, код і деплой.</div></div></div>
+<div class="bc q" id="q2"><h3><span>Q2</span>Чи лишати «⚖️ Розбіжність» в опитуваннях не про факти?</h3>
+<div class="opt"><b>a</b><div>Лишити як є, поки не заважає.</div></div>
+<div class="opt rec"><b>b</b><div>Показувати лише там, де є хоч один однозначний значок факту — 🌐, 🐙, ⬇️ або 🤖. XS, ядро обох сайтів, деплой. <span class="tag o">раджу</span></div></div></div>
+<div class="bc q" id="q3"><h3><span>Q3</span>Де жити табличкам кінця семестру?</h3>
+<div class="opt"><b>a</b><div>У «Шаблони / Кінець семестру», як зараз: усі чотирнадцять разом, «За статусом» усередині.</div></div>
+<div class="opt"><b>b</b><div>Винести «Кінець семестру» з «Шаблонів» на верхній рівень: це вже робочі таблички, не заготовки. Одна дія в лівій панелі або слово мені, XS.</div></div></div>
+<div class="bc q" id="q4"><h3><span>Q4</span>Що робити з двома «Без захисту»?</h3>
+<p class="note" style="margin:6px 0 0">«🚫 Без захисту» — завершеного захисту нема за фактом сайту, там і ті, хто ще збирається. «🟣 Без захисту · 60+» — за статусом.</p>
+<div class="opt"><b>a</b><div>Лишити обидві назви; друга лежить у підпапці «За статусом».</div></div>
+<div class="opt rec"><b>b</b><div>Стару перейменувати на «Ще не захистився». XS, через API. <span class="tag o">раджу</span></div></div></div>
+<div class="bc q" id="q5"><h3><span>Q5</span>Як таблички перейдуть на наступне опитування «Статус»?</h3>
+<p class="note" style="margin:6px 0 0">Зараз вони привʼязані до опитування від 27.12; нове саме в них не зʼявиться.</p>
+<div class="opt"><b>a</b><div>Однією командою після нового опитування: <code>python3 .dev/.drafts/T513/apply.py prod --go</code>, або слово мені.</div></div>
+<div class="opt"><b>b</b><div>Колонкою «останній статус» у коді: таблички самі йдуть за найновішим опитуванням з тегом <code>status</code>. S–M, код і деплой.</div></div></div>
+<div class="bc q" id="q6"><h3><span>Q6</span>Що робити з трьома табличками, ширшими за вікно?</h3>
+<p class="note" style="margin:6px 0 0">Після деплою, з «🧮 Орієнтовно», при вікні 1440 px гортаються вбік: «🛡 Захист і звʼязок» — на 33 px, «🟣 Без захисту · 60+» — на 35 px, «🆘 Подовження, мінімум, інше» — на 121 px.</p>
+<div class="opt"><b>a</b><div>Лишити як є: усі колонки на місці, три таблички трохи гортаються.</div></div>
+<div class="opt rec"><b>b</b><div>Прибрати по колонці-дві. XS, через API, без деплою. <span class="tag o">раджу</span>
+<ul style="margin:6px 0 0">
+<li>«Захист і звʼязок» — «🤖 Бот»: він є в 97 зі 102, колонка майже однакова</li>
+<li>«Без захисту · 60+» — «Черга»: там вона майже завжди порожня</li>
+<li>«Подовження, мінімум, інше» — «План» і «Загубився»: «Шлях» і «Останній візит» кажуть те саме</li>
+</ul></div></div></div>
+<p class="note" style="margin-top:14px"><b>Ще можу, за словом</b>: полагодити смоук ods <code>site-facts</code> о першій ночі (XS); дати помічнику деплою справжню ознаку нового API (XS).</p>
+</div>
+<dialog aria-label="Знімок на все вікно"><img alt=""></dialog>
+<script>
+{
+  const box = document.querySelector('dialog'), big = box.querySelector('img')
+  for (const a of document.querySelectorAll('.shot a')) a.addEventListener('click', (e) => {
+    e.preventDefault()
+    big.src = a.getAttribute('href')
+    big.alt = a.firstElementChild.alt
+    box.showModal()
+    box.scrollTo(0, 0)
+  })
+  box.addEventListener('click', () => box.close())
+}
+</script>
+</body>
+</html>
