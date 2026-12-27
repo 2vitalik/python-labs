@@ -8,7 +8,7 @@ import { chain } from './viewTree.js'
 
 // the keys of /table (T510): V — the cursor into the side panel of views, opened for it; V there shuts the panel;
 // F — «лише таблиця». By the place on the keyboard, whatever the layout; never while a field is typed in
-const TYPING = 'input, textarea, select, [contenteditable]'
+const TYPING = 'input:not([type=checkbox], [type=radio]), textarea, select, [contenteditable]'  // a switch clicked keeps the focus: the keys go on
 const panel = () => document.querySelector('.vside')
 
 // the cursor on the view open, its folders unfolded for it; a search has left it out — on the first row
