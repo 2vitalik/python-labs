@@ -51,7 +51,7 @@ def summary(game: Game, parts: list[Part], claims: list[Claim], tasks: list[Task
         "entities": sum(p.kind == "entity" for p in parts), "levels": sum(p.kind == "level" for p in parts),
         "field": any(p.kind == "field" for p in parts),
         "claims": len(claims), "accepted": sum(c.status == "accepted" for c in claims),
-        "coins": coins["claimed"], "coins_accepted": coins["accepted"],
+        "coins": coins["claimed"], "coins_asked": coins["asked"], "coins_accepted": coins["accepted"],
         "wood_claimed": wood(coins["claimed"]), "wood_accepted": wood(coins["accepted"]),
         # the teacher's word is due; a claim from code is not waiting for it — a machine checked the proof (T401)
         "waiting": sum(c.status == "claimed" and not c.auto and not c.code for c in claims) + waiting,

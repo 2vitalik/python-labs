@@ -4,7 +4,7 @@ the teacher's — a test student on another's page is a reader too."""
 from passport import coins_of
 
 PROOFS = {"link": "", "code": {}, "shots": [], "status": "claimed", "verdict": ""}
-PRIVATE = {"accepted", "coins", "coins_accepted", "wood_claimed", "wood_accepted", "waiting", "asked", "videos", "defense"}
+PRIVATE = {"accepted", "coins", "coins_asked", "coins_accepted", "wood_claimed", "wood_accepted", "waiting", "asked", "videos", "defense"}
 
 
 def game(p: dict) -> dict:

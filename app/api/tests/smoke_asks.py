@@ -163,7 +163,8 @@ with TestClient(main.app) as c:
     check("coins: an accepted request counts as claimed", w["claimed"] == {"wood": 1, "tin": 1} and w["accepted"] == {"tin": 1}
           and w["asked"] == {"tin": 3, "wood": 1}, w)
     me = next(x["game"] for x in c.get("/api/students").json() if x.get("game", {}).get("title") == "Сейви")
-    check("students' table: asked — the claims waiting outside the core", me["asked"] == 4 and me["coins"] == {"wood": 1, "tin": 1}, me)
+    check("students' table: asked — the claims waiting outside the core", me["asked"] == 4 and me["coins"] == {"wood": 1, "tin": 1}
+          and me["coins_asked"] == {"tin": 3, "wood": 1}, me)
 
     r = put_card(c, "cheat-codes", core=True)
     check("PUT /api/tasks core: true", r.status_code == 200 and r.json()["core"] is True, r.text)

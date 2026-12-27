@@ -6,7 +6,7 @@ import { PLANS } from './defensePlan.js'
 // eyes only). The way, «загубився» and their words are the same as on the ods site (sites/ods/vue/src/factCols.js, T453)
 const D = 'Захист'
 const TG = 'Telegram'
-const WAY = { online: { emoji: '💻', text: 'онлайн у Zoom', color: 'blue' }, live: { emoji: '🎤', text: 'наживо', color: 'green' },
+export const WAY = { online: { emoji: '💻', text: 'онлайн у Zoom', color: 'blue' }, live: { emoji: '🎤', text: 'наживо', color: 'green' },
               record: { emoji: '🎥', text: 'записом', color: 'blue' }, none: { emoji: '🚫', text: 'без захисту', color: 'gray' } }
 const KIND = { ...WAY, none: { emoji: '∅', text: 'ще не захищався', color: 'gray' } }
 const PLAN = Object.fromEntries(PLANS.map((p) => [p.id, { emoji: p.icon, text: p.word }]))

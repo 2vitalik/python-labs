@@ -23,7 +23,7 @@ from core.config import settings  # noqa: E402
 
 settings.game_insides, settings.grade_scale = "students", "open"
 results = []
-PRIVATE = ("coins", "coins_accepted", "wood_claimed", "wood_accepted", "waiting", "asked", "videos", "accepted", "defense")
+PRIVATE = ("coins", "coins_asked", "coins_accepted", "wood_claimed", "wood_accepted", "waiting", "asked", "videos", "accepted", "defense")
 
 
 def check(name, cond, extra=""):
@@ -75,7 +75,7 @@ with TestClient(main.app) as c:
     check("the owner's «як це бачать інші» — a reader's view, still theirs", look.get("reader") and look["mine"] and "videos" not in look
           and all(x["status"] == "claimed" for x in look["claims"]) and not any(look["coins"].values()), look.get("coins"))
     row = {r["nick"]: r for r in c.get("/api/students").json()}["owner"]["game"]
-    check("the owner's own row stays whole", "coins" in row and "videos" in row, row)
+    check("the owner's own row stays whole", "coins" in row and "coins_asked" in row and "videos" in row, row)
     check("vocab: the bands of defense", c.get("/api/vocab").json()["grade"]["defense"] == {"demo": [60, 69], "async": [70, 79], "online": [80, 100]})
 
 print(f"{sum(results)}/{len(results)} passed")

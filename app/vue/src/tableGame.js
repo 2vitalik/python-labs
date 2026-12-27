@@ -1,4 +1,5 @@
 import { COINS } from './catalog.js'
+import { est } from './tableEst.js'
 
 // /table, the site's own columns (T240, T470 §2): the student's game as the API row carries it (`game`), the videos of
 // «Супровід», the grade after a defense; they stand in the section «Гра» (students.page)
@@ -29,7 +30,6 @@ const videoCol = (key, name, short, lab, about) => C(key, 'enum', name, short, (
   link: (s) => s.game.videos?.[key]?.link, sub: (s) => sent(s, key, lab), hint: (s) => s.game.videos?.[key]?.n > 1 && `версій: ${s.game.videos[key].n}` })
 // {gold: 2, silver: 1.5} → «🥇2 🥈1.5»
 const coins = (c) => Object.entries(c || {}).map(([kind, n]) => `${COINS[kind] || kind}${Number.isInteger(n) ? n : n.toFixed(1)}`).join(' ')
-
 export const GAME_COLS = [
   C('gname', 'text', 'Назва гри', '🕹 Гра', (s) => s.game.title, 'Назва гри студента з «Моєї гри»; клік — його сторінка',
     { link: (s) => s.game.id && `/students/${s.nick}` }),
@@ -49,6 +49,10 @@ export const GAME_COLS = [
   C('coins', 'text', 'Монетки', '🪙 Монетки', (s) => coins(s.game.coins), 'Монетки за зарахованими заявками, за видами', { fam: 'coins' }),
   C('wood', 'number', 'Заявлено, ☘️', '☘️ Заявлено', (s) => s.game.wood_claimed, 'Скільки зелених монеток студент просить заявками', { fam: 'coins' }),
   C('wood_ok', 'number', 'Зараховано, ☘️', '☘️ Зараховано', (s) => s.game.wood_accepted, 'Скільки зелених монеток зарахував викладач', { fam: 'coins' }),
+  C('est', 'number', 'Орієнтовна оцінка за монетками', '🧮 Орієнтовно', (s) => est(s).value,
+    'Оцінка, до якої ведуть монетки: усе заявлене, із запитами, за шкалою «Балів» — як «оцінка зараз» у «Моїй грі»; у межах, які відкриває '
+    + 'шлях захисту: без захисту — до 69, записом — до 79, онлайн чи наживо — до 100. Під числом — за вже зарахованим; менше 60 — ще не оцінка, без монеток — порожньо',
+    { fam: 'coins', sum: false, sub: (s) => est(s).sub, hint: (s) => est(s).hint }),
   // the grade after a defense (T441): the teacher's newest word — final or not, sent or not, the student's answer
   C('grade', 'number', 'Оцінка після захисту', '🎖 Оцінка', (s) => s.grade?.value ?? undefined, 'Оцінка викладача після захисту: остаточна '
     + 'чи ще може зрости, чи надіслана студентові і що він відповів; клік — сторінка захисту', { fam: 'grade', src: 'hand', sum: false,
