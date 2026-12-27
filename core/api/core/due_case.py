@@ -69,7 +69,8 @@ def decide(u: User, repo: Repo | None, mark: LabMark | None, review: Review | No
 def flags(u: User, n: int, repo: Repo | None, mark: LabMark | None, review: Review | None, due: datetime | None,
           answer: str, says: str | None) -> list[str]:
     """What to look at besides the case: the student's word against the facts, a review grown old, registration."""
-    seen = (review.head or review.commit) if review else ""
+    # done later stays done, whatever comes after — and `head` is then the commit it was done at, not the newest one read
+    seen = (review.head or review.commit) if review and review.head_verdict != "done" else ""
     return [f for f, on in (
         ("says_more", says in ("ok", "ext") and answer in (NO, ASK)),
         ("says_less", says in ("work", "miss") and answer == YES),

@@ -35,6 +35,7 @@ CASES = {
     "bit": dict(commits=[21.8], review=("none", "done", SIX), says=1, want=("ask", "late_bit", 21.8), flags={"says_more", "ext_unknown"}),
     "days": dict(commits=[-80, 59], review=("none", "done", SIX), says=0, want=("ask", "late_days", 59.0), flags={"says_more"}),
     "far": dict(commits=[96.5], review=("none", "done", SIX), tg_at=at(39), want=("ask", "late_far", 96.5), flags={"reg_late"}),
+    "later": dict(commits=[-8, 30, 300], review=("partial", "done", HALF, "game", 1), want=("ask", "late_days", 30.0)),  # commits after the one it was done at: nothing to read again
     "near": dict(commits=[-8], review=("partial", "partial", NEAR), says=0, want=("ask", "near", None), flags={"says_more"}),
     "partial": dict(commits=[-8, 300], review=("partial", "partial", HALF, "game", 0), says=3, want=("ask", "partial", None), flags={"fresh"}),
     "nothing": dict(commits=[-8], review=("none", "none", ["none"] * 6, "none"), want=("no", "nothing", None)),
