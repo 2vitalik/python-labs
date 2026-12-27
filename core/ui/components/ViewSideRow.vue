@@ -45,7 +45,7 @@ watch(lit, async (on) => {
 
 <template>
   <li ref="el" class="vs-row" :class="{ on: here, flash: lit }" v-bind="row(view.slug)">
-    <a :href="`?view=${view.slug}`" draggable="false" class="vs-open" :title="tip" :aria-current="here ? 'page' : null" @click="go">
+    <a :href="`?view=${view.slug}`" draggable="false" class="vs-open" :data-view="view.slug" :title="tip" :aria-current="here ? 'page' : null" @click="go">
       <ViewIcon :view class="vs-ic" />
       <span class="vs-name"><span class="vs-t">{{ view.title }}</span><small v-if="where && view.folder" class="vs-t vs-where">{{ view.folder }}</small></span>
     </a>
