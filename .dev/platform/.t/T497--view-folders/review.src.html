@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Папки видів #497 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про папки видів таблиці студентів «Звід»: види сайту зібрано в папку «Шаблони», вид і папку можна перемістити кліком, папки згортаються в бібліотеці, підпапки й порядок папок — з меню. Вердикт, було і стало, знімки, як створити папку, перевірка в Chromium і WebKit, що далі.">
+<style>
+/* style of the review series (as in «Вид за запитом #475 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:920px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1.1rem;margin:0}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub,.note{color:var(--mu);font-size:.95rem}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.vc{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.25rem,4.2vw,1.7rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:8px 0 0}
+.eye{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .92rem/1.45 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tiles li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 11px 10px;color:var(--mu);font-size:.88rem;line-height:1.35}
+.tiles b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);color:var(--ink)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 14px 16px;margin-top:16px}
+.bc h3 small{font:600 .8rem var(--fb);color:var(--mu);margin-left:6px}
+.fx{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 10px;margin:8px 0 0}
+.fx dt{font:800 .85rem/1.85 var(--fh);color:var(--mu)}
+.fx dt.n{color:var(--ok)}
+.fx dd{margin:0}
+.shot{margin:12px 0 0}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--ln);border-radius:8px}
+.shot figcaption{color:var(--mu);font-size:.9rem;margin:5px 2px 0}
+.shot.ph img{max-width:min(100%,390px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{padding:8px 10px 8px 0;border-top:1px solid var(--ln);text-align:left;vertical-align:top}
+thead th{border-top:0;color:var(--mu);font:700 .85rem var(--fh)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp{table-layout:fixed}.cmp td,.cmp th{text-align:center;padding:7px 2px}.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .bad{color:var(--bad);font-weight:700}.cmp .z{color:var(--mu)}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-top:1px solid var(--ln)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+.ann{position:relative;display:block}
+.box{position:absolute;border:2.5px solid var(--ac);border-radius:7px;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 24%,transparent);pointer-events:none}
+.how{margin:8px 0 0;padding-left:1.2em}.how li{margin:4px 0}
+.was{color:var(--mu)}.now{font-weight:600}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T497 · 27.12.2026</span>
+<h1>Види по папках: перемістити, згорнути, підпапка — кліком</h1>
+<p class="sub">Таблиця студентів <code>/table</code> і бібліотека видів <code>/table/views</code>, обидва сайти. Мої види зібрано в папку «Шаблони»; усе, що раніше робилось лише перетягуванням або не робилось зовсім, тепер має кнопку.</p>
+<nav><a href="#verdict">Вердикт</a><a href="#diff">Було і стало</a><a href="#look">Як це виглядає</a><a href="#how">Як створити папку</a><a href="#check">Перевірка</a><a href="#next">Що від тебе й далі</a></nav>
+
+<div class="vc" id="verdict">
+<b>«Шаблони» вже на сервері; кнопки — після деплою фронту</b>
+<p>На сервері python усі 21 мій вид лежать у папці «Шаблони» з підпапками «Дедлайни» й «Кінець семестру»; твоя «Старт (копія)» у «Чернетках» не чіпана, нічого не видалено. Перемістити вид, згорнути папку, зробити підпапку, перенести папку й поміняти порядок папок тепер можна кліком — це закомічено, без push. Перетягування перевірено на рушії WebKit, тому самому, що в Search і Safari: воно працює; у самому Search не перевіряли.</p>
+<span class="eye">Щоб побачити: <code>git push origin main</code> (python), потім <code>git push origin main:ods</code> (ods). Змінився лише фронт</span>
+</div>
+<ul class="tiles">
+<li><b>21</b>вид сайту в «Шаблонах»; твій один — де був</li>
+<li><b>4</b>способи перенести вид: два кліком, два перетягуванням</li>
+<li><b>2</b>рушії в перевірці: Chromium і WebKit, два кола</li>
+<li><b>0</b>змін у API й базі: деплой лише фронту</li>
+</ul>
+
+<h2 id="diff">Було і стало</h2>
+<table class="stack"><thead><tr><th>Що треба зробити</th><th>Було</th><th>Стало</th></tr></thead><tbody>
+<tr><td>Перенести вид в іншу папку</td><td class="was">лише перетягнути за «шість крапок» у бібліотеці</td><td class="now">значок «у папку» в рядку бібліотеки · «⋯» відкритого виду → «У папку…» · перетягнути рядок у лівій панелі таблиці · перетягнути в бібліотеці</td></tr>
+<tr><td>Згорнути папку</td><td class="was">лише в лівій панелі таблиці</td><td class="now">і в бібліотеці: клік по заголовку; стан один на обидва місця</td></tr>
+<tr><td>Зробити підпапку</td><td class="was">набрати шлях «Мої / Лаба 3»</td><td class="now">«⋯» біля назви папки → «Підпапка»</td></tr>
+<tr><td>Перенести папку в іншу</td><td class="was">ніяк</td><td class="now">«⋯» → «Перемістити…», з усім вмістом</td></tr>
+<tr><td>Поміняти порядок папок</td><td class="was">ніяк: стояли, як створені</td><td class="now">«⋯» → «Вище» / «Нижче»</td></tr>
+<tr><td>Перейменувати папку</td><td class="was">клік по назві</td><td class="now">подвійний клік: одинарний тепер згортає</td></tr>
+<tr><td>Порожня папка в лівій панелі</td><td class="was">не показувалась</td><td class="now">показується, вид можна кинути в неї</td></tr>
+</tbody></table>
+
+<h2 id="look">Як це виглядає</h2>
+<p class="sub">Знімки — зі стенда, люди на них вигадані; розкладка папок така сама, як зараз на сервері.</p>
+
+<section class="bc">
+<h3>«Шаблони» — одна папка, яку можна згорнути</h3>
+<p>Клік по заголовку папки згортає її разом із підпапками. Те, що згорнуто в бібліотеці, згорнуто й у лівій панелі таблиці, і навпаки; браузер це памʼятає.</p>
+<figure class="shot"><span class="ann"><img src="img/1-lib.png" alt="Бібліотека видів: папки «Чернетки», «Мої» і «Шаблони» згорнуті, біля кожної лічильник"><span class="box" style="left:1.7%;top:68.6%;width:23%;height:7.6%"></span></span><figcaption>Бібліотека: три папки згорнуті. «Шаблони» — 21 вид, разом із вкладеними.</figcaption></figure>
+<figure class="shot"><span class="ann"><img src="img/2-lib-open.png" alt="«Шаблони» розгорнуті: сім видів і підпапки «Дедлайни» та «Кінець семестру»"><span class="box" style="left:6%;top:86.3%;width:30%;height:11.2%"></span></span><figcaption>Розгорнуто: «Усе», «Старт», «Лаба 1–5» лежать прямо в «Шаблонах», під ними — підпапки «Дедлайни» (5) і «Кінець семестру» (9).</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Вид у папку — кліком</h3>
+<p>У рядку виду зʼявився значок «папка зі стрілкою». Він відкриває список папок деревом: теперішня позначена «тут», унизу поле для нової папки. Клік по папці — вид переїхав і підсвітився на новому місці.</p>
+<figure class="shot"><span class="ann"><img src="img/3-move.png" alt="Панель «Куди покласти Старт (копія)» зі списком папок"><span class="box" style="left:70.2%;top:16.8%;width:3.5%;height:8.4%"></span></span><figcaption>Бібліотека, рядок «Старт (копія)»: значок і панель зі списком папок.</figcaption></figure>
+<p style="margin-top:12px">Те саме — не виходячи з таблиці: «⋯» біля назви відкритого виду → «У папку…».</p>
+<figure class="shot"><span class="ann"><img src="img/7-table-pick.png" alt="Таблиця: меню відкритого виду показує список папок"><span class="box" style="left:27.6%;top:29.6%;width:2.9%;height:7%"></span></span><figcaption>Таблиця: меню «⋯» відкритого виду після кліку «У папку…». У лівій панелі цільова папка розгорнеться, а рядок виду підсвітиться.</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Меню папки: підпапка, перемістити, вище, нижче</h3>
+<p>«⋯» біля назви папки. «Вище» й «Нижче» міняють порядок серед сусідніх папок; той самий порядок — у лівій панелі таблиці.</p>
+<figure class="shot"><span class="ann"><img src="img/4-folder-menu.png" alt="Меню папки «Мої»: Підпапка, Перемістити, Вище, Нижче"><span class="box" style="left:12.7%;top:47%;width:3.9%;height:8.6%"></span></span><figcaption>Меню папки «Мої». Кошик поруч є лише в порожньої папки.</figcaption></figure>
+<figure class="shot"><span class="ann"><img src="img/5-folder-move.png" alt="Перенесення папки «Шаблони / Дедлайни»: список місць"><span class="box" style="left:23.6%;top:34%;width:29.5%;height:8.2%"></span></span><figcaption>«Перемістити…» для підпапки «Дедлайни»: можна на верхній рівень або в іншу папку. Саму себе і свої підпапки вона не пропонує; де вже є папка з такою назвою — рядок вимкнений із підписом «така є».</figcaption></figure>
+</section>
+
+<section class="bc">
+<h3>Перетягування в лівій панелі таблиці</h3>
+<p>Рядок виду можна взяти й кинути на папку — на її заголовок чи будь-що під ним. Папка, яка прийме вид, обводиться пунктиром. Під деревом є смужка «сюди — без папки»: її підпис видно лише під час перетягування.</p>
+<figure class="shot"><span class="ann"><img src="img/8-side-drag.png" alt="Ліва панель під час перетягування: папка «Мої» обведена пунктиром"><span class="box" style="left:2.6%;top:18%;width:36%;height:5.2%"></span><span class="box" style="left:2.6%;top:86%;width:36%;height:5.2%"></span></span><figcaption>Справжній кадр посеред перетягування «Старт (копія)» на папку «Мої». Курсора й «привида» рядка на знімку нема: браузер малює їх поза сторінкою.</figcaption></figure>
+</section>
+
+<h2 id="how">Як створити папку</h2>
+<ol class="how">
+<li><b>У бібліотеці</b> — кнопка «＋ папка» внизу списку: назва, Enter. Набране «Мої/Лаба 3» одразу дасть папку в папці.</li>
+<li><b>Підпапка</b> — «⋯» біля назви папки → «Підпапка».</li>
+<li><b>Дорогою</b> — у будь-якому списку «у папку» поле «нова папка» внизу: створює папку й одразу кладе туди вид. Так само поле «папка», коли створюєш новий вид.</li>
+</ol>
+<p class="note" style="margin-top:10px">Порожню папку прибирає кошик біля її назви. Папка з видами не видаляється — спершу винеси з неї види.</p>
+
+<h2 id="check">Як перевірено</h2>
+<table class="stack"><thead><tr><th>Що</th><th>Результат</th></tr></thead><tbody>
+<tr><td>Браузер, перше коло</td><td>Агент Opus на власному стенді, Chromium і WebKit: дев’ять сценаріїв, знайдено вісім вад — усі виправлено</td></tr>
+<tr><td>Браузер, друге коло</td><td>На виправленому коді ті самі сценарії в обох рушіях зелені; вісім вад не відтворюються; з трьох нових дрібних дві виправлено</td></tr>
+<tr><td>Перетягування</td><td>Справжньою мишею, не підставними подіями: бібліотека 9 з 9 у Chromium і в двох збірках WebKit; ліва панель — рядок береться вже з 6 px руху</td></tr>
+<tr><td>Панелі</td><td>Не обрізаються й не зсувають сусідів (0 px); на ширині 390 px читаються</td></tr>
+<tr><td>Консоль</td><td>0 помилок і попереджень у всіх прогонах</td></tr>
+<tr><td>Збірки й смоук дерева папок</td><td>python і ods зібрались; 24 з 24</td></tr>
+<tr><td>Дані на сервері</td><td>Після переносу перечитано список: 21 вид сайту в «Шаблонах», поза ними жодного; стан до переносу збережено</td></tr>
+</tbody></table>
+<h3 style="margin-top:18px">Чого не перевірено</h3>
+<ul>
+<li>Сам застосунок Search і системний Safari: перевірка йшла на тому самому рушії, але в іншій збірці й без вікна.</li>
+<li>Останні дві правки пунктиру в лівій панелі агент міряв на своїй копії коду; після коміту в браузері їх не переганяли.</li>
+<li>Сайт ods у браузері: компоненти спільні, збірка проходить.</li>
+<li>Дотик на телефоні, темна тема, автопрокрутка панелі під час довгого перетягування.</li>
+</ul>
+
+<h2 id="next">Що від тебе й що далі</h2>
+<table class="stack"><thead><tr><th>Від тебе</th><th></th></tr></thead><tbody>
+<tr><td>Деплой</td><td><code>git push origin main</code>, потім <code>git push origin main:ods</code> — зі свого термінала. Лише фронт; на час деплою сайт мовчить 10–15 секунд</td></tr>
+<tr><td>Погляд</td><td>У Search: «Бібліотека видів» → значок «у папку» біля «Старт (копія)»; тоді перетягнути рядок у лівій панелі таблиці. Якщо перетягування в Search не піде — скажи, кліком усе доступне й так</td></tr>
+<tr><td>ods і дев</td><td>На ods види ще на вкладках і поза «Шаблонами». Скажеш — зроблю те саме однією командою; так само в дев-базі, коли вона запущена</td></tr>
+</tbody></table>
+<h3 style="margin-top:18px">Лишилось, за словом</h3>
+<ul>
+<li>Перейменування папки в назву сусідньої досі мовчки зливає їх в одну — так було й раніше. Можу заборонити (XS).</li>
+<li>Нові види, які надалі сіятиме код, стануть у свої старі папки, а не в «Шаблони»: навчити код класти їх одразу туди (S, потребує деплою API).</li>
+<li>Смужка «без папки» в лівій панелі ховається за нижній край, коли розгорнуто всі папки на невисокому вікні: треба прокрутити панель або скористатись «У папку…» → «без папки».</li>
+<li>На ширині 390 px дії рядка в бібліотеці займають більше місця, ніж його текст (S).</li>
+</ul>
+</div>
+</body>
+</html>
