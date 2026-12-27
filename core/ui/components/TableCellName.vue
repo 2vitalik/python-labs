@@ -4,8 +4,9 @@ import Avatar from './Avatar.vue'
 import Icon from './Icon.vue'
 
 // «Студент» in a row: the avatar picks the row (tableSel.js; Shift — every row from the one clicked before), the name leads
-// to the student; a grey flask — an invented student; the group, while rows are not gathered by it
-defineProps({ row: { type: Object, required: true }, on: Boolean, group: Boolean })
+// to the student; a grey flask — an invented student; the group — a small mark at the name, while rows are not gathered by it.
+// `short`, `group` — how the name and the group are said here (tableWho.js), '' — the name in full, no mark
+defineProps({ row: { type: Object, required: true }, on: Boolean, short: { type: String, default: '' }, group: { type: String, default: '' } })
 const emit = defineEmits(['pick'])  // pick(shift)
 </script>
 
@@ -14,9 +15,9 @@ const emit = defineEmits(['pick'])  // pick(shift)
           type="button" class="who" :class="{ on }" :aria-pressed="on" @mousedown.shift.prevent @click="emit('pick', $event.shiftKey)">
     <Avatar :user="row" :size="20" /><span class="tick"><Icon name="check" /></span>
   </button>
-  <RouterLink :to="`/students/${row.nick}/edit`" class="nm">{{ row.name || row.nick }}</RouterLink>
+  <RouterLink :to="`/students/${row.nick}/edit`" class="nm" :title="short && short !== row.name ? row.name : null">{{ short || row.name || row.nick }}</RouterLink>
+  <sup v-if="group" v-hint="`Група ${row.group}`" class="gr">{{ group }}</sup>
   <span v-if="row.test" v-hint="'Тестовий студент'" class="test"><Icon name="flask" /></span>
-  <small v-if="group" class="text-secondary ms-1">{{ row.group }}</small>
 </template>
 
 <style scoped>
@@ -28,5 +29,7 @@ const emit = defineEmits(['pick'])  // pick(shift)
 .on .tick { opacity: 1; }
 .nm { color: inherit; text-decoration: none; }
 .nm:hover { text-decoration: underline; }
+/* these two and the avatar's room are counted in the column's width by the spacer of the header (TableHeadName.vue) */
+.gr { margin-left: .15rem; color: var(--bs-secondary-color); font-size: .68rem; font-variant-numeric: tabular-nums; }
 .test { margin-left: .25rem; color: var(--bs-secondary-color); font-size: .78rem; }
 </style>

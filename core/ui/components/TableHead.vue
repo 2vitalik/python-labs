@@ -6,13 +6,16 @@ import { useTable } from '../tableCtx.js'
 import { NAME, sortOf } from '../tableViews.js'
 import Icon from './Icon.vue'
 import TableHeadMenu from './TableHeadMenu.vue'
+import TableHeadName from './TableHeadName.vue'
 import TableSortHint from './TableSortHint.vue'
 
 // the grid's head (T315 §3–4, T460 §4, T470 §6): a band over the columns of one group, then a header per column — its icon
 // over its word, the full name and what it means under the mouse — and only the marks that say something next to the icon:
 // the sort's way (and its level, when there are several), a filter, a grouping. A click
 // sorts by the column — its first way, the other way, off; with Shift — as one more level. The small arrow (or the right
-// button) opens the column's menu, one for the table; a drag puts the column in another place
+// button) opens the column's menu, one for the table; a drag puts the column in another place. `names`, `groups` — how
+// «Студент» says them (tableWho.js)
+defineProps({ names: { type: Object, required: true }, groups: { type: Object, required: true } })
 const t = useTable()
 const menu = ref(null)  // { c, el } — the header whose menu is open
 const hint = ref(null)  // the header by which «усередині груп» is said
@@ -65,7 +68,7 @@ function open(c, e) {
         <Icon v-if="marks[c.key].filter" name="filter" />
         <Icon v-if="marks[c.key].group" name="layers" />
       </span></span>
-      <span class="wd" :class="{ solo: !c.icon }">{{ c.word }}</span>
+      <span class="wd" :class="{ solo: !c.icon }">{{ c.word }}</span><TableHeadName v-if="c.key === NAME" :names :groups />
       <button type="button" class="more" title="Меню колонки" aria-label="Меню колонки" @click.stop="open(c, $event)"><Icon name="more" /></button>
     </th>
   </tr>
@@ -86,7 +89,7 @@ function open(c, e) {
 .wd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 5.5rem; margin: 0 auto; overflow: hidden; overflow-wrap: break-word;
       white-space: normal; font-size: .68rem; font-weight: 500; line-height: 1.25; color: var(--bs-secondary-color); }
 .wd.solo { font-size: .76rem; color: var(--bs-body-color); }  /* no icon over it: the word is the head */
-.hd.name .wd { margin: 0; }
+.hd.name .wd { display: inline-block; margin: 0; vertical-align: middle; }  /* its arrow stands by the word */
 .mk { display: inline-flex; align-items: center; gap: .1rem; margin-left: .15rem; font-size: .68rem; color: var(--bs-secondary-color); vertical-align: middle; }
 .mk sub { bottom: 0; margin-left: -.1rem; font-size: .85em; }
 /* the menu's arrow lies over the header's corner and takes no room: the columns stay as wide as they were */

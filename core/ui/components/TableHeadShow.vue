@@ -2,11 +2,12 @@
 import { ref } from 'vue'
 
 import { useTable } from '../tableCtx.js'
+import { flipSee, see } from '../tableSee.js'
 import { NAME } from '../tableViews.js'
 import Icon from './Icon.vue'
 
 // how a column stands, the last part of its menu (T460 §2, §4): «другорядна», hide, an own column — its field; «Студент» —
-// whether it sticks at the left, and hide with where to bring it back from. The menu's own styles dress it
+// whether it sticks at the left, names said short (T510 §2), and hide with where to bring it back from. The menu's own styles dress it
 const props = defineProps({ c: { type: Object, required: true } })
 const emit = defineEmits(['close'])
 const t = useTable()
@@ -28,6 +29,9 @@ function field() {  // the setup line opens its catalog of columns on this field
     <label class="it" title="«Студент» лишається на місці, коли таблицю гортають убік"><Icon name="pin" /> Прилипає зліва
       <span class="form-check form-switch ms-auto mb-0 p-0"><input class="form-check-input m-0" type="checkbox" role="switch" :checked="t.state.stick"
                                                                       @change="t.setStick($event.target.checked)"></span></label>
+    <label class="it" title="«Прізвище І.» замість «Прізвище Імʼя» — колонка вужча; у всіх видах, памʼятає браузер"><Icon name="short" /> Коротко: прізвище й ініціал
+      <span class="form-check form-switch ms-auto mb-0 p-0"><input class="form-check-input m-0" type="checkbox" role="switch" :checked="see.short"
+                                                                      @change="flipSee('short')"></span></label>
     <button type="button" class="it" @click="hide"><Icon name="eyeoff" /> Сховати</button>
     <div class="back">повернути: Колонки → Профіль</div>
   </div>

@@ -3,13 +3,17 @@ import { computed, ref } from 'vue'
 
 import { facets, hasValue, picks, yes } from '../table.js'
 import { useTable } from '../tableCtx.js'
+import { flipSee, see } from '../tableSee.js'
 import { NAME } from '../tableViews.js'
+import IconChevron from './IconChevron.vue'
 
 // the line of totals under the headers (T315 §5) — the quick filter too. «✅ 84»: a click keeps those 84, again — those
 // without (struck, with their count), again — all; an answer's «🕒3»: a click adds it to the answers kept or takes it off.
 // Counted over the search and the other columns' filters (t.pool), so a column's own filter leaves its chips in place.
-// A sum and a count of filled cells are only read
+// A sum and a count of filled cells are only read. The chips never widen a column: they flow in the width its cells take
+// (`.flow`, TableGrid.vue). The arrow by the count of students folds the line (T510 §5)
 const t = useTable()
+const open = computed(() => see.sums || !t.named)  // with «Студент» hidden there is no arrow to unfold it by
 const answers = (spec) => (spec && spec !== '+' ? spec.split(',') : [])
 
 function chipsOf(c) {
@@ -30,7 +34,7 @@ function chipsOf(c) {
 const cols = computed(() => t.shown.filter((c) => c.key !== NAME))  // under «Студент» stands how many are left, not chips
 const chips = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, chipsOf(c)])))
 // a column of many answers would grow the head a dozen lines tall: the answers kept by the filter and the biggest stay,
-// the rest wait behind «ще N» — a click lays them all out
+// the rest wait behind «+N» — a click lays them all out
 const MOST = 4
 const all = ref(new Set())
 const few = computed(() => Object.fromEntries(cols.value.map((c) => {
@@ -52,33 +56,34 @@ function flip(c, f) {
   <tr class="facets">
     <template v-for="c in t.shown" :key="c.key">
       <th v-if="c.key === NAME" class="name fw-normal" :class="{ stuck: t.state.stick }" title="Скільки студентів лишили пошук і фільтр">
+        <button type="button" class="fold" :title="open ? 'Згорнути підсумки' : 'Підсумки колонок: скільки чого, клік по значку — фільтр'"
+                :aria-expanded="open" aria-label="Підсумки колонок" @click="flipSee('sums')"><IconChevron :dir="open ? 'down' : 'right'" :size="10" /></button>
         {{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
       <td v-else :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
-        <template v-for="f in few[c.key]" :key="f.id">
-          <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span>{{ f.n }}</button>
-          <span v-else class="sum" :title="f.title">{{ f.text }} {{ f.n }}</span>
-        </template>
-        <button v-if="chips[c.key].length > MOST" type="button" class="more" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
-          {{ all.has(c.key) ? 'згорнути' : `ще ${chips[c.key].length - few[c.key].length}` }}</button>
+        <div v-if="open" class="flow">
+          <template v-for="f in few[c.key]" :key="f.id">
+            <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></button>
+            <span v-else class="sum" :title="f.title"><span v-if="f.text" class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></span>
+          </template>
+          <button v-if="chips[c.key].length > MOST" type="button" class="more" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
+            {{ all.has(c.key) ? 'менше' : `+${chips[c.key].length - few[c.key].length}` }}</button>
+        </div>
       </td>
     </template>
   </tr>
 </template>
 
 <style scoped>
-thead tr.facets > * { padding-top: .15rem; padding-bottom: .2rem; font-size: .75rem; color: var(--bs-secondary-color); text-align: center; vertical-align: top;
-              white-space: normal; max-width: 8rem; }
-.facets > .name { text-align: start; white-space: nowrap; font-variant-numeric: tabular-nums; }
+thead tr.facets > * { padding: .15rem .1rem .2rem; font-size: .75rem; color: var(--bs-secondary-color); text-align: center; vertical-align: top; }
+.facets > .name { padding-inline: .25rem; text-align: start; font-variant-numeric: tabular-nums; }
 .facets > .on { --bs-table-bg: color-mix(in srgb, var(--bs-warning-bg-subtle) 55%, var(--bs-body-bg)); }
-.chip { display: inline-block; margin: 0 .05rem .1rem; padding: 0 .25rem; border: 1px solid transparent; border-radius: .35rem; background: none;
-        color: var(--bs-body-color); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.35; }
+.fold { padding: 0 .1rem; border: 0; border-radius: .25rem; background: none; color: inherit; line-height: 1; }
+.fold:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
+.flow { justify-content: center; gap: .05rem; }
+.chip { padding: 0 .15rem; border: 1px solid transparent; border-radius: .35rem; background: none; color: var(--bs-body-color); line-height: 1.2; }
 .chip:hover { background: var(--bs-tertiary-bg); border-color: var(--bs-border-color); }
 .chip.on { background: var(--bs-warning-bg-subtle); border-color: var(--bs-warning-border-subtle); }
-.chip .e { margin-right: .1rem; }
-.chip.word .e { margin-right: .3rem; }
-.more { padding: 0 .2rem; border: 0; background: none; color: var(--bs-secondary-color); font-size: .7rem; white-space: nowrap;
-        text-decoration: underline dotted; text-underline-offset: .2em; }
+.more { padding: 0 .15rem; border: 0; background: none; color: var(--bs-secondary-color); font-size: .7rem; text-decoration: underline dotted; text-underline-offset: .2em; }
 .more:hover { color: var(--bs-body-color); }
 .chip.not .e { text-decoration: line-through; text-decoration-color: var(--bs-secondary-color); opacity: .55; }
-.sum { white-space: nowrap; font-variant-numeric: tabular-nums; }
 </style>

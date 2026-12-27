@@ -4,7 +4,7 @@ import { computed, onMounted, onUnmounted } from 'vue'
 import { useTable } from '../tableCtx.js'
 import Icon from './Icon.vue'
 
-// the strip over the grid while rows are picked (T470 §5): how many of the rows shown, what an edit will do, all of them,
+// the strip under the grid while rows are picked (T470 §5, T510): how many of the rows shown, what an edit will do, all of them,
 // none; Esc lets them go too — unless a cell's editor is open, Esc is its. «записано N» — for a moment after an edit went to all,
 // even when the edited rows have just left through the filter
 const props = defineProps({ sel: { type: Object, required: true } })
