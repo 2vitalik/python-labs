@@ -6,8 +6,9 @@ import { say } from '../viewNotice.js'
 import { archiveView, copyView } from '../viewStore.js'
 import Icon from './Icon.vue'
 import ViewLibFlag from './ViewLibFlag.vue'
+import ViewMove from './ViewMove.vue'
 
-// the right end of a view's row in the library (T315 §8): ⭐ and 📌, then the actions — copy, history, compare, archive —
+// the right end of a view's row in the library (T315 §8): ⭐ and 📌, then the actions — copy, into a folder, history, compare, archive —
 // grey till the mouse finds them; the one switched on (history open, marked for comparing) keeps its colour
 const props = defineProps({ view: { type: Object, required: true } })
 const lib = inject('viewsLib')
@@ -33,6 +34,7 @@ const archive = () => lib.act(async () => {
     <ViewLibFlag :view field="pinned" />
     <span class="vacts-gap" />
     <button type="button" class="iact" title="Дублювати" @click="copy"><Icon name="copy" /></button>
+    <ViewMove :view />
     <button type="button" class="iact" :class="{ lit: lib.hist[view.slug] }" :aria-expanded="!!lib.hist[view.slug]" title="Історія версій"
             @click="lib.hist[view.slug] = !lib.hist[view.slug]"><Icon name="clock" /></button>
     <button type="button" class="iact" :class="{ lit: picked() }" :aria-pressed="picked()" title="Порівняти — відміть два види чи версії"

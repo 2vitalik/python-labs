@@ -28,6 +28,18 @@ eq('chain', [T.chain('a / b / c'), T.chain('')], [['a', 'a / b', 'a / b / c'], [
 eq('renamed', [T.renamed('a / b', 'c'), T.renamed('a', 'z')], ['a / c', 'z'])
 eq('path as typed', [T.pathOf(' a/ b  c /'), T.pathOf('Лаба 1/2', ['Лаба 1/2']), T.pathOf('')], ['a / b c', 'Лаба 1/2', ''])
 
+eq('leaf, parent, under', [T.leaf('a / b'), T.leaf('a'), T.parentOf('a / b / c'), T.parentOf('a'), T.under('a / b', 'x / y'), T.under('a / b', '')],
+  ['b', 'a', 'a / b', '', 'x / y / b', 'b'])
+eq('within: itself and what is inside, not a namesake', [T.within('a / b', 'a'), T.within('a', 'a'), T.within('ab', 'a'), T.within('a', 'a / b')], [true, true, false, false])
+eq('rows with depth', T.rows(t.folders).map((r) => `${r.depth}:${r.name}`), ['0:Зв’язок', '0:Кінець семестру', '1:Лаба 4', '1:Лаба 3', '2:Захист', '0:Чернетки', '0:Інше'])
+eq('a top folder steps down with all inside it', T.stepped(t.folders, 'Кінець семестру', 1),
+  ['Зв’язок', 'Чернетки', 'Кінець семестру', 'Кінець семестру / Лаба 4', 'Кінець семестру / Лаба 3', 'Кінець семестру / Лаба 3 / Захист', 'Інше'])
+eq('a folder inside steps among its own', T.stepped(t.folders, 'Кінець семестру / Лаба 3', -1).slice(1, 5),
+  ['Кінець семестру', 'Кінець семестру / Лаба 3', 'Кінець семестру / Лаба 3 / Захист', 'Кінець семестру / Лаба 4'])
+eq('nowhere to step', [T.stepped(t.folders, 'Зв’язок', -1), T.stepped(t.folders, 'Інше', 1), T.stepped(t.folders, 'Кінець семестру / Лаба 3 / Захист', 1), T.stepped(t.folders, 'нема', 1)],
+  [null, null, null, null])
+eq('the stepped order is what the tree then shows', T.tree(views, T.stepped(t.folders, 'Чернетки', -1)).folders.map((f) => f.name), ['Зв’язок', 'Чернетки', 'Кінець семестру', 'Інше'])
+
 const found = (q, tag) => views.filter((x) => T.hit(x, q, tag)).map((x) => x.slug)
 eq('hit by name, about, folder, tag — any case', [found('LATE'), found('бота'), found('лаба 3'), found('борг')], [['late'], ['bot'], ['late', 'deep'], ['late']])
 eq('hit by a tag, and a word with it', [found('', 'лаба'), found('l4', 'лаба'), found('bot', 'лаба')], [['late', 'l4'], ['l4'], []])

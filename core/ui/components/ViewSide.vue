@@ -1,8 +1,10 @@
 <script setup>
 import { computed, provide, reactive, ref, watch } from 'vue'
 
-import { load as recall, save as remember } from '../local.js'
 import { useTable } from '../tableCtx.js'
+import { fold, isFolded } from '../viewFolds.js'
+import { moveView } from '../viewMove.js'
+import { into } from '../viewSideDrag.js'
 import { liveViews, store, viewOf } from '../viewStore.js'
 import { chain, counts, hit, tree } from '../viewTree.js'
 import Icon from './Icon.vue'
@@ -12,20 +14,24 @@ import ViewSideRow from './ViewSideRow.vue'
 import ViewSideTags from './ViewSideTags.vue'
 
 // all the views at the table's left (T460 §6): a search and the tags over them; the views in no folder, then the folders —
-// a tree that folds, what is folded stays so in this browser; a search or a tag shows what it finds as one list, each view
-// with its folder. Under them the latest looks and the way to the library
+// a tree that folds, what is folded stays so in this browser (viewFolds.js); a search or a tag shows what it finds as one
+// list, each view with its folder. A view is dragged into a folder, or onto the list — out of the folders (T497). Under
+// them the latest looks and the way to the library
 const t = useTable()
-const FOLDED = 'table-side-folded'
-const read = () => { try { return JSON.parse(recall(FOLDED) || '[]') } catch { return [] } }
 const side = reactive({
-  folded: read(),
   error: '',
   n: computed(() => counts(liveViews())),
   full: (list) => list.filter((f) => side.n[f.path]),  // an empty folder is the library's business
-  isFolded: (path) => side.folded.includes(path),
-  fold(path, on) {
-    side.folded = on ? [...side.folded, path] : side.folded.filter((x) => x !== path)
-    remember(FOLDED, JSON.stringify(side.folded))
+  // a view dropped on a folder, '' — on the list; it lights up where it now lies
+  async drop(slug, folder) {
+    if (viewOf(slug)?.folder === folder) return
+    side.error = ''
+    try {
+      await moveView(slug, folder)
+      t.flash(`view:${slug}`)
+    } catch (e) {
+      side.error = e.message
+    }
   },
 })
 provide('viewSide', side)
@@ -41,7 +47,7 @@ watch(() => t.ui.lit, (lit) => {
   const v = lit.startsWith('view:') && viewOf(lit.slice(5))
   if (!v) return
   if (!hit(v, q.value, tag.value)) unseek()
-  chain(v.folder).filter(side.isFolded).forEach((p) => side.fold(p, false))
+  chain(v.folder).filter(isFolded).forEach((p) => fold(p, false))
 })
 </script>
 
@@ -58,7 +64,7 @@ watch(() => t.ui.lit, (lit) => {
       <ViewSideRow v-for="v in found" :key="v.slug" :view="v" where />
       <li v-if="!found.length" class="vside-none">Нічого не знайдено · <a href="#" @click.prevent="unseek">скинути</a></li>
     </ul>
-    <ul v-else class="vside-list">
+    <ul v-else class="vside-list" v-bind="into('', side.drop)">
       <ViewSideRow v-for="v in all.root" :key="v.slug" :view="v" />
       <ViewSideFolder v-for="f in side.full(all.folders)" :key="f.path" :node="f" />
     </ul>

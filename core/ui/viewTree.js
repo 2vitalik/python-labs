@@ -10,6 +10,12 @@ export function renamed(path, name) {
   const up = path.lastIndexOf(SEP)
   return up < 0 ? name : path.slice(0, up + SEP.length) + name
 }
+// its own name · the folder over it ('' — it stands at the top) · its path once it lies in `into`
+export const leaf = (path) => path.split(SEP).at(-1)
+export const parentOf = (path) => path.split(SEP).slice(0, -1).join(SEP)
+export const under = (path, into) => [into, leaf(path)].filter(Boolean).join(SEP)
+// `path` is the folder `of` or lies inside it
+export const within = (path, of) => path === of || path.startsWith(of + SEP)
 // a path as typed: «a/b», «a /  b» → «a / b»; one of the `known` stays as it is (its name may hold a bare «/»)
 export function pathOf(text, known = []) {
   const s = String(text || '').replace(/\s+/g, ' ').trim()
@@ -47,6 +53,19 @@ export function tree(views, folders = []) {
 }
 // every folder's path, a parent before what is inside it
 export const paths = (folders) => folders.flatMap((f) => [f.path, ...paths(f.kids)])
+// the folders as the rows of a list, each at its depth: [{ path, name, depth }]
+export const rows = (folders, depth = 0) => folders.flatMap((f) => [{ path: f.path, name: f.name, depth }, ...rows(f.kids, depth + 1)])
+// every path in the order where `path` has stepped `by` (-1 — up, 1 — down) among the folders beside it; null — nowhere to step
+export function stepped(folders, path, by) {
+  const walk = (list) => {
+    const i = list.findIndex((f) => f.path === path), j = i + by
+    const out = [...list]
+    if (i >= 0 && j >= 0 && j < out.length) [out[i], out[j]] = [out[j], out[i]]
+    return out.flatMap((f) => [f.path, ...walk(f.kids)])
+  }
+  const order = walk(folders)
+  return order.join('\n') === paths(folders).join('\n') ? null : order
+}
 // how many views a folder holds, with the folders inside it: { path: n }
 export function counts(views) {
   const n = {}

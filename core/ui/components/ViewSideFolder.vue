@@ -1,20 +1,23 @@
 <script setup>
 import { computed, inject } from 'vue'
 
+import { fold, isFolded } from '../viewFolds.js'
+import { into } from '../viewSideDrag.js'
 import Icon from './Icon.vue'
 import IconChevron from './IconChevron.vue'
 import ViewSideRow from './ViewSideRow.vue'
 
 // a folder in the side panel (T460 §6): a click on its name folds it; a quiet count of the views in it and in the folders
-// inside it. Inside — its views, then its folders, a step deeper
+// inside it. Inside — its views, then its folders, a step deeper. A view dragged onto it — its head or what is under it —
+// goes into it (T497)
 const p = defineProps({ node: { type: Object, required: true } })
 const side = inject('viewSide')
-const shut = computed(() => side.isFolded(p.node.path))
+const shut = computed(() => isFolded(p.node.path))
 </script>
 
 <template>
-  <li class="vs-fold">
-    <button type="button" class="vs-head" :aria-expanded="!shut" :title="`${node.path} — ${shut ? 'розгорнути' : 'згорнути'}`" @click="side.fold(node.path, !shut)">
+  <li class="vs-fold" v-bind="into(node.path, side.drop)">
+    <button type="button" class="vs-head" :aria-expanded="!shut" :title="`${node.path} — ${shut ? 'розгорнути' : 'згорнути'}`" @click="fold(node.path, !shut)">
       <IconChevron :dir="shut ? 'right' : 'down'" :size="11" class="vs-chev" />
       <Icon name="folder" class="vs-fic" />
       <span class="vs-fname">{{ node.name }}</span>
