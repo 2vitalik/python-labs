@@ -2,21 +2,23 @@
 import { ref } from 'vue'
 
 import { useTable } from '../tableCtx.js'
+import { toggleFocus } from '../tableFocus.js'
 import { originLine } from '../viewStats.js'
 import { saveView } from '../viewStore.js'
 import { wideOf } from '../wide.js'
 import Icon from './Icon.vue'
 import IconArrows from './IconArrows.vue'
 import InlineText from './InlineText.vue'
+import TableSearch from './TableSearch.vue'
 import ViewIcon from './ViewIcon.vue'
 import ViewMore from './ViewMore.vue'
 import { nameOf } from './ViewName.vue'
 import ViewPeekBar from './ViewPeekBar.vue'
 
-// the head of the view open (T315 §2.2–3): its icon and name, changed right where they stand, the search and «на всю
-// ширину». Under them «для чого», and small after it: the version (its history in the library), where the view comes from,
-// the etalon star, «⋯». A past version on screen says so over that line. A change not saved is told in the row of steps
-// (ViewTrail), not here: the head keeps its height whatever is changed
+// the head of the view open (T315 §2.2–3): its icon and name, changed right where they stand, the search, «на всю
+// ширину» and «лише таблиця», which puts this head away (T510). Under them «для чого», and small after it: the version (its
+// history in the library), where the view comes from, the etalon star, «⋯». A past version on screen says so over that line.
+// A change not saved is told in the row of steps (ViewTrail), not here: the head keeps its height whatever is changed
 const t = useTable()
 const { on: wide, toggle: toggleWide } = wideOf('table')
 const error = ref('')
@@ -34,10 +36,10 @@ const flipEtalon = () => save({ etalon: !t.view.etalon }).then(() => (error.valu
     <div class="d-flex flex-wrap align-items-center gap-2">
       <span class="big"><ViewIcon :view="t.view" can /></span>
       <h1 class="h3 mb-0 me-auto"><InlineText :value="t.view.title" can required placeholder="Назва виду" :save="rename" /></h1>
-      <input type="search" :value="t.state.q" class="form-control form-control-sm w-auto" placeholder="Пошук: ПІБ, нік…"
-             title="За початком слова: прізвище, імʼя, нік, Telegram" @input="t.set({ q: $event.target.value })">
+      <TableSearch />
       <button type="button" class="btn btn-outline-secondary btn-sm px-2" :title="wide ? 'Назад у колонку сторінки' : 'Таблиця на всю ширину'"
               @click="toggleWide"><IconArrows :out="!wide" /></button>
+      <button type="button" class="btn btn-outline-secondary btn-sm px-2" title="Лише таблиця: без шапки сторінки (F)" @click="toggleFocus"><Icon name="full" /></button>
     </div>
     <ViewPeekBar />
     <div class="about mt-1">

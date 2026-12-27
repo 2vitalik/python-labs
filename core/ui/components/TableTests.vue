@@ -7,7 +7,7 @@ import { useTable } from '../tableCtx.js'
 import { TESTS } from '../viewStore.js'
 import Icon from './Icon.vue'
 
-// «тестові» over the grid (T470 §5): the invented students among the rows or not — off by default, remembered by this
+// «тестові» at the end of the setup line (T470 §5, T510): the invented students among the rows or not — off by default, remembered by this
 // browser; the table is read again with them or without
 const t = useTable()
 const on = ref(load(TESTS) === '1')

@@ -3,9 +3,11 @@ import { computed, onBeforeUnmount, ref } from 'vue'
 
 import { moved, useDragSort } from '../dragSort.js'
 import { useTable } from '../tableCtx.js'
+import { focus, toggleFocus } from '../tableFocus.js'
 import { liveViews, orderViews } from '../viewStore.js'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
+import TableSearch from './TableSearch.vue'
 import ViewAsk from './ViewAsk.vue'
 import ViewCard from './ViewCard.vue'
 import ViewIcon from './ViewIcon.vue'
@@ -16,7 +18,8 @@ import ViewTabStrip from './ViewTabStrip.vue'
 // the tabs, stands last in a dashed frame. A dot — a change waits unsaved. Too many — the row scrolls, it does not wrap.
 // The mouse held on a tab brings the view's card under it, to read only: the mouse goes through it, and off the tab it is
 // gone — it lies over the setup line, where the way down from a tab leads (T481). At the start: the side panel of all the views (T460 §6);
-// at the end: a new view, the library of all of them
+// at the end: a new view, the library of all of them — or, while the page is «лише таблиця» (T510), the search and the way
+// back to the whole page: the head that holds them is put away, and the library is a link of the side panel too
 const t = useTable()
 const pinned = computed(() => liveViews().filter((v) => v.pinned).sort((a, b) => a.order - b.order))
 const loose = computed(() => (t.view && !pinned.value.some((v) => v.slug === t.slug) ? t.view : null))
@@ -59,7 +62,7 @@ onBeforeUnmount(hide)
 <template>
   <div ref="wrap" class="vtabs mb-2">
     <div class="d-flex align-items-center gap-1">
-      <button type="button" class="iact sidetg" :class="{ lit: t.ui.side }" :aria-pressed="t.ui.side" title="Усі види: папки, теги, пошук"
+      <button type="button" class="iact sidetg" :class="{ lit: t.ui.side }" :aria-pressed="t.ui.side" title="Усі види: папки, теги, пошук (V)"
               @click="t.toggleSide()"><Icon name="side" /></button>
       <ViewTabStrip :at="t.slug">
         <a v-for="(v, i) in tabs" :key="v.slug" v-bind="isLoose(v) ? {} : drag.item(i)" :href="`?view=${v.slug}`" class="vtab"
@@ -74,7 +77,11 @@ onBeforeUnmount(hide)
         <ViewNew @close="adding = false" />
       </Pop>
       <ViewAsk />
-      <RouterLink to="/table/views" class="all"><Icon name="grid" /> усі види</RouterLink>
+      <template v-if="focus">
+        <TableSearch class="find" />
+        <button type="button" class="iact lit" aria-pressed="true" title="Показати шапку сторінки (F)" @click="toggleFocus"><Icon name="full" /></button>
+      </template>
+      <RouterLink v-else to="/table/views" class="all"><Icon name="grid" /> усі види</RouterLink>
     </div>
     <span v-if="error" class="small text-danger">{{ error }}</span>
     <Transition name="vcard">
@@ -85,7 +92,7 @@ onBeforeUnmount(hide)
 
 <style scoped>
 .vtabs { position: relative; border-bottom: 1px solid var(--bs-border-color); }
-.sidetg.lit { background: var(--bs-tertiary-bg); color: var(--bs-primary); }
+.iact.lit { background: var(--bs-tertiary-bg); color: var(--bs-primary); }
 .vtab { display: inline-flex; align-items: center; gap: .35rem; flex-shrink: 0; max-width: 16rem; padding: .35rem .65rem; border-bottom: 2px solid transparent;
         color: var(--bs-secondary-color); font-size: .9rem; text-decoration: none; white-space: nowrap; }
 .vtab:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
@@ -93,10 +100,12 @@ onBeforeUnmount(hide)
 .vtab.loose { border-radius: .4rem .4rem 0 0; outline: 1px dashed var(--bs-border-color); outline-offset: -1px; }
 .name { overflow: hidden; text-overflow: ellipsis; }
 .dot { width: .45rem; height: .45rem; flex-shrink: 0; border-radius: 50%; background: var(--act-edit); }
+.find { flex: 0 0 11rem; min-width: 0; margin-left: auto; }
 .all { display: inline-flex; align-items: center; gap: .3rem; padding: 0 .4rem; color: var(--bs-secondary-color); font-size: .8rem; text-decoration: none; white-space: nowrap; }
 .all:hover { color: var(--bs-body-color); }
 .card-at { position: absolute; z-index: 35; top: calc(100% + 2px); pointer-events: none; }
 .vcard-enter-active, .vcard-leave-active { transition: opacity .15s ease, transform .15s ease; }
 .vcard-enter-from, .vcard-leave-to { opacity: 0; transform: translateY(-.25rem); }
+@media (max-width: 575px) { .find { flex-basis: 6.5rem; } }
 @media (prefers-reduced-motion: reduce) { .vcard-enter-active, .vcard-leave-active { transition: none; } }
 </style>
