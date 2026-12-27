@@ -6,7 +6,7 @@ import { WAY } from './tableFacts.js'
 
 // /table, «🧮 Орієнтовно» (T513): where the coins lead — the grade of everything claimed, the requests too, as «Моя гра»
 // counts it, under the ceiling the way of defense opens (a fact, else what the student means to do); beneath — by what is
-// accepted. An empty wallet leads nowhere: no number
+// accepted, once something is. An empty wallet leads nowhere: no number
 const PLAN = { online: 'online', live: 'online', record: 'async' }  // the way → the plan whose band it opens; none — a demo alone
 let asked  // /table opened straight has no scale yet: the first cell that needs it asks for the vocab alone, not the whole catalog
 const askScale = () => (asked ??= getVocab().then((v) => (vocab.value = v), () => (asked = null)))
@@ -22,6 +22,7 @@ export function est(s) {
   const whole = (g) => Math.floor(capped(g, plan) + 1e-9)
   const line = (word, c, g) => `${word} ${+woodOf(c).toFixed(1)} ☘️ → ${gradeText(g)}`
   const way = `шлях «${(WAY[s.way?.word] || WAY.none).text}»${!s.way?.fact && s.way?.from ? ', намір,' : ''}`
-  return { value: whole(claimed), sub: `зарах. ${woodOf(ok) ? whole(accepted) : '—'}${claimed > cap ? ` · стеля ${Math.floor(cap)}` : ''}`,
-    hint: [line('заявлено', all, claimed), line('зараховано', ok, accepted), `${way} відкриває ${bandOf(plan).join('–')}`].join('\n') }
+  return { value: whole(claimed), sub: [woodOf(ok) && `зарах. ${whole(accepted)}`, claimed > cap && `стеля ${Math.floor(cap)}`].filter(Boolean).join(' · '),
+    hint: [line('заявлено', all, claimed), woodOf(ok) ? line('зараховано', ok, accepted) : 'зараховано ще нічого',
+      `${way} відкриває ${bandOf(plan).join('–')}`].join('\n') }
 }
