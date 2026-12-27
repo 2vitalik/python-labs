@@ -510,6 +510,6 @@
 | github | [T500](github/.t/T500--due-card/plan.md) | ⚙️ | due-card | Картка дедлайну 3–4 — з бази й git: bin/duecard, data/due, поля й види «Картка строку» — план | 🟢 🟩 |
 | github | [T501](github/.t/T501--reviews-lab34/plan.md) | ⚙️ | reviews-lab34 | Звіти агента по коду лаб 3–4 — зрізи, бриф, пілот, хвиля, перевірка (сесія B плану T498) — план | 🟢 🟩 |
 | github | [T502](github/.t/T502-Q--due-card-word.md) | ❓ | due-card-word | Картка дедлайну 3–4: запис на сервер, межа «пізно», пограничні випадки — вибори | 🟢 ⬜ |
-| github | [T503](github/.t/T503--due-upload/plan.md) | ⚙️ | due-upload | Картка дедлайну 3–4 і звіти коду — на сервер python; межі на користь студента — план | 🟢 ⬜ |
+| github | [T503](github/.t/T503--due-upload/plan.md) | ⚙️ | due-upload | Картка дедлайну 3–4 і звіти коду — на сервер python; межі на користь студента — план | 🟢 🟩 |
 | github | [T504](github/.t/T504--reread-lab12/plan.md) | ⚙️ | reread-lab12 | Перечитування пар лаб 1–2, де код новіший за звіт агента — план | 🟢 ⬜ |
 | github | [T505](github/.t/T505--llm-check-wider/plan.md) | ⚙️ | llm-check-wider | Перевірка моделлю «заявлено ↔ є в коді» — ширша група: відео-захист без оцінки — план | 🟢 ⬜ |
