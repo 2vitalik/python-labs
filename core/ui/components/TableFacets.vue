@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import { facets, hasValue, picks, yes } from '../table.js'
 import { useTable } from '../tableCtx.js'
+import { MOST, few } from '../tableFew.js'
 import { flipSee, see } from '../tableSee.js'
 import { NAME } from '../tableViews.js'
 import IconChevron from './IconChevron.vue'
@@ -33,16 +34,8 @@ function chipsOf(c) {
 }
 const cols = computed(() => t.shown.filter((c) => c.key !== NAME))  // under «Студент» stands how many are left, not chips
 const chips = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, chipsOf(c)])))
-// a column of many answers would grow the head a dozen lines tall: the answers kept by the filter and the biggest stay,
-// the rest wait behind «+N» — a click lays them all out
-const MOST = 4
-const all = ref(new Set())
-const few = computed(() => Object.fromEntries(cols.value.map((c) => {
-  const list = chips.value[c.key]
-  if (list.length <= MOST || all.value.has(c.key)) return [c.key, list]
-  const keep = new Set([...list].sort((a, b) => !!b.on - !!a.on || b.n - a.n).slice(0, MOST - 1))
-  return [c.key, list.filter((f) => keep.has(f))]
-})))
+const all = ref(new Set())  // the columns whose «+N» was clicked: every answer laid out
+const laid = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, all.value.has(c.key) ? chips.value[c.key] : few(chips.value[c.key])])))
 const more = (c) => (all.value.has(c.key) ? all.value.delete(c.key) : all.value.add(c.key))
 function flip(c, f) {
   const spec = t.state.filters[c.id] || ''
@@ -61,12 +54,12 @@ function flip(c, f) {
         {{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
       <td v-else :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
         <div v-if="open" class="flow">
-          <template v-for="f in few[c.key]" :key="f.id">
+          <template v-for="f in laid[c.key]" :key="f.id">
             <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></button>
             <span v-else class="sum" :title="f.title"><span v-if="f.text" class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></span>
           </template>
           <button v-if="chips[c.key].length > MOST" type="button" class="more" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
-            {{ all.has(c.key) ? 'менше' : `+${chips[c.key].length - few[c.key].length}` }}</button>
+            {{ all.has(c.key) ? 'менше' : `+${chips[c.key].length - laid[c.key].length}` }}</button>
         </div>
       </td>
     </template>

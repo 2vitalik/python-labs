@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 
-import { cell, flip } from '../tableCell.js'
+import { cell, flip, isLong, subParts } from '../tableCell.js'
 import DateChip from './DateChip.vue'
 import Icon from './Icon.vue'
 import TableCellLook from './TableCellLook.vue'
@@ -16,6 +16,7 @@ const emit = defineEmits(['pick', 'save'])  // save(value, touch)
 const el = ref()
 const editing = ref(false)
 const v = computed(() => cell(props.col, props.row))
+const parts = computed(() => (v.value.sub && !v.value.look ? subParts(v.value.sub) : []))
 const editable = computed(() => !!props.col.edit)
 const pen = computed(() => editable.value && props.col.type === 'link' && !!v.value.link)
 const inner = computed(() => v.value.link && v.value.link.startsWith('/'))
@@ -34,7 +35,7 @@ function save(value) {
 </script>
 
 <template>
-  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, keep: v.keep, wide: col.wide }]" :title="v.title" @click="click">
+  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, keep: v.keep, wide: col.wide, long: isLong(v), soft: parts.length > 1 }]" :title="v.title" @click="click">
     <TableCellLook v-if="v.look" :v />
     <RouterLink v-else-if="inner" :to="v.link" class="lnk" @click.stop>{{ v.text }}</RouterLink>
     <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop>{{ v.text }}</a>
@@ -43,7 +44,7 @@ function save(value) {
     <span v-else class="t">{{ v.text }}</span>
     <template v-if="!v.look">
       <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
-      <small v-else-if="v.sub" class="sub">{{ v.sub }}</small>
+      <small v-else-if="v.sub" class="sub"><template v-for="(p, i) in parts" :key="i">{{ i ? ' ' : '' }}<span>{{ p }}</span></template></small>
     </template>
     <button v-if="pen" type="button" class="pen" title="Змінити посилання" aria-label="Змінити посилання" @click.stop="editing = !editing"><Icon name="pencil" /></button>
     <TableEdit v-if="editing" :col :row :anchor="el" @save="save" @close="editing = false" />
@@ -63,6 +64,14 @@ function save(value) {
 .c.act:hover, .c.open { border-style: solid; border-color: var(--bs-border-color); background: var(--bs-tertiary-bg); }
 .t { display: block; overflow: hidden; text-overflow: ellipsis; }
 .sub { display: block; font-size: .66rem; color: var(--bs-secondary-color); white-space: nowrap; }
+/* one line while the table fits; when it does not, the browser narrows the columns that have where to break (T510 §5): the
+   line under — between its parts, a long value — anywhere, to three lines and no narrower than 7rem. A line of parts may be
+   a little wider than a value: «комітів: 14, за добу до строку 12» stays whole */
+.soft { max-width: 12rem; }
+.soft > .sub { white-space: normal; }
+.soft > .sub > span { white-space: nowrap; }
+.c.long { min-width: 7rem; }
+.long > .t, .long > .lnk { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
 .none .t { color: var(--bs-tertiary-color); }
 .zero .t { color: var(--bs-tertiary-color); }
 .num .t { font-variant-numeric: tabular-nums; }

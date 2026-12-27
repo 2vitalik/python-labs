@@ -1,11 +1,12 @@
 // Smoke: how /table draws its cells (T470 §4–§5) — the composite «Огляд» of both sites, an own checkmark with its day and
 // «є нове», what a click on it writes, a link by its icon, a bare day with no hour, a checkmark's own sign, a quiet value;
-// the picked rows. Run: node core/ui/tests/smoke_cells.mjs
+// where a cell breaks, the biggest of many totals (T510); the picked rows. Run: node core/ui/tests/smoke_cells.mjs
 import { useSite } from '../tools/catalogBuild.mjs'
 import { ANSWER } from '../dueCase.js'
 import { fmtWhen } from '../labs.js'
 import { dayMonth } from '../table.js'
-import { cell, flip } from '../tableCell.js'
+import { cell, flip, isLong, subParts } from '../tableCell.js'
+import { few } from '../tableFew.js'
 import { allColumns } from '../tableName.js'
 import { index } from '../tableViews.js'
 
@@ -62,6 +63,18 @@ eq('ods look hover', ol.title.split('\n')[1], 'Бали: 14')
 eq('ods look: answers, on time', pick(cell(ods['lab3.look'], v3({ ok: 3, total: 3, attempts: 1 })), LOOK), ['✅', 'some', '', '', '', 'green', '', '', '📓'])
 eq('ods look: no deadline — no colour', cell(ods['lab3.look'], v3({ ok: 3, total: 3, attempts: 1 }, null)).tone, '')
 eq('ods look: empty', pick(cell(ods['lab3.look'], v3(undefined)), [...LOOK, 'title']), ['·', 'none', '', '', '', '', '', '', '📓', 'Лаба 3: огляд'])
+
+// where a cell breaks (T510): the line under — between its parts, the sign stays with the part before it; a long text
+eq('sub parts', ['комітів: 14, за добу до строку 4', 'частково 20 · нема 36', '34 з 59, частково 25', '↗ може зрости · не надіслано, бачить 85'].map(subParts),
+  [['комітів: 14,', 'за добу до строку 4'], ['частково 20 ·', 'нема 36'], ['34 з 59,', 'частково 25'], ['↗ може зрости ·', 'не надіслано,', 'бачить 85']])
+eq('sub parts: nothing to break by', ['з 14', '4/6', 'на 1,5 дня', 'без 🤖 🐙', 'кома в кінці,'].map((x) => subParts(x).length), [1, 1, 1, 1, 1])
+const text = (value, more = {}) => cell({ title: 't', type: 'text', get: () => value, ...more }, {})
+eq('long: a text over 16 letters', ['репозиторій пуст', 'репозиторій порожній', '', null].map((x) => isLong(text(x))), [false, true, false, false])
+eq('long: an answer said by a word, not a row of signs', [['a', 'b'], Array(8).fill('b')].map((ids) => isLong(text(ids, { type: 'multi', options: { a: { emoji: '', text: 'на наступному тижні' }, b: { emoji: '🕒', text: '' } } }))), [true, false])
+eq('long: not a date, a poll’s answers, a composite', [isLong(cell(by.last, { last_seen_at: at })), isLong({ text: 'x'.repeat(20), parts: [] }), isLong({ text: 'x'.repeat(20), look: true })], [false, false, false])
+// the biggest of many totals, in their own order; the answers the filter keeps go first
+const sums = [3, 9, 1, 7, 8].map((k) => ({ id: `s${k}`, n: k }))
+eq('few', [few(sums).map((f) => f.n), few(sums.slice(1)).map((f) => f.n), few(sums.map((f) => ({ ...f, on: f.n === 1 }))).map((f) => f.n)], [[9, 7, 8], [9, 1, 7, 8], [9, 1, 8]])
 
 // the picked rows
 const { selection } = await import('../tableSel.js')

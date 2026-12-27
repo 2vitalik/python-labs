@@ -13,6 +13,11 @@ export function cell(col, row) {
 }
 const by = (st) => (st.by ? ` ${st.by}` : '')
 
+// where a cell may break when the table does not fit the window (T510 §5): the line under — between its parts, each keeps its
+// sign: «комітів: 14,» · «за добу до строку 4»; the value — anywhere, when it is a text and a long one
+export const subParts = (sub) => sub.replace(/( ·|,) +/g, '$1\n').split('\n')
+export const isLong = (v) => !v.look && !v.at && !v.parts && [...v.text].length > 16
+
 // an own checkmark: «✓ 21.12» — set that day; something new since — the warning's colour and «є нове» under it. One that
 // watches a date keeps its line under even empty (`keep`): «є нове» coming moves no row
 function check(col, row, out, st) {
