@@ -34,7 +34,8 @@ watch(() => route.hash, (h) => h && flash(h.slice(1)))  // #target changed on a 
 // sticks below — a page's headings, TocBar — reads the shelf's height as --nav-h. A page pins a strip of its own with
 // <Teleport defer to="#top-shelf">
 const shelf = ref()
-const sized = new ResizeObserver(() => document.documentElement.style.setProperty('--nav-h', `${shelf.value.offsetHeight}px`))
+// off the observer's turn: what reads --nav-h is resized by it, and WebKit says «ResizeObserver loop»
+const sized = new ResizeObserver(() => requestAnimationFrame(() => shelf.value && document.documentElement.style.setProperty('--nav-h', `${shelf.value.offsetHeight}px`)))
 onMounted(() => sized.observe(shelf.value, { box: 'border-box' }))  // the menu's own padding is animated: the content box alone would miss it
 onBeforeUnmount(() => sized.disconnect())
 </script>
