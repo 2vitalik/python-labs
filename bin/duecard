@@ -1,0 +1,21 @@
+#!/bin/sh
+# bin/duecard — the deadline card of labs 3 and 4 (T498, T500): what a student had by their own deadline — code, the demo,
+# ☘️ of the description for the defense they went to — and when it became ready. Read off a copy of the server's base and
+# the clones in data/repos; the code's light is the agent's review of the same cut (data/reviews, T501) where there is one,
+# the scan's rules otherwise — the script itself calls no model. The rule — data/guide/score.md (#pace, #deadlines).
+#
+#   bin/duecard restore <копія.gz> -b <база>        a copy of the server's base (bin/backup) → a local base of this session
+#   bin/duecard build -b <база> [нік…] [--accept]   the cards → data/due/<нік>/lab<N>.json and data/due/ledger.json; what a
+#                                                   card already there says of «by the deadline» stays, a difference is
+#                                                   printed; --accept writes the new one over it
+#   bin/duecard check -b <база> [нік…]              the same comparison, nothing written; exit 1 on a difference
+#   bin/duecard stats [--who]                       the ledger in numbers: the three lights, how late, the flags
+#   bin/duecard push --dry | push --to <ціль>       the ledger → the site's own fields on a lab and two views, through its
+#                                                   API (.site/.env); --dry reads the server and prints what would be sent,
+#                                                   in numbers; a write names its site: --to prod — on the teacher's word only
+#
+# <база> — python_labs_t<тікет>_<назва>: a copy made for one session, never the dev base. Names stay in data/due/
+# (git-ignored) and in the terminal. How a card is counted — .dev/github/README.md, «Картка дедлайну».
+case "$1" in -h|--help|"") sed -n '2,18p' "$0" | cut -c3-; exit 0 ;; esac
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$here/../app/api" && exec uv run --frozen python "$here/duecard.d/run.py" "$@"
