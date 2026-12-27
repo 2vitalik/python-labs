@@ -14,6 +14,7 @@ import ViewBar from './components/ViewBar.vue'
 import { down } from './http.js'
 import NotFoundPage from './pages/NotFoundPage.vue'
 import { problem } from './problem.js'
+import { slim } from './slim.js'
 import { watchTitle } from './title.js'
 import { user } from './user.js'
 import { wideOf } from './wide.js'
@@ -25,8 +26,9 @@ useRouter().afterEach((to, from) => {
   // footprint for the activity map: every page a signed-in user opens (after the guards, so `user` is known)
   if (user.value) postView(to.fullPath).catch(() => {})
 })
-// a meta.wide page on the whole window: the reader's remembered choice (wide.js); 'admin' — always, for the admin (/week, T186)
-const wide = computed(() => (route.meta.wide === 'admin' ? user.value?.status === 'admin' : !!wideOf(route.meta.wide)?.on.value))
+// a meta.wide page on the whole window: the reader's remembered choice (wide.js); 'admin' — always, for the admin (/week, T186);
+// a page that asks for the whole window (slim.js) has it, with less air around
+const wide = computed(() => slim.value || (route.meta.wide === 'admin' ? user.value?.status === 'admin' : !!wideOf(route.meta.wide)?.on.value))
 watch(() => route.hash, (h) => h && flash(h.slice(1)))  // #target changed on a loaded page; page load is GuideText's job
 // the shelf at the top (T344): the menu and whatever is pinned under it stay in sight while the page scrolls, and what
 // sticks below — a page's headings, TocBar — reads the shelf's height as --nav-h. A page pins a strip of its own with
@@ -44,7 +46,7 @@ onBeforeUnmount(() => sized.disconnect())
     <div id="top-shelf" />
   </header>
   <TocBar :wide />
-  <main class="py-4" :class="wide ? 'container-fluid px-4' : 'page'">
+  <main :class="[wide ? 'container-fluid' : 'page', slim ? 'px-2 pt-2 pb-4' : wide ? 'px-4 py-4' : 'py-4']">
     <DownBar v-if="down" />
     <!-- the API is silent and nobody is signed in: whether the page is theirs to see is unknown -->
     <template v-if="user || !down">

@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T510** · тікетів: 509 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T511** · тікетів: 510 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -515,5 +515,6 @@
 | github | [T505](github/.t/T505--llm-check-wider/plan.md) | ⚙️ | llm-check-wider | Перевірка моделлю «заявлено ↔ є в коді» — ширша група: відео-захист без оцінки — план | 🟢 🟩 |
 | github | [T506](github/.t/T506-Q--llm-wider-choices.md) | ❓ | llm-wider-choices | Перевірка моделлю, ширша група — вибори | 🔴 ⬜ |
 | — | [T507](.t/T507--server-sync/plan.md) | ⚙️ | server-sync | Що вже на сервері, що ні — зведення, вердикти моделі на сервер, порядок push — план | 🟢 🟩 |
-| github | [T508](github/.t/T508--branch-per-lab-rerun/plan.md) | ⚙️ | branch-per-lab-rerun | Один студент наново після відкриття репозиторію — гілка на кожну лабу, строки за журналом пушів GitHub — план | 🟢 ⬜ |
-| github | [T509](github/.t/T509-Q--branch-per-lab-choices.md) | ❓ | branch-per-lab-choices | Гілка на кожну лабу й один студент наново — вибори | 🟢 ⬜ |
+| github | [T508](github/.t/T508--branch-per-lab-rerun/plan.md) | ⚙️ | branch-per-lab-rerun | Один студент наново після відкриття репозиторію — гілка на кожну лабу, строки за журналом пушів GitHub — план | 🟢 🟩 |
+| github | [T509](github/.t/T509-Q--branch-per-lab-choices.md) | ❓ | branch-per-lab-choices | Гілка на кожну лабу й один студент наново — вибори | 🔴 ⬜ |
+| platform | [T510](platform/.t/T510--table-dense-focus/plan.md) | ⚙️ | table-dense-focus | Звід: щільніше й зручніше — колонка студента, ширини колонок, клавіші дерева видів, режим «лише таблиця» — план | 🟢 ⬜ |

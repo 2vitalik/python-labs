@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { toTop } from '../anchors.js'
 import { icons, useNavFit } from '../navFit.js'
 import { site } from '../site.js'
+import { slim } from '../slim.js'
 import { canAccess, user } from '../user.js'
 import Icon from './Icon.vue'
 import IconHome from './IconHome.vue'
@@ -36,9 +37,11 @@ watch(() => route.fullPath, () => close())
 watch(user, () => layout(), { flush: 'post' })  // the name appears/changes → re-fit
 
 // always in sight (T284 §3): the bar stands on the shelf that sticks to the top (App.vue) and, once the page is scrolled,
-// gets lower. Two thresholds, so the bar does not flicker where it changes
-const small = ref(false)
-const scrolled = () => (small.value = scrollY > (small.value ? 40 : 120))
+// gets lower. Two thresholds, so the bar does not flicker where it changes. A page that asks for the whole window (slim.js)
+// has it low from the start
+const low = ref(false)
+const small = computed(() => slim.value || low.value)
+const scrolled = () => (low.value = scrollY > (low.value ? 40 : 120))
 // scrolled, a click on the bar's empty space takes the page to its top (T344) — as a stuck heading goes to its section's
 // start (toStart.js). «↑» shows while the mouse is on the bar and lights up over the empty space: a click there is the same
 const ACTIVE = 'a, button, input, select, label, [role=button]'
