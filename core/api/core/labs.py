@@ -7,6 +7,11 @@ from core.models.history import when
 from core.models.repo import Repo, Review
 
 STATES = ("ok", "late", "partial", "miss", "open", "wait", "check", "norepo", "noaccess", "nodue")  # what a cell can say
+DEFENSE = 0  # in place of a lab's number: the async defense — the teacher's word on it is a LabMark like a lab's (T512)
+
+
+def title(lab: int) -> str:
+    return "Асинхронний захист" if lab == DEFENSE else f"Лаба {lab}"
 
 
 def utc(d: datetime | None) -> datetime | None:

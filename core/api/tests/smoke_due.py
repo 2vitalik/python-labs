@@ -1,5 +1,5 @@
 """Smoke: /due from the student's chat (Chat Automation), the forum and the bot's chat (T235); the dates it takes; the line the student
-reads from the teacher's account (T245); Telegram replaced by a recorder. Run from a site's api folder:
+reads from the teacher's account (T245); /due a — the async defense (T512); Telegram replaced by a recorder. Run from a site's api folder:
 DB_NAME=<db>_smoke ~/.venvs/python-labs/bin/python <repo>/core/api/tests/smoke_due.py"""
 import asyncio
 import os
@@ -145,7 +145,7 @@ async def run():
     m, _ = fake(conn="c1")
     await due.due(m, cmd("1 вчора"), admin)
     check("not a date → hint", alert() == due.HINT)
-    check("hint is HTML-safe", "<" not in due.HINT and "&lt;лаба&gt;" in due.HINT)
+    check("hint is HTML-safe", "<" not in due.HINT and "&lt;лаба | a&gt;" in due.HINT)
 
     reply = SimpleNamespace(from_user=SimpleNamespace(id=42), forum_topic_created=None)
     m, answers = fake(chat_id=-100, chat_type="supergroup", reply=reply, ephemeral=9)
@@ -167,6 +167,58 @@ async def run():
     await due.due(m, cmd("vasya"), admin)
     check("bot's chat: /due nick → the labs answered", answers[0][0].startswith("📅 ") and f"⏱ ще є час · Лаба 3 · до {soon:%-d.%m} 23:59" in answers[0][0], answers)
     check("history: a row per change", await LabMark.find_all().count() == 3)
+
+    # `a` in place of the lab's number — the async defense (T512)
+    async def say(args):
+        m, _ = fake(conn="c1")
+        await due.due(m, cmd(args), admin)
+        return await LabMark.find_one(LabMark.user == "vasya@nure.ua", LabMark.lab == 0)
+
+    lab1 = lambda: LabMark.find_one(LabMark.user == "vasya@nure.ua", LabMark.lab == 1)  # noqa: E731
+    rows = lambda: alert().split("\n")[1:]  # noqa: E731 — under the student's name
+    told = lambda what: f"🤖 <i>Бот записав:</i>\n🔵 асинхронний захист — {what}"  # noqa: E731
+
+    await say("")
+    check("no word on the defense yet → /due has the labs only", len(rows()) == 5 and "захист" not in alert(), alert())
+    before, taken, heard = await lab1(), len(deleted), len(student())
+    mark = await say("a 30.12 хворів")
+    check("/due a 30.12 хворів → the mark of lab 0: until 30.12 21:59Z, reason, 🙋 asked, by the teacher",
+          mark and mark.until == datetime(2026, 12, 30, 21, 59) and mark.reason == "хворів" and mark.asked and mark.by == "v@nure.ua", mark)
+    check("…lab 1 of the same student is untouched", await lab1() == before, (before, await lab1()))
+    check("…the alert names the async defense, with ⏳, 💬 and 🙋", alert().startswith("📅 Асинхронний захист · ") and "⏳ до 30.12 23:59" in alert()
+          and "💬 хворів" in alert() and "🙋 просив подовжити" in alert(), alert())
+    check("…the student hears the day, the command taken out of the chat", deleted[taken:] == [("c1", [5])]
+          and student()[heard:] == [(42, told("дедлайн подовжено:  <b>30.12</b>  23:59  (середа)"), "c1")], (deleted[taken:], student()[heard:]))
+    await say("a")
+    check("/due a → the defense alone, 🙋 and 💬 along", rows() == ["🔵 Асинхронний захист · ⏳ подовжено до 30.12 23:59 · 🙋 просив · 💬 хворів"], alert())
+    await say("")
+    check("/due → the labs, the defense the last", len(rows()) == 6 and all("Лаба" in r for r in rows()[:5]) and rows()[5].startswith("🔵 Асинхронний захист · "), alert())
+
+    mark = await say("\u0430 ?")  # the Cyrillic «а»
+    check("/due а ? (Cyrillic) → open, no date, the reason kept", mark.open and mark.until is None and mark.reason == "хворів", mark)
+    check("…the student hears «дату узгодимо окремо»", student()[-1][1] == told("дедлайн подовжено, дату узгодимо окремо"), student()[-1])
+    await say("a")
+    check("…/due a → the date unknown", "⏳ подовжено, дата невідома" in rows()[0], alert())
+    mark = await say("D -")
+    check("/due D - → extension gone, 🙋 stays", not mark.open and mark.until is None and mark.asked, mark)
+    check("…the student hears it is gone, no base deadline named", student()[-1][1] == told("подовження знято"), student()[-1])
+    await say("a")
+    check("…/due a → no extension, 🙋", rows() == ["🔵 Асинхронний захист · подовження нема · 🙋 просив"], alert())
+    heard = len(student())
+    mark = await say("з ! до 5.01")
+    check("/due з ! до 5.01 → asked_for, no extension, nothing to the student",
+          mark.asked_for == "до 5.01" and mark.until is None and not mark.open and len(student()) == heard, (mark, student()[heard:]))
+    await say("a")
+    check("…/due a → 🙋 with their words", rows() == ["🔵 Асинхронний захист · подовження нема · 🙋 просив до 5.01"], alert())
+    await say("a 30.12")
+    heard = len(student())
+    await say("a 30.12")
+    check("/due a 30.12 twice → «без змін» names the defense, nothing more to the student",
+          alert().startswith("☝️ Без змін · ") and alert().endswith(" · Асинхронний захист") and len(student()) == heard, alert())
+    for args in ("0 30.12", "x 30.12"):
+        await notify.send("due", "—")  # so that the hint is this command's own
+        await say(args)
+        check(f"/due {args} → hint, no mark made", alert() == due.HINT and await LabMark.find_all().count() == 4, alert())
 
 
 asyncio.run(run())

@@ -7,7 +7,7 @@ from aiogram import html
 
 from core.bot import notify
 from core.bot.alerts import who
-from core.labs import naive, utc
+from core.labs import naive, title, utc
 from core.models.deadline import LabMark
 from core.models.history import record, record_new
 from core.models.user import User
@@ -86,5 +86,5 @@ async def set_mark(student: User, lab: int, data: dict, actor: str) -> tuple[Lab
         changed = {k for k, v in patch.items() if v not in (None, "", False)}
     changed &= set(FIELDS)
     if changed:
-        await notify.send("due", "\n".join([f"📅 Лаба {lab} · {who(student, '/edit')}", *lines(mark, changed)]), student.email)
+        await notify.send("due", "\n".join([f"📅 {title(lab)} · {who(student, '/edit')}", *lines(mark, changed)]), student.email)
     return mark, changed
