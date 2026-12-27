@@ -11,8 +11,7 @@ import IconChevron from './IconChevron.vue'
 // the line of totals under the headers (T315 §5) — the quick filter too. «✅ 84»: a click keeps those 84, again — those
 // without (struck, with their count), again — all; an answer's «🕒3»: a click adds it to the answers kept or takes it off.
 // Counted over the search and the other columns' filters (t.pool), so a column's own filter leaves its chips in place.
-// A sum and a count of filled cells are only read. Two signs stand in a line while the table has the room for it, else one
-// under another: the chips widen a column no further. The arrow by the count of students folds the line (T510 §5)
+// A sum and a count of filled cells are only read. The arrow by the count of students folds the line (T510 §5)
 const t = useTable()
 const open = computed(() => see.sums || !t.named)  // with «Студент» hidden there is no arrow to unfold it by
 const answers = (spec) => (spec && spec !== '+' ? spec.split(',') : [])
@@ -37,8 +36,6 @@ const chips = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, ch
 const all = ref(new Set())  // the columns whose «+N» was clicked: every answer laid out
 const laid = computed(() => Object.fromEntries(cols.value.map((c) => [c.key, all.value.has(c.key) ? chips.value[c.key] : few(chips.value[c.key])])))
 const more = (c) => (all.value.has(c.key) ? all.value.delete(c.key) : all.value.add(c.key))
-// a line holds two signs or one word; no break after the last — «+N» stands by it
-const cut = (list, i) => i < list.length - 1 && (list[i].word || list[i + 1].word || i % 2 === 1)
 function flip(c, f) {
   const spec = t.state.filters[c.id] || ''
   if (yes(c)) return t.setFilter(c.id, spec === '' ? '1' : spec === '1' ? '0' : '')
@@ -55,13 +52,12 @@ function flip(c, f) {
                 :aria-expanded="open" aria-label="Підсумки колонок" @click="flipSee('sums')"><IconChevron :dir="open ? 'down' : 'right'" :size="10" /></button>
         {{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
       <td v-else :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
-        <div v-if="open" class="flow">
-          <template v-for="(f, i) in laid[c.key]" :key="f.id">
+        <div class="flow" :class="{ shut: !open }">
+          <template v-for="f in laid[c.key]" :key="f.id">
             <button v-if="f.id" type="button" class="chip" :class="{ on: f.on, not: f.not, word: f.word }" :title="f.title" @click="flip(c, f)"><span class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></button>
             <span v-else class="sum" :title="f.title"><span v-if="f.text" class="e">{{ f.text }}</span><span class="n">{{ f.n }}</span></span>
-            <br v-if="cut(laid[c.key], i)">
           </template>
-          <button v-if="chips[c.key].length > MOST" type="button" class="more" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
+          <button v-if="chips[c.key].length > MOST" type="button" class="more" :class="{ less: all.has(c.key) }" :title="all.has(c.key) ? 'Лишити найбільші' : 'Показати всі варіанти'" @click="more(c)">
             {{ all.has(c.key) ? 'менше' : `+${chips[c.key].length - laid[c.key].length}` }}</button>
         </div>
       </td>
@@ -75,10 +71,13 @@ thead tr.facets > * { padding: .15rem .1rem .2rem; font-size: .75rem; color: var
 .facets > .on { --bs-table-bg: color-mix(in srgb, var(--bs-warning-bg-subtle) 55%, var(--bs-body-bg)); }
 .fold { padding: 0 .1rem; border: 0; border-radius: .25rem; background: none; color: inherit; line-height: 1; }
 .fold:hover { background: var(--bs-tertiary-bg); color: var(--bs-body-color); }
-/* unlike the flow of a group's row (TableGrid.vue) this one may ask its column for the width of two signs: the browser gives
-   it while the table fits and takes it back first when it does not — four signs one under another cost a row of students */
-thead tr.facets .flow { display: block; width: auto; min-width: 0; white-space: normal; }
-.chip, .sum, .more { display: inline-block; margin-inline: .025rem; vertical-align: top; white-space: nowrap; }
+/* the signs stand one under another and widen no column (`.flow`, TableGrid.vue). Where the whole table still fits with two
+   of them in a line the box is marked roomy (tableFit.js) and they stand so: four signs in a column cost a row of students.
+   Folded, the line keeps its chips unseen — the columns stay as wide, nothing moves sideways */
+.flow { justify-content: center; gap: .05rem; }
+[data-roomy] tr.facets .flow { display: grid; grid-template-columns: repeat(2, max-content); width: auto; min-width: 0; }
+[data-roomy] .flow > :is(.word, .less, .word + .more) { grid-column: 1 / -1; justify-self: center; }
+tr.facets .flow.shut { height: 0; overflow: hidden; visibility: hidden; }
 .chip { padding: 0 .15rem; border: 1px solid transparent; border-radius: .35rem; background: none; color: var(--bs-body-color); line-height: 1.2; }
 .chip:hover { background: var(--bs-tertiary-bg); border-color: var(--bs-border-color); }
 .chip.on { background: var(--bs-warning-bg-subtle); border-color: var(--bs-warning-border-subtle); }

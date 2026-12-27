@@ -1,4 +1,13 @@
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, onUpdated, ref } from 'vue'
+
+// two signs of the totals in a line (TableFacets.vue) — only where the whole table still fits so, the box marked `data-roomy`:
+// in a table that does not fit their width is taken from the columns that wrap. Tried on and measured before anything is painted
+function pair(box) {
+  const table = box.firstElementChild
+  const fits = () => box.offsetWidth < box.parentElement.clientWidth || table.offsetWidth < box.clientWidth
+  if (fits()) box.dataset.roomy = ''
+  if (!fits()) delete box.dataset.roomy
+}
 
 // the grid of /table scrolls in a box of its own, as tall as the window has left under it (`room`) — the head stays in sight
 // over any row; whatever grows above it (a line of «змінено», a version's bar) is seen through the page's size. `seen` — how
@@ -8,6 +17,7 @@ export function useFit(wrap) {
   const seen = ref('100%')
   function fit() {
     if (!wrap.value) return
+    pair(wrap.value)
     room.value = `${Math.max(360, innerHeight - (wrap.value.getBoundingClientRect().top + scrollY) - 28)}px`
     seen.value = `${wrap.value.clientWidth}px`
   }
@@ -24,6 +34,7 @@ export function useFit(wrap) {
     const over = wrap.value.parentElement?.parentElement  // a line over the grid wraps, the page as tall as before: a side panel holds it
     if (over) sized.observe(over)
   })
+  onUpdated(fit)  // other rows or columns: measured in the same turn, not a frame later
   onBeforeUnmount(() => {
     removeEventListener('resize', fit)
     sized.disconnect()
