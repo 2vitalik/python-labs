@@ -271,7 +271,7 @@ nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor
 @media (max-width:640px){.stu .sr{grid-template-columns:2.1rem minmax(0,1fr) 3.2rem}}
 .fig+.sub{margin-top:9px}
 /* ---------- T515: coverage strip, skip list, findings, questions ---------- */
-.hotf{border-left:5px solid var(--warn)}
+.hotf{border-left:5px solid var(--warn)}.okf{border-left:5px solid var(--ok)}
 .al{font:800 1.02rem var(--fm)}
 .brk{display:grid;gap:14px;margin:10px 0}
 .brk p{margin:0 0 4px;font-size:.92rem}
@@ -399,7 +399,7 @@ function renderFindings(){
  const line=(l,v)=>`<div class="dbl"><span>${l}</span>${seg(v,l)}<span>${pct(v)} %</span></div>`;
  $("#findings-b").innerHTML=`<div class="fig hotf"><h3>${rich(B.title)}</h3>${noteP(B.note)}<div class="brk">${B.rows.map(r=>`<div><p><b class="al">${esc(r.id)}</b> ${rich(r.d)}</p>${line("було",r.was)}${line("стало",r.now)}</div>`).join("")}</div>${noteP(B.after)}</div>
   <div class="fig hotf emp"><b>${rich(D.empty.n)}</b><div><h3>${rich(D.empty.t)}</h3><p>${rich(D.empty.d)}</p></div></div>
-  <div class="fig hotf"><h3>${rich(V.title)}</h3>${noteP(V.note)}<div class="vrd">${[["y",V.yes],["w",V.part]].map(([c,x])=>`<div style="flex:${x.n}"><span class="${c}">${x.n} × ${rich(x.t)}</span><small>${rich(x.ids)}</small></div>`).join("")}</div>${noteP(V.after)}</div>`
+  <div class="fig okf"><h3>${rich(V.title)}</h3>${noteP(V.note)}<div class="brk"><div>${line("було",V.was)}${line("стало",V.now)}</div></div><div class="vrd">${[["y",V.yes],["w",V.part]].map(([c,x])=>`<div style="flex:${x.n}"><span class="${c}">${x.n} × ${rich(x.t)}</span><small>${rich(x.ids)}</small></div>`).join("")}</div></div>`
   +D.groups.map(g=>`<p class="gh">${rich(g.title)}</p><ul class="trs">${g.items.map(p=>{const R=p.ids.map(stu),one=R.length===1?R[0]:null;return `<li class="${g.hot?"hot":""}${p.solo?" solo":""}"><header>${p.ids.map(i=>`<span class="al">${esc(i)}</span>`).join("")}${one?tags(one)+`<strong>${pct(one.v)} %</strong>`:""}</header>${one?seg(one.v,one.id):R.map(r=>line(r.id,r.v)).join("")}<p>${rich(p.d)}</p></li>`}).join("")}</ul>`).join("")
   +`<div class="fig"><h3>${rich(Z.title)}</h3>${noteP(Z.note)}<div class="z5">${Z.items.map(x=>`<div><b>${rich(x.t)}</b><div><u style="width:${(x.n/max*100).toFixed(1)}%">${x.n}</u></div><p>Бракує: ${rich(x.d)}</p></div>`).join("")}</div></div>`;
 }
