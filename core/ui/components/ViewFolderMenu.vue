@@ -3,7 +3,7 @@ import { computed, inject, nextTick, ref, watch } from 'vue'
 
 import { flash } from '../anchors.js'
 import { addFolder, folderTree, moveFolder, stepFolder } from '../viewMove.js'
-import { SEP, parentOf, pathOf, stepped } from '../viewTree.js'
+import { SEP, parentOf, pathOf, paths, stepped, under } from '../viewTree.js'
 import FolderPick from './FolderPick.vue'
 import Icon from './Icon.vue'
 import Pop from './Pop.vue'
@@ -35,7 +35,12 @@ const run = (work) => lib.act(async () => {
   await nextTick()
   flash(`folder-${path}`, { near: true })
 })
-const make = () => sub.value && run(async () => (await addFolder(props.path + SEP + sub.value), props.path + SEP + sub.value))
+function make() {
+  const path = props.path + SEP + sub.value  // the menu shut empties the name
+  return sub.value && run(async () => (await addFolder(path), path))
+}
+// a folder of the same name already stands there: the two would become one
+const clash = (into) => under(props.path, into) !== props.path && paths(folderTree().folders).includes(under(props.path, into))
 const step = (by) => run(async () => (await stepFolder(props.path, by), props.path))
 </script>
 
@@ -57,7 +62,7 @@ const step = (by) => run(async () => (await stepFolder(props.path, by), props.pa
         <input ref="field" v-model="name" class="form-control form-control-sm" placeholder="назва підпапки" aria-label="Назва підпапки">
         <button type="submit" class="iact add" :disabled="!sub" title="Створити"><Icon name="plus" /></button>
       </form>
-      <FolderPick v-else :at="parentOf(path)" :skip="path" top="на верхній рівень" @pick="(into) => run(() => moveFolder(path, into))" />
+      <FolderPick v-else :at="parentOf(path)" :skip="path" :clash top="на верхній рівень" @pick="(into) => run(() => moveFolder(path, into))" />
     </template>
   </Pop>
 </template>

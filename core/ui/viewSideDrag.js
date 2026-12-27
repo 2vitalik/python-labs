@@ -5,6 +5,7 @@ import { reactive } from 'vue'
 // folders. The place that would take the view wears .drop-into; `done(slug, path)` is the panel's
 const s = reactive({ slug: '', over: null })
 const end = () => Object.assign(s, { slug: '', over: null })
+export const dragging = () => !!s.slug
 
 export const row = (slug) => ({
   draggable: true,
@@ -23,6 +24,7 @@ export const into = (path, done) => ({
     e.stopPropagation()
     s.over = path
   },
+  onDragleave: (e) => e.currentTarget.contains(e.relatedTarget) || (s.over = null),
   onDrop: (e) => {
     if (!s.slug) return
     e.preventDefault()

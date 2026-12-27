@@ -4,7 +4,7 @@ import { computed, provide, reactive, ref, watch } from 'vue'
 import { useTable } from '../tableCtx.js'
 import { fold, isFolded } from '../viewFolds.js'
 import { moveView } from '../viewMove.js'
-import { into } from '../viewSideDrag.js'
+import { dragging, into } from '../viewSideDrag.js'
 import { liveViews, store, viewOf } from '../viewStore.js'
 import { chain, counts, hit, tree } from '../viewTree.js'
 import Icon from './Icon.vue'
@@ -21,7 +21,6 @@ const t = useTable()
 const side = reactive({
   error: '',
   n: computed(() => counts(liveViews())),
-  full: (list) => list.filter((f) => side.n[f.path]),  // an empty folder is the library's business
   // a view dropped on a folder, '' — on the list; it lights up where it now lies
   async drop(slug, folder) {
     if (viewOf(slug)?.folder === folder) return
@@ -66,7 +65,8 @@ watch(() => t.ui.lit, (lit) => {
     </ul>
     <ul v-else class="vside-list" v-bind="into('', side.drop)">
       <ViewSideRow v-for="v in all.root" :key="v.slug" :view="v" />
-      <ViewSideFolder v-for="f in side.full(all.folders)" :key="f.path" :node="f" />
+      <ViewSideFolder v-for="f in all.folders" :key="f.path" :node="f" />
+      <li class="vside-out" :class="{ on: dragging() }" aria-hidden="true"><Icon name="top" /> сюди — без папки</li>
     </ul>
     <ViewSideRecent />
     <RouterLink to="/table/views" class="vside-lib" title="Усі види: впорядкувати, перейменувати, архів"><Icon name="grid" /> Бібліотека видів</RouterLink>
@@ -81,6 +81,10 @@ watch(() => t.ui.lit, (lit) => {
 .vside-q .icon { position: absolute; top: 50%; left: .5rem; transform: translateY(-50%); color: var(--bs-secondary-color); pointer-events: none; }
 .vside-q input { padding-left: 1.7rem; }
 .vside-list { margin: 0; padding: 0; list-style: none; }
+/* the place out of the folders: a strip under the tree keeps its room, its words show while a view is dragged */
+.vside-list.drop-into { outline-offset: -2px; border-radius: .3rem; }
+.vside-out { display: flex; align-items: center; gap: .3rem; height: 1.75rem; padding: 0 .3rem; color: var(--bs-secondary-color); font-size: .72rem; opacity: 0; transition: opacity .15s ease; }
+.vside-out.on { opacity: 1; }
 .vside-none { padding: .3rem .2rem; color: var(--bs-secondary-color); }
 .vside-lib { display: inline-flex; align-items: center; gap: .35rem; margin-top: .75rem; color: var(--bs-secondary-color); text-decoration: none; }
 .vside-lib:hover { color: var(--bs-body-color); }

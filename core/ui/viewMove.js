@@ -1,4 +1,4 @@
-import { fold, refold } from './viewFolds.js'
+import { fold } from './viewFolds.js'
 import { liveViews, saveView, setFolders, store } from './viewStore.js'
 import { chain, parentOf, stepped, tree, under } from './viewTree.js'
 
@@ -18,8 +18,8 @@ export async function addFolder(path) {
 }
 // a folder with all in it under another path: renamed, or put into another folder
 async function repath(old, now) {
+  chain(parentOf(now)).forEach((p) => fold(p, false))  // where it goes is open: it is seen there
   await setFolders({ rename: [old, now] })
-  refold(old, now)
   return now
 }
 export const moveFolder = (path, into) => repath(path, under(path, into))

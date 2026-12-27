@@ -27,7 +27,7 @@ const sections = computed(() => {
   const walk = (list, depth) => list.forEach((f) => {
     if (props.filtering && !found.value[f.path]) return
     const shut = !props.filtering && isFolded(f.path)
-    out.push({ name: f.path, label: f.name, depth, list: f.views, total: all.value[f.path] || 0, inner: f.kids.length, shut, fixed: props.filtering })
+    out.push({ name: f.path, depth, list: f.views, total: all.value[f.path] || 0, inner: f.kids.length, shut, fixed: props.filtering })
     if (!shut) walk(f.kids, depth + 1)
   })
   walk(t.folders, 0)

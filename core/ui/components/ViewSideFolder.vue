@@ -8,8 +8,8 @@ import IconChevron from './IconChevron.vue'
 import ViewSideRow from './ViewSideRow.vue'
 
 // a folder in the side panel (T460 §6): a click on its name folds it; a quiet count of the views in it and in the folders
-// inside it. Inside — its views, then its folders, a step deeper. A view dragged onto it — its head or what is under it —
-// goes into it (T497)
+// inside it — none for an empty one, which stands here too (T497). Inside — its views, then its folders, a step deeper.
+// A view dragged onto it — its head or what is under it — goes into it
 const p = defineProps({ node: { type: Object, required: true } })
 const side = inject('viewSide')
 const shut = computed(() => isFolded(p.node.path))
@@ -21,17 +21,18 @@ const shut = computed(() => isFolded(p.node.path))
       <IconChevron :dir="shut ? 'right' : 'down'" :size="11" class="vs-chev" />
       <Icon name="folder" class="vs-fic" />
       <span class="vs-fname">{{ node.name }}</span>
-      <span class="vs-n" :title="`${side.n[node.path]} у папці й вкладених`">{{ side.n[node.path] }}</span>
+      <span v-if="side.n[node.path]" class="vs-n" :title="`${side.n[node.path]} у папці й вкладених`">{{ side.n[node.path] }}</span>
     </button>
     <ul v-if="!shut" class="vs-in">
       <ViewSideRow v-for="v in node.views" :key="v.slug" :view="v" />
-      <ViewSideFolder v-for="k in side.full(node.kids)" :key="k.path" :node="k" />
+      <ViewSideFolder v-for="k in node.kids" :key="k.path" :node="k" />
     </ul>
   </li>
 </template>
 
 <style scoped>
 .vs-fold { margin-top: .15rem; }
+.vs-fold.drop-into { outline-offset: -1px; border-radius: .3rem; }
 .vs-head { display: flex; align-items: center; gap: .3rem; width: 100%; padding: .18rem .3rem; border: 0; border-radius: .3rem; background: none;
            color: var(--bs-body-color); font-weight: 600; text-align: start; }
 .vs-head:hover { background: var(--bs-tertiary-bg); }

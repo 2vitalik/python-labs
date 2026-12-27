@@ -11,7 +11,7 @@ import ViewIcon from './ViewIcon.vue'
 // one view in the side panel (T460 §6): its icon and name — the whole name and «для чого» under the mouse; a dot — a look
 // waits unsaved; the pin puts it on the tabs and takes it off (the star is the library's «еталон»). The view open is marked; one just made lights up and comes
 // into sight. `where` — its folder under the name (a search shows the views as one list). The row is dragged into a folder
-// of the panel (T497)
+// of the panel (T497) — the row, not its link: WebKit takes a link only after a long pull
 const p = defineProps({ view: { type: Object, required: true }, where: Boolean })
 const t = useTable()
 const side = inject('viewSide')
@@ -45,7 +45,7 @@ watch(lit, async (on) => {
 
 <template>
   <li ref="el" class="vs-row" :class="{ on: here, flash: lit }" v-bind="row(view.slug)">
-    <a :href="`?view=${view.slug}`" class="vs-open" :title="tip" :aria-current="here ? 'page' : null" @click="go">
+    <a :href="`?view=${view.slug}`" draggable="false" class="vs-open" :title="tip" :aria-current="here ? 'page' : null" @click="go">
       <ViewIcon :view class="vs-ic" />
       <span class="vs-name"><span class="vs-t">{{ view.title }}</span><small v-if="where && view.folder" class="vs-t vs-where">{{ view.folder }}</small></span>
     </a>

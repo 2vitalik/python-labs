@@ -3,6 +3,7 @@ import { reactive } from 'vue'
 import * as api from './api.js'
 import { load as recall } from './local.js'
 import { dropLocal, localDrafts } from './viewDrafts.js'
+import { refold } from './viewFolds.js'
 
 // what /table and its library of views share (T315 §7–§8): the table's payload — rows, columns' sources, views, the teacher's
 // prefs — read once; every change of a view goes to the API and its answer comes back into the list. `drafts` — by view,
@@ -76,6 +77,7 @@ export async function orderViews(slugs) {
 // { folders: [...] } — their order; { rename: [old, new] } — a folder renamed with its views («» dissolves it)
 export async function setFolders(body) {
   const r = await api.postViewFolders(body)
+  if (body.rename?.[1]) refold(...body.rename)  // folded, it stays so under its new name — before the list is drawn again
   store.data.prefs.folders = r.folders
   store.data.views = r.views
 }
