@@ -36,6 +36,7 @@ const shut = computed(() => isFolded(p.node.path))
 .vs-head { display: flex; align-items: center; gap: .3rem; width: 100%; padding: .18rem .3rem; border: 0; border-radius: .3rem; background: none;
            color: var(--bs-body-color); font-weight: 600; text-align: start; }
 .vs-head:hover { background: var(--bs-tertiary-bg); }
+.vs-head:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
 .vs-chev { flex-shrink: 0; color: var(--bs-secondary-color); }
 .vs-fic { flex-shrink: 0; color: var(--bs-secondary-color); }
 .vs-fname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

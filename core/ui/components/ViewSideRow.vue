@@ -61,6 +61,7 @@ watch(lit, async (on) => {
 .vs-row:hover { background: var(--bs-tertiary-bg); }
 .vs-row.on { background: color-mix(in srgb, var(--bs-primary) 10%, transparent); box-shadow: inset 2px 0 0 var(--bs-primary); }
 .vs-open { display: flex; flex: 1; align-items: center; gap: .4rem; min-width: 0; padding: .18rem .3rem; color: var(--bs-body-color); text-decoration: none; }
+.vs-open:focus-visible { border-radius: .3rem; outline: 2px solid var(--bs-primary); outline-offset: -2px; }  /* the cursor of the keys (T510) */
 .vs-ic { flex-shrink: 0; width: 1.15rem; }
 .vs-name { display: flex; flex-direction: column; min-width: 0; }
 .vs-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
