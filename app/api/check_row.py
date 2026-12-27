@@ -15,7 +15,7 @@ KEYS = {"v", "test", "rep", "code", "scan", "match", "live", "risk", "llm"}  # a
 VIEW = {"slug": "checks", "title": "Перевірки", "emoji": "🔎", "folder": "Кінець семестру", "pinned": False,
         "about": "Безплатні метрики звіту й коду: обсяг опису, рядки коду, час роботи, що знайшов скан; 🚩 — кого варто дати "
                  "перевірити моделлю (оцінку не підтвердив живий захист, а числа розходяться із заявленим).",
-        "query": {"cols": "risk,way,polls:status,llm,match,code.scan,rep.level,rep.text,code.size,code.span,grade,est,gname,gfill,claims,gh,commits",
+        "query": {"cols": "risk,way,llm,match,code.scan,rep.level,rep.text,code.size,code.span,grade,est,gname,gfill,claims,gh,commits",
                   "group": "-", "sort": "risk,match"}}
 router = APIRouter(tags=["checks"])
 
