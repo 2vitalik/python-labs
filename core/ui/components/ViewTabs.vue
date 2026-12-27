@@ -111,7 +111,7 @@ onBeforeUnmount(hide)
 .vcard-enter-from, .vcard-leave-to { opacity: 0; transform: translateY(-.25rem); }
 @media (max-width: 575px) { .find { flex-basis: 6.5rem; } }
 /* a narrow window: the steps and the ways on take a line of their own under the tabs — there before the first change */
-@media (max-width: 767.98px) {
+@media (max-width: 799.98px) {
   .bar.slim { flex-wrap: wrap; }
   .bar.slim > .tstrip { flex: 1 1 0; }
   .bar.slim > .vtrail { order: 1; flex: 1 0 100%; }
