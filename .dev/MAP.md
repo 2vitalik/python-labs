@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T512** · тікетів: 511 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T513** · тікетів: 512 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -519,3 +519,4 @@
 | github | [T509](github/.t/T509-Q--branch-per-lab-choices.md) | ❓ | branch-per-lab-choices | Гілка на кожну лабу й один студент наново — вибори | 🔴 ⬜ |
 | platform | [T510](platform/.t/T510--table-dense-focus/plan.md) | ⚙️ | table-dense-focus | Звід: щільніше й зручніше — колонка студента, ширини колонок, клавіші дерева видів, режим «лише таблиця» — план | 🟢 ⬜ |
 | platform | [T511](platform/.t/T511-Q--table-dense-choices.md) | ❓ | table-dense-choices | Звід щільніше: вибори після T510 — переноси чи прокрутка, підсумки, імена коротко, слова заголовків | 🟢 ⬜ |
+| grading | [T512](grading/.t/T512--async-due-ext/plan.md) | ⚙️ | async-due-ext | Подовження асинхронного захисту студентові — /due a, колонка «Зводу» — план | 🟢 ⬜ |
