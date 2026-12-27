@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T498** · тікетів: 497 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T500** · тікетів: 499 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -505,3 +505,5 @@
 | journal | [T495](journal/.t/T495--post-deploy-data/plan.md) | ⚙️ | post-deploy-data | Дані після деплою — що поїде на сервер python — план | 🟢 ⬜ |
 | journal | [T496](journal/.t/T496--data-upload/plan.md) | ⚙️ | data-upload | Дані на сервер python — заливка звітів, сканів і перевірок — план | 🟢 ⬜ |
 | platform | [T497](platform/.t/T497--view-folders/plan.md) | ⚙️ | view-folders | Папки видів — перемістити, згорнути, підпапки; мої види в «Шаблони» — план | 🟢 ⬜ |
+| — | [T498](.t/T498--due-card-plan/plan.md) | ⚙️ | due-card-plan | Картка дедлайну 3–4 — що було на строк: код, демка, опис у темпі; план сесій — план | 🟢 ⬜ |
+| — | [T499](.t/T499-Q--due-card-choices.md) | ❓ | due-card-choices | Картка дедлайну 3–4 — вибори перед сесіями | 🟢 ⬜ |
