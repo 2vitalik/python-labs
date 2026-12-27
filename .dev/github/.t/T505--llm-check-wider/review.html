@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевірка моделлю, ширша група #505 рев’ю</title>
+<meta name="claude:search" content="Огляд для викладача: модель прочитала код 33 студентів із відео-захистом без оцінки й винесла вердикт на 1 199 заявок — є 881, частково 288, нема 30. Шість рішень кліком, смужки по студентах і картках, кому потрібна увага, як перевірено й чого не перевірено, вартість. На сервері нічого. T505, T506. Сторінка-звіт, одна колонка.">
+<style>
+/* the review series look (T451, T453): warm paper, orange accent, one column */
+:root{color-scheme:light;
+ --bg:#f6f4f1;--sf:#fff;--sf2:#faf8f5;--ink:#1c2024;--mu:#5a6068;--ln:#e3ded6;--gr:#d3cdc4;--code:#f1eee9;
+ --ac:#c94f18;--as:#fbe8dd;--ok:#1d7448;--os:#e2f2e8;--warn:#96580a;--ws:#f9eedb;--bad:#b3302a;--bs:#f9e3e1;
+ --info:#2d5aa6;--is:#e6edf8;--add:#6a3fc2;--ads:#f0eafb;--ast:#0b7a75;--asts:#dcf2f0;
+ --on:#fff;--flash:#ffe97a;--shade:rgba(28,32,36,.18);
+ --fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.page{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3,h4,h5{font-family:var(--fh);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 8px}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:12px/1.55 var(--fm);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note,.quiet{color:var(--mu);font-size:.84rem}
+.q{color:var(--mu)}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer}
+[hidden]{display:none!important}
+
+/* icons, chips, buttons */
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
+.ic.fill{fill:currentColor}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 12.5px/1.55 var(--fh);border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip .ic{width:12px;height:12px}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.bad{background:var(--bs);color:var(--bad)}
+.chip.info{background:var(--is);color:var(--info)}
+.chip.no{background:none;color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 .84rem/1.2 var(--fh);border-radius:8px;padding:6px 11px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gr)}
+.btn.copy{color:var(--info);border-color:var(--info)}
+.btn.copy .i2{display:none}
+.btn.done{color:var(--ok);border-color:var(--ok)}
+.btn.done .i1{display:none}
+.btn.done .i2{display:inline}
+.btn.ghost{background:none;border-color:transparent;color:var(--mu)}
+.btn.ghost:hover{color:var(--ink)}
+.mic{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mu);place-items:center;cursor:pointer}
+body.has-mic .mic{display:inline-grid}
+.mic.rec{background:var(--ac);border-color:var(--ac);color:var(--on);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--as)}}
+.cpfb{margin-top:8px}
+.cpfb textarea{width:100%;font:12px/1.5 var(--fm);border:1px solid var(--ln);border-radius:8px;padding:6px 8px;background:var(--bg)}
+@keyframes fl{from{background-color:var(--flash)}to{background-color:var(--fto,transparent)}}
+.flash{animation:fl 1.8s ease-out}
+
+/* summary */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc b b{color:var(--ac)}
+.vc>b{display:block;font:700 clamp(1.02rem,2.8vw,1.22rem)/1.42 var(--fh)}
+
+/* decisions */
+.sv{font:600 .8rem var(--fb);color:var(--mu);display:inline-flex;align-items:center;gap:5px}
+.sv i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.sv.ok i{background:var(--ok)}
+.sv.busy i{background:var(--warn)}
+.grp-h{margin:18px 0 0;font:800 .82rem var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.grp-h.crit{color:var(--warn)}
+.grp-h span{font:400 .84rem var(--fb);text-transform:none;letter-spacing:0}
+.dc{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px}
+.dc.is-crit{border-left:5px solid var(--warn)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.did{font:800 .78rem/1.6 var(--fm);background:var(--code);color:var(--mu);border-radius:6px;padding:0 6px}
+.dh h3{font-size:1.05rem}
+.critb{font:700 .74rem/1.6 var(--fh);color:var(--warn);background:var(--ws);border-radius:999px;padding:0 8px;white-space:nowrap}
+.whenb{font:700 .74rem/1.6 var(--fh);color:var(--mu);border-radius:999px;padding:0 8px;box-shadow:inset 0 0 0 1.2px var(--gr);white-space:nowrap}
+.dst{margin-left:auto;font-size:.82rem;color:var(--mu)}
+.dst b{color:var(--ac)}
+.why{color:var(--mu);font-size:.88rem;margin:4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.op{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:8px 10px 10px;cursor:pointer;color:var(--ink)}
+.op:hover{border-color:var(--gr)}
+.op.sel{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac);background:var(--sf)}
+.ov{display:block;background:var(--sf);border-radius:8px;overflow:hidden;border:1px solid var(--ln)}
+.ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:3px;padding-right:26px}
+.ol b{font:700 .95rem/1.3 var(--fh)}
+.okey{font:700 .74rem var(--fm);color:var(--mu)}
+.recb{font:700 .7rem/1.6 var(--fh);color:var(--ok);background:var(--os);border-radius:999px;padding:0 7px}
+.od{font-size:.82rem;color:var(--mu);line-height:1.38}
+.osz{font:600 .74rem var(--fm);color:var(--mu)}
+.tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.op:has(.ov) .tick{top:104px;right:9px}
+.tick .ic{stroke-width:2.4}
+.op.sel .tick{opacity:1;transform:none}
+.lnk{background:none;border:0;padding:0;margin-top:8px;color:var(--mu);font-size:.84rem;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.lnk:hover{color:var(--ac)}
+.free{margin-top:8px}
+.fw{display:flex;gap:6px;align-items:flex-start}
+.fw textarea{flex:1;font-size:.9rem;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;background:var(--bg);resize:vertical;min-height:58px}
+.partial{font-size:.82rem;color:var(--mu);font-style:italic;margin:4px 0 0}
+.partial:empty{display:none}
+.rk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.rk li{--fto:var(--bg);display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px 8px;cursor:grab}
+.rk li.drag{opacity:.4}
+.rn{font:800 .95rem var(--fh);color:var(--ac);text-align:center}
+.rh{color:var(--gr);display:grid}
+.rt b{font:700 .92rem var(--fh)}
+.rt small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}
+.rb{display:flex;gap:4px}
+.rb button{width:30px;height:30px;border:1px solid var(--ln);background:var(--sf);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.rb button:disabled{opacity:.3;cursor:default}
+.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ans .cpfb{flex-basis:100%}
+
+/* shots of today */
+.shots{display:grid;gap:12px;margin:10px 0 14px}
+.shot{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--ln)}
+.shot figcaption{color:var(--mu);font-size:.84rem;margin:6px 4px 0}
+
+/* svg sketches */
+.vsk{display:block;width:100%;height:auto;max-height:138px}
+.vsk text{font-family:var(--fb)}
+.v-bg{fill:var(--sf)}
+.vt{font-size:8.5px;font-weight:600;fill:var(--ink)}
+.vq{font-size:7.5px;fill:var(--mu)}
+.vbig{font-size:17px;font-weight:800;fill:var(--ink);font-family:var(--fh)}
+.vp{font-size:7px;font-weight:700}
+.f-sf{fill:var(--sf)}.f-bg{fill:var(--bg)}.f-code{fill:var(--code)}.f-gr{fill:var(--gr)}.f-mu{fill:var(--mu)}.f-ink{fill:var(--ink)}
+.f-ok{fill:var(--ok)}.f-os{fill:var(--os)}.f-w{fill:var(--warn)}.f-ws{fill:var(--ws)}.f-bad{fill:var(--bad)}.f-bs{fill:var(--bs)}
+.f-in{fill:var(--info)}.f-is{fill:var(--is)}.f-ac{fill:var(--ac)}.f-as{fill:var(--as)}.f-ast{fill:var(--ast)}.f-asts{fill:var(--asts)}
+.s-ln{stroke:var(--ln)}.s-gr{stroke:var(--gr)}.s-mu{stroke:var(--mu)}.s-ok{stroke:var(--ok)}.s-bad{stroke:var(--bad)}.s-ink{stroke:var(--ink)}.s-in{stroke:var(--info)}.s-ac{stroke:var(--ac)}.s-on{stroke:var(--on)}
+.nf{fill:none}
+
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{max-height:420px}
+.big{border:0;outline:0;padding:0;background:var(--sf);border-radius:10px;max-width:96vw;max-height:94vh;overflow:auto;cursor:zoom-out}
+.big::backdrop{background:rgba(0,0,0,.72)}
+.big img{display:block;max-width:max(100%,900px);height:auto}
+
+/* tooltip */
+.tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:.8rem;line-height:1.4;pointer-events:none;box-shadow:0 8px 24px var(--shade)}
+
+/* tables of the report */
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+.tb{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--sf)}
+.tb th,.tb td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.tb tr:last-child td{border-bottom:0}
+.tb th{color:var(--mu);font:600 .8rem var(--fh);white-space:nowrap}
+
+/* ---------- T500: charts. Fills are checked for colour-blind separation; every part also carries its number ---------- */
+:root{
+ --c1:light-dark(#1d7448,#45b58a);--t1:light-dark(#fff,#101418);
+ --c2:light-dark(#e0a030,#c8902f);--t2:light-dark(#201503,#14100a);
+ --c3:light-dark(#e2695f,#c4433c);--t3:light-dark(#1c0f0e,#fff);
+ --l1:light-dark(#a07ee0,#a586ee);--lt1:light-dark(#130a24,#101418);--l2:light-dark(#2d5aa6,#3f6fc0);--lt2:#fff}
+.y{background:var(--c1);color:var(--t1)}.w{background:var(--c2);color:var(--t2)}.n{background:var(--c3);color:var(--t3)}
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 16px 15px;margin-top:12px}
+.fig>h3+.sub{margin-top:2px}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;list-style:none;margin:6px 0 2px;padding:0;font-size:.87rem;color:var(--mu)}
+.key li{display:flex;align-items:center;gap:6px}
+.key u{flex:none;width:12px;height:12px;border-radius:3px}
+.seg{display:flex;gap:2px;height:24px;margin:2px 0}
+.seg>span{flex:var(--p) 1 0;border-radius:4px;font:700 13px/24px var(--fb);text-align:center;white-space:nowrap}
+
+.k1{--c:var(--c1)}.k2{--c:var(--c2)}.k3{--c:var(--c3)}
+.where{margin:10px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:.92rem}
+.where a{color:var(--ac);font-weight:600}
+.where i{font-style:normal;color:var(--mu)}
+.vc p{margin:6px 0 0}
+.vc>b{font-weight:800}
+
+/* before → after, the chain of steps */
+.bw{display:grid;margin-top:12px}
+.bw>div{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--gr);border-radius:12px;padding:10px 12px}
+.bw>.will{border-left-color:var(--ok)}
+.bw>.wsep{display:flex;justify-content:center;background:none;border:0;padding:0;margin:2px 0;color:var(--gr)}
+.wsep .ic{width:22px;height:22px}
+.lb{font:800 .8rem var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.will .lb{color:var(--ok)}
+.its{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pl{display:inline-flex;align-items:center;gap:5px;font:700 .9rem/1.3 var(--fh);border-radius:8px;padding:5px 10px;background:var(--code);color:var(--ink)}
+.pl.ok{background:var(--os);color:var(--ok)}.pl.fix{background:var(--ws);color:var(--warn)}.pl.info{background:var(--is);color:var(--info)}.pl.add{background:var(--ads);color:var(--add)}
+.arw{color:var(--mu);font-weight:800}
+.flow{list-style:none;margin:18px 0 0;padding:0}
+.flow>li{position:relative;display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;gap:0 13px;align-items:center;padding:0 0 15px}
+.flow>li:not(:last-child)::before{content:"";position:absolute;left:calc(.95rem - 1px);top:1.9rem;bottom:0;border-left:2px solid var(--gr)}
+.step{align-self:start;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--bg);font:800 .92rem/1.9rem var(--fh);text-align:center;font-style:normal}
+.flow b.t{display:block;font:700 1rem/1.9rem var(--fh)}
+.flow small{display:block;font-size:.88rem;line-height:1.45;color:var(--mu)}
+.flow strong{font:800 1.4rem/1.1 var(--fh);color:var(--info);text-align:right;white-space:nowrap}
+.flow strong small{font:600 .8rem/1.3 var(--fb)}
+.flow>li.wait{background:var(--as);border:2px dashed var(--ac);border-radius:12px;padding:9px 11px;margin:0 -13px 15px}
+.flow>li.wait::before{left:calc(.95rem + 10px);top:100%!important;bottom:-17px!important}
+.flow>li.wait .step{background:var(--ac);color:var(--on)}
+.flow>li.wait strong{color:var(--ac)}
+.flow>li.off{opacity:.75}
+.flow>li.off .step{background:none;color:var(--mu);box-shadow:inset 0 0 0 2px var(--gr)}
+
+/* traps */
+.gh{margin:20px 0 0;font:700 1rem var(--fh)}
+.trs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trs li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 13px 11px;font-size:.88rem;line-height:1.45;display:flex;flex-direction:column}
+.trs li.solo{grid-column:1/-1}
+.trs header{display:flex;align-items:center;gap:7px;min-height:1.7rem}
+.trs h3{font-size:.95rem;flex:1}
+.trs .f{flex:none;font-size:1rem;line-height:1.6;background:var(--code);border-radius:7px;padding:0 6px}
+.trs strong{font:800 1.4rem/1.3 var(--fh);color:var(--info)}
+.trs p{margin:0;color:var(--mu)}
+.trs .r{margin-top:auto;padding-top:6px;color:var(--ink);font-weight:600;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px}
+.trs .r::before{content:"→";color:var(--ok);font-weight:800}
+.qr{flex:none;font:800 .76rem/1.6 var(--fm);border:0;border-radius:6px;padding:0 7px;background:var(--as);color:var(--ac);cursor:pointer}
+.qr:hover{text-decoration:underline}
+@media (max-width:700px){.trs{grid-template-columns:minmax(0,1fr)}}
+
+.mt{margin-top:12px}
+.dry{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dry li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px 12px 10px;color:var(--mu);font-size:.84rem;line-height:1.35}
+.dry b{display:block;font:800 1.4rem/1.25 var(--fh);color:var(--info);white-space:nowrap}
+@media (max-width:760px){.dry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dry+.sub{margin-top:8px}
+.pts{margin:8px 0 0;padding-left:1.1rem;display:grid;gap:4px;font-size:.92rem}
+.pts li::marker{color:var(--ok)}
+.vv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.vv ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.vv li{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--ok);border-radius:10px;padding:7px 12px 8px;font-size:.92rem;line-height:1.45}
+.vv .not li{border:1.5px dashed var(--gr)}
+.vv li b{font-family:var(--fh)}
+.vv li span{display:block;color:var(--mu);font-size:.86rem}
+@media (max-width:700px){.vv{grid-template-columns:minmax(0,1fr)}}
+.plan{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px;counter-reset:p}
+.plan>li{display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start;font-size:.93rem;counter-increment:p}
+.plan>li::before{content:counter(p);width:2.2rem;height:2.2rem;border-radius:50%;background:var(--ac);color:var(--on);font:800 1rem/2.2rem var(--fh);text-align:center}
+.plan>li>div{padding-top:6px}
+.plan b{font-family:var(--fh)}
+.plan span{display:block;color:var(--mu);font-size:.86rem}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+/* decisions: the ladder of Q2, bigger words in the sketches */
+.od code{white-space:nowrap}
+.vt{font-size:10px}.vq{font-size:8.8px}
+@media (max-width:640px){
+ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:0 16px 2px 0}
+ nav a{flex:none;white-space:nowrap}
+}
+
+/* ---------- T505 ---------- */
+.seg>span{min-width:15px}
+.seg.big1{height:46px;margin:14px 0 0}
+.seg.big1>span{font:800 1.25rem/46px var(--fh);border-radius:7px;min-width:30px}
+.k0{--c:var(--ac)}
+.tot3{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tot3 li{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c);border-radius:12px;padding:7px 12px 8px}
+.tot3 b{display:block;font:800 clamp(1.5rem,5.4vw,2.1rem)/1.15 var(--fh)}
+.tot3 span{display:block;font-size:.86rem;line-height:1.3;color:var(--mu)}
+
+/* why 34: one strip; the chain with a fork of three checks */
+.opp{display:inline-flex;align-items:center;gap:6px}
+.bw.one>div{grid-template-columns:minmax(0,1fr)}
+.fork{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.fork>div{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--info);border-radius:10px;padding:7px 11px 9px;font-size:.84rem;line-height:1.38;color:var(--mu)}
+.fork b{display:block;font:800 1.35rem/1.2 var(--fh);color:var(--info)}
+.fork strong{display:block;font:700 .92rem/1.3 var(--fh);color:var(--ink);text-align:left;white-space:normal}
+.flow>li.wide>div{grid-column:2/-1}
+@media (max-width:640px){.fork{grid-template-columns:minmax(0,1fr)}.fork>div{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:0 8px}.fork b{grid-row:1/3;align-self:center}}
+
+/* the scan against the model */
+.vs{display:grid;gap:10px;margin-top:10px}
+.vs>div{display:grid;grid-template-columns:5rem minmax(0,1fr);gap:2px 12px;align-items:center}
+.vs>div>b{font:800 1.7rem/1 var(--fh);grid-row:1/3}
+.vs span{font-size:.92rem;line-height:1.35}
+.vs+.sub{margin-top:9px}
+.vs u{display:block;height:12px;border-radius:4px;background:linear-gradient(90deg,var(--f) calc(var(--w)*1%),var(--code) 0)}
+.gr4{display:grid;gap:12px;margin-top:10px}
+.gr4 .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;font-size:.92rem;line-height:1.35}
+.gr4 .hd i{font:800 .8rem/1.55 var(--fm);background:var(--code);color:var(--mu);border-radius:6px;padding:0 6px}
+.gr4 .hd b{font-family:var(--fh)}
+.gr4 .hd span{margin-left:auto;color:var(--mu);font-size:.84rem;white-space:nowrap}
+
+/* bands and students */
+.bands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-top:10px;text-align:center}
+.bands b{display:block;font:800 1.15rem/1.35 var(--fh)}
+.bands i{display:block;height:calc(var(--h)*74px);border-radius:5px 5px 0 0;background:var(--c1)}
+.bands .low i{background:var(--c2)}
+.bands span{display:block;border-top:1px solid var(--gr);padding-top:3px;font-size:.84rem;color:var(--mu);white-space:nowrap}
+.stu{margin-top:8px}
+.stu .bh{display:flex;gap:8px;align-items:baseline;font:700 .84rem var(--fh);color:var(--mu);border-top:1px solid var(--ln);padding-top:6px;margin-top:8px}
+.stu .bh span{font:400 .82rem var(--fb)}
+.stu .sr{display:grid;grid-template-columns:2.3rem minmax(0,1fr) 2.9rem 9.2rem;gap:0 10px;align-items:center}
+.stu .sr>b{font:800 .86rem var(--fm)}
+.stu .sr>strong{font:800 .95rem var(--fh);text-align:right}
+.stu .seg{height:20px}
+.stu .seg>span{font-size:12px;line-height:20px}
+.stu .tg{display:flex;gap:4px;flex-wrap:wrap}
+.stu .tg:empty{display:none}
+.stu .chip{font-size:11.5px;padding:0 7px}
+@media (max-width:640px){.stu .sr{grid-template-columns:2.1rem minmax(0,1fr) 2.7rem;gap:0 8px}.stu .tg{grid-column:2/-1;padding-bottom:3px}}
+
+/* people */
+.trs li.hot{border:1px solid var(--ln);border-left:5px solid var(--warn)}
+.trs .al{font:800 1.02rem var(--fm);flex:none}
+.trs .al+.al{margin-left:-2px}
+.trs header{flex-wrap:wrap}
+.trs header .chip:last-child{margin-left:0}
+.trs header strong{margin-left:auto;font-size:1.15rem;color:var(--ink)}
+.trs .seg{height:18px;margin:4px 0 7px}
+.trs .seg>span{font-size:11.5px;line-height:18px}
+.dbl{display:grid;grid-template-columns:2rem minmax(0,1fr) 2.5rem;gap:0 6px;align-items:center}
+.dbl>span:first-child{font:700 .8rem var(--fm)}.dbl>span:last-child{font:800 .9rem var(--fh);text-align:right}
+.trs .dbl .seg{margin:2px 0}.dbl+p{margin-top:4px}
+.trs p b{color:var(--ink)}
+.rest{margin:10px 0 0;font-size:.92rem;color:var(--mu)}
+.rest b{color:var(--ink)}
+
+/* cards nobody closed */
+.z4{display:grid;gap:14px;margin-top:10px}
+.z4 h4{margin:0;font-size:.98rem;display:flex;align-items:baseline;gap:8px}
+.z4 h4 b{font-weight:inherit}
+.z4 h4 span{flex:none;margin-left:auto;font:600 .84rem var(--fb);color:var(--mu);white-space:nowrap}
+.z4 .seg{width:calc(var(--w)*100%);min-width:60px}
+.z4 p{margin:2px 0 0;font-size:.9rem;color:var(--mu)}
+.z4 p b{color:var(--bad)}
+.z4.sm{gap:9px}.z4.sm h4{font-size:.9rem}.z4.sm .seg{height:18px}.z4.sm .seg>span{font-size:11.5px;line-height:18px}
+
+.amb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 16px;margin:8px 0 0;font-size:.9rem;line-height:1.4}
+.amb dt{font-weight:700}.amb dd{margin:0;color:var(--mu)}
+@media (max-width:640px){.amb{grid-template-columns:minmax(0,1fr);gap:0}.amb dd{margin-bottom:7px}}
+
+/* the funnel of checks */
+.two{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:0 20px;align-items:start}
+.fun{display:grid;gap:0;margin-top:8px}
+.fun>div{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--ok));border-radius:12px;padding:8px 13px 10px;margin:0 calc(var(--i)*3.4%)}
+.fun .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 11px;align-items:center}
+.fun .top>b{font:800 1.6rem/1.1 var(--fh);color:var(--c,var(--ok));white-space:nowrap}
+.fun .top>span{font:700 .95rem/1.28 var(--fh)}
+.fun small{display:block;color:var(--mu);font-size:.84rem;line-height:1.4;margin-top:3px}
+.fun .its{margin-top:6px}
+.fun .pl,.cutsr .pl{font-size:.82rem;padding:3px 8px}
+.fun .wsep{display:flex;justify-content:center;background:none;border:0;padding:0;margin:1px 0;color:var(--gr)}
+.fun .wsep .ic{width:18px;height:18px}
+.two ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.two li{background:var(--ws);border:1.5px dashed var(--warn);border-radius:12px;padding:9px 13px 10px;font-size:.92rem;line-height:1.45}
+.two li b{font-family:var(--fh)}
+.two li span{display:block;font-size:.86rem;margin-top:1px}
+.two .grp-h.nw{color:var(--warn)}.two .grp-h.ok{color:var(--ok)}
+.cutsr .its{margin-top:8px}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}.fun>div{margin:0 calc(var(--i)*1.6%)}}
+
+/* cost */
+.cost{display:grid;gap:9px;margin-top:10px}
+.cost>div{display:grid;grid-template-columns:8.6rem minmax(0,1fr);gap:2px 12px;align-items:center;font-size:.92rem}
+.cost small{display:block;color:var(--mu);font-size:.84rem}
+.cost .bar{display:flex;gap:2px;height:28px}
+.cost .bar>span{width:calc(var(--w)*100%);border-radius:5px;font:700 .86rem/28px var(--fb);padding:0 8px;white-space:nowrap}
+.cost .p{background:var(--gr);color:var(--ink)}.cost .a{background:var(--l2);color:var(--lt2)}.cost .m{background:var(--l1);color:var(--lt1)}
+.key .cp{background:var(--gr)}.key .ca{background:var(--l2)}.key .cm{background:var(--l1)}
+.dry.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.cost>div{grid-template-columns:minmax(0,1fr)}.dry.t3{gap:6px}.dry.t3 li{padding:7px 9px 8px}.dry.t3 b{font-size:1.15rem}}
+
+/* what is next: two hands */
+.vv.nx a{color:var(--ac);font-weight:600}
+.vv.nx li{border-left-color:var(--ac)}.vv.nx .not li{border:1px solid var(--ln);border-left:5px solid var(--info)}
+.cmd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 0;font-size:.86rem;color:var(--mu)}
+.cmd .cpfb{flex-basis:100%;margin:0}
+.where{margin-top:12px}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<span class="kicker" id="kicker"></span>
+<h1 id="h1"></h1>
+<p class="sub" id="lead"></p>
+<nav id="nav"></nav>
+
+<section id="sum" data-nav="Коротко"></section>
+
+<section id="decide" data-nav="Рішення">
+<h2>Рішення <span class="sv" id="sv"><i></i><span></span></span></h2>
+<p class="sub" id="dec-note"></p>
+<div id="dec"></div>
+</section>
+
+<section id="done" data-nav="Зроблено"><h2>Що зроблено</h2><div id="done-b"></div></section>
+<section id="nums" data-nav="Числа"><h2>Числа</h2><div id="nums-b"></div></section>
+<section id="people" data-nav="Увага"><h2>Кому потрібна увага</h2><div id="people-b"></div></section>
+<section id="zero" data-nav="Картки"><h2>Картки, де «є» не отримав ніхто</h2><div id="zero-b"></div></section>
+<section id="vague" data-nav="Двозначні"><h2>Двозначні картки</h2><div id="vague-b"></div></section>
+<section id="verified" data-nav="Перевірено"><h2>Як перевірено · чого не перевірено</h2><div id="verified-b"></div></section>
+<section id="cost" data-nav="Вартість"><h2>Вартість</h2><div id="cost-b"></div></section>
+<section id="next" data-nav="Далі"><h2>Що далі</h2><div id="next-b"></div></section>
+
+<p class="foot" id="foot"></p>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<dialog id="big" class="big"></dialog>
+
+<script type="application/json" id="content">{"meta":{"pageTitle":"Перевірка моделлю, ширша група #505 рев’ю","search":"Огляд для викладача: модель прочитала код 33 студентів із відео-захистом без оцінки й винесла вердикт на 1 199 заявок — є 881, частково 288, нема 30. Шість рішень кліком, смужки по студентах і картках, кому потрібна увага, як перевірено й чого не перевірено, вартість. На сервері нічого. T505, T506. Сторінка-звіт, одна колонка.","kicker":"python-labs · «заявлено ↔ є в коді» · T505 · 27.12.2026","title":"Перевірка моделлю, ширша група #505 рев’ю","sub":"Чи є в коді те, що студент заявив у грі, — для тих, у кого відео-захист без оцінки.","foot":"T505 · звіт — `.dev/github/.t/T505--llm-check-wider/report.md` · питання текстом — T506 · перша група — T491, її вибори — T492. Імен на сторінці нема: лише псевдоніми `v1…v34`.","storage":"T505.review","ticket":"T506","groups":["Чекають слова","Важливі","Не критичні"],"critNote":"мовчання — не згода: на сервер без твого слова не пишу","decideNote":"Клік — вибір, ще клік — зняти."},"summary":{"verdict":"**33 студенти · 1 199 заявок.** Картина спокійна: 73 % заявленого в коді є, «нема» — лише 3 %.","text":["«Нема» — у десяти студентів, і майже всюди це заявка не на ту картку, а не вигаданий код. Уваги потребують v17, v10, v12, v13 і v34.","**На сервері нічого** — вердикти лише в дев-базі."],"tiles":[{"n":881,"p":"73 %","t":"є — 881"},{"n":288,"p":"24 %","t":"частково — 288"},{"n":30,"p":"3 %","t":"нема — 30"}],"where":{"label":"Де глянути:","path":[{"t":"дев-сайт, вид «Перевірки»","url":"http://localhost:5030/table?view=checks"},{"t":"сортування за «🧠 Модель»"}]},"who":{"t":"Хто за v1…v34 — лише на твій екран:","cmd":"~/.venvs/python-labs/bin/python -I .dev/.drafts/T505/who.py"}},"decisions":[{"id":"Q1","critical":true,"title":"Записати вердикти 33 студентів на сервер python","why":"Зараз вони лише в деві. `bin/checks push` шле документ перевірок студента цілком, тому порядок важливий.","options":[{"key":"a","label":"Так, у цьому порядку","size":"XS · ≈ 15 хв разом із твоєю копією","desc":"Ти — `bin/backup python`. Я — відновлюю копію, перераховую перевірки, дописую вердикти, звіряю: різниця — лише поле `llm`. Ти кажеш слово на запис.","svg":"\u003crect x='1' y='8' width='64' height='22' rx='6' class='f-code'/>\u003ctext x='33' y='22.6' text-anchor='middle' class='vt f-ink'>твоя копія\u003c/text>\u003cpath d='M66 19h6M69 16l3 3-3 3' class='s-mu nf'/>\u003crect x='74' y='8' width='52' height='22' rx='6' class='f-is'/>\u003ctext x='100' y='22.6' text-anchor='middle' class='vt f-in'>я звіряю\u003c/text>\u003cpath d='M127 19h6M130 16l3 3-3 3' class='s-mu nf'/>\u003crect x='135' y='8' width='64' height='22' rx='6' class='f-ws'/>\u003ctext x='167' y='22.6' text-anchor='middle' class='vt f-w'>твоє слово\u003c/text>\u003cpath d='M100 33v9M97 39l3 3 3-3' class='s-mu nf'/>\u003crect x='50' y='45' width='100' height='20' rx='6' class='f-os'/>\u003ctext x='100' y='58.6' text-anchor='middle' class='vt f-ok'>сервер python\u003c/text>"},{"key":"b","label":"Ні, лишити в деві","desc":"До наступного деплою.","svg":"\u003crect x='8' y='20' width='76' height='22' rx='6' class='f-is'/>\u003ctext x='46' y='34.6' text-anchor='middle' class='vt f-in'>дев-база\u003c/text>\u003cpath d='M91 31h18' class='s-mu nf' stroke-dasharray='3 2'/>\u003crect x='116.5' y='20.5' width='75' height='21' rx='6' class='nf s-mu' stroke-dasharray='3 2'/>\u003ctext x='154' y='34.6' text-anchor='middle' class='vt f-mu'>сервер\u003c/text>\u003ctext x='100' y='62' text-anchor='middle' class='vq'>до наступного деплою\u003c/text>"},{"key":"c","label":"Спершу подивлюсь","desc":"Гляну колонку в деві, потім скажу.","svg":"\u003crect x='6' y='24' width='88' height='22' rx='6' class='f-is'/>\u003ctext x='50' y='38.6' text-anchor='middle' class='vt f-in'>колонка в деві\u003c/text>\u003cpath d='M99 35h11M107 32l3 3-3 3' class='s-mu nf'/>\u003crect x='115' y='24' width='78' height='22' rx='6' class='f-ws'/>\u003ctext x='154' y='38.6' text-anchor='middle' class='vt f-w'>скажу потім\u003c/text>"}],"svgBox":"0 0 200 70"},{"id":"Q2","when":"1 студент","title":"v17: репозиторій старіший за заявки","why":"Нотатки описують код, якого на GitHub нема: тест із рівнем-фікстурою, пункт меню, `for … else`, `__lt__`. Модель судила те, що лежить у репозиторії: 36 є · 27 частково · 8 нема із 71. У клітинці число стоїть із застереженням першим рядком.","options":[{"key":"a","label":"Хай запушить","recommended":true,"size":"XS · ≈ $4","desc":"Пишеш студентові сам; щойно клон оновиться — перечитую наново.","svg":"\u003cpath d='M8 36h184' class='s-gr nf'/>\u003ccircle cx='34' cy='36' r='5' class='f-mu'/>\u003ccircle cx='106' cy='36' r='5' class='f-w'/>\u003ctext x='40' y='20' text-anchor='middle' class='vq'>останній коміт\u003c/text>\u003ctext x='34' y='54' text-anchor='middle' class='vq'>20.11\u003c/text>\u003ctext x='106' y='20' text-anchor='middle' class='vq'>238 заявок\u003c/text>\u003ctext x='106' y='54' text-anchor='middle' class='vq'>3–6.12\u003c/text>\u003ccircle cx='170' cy='36' r='6' class='f-ok'/>\u003ctext x='170' y='20' text-anchor='middle' class='vq'>пуш\u003c/text>\u003ctext x='170' y='54' text-anchor='middle' class='vq'>наново\u003c/text>"},{"key":"b","label":"Лишити як є","desc":"Захист покаже.","svg":"\u003cpath d='M8 36h184' class='s-gr nf'/>\u003ccircle cx='34' cy='36' r='5' class='f-mu'/>\u003ccircle cx='106' cy='36' r='5' class='f-w'/>\u003ctext x='40' y='20' text-anchor='middle' class='vq'>останній коміт\u003c/text>\u003ctext x='34' y='54' text-anchor='middle' class='vq'>20.11\u003c/text>\u003ctext x='106' y='20' text-anchor='middle' class='vq'>238 заявок\u003c/text>\u003ctext x='106' y='54' text-anchor='middle' class='vq'>3–6.12\u003c/text>\u003ccircle cx='170' cy='36' r='5.5' class='nf s-mu' stroke-dasharray='3 2'/>\u003ctext x='170' y='20' text-anchor='middle' class='vq'>захист\u003c/text>\u003ctext x='170' y='54' text-anchor='middle' class='vq'>⚠️ 51 %\u003c/text>"}],"svgBox":"0 0 200 70"},{"id":"Q5","when":"4 картки","title":"Чотири часто заявлені картки, де «є» не отримав ніхто","why":"README — 0 із 17, «Множини» — 0 із 11, «Порівняння» — 0 із 20, «Метадані рівня» — 0 із 9. Це не помилка моделі: кожен раз бракує тієї самої однієї вимоги.","options":[{"key":"a","label":"Суворо — і сказати на парі","recommended":true,"desc":"Чотири фрази студентам: чого саме бракує.","svg":"\u003crect x='4' y='24' width='82' height='22' rx='6' class='f-code'/>\u003ctext x='45' y='38.6' text-anchor='middle' class='vt f-ink'>картки ті самі\u003c/text>\u003cpath d='M89 35h9M95 32l3 3-3 3' class='s-mu nf'/>\u003crect x='101' y='24' width='96' height='22' rx='6' class='f-os'/>\u003ctext x='149' y='38.6' text-anchor='middle' class='vt f-ok'>4 фрази на парі\u003c/text>"},{"key":"b","label":"Помʼякшити картки","size":"S","desc":"Скриншот, `__lt__`, автор і складність — «бажано»; вердикти перерахувати.","svg":"\u003crect x='4.5' y='8.5' width='59' height='21' rx='6' class='nf s-mu' stroke-dasharray='3 2'/>\u003ctext x='34' y='22.6' text-anchor='middle' class='vt f-mu'>скриншот\u003c/text>\u003crect x='70.5' y='8.5' width='47' height='21' rx='6' class='nf s-mu' stroke-dasharray='3 2'/>\u003ctext x='94' y='22.6' text-anchor='middle' class='vt f-mu'>__lt__\u003c/text>\u003crect x='124.5' y='8.5' width='71' height='21' rx='6' class='nf s-mu' stroke-dasharray='3 2'/>\u003ctext x='160' y='22.6' text-anchor='middle' class='vt f-mu'>автор рівня\u003c/text>\u003cpath d='M100 33v9M97 39l3 3 3-3' class='s-mu nf'/>\u003crect x='30' y='45' width='140' height='20' rx='6' class='f-ws'/>\u003ctext x='100' y='58.6' text-anchor='middle' class='vt f-w'>«бажано» → перерахую\u003c/text>"},{"key":"c","label":"Лишити й не казати","desc":"Як є, нікому нічого.","svg":"\u003crect x='4' y='24' width='82' height='22' rx='6' class='f-code'/>\u003ctext x='45' y='38.6' text-anchor='middle' class='vt f-ink'>картки ті самі\u003c/text>\u003cpath d='M89 35h9M95 32l3 3-3 3' class='s-mu nf'/>\u003crect x='101.5' y='24.5' width='95' height='21' rx='6' class='nf s-mu' stroke-dasharray='3 2'/>\u003ctext x='149' y='38.6' text-anchor='middle' class='vt f-mu'>нікому нічого\u003c/text>"}],"svgBox":"0 0 200 70"},{"id":"Q3","count":"11 вердиктів","title":"Картка каже про близьку механіку «ще не ця картка»","why":"«Постріл» — миттєве влучання без польоту; «Трасування променя» — промінь без дзеркал; «Рух у 4 напрямках» — змійка, що йде сама; «Таблиця взаємодій» — `on_enter` у нащадках. Це 11 із 30 «нема»; читачі тут розходились.","options":[{"key":"a","label":"«Нема», як зараз","recommended":true,"desc":"Картка сама відсилає до сусідньої — студентові треба заявити ту.","svg":"\u003crect x='4' y='20' width='94' height='22' rx='6' class='f-code'/>\u003ctext x='51' y='34.6' text-anchor='middle' class='vt f-ink'>схожа механіка\u003c/text>\u003cpath d='M103 31h11M111 28l3 3-3 3' class='s-mu nf'/>\u003crect x='119' y='20' width='76' height='22' rx='6' class='f-bs'/>\u003ctext x='157' y='34.6' text-anchor='middle' class='vt f-bad'>нема\u003c/text>\u003ctext x='100' y='62' text-anchor='middle' class='vq'>заявити сусідню картку\u003c/text>"},{"key":"b","label":"«Частково»","size":"XS","desc":"Щось близьке зроблено, сумнів — на користь студента. Перепишу 11 вердиктів.","svg":"\u003crect x='4' y='20' width='94' height='22' rx='6' class='f-code'/>\u003ctext x='51' y='34.6' text-anchor='middle' class='vt f-ink'>схожа механіка\u003c/text>\u003cpath d='M103 31h11M111 28l3 3-3 3' class='s-mu nf'/>\u003crect x='119' y='20' width='76' height='22' rx='6' class='f-ws'/>\u003ctext x='157' y='34.6' text-anchor='middle' class='vt f-w'>частково\u003c/text>\u003ctext x='100' y='62' text-anchor='middle' class='vq'>11 вердиктів перепишу\u003c/text>"}],"svgBox":"0 0 200 70"},{"id":"Q4","count":"26 вердиктів","title":"Зроблено, але вживається лише в тестах","why":"«Поле як контейнер», «Порівняння», «Зрізи у власному класі поля»: методи написані й працюють, але сама гра їх не кличе.","options":[{"key":"a","label":"«Частково», як зараз","recommended":true,"desc":"Картка каже «працюють у грі».","svg":"\u003crect x='4' y='24' width='54' height='22' rx='6' class='f-os'/>\u003ctext x='31' y='38.6' text-anchor='middle' class='vt f-ok'>тести ✓\u003c/text>\u003crect x='62' y='24' width='46' height='22' rx='6' class='f-bs'/>\u003ctext x='85' y='38.6' text-anchor='middle' class='vt f-bad'>гра ✗\u003c/text>\u003cpath d='M112 35h11M120 32l3 3-3 3' class='s-mu nf'/>\u003crect x='127' y='24' width='69' height='22' rx='6' class='f-ws'/>\u003ctext x='161.5' y='38.6' text-anchor='middle' class='vt f-w'>частково\u003c/text>"},{"key":"b","label":"«Є»","size":"S","desc":"Тест — теж код студента; перепишу.","svg":"\u003crect x='4' y='24' width='54' height='22' rx='6' class='f-os'/>\u003ctext x='31' y='38.6' text-anchor='middle' class='vt f-ok'>тести ✓\u003c/text>\u003crect x='62' y='24' width='46' height='22' rx='6' class='f-bs'/>\u003ctext x='85' y='38.6' text-anchor='middle' class='vt f-bad'>гра ✗\u003c/text>\u003cpath d='M112 35h11M120 32l3 3-3 3' class='s-mu nf'/>\u003crect x='127' y='24' width='69' height='22' rx='6' class='f-os'/>\u003ctext x='161.5' y='38.6' text-anchor='middle' class='vt f-ok'>є\u003c/text>"}],"svgBox":"0 0 200 70"},{"id":"Q6","count":"тексти карток","title":"Дрібні двозначності карток","why":"На вердикти майже не впливають: «два місця з @» — рядки чи різні функції; чи журнал усіх партій — це «Рекорд»; поріг «чверть клітин»; чи другий вид стіни обовʼязковий.","options":[{"key":"a","label":"Зараз нічого","recommended":true,"desc":"Уточню тексти разом із наступною правкою каталогу.","svg":"\u003crect x='2' y='24' width='82' height='22' rx='6' class='f-code'/>\u003ctext x='43' y='38.6' text-anchor='middle' class='vt f-ink'>тексти карток\u003c/text>\u003cpath d='M87 35h9M93 32l3 3-3 3' class='s-mu nf'/>\u003crect x='99' y='24' width='99' height='22' rx='6' class='f-is'/>\u003ctext x='148.5' y='38.6' text-anchor='middle' class='vt f-in'>наступна правка\u003c/text>"},{"key":"b","label":"Пройтись разом","desc":"Список — і рішення по кожній.","svg":"\u003crect x='8' y='6' width='22' height='17' rx='6' class='f-is'/>\u003ctext x='19' y='18.1' text-anchor='middle' class='vt f-in'>1\u003c/text>\u003crect x='36' y='12' width='74' height='5' rx='2.5' class='f-gr'/>\u003crect x='8' y='26' width='22' height='17' rx='6' class='f-is'/>\u003ctext x='19' y='38.1' text-anchor='middle' class='vt f-in'>2\u003c/text>\u003crect x='36' y='32' width='58' height='5' rx='2.5' class='f-gr'/>\u003crect x='8' y='46' width='22' height='17' rx='6' class='f-is'/>\u003ctext x='19' y='58.1' text-anchor='middle' class='vt f-in'>3\u003c/text>\u003crect x='36' y='52' width='66' height='5' rx='2.5' class='f-gr'/>\u003cpath d='M118 35h11M126 32l3 3-3 3' class='s-mu nf'/>\u003crect x='135' y='24' width='58' height='22' rx='6' class='f-os'/>\u003ctext x='164' y='38.6' text-anchor='middle' class='vt f-ok'>разом\u003c/text>"}],"svgBox":"0 0 200 70"}],"done":{"group":{"label":"чому 34, а не 17","items":[{"t":"37 відео без оцінки","tone":"info"},{"t":"4 вже в T491","op":"−"},{"t":"33","tone":"info","op":"="},{"t":"1 з ризик-групи","op":"+"},{"t":"34 студенти","tone":"ok","op":"="},{"t":"у v34 заявок нема","tone":"fix","op":"→"},{"t":"вердикти в 33","tone":"ok","op":"→"}]},"steps":[{"title":"Підготовка","text":"Копія сервера 27.12 → заявки й код під псевдонімами, не більше 40 заявок у файлі.","big":"44","unit":"файли"},{"title":"Читання","text":"Агенти Opus читають код, нічого не запускають: «є» / «частково» / «нема», рядок пояснення, посилання на місце в коді. Сумнів — на користь студента.","big":"44","unit":"читачі"},{"title":"Формат","text":"Кожна заявка рівно раз, кожне посилання існує.","big":"1 199","unit":"заявок"},{"title":"Три перевірки","fork":[{"n":"34","t":"друге читання всіх «нема»","d":"11 агентів, наосліп"},{"n":"97","t":"аудит «є» і «частково»","d":"8 агентів, мали спростувати"},{"n":"16 + 8","t":"моя вибірка","d":"вердикти + пошуки «цього нема»"}]},{"title":"Виправлення","text":"Старий вердикт збережено поруч.","big":"5","unit":"зі слідом"},{"title":"Запис у дев-базу","text":"Повторний запуск змінює 0.","big":"33","unit":"студенти"},{"title":"Колонка «🧠 Модель»","text":"Вид «Перевірки» на дев-сайті."},{"kind":"wait","title":"Твоє слово","text":"Рішення вгорі —","q":"Q1"},{"kind":"off","title":"Сервер","big":"0","unit":"записано"}]},"nums":{"scan":{"title":"Скан занижує: 35 % проти 9 %","rows":[{"p":"35 %","w":35,"c":"c1","t":"скан **не знайшов** картку повністю, а модель знайшла її цілою — 85 із 243"},{"p":"9 %","w":9,"c":"c2","t":"скан **зарахував**, а модель бачить лише частину — 30 із 327"}],"note":"Помиляється в обидва боки, але частіше проти студента: колонка «Заявлене ↔ код» за сканом занижує."},"groups":{"title":"Що судила модель: чотири групи заявок","rows":[{"k":"A","t":"скан не знайшов повністю","v":[85,154,4]},{"k":"M","t":"скан цього не читає","v":[110,19,0]},{"k":"D","t":"скан знайшов, правило сумнівне","v":[297,30,0]},{"k":"B","t":"поведінка гри","v":[389,85,26]}]},"bands":{"title":"Частка «є» по студентах","note":"32 студенти, в кого ≥ 5 заявок. Медіана — **73,5 %**, від 51 % до 96 %.","rows":[{"t":"\u003c 60 %","n":4,"tone":"low"},{"t":"60–69 %","n":4},{"t":"70–79 %","n":13},{"t":"80–89 %","n":7},{"t":"90 % +","n":4}]},"students":{"title":"Усі 33 студенти","note":"Смужка — усі заявки студента, праворуч — частка «є». v34 тут нема: гра без заявок.","bands":[{"t":"90 % і більше","from":90,"to":100},{"t":"80–89 %","from":80,"to":89},{"t":"70–79 %","from":70,"to":79},{"t":"60–69 %","from":60,"to":69},{"t":"менше 60 %","from":0,"to":59},{"t":"Одна заявка","s":"частка нічого не каже","few":true}],"rows":[{"id":"v1","v":[37,12,2]},{"id":"v2","v":[26,10,0]},{"id":"v3","v":[28,7,0]},{"id":"v4","v":[5,1,0]},{"id":"v5","v":[38,5,0]},{"id":"v6","v":[26,9,1],"tags":["risk"]},{"id":"v7","v":[28,6,0]},{"id":"v8","v":[33,5,0]},{"id":"v9","v":[34,13,0]},{"id":"v10","v":[15,7,5],"tags":["risk"]},{"id":"v11","v":[24,6,3]},{"id":"v12","v":[24,4,6]},{"id":"v13","v":[0,1,0],"tags":["risk"]},{"id":"v14","v":[38,8,0]},{"id":"v15","v":[33,3,0]},{"id":"v16","v":[19,14,0]},{"id":"v17","v":[36,27,8],"tags":["caveat"]},{"id":"v18","v":[29,14,1]},{"id":"v19","v":[36,3,0]},{"id":"v20","v":[31,2,0]},{"id":"v21","v":[23,8,0]},{"id":"v22","v":[34,25,0]},{"id":"v23","v":[32,9,0]},{"id":"v24","v":[13,4,0]},{"id":"v25","v":[31,11,0]},{"id":"v26","v":[25,1,0]},{"id":"v27","v":[28,12,0]},{"id":"v28","v":[28,9,1]},{"id":"v29","v":[37,8,0]},{"id":"v30","v":[19,10,1]},{"id":"v31","v":[19,9,0]},{"id":"v32","v":[27,10,0]},{"id":"v33","v":[25,15,2]}]}},"people":{"note":"Тексту, зверненого до моделі («постав усім так»), у коді не побачив жоден агент.","groups":[{"title":"Потребують уваги","hot":true,"items":[{"ids":["v17"],"solo":true,"q":"Q2","d":"**Репозиторій старіший за заявки:** останній коміт — 20.11, усі 238 заявок створено 3–6.12. Нотатки описують код, якого на GitHub нема. Висновок — після того, як запушить."},{"ids":["v10"],"d":"**Увесь код — одним комітом за добу**; заявлено 14 карток коду, скан знайшов 5. Зовсім нема міксинів, рестарту рівня, `__eq__`/`__hash__`, лічильника цілі й паузи. Файла рівня гра не читає."},{"ids":["v12"],"d":"**Шість «нема», усі — про поведінку:** трасування променя, зіткнення снарядів, взяття фігури, смерть від дотику. У грі є сусідні речі, але не ці."},{"ids":["v13"],"d":"**Одна заявка** — README, «частково». Моделі судити нічого; рішення — на захисті."},{"ids":["v34"],"d":"**Заявок нема.** Моделі судити нічого; рішення — на захисті."}]},{"title":"Варто знати","items":[{"ids":["v16","v22"],"d":"**Без жодного «нема»**, але половина карток не до кінця. У v16 гра імпортує `typing_extensions`, а файла залежностей у репозиторії нема."},{"ids":["v33","v30"],"d":"**У v30 дві копії гри** (старі файли в корені), а в першому рівні — символ, якого нема в переліку дозволених: схоже, рівень не вантажиться. Гру не запускала."},{"ids":["v6"],"d":"**Увесь код за добу.** Одне «нема»: заявлено «Рух у 4 напрямках», а змійка йде сама."},{"ids":["v1"],"d":"**На Linux не стартує:** файл лежить як `Index.txt`, а код відкриває `index.txt`. На Windows і macOS працює."},{"ids":["v11"],"d":"**Три «нема» — заявки не на ту картку:** двічі «Постріл» і «Трасування променя», а лазер миттєвий, без снаряда в польоті й без дзеркал."},{"ids":["v21"],"d":"**У репозиторії ще й архів** зі старішою версією гри; один вердикт спирається на нього — у клітинці про це рядок."}]}],"rest":"**Решта 21** — від 66 % до 96 %, без «нема» або з одним: нічого, що вимагало б окремої розмови."},"zero":{"q":"Q5","note":"Щоразу бракує тієї самої однієї вимоги. Довжина смужки — скільки заявили.","items":[{"t":"Порівняння: `__eq__`, `__hash__`, `__lt__`","v":[0,19,1],"d":"`__lt__` написано, але гра нічого не сортує без `key`; або методи вживають лише тести"},{"t":"README проєкту","v":[0,17,0],"d":"скриншота"},{"t":"Множини: відвідане і зібране","v":[0,11,0],"d":"операцій `|`, `&`, `-` над множинами"},{"t":"Метадані рівня","v":[0,9,0],"d":"автора чи складності в заголовку рівня"}],"near":{"title":"Ще чотири майже такі самі","items":[{"t":"Зрізи у власному класі поля","v":[2,12,0]},{"t":"Класові й статичні методи","v":[1,9,0]},{"t":"Константи замість магічних чисел","v":[1,7,0]},{"t":"`__init__` і `__str__`","v":[1,6,0]}]}},"vague":{"note":"Де читачі вагались. Вердикт скрізь — за правилом «сумнів — на користь студента».","items":[{"t":"Близька механіка","q":"Q3","n":"11 із 30 «нема»","d":"Картка прямо каже «ще не ця картка»: «Постріл», «Трасування променя», «Рух у 4 напрямках», «Таблиця взаємодій», «Статуси зі стеками»."},{"t":"Вжиток лише в тестах","q":"Q4","n":"≈ 30 «частково»","d":"«Зрізи» — 12, «Порівняння» — 8, «Поле як контейнер» — 6."}],"small":{"title":"Дрібніші","q":"Q6","rows":[["Свій декоратор","«щонайменше два місця з @»: рядки з `@` чи різні функції"],["Тест на рівнях-фікстурах","рівень у тимчасовому файлі чи рядком у коді тесту"],["Рекорд","журнал усіх партій без вибору найкращого; «поруч із поточним» лише після гри"],["Кілька рівнів по черзі","поріг «чверть клітин»"],["Непрохідні клітини","чи другий вид стіни обовʼязковий"],["Гра як пакет модулів","дужки «(двіжок, вивід, рівні)» — приклад чи вимога"],["Типи перевіряє mypy","атрибути без явних анотацій"],["Константи","чи одне голе значення вже дає «частково»"],["Картка з умовою","«Пауза» в покроковій грі, «Поразка: скінчились життя» без лічильника життів — «частково»"]]}},"verified":{"funnel":[{"n":"1 199","t":"Формат — усі 44 файли","d":"Кожна заявка рівно раз, вердикт із набору, посилання існує й у межах файла.","out":[{"t":"усі зелені","tone":"ok"}]},{"n":"34","t":"Усі «нема» — другим читанням","d":"11 агентів, першого вердикту не бачили. Пʼять розбіжностей звірила з кодом сама.","out":[{"t":"29 «нема»"},{"t":"5 «частково»","tone":"fix"},{"arrow":1},{"t":"4 виправлено","tone":"ok"},{"t":"1 лишено «нема»"}]},{"n":"97","t":"Аудит «є» і «частково»","d":"8 агентів бачили вердикт і мали його спростувати; випадкова вибірка.","out":[{"t":"згода 97 із 97","tone":"ok"}]},{"n":"16 + 8","t":"Моя вибірка й пошуки","d":"16 вердиктів, яких аудит не бачив; для 8 «частково» шукала те, чого «нема в коді».","out":[{"t":"усі справдились","tone":"ok"}]}],"notdone":[{"title":"Колонку в браузері не відкривала","text":"Клітинку рахує та сама функція сайту, але очима на дев-сайті я її не бачила."},{"title":"Ігри не запускались","text":"«Не стартує» й «рівень не вантажиться» — висновки з читання."},{"title":"≈ 800 «є» — лише форматом","text":"Аудит не знайшов жодної помилки на 97, тож частка помилок, найімовірніше, нижча за 3 %, але це оцінка."},{"title":"Групи M і B — без зрізів лаб","text":"Читач судив останній коміт. Хто прибрав зроблене після зрізу, міг отримати «частково» замість «є». У групі D таких було 2 із 16; для M і B не міряла."}],"cuts":{"title":"Окремо — зрізи лаб","note":"Скан бере картку з найновішого коміту, де вона ціла, а читач судив останній.","items":[{"t":"16 заявок у 10 студентів","tone":"info"},{"t":"у 14 читач і так «є»"},{"t":"2 перечитано за зрізом","tone":"fix"},{"t":"1 виправлено на «є»","tone":"ok"}],"after":"Виправлено в v16; другу, у v18, лишено «частково»."},"more":["**Сліди:** усі пʼять виправлень — у `fixes.json`, старий вердикт — у полі `was`.","**Псевдоніми:** 67 файлів відповідей — 0 збігів з іменами, ніками, поштами й власниками репозиторіїв.","**Запис:** змінено 33, повторний запуск — 0.","**Три побічні знахідки** (v1, v16, v30) перевірила пошуком у коді сама."]},"cost":{"rows":[{"t":"Обіцяно","s":"на 17 студентів","parts":[{"v":40,"c":"p","t":"≈ $40"}]},{"t":"Вийшло","s":"на 34 студенти","parts":[{"v":72,"c":"a","t":"≈ $72"},{"v":18,"c":"m","t":"≈ $18"}]}],"key":[["cp","обіцяно"],["ca","агенти Opus"],["cm","головна сесія"]],"tiles":[{"n":"≈ 6 ¢","t":"на заявку"},{"n":"≈ $2,2","t":"на студента, як у T491"},{"n":"≈ 7 %","t":"загального тижня на підписці"}],"note":"Ціни — за API; ¢ і $ на студента — лише агенти Opus. Група вийшла вдвічі більшою за обіцяну. Через залишок Fable зрізано одне — погляд на колонку в браузері."},"next":{"you":[{"title":"Глянути колонку","text":"Вид «Перевірки», сортування за «🧠 Модель».","url":"http://localhost:5030/table?view=checks"},{"title":"Вибрати","text":"Насамперед — запис на сервер і v17.","q":["Q1","Q2"]}],"me":[{"title":"Запис на сервер · XS","text":"Після твого `bin/backup python`.","q":["Q1"]},{"title":"v17 наново · XS","text":"Після його пушу.","q":["Q2"]},{"title":"Коміт зрізу лаби — одразу читачеві · XS","text":"Правка в `prep.py`, щоб зрізи не перечитувати окремо."},{"title":"Твої вибори про картки · XS–S","q":["Q3","Q4","Q5"]}]}}</script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(\d) (?=[%¢]|\d{3}\b)/g,"$1\u00a0").replace(/(\d)–(\d)/g,"$1\u2060–\u2060$2").replace(/\n/g,"<br>");
+const arr=x=>Array.isArray(x)?x:[];
+const two=n=>String(n).padStart(2,"0");
+const hm=d=>two(d.getHours())+":"+two(d.getMinutes());
+const plural=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let K={};
+
+/* ---------- icons: one stroke set ---------- */
+const IC={
+ down:'<path d="M4 6l4 4 4-4"/>',
+ up:'<path d="M4 10l4-4 4 4"/>',
+ check:'<path d="M3 8.5l3 3 7-7"/>',
+ x:'<path d="M4 4l8 8M12 4l-8 8"/>',
+ mic:'<rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/>',
+ copy:'<rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/>',
+ link:'<path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9 7a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8"/>',
+ pen:'<path d="M10.5 2.5l3 3L6 13H3v-3z"/>',
+ drag:'<path d="M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01" stroke-width="2.4"/>',
+ arrow:'<path d="M8 3v10M4 9l4 4 4-4"/>',
+};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 16 16" aria-hidden="true">${IC[n]||""}</svg>`;
+const copyIcons=()=>`<span class="i1">${ic("copy")}</span><span class="i2">${ic("check")}</span>`;
+const SES={};
+const noteP=t=>t?`<p class="sub">${rich(t)}</p>`:"";
+const item=x=>typeof x==="string"?rich(x):`<b>${rich(x.title||"")}</b>${x.text?`<span>${rich(x.text)}</span>`:""}`;
+const pills=L=>arr(L).map(p=>`<span class="pl ${esc(p.tone||"")}">${rich(p.t)}</span>`).join("");
+const qref=q=>q?`<button type="button" class="qr" data-go="d-${esc(q)}" title="до рішення ${esc(q)}">${esc(q)}</button>`:"";
+
+/* ---------- copy with a manual fallback ---------- */
+function copyText(text,btn,fb){
+ const manual=()=>{if(!fb)return;fb.hidden=false;fb.innerHTML='<p class="note">Буфер не дався — виділи й скопіюй вручну:</p><textarea readonly rows="5"></textarea>';const t=fb.querySelector("textarea");t.value=text;t.focus();t.select()};
+ const ok=()=>{if(fb)fb.hidden=true;btn.classList.add("done");setTimeout(()=>btn.classList.remove("done"),1500)};
+ try{const p=navigator.clipboard&&navigator.clipboard.writeText(text);if(!p){manual();return}p.then(ok,manual)}catch(e){manual()}
+}
+function flashEl(el){if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+
+/* ---------- static sections from content.json ---------- */
+function hideSec(id){$("#"+id).hidden=true}
+function nameSec(id,title,nav){if(title)$(`#${id} h2`).innerHTML=rich(title);if(nav)$("#"+id).dataset.nav=nav}
+function renderHead(){
+ const m=K.meta||{};
+ $("#kicker").textContent=m.kicker||"python-labs";
+ $("#h1").innerHTML=rich(m.title||m.pageTitle||"Сторінка-звіт");
+ if(m.sub)$("#lead").innerHTML=rich(m.sub);else $("#lead").hidden=true;
+ $("#foot").innerHTML=rich(m.foot||"python-labs");
+}
+function renderNav(){
+ $("#nav").innerHTML=$$("section[data-nav]").filter(s=>!s.hidden).map(s=>`<a data-go="${s.id}">${esc(s.dataset.nav)}</a>`).join("");
+}
+
+/* ---------- charts ---------- */
+const keyUl=L=>`<ul class="key">${L.map(([c,t])=>`<li><u class="${c}"></u>${rich(t)}</li>`).join("")}</ul>`;
+const V3=[["y","є"],["w","частково"],["n","нема"]];
+const sum=L=>L.reduce((a,b)=>a+b,0);
+const plain=s=>String(s??"").replace(/[`*]/g,"");
+const pct=v=>sum(v)?Math.round(v[0]/sum(v)*100):0;
+function seg(row,name,cls=""){
+ const n0=plain(name);
+ return `<div class="seg ${cls}" role="img" aria-label="${esc(n0+": "+row.map((n,i)=>V3[i][1]+" "+n).join(", "))}">${row.map((n,i)=>n?`<span class="${V3[i][0]}" style="--p:${n}" data-tip="${esc(`${n0} · ${V3[i][1]} — ${n} із ${sum(row)}`)}">${n}</span>`:"").join("")}</div>`;
+}
+const stu=id=>K.nums.students.rows.find(r=>r.id===id);
+const TAG={risk:["bad","ризик-група"],caveat:["fix","із застереженням"]};
+const tags=r=>arr(r.tags).map(t=>`<span class="chip ${TAG[t][0]}">${TAG[t][1]}</span>`).join("");
+
+/* ---------- sections ---------- */
+function renderSummary(){
+ const s=K.summary,w=s.where,tot=s.tiles.map(t=>t.n);
+ $("#sum").innerHTML=`<div class="vc"><b>${rich(s.verdict)}</b>${arr(s.text).map(t=>`<p>${rich(t)}</p>`).join("")}</div>
+  ${seg(tot,"Усі заявки","big1")}
+  <ul class="tot3">${s.tiles.map((t,i)=>`<li class="k${i+1}"><b>${esc(t.p)}</b><span>${rich(t.t)}</span></li>`).join("")}</ul>
+  <p class="where"><b>${rich(w.label)}</b>${w.path.map((p,i)=>`${i?"<i>→</i>":""}${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.t)}</a>`:`<span>${rich(p.t)}</span>`}`).join("")}</p>
+  <div class="cmd"><span>${rich(s.who.t)}</span><code>${esc(s.who.cmd)}</code><button type="button" class="btn copy" data-copy="who">${copyIcons()} Скопіювати</button><div class="cpfb" hidden></div></div>`;
+}
+function renderDone(){
+ const D=K.done;let n=0;
+ $("#done-b").innerHTML=`<div class="bw one"><div><div><span class="lb">${esc(D.group.label)}</span><div class="its" style="margin-top:6px">${D.group.items.map((p,i)=>`<span class="opp">${p.op?`<span class="arw">${esc(p.op)}</span>`:""}${pills([p])}</span>`).join("")}</div></div></div></div>
+  <ol class="flow">${D.steps.map(s=>`<li class="${esc(s.kind||"")}${s.fork?" wide":""}"><i class="step">${s.kind==="wait"?"⏸":++n}</i><div><b class="t">${rich(s.title)}</b>${s.text?`<small>${rich(s.text)} ${qref(s.q)}</small>`:""}${s.fork?`<div class="fork">${s.fork.map(f=>`<div><b>${rich(f.n)}</b><strong>${rich(f.t)}</strong><span>${rich(f.d)}</span></div>`).join("")}</div>`:""}</div>${s.big?`<strong>${rich(s.big)}${s.unit?`<small>${rich(s.unit)}</small>`:""}</strong>`:""}</li>`).join("")}</ol>`;
+}
+function renderNums(){
+ const D=K.nums,B=D.bands,max=Math.max(...B.rows.map(r=>r.n)),S=[...D.students.rows].sort((a,b)=>b.v[0]/sum(b.v)-a.v[0]/sum(a.v)||sum(b.v)-sum(a.v));
+ const row=r=>`<div class="sr"><b>${esc(r.id)}</b>${seg(r.v,r.id)}<strong>${pct(r.v)} %</strong><span class="tg">${tags(r)}</span></div>`;
+ const inBand=(r,b)=>b.few?sum(r.v)<5:sum(r.v)>=5&&pct(r.v)>=b.from&&pct(r.v)<=b.to;
+ $("#nums-b").innerHTML=`<div class="fig"><h3>${rich(D.scan.title)}</h3><div class="vs">${D.scan.rows.map(r=>`<div><b>${rich(r.p)}</b><span>${rich(r.t)}</span><u style="--w:${r.w};--f:var(--${r.c})"></u></div>`).join("")}</div>${noteP(D.scan.note)}</div>
+  <div class="fig"><h3>${rich(D.groups.title)}</h3>${keyUl(V3)}<div class="gr4">${D.groups.rows.map(g=>`<div><div class="hd"><i>${esc(g.k)}</i><b>${rich(g.t)}</b><span>${sum(g.v)} · є ${pct(g.v)} %</span></div>${seg(g.v,g.t)}</div>`).join("")}</div></div>
+  <div class="fig"><h3>${rich(B.title)}</h3>${noteP(B.note)}<div class="bands">${B.rows.map(b=>`<div class="${esc(b.tone||"")}" data-tip="${esc(`${b.t}: ${b.n} студ.`)}"><b>${b.n}</b><i style="--h:${(b.n/max).toFixed(3)}"></i><span>${esc(b.t)}</span></div>`).join("")}</div></div>
+  <div class="fig"><h3>${rich(D.students.title)}</h3>${noteP(D.students.note)}${keyUl(V3)}<div class="stu">${D.students.bands.map(b=>`<p class="bh" style="margin-bottom:2px">${rich(b.t)}${b.s?` <span>${rich(b.s)}</span>`:""}</p>${S.filter(r=>inBand(r,b)).map(row).join("")}`).join("")}</div></div>`;
+}
+function renderPeople(){
+ const D=K.people;
+ $("#people-b").innerHTML=noteP(D.note)+D.groups.map(g=>`<p class="gh">${rich(g.title)}</p><ul class="trs">${g.items.map(p=>{const R=p.ids.map(stu).filter(Boolean),one=R[0];return `<li class="${g.hot?"hot":""}${p.solo?" solo":""}"><header>${p.ids.map(i=>`<span class="al">${esc(i)}</span>`).join("")}${R.length===1?tags(one):""}${qref(p.q)}${R.length===1?`<strong>${pct(one.v)} %</strong>`:""}</header>${R.length===1?seg(one.v,one.id):R.map(r=>`<div class="dbl"><span>${esc(r.id)}</span>${seg(r.v,r.id)}<span>${pct(r.v)} %</span></div>`).join("")}<p>${rich(p.d)}</p></li>`}).join("")}</ul>`).join("")+`<p class="rest">${rich(D.rest)}</p>`;
+}
+function renderZero(){
+ const D=K.zero,max=Math.max(...D.items.map(x=>sum(x.v))),one=x=>`<div><h4><b>${rich(x.t)}</b><span>${x.v[0]} є із ${sum(x.v)}</span></h4><div style="--w:${(sum(x.v)/max).toFixed(3)}">${seg(x.v,x.t)}</div>${x.d?`<p><b>Бракує:</b> ${rich(x.d)}</p>`:""}</div>`;
+ $("#zero-b").innerHTML=`<p class="sub">${rich(D.note)} ${qref(D.q)}</p><div class="fig">${keyUl(V3)}<div class="z4">${D.items.map(one).join("")}</div></div><div class="fig"><h3>${rich(D.near.title)}</h3><div class="z4 sm">${D.near.items.map(one).join("")}</div></div>`;
+}
+function renderVague(){
+ const D=K.vague;
+ $("#vague-b").innerHTML=noteP(D.note)+`<ul class="trs">${D.items.map(t=>`<li class="${t.solo?"solo":""}"><header><h3>${rich(t.t)}</h3>${qref(t.q)}</header>${t.n?`<strong>${rich(t.n)}</strong>`:""}<p>${rich(t.d)}</p></li>`).join("")}</ul><div class="fig"><h3>${rich(D.small.title)} ${qref(D.small.q)}</h3><dl class="amb">${D.small.rows.map(r=>`<dt>${rich(r[0])}</dt><dd>${rich(r[1])}</dd>`).join("")}</dl></div>`;
+}
+function renderVerified(){
+ const v=K.verified,F=v.funnel;
+ $("#verified-b").innerHTML=`<div class="two"><div><p class="grp-h ok">Перевірено</p><div class="fun">${F.map((s,i)=>`${i?`<div class="wsep">${ic("arrow")}</div>`:""}<div style="--i:${i}"><div class="top"><b>${rich(s.n)}</b><span>${rich(s.t)}</span></div><small>${rich(s.d)}</small>${s.out?`<div class="its">${s.out.map(p=>p.arrow?'<span class="arw">→</span>':pills([p])).join("")}</div>`:""}</div>`).join("")}</div></div>
+  <div><p class="grp-h nw">Не перевірено</p><ul>${v.notdone.map(x=>`<li>${item(x)}</li>`).join("")}</ul></div></div>
+  <div class="fig cutsr"><h3>${rich(v.cuts.title)}</h3>${noteP(v.cuts.note)}<div class="its">${v.cuts.items.map((p,i)=>`${i?'<span class="arw">→</span>':""}${pills([p])}`).join("")}</div>${noteP(v.cuts.after)}</div>
+  <ul class="pts mt">${v.more.map(x=>`<li>${rich(x)}</li>`).join("")}</ul>`;
+}
+function renderCost(){
+ const D=K.cost,max=Math.max(...D.rows.map(r=>sum(r.parts.map(p=>p.v))));
+ $("#cost-b").innerHTML=`<div class="fig"><div class="cost">${D.rows.map(r=>`<div><span><b>${rich(r.t)}</b><small>${rich(r.s)}</small></span><div class="bar">${r.parts.map(p=>`<span class="${esc(p.c)}" style="--w:${(p.v/max).toFixed(3)}" data-tip="${esc(plain(p.tip||p.t))}">${esc(p.t)}</span>`).join("")}</div></div>`).join("")}</div>${keyUl(D.key)}</div><ul class="dry t3">${D.tiles.map(x=>`<li><b>${rich(x.n)}</b>${rich(x.t)}</li>`).join("")}</ul>${noteP(D.note)}`;
+}
+function renderNext(){
+ const n=K.next,col=(t,L,c)=>`<div class="${c}"><p class="grp-h">${t}</p><ul>${L.map(x=>`<li>${item(x)}${x.url?` <a href="${esc(x.url)}" target="_blank" rel="noopener">відкрити</a>`:""}${x.q?` ${x.q.map(qref).join(" ")}`:""}</li>`).join("")}</ul></div>`;
+ $("#next-b").innerHTML=`<div class="vv nx">${col("Ти",n.you,"")}${col("Я, за словом",n.me,"not")}</div>`;
+}
+
+/* ---------- choices: one flat document choices/main (Q1 … Q6, Q1_note …), as on the T498 page ---------- */
+let C={};
+let LS="";
+const P={ref:null,loaded:false,dirty:false,writing:false,again:false,timer:0,waiting:false};
+const noteKey=d=>d.id+((d.type||"pick")==="text"?"_text":"_note");
+function cleanChoices(d){
+ const o={};if(!d||typeof d!=="object")return o;
+ for(const x of arr(K.decisions)){
+  const t=x.type||"pick",v=d[x.id],r=d[x.id+"_rank"],n=d[noteKey(x)];
+  if(t==="pick"&&typeof v==="string"&&arr(x.options).some(op=>op.key===v))o[x.id]=v;
+  if(t==="rank"&&Array.isArray(r))o[x.id+"_rank"]=r.filter(k=>typeof k==="string");
+  if(typeof n==="string"&&n.trim())o[noteKey(x)]=n;
+ }
+ return o;
+}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){}}
+function lsLoad(){try{const s=localStorage.getItem(LS);return s?JSON.parse(s):null}catch(e){return null}}
+function setSaveState(kind,when){
+ const el=$("#sv"),t=el.querySelector("span");
+ el.className="sv"+(kind==="saved"?" ok":kind==="saving"?" busy":"");
+ t.textContent=kind==="saved"?"збережено"+(when?" · "+hm(when):""):kind==="saving"?"зберігаю…":kind==="ready"?"збережеться, щойно обереш":kind==="wait"?"підключаю збереження…":"зберігається лише в цьому браузері";
+}
+function changed(){
+ P.dirty=true;lsSave();
+ if(!P.ref){if(!P.waiting)setSaveState("local");return}
+ if(!P.loaded)return;
+ setSaveState("saving");clearTimeout(P.timer);P.timer=setTimeout(flush,600);
+}
+async function flush(){
+ if(P.writing){P.again=true;return}
+ P.writing=true;setSaveState("saving");
+ try{await P.ref.set({...C,updated:new Date().toISOString()});P.dirty=false;setSaveState("saved",new Date())}
+ catch(e){setSaveState("local")}
+ finally{P.writing=false;if(P.again){P.again=false;flush()}}
+}
+async function initDb(){
+ P.waiting=true;setSaveState("wait");
+ let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ P.waiting=false;
+ if(!db){setSaveState("local");return}
+ try{
+  P.ref=db.doc("choices/main");
+  const snap=await P.ref.get();
+  let when=null;
+  if(snap.exists){const d=clone(snap.data());when=d.updated?new Date(d.updated):null;if(!P.dirty){C=cleanChoices(d);lsSave();renderDecisions()}}
+  P.loaded=true;
+  if(P.dirty)flush();else setSaveState(snap.exists?"saved":"ready",when&&!isNaN(when)?when:null);
+ }catch(e){P.ref=null;setSaveState("local")}
+}
+
+/* ---------- decisions ---------- */
+const UI={free:new Set()};
+const decById=id=>arr(K.decisions).find(d=>d.id===id);
+function rankOrder(d){const keys=arr(d.items).map(i=>i.key),s=C[d.id+"_rank"];if(!s)return keys;const o=s.filter(k=>keys.includes(k));keys.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+function dstHtml(d){
+ const t=d.type||"pick";
+ if(t==="pick"){const o=arr(d.options).find(o=>o.key===C[d.id]);if(o)return `обрано: <b>${esc(o.key)} · ${esc(o.label)}</b>`;const r=arr(d.options).find(o=>o.recommended);return d.critical?"чекає твого слова":`мовчання = «${r?esc(r.key):"a"}»`}
+ if(t==="rank")return C[d.id+"_rank"]?"порядок твій":"▲▼ або перетягни";
+ return C[noteKey(d)]?"є відповідь":"";
+}
+function optCard(d,o){
+ const sel=C[d.id]===o.key;
+ return `<button type="button" class="op${sel?" sel":""}" data-act="pick" data-d="${esc(d.id)}" data-k="${esc(o.key)}" aria-pressed="${sel}">${o.svg?`<span class="ov"><svg viewBox="${esc(d.svgBox||"0 0 200 110")}"${d.svgBox?` style="height:${Math.round(d.svgBox.split(" ")[3]*1.27)}px"`:""} class="vsk" role="img"><rect width="200" height="110" class="v-bg"/>${o.svg}</svg></span>`:""}<span class="ol"><span class="okey">${esc(o.key)}</span><b>${rich(o.label)}</b>${o.recommended?'<span class="recb">раджу</span>':""}</span>${o.desc?`<span class="od">${rich(o.desc)}</span>`:""}${o.size?`<span class="osz">${rich(o.size)}</span>`:""}<span class="tick">${ic("check")}</span></button>`;
+}
+function rankItems(d){
+ const by=Object.fromEntries(arr(d.items).map(i=>[i.key,i])),o=rankOrder(d);
+ return o.map((k,i)=>`<li draggable="true" data-k="${esc(k)}"><span class="rn">${i+1}</span><span class="rh">${ic("drag")}</span><span class="rt"><b>${rich(by[k].label)}</b>${by[k].desc?`<small>${rich(by[k].desc)}</small>`:""}</span><span class="rb"><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="-1" title="вище" ${i?"":"disabled"}>${ic("up")}</button><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="1" title="нижче" ${i===o.length-1?"disabled":""}>${ic("down")}</button></span></li>`).join("");
+}
+function decCard(d){
+ const id=esc(d.id),t=d.type||"pick",isText=t==="text",nk=esc(noteKey(d)),open=isText||UI.free.has(d.id)||!!C[noteKey(d)];
+ const body=t==="pick"?`<div class="opts">${arr(d.options).map(o=>optCard(d,o)).join("")}</div>`:t==="rank"?`<ol class="rk" data-d="${id}">${rankItems(d)}</ol>`:"";
+ const ph=typeof d.free==="string"?d.free:isText?"текстом або голосом":"як ти це бачиш — текстом або голосом";
+ const free=d.free===false&&!isText?"":(isText?"":`<button type="button" class="lnk" data-act="free" data-d="${id}">${ic("pen")} сказати своїми словами</button>`)+`<div class="free" data-free="${id}" ${open?"":"hidden"}><div class="fw"><textarea rows="${isText?4:3}" data-note="${nk}" data-dec="${id}" placeholder="${esc(ph)}"></textarea><button type="button" class="mic" data-mic="${nk}" title="надиктувати">${ic("mic")}</button></div><p class="partial" data-partial="${nk}"></p></div>`;
+ const badge=d.when||d.count?`<span class="${d.critical?"critb":"whenb"}">${esc(d.when||d.count)}</span>`:"";
+ return `<article class="dc${d.critical?" is-crit":""}" id="d-${id}"><header class="dh"><span class="did">${id}</span><h3>${rich(d.title)}</h3>${badge}<span class="dst" data-dst="${id}">${dstHtml(d)}</span></header>${d.why?`<p class="why">${rich(d.why)}</p>`:""}${d.after?`<p class="why">${rich(d.after)}</p>`:""}${body}${free}</article>`;
+}
+function renderDecisions(){
+ const D=arr(K.decisions);if(!D.length)return hideSec("decide");
+ const crit=D.filter(d=>d.critical),mid=D.filter(d=>!d.critical&&d.when),rest=D.filter(d=>!d.critical&&!d.when);
+ $("#dec").innerHTML=(crit.length?`<p class="grp-h crit">${esc(arr(K.meta?.groups)[0]||"Вирішити до запуску")} <span>${esc(K.meta?.critNote||"")}</span></p>${crit.map(decCard).join("")}`:"")
+  +(mid.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[1]||"Вирішити пізніше")} <span>мовчання = варіант «a»</span></p>${mid.map(decCard).join("")}`:"")
+  +(rest.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[2]||"Можна пролистати")} <span>мовчання = варіант «a»</span></p>${rest.map(decCard).join("")}`:"")
+  +`<div class="ans"><button type="button" class="btn copy" data-act="copyans">${copyIcons()} Скопіювати мої відповіді</button><span class="quiet">запасний шлях — вставити в чат</span><div class="cpfb" hidden></div></div>`;
+ $$("[data-note]").forEach(t=>{t.value=C[t.dataset.note]||""});
+}
+function updDst(id){const d=decById(id),el=$(`[data-dst="${CSS.escape(id)}"]`);if(d&&el)el.innerHTML=dstHtml(d)}
+function pick(id,k){
+ if(C[id]===k)delete C[id];else C[id]=k;
+ $$(`#d-${CSS.escape(id)} .op`).forEach(b=>{const on=C[id]===b.dataset.k;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on)});
+ updDst(id);changed();
+}
+function setRank(id,o,moved){
+ C[id+"_rank"]=o;
+ const ol=$(`ol.rk[data-d="${CSS.escape(id)}"]`);ol.innerHTML=rankItems(decById(id));
+ flashEl(ol.querySelector(`li[data-k="${CSS.escape(moved)}"]`));updDst(id);changed();
+}
+function answersText(){
+ const D=arr(K.decisions),parts=[],notes=[];
+ for(const d of D){
+  const t=d.type||"pick";
+  if(t==="pick"&&C[d.id])parts.push(`${d.id}: ${C[d.id]}`);
+  if(t==="rank"&&C[d.id+"_rank"])parts.push(`${d.id} порядок: ${rankOrder(d).join(" > ")}`);
+  if(C[noteKey(d)])notes.push(`${d.id} — ${C[noteKey(d)].trim()}`);
+ }
+ const open=D.filter(d=>(d.type||"pick")==="pick"&&!C[d.id]),silent=open.filter(d=>!d.critical).map(d=>d.id),wait=open.filter(d=>d.critical).map(d=>d.id);
+ let s=(K.meta?.ticket?K.meta.ticket+" · ":"")+"мої відповіді: "+(parts.join("; ")||"нічого не обрано");
+ if(wait.length)s+=`; ще без слова: ${wait.join(", ")}`;
+ if(silent.length)s+=`; мовчання = «a»: ${silent.join(", ")}`;
+ if(notes.length)s+="\nнотатки:\n"+notes.join("\n");
+ return s;
+}
+
+/* ---------- dictation ---------- */
+const DI={d:null,target:null,on:false};
+const dTarget=()=>$(`[data-note="${CSS.escape(DI.target||"")}"]`);
+const dPartial=()=>$(`[data-partial="${CSS.escape(DI.target||"")}"]`);
+function micMarks(){$$("[data-mic]").forEach(b=>b.classList.toggle("rec",DI.on&&b.dataset.mic===DI.target))}
+async function initDictation(){
+ let d=null;try{d=await window.claude?.use?.("dictation")}catch(e){}
+ if(!d)return;
+ DI.d=d;document.body.classList.add("has-mic");
+ d.onPartial?.(({text})=>{const p=dPartial();if(p)p.textContent=text||""});
+ d.onFinal?.(({text})=>{const t=dTarget();if(t&&text){t.value=(t.value&&!/\s$/.test(t.value)?t.value+" ":t.value)+text;t.dispatchEvent(new Event("input",{bubbles:true}))}const p=dPartial();if(p)p.textContent=""});
+ d.onState?.(({state})=>{DI.on=state==="listening";micMarks()});
+}
+function micClick(id){
+ const d=DI.d;if(!d)return;
+ if(DI.on&&DI.target===id){try{const p=d.stop();p?.catch?.(()=>{})}catch(e){}return}
+ if(DI.on){DI.target=id;micMarks();return}
+ DI.target=id;
+ try{const p=d.start();p?.catch?.(()=>{DI.on=false;micMarks()})}catch(e){DI.on=false;micMarks()}
+}
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function showTip(el){
+ tip.textContent=el.dataset.tip;tip.hidden=false;
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+ let x=r.left,y=r.bottom+6;
+ if(x+w>innerWidth-8)x=innerWidth-8-w;if(x<8)x=8;if(y+hh>innerHeight-8)y=r.top-6-hh;
+ tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.hidden=true}
+
+/* ---------- events ---------- */
+let dragK=null;
+function bind(){
+ document.addEventListener("click",e=>{
+  const t=e.target;
+  if(!t.closest("[data-tip]"))hideTip();
+  const go=t.closest("[data-go]");if(go){const id=go.dataset.go,el=document.getElementById(id),card=/^[sdlf]-/.test(id);if(el){el.scrollIntoView({behavior:"smooth",block:card&&el.offsetHeight<innerHeight?"center":"start"});if(card)flashEl(el)}return}
+  const mic=t.closest("[data-mic]");if(mic){micClick(mic.dataset.mic);return}
+  const cp=t.closest("[data-copy]");
+  if(cp){copyText(K.summary.who.cmd,cp,cp.parentElement.querySelector(".cpfb"));return}
+  const z=t.closest("[data-zoom]");if(z){const b=$("#big");b.innerHTML=`<img src="${esc(z.dataset.zoom)}" alt="">`;const w=z.querySelector("img").naturalWidth;b.firstChild.style.width=Math.min(w,Math.max(innerWidth*.95,1180))+"px";b.showModal();return}
+  if(t.closest("#big")){$("#big").close();return}
+  const a=t.closest("[data-act]");if(!a)return;
+  const d=a.dataset;
+  if(d.act==="pick"){pick(d.d,d.k);const o=arr(decById(d.d).options).find(o=>o.key===C[d.d]);if(o?.words){UI.free.add(d.d);const f=$(`[data-free="${CSS.escape(d.d)}"]`);f.hidden=false;f.querySelector("textarea").focus()}}
+  else if(d.act==="free"){const f=$(`[data-free="${CSS.escape(d.d)}"]`);f.hidden=!f.hidden;if(f.hidden)UI.free.delete(d.d);else{UI.free.add(d.d);f.querySelector("textarea").focus()}}
+  else if(d.act==="rmove"){const o=rankOrder(decById(d.d)),i=o.indexOf(d.k),j=i+ +d.dir;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];setRank(d.d,o,d.k)}
+  else if(d.act==="copyans")copyText(answersText(),a,a.parentElement.querySelector(".cpfb"));
+  else if(d.act==="showprompt"){const p=a.closest(".ses").querySelector(".prompt");p.hidden=!p.hidden;a.textContent=p.hidden?"показати":"сховати"}
+ });
+ document.addEventListener("input",e=>{
+  const k=e.target.dataset.note;if(k==null)return;
+  const v=e.target.value;if(v.trim())C[k]=v;else delete C[k];
+  updDst(e.target.dataset.dec);changed();
+ });
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+ document.addEventListener("mouseover",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el)});
+ document.addEventListener("mouseout",e=>{const el=e.target.closest?.("[data-tip]");if(el&&!el.contains(e.relatedTarget))hideTip()});
+ document.addEventListener("focusin",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el);else hideTip()});
+ addEventListener("scroll",hideTip,{passive:true});
+ const dec=$("#dec");
+ dec.addEventListener("dragstart",e=>{const li=e.target.closest(".rk li");if(!li)return;dragK=li.dataset.k;li.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragK)}catch(x){}});
+ dec.addEventListener("dragend",()=>{$$(".rk li.drag").forEach(x=>x.classList.remove("drag"));dragK=null});
+ dec.addEventListener("dragover",e=>{if(dragK&&e.target.closest(".rk li"))e.preventDefault()});
+ dec.addEventListener("drop",e=>{
+  const li=e.target.closest(".rk li");if(!li||!dragK)return;e.preventDefault();
+  if(li.dataset.k===dragK)return;
+  const id=li.closest(".rk").dataset.d,o=rankOrder(decById(id)).filter(k=>k!==dragK),r=li.getBoundingClientRect();
+  let i=o.indexOf(li.dataset.k);if(i<0)return;if(e.clientY>r.top+r.height/2)i++;
+  o.splice(i,0,dragK);setRank(id,o,dragK);
+ });
+}
+
+/* ---------- start ---------- */
+let started=false;
+function start(data){
+ if(started)return;started=true;data=data||{};
+ try{K=JSON.parse($("#content").textContent||"{}")||{}}catch(e){K={}}
+ LS=(K.meta?.storage||location.pathname)+".choices";
+ C=cleanChoices(data.choices||lsLoad());P.dirty=!!data.dirty;
+ renderHead();renderSummary();renderDecisions();renderDone();renderNums();renderPeople();renderZero();renderVague();renderVerified();renderCost();renderNext();
+ $("#dec-note").innerHTML=rich(K.meta.decideNote||"");
+ renderNav();bind();initDb();initDictation();
+}
+window.claude?.hot?.snapshot?.(()=>({choices:C,dirty:P.dirty}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
