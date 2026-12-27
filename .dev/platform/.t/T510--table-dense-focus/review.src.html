@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Звід щільніше #510 рев’ю</title>
+<meta name="claude:search" content="Звіт-рев’ю про шість правок таблиці студентів «Звід»: група верхнім індексом, вужча колонка «Студент», таблиця не ширша за свої колонки, клавіші дерева видів, щільніші колонки, режим «лише таблиця». Схеми «було і стало» в масштабі, знімки до й після, шпаргалка клавіш, перелік скорочень із причинами, перевірка, деплой і шість виборів.">
+<style>
+/* style of the review series (as in «Папки видів #497 рев’ю»): warm paper, orange accent, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--br:light-dark(#b85a18,#e0874a);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--info:light-dark(#2d5aa6,#8fb3f0);--is:light-dark(#e6edf8,#1b2638);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+.page{max-width:920px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3{font-family:var(--fh);text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.08;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:52px 0 6px}
+h3{font-size:1.1rem;margin:0}
+p{margin:0 0 10px}
+a{color:var(--ac)}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub,.note{color:var(--mu);font-size:.95rem}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.vc{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;margin-top:16px}
+.vc>b{display:block;font:800 clamp(1.25rem,4.2vw,1.7rem)/1.2 var(--fh);color:var(--ok)}
+.vc p{margin:8px 0 0}
+.vc>b .dr{text-decoration-thickness:2px}
+.eye{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:8px;background:var(--ws);color:var(--warn);font:700 .92rem/1.45 var(--fh)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.tiles li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 11px 10px;color:var(--mu);font-size:.88rem;line-height:1.35}
+.tiles b{display:block;font:800 clamp(1.35rem,3.6vw,1.75rem)/1.15 var(--fh);color:var(--ink)}
+.tiles .w{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}.tiles .w b{color:var(--ok)}
+@media (max-width:640px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bc{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 14px 16px;margin-top:16px}
+.bc h3 small{font:600 .8rem var(--fb);color:var(--mu);margin-left:6px}
+.fx{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 10px;margin:8px 0 0;max-width:74ch}
+.fx dt{font:800 .85rem/1.85 var(--fh);color:var(--mu)}
+.fx dt.n{color:var(--ok)}
+.fx dd{margin:0}
+.shot{margin:12px 0 0}
+.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--ln);border-radius:8px}
+.shot figcaption{color:var(--mu);font-size:.9rem;margin:5px 2px 0}
+.shot figcaption b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+th,td{padding:8px 10px 8px 0;border-top:1px solid var(--ln);text-align:left;vertical-align:top}
+thead th{border-top:0;color:var(--mu);font:700 .85rem var(--fh)}
+.cmp{table-layout:fixed}.cmp td,.cmp th{text-align:center;padding:7px 2px;font-variant-numeric:tabular-nums}.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp tr.avg td{border-top:2px solid var(--ln);font-weight:700}.cmp td.lo{color:var(--warn);font-weight:700}.allv{margin-top:10px}.allv summary{cursor:pointer;color:var(--ac);font-weight:600}.allv .cmp{font-size:.9rem}.allv .cmp td,.allv .cmp th{padding:4px 2px}.allv .cmp th:first-child{width:32%}.allv .cmp th:last-child{width:26%}.allv .cmp td:last-child{white-space:nowrap}
+@media (max-width:600px){.allv .cmp{font-size:.8rem}.allv .cmp th{font-size:.72rem}}
+.chips small{margin-left:.25em}
+.cmp .z{color:var(--mu)}.cmp .g{color:var(--ok);font-weight:700}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:8px 0;border-top:1px solid var(--ln)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+.fnd td:last-child,.fnd th:last-child{width:11.5em}.fnd td{padding-block:6px}.fnd .ph td{background:var(--code);font:700 .92rem/1.4 var(--fh);padding-left:10px}.fnd .ph span{font:500 .88rem var(--fb);color:var(--mu)}.fnd tr:not(.ph) td:first-child{padding-left:10px}
+@media (max-width:600px){.fnd td:last-child,.fnd th:last-child{width:6.6em}}
+.was{color:var(--mu)}.now{font-weight:600}
+
+/* this page only: wide cards for shots, schemes in scale, key caps */
+@media (min-width:1000px){.bc.w{margin-inline:calc(50% - min(50vw - 24px,610px));padding:18px 20px 20px}}
+.no{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .35em;margin-right:7px;border-radius:7px;background:var(--as);color:var(--ac);font:800 .85rem/1 var(--fh);vertical-align:.08em}
+.no.k{background:var(--is);color:var(--info)}
+.bc>p.lead{margin:6px 0 0;color:var(--mu);font-size:.95rem;max-width:74ch}
+.dr{text-decoration:underline dotted var(--warn);text-underline-offset:.18em}
+#draft{margin:12px 0 0;padding:6px 10px;border:1px dashed var(--warn);border-radius:8px;color:var(--warn)}
+.hole{display:grid;place-items:center;min-height:130px;border:1px dashed var(--gr);border-radius:8px;color:var(--mu);font:600 .85rem var(--fm)}
+.crop{display:block;position:relative;overflow:hidden;border:1px solid var(--ln);border-radius:8px}
+.crop img{position:absolute;left:0;top:0;width:calc(100%*var(--z));max-width:none;transform:translate(var(--x),var(--y));border:0;border-radius:0}
+
+.vb{--u:.62px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.vb h4{margin:0 0 6px;font:700 .92rem/1.3 var(--fh)}
+.vb h4>span{display:block;font:500 .82rem/1.3 var(--fb);color:var(--mu)}
+.scr{position:relative;height:calc(850*var(--u));border:1px solid var(--gr);border-radius:8px;overflow:hidden;background:var(--bg)}
+.scr i{position:absolute;left:4px;right:4px;top:calc(var(--y)*var(--u));height:calc(var(--h)*var(--u));display:flex;align-items:center;justify-content:space-between;gap:4px;padding:0 7px;border-radius:3px;background:var(--as);color:var(--ink);font:500 11px/1 var(--fb);white-space:nowrap;overflow:hidden}
+.scr i.m{left:0;right:0;border-radius:0}
+.scr i.t{background:var(--is)}
+.scr i.r{--row:calc(33.5*var(--u));align-items:center;justify-content:center;background:repeating-linear-gradient(var(--os) 0 calc(var(--row) - 1px),var(--sf) calc(var(--row) - 1px) var(--row));font:700 .95rem/1.2 var(--fh);text-align:center;color:var(--ok);white-space:normal}
+.scr i.r span span,.scr i.r b{font:800 1.7rem/1 var(--fh)}
+.scr i.r>span{background:var(--os);padding:4px 8px;border-radius:8px}
+.scr u{position:absolute;left:0;right:0;top:calc(var(--y)*var(--u));border-top:2px solid var(--ac);text-decoration:none}
+@media (max-width:640px){.vb{gap:6px}.scr i{font-size:9.5px;padding:0 3px;left:2px;right:2px}.vb h4{font-size:.82rem}.vb h4>span{font-size:.74rem}}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 0 0;color:var(--mu);font-size:.85rem}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--ln)}
+
+.wt{margin-top:12px}
+.wt h4,.sc h4{margin:0 0 4px;font:700 .92rem/1.35 var(--fh)}
+.wt h4 span:not(.dr){font:500 .88rem var(--fb);color:var(--mu)}
+.win{border:1px solid var(--gr);border-radius:8px;padding:7px 1.6%;background:var(--bg)}
+.cols{display:flex;border:1px solid var(--gr);border-radius:5px;overflow:hidden;background:var(--sf);height:58px}
+.cols i{flex:var(--w) 0 0;position:relative;border-left:1px solid var(--ln);font-style:normal;font-size:12px;background:repeating-linear-gradient(135deg,var(--as) 0 4px,transparent 4px 8px)}
+.cols i:first-child{border-left:0}
+.cols i::before{content:"";position:absolute;inset:0 calc((100% - 100%*var(--n)/var(--w))/2);background:var(--os)}
+.cols i:first-child::before{left:0;right:calc(100% - 100%*var(--n)/var(--w))}
+.cols b{position:absolute;inset:0;display:grid;place-items:center;font:600 12px/1.1 var(--fb);overflow:hidden}
+.cols i:first-child b{place-items:center start;padding-left:7px}
+@media (max-width:640px){.cols b{font-size:9px}}
+
+.sc{display:grid;grid-template-columns:minmax(0,17.5em) 1.8em minmax(0,1fr);gap:8px 6px;align-items:center;margin-top:14px}
+@media (max-width:600px){.sc{grid-template-columns:minmax(0,1fr) 1.4em minmax(0,1fr)}}
+.sc .ar{text-align:center;color:var(--ac);font:800 1.2rem/1 var(--fh)}
+.sc .hd{font:700 .85rem var(--fh);color:var(--mu)}
+.sc .hd.n{color:var(--ok)}
+.sc .side{border-top:1px solid var(--ln);grid-column:1/-1;padding-top:8px;font:700 .92rem/1.35 var(--fh)}
+.sc .full{grid-column:1/-1;margin:0}
+.sc .side small{font:500 .88rem var(--fb);color:var(--mu)}
+.who{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--gr);border-radius:6px;background:var(--bg);padding:6px 9px;font-size:.98rem;line-height:1.3;white-space:nowrap;max-width:100%;overflow:hidden}
+.who::before{content:attr(data-a);flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ln);color:var(--mu);font:600 10px var(--fb)}
+.who em{font-style:normal;color:var(--mu)}
+.who sup{font-size:.7em;color:var(--ac);font-weight:700;line-height:0;margin-left:1px}
+@media (max-width:600px){.who{font-size:.8rem;padding:5px 6px;gap:4px}.who::before{display:none}}
+.cell{display:inline-block;border:1px solid var(--gr);border-radius:6px;background:var(--bg);padding:6px 8px;text-align:center;font-size:.85rem;line-height:1.35;max-width:100%}
+.cell b{display:block;font-size:1.02rem}
+.cell small{color:var(--mu);font-size:.95em}
+.cell>small,.cell.l{white-space:nowrap}
+@media (max-width:600px){.cell{font-size:.7rem;padding:5px 6px}}
+.cell .no2{color:var(--bad);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 10px}
+.chips s{text-decoration:none;white-space:nowrap}
+.chips s small{font-size:.82em}
+
+.vf{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr) 62px minmax(0,1fr);gap:6px;align-items:center;margin-top:14px;max-width:760px}
+.mini{display:flex;height:96px;border:1px solid var(--gr);border-radius:8px;overflow:hidden;background:var(--bg)}
+.mini .tr{flex:none;width:42%;border-right:1px solid var(--gr);padding:7px 5px;display:grid;gap:4px;align-content:start;background:var(--sf)}
+.mini .tr s{height:9px;border-radius:3px;background:var(--ln)}
+.mini .tr s.on{background:var(--ac);outline:2px solid color-mix(in srgb,var(--ac) 40%,transparent)}
+.mini .gd{flex:1;background:repeating-linear-gradient(var(--os) 0 11px,transparent 11px 14px);margin:7px 5px}
+.mini.at .gd{outline:2px solid var(--ac);outline-offset:1px;border-radius:2px}
+.vf p{margin:5px 0 0;font-size:.85rem;line-height:1.3;color:var(--mu);text-align:center}
+.vf>div:nth-child(even){text-align:center;font:800 1.15rem/1.3 var(--fh);color:var(--ac);padding-bottom:28px}
+@media (max-width:600px){.vf{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);gap:3px}.vf p{font-size:.74rem}.mini{height:70px}}
+
+kbd{display:inline-grid;place-items:center;position:relative;min-width:2.3em;height:2.3em;padding:0 .6em;border:1px solid var(--gr);border-bottom-width:4px;border-radius:8px;background:var(--sf);color:var(--ink);font:700 1rem/1 var(--fb);white-space:nowrap}
+kbd small{position:absolute;right:4px;bottom:2px;font:600 .62em/1 var(--fb);color:var(--ac)}
+kbd.s{min-width:1.7em;height:1.7em;padding:0 .4em;border-bottom-width:3px;border-radius:6px;font-size:.85rem}
+.caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.caps li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;font-size:.93rem;line-height:1.4}
+.caps li>span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;color:var(--mu);font-size:.85rem}
+.kh{margin:20px 0 0;font:800 1rem var(--fh)}
+
+.cut{list-style:none;margin:10px 0 0;padding:0;counter-reset:c}
+.cut>li{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 14px;margin-top:8px}
+.cut h3{font-size:1rem;margin:0 0 4px;display:flex;flex-wrap:wrap;gap:3px 8px;align-items:center;text-wrap:wrap}
+.cut p{margin:4px 0 0;font-size:.95rem}
+.chg{display:inline-flex;flex-wrap:wrap;gap:3px 6px;align-items:baseline;font:500 .92rem/1.4 var(--fb)}
+.chg s{text-decoration:none;background:var(--bs);border-radius:5px;padding:0 6px}
+.chg b{background:var(--os);border-radius:5px;padding:0 6px;font-weight:600}
+.lst{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 0;padding:0;list-style:none;font-size:.95rem}
+
+pre{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--code);border:1px solid var(--ln);font:.84rem/1.6 var(--fm);overflow-x:auto}
+pre i{font-style:normal;color:var(--mu)}
+.q p{margin:6px 0 0;font-size:.95rem;max-width:74ch}
+.opt{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.opt li{position:relative;border:1px solid var(--ln);border-radius:10px;padding:9px 11px 10px 38px;font-size:.93rem;line-height:1.42;background:var(--bg)}
+.opt li::before{content:attr(data-o);position:absolute;left:10px;top:9px;width:20px;height:20px;display:grid;place-items:center;border-radius:6px;background:var(--ln);font:800 .8rem/1 var(--fh)}
+.opt li.a{border-color:var(--ok);background:var(--os)}
+.opt li.a::before{background:var(--ok);color:var(--sf)}
+.opt.v{grid-template-columns:minmax(0,1fr)}
+.opt em{display:inline-block;font:700 .78rem/1.5 var(--fh);color:var(--ok);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="page">
+<span class="kicker">python-labs · Звід · T510 · 27.12.2026</span>
+<h1>Звід щільніше: шість правок, і жодного скороченого слова в клітинках</h1>
+<p class="sub">Таблиця студентів <code>/table</code>, обидва сайти: колонка «Студент», ширина таблиці й колонок, клавіші дерева видів, режим «лише таблиця».</p>
+<nav><a href="#verdict">Вердикт</a><a href="#diff">Було і стало</a><a href="#look">Як це виглядає</a><a href="#keys">Клавіші</a><a href="#cut">Що скорочено</a><a href="#check">Перевірка</a><a href="#next">Що далі</a><a href="#pick">Твої вибори</a></nav>
+<p class="note" id="draft">Чернетка: підкреслене крапками ще зміниться після короткої пʼятої фази QA.</p>
+
+<div class="vc" id="verdict">
+<b>Усі шість пунктів зроблено. Python на сервері з 27.12; останні виправлення й ods — наступним push</b>
+<p>Найбільше місця дає режим «лише таблиця» — клавіша <kbd class="s">F</kbd>, браузер памʼятає: у середньому 12 студентів на екрані замість 7, від верху вікна до рамки таблиці {{top_focus}} px замість 335.</p>
+<p>Звичайна сторінка — {{avg_page}} замість 7: рамка з {{top_page}} px, а шапка самої таблиці в середньому та сама: колонки вужчі, тож чипи підсумків стоять у два рядки. Рядок згортається шевроном.</p>
+<p>Таблиця не ширша за свої колонки: у середньому 1189 px замість 1491. На вікні 1512 px прокрутки вбік нема в жодному з 22 видів.</p>
+<p class="note">Перевірено в Chromium і WebKit на копії серверної бази зі знеособленими іменами. Не перевірено: сам застосунок Search, справжній телефон, ods у браузері.</p>
+<span class="eye">Push = деплой. Python уже на сервері (27.12), виправлення після нього й ods чекають push. Моя частина — лише фронт; звичайний push несе ще роботу сусідніх сесій, тому є окремий шлях «лише мої виправлення» — <a href="#next">деплой</a></span>
+</div>
+<ul class="tiles">
+<li class="w"><b>{{avg_was}} → {{avg_focus}}</b><span>студентів на екрані в середньому за 22 видами, режим «лише таблиця»; на звичайній сторінці — {{avg_page}}</span></li>
+<li><b>{{start_was}} → {{start_focus}}</b>студентів на екрані, вид «Старт», режим «лише таблиця»</li>
+<li><b>335 → {{top_focus}}</b>px над таблицею в режимі; на звичайній сторінці {{top_page}}</li>
+<li><b>1462 → {{start_width}}</b>px завширшки вид «Старт»: порожнечі між колонками нема</li>
+<li><b>0</b>скорочень у клітинках і заголовках колонок</li>
+</ul>
+
+<h2 id="diff">Було і стало</h2>
+<p class="sub">Номер — пункт твого запиту. Схеми 6 і 3 намальовано в масштабі за замірами у вікні 1512×850, вид «Старт».</p>
+
+<section class="bc">
+<h3><span class="no">6</span>Що стоїть над таблицею</h3>
+<div class="vb" role="img" aria-label="Три вікна в масштабі: було — рамка таблиці з 335 px, звичайна сторінка тепер — з {{=top_page}}, режим «лише таблиця» — з {{=top_focus}}">
+<div><h4>Було<span>рамка з 335 px</span></h4><div class="scr">
+<i class="m" style="--y:0;--h:57">меню<span>57</span></i>
+<i style="--y:71;--h:24">крихти<span>24</span></i>
+<i style="--y:111;--h:36">вкладки<span>36</span></i>
+<i style="--y:155;--h:34">заголовок<span>34</span></i>
+<i style="--y:193;--h:27">«для чого»<span>27</span></i>
+<i style="--y:228;--h:34">налаштування<span>34</span></i>
+<i style="--y:266;--h:35">кроки<span>35</span></i>
+<i style="--y:306;--h:26">«тестові»<span>26</span></i>
+<i class="t" style="--y:336;--h:92">шапка таблиці<span>92</span></i>
+<i class="r" style="--y:428;--h:{{=room_was}}"><span><b>{{start_was}}</b><br>студентів</span></i>
+<u style="--y:335"></u></div></div>
+<div><h4>Звичайна сторінка<span>рамка з {{top_page}} px</span></h4><div class="scr">
+<i class="m" style="--y:0;--h:57">меню<span>57</span></i>
+<i style="--y:71;--h:24">крихти<span>24</span></i>
+<i style="--y:111;--h:36">вкладки<span>36</span></i>
+<i style="--y:155;--h:34">заголовок<span>34</span></i>
+<i style="--y:193;--h:27">«для чого»<span>27</span></i>
+<i style="--y:228;--h:34">налаштування<span>34</span></i>
+<i style="--y:266;--h:35">кроки<span>35</span></i>
+<i class="t" style="--y:{{=top_page}};--h:{{=head_page}}">шапка таблиці<span>{{head_page}}</span></i>
+<i class="r" style="--y:410;--h:{{=room_page}}"><span><b>{{start_page}}</b><br>студентів</span></i>
+<u style="--y:{{=top_page}}"></u></div></div>
+<div><h4>«Лише таблиця»<span>рамка з {{top_focus}} px</span></h4><div class="scr">
+<i class="m" style="--y:0;--h:33">меню<span>33</span></i>
+<i style="--y:41;--h:36">вкладки<span>36</span></i>
+<i style="--y:85;--h:34">налаштування<span>34</span></i>
+<i class="t" style="--y:{{=top_focus}};--h:{{=head_focus}}">шапка таблиці<span>{{head_focus}}</span></i>
+<i class="r" style="--y:228;--h:{{=room_focus}}"><span><b>{{start_focus}}</b><br>студентів</span></i>
+<u style="--y:{{=top_focus}}"></u></div></div>
+</div>
+<div class="key"><span><i style="background:var(--as)"></i>над таблицею</span><span><i style="background:var(--is)"></i>назви колонок і підсумки</span><span><i style="background:var(--os)"></i>рядки</span></div>
+<table class="cmp"><thead><tr><th>Студентів на екрані</th><th>Було</th><th>Звичайна</th><th>«Лише таблиця»</th></tr></thead><tbody>
+<tr><td>Старт</td><td class="z">{{start_was}}</td><td>{{start_page}}</td><td class="g">{{start_focus}}</td></tr>
+<tr><td>Усе</td><td class="z">{{all_was}}</td><td>{{all_page}}</td><td class="g">{{all_focus}}</td></tr>
+<tr><td>Лаба 1</td><td class="z">{{lab1_was}}</td><td>{{lab1_page}}</td><td class="g">{{lab1_focus}}</td></tr>
+<tr><td>Дедлайн 1</td><td class="z">{{due1_was}}</td><td>{{due1_page}}</td><td class="g">{{due1_focus}}</td></tr>
+<tr><td>Перевірки</td><td class="z">{{checks_was}}</td><td class="lo">{{checks_page}}</td><td class="g">{{checks_focus}}</td></tr>
+<tr class="avg"><td>Середнє за 22 видами</td><td class="z">{{avg_was}}</td><td>{{avg_page}}</td><td class="g">{{avg_focus}}</td></tr>
+</tbody></table>
+<p class="note" style="margin:8px 0 0">Перший студент стоїть вище, ніж було, в усіх 22 видах. Менше студентів на екрані лише в «Перевірках» на звичайній сторінці, 6 замість 7: рядки там 53 px замість 41 через переноси (<a href="#q1">вибір 1</a>).</p>
+<details class="allv"><summary>Усі 22 види: студентів на екрані й ширина таблиці</summary>
+<table class="cmp"><thead><tr><th>Вид</th><th>Було</th><th>Звичайна</th><th>Режим</th><th>Ширина, px</th></tr></thead><tbody>
+{{views}}
+</tbody></table></details>
+</section>
+
+<section class="bc">
+<h3><span class="no">1</span><span class="no">2</span>Група — індексом, імʼя — коротше за кліком</h3>
+<div class="sc">
+<span class="hd">Було</span><span></span><span class="hd n">Стало</span>
+<div><span class="who" data-a="В"><span>Вербик Антон <em>ПЗПІ-25-1</em></span></span></div><span class="ar">→</span><div><span class="who" data-a="В"><span>Вербик Антон<sup>1</sup></span></span></div>
+<div class="side">Стрілочка в заголовку «Студент» <small>— «Коротко: прізвище й ініціал», памʼятає браузер</small></div>
+<div><span class="who" data-a="В"><span>Вербик Антон<sup>1</sup></span></span></div><span class="ar">→</span><div><span class="who" data-a="В"><span>Вербик А.<sup>1</sup></span></span></div>
+<div class="side">Тезки <small>— довший початок імені, щоб не сплутати; імена вигадані</small></div>
+<div><span class="who" data-a="П"><span>Полянак Анастасія</span></span><br><span class="who" data-a="П" style="margin-top:4px"><span>Полянак Андрій</span></span></div><span class="ar">→</span><div><span class="who" data-a="П"><span>Полянак Ана.</span></span><br><span class="who" data-a="П" style="margin-top:4px"><span>Полянак Анд.</span></span></div>
+<div class="side">Група з іншим початком <small>— лишається те, чим вона різниться</small></div>
+<div><span class="who" data-a="Г"><span><em>ПЗПІ-25-3</em></span></span><br><span class="who" data-a="Г" style="margin-top:4px"><span><em>ПЗПІи-25-1</em></span></span></div><span class="ar">→</span><div><span class="who" data-a="Г"><span>імʼя<sup>3</sup></span></span><br><span class="who" data-a="Г" style="margin-top:4px"><span>імʼя<sup>и-1</sup></span></span></div>
+</div>
+</section>
+
+<section class="bc">
+<h3><span class="no">3</span>Таблиця не ширша за свої колонки</h3>
+<div class="wt"><h4>Було: 1462 px <span>— колонкам вистачило б 951, решта розтягнута порожнеча</span></h4>
+<div class="win"><div class="cols" style="width:100%">
+<i style="--w:334;--n:231.6"><b>Студент</b></i><i style="--w:177.1;--n:85.7"><b>🎫</b></i><i style="--w:84.9;--n:58.9"><b>🪪</b></i><i style="--w:84.9;--n:58.9"><b>🔑</b></i><i style="--w:88.8;--n:61.6"><b>👁️</b></i><i style="--w:74;--n:51.3"><b>🤖</b></i><i style="--w:258.4;--n:179.2"><b>✈️ нік</b></i><i style="--w:74;--n:51.3"><b>🐙</b></i><i style="--w:125.6;--n:61.1"><b>💾</b></i><i style="--w:71.3;--n:49.4"><b>Σ</b></i><i style="--w:88.9;--n:61.6"><b>🕒</b></i>
+</div></div></div>
+<div class="wt"><h4>Стало: {{start_width}} px <span>— рамка обіймає таблицю, вона стоїть ліворуч</span></h4>
+<div class="win"><div class="cols" style="width:calc(100%*{{=start_width}}/1462)">
+<i style="--w:231.6;--n:231.6"><b>Студент</b></i><i style="--w:69.2;--n:69.2"><b>🎫</b></i><i style="--w:46.4;--n:46.4"><b>🪪</b></i><i style="--w:53.8;--n:53.8"><b>🔑</b></i><i style="--w:61.6;--n:61.6"><b>👁️</b></i><i style="--w:41.6;--n:41.6"><b>🤖</b></i><i style="--w:179.2;--n:179.2"><b>✈️ нік</b></i><i style="--w:45.1;--n:45.1"><b>🐙</b></i><i style="--w:69.2;--n:69.2"><b>💾</b></i><i style="--w:48.2;--n:48.2"><b>Σ</b></i><i style="--w:61.6;--n:61.6"><b>🕒</b></i>
+</div></div></div>
+<div class="key"><span><i style="background:var(--os)"></i>потрібна ширина</span><span><i style="background:repeating-linear-gradient(135deg,var(--as) 0 3px,transparent 3px 6px)"></i>розтягування</span></div>
+<p class="note" style="margin:8px 0 0">Так були розтягнуті 16 видів із 22, у середньому на ≈ 350 px. Вид, що не влазить, як і раніше гортається всередині рамки, «Студент» прилиплий.</p>
+</section>
+
+<section class="bc">
+<h3><span class="no">4</span>Дерево видів — з клавіатури</h3>
+<div class="vf" role="img" aria-label="Клавіша V: закрита панель відкривається з курсором у дереві; ще раз V — закривається; якщо панель відкрита, а курсор у таблиці, V переносить його в дерево">
+<div><div class="mini"><div class="gd"></div></div><p>панель закрита</p></div>
+<div>⇄<br><kbd class="s">V</kbd></div>
+<div><div class="mini"><div class="tr"><s></s><s class="on"></s><s></s><s></s></div><div class="gd"></div></div><p>курсор у дереві</p></div>
+<div>←<br><kbd class="s">V</kbd></div>
+<div><div class="mini at"><div class="tr"><s></s><s></s><s></s><s></s></div><div class="gd"></div></div><p>відкрита, курсор деінде</p></div>
+</div>
+<p class="note" style="margin:10px 0 0">Раніше дерево клавіш не мало. Далі — стрілки й Enter, усі клавіші — у <a href="#keys">шпаргалці</a>; коротка підказка є й унизу самої панелі.</p>
+</section>
+
+<section class="bc">
+<h3><span class="no">5</span>Колонки щільніші</h3>
+<div class="sc">
+<span class="hd">Було</span><span></span><span class="hd n">Стало</span>
+<div class="side" style="border-top:0;padding-top:0">Підсумок колонки, вид влазить <small>— по два знаки в рядок</small></div>
+<div><span class="cell" style="width:9.4em"><span class="chips"><s>✅ 64</s><s>❌ 16</s><s>❓ 30</s></span></span></div><span class="ar">→</span><div><span class="cell" style="width:7.8em"><span class="chips"><s>✅<small>64</small></s><s>❌<small>16</small></s><s>❓<small>30</small></s></span></span></div>
+<div class="side">Підсумок колонки, вид не влазить <small>— один під одним</small></div>
+<div><span class="cell" style="width:9.4em"><span class="chips"><s>✅ 64</s><s>❌ 16</s><s>❓ 30</s></span></span></div><span class="ar">→</span><div><span class="cell" style="width:4.9em"><span class="chips"><s>✅<small>64</small></s><s>❌<small>16</small></s><s>❓<small>30</small></s></span></span></div>
+<p class="note full">Чипи колонку не розширюють: пари — лише там, де з ними влазить уся таблиця. Шеврон біля лічильника згортає рядок підсумків, колонки при цьому не зсуваються.</p>
+<div class="side">Рядок групи <small>— найбільші суми цілком, решта за «+N»; раніше обрізалось «…»</small></div>
+<div><span class="cell l">вчасно 48 · з подовженням <span class="no2">…</span></span></div><span class="ar">→</span><div><span class="cell">вчасно <small>48</small> з подовженням <small>15</small><br>на хвилини пізніше <small>1</small></span></div>
+<div class="side">Довге значення <small>— до трьох рядків замість «…», і тоді, коли вид влазить; стеля 11rem та сама</small></div>
+<div><span class="cell">Тихий туман над ста<span class="no2">…</span></span></div><span class="ar">→</span><div><span class="cell" style="max-width:176px">Тихий туман над старим мостом</span></div>
+<div class="side">Клітинка з підрядком, вид влазить <small>— один рядок, як і було</small></div>
+<div><span class="cell"><b>57.8</b><small>комітів: 14, за добу до строку 4</small></span></div><span class="ar">=</span><div><span class="cell"><b>57.8</b><small>комітів: 14, за добу до строку 4</small></span></div>
+<div class="side">Та сама клітинка, вид не влазить <small>— перенос між частинами; рядок ≈ 41 → 53 px</small></div>
+<div><span class="cell"><b>57.8</b><small>комітів: 14, за добу до строку 4</small></span><br><small class="was">усе в прокрутку вбік</small></div><span class="ar">→</span><div><span class="cell"><b>57.8</b><small>комітів: 14,<br>за добу до строку 4</small></span></div>
+</div>
+</section>
+
+<h2 id="look">Як це виглядає</h2>
+<p class="sub">Знімки — зі стенда, імена й ніки вигадані. «До» завжди вгорі, «після» — під ним.</p>
+
+<section class="bc w">
+<h3><span class="no">6</span>Режим «лише таблиця»</h3>
+<dl class="fx"><dt>Видно</dt><dd>Низьке меню, вкладки з пошуком, налаштування — і таблиця на всю ширину вікна. Перемикає <kbd class="s">F</kbd> або кнопка в шапці виду; браузер памʼятає.</dd>
+<dt class="n">Чому</dt><dd>Вісім смуг над таблицею забирали 335 px. Окремий рядок заради «тестові» зник і на звичайній сторінці: перемикач стоїть біля «@ніки».</dd></dl>
+<figure class="shot"><img src="img/before-a-tall-head.png" alt="До: вид «Дедлайн 1», над таблицею вісім смуг"><figcaption><b>До.</b> «Дедлайн 1»: довгий опис переноситься, і рамка починається ще нижче.</figcaption></figure>
+<figure class="shot"><img src="img/after-a-normal.png" alt="Після: звичайна сторінка виду «Дедлайн 1»"><figcaption><b>Після, звичайна сторінка.</b> «Тестові» — біля «@ніки», окремого рядка нема; усі 17 колонок у вікні.</figcaption></figure>
+<figure class="shot"><img src="img/after-a-focus.png" alt="Після: той самий вид у режимі «лише таблиця»"><figcaption><b>Після, «лише таблиця».</b> Той самий вид і те саме вікно.</figcaption></figure>
+<figure class="shot"><img src="img/after-i-unsaved.png" alt="Режим «лише таблиця» зі зміненим видом: кнопки збереження в рядку вкладок"><figcaption><b>Змінений вид у режимі.</b> Кроки «назад» і «вперед» та збереження — в рядку вкладок; рамка таблиці не зсувається.</figcaption></figure>
+<figure class="shot"><img src="img/after-h-picked.png" alt="Вибрані рядки: смужка «Вибрано» під рамкою таблиці"><figcaption><b>Вибрані рядки.</b> Смужка «Вибрано N» зʼявляється під рамкою й нічого не зсуває.</figcaption></figure>
+</section>
+
+<section class="bc w">
+<h3><span class="no">1</span><span class="no">2</span>Колонка «Студент»</h3>
+<dl class="fx"><dt>Видно</dt><dd>Замість сірого «ПЗПІ-25-1» — верхній індекс; повна назва групи — під мишкою. «Старт»: колонка 334 → {{name_start}} px.</dd>
+<dt class="n">Чому</dt><dd>Назва групи додавала до колонки 71 px. Тепер ширина — за найдовшим іменем усіх рядків, тому під пошуком і фільтрами вона не стрибає.</dd></dl>
+<figure class="shot" style="max-width:520px"><span class="crop" style="--z:4.9;--x:-1.45%;--y:-76.6%;aspect-ratio:2.02"><img src="img/before-d-chips-column.png" alt="До: після кожного імені сірим стоїть повна назва групи"></span><figcaption><b>До.</b> Назва групи після кожного імені.</figcaption></figure>
+<figure class="shot" style="max-width:760px"><img src="img/after-f-full.png" alt="Після: імена з індексом групи"><figcaption><b>Після.</b> Повні імена, група — індексом.</figcaption></figure>
+<figure class="shot" style="max-width:760px"><img src="img/after-f-short.png" alt="Після: «Прізвище І.» з індексом групи"><figcaption><b>Після, «Коротко».</b> Та сама колонка після кліку по стрілочці в заголовку.</figcaption></figure>
+</section>
+
+<section class="bc w">
+<h3><span class="no">3</span>Ширина таблиці</h3>
+<dl class="fx"><dt>Видно</dt><dd>«Старт» закінчується там, де закінчуються його колонки; праворуч — вільне місце, а не порожнеча всередині.</dd>
+<dt class="n">Чому</dt><dd>Таблиця завжди займала всю сторінку, і зайве місце ділилось між колонками.</dd></dl>
+<figure class="shot"><img src="img/before-b-stretched.png" alt="До: вид «Старт» розтягнутий на всю сторінку"><figcaption><b>До.</b> 1462 px: «Реєстрація» вдвічі ширша, ніж треба, «Нік» — у півтора раза.</figcaption></figure>
+<figure class="shot"><img src="img/after-b-start.png" alt="Після: вид «Старт» завширшки як його колонки"><figcaption><b>Після.</b> {{start_width}} px, ті самі колонки.</figcaption></figure>
+</section>
+
+<section class="bc w">
+<h3><span class="no">4</span>Панель видів під клавішами</h3>
+<dl class="fx"><dt>Видно</dt><dd>Курсор стоїть на виді в дереві, внизу панелі — підказка клавіш.</dd>
+<dt class="n">Чому</dt><dd>Клавіші читаються за місцем на клавіатурі, тож працюють і в українській розкладці; поки друкуєш у полі — мовчать.</dd></dl>
+<figure class="shot"><img src="img/after-e-keys.png" alt="Панель видів із курсором у дереві й підказкою клавіш унизу"><figcaption><b>Після</b> <kbd class="s">V</kbd>. Панель відкрита в режимі «лише таблиця»: синя рамка — курсор на «Лаба 4», підсвічено відкритий вид «Лаба 2», унизу — підказка клавіш. Знімок зроблено до T514: ліва панель і ця підказка тепер інші.</figcaption></figure>
+</section>
+
+<section class="bc w">
+<h3><span class="no">5</span>Підсумки й довгі значення</h3>
+<dl class="fx"><dt>Видно</dt><dd>Підсумки стоять у ширині своєї колонки; довге значення не обрізається «…», а переноситься до трьох рядків.</dd>
+<dt class="n">Чому</dt><dd>Чипи підсумків і сума групи розширювали колонку до 8rem, хоч у клітинках — значок і дата. Ціна: коли вид не влазить, рядок підсумків вищий; його можна згорнути шевроном біля лічильника.</dd></dl>
+<figure class="shot"><img src="img/before-c-group-sums.png" alt="До: вид «Усе», суми груп розширюють колонки лаб"><figcaption><b>До, «Усе».</b> Колонки лаб завширшки як суми груп над ними.</figcaption></figure>
+<figure class="shot"><img src="img/after-c-all.png" alt="Після: вид «Усе», колонки лаб завширшки як їхні клітинки"><figcaption><b>Після, «Усе».</b> Колонка лаби — завширшки як її клітинка; чипи підсумків по два в рядок, решта за «+3», «+4».</figcaption></figure>
+<figure class="shot"><img src="img/before-d-chips-column.png" alt="До: вид «Перевірки» не влазить, праворуч обрізано"><figcaption><b>До, «Перевірки».</b> Підрядки в один рядок, решта колонок — за правим краєм.</figcaption></figure>
+<figure class="shot"><img src="img/after-d-checks.png" alt="Після: вид «Перевірки» в режимі «лише таблиця», підрядки перенесені"><figcaption><b>Після, «Перевірки» в режимі «лише таблиця».</b> Підрядки перенесено між частинами, усі 16 колонок у вікні. На звичайній сторінці вид теж влазить, лише рядків видно менше.</figcaption></figure>
+<figure class="shot"><img src="img/after-g-squeezed.png" alt="Вид «Перевірки» з відкритою панеллю видів: клітинки з переносами"><figcaption><b>Тісно: відкрита ще й панель видів.</b> Колонки стискаються переносами, і лише решта, після «Гри», йде в прокрутку. Знімок зроблено до T514: ліва панель тепер інша.</figcaption></figure>
+<figure class="shot"><img src="img/after-j-sums-folded.png" alt="Рядок підсумків згорнуто до одного рядка"><figcaption><b>Підсумки згорнуто, «Дедлайн 1».</b> Від рядка лишився лічильник студентів, 25 px; колонки не зсуваються.</figcaption></figure>
+</section>
+
+<h2 id="keys">Клавіші</h2>
+<p class="sub">Працюють за місцем клавіші: в українській розкладці це «м» і «а». Поки курсор у текстовому полі — мовчать.</p>
+<p class="kh">На сторінці «Зводу»</p>
+<ul class="caps">
+<li><span><kbd>V<small>м</small></kbd></span>Панель видів: відкрити й стати в дерево. Курсор уже в дереві — закрити панель</li>
+<li><span><kbd>F<small>а</small></kbd></span>Режим «лише таблиця»: увімкнути або вимкнути</li>
+<li><span><kbd>⌘</kbd><kbd>Z</kbd> · <kbd>⇧</kbd><kbd>⌘</kbd><kbd>Z</kbd></span>Крок назад · уперед, як і було, в обох режимах</li>
+</ul>
+<p class="kh">У дереві видів</p>
+<ul class="caps">
+<li><span><kbd>↑</kbd><kbd>↓</kbd></span>Рядок вище, нижче</li>
+<li><span><kbd>Home</kbd><kbd>End</kbd></span>Перший, останній рядок</li>
+<li><span><kbd>→</kbd></span>Розгорнути папку; на розгорнутій — до першого вкладеного</li>
+<li><span><kbd>←</kbd></span>Згорнути папку; на виді — до його папки</li>
+<li><span><kbd>Enter</kbd></span>Відкрити вид тут, курсор лишається в дереві. На папці — згорнути чи розгорнути</li>
+<li><span><kbd>⌘</kbd><kbd>Enter</kbd></span>Відкрити вид у новій вкладці. Так само <kbd class="s">Ctrl</kbd> чи <kbd class="s">Shift</kbd> з Enter</li>
+<li><span><kbd>/</kbd></span>У поле «Знайти вид». Там <kbd class="s">↓</kbd> — до списку, <kbd class="s">Enter</kbd> — вид із шуканим у назві, інакше перший знайдений</li>
+<li><span><kbd>Esc</kbd></span>Вийти з дерева, панель лишається</li>
+</ul>
+<p class="note" style="margin:10px 0 0">Сусідня сесія (T514) додала сюди ще клавіші: пересунути вид, нова папка, назва папки. Їх перевіряє вона — тут вони не описані.</p>
+
+<h2 id="cut">Що скорочено й чому</h2>
+<p class="sub">Ти просив назвати кожне скорочення. У клітинках і заголовках колонок — жодного. Ось усе, що стало коротшим деінде.</p>
+<ol class="cut">
+<li><h3>Назва групи <span class="chg"><s>ПЗПІ-25-3</s>→<b>³</b></span></h3><p>Просив ти. Повна назва — під мишкою; коли рядки згруповано за групою, індексу нема, бо назва стоїть у рядку групи.</p></li>
+<li><h3>Імʼя <span class="chg"><s>Прізвище Імʼя</s>→<b>Прізвище І.</b></span></h3><p>Лише коли ввімкнеш «Коротко»; повне імʼя — під мишкою.</p></li>
+<li><h3>Рядок підсумків <span class="chg"><s>ще N</s>→<b>+N</b></span> <span class="chg"><s>згорнути</s>→<b>менше</b></span></h3><p>Слово «ще» саме розширювало вузьку колонку. Число біля знака дрібніше, значення ті самі.</p></li>
+<li><h3>Рядок групи <span class="chg"><s>усі, обрізані «…»</s>→<b>найбільші й «+N»</b></span></h3><p>Разом не більше чотирьох. Раніше у 8 колонках сума не влазила: «Випадку» треба було 766 px. Показати всі з переносом — рядок групи з десятьма відповідями став би 153 px заввишки. Повний перелік — під мишкою, як і раніше.</p></li>
+<li><h3>Режим «лише таблиця»</h3><p>Ховає крихти, заголовок виду, «для чого», рядок версії й чипи кроків; стрілки «назад» і «вперед» лишаються. «Змінено: …» — у підказці зеленої кнопки. Підписи кнопок коротші:</p>
+<ul class="lst"><li><span class="chg"><s>Зберегти як свій вид</s>→<b>Як свій вид</b></span></li><li><span class="chg"><s>змінити вид сайту</s>→<b>у вид сайту</b></span></li><li><span class="chg"><s>Як новий вид</s>→<b>＋</b></span> — у вікні, вужчому за 1200 px</li></ul>
+<p>Усе це на місці у звичайному режимі, за одну клавішу <kbd class="s">F</kbd>.</p></li>
+<li><h3>Перенесено, не скорочено</h3><p>«Тестові» — з окремого рядка над таблицею в рядок налаштувань біля «@ніки». Смужка «Вибрано N» — під рамку таблиці.</p></li>
+</ol>
+
+<h3 style="margin-top:26px">Що лишилось широким і чому не чіпала</h3>
+<table class="stack"><thead><tr><th>Що</th><th>Чому так</th></tr></thead><tbody>
+<tr><td>Слова заголовків: «Подовження» 78 px, «Обовʼязкові» 73; слова підрядків «Перевірок»</td><td>Це вже скорочення слів, вирішуєш ти: <a href="#q4">вибір 4</a></td></tr>
+<tr><td>Складена клітинка: значок, дата, позначка в кутку</td><td>Не вужча за 4.8rem, щоб кольорові смужки стану стояли на одній лінії; виграш був би 23 px на колонку</td></tr>
+<tr><td>Дата в рамці, 62 px; назва смуги над однією колонкою</td><td>«Репозиторій» дає 81 px замість 48; таких колонок три</td></tr>
+<tr><td>Пошта</td><td>При стисканні рветься посеред слова; точка переносу після «@» — за словом (XS)</td></tr>
+</tbody></table>
+
+<h2 id="check">Як перевірено</h2>
+<table class="stack"><thead><tr><th>Що</th><th>Результат</th></tr></thead><tbody>
+<tr><td>Збірка</td><td>python і ods зібрались; <code>core/ui/tests/smoke_*.mjs</code> — 10 файлів, усі зелені</td></tr>
+<tr><td>Дифи</td><td>Роботу всіх трьох агентів прочитано до комітів; три правки внесла сама</td></tr>
+<tr><td>Стенд</td><td>Копія серверної бази зі знеособленими іменами тієї ж довжини; поруч код до змін і після; Playwright: Chromium і WebKit 26.0 / 27.2</td></tr>
+<tr><td>Коло 1, заміри «до»</td><td>22 види у вікні 1512×850: звідки береться ширина й висота</td></tr>
+<tr><td>Коло 2, «після»</td><td>Чотири фази й коротка пʼята в обох рушіях: імена, ширина, підсумки, усі клавіші, режим, збереження, вікна від 390 до 1512 px, консоль</td></tr>
+<tr><td>Власними очима</td><td>Знімки стенда «після» (на <code>773a860c</code>) і ця сторінка. Сам сайт руками не клацала: сценарії проходив QA-агент</td></tr>
+</tbody></table>
+<h3 style="margin-top:22px">Що знайшов QA і чим закрито</h3>
+<table class="fnd"><thead><tr><th>Знахідка</th><th>Закрито</th></tr></thead><tbody>
+<tr class="ph"><td colspan="2">Фаза 1 <span>на <code>13648f72</code> · сім знахідок: пʼять виправлено одразу, шосту пізніше</span></td></tr>
+<tr><td>Рядок налаштувань у режимі переносився, рамка стрибала на 30 px</td><td><code>f5c2cf9e</code></td></tr>
+<tr><td>Чипи налаштувань обрізались</td><td><code>f5c2cf9e</code></td></tr>
+<tr><td>«ResizeObserver loop» у WebKit</td><td><code>f5c2cf9e</code> <code>341f28f6</code></td></tr>
+<tr><td>Enter у пошуку відкривав не той вид</td><td><code>303680c1</code></td></tr>
+<tr><td><kbd class="s">F</kbd> мовчав після прапорця в меню колонки</td><td><code>0c4ac031</code></td></tr>
+<tr><td>Згортання підсумків звужувало «ПІБ» на 4 px</td><td><code>89332458</code></td></tr>
+<tr><td>З відкритою панеллю видів сторінка гортається по вертикалі</td><td><span class="was">лишено, так було й до змін</span></td></tr>
+<tr class="ph"><td colspan="2">Фаза 2 <span>на <code>303680c1</code> · повтор усіх пʼяти виправлень і заміри «після» на 22 видах</span></td></tr>
+<tr><td>У режимі на вікні 576–650 px сторінка після зміни ширша за вікно</td><td><code>7081189d</code></td></tr>
+<tr><td>«ResizeObserver loop» лишився на <kbd class="s">F</kbd> з відкритою панеллю</td><td><code>341f28f6</code></td></tr>
+<tr><td>Рядок підсумків вищий, ніж був, і зʼїдає виграш на звичайній сторінці</td><td><code>edff40c8</code></td></tr>
+<tr><td>Дві косметичні: зниклі лінії в Chromium і зсув рамки на вузькому вікні</td><td><span class="was">лишено</span></td></tr>
+<tr class="ph"><td colspan="2">Фаза 3 <span>на <code>341f28f6</code> · пари в підсумках, вузькі вікна, справжнє збереження</span></td></tr>
+<tr><td>На межі ширини пари чипів розширювали колонки: «Дедлайн 1», «Дедлайн 2», «Захист і звʼязок»</td><td><code>89332458</code></td></tr>
+<tr><td>Шеврон підсумків зсував колонки до 94 px</td><td><code>89332458</code></td></tr>
+<tr><td>«Менше» третім у рядку роздувало колонку</td><td><code>89332458</code></td></tr>
+<tr><td>Відкрита вкладка в режимі на 768–789 px обрізалась на 19 px</td><td><code>773a860c</code></td></tr>
+<tr class="ph"><td colspan="2">Фаза 4 <span>на <code>773a860c</code> · пари лише там, де влазить уся таблиця</span></td></tr>
+<tr><td>У режимі пар слова ставали кожне на свій рядок: «Дедлайн 3» і «Дедлайн 4» гірші за старий код</td><td><code>e447e095</code></td></tr>
+<tr><td>Chromium: після <kbd class="s">F</kbd> лінія під підсумками неоднакової товщини («Лаба 1», «Усе»)</td><td><span class="was">лишено, та сама причина, що зниклі лінії</span></td></tr>
+<tr><td>Від «+N» колонка «Стан» вужчає на 6,5 px</td><td><span class="was">лишено</span></td></tr>
+<tr class="ph"><td colspan="2">Фаза 5, коротка <span>на <code>e447e095</code> · повтор на «Дедлайн 3» і «Дедлайн 4»: знову кращі за старий код, перший студент на 556 px проти 570</span></td></tr>
+</tbody></table>
+<h3 style="margin-top:18px">Що підтвердили фази 4 і 5</h3>
+<ul>
+<li>Вікна 1100–1700 px, обидва рушії: ніде нема «пари є, а таблиця стиснута»; у фазі 5 — те саме.</li>
+<li>Переходи між видами: кадрів із «не тим» станом — 0.</li>
+<li>Згортання підсумків зсуває колонки на 0,00 px; редактор лаби колонок не рухає.</li>
+<li>З класичними смугами прокрутки, як із мишкою, горизонтальної смуги нема.</li>
+<li>WebKit: «ResizeObserver loop» — нуль.</li>
+</ul>
+<h3 style="margin-top:18px">Чого не перевірено</h3>
+<ul>
+<li>Сам застосунок Search і системний Safari: перевірено рушій WebKit у Playwright.</li>
+<li>Справжня українська розкладка (події клавіш були синтетичні) і справжній телефон (лише вікно 390 px).</li>
+<li>Сайт ods у браузері: компоненти спільні, збірка проходить.</li>
+<li>Власні поля з довгим текстом, як-от «Нотатка»: у копії бази вони порожні, перенос перевірено на вигаданих рядках.</li>
+<li>Закріплені вкладки у WebKit; темна тема на пізніших комітах — дивились лише на <code>13648f72</code>.</li>
+<li>Усі 22 види заміряно лише в Chromium, у WebKit — вибірково; класичні смуги прокрутки — лише Chromium, емуляцією.</li>
+<li>Дерево видів T514, що піде зі звичайним push: це робота сусідньої сесії, її перевіряє вона.</li>
+<li>Смоуки бекенда не ганяла: бекенд не мінявся.</li>
+</ul>
+<h3 style="margin-top:18px">Свідомо лишено</h3>
+<ul>
+<li><b>Звичайна сторінка лишилась повною</b>: сім смуг над таблицею, назва виду і на вкладці, і заголовком. Прибирати щось чи ні — <a href="#q6">вибір 6</a>.</li>
+<li><b>Ширину «Студента» мишкою не тягнути.</b> Зроблено перемикач «Коротко», який ти сам назвав другим варіантом; тягнути межу — окрема робота (S), за словом.</li>
+<li><b>Довге значення переноситься й тоді, коли вид влазить</b>: стеля 11rem не мінялась. Рядок із ним — 46 або 63 px замість 41, по кілька клітинок на вид.</li>
+<li><b>Бракує хоч 20 px ширини — переносяться всі «пружні» колонки разом</b>: браузер ділить нестачу на всіх. Переноси чи прокрутка — <a href="#q1">вибір 1</a>.</li>
+<li><b>Chromium: після відкриття панелі видів зникає частина ліній під «Студентом»</b>, 5 з 8. Причина відома: Chromium не перемальовує прилиплу клітинку, зсунуту на частку пікселя; так було й до T510. Перезавантаження чи закриття панелі повертає, у WebKit лінії на місці. Готова правка лежить у <code>.dev/.drafts/T510/grid3-lines.diff</code>, не внесена.</li>
+<li><b>Chromium: після <kbd class="s">F</kbd> лінія під підсумками неоднакової товщини</b> («Лаба 1», «Усе»). Причина та сама, перезавантаження лікує.</li>
+<li><b>Від «+N» колонка може стати вужчою на кілька пікселів</b>: у «Усе» — «Стан» на 6,5 px. «Менше» повертає все точно.</li>
+<li><b>Вузьке вікно, 576 px і телефон</b>: після зміни сортування рамка зсувається на 31 px — довший чип переносить рядок налаштувань.</li>
+<li><b>З відкритою панеллю видів сторінка гортається по вертикалі</b>: на звичайній на 106 px, так було й до змін; у режимі — на 60 px.</li>
+</ul>
+
+<h2 id="next">Що далі</h2>
+<section class="bc">
+<h3>Деплой — зі свого термінала</h3>
+<p class="lead">Push = деплой: сервер сам забирає гілку за одну-дві хвилини. Моя частина — лише фронт: API не міняла, міграцій нема. На сервері python зараз T510 до <code>edff40c8</code>, з першою, невдалою версією пар: у «Дедлайн 1», «Дедлайн 2» і «Захист і звʼязок» там видно на студента менше.</p>
+<table class="stack"><thead><tr><th>Шлях</th><th>Що несе</th></tr></thead><tbody>
+<tr><td>python, лише мої виправлення</td><td>Чотири коміти фронту: <code>7081189d</code> <code>341f28f6</code> <code>89332458</code> <code>773a860c</code>, API не перезапускається. Саме <code>773a860c</code> пройшов повне четверте коло QA. Без <code>e447e095</code>: у «Дедлайн 3» і «Дедлайн 4» перший студент на 573 px, було 570</td></tr>
+<tr><td>python, усе разом</td><td>Ще <code>e447e095</code> і робота сусідніх сесій, якої я не перевіряла: види кінця семестру T513 (бекенд, з перезапуском API) і дерево видів T514. Чекати слова тих сесій</td></tr>
+<tr><td>ods</td><td>Увесь T510, T514 і бекенд T512 у спільному ядрі. У браузері сайт ods я не дивилась — лише збірка</td></tr>
+</tbody></table>
+<pre><i># python, лише мої виправлення</i>
+git push origin 773a860c:main
+
+<i># python, усе разом</i>
+python3 .dev/.drafts/T482/deploy.py push python        <i># показує, що піде</i>
+python3 .dev/.drafts/T482/deploy.py push python --go   <i># push main → сайт python</i>
+
+<i># ods</i>
+bin/backup ods
+python3 .dev/.drafts/T482/deploy.py push ods --go      <i># push main:ods → сайт ods</i></pre>
+<p class="note" style="margin:10px 0 0">Якщо push «висить» — це <code>less</code> хука, натисни <kbd class="s">Q</kbd>. Повну репетицію деплою цього разу не ганяла; збірка обох сайтів зелена.</p>
+</section>
+<section class="bc">
+<h3>Глянути на дев-сайті</h3>
+<p class="lead"><a href="http://localhost:5030/table">localhost:5030/table</a> — натисни <kbd class="s">F</kbd>, тоді <kbd class="s">V</kbd>.</p>
+</section>
+<p class="note" style="margin-top:14px">За словом: точка переносу в пошті після «@» (XS) · панель видів не вища за вікно (S) · лінії під «Студентом» у Chromium: внести готову правку й перевірити (XS–S) · тягнути ширину «Студента» (S) · скоротити слова заголовків і підрядків «Перевірок» (XS, вибір 4).</p>
+
+<h2 id="pick">Твої вибори</h2>
+<p class="sub">Шість питань із T511. Критичного нема: мовчання = «a» — так зроблено зараз, і це я раджу. Кожен варіант перемикається за кілька хвилин, дані не зачеплено. Відповідь — у чат («1c, 4b») або в тікет.</p>
+
+<section class="bc q" id="q1"><h3><span class="no k">1</span>Вид не влазить у вікно: переноси чи прокрутка</h3>
+<p>Ціна переносів: щойно бракує хоч 20 px, рядки вищають усі разом, ≈ 41 → 53 px.</p>
+<ul class="opt"><li class="a" data-o="a"><em>зараз · раджу</em>Спершу переноси, прокрутка — на решту. Нічого не обрізано, вбік крутити менше</li><li data-o="b">Без переносів: рядки завжди низькі, зайве — у прокрутку з прилиплим «Студентом»</li><li data-o="c">Перемикач «щільно / в один рядок» біля «тестові», памʼятає браузер</li></ul></section>
+
+<section class="bc q" id="q2"><h3><span class="no k">2</span>Рядок підсумків під заголовками</h3>
+<p>Поки вид влазить, чипи стоять по два в рядок; не влазить — один під одним, і рядок вищий. Шеврон біля лічильника згортає його до одного рядка, браузер памʼятає.</p>
+<ul class="opt"><li class="a" data-o="a"><em>зараз · раджу</em>Розгорнутий, доки сам не згорнеш</li><li data-o="b">Згорнутий, доки сам не розгорнеш</li><li data-o="c">У режимі «лише таблиця» згорнутий сам, на звичайній сторінці — розгорнутий</li></ul></section>
+
+<section class="bc q" id="q3"><h3><span class="no k">3</span>«Коротко: прізвище й ініціал» — де памʼятати</h3>
+<ul class="opt"><li class="a" data-o="a"><em>зараз · раджу</em>У браузері, однаково для всіх видів</li><li data-o="b">У кожному виді окремо, зберігається разом із ним</li></ul></section>
+
+<section class="bc q" id="q4"><h3><span class="no k">4</span>Слова, яких я не скорочувала</h3>
+<ul class="opt v"><li class="a" data-o="a"><em>зараз · раджу</em>Нічого не скорочувати</li><li data-o="b">Заголовки, мінус ≈ 20 px на колонку, повна назва під мишкою:<br><span class="chg"><s>Подовження</s>→<b>Подовж.</b></span><br><span class="chg"><s>Обовʼязкові</s>→<b>Обовʼязк.</b></span></li><li data-o="c">Підрядки «Перевірок», мінус ≈ 300 px на вид (оцінка з замірів), у вікні 1512 px влазить без переносів:<br><span class="chg"><s>комітів: 14, за добу до строку 4</s>→<b>комітів: 14</b></span><br><span class="chg"><s>частково 20 · нема 36</s>→<b>🟡20 🔴36</b></span><br><span class="chg"><s>34 з 59, частково 25</s>→<b>34/59 🟡25</b></span><br><span class="chg"><s>станом на 24.12</s>→<b>на 24.12</b></span></li><li data-o="d">І заголовки, і підрядки</li></ul></section>
+
+<section class="bc q" id="q5"><h3><span class="no k">5</span>Смужка «Вибрано N»</h3>
+<ul class="opt"><li class="a" data-o="a"><em>зараз · раджу</em>Під таблицею, нічого не зсуває</li><li data-o="b">Над таблицею, поверх рядка налаштувань, теж без зсуву</li></ul></section>
+
+<section class="bc q" id="q6"><h3><span class="no k">6</span>Звичайна сторінка: прибрати ще щось над таблицею?</h3>
+<p>Лишилось сім смуг, разом 302 px. Режим памʼятає браузер: увімкнув <kbd class="s">F</kbd> раз — і «Звід» завжди відкривається без шапки.</p>
+<ul class="opt"><li class="a" data-o="a"><em>зараз · раджу</em>Сторінка повна, щоб прочитати, для чого вид; для роботи — <kbd class="s">F</kbd></li><li data-o="b">Без крихт «Студенти › Звід», меню й так показує, де ти:<br><span class="chg"><s>крихти</s>→<b>−24 px</b></span></li><li data-o="c">Ще й кроки зі збереженням — у рядок вкладок, як у режимі; чипи кроків — лише коли вони є:<br><span class="chg"><s>крихти</s><s>кроки</s>→<b>−59 px</b></span>, рядок-півтора студентів</li></ul></section>
+</div>
+</body>
+</html>

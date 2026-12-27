@@ -527,4 +527,4 @@
 | reports | [T517](reports/.t/T517-C--defense-transcripts.md) | 🔆 | defense-transcripts | Транскрипти відео захистів — наскільки реально: рушії, ціна, проба на справжніх відео | 🟢 ⬜ |
 | reports | [T518](reports/.t/T518-C--video-triage.md) | 🔆 | video-triage | Аналіз відео захистів — сортувати перед переглядом, не оцінювати | 🟢 ⬜ |
 | reports | [T519](reports/.t/T519--videos-get/plan.md) | ⚙️ | videos-get | bin/videos: відео студентів на ноутбук — скачати все, статус, колонки у «Зводі» | 🟢 ⬜ |
-| platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🟢 ⬜ |
+| platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🔴 ⬜ |
