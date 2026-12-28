@@ -4,6 +4,7 @@ from pathlib import Path
 
 import book
 import state
+import textstatus
 
 KINDS = {"demo": "демки", "defense": "захисти", "gold": "золоті"}
 STATES = {"ok": "💾 є", "no": "⚠️ не вийшло", "wait": "⏳ ще не"}
@@ -29,6 +30,7 @@ def status(home: Path, names: bool) -> None:
     print("\nчому ні: " + (" · ".join(f"{emoji} {text} {whys[w]}" for w, (text, emoji) in state.WHY.items() if whys[w]) or "усе є"))
     files = state.files(rows)
     print(f"останні версії: файлів {len(files)} · {sum(x['dur'] for x in files) / 3600:.1f} год · {sum(x['size'] for x in files) / 2 ** 30:.1f} ГБ, повтори — раз")
+    textstatus.table(home)
     if names:
         print()
         who(rows)

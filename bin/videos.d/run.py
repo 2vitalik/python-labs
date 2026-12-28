@@ -15,12 +15,17 @@ def path(said: str) -> Path:
 
 def main():
     p = argparse.ArgumentParser(prog="bin/videos")
-    p.add_argument("what", choices=("sync", "links", "get", "take", "status", "push"))
+    p.add_argument("what", choices=("sync", "links", "get", "take", "status", "text", "packet", "push"))
     p.add_argument("names", nargs="*")  # get — nicks; take — the file, the nick, the slot, the version
     p.add_argument("--home", type=path, default=ROOT / "data" / "videos")
     p.add_argument("--who", action="store_true")
     p.add_argument("--to", default="", choices=("dev", "prod"))
     p.add_argument("--dry", action="store_true")
+    p.add_argument("--steps", default="")  # text
+    p.add_argument("--limit", type=int, default=0)
+    p.add_argument("--redo", action="store_true")
+    p.add_argument("--out", type=path)  # packet
+    p.add_argument("--take", action="store_true")
     a = p.parse_args()
     if a.what == "sync":
         import sync
@@ -39,6 +44,18 @@ def main():
     elif a.what == "status":
         import status
         status.status(a.home, a.who)
+    elif a.what == "text":
+        import text
+        try:
+            text.text(a.home, a.names, [s for s in a.steps.split(",") if s] or list(text.STEPS), a.limit, a.redo)
+        except KeyboardInterrupt:
+            sys.exit("\nперервано — повторний запуск почне з цього відео")
+    elif a.what == "packet":
+        import packet
+        if a.take:
+            packet.take(a.home, [path(f) for f in a.names])
+        else:
+            packet.packets(a.home, a.names, a.out or sys.exit("куди скласти? --out <тека>"), a.limit, a.redo)
     else:
         if not a.dry and not a.to:  # a write names its site aloud
             sys.exit("куди писати? --to dev | prod — або --dry, щоб лише глянути")

@@ -11,7 +11,7 @@ YT = ["uv", "tool", "run", "--from", "yt-dlp[default]", "yt-dlp", "--no-warnings
 ENV = {k: v for k, v in os.environ.items() if k not in ("UV_PROJECT_ENVIRONMENT", "VIRTUAL_ENV")}  # a tool lives outside the project's venv
 PICK = ["-S", "res:1080,vcodec:h264,acodec:aac", "-f", "bv*+ba/b", "--merge-output-format", "mp4", "--no-playlist"]
 SUBS = ["--write-auto-subs", "--sub-langs", "uk.*,ru.*,en.*", "--sub-format", "json3", "--skip-download"]  # gone with the video
-SIDE = (".json3", ".part", ".ytdl", ".zip")
+SIDE = (".json3", ".part", ".ytdl", ".zip", ".json", ".jsonl", ".txt", ".md")  # beside a video, not one
 MOVIES = (".mp4", ".mov", ".mkv", ".webm", ".avi", ".m4v")
 
 
