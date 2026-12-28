@@ -1,10 +1,12 @@
 import { answers, dayMonth, fullDate, hasValue, numberOf, option, optionLabel, picks, view } from './table.js'
+import { paint } from './tablePaint.js'
 
 // a cell of /table as it is drawn (T470 §4–§5): a composite one — its parts (look); an own one says who set it and when; the
-// rest — view() as it is
+// rest — view() as it is; a number whose value has a meaning — in its colour (tablePaint.js)
 export function cell(col, row) {
   if (col.parts) return look(col, row)
   const out = view(col, row)
+  if (col.type === 'number') out.paint = paint(col, col.get(row))
   if (!col.own) return out
   const st = col.stamp(row)
   if (col.type === 'bool') return check(col, row, out, st)
@@ -37,8 +39,8 @@ export function flip(col, row) {
 }
 
 // a composite cell (§4, K8 «a»): a part is a column or a function of the row. The first of `main` with a value — big; under it
-// `sub` (a date — a chip) and «+N» of `late`; `tone` — the strip at the left; `mark` and `link` — small in the top right corner;
-// the hover — the column's title, then a line «назва: значення» per part that has one
+// `sub` (a date — a chip) and «+N» of `late`, below zero — «−N» beside the big one (`drop`); `tone` — the strip at the left;
+// `mark` and `link` — small in the top right corner; the hover — the column's title, then «назва: значення» per part that has one
 const valueOf = (p, row) => (typeof p === 'function' ? p(row) : p?.get(row))
 function said(p, row) {
   if (typeof p === 'function') return { text: String(p(row)), link: String(p(row)) }
@@ -49,7 +51,7 @@ function told(c, row) {
   const v = c.get(row)
   return picks(c) ? answers(v).map((id) => optionLabel(option(c, id))).join(', ') : c.type === 'date' ? fullDate(v) : c.type === 'bool' ? 'так' : String(v)
 }
-const plus = (n) => `+${n < 10 ? Math.round(n * 10) / 10 : Math.round(n)}`  // a small sign: tenths only under ten (+0.4, +328)
+const small = (n) => (n < 10 ? Math.round(n * 10) / 10 : Math.round(n))  // a small sign: tenths only under ten (+0.4, +328)
 function look(col, row) {
   const p = col.parts
   const has = (x) => !!x && hasValue(valueOf(x, row))
@@ -59,8 +61,10 @@ function look(col, row) {
   const tone = typeof p.tone === 'function' ? p.tone(row) : has(p.tone) ? option(p.tone, answers(valueOf(p.tone, row))[0]).color : ''
   const link = has(p.link) ? said(p.link, row).link || String(valueOf(p.link, row)) : ''
   const parts = [...new Set([...(p.main || []), p.sub, p.late, p.tone, p.mark, p.link])].filter((x) => typeof x === 'object' && has(x))
-  return { look: true, text: main ? said(main, row).text : '·', cls: main ? 'some' : 'none', num: main?.type === 'number',
-    sub: sub && !sub.at ? sub.text : '', subAt: sub?.at || '', late: late > 0 ? plus(late) : '', tone: tone || '',
+  const num = main?.type === 'number'
+  return { look: true, text: main ? said(main, row).text : '·', cls: main ? 'some' : 'none', num, paint: num ? paint(main, valueOf(main, row)) : '',
+    sub: sub && !sub.at ? sub.text : '', subAt: sub?.at || '', late: late > 0 ? `+${small(late)}` : '', drop: late < 0 ? `−${small(-late)}` : '',
+    tone: tone || '',
     mark: has(p.mark) ? said(p.mark, row).text : '', link, linkIcon: p.link?.icon || '🔗',
     title: [col.title, ...parts.map((c) => `${c.name}: ${told(c, row)}`)].join('\n') }
 }

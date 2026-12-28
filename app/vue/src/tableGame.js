@@ -58,11 +58,11 @@ export const GAME_COLS = [
     'Оцінка, до якої ведуть монетки: усе заявлене, із запитами, за шкалою «Балів» — як «оцінка зараз» у «Моїй грі»; у межах, які відкриває '
     + 'шлях захисту: без захисту — до 69, записом — до 79, онлайн чи наживо — до 100. Монетки ведуть вище — число без стелі сіре, а стеля, тобто діюча оцінка, — жирним під ним. '
     + 'Під числом — за вже зарахованим, коли щось зараховано; менше 60 — ще не оцінка, без монеток — порожньо',
-    { fam: 'coins', sum: false, show: (v, s) => est(s).bare, moot: (s) => est(s).over, sub: (s) => est(s).sub, hint: (s) => est(s).hint }),
+    { fam: 'coins', sum: false, paint: 'grade', show: (v, s) => est(s).bare, moot: (s) => est(s).over, sub: (s) => est(s).sub, hint: (s) => est(s).hint }),
   // the grade after a defense (T441): the teacher's newest word — final or not, sent or not, the student's answer
   C('grade', 'number', 'Оцінка після захисту', '🎖 Оцінка', (s) => s.grade?.value ?? undefined, 'Оцінка викладача після захисту; під числом: '
     + '🔒 остаточна чи ⏫ може зрости; ✉️ надіслано студентові чи ✏️ ще не надіслано (👁 N — студент бачить попередню оцінку N); відповідь студента: '
-    + '🆗 влаштовує, ⬆️ покращує. Клік — сторінка захисту', { fam: 'grade', src: 'hand', sum: false,
+    + '🆗 влаштовує, ⬆️ покращує. Клік — сторінка захисту', { fam: 'grade', src: 'hand', sum: false, paint: 'grade',
     link: (s) => s.grade && `/defenses/${s.grade.defense}`,
     sub: (s) => s.grade && signs(s.grade).map(([sign]) => sign).join(' '), hint: (s) => s.grade && signs(s.grade).map((x) => x.join(' ')).join('\n') }),
 ]

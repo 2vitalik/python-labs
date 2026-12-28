@@ -27,7 +27,7 @@ export const SLOTS = [
   { k: 'main', word: 'велике значення', hint: 'Головне в клітинці. За цією колонкою складена сортується, фільтрується й рахує підсумок' },
   { k: 'or', word: 'якщо порожнє', hint: 'Що стане великим, коли в першій колонці порожньо' },
   { k: 'sub', word: 'під ним', hint: 'Дрібний рядок під великим значенням: дата чи текст' },
-  { k: 'late', word: '«+N» поруч', hint: 'Число біля нижнього рядка, коли воно більше за нуль: «+3»', fits: (c) => c.type === 'number' },
+  { k: 'late', word: '«+N» поруч', hint: 'Число біля нижнього рядка, коли воно більше за нуль: «+3»; менше за нуль — «−3» біля великого значення', fits: (c) => c.type === 'number' },
   { k: 'tone', word: 'колір', hint: 'Смужка ліворуч — кольору відповіді з цієї колонки', fits: (c) => picks(c) && Object.values(c.options || {}).some((o) => o.color) },
   { k: 'mark', word: 'значок', hint: 'Малий значок у кутку: значення цієї колонки', fits: (c) => picks(c) || c.type === 'bool' },
   { k: 'link', word: 'посилання', hint: '🔗 у кутку — адреса з цієї колонки', fits: (c) => c.type === 'link' || !!c.link },
@@ -53,7 +53,7 @@ export function samples(col, rows, n = 4) {
   const out = []
   for (const row of rows) {
     const v = cell(col, row)
-    const sig = [v.text, v.tone, v.sub || !!v.subAt, v.late, v.mark, !!v.link].join()
+    const sig = [v.text, v.tone, v.sub || !!v.subAt, v.late, v.drop, v.mark, !!v.link].join()
     if (!seen.has(sig) && seen.add(sig)) out.push({ ...v, title: `${row.name || row.nick}\n${v.title}` })
     if (out.length === n) break
   }

@@ -6,6 +6,7 @@ import DateChip from './DateChip.vue'
 import Icon from './Icon.vue'
 import TableCellLook from './TableCellLook.vue'
 import TableEdit from './TableEdit.vue'
+import '../tablePaint.css'
 
 // one cell: the text, a line under it, the hover (tableCell.js); a date reads as a chip (DateChip), a composite cell — as
 // TableCellLook. A lab cell asks the grid for the editor; an editable checkmark flips (flip()), another editable cell opens
@@ -17,6 +18,7 @@ const el = ref()
 const editing = ref(false)
 const v = computed(() => cell(props.col, props.row))
 const parts = computed(() => (v.value.sub && !v.value.look ? subParts(v.value.subStrong ? v.value.subPre : v.value.sub) : []))
+const paint = computed(() => (v.value.moot ? { sub: v.value.paint } : { big: v.value.paint }))  // the colour goes to the number that counts
 const editable = computed(() => !!props.col.edit)
 const pen = computed(() => editable.value && props.col.type === 'link' && !!v.value.link)
 const inner = computed(() => v.value.link && v.value.link.startsWith('/'))
@@ -37,14 +39,14 @@ function save(value) {
 <template>
   <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, moot: v.moot, keep: v.keep, wide: col.wide, long: isLong(v), soft: parts.length > 1 }]" :title="v.title" @click="click">
     <TableCellLook v-if="v.look" :v />
-    <RouterLink v-else-if="inner" :to="v.link" class="lnk" @click.stop>{{ v.text }}</RouterLink>
-    <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop><i v-if="v.logo" class="logo" :class="v.logo" role="img" :aria-label="v.text" /><template v-else>{{ v.text }}</template></a>
+    <RouterLink v-else-if="inner" :to="v.link" class="lnk" :class="paint.big" @click.stop>{{ v.text }}</RouterLink>
+    <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" :class="paint.big" @click.stop><i v-if="v.logo" class="logo" :class="v.logo" role="img" :aria-label="v.text" /><template v-else>{{ v.text }}</template></a>
     <span v-else-if="v.parts" class="t"><span v-for="(p, i) in v.parts" :key="i" :class="p.cls">{{ p.text }}</span></span>
     <DateChip v-else-if="v.at" :at="v.at" :age="v.age" :title="v.title" />
-    <span v-else class="t">{{ v.text }}</span>
+    <span v-else class="t" :class="paint.big">{{ v.text }}</span>
     <template v-if="!v.look">
       <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
-      <small v-else-if="v.sub" class="sub"><template v-for="(p, i) in parts" :key="i">{{ i ? ' ' : '' }}<span>{{ p }}<b v-if="v.subStrong && i === parts.length - 1">{{ v.subStrong }}</b></span></template></small>
+      <small v-else-if="v.sub" class="sub"><template v-for="(p, i) in parts" :key="i">{{ i ? ' ' : '' }}<span>{{ p }}<b v-if="v.subStrong && i === parts.length - 1" :class="paint.sub">{{ v.subStrong }}</b></span></template></small>
     </template>
     <button v-if="pen" type="button" class="pen" title="Змінити посилання" aria-label="Змінити посилання" @click.stop="editing = !editing"><Icon name="pencil" /></button>
     <TableEdit v-if="editing" :col :row :anchor="el" @save="save" @close="editing = false" />

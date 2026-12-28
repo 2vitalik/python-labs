@@ -1,0 +1,12 @@
+/* a number's colour by its meaning (tablePaint.js). !important, as in Bootstrap's text utilities: it wins over a cell's own colour and weight */
+.paint-top { color: var(--bs-success) !important; }
+.paint-good { color: var(--bs-primary) !important; }
+.paint-pass { color: var(--bs-purple) !important; }
+/* maroon: on white the theme's own dark red is all but black in a thin figure */
+.paint-edge, .paint-warn, .paint-bad { color: color-mix(in srgb, var(--bs-danger) 50%, var(--bs-danger-text-emphasis)) !important; }
+.paint-nil { color: var(--bs-tertiary-color) !important; }
+.paint-top, .paint-good, .paint-pass, .paint-edge, .paint-bad { font-weight: 700 !important; }
+[data-bs-theme=dark] .paint-top { color: var(--bs-success-text-emphasis) !important; }
+[data-bs-theme=dark] .paint-good { color: var(--bs-primary-text-emphasis) !important; }
+[data-bs-theme=dark] .paint-pass { color: color-mix(in srgb, var(--bs-purple) 50%, white) !important; }
+[data-bs-theme=dark] :is(.paint-edge, .paint-warn, .paint-bad) { color: var(--bs-danger-text-emphasis) !important; }
