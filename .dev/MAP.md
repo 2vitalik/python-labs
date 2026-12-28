@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T542** · тікетів: 541 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T543** · тікетів: 542 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -549,3 +549,4 @@
 | grading | [T539](grading/.t/T539-Q--final-grade-choices.md) | ❓ | final-grade-choices | Залікова: без тестів, нижче 60, множник 1,1 | 🔴 ⬜ |
 | platform | [T540](platform/.t/T540--student-dossier/plan.md) | ⚙️ | student-dossier | Досьє студента — усе з колонок «Зводу» на одній сторінці — план | 🟢 ⬜ |
 | grading | [T541](grading/.t/T541--deadline-bonus/plan.md) | ⚙️ | deadline-bonus | Дедлайни: бонус замість штрафу — шкала зсунута на користь студента — план | 🟢 ⬜ |
+| grading | [T542](grading/.t/T542-Q--deadline-bonus-choices.md) | ❓ | deadline-bonus-choices | Дедлайни ±1 за строк — вибори | 🟢 ⬜ |
