@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T530** · тікетів: 529 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T531** · тікетів: 530 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -537,3 +537,4 @@
 | grading | [T527](grading/.t/T527--min60-views/plan.md) | ⚙️ | min60-views | Види «Без захисту · 60+» і «мінімум 60», поле «Ціль», команда /min60, клітинки «Орієнтовно», Telegram, бот — план | 🟢 ⬜ |
 | grading | [T528](grading/.t/T528--async-defense-view/plan.md) | ⚙️ | async-defense-view | Папка «Виставляю оцінки»: вид «Асинхронні захисти» — план | 🟢 ⬜ |
 | grading | [T529](grading/.t/T529--defense-text-look/plan.md) | ⚙️ | defense-text-look | Захисти в текстах: що у відео, враження, колонки у «Звід» — план | 🟢 ⬜ |
+| grading | [T530](grading/.t/T530--deadlines-clear/plan.md) | ⚙️ | deadlines-clear | Дедлайни зрозуміло: критерії, пʼять видів у папці «Дедлайни», прохання з Telegram — план | 🟢 ⬜ |
