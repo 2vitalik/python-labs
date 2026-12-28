@@ -1,6 +1,6 @@
 # T530 · Дедлайни зрозуміло — звіт
 
-`2026-12-28` · план — [plan.md](plan.md) · рішення для Vitalik-а — [T531](../T531-Q--deadline-choices.md)
+`2026-12-28` · план — [plan.md](plan.md) · рішення для Vitalik-а — [T531](../T531-Q--deadline-choices.md) · сторінка-огляд — [«Дедлайни #530 рев’ю»](https://claude.ai/artifact/TD9hgZAjYCniSA6ihgPD29) (джерело `review.src.html`, збирання `build_review.py`)
 
 ## Що зроблено
 
