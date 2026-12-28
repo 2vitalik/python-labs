@@ -4,7 +4,7 @@ import { computed } from 'vue'
 import { waysOf } from '../labsGrade.js'
 
 // what the student may still hand in and the grade it gives (T545): a plate each, as tall as its neighbour
-const props = defineProps({ ways: Array, held: null })  // held — a defense has come since the count
+const props = defineProps({ ways: Array })
 const plates = computed(() => waysOf(props.ways))
 </script>
 
@@ -16,7 +16,6 @@ const plates = computed(() => waysOf(props.ways))
       <span class="to"><small>→ {{ w.upto }}</small> <b>{{ w.grade }}</b></span>
     </div>
   </div>
-  <p v-if="held" class="held">Захист уже є — викладач ще перерахує оцінку</p>
 </template>
 
 <style scoped>
@@ -27,7 +26,6 @@ const plates = computed(() => waysOf(props.ways))
 .to { white-space: nowrap; }
 .to small { color: var(--bs-secondary-color); font-size: .95rem; }
 .to b { color: var(--lg-ink); font-size: 2rem; font-variant-numeric: tabular-nums; }
-.held { margin: .4rem 0 0; font-size: .85rem; }
 @media (max-width: 575px) {
   .way { flex: 1 1 100%; flex-direction: row; align-items: center; max-width: none; text-align: start; }
 }

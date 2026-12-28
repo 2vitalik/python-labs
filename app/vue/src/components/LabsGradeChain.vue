@@ -1,12 +1,12 @@
 <script setup>
 import { computed } from 'vue'
 
-import { chainOf, heldOf } from '../labsGrade.js'
+import { chainOf, ruleOf } from '../labsGrade.js'
 
-// what the grade for the labs is made of (T545): coins → the ceiling of the defense → deadlines → the number, left to right
+// what the grade for the labs is made of (T545), step by step to the number, left to right
 const props = defineProps({ g: Object })
 const chain = computed(() => chainOf(props.g))
-const held = computed(() => heldOf(props.g))
+const rule = computed(() => ruleOf(props.g))
 </script>
 
 <template>
@@ -20,7 +20,7 @@ const held = computed(() => heldOf(props.g))
       </span>
     </template>
   </div>
-  <p v-if="held" class="held">{{ held }}</p>
+  <p v-if="rule" class="rule">{{ rule }}</p>
 </template>
 
 <style scoped>
@@ -34,7 +34,7 @@ const held = computed(() => heldOf(props.g))
 .plus b { color: var(--act-met); }
 .minus b { color: var(--act-miss); }
 .zero b { color: var(--bs-secondary-color); font-weight: 500; }
-.held { margin: .35rem 0 0; color: var(--bs-secondary-color); font-size: .8rem; }
+.rule { margin: .35rem 0 0; color: var(--bs-secondary-color); font-size: .8rem; }
 @media (max-width: 575px) {  /* two a row, in line under one another */
   .chip { flex: 0 1 calc(50% - 1.75rem); min-width: 0; padding-inline: .3rem; }
   .arrow { flex: none; width: 1rem; }

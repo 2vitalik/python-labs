@@ -87,13 +87,21 @@ with TestClient(main.app) as c:
     check("a demo without a link is none", c.get(URL).json()["grade"] == 60)
     mongo[DB].videos.update_one({"_id": video}, {"$set": {"versions": [{"link": "https://youtu.be/x", "at": "2026-12-20", "by": "stud@nure.ua"}]}})
     r = c.get(URL)
-    check("the student's own, with the date and the teacher's line", r.json()["grade"] == 73 and r.json()["at"].startswith("2026-12-28") and r.json()["held"] is False
+    check("the student's own, with the date and the teacher's line", r.json()["grade"] == 73 and r.json()["at"].startswith("2026-12-28") and r.json()["held"] == ""
           and r.json()["say"] == "молодець", r.text)
     check("the tests stay with the teacher", "41" not in r.text and "test" not in r.text, r.text)
     login(c, "mate@nure.ua")
     check("a fellow student reads nobody's grade", c.get(URL).status_code == 404)
     login(c, "admin@nure.ua", "admin")
     check("the teacher sees the same", c.get(URL).json() == r.json())
+    tape = mongo[DB].videos.insert_one({"game": game, "slot": "defense1", "versions": [{"link": "https://youtu.be/y", "at": datetime(2026, 12, 28, 12), "by": "stud@nure.ua"}]}).inserted_id
+    check("a defense video after the count is seen", c.get(URL).json()["held"] == "record")
+    put(facts(62, 69, 66, 4, "було 62"))
+    r = c.get(URL).json()
+    check("…with few coins too, where it lifts nothing", (r["held"], r["ways"]) == ("record", []), r)
+    put(facts(76, 79, 80, 4, "було 76"))
+    check("a defense the count knew is no news", c.get(URL).json()["held"] == "")
+    mongo[DB].videos.delete_one({"_id": tape})
 
 mongo.drop_database(DB)
 print(f"{sum(results)}/{len(results)}")

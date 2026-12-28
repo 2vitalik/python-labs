@@ -55,7 +55,7 @@ def card(v: dict, demo: bool = True) -> dict | None:
 
 
 async def of(owner: User) -> dict | None:
-    """…with when it was counted and — `held` — whether a defense has come since."""
+    """…with when it was counted and — `held` — the kind of a defense that has come since (facts_defense.KIND), "" — none."""
     found = await FieldValue.find({"user": owner.email, "field": {"$in": FIELDS}}).to_list()
     game = await Game.find_one(Game.owner == owner.email)
     there = {"$or": [{"versions.0": {"$exists": True}}, {"need": "skip"}]}  # a link, or the teacher let the demo go
@@ -63,5 +63,7 @@ async def of(owner: User) -> dict | None:
     if not (out := card({x.column: x.value for x in found}, bool(demo))):
         return None
     out["at"] = when(max(x.at for x in found if x.field in ("fin-lab", "fin-calc")))
-    out["held"] = bool(out["ways"]) and (await facts_defense.of([owner]))[owner.email]["way"]["fact"]
+    bare = out.get("way") == "demo" and not out["defended"] and not out["word"]
+    way = bare and (await facts_defense.of([owner]))[owner.email]["way"]
+    out["held"] = way["word"] if way and way["fact"] else ""
     return out
