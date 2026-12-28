@@ -71,10 +71,14 @@ function took(e, root, q, seeking, change) {
   }
   return walk(root, el, e.key)
 }
+let held = ''  // the key the panel took last: kept down, it is not typed into the field it has opened
 // a keydown in the panel; `q` — the ref of its search, `seeking` — the list is what the search found, `change(act, id,
-// repeat)` — what to do when the key changes something (viewSideEdit.js)
-export function sideKey(e, q, seeking, change) {
-  if (!took(e, e.currentTarget, q, seeking, change)) return
+// repeat)` — what to do when the key changes something (viewSideEdit.js), `pane` — one is open: it has keys of its own
+export function sideKey(e, q, seeking, change, pane) {
+  if (e.repeat && e.code === held && e.target.matches('input')) return e.preventDefault()
+  held = ''
+  if (pane || !took(e, e.currentTarget, q, seeking, change)) return
+  held = e.code
   e.preventDefault()
   e.stopPropagation()  // Esc here must not let the picked rows of the table go (TableSel.vue)
 }

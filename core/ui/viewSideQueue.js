@@ -2,7 +2,7 @@ import { nextTick } from 'vue'
 
 import { repaths } from './viewMove.js'
 import { rowOf, rowsOf, stand } from './viewSideKeys.js'
-import { load } from './viewStore.js'
+import { load, store } from './viewStore.js'
 import { within } from './viewTree.js'
 
 // the changes of the side panel of views one after another (T514): an order is told to the page at once and replaced by the
@@ -26,16 +26,17 @@ export function sideQueue(root, side, flash) {
     try {
       return await work()
     } catch (e) {
+      side.error = e.message  // at once: the table is read again for seconds
       await load()
-      side.error = e.message
+      store.error = ''  // no network at all: it is told here, not over the page that still has its data
     }
   }
-  // the cursor on `id`, or on the row `i` once there is no such; a row moved in the DOM loses the focus. One that has gone
-  // on from `was` meanwhile stays where it is
+  // the cursor on `id`, or on the row `i` once there is no such — on the last one, if there is no `i` either; a row moved in
+  // the DOM loses the focus. One that has gone on from `was` meanwhile stays where it is
   async function hold(id, was = id, i = -1) {
     await nextTick()
     const at = document.activeElement
-    if (root.value && (!at || at === document.body || at === row(was))) stand(row(id) || rowsOf(root.value)[i])
+    if (root.value && (!at || at === document.body || at === row(was))) stand(row(id) || rowsOf(root.value).slice(0, i + 1).at(-1))
   }
   return {
     row,

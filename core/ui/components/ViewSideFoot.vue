@@ -19,8 +19,10 @@ const side = inject('viewSide')
 </template>
 
 <style scoped>
-.vside-foot { position: sticky; bottom: 0; flex-shrink: 0; padding: .25rem .5rem .25rem .2rem; background: var(--bs-body-bg); }
-.vside-keys { margin: 0; color: var(--bs-secondary-color); font-size: .72rem; }
-.vside:focus-within .idle, .vside:not(:focus-within) .all { display: none; }
+.vside-foot { position: sticky; bottom: 0; flex-shrink: 0; margin-top: auto; padding: .25rem .5rem .25rem .2rem; background: var(--bs-body-bg); }
+/* both lines in one place, as tall as the longer one: a foot that grows as the mouse goes down takes the click of the row over it */
+.vside-keys { display: grid; margin: 0; color: var(--bs-secondary-color); font-size: .72rem; }
+.vside-keys > span { grid-area: 1 / 1; }
+.vside:focus-within .idle, .vside:not(:focus-within) .all { visibility: hidden; }
 @media (hover: none) { .vside-keys { display: none; } }  /* a phone has no keys */
 </style>

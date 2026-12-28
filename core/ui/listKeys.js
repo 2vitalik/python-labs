@@ -7,5 +7,7 @@ export function listKey(e, el = e.currentTarget) {
   const to = { ArrowUp: i - 1, ArrowDown: i + 1, ...(field ? {} : { Home: 0, End: items.findLastIndex((x) => x.matches('button')) }) }[e.key]
   if (to === undefined) return
   e.preventDefault()
-  items[Math.max(0, Math.min(to, items.length - 1))]?.focus({ focusVisible: true })
+  const at = items[Math.max(0, Math.min(to, items.length - 1))]
+  at?.focus({ preventScroll: true, focusVisible: true })
+  at?.scrollIntoView({ block: 'nearest' })  // WebKit's focus scrolls with no regard for scroll-margin
 }

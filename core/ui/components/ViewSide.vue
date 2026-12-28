@@ -32,7 +32,7 @@ const tag = ref('')
 const seeking = computed(() => !!(q.value.trim() || tag.value))
 const found = computed(() => liveViews().filter((v) => hit(v, q.value, tag.value)))
 const all = computed(() => tree(liveViews(), store.data.prefs.folders))
-const keys = (e) => side.pane || sideKey(e, q, seeking.value, side.press)  // a pane has keys of its own
+const keys = (e) => sideKey(e, q, seeking.value, side.press, !!side.pane)
 const unseek = () => { q.value = ''; tag.value = '' }
 // a view lit — just made or copied — is shown where it lies: its folders open, a search that would hide it let go
 watch(() => t.ui.lit, (lit) => {
@@ -44,9 +44,9 @@ watch(() => t.ui.lit, (lit) => {
 </script>
 
 <template>
-  <aside ref="root" class="vside small" aria-label="Усі види" @keydown="keys">
+  <aside ref="root" class="vside small" aria-label="Усі види" :style="side.pane && { minHeight: `${side.pane.tall}px` }" @keydown="keys">
     <ViewSidePane v-if="side.pane" />
-    <div v-show="!side.pane" class="vside-in">
+    <div class="vside-in" :hidden="!!side.pane">  <!-- not v-show: it hides only after the pane has taken the focus — with both on the page it gets scrolled -->
       <label class="vside-q">
         <Icon name="search" />
         <input v-model="q" type="search" class="form-control form-control-sm" placeholder="Знайти вид" aria-label="Знайти вид"

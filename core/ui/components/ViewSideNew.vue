@@ -19,7 +19,7 @@ const leave = () => side.fresh?.text === side.fresh?.start && (side.fresh = null
 </script>
 
 <template>
-  <form v-if="side.fresh" class="vsn-line" @submit.prevent="side.create()">
+  <form v-if="side.fresh" class="vsn-line" :class="{ away: dragging() }" @submit.prevent="side.create()">
     <Icon name="folder" />
     <input ref="field" v-model="side.fresh.text" class="form-control form-control-sm" placeholder="назва папки" aria-label="Назва нової папки"
            title="Вкладена — шляхом: «Шаблони / Лаба 3»&#10;Enter — створити, Esc — скасувати" @keydown.esc.prevent.stop="side.cancel()" @blur="leave">
@@ -28,11 +28,10 @@ const leave = () => side.fresh?.text === side.fresh?.start && (side.fresh = null
 </template>
 
 <style scoped>
-.vsn-line { display: flex; align-items: center; gap: .3rem; width: 100%; height: 1.75rem; margin: -1.75rem 0 0; padding: 0 .3rem; border: 0; border-radius: .3rem;
-            background: none; color: var(--bs-secondary-color); text-align: start; }
-.vsn { position: relative; }  /* over the hidden words it shares the line with */
+.vsn-line { position: relative; display: flex; align-items: center; gap: .3rem; width: 100%; height: 1.75rem; margin: -1.75rem 0 0; padding: 0 .3rem; border: 0; border-radius: .3rem;
+            background: none; color: var(--bs-secondary-color); text-align: start; }  /* relative — over the hidden words it shares the line with */
 .vsn:hover { background: var(--bs-tertiary-bg); color: var(--act-add); }
 .vsn:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: -2px; }
-.vsn.away { visibility: hidden; }
+.vsn-line.away { visibility: hidden; }
 .vsn-line input { min-height: 0; height: 1.6rem; padding: 0 .4rem; }
 </style>

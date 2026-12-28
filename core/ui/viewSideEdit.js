@@ -9,9 +9,10 @@ import { SEP, counts, parentOf, pathOf, paths } from './viewTree.js'
 
 // what the side panel of /table changes in the tree of views (T514): a view or a folder moved by a key, a folder's menu, the
 // choice «куди», a new folder. The parts of the panel share it — inject('viewSide'). `pane` — what stands in place of the
-// tree: { id, slug | path, start, keys, top }, `start` — the form of the folder's menu opened at once, `keys` — by a key,
-// `top` — how far the tree was scrolled; `fresh` — the name of a new folder being typed: { id, text, start }; `n` — how
-// many views each folder holds. An id — `view:<slug>` · `folder:<path>` · '' — is what the cursor stands on
+// tree: { id, slug | path, start, keys, top, tall }, `start` — the form of the folder's menu opened at once, `keys` — by a key,
+// `top` — how far the tree was scrolled, `tall` — the panel's height, kept meanwhile: the page does not move; `fresh` — the
+// name of a new folder being typed: { id, text, start }; `n` — how many views each folder holds. An id — `view:<slug>` ·
+// `folder:<path>` · '' — is what the cursor stands on
 const read = (id) => (id.startsWith('view:') ? { slug: id.slice(5) } : { path: id.slice(7) })
 
 export function sideEdit(t, root) {
@@ -35,7 +36,9 @@ export function sideEdit(t, root) {
     if (clash(folderTree().folders, path, parentOf(holder))) side.error = 'там уже є папка з такою назвою'
     else return `folder:${await outFolder(path)}`
   }
-  const open = (id, start, keys = true) => { side.pane = { ...read(id), id, start, keys, top: tree()?.scrollTop } }
+  function open(id, start, keys = true) {
+    if (root.value) side.pane = { ...read(id), id, start, keys, top: tree().scrollTop, tall: root.value.getBoundingClientRect().height }
+  }
   function type(id = '') {
     const { slug, path } = read(id), at = slug ? viewOf(slug).folder : path
     const start = at ? at + SEP : ''
@@ -57,7 +60,7 @@ export function sideEdit(t, root) {
     await nextTick()
     if (!tree()) return
     tree().scrollTop = top
-    stand(row(id))
+    row(id)?.focus({ preventScroll: true, focusVisible: true })
   }
   // what the pane has chosen: `work` answers with the path the folder now has, '' — it is gone
   function run(work) {
