@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T523** · тікетів: 522 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T524** · тікетів: 523 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -530,3 +530,4 @@
 | platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🔴 ⬜ |
 | github | [T521](github/.t/T521-Q--llm-all-choices.md) | ❓ | llm-all-choices | Вибори після перевірки моделлю всіх решти студентів | 🔴 ⬜ |
 | platform | [T522](platform/.t/T522-Q--side-tree-choices.md) | ❓ | side-tree-choices | Звід: дерево видів у панелі — вибори після V1 | 🟢 ⬜ |
+| github | [T523](github/.t/T523--repos-news-rerun/plan.md) | ⚙️ | repos-news-rerun | Нові репозиторії й заявки 28.12 — хто відкрив доступ, хто дописує, обробка наново — план | 🟢 ⬜ |
