@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T522** · тікетів: 521 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T523** · тікетів: 522 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -522,10 +522,11 @@
 | grading | [T512](grading/.t/T512--async-due-ext/plan.md) | ⚙️ | async-due-ext | Подовження асинхронного захисту студентові — /due a, колонка «Зводу» — план | 🟢 ⬜ |
 | platform | [T513](platform/.t/T513--semester-status/plan.md) | ⚙️ | semester-status | Кінець семестру: статус-опитування у видах, види за статусом, орієнтовна оцінка за монетками — план | 🟢 ⬜ |
 | platform | [T514](platform/.t/T514--side-tree-edit/plan.md) | ⚙️ | side-tree-edit | Звід: дерево видів у лівій панелі — переставити клавішами, меню папки, нова папка — план | 🟢 ⬜ |
-| github | [T515](github/.t/T515--llm-check-all/plan.md) | ⚙️ | llm-check-all | Перевірка моделлю «заявлено ↔ є в коді» — усі решта студентів — план | 🟢 ⬜ |
-| reports | [T516](reports/.t/T516-C--video-download-probe.md) | 🔆 | video-download-probe | Відео студентів на ноутбук — наскільки реально: проба на справжніх посиланнях | 🟢 ⬜ |
+| github | [T515](github/.t/T515--llm-check-all/plan.md) | ⚙️ | llm-check-all | Перевірка моделлю «заявлено ↔ є в коді» — усі решта студентів — план | 🟢 🟩 |
+| reports | [T516](reports/.t/T516-C--video-download-probe.md) | 🔆 | video-download-probe | Відео студентів на ноутбук — наскільки реально: проба на справжніх посиланнях | 🟢 🟩 |
 | reports | [T517](reports/.t/T517-C--defense-transcripts.md) | 🔆 | defense-transcripts | Транскрипти відео захистів — наскільки реально: рушії, ціна, проба на справжніх відео | 🟢 ⬜ |
 | reports | [T518](reports/.t/T518-C--video-triage.md) | 🔆 | video-triage | Аналіз відео захистів — сортувати перед переглядом, не оцінювати | 🟢 ⬜ |
-| reports | [T519](reports/.t/T519--videos-get/plan.md) | ⚙️ | videos-get | bin/videos: відео студентів на ноутбук — скачати все, статус, колонки у «Зводі» | 🟢 ⬜ |
+| reports | [T519](reports/.t/T519--videos-get/plan.md) | ⚙️ | videos-get | bin/videos: відео студентів на ноутбук — скачати все, статус, колонки у «Зводі» | 🟢 🟩 |
 | platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🔴 ⬜ |
-| github | [T521](github/.t/T521-Q--llm-all-choices.md) | ❓ | llm-all-choices | Вибори після перевірки моделлю всіх решти студентів | 🟢 ⬜ |
+| github | [T521](github/.t/T521-Q--llm-all-choices.md) | ❓ | llm-all-choices | Вибори після перевірки моделлю всіх решти студентів | 🔴 ⬜ |
+| platform | [T522](platform/.t/T522-Q--side-tree-choices.md) | ❓ | side-tree-choices | Звід: дерево видів у панелі — вибори після V1 | 🟢 ⬜ |
