@@ -68,7 +68,8 @@ async def of(users: list[User]) -> dict[str, dict]:
     games = {g.owner: g for g in await Game.find({"owner": {"$in": emails}}).to_list()}
     owner = {g.id: g.owner for g in games.values()}
     videos: dict[str, list[Video]] = defaultdict(list)
-    for v in await Video.find({"game": {"$in": list(owner)}, "slot": {"$in": SLOTS}, "versions.0": {"$exists": True}}).to_list():
+    for v in await Video.find({"game": {"$in": list(owner)}, "slot": {"$in": SLOTS}, "versions.0": {"$exists": True},
+                                "status": {"$ne": "returned"}}).to_list():  # the teacher returned it: no defense, as in scan/gate.py
         videos[owner[v.game]].append(v)
     turns = await queued(emails)
     marks = {m.user: m for m in await LabMark.find({"user": {"$in": emails}, "lab": DEFENSE}).to_list()}

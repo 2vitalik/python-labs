@@ -77,6 +77,7 @@ g = student("rec2", plan="async"); video(g, "defense1", 20), video(g, "defense2"
 g = student("tape"); video(g, "defense1", 6); defense("tape", "video", 2)  # the teacher's page of the video: still one defense
 student("two"), defense("two", "online", 9), defense("two", "live", 2)
 g = student("empty_v"); db.videos.insert_one({"game": g, "slot": "defense1", "versions": [], "status": "claimed", "need": "must", "created_at": NOW})
+g = student("back_v"); video(g, "defense1", 3); db.videos.update_one({"game": g, "slot": "defense1"}, {"$set": {"status": "returned"}})
 # how long they talked: two online of 88 and 106 minutes; one whose start nobody clicked and a video are not counted
 student("talk"), defense("talk", "online", 3, mins=106), defense("talk", "online", 9, mins=88)
 defense("talk", "online", 6, started=False), defense("talk", "video", 1, mins=45)
@@ -128,6 +129,7 @@ with TestClient(main.app) as c:
     check("a video and its page — one defense, the newest kind", k("tape") == ("record", 1), rows["tape"]["def"])
     check("two defenses: the newer one's kind, two", k("two") == ("live", 2) and rows["two"]["def"]["at"][:10] == ago(2).date().isoformat())
     check("a video row without a link — none", k("empty_v") == ("none", 0) and w("empty_v") == ("none", False, ""))
+    check("a defense video the teacher returned — none", w("back_v") == ("none", False, ""), w("back_v"))
     d = rows["talk"]["def"]
     check("two talks add up, no start and a video do not", d["time"] == 194 and d["n"] == 4, d)
     check("each talk apart, the oldest first", [t["min"] for t in d["times"]] == [88, 106] and d["times"][0]["at"][:10] == ago(9).date().isoformat()

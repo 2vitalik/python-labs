@@ -90,7 +90,8 @@ async def put_link(slot: str, data: LinkIn, tasks: BackgroundTasks, game: Game =
         changes = await record(doc, {"versions": doc.versions[:-1] + [doc.versions[-1] | {"note": note}]}, actor=user.email)
     elif doc:  # the first link takes the row's note along
         version = {"link": link, "note": note or ("" if doc.versions else doc.note), "at": now, "by": user.email}
-        changes = await record(doc, {"versions": doc.versions + [version], "note": ""}, actor=user.email)
+        again = {"status": "claimed"} if doc.status == "returned" else {}  # a new link after «повернуто» asks the teacher anew
+        changes = await record(doc, {"versions": doc.versions + [version], "note": ""} | again, actor=user.email)
     else:
         doc = Video(game=game.id, slot=slot, versions=[{"link": link, "note": note, "at": now, "by": user.email}])
         await doc.insert()
