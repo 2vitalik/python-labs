@@ -282,6 +282,11 @@ body.has-mic .mic{display:inline-grid}
 .al{font:800 1.02rem var(--fm)}
 /* ---------- T523 ---------- */
 .critb,.whenb{white-space:normal}
+.dc.is-done{border-left:5px solid var(--ok)}.is-done .dst b{color:var(--ok)}
+.grp-h.ok{color:var(--ok)}
+.flow>li.fin .step{background:var(--ok);color:var(--on)}.flow>li.fin strong{color:var(--ok)}
+.wr td:first-child{font-family:var(--fh)}.nums.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.nums.n3{grid-template-columns:minmax(0,1fr)}}
 .vl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
 .vl li{display:grid;grid-template-columns:4.9rem minmax(0,1fr);gap:0 10px;font-size:.95rem;line-height:1.45}
 .vl li>b{font:800 .92rem/1.55 var(--fm)}
@@ -487,7 +492,7 @@ function renderStory(){
  const mark=m=>m.to?`<i class="k${m.k}" style="left:${at(m.h)}%;width:${(at(m.to)-at(m.h)).toFixed(2)}%" data-tip="${esc(m.t)}"></i>`:`<em class="k${m.k}${m.o?" o":""}" style="left:${at(m.h)}%" data-tip="${esc(m.t)}"></em>`;
  let n=0;
  $("#story-b").innerHTML=`<div class="fig"><h3>${rich(T.title)}</h3>${keyUl(T.key)}<div class="day"><div class="ax"><span></span><div class="trk">${T.ticks.map(t=>`<span class="${esc(t.c||"")}" style="left:${at(t.h)}%">${esc(t.t)}</span>`).join("")}${T.copies.map(c=>`<span class="cp" style="left:${at(c.h)}%">${esc(c.t)}</span>`).join("")}</div><span></span></div>${T.rows.map(r=>`<div><b class="id">${rich(r.id)}</b><div class="trk">${cuts}${r.m.map(mark).join("")}</div><p>${rich(r.t)}</p></div>`).join("")}</div>${noteP(T.note)}</div>
-  <h3 style="margin-top:26px">${rich(D.waves.title)}</h3><ol class="flow">${D.waves.steps.map(s=>`<li class="${s.fork?"wide":""} ${esc(s.kind||"")}"><i class="step">${s.kind==="wait"?"⏸":++n}</i><div><b class="t">${rich(s.title)}</b>${s.text?`<small>${rich(s.text)} ${qref(s.q)}</small>`:""}${s.fork?`<div class="fork">${s.fork.map(f=>`<div><b>${rich(f.n)}</b><strong>${rich(f.t)}</strong><span>${rich(f.d)}</span></div>`).join("")}</div>`:""}</div>${s.big?`<strong>${rich(s.big)}${s.unit?`<small>${rich(s.unit)}</small>`:""}</strong>`:""}</li>`).join("")}</ol>`;
+  <h3 style="margin-top:26px">${rich(D.waves.title)}</h3><ol class="flow">${D.waves.steps.map(s=>`<li class="${s.fork?"wide":""} ${esc(s.kind||"")}"><i class="step">${s.kind==="fin"?ic("check"):++n}</i><div><b class="t">${rich(s.title)}</b>${s.text?`<small>${rich(s.text)} ${qref(s.q)}</small>`:""}${s.fork?`<div class="fork">${s.fork.map(f=>`<div><b>${rich(f.n)}</b><strong>${rich(f.t)}</strong><span>${rich(f.d)}</span></div>`).join("")}</div>`:""}</div>${s.big?`<strong>${rich(s.big)}${s.unit?`<small>${rich(s.unit)}</small>`:""}</strong>`:""}</li>`).join("")}</ol>`;
 }
 const tone=f=>{const [a,b]=f.split("/").map(Number);return a===0?"n":a===b?"y":"w"};
 const fr=f=>`<span class="${tone(f)}">${esc(f)}</span>`;
@@ -496,8 +501,8 @@ function labTable(rows,cell){
 }
 const repCell=c=>`<td class="${c.hot?"hotc":""}"><div class="fr">${fr(c.v[0])}${c.v[1]?`<i>→</i>${fr(c.v[1])}`:""}</div>${c.d?`<small><b>${rich(c.d)}</b></small>`:""}${c.was?`<small>${rich(c.was)}</small>`:""}${qref(c.q)}</td>`;
 const sayCell=c=>`<td class="say ${esc(c.k)}">${rich(c.t)}${c.s?`<small>${rich(c.s)}</small>`:""}</td>`;
-function staTable(D){
- return `<table class="sta"><thead><tr>${D.head.map(h=>`<th>${rich(h)}</th>`).join("")}</tr></thead><tbody>${D.rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${esc(plain(D.head[i]))}"><span>${x&&x.t?`<span class="chip ${esc(x.k)}" style="white-space:normal">${rich(x.t)}</span>`:rich(x)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+function staTable(D,cls=""){
+ return `<table class="sta ${cls}"><thead><tr>${D.head.map(h=>`<th>${rich(h)}</th>`).join("")}</tr></thead><tbody>${D.rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${esc(plain(D.head[i]))}"><span>${x&&x.t?`<span class="chip ${esc(x.k)}" style="white-space:normal">${rich(x.t)}</span>`:rich(x)}</span></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 function renderCode(){
  const D=K.code;
@@ -521,7 +526,7 @@ function renderFindings(){
 }
 function renderVerified(){
  const v=K.verified;
- $("#verified-b").innerHTML=`<div class="two"><div><p class="grp-h ok">Перевірено</p><div class="fun">${v.done.map(s=>`<div><div class="top"><b>${rich(s.n)}</b><span>${rich(s.t)}</span></div>${s.d?`<small>${rich(s.d)}</small>`:""}${s.out?`<div class="its">${pills(s.out)}</div>`:""}</div>`).join("")}</div></div>
+ $("#verified-b").innerHTML=`<div class="fig okf"><h3>${rich(v.write.title)}</h3>${noteP(v.write.note)}${staTable(v.write,"wr")}<ul class="nums n3">${v.write.nums.map(x=>`<li><b>${rich(x.n)}</b>${rich(x.t)}</li>`).join("")}</ul></div><div class="two"><div><p class="grp-h ok">Перевірено</p><div class="fun">${v.done.map(s=>`<div><div class="top"><b>${rich(s.n)}</b><span>${rich(s.t)}</span></div>${s.d?`<small>${rich(s.d)}</small>`:""}${s.out?`<div class="its">${pills(s.out)}</div>`:""}</div>`).join("")}</div></div>
   <div><p class="grp-h nw">Не перевірено</p><ul>${v.notdone.map(x=>`<li>${item(x)}</li>`).join("")}</ul></div></div>`;
 }
 function renderNext(){
@@ -583,27 +588,32 @@ const UI={free:new Set()};
 const decById=id=>arr(K.decisions).find(d=>d.id===id);
 function dstHtml(d){
  const t=d.type||"pick";
- if(t==="pick"){const o=arr(d.options).find(o=>o.key===C[d.id]);if(o)return `обрано: <b>${esc(o.key)} · ${esc(o.label)}</b>`;const r=arr(d.options).find(o=>o.recommended);return d.critical?"чекає твого слова":`мовчання = «раджу»${r?": "+esc(r.key):""}`}
+ if(t==="pick"){const o=arr(d.options).find(o=>o.key===C[d.id]);if(o)return `обрано: <b>${esc(o.key)} · ${esc(o.label)}</b>`;const r=arr(d.options).find(o=>o.recommended);return d.critical?"чекає твого слова":`діє «${esc(r?.key)}»`}
  return C[noteKey(d)]?"є відповідь":"";
 }
 function optCard(d,o){
  const sel=C[d.id]===o.key;
  return `<button type="button" class="op${sel?" sel":""}" data-act="pick" data-d="${esc(d.id)}" data-k="${esc(o.key)}" aria-pressed="${sel}">${o.svg?`<span class="ov"><svg viewBox="${esc(d.svgBox||"0 0 200 110")}"${d.svgBox?` style="height:${Math.round(d.svgBox.split(" ")[3]*1.27)}px"`:""} class="vsk" role="img"><rect width="200" height="110" class="v-bg"/>${o.svg}</svg></span>`:""}<span class="ol"><span class="okey">${esc(o.key)}</span><b>${rich(o.label)}</b>${o.recommended?'<span class="recb">раджу</span>':""}</span>${o.desc?`<span class="od">${rich(o.desc)}</span>`:""}${o.size?`<span class="osz">${rich(o.size)}</span>`:""}<span class="tick">${ic("check")}</span></button>`;
 }
+function doneCard(d){
+ const o=arr(d.options).find(o=>o.key===d.done.key);
+ return `<article class="dc is-done" id="d-${esc(d.id)}"><header class="dh"><span class="did">${esc(d.id)}</span><h3>${rich(d.title)}</h3><span class="chip ok">${ic("check")} ${esc(d.done.when)}</span><span class="dst">обрано: <b>${esc(o.key)} · ${esc(o.label)}</b></span></header><p class="why">${rich(d.why)}</p></article>`;
+}
 function decCard(d){
+ if(d.done)return doneCard(d);
  const id=esc(d.id),t=d.type||"pick",isText=t==="text",nk=esc(noteKey(d)),open=isText||UI.free.has(d.id)||!!C[noteKey(d)];
  const body=t==="pick"?`<div class="opts">${arr(d.options).map(o=>optCard(d,o)).join("")}</div>`:"";
  const ph=typeof d.free==="string"?d.free:isText?"текстом або голосом":"як ти це бачиш — текстом або голосом";
  const free=d.free===false&&!isText?"":(isText?"":`<button type="button" class="lnk" data-act="free" data-d="${id}">${ic("pen")} сказати своїми словами</button>`)+`<div class="free" data-free="${id}" ${open?"":"hidden"}><div class="fw"><textarea rows="${isText?4:3}" data-note="${nk}" data-dec="${id}" placeholder="${esc(ph)}"></textarea><button type="button" class="mic" data-mic="${nk}" title="надиктувати">${ic("mic")}</button></div><p class="partial" data-partial="${nk}"></p></div>`;
  const badge=d.when||d.count?`<span class="${d.critical?"critb":"whenb"}">${esc(d.when||d.count)}</span>`:"";
- return `<article class="dc${d.critical||d.when?" is-crit":""}" id="d-${id}"><header class="dh"><span class="did">${id}</span><h3>${rich(d.title)}</h3>${badge}<span class="dst" data-dst="${id}">${dstHtml(d)}</span></header>${d.why?`<p class="why">${rich(d.why)}</p>`:""}${d.after?`<p class="why">${rich(d.after)}</p>`:""}${body}${free}</article>`;
+ return `<article class="dc${d.when?" is-crit":""}" id="d-${id}"><header class="dh"><span class="did">${id}</span><h3>${rich(d.title)}</h3>${badge}<span class="dst" data-dst="${id}">${dstHtml(d)}</span></header>${d.why?`<p class="why">${rich(d.why)}</p>`:""}${d.after?`<p class="why">${rich(d.after)}</p>`:""}${body}${free}</article>`;
 }
 function renderDecisions(){
  const D=arr(K.decisions);if(!D.length)return hideSec("decide");
- const crit=D.filter(d=>d.critical),mid=D.filter(d=>!d.critical&&d.when),rest=D.filter(d=>!d.critical&&!d.when);
- $("#dec").innerHTML=(crit.length?`<p class="grp-h crit">${esc(arr(K.meta?.groups)[0]||"Вирішити до запуску")} <span>${esc(K.meta?.critNote||"")}</span></p>${crit.map(decCard).join("")}`:"")
-  +(mid.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[1]||"Вирішити пізніше")} <span>мовчання = «раджу»</span></p>${mid.map(decCard).join("")}`:"")
-  +(rest.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[2]||"Можна пролистати")} <span>мовчання = «раджу»</span></p>${rest.map(decCard).join("")}`:"")
+ const fin=D.filter(d=>d.done),mid=D.filter(d=>!d.done&&d.when),rest=D.filter(d=>!d.done&&!d.when);
+ $("#dec").innerHTML=(fin.length?`<p class="grp-h ok">${esc(K.meta.groups[0])}</p>${fin.map(decCard).join("")}`:"")
+  +(mid.length?`<p class="grp-h crit">${esc(K.meta.groups[1])} <span>${esc(K.meta.actNote)}</span></p>${mid.map(decCard).join("")}`:"")
+  +(rest.length?`<p class="grp-h">${esc(K.meta.groups[2])} <span>${esc(K.meta.actNote)}</span></p>${rest.map(decCard).join("")}`:"")
   +`<div class="ans"><button type="button" class="btn copy" data-act="copyans">${copyIcons()} Скопіювати мої відповіді</button><span class="quiet">запасний шлях — вставити в чат</span><div class="cpfb" hidden></div></div>`;
  $$("[data-note]").forEach(t=>{t.value=C[t.dataset.note]||""});
 }
@@ -614,7 +624,7 @@ function pick(id,k){
  updDst(id);changed();
 }
 function answersText(){
- const D=arr(K.decisions),parts=[],notes=[];
+ const D=arr(K.decisions).filter(d=>!d.done),parts=[],notes=[];
  for(const d of D){
   const t=d.type||"pick";
   if(t==="pick"&&C[d.id])parts.push(`${d.id}: ${C[d.id]}`);
@@ -623,7 +633,7 @@ function answersText(){
  const open=D.filter(d=>(d.type||"pick")==="pick"&&!C[d.id]),silent=open.filter(d=>!d.critical).map(d=>d.id),wait=open.filter(d=>d.critical).map(d=>d.id);
  let s=(K.meta?.ticket?K.meta.ticket+" · ":"")+"мої відповіді: "+(parts.join("; ")||"нічого не обрано");
  if(wait.length)s+=`; ще без слова: ${wait.join(", ")}`;
- if(silent.length)s+=`; мовчання = «раджу»: ${silent.join(", ")}`;
+ if(silent.length)s+=`; діє «a»: ${silent.join(", ")}`;
  if(notes.length)s+="\nнотатки:\n"+notes.join("\n");
  return s;
 }
