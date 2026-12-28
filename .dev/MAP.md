@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T538** · тікетів: 537 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T540** · тікетів: 539 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -545,3 +545,5 @@
 | platform | [T535](platform/.t/T535--free-text-cells/plan.md) | ⚙️ | free-text-cells | Довільний текст у клітинці — «нотатка»: знак і дата окремо, текст дрібно; поле редагування росте — план | 🟢 ⬜ |
 | grading | [T536](grading/.t/T536-Q--deadline-grace-3-days.md) | ❓ | deadline-grace-3-days | Дедлайни: пробачати запізнення до 3 днів — числа й рішення | 🔴 ⬜ |
 | platform | [T537](platform/.t/T537--server-data-to-dev/plan.md) | ⚙️ | server-data-to-dev | Дані сервера — в дев-базу: долити справжній стан студентів, нічого не видаляючи — план | 🟢 ⬜ |
+| grading | [T538](grading/.t/T538--final-grade/plan.md) | ⚙️ | final-grade | Залікова: тести лектора, фінальна за лаби, середнє — план | 🟢 ⬜ |
+| grading | [T539](grading/.t/T539-Q--final-grade-choices.md) | ❓ | final-grade-choices | Залікова: без тестів, нижче 60, множник 1,1 | 🔴 ⬜ |

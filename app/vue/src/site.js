@@ -2,6 +2,7 @@ import { CHECK_COLS } from './checkCols.js'
 import EmojiPanel from './components/EmojiPanel.vue'
 import StudentCards from './components/StudentCards.vue'
 import { FACT_COLS } from './tableFacts.js'
+import { FINAL_COLS } from './tableFinal.js'
 import { GAME_COLS } from './tableGame.js'
 
 // what this site is; the platform (core/ui) takes it through start() in main.js
@@ -58,7 +59,7 @@ export default {
   },
   table: {  // /table, the site's own columns (T240, T470): the game, the defense and the chat (T459), the checks (T456)
     emojiPanel: EmojiPanel,
-    cols: [...GAME_COLS, ...FACT_COLS, ...CHECK_COLS],
+    cols: [...GAME_COLS, ...FINAL_COLS, ...FACT_COLS, ...CHECK_COLS],
     scopes: [  // the two parts of the stream: their credits fall on different days
       { key: '1-2', text: '1–2', title: 'групи 1–2', last: [1, 2] },
       { key: '3-6', text: '3–6', title: 'групи 3–6', last: [3, 4, 5, 6] },

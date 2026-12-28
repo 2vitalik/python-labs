@@ -8,7 +8,7 @@ const RULES = {
   loss: (n) => (n < 0 ? 'bad' : n === 0 ? 'nil' : ''),
 }
 // the teacher's own fields that a script keeps, by their keys (.dev/.drafts/T530/push.py)
-const OWN = [[/^dl-(grade|bare)/, 'grade'], [/^dl-n(-soft)?$/, 'miss'], [/^dl-delta/, 'loss']]
+const OWN = [[/^dl-(grade|bare)|^fin-/, 'grade'], [/^dl-n(-soft)?$/, 'miss'], [/^dl-delta/, 'loss']]
 const ruleOf = (col) => col.paint || OWN.find(([key]) => key.test(col.field?.key || ''))?.[1]
 
 export function paint(col, value) {
