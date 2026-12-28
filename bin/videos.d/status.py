@@ -34,3 +34,5 @@ def status(home: Path, names: bool) -> None:
     if names:
         print()
         who(rows)
+        print("\nтексти, на які глянути:")
+        textstatus.who(home)

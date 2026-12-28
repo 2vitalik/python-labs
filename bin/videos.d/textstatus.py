@@ -9,6 +9,7 @@ from recordings import ORDER, recordings
 
 KINDS = {"defense": "захисти", "gold": "золоті", "demo": "демки"}
 STATES = {"ok": "📝 є", "listen": "👂 послухати", "mute": "🔇 без звуку", "wait": "⏳ чекає", "err": "⚠️ помилка"}
+SURE = 0.9  # of the language: below it two languages are mixed, or the sound is poor
 SILENCE = -60  # dB: below it there is no sound at all, above — a game's noises and nobody speaking
 
 
@@ -33,6 +34,26 @@ def brief(r: dict) -> str:
     if r["low"]:
         out.append(ranges(r["low"]))
     return " · ".join(out + [f"⚠️ {v}: {e[:80]}" for v, e in r["err"].items()])
+
+
+def why(r: dict) -> str:
+    """What a video is to be looked at for; nothing — its words are all right."""
+    out = []
+    if r["state"] == "mute":
+        out.append(STATES["mute"] + (": цілковита тиша" if r["rms"] < SILENCE else ": звук є, а голосу нема"))
+    if r["state"] == "listen":
+        out.append(f"{STATES['listen']}: " + (ranges(r["low"]) or f"голоси збігаються лише на {max(r['match'].values()):.0%}"))
+    if r["kind"] == "defense" and r["lang"] and r["sure"] < SURE:
+        out.append(f"🗣 мова непевна: {r['lang']} {r['sure']}")
+    return " · ".join(out + [f"⚠️ {v}: {e[:80]}" for v, e in r["err"].items()])
+
+
+def who(home: Path) -> None:
+    book = ledger.load(home)
+    for x in recordings(home):
+        if (r := book.get(x.key)) and (text := why(r)):
+            slots = ", ".join(sorted({f"{f['slot']} v{f['v']}" for f in x.rows}))
+            print(f"{x.rows[0]['group']:10} {x.rows[0]['nick']:30} {slots:34} {clock(r['dur'] or 0):>6}  {text}")
 
 
 def table(home: Path) -> None:

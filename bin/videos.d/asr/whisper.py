@@ -17,7 +17,7 @@ def language(speech: np.ndarray) -> dict:
     model, sums = ModelHolder.get_model(MODEL, mx.float16), dict.fromkeys(OURS, 0.0)
     starts = np.linspace(0, max(0, len(speech) - N_SAMPLES), WINDOWS if len(speech) > WINDOWS * N_SAMPLES else 1).astype(int)
     for s in starts:
-        mel = log_mel_spectrogram(pad_or_trim(speech[s:s + N_SAMPLES]), n_mels=model.dims.n_mels)
+        mel = log_mel_spectrogram(pad_or_trim(mx.array(speech[s:s + N_SAMPLES])), n_mels=model.dims.n_mels)
         probs = model.detect_language(mel.astype(mx.float16))[1]
         for x in OURS:
             sums[x] += float(probs[x]) / len(starts)

@@ -14,13 +14,22 @@
 #   bin/videos push --dry | push --to <ціль> the state → the site's own fields on a student and the view «Відео: скачано»,
 #                                            through its API (.site/.env); --dry reads the site (dev unless named) and prints
 #                                            what would be sent, in numbers; --to prod — on the teacher's word only
+#   bin/videos text [що…] [--steps …]        what is said in every video: is there a voice at all, then YouTube's captions, then
+#                                            Whisper on the laptop, and the minutes where the two part → beside the video, .txt
+#                                            to read; its state — in status, by name — in status --who. <що> — defense, gold,
+#                                            demo, a slot, a group, a nick, youtube, drive, other; a rerun does only what is
+#                                            not there: --limit N — so many at once, --redo — anew; --steps — some of sound,
+#                                            youtube, whisper, and by name only parakeet, openai (needs OPENAI_API_KEY)
+#   bin/videos packet [що…] --out <тека>     the voices side by side, the names in the student's code and the rules — a file
+#                                            per video for a model to make one right text of; packet --take <ключ>.text.md …
+#                                            — that text, checked, back beside the video as .md
 #
 #   sync and links go to the server's site, --to dev — to the dev one; sync writes there: the teacher runs it
 #   --home <тека>                            where it all lies, data/videos unless named: links.jsonl, the register
 #                                            videos.jsonl (only added to) and <група>/<нік>/<слот>-v<N>.mp4
 #
 # Names stay in data/videos/ (git-ignored) and in the terminal.
-case "$1" in -h|--help|"") sed -n '2,21p' "$0" | cut -c3-; exit 0 ;; esac
+case "$1" in -h|--help|"") sed -n '2,30p' "$0" | cut -c3-; exit 0 ;; esac
 here=$(cd "$(dirname "$0")" && pwd)
 export VIDEOS_FROM="$PWD"  # a relative path is said from where the command is called
 cd "$here/../app/api" && exec uv run --frozen python "$here/videos.d/run.py" "$@"
