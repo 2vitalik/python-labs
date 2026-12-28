@@ -11,6 +11,7 @@ import StudentLabs from '../components/StudentLabs.vue'
 import TgPaste from '../components/TgPaste.vue'
 import UserHead from '../components/UserHead.vue'
 import { useForm } from '../form.js'
+import { site } from '../site.js'
 import { studentsCrumbs } from '../students.js'
 import { useTitle } from '../title.js'
 import { lookAs, user } from '../user.js'
@@ -39,10 +40,13 @@ const submit = () => save(async (f) => (student.value = await putStudent(nick, f
 
 <template>
   <div v-if="user?.status === 'admin' && student">
-    <Crumbs :items="studentsCrumbs([`/students/${nick}`, fio()], 'Редагування')">
-      <button v-if="student.status !== 'admin'" class="btn btn-outline-secondary btn-sm ms-auto"
-              :title="student.test ? null : 'Лише перегляд'" @click="lookAs(nick)"><Icon name="eye" /> Очима студента</button>
-      <RouterLink :to="{ path: '/activity', query: { user: nick } }" class="btn btn-outline-secondary btn-sm"><Icon name="chart" /> Активність</RouterLink>
+    <Crumbs :items="studentsCrumbs(fio())">
+      <div class="d-flex flex-wrap gap-2 ms-auto">
+        <RouterLink v-if="site.students.pic" :to="`/students/${nick}`" class="btn btn-outline-primary btn-sm"><Icon :name="site.students.pic" /> {{ site.students.page }}</RouterLink>
+        <button v-if="student.status !== 'admin'" class="btn btn-outline-secondary btn-sm"
+                :title="student.test ? null : 'Лише перегляд'" @click="lookAs(nick)"><Icon name="eye" /> Очима студента</button>
+        <RouterLink :to="{ path: '/activity', query: { user: nick } }" class="btn btn-outline-secondary btn-sm"><Icon name="chart" /> Активність</RouterLink>
+      </div>
     </Crumbs>
     <UserHead :user="student" />
 

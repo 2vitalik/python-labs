@@ -22,6 +22,7 @@ export const site = {
   },
   students: {
     page: '',  // what /students/<nick> shows, the text of links to it — «Гра»
+    pic: '',  // …and its drawing (Icon.vue) on the profile's button to it; none — no such page, the profile is all there is (ods)
     cols: [],  // /students, columns after the name: { title, text: (s) => …, to: (s) => … }
     facets: [],  // /students, filters after «вхід»: { key, text, title, has: (s) => …, keep? — remembered as the view is, table? — false: no checkmark column in /table }
     cards: null,  // /students as a gallery: a component that takes `students`

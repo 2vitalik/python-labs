@@ -46,7 +46,7 @@ export default {
     ],
   },
   students: {
-    page: 'Гра',
+    page: 'Гра', pic: 'gamepad',
     cols: [{ title: 'Гра', text: (s) => s.game.title, to: (s) => `/students/${s.nick}` }],
     facets: [
       { key: 'game', text: '🎮 гра', title: 'Гра створена', about: 'Чи створив студент гру в „Моїй грі“', has: (s) => s.game.id },
