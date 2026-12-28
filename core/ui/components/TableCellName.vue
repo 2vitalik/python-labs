@@ -1,14 +1,16 @@
 <script setup>
 import { vHint } from '../hint.js'
+import { site } from '../site.js'
 import Avatar from './Avatar.vue'
 import Icon from './Icon.vue'
 
 // «Студент» in a row: the avatar picks the row (tableSel.js; Shift — every row from the one clicked before), the name leads
-// to the student's page (python: the game, picked or not); a grey flask — an invented student; the group — a small mark at
-// the name, while rows are not gathered by it.
+// where the site says (`table.student`; python: the dossier), else to the student's page; a grey flask — an invented
+// student; the group — a small mark at the name, while rows are not gathered by it.
 // `short`, `group` — how the name and the group are said here (tableWho.js), '' — the name in full, no mark
 defineProps({ row: { type: Object, required: true }, on: Boolean, short: { type: String, default: '' }, group: { type: String, default: '' } })
 const emit = defineEmits(['pick'])  // pick(shift)
+const to = (nick) => site.table?.student?.(nick) ?? `/students/${nick}`
 </script>
 
 <template>
@@ -16,7 +18,7 @@ const emit = defineEmits(['pick'])  // pick(shift)
           type="button" class="who" :class="{ on }" :aria-pressed="on" @mousedown.shift.prevent @click="emit('pick', $event.shiftKey)">
     <Avatar :user="row" :size="20" /><span class="tick"><Icon name="check" /></span>
   </button>
-  <RouterLink :to="`/students/${row.nick}`" class="nm" :title="short && short !== row.name ? row.name : null">{{ short || row.name || row.nick }}</RouterLink>
+  <RouterLink :to="to(row.nick)" class="nm" :title="short && short !== row.name ? row.name : null">{{ short || row.name || row.nick }}</RouterLink>
   <sup v-if="group" v-hint="`Група ${row.group}`" class="gr">{{ group }}</sup>
   <span v-if="row.test" v-hint="'Тестовий студент'" class="test"><Icon name="flask" /></span>
 </template>

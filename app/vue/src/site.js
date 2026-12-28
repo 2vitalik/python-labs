@@ -18,6 +18,7 @@ export const SECTIONS = [
 ]
 const link = (s) => [s.path, s.nav, null, false, s.pic]
 export const CHANGES = { slug: 'changes', path: '/changes', nav: 'Що змінилось', page: true }  // not in the menu: linked from the home page
+export const dossierTo = (nick) => `/students/${nick}/dossier`
 const LABS = [1, 2, 3, 4, 5].map((n) => ({ slug: `lab${n}`, path: `/labs/${n}`, n }))
 
 export default {
@@ -60,6 +61,7 @@ export default {
   table: {  // /table, the site's own columns (T240, T470): the game, the defense and the chat (T459), the checks (T456)
     emojiPanel: EmojiPanel,
     cols: [...GAME_COLS, ...FINAL_COLS, ...FACT_COLS, ...CHECK_COLS],
+    student: dossierTo,  // where a name of the table leads (T540)
     scopes: [  // the two parts of the stream: their credits fall on different days
       { key: '1-2', text: '1–2', title: 'групи 1–2', last: [1, 2] },
       { key: '3-6', text: '3–6', title: 'групи 3–6', last: [3, 4, 5, 6] },

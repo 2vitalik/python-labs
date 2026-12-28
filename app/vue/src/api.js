@@ -57,7 +57,7 @@ export const judgeRef = (id, data) => request(`/api/refs/${id}/verdict`, 'PUT', 
 // defenses and their remarks (T326): the teacher's pages, then the student's answers
 export const getDefenseVocab = () => request('/api/defenses/vocab')
 export const getDefenseBank = () => request('/api/defenses/bank')  // own phrases and questions of every defense, the most used first (T449)
-export const getDefenses = () => request('/api/defenses')
+export const getDefenses = (nick = '') => request(`/api/defenses${nick ? `?nick=${nick}` : ''}`)  // nick — one student's
 export const postDefense = (data) => request('/api/defenses', 'POST', data)  // { nick, labs, kind, start }: it starts now; start false — planned
 export const getDefense = (id) => request(`/api/defenses/${id}`)
 export const putDefense = (id, data) => request(`/api/defenses/${id}`, 'PUT', data)

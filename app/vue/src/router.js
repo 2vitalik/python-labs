@@ -29,6 +29,7 @@ import Colors2Page from './pages/Colors2Page.vue'
 import ColorsPage from './pages/ColorsPage.vue'
 import DefensePage from './pages/DefensePage.vue'
 import DefensesPage from './pages/DefensesPage.vue'
+import DossierPage from './pages/DossierPage.vue'
 import GameEditPage from './pages/GameEditPage.vue'
 import GameHistoryPage from './pages/GameHistoryPage.vue'
 import GamePage from './pages/GamePage.vue'
@@ -70,6 +71,7 @@ const router = makeRouter([
   { path: '/students/:nick', component: StudentGamePage, meta: { title: 'Студенти', access: 'active', wide: 'game' } },
   { path: '/students/:nick/history', component: GameHistoryPage, meta: { title: 'Історія гри', access: 'active' } },  // the API lets in the owner and the teacher
   { path: '/students/:nick/edit', component: StudentEditPage, meta: { title: 'Студенти', access: 'admin' } },
+  { path: '/students/:nick/dossier', component: DossierPage, meta: { title: 'Досьє', access: 'admin' } },  // all the columns of /table know of a student, on one page (T540)
   { path: '/deadlines', component: DeadlinesPage, meta: { title: 'Дедлайни', access: 'admin', wide: true, filters: true } },  // students × labs: who met which deadline (T235)
   { path: '/table', component: TablePage, meta: { title: 'Звід', access: 'admin', wide: 'table', filters: true } },  // students × anything, in views (T240, T315)
   { path: '/table/views', component: ViewsPage, meta: { title: 'Види', access: 'admin', filters: true } },  // the library of those views: folders, origin, versions

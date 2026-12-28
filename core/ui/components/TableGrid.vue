@@ -1,6 +1,8 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, ref, watch, watchEffect } from 'vue'
+import { useRoute } from 'vue-router'
 
+import { keepOrder } from '../studentFilter.js'
 import { groups } from '../tableOrder.js'
 import { useTable } from '../tableCtx.js'
 import { editRows } from '../tableEdit.js'
@@ -46,6 +48,10 @@ const lines = computed(() => {
   const top = groups(t.rows, t.groupCols)
   return top ? walk(top, 0, []) : t.rows.map((r) => ({ key: r.nick, r }))
 })
+// the rows in the order they are seen, for paging on a student's page; not on the way out, when the address is the next page's
+const route = useRoute()
+const here = route.path
+watchEffect(() => { if (route.path === here && t.rows.length) keepOrder(lines.value.filter((x) => x.r).map((x) => x.r.nick)) })
 const editing = computed(() => !!picked.value && lines.value.some((x) => x.r?.nick === picked.value.nick))  // its row may be filtered out or folded
 const fold = (id) => (folded.value.has(id) ? folded.value.delete(id) : folded.value.add(id))
 const pick = (r, c) => (picked.value = picked.value?.nick === r.nick && picked.value.key === c.key ? null : { nick: r.nick, lab: c.lab, key: c.key })
