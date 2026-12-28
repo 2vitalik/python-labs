@@ -1,0 +1,58 @@
+"""The grade for the labs as its student reads it (T545). The number is the one in the teacher's table — the fields `fin-lab`
+and `fin-calc`, written by the count of T541 — not a second count. Beside it what it is made of: the coins, the ceiling of
+the defense, the deadlines (`dl-*`), only while these facts still give that number. The same formula with another ceiling
+says what a defense would change. The lecturer's tests (`fin-test`) are not read here: a student hears them from the lecturer."""
+import facts_defense
+from core.models.field import FieldValue
+from core.models.history import when
+from core.models.user import User
+from grading import DEFENSE, LABS, TOP
+
+PASS = 60
+CAPS = {way: top for way, (_, top) in DEFENSE.items()}
+MISSED = ("late", "part", "none")  # `dl-sum` of a deadline missed, the teacher's leniency counted in
+FIELDS = ("fin-lab", "fin-calc", "fin-was", "fin-delta", "fin-how", "fin-say", "dl-bare", "dl-cap", "dl-sum")
+
+
+def count(coins: int, cap: int, balance: int) -> int:
+    """The formula of T541: a deadline met is +1, missed −1; a plus lifts the ceiling too, 60 once reached is kept."""
+    got = min(TOP, cap + max(0, balance), coins + balance)
+    return max(got, PASS) if min(cap, coins) >= PASS else got
+
+
+def card(v: dict) -> dict | None:
+    """The fields of a student {column: value} → the block of the page; None — no grade yet."""
+    calc, word = v.get("fin-calc"), v.get("fin-lab")
+    if calc is None and word is None:
+        return None
+    own = word is not None and word != calc  # the teacher's word by hand, over the count
+    out = {"grade": calc if word is None else word, "word": own, "say": v.get("fin-say") or "", "ways": []}
+    if calc is None:
+        return out
+    coins, cap, base = v.get("dl-bare"), v.get("dl-cap"), calc - (v.get("fin-delta") or 0)
+    missed = [n for n in range(1, LABS + 1) if v.get(f"dl-sum.{n}") in MISSED]
+    balance = LABS - 2 * len(missed)
+    defended = str(v.get("fin-was") or "").startswith("захист")  # counted from the teacher's grade, not from the coins
+    planned = v.get("fin-how") == "plan" and word is None  # `fin-calc` is under the ceiling of a defense not held yet
+    known = calc == (min(TOP, base + max(0, balance)) if defended else coins is not None and cap and count(coins, cap, balance))
+    if not known:  # the facts moved on since the count: the number alone — and none that stands on a defense only meant
+        return None if planned else out
+    ways = []
+    if not defended and not own and (planned or cap == CAPS["demo"]):
+        ways = ["async"] + (["online"] if planned and cap == CAPS["online"] else [])
+    if planned:
+        cap = CAPS["demo"]
+        base, out["grade"] = min(cap, coins), count(coins, cap, balance)
+    return out | {"coins": coins, "cap": cap, "way": next((w for w, top in CAPS.items() if top == cap), ""), "defended": defended,
+                  "base": base, "missed": missed, "balance": balance, "count": out["grade"] if planned else calc,
+                  "ways": [{"way": w, "grade": g} for w in ways if (g := count(coins, CAPS[w], balance)) > out["grade"]]}
+
+
+async def of(owner: User) -> dict | None:
+    """…with when it was counted and — `held` — whether a defense has come since."""
+    found = await FieldValue.find({"user": owner.email, "field": {"$in": FIELDS}}).to_list()
+    if not (out := card({x.column: x.value for x in found})):
+        return None
+    out["at"] = when(max(x.at for x in found if x.field in ("fin-lab", "fin-calc")))
+    out["held"] = bool(out["ways"]) and (await facts_defense.of([owner]))[owner.email]["way"]["fact"]
+    return out

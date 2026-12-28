@@ -9,6 +9,7 @@ import { allOf, goldOf, gradeOf, woodOf } from '../grade.js'
 import GameGrade from './GameGrade.vue'
 import GradeBox from './GradeBox.vue'
 import GradeNotice from './GradeNotice.vue'
+import LabsGrade from './LabsGrade.vue'
 import PlanBox from './PlanBox.vue'
 import WalletBox from './WalletBox.vue'
 
@@ -17,7 +18,8 @@ import WalletBox from './WalletBox.vue'
 // owner picks or a defense gives a grade. Under it side by side, each as tall as itself — one under another on a phone: the
 // wallet and the grade the coins give under the plan's ceiling; under both the grade's small print. The grade is the
 // owner's business and the teacher's, shown to whom the API hands the scale (GRADE_SCALE); a fellow student reads none of
-// it, the wallet neither (T409 Q4 «b»). Under them what is described — a tile each — and the slot: the editor's controls
+// it, the wallet neither (T409 Q4 «b»). The grade for the labs, once counted (T545), takes the coins' grade and the small
+// print away: one number on the page. Under them what is described — a tile each — and the slot: the editor's controls
 const props = defineProps({ counts: Object, coins: Object })
 const ed = useEd()
 defineEmits(['go'])  // a tile is the way to its section; «картки» — to everything claimed as a tree
@@ -33,6 +35,9 @@ const graded = computed(() => own.value && vocab.value.grade?.scale?.length > 0)
 const { plan, pick, saving } = usePlan(ed)
 const chosen = computed(() => ed.game?.defense || '')
 const defended = ref(false)  // a grade after a defense came (GameGrade, T441): the plan no longer asks in red
+const asks = computed(() => own.value && !!ed.nick && !ed.sandbox)  // the grades of a student: a request each
+const labs = ref(null)  // null — not known yet: nothing to show and take away
+const guide = computed(() => graded.value && (!asks.value || labs.value === false))
 const mine = computed(() => allOf(props.coins))
 // a base game's sample keeps its wallet — what a classic game is worth; a fellow's game comes with an empty one (T423)
 const wallet = computed(() => own.value || Object.keys(mine.value).length > 0)
@@ -47,14 +52,15 @@ const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, ne
 
 <template>
   <div class="totals">
-    <GameGrade v-if="own && ed.nick && !ed.sandbox" :nick="ed.nick" :mine="ed.editable && !ed.teacher" @graded="(v) => (defended = v)" />
+    <GameGrade v-if="asks" :nick="ed.nick" :mine="ed.editable && !ed.teacher" @graded="(v) => (defended = v)" />
+    <LabsGrade v-if="asks" :nick="ed.nick" @shown="(v) => (labs = v)" />
     <template v-if="wallet">
-      <PlanBox v-if="graded" :coins :plan :chosen :saving :mine="ed.editable && !ed.teacher && !ed.sandbox" :teacher="ed.judge" :defended @pick="pick" />
+      <PlanBox v-if="graded" :coins :plan :chosen :saving :mine="ed.editable && !ed.teacher && !ed.sandbox" :teacher="ed.judge" :defended :counted="!!labs" @pick="pick" />
       <div class="money">
         <WalletBox :coins />
-        <GradeBox v-if="graded" :g :plan :chosen :due :wood="woodOf(mine)" :gold="goldOf(mine)" :defended />
+        <GradeBox v-if="guide" :g :plan :chosen :due :wood="woodOf(mine)" :gold="goldOf(mine)" :defended />
       </div>
-      <GradeNotice v-if="graded" />
+      <GradeNotice v-if="guide" />
     </template>
     <div class="tiles">
       <button v-for="t in tiles" :key="t.k" type="button" class="tile" :title="t.k === 'cards' ? 'усе заявлене — деревом' : 'до секції'" @click="$emit('go', t.k)"><b>{{ t.n }}</b><span>{{ t.word }}</span></button>

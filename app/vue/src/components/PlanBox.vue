@@ -12,7 +12,8 @@ import PlanRules from './PlanRules.vue'
 // game has enough and, on the picked card alone, a red cross when it has not; the same verdict in words is the first line
 // under the cards, the rule in a frame under it. Red all over while the owner has not chosen. The teacher looks at another
 // plan without saving (usePlan); a passed deadline — the number it had, no verdict (T423)
-const props = defineProps({ coins: Object, plan: String, chosen: String, saving: Boolean, mine: Boolean, teacher: Boolean, defended: Boolean })
+const props = defineProps({ coins: Object, plan: String, chosen: String, saving: Boolean, mine: Boolean, teacher: Boolean, defended: Boolean,
+  counted: Boolean })  // the grade for the labs is out (T545): its own rows tell of the deadlines, the rule steps aside
 defineEmits(['pick'])
 const fmt = (n) => String(+(+n).toFixed(1)).replace('.', ',')
 const now = computed(() => +woodOf(allOf(props.coins)).toFixed(1))  // as it is written: never «бракує 0»
@@ -48,13 +49,13 @@ const verdict = computed(() => {
     <p v-if="verdict" class="verdict" :class="verdict.mark"><Icon :name="verdict.mark" class="sign" /><span>{{ verdict.text }}</span></p>
     <RouterLink v-if="mine && chosen === 'online'" to="/defenses" class="signup"><Icon name="calendar" /> Запис на захист: день і черга →</RouterLink>
     <p v-if="teacher" class="status">{{ chosen ? `Студент обрав «${wordOf(chosen)}»` : 'Студент ще не обрав' }}<template v-if="plan && plan !== chosen"> · дивишся «{{ wordOf(plan) }}», не зберігається</template></p>
-    <PlanRules :next />
+    <PlanRules v-if="!counted" :next />
     <p v-for="r in past" :key="r.lab" class="status">Дедлайн {{ r.lab }} минув — тоді було {{ fmt(r.wood || 0) }} ☘️</p>
     <Tip id="plan-how" folded>
       <ul>
         <li>вибір — лише орієнтир: змінити можна будь-коли</li>
         <li>рахуються <b>☘️ на день дедлайну</b>, не вибір</li>
-        <li>приклад: на дедлайн 3 — 50 ☘️ → демка ✓ асинхронний ✓, онлайн — мінус 3</li>
+        <li>приклад: на дедлайн 3 — 50 ☘️ → демка ✓ асинхронний ✓, онлайн — пропущено</li>
         <li>☘️ — заявлене, що підтвердиться перевіркою · <RouterLink to="/score#pace">Бали → Темп</RouterLink></li>
       </ul>
     </Tip>

@@ -70,6 +70,7 @@ export const deleteRemark = (id) => request(`/api/remarks/${id}`, 'DELETE')
 export const getMyRemarks = () => request('/api/my/remarks')
 export const replyRemark = (id, data) => request(`/api/my/remarks/${id}`, 'PUT', data)  // { state, note, link }
 export const getGrade = (nick) => request(`/api/grades/${nick}`)  // the grade after a defense on the game's page (T441); null — none
+export const getLabsGrade = (nick) => request(`/api/grades/${nick}/labs`)  // the grade for the labs and its rows (T545); null — not counted yet
 export const putWish = (id, state) => request(`/api/grades/${id}/wish`, 'PUT', { state })  // take · raise · '' — to a grade that may go up
 // the queue to a defense (T448): days, turns, whose is mine; every call but the start gives the whole queue back
 export const getQueue = () => request('/api/queue')

@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 import defense_grade
 import defense_vocab as V
+import labs_grade
 import options
 from bot import defense_alerts
 from core.deps import active_user
@@ -24,13 +25,24 @@ class WishIn(BaseModel):
     state: str = ""  # "" — the answer taken back
 
 
-@router.get("/{nick}")
-async def get_grade(nick: str, user: User = Depends(active_user)):
-    """The owner and the teacher; null — no grade yet."""
+async def graded(nick: str, user: User = Depends(active_user)) -> User:
+    """Whose grade it is: only the owner and the teacher ask."""
     owner = await User.by_nick(nick)
     if not owner or (owner.email != user.email and not options.is_admin(user)):
         raise HTTPException(404)
+    return owner
+
+
+@router.get("/{nick}")
+async def get_grade(owner: User = Depends(graded), user: User = Depends(active_user)):
+    """null — no grade yet."""
     return await defense_grade.card(owner, options.is_admin(user))
+
+
+@router.get("/{nick}/labs")
+async def get_labs_grade(owner: User = Depends(graded)):
+    """The grade for the labs and what it is made of (T545); null — not counted yet."""
+    return await labs_grade.of(owner)
 
 
 @router.put("/{id}/wish")

@@ -2,13 +2,13 @@
 import Icon from '@core/components/Icon.vue'
 
 // the grade's small print under the wallet and the grade (T423), a line each (T425, Vitalik: «лаконічніше»): a guide
-// the check may lower; a missed deadline is −3, not counted here yet; the prices are a test
+// the check may lower; the deadlines are not counted here (T545: in LabsGrade); the prices are a test
 </script>
 
 <template>
   <div class="grade-notice">
     <p><Icon name="info" class="ic" /><span><b>Орієнтир, не оцінка:</b> заявлене ще перевіримо — число може зменшитись</span></p>
-    <p><Icon name="alarm" class="ic" /><span><b>Пропущений дедлайн — мінус 3 бали;</b> тут ще не враховано</span></p>
+    <p><Icon name="alarm" class="ic" /><span><b>Дедлайни</b> тут ще не враховано</span></p>
     <p><Icon name="flask" class="ic" /><span><b>Бали тестові:</b> ціни ще підлаштуємо — швидше вгору, ніж униз</span></p>
   </div>
 </template>
