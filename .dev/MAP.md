@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T526** · тікетів: 525 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T527** · тікетів: 526 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -530,6 +530,7 @@
 | platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🔴 ⬜ |
 | github | [T521](github/.t/T521-Q--llm-all-choices.md) | ❓ | llm-all-choices | Вибори після перевірки моделлю всіх решти студентів | 🔴 ⬜ |
 | platform | [T522](platform/.t/T522-Q--side-tree-choices.md) | ❓ | side-tree-choices | Звід: дерево видів у панелі — вибори після V1 | 🟢 ⬜ |
-| github | [T523](github/.t/T523--repos-news-rerun/plan.md) | ⚙️ | repos-news-rerun | Нові репозиторії й заявки 28.12 — хто відкрив доступ, хто дописує, обробка наново — план | 🟢 ⬜ |
+| github | [T523](github/.t/T523--repos-news-rerun/plan.md) | ⚙️ | repos-news-rerun | Нові репозиторії й заявки 28.12 — хто відкрив доступ, хто дописує, обробка наново — план | 🟢 🟩 |
 | reports | [T524](reports/.t/T524--videos-text/plan.md) | ⚙️ | videos-text | bin/videos text — тексти відео: голос, субтитри YouTube, Whisper, звірка, терміни за кодом — план | 🟢 ⬜ |
-| github | [T525](github/.t/T525-Q--repos-news-choices.md) | ❓ | repos-news-choices | Нові репозиторії й заявки 28.12 — вибори | 🟢 ⬜ |
+| github | [T525](github/.t/T525-Q--repos-news-choices.md) | ❓ | repos-news-choices | Нові репозиторії й заявки 28.12 — вибори | 🔴 ⬜ |
+| grading | [T526](grading/.t/T526--grade-views/plan.md) | ⚙️ | grade-views | Папка «Виставляю оцінки»: вид «Онлайн-захисти», тривалість захистів, оцінка значками — план | 🟢 ⬜ |
