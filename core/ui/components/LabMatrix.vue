@@ -53,7 +53,7 @@ const total = (l) => Object.entries(STATES).filter(([k]) => k !== 'nodue')
         <template v-if="!folded.has(g.name)">
           <template v-for="r in g.list" :key="r.nick">
             <tr>
-              <th class="name fw-normal"><Avatar :user="r" :size="20" /> <RouterLink :to="`/students/${r.nick}/edit`">{{ r.name || r.nick }}</RouterLink></th>
+              <th class="name fw-normal"><Avatar :user="r" :size="20" /> <RouterLink :to="`/students/${r.nick}`">{{ r.name || r.nick }}</RouterLink></th>
               <td v-if="site.repos" class="repo" :title="repoTitle(r)"><a v-if="r.github" :href="r.github" target="_blank" class="text-decoration-none">{{ repoMark(r) }}</a><span v-else class="text-body-tertiary">—</span></td>
               <td v-for="l in labs" :key="l.n" class="cell"><LabCell :cell="r.cells[l.n]" :name="r.name || r.nick" :lab="l.n" :active="isPicked(r.nick, l.n)" @click="pick(r.nick, l.n)" /></td>
             </tr>

@@ -41,7 +41,7 @@ const total = (l) => props.data.rows.filter((r) => r.cells[l.slug]?.present).len
         </tr>
         <template v-if="!folded.has(g.name)">
           <tr v-for="r in g.list" :key="r.nick">
-            <th class="name fw-normal"><Avatar :user="r" :size="20" /> <RouterLink :to="`/students/${r.nick}/edit`">{{ r.name || r.nick }}</RouterLink></th>
+            <th class="name fw-normal"><Avatar :user="r" :size="20" /> <RouterLink :to="`/students/${r.nick}`">{{ r.name || r.nick }}</RouterLink></th>
             <td v-for="l in lessons" :key="l.slug" class="cell" :class="{ none: !r.cells[l.slug], pale: r.cells[l.slug] && !r.cells[l.slug].present }"
                 :style="look(r.cells[l.slug], l)" :title="hint(r.cells[l.slug], l, r.name || r.nick)">{{ r.cells[l.slug] ? Math.round(r.cells[l.slug].seconds / 60) : '·' }}</td>
             <td class="sum">{{ been(r) || '' }}<small v-if="hours(r)" class="d-block">{{ fmtDur(hours(r)) }}</small></td>

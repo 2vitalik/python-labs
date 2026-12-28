@@ -4,16 +4,16 @@ import { useRoute } from 'vue-router'
 
 import { site } from '../site.js'
 import { byGroup } from '../studentFilter.js'
-import { studentTo } from '../students.js'
 import { lookAs, user } from '../user.js'
 import Avatar from './Avatar.vue'
 import Icon from './Icon.vue'
 import IconChevron from './IconChevron.vue'
 
 // a header row per group folds it; the site's own columns (site.students.cols) go after the name; «↗» shows that group alone (?group=, crumb on the page).
-// The admin's table: the name opens the profile form, a row stands out when something is off — not a student, or never signed in;
+// The name opens the student's page (python: the game, picked or not).
+// The admin's table: a row stands out when something is off — not a student, or never signed in;
 // Telegram shows what is missing, not what is there: 🚫 = no bot yet (though signed in), «без нікнейма» = bot without a handle.
-// A student's: the name and the site's columns only — no email, GitHub or Telegram (the API sends none), the name opens the student's page
+// A student's: the name and the site's columns only — no email, GitHub or Telegram (the API sends none)
 const props = defineProps({ students: Array })
 const cols = site.students.cols
 const route = useRoute()
@@ -54,7 +54,7 @@ const rowClass = (s) => ({ 'table-warning': s.status === 'pending', 'table-info'
             <div class="d-flex align-items-center gap-2">
               <Avatar :user="s" :size="32" />
               <div>
-                <RouterLink :to="studentTo(s.nick)" class="name">{{ fio(s) }}</RouterLink>
+                <RouterLink :to="`/students/${s.nick}`" class="name">{{ fio(s) }}</RouterLink>
                 <span v-if="s.status === 'admin'" class="badge text-bg-secondary fw-normal ms-1">викладач</span>
                 <span v-else-if="s.status === 'pending'" class="badge text-bg-warning fw-normal ms-1">очікує</span>
                 <a v-if="admin && s.test" href="#" class="ibtn ms-1" title="Очима студента" @click.prevent="lookAs(s.nick)"><Icon name="eye" /></a>
