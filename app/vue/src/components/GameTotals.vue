@@ -45,6 +45,8 @@ const g = computed(() => {
   const claimed = gradeOf(woodOf(mine.value), goldOf(mine.value)), accepted = gradeOf(woodOf(props.coins?.accepted), goldOf(props.coins?.accepted))
   return { claimed, accepted, cap: capOf(plan.value), cut: { claimed: capped(claimed, plan.value), accepted: capped(accepted, plan.value) } }
 })
+// what the coins alone give, whole — as the teacher's table counts it (tableEst.js `bare`); null — an empty wallet or no scale
+const bare = computed(() => (g.value.claimed === null || !woodOf(mine.value) ? null : Math.floor(g.value.claimed + 1e-9)))
 // the picked plan's next deadline on the grade's strip (T427): its ☘️ against the game's
 const next = computed(() => (props.coins?.trail || []).find((r) => !r.past))
 const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, need: needFor(plan.value, next.value.lab), have: +woodOf(mine.value).toFixed(1) } : null))
@@ -53,7 +55,7 @@ const due = computed(() => (plan.value && next.value ? { lab: next.value.lab, ne
 <template>
   <div class="totals">
     <GameGrade v-if="asks" :nick="ed.nick" :mine="ed.editable && !ed.teacher" @graded="(v) => (defended = v)" />
-    <LabsGrade v-if="asks" :nick="ed.nick" @shown="(v) => (labs = v)" />
+    <LabsGrade v-if="asks" :nick="ed.nick" :coins="bare" @shown="(v) => (labs = v)" />
     <template v-if="wallet">
       <PlanBox v-if="graded" :coins :plan :chosen :saving :mine="ed.editable && !ed.teacher && !ed.sandbox" :teacher="ed.judge" :defended :counted="!!labs" @pick="pick" />
       <div class="money">

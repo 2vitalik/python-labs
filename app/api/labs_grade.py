@@ -7,6 +7,8 @@ from core.models.field import FieldValue
 from core.models.history import when
 from core.models.user import User
 from grading import DEFENSE, LABS, TOP
+from models.game import Game
+from models.video import Video
 
 PASS = 60
 CAPS = {way: top for way, (_, top) in DEFENSE.items()}
@@ -20,8 +22,8 @@ def count(coins: int, cap: int, balance: int) -> int:
     return max(got, PASS) if min(cap, coins) >= PASS else got
 
 
-def card(v: dict) -> dict | None:
-    """The fields of a student {column: value} → the block of the page; None — no grade yet."""
+def card(v: dict, demo: bool = True) -> dict | None:
+    """The fields of a student {column: value} and whether a demo video is there → the block of the page; None — no grade yet."""
     calc, word = v.get("fin-calc"), v.get("fin-lab")
     if calc is None and word is None:
         return None
@@ -37,21 +39,28 @@ def card(v: dict) -> dict | None:
     known = calc == (min(TOP, base + max(0, balance)) if defended else coins is not None and cap and count(coins, cap, balance))
     if not known:  # the facts moved on since the count: the number alone — and none that stands on a defense only meant
         return None if planned else out
-    ways = []
-    if not defended and not own and (planned or cap == CAPS["demo"]):
-        ways = ["async"] + (["online"] if planned and cap == CAPS["online"] else [])
+    lifts = not defended and not own and (planned or cap == CAPS["demo"])  # no defense yet: an async one still lifts the ceiling
     if planned:
         cap = CAPS["demo"]
         base, out["grade"] = min(cap, coins), count(coins, cap, balance)
+    full = out["grade"]
+    nodemo = lifts and not demo and full > PASS  # the demo is a must (score.md): without one — the pass alone
+    if nodemo:
+        out["grade"] = PASS
+    lifted = count(coins, CAPS["async"], balance)
+    ways = [("demo", full)] * nodemo + [("async", lifted)] * (lifts and lifted > full)
     return out | {"coins": coins, "cap": cap, "way": next((w for w, top in CAPS.items() if top == cap), ""), "defended": defended,
-                  "base": base, "missed": missed, "balance": balance, "count": out["grade"] if planned else calc,
-                  "ways": [{"way": w, "grade": g} for w in ways if (g := count(coins, CAPS[w], balance)) > out["grade"]]}
+                  "base": base, "missed": missed, "balance": balance, "count": full if planned else calc, "nodemo": nodemo,
+                  "demo": demo, "ways": [{"way": w, "grade": g} for w, g in ways]}
 
 
 async def of(owner: User) -> dict | None:
     """…with when it was counted and — `held` — whether a defense has come since."""
     found = await FieldValue.find({"user": owner.email, "field": {"$in": FIELDS}}).to_list()
-    if not (out := card({x.column: x.value for x in found})):
+    game = await Game.find_one(Game.owner == owner.email)
+    there = {"$or": [{"versions.0": {"$exists": True}}, {"need": "skip"}]}  # a link, or the teacher let the demo go
+    demo = game and await Video.find({"game": game.id, "slot": {"$regex": "^demo"}} | there).count()
+    if not (out := card({x.column: x.value for x in found}, bool(demo))):
         return None
     out["at"] = when(max(x.at for x in found if x.field in ("fin-lab", "fin-calc")))
     out["held"] = bool(out["ways"]) and (await facts_defense.of([owner]))[owner.email]["way"]["fact"]
