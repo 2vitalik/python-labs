@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import { moment, optionLabel, plural, whoKey, whoName } from '../polls.js'
+import { studentTo } from '../students.js'
 import PollPeople from './PollPeople.vue'
 
 // the answers as in Telegram — a bar each, and under it who chose it; then who took the vote back, which students with the bot
@@ -36,7 +37,7 @@ const answer = (ids) => (ids.length ? ids.map((i) => optionLabel(options.value[i
 
     <div v-if="res.tries.length" class="mb-3">
       <div class="small fw-semibold text-secondary mb-1" title="Голоси викладачів і тестових студентів — у підрахунок не йдуть">🧪 Спроби · {{ res.tries.length }}</div>
-      <div v-for="t in res.tries" :key="whoKey(t.who)" class="small text-secondary">{{ whoName(t.who) }} — {{ answer(t.ids) }}</div>
+      <div v-for="t in res.tries" :key="whoKey(t.who)" class="small text-secondary"><RouterLink v-if="t.who.nick" :to="studentTo(t.who.nick)" class="text-reset">{{ whoName(t.who) }}</RouterLink><template v-else>{{ whoName(t.who) }}</template> — {{ answer(t.ids) }}</div>
     </div>
 
     <div v-if="res.retracted.length" class="mb-3">
@@ -61,7 +62,7 @@ const answer = (ids) => (ids.length ? ids.map((i) => optionLabel(options.value[i
       <summary class="small fw-semibold text-secondary">🕘 Хід голосування · {{ res.timeline.length }}</summary>
       <div v-for="(v, i) in res.timeline" :key="i" class="d-flex gap-2 small py-1 border-bottom">
         <span class="text-secondary when">{{ moment(v.at) }}</span>
-        <span class="who text-truncate">{{ whoName(v.who) }}</span>
+        <span class="who text-truncate"><RouterLink v-if="v.who.nick" :to="studentTo(v.who.nick)" class="text-reset text-decoration-none">{{ whoName(v.who) }}</RouterLink><template v-else>{{ whoName(v.who) }}</template></span>
         <span class="text-truncate" :class="{ 'text-secondary': !v.ids.length }">{{ answer(v.ids) }}</span>
         <span v-if="many" class="ms-auto text-secondary text-truncate">📍 {{ v.where }}</span>
       </div>

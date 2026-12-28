@@ -5,6 +5,7 @@ import { PERIODS, ago, online, usePolling } from '../activity.js'
 import { getActivityPeople } from '../api.js'
 import Avatar from './Avatar.vue'
 import Spark from './Spark.vue'
+import ToProfile from './ToProfile.vue'
 
 // who showed up and how much they do: the latest first, counts over the chosen period, a bar per day for two weeks
 const props = defineProps({ days: Number, staff: Boolean })
@@ -61,7 +62,7 @@ usePolling(load, 60)
             <div class="d-flex align-items-center gap-2">
               <Avatar :user="p" :size="24" />
               <div>
-                <RouterLink :to="{ query: { user: p.nick } }" class="name">{{ p.name || p.nick }}</RouterLink>
+                <RouterLink :to="{ query: { user: p.nick } }" class="name">{{ p.name || p.nick }}</RouterLink> <ToProfile :nick="p.nick" />
                 <span v-if="!p.tg_linked" title="Бот не привʼязаний"> 🚫</span>
                 <div class="small text-body-tertiary lh-1">{{ p.group }}</div>
               </div>

@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 import { flash } from '../anchors.js'
 import { putLesson } from '../api.js'
 import { HIDDEN, byStart, clock, fmtDur, hm, parseTranscript, partDur, partOf, partSpan } from '../lesson.js'
+import { studentTo } from '../students.js'
 import Avatar from './Avatar.vue'
 import DelButton from './DelButton.vue'
 import GuideText from './GuideText.vue'
@@ -54,7 +55,8 @@ const next = computed(() => ({ start: hm(byStart(own.value).at(-1)?.end) }))  //
           <span class="kind"><Icon :name="partOf(p).icon" /> {{ partOf(p).name }}</span>
           <span v-if="p.title" class="fw-semibold">{{ p.title }}</span>
           <span class="text-secondary small text-nowrap">{{ partSpan(p) }}<template v-if="partDur(p)"> · {{ fmtDur(partDur(p)) }}</template></span>
-          <span v-for="u in p.people" :key="u.nick" class="d-inline-flex align-items-center gap-1 small"><Avatar :user="u" :size="20" /> {{ u.name }}</span>
+          <span v-for="u in p.people" :key="u.nick" class="d-inline-flex align-items-center gap-1 small"><Avatar :user="u" :size="20" />
+            <RouterLink v-if="admin" :to="studentTo(u.nick)" class="text-reset text-decoration-none" title="Профіль студента">{{ u.name }}</RouterLink><template v-else>{{ u.name }}</template></span>
           <span v-if="p.badge" class="small text-nowrap">{{ p.badge }}</span>
           <span v-if="p.private" class="small text-secondary text-nowrap" :title="admin ? 'Цю частину бачать лише названі студенти й ти' : 'Цю частину бачиш лише ти й викладач'">
             <Icon name="eyeoff" /> {{ admin ? 'приватно' : 'лише тобі' }}</span>

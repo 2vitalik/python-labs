@@ -3,6 +3,7 @@ import { computed } from 'vue'
 
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
+import ToProfile from '@core/components/ToProfile.vue'
 import { plural } from '@core/plural.js'
 import { getGames } from '../api.js'
 import { games } from '../catalog.js'
@@ -11,7 +12,7 @@ import { lookAs, user } from '@core/user.js'
 
 // /students as a gallery: who picked which game — and its cover, once a window has a screenshot; the counters of the
 // description are everyone's the insides are open to (T259, T407); the admin also sees what is accepted, what waits for
-// their word (⏳) and has «👁» — straight into the student's own «Моя гра» as them
+// their word (⏳) and has the profile and «👁» — straight into the student's own «Моя гра» as them
 defineProps({ students: Array })
 const admin = computed(() => user.value?.status === 'admin')
 const fio = (s) => s.name || s.nick
@@ -38,6 +39,7 @@ if (!games.value.length) getGames().then((g) => (games.value = g))
             <span v-else-if="s.status === 'pending'" class="badge text-bg-warning fw-normal">очікує</span>
             <span class="ms-auto d-inline-flex align-items-center gap-2 text-nowrap">
               <span class="text-secondary small">{{ s.group }}</span>
+              <ToProfile :nick="s.nick" box />
               <a v-if="admin && s.status !== 'admin'" href="#" class="ibtn" :title="`Очима студента: його «Моя гра»${s.test ? '' : ' — лише перегляд'}`"
                  @click.prevent.stop="lookAs(s.nick, '/my/game')"><Icon name="eye" /></a>
             </span>

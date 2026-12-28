@@ -3,10 +3,11 @@ import { computed } from 'vue'
 
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
+import ToProfile from '@core/components/ToProfile.vue'
 import { clock, dayOf, labsText, mins, span, unsent, word } from '../defense.js'
 
 // a defense in the list (T327 §5): who · what and when · the result · the grade (T441) · how the remarks stand — the
-// whole row leads to its page
+// whole row leads to its page, the small sign by the name — to the student's profile
 const props = defineProps({ d: Object })
 const face = computed(() => { const v = props.d.rates?.all; return v ? word('rates', 'all').steps.find((s) => s.value === Math.round(v))?.text || '' : '' })
 const result = computed(() => word('results', props.d.result))
@@ -24,7 +25,7 @@ const grade = computed(() => {
 <template>
   <RouterLink :to="`/defenses/${d.id}`" class="row1" :class="{ live: d.started_at && !d.ended_at }">
     <Avatar :user="d.student" :size="28" />
-    <span class="who"><b>{{ d.student.name }}</b> <span class="dim">{{ d.student.group }}</span><span v-if="d.marks?.includes('star')" title="еталон"> ⭐</span></span>
+    <span class="who"><b>{{ d.student.name }}</b> <span class="dim">{{ d.student.group }}</span><span v-if="d.marks?.includes('star')" title="еталон"> ⭐</span> <ToProfile :nick="d.student.nick" /></span>
     <span class="dim">{{ labsText(d.labs) }}</span>
     <span v-if="d.started_at" class="dim when">{{ dayOf(d.started_at) }}, {{ clock(d.started_at) }} · {{ d.ended_at ? length : `триває ${length}` }}</span>
     <span v-else class="dim when">ще не почато</span>

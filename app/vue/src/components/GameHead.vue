@@ -4,11 +4,13 @@ import { computed, ref } from 'vue'
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
 import InlineText from '@core/components/InlineText.vue'
+import { studentTo } from '@core/students.js'
+import { user } from '@core/user.js'
 import { games } from '../catalog.js'
 import GameIcon from './GameIcon.vue'
 
 // the top of «Моя гра» and of a student's game page, the profile's way (UserHead): a big icon, the title, a line on the base;
-// under it — the owner's checks on their own page, or the student whose game it is; the slot sits at the right edge.
+// under it — the owner's checks on their own page, or the student whose game it is (to the teacher — a link to the profile); the slot sits at the right edge.
 // `rename(title)` — the owner changes the name right in the heading (T310), saved at once as a card's;
 // `pick(icon)` — and picks the game's own sign on the big one (T415, GameIcon): while the game wears its base's, a quiet
 // «свій значок гри» by the base's line says it can be done and opens the same picker
@@ -36,7 +38,8 @@ const checkList = computed(() => [['основа', props.game], ['назва', p
       </div>
       <div v-else-if="student" class="d-flex align-items-center gap-2 mt-1 small">
         <Avatar :user="student" :size="22" />
-        <span>{{ student.name }}</span>
+        <RouterLink v-if="user?.status === 'admin'" :to="studentTo(student.nick)" title="Профіль студента">{{ student.name }}</RouterLink>
+        <span v-else>{{ student.name }}</span>
         <span v-if="student.group" class="text-secondary">· {{ student.group }}</span>
       </div>
     </div>

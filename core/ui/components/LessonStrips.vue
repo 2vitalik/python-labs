@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import { byStart, fmtDur, partOf } from '../lesson.js'
+import { studentTo } from '../students.js'
 
 // who was in the meeting when (T333): a strip per person across the meeting's span, the day's parts as the ruler on top —
 // which part somebody came to and which they left is seen at a glance. The teacher's view: the segments are the admin's
@@ -28,7 +29,7 @@ const time = (iso) => new Date(iso).toLocaleTimeString('uk-UA', { hour: '2-digit
       <span class="min"></span>
     </div>
     <div v-for="r in rows" :key="r.name" class="line" :class="{ pale: !r.present }" :title="hint(r)">
-      <RouterLink v-if="r.person" :to="`/students/${r.person.nick}`" class="who small text-decoration-none text-reset">{{ r.label }}</RouterLink>
+      <RouterLink v-if="r.person" :to="studentTo(r.person.nick)" class="who small text-decoration-none text-reset">{{ r.label }}</RouterLink>
       <span v-else class="who small text-warning-emphasis">{{ r.label }}</span>
       <span class="bar"><i v-for="(s, i) in r.segments" :key="i" :style="pos(new Date(s.join).getTime(), new Date(s.leave).getTime())"></i></span>
       <span class="min small text-secondary">{{ Math.round(r.seconds / 60) }}</span>

@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import { mark, moment, optionLabel, whoKey, whoName } from '../polls.js'
 import { byGroup } from '../studentFilter.js'
+import { studentTo } from '../students.js'
 import Avatar from './Avatar.vue'
 import IconChevron from './IconChevron.vue'
 
@@ -42,7 +43,7 @@ const role = (w) => (w.status === 'admin' ? 'викладач' : w.test ? 'те�
         <template v-if="!folded.has(g.name)">
           <tr v-for="r in g.list" :key="r.nick">
             <th class="name fw-normal">
-              <Avatar :user="r" :size="20" /> <RouterLink :to="`/activity?user=${r.nick}`">{{ r.name || r.nick }}</RouterLink>
+              <Avatar :user="r" :size="20" /> <RouterLink :to="studentTo(r.nick)">{{ r.name || r.nick }}</RouterLink>
               <span v-if="!r.tg_linked" title="Бот не привʼязаний: голоси цієї людини — серед «Інших голосів» як невідомий акаунт"> 🚫</span>
             </th>
             <td v-for="p in polls" :key="p.id" class="cell" :class="{ none: !r.cells[p.id] }" :title="hint(r.cells[p.id], p, r.name || r.nick)">
@@ -58,7 +59,8 @@ const role = (w) => (w.status === 'admin' ? 'викладач' : w.test ? 'те�
         </tr>
         <tr v-for="o in data.others" :key="whoKey(o.who)">
           <th class="name fw-normal">
-            <Avatar v-if="o.who.nick" :user="o.who" :size="20" /> {{ whoName(o.who) }} <small class="text-secondary">{{ role(o.who) }}</small>
+            <template v-if="o.who.nick"><Avatar :user="o.who" :size="20" /> <RouterLink :to="studentTo(o.who.nick)">{{ whoName(o.who) }}</RouterLink></template>
+            <template v-else>{{ whoName(o.who) }}</template> <small class="text-secondary">{{ role(o.who) }}</small>
           </th>
           <td v-for="p in polls" :key="p.id" class="cell" :class="{ none: !o.cells[p.id] }" :title="hint(o.cells[p.id], p, whoName(o.who))">
             {{ text(o.cells[p.id], p) }}</td>

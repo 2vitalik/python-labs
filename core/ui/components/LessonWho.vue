@@ -4,6 +4,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { getAttendance, getStudents, postLessonAlias } from '../api.js'
 import { fmtDur } from '../lesson.js'
 import { byGroup } from '../studentFilter.js'
+import { studentTo } from '../students.js'
 import Avatar from './Avatar.vue'
 import LessonStrips from './LessonStrips.vue'
 import ZoomPull from './ZoomPull.vue'
@@ -52,7 +53,7 @@ async function assign(name, nick) {
     <LessonStrips v-if="data && admin && strips" :data :lesson />
     <div v-for="g in (admin && strips ? [] : groups)" :key="g.name" class="d-flex flex-wrap align-items-start gap-2 mt-2">
       <span class="group small text-body-tertiary">{{ g.name || 'без групи' }}</span>
-      <RouterLink v-for="p in g.list" :key="p.name" :to="`/students/${p.person.nick}`" class="who text-center text-decoration-none" :class="{ pale: !p.present }" :title="hint(p)">
+      <RouterLink v-for="p in g.list" :key="p.name" :to="studentTo(p.person.nick)" class="who text-center text-decoration-none" :class="{ pale: !p.present }" :title="hint(p)">
         <Avatar :user="p.person" :size="36" />
         <div class="min small text-secondary">{{ Math.round(p.seconds / 60) }}</div>
       </RouterLink>

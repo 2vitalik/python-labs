@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 
 import { byGroup } from '../studentFilter.js'
+import { studentTo } from '../students.js'
 import { stateOf } from '../weekSum.js'
 import CopyNicks from './CopyNicks.vue'
 
@@ -23,14 +24,14 @@ const comments = computed(() => props.students.filter((s) => s.week?.comment))
       <div v-for="g in late" :key="g.name" class="mt-2">
         <b>{{ g.name || 'Без групи' }}</b> <span class="text-secondary me-1">{{ g.list.length }}</span> <CopyNicks :people="g.list" />
         <div>
-          <template v-for="(s, i) in g.list" :key="s.nick">{{ i ? ', ' : '' }}<RouterLink :to="`/activity?user=${s.nick}`">{{ s.name || s.nick }}</RouterLink>{{ stateOf(s) === 'draft' ? ' ✍️' : '' }}</template>
+          <template v-for="(s, i) in g.list" :key="s.nick">{{ i ? ', ' : '' }}<RouterLink :to="studentTo(s.nick)">{{ s.name || s.nick }}</RouterLink>{{ stateOf(s) === 'draft' ? ' ✍️' : '' }}</template>
         </div>
       </div>
     </details>
     <details v-if="comments.length" class="small">
       <summary>Коментарі студентів — {{ comments.length }}</summary>
       <div v-for="s in comments" :key="s.nick" class="mt-1">
-        <RouterLink :to="`/activity?user=${s.nick}`">{{ s.name || s.nick }}</RouterLink> <span class="text-secondary">{{ s.group }}</span>: {{ s.week.comment }}
+        <RouterLink :to="studentTo(s.nick)">{{ s.name || s.nick }}</RouterLink> <span class="text-secondary">{{ s.group }}</span>: {{ s.week.comment }}
       </div>
     </details>
   </div>

@@ -1,8 +1,9 @@
 <script setup>
 import { moment, whoKey, whoName } from '../polls.js'
+import { studentTo } from '../students.js'
 import Avatar from './Avatar.vue'
 
-// voters as a row of names: a person of the site links to their activity — every vote and message of theirs;
+// voters as a row of names: a person of the site links to their profile;
 // a Telegram account the site does not know shows its @username. `list` — { who, at?, where? } or plain persons
 defineProps({ list: { type: Array, required: true } })
 const who = (e) => e.who || e
@@ -14,7 +15,7 @@ const hint = (e) => [who(e).group, moment(e.at), e.where && `📍 ${e.where}`].f
     <span v-for="e in list" :key="whoKey(who(e))" class="person d-inline-flex align-items-center gap-1 border rounded-pill ps-1 pe-2" :title="hint(e)">
       <template v-if="who(e).nick">
         <Avatar :user="who(e)" :size="18" />
-        <RouterLink :to="`/activity?user=${who(e).nick}`">{{ whoName(who(e)) }}</RouterLink>
+        <RouterLink :to="studentTo(who(e).nick)">{{ whoName(who(e)) }}</RouterLink>
       </template>
       <template v-else>
         <span class="unknown">?</span>

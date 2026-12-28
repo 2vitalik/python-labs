@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
+import ToProfile from '@core/components/ToProfile.vue'
 import { vPeek } from '@core/peek.js'
 import { plural } from '@core/plural.js'
 import { subzoneTitle, taskIndex, vocab, zoneOf } from '../catalog.js'
@@ -67,7 +68,7 @@ async function open(on) {
     <AskRow v-for="c in said" :key="c.id" :claim="c" :task="t" @changed="emit('changed')" @status="emit('status')" />
     <div v-if="auto.length" class="auto">
       без пояснення: {{ auto.length }} — {{ (vocab.kinds[t.kind] || 'картка').toLowerCase() }} у:
-      <template v-for="(c, i) in auto" :key="c.id">{{ i ? ', ' : '' }}<RouterLink :to="`/students/${c.nick}#${c.anchor}`">{{ c.name }}</RouterLink></template>
+      <template v-for="(c, i) in auto" :key="c.id">{{ i ? ', ' : '' }}<RouterLink :to="`/students/${c.nick}#${c.anchor}`">{{ c.name }}</RouterLink> <ToProfile :nick="c.nick" /></template>
     </div>
   </div>
 </template>

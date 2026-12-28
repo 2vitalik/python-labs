@@ -1,12 +1,13 @@
 <script setup>
 import { seek } from '../lesson.js'
+import { studentTo } from '../students.js'
 import Avatar from './Avatar.vue'
 
 // the merged transcript as a chat: a section per topic (its time is the anchor), lines with the speaker's avatar and a link
 // to the student; a run of one speaker shows the name once; a time opens the video at that moment when the host can
 const props = defineProps({ sections: Array, people: Object, video: Object, start: String })
 const person = (who) => props.people[who]
-const to = (who) => (person(who)?.nick ? `/students/${person(who).nick}` : '')
+const to = (who) => (person(who)?.nick ? studentTo(person(who).nick) : '')
 const teacher = (who) => person(who)?.status === 'admin'
 const at = (t) => {
   const s = props.video?.at && seek(t, props.start)

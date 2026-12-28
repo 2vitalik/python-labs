@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 
+import { studentTo } from '../students.js'
 import { DAYS, hm } from '../week.js'
 import { pairs } from '../weekPairs.js'
 
@@ -23,7 +24,7 @@ const name = (w) => `${DAYS[w.day]} ${hm(w.start)}–${hm(w.end)}`
       <b>{{ name(p.a) }}</b> + <b>{{ name(p.b) }}</b> ·
       <span :class="p.none.length ? 'text-danger' : 'text-success'">нікуди {{ p.none.length }}</span> ·
       лише на першу {{ p.onlyA }} · лише на другу {{ p.onlyB }} · на будь-яку {{ p.both }}
-      <div v-if="p.none.length" class="text-secondary">Нікуди: {{ p.none.map((s) => s.name || s.nick).join(', ') }}</div>
+      <div v-if="p.none.length" class="text-secondary">Нікуди: <template v-for="(s, i) in p.none" :key="s.nick">{{ i ? ', ' : '' }}<RouterLink :to="studentTo(s.nick)" class="text-reset">{{ s.name || s.nick }}</RouterLink></template></div>
     </div>
   </details>
 </template>

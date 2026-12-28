@@ -13,3 +13,6 @@ export function studentsCrumbs(...tail) {
   const { name, parents } = studentsHome()
   return [...parents, tail.length ? ['/students', name] : name, ...tail]
 }
+
+// where a student's name leads: the teacher — to the profile, a fellow student — to the student's own page on the site
+export const studentTo = (nick) => `/students/${nick}${user.value?.status === 'admin' ? '/edit' : ''}`

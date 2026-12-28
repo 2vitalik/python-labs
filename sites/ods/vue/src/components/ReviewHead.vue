@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 
 import Icon from '@core/components/Icon.vue'
 import { vHint } from '@core/hint.js'
+import { studentTo } from '@core/students.js'
 
 // whose work this is, and the way to the neighbours of the table: ← → and the keys [ ] when no field has the focus;
 // `prev` / `next` — a vid, or {vid, name}
@@ -32,7 +33,7 @@ onBeforeUnmount(() => removeEventListener('keydown', key))
     <span v-else class="btn btn-sm btn-outline-secondary disabled" aria-hidden="true"><Icon name="right" /></span>
     <h1 class="h4 mb-0">{{ doc.who?.name || doc.student || 'Картка вільна' }}</h1>
     <span class="text-secondary">
-      <code>{{ doc.vid }}</code> · {{ doc.group }}<template v-if="doc.who?.nick"> · {{ doc.who.nick }}</template>
+      <code>{{ doc.vid }}</code> · {{ doc.group }}<template v-if="doc.who?.nick"> · <RouterLink :to="studentTo(doc.who.nick)" class="text-reset" title="Профіль студента">{{ doc.who.nick }}</RouterLink></template>
     </span>
     <RouterLink :to="`/labs/${n}/results`" class="small ms-auto">усі результати лаби</RouterLink>
   </div>

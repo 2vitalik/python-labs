@@ -3,6 +3,7 @@ import { onBeforeUnmount, reactive, ref, watch } from 'vue'
 
 import Avatar from '@core/components/Avatar.vue'
 import Icon from '@core/components/Icon.vue'
+import { studentTo } from '@core/students.js'
 import { clock } from '../defense.js'
 import { timeWords } from '../queue.js'
 import QueueAt from './QueueAt.vue'
@@ -15,13 +16,13 @@ import QueueStrip from './QueueStrip.vue'
 // a turn in the queue (T448): who, when they can — the strip on the day's scale and its words — the note, and the
 // teacher's «≈». The teacher also gets the student in short, «Почати захист» and «⋯». The columns come from QueueDay
 // (--q-cols), the ruler stands in the same grid. A row is taken by its grip or its empty ground: the text stays selectable.
-// To the teacher the student is a link to their game, and the eye shows this very page as that student has it.
+// To the teacher the student is a link to the profile (the game has its own, by its title), and the eye shows this very page as that student has it.
 // `short` (T451, the teacher's) — no grey block: the grade and the buttons join the first line, the rest — QueueBrief
 const props = defineProps({ t: Object, n: Number, axis: Object, day: Object, teacher: Boolean, days: Array, today: String, busy: Boolean, last: Boolean,
                             short: Boolean })
 const emit = defineEmits(['start', 'at', 'move', 'up', 'down', 'remove', 'hold'])
 const BLANK = '.qrow, .qtop, .qlead, .qgrip, .qgrip *, .qstrip, .qstrip *, .qgame, .qblocks, .qinfo'
-const game = props.teacher ? { href: `/students/${props.t.student.nick}`, target: '_blank', title: 'Гра студента в сусідній вкладці', draggable: false } : {}
+const profile = props.teacher ? { href: studentTo(props.t.student.nick), target: '_blank', title: 'Профіль студента в сусідній вкладці', draggable: false } : {}
 const grab = ref(false)
 const down = (e) => (grab.value = props.teacher && e.button === 0 && e.target.matches(BLANK))
 const holds = reactive({ at: false, menu: false })
@@ -34,9 +35,9 @@ onBeforeUnmount(() => (holds.at || holds.menu) && emit('hold', false))
        @pointerdown="down" @pointerup="grab = false" @dragend="grab = false">
     <div class="qtop">
       <span class="qlead"><Icon v-if="teacher" name="grip" class="qgrip" />{{ n }}</span>
-      <component :is="teacher ? 'a' : 'span'" v-bind="game" class="qav" :tabindex="teacher ? -1 : undefined"><Avatar :user="t.student" :size="28" draggable="false" /></component>
+      <component :is="teacher ? 'a' : 'span'" v-bind="profile" class="qav" :tabindex="teacher ? -1 : undefined"><Avatar :user="t.student" :size="28" draggable="false" /></component>
       <span class="qwho">
-        <component :is="teacher ? 'a' : 'b'" v-bind="game" class="qname">{{ t.student.name }}</component><span v-if="t.mine" class="qyou">ти</span>
+        <component :is="teacher ? 'a' : 'b'" v-bind="profile" class="qname">{{ t.student.name }}</component><span v-if="t.mine" class="qyou">ти</span>
         <span class="qgroup">{{ t.student.group }}</span>
       </span>
       <QueueStrip :t :axis class="qline" />

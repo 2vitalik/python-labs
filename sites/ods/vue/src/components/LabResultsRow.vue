@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
+import ToProfile from '@core/components/ToProfile.vue'
 import { vHint } from '@core/hint.js'
 import { fmtWhen } from '@core/labs.js'
 
@@ -36,7 +37,7 @@ async function save() {
   <tr>
     <td class="text-nowrap">
       <RouterLink :to="`/labs/${n}/results/${r.vid}`">{{ r.who?.name || r.student }}</RouterLink>
-      <div class="sub">{{ r.who?.nick }}</div>
+      <div class="sub">{{ r.who?.nick }} <ToProfile :nick="r.who?.nick" /></div>
     </td>
     <td class="text-nowrap"><code>{{ r.vid }}</code></td>
     <td class="text-nowrap">

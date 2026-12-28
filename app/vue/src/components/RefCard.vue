@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 
 import DelButton from '@core/components/DelButton.vue'
 import Icon from '@core/components/Icon.vue'
+import { studentTo } from '@core/students.js'
 import { user } from '@core/user.js'
 import { deleteRef } from '../api.js'
 import { KINDS, refKind } from '../ideas.js'
@@ -68,7 +69,7 @@ async function remove() {
         <div v-if="r.note && (r.url || r.title)" class="note small">{{ r.note }}</div>
         <div class="d-flex flex-wrap align-items-center gap-2 small">
           <RefChips :r />
-          <span class="text-secondary">{{ r.author }} · {{ day(r.created_at) }}</span>
+          <span class="text-secondary"><RouterLink v-if="admin" :to="studentTo(r.author)" class="text-reset" title="Профіль студента">{{ r.author }}</RouterLink><template v-else>{{ r.author }}</template> · {{ day(r.created_at) }}</span>
           <span class="d-flex align-items-center gap-1 ms-auto">
             <button v-if="kind === 'link'" type="button" class="iact add wide" @click="emit('idea')"><Icon name="plus" /> ідея до цієї знахідки</button>
             <button v-if="canOwn" type="button" class="iact add wide" title="Це вже є у твоїй грі? Стане своєю карткою з попередньою ціною — одразу в орієнтирі оцінки"

@@ -11,7 +11,7 @@ import Md from '@core/components/Md.vue'
 import StudentPager from '../components/StudentPager.vue'
 import { loadCatalog } from '../catalog.js'
 import { insides } from '../insides.js'
-import { studentsCrumbs } from '@core/students.js'
+import { studentsCrumbs, studentTo } from '@core/students.js'
 import { editing, setEditing } from '../teacher.js'
 import { useTitle } from '@core/title.js'
 import { lookAs, user } from '@core/user.js'
@@ -27,6 +27,10 @@ const data = ref(null)
 const wide = wideOf('game').on
 useTitle(() => data.value?.student.name)
 const admin = computed(() => user.value?.status === 'admin')
+const crumbs = computed(() => {
+  const name = data.value?.student.name || nick.value
+  return admin.value ? studentsCrumbs([studentTo(nick.value), name], 'Гра') : studentsCrumbs(name)
+})
 // one's own game is edited in «Моя гра», a fellow teacher's is theirs
 const canEdit = computed(() => admin.value && data.value?.game && !data.value.mine && data.value.student.status !== 'admin')
 const editor = computed(() => !!data.value?.game && editing.value === nick.value)
@@ -51,10 +55,13 @@ onMounted(async () => {
   <div>
     <!-- on the whole window (GameEditor's toggle) only the description widens: the head keeps the page column -->
     <div :class="{ 'in-column': wide }">
-    <Crumbs :items="studentsCrumbs(data?.student.name || nick)">
-      <button v-if="admin && data && data.student.status !== 'admin'" class="btn btn-outline-secondary btn-sm ms-auto"
-              :title="data.student.test ? 'Його «Моя гра» — з редагуванням' : 'Його «Моя гра» — лише перегляд'" @click="lookAs(nick, '/my/game')"><Icon name="eye" /> Очима студента</button>
-      <RouterLink v-if="admin" :to="{ path: '/activity', query: { user: nick } }" class="btn btn-outline-secondary btn-sm"><Icon name="chart" /> Активність</RouterLink>
+    <Crumbs :items="crumbs">
+      <div v-if="admin" class="d-flex flex-wrap gap-2 ms-auto">
+        <RouterLink :to="studentTo(nick)" class="btn btn-outline-secondary btn-sm"><Icon name="user" /> Профіль</RouterLink>
+        <button v-if="data && data.student.status !== 'admin'" class="btn btn-outline-secondary btn-sm"
+                :title="data.student.test ? 'Його «Моя гра» — з редагуванням' : 'Його «Моя гра» — лише перегляд'" @click="lookAs(nick, '/my/game')"><Icon name="eye" /> Очима студента</button>
+        <RouterLink :to="{ path: '/activity', query: { user: nick } }" class="btn btn-outline-secondary btn-sm"><Icon name="chart" /> Активність</RouterLink>
+      </div>
     </Crumbs>
     <StudentPager v-if="admin" :nick />
     <p v-if="data && !data.game" class="text-center mt-5 text-secondary">Гру ще не обрано.</p>

@@ -7,7 +7,7 @@ import GameHistoryRow from '../components/GameHistoryRow.vue'
 import { PAGE, WHO } from '../gameHistory.js'
 import Crumbs from '@core/components/Crumbs.vue'
 import Icon from '@core/components/Icon.vue'
-import { studentsCrumbs } from '@core/students.js'
+import { studentsCrumbs, studentTo } from '@core/students.js'
 import { useTitle } from '@core/title.js'
 import { user } from '@core/user.js'
 
@@ -26,7 +26,9 @@ const error = ref('')
 const who = ref('')
 const filters = computed(() => WHO.map((w) => ({ ...w, label: (mine.value && w.mine) || w.label })))
 const name = computed(() => head.value?.student.name || nick.value)
-const crumbs = computed(() => (own.value ? [['/my/game', 'Моя гра'], 'Історія'] : studentsCrumbs([back.value, name.value], 'Історія')))
+const crumbs = computed(() => (own.value ? [['/my/game', 'Моя гра'], 'Історія']
+  : user.value?.status === 'admin' ? studentsCrumbs([studentTo(nick.value), name.value], [back.value, 'Гра'], 'Історія')
+  : studentsCrumbs([back.value, name.value], 'Історія')))
 useTitle(() => head.value?.game && `Історія · ${head.value.game.title}`)
 
 async function load(before) {

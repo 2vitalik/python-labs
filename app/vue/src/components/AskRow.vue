@@ -2,6 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 
 import Icon from '@core/components/Icon.vue'
+import ToProfile from '@core/components/ToProfile.vue'
 import { putAsk } from '../api.js'
 import { CLAIM_STATUSES } from '../catalog.js'
 import AskMove from './AskMove.vue'
@@ -51,6 +52,7 @@ function submit() {
   <div class="ask-row">
     <div class="who">
       <RouterLink :to="`/students/${c.nick}#${c.anchor}`" class="fw-semibold" title="його гра — на місці цієї картки">{{ c.name }}</RouterLink>
+      <ToProfile :nick="c.nick" />
       <span class="muted">{{ c.game }}</span>
       <span v-if="c.test" class="tag" title="тестовий користувач">тест</span>
       <span v-if="c.where" class="muted">· {{ c.where }}</span>

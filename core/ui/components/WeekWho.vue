@@ -1,5 +1,6 @@
 <script setup>
 import { byGroup } from '../studentFilter.js'
+import { studentTo } from '../students.js'
 import { DAYS, span } from '../week.js'
 import { byReason, emojiOf } from '../weekWhy.js'
 import CopyNicks from './CopyNicks.vue'
@@ -20,12 +21,12 @@ const hint = (p) => [p.tg_username && `@${p.tg_username}`, ...p.marks.map((m) =>
       <b>{{ title }}</b> <span class="text-secondary me-1">{{ people.length }}</span> <CopyNicks :people />
       <div v-for="g in byGroup(people)" :key="g.name">
         <span class="text-secondary">{{ g.name || 'без групи' }} · {{ g.list.length }}:</span>
-        <template v-for="(p, i) in g.list" :key="p.nick">{{ i ? ', ' : ' ' }}<RouterLink :to="`/activity?user=${p.nick}`" :title="hint(p)">{{ p.name || p.nick }}</RouterLink><i v-if="said(p, title)" class="text-secondary"> — {{ said(p, title) }}</i></template>
+        <template v-for="(p, i) in g.list" :key="p.nick">{{ i ? ', ' : ' ' }}<RouterLink :to="studentTo(p.nick)" :title="hint(p)">{{ p.name || p.nick }}</RouterLink><i v-if="said(p, title)" class="text-secondary"> — {{ said(p, title) }}</i></template>
       </div>
     </div>
     <div v-if="found.meh.length">
       <b>Незручно</b> <span class="text-secondary">{{ found.meh.length }}</span>:
-      <template v-for="(p, i) in found.meh" :key="p.nick">{{ i ? ', ' : '' }}<RouterLink :to="`/activity?user=${p.nick}`" :title="hint(p)">{{ p.name || p.nick }}</RouterLink>{{ eased(p) && ` ${eased(p)}` }}</template>
+      <template v-for="(p, i) in found.meh" :key="p.nick">{{ i ? ', ' : '' }}<RouterLink :to="studentTo(p.nick)" :title="hint(p)">{{ p.name || p.nick }}</RouterLink>{{ eased(p) && ` ${eased(p)}` }}</template>
     </div>
   </div>
 </template>

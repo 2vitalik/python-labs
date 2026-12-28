@@ -1,6 +1,8 @@
 <script setup>
 import { ref } from 'vue'
 
+import { studentTo } from '@core/students.js'
+
 import { getLabLoose, putLabResult } from '../api.js'
 
 // the course's students no card of the lab is pinned to (T375): the cards are the teacher's to pin — a free one of the
@@ -37,7 +39,7 @@ load()
     <h2 class="h6 mb-1">Без картки <span class="fw-normal text-secondary">({{ loose.students.length }})</span></h2>
     <p class="small text-secondary mb-2">Картку закріплюєш ти: її номер стане варіантом студента в усіх лабах.</p>
     <div v-for="s in loose.students" :key="s.email" class="d-flex flex-wrap align-items-center gap-2 mb-1">
-      <span>{{ s.name || s.nick }}</span>
+      <RouterLink :to="studentTo(s.nick)" class="text-reset" title="Профіль студента">{{ s.name || s.nick }}</RouterLink>
       <span class="small text-secondary">{{ s.group }}</span>
       <select v-model="pick[s.email]" class="form-select form-select-sm w-auto" :aria-label="`Картка для ${s.name || s.nick}`">
         <option value="" disabled>вільних карток нема</option>

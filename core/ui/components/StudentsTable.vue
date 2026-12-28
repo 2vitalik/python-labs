@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 
 import { site } from '../site.js'
 import { byGroup } from '../studentFilter.js'
+import { studentTo } from '../students.js'
 import { lookAs, user } from '../user.js'
 import Avatar from './Avatar.vue'
 import Icon from './Icon.vue'
@@ -22,7 +23,6 @@ const groups = computed(() => byGroup(props.students))
 const toggle = (name) => (folded.value.has(name) ? folded.value.delete(name) : folded.value.add(name))
 const foldAll = (yes) => (folded.value = new Set(yes ? groups.value.map((g) => g.name) : []))
 const fio = (s) => s.name || s.nick
-const nameTo = (s) => (admin.value ? `/students/${s.nick}/edit` : `/students/${s.nick}`)
 const repo = (url) => url.replace('https://github.com/', '').split('/')  // [owner, name] — the API keeps exactly this shape
 const rowClass = (s) => ({ 'table-warning': s.status === 'pending', 'table-info': s.status === 'admin', ghost: s.seen === false })
 </script>
@@ -54,7 +54,7 @@ const rowClass = (s) => ({ 'table-warning': s.status === 'pending', 'table-info'
             <div class="d-flex align-items-center gap-2">
               <Avatar :user="s" :size="32" />
               <div>
-                <RouterLink :to="nameTo(s)" class="name">{{ fio(s) }}</RouterLink>
+                <RouterLink :to="studentTo(s.nick)" class="name">{{ fio(s) }}</RouterLink>
                 <span v-if="s.status === 'admin'" class="badge text-bg-secondary fw-normal ms-1">викладач</span>
                 <span v-else-if="s.status === 'pending'" class="badge text-bg-warning fw-normal ms-1">очікує</span>
                 <a v-if="admin && s.test" href="#" class="ibtn ms-1" title="Очима студента" @click.prevent="lookAs(s.nick)"><Icon name="eye" /></a>
