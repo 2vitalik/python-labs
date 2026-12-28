@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дедлайни #530 рев’ю</title>
-<meta name="claude:search" content="Огляд перевірки чотирьох дедлайнів лабораторних: нова папка «Дедлайни» у таблиці курсу, складені смуги з вісьмома підсумками, на скільки днів запізнились, скільки пропусків у студентів, критерії кожного дедлайну, два порядки рахунку мінуса 3 і пʼять рішень викладача. Лише зведені числа. Звіт однією колонкою, світла й темна тема.">
+<meta name="claude:search" content="Огляд перевірки чотирьох дедлайнів лабораторних: нова папка «Дедлайни» у таблиці курсу, складені смуги з вісьмома підсумками, на скільки днів запізнились, скільки пропусків у студентів, критерії кожного дедлайну, порядок рахунку мінуса, пʼять прийнятих рішень і порівняння двох розмірів мінуса. Лише зведені числа. Звіт однією колонкою, світла й темна тема.">
 <style>
 /* style of the review series (as in «Таблички кінця семестру #513 рев’ю»): warm paper, orange accent, one column */
 :root{color-scheme:light dark;--bg:light-dark(#f6f4f1,#141619);--sf:light-dark(#fff,#1c1f23);--ink:light-dark(#1c2024,#e8e6e3);--mu:light-dark(#5a6068,#a3a8ae);--ln:light-dark(#e3ded6,#30353b);--ac:light-dark(#c94f18,#ff7f45);--as:light-dark(#fbe8dd,#3a2418);--ok:light-dark(#1d7448,#5cc98f);--os:light-dark(#e2f2e8,#173225);--warn:light-dark(#96580a,#f0b25a);--ws:light-dark(#f9eedb,#3a2c14);--bad:light-dark(#b3302a,#ff8277);--bs:light-dark(#f9e3e1,#3d1c1a);--vio:light-dark(#7a3fb0,#c79af0);--vs:light-dark(#f0e6f9,#2d1f3b);--code:light-dark(#f1eee9,#181b1f);--gr:light-dark(#d3cdc4,#454b53);--on:light-dark(#fff,#14161a);--fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
@@ -51,6 +51,7 @@ nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
 .bar .tiny.c-form b{color:var(--warn)}
 .dl{padding-bottom:22px}
 .dl p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 5px}
+.dl p small{font-weight:400;font-size:.85rem;color:var(--mu)}.dl p b,.dl p span{white-space:nowrap}
 .dl p span{color:var(--mu);font-size:.93rem;text-align:right}.dl p strong{font:800 1.25rem/1 var(--fh);color:var(--ok);margin-left:2px}
 .key{list-style:none;display:flex;flex-wrap:wrap;gap:5px 16px;padding:0;margin:8px 0 0;font-size:.93rem;line-height:1.35}
 .key li{display:flex;align-items:center;gap:7px;margin:0}
@@ -111,7 +112,13 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 .q>p{color:var(--mu);font-size:.95rem;margin-bottom:6px}
 .opt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:0 8px;margin-top:7px;padding:8px 11px;border:1px solid var(--ln);border-radius:9px;font-size:.95rem;line-height:1.45}
 .opt>b{font:800 1.02rem/1.42 var(--fh)}
+.done{background:var(--os);border-color:transparent}.done ol{margin-bottom:0}.done li::marker{font-weight:800;color:var(--ok)}
+.todo{border:2px solid var(--ac)}
+.q.ok h3 span{color:var(--ok)}
+.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){text-align:right;padding-right:0;width:4.7em;font:800 1.05rem/1.3 var(--fh)}
+.cmp thead th:nth-child(n+2){font:700 .88rem var(--fh)}.cmp td:first-child{width:auto;font-weight:400}
 .opt.rec{border-color:var(--ok);background:var(--os)}
+.c-g1{--c:light-dark(#bcdccb,#c9ecd9);--on:#1c2024}.c-g2{--c:light-dark(#7dbd9a,#8fd3b0);--on:#1c2024}.c-g3{--c:light-dark(#2f7f58,#4a9f76);--on:#fff}.c-g4{--c:light-dark(#14492f,#216b48);--on:#fff}
 .opt em{display:block;font-style:normal;color:var(--ok);font-weight:600}
 </style>
 </head>
@@ -119,50 +126,48 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 <div class="page">
 <span class="kicker">python-labs · Звід · T530 · 28.12.2026</span>
 <h1>Дедлайни #530 рев’ю</h1>
-<p class="sub">Чотири дедлайни перевірено за твоїми оголошеннями для 101 студента. Для кожного видно, чому саме такий статус і чи є підстава піти назустріч. Стан сервера — 28.12, 06:04.</p>
-<nav><a href="#picture">Картина</a><a href="#how">Як перевірено</a><a href="#minus">Мінус 3</a><a href="#telegram">Telegram</a><a href="#choose">5 рішень</a><a href="#unchecked">Не перевірено</a><a href="#next">Що далі</a></nav>
+<p class="sub">Чотири дедлайни перевірено за твоїми оголошеннями для 101 студента. Для кожного видно, чому саме такий статус і чи є підстава піти назустріч. Числа — на 28.12, 06:31, після твоїх рішень.</p>
+<nav><a href="#picture">Картина</a><a href="#how">Як перевірено</a><a href="#minus">Мінус 3</a><a href="#telegram">Telegram</a><a href="#choose">Рішення</a><a href="#unchecked">Не перевірено</a><a href="#next">Що далі</a></nav>
 
 <div class="vt">
-<div class="g"><b>25</b><span>студентів здали всі чотири вчасно або з подовженням</span></div>
-<div class="r"><b>62</b><span>мають хоч один пропуск навіть після «назустріч»</span></div>
+<div class="g"><b>27</b><span>студентів здали всі чотири вчасно або з подовженням</span></div>
+<div class="r"><b>61</b><span>студент має хоч один пропуск навіть після «назустріч»</span></div>
 <div class="v"><b>9</b><span>погоджених у Telegram подовжень не записано в системі або записано менше</span></div>
 </div>
-<div class="two">
-<div><h3>Зроблено: папка «Дедлайни»</h3>
-<p><a href="https://python.labs.in.ua/table">python.labs.in.ua/table</a>, одразу під «Виставляю оцінки». Шість видів:</p>
-<ul class="views">
-<li>🗓 Усі дедлайни — рядок на студента</li>
-<li>1️⃣ Дедлайн 1 · 27.10</li>
-<li>2️⃣ Дедлайн 2 · 13.11</li>
-<li>3️⃣ Дедлайн 3 · 02.12</li>
-<li>4️⃣ Дедлайн 4 · 08.12</li>
-<li>✉️ Просили в Telegram</li>
-</ul></div>
-<div><h3>Чекає твого слова</h3>
+<div class="bc done">
+<h3>✅ Рішення прийнято 28.12</h3>
 <ol>
-<li><a href="#q1">Назустріч</a> — скрізь, де є підстава?</li>
-<li><a href="#q2">11 грудня</a> — строк лаби 4 для всіх?</li>
-<li><a href="#q3">Мінус 3</a> — із монеток чи з оцінки під стелею?</li>
-<li><a href="#q4">За лабу 1</a> — мінус 2 чи 3?</li>
-<li><a href="#q5">Нижче 60</a> — чи може мінус туди опустити?</li>
+<li><b>Назустріч — пакетом:</b> пропуск — лише 🐢, 🧩, ❌</li>
+<li><b>Лаба 4:</b> строк 11.12 для всіх</li>
+<li><b>Мінус — із монеток,</b> стеля після</li>
+<li><b>Лаба 1 — мінус 2,</b> лаби 2–4 — по 3</li>
+<li><b>Межа 60:</b> мінус не опускає нижче, якщо без нього є 60</li>
 </ol>
-<p style="margin:8px 0 0">І ще: записати девʼять подовжень із Telegram?</p></div>
 </div>
+<div class="bc todo">
+<h3>Ще на твоєму слові</h3>
+<ul>
+<li><a href="#size">Розмір мінуса:</a> 2 · 3 · 3 · 3 чи усюди по 2</li>
+<li><a href="#write">Записати 11.12</a> у «Строки» на сервері: там досі 08.12</li>
+<li><a href="#write">Записати девʼять подовжень</a> із Telegram</li>
+</ul>
+</div>
+<p class="note" style="margin-top:12px">Таблички: <a href="https://python.labs.in.ua/table">python.labs.in.ua/table</a> → папка «Дедлайни», одразу під «Виставляю оцінки». Шість видів: 🗓 усі дедлайни, 1️⃣–4️⃣ кожен окремо, ✉️ просили в Telegram.</p>
 
-<h2 id="picture">Вчасно здавали дедалі рідше: 70 → 54 → 44 → 34</h2>
+<h2 id="picture">Вчасно здавали дедалі рідше: 70 → 54 → 44 → 38</h2>
 <p class="sub">Кожна смуга — той самий 101 студент. «Вчасно» праворуч — це ✅ і ⏳ разом.</p>
-<div class="bc"><div class="dl"><p><b>Дедлайн 1 · 27.10</b><span>вчасно <strong>70</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 1 · 27.10: вчасно 54, з подовженням 16, є підстава піти назустріч 2, пізно 19, досі не все 4, нічого 6"><span class="c-ok" style="flex:54"><b>54</b></span><span class="c-ext" style="flex:16"><b>16</b></span><span class="c-soft tiny" style="flex:2"><b>2</b></span><span class="c-late" style="flex:19"><b>19</b></span><span class="c-part tiny" style="flex:4"><b>4</b></span><span class="c-none" style="flex:6"><b>6</b></span></div></div><div class="dl"><p><b>Дедлайн 2 · 13.11</b><span>вчасно <strong>54</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 2 · 13.11: вчасно 46, з подовженням 8, є підстава піти назустріч 17, пізно 17, досі не все 2, нічого 11"><span class="c-ok" style="flex:46"><b>46</b></span><span class="c-ext" style="flex:8"><b>8</b></span><span class="c-soft" style="flex:17"><b>17</b></span><span class="c-late" style="flex:17"><b>17</b></span><span class="c-part tiny" style="flex:2"><b>2</b></span><span class="c-none" style="flex:11"><b>11</b></span></div></div><div class="dl"><p><b>Дедлайн 3 · 02.12</b><span>вчасно <strong>44</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 3 · 02.12: вчасно 32, з подовженням 12, є підстава піти назустріч 3, код вчасно, решта пізно 8, пізно 22, досі не все 6, нічого 15, глянути 3"><span class="c-ok" style="flex:32"><b>32</b></span><span class="c-ext" style="flex:12"><b>12</b></span><span class="c-soft tiny" style="flex:3"><b>3</b></span><span class="c-form" style="flex:8"><b>8</b></span><span class="c-late" style="flex:22"><b>22</b></span><span class="c-part" style="flex:6"><b>6</b></span><span class="c-none" style="flex:15"><b>15</b></span><span class="c-look tiny" style="flex:3"><b>3</b></span></div></div><div class="dl"><p><b>Дедлайн 4 · 08.12</b><span>вчасно <strong>34</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 4 · 08.12: вчасно 11, з подовженням 23, є підстава піти назустріч 7, код вчасно, решта пізно 6, пізно 32, досі не все 3, нічого 18, глянути 1"><span class="c-ok" style="flex:11"><b>11</b></span><span class="c-ext" style="flex:23"><b>23</b></span><span class="c-soft" style="flex:7"><b>7</b></span><span class="c-form" style="flex:6"><b>6</b></span><span class="c-late" style="flex:32"><b>32</b></span><span class="c-part tiny" style="flex:3"><b>3</b></span><span class="c-none" style="flex:18"><b>18</b></span><span class="c-look tiny" style="flex:1"><b>1</b></span></div></div><ul class="key"><li><i class="c-ok"></i>✅ вчасно</li><li><i class="c-ext"></i>⏳ з подовженням</li><li><i class="c-soft"></i>🤝 є підстава піти назустріч</li><li><i class="c-form"></i>🟡 код вчасно, решта пізно</li><li><i class="c-late"></i>🐢 пізно</li><li><i class="c-part"></i>🧩 досі не все</li><li><i class="c-none"></i>❌ нічого</li><li><i class="c-look"></i>👀 глянути</li></ul></div>
+<div class="bc"><div class="dl"><p><b>Дедлайн 1 · 27.10</b><span>вчасно <strong>70</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 1 · 27.10: вчасно 54, з подовженням 16, є підстава піти назустріч 2, пізно 19, досі не все 4, нічого 6"><span class="c-ok" style="flex:54"><b>54</b></span><span class="c-ext" style="flex:16"><b>16</b></span><span class="c-soft tiny" style="flex:2"><b>2</b></span><span class="c-late" style="flex:19"><b>19</b></span><span class="c-part tiny" style="flex:4"><b>4</b></span><span class="c-none" style="flex:6"><b>6</b></span></div></div><div class="dl"><p><b>Дедлайн 2 · 13.11</b><span>вчасно <strong>54</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 2 · 13.11: вчасно 46, з подовженням 8, є підстава піти назустріч 17, пізно 17, досі не все 2, нічого 11"><span class="c-ok" style="flex:46"><b>46</b></span><span class="c-ext" style="flex:8"><b>8</b></span><span class="c-soft" style="flex:17"><b>17</b></span><span class="c-late" style="flex:17"><b>17</b></span><span class="c-part tiny" style="flex:2"><b>2</b></span><span class="c-none" style="flex:11"><b>11</b></span></div></div><div class="dl"><p><b>Дедлайн 3 · 02.12</b><span>вчасно <strong>44</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 3 · 02.12: вчасно 32, з подовженням 12, є підстава піти назустріч 3, код вчасно, решта пізно 8, пізно 22, досі не все 6, нічого 15, глянути 3"><span class="c-ok" style="flex:32"><b>32</b></span><span class="c-ext" style="flex:12"><b>12</b></span><span class="c-soft tiny" style="flex:3"><b>3</b></span><span class="c-form" style="flex:8"><b>8</b></span><span class="c-late" style="flex:22"><b>22</b></span><span class="c-part" style="flex:6"><b>6</b></span><span class="c-none" style="flex:15"><b>15</b></span><span class="c-look tiny" style="flex:3"><b>3</b></span></div></div><div class="dl"><p><b>Дедлайн 4 · 11.12 <small>(було 08.12)</small></b><span>вчасно <strong>38</strong></span></p><div class="bar" role="img" aria-label="Дедлайн 4 · 11.12 (було 08.12): вчасно 22, з подовженням 16, є підстава піти назустріч 3, код вчасно, решта пізно 7, пізно 31, досі не все 3, нічого 18, глянути 1"><span class="c-ok" style="flex:22"><b>22</b></span><span class="c-ext" style="flex:16"><b>16</b></span><span class="c-soft tiny" style="flex:3"><b>3</b></span><span class="c-form" style="flex:7"><b>7</b></span><span class="c-late" style="flex:31"><b>31</b></span><span class="c-part tiny" style="flex:3"><b>3</b></span><span class="c-none" style="flex:18"><b>18</b></span><span class="c-look tiny" style="flex:1"><b>1</b></span></div></div><ul class="key"><li><i class="c-ok"></i>✅ вчасно</li><li><i class="c-ext"></i>⏳ з подовженням</li><li><i class="c-soft"></i>🤝 є підстава піти назустріч</li><li><i class="c-form"></i>🟡 код вчасно, решта пізно</li><li><i class="c-late"></i>🐢 пізно</li><li><i class="c-part"></i>🧩 досі не все</li><li><i class="c-none"></i>❌ нічого</li><li><i class="c-look"></i>👀 глянути</li></ul></div>
 
 <div class="bc">
 <h3>Хто запізнився, той здебільшого надовго</h3>
-<p class="note">90 підсумків 🐢 з усіх чотирьох дедлайнів: на скільки днів пізно.</p>
-<div class="hb"><span>1–2 дні</span><div><i class="c-late" style="width:6.8%"></i><b>5</b></div></div><div class="hb"><span>3–7 днів</span><div><i class="c-late" style="width:8.2%"></i><b>6</b></div></div><div class="hb"><span>8–14 днів</span><div><i class="c-late" style="width:21.8%"></i><b>16</b></div></div><div class="hb"><span>15 і більше</span><div><i class="c-late" style="width:86.0%"></i><b>63</b></div></div>
+<p class="note">89 підсумків 🐢 з усіх чотирьох дедлайнів: на скільки днів пізно.</p>
+<div class="hb"><span>1–2 дні</span><div><i class="c-late" style="width:12.1%"></i><b>8</b></div></div><div class="hb"><span>3–7 днів</span><div><i class="c-late" style="width:15.1%"></i><b>10</b></div></div><div class="hb"><span>8–14 днів</span><div><i class="c-late" style="width:21.1%"></i><b>14</b></div></div><div class="hb"><span>15 і більше</span><div><i class="c-late" style="width:86.0%"></i><b>57</b></div></div>
 </div>
 
 <div class="bc">
-<h3>«Назустріч» знімає всі пропуски ще в 14 студентів</h3>
+<h3>«Назустріч» знімає всі пропуски ще в 13 студентів</h3>
 <p class="note">Скільки з чотирьох дедлайнів пропустив кожен студент. 🟡 «після назустріч» теж не пропуск.</p>
-<div class="dl"><p><b>За буквою</b><span>усе, що не ✅ і не ⏳</span></p><div class="bar" role="img" aria-label="За буквою: 0 пропусків — 25, 1 пропусків — 17, 2 пропусків — 20, 3 пропусків — 15, 4 пропусків — 24"><span class="c-ok" style="flex:25"><b>25</b></span><span class="c-m1" style="flex:17"><b>17</b></span><span class="c-m2" style="flex:20"><b>20</b></span><span class="c-m3" style="flex:15"><b>15</b></span><span class="c-m4" style="flex:24"><b>24</b></span></div></div><div class="dl"><p><b>Після назустріч</b><span>лише 🐢, 🧩, ❌</span></p><div class="bar" role="img" aria-label="Після назустріч: 0 пропусків — 39, 1 пропусків — 18, 2 пропусків — 14, 3 пропусків — 11, 4 пропусків — 19"><span class="c-ok" style="flex:39"><b>39</b></span><span class="c-m1" style="flex:18"><b>18</b></span><span class="c-m2" style="flex:14"><b>14</b></span><span class="c-m3" style="flex:11"><b>11</b></span><span class="c-m4" style="flex:19"><b>19</b></span></div></div><ul class="key"><li><i class="c-ok"></i>0 пропусків</li><li><i class="c-m1"></i>1</li><li><i class="c-m2"></i>2</li><li><i class="c-m3"></i>3</li><li><i class="c-m4"></i>4</li></ul>
+<div class="dl"><p><b>За буквою</b><span>усе, що не ✅ і не ⏳</span></p><div class="bar" role="img" aria-label="За буквою: 0 пропусків — 27, 1 пропусків — 17, 2 пропусків — 18, 3 пропусків — 15, 4 пропусків — 24"><span class="c-ok" style="flex:27"><b>27</b></span><span class="c-m1" style="flex:17"><b>17</b></span><span class="c-m2" style="flex:18"><b>18</b></span><span class="c-m3" style="flex:15"><b>15</b></span><span class="c-m4" style="flex:24"><b>24</b></span></div></div><div class="dl"><p><b>Після назустріч</b><span>лише 🐢, 🧩, ❌</span></p><div class="bar" role="img" aria-label="Після назустріч: 0 пропусків — 40, 1 пропусків — 17, 2 пропусків — 14, 3 пропусків — 11, 4 пропусків — 19"><span class="c-ok" style="flex:40"><b>40</b></span><span class="c-m1" style="flex:17"><b>17</b></span><span class="c-m2" style="flex:14"><b>14</b></span><span class="c-m3" style="flex:11"><b>11</b></span><span class="c-m4" style="flex:19"><b>19</b></span></div></div><ul class="key"><li><i class="c-ok"></i>0 пропусків</li><li><i class="c-m1"></i>1</li><li><i class="c-m2"></i>2</li><li><i class="c-m3"></i>3</li><li><i class="c-m4"></i>4</li></ul>
 </div>
 
 <h2 id="how">Як перевірено кожен дедлайн</h2>
@@ -180,7 +185,7 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 <p><b>Оголошено</b>Лаба 3 (ООП), версія гри на GitHub, обраний захист, опис гри, картки «Коду», відеодемка. Перелік надіслано 05.12, уже після строку</p>
 <p class="d"><b>Вирішує статус</b>💻 код, чотири пункти<br>🎬 демка<br>☘️ ¾ нижньої межі свого захисту: 15 / 45 / 90</p>
 <p><b>Лише для довідки</b>Обраний захист, опис гри</p></div></div>
-<div class="dc"><h3>Дедлайн 4 · 08.12</h3><div>
+<div class="dc"><h3>Дедлайн 4 · 11.12 (було 08.12)</h3><div>
 <p><b>Оголошено в «Балах»</b>Лаба 4, демка, опис гри, уся нижня межа ☘️ свого захисту</p>
 <p class="d"><b>Вирішує статус</b>💻 код<br>🎬 демка<br>☘️ уся межа: 20 / 60 / 120</p>
 <p><b>Лише для довідки</b>Обраний захист, опис гри</p></div></div>
@@ -201,13 +206,13 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 
 <div class="bc">
 <h3>Звідки взялось 🤝</h3>
-<p class="note">Це пропозиція. Рішення ставиш ти, в колонці «✍ Слово викладача».</p>
+<p class="note">Прийнято пакетом 28.12. Інакше для когось одного — у колонці «✍ Слово викладача».</p>
 <table>
 <thead><tr><th>Підстава</th><th>Твої слова</th><th>Клітинок</th></tr></thead>
 <tbody>
 <tr><td>📏 мінімум був<small>лаба 2: на строк ≥ половини пунктів</small></td><td>13.11: «хоча б мінімальні завдання»</td><td>17</td></tr>
-<tr><td>✉️ просив у Telegram</td><td>26.10, 01.12, 08.12: «усі запити вважайте погодженими»</td><td>8</td></tr>
-<tr><td>📅 до 11.12<small>лаба 4</small></td><td>09.12: «схиляюсь усім подовжити до 11 грудня»</td><td>4</td></tr>
+<tr><td>✉️ просив у Telegram</td><td>26.10, 01.12, 08.12: «усі запити вважайте погодженими»</td><td>6</td></tr>
+<tr><td>📅 до 11.12<small>лаба 4: тепер це загальний строк</small></td><td>09.12: «схиляюсь усім подовжити до 11 грудня»</td><td>—</td></tr>
 <tr><td>🌱 перший раз<small>лаба 1, до 2 днів</small></td><td>28.10: «на перший раз можу піти назустріч»</td><td>1</td></tr>
 <tr><td>🎞 одна демка<small>нема демки лаби 3, є лаби 4; сам підсумок майже не міняє</small></td><td>09.12: «достатньо одного відео на четверту»</td><td>28</td></tr>
 </tbody></table>
@@ -225,24 +230,23 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 </div>
 
 <h2 id="minus">Мінус 3: спершу з монеток, потім стеля</h2>
-<p class="sub">Твоя схема нікому не гірша за оголошене. Гарна робота, тобто запас монеток, перекриває запізнення, і правило однакове для всіх.</p>
+<p class="sub">Прийнята схема нікому не гірша за оголошене: гарна робота, тобто запас монеток, перекриває запізнення, і правило однакове для всіх. <b>Лаба 1 — мінус 2, лаби 2–4 — по 3.</b></p>
 
 <div class="bc ex">
-<h3>Є запас монеток <em>потенційна 85, стеля 79, один пропуск</em></h3>
+<h3>Є запас монеток <em>потенційна 85, стеля 79, один пропуск із лаб 2–4</em></h3>
 <div class="way"><p>Як у коді зараз</p><div class="chain"><span><b>85</b>монетки</span><span><b>79</b>стеля</span><span class="cut"><b>−3</b>пропуск</span><span class="end r"><b>76</b>оцінка</span></div></div>
-<div class="way"><p>Твоя схема</p><div class="chain"><span><b>85</b>монетки</span><span class="cut"><b>−3</b>лишилось 82</span><span><b>79</b>стеля</span><span class="end g"><b>79</b>оцінка</span></div></div>
+<div class="way"><p>Прийнято</p><div class="chain"><span><b>85</b>монетки</span><span class="cut"><b>−3</b>лишилось 82</span><span><b>79</b>стеля</span><span class="end g"><b>79</b>оцінка</span></div></div>
 </div>
 <div class="bc ex">
-<h3>Запасу нема <em>потенційна 70, стеля 79, один пропуск</em></h3>
+<h3>Запасу нема <em>потенційна 70, стеля 79, один пропуск із лаб 2–4</em></h3>
 <div class="way"><p>Як у коді зараз</p><div class="chain"><span><b>70</b>монетки</span><span><b>79</b>стеля вища</span><span class="cut"><b>−3</b>пропуск</span><span class="end n"><b>67</b>оцінка</span></div></div>
-<div class="way"><p>Твоя схема</p><div class="chain"><span><b>70</b>монетки</span><span class="cut"><b>−3</b>лишилось 67</span><span><b>79</b>стеля вища</span><span class="end n"><b>67</b>оцінка</span></div></div>
+<div class="way"><p>Прийнято</p><div class="chain"><span><b>70</b>монетки</span><span class="cut"><b>−3</b>лишилось 67</span><span><b>79</b>стеля вища</span><span class="end n"><b>67</b>оцінка</span></div></div>
 </div>
 
-<div class="bc">
-<h3>Що це дає 62 студентам із пропусками</h3>
-<p class="note">За твоєю схемою, пропуски — «після назустріч».</p>
-<div class="bar" role="img" aria-label="62 студенти з пропусками: запас монеток покрив усе — 6, покрив частину — 6, втрата 3 — 13, втрата 6 — 11, втрата 9 — 8, втрата 12 — 6, монеток нема — 12"><span class="c-ok" style="flex:6"><b>6</b></span><span class="c-ext" style="flex:6"><b>6</b></span><span class="c-m1" style="flex:13"><b>13</b></span><span class="c-m2" style="flex:11"><b>11</b></span><span class="c-m3" style="flex:8"><b>8</b></span><span class="c-m4" style="flex:6"><b>6</b></span><span class="c-look" style="flex:12"><b>12</b></span></div><ul class="key"><li><i class="c-ok"></i>запас монеток покрив усе</li><li><i class="c-ext"></i>покрив частину</li><li><i class="c-m1"></i>втрата 3</li><li><i class="c-m2"></i>втрата 6</li><li><i class="c-m3"></i>втрата 9</li><li><i class="c-m4"></i>втрата 12</li><li><i class="c-look"></i>монеток нема</li></ul>
-<p style="margin-top:12px"><b>Нижче 60 опиняються 12.</b> В 11 із них без мінуса було б 60 або більше.</p>
+<div class="bc ex">
+<h3>Межа 60 <em>потенційна 64, стеля 69, пропуски: лаба 1 і ще дві (2 + 3 + 3)</em></h3>
+<div class="way"><p>Без межі</p><div class="chain"><span><b>64</b>монетки</span><span class="cut"><b>−8</b>лишилось 56</span><span><b>69</b>стеля вища</span><span class="end r"><b>56</b>оцінка</span></div></div>
+<div class="way"><p>Прийнято</p><div class="chain"><span><b>64</b>монетки</span><span class="cut"><b>−8</b>лишилось 56</span><span><b>60</b>нижня межа</span><span class="end g"><b>60</b>оцінка</span></div></div>
 </div>
 
 <div class="two">
@@ -255,7 +259,7 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 <li>Лише на викладацьких сторінках захисту</li>
 <li>Лише за вердикт «ні»</li>
 <li>У «🧮 Орієнтовно» і в студента мінусів нема</li>
-<li>Твоя схема поки тільки в колонці «💰 Мінус із монеток»</li>
+<li>Обидва розміри мінуса поки лише у виді «🗓 Усі дедлайни»</li>
 </ul></div>
 </div>
 
@@ -273,37 +277,48 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 <li>Перше повідомлення в новому для бота чаті часто не потрапляє в журнал</li>
 </ul></div>
 
-<h2 id="choose">Рішення за тобою</h2>
-<p class="sub">Зеленим — що раджу. Мовчання означає «a» всюди; інакше досить написати, наприклад, «1b, решта a».</p>
+<h2 id="choose">Рішення: лишився розмір мінуса</h2>
+<p class="sub">Твоя думка з чату: якщо оцінки будуть дуже погані, то, може, усюди по 2, а не лише за лабу 1. Ось обидва варіанти на тих самих студентах.</p>
 
-<div class="bc q" id="q1"><h3><span>1</span>Назустріч скрізь, де є підстава?</h3>
-<p>29 клітинок 🤝: мінімум лаби 2 (17), прохання в Telegram (8), лаба 4 до 11.12 (4), перший раз (1); в одній клітинці може бути кілька підстав. І 14 клітинок 🟡.</p>
-<div class="opt rec"><b>a</b><div>Так, пакетом: пропуск — лише 🐢, 🧩 і ❌<em>Раджу: за підставами стоять твої слова в чаті, а перелік вимог дедлайну 3 надіслано 05.12, уже після строку</em></div></div>
-<div class="opt"><b>b</b><div>Пакетом, крім 🟡: демка й ☘️ — умова дедлайну за «Балами»</div></div>
-<div class="opt"><b>c</b><div>Дивлюсь кожну групу сам і ставлю «✍ Слово» в рядках</div></div></div>
+<div class="bc todo" id="size">
+<h3>Мінус: 2 · 3 · 3 · 3 чи усюди по 2?</h3>
+<p><b>За десятками оцінки однакові.</b> Різниця — 61 бал на всіх: за «усюди по 2» у 30 студентів оцінка на 1–3 бали вища.</p>
+<table class="cmp">
+<thead><tr><th>З 49 студентів, що мають пропуски й монетки</th><th>2·3·3·3</th><th>усюди 2</th></tr></thead>
+<tbody>
+<tr><td>втрачають бали</td><td>41</td><td>40</td></tr>
+<tr><td>разом втрачено балів</td><td>201</td><td>140</td></tr>
+<tr><td>запас монеток покрив усе</td><td>6</td><td>7</td></tr>
+<tr><td>межа 60 втримала, цілком або частково</td><td>11</td><td>8</td></tr>
+</tbody></table>
+<h3 style="margin-top:22px">Скільки балів втрачає кожен</h3>
+<p class="note">61 студент із пропусками.</p>
+<div class="dl"><p><b>2 · 3 · 3 · 3</b><span>разом 201 бал</span></p><div class="bar" role="img" aria-label="2 · 3 · 3 · 3: запас монеток покрив усе — 6, межа 60 втримала все — 2, мінус 1–3 — 15, мінус 4–6 — 17, мінус 7–9 — 7, мінус 11 — 2, монеток нема — 12"><span class="c-ok" style="flex:6"><b>6</b></span><span class="c-ext tiny" style="flex:2"><b>2</b></span><span class="c-m1" style="flex:15"><b>15</b></span><span class="c-m2" style="flex:17"><b>17</b></span><span class="c-m3" style="flex:7"><b>7</b></span><span class="c-m4 tiny" style="flex:2"><b>2</b></span><span class="c-look" style="flex:12"><b>12</b></span></div></div><div class="dl"><p><b>Усюди по 2</b><span>разом 140 балів</span></p><div class="bar" role="img" aria-label="Усюди по 2: запас монеток покрив усе — 7, межа 60 втримала все — 2, мінус 1–3 — 23, мінус 4–6 — 13, мінус 7–9 — 4, монеток нема — 12"><span class="c-ok" style="flex:7"><b>7</b></span><span class="c-ext tiny" style="flex:2"><b>2</b></span><span class="c-m1" style="flex:23"><b>23</b></span><span class="c-m2" style="flex:13"><b>13</b></span><span class="c-m3" style="flex:4"><b>4</b></span><span class="c-look" style="flex:12"><b>12</b></span></div></div><ul class="key"><li><i class="c-ok"></i>запас монеток покрив усе</li><li><i class="c-ext"></i>межа 60 втримала все</li><li><i class="c-m1"></i>мінус 1–3</li><li><i class="c-m2"></i>мінус 4–6</li><li><i class="c-m3"></i>мінус 7–9</li><li><i class="c-m4"></i>мінус 11</li><li><i class="c-look"></i>монеток нема</li></ul>
+<h3 style="margin-top:22px">Орієнтовні оцінки всіх</h3>
+<p class="note">101 студент. Рахунок із заявлених монеток, стеля — за видом захисту.</p>
+<div class="dl"><p><b>Без мінуса</b><span></span></p><div class="bar" role="img" aria-label="Без мінуса: без монеток — 12, нижче 60 — 1, 60–69 — 24, 70–79 — 44, 80–89 — 8, 90–100 — 12"><span class="c-look" style="flex:12"><b>12</b></span><span class="c-none tiny" style="flex:1"><b>1</b></span><span class="c-g1" style="flex:24"><b>24</b></span><span class="c-g2" style="flex:44"><b>44</b></span><span class="c-g3" style="flex:8"><b>8</b></span><span class="c-g4" style="flex:12"><b>12</b></span></div></div><div class="dl"><p><b>2 · 3 · 3 · 3</b><span></span></p><div class="bar" role="img" aria-label="2 · 3 · 3 · 3: без монеток — 12, нижче 60 — 1, 60–69 — 30, 70–79 — 39, 80–89 — 7, 90–100 — 12"><span class="c-look" style="flex:12"><b>12</b></span><span class="c-none tiny" style="flex:1"><b>1</b></span><span class="c-g1" style="flex:30"><b>30</b></span><span class="c-g2" style="flex:39"><b>39</b></span><span class="c-g3" style="flex:7"><b>7</b></span><span class="c-g4" style="flex:12"><b>12</b></span></div></div><div class="dl"><p><b>Усюди по 2</b><span></span></p><div class="bar" role="img" aria-label="Усюди по 2: без монеток — 12, нижче 60 — 1, 60–69 — 30, 70–79 — 39, 80–89 — 7, 90–100 — 12"><span class="c-look" style="flex:12"><b>12</b></span><span class="c-none tiny" style="flex:1"><b>1</b></span><span class="c-g1" style="flex:30"><b>30</b></span><span class="c-g2" style="flex:39"><b>39</b></span><span class="c-g3" style="flex:7"><b>7</b></span><span class="c-g4" style="flex:12"><b>12</b></span></div></div><ul class="key"><li><i class="c-look"></i>без монеток</li><li><i class="c-none"></i>нижче 60</li><li><i class="c-g1"></i>60–69</li><li><i class="c-g2"></i>70–79</li><li><i class="c-g3"></i>80–89</li><li><i class="c-g4"></i>90–100</li></ul>
+<div class="opt" style="margin-top:16px"><b>?</b><div>Відповідь одним рядком: «лишаємо 2 · 3 · 3 · 3» або «усюди по 2»</div></div>
+</div>
 
-<div class="bc q" id="q2"><h3><span>2</span>Лаба 4: строк 11 грудня для всіх?</h3>
-<p>У системі — 08.12. 09.12 ти писав групі: «схиляюсь усім подовжити до 11 грудня». Із тих, хто спізнився, до 11.12 вклались четверо.</p>
-<div class="opt rec"><b>a</b><div>Так, записати 11.12 загальним строком<em>Раджу: студенти могли покладатись на ці слова. Хто здав пізніше, має на три дні менше запізнення, але пропуск лишається</em></div></div>
-<div class="opt"><b>b</b><div>Ні, 08.12; хто вклався до 11.12 — назустріч поодинці, як зараз</div></div></div>
+<div class="bc todo" id="write">
+<h3>Записати на сервері?</h3>
+<ul>
+<li><b>Строк лаби 4 — 11.12.</b> У «Строках» досі 08.12, тому вердикт сайту й картка строку поки розходяться з папкою «Дедлайни»</li>
+<li><b>Девʼять подовжень із Telegram.</b> Зʼявляться в системі з причиною, адмінам піде сповіщення про кожне</li>
+</ul>
+</div>
 
-<div class="bc q" id="q3"><h3><span>3</span>Мінус 3: із монеток чи з оцінки під стелею?</h3>
-<p>Порядок студентам не оголошено. Різницю відчують 12 із 50 студентів із пропусками й монетками: у 6 запас покриває весь мінус, у 6 — частину.</p>
-<div class="opt rec"><b>a</b><div>Твоя схема: спершу мінус із монеток, потім стеля<em>Раджу: нікому не гірше за оголошене, однаково для всіх, і гарна робота перекриває запізнення</em></div></div>
-<div class="opt"><b>b</b><div>Як у коді: мінус від оцінки під стелею</div></div></div>
-
-<div class="bc q" id="q4"><h3><span>4</span>Лаба 1: мінус 2 чи 3?</h3>
-<p>Після «назустріч» лаба 1 лишається пропуском у 29 студентів.</p>
-<div class="opt rec"><b>a</b><div>Лаба 1 — мінус 2, решта — мінус 3<em>Раджу: перед тим дедлайном у чаті звучало «штраф 2 бали», а розбіжність — на користь студента</em></div></div>
-<div class="opt"><b>b</b><div>Скрізь мінус 3, як у «Балах» із 13.10</div></div>
-<div class="opt"><b>c</b><div>Лаба 2 теж мінус 2: до 30.11 у чаті іншого числа не було</div></div></div>
-
-<div class="bc q" id="q5"><h3><span>5</span>Чи може мінус опустити нижче 60?</h3>
-<p>Ніде не сказано. За твоєю схемою нижче 60 опиняються 12 студентів, в 11 із них без мінуса 60 або більше.</p>
-<div class="opt rec"><b>a</b><div>Ні: якщо без мінуса є 60, нижче 60 він не опускає<em>Раджу: «не здав через запізнення» студентам не оголошувалось</em></div></div>
-<div class="opt"><b>b</b><div>Так, мінус діє повністю</div></div></div>
-
-<div class="bc"><h3>Окремо: девʼять подовжень із Telegram</h3><p>Скажеш «запиши» — подовження зʼявляться в системі з причиною, адмінам піде сповіщення про кожне, а таблиці буде перераховано.</p></div>
+<h3 style="margin:30px 0 0">Прийнято 28.12: усі пʼять за варіантом «a»</h3>
+<div class="bc q ok" id="q1"><h3><span>✅</span>1a. Назустріч — пакетом</h3>
+<p>Пропуск — лише 🐢, 🧩 і ❌. Не пропуск — 25 клітинок 🤝 і 15 клітинок 🟡.</p></div>
+<div class="bc q ok" id="q2"><h3><span>✅</span>2a. Лаба 4 — строк 11.12 для всіх</h3>
+<p>Змінились 12 підсумків: ⏳ → ✅ — 7, 🤝 → ✅ — 4, 🐢 → 🟡 — 1.</p></div>
+<div class="bc q ok" id="q3"><h3><span>✅</span>3a. Мінус — із монеток, стеля після</h3>
+<p><code>min(стеля, оцінка з монеток − мінус)</code></p></div>
+<div class="bc q ok" id="q4"><h3><span>✅</span>4a. Лаба 1 — мінус 2, лаби 2–4 — по 3</h3>
+<p>Чи не краще усюди по 2 — <a href="#size">вибір вище</a>.</p></div>
+<div class="bc q ok" id="q5"><h3><span>✅</span>5a. Не нижче 60</h3>
+<p>Якщо без мінуса є 60 і більше, мінус нижче 60 не опускає. Один студент має менше ще до мінуса, його межа не тримає.</p></div>
 
 <h2 id="unchecked">Не перевірено</h2>
 <div class="bc"><ul>
@@ -316,11 +331,11 @@ td small{display:block;color:var(--mu);font-size:.88rem;font-weight:400}
 
 <h2 id="next">Що далі</h2>
 <div class="bc"><ol>
-<li><b>Ти:</b> погляд на <a href="https://python.labs.in.ua/table">таблицю</a> → «Дедлайни» і <a href="#choose">пʼять рішень</a></li>
-<li><b>За твоїм словом:</b> записати девʼять подовжень із Telegram і перерахувати все після рішень</li>
+<li><b>Ти:</b> погляд на <a href="https://python.labs.in.ua/table">таблицю</a> → «Дедлайни», <a href="#size">розмір мінуса</a> і <a href="#write">слово на два записи</a></li>
+<li><b>За твоїм словом:</b> записати строк лаби 4 і подовження, перерахувати таблиці</li>
 <li><b>Код і деплой:</b> мінус у «🧮 Орієнтовно» і в студента за обраною схемою</li>
 <li><b>Потім:</b> сторінка «чому така оцінка»</li>
-<li><b>Прибрати:</b> тимчасову копію бази, коли рішення прийнято</li>
+<li><b>Прибрати:</b> тимчасову копію бази</li>
 </ol></div>
 </div>
 </body>
