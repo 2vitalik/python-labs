@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T524** · тікетів: 523 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T525** · тікетів: 524 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -531,3 +531,4 @@
 | github | [T521](github/.t/T521-Q--llm-all-choices.md) | ❓ | llm-all-choices | Вибори після перевірки моделлю всіх решти студентів | 🔴 ⬜ |
 | platform | [T522](platform/.t/T522-Q--side-tree-choices.md) | ❓ | side-tree-choices | Звід: дерево видів у панелі — вибори після V1 | 🟢 ⬜ |
 | github | [T523](github/.t/T523--repos-news-rerun/plan.md) | ⚙️ | repos-news-rerun | Нові репозиторії й заявки 28.12 — хто відкрив доступ, хто дописує, обробка наново — план | 🟢 ⬜ |
+| reports | [T524](reports/.t/T524--videos-text/plan.md) | ⚙️ | videos-text | bin/videos text — тексти відео: голос, субтитри YouTube, Whisper, звірка, терміни за кодом — план | 🟢 ⬜ |
