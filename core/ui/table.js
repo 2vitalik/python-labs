@@ -1,3 +1,4 @@
+import { age } from './dateAge.js'
 import { fmtWhen } from './labs.js'
 
 // how a cell of each column type reads and what a column adds up to (T240, T315); the filters — tableFilter.js, the order
@@ -15,7 +16,8 @@ const p2 = (n) => String(n).padStart(2, '0')
 export const dayMonth = (iso) => { const d = new Date(iso); return `${p2(d.getDate())}.${p2(d.getMonth() + 1)}` }  // «27.11»
 export const fullDate = (v) => fmtWhen(v, String(v).length <= 10)  // a bare day has no hour to show
 
-// what the cell shows: the text, a colour, a line under it, the hover; a date goes as `at` — the cell draws it as a chip.
+// what the cell shows: the text, a colour, a line under it, the hover; a date goes as `at` — the cell draws it as a chip
+// in the colour of `age` (a step, dateAge.js).
 // A checkmark may be drawn by a sign and a colour of its own (`mark`, `tone`), and «no» — too (`no`: { mark, tone, hint }); a
 // number or a text — said its own way (`show(v, row)`: 88 → «1:28»; a sum has no row); `logo` — a brand's sign drawn for a text that links.
 // `dim` — the value is quiet (an intent, no fact); `moot` — only the big text is grey: the number that counts is under it
@@ -40,8 +42,11 @@ export function view(col, row) {
       if (doubt.length) hint.push(`⚖️ сайт не бачить: ${doubt.map((id) => option(col, id).emoji).join(' ')}`)
     }
   } else if (col.type === 'number' && hasValue(v)) Object.assign(out, { text: said(), cls: Number(v) ? 'num' : 'zero' })
-  else if (col.type === 'date' && hasValue(v)) Object.assign(out, { text: dayMonth(v), at: v, cls: 'some' }) && hint.push(fullDate(v))
-  else if (col.type === 'text' && hasValue(v)) Object.assign(out, { text: said(), cls: 'some', logo: col.logo || '' }) && hint.push(said())
+  else if (col.type === 'date' && hasValue(v)) {
+    const old = age(col, row, v)
+    Object.assign(out, { text: dayMonth(v), at: v, age: old?.step ?? null, cls: 'some' })
+    hint.push(old ? `${fullDate(v)} · ${old.word}` : fullDate(v))
+  } else if (col.type === 'text' && hasValue(v)) Object.assign(out, { text: said(), cls: 'some', logo: col.logo || '' }) && hint.push(said())
   if (out.sub) hint.push(out.sub)
   out.title = hint.join('\n')
   return out

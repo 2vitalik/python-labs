@@ -48,7 +48,7 @@ eq('own text, no stamp: as it was', cell(by['f.old'], { fields: { old: 'x' } }).
 
 // a link by its icon, 🔗 without one; a bare day without an hour; a checkmark's own sign and colour; a quiet value
 eq('link icon', [cell(by.gh, { github: 'https://g' }).text, cell(by['f.site'], { fields: { site: 'https://s' } }).text], ['🐙', '🔗'])
-eq('bare day', cell(by.last, { last_seen_at: '2026-12-20' }).title.split('\n').at(-1), fmtWhen('2026-12-20', true))
+eq('bare day', cell(by.firstc, { repo: { first: '2026-12-20' } }).title.split('\n').at(-1), fmtWhen('2026-12-20', true))
 eq('mark, tone', pick(cell(by.lost, { lost: { why: ['мовчить'] } }),['text', 'cls']), ['🧭', 'tone-orange'])
 eq('dim', [cell(by.way, { way: { word: 'def', from: 'plan' } }).dim, cell(by.way, { way: { word: 'def', from: 'def', fact: true } }).dim], [true, false])
 

@@ -26,7 +26,7 @@ export const profile = () => [
   col('email', P, 'text', 'Пошта', '📧 Пошта', (r) => r.email, 'Пошта, з якою студент входить на сайт', { fam: 'who', wide: true }),
   col('seen', P, 'bool', 'Заходив на сайт', '🔑 Заходив', (r) => r.seen, 'Чи входив на сайт хоч раз; перший вхід — у підказці',
     { fam: 'site', hint: (r) => r.seen_at && `перший вхід ${fmtWhen(r.seen_at)}` }),
-  col('last', P, 'date', 'Останній візит', '👁 Візит', (r) => r.last_seen_at, 'Коли востаннє відкривав сайт', { fam: 'site' }),
+  col('last', P, 'date', 'Останній візит', '👁 Візит', (r) => r.last_seen_at, 'Коли востаннє відкривав сайт', { fam: 'site', age: 'fresh' }),
   col('bot', P, 'bool', 'Бот привʼязаний', '🤖 Бот', (r) => r.tg_linked,
     'Чи привʼязав Telegram-бота — через нього йдуть нагадування й опитування; з якого дня — у підказці; 🚫 — не привʼязав',
     { fam: 'tg', no: { mark: '🚫', hint: 'бот не привʼязаний' }, hint: (r) => r.tg_linked_at && `з ${fmtWhen(r.tg_linked_at, true)}` }),
@@ -36,7 +36,7 @@ export const profile = () => [
   col('att', P, 'number', 'Був на парах', '🎓 Пари', (r) => r.attendance?.seen,
     'На скількох парах з відміченою присутністю був; під числом — зі скількох для його групи',
     { fam: 'att', sub: (r) => (r.attendance?.total ? `з ${r.attendance.total}` : ''), hint: (r) => r.attendance && `разом ${r.attendance.minutes} хв` }),
-  col('attlast', P, 'date', 'Остання пара', '🎓 Остання', (r) => r.attendance?.last, 'Дата останньої пари, на якій був', { fam: 'att' }),
+  col('attlast', P, 'date', 'Остання пара', '🎓 Остання', (r) => r.attendance?.last, 'Дата останньої пари, на якій був', { fam: 'att', age: 'fresh' }),
   col('graces', P, 'number', 'Поблажок', '🤝 Поблажки', (r) => Object.values(r.labs).filter((c) => c.mark?.grace).length || null,
     'Скільки разів строк зараховано «з поблажкою» — з міток лаб'),
 ]
@@ -48,5 +48,5 @@ export const repo = () => [
     { fam: 'repo', options: REPO, hint: (r) => r.repo?.error || (r.repo && `pull ${fmtWhen(r.repo.pulled_at)}`) }),
   col('commits', R, 'number', 'Комітів усього', '⎇ Комітів', (r) => r.repo?.commits, 'Скільки комітів у репозиторії на момент останнього pull', { fam: 'commits' }),
   col('firstc', R, 'date', 'Перший коміт', '⎇ Перший', (r) => r.repo?.first, 'Дата найпершого коміту в репозиторії', { fam: 'commits' }),
-  col('lastc', R, 'date', 'Останній коміт', '⎇ Останній', (r) => r.repo?.last, 'Дата останнього коміту в репозиторії, за всі лаби разом', { fam: 'commits' }),
+  col('lastc', R, 'date', 'Останній коміт', '⎇ Останній', (r) => r.repo?.last, 'Дата останнього коміту в репозиторії, за всі лаби разом', { fam: 'commits', age: 'fresh' }),
 ]

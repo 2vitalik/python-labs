@@ -40,7 +40,7 @@ function save(value) {
     <RouterLink v-else-if="inner" :to="v.link" class="lnk" @click.stop>{{ v.text }}</RouterLink>
     <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop><i v-if="v.logo" class="logo" :class="v.logo" role="img" :aria-label="v.text" /><template v-else>{{ v.text }}</template></a>
     <span v-else-if="v.parts" class="t"><span v-for="(p, i) in v.parts" :key="i" :class="p.cls">{{ p.text }}</span></span>
-    <DateChip v-else-if="v.at" :at="v.at" />
+    <DateChip v-else-if="v.at" :at="v.at" :age="v.age" :title="v.title" />
     <span v-else class="t">{{ v.text }}</span>
     <template v-if="!v.look">
       <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
