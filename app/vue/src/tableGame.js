@@ -32,8 +32,8 @@ const videoCol = (key, name, short, lab, about) => C(key, 'enum', name, short, (
 const coins = (c) => Object.entries(c || {}).map(([kind, n]) => `${COINS[kind] || kind}${Number.isInteger(n) ? n : n.toFixed(1)}`).join(' ')
 // the grade after a defense in signs, each with its word: final or may go up · sent or not, and what the student sees
 // meanwhile · the student's answer
-const WISH = { take: ['👍', 'студента влаштовує'], raise: ['💪', 'студент покращує'] }
-const signs = ({ final, sent, told, wish }) => [final ? ['🔒', 'остаточна'] : ['📈', 'може зрости'], sent ? ['📨', 'надіслано студентові'] : ['✏️', 'ще не надіслано'],
+const WISH = { take: ['🆗', 'студента влаштовує'], raise: ['⬆️', 'студент покращує'] }
+const signs = ({ final, sent, told, wish }) => [final ? ['🔒', 'остаточна'] : ['⏫', 'може зрости'], sent ? ['✉️', 'надіслано студентові'] : ['✏️', 'ще не надіслано'],
   !sent && told != null && [`👁 ${told}`, '— стільки студент бачить зараз'], WISH[wish]].filter(Boolean)
 export const GAME_COLS = [
   C('gname', 'text', 'Назва гри', '🕹 Гра', (s) => s.game.title, 'Назва гри студента з «Моєї гри»; клік — його сторінка',
@@ -60,8 +60,8 @@ export const GAME_COLS = [
     { fam: 'coins', sum: false, sub: (s) => est(s).sub, hint: (s) => est(s).hint }),
   // the grade after a defense (T441): the teacher's newest word — final or not, sent or not, the student's answer
   C('grade', 'number', 'Оцінка після захисту', '🎖 Оцінка', (s) => s.grade?.value ?? undefined, 'Оцінка викладача після захисту; під числом: '
-    + '🔒 остаточна чи 📈 може зрости; 📨 надіслано студентові чи ✏️ ще не надіслано (👁 N — студент бачить попередню оцінку N); відповідь студента: '
-    + '👍 влаштовує, 💪 покращує. Клік — сторінка захисту', { fam: 'grade', src: 'hand', sum: false,
+    + '🔒 остаточна чи ⏫ може зрости; ✉️ надіслано студентові чи ✏️ ще не надіслано (👁 N — студент бачить попередню оцінку N); відповідь студента: '
+    + '🆗 влаштовує, ⬆️ покращує. Клік — сторінка захисту', { fam: 'grade', src: 'hand', sum: false,
     link: (s) => s.grade && `/defenses/${s.grade.defense}`,
     sub: (s) => s.grade && signs(s.grade).map(([sign]) => sign).join(' '), hint: (s) => s.grade && signs(s.grade).map((x) => x.join(' ')).join('\n') }),
 ]
