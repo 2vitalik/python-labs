@@ -2,6 +2,8 @@
 # bin/videos — the students' videos (demos, async defenses, gold cards) onto the laptop by the links they gave, and what
 # came of each — on the site as the teacher's own columns (T519).
 #
+#   bin/videos sync                          the usual way, all at once: the newest copy bin/backup left → links → get →
+#                                            status → push --to dev
 #   bin/videos links -b <база>               a copy of the server's base (bin/duecard restore) → links.jsonl: a line per
 #                                            version of a link; the etalons and the test students are left out
 #   bin/videos get [нік…]                    download what is not on the disk yet: a rerun skips what is there and tries
@@ -18,7 +20,7 @@
 #
 # <база> — python_labs_t<тікет>_<назва>: a copy made for one session, never the dev base. Names stay in data/videos/
 # (git-ignored) and in the terminal.
-case "$1" in -h|--help|"") sed -n '2,20p' "$0" | cut -c3-; exit 0 ;; esac
+case "$1" in -h|--help|"") sed -n '2,22p' "$0" | cut -c3-; exit 0 ;; esac
 here=$(cd "$(dirname "$0")" && pwd)
 export VIDEOS_FROM="$PWD"  # a relative path is said from where the command is called
 cd "$here/../app/api" && exec uv run --frozen python "$here/videos.d/run.py" "$@"

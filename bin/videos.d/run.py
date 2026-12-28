@@ -15,7 +15,7 @@ def path(said: str) -> Path:
 
 def main():
     p = argparse.ArgumentParser(prog="bin/videos")
-    p.add_argument("what", choices=("links", "get", "take", "status", "push"))
+    p.add_argument("what", choices=("sync", "links", "get", "take", "status", "push"))
     p.add_argument("names", nargs="*")  # get — nicks; take — the file, the nick, the slot, the version
     p.add_argument("--home", type=path, default=ROOT / "data" / "videos")
     p.add_argument("-b", "--base", default="")
@@ -23,7 +23,10 @@ def main():
     p.add_argument("--to", default="", choices=("dev", "prod"))
     p.add_argument("--dry", action="store_true")
     a = p.parse_args()
-    if a.what == "links":
+    if a.what == "sync":
+        import sync
+        sync.sync(a.home, ROOT)
+    elif a.what == "links":
         import links
         links.links(a.base or sys.exit("яка база? -b python_labs_t<тікет>_<назва>"), a.home)
     elif a.what == "get":
