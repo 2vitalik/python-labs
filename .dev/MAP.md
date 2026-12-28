@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T547** · тікетів: 546 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T548** · тікетів: 547 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -554,3 +554,4 @@
 | grading | [T544](grading/.t/T544--new-deadline-col/plan.md) | ⚙️ | new-deadline-col | Колонка «🎁 Нові дедлайни» поруч з попередньою оцінкою в усіх видах з оцінками — план | 🟢 ⬜ |
 | grading | [T545](grading/.t/T545--fair-grades/plan.md) | ⚙️ | fair-grades | Чи чесні оцінки: бали проти робіт, захистів і листування — план | 🟢 ⬜ |
 | grading | [T546](grading/.t/T546-Q--fair-grades-choices.md) | ❓ | fair-grades-choices | Оцінки перед розсилкою: факти, які чекають слова | 🔴 ⬜ |
+| github | [T547](github/.t/T547--repos-news-evening/plan.md) | ⚙️ | repos-news-evening | Нові коміти й заявки 28.12 ввечері: хто що змінив, синтаксичні заявки однієї студентки проти коду — план | 🟢 🟩 |
