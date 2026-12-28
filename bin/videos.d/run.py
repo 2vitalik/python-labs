@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path += [str(p) for p in (ROOT / "bin", ROOT / "bin" / "duecard.d") if str(p) not in sys.path]  # siteapi; copybase
+sys.path.append(str(ROOT / "bin"))  # siteapi
 
 
 def path(said: str) -> Path:
@@ -18,17 +18,16 @@ def main():
     p.add_argument("what", choices=("sync", "links", "get", "take", "status", "push"))
     p.add_argument("names", nargs="*")  # get — nicks; take — the file, the nick, the slot, the version
     p.add_argument("--home", type=path, default=ROOT / "data" / "videos")
-    p.add_argument("-b", "--base", default="")
     p.add_argument("--who", action="store_true")
     p.add_argument("--to", default="", choices=("dev", "prod"))
     p.add_argument("--dry", action="store_true")
     a = p.parse_args()
     if a.what == "sync":
         import sync
-        sync.sync(a.home, ROOT)
+        sync.sync(a.home, a.to or "prod")
     elif a.what == "links":
         import links
-        links.links(a.base or sys.exit("яка база? -b python_labs_t<тікет>_<назва>"), a.home)
+        links.links(a.to or "prod", a.home)
     elif a.what == "get":
         import get
         get.get(a.home, set(a.names))

@@ -18,7 +18,7 @@ def key(r: dict) -> tuple[str, str, int]:
 
 
 def links(home: Path) -> list[dict]:
-    return load(home / LINKS) or sys.exit(f"нема посилань у {home / LINKS} — спершу bin/videos links -b <база>")
+    return load(home / LINKS) or sys.exit(f"нема посилань у {home / LINKS} — спершу bin/videos links")
 
 
 def said(home: Path) -> dict[tuple, list[dict]]:

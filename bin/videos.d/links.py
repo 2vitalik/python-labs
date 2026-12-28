@@ -1,25 +1,19 @@
-"""bin/videos links — every version of every link the students gave, off a session's copy of the server's base."""
+"""bin/videos links — every version of every link the students gave, off the site with the agent's token; nothing is written there."""
 import json
+import sys
 from pathlib import Path
 
 import book
-from copybase import connect
+from siteapi import call
 
 
-def read(db) -> list[dict]:
-    users = {u["email"]: u for u in db.users.find({"status": "student"}) if not u.get("test") and not u["email"].endswith("@etalon")}
-    owner = {g["_id"]: users[g["owner"]] for g in db.student_games.find({}, {"owner": 1}) if g["owner"] in users}
-    out = []
-    for doc in db.videos.find({"game": {"$in": list(owner)}}):
-        user, versions = owner[doc["game"]], doc["versions"]
-        for v, x in enumerate(versions, 1):
-            out.append({"nick": user["email"].split("@")[0], "group": user.get("group") or "без-групи", "slot": doc["slot"], "v": v, "of": len(versions),
-                        "link": x["link"], "at": x["at"].isoformat(timespec="milliseconds").replace("+00:00", "Z")})
-    return sorted(out, key=lambda r: (r["group"], *book.key(r)))
-
-
-def links(base: str, home: Path) -> None:
-    rows = read(connect(base))
+def links(site: str, home: Path) -> None:
+    rows = [r | {"group": r["group"] or "без-групи"} for r in call(site, "GET", "/videos")]
+    if not rows:  # the list at hand is better than an empty one
+        sys.exit(f"{site}: посилань на відео нема, {home / book.LINKS} не чіпаю")
+    rows.sort(key=lambda r: (r["group"], *book.key(r)))
     home.mkdir(parents=True, exist_ok=True)
+    was = {(r["nick"], r["slot"], r["link"]) for r in book.load(home / book.LINKS)}
     (home / book.LINKS).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    print(f"{base}: посилань {len(rows)}, рядків відео {len({(r['nick'], r['slot']) for r in rows})}, студентів {len({r['nick'] for r in rows})} → {home / book.LINKS}")
+    print(f"{site}: посилань {len(rows)}, нових {sum((r['nick'], r['slot'], r['link']) not in was for r in rows)}, "
+          f"рядків відео {len({(r['nick'], r['slot']) for r in rows})}, студентів {len({r['nick'] for r in rows})}")

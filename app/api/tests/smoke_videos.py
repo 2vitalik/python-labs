@@ -118,6 +118,17 @@ with TestClient(main.app) as c:
     second = next(h for h in hist if h["title"] == "демка до лаби 3" and any("версія 2" in (f["new"] or "") for f in h["fields"]))
     check("history: a new version says which", second["actor"]["nick"] == "stud", second)
 
+    r = c.get("/api/videos").json()
+    check("every link for bin/videos: a line per version, a row with no link has none", [(x["slot"], x["v"], x["of"]) for x in sorted(r, key=lambda x: (x["slot"], x["v"]))]
+          == [("defense2", 1, 1), ("demo3", 1, 2), ("demo3", 2, 2), ("demo4", 1, 1), (slot, 1, 1)] and {(x["nick"], x["group"]) for x in r} == {("stud", "ПЗПІ-25-1")}, r)
+    mongo[DB].users.update_one({"email": "stud@nure.ua"}, {"$set": {"test": True}})
+    check("…a test student is left out", c.get("/api/videos").json() == [])
+    login(c, "stud@nure.ua", "student")
+    check("…not for a student → 403", c.get("/api/videos").status_code == 403)
+    c.cookies.clear()
+    settings.agent_tokens = "claude:tok"
+    check("…a guest → 401, the agent's token → 200", (c.get("/api/videos").status_code, c.get("/api/videos", headers={"Authorization": "Bearer tok"}).status_code) == (401, 200))
+
 ok = sum(results)
 print(f"\n{ok}/{len(results)} PASS")
 sys.exit(0 if ok == len(results) else 1)

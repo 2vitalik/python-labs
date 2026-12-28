@@ -2,10 +2,10 @@
 # bin/videos — the students' videos (demos, async defenses, gold cards) onto the laptop by the links they gave, and what
 # came of each — on the site as the teacher's own columns (T519).
 #
-#   bin/videos sync                          the usual way, all at once: the newest copy bin/backup left → links → get →
-#                                            status → push --to dev
-#   bin/videos links -b <база>               a copy of the server's base (bin/duecard restore) → links.jsonl: a line per
-#                                            version of a link; the etalons and the test students are left out
+#   bin/videos sync                          the usual way, all at once, straight with the server's site: links → get →
+#                                            status → push
+#   bin/videos links                         the links the students gave, off the site → links.jsonl: a line per version of
+#                                            a link; the test students are left out
 #   bin/videos get [нік…]                    download what is not on the disk yet: a rerun skips what is there and tries
 #                                            again what failed; SUBS=1 — YouTube's own transcript beside the video
 #   bin/videos take <файл> <нік> <слот> [v]  a file downloaded by hand → moved to its place and into the register;
@@ -15,12 +15,12 @@
 #                                            through its API (.site/.env); --dry reads the site (dev unless named) and prints
 #                                            what would be sent, in numbers; --to prod — on the teacher's word only
 #
+#   sync and links go to the server's site, --to dev — to the dev one; sync writes there: the teacher runs it
 #   --home <тека>                            where it all lies, data/videos unless named: links.jsonl, the register
 #                                            videos.jsonl (only added to) and <група>/<нік>/<слот>-v<N>.mp4
 #
-# <база> — python_labs_t<тікет>_<назва>: a copy made for one session, never the dev base. Names stay in data/videos/
-# (git-ignored) and in the terminal.
-case "$1" in -h|--help|"") sed -n '2,22p' "$0" | cut -c3-; exit 0 ;; esac
+# Names stay in data/videos/ (git-ignored) and in the terminal.
+case "$1" in -h|--help|"") sed -n '2,21p' "$0" | cut -c3-; exit 0 ;; esac
 here=$(cd "$(dirname "$0")" && pwd)
 export VIDEOS_FROM="$PWD"  # a relative path is said from where the command is called
 cd "$here/../app/api" && exec uv run --frozen python "$here/videos.d/run.py" "$@"
