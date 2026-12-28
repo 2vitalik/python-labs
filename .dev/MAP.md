@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T532** · тікетів: 531 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T534** · тікетів: 533 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -538,4 +538,6 @@
 | grading | [T528](grading/.t/T528--async-defense-view/plan.md) | ⚙️ | async-defense-view | Папка «Виставляю оцінки»: вид «Асинхронні захисти» — план | 🟢 ⬜ |
 | grading | [T529](grading/.t/T529--defense-text-look/plan.md) | ⚙️ | defense-text-look | Захисти в текстах: що у відео, враження, колонки у «Звід» — план | 🟢 ⬜ |
 | grading | [T530](grading/.t/T530--deadlines-clear/plan.md) | ⚙️ | deadlines-clear | Дедлайни зрозуміло: критерії, пʼять видів у папці «Дедлайни», прохання з Telegram — план | 🟢 ⬜ |
-| grading | [T531](grading/.t/T531-Q--deadline-choices.md) | ❓ | deadline-choices | Дедлайни: пʼять рішень — 11 грудня, мінімум лаби 2, порядок мінуса, розмір штрафу, межа 60 | 🟢 ⬜ |
+| grading | [T531](grading/.t/T531-Q--deadline-choices.md) | ❓ | deadline-choices | Дедлайни: пʼять рішень — 11 грудня, мінімум лаби 2, порядок мінуса, розмір штрафу, межа 60 | 🔴 ⬜ |
+| grading | [T532](grading/.t/T532--deadline-cell-paint/plan.md) | ⚙️ | deadline-cell-paint | Дедлайни: складена колонка мінуса, кольори пропусків і оцінок — план | 🟢 ⬜ |
+| platform | [T533](platform/.t/T533--date-age/plan.md) | ⚙️ | date-age | Вік дати кольором — чип дати у «Зводі» каже, наскільки вона свіжа чи пізня — план | 🟢 ⬜ |
