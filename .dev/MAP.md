@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T543** · тікетів: 542 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T545** · тікетів: 544 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -550,3 +550,5 @@
 | platform | [T540](platform/.t/T540--student-dossier/plan.md) | ⚙️ | student-dossier | Досьє студента — усе з колонок «Зводу» на одній сторінці — план | 🟢 ⬜ |
 | grading | [T541](grading/.t/T541--deadline-bonus/plan.md) | ⚙️ | deadline-bonus | Дедлайни: бонус замість штрафу — шкала зсунута на користь студента — план | 🟢 ⬜ |
 | grading | [T542](grading/.t/T542-Q--deadline-bonus-choices.md) | ❓ | deadline-bonus-choices | Дедлайни ±1 за строк — вибори | 🟢 ⬜ |
+| reports | [T543](reports/.t/T543--videos-refresh/plan.md) | ⚙️ | videos-refresh | Відео: оновлені доступи, тексти й перечитування — план | 🟢 🟩 |
+| grading | [T544](grading/.t/T544--new-deadline-col/plan.md) | ⚙️ | new-deadline-col | Колонка «🎁 Нові дедлайни» поруч з попередньою оцінкою в усіх видах з оцінками — план | 🟢 ⬜ |
