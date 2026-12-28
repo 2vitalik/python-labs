@@ -34,7 +34,7 @@ function keep(n) {
 
 <template>
   <div class="vtrail" :class="{ slim }">
-    <span v-if="!t.named" class="count" title="Скільки студентів показано з усіх: «Студента» сховано, тож лічильник тут">{{ t.rows.length }} з {{ t.data.rows.length }}</span>
+    <span v-if="!t.named" class="count" title="Скільки студентів показано з усіх: «Студента» сховано, тож лічильник тут">{{ t.rows.length }} з {{ t.inside.length }}</span>
     <button type="button" class="iact" :disabled="!t.trail.canUndo" :title="`Крок назад (${KEY[0]})`" @click="t.trail.undo()"><Icon name="back" /></button>
     <button type="button" class="iact" :disabled="!t.trail.canRedo" :title="`Крок уперед (${KEY[1]})`" @click="t.trail.redo()"><Icon name="fwd" /></button>
     <ViewSteps v-if="!slim" @keep="keep" />

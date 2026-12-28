@@ -4,6 +4,7 @@ import { onMounted } from 'vue'
 import CopyNicks from '../components/CopyNicks.vue'
 import Crumbs from '../components/Crumbs.vue'
 import TableGrid from '../components/TableGrid.vue'
+import TableScope from '../components/TableScope.vue'
 import TableSetup from '../components/TableSetup.vue'
 import TableTests from '../components/TableTests.vue'
 import ViewHead from '../components/ViewHead.vue'
@@ -44,6 +45,7 @@ onMounted(load)
           <ViewHead v-else />
           <div class="setrow">
             <TableSetup class="words mb-0" />
+            <TableScope class="small" />  <!-- the groups every view is narrowed to -->
             <CopyNicks :people="t.rows" />  <!-- whoever the filters left: to call them in a chat -->
             <TableTests class="small" />
           </div>

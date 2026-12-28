@@ -52,7 +52,7 @@ const add = (col) => t.setWhere(addRow(t.state.where, col.id, fresh(col)))
     <div class="sf-sum">
       <template v-if="n">
         <span>{{ sentence }}</span>
-        <span class="text-secondary text-nowrap">· лишилось {{ t.rows.length }} з {{ t.data?.rows.length || 0 }}</span>
+        <span class="text-secondary text-nowrap">· лишилось {{ t.rows.length }} з {{ t.inside.length }}</span>
         <button type="button" class="btn btn-sm btn-outline-secondary py-0 ms-auto" title="Зняти всі умови фільтра" @click="t.setWhere({ any: false, rows: [] })">Скинути все</button>
       </template>
       <span v-else class="text-secondary">Без фільтрів — видно всіх</span>

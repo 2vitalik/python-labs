@@ -50,7 +50,7 @@ function flip(c, f) {
       <th v-if="c.key === NAME" class="name fw-normal" :class="{ stuck: t.state.stick }" title="Скільки студентів лишили пошук і фільтр">
         <button type="button" class="fold" :title="open ? 'Згорнути підсумки' : 'Підсумки колонок: скільки чого, клік по значку — фільтр'"
                 :aria-expanded="open" aria-label="Підсумки колонок" @click="flipSee('sums')"><IconChevron :dir="open ? 'down' : 'right'" :size="10" /></button>
-        {{ t.rows.length }}<template v-if="t.rows.length !== t.data.rows.length"> з {{ t.data.rows.length }}</template></th>
+        {{ t.rows.length }}<template v-if="t.rows.length !== t.inside.length"> з {{ t.inside.length }}</template></th>
       <td v-else :class="{ quiet: t.quiet(c), on: t.state.filters[c.id] }">
         <div class="flow" :class="{ shut: !open, signs: !laid[c.key].some((f) => f.word) }">
           <template v-for="f in laid[c.key]" :key="f.id">

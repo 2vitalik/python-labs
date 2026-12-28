@@ -12,6 +12,7 @@ import { editCell } from './tableEdit.js'
 import { allColumns } from './tableName.js'
 import { sorter } from './tableOrder.js'
 import { viewActs } from './tableSave.js'
+import { inScope } from './tableScope.js'
 import { NAME, colOf, index, readState, rel, shown, sortOf, toQuery, toSaved, usesLab } from './tableViews.js'
 import { fromPlain, passesWhere } from './tableWhere.js'
 import { homeView, liveViews, load, setQuiet, store, versionsOf, viewOf } from './viewStore.js'
@@ -61,10 +62,11 @@ export function createTable() {
     return brick ? { ...c, brick, in: found(whereOf(brick), false) } : { ...c, col: col(c.id) }
   })) })
   const where = computed(() => found(state.value.where, true))
+  const inside = computed(() => (data.value?.rows || []).filter(inScope))  // the rows of the groups picked for every view (tableScope.js)
   // the rows left by the search and the filter; `skip` — but for that column's own plain condition (what its totals count
   // over); where any row is enough, a column that has one counts over everyone the search left
   function pool(skip = '') {
-    const found = (data.value?.rows || []).filter((r) => matches(r, state.value.q))
+    const found = inside.value.filter((r) => matches(r, state.value.q))
     const own = !!skip && skip in state.value.filters
     return own && where.value.any ? found : found.filter((r) => passesWhere(where.value, r, own ? skip : ''))
   }
@@ -101,7 +103,7 @@ export function createTable() {
   const acts = viewActs({ route, router, slug, view, peek, state: told, trail })
   let lit = 0
   const t = reactive({
-    data, cols, byKey, slug, view, peek, state, told, shown: shownCols, groupCols, lost, where, rows, dirty, trail,
+    data, cols, byKey, slug, view, peek, state, told, shown: shownCols, groupCols, lost, where, inside, rows, dirty, trail,
     filters: computed(() => Object.entries(state.value.filters).map(([id, spec]) => ({ col: col(id), spec })).filter((f) => f.col)),  // the plain ones
     usesLab: computed(() => usesLab(state.value)),
     autoLab: computed(() => usesLab(state.value) && !said.value.lab),  // «ця лаба» is the nearest one, nobody picked it

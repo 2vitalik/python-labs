@@ -25,7 +25,7 @@ const t = useTable()
 const base = computed(() => {
   const { any, rows } = t.where
   const rest = any ? (rows[props.i] || []).filter((_, m) => m !== props.j).map((x) => [x]) : rows.filter((_, k) => k !== props.i)
-  return (t.data?.rows || []).filter((r) => matches(r, t.state.q) && passesWhere({ any: false, rows: rest }, r))
+  return t.inside.filter((r) => matches(r, t.state.q) && passesWhere({ any: false, rows: rest }, r))
 })
 const put = (patch) => t.setWhere(setCond(t.state.where, props.i, props.j, patch))
 const lost = computed(() => (isBrick(props.c.id) ? 'Цеглинки' : 'Колонки цієї умови'))  // what is gone
