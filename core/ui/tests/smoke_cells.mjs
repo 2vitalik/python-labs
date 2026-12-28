@@ -52,6 +52,15 @@ eq('bare day', cell(by.last, { last_seen_at: '2026-12-20' }).title.split('\n').a
 eq('mark, tone', pick(cell(by.lost, { lost: { why: ['мовчить'] } }),['text', 'cls']), ['🧭', 'tone-orange'])
 eq('dim', [cell(by.way, { way: { word: 'def', from: 'plan' } }).dim, cell(by.way, { way: { word: 'def', from: 'def', fact: true } }).dim], [true, false])
 
+// «no» by a sign of its own, a brand's sign for a nick, a number that does not count over the bold one that does
+eq('no', [cell(by.bot, { tg_linked: false }), cell(by.bot, { tg_linked: true })].map((v) => [v.text, v.cls, v.title.includes('бот не привʼязаний')]), [['🚫', 'no', true], ['✅', 'yes', false]])
+const chat = cell(by.tg, { tg_username: 'a_nick_of_over_16_letters' })
+eq('logo', [chat.logo, chat.link, chat.title.split('\n').at(-1), isLong(chat), cell(by.tg, {}).text], ['tg', 'https://t.me/a_nick_of_over_16_letters', '@a_nick_of_over_16_letters', false, '·'])
+const cap = { title: 't', name: 't', type: 'number', get: () => 69, show: (v, r) => r.bare, moot: () => true, sub: () => ({ pre: 'зарах. 62 · стеля ', strong: '69' }) }
+const capped = cell(cap, { bare: 84 })
+eq('moot, bold under', [...pick(capped, ['text', 'moot', 'sub', 'subPre', 'subStrong', 'subAt']), capped.title], ['84', true, 'зарах. 62 · стеля 69', 'зарах. 62 · стеля ', '69', '', 't\nзарах. 62 · стеля 69'])
+eq('moot in a composite: the number that counts', cell({ title: 'x', parts: { main: [cap] } }, { bare: 84 }).text, '69')
+
 // ods: the points big (no points — the answers), the day handed in and «+N» days late, the defence and the notebook aside
 await useSite('ods')
 const ods = index(allColumns({ labs, polls: [], fields: [] }))

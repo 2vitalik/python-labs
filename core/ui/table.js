@@ -16,16 +16,19 @@ export const dayMonth = (iso) => { const d = new Date(iso); return `${p2(d.getDa
 export const fullDate = (v) => fmtWhen(v, String(v).length <= 10)  // a bare day has no hour to show
 
 // what the cell shows: the text, a colour, a line under it, the hover; a date goes as `at` — the cell draws it as a chip.
-// A checkmark may be drawn by a sign and a colour of its own (`mark`, `tone`), a number — said its own way (`show`: 88 → «1:28»);
-// `dim` — the value is quiet (an intent, no fact)
+// A checkmark may be drawn by a sign and a colour of its own (`mark`, `tone`), and «no» — too (`no`: { mark, tone, hint }); a
+// number or a text — said its own way (`show(v, row)`: 88 → «1:28»; a sum has no row); `logo` — a brand's sign drawn for a text that links.
+// `dim` — the value is quiet (an intent, no fact); `moot` — only the big text is grey: the number that counts is under it
 export function view(col, row) {
   const v = col.get(row)
   const hint = [col.title, col.hint?.(row)].filter(Boolean)
   const sub = col.sub?.(row) || ''
-  const when = typeof sub === 'object' ? sub : {}  // a line under the cell that is a date: { at, pre }
-  const out = { text: EMPTY, cls: 'none', sub: typeof sub === 'string' ? sub : '', subAt: when.at || '', subPre: when.pre || '', link: col.link?.(row) || '', title: '',
-    dim: !!col.dim?.(row) }
-  if (col.type === 'bool') Object.assign(out, v === true ? { text: col.mark || '✅', cls: col.tone ? `tone-${col.tone}` : 'yes' } : {})
+  const under = typeof sub === 'object' ? sub : {}  // a line under the cell with a date, { at, pre }, or a bold end, { pre, strong }
+  const said = () => String(col.show ? col.show(v, row) : v)
+  const out = { text: EMPTY, cls: 'none', sub: typeof sub === 'string' ? sub : under.strong ? `${under.pre || ''}${under.strong}` : '',
+    subAt: under.at || '', subPre: under.pre || '', subStrong: under.strong || '', link: col.link?.(row) || '', title: '', dim: !!col.dim?.(row), moot: !!col.moot?.(row) }
+  if (col.type === 'bool' && v === true) Object.assign(out, { text: col.mark || '✅', cls: col.tone ? `tone-${col.tone}` : 'yes' })
+  else if (col.type === 'bool' && col.no) Object.assign(out, { text: col.no.mark, cls: col.no.tone ? `tone-${col.no.tone}` : 'no' }) && hint.push(col.no.hint)
   else if (col.type === 'link' && hasValue(v)) Object.assign(out, { text: col.icon || '🔗', cls: 'yes', link: v })
   else if (picks(col) && answers(v).length) {
     const picked = answers(v).map((id) => option(col, id))
@@ -36,9 +39,9 @@ export function view(col, row) {
       out.parts = answers(v).map((id) => ({ text: option(col, id).emoji || option(col, id).text, cls: doubt.includes(id) ? 'doubt' : '' }))
       if (doubt.length) hint.push(`⚖️ сайт не бачить: ${doubt.map((id) => option(col, id).emoji).join(' ')}`)
     }
-  } else if (col.type === 'number' && hasValue(v)) Object.assign(out, { text: col.show ? col.show(v) : String(v), cls: Number(v) ? 'num' : 'zero' })
+  } else if (col.type === 'number' && hasValue(v)) Object.assign(out, { text: said(), cls: Number(v) ? 'num' : 'zero' })
   else if (col.type === 'date' && hasValue(v)) Object.assign(out, { text: dayMonth(v), at: v, cls: 'some' }) && hint.push(fullDate(v))
-  else if (col.type === 'text' && hasValue(v)) Object.assign(out, { text: String(v), cls: 'some' }) && hint.push(String(v))
+  else if (col.type === 'text' && hasValue(v)) Object.assign(out, { text: said(), cls: 'some', logo: col.logo || '' }) && hint.push(said())
   if (out.sub) hint.push(out.sub)
   out.title = hint.join('\n')
   return out

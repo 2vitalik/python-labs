@@ -16,7 +16,7 @@ const by = (st) => (st.by ? ` ${st.by}` : '')
 // where a cell may break when the table does not fit the window (T510 §5): the line under — between its parts, each keeps its
 // sign: «комітів: 14,» · «за добу до строку 4»; the value — anywhere, when it is a text and a long one
 export const subParts = (sub) => sub.replace(/( ·|,) +/g, '$1\n').split('\n')
-export const isLong = (v) => !v.look && !v.at && !v.parts && [...v.text].length > 16
+export const isLong = (v) => !v.look && !v.at && !v.parts && !v.logo && [...v.text].length > 16
 
 // an own checkmark: «✓ 21.12» — set that day; something new since — the warning's colour and «є нове» under it. One that
 // watches a date keeps its line under even empty (`keep`): «є нове» coming moves no row
@@ -40,7 +40,11 @@ export function flip(col, row) {
 // `sub` (a date — a chip) and «+N» of `late`; `tone` — the strip at the left; `mark` and `link` — small in the top right corner;
 // the hover — the column's title, then a line «назва: значення» per part that has one
 const valueOf = (p, row) => (typeof p === 'function' ? p(row) : p?.get(row))
-const said = (p, row) => (typeof p === 'function' ? { text: String(p(row)), link: String(p(row)) } : view(p, row))
+function said(p, row) {
+  if (typeof p === 'function') return { text: String(p(row)), link: String(p(row)) }
+  const v = view(p, row)
+  return v.moot ? { ...v, text: String(p.get(row)) } : v  // no room here for the bold line under a moot number: the one that counts
+}
 function told(c, row) {
   const v = c.get(row)
   return picks(c) ? answers(v).map((id) => optionLabel(option(c, id))).join(', ') : c.type === 'date' ? fullDate(v) : c.type === 'bool' ? 'так' : String(v)

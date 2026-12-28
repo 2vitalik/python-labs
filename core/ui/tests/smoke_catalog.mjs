@@ -87,7 +87,7 @@ eq('in how many views', [usedText(0), usedText(1), usedText(3), usedText(5), use
 // the form of one's own column: an icon another column wears; the dates to watch
 await useSite('python')
 const cols = allColumns(DATA)
-eq('icon worn', [iconTaken(cols, '✈️')?.name, iconTaken(cols, '✈')?.name, iconTaken(cols, ' 🎫 ')?.key], ['Нік у Telegram', 'Нік у Telegram', 'reg'])
+eq('icon worn', [iconTaken(cols, '✈️')?.name, iconTaken(cols, '✈')?.name, iconTaken(cols, ' 🎫 ')?.key], ['Чат у Telegram', 'Чат у Telegram', 'reg'])
 eq('icon free or none', [iconTaken(cols, '🦄'), iconTaken(cols, ''), iconTaken(cols, '  ')], [null, null, null])
 eq('its own icon is no warning', [iconTaken(cols, '📭', 'tg-done'), iconTaken(cols, '📭')?.key, iconTaken(cols, '🧷', 'tg-done')?.key], [null, 'f.tg-done', 'f.mark'])
 const dates = watchable(cols)

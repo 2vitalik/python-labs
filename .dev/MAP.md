@@ -2,7 +2,7 @@
 
 <!-- автоген: `dev map` (або `dev gen`), руками не редагувати -->
 
-Наступний вільний ID: **T527** · тікетів: 526 · дерево вузлів — [TREE.md](TREE.md)
+Наступний вільний ID: **T529** · тікетів: 528 · дерево вузлів — [TREE.md](TREE.md)
 
 Типи: `Q`❓ питання · `P`💡 пропозиція · `C`🔆 clarification · `B`🧠 brainstorm · `R`✔️ readback · `S`📝 summary · `D`🗄️ digest (на пенсії) · ⚙️ задача (тека, без літери). state: 🟢/🔴 — чи чекає твоєї відповіді · 🟩/⬜ — чи інтегровано в README вузла.
 
@@ -534,3 +534,5 @@
 | reports | [T524](reports/.t/T524--videos-text/plan.md) | ⚙️ | videos-text | bin/videos text — тексти відео: голос, субтитри YouTube, Whisper, звірка, терміни за кодом — план | 🟢 🟩 |
 | github | [T525](github/.t/T525-Q--repos-news-choices.md) | ❓ | repos-news-choices | Нові репозиторії й заявки 28.12 — вибори | 🔴 ⬜ |
 | grading | [T526](grading/.t/T526--grade-views/plan.md) | ⚙️ | grade-views | Папка «Виставляю оцінки»: вид «Онлайн-захисти», тривалість захистів, оцінка значками — план | 🟢 ⬜ |
+| grading | [T527](grading/.t/T527--min60-views/plan.md) | ⚙️ | min60-views | Види «Без захисту · 60+» і «мінімум 60», поле «Ціль», команда /min60, клітинки «Орієнтовно», Telegram, бот — план | 🟢 ⬜ |
+| grading | [T528](grading/.t/T528--async-defense-view/plan.md) | ⚙️ | async-defense-view | Папка «Виставляю оцінки»: вид «Асинхронні захисти» — план | 🟢 ⬜ |

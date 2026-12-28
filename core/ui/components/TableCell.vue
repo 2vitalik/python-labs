@@ -16,7 +16,7 @@ const emit = defineEmits(['pick', 'save'])  // save(value, touch)
 const el = ref()
 const editing = ref(false)
 const v = computed(() => cell(props.col, props.row))
-const parts = computed(() => (v.value.sub && !v.value.look ? subParts(v.value.sub) : []))
+const parts = computed(() => (v.value.sub && !v.value.look ? subParts(v.value.subStrong ? v.value.subPre : v.value.sub) : []))
 const editable = computed(() => !!props.col.edit)
 const pen = computed(() => editable.value && props.col.type === 'link' && !!v.value.link)
 const inner = computed(() => v.value.link && v.value.link.startsWith('/'))
@@ -35,16 +35,16 @@ function save(value) {
 </script>
 
 <template>
-  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, keep: v.keep, wide: col.wide, long: isLong(v), soft: parts.length > 1 }]" :title="v.title" @click="click">
+  <div ref="el" class="c" :class="[v.cls, { act: editable || col.type === 'lab', still: pen, open: editing, dim: v.dim, moot: v.moot, keep: v.keep, wide: col.wide, long: isLong(v), soft: parts.length > 1 }]" :title="v.title" @click="click">
     <TableCellLook v-if="v.look" :v />
     <RouterLink v-else-if="inner" :to="v.link" class="lnk" @click.stop>{{ v.text }}</RouterLink>
-    <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop>{{ v.text }}</a>
+    <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" @click.stop><i v-if="v.logo" class="logo" :class="v.logo" role="img" :aria-label="v.text" /><template v-else>{{ v.text }}</template></a>
     <span v-else-if="v.parts" class="t"><span v-for="(p, i) in v.parts" :key="i" :class="p.cls">{{ p.text }}</span></span>
     <DateChip v-else-if="v.at" :at="v.at" />
     <span v-else class="t">{{ v.text }}</span>
     <template v-if="!v.look">
       <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
-      <small v-else-if="v.sub" class="sub"><template v-for="(p, i) in parts" :key="i">{{ i ? ' ' : '' }}<span>{{ p }}</span></template></small>
+      <small v-else-if="v.sub" class="sub"><template v-for="(p, i) in parts" :key="i">{{ i ? ' ' : '' }}<span>{{ p }}<b v-if="v.subStrong && i === parts.length - 1">{{ v.subStrong }}</b></span></template></small>
     </template>
     <button v-if="pen" type="button" class="pen" title="Змінити посилання" aria-label="Змінити посилання" @click.stop="editing = !editing"><Icon name="pencil" /></button>
     <TableEdit v-if="editing" :col :row :anchor="el" @save="save" @close="editing = false" />
@@ -64,6 +64,8 @@ function save(value) {
 .c.act:hover, .c.open { border-style: solid; border-color: var(--bs-border-color); background: var(--bs-tertiary-bg); }
 .t { display: block; overflow: hidden; text-overflow: ellipsis; }
 .sub { display: block; font-size: .66rem; color: var(--bs-secondary-color); white-space: nowrap; }
+.sub b { color: var(--bs-body-color); }
+.moot .t { color: var(--bs-secondary-color); }
 /* one line while the table fits; when it does not, the browser narrows the columns that have where to break (T510 §5): the
    line under — between its parts, a long value — anywhere, to three lines and no narrower than 7rem. A line of parts may be
    a little wider than a value: «комітів: 14, за добу до строку 12» stays whole */
@@ -79,6 +81,8 @@ function save(value) {
 .t > .doubt { text-decoration: line-through; text-decoration-color: var(--bs-danger); text-decoration-thickness: 2px; opacity: .7; }
 .lnk { text-decoration: none; }
 .lnk:hover { text-decoration: underline; }
+.logo { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
+.logo.tg { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%232aabee'/%3E%3Cpath fill='%23fff' d='M16.906 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z'/%3E%3C/svg%3E") center / contain no-repeat; }
 /* an own checkmark: the sign and the day it was set; something new since — the warning's colour */
 .tick .t { color: var(--bs-success-text-emphasis); font-size: .85rem; font-variant-numeric: tabular-nums; }
 .news { background: var(--bs-warning-bg-subtle); }
