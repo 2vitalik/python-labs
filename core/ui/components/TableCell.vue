@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue'
 
 import { cell, flip, isLong, subParts } from '../tableCell.js'
+import { note } from '../tableNote.js'
 import DateChip from './DateChip.vue'
 import Icon from './Icon.vue'
 import TableCellLook from './TableCellLook.vue'
+import TableCellNote from './TableCellNote.vue'
 import TableEdit from './TableEdit.vue'
 import '../tablePaint.css'
 
@@ -19,6 +21,8 @@ const editing = ref(false)
 const v = computed(() => cell(props.col, props.row))
 const parts = computed(() => (v.value.sub && !v.value.look ? subParts(v.value.subStrong ? v.value.subPre : v.value.sub) : []))
 const paint = computed(() => (v.value.moot ? { sub: v.value.paint } : { big: v.value.paint }))  // the colour goes to the number that counts
+// a long free text reads as a note (tableNote.js); an address (`wide`) stays whole
+const memo = computed(() => (props.col.type === 'text' && !props.col.wide && !v.value.link && !v.value.logo && v.value.cls !== 'none' ? note(v.value.text) : null))
 const editable = computed(() => !!props.col.edit)
 const pen = computed(() => editable.value && props.col.type === 'link' && !!v.value.link)
 const inner = computed(() => v.value.link && v.value.link.startsWith('/'))
@@ -43,6 +47,7 @@ function save(value) {
     <a v-else-if="v.link" :href="v.link" target="_blank" rel="noopener" class="lnk" :class="paint.big" @click.stop><i v-if="v.logo" class="logo" :class="v.logo" role="img" :aria-label="v.text" /><template v-else>{{ v.text }}</template></a>
     <span v-else-if="v.parts" class="t"><span v-for="(p, i) in v.parts" :key="i" :class="p.cls">{{ p.text }}</span></span>
     <DateChip v-else-if="v.at" :at="v.at" :age="v.age" :title="v.title" />
+    <TableCellNote v-else-if="memo" :note="memo" />
     <span v-else class="t" :class="paint.big">{{ v.text }}</span>
     <template v-if="!v.look">
       <small v-if="v.subAt" class="sub"><DateChip plain :pre="v.subPre" :at="v.subAt" /></small>
@@ -75,6 +80,8 @@ function save(value) {
 .soft > .sub { white-space: normal; }
 .soft > .sub > span { white-space: nowrap; }
 .c.long { min-width: 7rem; }
+/* a note is read, not glanced at: wider than a value, its small text from the left */
+.c:has(> .note) { min-width: 12rem; max-width: 18rem; text-align: start; }
 .long > .t, .long > .lnk { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; white-space: normal; overflow-wrap: anywhere; }
 .none .t { color: var(--bs-tertiary-color); }
 .zero .t { color: var(--bs-tertiary-color); }
