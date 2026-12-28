@@ -524,13 +524,13 @@
 | platform | [T514](platform/.t/T514--side-tree-edit/plan.md) | ⚙️ | side-tree-edit | Звід: дерево видів у лівій панелі — переставити клавішами, меню папки, нова папка — план | 🟢 ⬜ |
 | github | [T515](github/.t/T515--llm-check-all/plan.md) | ⚙️ | llm-check-all | Перевірка моделлю «заявлено ↔ є в коді» — усі решта студентів — план | 🟢 🟩 |
 | reports | [T516](reports/.t/T516-C--video-download-probe.md) | 🔆 | video-download-probe | Відео студентів на ноутбук — наскільки реально: проба на справжніх посиланнях | 🟢 🟩 |
-| reports | [T517](reports/.t/T517-C--defense-transcripts.md) | 🔆 | defense-transcripts | Транскрипти відео захистів — наскільки реально: рушії, ціна, проба на справжніх відео | 🟢 ⬜ |
+| reports | [T517](reports/.t/T517-C--defense-transcripts.md) | 🔆 | defense-transcripts | Транскрипти відео захистів — наскільки реально: рушії, ціна, проба на справжніх відео | 🟢 🟩 |
 | reports | [T518](reports/.t/T518-C--video-triage.md) | 🔆 | video-triage | Аналіз відео захистів — сортувати перед переглядом, не оцінювати | 🟢 ⬜ |
 | reports | [T519](reports/.t/T519--videos-get/plan.md) | ⚙️ | videos-get | bin/videos: відео студентів на ноутбук — скачати все, статус, колонки у «Зводі» | 🟢 🟩 |
 | platform | [T520](platform/.t/T520-Q--semester-status-choices.md) | ❓ | semester-status-choices | Кінець семестру: вибори після T513 — стеля орієнтовної оцінки, «Розбіжність» у чужих опитуваннях, папка, назви, наступне опитування | 🔴 ⬜ |
 | github | [T521](github/.t/T521-Q--llm-all-choices.md) | ❓ | llm-all-choices | Вибори після перевірки моделлю всіх решти студентів | 🔴 ⬜ |
 | platform | [T522](platform/.t/T522-Q--side-tree-choices.md) | ❓ | side-tree-choices | Звід: дерево видів у панелі — вибори після V1 | 🟢 ⬜ |
 | github | [T523](github/.t/T523--repos-news-rerun/plan.md) | ⚙️ | repos-news-rerun | Нові репозиторії й заявки 28.12 — хто відкрив доступ, хто дописує, обробка наново — план | 🟢 🟩 |
-| reports | [T524](reports/.t/T524--videos-text/plan.md) | ⚙️ | videos-text | bin/videos text — тексти відео: голос, субтитри YouTube, Whisper, звірка, терміни за кодом — план | 🟢 ⬜ |
+| reports | [T524](reports/.t/T524--videos-text/plan.md) | ⚙️ | videos-text | bin/videos text — тексти відео: голос, субтитри YouTube, Whisper, звірка, терміни за кодом — план | 🟢 🟩 |
 | github | [T525](github/.t/T525-Q--repos-news-choices.md) | ❓ | repos-news-choices | Нові репозиторії й заявки 28.12 — вибори | 🔴 ⬜ |
 | grading | [T526](grading/.t/T526--grade-views/plan.md) | ⚙️ | grade-views | Папка «Виставляю оцінки»: вид «Онлайн-захисти», тривалість захистів, оцінка значками — план | 🟢 ⬜ |
