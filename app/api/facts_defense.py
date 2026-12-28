@@ -1,5 +1,5 @@
 """A student's defense as facts for the teacher's table (T459): how the last one went — online, at a lesson, by a video or
-none yet — when and how many; the turn still in the queue; the way in one word: the fact, else what the queue or the plan
+none yet — when, how many and how long; the turn still in the queue; the way in one word: the fact, else what the queue or the plan
 says (`fact: False`). The words are both sites' (T453): online · live · record · none."""
 from collections import defaultdict
 
@@ -9,6 +9,7 @@ from core.models.history import when
 from core.models.user import User
 
 import defense_queue
+from defenses import minutes
 from models.defense import Defense
 from models.game import Game
 from models.queue import QueueDay, QueueTurn
@@ -16,12 +17,19 @@ from models.video import Video
 
 KIND = {"online": "online", "live": "live", "video": "record"}  # Defense.kind → the word
 PLAN = {"online": "online", "async": "record", "demo": "none"}  # Game.defense → the word; "" — no plan
+TALKS = ("online", "live")  # a video defense is a recording watched: its minutes are no talk with the student
 SLOTS = ("defense1", "defense2")  # the async defenses: a video with a link is one held (videos.FIXED)
 
 
 def own_due(mark: LabMark | None) -> dict | None:
     """The async defense moved for this student, or only asked for (/due a, T512); None — the teacher said nothing."""
     return mark and {"until": when(mark.until), "open": mark.open, "asked": mark.asked, "asked_for": mark.asked_for, "reason": mark.reason}
+
+
+def talks(ended: list[Defense]) -> list[dict]:
+    """The defenses that were a talk and have both ends, the oldest first: {at, end, min}."""
+    timed = sorted((d for d in ended if d.kind in TALKS and minutes(d) is not None), key=lambda d: d.started_at)
+    return [{"at": when(d.started_at), "end": when(d.ended_at), "min": minutes(d)} for d in timed]
 
 
 def facts(ended: list[Defense], videos: list[Video], turn: dict | None, plan: str) -> dict:
@@ -33,7 +41,9 @@ def facts(ended: list[Defense], videos: list[Video], turn: dict | None, plan: st
            else {"word": PLAN[plan], "fact": False, "from": "plan"} if plan in PLAN
            else {"word": "none", "fact": False, "from": ""})
     owed = turn if not (held and turn and turn["state"] == "missed") else None  # a day missed is a debt only while no defense is held
-    return {"def": {"kind": kind, "at": when(at), "n": len(ended) - tapes + max(tapes, len(videos))}, "queue": owed, "way": way}
+    times = talks(ended)
+    return {"def": {"kind": kind, "at": when(at), "n": len(ended) - tapes + max(tapes, len(videos)),
+                    "time": sum(t["min"] for t in times) if times else None, "times": times}, "queue": owed, "way": way}
 
 
 async def queued(emails: list[str]) -> dict[str, dict]:
@@ -50,7 +60,7 @@ async def queued(emails: list[str]) -> dict[str, dict]:
 
 
 async def of(users: list[User]) -> dict[str, dict]:
-    """email → {def: {kind, at, n}, queue, way: {word, fact, from}} for every student given."""
+    """email → {def: {kind, at, n, time, times}, queue, way: {word, fact, from}} for every student given."""
     emails = [u.email for u in users]
     ended: dict[str, list[Defense]] = defaultdict(list)
     for d in await Defense.find({"student": {"$in": emails}, "ended_at": {"$ne": None}}).to_list():

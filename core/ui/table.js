@@ -16,7 +16,8 @@ export const dayMonth = (iso) => { const d = new Date(iso); return `${p2(d.getDa
 export const fullDate = (v) => fmtWhen(v, String(v).length <= 10)  // a bare day has no hour to show
 
 // what the cell shows: the text, a colour, a line under it, the hover; a date goes as `at` — the cell draws it as a chip.
-// A checkmark may be drawn by a sign and a colour of its own (`mark`, `tone`); `dim` — the value is quiet (an intent, no fact)
+// A checkmark may be drawn by a sign and a colour of its own (`mark`, `tone`), a number — said its own way (`show`: 88 → «1:28»);
+// `dim` — the value is quiet (an intent, no fact)
 export function view(col, row) {
   const v = col.get(row)
   const hint = [col.title, col.hint?.(row)].filter(Boolean)
@@ -35,7 +36,7 @@ export function view(col, row) {
       out.parts = answers(v).map((id) => ({ text: option(col, id).emoji || option(col, id).text, cls: doubt.includes(id) ? 'doubt' : '' }))
       if (doubt.length) hint.push(`⚖️ сайт не бачить: ${doubt.map((id) => option(col, id).emoji).join(' ')}`)
     }
-  } else if (col.type === 'number' && hasValue(v)) Object.assign(out, { text: String(v), cls: Number(v) ? 'num' : 'zero' })
+  } else if (col.type === 'number' && hasValue(v)) Object.assign(out, { text: col.show ? col.show(v) : String(v), cls: Number(v) ? 'num' : 'zero' })
   else if (col.type === 'date' && hasValue(v)) Object.assign(out, { text: dayMonth(v), at: v, cls: 'some' }) && hint.push(fullDate(v))
   else if (col.type === 'text' && hasValue(v)) Object.assign(out, { text: String(v), cls: 'some' }) && hint.push(String(v))
   if (out.sub) hint.push(out.sub)
@@ -50,7 +51,10 @@ export function view(col, row) {
 export function facets(col, rows) {
   if (col.off) return []
   const vs = rows.map((r) => col.get(r))
-  if (col.type === 'number' && col.sum !== false) return [{ id: '', text: 'Σ', n: Math.round(vs.reduce((s, v) => s + (numberOf(v) || 0), 0) * 10) / 10 }]
+  if (col.type === 'number' && col.sum !== false) {
+    const sum = Math.round(vs.reduce((s, v) => s + (numberOf(v) || 0), 0) * 10) / 10
+    return [{ id: '', text: 'Σ', n: col.show ? col.show(sum) : sum }]
+  }
   if (yes(col)) return [{ id: '1', text: col.mark || '✅', n: vs.filter(hasValue).length }]
   if (!picks(col)) return [{ id: '', text: '', n: vs.filter(hasValue).length }]
   const n = {}

@@ -15,6 +15,10 @@ const GAP = { yes: { emoji: '📜', text: 'так: є рядки до привʼ
               unseen: { emoji: '🕳', text: 'не видно: бот привʼязаний, раніших рядків нема', color: 'yellow' } }
 const hour = (h) => `${String(Math.floor(h) % 24).padStart(2, '0')}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`
 const day = (iso) => new Date(iso).toLocaleDateString('uk-UA', { day: 'numeric', month: 'long' })
+const clock = (iso) => new Date(iso).toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })
+const hm = (min) => `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`  // 88 → «1:28»
+// «12 грудня, 18:05–19:33 · 1:28»; one that ended on another day names that day too
+const talk = ({ at, end, min }) => `${day(at)}, ${clock(at)}–${day(end) === day(at) ? '' : `${day(end)}, `}${clock(end)} · ${hm(min)}`
 const whence = (s) => ({ queue: s.queue && `записаний у чергу на ${day(s.queue.day)}`, plan: `план у «Моїй грі»: ${PLAN[s.game?.defense]?.text}`,
                          def: s.def?.n > 1 && `захистів: ${s.def.n}` }[s.way?.from] || '')
 const intent = (s) => !!(s.way?.from && !s.way.fact)  // no defense yet: the way is what the student means to do
@@ -32,6 +36,9 @@ export const FACT_COLS = [
     'Коли почався останній завершений захист або прийшло перше посилання на відео-захист', { fam: 'def' }),
   C('def.n', D, 'number', 'Захистів', '🛡 Скільки', (s) => s.def?.n || null,
     'Скільки завершених захистів: онлайн, наживо й відео-захистів з посиланням', { fam: 'def' }),
+  C('def.time', D, 'number', 'Тривалість захистів', '🛡 Час', (s) => s.def?.time,
+    'Скільки разом тривали завершені захисти онлайн і наживо, г:хх; відео-захист не рахується, кожен захист — у підказці. Фільтр — у хвилинах',
+    { fam: 'def', show: hm, hint: (s) => s.def?.times?.map(talk).join('\n') }),
   C('queue', D, 'date', 'Запис у черзі', '🚶 Черга', (s) => s.queue?.day,
     'День, на який студент записаний у чергу на захист, і стан запису: чекає, захищається чи день минув',
     { sub: (s) => QUEUE[s.queue?.state] || '', hint: (s) => s.queue?.at != null && `викладач розраховує на ${hour(s.queue.at)}` }),

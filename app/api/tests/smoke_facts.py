@@ -1,5 +1,5 @@
-"""Smoke: the facts of a student in the teacher's table (T459) — the defense held (online, at a lesson, a video), when and how
-many; the turn in the queue; the way: the fact, else the queue, else the plan; «загубився» and its reasons; the chat in
+"""Smoke: the facts of a student in the teacher's table (T459) — the defense held (online, at a lesson, a video), when, how
+many and how long; the turn in the queue; the way: the fact, else the queue, else the plan; «загубився» and its reasons; the chat in
 Telegram — how many lines, the first, the last, the gap before the bot; the async defense moved (T512); a student's own list carries
 none of it; the view.
 Run from app/api: DB_NAME=python_labs_t459_facts_smoke TG_BOT_TOKEN= uv run python tests/smoke_facts.py"""
@@ -44,10 +44,10 @@ def student(nick, seen=1, **more):
                                             "created_at": ago(60)}).inserted_id
 
 
-def defense(nick, kind, days, ended=True):
+def defense(nick, kind, days, ended=True, mins=60, started=True):
     start = ago(days)
-    return db.defenses.insert_one({"student": f"{nick}@nure.ua", "kind": kind, "started_at": start, "ended_at": start + timedelta(hours=1) if ended else None,
-                                   "labs": [1, 2, 3, 4], "created_at": start}).inserted_id
+    return db.defenses.insert_one({"student": f"{nick}@nure.ua", "kind": kind, "started_at": start if started else None,
+                                   "ended_at": start + timedelta(minutes=mins) if ended else None, "labs": [1, 2, 3, 4], "created_at": start}).inserted_id
 
 
 def video(game, slot, days, links=1):
@@ -77,6 +77,10 @@ g = student("rec2", plan="async"); video(g, "defense1", 20), video(g, "defense2"
 g = student("tape"); video(g, "defense1", 6); defense("tape", "video", 2)  # the teacher's page of the video: still one defense
 student("two"), defense("two", "online", 9), defense("two", "live", 2)
 g = student("empty_v"); db.videos.insert_one({"game": g, "slot": "defense1", "versions": [], "status": "claimed", "need": "must", "created_at": NOW})
+# how long they talked: two online of 88 and 106 minutes; one whose start nobody clicked and a video are not counted
+student("talk"), defense("talk", "online", 3, mins=106), defense("talk", "online", 9, mins=88)
+defense("talk", "online", 6, started=False), defense("talk", "video", 1, mins=45)
+student("nostart"), defense("nostart", "online", 4, started=False)
 # the queue and the plan
 student("goes", plan="async"); turn("goes", DAY(0), defense("goes", "online", 0, ended=False))
 student("waits", plan="demo"); turn("waits", DAY(2))
@@ -124,6 +128,12 @@ with TestClient(main.app) as c:
     check("a video and its page — one defense, the newest kind", k("tape") == ("record", 1), rows["tape"]["def"])
     check("two defenses: the newer one's kind, two", k("two") == ("live", 2) and rows["two"]["def"]["at"][:10] == ago(2).date().isoformat())
     check("a video row without a link — none", k("empty_v") == ("none", 0) and w("empty_v") == ("none", False, ""))
+    d = rows["talk"]["def"]
+    check("two talks add up, no start and a video do not", d["time"] == 194 and d["n"] == 4, d)
+    check("each talk apart, the oldest first", [t["min"] for t in d["times"]] == [88, 106] and d["times"][0]["at"][:10] == ago(9).date().isoformat()
+          and datetime.fromisoformat(d["times"][0]["end"]) - datetime.fromisoformat(d["times"][0]["at"]) == timedelta(minutes=88), d["times"])
+    check("online and live together", rows["two"]["def"]["time"] == 120, rows["two"]["def"])
+    check("nothing to count — None", [(rows[n]["def"]["time"], rows[n]["def"]["times"]) for n in ("nostart", "tape", "rec", "goes", "stale")] == [(None, [])] * 5)
     check("a defense going on: not held, its turn goes", k("goes") == ("none", 0) and rows["goes"]["queue"]["state"] == "goes"
           and rows["goes"]["queue"]["day"] == DAY(0), rows["goes"]["queue"])
     check("the queue beats the plan: online, not a fact", w("goes") == ("online", False, "queue") and w("waits") == ("online", False, "queue"))
