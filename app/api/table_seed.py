@@ -8,6 +8,7 @@ from core import fields_seed, table_catalog, views_seed
 
 import table_bricks  # noqa: F401 — the site's bricks of views (T474)
 import table_end
+import table_grades
 
 table_catalog.FILE = Path(__file__).with_name("table_cols.json")  # node core/ui/tools/catalog.mjs (T470 §3)
 fields_seed.WATCH = "msg.last"  # «Telegram оброблено» says «є нове» on a message after it (facts.py)
@@ -30,3 +31,4 @@ views_seed.LAB_ABOUT |= {
 }
 
 views_seed.SITE.append(table_end.views)  # «Кінець семестру»
+views_seed.SITE.append(table_grades.views)  # «Виставляю оцінки»: what moved since the count

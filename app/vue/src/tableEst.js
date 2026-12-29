@@ -9,6 +9,7 @@ import { WAY } from './tableFacts.js'
 // accepted, once something is. Over the ceiling the cell shows the `bare` grade, grey, and the ceiling — the grade that
 // counts — bold under it. An empty wallet leads nowhere: no number
 const PLAN = { online: 'online', live: 'online', record: 'async' }  // the way → the plan whose band it opens; none — a demo alone
+export const planOf = (s) => PLAN[s.way?.word] || 'demo'
 let asked  // /table opened straight has no scale yet: the first cell that needs it asks for the vocab alone, not the whole catalog
 const askScale = () => (asked ??= getVocab().then((v) => (vocab.value = v), () => (asked = null)))
 
@@ -19,7 +20,7 @@ export function est(s) {
   const all = allOf({ claimed: s.game.coins, asked: s.game.coins_asked }), ok = s.game.coins_accepted
   const claimed = gradeOf(woodOf(all), goldOf(all)), accepted = gradeOf(woodOf(ok), goldOf(ok))
   if (claimed === null || !woodOf(all)) return {}
-  const plan = PLAN[s.way?.word] || 'demo'
+  const plan = planOf(s)
   const whole = (g) => Math.floor(capped(g, plan) + 1e-9)
   const value = whole(claimed), bare = Math.floor(claimed + 1e-9), over = bare > value
   const took = woodOf(ok) ? `зарах. ${whole(accepted)}` : ''

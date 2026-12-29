@@ -4,6 +4,7 @@ import StudentCards from './components/StudentCards.vue'
 import { FACT_COLS } from './tableFacts.js'
 import { FINAL_COLS } from './tableFinal.js'
 import { GAME_COLS } from './tableGame.js'
+import { MOVED_COLS } from './tableMoved.js'
 
 // what this site is; the platform (core/ui) takes it through start() in main.js
 
@@ -60,7 +61,7 @@ export default {
   },
   table: {  // /table, the site's own columns (T240, T470): the game, the defense and the chat (T459), the checks (T456)
     emojiPanel: EmojiPanel,
-    cols: [...GAME_COLS, ...FINAL_COLS, ...FACT_COLS, ...CHECK_COLS],
+    cols: [...GAME_COLS, ...FINAL_COLS, ...MOVED_COLS, ...FACT_COLS, ...CHECK_COLS],
     student: dossierTo,  // where a name of the table leads (T540)
     scopes: [  // the two parts of the stream: their credits fall on different days
       { key: '1-2', text: '1–2', title: 'групи 1–2', last: [1, 2] },
