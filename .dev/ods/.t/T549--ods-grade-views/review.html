@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблички ODS #549 рев’ю</title>
+<meta name="claude:search" content="Огляд для викладача: «Звід» ods.labs.in.ua — папки «Шаблони» й «Виставляю оцінки», десять нових видів дедлайнів і лаб; дедлайни семестру з чату потоку; що лежить на сервері; шість рішень кліком; план сесій до оцінок. T549, T550, T551. Сторінка-звіт, одна колонка.">
+<style>
+/* the review series look (T451, T453): warm paper, orange accent, one column */
+:root{color-scheme:light;
+ --bg:#f6f4f1;--sf:#fff;--sf2:#faf8f5;--ink:#1c2024;--mu:#5a6068;--ln:#e3ded6;--gr:#d3cdc4;--code:#f1eee9;
+ --ac:#c94f18;--as:#fbe8dd;--ok:#1d7448;--os:#e2f2e8;--warn:#96580a;--ws:#f9eedb;--bad:#b3302a;--bs:#f9e3e1;
+ --info:#2d5aa6;--is:#e6edf8;--add:#6a3fc2;--ads:#f0eafb;--ast:#0b7a75;--asts:#dcf2f0;
+ --on:#fff;--flash:#ffe97a;--shade:rgba(28,32,36,.18);
+ --fh:"Manrope","Segoe UI",system-ui,sans-serif;--fb:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#141619;--sf:#1c1f23;--sf2:#202328;--ink:#e8e6e3;--mu:#a3a8ae;--ln:#30353b;--gr:#454b53;--code:#181b1f;
+ --ac:#ff7f45;--as:#3a2418;--ok:#5cc98f;--os:#173225;--warn:#f0b25a;--ws:#3a2c14;--bad:#ff8277;--bs:#3d1c1a;
+ --info:#8fb3f0;--is:#1b2638;--add:#b79cff;--ads:#2a2242;--ast:#5fd0c8;--asts:#12302e;
+ --on:#141619;--flash:#6b5810;--shade:rgba(0,0,0,.55)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fb);overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.page{max-width:900px;margin:0 auto;padding:24px 16px 72px}
+h1,h2,h3,h4,h5{font-family:var(--fh);line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4.6vw,2.3rem);line-height:1.1;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:1.4rem;margin:56px 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 8px}
+code{font-family:var(--fm);font-size:.86em;background:var(--code);padding:.05em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{margin:0;background:var(--code);border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font:12px/1.55 var(--fm);overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px}
+.kicker{display:block;color:var(--mu);font-size:.88rem;font-weight:600;margin-bottom:4px}
+.sub{color:var(--mu);font-size:.92rem;margin:0 0 4px}
+.note,.quiet{color:var(--mu);font-size:.84rem}
+.q{color:var(--mu)}
+nav{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9rem}
+nav a{color:var(--ac);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer}
+[hidden]{display:none!important}
+
+/* icons, chips, buttons */
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-2px}
+.ic.fill{fill:currentColor}
+.chip{display:inline-flex;align-items:center;gap:4px;font:700 12.5px/1.55 var(--fh);border-radius:999px;padding:0 9px;white-space:nowrap;background:var(--code);color:var(--mu)}
+.chip .ic{width:12px;height:12px}
+.chip.ok{background:var(--os);color:var(--ok)}
+.chip.fix{background:var(--ws);color:var(--warn)}
+.chip.bad{background:var(--bs);color:var(--bad)}
+.chip.info{background:var(--is);color:var(--info)}
+.chip.no{background:none;color:var(--mu);box-shadow:inset 0 0 0 1.5px var(--gr)}
+.btn{display:inline-flex;align-items:center;gap:6px;font:600 .84rem/1.2 var(--fh);border-radius:8px;padding:6px 11px;border:1px solid var(--ln);background:var(--sf);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--gr)}
+.btn.copy{color:var(--info);border-color:var(--info)}
+.btn.copy .i2{display:none}
+.btn.done{color:var(--ok);border-color:var(--ok)}
+.btn.done .i1{display:none}
+.btn.done .i2{display:inline}
+.btn.ghost{background:none;border-color:transparent;color:var(--mu)}
+.btn.ghost:hover{color:var(--ink)}
+.mic{display:none;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--mu);place-items:center;cursor:pointer}
+body.has-mic .mic{display:inline-grid}
+.mic.rec{background:var(--ac);border-color:var(--ac);color:var(--on);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px var(--as)}}
+.cpfb{margin-top:8px}
+.cpfb textarea{width:100%;font:12px/1.5 var(--fm);border:1px solid var(--ln);border-radius:8px;padding:6px 8px;background:var(--bg)}
+@keyframes fl{from{background-color:var(--flash)}to{background-color:var(--fto,transparent)}}
+.flash{animation:fl 1.8s ease-out}
+
+/* summary */
+.vc{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--ac);border-radius:12px;padding:12px 16px 13px;margin-top:16px}
+.vc b b{color:var(--ac)}
+.vc>b{display:block;font:700 clamp(1.02rem,2.8vw,1.22rem)/1.42 var(--fh)}
+
+/* decisions */
+.sv{font:600 .8rem var(--fb);color:var(--mu);display:inline-flex;align-items:center;gap:5px}
+.sv i{width:8px;height:8px;border-radius:50%;background:var(--gr)}
+.sv.ok i{background:var(--ok)}
+.sv.busy i{background:var(--warn)}
+.grp-h{margin:18px 0 0;font:800 .82rem var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mu);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.grp-h.crit{color:var(--warn)}
+.grp-h span{font:400 .84rem var(--fb);text-transform:none;letter-spacing:0}
+.dc{--fto:var(--sf);background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin-top:10px}
+.dc.is-crit{border-left:5px solid var(--warn)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.did{font:800 .78rem/1.6 var(--fm);background:var(--code);color:var(--mu);border-radius:6px;padding:0 6px}
+.dh h3{font-size:1.05rem}
+.critb{font:700 .74rem/1.6 var(--fh);color:var(--warn);background:var(--ws);border-radius:999px;padding:0 8px;white-space:nowrap}
+.whenb{font:700 .74rem/1.6 var(--fh);color:var(--mu);border-radius:999px;padding:0 8px;box-shadow:inset 0 0 0 1.2px var(--gr);white-space:nowrap}
+.dst{margin-left:auto;font-size:.82rem;color:var(--mu)}
+.dst b{color:var(--ac)}
+.why{color:var(--mu);font-size:.88rem;margin:4px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.op{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:8px 10px 10px;cursor:pointer;color:var(--ink)}
+.op:hover{border-color:var(--gr)}
+.op.sel{border-color:var(--ac);box-shadow:0 0 0 1.5px var(--ac);background:var(--sf)}
+.ov{display:block;background:var(--sf);border-radius:8px;overflow:hidden;border:1px solid var(--ln)}
+.ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;margin-top:3px;padding-right:26px}
+.ol b{font:700 .95rem/1.3 var(--fh)}
+.okey{font:700 .74rem var(--fm);color:var(--mu)}
+.recb{font:700 .7rem/1.6 var(--fh);color:var(--ok);background:var(--os);border-radius:999px;padding:0 7px}
+.od{font-size:.82rem;color:var(--mu);line-height:1.38}
+.osz{font:600 .74rem var(--fm);color:var(--mu)}
+.tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:var(--on);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.op:has(.ov) .tick{top:12px;right:12px}
+.tick .ic{stroke-width:2.4}
+.op.sel .tick{opacity:1;transform:none}
+.lnk{background:none;border:0;padding:0;margin-top:8px;color:var(--mu);font-size:.84rem;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+.lnk:hover{color:var(--ac)}
+.free{margin-top:8px}
+.fw{display:flex;gap:6px;align-items:flex-start}
+.fw textarea{flex:1;font-size:.9rem;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;background:var(--bg);resize:vertical;min-height:58px}
+.partial{font-size:.82rem;color:var(--mu);font-style:italic;margin:4px 0 0}
+.partial:empty{display:none}
+.rk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.rk li{--fto:var(--bg);display:grid;grid-template-columns:22px 14px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:6px 8px;cursor:grab}
+.rk li.drag{opacity:.4}
+.rn{font:800 .95rem var(--fh);color:var(--ac);text-align:center}
+.rh{color:var(--gr);display:grid}
+.rt b{font:700 .92rem var(--fh)}
+.rt small{display:block;color:var(--mu);font-size:.8rem;line-height:1.3}
+.rb{display:flex;gap:4px}
+.rb button{width:30px;height:30px;border:1px solid var(--ln);background:var(--sf);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.rb button:disabled{opacity:.3;cursor:default}
+.ans{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.ans .cpfb{flex-basis:100%}
+
+/* shots of today */
+.shots{display:grid;gap:12px;margin:10px 0 14px}
+.shot{margin:0;background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.shot img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:6px;border:1px solid var(--ln)}
+.shot figcaption{color:var(--mu);font-size:.84rem;margin:6px 4px 0}
+
+/* svg sketches */
+.vsk{display:block;width:100%;height:auto;max-height:138px}
+.vsk text{font-family:var(--fb)}
+.v-bg{fill:var(--sf)}
+.vt{font-size:8.5px;font-weight:600;fill:var(--ink)}
+.vq{font-size:7.5px;fill:var(--mu)}
+.vbig{font-size:17px;font-weight:800;fill:var(--ink);font-family:var(--fh)}
+.vp{font-size:7px;font-weight:700}
+.f-sf{fill:var(--sf)}.f-bg{fill:var(--bg)}.f-code{fill:var(--code)}.f-gr{fill:var(--gr)}.f-mu{fill:var(--mu)}.f-ink{fill:var(--ink)}
+.f-ok{fill:var(--ok)}.f-os{fill:var(--os)}.f-w{fill:var(--warn)}.f-ws{fill:var(--ws)}.f-bad{fill:var(--bad)}.f-bs{fill:var(--bs)}
+.f-in{fill:var(--info)}.f-is{fill:var(--is)}.f-ac{fill:var(--ac)}.f-as{fill:var(--as)}.f-ast{fill:var(--ast)}.f-asts{fill:var(--asts)}
+.s-ln{stroke:var(--ln)}.s-gr{stroke:var(--gr)}.s-mu{stroke:var(--mu)}.s-ok{stroke:var(--ok)}.s-bad{stroke:var(--bad)}.s-ink{stroke:var(--ink)}.s-in{stroke:var(--info)}.s-ac{stroke:var(--ac)}.s-on{stroke:var(--on)}
+.nf{fill:none}
+
+.zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.zoom img{max-height:420px}
+.big{border:0;outline:0;padding:0;background:var(--sf);border-radius:10px;max-width:96vw;max-height:94vh;overflow:auto;cursor:zoom-out}
+.big::backdrop{background:rgba(0,0,0,.72)}
+.big img{display:block;max-width:max(100%,900px);height:auto}
+
+/* tooltip */
+.tip{position:fixed;z-index:60;max-width:300px;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 11px;font-size:.8rem;line-height:1.4;pointer-events:none;box-shadow:0 8px 24px var(--shade)}
+
+/* tables of the report */
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--ln);border-radius:10px}
+.tb{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--sf)}
+.tb th,.tb td{padding:6px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.tb tr:last-child td{border-bottom:0}
+.tb th{color:var(--mu);font:600 .8rem var(--fh);white-space:nowrap}
+
+/* ---------- T500: charts. Fills are checked for colour-blind separation; every part also carries its number ---------- */
+:root{
+ --c1:light-dark(#1d7448,#45b58a);--t1:light-dark(#fff,#101418);
+ --c2:light-dark(#e0a030,#c8902f);--t2:light-dark(#201503,#14100a);
+ --c3:light-dark(#e2695f,#c4433c);--t3:light-dark(#1c0f0e,#fff);
+ --l0:light-dark(#ddd7ce,#4b535c);--lt0:light-dark(#1c2024,#e8e6e3);
+ --l1:light-dark(#a07ee0,#a586ee);--lt1:light-dark(#130a24,#101418);
+ --l2:light-dark(#2d5aa6,#3f6fc0);--lt2:#fff;
+ --l3:light-dark(#2f9e68,#45b58a);--lt3:light-dark(#04170d,#101418)}
+.y{background:var(--c1);color:var(--t1)}.w{background:var(--c2);color:var(--t2)}.n{background:var(--c3);color:var(--t3)}
+.v0{background:var(--l0);color:var(--lt0)}.v1{background:var(--l1);color:var(--lt1)}.v2{background:var(--l2);color:var(--lt2)}.v3{background:var(--l3);color:var(--lt3)}
+.fig{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:13px 16px 15px;margin-top:12px}
+.fig>h3+.sub{margin-top:2px}
+.key{display:flex;flex-wrap:wrap;gap:3px 16px;list-style:none;margin:6px 0 2px;padding:0;font-size:.87rem;color:var(--mu)}
+.key li{display:flex;align-items:center;gap:6px}
+.key u{flex:none;width:12px;height:12px;border-radius:3px}
+.seg{display:flex;gap:2px;height:24px;margin:2px 0}
+.seg>span{flex:var(--p) 1 0;border-radius:4px;font:700 13px/24px var(--fb);text-align:center;white-space:nowrap}
+.pair{margin-top:12px}
+.pair>b{display:block;font:700 .95rem/1.4 var(--fh)}
+.l2{display:grid;grid-template-columns:5.4em minmax(0,1fr);gap:0 10px;align-items:center;font-size:.85rem;color:var(--mu)}
+.pair.top{margin-top:16px;padding-top:12px;border-top:1px solid var(--ln)}
+
+/* before → after, the chain of steps (T500) */
+.vc p{margin:6px 0 0}
+.vc>b{font-weight:800}
+
+/* before → after, the chain of steps */
+.bw{display:grid;margin-top:12px}
+.bw>div{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:10px;align-items:center;background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--gr);border-radius:12px;padding:10px 12px}
+.bw>.will{border-left-color:var(--ok)}
+.bw>.wsep{display:flex;justify-content:center;background:none;border:0;padding:0;margin:2px 0;color:var(--gr)}
+.wsep .ic{width:22px;height:22px}
+.lb{font:800 .8rem var(--fh);letter-spacing:.04em;text-transform:uppercase;color:var(--mu)}
+.will .lb{color:var(--ok)}
+.its{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pl{display:inline-flex;align-items:center;gap:5px;font:700 .9rem/1.3 var(--fh);border-radius:8px;padding:5px 10px;background:var(--code);color:var(--ink)}
+.pl.ok{background:var(--os);color:var(--ok)}.pl.fix{background:var(--ws);color:var(--warn)}.pl.info{background:var(--is);color:var(--info)}.pl.add{background:var(--ads);color:var(--add)}
+.arw{color:var(--mu);font-weight:800}
+.flow{list-style:none;margin:18px 0 0;padding:0}
+.flow>li{position:relative;display:grid;grid-template-columns:1.9rem minmax(0,1fr) auto;gap:0 13px;align-items:center;padding:0 0 15px}
+.flow>li:not(:last-child)::before{content:"";position:absolute;left:calc(.95rem - 1px);top:1.9rem;bottom:0;border-left:2px solid var(--gr)}
+.step{align-self:start;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:var(--bg);font:800 .92rem/1.9rem var(--fh);text-align:center;font-style:normal}
+.flow b.t{display:block;font:700 1rem/1.9rem var(--fh)}
+.flow small{display:block;font-size:.88rem;line-height:1.45;color:var(--mu)}
+.qr{flex:none;font:800 .76rem/1.6 var(--fm);border:0;border-radius:6px;padding:0 7px;background:var(--as);color:var(--ac);cursor:pointer}
+.qr:hover{text-decoration:underline}
+.mt{margin-top:12px}
+.pts{margin:8px 0 0;padding-left:1.1rem;display:grid;gap:4px;font-size:.92rem}
+.pts li::marker{color:var(--ok)}
+.vv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.vv ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.vv li{background:var(--sf);border:1px solid var(--ln);border-left:5px solid var(--ok);border-radius:10px;padding:7px 12px 8px;font-size:.92rem;line-height:1.45}
+.vv .not li{border:1.5px dashed var(--gr)}
+.vv li b{font-family:var(--fh)}
+.vv li span{display:block;color:var(--mu);font-size:.86rem}
+@media (max-width:700px){.vv{grid-template-columns:minmax(0,1fr)}}
+.foot{margin-top:56px;padding-top:12px;border-top:1px solid var(--ln);color:var(--mu);font-size:.88rem}
+
+.od code{white-space:nowrap}
+.vt{font-size:10px}.vq{font-size:8.8px}
+
+/* ---------- T549 ---------- */
+.tl4{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tl4 li{background:var(--sf);border:1px solid var(--ln);border-top:4px solid var(--c,var(--gr));border-radius:12px;padding:7px 12px 10px;font-size:.87rem;line-height:1.38;color:var(--mu)}
+.tl4 b{display:block;font:800 clamp(1.7rem,5vw,2.1rem)/1.2 var(--fh);color:var(--ink)}
+.tl4 .hot{background:var(--as);color:var(--ink)}
+.tl4.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.tl4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.t-ok{--c:var(--ok)}.t-in{--c:var(--info)}.t-w{--c:var(--warn)}.t-ac{--c:var(--ac)}
+.vc p.hl{color:var(--ink);background:var(--as);border-radius:8px;padding:8px 11px;margin-top:9px}
+.call{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--cl,var(--info));border-radius:12px;padding:11px 15px;margin-top:12px;font-size:.95rem}
+.call.warn{--cl:var(--warn)}.call.bad{--cl:var(--bad);font-weight:600}
+.call a{color:var(--ac);font-weight:600}
+
+/* folders of «Звід»: before → after */
+.bw>div{align-items:start}
+.fos{display:grid;gap:8px}
+.fo{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:7px 10px 10px}
+.fo>header{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-bottom:6px;font:700 .95rem/1.4 var(--fh)}
+.fo>header small{font:400 .82rem var(--fb);color:var(--mu)}
+.fo .fo{margin:9px 0 0 20px;background:var(--sf);position:relative}
+.fo .fo::before{content:"";position:absolute;left:-12px;top:-9px;height:28px;width:11px;border:solid var(--gr);border-width:0 0 2px 2px;border-radius:0 0 0 6px}
+.fo.new{border:1.5px solid var(--ok)}
+.fo .pl{font-size:.85rem;padding:4px 9px}
+
+/* what a view shows: its columns as the head of a table */
+.vws{display:grid;gap:12px;margin-top:12px}
+.vw{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 15px 14px}
+.vw header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.vw h3{font-size:1.04rem}
+.vw p{margin:5px 0 0;font-size:.93rem;line-height:1.5}
+.hd{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}
+.hd>div>small{display:block;font:600 .78rem/1.5 var(--fh);color:var(--mu)}
+.hd .its{gap:4px}
+.hd .pl{font-size:.82rem;padding:4px 8px;border-radius:6px}
+
+/* the semester: one lane a lab, one scale for all */
+.gt{margin-top:10px}
+.gl{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:0 16px;align-items:center;border-top:1px solid var(--ln);padding:7px 0}
+.gl.ax{border:0;padding:0}
+.gl>div:first-child{line-height:1.35}
+.gl b{font:700 .95rem/1.35 var(--fh);display:block}
+.gl small{display:block;color:var(--mu);font-size:.83rem}
+.gb{position:relative;min-height:38px;align-self:stretch;background-image:linear-gradient(var(--ln),var(--ln));background-size:100% 1px;background-repeat:no-repeat;background-position:0 28px}
+.gl.ax .gb{min-height:20px;background:none}
+.gb>u{position:absolute;top:-8px;bottom:-8px;border-left:1px dashed var(--gr);text-decoration:none}
+.gl.ax .gb>u{top:0;border-left-style:solid}
+.gl.ax .gb>u span{position:absolute;left:5px;font-size:.76rem;color:var(--mu);white-space:nowrap}
+.gb>i{position:absolute;top:21px;height:14px;border-radius:5px;background:var(--b,var(--info))}
+.gb>i.ext{background:repeating-linear-gradient(135deg,var(--ok) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1.5px var(--ok);border-radius:0 5px 5px 0}
+.gb>i.guess{background:var(--ws);box-shadow:none;border:2px dashed var(--warn)}
+.gb>i.soft{background:linear-gradient(90deg,var(--info),var(--is));border-radius:5px 0 0 5px}
+.gb>i.def{--b:var(--l1)}.gb>i.now{--b:var(--ac)}
+.gb>em{position:absolute;top:1px;font:700 .8rem/1.3 var(--fb);white-space:nowrap}
+.gb>em.r{transform:translateX(-100%)}
+@media (max-width:640px){.gl{grid-template-columns:minmax(0,1fr)}.gl b,.gl small{display:inline}.gl small{margin-left:5px}.gl.ax>div:first-child{display:none}.gb>u{top:0}}
+.tb.dl{min-width:760px}
+.tb.dl td:first-child{font:800 1.05rem var(--fh)}
+.tb.dl td:nth-child(3){font-weight:700}
+
+/* counts */
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;align-items:center;margin-top:8px;font-size:.9rem}
+.bars.x3{grid-template-columns:auto minmax(0,1fr) auto}
+.bars>span b{font:700 .93rem var(--fh)}
+.bars>span small{color:var(--mu);font-size:.8rem;margin-left:5px}
+.bars .seg{margin:0}
+.seg>span{min-width:14px}
+.bars .num{font:800 1rem var(--fh);text-align:right;white-space:nowrap}
+.bars .hh{font:600 .8rem var(--fh);color:var(--mu);text-align:right}
+.bl{display:flex;align-items:center;gap:8px;height:24px}
+.bl i{height:18px;width:calc(var(--w)*(100% - 3rem));background:var(--b,var(--info));border-radius:4px}
+.bl b{font:800 1rem var(--fh)}
+@media (max-width:640px){.bars>span small{display:block;margin:0}}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+@media (max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+.ask{display:flex;gap:18px;align-items:flex-end;margin-top:12px}
+.ak{flex:var(--n) 1 0}
+.ak:first-child{min-width:4.8rem}
+.ak>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;border-bottom:1.5px solid var(--gr)}
+.ak span{display:grid;justify-items:center;font:800 .95rem/1.4 var(--fh)}
+.ak span i{width:72%;max-width:30px;height:calc(var(--h)*78px);border-radius:4px 4px 0 0;background:var(--l1)}
+.ak span.due i{background:var(--ac)}
+.ak .dd{border:0;align-items:start}
+.ak .dd span{display:block;text-align:center;font:400 .76rem/1.7 var(--fb);color:var(--mu)}
+.mm{font-size:inherit}
+.ak .dd span.due{color:var(--ac);font-weight:700}
+.ak p{margin:2px 0 0;text-align:center;font:700 .88rem/1.35 var(--fh)}
+.ak p small{display:block;font:400 .8rem var(--fb);color:var(--mu)}
+.ak>div:first-child{min-height:102px}
+@media (max-width:640px){.ask{flex-wrap:wrap;gap:12px 10px}.ak{flex:1 1 40%}.ak:nth-child(1){flex:0 0 4.8rem}.ak:nth-child(2){flex:1 1 55%}.dd .mm{display:none}}
+
+/* questions and answers */
+.qa{display:grid;gap:10px;margin:12px 0 0}
+.qa article{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:11px 15px 12px}
+.qa h3{display:grid;grid-template-columns:1.7rem minmax(0,1fr);gap:9px;align-items:start;line-height:1.35}
+.qa h3::before{content:"?";width:1.7rem;height:1.7rem;border-radius:50%;background:var(--is);color:var(--info);font:800 1rem/1.7rem var(--fh);text-align:center;margin-top:-2px}
+.qa p{margin:6px 0 0 calc(1.7rem + 9px);font-size:.95rem}
+@media (max-width:640px){.qa p{margin-left:0}}
+
+/* the plan: the order on one picture, then a card a step */
+.pm{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,2.15fr) 22px minmax(0,1fr);gap:0 6px;align-items:center;margin-top:10px}
+.pm>.to{color:var(--gr);font-weight:800;text-align:center;font-size:1.3rem}
+.pm .mid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pm button{width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--b,var(--gr));border-radius:11px;padding:8px 11px 9px;cursor:pointer;font-size:.84rem;line-height:1.35;color:var(--mu)}
+.pm button:hover{background:var(--sf2)}
+.pm button b{display:block;font:800 .97rem/1.3 var(--fh);color:var(--ink)}
+.pm .me{--b:var(--ac);background:var(--as);color:var(--ink)}
+.pm .first{--b:var(--info)}.pm .par{--b:var(--gr);border-style:dashed}.pm .last{--b:var(--ok)}
+.pm .mid small{grid-column:1/-1;color:var(--mu);font-size:.82rem;text-align:center}
+@media (max-width:700px){.pm{grid-template-columns:minmax(0,1fr);gap:4px}.pm>.to{transform:rotate(90deg);line-height:1}}
+.flow.st>li{grid-template-columns:1.9rem minmax(0,1fr)}
+.flow.st .bd{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:9px 14px 12px}
+.flow.st .bd.me{border:1.5px solid var(--ac)}
+.flow.st .me+*{display:block}
+.flow.st header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.flow.st p{margin:5px 0 0;font-size:.94rem}
+.flow.st .need{color:var(--mu);font-size:.9rem}
+.flow.st .need b{color:var(--ink)}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:9px}
+.cmd pre{font-size:12.5px}
+.cmd .cpfb{grid-column:1/-1}
+@media (max-width:640px){.cmd{grid-template-columns:minmax(0,1fr)}.cmd .btn{justify-self:start}}
+.note .qr,.sub .qr{background:var(--as)}
+.pts.lg{font-size:.95rem;gap:7px}
+.vv li{line-height:1.5}
+.ol{display:block;line-height:1.35}
+.ol .okey{margin-right:6px}
+.ol .recb{display:inline-block;margin-left:7px;vertical-align:1px}
+@media (max-width:640px){
+ nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding:0 16px 2px 0}
+ nav a{flex:none;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+<span class="kicker" id="kicker"></span>
+<h1 id="h1"></h1>
+<p class="sub" id="lead"></p>
+<nav id="nav"></nav>
+
+<section id="sum" data-nav="Коротко"></section>
+
+<section id="decide" data-nav="Рішення">
+<h2>Рішення <span class="sv" id="sv"><i></i><span></span></span></h2>
+<p class="sub" id="dec-note"></p>
+<div id="dec"></div>
+</section>
+
+<section id="done" data-nav="Зроблено"><h2>Що зроблено: було і стало</h2><div id="done-b"></div></section>
+<section id="due" data-nav="Дедлайни"><h2>Дедлайни з чату потоку</h2><div id="due-b"></div></section>
+<section id="server" data-nav="Сервер"><h2>Що вже є на сервері</h2><div id="server-b"></div></section>
+<section id="qa" data-nav="Питання"><h2>Відповіді на твої питання</h2><div id="qa-b"></div></section>
+<section id="plan" data-nav="План"><h2>План: що далі й у яких сесіях</h2><div id="plan-b"></div></section>
+<section id="later" data-nav="Нагадаю"><h2>Що ти просив запамʼятати й нагадати</h2><div id="later-b"></div></section>
+<section id="verified" data-nav="Перевірено"><h2>Як перевірено й чого не перевірено</h2><div id="verified-b"></div></section>
+
+<p class="foot" id="foot"></p>
+</div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<dialog id="big" class="big"></dialog>
+
+<script type="application/json" id="content">{"meta":{"pageTitle":"Таблички ODS #549 рев’ю","search":"Огляд для викладача: «Звід» ods.labs.in.ua — папки «Шаблони» й «Виставляю оцінки», десять нових видів дедлайнів і лаб; дедлайни семестру з чату потоку; що лежить на сервері; шість рішень кліком; план сесій до оцінок. T549, T550, T551. Сторінка-звіт, одна колонка.","kicker":"ods.labs.in.ua · «Звід» · T549 · 02.01.2027","title":"Таблички ODS #549 рев’ю","sub":"Що змінилось у «Зводі» — таблиці студентів на сайті ods, — які дедлайни видно з чату потоку, що чекає твого рішення і що робити далі.","foot":"T549 · звіт — `.dev/ods/.t/T549--ods-grade-views/report.md`. Дедлайни й цитати з чату зібрано в тікеті T550, питання текстом — у тікеті T551. Імен студентів на сторінці нема.","storage":"T549.review","ticket":"T551","groups":["Чекають слова","Важливе, але не блокує","До сесії оцінок — подумай заздалегідь"],"critNote":"без твого слова види «Дедлайни» лишаються порожніми, а на сервер про строки нічого не пишу","silentNote":"мовчання означає варіант «a»","decideNote":"Клік обирає варіант, ще один клік знімає вибір. Під кожним питанням можна відповісти своїми словами."},"summary":{"verdict":"Папки у „Зводі“ ods переставлено так само, як на python: усе, що було, лежить у „Шаблонах“, а першою стоїть нова папка „Виставляю оцінки“ з десятьма видами.","text":["Чат потоку збережено й розібрано: з нього відомі строки лаб 1, 2 і 4 та всі дати семестру. Види дедлайнів поки порожні, бо строків на сервері нема: записати їх — твоє слово, адже їх одразу побачать студенти."],"hot":"Найважливіше зараз не таблички: у тринадцяти студентів на сайті є лаби 3–5, але нема лаб 1 і 2 — імовірно, ці роботи лежать у твоїх приватних повідомленнях Telegram і чекають, поки ти перешлеш їх боту.","tiles":[{"n":22,"t":"види у „Зводі“: 12 перенесено в „Шаблони“, 10 нових","tone":"t-ok"},{"n":212,"t":"повідомлень чату потоку збережено","tone":"t-in"},{"n":28,"t":"прохань про подовження вже лежать у „Вхідних“ — від 19 студентів","tone":"t-w"},{"n":13,"t":"студентів мають на сайті лаби 3–5, але не мають лаб 1 і 2","tone":"t-ac hot"}]},"decisions":[{"id":"Q1","critical":true,"svgBox":"0 0 200 70","title":"Коли записати чотири загальні строки на сервер","why":"Строки лаб 1–4 (30.10, 20.11, 04.12, 18.12, усі о 23:59) записуються на сторінці «Строки». Щойно вони там зʼявляються, студент на «Моїй лабі» бачить рядок «Дедлайн …», а якщо здав пізніше — червоне «після дедлайну». Подовжень на сервері зараз нема жодного, тому червоне побачили б і ті, кому ти подовження погодив.","options":[{"key":"a","label":"Разом із подовженнями, однією дією в сесії «Дедлайни ODS»","desc":"Тоді студент одразу бачить свій справжній строк.","recommended":true,"svg":"\u003crect x='4' y='7' width='70' height='20' rx='6' class='f-is'/>\u003ctext x='39.0' y='20.6' text-anchor='middle' class='vt f-in'>строки\u003c/text>\u003ctext x='84' y='20.5' text-anchor='middle' class='vt'>+\u003c/text>\u003crect x='94' y='7' width='102' height='20' rx='6' class='f-is'/>\u003ctext x='145.0' y='20.6' text-anchor='middle' class='vt f-in'>подовження\u003c/text>\u003cpath d='M100 32v9M97 38l3 3 3-3' class='s-mu nf'/>\u003crect x='10' y='45' width='180' height='20' rx='6' class='f-os'/>\u003ctext x='100.0' y='58.6' text-anchor='middle' class='vt f-ok'>студент бачить свій строк\u003c/text>"},{"key":"b","label":"Зараз, подовження потім","desc":"Види «Дедлайни» заповняться за хвилину, але частина студентів день-два бачитиме «після дедлайну» несправедливо.","svg":"\u003crect x='4' y='7' width='70' height='20' rx='6' class='f-is'/>\u003ctext x='39.0' y='20.6' text-anchor='middle' class='vt f-in'>строки\u003c/text>\u003crect x='94' y='7' width='102' height='20' rx='6' class='nf s-gr' stroke-dasharray='3 3'/>\u003ctext x='145.0' y='20.3' text-anchor='middle' class='vq'>подовження — потім\u003c/text>\u003cpath d='M100 32v9M97 38l3 3 3-3' class='s-mu nf'/>\u003crect x='4' y='45' width='192' height='20' rx='6' class='f-bs'/>\u003ctext x='100.0' y='58.6' text-anchor='middle' class='vq f-bad'>частина бачить «після дедлайну»\u003c/text>"},{"key":"c","label":"На «Строки» не писати взагалі","desc":"Порахувати вчасність окремими колонками, які бачиш лише ти (так зроблено на python, поля `dl-*`); студент про строк на сайті не дізнається нічого.","svg":"\u003crect x='30' y='7' width='140' height='20' rx='6' class='f-is'/>\u003ctext x='100.0' y='20.6' text-anchor='middle' class='vt f-in'>колонки лише для тебе\u003c/text>\u003cpath d='M100 32v9M97 38l3 3 3-3' class='s-mu nf'/>\u003crect x='10' y='45' width='180' height='20' rx='6' class='f-code'/>\u003ctext x='100.0' y='58.6' text-anchor='middle' class='vt f-mu'>студент не бачить нічого\u003c/text>"}]},{"id":"Q2","critical":true,"svgBox":"0 0 200 70","title":"Дата строку лаби 3","why":"У чаті дати нема, є лише «вже підходить дедлайн третьої лаби» від 03.12.","free":"яка дата","options":[{"key":"a","label":"Пʼятниця 04.12, 23:59","desc":"Два тижні після пари, як у лабах 1 і 4; того дня прийшло найбільше перших здач.","svg":"\u003cpath d='M34 36h132' class='s-gr nf' stroke-width='2'/>\u003ccircle cx='34' cy='36' r='4.5' class='f-in'/>\u003ccircle cx='166' cy='36' r='4.5' class='f-ok'/>\u003ctext x='34' y='22' text-anchor='middle' class='vt'>20.11 пара\u003c/text>\u003ctext x='166' y='22' text-anchor='middle' class='vt'>04.12\u003c/text>\u003ctext x='100' y='54' text-anchor='middle' class='vq'>два тижні, як у лабах 1 і 4\u003c/text>"},{"key":"b","label":"Інша дата — напиши яку","words":true,"svg":"\u003cpath d='M34 36h132' class='s-gr nf' stroke-width='2' stroke-dasharray='4 4'/>\u003ccircle cx='34' cy='36' r='4.5' class='f-in'/>\u003ctext x='34' y='22' text-anchor='middle' class='vt'>20.11 пара\u003c/text>\u003ccircle cx='166' cy='36' r='11' class='f-ws'/>\u003ctext x='166' y='40' text-anchor='middle' class='vt f-w'>?\u003c/text>\u003ctext x='100' y='54' text-anchor='middle' class='vq'>дата з твоїх слів\u003c/text>"}]},{"id":"Q3","critical":true,"svgBox":"0 0 200 70","title":"На скільки подовжено тим, хто просив","why":"У «Вхідних» сервера 28 повідомлень, схожих на прохання про подовження, від 19 студентів: 11 — навколо строку лаби 1 (30.10–02.11), ще два — 05–07.11, вісім — навколо строку лаби 2 (20–23.11), шість — навколо строку лаби 3 (01–04.12), одне — від 24.10. Для лаби 1 ти сказав у чаті «додатковий тиждень», тобто до 06.11. Для лаб 2 і 3 розмір не названо.","options":[{"key":"a","label":"Всім, хто попросив у день строку чи раніше, — тиждень, як у лабі 1","desc":"Прохання, що прийшли пізніше, і все неоднозначне покажу окремою табличкою на твоє слово.","recommended":true,"svg":"\u003cpath d='M82 15v52' class='s-ink nf' stroke-width='1.5'/>\u003ctext x='82' y='10' text-anchor='middle' class='vq'>строк\u003c/text>\u003ctext x='6' y='33' text-anchor='start' class='vq'>до строку\u003c/text>\u003ccircle cx='62' cy='30' r='4.5' class='f-ok'/>\u003crect x='83' y='25' width='52' height='10' rx='3' class='f-ok'/>\u003ctext x='139' y='33.5' text-anchor='start' class='vq f-ok'>+ тиждень\u003c/text>\u003ctext x='6' y='57' text-anchor='start' class='vq'>пізніше\u003c/text>\u003ccircle cx='96' cy='54' r='4.5' class='f-w'/>\u003ctext x='106' y='57' text-anchor='start' class='vq f-w'>на твоє слово\u003c/text>"},{"key":"b","label":"Хто попросив — тому строк до дня, коли він фактично здав","desc":"Попросив, отже вклався.","svg":"\u003cpath d='M82 15v52' class='s-ink nf' stroke-width='1.5'/>\u003ctext x='82' y='10' text-anchor='middle' class='vq'>строк\u003c/text>\u003ctext x='6' y='41' text-anchor='start' class='vq'>просив\u003c/text>\u003ccircle cx='62' cy='38' r='4.5' class='f-ok'/>\u003crect x='83' y='33' width='74' height='10' rx='3' class='f-ok'/>\u003ccircle cx='160' cy='38' r='4.5' class='f-ink'/>\u003ctext x='160' y='26' text-anchor='middle' class='vt'>здав\u003c/text>\u003ctext x='90' y='58' text-anchor='start' class='vq'>строк = день здачі\u003c/text>"},{"key":"c","label":"Нічого пакетом","desc":"Покажи всі 28 прохань табличкою, вирішу по кожному.","svg":"\u003crect x='22' y='6' width='118' height='12' rx='3' class='f-code'/>\u003crect x='146' y='6' width='32' height='12' rx='3' class='f-ws'/>\u003ctext x='162' y='15.4' text-anchor='middle' class='vt f-w'>?\u003c/text>\u003crect x='22' y='22' width='118' height='12' rx='3' class='f-code'/>\u003crect x='146' y='22' width='32' height='12' rx='3' class='f-ws'/>\u003ctext x='162' y='31.4' text-anchor='middle' class='vt f-w'>?\u003c/text>\u003crect x='22' y='38' width='118' height='12' rx='3' class='f-code'/>\u003crect x='146' y='38' width='32' height='12' rx='3' class='f-ws'/>\u003ctext x='162' y='47.4' text-anchor='middle' class='vt f-w'>?\u003c/text>\u003ctext x='100' y='63' text-anchor='middle' class='vq'>28 рядків, слово на кожен\u003c/text>"}]},{"id":"Q4","silent":"a","title":"Твій вид «1» теж лежить у «Шаблонах»","why":"Ти сказав перенести все, що було, тому твій власний вид «1» (лаби 1–3, фільтр «є відповіді лаби 2») поїхав у «Шаблони» разом з одинадцятьма видами сайту. Він цілий, змінилась лише папка.","options":[{"key":"a","label":"Хай лежить там"},{"key":"b","label":"Поверни його у «Виставляю оцінки»"}]},{"id":"Q5","silent":"a","title":"Чат потоку в базу сайту","why":"Чат збережено файлом поряд із даними сайту, поза git. У базу сервера (щоб повідомлення студента з потоку було видно в його «Активності») я його записати не можу: сайт не має маршруту для імпорту групового чату.","options":[{"key":"a","label":"Файла досить","desc":"Наступні сесії читають його з диска."},{"key":"b","label":"Зробити маршрут імпорту й залити чат у базу","desc":"Розмір S, потрібен деплой ods."}]},{"id":"Q6","silent":"a","later":true,"svgBox":"0 0 200 70","title":"Що втрачає той, хто не вклався, і кому бонус за вчасність","why":"У чаті є «щоб не втрачати бали» й «нагородити бонусним балом усіх, хто зробив в межах дедлайну» (сказано про лабу 1), але розмірів і меж нема. Для ODS лаба — 20 балів, рівні йдуть через 2 (T224).","options":[{"key":"a","label":"Плюс бал за кожну з лаб 1–4, здану у свій строк","desc":"З подовженням — теж у строк. За запізнення нічого не віднімати: ти писав «зараховувати буду усюди на користь студента».","recommended":true,"svg":"\u003crect x='4' y='10' width='45' height='20' rx='6' class='f-os'/>\u003ctext x='26.5' y='23.6' text-anchor='middle' class='vt f-ok'>Л1 +1\u003c/text>\u003crect x='53' y='10' width='45' height='20' rx='6' class='f-os'/>\u003ctext x='75.5' y='23.6' text-anchor='middle' class='vt f-ok'>Л2 +1\u003c/text>\u003crect x='102' y='10' width='45' height='20' rx='6' class='f-os'/>\u003ctext x='124.5' y='23.6' text-anchor='middle' class='vt f-ok'>Л3 +1\u003c/text>\u003crect x='151' y='10' width='45' height='20' rx='6' class='f-os'/>\u003ctext x='173.5' y='23.6' text-anchor='middle' class='vt f-ok'>Л4 +1\u003c/text>\u003ctext x='100' y='52' text-anchor='middle' class='vq'>за запізнення нічого не віднімати\u003c/text>"},{"key":"b","label":"Плюс бал лише за лабу 1, як сказано дослівно","desc":"Запізнення без штрафу.","svg":"\u003crect x='4' y='10' width='45' height='20' rx='6' class='f-os'/>\u003ctext x='26.5' y='23.6' text-anchor='middle' class='vt f-ok'>Л1 +1\u003c/text>\u003crect x='53' y='10' width='45' height='20' rx='6' class='f-code'/>\u003ctext x='75.5' y='23.6' text-anchor='middle' class='vt f-mu'>Л2\u003c/text>\u003crect x='102' y='10' width='45' height='20' rx='6' class='f-code'/>\u003ctext x='124.5' y='23.6' text-anchor='middle' class='vt f-mu'>Л3\u003c/text>\u003crect x='151' y='10' width='45' height='20' rx='6' class='f-code'/>\u003ctext x='173.5' y='23.6' text-anchor='middle' class='vt f-mu'>Л4\u003c/text>\u003ctext x='100' y='52' text-anchor='middle' class='vq'>за запізнення нічого не віднімати\u003c/text>"},{"key":"c","label":"Запізнення коштує 2 бали лаби, бонусу нема","svg":"\u003crect x='4' y='10' width='45' height='20' rx='6' class='f-bs'/>\u003ctext x='26.5' y='23.6' text-anchor='middle' class='vt f-bad'>Л1 −2\u003c/text>\u003crect x='53' y='10' width='45' height='20' rx='6' class='f-bs'/>\u003ctext x='75.5' y='23.6' text-anchor='middle' class='vt f-bad'>Л2 −2\u003c/text>\u003crect x='102' y='10' width='45' height='20' rx='6' class='f-bs'/>\u003ctext x='124.5' y='23.6' text-anchor='middle' class='vt f-bad'>Л3 −2\u003c/text>\u003crect x='151' y='10' width='45' height='20' rx='6' class='f-bs'/>\u003ctext x='173.5' y='23.6' text-anchor='middle' class='vt f-bad'>Л4 −2\u003c/text>\u003ctext x='100' y='52' text-anchor='middle' class='vq'>за кожну пізню; бонусу нема\u003c/text>"}]}],"done":{"note":"Вид — це збережений набір колонок «Зводу»; види лежать у папках на лівій панелі. Усі дванадцять наявних видів цілі, змінилась лише папка.","was":{"label":"було","folders":[{"none":true,"t":"Без папки","views":["📋 Усе","📋 1","🚀 Старт","📅 Лаба 1","📅 Лаба 2","📅 Лаба 3","📅 Лаба 4","📅 Лаба 5"]},{"t":"Кінець семестру","views":["🎬 ODS: здачі й відео","🔭 Огляд лаб","📬 Переслане: не розібрано","🧭 Загублені"]}]},"will":{"label":"стало","folders":[{"new":true,"t":"Виставляю оцінки","chip":"нова, перша у списку","views":["⏰ Дедлайни: усі лаби","🧪 Лаба 1","🧪 Лаба 2","🧪 Лаба 3","🧪 Лаба 4","🧪 Лаба 5"],"sub":[{"new":true,"t":"Дедлайн докладно","s":"підпапка","views":["⏰ Дедлайн 1","⏰ Дедлайн 2","⏰ Дедлайн 3","⏰ Дедлайн 4"]}]},{"t":"Шаблони","s":"усе, що було","views":["📋 Усе","📋 1","🚀 Старт","📅 Лаба 1","📅 Лаба 2","📅 Лаба 3","📅 Лаба 4","📅 Лаба 5"],"sub":[{"t":"Кінець семестру","s":"підпапка","views":["🎬 ODS: здачі й відео","🔭 Огляд лаб","📬 Переслане: не розібрано","🧭 Загублені"]}]}]},"viewsTitle":"Що показує кожен новий вид","viewsNote":"Під описом — колонки виду зліва направо, з тими самими назвами, що в заголовках таблиці.","views":[{"t":"⏰ Дедлайни: усі лаби","chip":"один вид","d":"Одним поглядом видно, хто вклався в строк кожної з лаб 1–4, на скільки днів запізнився й чи має особисте подовження. У лаби 5 власного строку нема, тому її тут немає.","cols":[{"t":"Лаба 1","c":["⏱ Вчасно","🐢 Днів пізно","⏳ Подовження"],"tone":"info"},{"t":"Лаба 2","c":["⏱ Вчасно","🐢 Днів пізно","⏳ Подовження"],"tone":"info"},{"t":"Лаба 3","c":["⏱ Вчасно","🐢 Днів пізно","⏳ Подовження"],"tone":"info"},{"t":"Лаба 4","c":["⏱ Вчасно","🐢 Днів пізно","⏳ Подовження"],"tone":"info"},{"t":"Наприкінці","c":["🤝 Поблажки","📌 Нотатка"]}]},{"t":"🧪 Лаба N","chip":"пʼять однакових","d":"Мінімум для оцінки однієї лаби: чи правильні відповіді, коли прийшов ноутбук, яку форму захисту обрано чи прийнято, чи є посилання на запис, скільки зірочок, дні запізнення, підказка оцінки за правилами й бали, які ставиш ти.","cols":[{"c":["🎯 Відповіді","📎 Файл","🎙 Захист","📹 Запис","⭐ Зірочок","🐢 Днів пізно","💡 Підказка","💯 Бали"],"tone":"info"}]},{"t":"⏰ Дедлайн N","chip":"чотири однакові, у підпапці","d":"Строк однієї лаби докладно: діючий строк студента, коли здано, як, вчасно чи ні — і твої мітки: просив подовжити, подовження, останнє слово, нотатка.","cols":[{"t":"Рахує сайт","c":["⏰ Строк","📤 Здано","📎 Файл","📥 Канал","⏱ Вчасно","🐢 Днів пізно"],"tone":"info"},{"t":"Твої мітки","c":["🙋 Просив","⏳ Подовження","✍ Слово","📝 Нотатка"]}]}],"where":"**Де дивитись:** [https://ods.labs.in.ua/table](https://ods.labs.in.ua/table), ліва панель, папка „Виставляю оцінки“. Якщо сторінка вже була відкрита — онови її. Якщо біля виду стоїть крапка „тут є незбережені зміни“, натисни „Скинути“: твій попередній вигляд лишиться серед кроків.","empty":"Колонки „Вчасно“, „Днів пізно“ й „Подовження“ зараз порожні в усіх видах: на сторінці „Строки“ сервера нема жодної дати. Вони заповняться самі, щойно дати там зʼявляться (рішення Q1)."},"due":{"note":"Дати взято з твоїх повідомлень у чаті потоку; повні цитати зібрано в тікеті T550.","line":{"title":"Семестр на одній стрічці","from":"2026-10-15","to":"2027-01-12","months":[{"at":"2026-10-15","t":"жовтень"},{"at":"2026-11-01","t":"листопад"},{"at":"2026-12-01","t":"грудень"},{"at":"2027-01-01","t":"січень"}],"lanes":[{"t":"Лаба 1","s":"видано 17.10, строк 30.10; хто попросив — до 06.11","bars":[{"a":"2026-10-17","b":"2026-10-30","t":"30.10"},{"a":"2026-10-31","b":"2026-11-06","t":"06.11","kind":"ext","side":"after"}]},{"t":"Лаба 2","s":"видано 30.10, строк 20.11","bars":[{"a":"2026-10-30","b":"2026-11-20","t":"20.11"}]},{"t":"Лаба 3","s":"видано 20.11, строк 04.12 — здогад, рішення Q2","bars":[{"a":"2026-11-20","b":"2026-12-04","t":"04.12 ?","kind":"guess"}]},{"t":"Лаба 4","s":"видано 05.12, строк 18.12","bars":[{"a":"2026-12-05","b":"2026-12-18","t":"18.12"}]},{"t":"Лаба 5","s":"видано 05.12, власного строку нема","bars":[{"a":"2026-12-05","b":"2026-12-27","kind":"soft"}]},{"t":"Онлайн-захисти","s":"кінець 20.12","bars":[{"a":"2026-10-30","b":"2026-12-20","t":"20.12","kind":"def"}]},{"t":"Асинхронні захисти","s":"відео з поясненням; кінець 27.12","bars":[{"a":"2026-10-30","b":"2026-12-27","t":"27.12","kind":"def"}]},{"t":"«Досдати на вихідних»","s":"02–03.01","bars":[{"a":"2027-01-02","b":"2027-01-03","t":"02–03.01","kind":"now"}]},{"t":"Фінальні оцінки","s":"понеділок-вівторок, 04–05.01","bars":[{"a":"2027-01-04","b":"2027-01-05","t":"04–05.01","kind":"now"}]}],"after":"Смугаста ділянка — додатковий тиждень лаби 1 для тих, хто попросив. Пунктирна рамка — дата, якої в чаті нема. Смуги захистів починаються 30.10: того дня ти назвав у чаті обидві кінцеві дати."},"table":{"title":"Строки лаб твоїми словами","head":["Лаба","Видано","Строк","Слова в чаті","Подовження"],"rows":[["1","17.10 (після ПЗ 2 від 16.10)","пʼятниця 30.10","17.10: «Дедлайн по першій лабі — через два тижні»; 28.10: «щодо дедлайну по першій лабі у пʼятницю»","30.10: «Всім, кому потрібно (хто напише) — виділимо додатковий тиждень», тобто до 06.11; 01.11: «всі хто написав в особисті повідомлення щодо подовження — вважайте, що це вже погоджено»"],["2","30.10 (ПЗ 3)","пʼятниця 20.11 включно","30.10: «дедлайн відповідно сумарно через три тижні… Тобто до 20 листопада»; 20.11: «завтра (включно), тобто вже сьогодні (20 листопада) спливає термін по другій лабі»","20.11: «Якщо хтось не вкладається в дедлайн та потрібен додатковий час — обовʼязково напишіть про це мені протягом дня»; на скільки — не сказано"],["3","20–21.11 (ПЗ 4)","дати в чаті нема; імовірно пʼятниця 04.12 (Q2)","03.12: «вже підходить дедлайн третьої лаби»","про подовження в чаті нічого"],["4","05.12 (на сайті)","пʼятниця 18.12","05.12: «Дедлайн по 4-й — 18 грудня (через 2 тижні)»","про подовження в чаті нічого"],["5","05.12 (на сайті)","власного строку нема","05.12: «Дедлайн по 5-й лабі — просто в рамках загальних дедлайнів на семестр (тобто окремого дедлайну по ній немає)»","—"]]},"gaps":{"title":"Чого в чаті нема","items":["Дати строку лаби 3 (Q2).","На скільки подовжено строк тим, хто просив щодо лаб 2 і 3 (Q3).","Що саме втрачає той, хто не вклався: слова «щоб не втрачати бали» є, розміру нема (Q6).","Самих прохань про подовження: вони в приватних повідомленнях. Ті, що ти переслав боту, лежать у «Вхідних» сайту.","Хто з ким і коли захищався онлайн і з якою оцінкою — це ти даси окремо."]}},"server":{"note":"Стан на 02.01.2027, близько 07:00. Числа отримано з сервера ods його власним API; студентів на курсі 48.","zero":"Балів на сайті не поставлено жодного, прийнятих захистів не відмічено жодного, строків і подовжень нема.","handed":{"title":"Скільки студентів здали кожну лабу","parts":[["v2","здано"],["v0","не здано"]],"rows":[{"t":"Лаба 1","v":[29,19],"s":"через Telegram"},{"t":"Лаба 2","v":[29,19],"s":"через Telegram"},{"t":"Лаба 3","v":[41,7],"s":"через сайт"},{"t":"Лаба 4","v":[41,7],"s":"через сайт"},{"t":"Лаба 5","v":[40,8],"s":"через сайт"}],"tiles":[{"n":28,"t":"студентів здали всі пʼять лаб","tone":"t-ok"},{"n":6,"t":"студентів не здали жодної","tone":"t-ac"}],"after":"Лаби 1 і 2 студенти здавали в Telegram, і на сайті вони зʼявляються лише після того, як ти пересилаєш повідомлення боту. Тому 29 — це не „стільки зробили“, а „стільки переслано“."},"timely":{"title":"Попередня картина вчасності, лаби 1–4","parts":[["y","вчасно"],["w","пізніше на 1–7 днів"],["n","пізніше на 8 і більше"],["v0","не здано"]],"rows":[{"t":"Лаба 1","v":[7,6,16,19],"s":"строк 30.10"},{"t":"Лаба 2","v":[18,4,7,19],"s":"строк 20.11"},{"t":"Лаба 3","v":[15,7,19,7],"s":"строк 04.12 ?"},{"t":"Лаба 4","v":[21,17,3,7],"s":"строк 18.12"}],"after":"Це попередній рахунок за загальним строком, без жодного подовження, і перша здача тут узята приблизно. Справжній рахунок зробить сам сайт, коли матиме строки й подовження."},"way":{"title":"Форма захисту, яку обрали студенти, і посилання на відео","last":"🎬 відео","parts":[["v3","наживо чи онлайн"],["v2","записом"],["v1","без захисту"],["v0","не обрано"]],"rows":[{"t":"Лаба 1","v":[6,21,10,11],"n":19},{"t":"Лаба 2","v":[6,18,10,14],"n":18},{"t":"Лаба 3","v":[9,19,12,8],"n":16},{"t":"Лаба 4","v":[8,19,11,10],"n":18},{"t":"Лаба 5","v":[1,26,12,9],"n":25}],"after":"Праворуч — скільки студентів дали посилання на відео на сторінці «Моя лаба». Разом це 96 посилань від 26 студентів."},"inbox":{"title":"«Вхідні»: те, що ти переслав боту","note":"На сервері лежать 33 розмови, з них 30 привʼязано до студентів.","months":{"title":"140 повідомлень від студентів","note":"За місяцем, коли студент їх написав.","rows":[{"t":"жовтень","n":20},{"t":"листопад","n":70},{"t":"грудень","n":50}]},"files":{"title":"96 файлів, посилань і рядків відповідей","note":"Дванадцять файлів версіями лаб не стали; для пʼяти з них сайт назвав причину.","rows":[{"t":"стали версіями лаб","n":84,"c":"ok"},{"t":"чекають розбору","n":10,"c":"warn"},{"t":"у розмовах без студента","n":2,"c":"bad"}]},"asks":{"title":"28 прохань про подовження за днями","note":"Помаранчевий стовпчик — день строку лаби (для лаби 3 дата — здогад).","groups":[{"t":"раніше","s":"1 прохання","days":[["24.10",1]]},{"t":"лаба 1","s":"13 прохань","due":"30.10","days":[["30.10",6],["31.10",2],["01.11",2],["02.11",1],["03.11",0],["04.11",0],["05.11",1],["06.11",0],["07.11",1]]},{"t":"лаба 2","s":"8 прохань","due":"20.11","days":[["20.11",6],["21.11",1],["22.11",0],["23.11",1]]},{"t":"лаба 3","s":"6 прохань","due":"04.12","days":[["01.12",1],["02.12",0],["03.12",2],["04.12",3]]}]}}},"qa":[{"q":"Чи робили ми подовження дедлайнів через бота?","a":"Механізм на сайті є: на сторінці „Строки“ біля студента ставиться „просив“ і дата подовження, а у „Вхідних“ сайт сам позначає переслане повідомлення, схоже на прохання про час. Але на сервері не записано жодного строку й жодного подовження."},{"q":"Чи писали мені студенти про подовження, чи я їх про це просив?","a":"Просив двічі: 30 жовтня щодо лаби 1 („напишіть мені сьогодні у приватні… виділимо додатковий тиждень“) і 20 листопада щодо лаби 2 („обовʼязково напишіть про це мені протягом дня“). Серед повідомлень, які ти вже переслав боту, таких прохань 28, від 19 студентів; шість із них стосуються лаби 3, про яку ти в чаті подовження не пропонував."},{"q":"Чи пересилати боту всі повідомлення всіх студентів?","a":"Усі заново — ні: 33 розмови вже на сервері. Варто дослати дві речі. Перше — усе, що прийшло в приватні після 21 грудня: відтоді боту переслано лише одну розмову, від 31 грудня, і сайт її ще не привʼязав до студента, а в чаті потоку після цієї дати про особисті нагадували девʼять студентів. Друге — розмови тих тринадцяти, у кого на сайті є лаби 3–5, але нема лаб 1 і 2: від одинадцяти з них боту не переслано нічого."},{"q":"Чи копіювати чат потоку?","a":"Уже зроблено цим повідомленням: чат лежить файлом поряд із даними сайту, поза git, і розібраний на 212 повідомлень. Дедлайни й правила з нього виписано в тікет T550."},{"q":"Одна табличка дедлайнів чи окрема на кожну лабу?","a":"Зробила обидва варіанти: одна зведена — на щодень, чотири докладні — у підпапці, щоб не заважали. Якщо докладні не знадобляться, їх можна згорнути разом із підпапкою."}],"plan":{"note":"Сесія — окремий запуск Claude Code. Розмір: S — найменший, M — середній, L — великий. Фразу для запуску можна скопіювати кнопкою.","mapTitle":"У якому порядку","mapNote":"C і D можна вести одночасно з A і B","steps":[{"id":"0","kind":"me","short":"ти сам","hint":"переслати повідомлення, відповісти на три питання","title":"Ти сам: дослати повідомлення й відповісти","chips":[["15–20 хвилин","fix"]],"text":"Переслати боту ods приватні повідомлення, яких на сервері ще нема (пачками до ста), і відкрити „Вхідні“: три розмови без студента й дванадцять файлів, які ще не стали здачею лаби (для пʼяти з них сайт назвав причину). Відповісти на Q1, Q2 і Q3."},{"id":"A","kind":"first","short":"Дедлайни","hint":"строки й подовження на сервер","title":"Сесія A «Дедлайни ODS»","chips":[["розмір S–M","info"]],"text":"Прохання з „Вхідних“ стають подовженнями, строки лаб 1–4 і подовження пишуться на сервер однією дією, види „Дедлайни“ заповнюються; спірні прохання — окремою табличкою на твоє слово.","need":"відповіді на Q1, Q2 і Q3.","cmd":"Сесія «Дедлайни ODS»: забери відкладене з T549 — подовження з «Вхідних», строки лаб 1–4 на сервер; мої відповіді — в T551."},{"id":"B","kind":"first","short":"Онлайн-захисти","hint":"хто, що й на яку оцінку","title":"Сесія B «Онлайн-захисти ODS»","chips":[["розмір S–M","info"]],"text":"Ти даєш, хто, що й на яку оцінку захистив онлайн (диктовкою чи нотатками; у чаті лежить 18 відео пар і захистів). Я відмічаю прийняті захисти й бали на сайті й додаю вид „Онлайн-захисти“.","need":"список онлайн-захистів з оцінками; його можна дописати просто у фразу для запуску.","cmd":"Сесія «Онлайн-захисти ODS» (T549): ось хто, що й на яку оцінку захистив онлайн: …"},{"id":"C","kind":"par","short":"Відео","hint":"96 записів захисту","title":"Сесія C «Відео асинхронних захистів»","chips":[["розмір M–L","info"],["паралельно з A і B","no"]],"text":"96 посилань на відео з „Моєї лаби“ і відео з Telegram: скачати, зробити тексти, дати враження по кожному — тим самим шляхом, що на python.","need":"лише запустити сесію.","cmd":"Сесія «Відео ODS» (T549): скачай відео асинхронних захистів, зроби тексти й враження, як на python (T524, T529)."},{"id":"D","kind":"par","short":"Перевірка робіт","hint":"180 ноутбуків","title":"Сесія D «Перевірка робіт»","chips":[["розмір M–L","info"],["паралельно з A і B","no"]],"text":"180 зданих ноутбуків: чи свій код, чи є помилки, чи справжні зірочки; нотатка на кожну роботу у „Зводі“.","need":"лише запустити сесію.","cmd":"Сесія «Перевірка робіт ODS» (T549): прочитай усі здані ноутбуки й знайди помилки та нюанси, як на python (T491, T515)."},{"id":"E","kind":"last","short":"Оцінки","hint":"обіцяно студентам на 4–5 січня","title":"Сесія E «Оцінки ODS»","chips":[["розмір M","info"],["остання","ok"]],"text":"Бали кожної лаби й підсумок за правилами курсу, вчасністю, формою захисту й бонусами; сторінка „фінал“ для тебе й лектора. Ти обіцяв студентам оцінки на понеділок-вівторок, 4–5 січня.","need":"слово щодо Q6; мовчання означає варіант «a».","cmd":"Сесія «Оцінки ODS» (T549): порахуй бали лаб і підсумок за правилами T224 і моїми відповідями в T551."}],"think":{"title":"Про що ще подумати","items":["Лаби 1 і 2 на сайті досі приймаються лише через Telegram: студент, який досдає їх на цих вихідних, сам завантажити файл не може. Можна одним кліком на сторінці „Лаби“ перемкнути їх на „сайт“.","Хтось міг здати лабу на пошту — ти дозволяв і так; пошту сайт не бачить.","Бонус за відвідування лекцій потребує списку від лектора.","Студентам обіцяно, що роботи, надіслані після 22 грудня, ти завантажиш на сайт сам.","Архів лаб на DL — не терміново."]}},"later":"Перевірку всіх робіт скриптом чи агентами й транскрибування відео ти просив відкласти й нагадати. Обидві справи записано як сесії D і C плану, у стані проєкту (`.dev/STATUS.md`) й у README вузла ods, тож вони не загубляться.","verified":{"done":["Після запису я прочитала види з сервера: усі десять нових збігаються із задуманим, папка „Виставляю оцінки“ стоїть першою, поза папками не лишилось жодного виду; повторний запуск скрипта нічого не змінює.","Чат розібрано на 212 повідомлень, перше й останнє збігаються зі вставленим.","Усі числа про сервер отримано його власним API й лише кількостями, без імен."],"notdone":["У браузері я види не відкривала, тож ширину колонок і вигляд у лівій панелі ти побачиш першим.","Дев-сайт ods був зупинений, і там папки лишились старими.","Попередня картина вчасності не враховує подовжень і бере першу здачу приблизно.","Дата строку лаби 3 — здогад."]}}</script>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/(\d)–(\d)/g,"$1\u2060–\u2060$2").replace(/\n/g,"<br>");
+const arr=x=>Array.isArray(x)?x:[];
+const two=n=>String(n).padStart(2,"0");
+const hm=d=>two(d.getHours())+":"+two(d.getMinutes());
+const plural=(n,f)=>f[n%10===1&&n%100!==11?0:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?1:2];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let K={};
+
+/* ---------- icons: one stroke set ---------- */
+const IC={
+ down:'<path d="M4 6l4 4 4-4"/>',
+ up:'<path d="M4 10l4-4 4 4"/>',
+ check:'<path d="M3 8.5l3 3 7-7"/>',
+ x:'<path d="M4 4l8 8M12 4l-8 8"/>',
+ mic:'<rect x="6" y="2" width="4" height="8" rx="2"/><path d="M3.5 8a4.5 4.5 0 0 0 9 0M8 12.5V14"/>',
+ copy:'<rect x="5" y="5" width="8" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H10"/>',
+ link:'<path d="M7 9a3 3 0 0 0 4.2 0l2-2a3 3 0 0 0-4.2-4.2l-.8.8M9 7a3 3 0 0 0-4.2 0l-2 2a3 3 0 0 0 4.2 4.2l.8-.8"/>',
+ pen:'<path d="M10.5 2.5l3 3L6 13H3v-3z"/>',
+ drag:'<path d="M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01" stroke-width="2.4"/>',
+ arrow:'<path d="M8 3v10M4 9l4 4 4-4"/>',
+};
+const ic=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 16 16" aria-hidden="true">${IC[n]||""}</svg>`;
+const copyIcons=()=>`<span class="i1">${ic("copy")}</span><span class="i2">${ic("check")}</span>`;
+const noteP=t=>t?`<p class="sub">${rich(t)}</p>`:"";
+const item=x=>typeof x==="string"?rich(x):`<b>${rich(x.title||"")}</b>${x.text?`<span>${rich(x.text)}</span>`:""}`;
+const pills=L=>arr(L).map(p=>`<span class="pl ${esc(p.tone||"")}">${rich(p.t)}</span>`).join("");
+const qref=q=>q?`<button type="button" class="qr" data-go="d-${esc(q)}" title="до рішення ${esc(q)}">${esc(q)}</button>`:"";
+
+/* ---------- copy with a manual fallback ---------- */
+function copyText(text,btn,fb){
+ const manual=()=>{if(!fb)return;fb.hidden=false;fb.innerHTML='<p class="note">Буфер не дався — виділи й скопіюй вручну:</p><textarea readonly rows="5"></textarea>';const t=fb.querySelector("textarea");t.value=text;t.focus();t.select()};
+ const ok=()=>{if(fb)fb.hidden=true;btn.classList.add("done");setTimeout(()=>btn.classList.remove("done"),1500)};
+ try{const p=navigator.clipboard&&navigator.clipboard.writeText(text);if(!p){manual();return}p.then(ok,manual)}catch(e){manual()}
+}
+function flashEl(el){if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}
+
+/* ---------- static sections from content.json ---------- */
+function hideSec(id){$("#"+id).hidden=true}
+function nameSec(id,title,nav){if(title)$(`#${id} h2`).innerHTML=rich(title);if(nav)$("#"+id).dataset.nav=nav}
+function renderHead(){
+ const m=K.meta||{};
+ $("#kicker").textContent=m.kicker||"python-labs";
+ $("#h1").innerHTML=rich(m.title||m.pageTitle||"Сторінка-звіт");
+ if(m.sub)$("#lead").innerHTML=rich(m.sub);else $("#lead").hidden=true;
+ $("#foot").innerHTML=rich(m.foot||"python-labs");
+}
+function renderNav(){
+ $("#nav").innerHTML=$$("section[data-nav]").filter(s=>!s.hidden).map(s=>`<a data-go="${s.id}">${esc(s.dataset.nav)}</a>`).join("");
+}
+
+/* ---------- charts ---------- */
+const richq=s=>rich(s).replace(/(^|[^\wА-Яа-яІіЇїЄєҐґ])(Q[1-6])(?!\w)/g,(m,a,q)=>a+qref(q));
+const keyUl=L=>`<ul class="key">${L.map(([c,t])=>`<li><u class="${c}"></u>${rich(t)}</li>`).join("")}</ul>`;
+const sum=L=>L.reduce((a,b)=>a+b,0);
+function seg(row,parts,name){
+ return `<div class="seg" role="img" aria-label="${esc(name+": "+row.map((n,i)=>parts[i][1]+" "+n).join(", "))}">${row.map((n,i)=>n?`<span class="${parts[i][0]}" style="--p:${n}" data-tip="${esc(`${name} · ${parts[i][1]} — ${n} із ${sum(row)}`)}">${n}</span>`:"").join("")}</div>`;
+}
+const fig=(D,body)=>`<div class="fig"><h3>${rich(D.title)}</h3>${noteP(D.note)}${body}${D.after?`<p class="sub" style="margin-top:9px">${richq(D.after)}</p>`:""}</div>`;
+const stacked=D=>keyUl(D.parts)+`<div class="bars${D.last?" x3":""}">${D.last?`<span></span><span></span><span class="hh">${rich(D.last)}</span>`:""}${D.rows.map(r=>`<span><b>${rich(r.t)}</b>${r.s?`<small>${rich(r.s)}</small>`:""}</span>${seg(r.v,D.parts,r.t)}${D.last?`<span class="num">${esc(r.n)}</span>`:""}`).join("")}</div>`;
+function plain(D){
+ const max=Math.max(...D.rows.map(r=>r.n));
+ return `<div class="bars">${D.rows.map(r=>`<span>${rich(r.t)}</span><span class="bl"><i style="--w:${(r.n/max).toFixed(3)};--b:var(--${esc(r.c||"info")})"></i><b>${r.n}</b></span>`).join("")}</div>`;
+}
+function asks(D){
+ const max=Math.max(...D.groups.flatMap(g=>g.days.map(d=>d[1])));
+ return `<div class="ask">${D.groups.map(g=>{
+  const c=d=>d[0]===g.due?' class="due"':"";
+  return `<div class="ak" style="--n:${g.days.length}"><div>${g.days.map(d=>`<span${c(d)}${d[1]?` data-tip="${esc(`${d[0]} — ${d[1]} ${plural(d[1],["прохання","прохання","прохань"])}`)}"`:""}>${d[1]||""}<i style="--h:${(d[1]/max).toFixed(3)}"></i></span>`).join("")}</div><div class="dd">${g.days.map(d=>{const[a,b]=d[0].split(".");return `<span${c(d)}>${d[1]||d[0]===g.due?`${a}<small class="mm">.${b}</small>`:""}</span>`}).join("")}</div><p>${rich(g.t)}<small>${rich(g.s)}</small></p></div>`}).join("")}</div>`;
+}
+/* the semester on one scale: days from meta.from to meta.to */
+function gantt(D){
+ const t=s=>Date.parse(s+"T00:00:00Z")/864e5,a=t(D.from),N=t(D.to)-a,at=(s,plus=0)=>((t(s)+plus-a)/N*100).toFixed(2)+"%",w=(x,y)=>((t(y)+1-t(x))/N*100).toFixed(2)+"%";
+ const grid=D.months.map(m=>`<u style="left:${at(m.at)}"><span hidden></span></u>`).join("");
+ const lane=l=>`<div class="gl"><div><b>${rich(l.t)}</b><small>${richq(l.s)}</small></div><div class="gb">${grid}${l.bars.map(b=>`<i class="${esc(b.kind||"")}" style="left:${at(b.a)};width:${w(b.a,b.b)}"></i>${b.t?(b.side==="after"?`<em style="left:calc(${at(b.b,1)} + 5px);top:18px">${rich(b.t)}</em>`:`<em class="r" style="left:${at(b.b,1)}">${rich(b.t)}</em>`):""}`).join("")}</div></div>`;
+ return `<div class="gt"><div class="gl ax"><div></div><div class="gb">${D.months.map(m=>`<u style="left:${at(m.at)}"><span>${esc(m.t)}</span></u>`).join("")}</div></div>${D.lanes.map(lane).join("")}</div>`;
+}
+const table=(head,rows,cls="")=>`<div class="tw mt"><table class="tb ${cls}"><thead><tr>${head.map(h=>`<th>${rich(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${richq(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const call=(t,c="")=>`<div class="call ${c}">${richq(t)}</div>`;
+
+/* ---------- sections ---------- */
+function renderSummary(){
+ const s=K.summary;
+ $("#sum").innerHTML=`<div class="vc"><b>${rich(s.verdict)}</b>${s.text.map(p=>`<p>${richq(p)}</p>`).join("")}<p class="hl">${rich(s.hot)}</p></div>
+  <ul class="tl4">${s.tiles.map(t=>`<li class="${esc(t.tone||"")}"><b>${esc(t.n)}</b>${rich(t.t)}</li>`).join("")}</ul>`;
+}
+const folder=f=>`<div class="fo ${f.new?"new":""}"><header>${f.none?"":"📁 "}${rich(f.t)}${f.chip?`<span class="chip ok">${rich(f.chip)}</span>`:""}${f.s?`<small>${rich(f.s)}</small>`:""}</header><div class="its">${pills(f.views.map(v=>({t:v,tone:f.new?"ok":""})))}</div>${arr(f.sub).map(folder).join("")}</div>`;
+function renderDone(){
+ const D=K.done,side=(s,c)=>`<div class="${c}"><span class="lb">${esc(s.label)}</span><div class="fos">${s.folders.map(folder).join("")}</div></div>`;
+ $("#done-b").innerHTML=noteP(D.note)+`<div class="bw">${side(D.was,"was")}<div class="wsep">${ic("arrow")}</div>${side(D.will,"will")}</div>
+  <h3 style="margin-top:24px">${rich(D.viewsTitle)}</h3>${noteP(D.viewsNote)}
+  <div class="vws">${D.views.map(v=>`<article class="vw"><header><h3>${rich(v.t)}</h3><span class="chip no">${esc(v.chip)}</span></header><p>${rich(v.d)}</p><div class="hd">${v.cols.map(g=>`<div>${g.t?`<small>${rich(g.t)}</small>`:""}<div class="its">${pills(g.c.map(t=>({t,tone:g.tone||""})))}</div></div>`).join("")}</div></article>`).join("")}</div>
+  ${call(D.where)}${call(D.empty,"warn")}`;
+}
+function renderDue(){
+ const D=K.due;
+ $("#due-b").innerHTML=noteP(D.note)+`<div class="fig"><h3>${rich(D.line.title)}</h3>${gantt(D.line)}<p class="sub" style="margin-top:8px">${richq(D.line.after)}</p></div>
+  <h3 style="margin-top:24px">${rich(D.table.title)}</h3>${table(D.table.head,D.table.rows,"dl")}
+  <h3 style="margin-top:24px">${rich(D.gaps.title)}</h3><ul class="pts">${D.gaps.items.map(x=>`<li>${richq(x)}</li>`).join("")}</ul>`;
+}
+function renderServer(){
+ const D=K.server;
+ $("#server-b").innerHTML=noteP(D.note)+call(D.zero,"bad")
+  +fig(D.handed,stacked(D.handed)+`<ul class="tl4 two">${D.handed.tiles.map(t=>`<li class="${esc(t.tone)}"><b>${esc(t.n)}</b>${rich(t.t)}</li>`).join("")}</ul>`)
+  +fig(D.timely,stacked(D.timely))+fig(D.way,stacked(D.way))
+  +`<h3 style="margin-top:26px">${rich(D.inbox.title)}</h3>${noteP(D.inbox.note)}<div class="g2">${fig(D.inbox.months,plain(D.inbox.months))}${fig(D.inbox.files,plain(D.inbox.files))}</div>`
+  +fig(D.inbox.asks,asks(D.inbox.asks));
+}
+function renderQa(){
+ $("#qa-b").innerHTML=`<div class="qa">${K.qa.map(x=>`<article><h3><span>${rich(x.q)}</span></h3><p>${richq(x.a)}</p></article>`).join("")}</div>`;
+}
+function renderPlan(){
+ const D=K.plan,b=s=>`<button type="button" class="${esc(s.kind)}" data-go="s-${esc(s.id)}"><b>${esc(s.id)} · ${rich(s.short)}</b>${rich(s.hint)}</button>`,by=k=>D.steps.filter(s=>k.includes(s.kind)).map(b).join("");
+ $("#plan-b").innerHTML=noteP(D.note)+`<div class="fig"><h3>${rich(D.mapTitle)}</h3><div class="pm"><div>${by(["me"])}</div><span class="to">→</span><div class="mid">${by(["first"])}${by(["par"])}<small>${rich(D.mapNote)}</small></div><span class="to">→</span><div>${by(["last"])}</div></div></div>
+  <ol class="flow st">${D.steps.map((s,i)=>`<li id="s-${esc(s.id)}"><i class="step">${esc(s.id)}</i><div class="bd ${esc(s.kind)}"><header><h3>${rich(s.title)}</h3>${s.chips.map(c=>`<span class="chip ${esc(c[1])}">${esc(c[0])}</span>`).join("")}</header><p>${richq(s.text)}</p>${s.need?`<p class="need"><b>Від тебе:</b> ${richq(s.need)}</p>`:""}${s.cmd?`<div class="cmd"><pre>${esc(s.cmd)}</pre><button type="button" class="btn copy" data-copy="cmd" data-i="${i}">${copyIcons()} Скопіювати</button><div class="cpfb" hidden></div></div>`:""}</div></li>`).join("")}</ol>
+  <h3 style="margin-top:12px">${rich(D.think.title)}</h3><ul class="pts lg">${D.think.items.map(x=>`<li>${richq(x)}</li>`).join("")}</ul>`;
+}
+function renderLater(){$("#later-b").innerHTML=call(K.later)}
+function renderVerified(){
+ const v=K.verified,col=(t,L,c)=>`<div class="${c}"><p class="grp-h">${t}</p><ul>${L.map(x=>`<li>${item(x)}</li>`).join("")}</ul></div>`;
+ $("#verified-b").innerHTML=`<div class="vv">${col("Перевірено",v.done,"")}${col("Не перевірено",v.notdone,"not")}</div>`;
+}
+
+/* ---------- choices: one flat document choices/main (Q1 … Q6, Q1_note …), as on the T498 page ---------- */
+let C={};
+let LS="";
+const P={ref:null,loaded:false,dirty:false,writing:false,again:false,timer:0,waiting:false};
+const noteKey=d=>d.id+((d.type||"pick")==="text"?"_text":"_note");
+function cleanChoices(d){
+ const o={};if(!d||typeof d!=="object")return o;
+ for(const x of arr(K.decisions)){
+  const t=x.type||"pick",v=d[x.id],r=d[x.id+"_rank"],n=d[noteKey(x)];
+  if(t==="pick"&&typeof v==="string"&&arr(x.options).some(op=>op.key===v))o[x.id]=v;
+  if(t==="rank"&&Array.isArray(r))o[x.id+"_rank"]=r.filter(k=>typeof k==="string");
+  if(typeof n==="string"&&n.trim())o[noteKey(x)]=n;
+ }
+ return o;
+}
+function lsSave(){try{localStorage.setItem(LS,JSON.stringify(C))}catch(e){}}
+function lsLoad(){try{const s=localStorage.getItem(LS);return s?JSON.parse(s):null}catch(e){return null}}
+function setSaveState(kind,when){
+ const el=$("#sv"),t=el.querySelector("span");
+ el.className="sv"+(kind==="saved"?" ok":kind==="saving"?" busy":"");
+ t.textContent=kind==="saved"?"збережено"+(when?" · "+hm(when):""):kind==="saving"?"зберігаю…":kind==="ready"?"збережеться, щойно обереш":kind==="wait"?"підключаю збереження…":"зберігається лише в цьому браузері";
+}
+function changed(){
+ P.dirty=true;lsSave();
+ if(!P.ref){if(!P.waiting)setSaveState("local");return}
+ if(!P.loaded)return;
+ setSaveState("saving");clearTimeout(P.timer);P.timer=setTimeout(flush,600);
+}
+async function flush(){
+ if(P.writing){P.again=true;return}
+ P.writing=true;setSaveState("saving");
+ try{await P.ref.set({...C,updated:new Date().toISOString()});P.dirty=false;setSaveState("saved",new Date())}
+ catch(e){setSaveState("local")}
+ finally{P.writing=false;if(P.again){P.again=false;flush()}}
+}
+async function initDb(){
+ P.waiting=true;setSaveState("wait");
+ let db=null;try{db=await window.claude?.use?.("db")}catch(e){}
+ P.waiting=false;
+ if(!db){setSaveState("local");return}
+ try{
+  P.ref=db.doc("choices/main");
+  const snap=await P.ref.get();
+  let when=null;
+  if(snap.exists){const d=clone(snap.data());when=d.updated?new Date(d.updated):null;if(!P.dirty){C=cleanChoices(d);lsSave();renderDecisions()}}
+  P.loaded=true;
+  if(P.dirty)flush();else setSaveState(snap.exists?"saved":"ready",when&&!isNaN(when)?when:null);
+ }catch(e){P.ref=null;setSaveState("local")}
+}
+
+/* ---------- decisions ---------- */
+const UI={free:new Set()};
+const decById=id=>arr(K.decisions).find(d=>d.id===id);
+function rankOrder(d){const keys=arr(d.items).map(i=>i.key),s=C[d.id+"_rank"];if(!s)return keys;const o=s.filter(k=>keys.includes(k));keys.forEach(k=>{if(!o.includes(k))o.push(k)});return o}
+function dstHtml(d){
+ const t=d.type||"pick";
+ if(t==="pick"){const o=arr(d.options).find(o=>o.key===C[d.id]);if(o)return `обрано: <b>${esc(o.key)}</b>`;return d.critical?"чекає твого слова":`мовчання = «${esc(d.silent)}»`}
+ if(t==="rank")return C[d.id+"_rank"]?"порядок твій":"▲▼ або перетягни";
+ return C[noteKey(d)]?"є відповідь":"";
+}
+function optCard(d,o){
+ const sel=C[d.id]===o.key;
+ return `<button type="button" class="op${sel?" sel":""}" data-act="pick" data-d="${esc(d.id)}" data-k="${esc(o.key)}" aria-pressed="${sel}">${o.svg?`<span class="ov"><svg viewBox="${esc(d.svgBox||"0 0 200 110")}"${d.svgBox?` style="height:${Math.round(d.svgBox.split(" ")[3]*1.27)}px"`:""} class="vsk" role="img"><rect width="200" height="110" class="v-bg"/>${o.svg}</svg></span>`:""}<span class="ol"><span class="okey">${esc(o.key)}</span><b>${rich(o.label)}</b>${o.recommended?'<span class="recb">раджу</span>':""}</span>${o.desc?`<span class="od">${rich(o.desc)}</span>`:""}${o.size?`<span class="osz">${rich(o.size)}</span>`:""}<span class="tick">${ic("check")}</span></button>`;
+}
+function rankItems(d){
+ const by=Object.fromEntries(arr(d.items).map(i=>[i.key,i])),o=rankOrder(d);
+ return o.map((k,i)=>`<li draggable="true" data-k="${esc(k)}"><span class="rn">${i+1}</span><span class="rh">${ic("drag")}</span><span class="rt"><b>${rich(by[k].label)}</b>${by[k].desc?`<small>${rich(by[k].desc)}</small>`:""}</span><span class="rb"><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="-1" title="вище" ${i?"":"disabled"}>${ic("up")}</button><button type="button" data-act="rmove" data-d="${esc(d.id)}" data-k="${esc(k)}" data-dir="1" title="нижче" ${i===o.length-1?"disabled":""}>${ic("down")}</button></span></li>`).join("");
+}
+function decCard(d){
+ const id=esc(d.id),t=d.type||"pick",isText=t==="text",nk=esc(noteKey(d)),open=isText||UI.free.has(d.id)||!!C[noteKey(d)];
+ const body=t==="pick"?`<div class="opts">${arr(d.options).map(o=>optCard(d,o)).join("")}</div>`:t==="rank"?`<ol class="rk" data-d="${id}">${rankItems(d)}</ol>`:"";
+ const ph=typeof d.free==="string"?d.free:isText?"текстом або голосом":"як ти це бачиш — текстом або голосом";
+ const free=d.free===false&&!isText?"":(isText?"":`<button type="button" class="lnk" data-act="free" data-d="${id}">${ic("pen")} сказати своїми словами</button>`)+`<div class="free" data-free="${id}" ${open?"":"hidden"}><div class="fw"><textarea rows="${isText?4:3}" data-note="${nk}" data-dec="${id}" placeholder="${esc(ph)}"></textarea><button type="button" class="mic" data-mic="${nk}" title="надиктувати">${ic("mic")}</button></div><p class="partial" data-partial="${nk}"></p></div>`;
+ const badge=d.when||d.count?`<span class="${d.critical?"critb":"whenb"}">${esc(d.when||d.count)}</span>`:"";
+ return `<article class="dc${d.critical?" is-crit":""}" id="d-${id}"><header class="dh"><span class="did">${id}</span><h3>${rich(d.title)}</h3>${badge}<span class="dst" data-dst="${id}">${dstHtml(d)}</span></header>${d.why?`<p class="why">${rich(d.why)}</p>`:""}${d.ladder?ladder(d.ladder):""}${d.after?`<p class="why">${rich(d.after)}</p>`:""}${body}${free}</article>`;
+}
+function renderDecisions(){
+ const D=arr(K.decisions);if(!D.length)return hideSec("decide");
+ const crit=D.filter(d=>d.critical),mid=D.filter(d=>!d.critical&&!d.later),rest=D.filter(d=>!d.critical&&d.later);
+ $("#dec").innerHTML=(crit.length?`<p class="grp-h crit">${esc(arr(K.meta?.groups)[0]||"Вирішити до запуску")} <span>${esc(K.meta?.critNote||"")}</span></p>${crit.map(decCard).join("")}`:"")
+  +(mid.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[1]||"Вирішити пізніше")} <span>${esc(K.meta.silentNote)}</span></p>${mid.map(decCard).join("")}`:"")
+  +(rest.length?`<p class="grp-h">${esc(arr(K.meta?.groups)[2]||"Можна пролистати")} <span>${esc(K.meta.silentNote)}</span></p>${rest.map(decCard).join("")}`:"")
+  +`<div class="ans"><button type="button" class="btn copy" data-act="copyans">${copyIcons()} Скопіювати мої відповіді</button><span class="quiet">запасний шлях — вставити в чат</span><div class="cpfb" hidden></div></div>`;
+ $$("[data-note]").forEach(t=>{t.value=C[t.dataset.note]||""});
+}
+function updDst(id){const d=decById(id),el=$(`[data-dst="${CSS.escape(id)}"]`);if(d&&el)el.innerHTML=dstHtml(d)}
+function pick(id,k){
+ if(C[id]===k)delete C[id];else C[id]=k;
+ $$(`#d-${CSS.escape(id)} .op`).forEach(b=>{const on=C[id]===b.dataset.k;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on)});
+ updDst(id);changed();
+}
+function setRank(id,o,moved){
+ C[id+"_rank"]=o;
+ const ol=$(`ol.rk[data-d="${CSS.escape(id)}"]`);ol.innerHTML=rankItems(decById(id));
+ flashEl(ol.querySelector(`li[data-k="${CSS.escape(moved)}"]`));updDst(id);changed();
+}
+function answersText(){
+ const D=arr(K.decisions),parts=[],notes=[];
+ for(const d of D){
+  const t=d.type||"pick";
+  if(t==="pick"&&C[d.id])parts.push(`${d.id}: ${C[d.id]}`);
+  if(t==="rank"&&C[d.id+"_rank"])parts.push(`${d.id} порядок: ${rankOrder(d).join(" > ")}`);
+  if(C[noteKey(d)])notes.push(`${d.id} — ${C[noteKey(d)].trim()}`);
+ }
+ const open=D.filter(d=>(d.type||"pick")==="pick"&&!C[d.id]),silent=open.filter(d=>!d.critical).map(d=>d.id),wait=open.filter(d=>d.critical).map(d=>d.id);
+ let s=(K.meta?.ticket?K.meta.ticket+" · ":"")+"мої відповіді: "+(parts.join("; ")||"нічого не обрано");
+ if(wait.length)s+=`; ще без слова: ${wait.join(", ")}`;
+ if(silent.length)s+=`; мовчання = «a»: ${silent.join(", ")}`;
+ if(notes.length)s+="\nнотатки:\n"+notes.join("\n");
+ return s;
+}
+
+/* ---------- dictation ---------- */
+const DI={d:null,target:null,on:false};
+const dTarget=()=>$(`[data-note="${CSS.escape(DI.target||"")}"]`);
+const dPartial=()=>$(`[data-partial="${CSS.escape(DI.target||"")}"]`);
+function micMarks(){$$("[data-mic]").forEach(b=>b.classList.toggle("rec",DI.on&&b.dataset.mic===DI.target))}
+async function initDictation(){
+ let d=null;try{d=await window.claude?.use?.("dictation")}catch(e){}
+ if(!d)return;
+ DI.d=d;document.body.classList.add("has-mic");
+ d.onPartial?.(({text})=>{const p=dPartial();if(p)p.textContent=text||""});
+ d.onFinal?.(({text})=>{const t=dTarget();if(t&&text){t.value=(t.value&&!/\s$/.test(t.value)?t.value+" ":t.value)+text;t.dispatchEvent(new Event("input",{bubbles:true}))}const p=dPartial();if(p)p.textContent=""});
+ d.onState?.(({state})=>{DI.on=state==="listening";micMarks()});
+}
+function micClick(id){
+ const d=DI.d;if(!d)return;
+ if(DI.on&&DI.target===id){try{const p=d.stop();p?.catch?.(()=>{})}catch(e){}return}
+ if(DI.on){DI.target=id;micMarks();return}
+ DI.target=id;
+ try{const p=d.start();p?.catch?.(()=>{DI.on=false;micMarks()})}catch(e){DI.on=false;micMarks()}
+}
+/* ---------- tooltip ---------- */
+const tip=$("#tip");
+function showTip(el){
+ tip.textContent=el.dataset.tip;tip.hidden=false;
+ const r=el.getBoundingClientRect(),w=tip.offsetWidth,hh=tip.offsetHeight;
+ let x=r.left,y=r.bottom+6;
+ if(x+w>innerWidth-8)x=innerWidth-8-w;if(x<8)x=8;if(y+hh>innerHeight-8)y=r.top-6-hh;
+ tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.hidden=true}
+
+/* ---------- events ---------- */
+let dragK=null;
+function bind(){
+ document.addEventListener("click",e=>{
+  const t=e.target;
+  if(!t.closest("[data-tip]"))hideTip();
+  const go=t.closest("[data-go]");if(go){const id=go.dataset.go,el=document.getElementById(id),card=/^[sdlf]-/.test(id);if(el){el.scrollIntoView({behavior:"smooth",block:card&&el.offsetHeight<innerHeight?"center":"start"});if(card)flashEl(el)}return}
+  const mic=t.closest("[data-mic]");if(mic){micClick(mic.dataset.mic);return}
+  const cp=t.closest("[data-copy]");
+  if(cp){copyText(K.plan.steps[+cp.dataset.i].cmd,cp,cp.closest("li").querySelector(".cpfb"));return}
+  const z=t.closest("[data-zoom]");if(z){const b=$("#big");b.innerHTML=`<img src="${esc(z.dataset.zoom)}" alt="">`;const w=z.querySelector("img").naturalWidth;b.firstChild.style.width=Math.min(w,Math.max(innerWidth*.95,1180))+"px";b.showModal();return}
+  if(t.closest("#big")){$("#big").close();return}
+  const a=t.closest("[data-act]");if(!a)return;
+  const d=a.dataset;
+  if(d.act==="pick"){pick(d.d,d.k);const o=arr(decById(d.d).options).find(o=>o.key===C[d.d]);if(o?.words){UI.free.add(d.d);const f=$(`[data-free="${CSS.escape(d.d)}"]`);f.hidden=false;f.querySelector("textarea").focus()}}
+  else if(d.act==="free"){const f=$(`[data-free="${CSS.escape(d.d)}"]`);f.hidden=!f.hidden;if(f.hidden)UI.free.delete(d.d);else{UI.free.add(d.d);f.querySelector("textarea").focus()}}
+  else if(d.act==="rmove"){const o=rankOrder(decById(d.d)),i=o.indexOf(d.k),j=i+ +d.dir;if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];setRank(d.d,o,d.k)}
+  else if(d.act==="copyans")copyText(answersText(),a,a.parentElement.querySelector(".cpfb"));
+ });
+ document.addEventListener("input",e=>{
+  const k=e.target.dataset.note;if(k==null)return;
+  const v=e.target.value;if(v.trim())C[k]=v;else delete C[k];
+  updDst(e.target.dataset.dec);changed();
+ });
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()});
+ document.addEventListener("mouseover",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el)});
+ document.addEventListener("mouseout",e=>{const el=e.target.closest?.("[data-tip]");if(el&&!el.contains(e.relatedTarget))hideTip()});
+ document.addEventListener("focusin",e=>{const el=e.target.closest?.("[data-tip]");if(el)showTip(el);else hideTip()});
+ addEventListener("scroll",hideTip,{passive:true});
+ const dec=$("#dec");
+ dec.addEventListener("dragstart",e=>{const li=e.target.closest(".rk li");if(!li)return;dragK=li.dataset.k;li.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragK)}catch(x){}});
+ dec.addEventListener("dragend",()=>{$$(".rk li.drag").forEach(x=>x.classList.remove("drag"));dragK=null});
+ dec.addEventListener("dragover",e=>{if(dragK&&e.target.closest(".rk li"))e.preventDefault()});
+ dec.addEventListener("drop",e=>{
+  const li=e.target.closest(".rk li");if(!li||!dragK)return;e.preventDefault();
+  if(li.dataset.k===dragK)return;
+  const id=li.closest(".rk").dataset.d,o=rankOrder(decById(id)).filter(k=>k!==dragK),r=li.getBoundingClientRect();
+  let i=o.indexOf(li.dataset.k);if(i<0)return;if(e.clientY>r.top+r.height/2)i++;
+  o.splice(i,0,dragK);setRank(id,o,dragK);
+ });
+}
+
+/* ---------- start ---------- */
+let started=false;
+function start(data){
+ if(started)return;started=true;data=data||{};
+ try{K=JSON.parse($("#content").textContent||"{}")||{}}catch(e){K={}}
+ LS=(K.meta?.storage||location.pathname)+".choices";
+ C=cleanChoices(data.choices||lsLoad());P.dirty=!!data.dirty;
+ renderHead();renderSummary();renderDecisions();renderDone();renderDue();renderServer();renderQa();renderPlan();renderLater();renderVerified();
+ $("#dec-note").innerHTML=rich(K.meta.decideNote||"");
+ renderNav();bind();initDb();initDictation();
+}
+window.claude?.hot?.snapshot?.(()=>({choices:C,dirty:P.dirty}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
